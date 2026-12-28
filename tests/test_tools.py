@@ -36,14 +36,20 @@ class Trees(unittest.TestCase):
 
 
 class Levels(unittest.TestCase):
-    full = {"lean": "x", "proof": True, "sabotage": True, "capture": "yes", "review": "accepted"}
-    def lv(self, **k): return status.LEVELS[status.level(self.full | k)]
+    ev = {"proved": True, "digest": "d", "captures": {"c": [3, []]}, "unobservable": ""}
+    ans = {"digest": "d", "match": True, "observable": True, "why": "x"}
+    rev = {"text": "t", "rules": {"r": ans}, "missing": [], "out": None}
+    def lv(self, answer=ans, **k): return status.LEVELS[status.level(self.ev | k, answer)]
     def test_rule(self):
-        self.assertEqual([self.lv(), self.lv(capture="n/a"), self.lv(capture="no"), self.lv(review="refused"), self.lv(sabotage=False), self.lv(lean="")],
-                         ["confirmed", "confirmed", "checked", "checked", "written", "todo"])
+        self.assertEqual(self.lv(), "confirmed"); self.assertEqual(self.lv(proved=False), "written")
+        for bad in (dict(answer=None), dict(answer=self.ans | {"match": False}), dict(captures={}), dict(captures={"c": [3, [7]]}), dict(captures={"c": [3, []], "d": [0, [1]]})): self.assertEqual(self.lv(**bad), "checked")
+    def test_unobservable_needs_the_reader(self):
+        self.assertEqual(self.lv(captures={}, unobservable="why"), "checked"); self.assertEqual(self.lv(self.ans | {"observable": False}, captures={}, unobservable="why"), "confirmed")
+        self.assertEqual(self.lv(self.ans | {"observable": False}, captures={"c": [0, [1]]}, unobservable="why"), "checked")
     def test_clause(self):
-        k = {"text": "a", "done": True, "rules": {"1": self.full, "2": self.full | {"capture": "no"}}}
-        self.assertEqual([status.clause_level(k, "a"), status.clause_level(k, "changed"), status.clause_level(k | {"done": False}, "a"), status.clause_level({"text": "a", "out": "why"}, "a")], [2, 1, 1, None])
+        c = lambda rev, text="t", rules={"r": self.ev}: status.clause(rev, text, rules)[0]
+        self.assertEqual([c(self.rev), c(None), c(self.rev, "changed"), c(self.rev | {"missing": ["m"]}), c(self.rev, rules={"r": self.ev | {"digest": "e"}}), c(self.rev, rules={"r": self.ev, "s": self.ev}), c(self.rev, rules={})], [3, 1, 1, 1, 1, 1, 0])
+        out = self.rev | {"rules": {}, "out": "why"}; self.assertEqual([c(out, rules={}), c(out, "changed", {}), c(out)], [None, 0, 1])
     def test_areas(self):
         for ts, a in {"29.244": "5G core", "38.331": "RRC and idle mode", "24.501": "NAS", "38.533": "Conformance tests", "36.133": "Radio performance"}.items(): self.assertEqual(status.area(ts), a)
 

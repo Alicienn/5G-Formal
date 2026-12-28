@@ -14,10 +14,12 @@ It starts from nothing: no Lean file comes from an earlier project.
 | `specs/<series>/<number>-files/` | code shipped with it: YAML, ABNF, XSD |
 | `specs/<series>/<number>-figures/` | its figures as PNG; not in git, see below |
 | `specs/sources.json` | address, size and SHA-256 of every original |
+| `FiveG/` | the Lean library; only the definition of a rule for now |
+| `captures/` | real traffic, the rules are held against it |
 | `status/index.json` | the status of the 684 specifications, computed |
-| `status/<series>/<number>.json` | the evidence behind it, once work has started on a specification |
+| `status/evidence.json` | what the programs found about each rule |
+| `status/reviews/` | what the independent readers answered |
 | `dashboard/index.html` | the status page: open it in a browser, no server needed |
-| `FiveG.lean` | root of the Lean library, empty for now |
 | `tools/` | the programs below; the header of each gives its format and options |
 
 ## Read a specification
@@ -30,26 +32,42 @@ python tools/spec.py find 29.244 "Recovery Time Stamp"
 python tools/spec.py refs 29.244 7.2.2.4.1      what it cites, and what cites it
 ```
 
-## Record work
+## Formalize a clause
 
-```
-python tools/status.py record 29.244 7.2.2.1 version-field --lean FiveG.Pfcp.versionField --proof --sabotage --capture yes --review accepted
-python tools/status.py done   29.244 7.2.2.1
-python tools/status.py update && python tools/dashboard.py
-```
+1. Write rules in a file under `FiveG/`. A rule is a `FiveG.Rule` ([FiveG/Rule.lean](FiveG/Rule.lean)): the clauses it comes from, when it applies, what it demands, one situation that respects it and one that breaks it, both proved. It may take several sentences or a whole table row. `tests/fixtures/Trial.lean` is an example.
+2. If traffic can show it, add `<rule>.watch`, which finds its situations in a capture. If nothing ever can, say why in `unobservable`.
+3. `python tools/verify.py` builds, checks the axioms, holds the rules against `captures/`, and writes `status/evidence.json`.
+4. `python tools/review.py packet 29.244 7.2.2.1` prints a prompt. Give it, word for word, to a new agent that did not write the rules. Then `python tools/review.py submit <id> --reader <name>`.
+5. `python tools/status.py update && python tools/dashboard.py`
 
-A rule is the unit of work; it may take several sentences or a whole table row. Nobody types a status. It follows from the evidence:
+A clause with nothing to formalize: `python tools/review.py packet <ts> <clause> --out "<reason>"`. A reader must agree.
 
-| Level | Evidence |
+## What a status means
+
+No command sets one: it is computed from what the programs found.
+
+| Level | What it takes |
 |---|---|
-| written | a Lean statement exists |
-| checked | it can be respected (proof) and it can be broken (sabotage) |
-| confirmed | an independent reader accepted it against the text, and a real capture shows it, or none can |
+| written | the rule is in the library |
+| checked | Lean proves that it can be respected and that it can be broken, on its three standard axioms only |
+| confirmed | a reader accepted this exact text for this exact clause, and a real capture shows it with no contradiction, or the reader agrees that none can |
 
-A clause has the level of its weakest rule, and falls back to `written` when its text changes.
+The reader gets a copy of one rule with an error planted in it. If they accept it, their whole review is thrown away.
+A clause has the level of its weakest rule, once the reader finds no demand left out; before that it is only `written`.
+When the clause, a rule or anything the rule rests on changes, the review lapses. Comments may change freely.
 `to sort` marks specifications without any duty word: emptied documents, pointers to another one, algorithms.
 
-The tool stores the evidence it is given. It does not run Lean or read a capture: the programs that do so are still to be written.
+GitHub builds the library again on every push, and fails if `status/evidence.json`, the index or the page says anything else than what it finds.
+
+What this does not guarantee:
+- The reader is a model or a person, and can be wrong. The planted error shows that they read, not that they are right.
+- Nothing proves that the reader is not the author, or that a review file was not edited by hand. Git history shows who changed what.
+- A capture shows what one piece of software does. It can contradict a rule; it cannot prove that the rule says what 3GPP meant.
+
+## Captures
+
+`captures/*.tsv`: packet number, protocol, source, destination, payload in hexadecimal, separated by tabs. `manifest.json` gives the software, the date, the SHA-256, and `ours`: the senders that are our own scripts, whose packets are never judged.
+The two files there are PFCP traffic of Open5GS 2.7.5. They are the only thing taken from earlier work: observations, not formalization.
 
 ## Figures
 
