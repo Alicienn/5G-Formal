@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5G-Formal status</title>
+<meta name="claude:search" content="Working status page for the formalization of 684 3GPP Release 19 specifications in Lean. Totals, progress by area, a map of the 5G network interfaces, and a filterable, sortable table with the status of every specification.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141517);--alt:light-dark(#f4f5f6,#1b1d20);--ink:light-dark(#16181a,#e6e8ea);--mut:light-dark(#5a6066,#a0a6ad);--line:light-dark(#d4d6da,#303439);
+--l0:light-dark(#008300,#2c9a48);--l1:light-dark(#2a78d6,#3987e5);--l2:light-dark(#b86e00,#c98500);--l3:light-dark(#d5d8dc,#3a3f45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:1400px;margin:auto;padding:14px 16px 48px}h1,h2{font-size:15px;margin:0;font-weight:600}h2{margin:22px 0 8px}
+.mut{color:var(--mut)}.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.key i{display:inline-block;width:10px;height:10px;margin-right:6px}.b0{background:var(--l0)}.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mut);white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child{white-space:nowrap}
+.p{display:flex;height:8px;background:var(--l3);min-width:70px;margin-top:6px}.p i{display:block}
+button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:3px;min-height:32px;padding:0 9px}button{cursor:pointer}
+.link{border:0;padding:0;min-height:0;background:none;text-align:left}.link:hover{text-decoration:underline}th .link{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}#q{flex:1 1 200px;max-width:360px}:focus-visible{outline:2px solid var(--l1);outline-offset:1px}
+#rows tr.r{cursor:pointer}#rows tr.r:hover{background:var(--alt)}.det td{background:var(--alt);padding:10px 12px;white-space:normal}.det code{overflow-wrap:anywhere}.det p{margin:0 0 6px}
+svg{display:block;width:100%;min-width:600px;height:auto;fill:var(--ink);font-size:15px;border:1px solid var(--line)}.box{fill:var(--alt);stroke:var(--mut)}.lk{cursor:pointer}.lk path{fill:none;stroke-width:7}.lk .hit{stroke:transparent;stroke-width:30}.lk .base{stroke:var(--l3)}.lk:hover .base,.lk.on .base{stroke-width:13}.lk.on text{font-weight:700}.sub{fill:var(--mut);font-size:13px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.hide{display:none}button,input,select{min-height:44px;font-size:16px}.link{min-height:0;font-size:14px}.p{min-width:44px}}
+</style></head><body><main>
+<div class="top"><h1>5G-Formal</h1><span class="mut">3GPP Release 19</span><span id="tot"></span><span class="key" id="key"></span></div>
+<div class="two"><div><h2>By area</h2><div class="wrap"><table><thead><tr><th>Area<th class="n">Specs<th class="n hide">Clauses<th class="n">Confirmed<th class="n hide">Checked<th class="n hide">Written<th class="n">To do<th>Progress</tr></thead><tbody id="areas"></tbody></table></div></div>
+<div><h2>By interface</h2><div class="wrap"><svg id="net" viewBox="0 0 1000 540" role="group" aria-label="5G network interfaces with the progress of their specifications"></svg></div><p class="mut" style="margin:6px 0 0">Select a link to list its specifications below.</p>
+<h2>Rules, by evidence</h2><table><tbody id="ev"></tbody></table></div></div>
+<h2 id="list">Specifications</h2>
+<div class="bar"><input id="q" type="search" placeholder="Number or title" aria-label="Search by number or title"><select id="fa" aria-label="Area"></select><select id="fs" aria-label="Status"></select><button id="clear">Clear filters</button><span class="mut" id="count" aria-live="polite"></span></div>
+<table><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table><p><button id="more">Show 100 more</button></p>
+</main><script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US'),cap=s=>s[0].toUpperCase()+s.slice(1);
+const S=D.specs.map(([ts,t,ver,area,st,a,b,c,d,out,words,tables,figures,url])=>({ts,t,ver,area,st,n:[a,b,c,d],all:a+b+c+d,out,words,tables,figures,url})),by=Object.fromEntries(S.map(s=>[s.ts,s])),NAMES=['Confirmed','Checked','Written','To do'],ORDER=['confirmed','checked','in progress','not started','to sort','out of scope'];
+const add=l=>l.reduce((t,s)=>t.map((x,i)=>x+s.n[i]),[0,0,0,0]),sum=n=>n.reduce((a,b)=>a+b,0),pc=(a,b)=>{const p=b?100*a/b:0;return(p>0&&p<.1?'<0.1':p>99.9&&p<100?'>99.9':+p.toFixed(1))+'%'};
+const bar=n=>{const t=sum(n)||1;return`<div class="p">${n.slice(0,3).map((x,i)=>x?`<i class="b${i}" style="width:max(${100*x/t}%,2px)"></i>`:'').join('')}</div>`};
+const LINKS=[['N1','24.501','M90 348V170H372',150,150],['Uu','38.331 38.321 38.322 38.323 37.324 38.211 38.212 38.213 38.214','M138 380H242',190,412],['F1','38.473','M338 380H392',365,350],['Xn','38.423','M430 412V478',446,450,1],['N2','38.413','M430 348V202',446,280,1],['N3','29.281 38.415','M468 380H652',566,412],['N4','29.244','M700 202V348',716,280,1],['N11','29.502 29.518','M488 170H642',565,150],['N8, N12','29.503 29.509','M430 72V138',446,110,1],['NRF, SBI','29.510 29.500 29.571','M700 72V138',716,110,1],['N7','29.512','M758 170H872',815,150],['N6','29.561','M748 380H872',810,412],['Procedures','23.501 23.502 23.503','M620 508H960',790,490]];
+const BOX=[[90,380,96,'UE'],[290,380,96,'gNB-DU'],[430,380,84,'gNB-CU'],[430,506,116,'Other gNB'],[430,170,116,'AMF'],[700,170,116,'SMF'],[700,380,96,'UPF'],[930,380,116,'Data net.'],[930,170,116,'PCF'],[430,44,130,'UDM, AUSF'],[700,44,116,'NRF']];
+let link=-1,shown=100,key='ts',dir=1,open='';
+const n=add(S);$('tot').textContent=`${S.length} specifications, ${f(sum(n))} clauses to cover`;$('key').innerHTML=n.map((x,i)=>`<span style="margin-right:16px;white-space:nowrap"><i class="b${i}"></i>${NAMES[i]} ${f(x)}</span>`).join('');$('ev').innerHTML=['Written in Lean','Proof: the rule can be respected','Sabotage: the rule can be broken','Capture: seen in real traffic, or cannot be','Reader: matches the text','Confirmed: all of the above'].map((x,i)=>`<tr><td style="white-space:normal">${x}<td class="n">${f(D.rules[i])}</tr>`).join('');
+const areas=[...new Set(S.map(s=>s.area))].sort();
+$('areas').innerHTML=[...areas.map(a=>[a,S.filter(s=>s.area==a)]),['Total',S]].map(([a,l])=>{const n=add(l),t=sum(n);return`<tr><td>${a=='Total'?'<b>Total</b>':`<button class="link" data-a="${a}">${a}</button>`}<td class="n">${l.length}<td class="n hide">${f(t)}<td class="n">${f(n[0])}<td class="n hide">${f(n[1])}<td class="n hide">${f(n[2])}<td class="n">${f(n[3])}<td title="${pc(t-n[3],t)} started">${bar(n)}</tr>`}).join('');
+function net(){$('net').innerHTML=LINKS.map(([k,l,d,x,y,side],i)=>{const n=add(l.split(' ').map(t=>by[t])),t=sum(n)||1;let at=0;return`<g class="lk${i==link?' on':''}" tabindex="0" role="button" data-i="${i}" aria-pressed="${i==link}" aria-label="${k}, ${pc(t-n[3],t)} started"><path class="hit" d="${d}"/><path class="base" d="${d}"/>${[0,1,2].map(j=>{const w=n[j]?Math.max(100*n[j]/t,1.5):0,p=w?`<path d="${d}" pathLength="100" stroke-dasharray="${w} 200" stroke-dashoffset="${-at}" style="stroke:var(--l${j})"/>`:'';at+=w;return p}).join('')}<text x="${x}" y="${y}" text-anchor="${side?'start':'middle'}">${k} <tspan class="sub">${pc(t-n[3],t)}</tspan></text></g>`}).join('')+BOX.map(([x,y,w,a])=>`<rect class="box" x="${x-w/2}" y="${y-28}" width="${w}" height="56"/><text x="${x}" y="${y+5}" text-anchor="middle">${a}</text>`).join('')}
+const COL=[['ts','TS',''],['t','Title',''],['ver','Version','hide'],['area','Area','hide'],['all','Clauses','n hide'],['n0','Confirmed','n hide'],['pr','Progress',''],['st','Status','']];
+const val=(s,k)=>k=='n0'?s.n[0]:k=='pr'?(s.all?(1e4*s.n[0]+100*s.n[1]+s.n[2])/s.all:-1):k=='st'?ORDER.indexOf(s.st):s[k];
+function detail(s){const d=D.detail[s.ts],j=`specs/${s.ts.slice(0,2)}/${s.ts}.json`;return`<tr class="det"><td colspan="8"><p>${NAMES.map((x,i)=>x+' '+f(s.n[i])).join(', ')}${s.out?', out of scope '+f(s.out):''}. ${f(s.words)} words, ${f(s.tables)} tables, ${f(s.figures)} figures.</p>${d&&d.out?`<p>Out of scope: ${esc(d.out)}</p>`:''}${s.st=='to sort'?'<p>No duty word found: emptied document, pointer to another one, or algorithm. To be read.</p>':''}<p>Tree: <code>${j}</code>. Source: <a href="${esc(s.url)}" style="color:var(--l1)">3GPP archive</a>. Read: <code>python tools/spec.py toc ${s.ts}</code></p>${d&&d.clauses.length?`<table><thead><tr><th>Clause<th>State<th>Rules</tr></thead><tbody>${d.clauses.map(([i,st,r])=>`<tr><td>${esc(i)}<td>${esc(st)}<td>${r.map(x=>`${esc(x[0])}: ${esc(x[1])} <code>${esc(x[2])}</code>`).join('<br>')}</tr>`).join('')}</tbody></table>`:'<p class="mut" style="margin:0">No clause has been worked on yet.</p>'}</td></tr>`}
+function rows(){const q=$('q').value.trim().toLowerCase(),a=$('fa').value,st=$('fs').value,L=link<0?null:LINKS[link][1].split(' ');
+ const R=S.filter(s=>(!a||s.area==a)&&(!st||s.st==st)&&(!L||L.includes(s.ts))&&(!q||('ts '+s.ts+' '+s.t).toLowerCase().includes(q))).sort((x,y)=>{const p=val(x,key),r=val(y,key);return(p<r?-1:p>r?1:0)*dir||(x.ts<y.ts?-1:1)});
+ $('hd').innerHTML=COL.map(([k,l,c])=>`<th class="${c}" aria-sort="${k==key?(dir>0?'ascending':'descending'):'none'}"><button class="link" data-k="${k}">${l}${k==key?(dir>0?' ▲':' ▼'):''}</button>`).join('');
+ $('count').textContent=`${f(R.length)} of ${S.length}${L?', interface '+LINKS[link][0]:''}`;$('more').hidden=R.length<=shown;
+ $('rows').innerHTML=R.slice(0,shown).map(s=>`<tr class="r" data-t="${s.ts}"><td><button class="link" aria-expanded="${s.ts==open}">${s.ts}</button><td>${esc(s.t)}<td class="hide">${s.ver}<td class="hide">${s.area}<td class="n hide">${f(s.all)}<td class="n hide">${f(s.n[0])}<td title="${pc(s.all-s.n[3],s.all)} started">${bar(s.n)}<td>${cap(s.st)}</tr>${s.ts==open?detail(s):''}`).join('')||'<tr><td colspan="8">No specification matches these filters.</tr>'}
+const opt=(e,l,w)=>e.innerHTML=`<option value="">${w}</option>`+l.map(x=>`<option value="${x}">${cap(x)}</option>`).join('');opt($('fa'),areas,'All areas');opt($('fs'),ORDER,'All statuses');
+const pick=i=>{link=i==link?-1:i;shown=100;net();rows()};
+$('net').onclick=e=>{const g=e.target.closest('.lk');if(g)pick(+g.dataset.i)};$('net').onkeydown=e=>{const g=e.target.closest('.lk');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const i=g.dataset.i;pick(+i);$('net').querySelector(`[data-i="${i}"]`).focus()}};
+$('areas').onclick=e=>{const b=e.target.closest('[data-a]');if(b){$('fa').value=b.dataset.a;shown=100;rows();$('list').scrollIntoView()}};
+$('hd').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;dir=k==key?-dir:['all','n0','pr'].includes(k)?-1:1;key=k;rows()}};
+$('rows').onclick=e=>{const r=e.target.closest('.r');if(r){open=open==r.dataset.t?'':r.dataset.t;rows()}};
+for(const i of ['q','fa','fs'])$(i).oninput=()=>{shown=100;rows()};$('clear').onclick=()=>{$('q').value=$('fa').value=$('fs').value='';link=-1;shown=100;net();rows()};$('more').onclick=()=>{shown+=100;rows()};
+net();rows();
+}</script></body></html>
