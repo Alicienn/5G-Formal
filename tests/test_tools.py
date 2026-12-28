@@ -36,13 +36,15 @@ class Trees(unittest.TestCase):
 
 
 class Levels(unittest.TestCase):
-    ev = {"proved": True, "digest": "d", "captures": {"c": [3, []]}, "unobservable": ""}
+    ev = {"proved": True, "strength": "must", "digest": "d", "captures": {"c": [3, []]}, "unobservable": ""}
     ans = {"digest": "d", "match": True, "observable": True, "why": "x"}
     rev = {"text": "t", "rules": {"r": ans}, "missing": [], "out": None}
     def lv(self, answer=ans, **k): return status.LEVELS[status.level(self.ev | k, answer)]
     def test_rule(self):
         self.assertEqual(self.lv(), "confirmed"); self.assertEqual(self.lv(proved=False), "written")
         for bad in (dict(answer=None), dict(answer=self.ans | {"match": False}), dict(captures={}), dict(captures={"c": [3, [7]]}), dict(captures={"c": [3, []], "d": [0, [1]]})): self.assertEqual(self.lv(**bad), "checked")
+    def test_only_an_obligation_can_be_contradicted(self):
+        for s in ("should", "may"): self.assertEqual(self.lv(strength=s, captures={"c": [3, [7]]}), "confirmed"); self.assertEqual(self.lv(strength=s, captures={"c": [0, [7]]}), "checked")
     def test_unobservable_needs_the_reader(self):
         self.assertEqual(self.lv(captures={}, unobservable="why"), "checked"); self.assertEqual(self.lv(self.ans | {"observable": False}, captures={}, unobservable="why"), "confirmed")
         self.assertEqual(self.lv(self.ans | {"observable": False}, captures={"c": [0, [1]]}, unobservable="why"), "checked")

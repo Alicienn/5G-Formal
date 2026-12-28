@@ -71,7 +71,7 @@ def rules_of(ev):
 
 def gates(e, answer):
     """What one rule passed. `answer` is the reader's, or None when there is none for this exact text."""
-    broken = any(b for _, b in e["captures"].values()); accepted = bool(answer and answer["match"])
+    broken = e["strength"] == "must" and any(b for _, b in e["captures"].values()); accepted = bool(answer and answer["match"])
     return {"proved": e["proved"], "contradicted": broken, "reader": accepted,
             "seen": not broken and (any(n for n, _ in e["captures"].values()) or bool(e["unobservable"] and accepted and not answer["observable"]))}
 

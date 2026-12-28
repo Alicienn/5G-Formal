@@ -18,9 +18,9 @@ COARSE = [(r"(?<= )=(?= )", lambda t: "≠"), (r"(?<= )≠(?= )", lambda t: "=")
 
 ASK = """You check a formalization against its source. Read this whole file. You may also run, from the repository, `python tools/spec.py read {ts} <clause>` for a clause it cites. Open nothing else.
 
-Each item below is one rule in Lean: `applies` says when it speaks, `demands` what it then asks for. The two example situations that every rule needs are proved by Lean and left out here. Items are independent: two of them can be versions of the same rule. Some may be wrong.
+Each item below is one rule in Lean: `strength` says whether the text obliges (`must`, for shall), recommends (`should`) or allows (`may`), `actors` who is concerned, `applies` when it speaks, `demands` what it then asks for, recommends or allows. The two example situations that every rule needs are proved by Lean and left out here. Items are independent: two of them can be versions of the same rule. Some may be wrong.
 
-For each item, decide whether the clause really says this: same condition, same demand, same values, no stronger and no weaker. `watch` must find in a capture the situations that `applies` describes.
+For each item, decide whether the clause really says this: same strength, same actors, same condition, same demand, same values, no stronger and no weaker. `watch` must find in a capture the situations that `applies` describes.
 Then compare the clause with all the items you accept, and list every demand of the clause that none of them states. Notes and examples ask for nothing.
 
 Write your answers as JSON in `{answers}`:
@@ -33,7 +33,7 @@ Someone says there is nothing to formalize in the clause below, because: {why}
 Agree only if the clause itself asks for nothing that a system could respect or break. Write as JSON in `{answers}`: {{"out": true or false, "why": "one sentence"}}"""
 
 
-FIELD = r"(?m)^(?=\s+(?:sources|applies|demands|respected|broken|respected_ok|broken_ok|unobservable)\b)|^(?=\S)"
+FIELD = r"(?m)^(?=\s+(?:sources|strength|actors|applies|demands|respected|broken|respected_ok|broken_ok|unobservable)\b)|^(?=\S)"
 
 
 def visible(own):

@@ -19,6 +19,7 @@ It starts from nothing: no Lean file comes from an earlier project.
 | `status/index.json` | the status of the 684 specifications, computed |
 | `status/evidence.json` | what the programs found about each rule |
 | `status/objects.json` | the catalogue of Lean objects |
+| `status/coherence.json` | which rules hold together, by subject |
 | `status/scope.json` | the areas kept for later, and why |
 | `status/reviews/` | what the independent readers answered |
 | `dashboard/index.html` | the status page: open it in a browser, no server needed |
@@ -68,13 +69,36 @@ Also: S-NSSAI, slice -/
 ## Formalize a clause
 
 1. `python tools/find.py --clause <ts> <clause>`: what already exists.
-2. Write rules in a file under `FiveG/`. A rule is a `FiveG.Rule` ([FiveG/Rule.lean](FiveG/Rule.lean)): the clauses it comes from, when it applies, what it demands, one situation that respects it and one that breaks it, both proved. It may take several sentences or a whole table row. `tests/fixtures/Trial.lean` is an example.
+2. Write rules in a file under `FiveG/`. A rule is a `FiveG.Rule` ([FiveG/Rule.lean](FiveG/Rule.lean)): the clauses it comes from, whether the text obliges (`must`, for shall), recommends (`should`) or allows (`may`), who is concerned, when it applies, what it demands, one situation that respects it and one that breaks it, both proved. It may take several sentences or a whole table row. `tests/fixtures/Trial.lean` is an example.
 3. If traffic can show it, add `<rule>.watch`, which finds its situations in a capture. If nothing ever can, say why in `unobservable`.
 4. `python tools/verify.py` (`--dry` to try without writing) builds, checks the axioms, holds the rules against `captures/`, and writes `status/evidence.json`.
 5. `python tools/review.py packet 29.244 7.2.2.1` prints a prompt. Give it, word for word, to a new agent that did not write the rules. Then `python tools/review.py submit <id> --reader <name>`.
 6. `python tools/status.py update && python tools/dashboard.py`
 
 A clause with nothing to formalize: `python tools/review.py packet <ts> <clause> --out "<reason>"`. A reader must agree.
+
+## Rules that hold together
+
+Each rule is proved alone. Two correct-looking rules can still contradict each other: "always answer" and "ignore what is malformed".
+
+- **Scenario.** Group the rules that a system must respect together in a `FiveG.Subject`. It needs one course of events where every rule is at work and none is broken: written in Lean, or found by the program in a real capture.
+- **Pairs.** Two rules about the same type, with an actor in common, are held against every situation known: the two of each rule, and those of the captures. When the good example of one breaks the other, the pair is open.
+- An open pair has four ways out: correct the example; add the exception to `applies` and cite its clause; prove that the two never meet (`FiveG.Apart`); prove that they contradict each other (`FiveG.Clash`), which is then shown on the page as a finding. `FiveG.Agree` gives a situation that the program did not find.
+
+| Level of a subject | What it takes |
+|---|---|
+| unchecked | nothing shows its rules together |
+| scenario | one course of events with all of them at work |
+| no conflict | + every pair settled |
+| conflict | two of its rules proved contradictory |
+
+`python tools/coherence.py` shows all this, with the rules that take no part: those in no subject, without a watch, or never compared because no actor is common. If two names mean the same node, write both in `actors`.
+
+What it does not see: a conflict between rules about different types (only a scenario brings them together), between three rules, or in a situation nobody wrote. Only a complete model proved to respect every rule excludes them. That is for later, on the main procedures.
+
+What a node does without any packet, such as a timer that expires or a value stored, is an event too: `FiveG.Event.inside`, or a line of a capture with `inside` as protocol, the node as source and what happens as destination.
+
+For Lean to decide a rule by itself, use `Bool` functions, numbers and lists of simple values in `applies` and `demands`, or add `deriving DecidableEq` to your types.
 
 ## What a status means
 
@@ -84,7 +108,7 @@ No command sets one: it is computed from what the programs found.
 |---|---|
 | written | the rule is in the library |
 | checked | Lean proves that it can be respected and that it can be broken, on its three standard axioms only |
-| confirmed | a reader accepted this exact text for this exact clause, and a real capture shows it with no contradiction, or the reader agrees that none can |
+| confirmed | a reader accepted this exact text for this exact clause, and a real capture shows it with no contradiction (only an obligation can be contradicted), or the reader agrees that none can |
 
 The reader gets a copy of one rule with an error planted in it. If they accept it, their whole review is thrown away.
 A clause has the level of its weakest rule, once the reader finds no demand left out; before that it is only `written`.

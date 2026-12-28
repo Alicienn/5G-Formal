@@ -1,6 +1,6 @@
 """Produce the evidence of every rule, and the catalogue of objects. Nothing is declared: both are found in the compiled library.
 
-    python tools/verify.py            build, check, and write status/evidence.json and status/objects.json
+    python tools/verify.py            build, check, and write evidence.json, objects.json and coherence.json in status/
     python tools/verify.py --dry      same work, write nothing: to try a draft
     python tools/verify.py --check    same work, and fail if these files say anything else
 
@@ -15,6 +15,7 @@
        From: 23.003 28.4.2, 29.571 5.4.4.2          (or `From: none, REASON` for a type that 3GPP does not define)
        Also: S-NSSAI, slice                         (other names)
        Differs: FiveG.Rrc.Snssai, REASON -/         (only when the program asks)
+6. Coherence, for tools/coherence.py: which rules hold together. Its header says how.
 A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas.
 """
 import hashlib, json, re, subprocess, sys, tempfile
@@ -82,15 +83,17 @@ def captures(root):
 
 
 RUNNER = """
+set_option linter.all false
 open FiveG
 def nib (c : Char) : Nat := if c.isDigit then c.toNat - 48 else c.toNat - 87
 def bytes : List Char -> List UInt8
   | a :: b :: r => (nib a * 16 + nib b).toUInt8 :: bytes r
   | _ => []
-def load (f : String) : IO (List Packet) := do
+def load (f : String) : IO (List Event) := do
   return ((← IO.FS.lines f).toList.filter fun l => l != "" && !l.startsWith "#").filterMap fun l =>
     match l.splitOn "\\t" with
-    | [n, t, p, s, d, h, c] => some ⟨n.toNat!, t.toNat!, p, s, d, bytes h.toList, if c == "-" then none else some (bytes c.toList)⟩
+    | [n, t, p, s, d, h, c] => some <| if p == "inside" then .inside n.toNat! t.toNat! s d (bytes h.toList) else
+        .packet ⟨n.toNat!, t.toNat!, p, s, d, bytes h.toList, if c == "-" then none else some (bytes c.toList)⟩
     | _ => none
 def main (files : List String) : IO Unit := do
   for f in files do
@@ -99,19 +102,22 @@ def main (files : List String) : IO Unit := do
 """
 
 
+def lean_run(root, mods, body, args):
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+        f = Path(t) / "Run.lean"; f.write_text("".join(f"import {m}\n" for m in mods) + RUNNER + body, encoding="utf-8"); return run(root, "lake", "env", "lean", "--run", f, *args).splitlines()
+
+
 def judge(root, mods, rules, caps):
     """{rule: {capture: [how many packets respect it, which packets break it]}}"""
     if not rules or not caps: return {}
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
-        f = Path(t) / "Run.lean"; out = {r: {} for r in rules}
-        f.write_text("".join(f"import {m}\n" for m in mods) + RUNNER + "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in rules), encoding="utf-8")
-        for line in run(root, "lake", "env", "lean", "--run", f, *(p for p, _ in caps.values())).splitlines():
-            r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
-            src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
-            seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
-            if any(n not in src for n, _ in seen): raise Fail(f"{r}.watch judges a packet that is not in {name}")
-            seen = [(n, b) for n, b in seen if src[n] not in ours]
-            if seen: out[r][name] = [len({n for n, b in seen if b == "1"}), sorted({n for n, b in seen if b == "0"})]
+    out = {r: {} for r in rules}
+    for line in lean_run(root, mods, "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in rules), [p for p, _ in caps.values()]):
+        r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
+        src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
+        seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
+        if any(n not in src for n, _ in seen): raise Fail(f"{r}.watch judges an event that is not in {name}")
+        seen = [(n, b) for n, b in seen if src[n] not in ours]
+        if seen: out[r][name] = [len({n for n, b in seen if b == "1"}), sorted({n for n, b in seen if b == "0"})]
     return out
 
 
@@ -152,22 +158,30 @@ def catalogue(root, rows, clauses=None):
     return out
 
 
-def evidence(root=ROOT, clauses=None, objs=None):
+def evidence(root=ROOT, clauses=None, objs=None, coh=None):
     """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing. `objs` receives the catalogue."""
-    objs = {} if objs is None else objs
+    objs = {} if objs is None else objs; extra = []
     lint(root); run(root, "lake", "build"); mods = [module(root, p) for p in library(root)]; caps = captures(root)
-    if not mods: return {}
+    if not mods:
+        if coh is not None: import coherence; coh.update(coherence.EMPTY)
+        return {}
     rows = [json.loads(l) for l in run(root, "lake", "env", "lean", "--run", ROOT / "tools/Extract.lean", *mods).splitlines()]
     found = [r for r in rows if "rule" in r]; objs.update(catalogue(root, rows, clauses))
     frame = strip((root / "FiveG/Rule.lean").read_text(encoding="utf-8")); out = {}
+    names = {}
     for f in found:
+        if f["strength"] == "?" or not f["actors"] or not all(a.strip() and a != "?" for a in f["actors"]): raise Fail(f"{f['rule']}: strength and actors must be written out")
+        for a in f["actors"]:
+            if names.setdefault(key(a), a) != a: raise Fail(f"{f['rule']}: the actor {a!r} is written {names[key(a)]!r} elsewhere")
         if not f["sources"]: raise Fail(f"{f['rule']} cites no clause")
         for ts, c in f["sources"]:
             if clauses and c not in clauses(ts): raise Fail(f"{f['rule']} cites {ts} {c}, which does not exist")
         own, base = (dossier(root, [r[1:] for r in f["ranges"] if r[0] == o]) for o in (True, False)); text = base + "\n\n" + own
-        out[f["rule"]] = {"sources": f["sources"], "digest": hashlib.sha256((frame + text).encode()).hexdigest()[:20], "proved": set(f["axioms"]) <= AXIOMS,
+        out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": hashlib.sha256((frame + text).encode()).hexdigest()[:20], "proved": set(f["axioms"]) <= AXIOMS,
                           "unobservable": f["unobservable"], "watched": f["watched"], "captures": {}, "own": own, "base": [r[1:] for r in f["ranges"] if not r[0]]}
+    if coh is not None: extra.append((rows, mods, caps))
     for r, v in judge(root, mods, [r for r, e in out.items() if e["watched"] and e["proved"]], caps).items(): out[r]["captures"] = v
+    if extra: import coherence; coh.update(coherence.compute(root, out, *extra[0]))
     return out
 
 
@@ -184,18 +198,18 @@ def near(objs, had):
 
 def main():
     import status
-    objs = {}
-    try: ev = saved(evidence(ROOT, status.tree, objs))
+    objs, coh = {}, {}
+    try: ev = saved(evidence(ROOT, status.tree, objs, coh))
     except (Fail, FileNotFoundError) as e: sys.exit(f"REFUSED: {e}")
-    f, g = ROOT / "status/evidence.json", ROOT / "status/objects.json"
+    f, g, h = (ROOT / f"status/{x}.json" for x in ("evidence", "objects", "coherence"))
     if "--check" in sys.argv:
-        same = status.load(f, {}) == ev and status.load(g, {}) == objs
-        print("ok" if same else "status/evidence.json or objects.json does not match the library: run tools/verify.py"); sys.exit(not same)
-    old, had = status.load(f, {}), status.load(g, {}); [status.save(*x) for x in ((f, ev), (g, objs)) if "--dry" not in sys.argv]; near(objs, had)
+        same = status.load(f, {}) == ev and status.load(g, {}) == objs and status.load(h, {}) == coh
+        print("ok" if same else "evidence.json, objects.json or coherence.json does not match the library: run tools/verify.py"); sys.exit(not same)
+    old, had = status.load(f, {}), status.load(g, {}); [status.save(*x) for x in ((f, ev), (g, objs), (h, coh)) if "--dry" not in sys.argv]; near(objs, had)
     changed = [r for r in ev if r in old and old[r]["digest"] != ev[r]["digest"]]
     if changed: print(f"{len(changed)} rules changed, their reviews lapse: " + ", ".join(changed[:10]) + (", ..." if len(changed) > 10 else ""))
-    bad = [r for r, e in ev.items() if any(b for _, b in e["captures"].values())]
+    import coherence; coherence.show(coh); bad = [r for r, e in ev.items() if e["strength"] == "must" and any(b for _, b in e["captures"].values())]
     print(f"{len(ev)} rules, {sum(e['proved'] for e in ev.values())} proved, {sum(bool(e['captures']) for e in ev.values())} seen in a capture"); print(*(f"CONTRADICTED by a capture: {r}" for r in bad), sep="\n")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": import verify; verify.main()             # one copy of this module, shared with coherence.py

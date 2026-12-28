@@ -1,5 +1,5 @@
 import Lean
-/-! Lists the rules and the objects of the compiled library as JSON lines. A rule: name, sources, axioms, and the source ranges a reader must see.
+/-! Lists the rules, the objects, the subjects and the settled pairs of the compiled library as JSON lines. A rule: name, sources, axioms, and the source ranges a reader must see.
 An object is any other declaration written in a file, except theorems, instances and the parts of a structure: name, documentation, place, shape.
 Run by tools/verify.py:  lake env lean --run tools/Extract.lean <module>... -/
 open Lean Meta
@@ -32,6 +32,12 @@ def str (e : Expr) : MetaM String := do
   | .lit (.strVal s) => return s
   | _ => return "?"
 
+partial def list (e : Expr) : MetaM (List Expr) := do
+  let e ← whnf e
+  if e.isAppOfArity ``List.cons 3 then return e.getArg! 1 :: (← list (e.getArg! 2))
+  if e.isAppOf ``List.nil then return []
+  throwError "a list that cannot be read: {e}"
+
 partial def strings (e : Expr) : MetaM (List (String × String)) := do
   let e ← whnf e
   if e.isAppOfArity ``List.cons 3 then
@@ -51,6 +57,8 @@ def rule (n : Name) : MetaM Json := do
       if o != n && o != w then rests := rests.push o.toString
       if let some m := moduleOf env o then ranges := ranges.push (toJson [toJson (o == n || o == w), toJson m.toString, toJson r.pos.line, toJson r.endPos.line])
   return Json.mkObj [("rule", toJson n.toString), ("sources", toJson (← strings (← mkAppM `FiveG.Rule.sources #[c]))),
+    ("strength", toJson ((← whnf (← mkAppM `FiveG.Rule.strength #[c])).constName?.map (·.getString!) |>.getD "?")),
+    ("actors", toJson (← (← list (← mkAppM `FiveG.Rule.actors #[c])).mapM str)), ("on", toJson (toString (← instantiateMVars (← inferType c)).appArg!)),
     ("unobservable", toJson (← str (← mkAppM `FiveG.Rule.unobservable #[c]))), ("watched", toJson watched),
     ("axioms", toJson (axioms.toList.eraseDups.map toString)), ("rests", toJson rests.toList.eraseDups), ("ranges", toJson ranges)]
 
@@ -67,11 +75,29 @@ def shape (env : Environment) (n : Name) (i : ConstantInfo) : MetaM String := do
   | .defnInfo v => return s!"def {← ppExpr v.type} := {← ppExpr v.value}"
   | _ => return ""
 
+def subject (n : Name) : MetaM Json := do
+  let c := mkConst n
+  let rules ← (← list (← mkAppM `FiveG.Subject.members #[c])).mapM fun m => do
+    let some r := (← whnf m).getAppArgs[1]? | throwError "{n}: a member that cannot be read"
+    unless r.isConst do throwError "{n}: a member must be the watch of a named rule"
+    return r.constName!.toString
+  return Json.mkObj [("subject", toJson n.toString), ("title", toJson (← str (← mkAppM `FiveG.Subject.title #[c]))), ("rules", toJson rules),
+    ("scenario", toJson ((← list (← mkAppM `FiveG.Subject.scenario #[c])).length)), ("axioms", toJson ((← collectAxioms n).toList.map toString))]
+
+/-- `Agree`, `Apart` or `Clash` between two named rules. -/
+def pair (n : Name) (t : Expr) : MetaM Json := do
+  let a := t.getAppArgs
+  unless a[1]!.isConst && a[2]!.isConst do throwError "{n}: it must be about two named rules"
+  return Json.mkObj [("pair", toJson n.toString), ("kind", toJson t.getAppFn.constName!.getString!), ("rules", toJson [a[1]!.constName!.toString, a[2]!.constName!.toString]),
+    ("axioms", toJson ((← collectAxioms n).toList.map toString))]
+
+def isPair (t : Expr) : Bool := [`FiveG.Agree, `FiveG.Apart, `FiveG.Clash].any fun k => t.isAppOfArity k 3
+
 def object (n : Name) (i : ConstantInfo) : MetaM (Option Json) := do
   let env ← getEnv
   if n.isInternalDetail || env.isProjectionFn n || isAuxRecursor env n || isNoConfusion env n || (← isInstance n) then return none
   unless i matches .inductInfo _ | .defnInfo _ do return none
-  if i.type.getForallBody.isAppOf `FiveG.Rule || i.type.getForallBody.isAppOf `FiveG.Watch then return none
+  if i.type.getForallBody.isAppOf `FiveG.Rule || i.type.getForallBody.isAppOf `FiveG.Watch || i.type.isAppOf `FiveG.Subject || isPair i.type then return none
   let some r ← findDeclarationRanges? n | return none
   -- generated parts, such as `casesOn`, carry the range of their type
   if let some p ← findDeclarationRanges? n.getPrefix then if p.range.pos == r.range.pos then return none
@@ -92,3 +118,6 @@ unsafe def main (args : List String) : IO Unit := do
   for (n, i) in rest.qsort (fun a b => a.1.toString < b.1.toString) do
     let (j, _) ← (object n i).run'.toIO {fileName := "", fileMap := default} {env}
     if let some j := j then IO.println j.compress
+    if !n.isInternal && (i.type.isAppOf `FiveG.Subject || isPair i.type) then
+      let (j, _) ← (if isPair i.type then pair n i.type else subject n).run'.toIO {fileName := "", fileMap := default} {env}
+      IO.println j.compress

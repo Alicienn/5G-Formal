@@ -17,8 +17,64 @@ FAIR = "  broken := ⟨[0x20, 1, 0, 9, 0, 0, 1, 0]⟩\n  respected_ok := by deci
 
 TWIN = "/-- Raw.\nFrom: none, a test\nALSO -/\nstructure NAME where\n  bytes : List UInt8\n\n"
 
+# Two rules that both pass alone. `answer`: every request gets an answer. `drop`: a malformed request gets none.
+CO = """import FiveG.Rule
+namespace FiveG.Co
+/-- What a node did with a request.
+From: none, a test -/
+structure Exchange where
+  wellFormed : Bool
+  answered : Bool
+def none_ (_ : List Event) : List (Nat × Exchange) := []
+def rd (es : List Event) : List (Nat × Exchange) := es.filterMap fun | .inside n _ _ what d => some (n, ⟨what == "good", !d.isEmpty⟩) | _ => none
+def ev (n : Nat) (w : String) (d : List UInt8) : Event := .inside n n "UPF" w d
+abbrev answer : Rule Exchange where
+  sources := [⟨"29.244", "6.2.2.2"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies e := APPLIES
+  demands e := e.answered = true
+  respected := ⟨true, true⟩
+  broken := ⟨true, false⟩
+  respected_ok := by decide
+  broken_ok := by decide
+def answer.watch : Watch answer where read := rd
+abbrev drop : Rule Exchange where
+  sources := [⟨"29.244", "7.6.1"⟩]
+  strength := STRENGTH
+  actors := [ACTOR]
+  applies e := e.wellFormed = false
+  demands e := e.answered = false
+  respected := ⟨false, false⟩
+  broken := ⟨false, true⟩
+  respected_ok := by decide
+  broken_ok := by decide
+def drop.watch : Watch drop where read := rd
+MORE
+end FiveG.Co
+"""
+def co(applies="True", strength=".must", actor='"UPF"', more=""):
+    for k, v in dict(APPLIES=applies, STRENGTH=strength, ACTOR=actor, MORE=more).items(): CO_ = (CO if k == "APPLIES" else CO_).replace(k, v)
+    return CO_
+SUBJECT = 'def s : Subject where\n  title := "Requests"\n  members := [⟨answer.watch⟩, ⟨drop.watch⟩]\n  scenario := [ev 1 "good" [1], ev 2 "bad" []]\n'
+APART = "theorem never : Apart answer drop := ⟨by intro x a b; simp_all⟩\n"
+COHERENT = {
+    "conflict": co(),
+    "conflict proved": co(more="def c : Clash answer drop := ⟨⟨false, false⟩, by decide, by intro x _ _ h; simp_all⟩\n" + SUBJECT.split("  scenario")[0]),
+    "exception written": co("e.wellFormed = true", more=SUBJECT + APART),
+    "never seen together": co("e.wellFormed = true", more=SUBJECT),
+    "other actor": co(actor='"SMF"'),
+    "recommendation": co(strength=".should"),
+}
+
 # each attack, and the words of the refusal
 REFUSED = {
+    "scenario that breaks a rule": (co(more=SUBJECT), "lake build"),
+    "false Apart": (co(more=APART), "lake build"),
+    "false Clash": (co("e.wellFormed = true", more="def c : Clash answer drop := ⟨⟨false, false⟩, by decide, by intro x _ _ h; simp_all⟩\n"), "lake build"),
+    "same actor, two spellings": (co(actor='"U-PF"'), "is written"),
+    "no actor": (sub(('actors := ["any"]', "actors := []")), "must be written out"),
+    "strength left out": (sub(("  strength := .must\n", "")), "lake build"),
     "undocumented type": (sub(("/-- A PFCP message as bytes.\nFrom: 29.244 7.2.1\nAlso: PFCP message -/", "")), "a type needs a documentation"),
     "type from nowhere": (sub(("From: 29.244 7.2.1", "From: 29.244 7.99")), "is not a clause"),
     "same type, other name": (sub(("def Msg.at", TWIN.replace("NAME", "Octets").replace("ALSO", "") + "def Msg.at")), "have the same content"),
@@ -37,7 +93,7 @@ REFUSED = {
     "no clause": (sub(('[⟨"29.244", "7.2.2.1"⟩]', "[]")), "cites no clause"),
     "computed clause": (sub(('[⟨"29.244", "7.2.2.1"⟩]', '[⟨"29.244", toString 7⟩]')), "does not exist"),
     "watch that invents a situation": (sub((WATCH, WATCH.replace("read := pfcp", "read _ := [(1, ⟨[0x20, 1, 0, 4, 0, 0, 1, 0]⟩)]"))), "lake build"),
-    "watch that invents a packet": (sub((WATCH, WATCH.replace("read := pfcp", "read ps := (pfcp ps).map fun p => (p.1 + 9000, p.2)"))), "not in"),
+    "watch that invents a packet": (sub((WATCH, WATCH.replace("read := pfcp", "read es := (pfcp es).map fun p => (p.1 + 9000, p.2)"))), "not in"),
 }
 ALLOWED = {
     "twin with a reason": sub(("def Msg.at", TWIN.replace("NAME", "Octets").replace("ALSO", "Differs: FiveG.Trial.Msg, not a message") + "def Msg.at")),
@@ -56,14 +112,15 @@ def attempt(name, src):
         shutil.copytree(ROOT / "captures", root / "captures"); (root / "FiveG/Trial.lean").write_text(src, encoding="utf-8")
         if name == "capture without time":
             f, m = root / "captures/open5gs_probe.tsv", root / "captures/manifest.json"; d = json.loads(m.read_text()); f.write_text(re.sub(r"(?m)^(\d+)\t\d+", r"\1", f.read_text()), newline="\n"); d[f.name]["sha256"] = hashlib.sha256(f.read_bytes()).hexdigest(); m.write_text(json.dumps(d))
-        try: return verify.evidence(root, status.tree)
+        c = {}
+        try: return verify.evidence(root, status.tree, {}, c) | ({"coherence": c} if name in COHERENT else {})
         except verify.Fail as e: return str(e)
 
 
 class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        jobs = {**{k: v[0] for k, v in REFUSED.items()}, **ALLOWED}; status.tree("29.244")
+        jobs = {**{k: v[0] for k, v in REFUSED.items()}, **ALLOWED, **COHERENT}; status.tree("29.244")
         with ThreadPoolExecutor(4) as ex: cls.got = dict(zip(jobs, ex.map(attempt, jobs, jobs.values())))
     def ok(self, k): self.assertIsInstance(self.got[k], dict, self.got[k]); return self.got[k]
     def test_refused(self):
@@ -77,13 +134,20 @@ class Evidence(unittest.TestCase):
     def test_digest_follows_meaning(self):
         g = self.ok("good")[R]["digest"]; self.assertEqual(self.ok("comment changed")[R]["digest"], g); self.assertNotEqual(self.ok("definition changed")[R]["digest"], g)
         self.assertNotEqual(self.ok("instance changes the meaning")[R]["digest"], g)
+    def test_conflicts(self):
+        g = lambda k: self.ok(k)["coherence"]; f = lambda k: (g(k)["pairs"], g(k)["open"], g(k)["conflicts"]); level = lambda k: g(k)["subjects"]["FiveG.Co.s"]["level"]
+        self.assertEqual(f("conflict"), (1, 1, 0)); self.assertEqual(g("conflict")["loose"], ["FiveG.Co.answer", "FiveG.Co.drop"])
+        self.assertEqual((f("conflict proved"), level("conflict proved")), ((1, 0, 1), "conflict"))
+        self.assertEqual((f("exception written"), level("exception written")), ((1, 0, 0), "no conflict"))
+        self.assertEqual((f("never seen together"), level("never seen together")), ((1, 1, 0), "scenario")); self.assertIn("never seen together", g("never seen together")["subjects"]["FiveG.Co.s"]["open"][0][2])
+        self.assertEqual((f("other actor"), g("other actor")["skipped"]), ((0, 0, 0), [["SMF", "UPF", 1, "FiveG.Co.answer", "FiveG.Co.drop"]])); self.assertEqual(f("recommendation"), (1, 1, 0))
     def test_twin_with_a_reason(self): self.ok("twin with a reason")
     def test_watch_of_another_rule_does_not_count(self): self.assertFalse(self.ok("watch of another rule")["FiveG.Trial.neverSession"]["watched"])
 
 
 class Reading(unittest.TestCase):
     own = 'abbrev r : Rule Msg where\n  sources := [⟨"29.244", "7.2.2.1"⟩]\n  applies m := 8 ≤ m.bytes.length\n  demands m := m.bytes.length = m.length + 4\n  respected := ⟨[4]⟩\n  broken := ⟨[9]⟩\n  respected_ok := by decide\n  broken_ok := by decide\n\ndef r.watch : Watch r where read := pfcp'
-    ev = {"T.r": {"sources": [["29.244", "7.2.2.1"]], "digest": "d", "proved": True, "unobservable": "", "watched": True, "captures": {}, "own": own, "base": []}}
+    ev = {"T.r": {"sources": [["29.244", "7.2.2.1"]], "digest": "d", "proved": True, "unobservable": "", "strength": "must", "watched": True, "captures": {}, "own": own, "base": []}}
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); d = Path(self.t.name); self.keep = review.DIR, status.STATUS; review.DIR, status.STATUS = d / "p", d / "s"
     def tearDown(self): review.DIR, status.STATUS = self.keep; self.t.cleanup()
