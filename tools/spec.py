@@ -6,7 +6,6 @@
     python tools/spec.py toc  29.244 [clause] [--depth N]     titles and sizes only
     python tools/spec.py read 29.244 <clause> [--depth N]     content; deeper clauses are listed, not shown
     python tools/spec.py find 29.244 <regex>                  clauses whose content matches
-    python tools/spec.py refs 29.244 <clause>                 clauses it cites, and clauses that cite it
 
 The text is copyrighted by the 3GPP partners: keep the repository private. Written to specs/: specs/index.json,
 specs/<series>/<number>.json, <number>-figures/ and <number>-files/ (YAML, ABNF, XSD... shipped with the text).
@@ -224,13 +223,28 @@ def show(b):
     return {"list": "  " * b.get("level", 1), "editor": "", "note": ""}.get(b["t"], "") + (b["mark"] + " " if "mark" in b else "") + b["text"]
 
 
+def cites(c, ids, ts):
+    """What a clause cites: `9.3.1.24` in the same specification, `23.003 28.4.2`, or `23.003` alone. Tables often give a bare number under "reference"."""
+    out = dict.fromkeys(c["refs"])
+    for b in c["blocks"]:
+        s = json.dumps(b.get("rows") or b.get("text", ""), ensure_ascii=False)
+        for d in re.findall(r"\bTS\s+(\d\d\.\d{3}(?:-\d+)*)", s.replace("\\u00a0", " ")):
+            if d != ts and not any(x.startswith(d + " ") for x in out): out[d] = None
+        if b["t"] == "table" and re.search(r"reference|clause|defin", " ".join(x for r in b["rows"][:2] for x in r), re.I):
+            for r in b["rows"][1:]:
+                for x in r:
+                    for w in re.findall(r"(?<![\w.])(?:[A-Z]|\d+)(?:\.\d+[a-zA-Z]*){1,7}(?![\w.])", x):
+                        if w in ids and w != c["id"] and (w.count(".") > 1 or x.strip() == w): out[w] = None
+    return sorted(out)
+
+
 def size(c): return sum(len(show(b).split()) for b in c["blocks"])
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["build", "old", "figures", "toc", "read", "find", "refs"]); p.add_argument("a"); p.add_argument("b", nargs="?"); p.add_argument("--depth", type=int)
+    p.add_argument("cmd", choices=["build", "old", "figures", "toc", "read", "find"]); p.add_argument("a"); p.add_argument("b", nargs="?"); p.add_argument("--depth", type=int)
     o = p.parse_args()
     if o.cmd == "build":
         with ProcessPoolExecutor(6) as ex:
@@ -263,7 +277,7 @@ def main():
     for c in cl: kids.setdefault(c["parent"], []).append(c)
     def total(c): return size(c) + sum(map(total, kids.get(c["id"], [])))
     def line(c, d): return "  " * d + f"{c['id']}  {c['title']}  ({size(c)} words here, {total(c)} in all)"
-    if o.cmd in ("read", "refs") or (o.cmd == "toc" and o.b):
+    if o.cmd == "read" or (o.cmd == "toc" and o.b):
         if o.b not in by: sys.exit(f"no clause {o.b} in {o.a}")
     if o.cmd == "toc":
         def go(c, d):
@@ -280,13 +294,11 @@ def main():
             if d < (o.depth or 0): [go(k, d + 1) for k in ks]
             elif ks: print("\nSubclauses not shown:\n" + "\n".join(line(k, 1) for k in ks))
         go(by[o.b], 0)
-        if by[o.b]["refs"]: print("\nCites: " + ", ".join(by[o.b]["refs"]))
-    elif o.cmd == "find":
+        if said := cites(by[o.b], by, o.a): print("\nCites: " + ", ".join(said))
+    else:
         for c in cl:
             n = len(re.findall(o.b, c["title"] + "\n" + "\n".join(map(show, c["blocks"]))))
             if n: print(f"{c['id']}  {c['title']}  ({n})")
-    else:
-        print("cites:   ", ", ".join(by[o.b]["refs"])); print("cited by:", ", ".join(c["id"] for c in cl if o.b in c["refs"]))
 
 
 if __name__ == "__main__": main()

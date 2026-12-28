@@ -1,12 +1,20 @@
-"""Produce the evidence of every rule. Nothing is declared: rules are found in the compiled library and tested here.
+"""Produce the evidence of every rule, and the catalogue of objects. Nothing is declared: both are found in the compiled library.
 
-    python tools/verify.py            build, check, and write status/evidence.json
-    python tools/verify.py --check    same work, and fail if status/evidence.json says anything else
+    python tools/verify.py            build, check, and write status/evidence.json and status/objects.json
+    python tools/verify.py --dry      same work, write nothing: to try a draft
+    python tools/verify.py --check    same work, and fail if these files say anything else
 
 1. Sources: no construct that could fool Lean or this program, every clause cited exists.
 2. Lean builds the library. A rule carries a situation that respects it and one that breaks it, both proved: the kernel checks them.
 3. The axioms of each rule are listed. Only the three standard ones are accepted, so a `sorry` or `native_decide` leaves it unproved.
 4. Each rule with a watch is held against every capture. Packets sent by our own scripts are never judged.
+5. Objects, that is every type and function the rules are written with, are listed for tools/find.py. A type says in its documentation what it is and where
+   3GPP defines it. Two objects with a common name, or the same content, are refused unless one says why they differ:
+
+       /-- A network slice, as the core network names it.
+       From: 23.003 28.4.2, 29.571 5.4.4.2          (or `From: none, REASON` for a type that 3GPP does not define)
+       Also: S-NSSAI, slice                         (other names)
+       Differs: FiveG.Rrc.Snssai, REASON -/         (only when the program asks)
 A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas.
 """
 import hashlib, json, re, subprocess, sys, tempfile
@@ -65,6 +73,10 @@ def captures(root):
     for n, d in man.items():
         f = root / "captures" / n
         if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != d["sha256"]: raise Fail(f"{n} is not the file described in captures/manifest.json")
+        rows = [l.split("\t") for l in f.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]; last = (0, -1)
+        for r in rows:
+            if len(r) != 7 or not (r[0] + r[1]).isdigit() or not re.fullmatch(r"([0-9a-f]{2})*", r[5]) or not re.fullmatch(r"-|([0-9a-f]{2})+", r[6]) or int(r[0]) <= last[0] or int(r[1]) < last[1]: raise Fail(f"{n}: packet {r[0]} is malformed or out of order")
+            last = int(r[0]), int(r[1])
         out[n] = (f, d["ours"])
     return out
 
@@ -78,7 +90,7 @@ def bytes : List Char -> List UInt8
 def load (f : String) : IO (List Packet) := do
   return ((← IO.FS.lines f).toList.filter fun l => l != "" && !l.startsWith "#").filterMap fun l =>
     match l.splitOn "\\t" with
-    | [n, p, s, d, h] => some ⟨n.toNat!, p, s, d, bytes h.toList⟩
+    | [n, t, p, s, d, h, c] => some ⟨n.toNat!, t.toNat!, p, s, d, bytes h.toList, if c == "-" then none else some (bytes c.toList)⟩
     | _ => none
 def main (files : List String) : IO Unit := do
   for f in files do
@@ -95,7 +107,7 @@ def judge(root, mods, rules, caps):
         f.write_text("".join(f"import {m}\n" for m in mods) + RUNNER + "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in rules), encoding="utf-8")
         for line in run(root, "lake", "env", "lean", "--run", f, *(p for p, _ in caps.values())).splitlines():
             r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
-            src = {int(l.split("\t")[0]): l.split("\t")[2] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
+            src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
             seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
             if any(n not in src for n, _ in seen): raise Fail(f"{r}.watch judges a packet that is not in {name}")
             seen = [(n, b) for n, b in seen if src[n] not in ours]
@@ -115,11 +127,38 @@ def dossier(root, ranges):
     return "\n\n".join(out)
 
 
-def evidence(root=ROOT, clauses=None):
-    """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing."""
+def key(s): return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def catalogue(root, rows, clauses=None):
+    """{object: {...}} for tools/find.py, after refusing what is undocumented or there twice."""
+    out = {}; differs = {}; kind = {}; rules = [r for r in rows if "rule" in r]
+    for o in (r for r in rows if "object" in r):
+        n = o["object"]; tags = {t: m[1].strip() for t in ("From", "Also", "Differs") if (m := re.search(rf"^\s*{t}:(.*?)(?=^\s*(?:From|Also|Differs):|\Z)", o["doc"], re.S | re.M))}
+        doc = " ".join(re.split(r"^\s*(?:From|Also|Differs):", o["doc"], flags=re.M)[0].split()); src = " ".join(tags.get("From", "").split()); src = [] if src.lower().startswith("none") else [s.strip() for s in src.split(",") if s.strip()]
+        if o["type"] and not (doc and tags.get("From")): raise Fail(f"{n}: a type needs a documentation comment that says what it is, with a line `From: <ts> <clause>` or `From: none, <reason>`")
+        for s in src:
+            if clauses and (len(s.split()) != 2 or s.split()[1] not in clauses(s.split()[0])): raise Fail(f"{n}: `From: {s}` is not a clause")
+        differs[n] = tags.get("Differs", ""); kind[n] = (o["type"], o["shape"])
+        out[n] = {"doc": doc, "from": src, "also": [a.strip() for a in " ".join(tags.get("Also", "").split()).split(",") if a.strip()], "type": o["type"], "file": o["module"].replace(".", "/") + ".lean", "line": o["line"], "rules": sorted(r["rule"] for r in rules if n in r["rests"])}
+    # functions are compared within their type (`Msg.length` and `Header.length` are two things), types everywhere
+    seen = {}
+    for n, e in out.items():
+        names = {key(n.split(".")[-1]), *map(key, e["also"])} if e["type"] else set(); marks = {("name", k) for k in names} | {("content", kind[n][1])}
+        for m in sorted(marks):
+            for other in seen.get(m, []):
+                if other not in differs[n] and n not in differs[other]: raise Fail(f"{n} and {other} ({out[other]['file']}:{out[other]['line']}) have the same {m[0]}: use the one that exists, or add `Differs: {other}, <reason>` to the documentation of the new one")
+            seen.setdefault(m, []).append(n)
+    return out
+
+
+def evidence(root=ROOT, clauses=None, objs=None):
+    """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing. `objs` receives the catalogue."""
+    objs = {} if objs is None else objs
     lint(root); run(root, "lake", "build"); mods = [module(root, p) for p in library(root)]; caps = captures(root)
     if not mods: return {}
-    found = [json.loads(l) for l in run(root, "lake", "env", "lean", "--run", ROOT / "tools/Extract.lean", *mods).splitlines()]
+    rows = [json.loads(l) for l in run(root, "lake", "env", "lean", "--run", ROOT / "tools/Extract.lean", *mods).splitlines()]
+    found = [r for r in rows if "rule" in r]; objs.update(catalogue(root, rows, clauses))
     frame = strip((root / "FiveG/Rule.lean").read_text(encoding="utf-8")); out = {}
     for f in found:
         if not f["sources"]: raise Fail(f"{f['rule']} cites no clause")
@@ -135,15 +174,27 @@ def evidence(root=ROOT, clauses=None):
 def saved(ev): return {r: {k: v for k, v in e.items() if k not in ("own", "base")} for r, e in ev.items()}
 
 
+def near(objs, had):
+    """For each new type, the ones it may repeat although nothing proves it: same clause, or a word of the name in common."""
+    parts = lambda n, e: {w.lower() for s in (n.split(".")[-1], *e["also"]) for w in re.findall(r"[A-Z]?[a-z]{3,}|[A-Z]{3,}", s)}
+    for n in (n for n, e in objs.items() if e["type"] and n not in had):
+        like = [o for o, e in objs.items() if o != n and e["type"] and (set(e["from"]) & set(objs[n]["from"]) or parts(o, e) & parts(n, objs[n]))]
+        if like: print(f"new type {n}: look at " + ", ".join(like[:5]) + " first, in case one is enough")
+
+
 def main():
     import status
-    try: ev = saved(evidence(ROOT, lambda ts: status.tree(ts)))
+    objs = {}
+    try: ev = saved(evidence(ROOT, status.tree, objs))
     except (Fail, FileNotFoundError) as e: sys.exit(f"REFUSED: {e}")
-    f = ROOT / "status/evidence.json"
+    f, g = ROOT / "status/evidence.json", ROOT / "status/objects.json"
     if "--check" in sys.argv:
-        same = f.exists() and json.loads(f.read_text(encoding="utf-8")) == ev
-        print("ok" if same else "status/evidence.json does not match the library: run tools/verify.py"); sys.exit(not same)
-    status.save(f, ev); bad = [r for r, e in ev.items() if any(b for _, b in e["captures"].values())]
+        same = status.load(f, {}) == ev and status.load(g, {}) == objs
+        print("ok" if same else "status/evidence.json or objects.json does not match the library: run tools/verify.py"); sys.exit(not same)
+    old, had = status.load(f, {}), status.load(g, {}); [status.save(*x) for x in ((f, ev), (g, objs)) if "--dry" not in sys.argv]; near(objs, had)
+    changed = [r for r in ev if r in old and old[r]["digest"] != ev[r]["digest"]]
+    if changed: print(f"{len(changed)} rules changed, their reviews lapse: " + ", ".join(changed[:10]) + (", ..." if len(changed) > 10 else ""))
+    bad = [r for r, e in ev.items() if any(b for _, b in e["captures"].values())]
     print(f"{len(ev)} rules, {sum(e['proved'] for e in ev.values())} proved, {sum(bool(e['captures']) for e in ev.values())} seen in a capture"); print(*(f"CONTRADICTED by a capture: {r}" for r in bad), sep="\n")
 
 

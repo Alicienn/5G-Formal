@@ -1,7 +1,9 @@
 import FiveG.Rule
 namespace FiveG.Trial
 
-/-- A PFCP message as bytes. -/
+/-- A PFCP message as bytes.
+From: 29.244 7.2.1
+Also: PFCP message -/
 structure Msg where
   bytes : List UInt8
 

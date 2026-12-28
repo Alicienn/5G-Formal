@@ -18,6 +18,8 @@ It starts from nothing: no Lean file comes from an earlier project.
 | `captures/` | real traffic, the rules are held against it |
 | `status/index.json` | the status of the 684 specifications, computed |
 | `status/evidence.json` | what the programs found about each rule |
+| `status/objects.json` | the catalogue of Lean objects |
+| `status/scope.json` | the areas kept for later, and why |
 | `status/reviews/` | what the independent readers answered |
 | `dashboard/index.html` | the status page: open it in a browser, no server needed |
 | `tools/` | the programs below; the header of each gives its format and options |
@@ -29,16 +31,48 @@ python tools/spec.py toc  29.244 7.5            titles and sizes
 python tools/spec.py read 29.244 7.2.2.1        one clause; its subclauses are listed with their size
 python tools/spec.py read 23.502 4.3.4 --depth 1
 python tools/spec.py find 29.244 "Recovery Time Stamp"
-python tools/spec.py refs 29.244 7.2.2.4.1      what it cites, and what cites it
 ```
+
+## Find anything
+
+```
+python tools/find.py --clause 38.413 9.3.1.24     what is around a clause: what it cites, what cites it, Lean objects, ASN.1 and YAML formats, terms, abbreviations
+python tools/find.py S-NSSAI                      one thing: its Lean object, where it is defined, how much it is used and where
+python tools/find.py S-NSSAI --show               + its full ASN.1 and YAML definitions
+python tools/find.py S-NSSAI --in 23.502          the clauses of one specification that mention it
+python tools/find.py --objects slice              the catalogue of Lean objects
+```
+
+Any spelling works: `S-NSSAI`, `Snssai`, or the words of the abbreviation. Defined and used are answered separately, because some names are used in thousands of clauses.
+The index (150 MB) is built in `.cache/` on first use, in about half a minute, and again when `specs/` changes.
+Links are made by name. A thing that a clause describes without naming it is not found, and one name can cover two things: read the definition.
+
+## Lean objects
+
+An object is any type or function the rules are written with. There is no list to maintain: `tools/verify.py` reads them from the compiled library into `status/objects.json`.
+Put each type in the file of its subject, and document it so that others find it:
+
+```lean
+/-- A network slice, as the core network names it.
+From: 23.003 28.4.2, 29.571 5.4.4.2
+Also: S-NSSAI, slice -/
+```
+
+- `From` is where 3GPP defines it, or `From: none, <reason>`. A type without it is refused.
+- Two types with a common name, or two objects with the same content, are refused, unless one says `Differs: <object>, <reason>`. The same thing may well need two types: ASN.1, JSON and NAS do not write a slice the same way.
+- When a new type looks like an existing one, the program names it without refusing.
+- What a thing means and how a message carries it are two objects. A type that is always well formed, such as `Fin 256`, cannot carry a rule about format: the situation that breaks the rule could not be written. For such a rule, define what is on the wire, before any check, and a function from it to the meaning.
+- Reuse is not an obligation. If the object that exists does not say what your clause says, write another one and state the difference.
+- Changing an object makes the reviews of all the rules that rest on it lapse. `find.py` says how many. Prefer adding.
 
 ## Formalize a clause
 
-1. Write rules in a file under `FiveG/`. A rule is a `FiveG.Rule` ([FiveG/Rule.lean](FiveG/Rule.lean)): the clauses it comes from, when it applies, what it demands, one situation that respects it and one that breaks it, both proved. It may take several sentences or a whole table row. `tests/fixtures/Trial.lean` is an example.
-2. If traffic can show it, add `<rule>.watch`, which finds its situations in a capture. If nothing ever can, say why in `unobservable`.
-3. `python tools/verify.py` builds, checks the axioms, holds the rules against `captures/`, and writes `status/evidence.json`.
-4. `python tools/review.py packet 29.244 7.2.2.1` prints a prompt. Give it, word for word, to a new agent that did not write the rules. Then `python tools/review.py submit <id> --reader <name>`.
-5. `python tools/status.py update && python tools/dashboard.py`
+1. `python tools/find.py --clause <ts> <clause>`: what already exists.
+2. Write rules in a file under `FiveG/`. A rule is a `FiveG.Rule` ([FiveG/Rule.lean](FiveG/Rule.lean)): the clauses it comes from, when it applies, what it demands, one situation that respects it and one that breaks it, both proved. It may take several sentences or a whole table row. `tests/fixtures/Trial.lean` is an example.
+3. If traffic can show it, add `<rule>.watch`, which finds its situations in a capture. If nothing ever can, say why in `unobservable`.
+4. `python tools/verify.py` (`--dry` to try without writing) builds, checks the axioms, holds the rules against `captures/`, and writes `status/evidence.json`.
+5. `python tools/review.py packet 29.244 7.2.2.1` prints a prompt. Give it, word for word, to a new agent that did not write the rules. Then `python tools/review.py submit <id> --reader <name>`.
+6. `python tools/status.py update && python tools/dashboard.py`
 
 A clause with nothing to formalize: `python tools/review.py packet <ts> <clause> --out "<reason>"`. A reader must agree.
 
@@ -55,9 +89,11 @@ No command sets one: it is computed from what the programs found.
 The reader gets a copy of one rule with an error planted in it. If they accept it, their whole review is thrown away.
 A clause has the level of its weakest rule, once the reader finds no demand left out; before that it is only `written`.
 When the clause, a rule or anything the rule rests on changes, the review lapses. Comments may change freely.
+`later` marks the areas that wait: conformance tests and radio performance (`status/scope.json`). They are not in the totals.
 `to sort` marks specifications without any duty word: emptied documents, pointers to another one, algorithms.
 
-GitHub builds the library again on every push, and fails if `status/evidence.json`, the index or the page says anything else than what it finds.
+GitHub builds the library again on every push, and fails if `status/evidence.json`, the catalogue, the index or the page says anything else than what it finds.
+When this passes on `main`, the page is put on <https://alicienn.github.io/5G-Formal/>. **Anyone can open it.** It holds titles, counts, statuses and names of rules, no specification text.
 
 What this does not guarantee:
 - The reader is a model or a person, and can be wrong. The planted error shows that they read, not that they are right.
@@ -66,7 +102,7 @@ What this does not guarantee:
 
 ## Captures
 
-`captures/*.tsv`: packet number, protocol, source, destination, payload in hexadecimal, separated by tabs. `manifest.json` gives the software, the date, the SHA-256, and `ours`: the senders that are our own scripts, whose packets are never judged.
+`captures/*.tsv`, separated by tabs: packet number, microseconds since the first packet, protocol, source, destination, payload in hexadecimal, and the deciphered payload or `-`. `manifest.json` gives the software, the date, the SHA-256, and `ours`: the senders that are our own scripts, whose packets are never judged.
 The two files there are PFCP traffic of Open5GS 2.7.5. They are the only thing taken from earlier work: observations, not formalization.
 
 ## Figures
@@ -94,4 +130,4 @@ python tools/check_figures.py
 - `check_spec.py` finds every paragraph of the Word files in the trees, about 6.5 million, except one equation of TS 26.445. It does not check that a table keeps its meaning.
 - Equations are flattened to plain text, or are images.
 - One figure of TS 22.104 is damaged in the original. Twelve are blank once converted.
-- Clauses to cover are found by duty words (shall, should, must) and by code. A clause that states a rule without them is missed until someone adds it.
+- Clauses to cover are found by duty words (shall, should, must), by code, and by tables that say which fields are mandatory. A clause that states a rule otherwise is missed until someone adds it.

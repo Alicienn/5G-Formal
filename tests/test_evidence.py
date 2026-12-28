@@ -1,5 +1,5 @@
 """python tests/test_evidence.py      A small library is built and attacked in a temporary copy; needs Lean. Copies are checked side by side."""
-import json, shutil, sys, tempfile, unittest
+import hashlib, json, re, shutil, sys, tempfile, unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,8 +15,16 @@ def sub(*pairs):
     return s
 FAIR = "  broken := ⟨[0x20, 1, 0, 9, 0, 0, 1, 0]⟩\n  respected_ok := by decide\n  broken_ok := by decide"
 
+TWIN = "/-- Raw.\nFrom: none, a test\nALSO -/\nstructure NAME where\n  bytes : List UInt8\n\n"
+
 # each attack, and the words of the refusal
 REFUSED = {
+    "undocumented type": (sub(("/-- A PFCP message as bytes.\nFrom: 29.244 7.2.1\nAlso: PFCP message -/", "")), "a type needs a documentation"),
+    "type from nowhere": (sub(("From: 29.244 7.2.1", "From: 29.244 7.99")), "is not a clause"),
+    "same type, other name": (sub(("def Msg.at", TWIN.replace("NAME", "Octets").replace("ALSO", "") + "def Msg.at")), "have the same content"),
+    "other type, same alias": (sub(("def Msg.at", TWIN.replace("NAME", "Other").replace("bytes : List UInt8", "n : Nat").replace("ALSO", "Also: pfcp-message") + "def Msg.at")), "have the same name"),
+    "same function twice": (sub(("def pfcp", "def Msg.octet (m : Msg) (i : Nat) : Nat := (m.bytes.getD i 0).toNat\ndef pfcp")), "have the same content"),
+    "capture without time": (GOOD, "malformed or out of order"),
     "false witness": (sub(("[0x20, 1, 0, 9, 0", "[0x20, 1, 0, 4, 0")), "lake build"),
     "axiom": (sub(("abbrev lengthMultiple", "axiom cheat : False\nabbrev lengthMultiple")), "axiom is not allowed"),
     "native_decide": (sub(("respected_ok := by decide", "respected_ok := by native_decide")), "native_decide is not allowed"),
@@ -32,6 +40,7 @@ REFUSED = {
     "watch that invents a packet": (sub((WATCH, WATCH.replace("read := pfcp", "read ps := (pfcp ps).map fun p => (p.1 + 9000, p.2)"))), "not in"),
 }
 ALLOWED = {
+    "twin with a reason": sub(("def Msg.at", TWIN.replace("NAME", "Octets").replace("ALSO", "Differs: FiveG.Trial.Msg, not a message") + "def Msg.at")),
     "good": GOOD,
     "comment changed": sub(("-- COMMENT THAT MUST NOT REACH THE READER", "-- other\n\n")),
     "definition changed": sub(("m.at 2 * 256 + m.at 3", "m.at 3 + m.at 2 * 256")),
@@ -40,11 +49,13 @@ ALLOWED = {
 }
 
 
-def attempt(src):
+def attempt(name, src):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         root = Path(t); (root / "FiveG").mkdir()
         for f in ("lakefile.toml", "lean-toolchain", "FiveG.lean", "FiveG/Rule.lean"): shutil.copy(ROOT / f, root / f)
         shutil.copytree(ROOT / "captures", root / "captures"); (root / "FiveG/Trial.lean").write_text(src, encoding="utf-8")
+        if name == "capture without time":
+            f, m = root / "captures/open5gs_probe.tsv", root / "captures/manifest.json"; d = json.loads(m.read_text()); f.write_text(re.sub(r"(?m)^(\d+)\t\d+", r"\1", f.read_text()), newline="\n"); d[f.name]["sha256"] = hashlib.sha256(f.read_bytes()).hexdigest(); m.write_text(json.dumps(d))
         try: return verify.evidence(root, status.tree)
         except verify.Fail as e: return str(e)
 
@@ -53,7 +64,7 @@ class Evidence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         jobs = {**{k: v[0] for k, v in REFUSED.items()}, **ALLOWED}; status.tree("29.244")
-        with ThreadPoolExecutor(4) as ex: cls.got = dict(zip(jobs, ex.map(attempt, jobs.values())))
+        with ThreadPoolExecutor(4) as ex: cls.got = dict(zip(jobs, ex.map(attempt, jobs, jobs.values())))
     def ok(self, k): self.assertIsInstance(self.got[k], dict, self.got[k]); return self.got[k]
     def test_refused(self):
         for k, (_, words) in REFUSED.items():
@@ -66,6 +77,7 @@ class Evidence(unittest.TestCase):
     def test_digest_follows_meaning(self):
         g = self.ok("good")[R]["digest"]; self.assertEqual(self.ok("comment changed")[R]["digest"], g); self.assertNotEqual(self.ok("definition changed")[R]["digest"], g)
         self.assertNotEqual(self.ok("instance changes the meaning")[R]["digest"], g)
+    def test_twin_with_a_reason(self): self.ok("twin with a reason")
     def test_watch_of_another_rule_does_not_count(self): self.assertFalse(self.ok("watch of another rule")["FiveG.Trial.neverSession"]["watched"])
 
 

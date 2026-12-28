@@ -1,18 +1,32 @@
 name: Check
-on: {push: {branches: [main]}, pull_request: {}}
+on: {push: {branches: [main]}, pull_request: {}, workflow_dispatch: {}}
 permissions: {contents: read}
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - run: pip install -r requirements.txt
       - run: python tests/test_tools.py
       - uses: leanprover/lean-action@v1
       - run: python tests/test_evidence.py
+      - run: python tests/test_find.py
       - run: python tools/verify.py --check
       - run: python tools/status.py check
       - run: python tools/dashboard.py --check
+      - run: python tools/dashboard.py --public _site/index.html --commit ${{ github.sha }} --date "$(git log -1 --format=%cs)"
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    concurrency: {group: pages, cancel-in-progress: false}
+    environment: {name: github-pages, url: "${{ steps.page.outputs.page_url }}"}
+    steps:
+      - id: page
+        uses: actions/deploy-pages@v4

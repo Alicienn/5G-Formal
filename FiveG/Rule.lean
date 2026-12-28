@@ -22,13 +22,16 @@ structure Rule (α : Type) where
   /-- Why no capture could ever show it. Left empty for a rule that can be seen in traffic. -/
   unobservable : String := ""
 
-/-- One captured packet: who sent it, to whom, and its payload. -/
+/-- One captured packet: when it passed, in microseconds since the first packet of the capture, who sent it, to whom, and its payload.
+`plain` is the same payload deciphered, when it was ciphered and the keys were known. -/
 structure Packet where
   number : Nat
+  time : Nat
   proto : String
   src : String
   dst : String
   data : List UInt8
+  plain : Option (List UInt8)
 
 /-- How to find situations of a rule in a capture. Named `<rule>.watch`. `read` gives, with each situation,
 the number of the packet that is being judged. The rule must be an `abbrev` for the two decisions to be found. -/

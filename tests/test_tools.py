@@ -50,6 +50,10 @@ class Levels(unittest.TestCase):
         c = lambda rev, text="t", rules={"r": self.ev}: status.clause(rev, text, rules)[0]
         self.assertEqual([c(self.rev), c(None), c(self.rev, "changed"), c(self.rev | {"missing": ["m"]}), c(self.rev, rules={"r": self.ev | {"digest": "e"}}), c(self.rev, rules={"r": self.ev, "s": self.ev}), c(self.rev, rules={})], [3, 1, 1, 1, 1, 1, 0])
         out = self.rev | {"rules": {}, "out": "why"}; self.assertEqual([c(out, rules={}), c(out, "changed", {}), c(out)], [None, 0, 1])
+    def test_clauses_to_cover(self):
+        c = lambda b, i="5", t="x": status.to_cover({"id": i, "title": t, "blocks": [b]}); p = lambda s, t="para": {"t": t, "text": s}; tab = lambda *r: {"t": "table", "rows": list(r)}
+        self.assertTrue(c(p("It shall."))); self.assertTrue(c(tab(["IE", "Presence"], ["a", "O"]))); self.assertTrue(c(tab(["a", "M"]))); self.assertTrue(c(p("A ::= B", "code")))
+        self.assertFalse(c(p("It may."))); self.assertFalse(c(p("It shall.", "note"))); self.assertFalse(c(tab(["Bits", "Value"], ["1", "x"]))); self.assertFalse(c(p("It shall."), "1"))
     def test_areas(self):
         for ts, a in {"29.244": "5G core", "38.331": "RRC and idle mode", "24.501": "NAS", "38.533": "Conformance tests", "36.133": "Radio performance"}.items(): self.assertEqual(status.area(ts), a)
 

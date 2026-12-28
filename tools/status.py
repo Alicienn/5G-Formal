@@ -7,7 +7,7 @@
 
 status/evidence.json        what tools/verify.py found and tested: every rule of the library
 status/reviews/<ts>.json    what readers answered, written by tools/review.py: {clause: {text, reader, date, rules, missing, out, failed}}
-status/scope.json           specifications the owner left out, with the reason
+status/scope.json           what the owner decided, with the reason: areas kept for later, and specifications left out
 status/index.json           all 684 specifications with their counts and status
 
 A rule is
@@ -18,7 +18,8 @@ A rule is
 A clause has the level of its weakest rule once a reader found nothing missing for exactly these rules; before that it is only `written`.
 It is out when a reader agreed there is nothing to formalize. Any change of the text, of a rule or of what it rests on makes the review lapse.
 A specification is `confirmed` or `checked` when all its clauses are, `in progress` once one has a rule, else `not started`.
-`to sort`: no duty word was found in it. The document was emptied, points elsewhere, or states an algorithm: someone must look.
+`later`: its area waits, by decision of the owner; it is not counted in the totals of the page.
+`to sort`: no duty word, code or table of fields was found in it. The document was emptied, points elsewhere, or states an algorithm: someone must look.
 """
 import argparse, functools, hashlib, json, re, sys
 from pathlib import Path
@@ -26,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SPECS, STATUS = ROOT / "specs", ROOT / "status"
 LEVELS = ["todo", "written", "checked", "confirmed"]
+PRESENCE = re.compile(r"presence( requirement)?|p|m/o|cardinality|requirement|mandatory/optional", re.I)
 DUTY = re.compile(r"\b(shall|should|must)\b", re.I)
 AREAS = [  # first match wins
     ("Conformance tests", r"34\.|36\.5|37\.5|38\.5|37\.14|38\.14|38\.115|38\.176|38\.181|36\.14|31\.12|26\.13[23]"),
@@ -50,10 +52,13 @@ def tree(ts):
     return {c["id"]: c for c in load(f)["clauses"]} if f.exists() else {}
 
 
+def fields(rows): return any(PRESENCE.fullmatch(x.strip()) for r in rows[:2] for x in r) or any(x.strip() == "M" for r in rows for x in r)
+
+
 def to_cover(c):
-    """Clauses that ask for something: a duty word outside notes, or code (ASN.1, ABNF). Not the cover, references or change history."""
+    """Clauses that ask for something: a duty word outside notes, code (ASN.1, ABNF), or a table saying which fields are mandatory. Not the cover, references or change history."""
     if c["id"] in ("front", "Foreword", "Introduction", "1", "2") or re.search(r"change history", c["title"], re.I): return False
-    return any(b["t"] == "code" or (b["t"] not in ("note", "editor", "example") and DUTY.search(json.dumps([b.get("text"), b.get("rows")], ensure_ascii=False))) for b in c["blocks"])
+    return any(b["t"] == "code" or b["t"] == "table" and fields(b["rows"]) or (b["t"] not in ("note", "editor", "example") and DUTY.search(json.dumps([b.get("text"), b.get("rows")], ensure_ascii=False))) for b in c["blocks"])
 
 
 def rules_of(ev):
@@ -91,8 +96,11 @@ def clause(review, text, rules):
     return low if complete else min(low, 1), each
 
 
+def scopes(): return load(STATUS / "scope.json", {"later": {}, "out": {}})
+
+
 def row(a):
-    r, rules, scope = a; ts = r["ts"]; t = tree(ts); reviews = load(STATUS / f"reviews/{ts}.json", {}); n = [0, 0, 0, 0]; out = 0; work = []
+    r, rules, scope, later = a; ts = r["ts"]; t = tree(ts); reviews = load(STATUS / f"reviews/{ts}.json", {}); n = [0, 0, 0, 0]; out = 0; work = []
     for i, c in t.items():
         if not (i in rules or to_cover(c)): continue
         v, each = clause(reviews.get(i), digest(c), rules.get(i, {}))
@@ -100,15 +108,15 @@ def row(a):
         else: n[v] += 1
         if each or i in reviews: work.append([i, "out" if v is None else LEVELS[v], [[k, LEVELS[x]] for k, x in each.items()], reviews.get(i, {}).get("missing", [])])
     total = sum(n)
-    s = "out of scope" if scope else "to sort" if not total + out else "not started" if not (total - n[0] or out) else "confirmed" if n[3] == total else "checked" if n[2] + n[3] == total else "in progress"
+    s = "out of scope" if scope else "later" if later else "to sort" if not total + out else "not started" if not (total - n[0] or out) else "confirmed" if n[3] == total else "checked" if n[2] + n[3] == total else "in progress"
     return {"ts": ts, "title": r["title"], "version": r["version"], "area": area(ts), "status": s, "clauses": total, **dict(zip(LEVELS, n)), "out": out,
             "words": r["words"], "tables": r["tables"], "figures": r["figures"], **({"why": scope} if scope else {}), **({"work": work} if work else {})}
 
 
 def index():
     from concurrent.futures import ProcessPoolExecutor
-    ev = load(STATUS / "evidence.json", {}); by = rules_of(ev); scope = load(STATUS / "scope.json", {}); specs = load(SPECS / "index.json"); best = {}
-    with ProcessPoolExecutor(5) as ex: rows = list(ex.map(row, [(r, by.get(r["ts"], {}), scope.get(r["ts"])) for r in specs], chunksize=8))
+    ev = load(STATUS / "evidence.json", {}); by = rules_of(ev); scope = scopes(); specs = load(SPECS / "index.json"); best = {}
+    with ProcessPoolExecutor(5) as ex: rows = list(ex.map(row, [(r, by.get(r["ts"], {}), scope["out"].get(r["ts"]), scope["later"].get(area(r["ts"]))) for r in specs], chunksize=8))
     total = dict.fromkeys(["written", "proved", "seen", "contradicted", "reader", "confirmed"], 0)
     for r, e in ev.items():
         g = []                                                   # a rule taken from several clauses must be accepted for each
@@ -117,7 +125,7 @@ def index():
         total["written"] += 1
         for k in total:
             if k != "written": total[k] += all(x[k] for x in g)
-    return {"rules": total, "specs": rows}
+    return {"rules": total, "later": scope["later"], "specs": rows}
 
 
 def problems():
@@ -126,7 +134,8 @@ def problems():
             if i not in tree(p.stem): yield f"{p.stem} {i}: no such clause"
             if set(k) != {"text", "reader", "date", "rules", "missing", "out", "failed"}: yield f"{p.stem} {i}: malformed review"
     known = {r["ts"] for r in load(SPECS / "index.json")}
-    for ts, why in load(STATUS / "scope.json", {}).items():
+    if bad := set(scopes()["later"]) - {a for a, _ in AREAS}: yield f"scope: no area {bad}"
+    for ts, why in scopes()["out"].items():
         if ts not in known or not why.strip(): yield f"scope: {ts}"
 
 
@@ -142,7 +151,7 @@ def main():
     elif o.cmd == "show": print(json.dumps(next(r for r in index()["specs"] if r["ts"] == o.ts), ensure_ascii=False, indent=1))
     else:
         if o.why is None: sys.exit("scope needs --why")
-        d = load(STATUS / "scope.json", {}); d.pop(o.ts, None); save(STATUS / "scope.json", d | ({o.ts: o.why} if o.why.strip() else {}))
+        d = scopes(); d["out"].pop(o.ts, None); d["out"] |= {o.ts: o.why} if o.why.strip() else {}; save(STATUS / "scope.json", d)
 
 
 if __name__ == "__main__": main()
