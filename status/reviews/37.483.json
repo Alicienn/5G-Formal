@@ -1,0 +1,190 @@
+{
+ "9.2.1.22": {
+  "text": "e3cfd678887e531b",
+  "reader": "opus-5-6-r-674f7a6e",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.E1ap.updateCriticality": {
+    "digest": "c051fae29e13c77e6b73",
+    "match": true,
+    "observable": true,
+    "why": "The six assigned criticalities are those of the table: ignore, reject, reject, ignore, ignore, ignore."
+   },
+   "FiveG.E1ap.updateCuCpId": {
+    "digest": "ed7e1d6395d0f50b89c0",
+    "match": true,
+    "observable": true,
+    "why": "The semantics column says the gNB-CU-CP Measurement ID is allocated by the gNB-CU-CP, and the rule asks that the ID carried be one that node allocated."
+   },
+   "FiveG.E1ap.updateCuUpId": {
+    "digest": "ebd30843054ee298d4fb",
+    "match": true,
+    "observable": true,
+    "why": "The semantics column says the gNB-CU-UP Measurement ID is allocated by the gNB-CU-UP, and the rule asks that the ID carried be one that node allocated."
+   },
+   "FiveG.E1ap.updateDirection": {
+    "digest": "32f7d01e54eb4e5ba79f",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives the direction as gNB-CU-UP to gNB-CU-CP, which is exactly the sender and receiver demanded."
+   },
+   "FiveG.E1ap.updateMandatory": {
+    "digest": "a54b93af7733f6363294",
+    "match": true,
+    "observable": true,
+    "why": "Transaction ID and both Measurement IDs have presence M, and Message Type, the other mandatory IE, is necessarily present in any message recognised as this one."
+   },
+   "FiveG.E1ap.updateMayGiveHwCapacity": {
+    "digest": "497fe2562741d6bbbc36",
+    "match": true,
+    "observable": true,
+    "why": "HW Capacity Indicator has presence O, so the gNB-CU-UP may include it, which is what the rule permits."
+   },
+   "FiveG.E1ap.updateMayGiveTnlCapacity": {
+    "digest": "77551f5b1c4c37b6e274",
+    "match": true,
+    "observable": true,
+    "why": "TNL Available Capacity Indicator has presence O, so the gNB-CU-UP may include it, which is what the rule permits."
+   },
+   "FiveG.E1ap.updateReportsRequested": {
+    "digest": "b861797896a8dc627d9e",
+    "match": true,
+    "observable": true,
+    "why": "The message reports the results of the requested measurements, so its gNB-CU-CP Measurement ID must be one from an earlier request; the reader also counts requests that only stop a measurement, which is slightly lenient."
+   },
+   "FiveG.E1ap.updateType": {
+    "digest": "0e069a586399f88a934a",
+    "match": true,
+    "observable": false,
+    "why": "Message Type is mandatory and uniquely identifies the message, here procedure code 23 as an initiating message; which message the sender meant is known only inside the sender."
+   },
+   "FiveG.E1ap.updateTypes": {
+    "digest": "4fd52edb7289bc2b883b",
+    "match": true,
+    "observable": true,
+    "why": "The ranges are those of the table and of 9.3.1.53, 9.3.1.72 and 9.3.1.73, with extension values allowed as the ellipses say."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.2.1.23": {
+  "text": "b6388bd510045616",
+  "reader": "opus-5-6-r-bb17315f",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.E1ap.collectionAveragingWindow": {
+    "digest": "5d2dea989d04e8065a4f",
+    "match": true,
+    "observable": false,
+    "why": "The periodicity is also the averaging window length for all objects if supported, which is what is asked; the window itself is never sent."
+   },
+   "FiveG.E1ap.collectionBitmap": {
+    "digest": "0f2c0edbb296db191443",
+    "match": true,
+    "observable": false,
+    "why": "Bits 1 to 3 each indicate whether that object is requested, and how the gNB-CU-UP reads them is internal to it."
+   },
+   "FiveG.E1ap.collectionCharacteristicsOnlyToStart": {
+    "digest": "f7a69565bb7c9a8a9c41",
+    "match": true,
+    "observable": true,
+    "why": "The IE is conditional on the value start, so by the convention for conditional IEs it is left out for any other value."
+   },
+   "FiveG.E1ap.collectionCriticality": {
+    "digest": "1dba027bd304d5366176",
+    "match": true,
+    "observable": true,
+    "why": "Every assigned criticality equals the table's: ignore for gNB-CU-UP Measurement ID, periodicity and UE performance, reject for the rest."
+   },
+   "FiveG.E1ap.collectionCuCpId": {
+    "digest": "135d4e318648dce0792c",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-CU-CP Measurement ID is allocated by the gNB-CU-CP, and a stop can be compared with the identifiers of earlier requests."
+   },
+   "FiveG.E1ap.collectionCuUpId": {
+    "digest": "0dc231c5afe741a82350",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-CU-UP Measurement ID is allocated by the gNB-CU-UP, so the one sent must be one it gave earlier, as its responses show."
+   },
+   "FiveG.E1ap.collectionCuUpIdOnlyToStop": {
+    "digest": "ef1d5d2afbbf1524c695",
+    "match": true,
+    "observable": true,
+    "why": "The IE is conditional on the value stop, so by the convention for conditional IEs it is left out for any other value."
+   },
+   "FiveG.E1ap.collectionDirection": {
+    "digest": "c31f5ded799513801365",
+    "match": true,
+    "observable": true,
+    "why": "The clause gives the direction gNB-CU-CP to gNB-CU-UP, and the roles can be read from the earlier E1 setup."
+   },
+   "FiveG.E1ap.collectionMandatory": {
+    "digest": "c613819aca35bf4571f7",
+    "match": true,
+    "observable": true,
+    "why": "Transaction ID, gNB-CU-CP Measurement ID and Registration Request are the M rows, and Message Type is necessarily there once the message is recognised."
+   },
+   "FiveG.E1ap.collectionMayConfigureUePerformance": {
+    "digest": "77fe5797e0bbd0ec93c0",
+    "match": true,
+    "observable": true,
+    "why": "UE Performance Collection Configuration has presence O in this clause, so the gNB-CU-CP may include it."
+   },
+   "FiveG.E1ap.collectionMayGivePeriodicity": {
+    "digest": "810a15d9f50aea5a9b90",
+    "match": true,
+    "observable": true,
+    "why": "Reporting Periodicity for Data Collection has presence O, so the gNB-CU-CP may include it."
+   },
+   "FiveG.E1ap.collectionOtherBits": {
+    "digest": "105483d478ddcbce2f42",
+    "match": true,
+    "observable": false,
+    "why": "Bits other than the first three are ignored by the gNB-CU-UP, and ignoring them happens inside it."
+   },
+   "FiveG.E1ap.collectionReportsPeriodically": {
+    "digest": "6e27d9b77e488f7fa54b",
+    "match": true,
+    "observable": true,
+    "why": "The periodicity can be used for reporting the requested objects, a permission visible in the spacing of the DATA COLLECTION UPDATE messages."
+   },
+   "FiveG.E1ap.collectionStartNeedsCharacteristics": {
+    "digest": "ba737ee322ad8f6eb470",
+    "match": true,
+    "observable": true,
+    "why": "Report Characteristics for Data Collection shall be present if the registration request is set to start."
+   },
+   "FiveG.E1ap.collectionStartsReporting": {
+    "digest": "7973a24684570126cfad",
+    "match": true,
+    "observable": false,
+    "why": "The message is sent to initiate the reporting, with the stop case rightly set aside per 8.2.11.2; the sender's aim is internal."
+   },
+   "FiveG.E1ap.collectionStopNeedsCuUpId": {
+    "digest": "c453c28c128a30f716d3",
+    "match": true,
+    "observable": true,
+    "why": "The gNB-CU-UP Measurement ID shall be present if the registration request is set to stop."
+   },
+   "FiveG.E1ap.collectionType": {
+    "digest": "bb1494c0960264665987",
+    "match": true,
+    "observable": false,
+    "why": "Message Type must identify this message as the initiating message of its procedure, but a packet cannot show that its sender meant another message."
+   },
+   "FiveG.E1ap.collectionTypes": {
+    "digest": "ff7bbe23f2820b289166",
+    "match": true,
+    "observable": true,
+    "why": "The ranges, enumerated values, 32-bit size and extensibility are those of the table and of 9.3.1.53 and 9.3.1.153."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

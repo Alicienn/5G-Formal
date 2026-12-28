@@ -1,9 +1,310 @@
 {
- "subjects": {},
+ "subjects": {
+  "FiveG.Aiml.directTaskTransfer": {
+   "title": "AIMLE: direct transfer of an AI/ML task between clients",
+   "rules": [
+    "FiveG.Aiml.transferRequestLine",
+    "FiveG.Aiml.transferRequestBody",
+    "FiveG.Aiml.givesTaskType",
+    "FiveG.Aiml.givesInfoType",
+    "FiveG.Aiml.mayGiveTransferTime",
+    "FiveG.Aiml.checksSource",
+    "FiveG.Aiml.answersError",
+    "FiveG.Aiml.answersNoContent",
+    "FiveG.Aiml.mayRedirect",
+    "FiveG.Aiml.redirectGivesLocation",
+    "FiveG.Aiml.followsRedirect"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 25,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Aiml.modelInfoType": {
+   "title": "AIMLE: what is said of an AI/ML model",
+   "rules": [
+    "FiveG.Aiml.modelInfoIsObject",
+    "FiveG.Aiml.modelTypeValue",
+    "FiveG.Aiml.modelProfileValue",
+    "FiveG.Aiml.mayGiveModelType",
+    "FiveG.Aiml.mayGiveModelProfile"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.E1ap.dataCollection": {
+   "title": "E1AP: DATA COLLECTION REQUEST",
+   "rules": [
+    "FiveG.E1ap.collectionMandatory",
+    "FiveG.E1ap.collectionStopNeedsCuUpId",
+    "FiveG.E1ap.collectionCuUpIdOnlyToStop",
+    "FiveG.E1ap.collectionStartNeedsCharacteristics",
+    "FiveG.E1ap.collectionCharacteristicsOnlyToStart",
+    "FiveG.E1ap.collectionMayGivePeriodicity",
+    "FiveG.E1ap.collectionMayConfigureUePerformance",
+    "FiveG.E1ap.collectionTypes",
+    "FiveG.E1ap.collectionCriticality",
+    "FiveG.E1ap.collectionType",
+    "FiveG.E1ap.collectionDirection",
+    "FiveG.E1ap.collectionStartsReporting",
+    "FiveG.E1ap.collectionCuCpId",
+    "FiveG.E1ap.collectionCuUpId",
+    "FiveG.E1ap.collectionBitmap",
+    "FiveG.E1ap.collectionOtherBits",
+    "FiveG.E1ap.collectionReportsPeriodically",
+    "FiveG.E1ap.collectionAveragingWindow"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 58,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.E1ap.statusUpdate": {
+   "title": "E1AP: RESOURCE STATUS UPDATE",
+   "rules": [
+    "FiveG.E1ap.updateMandatory",
+    "FiveG.E1ap.updateMayGiveTnlCapacity",
+    "FiveG.E1ap.updateMayGiveHwCapacity",
+    "FiveG.E1ap.updateTypes",
+    "FiveG.E1ap.updateCriticality",
+    "FiveG.E1ap.updateType",
+    "FiveG.E1ap.updateDirection",
+    "FiveG.E1ap.updateReportsRequested",
+    "FiveG.E1ap.updateCuCpId",
+    "FiveG.E1ap.updateCuUpId"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Flus.fullModification": {
+   "title": "FLUS: full modification of a session",
+   "rules": [
+    "FiveG.Flus.putOnSession",
+    "FiveG.Flus.hostIsSink",
+    "FiveG.Flus.contentTypeJson",
+    "FiveG.Flus.contentLengthOfBody",
+    "FiveG.Flus.bodyIsWholeSession",
+    "FiveG.Flus.checksSession",
+    "FiveG.Flus.mayUpdate",
+    "FiveG.Flus.answersSuccess",
+    "FiveG.Flus.mayAnswerNoContent",
+    "FiveG.Flus.answersForbidden",
+    "FiveG.Flus.answersNotFound",
+    "FiveG.Flus.mayAnswerOther",
+    "FiveG.Flus.okNamesSession",
+    "FiveG.Flus.noContentIsEmpty",
+    "FiveG.Flus.forbiddenMaySayWhy",
+    "FiveG.Flus.notFoundIsEmpty"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 37,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nsac.localNumberUpdate": {
+   "title": "NSACF: update of the local maximum numbers of a slice",
+   "rules": [
+    "FiveG.Nsac.snssaiPresent",
+    "FiveG.Nsac.snssaiOfServingOrMapped",
+    "FiveG.Nsac.maxUesNumberType",
+    "FiveG.Nsac.maxPdusNumberType",
+    "FiveG.Nsac.mayGiveMaxUes",
+    "FiveG.Nsac.mayGiveMaxPdus",
+    "FiveG.Nsac.updatesMaxUes",
+    "FiveG.Nsac.updatesMaxPdus"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 28,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.readingTheHeader": {
+   "title": "Reading the PFCP header, and answering",
+   "rules": [
+    "FiveG.Pfcp.spareBitsIgnored",
+    "FiveG.Pfcp.nodeSpareIgnored",
+    "FiveG.Pfcp.sessionSpareIgnored",
+    "FiveG.Pfcp.versionNotSupportedAnyNumber",
+    "FiveG.Pfcp.versionNotSupportedNumberIgnored",
+    "FiveG.Pfcp.unknownSessionAnswer",
+    "FiveG.Pfcp.protocolErrorRejected",
+    "FiveG.Pfcp.protocolErrorLookUp",
+    "FiveG.Pfcp.protocolErrorNoLookUp",
+    "FiveG.Pfcp.noLookUpCause"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.writingTheHeader": {
+   "title": "Writing the PFCP header",
+   "rules": [
+    "FiveG.Pfcp.headerLengthMultipleOf4",
+    "FiveG.Pfcp.headerLayout",
+    "FiveG.Pfcp.seidAsFlagged",
+    "FiveG.Pfcp.firstOctetEncoding",
+    "FiveG.Pfcp.spareBitsSentAsZero",
+    "FiveG.Pfcp.nodeHeaderFields",
+    "FiveG.Pfcp.nodeHeaderFlags",
+    "FiveG.Pfcp.nodeSpareSentAsZero",
+    "FiveG.Pfcp.sessionHeaderFields",
+    "FiveG.Pfcp.sessionHeaderSFlag",
+    "FiveG.Pfcp.sessionSpareSentAsZero",
+    "FiveG.Pfcp.sessionTypeAndLengthOctets",
+    "FiveG.Pfcp.sessionFirstOctet",
+    "FiveG.Pfcp.sessionPriorityBits",
+    "FiveG.Pfcp.sFlagUnlessNodeRelated",
+    "FiveG.Pfcp.priorityEncoding",
+    "FiveG.Pfcp.priorityRange",
+    "FiveG.Pfcp.followOn",
+    "FiveG.Pfcp.versionIsOne",
+    "FiveG.Pfcp.messageTypeFromTable",
+    "FiveG.Pfcp.messageLength",
+    "FiveG.Pfcp.sequenceNumberOctets",
+    "FiveG.Pfcp.seidUnambiguous",
+    "FiveG.Pfcp.seidProvidedByPeer",
+    "FiveG.Pfcp.seidZeroWhenNotAvailable",
+    "FiveG.Pfcp.seidZeroInEstablishment",
+    "FiveG.Pfcp.seidZeroTowardsAnotherSmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 113,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Rlc.tmReceiving": {
+   "title": "LTE RLC, receiving in transparent mode",
+   "rules": [
+    "FiveG.Rlc.tmDelivers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.S6c.mmeDiagnostic": {
+   "title": "S6c: the reason for the absence of a user, given by the MME",
+   "rules": [
+    "FiveG.S6c.diagnosticIsUnsigned32",
+    "FiveG.S6c.diagnosticIsDefined",
+    "FiveG.S6c.diagnosticIsFromMme"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.X2ap.sgNBRelease": {
+   "title": "X2AP: MeNB initiated SgNB Release",
+   "rules": [
+    "FiveG.X2ap.releaseMandatory",
+    "FiveG.X2ap.releaseMayGiveSgNBId",
+    "FiveG.X2ap.releaseMayListERabs",
+    "FiveG.X2ap.releaseMayGiveUlEndpoint",
+    "FiveG.X2ap.releaseMayGiveDlEndpoint",
+    "FiveG.X2ap.releaseMayKeepContext",
+    "FiveG.X2ap.releaseMayExtendMeNBId",
+    "FiveG.X2ap.releaseMayCarryContainer",
+    "FiveG.X2ap.releaseMayListTransferred",
+    "FiveG.X2ap.releaseTypes",
+    "FiveG.X2ap.releaseRange",
+    "FiveG.X2ap.releaseCriticality",
+    "FiveG.X2ap.releaseChoiceTag",
+    "FiveG.X2ap.releaseType",
+    "FiveG.X2ap.releaseDirection",
+    "FiveG.X2ap.releaseAsksForRelease",
+    "FiveG.X2ap.releaseMeNBId",
+    "FiveG.X2ap.releaseSgNBId",
+    "FiveG.X2ap.releaseMeNBIdExtension",
+    "FiveG.X2ap.releaseShowsConfiguration",
+    "FiveG.X2ap.releaseUlEndpoint",
+    "FiveG.X2ap.releaseDlEndpoint",
+    "FiveG.X2ap.releaseContainer",
+    "FiveG.X2ap.releaseTransferredMeaning",
+    "FiveG.X2ap.releaseInitiation",
+    "FiveG.X2ap.releaseStopsUserData",
+    "FiveG.X2ap.releaseIncludesObtainedId",
+    "FiveG.X2ap.releaseGivesForwardingEndpoint",
+    "FiveG.X2ap.releaseForwards",
+    "FiveG.X2ap.releaseKeepsContext",
+    "FiveG.X2ap.releaseAcknowledged",
+    "FiveG.X2ap.releaseRlcMode",
+    "FiveG.X2ap.releaseIgnoresId",
+    "FiveG.X2ap.releaseCountsTime",
+    "FiveG.X2ap.releaseReportsTime",
+    "FiveG.X2ap.releaseUpdatesHistory",
+    "FiveG.X2ap.releaseSendsStatus",
+    "FiveG.X2ap.releaseAfterCpc"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 218,
+   "open": [],
+   "conflicts": []
+  }
+ },
  "loose": [],
  "unwatched": [],
- "pairs": 0,
- "skipped": [],
+ "pairs": 524,
+ "skipped": [
+  [
+   "AIMLE client",
+   "source AIMLE client",
+   30,
+   "FiveG.Aiml.answersError",
+   "FiveG.Aiml.followsRedirect"
+  ],
+  [
+   "Control Sink, FLUS sink",
+   "Control Source, FLUS source",
+   35,
+   "FiveG.Flus.answersForbidden",
+   "FiveG.Flus.bodyIsWholeSession"
+  ],
+  [
+   "MeNB",
+   "en-gNB",
+   70,
+   "FiveG.X2ap.releaseAcknowledged",
+   "FiveG.X2ap.releaseAsksForRelease"
+  ],
+  [
+   "MeNB",
+   "gNB-CU-CP",
+   1,
+   "FiveG.E1ap.collectionType",
+   "FiveG.X2ap.releaseType"
+  ],
+  [
+   "MeNB",
+   "gNB-CU-UP",
+   1,
+   "FiveG.E1ap.updateType",
+   "FiveG.X2ap.releaseType"
+  ],
+  [
+   "gNB-CU-CP",
+   "gNB-CU-UP",
+   7,
+   "FiveG.E1ap.collectionAveragingWindow",
+   "FiveG.E1ap.collectionCuCpId"
+  ]
+ ],
  "open": 0,
  "conflicts": 0
 }

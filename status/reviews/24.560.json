@@ -1,0 +1,118 @@
+{
+ "5.12.2.3.2": {
+  "text": "07a4f6a0085fa860",
+  "reader": "opus-5-6-r-64bad04f",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Aiml.answersError": {
+    "digest": "31562dacefca8a7b42e0",
+    "match": true,
+    "observable": true,
+    "why": "If the source is refused or processing fails, the AIMLE client shall answer with an error status code, save where the clause's redirection permission applies."
+   },
+   "FiveG.Aiml.answersNoContent": {
+    "digest": "8d8d175a2775539228cd",
+    "match": true,
+    "observable": true,
+    "why": "If the source is authorized and nothing failed, the AIMLE client shall answer 204, save where the clause's redirection permission applies."
+   },
+   "FiveG.Aiml.checksSource": {
+    "digest": "4e4a2d9c23f9e6d4b5e3",
+    "match": true,
+    "observable": true,
+    "why": "On every received request the AIMLE client shall perform the authorization check, which its own trace notes can show."
+   },
+   "FiveG.Aiml.followsRedirect": {
+    "digest": "492e48760e2b888bfc36",
+    "match": true,
+    "observable": true,
+    "why": "After a redirection the POST request should be sent to the alternative URI given in Location, with the same method and body."
+   },
+   "FiveG.Aiml.givesInfoType": {
+    "digest": "98a2a88c337affbdfa2b",
+    "match": true,
+    "observable": true,
+    "why": "The request body shall carry exactly one aimlInfoType, a value of AimlInfoType that agrees with the type to be transferred when it is known."
+   },
+   "FiveG.Aiml.givesTaskType": {
+    "digest": "fee9cf722896c67f4fce",
+    "match": true,
+    "observable": true,
+    "why": "The request body shall carry exactly one aimlTaskType, a value of AimlOperation that agrees with the operation to be transferred when it is known."
+   },
+   "FiveG.Aiml.mayGiveTransferTime": {
+    "digest": "2a912d2cc6fe4dda84f4",
+    "match": true,
+    "observable": true,
+    "why": "The request may contain the requested time in aimlTaskTransferTime, typed TimeWindow."
+   },
+   "FiveG.Aiml.mayRedirect": {
+    "digest": "252497f84ba7b9c1f705",
+    "match": true,
+    "observable": true,
+    "why": "When it determined that the request needs redirection, the AIMLE client may answer 307 or 308 with a Location giving an alternative URI."
+   },
+   "FiveG.Aiml.redirectGivesLocation": {
+    "digest": "3fce5fb134ee16df42a8",
+    "match": true,
+    "observable": true,
+    "why": "A 307 or 308 answer includes a Location header with an alternative URI, which clause 6.11.4.3.2 states with shall."
+   },
+   "FiveG.Aiml.transferRequestBody": {
+    "digest": "462705562cdb24bafc9a",
+    "match": true,
+    "observable": true,
+    "why": "The body shall be an AimleClientDirectTransferReq, with the mandatory and optional attributes of table 6.11.6.2.4-1."
+   },
+   "FiveG.Aiml.transferRequestLine": {
+    "digest": "780c3fdaa6115e4090c3",
+    "match": true,
+    "observable": true,
+    "why": "The request shall be a POST to {apiRoot}/aimlec-task-transfer/v1/request-direct, with v1 fixed by clause 6.11.1 and no query in the URI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.8.6.2.7": {
+  "text": "015236ea7bc6bca8",
+  "reader": "opus-5-6-r-efae0da4",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Aiml.mayGiveModelProfile": {
+    "digest": "39d1ecbce82c7abf6a46",
+    "match": true,
+    "observable": true,
+    "why": "The table marks mlModelProf optional (O, 0..1), so any AimlModelInfo may carry it."
+   },
+   "FiveG.Aiml.mayGiveModelType": {
+    "digest": "fc93a82704af4cb7b9aa",
+    "match": true,
+    "observable": true,
+    "why": "The table marks aimlModelType optional (O, 0..1), so any AimlModelInfo may carry it."
+   },
+   "FiveG.Aiml.modelInfoIsObject": {
+    "digest": "0b5bb9bccd93a037536f",
+    "match": true,
+    "observable": true,
+    "why": "AimlModelInfo is defined as a structured data type with named attributes, so each value must be a JSON object."
+   },
+   "FiveG.Aiml.modelProfileValue": {
+    "digest": "6f740790fb0c00b491cd",
+    "match": true,
+    "observable": true,
+    "why": "When mlModelProf is present it must appear once (0..1) and be an MLModelProfile; the five attributes checked correspond to the five things the description lists, but their exact names, types and presence come from TS 29.482, which was not open to this review."
+   },
+   "FiveG.Aiml.modelTypeValue": {
+    "digest": "6e22c1d5fa57332dd3a8",
+    "match": true,
+    "observable": true,
+    "why": "When aimlModelType is present it must appear once (0..1) and hold one of the four AimlModelType values, exactly those listed in 6.3.6.3.4."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

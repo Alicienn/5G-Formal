@@ -1,0 +1,60 @@
+{
+ "6.1.6.2.13": {
+  "text": "147d054e92b25b0e",
+  "reader": "opus-5-6-r-3f68673f",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Nsac.maxPdusNumberType": {
+    "digest": "a5860ad123f2f68b99be",
+    "match": true,
+    "observable": true,
+    "why": "The table types maxPdusNumber as integer with cardinality 0..1, so when present it must be a single integer."
+   },
+   "FiveG.Nsac.maxUesNumberType": {
+    "digest": "acb217559761db47ef66",
+    "match": true,
+    "observable": true,
+    "why": "The table types maxUesNumber as integer with cardinality 0..1, so when present it must be a single integer."
+   },
+   "FiveG.Nsac.mayGiveMaxPdus": {
+    "digest": "04545842aef17818c679",
+    "match": true,
+    "observable": true,
+    "why": "maxPdusNumber is optional (P = O, 0..1), so any ACUpdateData may carry it."
+   },
+   "FiveG.Nsac.mayGiveMaxUes": {
+    "digest": "74f20d4aa490768d5008",
+    "match": true,
+    "observable": true,
+    "why": "maxUesNumber is optional (P = O, 0..1), so any ACUpdateData may carry it."
+   },
+   "FiveG.Nsac.snssaiOfServingOrMapped": {
+    "digest": "b8954e412ba0e2cf6d26",
+    "match": true,
+    "observable": true,
+    "why": "The clause says snssai shall indicate an S-NSSAI in the serving PLMN or the mapped S-NSSAI in the home PLMN, which is exactly the disjunction demanded."
+   },
+   "FiveG.Nsac.snssaiPresent": {
+    "digest": "0e8d1c1bf8ab4ec49ea7",
+    "match": true,
+    "observable": true,
+    "why": "snssai is mandatory with cardinality 1 and type Snssai, so every ACUpdateData must carry exactly one valid Snssai."
+   },
+   "FiveG.Nsac.updatesMaxPdus": {
+    "digest": "848d47b5eb605253e08d",
+    "match": true,
+    "observable": true,
+    "why": "The NSACF shall update the maximum number of PDU sessions of the indicated slice, and maxPdusNumber is the updated maximum it then uses once the update is accepted."
+   },
+   "FiveG.Nsac.updatesMaxUes": {
+    "digest": "ff6886f8049c5e13a704",
+    "match": true,
+    "observable": true,
+    "why": "The NSACF shall update the maximum number of registered UEs of the indicated slice, and maxUesNumber is the updated maximum it then uses once the update is accepted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

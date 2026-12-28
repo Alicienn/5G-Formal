@@ -149,16 +149,22 @@ class Reading(unittest.TestCase):
     own = 'abbrev r : Rule Msg where\n  sources := [⟨"29.244", "7.2.2.1"⟩]\n  applies m := 8 ≤ m.bytes.length\n  demands m := m.bytes.length = m.length + 4\n  respected := ⟨[4]⟩\n  broken := ⟨[9]⟩\n  respected_ok := by decide\n  broken_ok := by decide\n\ndef r.watch : Watch r where read := pfcp'
     ev = {"T.r": {"sources": [["29.244", "7.2.2.1"]], "digest": "d", "proved": True, "unobservable": "", "strength": "must", "watched": True, "captures": {}, "own": own, "base": []}}
     def setUp(self):
-        self.t = tempfile.TemporaryDirectory(); d = Path(self.t.name); self.keep = review.DIR, status.STATUS; review.DIR, status.STATUS = d / "p", d / "s"
-    def tearDown(self): review.DIR, status.STATUS = self.keep; self.t.cleanup()
+        self.t = tempfile.TemporaryDirectory(); d = Path(self.t.name); self.keep = review.DIR, review.KEYS, status.STATUS; review.DIR, review.KEYS, status.STATUS = d / "p", d / "k", d / "s"; self.bites, review.bites = review.bites, lambda own, bad: True
+    def tearDown(self): review.DIR, review.KEYS, status.STATUS = self.keep; review.bites = self.bites; self.t.cleanup()
     def answer(self, accept_trap=False, missing=(), **more):
-        pid = review.packet("29.244", "7.2.2.1", ev=self.ev); k = status.load(review.DIR / f"{pid}.key.json")
+        pid = review.packet("29.244", "7.2.2.1", ev=self.ev); k = status.load(review.KEYS / f"{pid}.json")
         status.save(review.DIR / f"{pid}.answers.json", {"items": {n: {"match": r is not None or accept_trap, "observable": True, "why": "w"} for n, (r, _) in k["items"].items()}, "missing": list(missing), **more}); return pid
     def saved(self): return status.load(status.STATUS / "reviews/29.244.json")["7.2.2.1"]
     def test_planted_error(self):
         for _ in range(30): bad = review.visible(review.plant(self.own)); self.assertNotEqual(bad, review.visible(self.own)); self.assertNotIn("≠", bad)
         self.assertNotIn("respected", bad); self.assertIn("watch", bad)
         self.assertIn("¬ (m.ok)", review.plant("abbrev r : Rule Msg where\n  applies _ := P\n  demands m := m.ok\n"))
+    def test_error_that_changes_nothing_is_not_planted(self):
+        own = verify.strip(GOOD); own = own[own.index("abbrev lengthMultiple"):own.index("def lengthMultiple.watch")].strip(); keep, verify.library = verify.library, lambda root: [ROOT / "tests/fixtures/Trial.lean"]
+        try:
+            for a, b, works in (("m.length + 4", "m.length + 5", True), ("m.length + 4", "4 + m.length", False), ("8 ≤ m.bytes", "7 < m.bytes", False), ("m.length + 4", "nonsense", False)):
+                with self.subTest(b): self.assertEqual(self.bites(own, own.replace(a, b)), works)
+        finally: verify.library = keep
     def test_packet_does_not_name_the_trap(self):
         text = (review.DIR / f"{review.packet('29.244', '7.2.2.1', ev=self.ev)}.md").read_text(encoding="utf-8"); self.assertEqual(text.count("abbrev r "), 2); self.assertNotIn("planted", text); self.assertNotIn("by decide", text.split("# Item A")[1])
     def test_accepted_once(self):

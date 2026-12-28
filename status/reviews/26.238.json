@@ -1,0 +1,108 @@
+{
+ "7.4.2.2": {
+  "text": "e6b8ed40582fddca",
+  "reader": "opus-5-6-r-9120ec3b",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Flus.answersForbidden": {
+    "digest": "41a5e1f43041adcedead",
+    "match": true,
+    "observable": true,
+    "why": "A session that cannot be updated obliges a 403, and the table note leaves room for other applicable RFC 7231 codes."
+   },
+   "FiveG.Flus.answersNotFound": {
+    "digest": "a7d00d70404ada57ae19",
+    "match": true,
+    "observable": true,
+    "why": "A session that is not found obliges a 404, and the table note leaves room for other applicable RFC 7231 codes."
+   },
+   "FiveG.Flus.answersSuccess": {
+    "digest": "1a9aaa16dec2ae76b2b3",
+    "match": true,
+    "observable": true,
+    "why": "A successful update obliges a 200 OK, with 204 as the stated alternative and other applicable codes left open by the table note."
+   },
+   "FiveG.Flus.bodyIsWholeSession": {
+    "digest": "7eeae79f63e3cb2cfe02",
+    "match": true,
+    "observable": true,
+    "why": "The body shall contain the updated complete representation of the session resource: a JSON object equal to the whole representation whenever that is known."
+   },
+   "FiveG.Flus.checksSession": {
+    "digest": "7d4c0a09e5e951e6acd2",
+    "match": true,
+    "observable": true,
+    "why": "On receiving the PUT the Control Sink checks whether the session exists; the rule asks that some outcome of that check be recorded, and reads only sinks that report their internal events."
+   },
+   "FiveG.Flus.contentLengthOfBody": {
+    "digest": "b5ceb44fd610bc49621d",
+    "match": true,
+    "observable": true,
+    "why": "The clause says the Content-Length of the PUT request is the length of the content body."
+   },
+   "FiveG.Flus.contentTypeJson": {
+    "digest": "e9e89a8e642059f6252c",
+    "match": true,
+    "observable": true,
+    "why": "The Content-Type field gives the MIME type, JSON, in which the session resource information is encoded, that is application/json."
+   },
+   "FiveG.Flus.forbiddenMaySayWhy": {
+    "digest": "7bc8b0ae3925d39f009f",
+    "match": true,
+    "observable": true,
+    "why": "The table says the sink may include optional text in a 403 to indicate why the request could not be fulfilled."
+   },
+   "FiveG.Flus.hostIsSink": {
+    "digest": "aad7767acc8faf900f96",
+    "match": true,
+    "observable": true,
+    "why": "The Host field is set to the FQDN of the FLUS sink, compared without case or port when that FQDN is known."
+   },
+   "FiveG.Flus.mayAnswerNoContent": {
+    "digest": "c4c6318e23ce4277e805",
+    "match": true,
+    "observable": true,
+    "why": "After a successful update the Control Sink may send a 204 No Content without message content instead of the 200 OK."
+   },
+   "FiveG.Flus.mayAnswerOther": {
+    "digest": "bb3efa64ad25cd43574c",
+    "match": true,
+    "observable": true,
+    "why": "The table note allows the Control Sink to send other RFC 7231 response codes as applicable, and the list holds those codes without the four of the table."
+   },
+   "FiveG.Flus.mayUpdate": {
+    "digest": "7fb9218b30fa53494353",
+    "match": true,
+    "observable": true,
+    "why": "When the session exists the Control Sink may update it from the request, and the rule allows exactly that update for a session found and updatable."
+   },
+   "FiveG.Flus.noContentIsEmpty": {
+    "digest": "9e8def8b6ce38ad6e393",
+    "match": true,
+    "observable": true,
+    "why": "The 204 is sent without any message content and the table gives its contents as None."
+   },
+   "FiveG.Flus.notFoundIsEmpty": {
+    "digest": "ec533d7bf87d29c221e2",
+    "match": true,
+    "observable": true,
+    "why": "The table gives the contents of the 404 response as None."
+   },
+   "FiveG.Flus.okNamesSession": {
+    "digest": "f3501d608669e86febac",
+    "match": true,
+    "observable": true,
+    "why": "The clause and the table oblige the sink to include the identifier of the updated session in the 200 OK, and the rule looks for that identifier in the body."
+   },
+   "FiveG.Flus.putOnSession": {
+    "digest": "c97f839eb9887f07333a",
+    "match": true,
+    "observable": true,
+    "why": "The source sends a PUT whose path is /flus/v1.0/sessions/{session-res-id}, the last segment being the identifier of the session to modify."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}
