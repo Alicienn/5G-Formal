@@ -54,9 +54,9 @@ abbrev carriesGivenSdu : Rule NumberedPdu where
   broken_ok := by decide +kernel
 def carriesGivenSdu.watch : Watch carriesGivenSdu where read := observe (atOnce Moment.numberedPdu)
 
-/-- An SDU received from upper layers is associated with the COUNT value TX_NEXT, which is then incremented by one; the SN of its PDU is TX_NEXT modulo 2^length of the SN. -/
+/-- An SDU received from upper layers is associated with the COUNT value TX_NEXT, which is then incremented by one; the SN of its PDU, compressed or not, is TX_NEXT modulo 2^length of the SN. So are the SDUs that a re-establishment considers as received from upper layers, for a UM DRB or an AM DRB that was suspended. -/
 abbrev newPduHasNextSn : Rule NumberedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.2.3"⟩, ⟨"38.323", "7.1"⟩, ⟨"38.323", "6.3.5"⟩, ⟨"38.323", "4.4"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.2.3"⟩, ⟨"38.323", "7.1"⟩, ⟨"38.323", "6.3.5"⟩, ⟨"38.323", "4.4"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.7.4"⟩, ⟨"38.323", "5.12.4"⟩, ⟨"38.323", "5.14.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.sdu = true ∧ x.origin = .new
@@ -69,7 +69,7 @@ def newPduHasNextSn.watch : Watch newPduHasNextSn where read := observe (atOnce 
 
 /-- An SDU submitted again after a re-establishment, a data recovery or an uplink data switching keeps the COUNT value associated with it, and so the SN. -/
 abbrev resubmittedKeepsCount : Rule NumberedPdu where
-  sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.5"⟩, ⟨"38.323", "5.13"⟩]
+  sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.5"⟩, ⟨"38.323", "5.13"⟩, ⟨"38.323", "5.7.4"⟩, ⟨"38.323", "5.12.4"⟩, ⟨"38.323", "5.14.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.origin = .again ∨ x.origin = .copy
@@ -80,12 +80,12 @@ abbrev resubmittedKeepsCount : Rule NumberedPdu where
   broken_ok := by decide +kernel
 def resubmittedKeepsCount.watch : Watch resubmittedKeepsCount where read := observe (atOnce Moment.numberedPdu)
 
-/-- SDUs are submitted again in ascending order of COUNT. -/
+/-- SDUs are submitted again in ascending order of COUNT; for a re-establishment and an uplink data switching, those that have a COUNT and were never submitted among them. -/
 abbrev resubmitsInOrder : Rule NumberedPdu where
   sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.5"⟩, ⟨"38.323", "5.13"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
-  applies x := x.origin = .again ∧ x.low ∈ x.due
+  applies x := (x.origin = .again ∨ x.origin = .new) ∧ x.low ∈ x.due
   demands x := x.due.head? = some x.low
   respected := { sn := 5, origin := .again, low := 4101, high := 4101, due := [4101, 4102], why := .recovery }
   broken := { sn := 6, origin := .again, low := 4102, high := 4102, due := [4101, 4102] }
@@ -93,12 +93,12 @@ abbrev resubmitsInOrder : Rule NumberedPdu where
   broken_ok := by decide +kernel
 def resubmitsInOrder.watch : Watch resubmitsInOrder where read := observe (atOnce Moment.numberedPdu)
 
-/-- After a re-establishment or a data recovery, the entity follows the transmit operation only after it has submitted again what it has to: no new SDU comes before. -/
+/-- After a re-establishment or a data recovery, the entity follows the transmit operation only after it has submitted again what it has to: no other SDU comes before. -/
 abbrev resubmitsBeforeNew : Rule NumberedPdu where
   sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.5"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
-  applies x := x.origin = .new ∧ x.why ≠ .switching
+  applies x := x.origin = .new ∧ x.why ≠ .switching ∧ x.low ∉ x.due
   demands x := x.due = []
   respected := { sn := 5, low := 4101, high := 4101 }
   broken := { sn := 5, low := 4101, high := 4101, due := [4099] }
@@ -297,7 +297,7 @@ def Moment.countsTaken (b : Moment) : List CountTaken :=
 
 /-- The entity associates the COUNT value corresponding to TX_NEXT with an SDU received from upper layers. -/
 abbrev associatesTxNext : Rule CountTaken where
-  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "7.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "7.1"⟩, ⟨"38.323", "5.1.2"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.nextVariable = false
@@ -308,9 +308,9 @@ abbrev associatesTxNext : Rule CountTaken where
   broken_ok := by decide +kernel
 def associatesTxNext.watch : Watch associatesTxNext where read := observe (atOnce Moment.countsTaken)
 
-/-- It increments TX_NEXT by one for each SDU, and for nothing else. -/
+/-- It increments TX_NEXT by one for each SDU, and for nothing else: a ROHC or an EHC feedback has no PDCP SN. -/
 abbrev incrementsTxNext : Rule CountTaken where
-  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "7.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "7.1"⟩, ⟨"38.323", "5.7.4"⟩, ⟨"38.323", "5.12.4"⟩, ⟨"38.323", "5.7.6.1"⟩, ⟨"38.323", "5.12.6.1"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.nextVariable = true

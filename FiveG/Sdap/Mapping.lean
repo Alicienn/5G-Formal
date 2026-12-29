@@ -5,13 +5,14 @@ namespace FiveG.Sdap
 open FiveG.NrRlc (Octets bitsAt)
 
 /-- What can bear on the stored mapping rule of a flow. `configured b`, `released`: RRC configures a rule to this bearer for the flow, or releases it. `reflective b`: a DL SDAP data PDU of the flow comes from this DRB with RDI set to 1. `rdiZero`: with RDI set to 0.
-`mrbPdu`, `sidelinkPdu`: a PDU from an MRB, or from an SL-DRB. `bearerReleased b`: RRC indicates that this bearer is released. `established`: RRC configures the entity as a whole. `other`: anything else, or one of these for another flow.
+`headerless`: a PDU comes from a DRB without DL SDAP header. `mrbPdu`, `sidelinkPdu`: a PDU from an MRB, or from an SL-DRB. `bearerReleased b`: RRC indicates that this bearer is released. `established`: RRC configures the entity as a whole. `other`: anything else, or one of these for another flow.
 From: 37.324 5.3, 37.324 5.5 -/
 inductive RuleCause where
   | configured (bearer : Nat)
   | released
   | reflective (bearer : Nat)
   | rdiZero
+  | headerless
   | mrbPdu
   | sidelinkPdu
   | bearerReleased (bearer : Nat)
@@ -33,7 +34,7 @@ def SdapMoment.causeFor (m : SdapMoment) (flow : Nat) : RuleCause := match m.act
   | .bearerReleased b => .bearerReleased b
   | .receives b p => if m.before.scope.isSidelink then .sidelinkPdu else if (m.before.bearer b).any (·.mrb) then .mrbPdu else match m.before.downlinkHeader b p with
     | some h => if h.flow ≠ flow then .other else if h.high = 1 then .reflective b else .rdiZero
-    | none => .other
+    | none => if m.before.atUe && m.before.scope == .pduSession && (m.before.bearer b).any (!·.receiveHeader) then .headerless else .other
   | _ => .other
 
 /-- Not at the establishment nor at the release of the entity, when all rules come or go. -/
@@ -48,7 +49,7 @@ def RuleCause.takesAway : RuleCause → Option Nat | .bearerReleased b => some b
 
 /-- When RRC configures an UL QoS flow to DRB mapping rule for a QoS flow, the entity stores it. -/
 abbrev storesUplinkRule : Rule RuleKept where
-  sources := [⟨"37.324", "5.3.1"⟩, ⟨"37.324", "3.1"⟩]
+  sources := [⟨"37.324", "5.3.1"⟩]
   strength := .must
   actors := ["SDAP entity"]
   applies x := x.sidelink = false ∧ x.cause.configures ≠ none
@@ -98,6 +99,19 @@ abbrev rdiZeroChangesNoRule : Rule RuleKept where
   broken_ok := by decide +kernel
 def rdiZeroChangesNoRule.watch : Watch rdiZeroChangesNoRule where read := survey SdapMoment.rulesKept
 
+/-- Reflective mapping is performed only if DL SDAP header is configured: a PDU from a DRB without it changes no rule. -/
+abbrev noReflectionWithoutHeader : Rule RuleKept where
+  sources := [⟨"37.324", "4.2.2"⟩, ⟨"37.324", "5.2.2"⟩]
+  strength := .must
+  actors := ["SDAP entity"]
+  applies x := x.cause = .headerless
+  demands x := x.now = x.before
+  respected := ⟨false, .headerless, some 1, some 1⟩
+  broken := ⟨false, .headerless, some 1, some 2⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noReflectionWithoutHeader.watch : Watch noReflectionWithoutHeader where read := survey SdapMoment.rulesKept
+
 /-- Reflective QoS flow to MRB mapping is not supported: a PDU from an MRB changes no rule. -/
 abbrev noReflectionFromMrb : Rule RuleKept where
   sources := [⟨"37.324", "4.2.2"⟩]
@@ -139,7 +153,7 @@ def drbReleaseRemovesRules.watch : Watch drbReleaseRemovesRules where read := su
 
 /-- When RRC configures a PC5 QoS flow to SL-DRB mapping rule for a PC5 QoS flow, the entity stores it. -/
 abbrev storesSidelinkRule : Rule RuleKept where
-  sources := [⟨"37.324", "5.5.1"⟩, ⟨"37.324", "3.1"⟩]
+  sources := [⟨"37.324", "5.5.1"⟩]
   strength := .must
   actors := ["SDAP entity"]
   applies x := x.sidelink = true ∧ x.cause.configures ≠ none
@@ -311,9 +325,9 @@ abbrev markerSidelinkRuleOnOldBearer : Rule MarkerDue where
   broken_ok := by decide +kernel
 def markerSidelinkRuleOnOldBearer.watch : Watch markerSidelinkRuleOnOldBearer where read := survey SdapMoment.markerDue
 
-/-- In all other cases the entity submits no end-marker control PDU: when the rule is the one already stored, when the bearer of the stored rule has no SDAP header, when there is neither a stored rule nor a default bearer, in groupcast and broadcast, and when no rule is configured or reflected. -/
+/-- In all other cases the entity submits no end-marker control PDU: when the rule is the one already stored, when the bearer of the stored rule has no SDAP header, when there is neither a stored rule nor a default bearer, in groupcast and broadcast, and when no rule is configured or reflected, such as for a PDU from a DRB without DL SDAP header. -/
 abbrev markerOnlyThen : Rule MarkerDue where
-  sources := [⟨"37.324", "5.3.1"⟩, ⟨"37.324", "5.3.2"⟩, ⟨"37.324", "5.5.1"⟩, ⟨"37.324", "6.1.2"⟩]
+  sources := [⟨"37.324", "5.3.1"⟩, ⟨"37.324", "5.3.2"⟩, ⟨"37.324", "5.5.1"⟩, ⟨"37.324", "6.1.2"⟩, ⟨"37.324", "5.2.2"⟩, ⟨"37.324", "4.2.2"⟩]
   strength := .must
   actors := ["SDAP entity"]
   applies x := x.expected = none

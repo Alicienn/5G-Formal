@@ -151,7 +151,7 @@ abbrev statusIsSubmitted : Rule WhileStatusDue where
   broken_ok := by decide +kernel
 def statusIsSubmitted.watch : Watch statusIsSubmitted where read := observe (atOnce Moment.whileStatusDue)
 
-/-- A PDCP status report submitted, and what the receiving side holds. `deliv`, `next`: RX_DELIV and RX_NEXT. `stored`: the COUNTs of the SDUs received out of sequence, ascending, each with whether its decompression failed. `gone`: those considered as discarded because of an SN gap report, which are neither received nor said missing by the text.
+/-- A PDCP status report submitted, and what the receiving side holds. `deliv`, `next`: RX_DELIV and RX_NEXT. `stored`: the COUNTs of the SDUs received out of sequence, ascending, each with whether its decompression failed. `gone`: those considered as discarded because of an SN gap report, which have not been received either.
 From: 38.323 5.4.1, 38.323 6.2.3.1 -/
 structure StatusContent where
   fmc : Nat
@@ -225,13 +225,13 @@ abbrev bitmapSaysReceived : Rule StatusContent where
   broken_ok := by decide +kernel
 def bitmapSaysReceived.watch : Watch bitmapSaysReceived where read := observe (atOnce Moment.statusContents)
 
-/-- A bit of the Bitmap is 0 for an SDU that has not been received. -/
+/-- A bit of the Bitmap is 0 for an SDU that has not been received, one that an SN gap report said discarded included. -/
 abbrev bitmapSaysMissing : Rule StatusContent where
   sources := [⟨"38.323", "5.4.1"⟩, ⟨"38.323", "6.3.10"⟩]
   strength := .must
   actors := ["receiving PDCP entity"]
   applies x := x.deliv < x.next
-  demands x := ∀ s ∈ bitmapSays x.fmc x.bitmap, (∀ t ∈ x.stored, t.1 ≠ s.1) ∧ s.1 ∉ x.gone → s.2 = false
+  demands x := ∀ s ∈ bitmapSays x.fmc x.bitmap, (∀ t ∈ x.stored, t.1 ≠ s.1) → s.2 = false
   respected := { fmc := 5, bitmap := [0x40], deliv := 5, next := 9, stored := [(7, false), (8, true)] }
   broken := { fmc := 5, bitmap := [0xc0], deliv := 5, next := 9, stored := [(7, false), (8, true)] }
   respected_ok := by decide +kernel

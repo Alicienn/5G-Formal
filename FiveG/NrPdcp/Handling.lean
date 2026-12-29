@@ -266,6 +266,19 @@ abbrev snLengths : Rule PdcpConfig where
   broken_ok := by decide +kernel
 def snLengths.watch : Watch snLengths where read := observe (atOnce Moment.configGiven)
 
+/-- The length of the CID field of EHC, as configured by upper layers, is 7 bits or 15 bits. -/
+abbrev ehcCidLengths : Rule PdcpConfig where
+  sources := [⟨"38.323", "A.2.2.2"⟩]
+  strength := .must
+  actors := ["upper layers"]
+  applies x := (x.bearer = .drb ∨ x.bearer = .mrb) ∧ (x.ehcSend = true ∨ x.ehcReceive = true)
+  demands x := x.ehcCidBits = 7 ∨ x.ehcCidBits = 15
+  respected := { bearer := .drb, ehcSend := true, ehcCidBits := 15 }
+  broken := { bearer := .drb, ehcSend := true, ehcCidBits := 8 }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def ehcCidLengths.watch : Watch ehcCidLengths where read := observe (atOnce Moment.configGiven)
+
 /-- It has 12 bits for SRBs, sidelink ones included, and for sidelink DRBs for groupcast and broadcast. -/
 abbrev shortSnForSrbs : Rule PdcpConfig where
   sources := [⟨"38.323", "6.3.2"⟩, ⟨"38.323", "6.2.2.1"⟩, ⟨"38.323", "6.2.2.4"⟩, ⟨"38.323", "6.2.2.5"⟩]
@@ -759,6 +772,30 @@ abbrev releaseForgetsAll : Rule LeftToSend where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def releaseForgetsAll.watch : Watch releaseForgetsAll where read := observe (atOnce Moment.leftToSend)
+
+/-- How many received SDUs and PDUs the receiving side still stores after a re-establishment.
+From: 38.323 5.1.2 -/
+structure LeftReceived where
+  occasion : ResetOccasion
+  bearer : BearerKind
+  number : Nat
+deriving DecidableEq
+def Moment.leftReceived (b : Moment) : List LeftReceived := match b.act.resetOccasion with
+  | some o => b.notes.filterMap fun | .storesInAll n => some ⟨o, b.after.config.bearer, n⟩ | _ => none
+  | none => []
+
+/-- At a re-establishment, for an SRB, the receiving PDCP entity discards all stored PDCP SDUs and PDUs. -/
+abbrev srbForgetsReceived : Rule LeftReceived where
+  sources := [⟨"38.323", "5.1.2"⟩]
+  strength := .must
+  actors := ["receiving PDCP entity"]
+  applies x := x.occasion = .reestablishment ∧ x.bearer.isSrb = true
+  demands x := x.number = 0
+  respected := ⟨.reestablishment, .srb, 0⟩
+  broken := ⟨.reestablishment, .srb, 1⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def srbForgetsReceived.watch : Watch srbForgetsReceived where read := observe (atOnce Moment.leftReceived)
 
 /-- At a suspend, the transmitting PDCP entity discards all stored PDCP PDUs. -/
 abbrev suspendForgetsPdus : Rule LeftToSend where

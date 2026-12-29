@@ -20,7 +20,7 @@ def srbPdu (sn : Nat) (data : Octets) : Octets := dataPdu anSrb 12 sn data
 def sendingScenario : List Event :=
   story 1 "UE DRB1" [.configured { aDrb with security := bothFunctions, discardTimer := true, lowImportanceTimer := true, sdapSend := true, sdapReceive := true }, .exists_ true, .initially .txNext 0, .initially .rxNext 0, .initially .rxDeliv 0,
     .maintains CountVariable.all, .maintainsTimers PdcpTimer.all, .serves 1 1,
-    .sduFromAbove 1 [0x81, 2, 3] {}, .timerOf 1 (some .discard), .associates 1 0, .has .txNext 1, .submits 0 (drbPdu 0 [0x81, 2, 3] [9, 9, 9, 9]), .carries 1, .processes [.integrity, .ciphering], upCiphering 0 0 9 1, upIntegrity 0 0 9,
+    .sduFromAbove 1 [0x81, 2, 3] {}, .timerOf 1 (some .discard), .associates 1 0, .has .txNext 1, .submits 0 (drbPdu 0 [0x81, 2, 3] [9, 9, 9, 9]), .carries 1, .processes [.integrity, .ciphering], upCiphering 0 0 9 1, upIntegrity 0 0 9, .computesMacI [9, 9, 9, 9],
     .lowImportanceDiscard true, .sduFromAbove 2 [0x81, 5] { pduSet := some 1, lowImportance := true }, .timerOf 2 (some .discardLowImportance), .restartsTimerOf 1 false, .submits 0 (drbPdu 1 [0x81, 5] [9, 9, 9, 8]), .has .txNext 2,
     .sduFromAbove 3 [0x05] { sdapControl := true }, .timerOf 3 (some .discard), .submits 0 (drbPdu 2 [0x05] [9, 9, 9, 7]), upCiphering 2 0 7 1, .settled]
   ++ story 101 "UE SRB1" [.configured anSrb, .initially .txNext 0, .sduFromAbove 1 [1, 2] {}, .timerOf 1 none, .submits 0 (srbPdu 0 [1, 2]), .protects .integrity none, .settled]
@@ -37,7 +37,8 @@ def sendingSubject : Subject where
     ⟨maintainsDiscardTimers.watch⟩, ⟨maintainsReordering.watch⟩, ⟨variableIn32Bits.watch⟩, ⟨txNextFromZero.watch⟩, ⟨rxNextFromZero.watch⟩, ⟨rxDelivFromZero.watch⟩,
     ⟨establishes.watch⟩, ⟨sduSize.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmitsBeforeNew.watch⟩,
     ⟨waitingGoInOrder.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨incrementsTxNext.watch⟩, ⟨startsLowImportanceTimer.watch⟩, ⟨startsDiscardTimer.watch⟩, ⟨startsNoDiscardTimer.watch⟩,
-    ⟨timerNotRestarted.watch⟩, ⟨toTheOnlyOne.watch⟩]
+    ⟨timerNotRestarted.watch⟩, ⟨toTheOnlyOne.watch⟩,
+    ⟨macIsCalculated.watch⟩]
   scenario := sendingScenario
   together := Or.inr (by decide +kernel)
 
@@ -111,16 +112,16 @@ def gapReceptionSubject : Subject where
   scenario := gapReceptionScenario
   together := Or.inr (by decide +kernel)
 
-/-- Three SDUs were submitted, the first confirmed; one more came. The entity is re-established and sends its status report, the SDUs from the first not confirmed, then the new ones. -/
+/-- Three SDUs were submitted, the first confirmed; one more got its COUNT and was not submitted. The entity is re-established and sends its status report, the SDUs from the first not confirmed, then a new one. -/
 def amReestablishmentScenario : List Event :=
-  story 1 "UE DRB1" [.configured { aDrb with statusReport := true, rohcSend := some {}, rohcReceive := some {}, ehcReceive := false, security := bothFunctions }, .largeCids false, .segmentsRohc false, .usesProfile 1, .contexts .rohcSend 3,
+  story 1 "UE DRB1" [.configured { aDrb with statusReport := true, rohcSend := some {}, rohcReceive := some {}, ehcReceive := false, security := bothFunctions }, .largeCids false, .segmentsRohc false, .usesProfile 1, .usesCid 3, .contexts .rohcSend 3,
     .sduFromAbove 1 [1] {}, .submits 0 (drbPdu 0 [31] [9, 9, 9, 9]), .carries 1, .processes [.rohc, .integrity, .ciphering], .sduFromAbove 2 [2] {}, .submits 0 (drbPdu 1 [32] [9, 9, 9, 9]), .carries 2,
     .sduFromAbove 3 [3] {}, .submits 0 (drbPdu 2 [33] [9, 9, 9, 9]), .carries 3, .confirmed 0 1, .confirmed 0 3,
-    .receives 0 (drbPdu 0 [41] [9, 9, 9, 9]), .decompressesTo [5], .processes [.ciphering, .integrity, .rohc], .delivers [5], .receives 0 (drbPdu 2 [42] [9, 9, 9, 9]), .decompressesTo [6], .starts, .sduFromAbove 4 [4] {},
+    .receives 0 (drbPdu 0 [41] [9, 9, 9, 9]), .decompressesTo [5], .processes [.ciphering, .integrity, .rohc], .delivers [5], .receives 0 (drbPdu 2 [42] [9, 9, 9, 9]), .processes [.ciphering, .integrity], .decompressesTo [6], .starts, .sduFromAbove 4 [4] {}, .associates 4 3,
     .reestablishmentAsked { aDrb with statusReport := true, rohcSend := some {}, rohcReceive := some {}, security := ⟨some ⟨1, 3⟩, some ⟨2, 4⟩⟩ },
-    .resets .rohcSend true, .resets .rohcReceive true, .rohcIn true .ir true, .rohcIn false .nc true, .decompressesStored .rohcReceive true, .initially .txNext 3, .initially .rxNext 3, .initially .rxDeliv 1, .runs true, .triggers .status true,
+    .resets .rohcSend true, .resets .rohcReceive true, .rohcIn true .ir true, .rohcIn false .nc true, .decompressesStored .rohcReceive true, .initially .txNext 4, .initially .rxNext 3, .initially .rxDeliv 1, .runs true, .triggers .status true,
     .submits 0 (statusReport 1 [true]), .submits 0 (drbPdu 1 [32] [8, 8, 8, 8]), .carries 2, .protects .ciphering (some ⟨⟨1, 3⟩, .upEnc, 1, 0, 0, 2, 7⟩), .processes [.rohc, .integrity, .ciphering],
-    .submits 0 (drbPdu 2 [33] [8, 8, 8, 8]), .carries 3, .submits 0 (drbPdu 3 [34] [8, 8, 8, 8]), .carries 4, .settled]
+    .submits 0 (drbPdu 2 [33] [8, 8, 8, 8]), .carries 3, .submits 0 (drbPdu 3 [34] [8, 8, 8, 8]), .carries 4, .sduFromAbove 5 [5] {}, .submits 0 (drbPdu 4 [35] [8, 8, 8, 8]), .carries 5, .settled]
   ++ story 101 "UE DRB2" [.configured { aDrb with ehcSend := true, ehcReceive := true, udc := none, continueRohc := true }, .reestablishmentAsked { aDrb with ehcSend := true, ehcReceive := true },
     .resets .ehcSend true, .resets .ehcReceive true, .decompressesStored .ehcReceive true, .settled,
     .reestablishmentAsked { aDrb with ehcSend := true, ehcReceive := true, rohcSend := some {}, rohcReceive := some {}, continueRohc := true, continueEhcSend := true, continueEhcReceive := true },
@@ -140,7 +141,8 @@ def amReestablishmentSubject : Subject where
     ⟨startsReordering.watch⟩, ⟨amDrbTriggersStatus.watch⟩, ⟨statusComesFirst.watch⟩, ⟨statusIsSubmitted.watch⟩, ⟨fmcIsRxDeliv.watch⟩, ⟨bitmapReachesLastReceived.watch⟩,
     ⟨bitmapSaysReceived.watch⟩, ⟨bitmapSaysMissing.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsInOrder.watch⟩,
     ⟨resubmitsBeforeNew.watch⟩, ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨waitingGoInOrder.watch⟩, ⟨confirmedIsNotSentAgain.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨reestablishmentSendsAgain.watch⟩,
-    ⟨toTheOnlyOne.watch⟩]
+    ⟨toTheOnlyOne.watch⟩,
+    ⟨rohcCidWithinMax.watch⟩]
   scenario := amReestablishmentScenario
   together := Or.inr (by decide +kernel)
 
@@ -150,7 +152,7 @@ def resetScenario : List Event :=
     .receives 1 (drbPdu 1 [7]), .starts, .receives 1 (drbPdu 3 [8]), .runs true,
     .reestablishmentAsked { aDrb with am := false, links := [{ kind := .umTransmitting }, { kind := .umReceiving }] }, .initially .txNext 0, .initially .rxNext 0, .initially .rxDeliv 0, .stops, .delivers [7], .delivers [8], .restartsTimerOf 2 false,
     .submits 0 (drbPdu 0 [2]), .submits 0 (drbPdu 1 [3]), .settled]
-  ++ story 101 "UE SRB1" [.configured anSrb, .sduFromAbove 1 [1] {}, .submits 0 (srbPdu 0 [1]), .sduFromAbove 2 [2] {}, .receives 0 (srbPdu 1 [7]), .starts, .reestablishmentAsked anSrb, .initially .txNext 0, .initially .rxNext 0, .initially .rxDeliv 0, .keepsInAll 0, .stops,
+  ++ story 101 "UE SRB1" [.configured anSrb, .sduFromAbove 1 [1] {}, .submits 0 (srbPdu 0 [1]), .sduFromAbove 2 [2] {}, .receives 0 (srbPdu 1 [7]), .starts, .reestablishmentAsked anSrb, .initially .txNext 0, .initially .rxNext 0, .initially .rxDeliv 0, .keepsInAll 0, .storesInAll 0, .stops,
     .sduFromAbove 3 [3] {}, .submits 0 (srbPdu 0 [3]), .settled, .releaseAsked, .keepsInAll 0, .exists_ false, .remaining 3 1, .exists_ false]
   ++ story 201 "UE DRB2" [.configured aDrb, .sduFromAbove 1 [1] {}, .submits 0 (drbPdu 0 [1]), .sduFromAbove 2 [2] {}, .submits 0 (drbPdu 1 [2]), .confirmed 0 1, .receives 0 (drbPdu 1 [7]), .starts,
     .suspendAsked, .keepsPdus 0, .initially .txNext 0, .initially .rxNext 0, .initially .rxDeliv 0, .stops, .delivers [7], .reestablishmentAsked aDrb, .initially .txNext 0, .submits 0 (drbPdu 0 [2]), .sduFromAbove 3 [3] {}, .submits 0 (drbPdu 1 [3]), .settled,
@@ -166,7 +168,8 @@ def resetSubject : Subject where
     ⟨suspendResetsTxNext.watch⟩, ⟨suspendResetsReceive.watch⟩, ⟨reestablishDelivers.watch⟩, ⟨suspendDelivers.watch⟩, ⟨releaseDelivers.watch⟩, ⟨otherwiseKeepsStored.watch⟩,
     ⟨resetStopsReordering.watch⟩, ⟨sduSize.watch⟩, ⟨storesTheOthers.watch⟩, ⟨deliversNothingEarly.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨keepsReordering.watch⟩,
     ⟨startsReordering.watch⟩, ⟨startsReorderingOnlyThen.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmitsBeforeNew.watch⟩, ⟨waitingGoInOrder.watch⟩,
-    ⟨confirmedIsNotSentAgain.watch⟩, ⟨resetIsNotSent.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨associatesTxNext.watch⟩, ⟨timerNotRestarted.watch⟩, ⟨toTheOnlyOne.watch⟩]
+    ⟨confirmedIsNotSentAgain.watch⟩, ⟨resetIsNotSent.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨associatesTxNext.watch⟩, ⟨timerNotRestarted.watch⟩, ⟨toTheOnlyOne.watch⟩,
+    ⟨srbForgetsReceived.watch⟩]
   scenario := resetScenario
   together := Or.inr (by decide +kernel)
 
@@ -219,7 +222,8 @@ def dapsSubject : Subject where
     ⟨volumeHasNothingElse.watch⟩, ⟨volumeToSource.watch⟩, ⟨volumeNotToTarget.watch⟩, ⟨volumeToTarget.watch⟩, ⟨feedbackVolumeToSource.watch⟩, ⟨carriesGivenSdu.watch⟩,
     ⟨newPduHasNextSn.watch⟩, ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsInOrder.watch⟩, ⟨resubmitsBeforeNew.watch⟩, ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨waitingGoInOrder.watch⟩,
     ⟨sendsEverySdu.watch⟩, ⟨switchingSendsAgain.watch⟩, ⟨associatesTxNext.watch⟩, ⟨incrementsTxNext.watch⟩, ⟨toTheOnlyOne.watch⟩, ⟨dapsSource.watch⟩,
-    ⟨dapsTarget.watch⟩, ⟨dapsSourceControl.watch⟩, ⟨dapsTargetControl.watch⟩]
+    ⟨dapsTarget.watch⟩, ⟨dapsSourceControl.watch⟩, ⟨dapsTargetControl.watch⟩,
+    ⟨compressorFollowsSwitching.watch⟩, ⟨feedbackHasItsType.watch⟩]
   scenario := dapsScenario
   together := Or.inr (by decide +kernel)
 
@@ -239,7 +243,7 @@ def splitSubject : Subject where
   scenario := splitScenario
   together := Or.inr (by decide +kernel)
 
-/-- Duplication is active for an SRB; for a DRB, it is activated and deactivated for the bearer and for RLC entities. -/
+/-- Duplication is active for an SRB; for a DRB, it is activated and deactivated for the bearer and for RLC entities; for another, RRC gives its state in a reconfiguration. -/
 def duplicationScenario : List Event :=
   story 1 "UE SRB1" [.configured { anSrb with duplication := true, links := twoAm }, .duplicates true [1], .sduFromAbove 1 [1] {}, .submits 0 (srbPdu 0 [1]), .submits 1 (srbPdu 0 [1]), .confirmed 0 1, .tells 1 (.discard 1) true, .tells 0 (.discard 1) false, .settled]
   ++ story 101 "UE DRB1" [.configured { aDrb with duplication := true, statusReport := true, links := [{ kind := .am }, { kind := .am }, { kind := .am }] }, .sduFromAbove 1 [1] {}, .submits 0 (drbPdu 0 [1]), .duplicates false [],
@@ -247,6 +251,8 @@ def duplicationScenario : List Event :=
     .sduFromAbove 2 [2] {}, .submits 0 (drbPdu 1 [2]), .submits 1 (drbPdu 1 [2]), .confirmed 1 2, .tells 0 (.discard 2) true,
     .duplicationForLinks true [2], .duplicates true [1, 2], .duplicationForLinks false [1], .duplicates true [2], .tells 1 .discardDuplicates true, .tells 2 .discardDuplicates false, .duplicationForLinks false [2], .duplicates false [], .tells 2 .discardDuplicates true,
     .duplicationForBearer true, .duplicates true [1, 2], .recoveryAsked [], .submits 0 (statusReport 0 []), .duplicationForBearer false, .duplicates false [], .tells 1 .discardDuplicates true, .tells 0 .discardDuplicates false, .settled]
+  ++ story 201 "UE DRB2" [.configured { aDrb with duplication := true, links := twoAm }, .sduFromAbove 1 [1] {}, .submits 0 (drbPdu 0 [1]), .reconfigured { aDrb with duplication := true, links := twoAm, duplicationState := [1] }, .sduFromAbove 2 [2] {}, .submits 0 (drbPdu 1 [2]), .submits 1 (drbPdu 1 [2]),
+    .duplicationForBearer false, .reconfigured { aDrb with duplication := true, links := twoAm, duplicationState := [1], outOfOrder := true }, .sduFromAbove 3 [3] {}, .submits 0 (drbPdu 2 [3]), .settled]
 
 def duplicationSubject : Subject where
   title := "NR PDCP: PDCP duplication"
@@ -287,14 +293,14 @@ def multiPathSubject : Subject where
 def sidelinkUnicastScenario : List Event :=
   let drb : PdcpConfig := { bearer := .slDrb, channel := .stch, identity := 36, links := twoAm, security := bothFunctions, rohcSend := some {}, rohcReceive := some {} }
   let srb : PdcpConfig := { bearer := .slSrb1, channel := .scch, identity := 1, security := bothFunctions, sentSecurityCommand := true }
-  story 1 "UE SL-DRB" [.configured drb, .exists_ true, .sduFromAbove 1 [1] {}, .submits 0 (dataPdu drb 12 0 [31] [9, 9, 9, 9] .ip 77), .carries 1, .processes [.rohc, .integrity, .ciphering], .protects .ciphering (some ⟨⟨1, 1⟩, .nrpek, 0, 4, 0, 4, 9⟩), .protects .integrity (some ⟨⟨2, 2⟩, .nrpik, 0, 4, 0, 0, 5⟩),
+  story 1 "UE SL-DRB" [.configured drb, .exists_ true, .sessionIs 77, .sduFromAbove 1 [1] {}, .submits 0 (dataPdu drb 12 0 [31] [9, 9, 9, 9] .ip 77), .carries 1, .processes [.rohc, .integrity, .ciphering], .protects .ciphering (some ⟨⟨1, 1⟩, .nrpek, 0, 4, 0, 4, 9⟩), .protects .integrity (some ⟨⟨2, 2⟩, .nrpik, 0, 4, 0, 0, 5⟩),
     .submits 1 (dataPdu drb 12 0 [31] [9, 9, 9, 9] .ip 77), .confirmed 0 1, .tells 1 (.discard 1) true, .sduFromAbove 2 [2] { type := .ethernet, carriesIp := false }, .submits 0 (dataPdu drb 12 1 [2] [9, 9, 9, 9] .ethernet 77), .carries 2, .processes [.integrity, .ciphering], .submits 1 (dataPdu drb 12 1 [2] [9, 9, 9, 9] .ethernet 77), .carries 2,
     .receives 0 (dataPdu drb 12 0 [41] [9, 9, 9, 9] .ip 78), .processes [.ciphering, .integrity, .rohc], .decompressesTo [5], .delivers [5], .receives 0 (dataPdu drb 12 1 [6] [9, 9, 9, 9] .arp 78), .processes [.ciphering, .integrity], .decompressesTo [6], .delivers [6],
     .receives 0 (dataPdu drb 12 2 [6] [9, 9, 9, 9] .arp 5), .sessionUnknown, .discards, .receives 0 (dataPdu drb 12 3 [6] [9, 9, 9, 9] .ip 78), .decompressesTo [8],
     .reestablishmentAsked drb, .decompressesStored .rohcReceive true, .triggers .status true, .submits 1 (statusReport 2 [true]), .submits 0 (dataPdu drb 12 1 [2] [9, 9, 9, 9] .ethernet 77), .carries 2, .submits 1 (dataPdu drb 12 1 [2] [9, 9, 9, 9] .ethernet 77), .settled]
-  ++ story 101 "UE SL-SRB1" [.configured srb, .sduFromAbove 1 [1] { securityCommand := true }, .submits 0 (dataPdu srb 12 0 [1] [9, 9, 9, 9] .ip 77), .protects .ciphering none, .protects .integrity (some ⟨⟨2, 2⟩, .nrpik, 0, 1, 1, 0, 5⟩), .settled,
+  ++ story 101 "UE SL-SRB1" [.configured srb, .sessionIs 77, .sduFromAbove 1 [1] { securityCommand := true }, .submits 0 (dataPdu srb 12 0 [1] [9, 9, 9, 9] .ip 77), .protects .ciphering none, .protects .integrity (some ⟨⟨2, 2⟩, .nrpik, 0, 1, 1, 0, 5⟩), .settled,
     .receives 0 (dataPdu srb 12 0 [2] [9, 9, 9, 9] .ip 77), .protects .integrity (some ⟨⟨2, 2⟩, .nrpik, 0, 1, 0, 0, 5⟩), .delivers [2], .saysMessageType]
-  ++ story 201 "UE SL-SRB0" [.configured { bearer := .slSrb0, channel := .scch }, .receives 0 (dataPdu { bearer := .slSrb0 } 12 0 [1]), .exists_ true, .protects .ciphering none, .delivers [1]]
+  ++ story 201 "UE SL-SRB0" [.configured { bearer := .slSrb0, channel := .scch }, .receives 0 (dataPdu { bearer := .slSrb0 } 12 0 [1]), .exists_ true, .protects .ciphering none, .protects .integrity none, .delivers [1]]
   ++ story 301 "UE SL-DRB2" [.configured { bearer := .slDrb, channel := .stch, relay := .u2u, pc5Index := 35, links := [{ kind := .srap }], sendBits := 18, receiveBits := 18, security := ⟨none, some ⟨2, 2⟩⟩ }, .sduFromAbove 1 [1] {},
     .submits 0 (dataPdu { bearer := .slDrb } 18 0 [1] [9, 9, 9, 9] .ip 77), .protects .integrity (some ⟨⟨2, 2⟩, .nrpik, 0, 3, 0, 0, 6⟩), .settled]
   ++ story 401 "UE SL-DRB3" [.configured { bearer := .slDrb, channel := .stch, unprotected := true }, .sduFromAbove 1 [1] {}, .submits 0 (dataPdu { bearer := .slDrb } 12 0 [1]), .settled]
@@ -313,7 +319,8 @@ def sidelinkUnicastSubject : Subject where
     ⟨sidelinkTriggersStatus.watch⟩, ⟨statusComesFirst.watch⟩, ⟨statusIsSubmitted.watch⟩, ⟨fmcIsRxDeliv.watch⟩, ⟨bitmapReachesLastReceived.watch⟩, ⟨bitmapSaysReceived.watch⟩,
     ⟨bitmapSaysMissing.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsInOrder.watch⟩, ⟨resubmitsBeforeNew.watch⟩,
     ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨waitingGoInOrder.watch⟩, ⟨confirmedIsNotSentAgain.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨reestablishmentSendsAgain.watch⟩, ⟨toTheOnlyOne.watch⟩,
-    ⟨sidelinkDuplicates.watch⟩, ⟨sidelinkControlToOne.watch⟩, ⟨confirmedDiscardsDuplicates.watch⟩]
+    ⟨sidelinkDuplicates.watch⟩, ⟨sidelinkControlToOne.watch⟩, ⟨confirmedDiscardsDuplicates.watch⟩,
+    ⟨protectedHasSession.watch⟩, ⟨sidelinkSrb0NotProtected.watch⟩]
   scenario := sidelinkUnicastScenario
   together := Or.inr (by decide +kernel)
 
@@ -362,7 +369,8 @@ def ehcScenario : List Event :=
     .receives 0 (drbPdu 0 (2 :: h ++ [7])), .processes [.ciphering, .ehc], .contexts .ehcReceive 1, .delivers (h ++ [7]), .submits 0 (feedbackPdu .ehcFeedback [2]), .receives 0 (drbPdu 1 [0x82, 8]), .delivers (h ++ [8]), .settled,
     .feedbackMade .ehcFeedback false [2], .submits 0 (feedbackPdu .ehcFeedback [2]), .settled]
   ++ story 101 "UE DRB2" [.configured both, .newFlow .rohcSend .reusesCid, .sduFromAbove 1 (h ++ [7]) { type := .ethernet, carriesIp := false }, .submits 0 (drbPdu 0 (3 :: h ++ [7])), .carries 1, .processes [.ehc, .ciphering],
-    .receives 0 (drbPdu 0 (0 :: h ++ [7])), .carriesNoIp, .processes [.ciphering, .ehc], .decompressesTo (h ++ [7]), .delivers (h ++ [7]), .givesFeedback .rohcFeedback [1] false, .settled]
+    .receives 0 (drbPdu 0 (0 :: h ++ [7])), .carriesNoIp, .processes [.ciphering, .ehc], .decompressesTo (h ++ [7]), .delivers (h ++ [7]), .givesFeedback .rohcFeedback [1] false,
+    .sduFromAbove 2 (h ++ [6, 5]) { type := .ethernet }, .submits 0 (drbPdu 1 (3 :: h ++ [31, 5])), .carries 2, .rohcHeader [31], .processes [.rohc, .ehc, .ciphering], .receives 0 (feedbackPdu .ehcFeedback [3]), .sduFromAbove 3 (h ++ [6, 4]) { type := .ethernet }, .submits 0 (drbPdu 2 [0x83, 32, 4]), .carries 3, .rohcHeader [32], .settled]
 
 def ehcSubject : Subject where
   title := "NR PDCP: Ethernet header compression"
@@ -374,14 +382,15 @@ def ehcSubject : Subject where
     ⟨ehcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩, ⟨mayUseRohc.watch⟩,
     ⟨mayUseEhc.watch⟩, ⟨snLengths.watch⟩, ⟨oneEhcInstance.watch⟩, ⟨sduSize.watch⟩, ⟨controlPduSize.watch⟩, ⟨storesTheOthers.watch⟩,
     ⟨deliversInOrder.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmitsBeforeNew.watch⟩, ⟨waitingGoInOrder.watch⟩,
-    ⟨sendsEverySdu.watch⟩, ⟨toTheOnlyOne.watch⟩]
+    ⟨sendsEverySdu.watch⟩, ⟨toTheOnlyOne.watch⟩,
+    ⟨sdapHeaderNotCompressed.watch⟩, ⟨ehcCidLengths.watch⟩, ⟨feedbackHasItsType.watch⟩]
   scenario := ehcScenario
   together := Or.inr (by decide +kernel)
 
 /-- The ROHC protocol generates a feedback; another comes. ROHC is configured for the uplink only on a second bearer. -/
 def rohcScenario : List Event :=
   let c : PdcpConfig := { aDrb with rohcSend := some {}, rohcReceive := some {} }
-  story 1 "UE DRB1" [.configured c, .feedbackMade .rohcFeedback false [3, 4], .submits 0 (feedbackPdu .rohcFeedback [3, 4]), .protects .ciphering none, .protects .integrity none, .settled, .receives 0 (feedbackPdu .rohcFeedback [5]), .protects .ciphering none, .givesFeedback .rohcFeedback [5] true, .hasInstances .rohcReceive 1]
+  story 1 "UE DRB1" [.configured c, .feedbackMade .rohcFeedback false [3, 4], .submits 0 (feedbackPdu .rohcFeedback [3, 4]), .feedbackGenerated true, .feedbackFor .rohcReceive, .protects .ciphering none, .protects .integrity none, .settled, .receives 0 (feedbackPdu .rohcFeedback [5]), .feedbackFor .rohcSend, .protects .ciphering none, .givesFeedback .rohcFeedback [5] true, .hasInstances .rohcReceive 1]
   ++ story 101 "UE DRB2" [.configured { aDrb with rohcSend := some {}, uplinkOnlyRohc := true }, .largeCids false]
 
 def rohcSubject : Subject where
@@ -389,20 +398,21 @@ def rohcSubject : Subject where
   members := [⟨profilesSupported.watch⟩, ⟨sameChannelParameters.watch⟩, ⟨onlyUplinkChannel.watch⟩, ⟨largeCidsFollowsMaxCid.watch⟩, ⟨rohcFeedbackSubmitted.watch⟩, ⟨rohcFeedbackDelivered.watch⟩,
     ⟨rohcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨controlNotCiphered.watch⟩, ⟨controlNotProtected.watch⟩, ⟨notAppliedWhenInactive.watch⟩,
     ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩, ⟨mayUseRohc.watch⟩, ⟨snLengths.watch⟩, ⟨oneRohcDecompressor.watch⟩, ⟨controlPduSize.watch⟩,
-    ⟨deliversOnlyWithReason.watch⟩, ⟨toTheOnlyOne.watch⟩]
+    ⟨deliversOnlyWithReason.watch⟩, ⟨toTheOnlyOne.watch⟩,
+    ⟨feedbackOnlyIfGenerated.watch⟩, ⟨feedbackHasItsType.watch⟩, ⟨feedbackForOppositeChannel.watch⟩]
   scenario := rohcScenario
   together := Or.inr (by decide +kernel)
 
 /-- UDC with a dictionary: a compressed SDU, one that is not, a checksum error and the reset that it asks for; then a re-establishment. -/
 def udcScenario : List Event :=
   let c : PdcpConfig := { aDrb with udc := some { bufferSize := 8, dictionary := some [1, 2, 3] } }; let k : Octets := [3, 5]
-  story 1 "UE DRB1" [.configured c, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 1 [6, 7] {}, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .processes [.udc, .ciphering], .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 2 [8] {}, .submits 0 (drbPdu 1 [0, 8]), .carries 2,
+  story 1 "UE DRB1" [.configured c, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 1 [6, 7] {}, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .processes [.udc, .ciphering], .blockGives [6, 7], .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 2 [8] {}, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .rateTooHigh true,
     .receives 0 (udcFeedbackPdu false), .givesFeedback .udcFeedback (udcFeedbackPdu false) true, .resets .udcBuffer false, .receives 0 (udcFeedbackPdu true), .resets .udcBuffer true, .bufferIs [0, 0, 0, 0, 0, 0, 0, 0],
     .sduFromAbove 3 [9] {}, .submits 0 (drbPdu 2 (0xcf :: k)), .carries 3, .settled, .reestablishmentAsked { c with continueUdc := true }, .resets .udcBuffer false, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .submits 0 (drbPdu 2 (0xcf :: k)), .carries 3, .settled,
     .reestablishmentAsked c, .resets .udcBuffer true, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .submits 0 (drbPdu 0 (0xc9 :: k)), .carries 1, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .submits 0 (drbPdu 2 (0x8c :: k)), .carries 3, .settled]
   ++ story 101 "UE DRB2" [.configured { aDrb with udc := some { bufferSize := 4 } }, .bufferIs [0, 0, 0, 0]]
   ++ story 201 "UE DRB3" [.configured { aDrb with udc := some { bufferSize := 2, sipSdp := true, dictionary := some (List.replicate 3468 1) } }, .bufferIs [1, 1]]
-  ++ story 301 "gNB DRB1" [.configured { c with atUe := false }, .submits 0 (udcFeedbackPdu true)]
+  ++ story 301 "gNB DRB1" [.configured { c with atUe := false }, .receives 0 (drbPdu 0 [0x40, 8]), .resets .udcBuffer false, .submits 0 (udcFeedbackPdu true)]
 
 def udcSubject : Subject where
   title := "NR PDCP: uplink data compression"
@@ -413,7 +423,8 @@ def udcSubject : Subject where
     ⟨dcSaysData.watch⟩, ⟨udcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩,
     ⟨mayUseUdc.watch⟩, ⟨snLengths.watch⟩, ⟨otherwiseKeepsStored.watch⟩, ⟨reestablishResetsUdc.watch⟩, ⟨reestablishContinuesUdc.watch⟩, ⟨sduSize.watch⟩,
     ⟨controlPduSize.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsInOrder.watch⟩,
-    ⟨resubmitsBeforeNew.watch⟩, ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨waitingGoInOrder.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨reestablishmentSendsAgain.watch⟩, ⟨toTheOnlyOne.watch⟩]
+    ⟨resubmitsBeforeNew.watch⟩, ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨waitingGoInOrder.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨reestablishmentSendsAgain.watch⟩, ⟨toTheOnlyOne.watch⟩,
+    ⟨udcBlockIsCompressedSdu.watch⟩, ⟨frOnlyWhenCompressed.watch⟩]
   scenario := udcScenario
   together := Or.inr (by decide +kernel)
 
