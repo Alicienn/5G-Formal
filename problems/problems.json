@@ -1846,6 +1846,544 @@
   "why": "The answers are given only for a successful update, a session that cannot be updated and a session not found; a session left unchanged by choice is none of these."
  },
  {
+  "id": "29.244/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 6.2.4.3.2.1"
+  ],
+  "problem": "The sequence number may not be incremented when no information in the OCI IE is modified, but NOTE 1 tells an overloaded UP function that wants to extend the period to send the same parameters with an incremented number.",
+  "quotes": [
+   [
+    "29.244 6.2.4.3.2.1",
+    "shall not be incremented otherwise"
+   ],
+   [
+    "29.244 6.2.4.3.2.1",
+    "even if the parameters within the overload control information have not changed"
+   ]
+  ],
+  "reading": "The rule keeps the normative sentence: same information, same number. A UP function that follows the note breaks it.",
+  "rules": [
+   "FiveG.Pfcp.numberFollowsTheContent"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/2",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 6.2.3.3.2.1",
+   "29.244 6.2.4.3.2.1"
+  ],
+  "problem": "The receiver updates only on a higher sequence number, and yet processes a lower one after a roll-over or a restart. Nothing says how it tells a reset from an old message that comes late.",
+  "quotes": [
+   [
+    "29.244 6.2.3.3.2.1",
+    "be prepared to receive (and process) a Load Control Sequence Number parameter"
+   ]
+  ],
+  "reading": "A lower number is processed only when the sender is known to have reset its numbers; otherwise what is stored stays.",
+  "rules": [
+   "FiveG.Pfcp.newestInformationIsKept",
+   "FiveG.Pfcp.lowerNumberAfterResetIsProcessed"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 6.2.4.2",
+   "29.244 6.2.4.4.2.1"
+  ],
+  "problem": "Signalling its overload is an option of the UP function in 6.2.4.2, an obligation of the overloaded one in 6.2.4.4.2.1.",
+  "quotes": [
+   [
+    "29.244 6.2.4.2",
+    "the UP function may signal its overload"
+   ],
+   [
+    "29.244 6.2.4.4.2.1",
+    "An overloaded UP function shall ask its peers to reduce the number of requests"
+   ]
+  ],
+  "reading": "The option covers a load that grows beyond the capacity or is about to; a UP function that is in overload has to ask for a reduction.",
+  "rules": [
+   "FiveG.Pfcp.mayTellItsLoad",
+   "FiveG.Pfcp.overloadedAsksForReduction"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 6.2.4.4.1"
+  ],
+  "problem": "Throttling is only for requests, as an obligation, and the next sentence only recommends not to throttle responses.",
+  "quotes": [
+   [
+    "29.244 6.2.4.4.1",
+    "Message throttling shall only apply to Request messages"
+   ],
+   [
+    "29.244 6.2.4.4.1",
+    "Response messages should not be throttled"
+   ]
+  ],
+  "reading": "The obligation counts: no response is throttled.",
+  "rules": [
+   "FiveG.Pfcp.onlyRequestsAreThrottled"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 6.2.4.4.1",
+   "29.244 6.2.4.4.2.1"
+  ],
+  "problem": "First the CP function reduces its messages by discarding a fraction of them, then by redirecting or failing its requests. A request that is only discarded would do for the first sentence and not for the second.",
+  "quotes": [
+   [
+    "29.244 6.2.4.4.1",
+    "discarding a fraction of the messages in proportion to the overload level"
+   ],
+   [
+    "29.244 6.2.4.4.2.1",
+    "failing the request and treating it as if it was rejected"
+   ]
+  ],
+  "reading": "A request held back is redirected, or fails as if it had been rejected.",
+  "rules": [
+   "FiveG.Pfcp.throttledRequestsAreRedirectedOrFail"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/6",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 6.2.7.2.1",
+   "29.244 6.2.7.3.1",
+   "29.244 5.18.1"
+  ],
+  "problem": "With the EPFAR feature on both sides, a function that is to release the association may send the preparation flag according to 6.2.7 and 7.4.4.3, and shall according to 5.18.1.",
+  "quotes": [
+   [
+    "29.244 6.2.7.2.1",
+    "the CP function may send a PFCP Association Update Request"
+   ],
+   [
+    "29.244 5.18.1",
+    "shall send a PFCP Association Update Request message with a"
+   ]
+  ],
+  "reading": "An option, as in 6.2.7 and 7.4.4.3.",
+  "rules": [
+   "FiveG.Pfcp.releaseMayBePrepared"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/7",
+  "kind": "gap",
+  "clauses": [
+   "29.244 6.2.7.3.2"
+  ],
+  "problem": "The CP function rejects an Association Update Request for an unknown Node ID and accepts one that it handles successfully. For another failure no cause is asked for.",
+  "quotes": [
+   [
+    "29.244 6.2.7.3.2",
+    "an appropriate error cause if the Node ID is not known by the CP"
+   ]
+  ],
+  "reading": "An error cause whenever the request could not be handled: the successful one is tied to success.",
+  "rules": [
+   "FiveG.Pfcp.causeTellsTheOutcome",
+   "FiveG.Pfcp.unknownNodeIsRefused"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 6.2.6.2.2",
+   "29.244 7.4.4.1.1",
+   "29.244 7.4.4.2"
+  ],
+  "problem": "The setup messages of the UP function shall include its Operator Configurable UPF Capabilities, if any, according to 6.2.6; in the tables this IE is optional and may be present.",
+  "quotes": [
+   [
+    "29.244 6.2.6.2.2",
+    "information about the supported Operator configurable UPF capabilities if any"
+   ],
+   [
+    "29.244 7.4.4.2",
+    "This IE may be present if the UP function sends this message"
+   ]
+  ],
+  "reading": "Optional, as in the tables.",
+  "rules": [
+   "FiveG.Pfcp.optionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/9",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.4.4.1.1",
+   "29.244 7.2.3.2"
+  ],
+  "problem": "The PFCPASReq-Flags, PFCPASRsp-Flags and PFCPAUReq-Flags are optional in the tables, with a condition under which they shall be included.",
+  "quotes": [
+   [
+    "29.244 7.4.4.1.1",
+    "This IE shall be included if at least one of the flags is set to"
+   ]
+  ],
+  "reading": "Conditional: present when a flag is to be 1.",
+  "rules": [
+   "FiveG.Pfcp.conditionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/10",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.4.4.1.3",
+   "29.244 7.2.3.2"
+  ],
+  "problem": "IEs marked conditional whose text is only an option or gives no condition: the threshold IEs and the Remote GTP-U Peer here, the control information in 7.4.4.1.1 and 7.4.4.2, the Application ID's PFDs in 7.4.3.1, the Start Time in 7.4.5.1.5 and 7.4.5.1.8, the identifiers in 7.4.7.1.",
+  "quotes": [
+   [
+    "29.244 7.4.4.1.3",
+    "This IE may be present if the QoS Report Trigger indicates reporting based on thresholds"
+   ],
+   [
+    "29.244 7.4.5.1.5",
+    "timestamp when the collection of the information in this report was started"
+   ]
+  ],
+  "reading": "Optional.",
+  "rules": [
+   "FiveG.Pfcp.optionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/11",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.4.7.1"
+  ],
+  "problem": "The PFCP Session Change Info names sessions by FQ-CSID, Group Id or CP IP address, all three marked conditional without a condition. Nothing says that one has to be there, nor what an IE with several kinds means for a session that only one of them names.",
+  "quotes": [
+   [
+    "29.244 7.4.7.1",
+    "identified by either FQ-CSID(s) or Group Id(s), or the CP IP Address in their F-SEIDs"
+   ]
+  ],
+  "reading": "A session is concerned when any of the identifiers names it.",
+  "rules": [
+   "FiveG.Pfcp.reportsGoToTheAlternative"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/12",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.4.4.1.3",
+   "29.244 7.4.5.1.8",
+   "29.244 7.4.3.1"
+  ],
+  "problem": "Obligations that stand only in NOTEs of tables: a GTP-U peer or an interface type, a measurement or a failure, PFD properties with several values only with the PFDE feature, and the Recovery Time Stamp to ignore (7.4.4.1.1, 7.4.4.2).",
+  "quotes": [
+   [
+    "29.244 7.4.4.1.3",
+    "At least one Remote GTP-U Peer IE or GTP-U Path Interface Type IE"
+   ],
+   [
+    "29.244 7.4.3.1",
+    "shall only provision a PFD Contents including a property with multiple values if"
+   ]
+  ],
+  "reading": "No rule: a note asks for nothing.",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 6.2.3.1",
+   "29.244 6.2.4.1",
+   "29.244 7.5.3.3",
+   "29.244 7.5.3.4",
+   "29.244 8.2.58"
+  ],
+  "problem": "Load and overload control are defined over Sxa, Sxb, Sxc and N4, but the tables of the LCI and OCI IEs and the feature flags LOAD and OVRL also apply to N4mb.",
+  "quotes": [
+   [
+    "29.244 6.2.3.1",
+    "optional feature defined over the Sxa, Sxb, Sxc and N4 reference points"
+   ]
+  ],
+  "reading": "The tables count: the IEs are allowed over N4mb.",
+  "rules": [
+   "FiveG.Pfcp.noElementWhereNotApplicable"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/14",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.4.5.1.7",
+   "29.244 7.4.5.1.1"
+  ],
+  "problem": "The content of the Peer UP Restart Report applies to N4mb, but the report itself does not in the table of the request.",
+  "quotes": [
+   [
+    "29.244 7.4.5.1.7",
+    "the IP address of the remote GTP-U peer which has restarted"
+   ]
+  ],
+  "reading": "The report is not sent over N4mb.",
+  "rules": [
+   "FiveG.Pfcp.noElementWhereNotApplicable"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/15",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.4.4.3.1",
+   "29.244 7.4.4.1.1"
+  ],
+  "problem": "An S-NSSAI may be in the UE IP Address Usage Information over Sxb, but not in the UE IP address Pool Information over Sxb.",
+  "quotes": [
+   [
+    "29.244 7.4.4.3.1",
+    "it shall indicate the S-NSSAI for which the UE IP addresses usage information is reported"
+   ]
+  ],
+  "reading": "Each table as it stands.",
+  "rules": [
+   "FiveG.Pfcp.noElementWhereNotApplicable"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/16",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.246",
+   "29.244 7.4.4.1.4"
+  ],
+  "problem": "The SMF sets one and only one bit in an N6 Delay Measurement Protocols IE, but in the control information this IE says which protocols the endpoints support, and may be there several times: one IE for each protocol, or one bit at fault.",
+  "quotes": [
+   [
+    "29.244 8.2.246",
+    "One and only one bit shall be set to"
+   ],
+   [
+    "29.244 7.4.4.1.4",
+    "may be present to represent multiple supported measurement protocols"
+   ]
+  ],
+  "reading": "Several IEs are allowed; the content of the IE is not judged here.",
+  "rules": [
+   "FiveG.Pfcp.severalElementsAllowed"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/17",
+  "kind": "reference",
+  "clauses": [
+   "29.244 8.2.135",
+   "29.244 8.1.2"
+  ],
+  "problem": "The figure gives the CP PFCP Entity IP Address the IE type 135; the table of IE types gives it 185.",
+  "quotes": [
+   [
+    "29.244 8.2.135",
+    "Type = 135 (decimal)"
+   ]
+  ],
+  "reading": "185.",
+  "rules": [
+   "FiveG.Pfcp.sessionsAreRetainedOnRequest"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/18",
+  "kind": "reference",
+  "clauses": [
+   "29.244 7.4.7.2"
+  ],
+  "problem": "The table of the PFCP Session Set Modification Response is numbered 7.4.2.2-1.",
+  "quotes": [
+   [
+    "29.244 7.4.7.2",
+    "Table 7.4.2.2-1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/19",
+  "kind": "reference",
+  "clauses": [
+   "29.244 7.4.4.3.1"
+  ],
+  "problem": "The text sends the reader to a figure for what is a table; 7.5.3.3 does the same.",
+  "quotes": [
+   [
+    "29.244 7.4.4.3.1",
+    "shall be encoded as shown in Figure 7.4.4.3.1-1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/20",
+  "kind": "reference",
+  "clauses": [
+   "29.244 7.4.4.2",
+   "29.244 7.4.4.3"
+  ],
+  "problem": "Notes and references do not match: the Recovery Time Stamp refers to NOTE 1 and the Packet Inspection functionality to NOTE 2, but the table of the setup response has one note without number, about the first.",
+  "quotes": [
+   [
+    "29.244 7.4.4.2",
+    "shall ignore the Recovery Timestamp received in PFCP Association Setup Response message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/21",
+  "kind": "wording",
+  "clauses": [
+   "29.244 6.2.7.3.1",
+   "29.244 7.4.4.3",
+   "29.244 5.18.1"
+  ],
+  "problem": "The flag PARPS has two names, with and without the word Start at the end.",
+  "quotes": [
+   [
+    "29.244 6.2.7.3.1",
+    "PFCP Association Release Preparation"
+   ],
+   [
+    "29.244 7.4.4.3",
+    "PFCP Association Release Preparation Start"
+   ]
+  ],
+  "reading": "One flag.",
+  "rules": [
+   "FiveG.Pfcp.releaseMayBePrepared"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/22",
+  "kind": "wording",
+  "clauses": [
+   "29.244 6.2.4.3.3"
+  ],
+  "problem": "The sender may put the OCI IE in a subset of the messages: said in the list, and again after it.",
+  "quotes": [
+   [
+    "29.244 6.2.4.3.3",
+    "may include the OCI IE in a subset of the messages"
+   ]
+  ],
+  "reading": "Once.",
+  "rules": [
+   "FiveG.Pfcp.waysOfInclusion"
+  ],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/23",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.4.5.1.7"
+  ],
+  "problem": "An editor's mark is left at the end of the clause.",
+  "quotes": [
+   [
+    "29.244 7.4.5.1.7",
+    "Next Change"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 6.2 and 7.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.281/1",
   "kind": "contradiction",
   "clauses": [
@@ -4549,6 +5087,591 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/37",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.4.2.2",
+   "38.413 9.3.4.11"
+  ],
+  "problem": "For indirect inter-system data forwarding, the DL Forwarding UP TNL Information IE is asked for in the PDU Session Resource Setup Response Transfer IE of the HANDOVER REQUEST ACKNOWLEDGE, which has no such IE: the list of admitted PDU sessions has the Handover Request Acknowledge Transfer IE.",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "IE in the PDU Session Resource Setup Response Transfer IE for that PDU session"
+   ]
+  ],
+  "reading": "The IE is expected in the Handover Request Acknowledge Transfer IE.",
+  "rules": [
+   "FiveG.Ngap.includesWhatIsDue"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/38",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.4.2.2",
+   "38.413 9.2.3.5"
+  ],
+  "problem": "The PDU Session Resource Admitted List IE is also called PDU Session Resources Admitted List IE.",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "within the PDU Session Resources Admitted List IE of the HANDOVER REQUEST ACKNOWLEDGE message"
+   ]
+  ],
+  "reading": "The name of the table is taken.",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/39",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.4.2.2",
+   "38.413 9.2.3.4"
+  ],
+  "problem": "Two IEs are placed within the Handover Request Transfer IE. This is a row of the message that contains the PDU Session Resource Setup Request Transfer IE, where the IEs are.",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "Data Forwarding Not Possible IE associated with a given PDU session"
+   ]
+  ],
+  "reading": "The IEs are read in the PDU Session Resource Setup Request Transfer IE, inside this row.",
+  "rules": [
+   "FiveG.Ngap.mayIncludeOrOmit"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/40",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.4.1.2",
+   "38.413 9.3.1.30"
+  ],
+  "problem": "The list of the MBS sessions in the target container is called MBS Session Information Target to Source List IE; the container has the MBS Active Session Information Target to Source List IE.",
+  "quotes": [
+   [
+    "38.413 8.4.1.2",
+    "contained in the MBS Session Information Target to Source List IE"
+   ]
+  ],
+  "reading": "The name of the container is taken.",
+  "rules": [
+   "FiveG.Ngap.actsOnMobility",
+   "FiveG.Ngap.mayUseIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/41",
+  "kind": "reference",
+  "clauses": [
+   "38.413 9.2.3.2",
+   "38.413 9.3.1.22"
+  ],
+  "problem": "The condition for the NAS Security Parameters from NG-RAN IE names a value \"5GtoUTRA\" of the Handover Type IE, which has \"5GStoUTRA\".",
+  "quotes": [
+   [
+    "38.413 9.2.3.2",
+    "set to the value \"5GStoEPS\" or \"5GtoUTRA\""
+   ]
+  ],
+  "reading": "The value of the Handover Type IE is taken.",
+  "rules": [
+   "FiveG.Ngap.includesWhatIsDue"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/42",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.4.2"
+  ],
+  "problem": "The DL NG-U TNL Information Reused IE has its effect if it is set to \"true\", the Redundant DL NG-U TNL Information Reused IE if it is included. Nothing says what another value of the second one would mean.",
+  "quotes": [
+   [
+    "38.413 8.4.4.2",
+    "for which the Redundant DL NG-U TNL Information Reused IE is included"
+   ]
+  ],
+  "reading": "Each sentence is taken as it is; both IEs have the one value \"true\" today.",
+  "rules": [
+   "FiveG.Ngap.smfTakesNewValues",
+   "FiveG.Ngap.smfUsesIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/43",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.4.2"
+  ],
+  "problem": "The value received for NR and the one received for LTE both replace the previously provided \"UE Sidelink Aggregate Maximum Bit Rate\", without the technology: one could replace the other.",
+  "quotes": [
+   [
+    "38.413 8.4.4.2",
+    "replace the previously provided UE Sidelink Aggregate Maximum Bit Rate, if available"
+   ]
+  ],
+  "reading": "Each value replaces the one of the same technology.",
+  "rules": [
+   "FiveG.Ngap.storesUeIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/44",
+  "kind": "gap",
+  "clauses": [
+   "38.413 9.2.3.1",
+   "38.413 9.2.3.2",
+   "38.413 8.4.1.2"
+  ],
+  "problem": "The lists of PDU sessions are mandatory, with at least one item, and the PDU Session Resource Handover List IE is asked for in each intra-system handover, while a mobile IAB-MT may have no PDU session. What the HANDOVER COMMAND has then is not said.",
+  "quotes": [
+   [
+    "38.413 8.4.1.2",
+    "consider the mobile IAB-MT has no PDU session"
+   ]
+  ],
+  "reading": "The lists are asked for as written.",
+  "rules": [
+   "FiveG.Ngap.hasMandatoryIes",
+   "FiveG.Ngap.includesWhatIsDue"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/45",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.4.2.2",
+   "38.413 9.2.3.4"
+  ],
+  "problem": "The HANDOVER REQUEST has the Ranging and Sidelink Positioning Service Information IE, the Allowed NSSAI IE and the GUAMI IE, but the procedure does not say what the target NG-RAN node does with them.",
+  "quotes": [
+   [
+    "38.413 9.2.3.4",
+    "Ranging and Sidelink Positioning Service Information"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/46",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.8.1",
+   "38.413 8.4.3.2"
+  ],
+  "problem": "The Handover Success procedure is said to be used during a DAPS Handover, but the AMF is asked to start it whenever the HANDOVER NOTIFY has the Notify Source NG-RAN Node IE.",
+  "quotes": [
+   [
+    "38.413 8.4.8.1",
+    "The Handover Success procedure is used during a DAPS Handover"
+   ]
+  ],
+  "reading": "The IE decides, with or without DAPS.",
+  "rules": [
+   "FiveG.Ngap.informsTheSource"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/47",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.4.9.2",
+   "38.413 8.4.9.1"
+  ],
+  "problem": "The source NG-RAN node also sends the message with a time-based trigger condition, for the COUNT below which SDUs are discarded, but what it then includes is only said for DAPS.",
+  "quotes": [
+   [
+    "38.413 8.4.9.2",
+    "after it initiated a handover preparation with time-based trigger condition"
+   ]
+  ],
+  "reading": "A message with the DL Discarding alternative is not judged for its content.",
+  "rules": [
+   "FiveG.Ngap.givesTheStatusOfEachDrb",
+   "FiveG.Ngap.sendsEarlyStatusInItsCase"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/48",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.10.2"
+  ],
+  "problem": "What the target NG-RAN node does with the DISCARD DL COUNT Value IE is told in the indicative, not with \"shall\" as the sentence before it.",
+  "quotes": [
+   [
+    "38.413 8.4.10.2",
+    "does not transmit forwarded downlink SDUs to the UE whose COUNT is less"
+   ]
+  ],
+  "reading": "It is read as an obligation.",
+  "rules": [
+   "FiveG.Ngap.dropsPacketsBelowTheCount"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/49",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.4.5.2",
+   "38.413 9.2.3.12"
+  ],
+  "problem": "The successful operation does not say that the AMF answers the HANDOVER CANCEL with the HANDOVER CANCEL ACKNOWLEDGE; only the figure and the table of the procedures show it.",
+  "quotes": [
+   [
+    "38.413 8.4.5.2",
+    "initiates the procedure by sending a HANDOVER CANCEL message to the AMF"
+   ]
+  ],
+  "reading": "The answer is asked for.",
+  "rules": [
+   "FiveG.Ngap.answersTheRequest"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/50",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.7.2",
+   "38.413 9.3.1.109"
+  ],
+  "problem": "An uplink packet with a PDCP-SN lower than the UL COUNT Value IE is not to be delivered, but this value has the HFN too, and the PDCP-SN starts again from 0.",
+  "quotes": [
+   [
+    "38.413 8.4.7.2",
+    "has a PDCP-SN lower than the value of the UL Count Value IE"
+   ]
+  ],
+  "reading": "The COUNT of the packet is compared with the COUNT in the IE.",
+  "rules": [
+   "FiveG.Ngap.dropsPacketsBelowTheCount"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/51",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.4.7.2",
+   "38.413 9.3.1.108"
+  ],
+  "problem": "The UL COUNT Value IE is written UL Count Value IE.",
+  "quotes": [
+   [
+    "38.413 8.4.7.2",
+    "lower than the value of the UL Count Value IE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/52",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.4.2.2"
+  ],
+  "problem": "The name of the NR A2X UE PC5 Aggregate Maximum Bit Rate IE lacks a space.",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "If the NR A2X UE PC5Aggregate Maximum Bit Rate IE is included"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/53",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.4.1.2",
+   "38.413 8.3.3.2"
+  ],
+  "problem": "The timer TNGRELOCOverall is written with a small letter, TNGRELOCoverall.",
+  "quotes": [
+   [
+    "38.413 8.4.1.2",
+    "stop the timer TNGRELOCprep and start the timer TNGRELOCoverall"
+   ]
+  ],
+  "reading": "It is one timer.",
+  "rules": [
+   "FiveG.Ngap.actsOnMobility"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/54",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.4.2.2"
+  ],
+  "problem": "The value \"Immediate MDT only\" of the MDT Activation IE is written \"Immediate MDT Only\".",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "includes the MDT Activation IE set to \"Immediate MDT Only\""
+   ]
+  ],
+  "reading": "The value of the IE is taken.",
+  "rules": [
+   "FiveG.Ngap.actsOnContextRequest",
+   "FiveG.Ngap.ignoresContextIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/55",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.4.4.2"
+  ],
+  "problem": "The sentence about the PEIPS Assistance Information IE is there twice, in the paragraph and in the list after it.",
+  "quotes": [
+   [
+    "38.413 8.4.4.2",
+    "store it and use it for paging subgrouping the UE in RRC_INACTIVE state"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/56",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.4.2",
+   "38.413 8.4.2.2"
+  ],
+  "problem": "The Management Based MDT PLMN List IE of the PATH SWITCH REQUEST ACKNOWLEDGE is stored by every node and used \"if supported\"; that of the HANDOVER REQUEST is stored \"if supported\".",
+  "quotes": [
+   [
+    "38.413 8.4.4.2",
+    "shall store it in the UE context, and if supported, use it"
+   ]
+  ],
+  "reading": "Each sentence is taken as it is.",
+  "rules": [
+   "FiveG.Ngap.storesUeIes",
+   "FiveG.Ngap.usesUeIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/57",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.2.2"
+  ],
+  "problem": "The Source Transport Layer Address IE is to be stored and used for the ACL functionality \"if such ACL functionality is deployed\": whether the condition is also one for storing is not clear.",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "if such ACL functionality is deployed and if direct forwarding path is available"
+   ]
+  ],
+  "reading": "It is one for both.",
+  "rules": [
+   "FiveG.Ngap.storesFlowIes",
+   "FiveG.Ngap.usesFlowIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/58",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.4.2"
+  ],
+  "problem": "The AMF UE NGAP ID 2 IE is to be used \"for subsequent Xn handovers\": whether it becomes the Source AMF UE NGAP ID IE of the next PATH SWITCH REQUEST is not said.",
+  "quotes": [
+   [
+    "38.413 8.4.4.2",
+    "store this information in the UE context and use it for subsequent Xn handovers"
+   ]
+  ],
+  "reading": "A UE that has this identifier is not judged by the rule about the identifiers.",
+  "rules": [
+   "FiveG.Ngap.carriesTheIdentifier"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/59",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.2.2"
+  ],
+  "problem": "The Handover Request Acknowledge Transfer IE is to contain the security result associated to the PDU session, but not when there is one: the Security Result IE is optional.",
+  "quotes": [
+   [
+    "38.413 8.4.2.2",
+    "The security result associated to the PDU session"
+   ]
+  ],
+  "reading": "As in the setup of a PDU session: for a protection that is \"preferred\".",
+  "rules": [
+   "FiveG.Ngap.notifiesPreferredProtection"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/60",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.4.1.1",
+   "38.413 8.4.5.1"
+  ],
+  "problem": "Whether a new handover preparation may start after the HANDOVER CANCEL is sent and before it is acknowledged is not said.",
+  "quotes": [
+   [
+    "38.413 8.4.1.1",
+    "There is only one Handover Preparation procedure ongoing at the same time"
+   ]
+  ],
+  "reading": "It may: the cancelled one is no longer counted as ongoing.",
+  "rules": [
+   "FiveG.Ngap.onePreparationAtATime"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/61",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.4.4.2",
+   "38.413 9.3.1.91"
+  ],
+  "problem": "Nothing is said for the value \"Cancel report\" of the RRC Inactive Transition Report Request IE in a PATH SWITCH REQUEST ACKNOWLEDGE, nor for a \"single RRC connected state report\" in a HANDOVER REQUEST.",
+  "quotes": [
+   [
+    "38.413 8.4.4.2",
+    "and set to \"single RRC connected state report\" and the UE is in RRC_CONNECTED state"
+   ]
+  ],
+  "reading": "No rule judges these cases.",
+  "rules": [
+   "FiveG.Ngap.reportsStateAfterPathSwitch",
+   "FiveG.Ngap.stopsReporting"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/62",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.4.2.2",
+   "38.413 8.4.2.4"
+  ],
+  "problem": "The successful operation asks the target NG-RAN node to use the PNI-NPN Area Scope of MDT IE and the Network Slice Area Scope of MDT IE; the abnormal conditions ask it to ignore them with some values of other IEs.",
+  "quotes": [
+   [
+    "38.413 8.4.2.4",
+    "and ignore the PNI-NPN Area Scope of MDT IE"
+   ]
+  ],
+  "reading": "The abnormal conditions are read as exceptions.",
+  "rules": [
+   "FiveG.Ngap.ignoresContextIes",
+   "FiveG.Ngap.usesUeIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/63",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 9.3.1.241",
+   "38.413 8.4.2.2"
+  ],
+  "problem": "The value of the NGAP Protocol IE Presence Information IE for an IE that was not received is \"not present\" in its table, and \"not-present\" in the procedures.",
+  "quotes": [
+   [
+    "38.413 9.3.1.241",
+    "ENUMERATED (present, not present)"
+   ]
+  ],
+  "reading": "Both are accepted.",
+  "rules": [
+   "FiveG.Ngap.answersOnIeSupport"
+  ],
+  "found_by": "author of FiveG/Ngap (UE mobility)",
   "check": "reported",
   "why": ""
  },

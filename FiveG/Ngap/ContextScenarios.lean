@@ -53,6 +53,7 @@ def contextScenario : List Event := inOrder (
 
 /-! ## Modification and release -/
 
+def withSessions (name transfer : String) (l : List (Nat × List Ie)) : Ie := list name (l.map fun (s, t) => sessionItem s transfer t)
 def reporting (what : String) : Ie := word "RRC Inactive Transition Report Request" what
 def subsequent : String := "Subsequent state transition report"
 def single : String := "Single RRC connected state report"
@@ -71,8 +72,8 @@ def modificationScenario : List Event := inOrder (
   amf [.succeeds mtRequest, .uses (num "NR Paging Long eDRX Information for RRC INACTIVE" 1) "MT communication handling", .mtHandling 5] ++ [toRan mtResponse []] ++ amf [.downlinkPending] ++ [toRan ranPaging [word "DL Signalling" "true"]] ++
   ran [.does "performs RAN Paging for the UE", .uses (word "DL Signalling" "true") "RAN paging"] ++ [toRan modifyContext [reporting single]] ++ ran [.succeeds modifyContext] ++ [toAmf contextModified [word "RRC State" "Inactive", location]] ++
   ran [.rrcState "Connected"] ++ [stateReport "Connected"] ++ ran [.settled] ++
-  [toAmf "HANDOVER REQUIRED" [], toRan modifyContext [num "New AMF UE NGAP ID" 80]] ++ ran [.does "is prepared to receive the response with the new AMF UE NGAP ID" "New AMF UE NGAP ID", .succeeds modifyContext false, .fits ["Unspecified"]] ++
-  [toAmf contextNotModified [word "Cause" "Unspecified"]] ++ amf [.downlinkPending false] ++ ran [.dualConnectivity, .pscellKnown, .fits ["User inactivity"]] ++
+  [toAmf handoverRequired [word "Handover Type" "Intra5GS", word "Cause" "Radio resources not available", num "Target ID" 2, withSessions preparation.list preparation.transfer [(5, [])], group "Source to Target Transparent Container" []], toRan modifyContext [num "New AMF UE NGAP ID" 80]] ++ ran [.does "is prepared to receive the response with the new AMF UE NGAP ID" "New AMF UE NGAP ID", .succeeds modifyContext false, .fits ["Unspecified"]] ++
+  [toAmf contextNotModified [word "Cause" "Unspecified"], toRan preparationFailure [word "Cause" "Unspecified"]] ++ amf [.downlinkPending false] ++ ran [.dualConnectivity, .pscellKnown, .fits ["User inactivity"]] ++
   [toAmf releaseRequest [list "PDU Session Resource List" [[num "PDU Session ID" 5]], word "Cause" "User inactivity", word "GW Context Release Indication" "true"]] ++ ran [.does "stores the PSCell information in the UE context"] ++
   amf [.uses (list "PDU Session Resource List" [[num "PDU Session ID" 5]]) "TS 23.502", .uses (word "GW Context Release Indication" "true") "UE context may be released"] ++
   [msg "AMF1" "gNB" releaseCommand [group "UE NGAP ID pair" ids, word "Cause" "Normal release"]] ++ amf [.settled] ++ ran [.does "releases all related signalling and user data transport resources"] ++
@@ -84,7 +85,6 @@ def modificationScenario : List Event := inOrder (
 /-! ## Cellular IoT: indication, relocation, suspension, resumption -/
 
 def ofUe2 : List Ie := [num "AMF UE NGAP ID" 71, num "RAN UE NGAP ID" 9]
-def withSessions (name transfer : String) (l : List (Nat × List Ie)) : Ie := list name (l.map fun (s, t) => sessionItem s transfer t)
 
 /-- The node retrieves information on the UE 1, which moves from the ng-eNB `eNB1` to `eNB2`, with the AMF as witness; the UE 2 is suspended and resumed, but one PDU session and one QoS flow; it is suspended again at once, and then cannot be resumed; the relocation of the UE 3 is refused. -/
 def iotScenario : List Event := inOrder (

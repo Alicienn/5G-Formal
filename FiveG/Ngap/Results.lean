@@ -1,6 +1,6 @@
 import FiveG.Ngap.Requests
 
-/-! What a response reports (38.413 8.2.1.2, 8.2.2.2, 8.2.3.2, 8.2.5.2) and what makes a request fail (8.2.1.4, 8.2.3.4). -/
+/-! What a response reports (38.413 8.2.1.2, 8.2.2.2, 8.2.3.2, 8.2.5.2, 8.3.1.2, 8.4.2.2) and what makes a request fail (8.2.1.4, 8.2.3.4). -/
 namespace FiveG.Ngap
 
 /-! ## Finding the situations -/
@@ -8,16 +8,16 @@ namespace FiveG.Ngap
 /-- The QoS flows that a request, or an indication, is about for a session. -/
 def SessionProcedure.flowsAsked (p : SessionProcedure) (m : Message) (s : Nat) : List Nat := if p == indication then (bearersIn (p.asked m s)).flatMap (·.2) else (p.askedFlows m s).map (·.1)
 /-- The names of the lists of QoS flows that failed. -/
-def SessionProcedure.failedFlowList (p : SessionProcedure) : String := if p == setup then "QoS Flow Failed to Setup List" else if p == modify then "QoS Flow Failed to Add or Modify List" else "QoS Flow Failed to Modify List"
+def SessionProcedure.failedFlowList (p : SessionProcedure) : String := if p == setup || p == handover then "QoS Flow Failed to Setup List" else if p == modify then "QoS Flow Failed to Add or Modify List" else "QoS Flow Failed to Modify List"
 /-- The QoS flows that the transfer of a response gives as successful. -/
 def SessionProcedure.flowsOk (p : SessionProcedure) (t : List Ie) : List Nat :=
-  if p == setup then (bearersIn t).flatMap (·.2) else if p == modify then flowsIn t "QoS Flow Add or Modify Response List" else flowsIn t "QoS Flow Modify Confirm List"
+  if p == setup then (bearersIn t).flatMap (·.2) else if p == handover then (bearersAdmitted t).flatMap (·.2) else if p == modify then flowsIn t "QoS Flow Add or Modify Response List" else flowsIn t "QoS Flow Modify Confirm List"
 def isGbrFlow (u : UeView) (s f : Nat) (item : List Ie) : Bool := match u.act "is a GBR QoS flow" (some s) (some f) with | some (_, a) => a.yes | none => has (qosOf item) "GBR QoS Flow Information"
 
 /-! ## The lists of a response -/
 
 /-- What a response says of the PDU sessions, or of the QoS flows of a PDU session, that its request asked for: those in the list of the successful ones, and those in the list of the failed ones. An INITIAL CONTEXT SETUP FAILURE has no list of successful ones.
-From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.5.2, 38.413 8.3.1.2, 38.413 8.3.1.3 -/
+From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.5.2, 38.413 8.3.1.2, 38.413 8.3.1.3, 38.413 8.4.2.2 -/
 structure ResultLists where
   response : String
   about : String
@@ -26,25 +26,27 @@ structure ResultLists where
   failed : List Nat
 deriving DecidableEq
 
+/-- The response, with its request, unless this is a HANDOVER REQUEST with the No PDU Session Indication IE: its list of PDU sessions counts for nothing. -/
+def Moment.result (m : Moment) (p : SessionProcedure) : Option (SentMessage × SentMessage) := (m.answer p).filter fun (q, _) => !has q.message.ies "No PDU Session Indication"
 /-- The result is reported for each one: it is in one of the two lists, and not in both. For an Initial Context Setup this is said of the PDU sessions; their QoS flows are left to the PDU Session Resource Setup procedure. -/
 abbrev reportsEachResult : Rule ResultLists where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.response ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM"] ∨ (x.about = "PDU sessions" ∧ x.response ∈ ["INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE"])
+  applies x := x.response ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM", "HANDOVER REQUEST ACKNOWLEDGE"] ∨ (x.about = "PDU sessions" ∧ x.response ∈ ["INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE"])
   demands x := ∀ a ∈ x.asked, (a ∈ x.successful ∧ a ∉ x.failed) ∨ (a ∈ x.failed ∧ a ∉ x.successful)
   respected := ⟨setup.response, "PDU sessions", [5, 6], [5], [6]⟩
   broken := ⟨setup.response, "PDU sessions", [5, 6], [5], []⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reportsEachResult.watch : Watch reportsEachResult where
-  read := observe fun m => [setup, modify, indication, contextSetup, contextSetupFailed].flatMap fun p => match m.answer p with
+  read := observe fun m => [setup, modify, indication, contextSetup, contextSetupFailed, handover].flatMap fun p => match m.result p with
     | some (q, r) => ⟨p.response, "PDU sessions", q.message.sessionsIn p.list, r.message.sessionsIn p.okList, r.message.sessionsIn p.failedList⟩ ::
         (r.message.sessionsIn p.okList).map fun s => let t := (p.answered r.message s).getD []; ⟨p.response, "QoS flows", p.flowsAsked q.message s, p.flowsOk t, flowsIn t p.failedFlowList⟩
     | none => []
 
 /-- A PDU session, or a QoS flow, that was set up or modified successfully or not, and the lists of the response in which it is.
-From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.5.2, 38.413 8.3.1.2 -/
+From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.5.2, 38.413 8.3.1.2, 38.413 8.4.2.2 -/
 structure ResultReported where
   response : String
   about : String
@@ -54,17 +56,17 @@ structure ResultReported where
 deriving DecidableEq
 
 abbrev reportsTheTrueResult : Rule ResultReported where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.response ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM"] ∨ (x.about = "PDU session" ∧ x.response = "INITIAL CONTEXT SETUP RESPONSE")
+  applies x := x.response ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM", "HANDOVER REQUEST ACKNOWLEDGE"] ∨ (x.about = "PDU session" ∧ x.response = "INITIAL CONTEXT SETUP RESPONSE")
   demands x := x.inSuccessful = x.succeeded ∧ x.inFailed = !x.succeeded
   respected := ⟨setup.response, "QoS flow", true, true, false⟩
   broken := ⟨setup.response, "QoS flow", false, true, false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reportsTheTrueResult.watch : Watch reportsTheTrueResult where
-  read := observe fun m => [setup, modify, indication, contextSetup].flatMap fun p => match m.answer p with
+  read := observe fun m => [setup, modify, indication, contextSetup, handover].flatMap fun p => match m.result p with
     | some (q, r) => (q.message.sessionsIn p.list).eraseDups.flatMap fun s =>
         ((m.was.says q.number "accepts" (some s)).map fun b => (⟨p.response, "PDU session", b, (r.message.sessionsIn p.okList).contains s, (r.message.sessionsIn p.failedList).contains s⟩ : ResultReported)).toList ++
         match p.answered r.message s with
@@ -72,15 +74,15 @@ def reportsTheTrueResult.watch : Watch reportsTheTrueResult where
         | none => []
     | none => []
 
-/-- The NG-U endpoint of the NG-RAN node for a PDU session set up, and the one in the DL QoS Flow per TNL Information IE of the response transfer.
-From: 38.413 8.2.1.2 -/
+/-- The NG-U endpoint of the NG-RAN node for a PDU session set up, and the one in the response transfer: in its DL QoS Flow per TNL Information IE, or for a handover in its DL NG-U UP TNL Information IE.
+From: 38.413 8.2.1.2, 38.413 8.4.2.2 -/
 structure EndpointReport where
   toBeUsed : Nat
   reported : Option Nat
 deriving DecidableEq
 
 abbrev reportsItsEndpoint : Rule EndpointReport where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies _ := True
@@ -90,9 +92,9 @@ abbrev reportsItsEndpoint : Rule EndpointReport where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reportsItsEndpoint.watch : Watch reportsItsEndpoint where
-  read := observe fun m => match m.answer setup with
-    | some (q, r) => each (r.message.sessionsIn setup.okList) fun s => (m.was.since q.number "endpoint" (some s)).map fun a =>
-        ⟨a.numbers.headD 0, (get ((setup.answered r.message s).getD []) "DL QoS Flow per TNL Information").map (tnlOf · |>.1)⟩
+  read := observe fun m => [setup, handover].flatMap fun p => match m.result p with
+    | some (q, r) => each (r.message.sessionsIn p.okList) fun s => (m.was.since q.number "endpoint" (some s)).map fun a => let t := (p.answered r.message s).getD []
+        ⟨a.numbers.headD 0, if p == handover then numberIn t "DL NG-U UP TNL Information" else (get t "DL QoS Flow per TNL Information").map (tnlOf · |>.1)⟩
     | none => []
 
 /-! ## What makes a request fail -/
@@ -194,8 +196,8 @@ def keepsFlowInBothLists.watch : Watch keepsFlowInBothLists where
 
 /-! ## Causes -/
 
-/-- Something reported as failed, with a cause. `occasion`: "abnormal condition" (8.2.1.4, 8.2.3.4), "protection not possible" (a required user plane protection that the node cannot perform), "handover" (the procedure was interrupted for one), or "other". `fitting`: the causes that are appropriate for the failure, and precise enough to know its reason.
-From: 38.413 8.2.1.2, 38.413 8.2.1.4, 38.413 8.2.3.2, 38.413 8.2.3.4, 38.413 8.2.5.2, 38.413 8.3.2.2, 38.413 8.3.4.3, 38.413 8.6.4.2 -/
+/-- Something reported as failed, with a cause. `occasion`: "abnormal condition" (8.2.1.4, 8.2.3.4), "protection not possible" (a required user plane protection that the node cannot perform), "handover" (the procedure was interrupted for one, or terminated because one was being prepared), "procedure of the AMF" (a handover preparation cancelled because the AMF initiated a PDU session management procedure), or "other". `fitting`: the causes that are appropriate for the failure, and precise enough to know its reason.
+From: 38.413 8.2.1.2, 38.413 8.2.1.4, 38.413 8.2.3.2, 38.413 8.2.3.4, 38.413 8.2.5.2, 38.413 8.3.2.2, 38.413 8.3.4.3, 38.413 8.6.4.2, 38.413 8.4.1.2, 38.413 8.4.1.3, 38.413 8.4.2.2, 38.413 8.4.2.3, 38.413 8.4.2.4, 38.413 8.4.4.2, 38.413 8.4.4.3 -/
 structure FailureReported where
   message : String
   about : String
@@ -204,17 +206,21 @@ structure FailureReported where
   fitting : List String
 deriving DecidableEq
 
-/-- The cause is appropriate in an abnormal condition, for a protection that is not possible, after an interruption for a handover, for a PDU session whose modification failed, for a UE context that is to be released or could not be updated, and for a NAS message that was not delivered. -/
+/-- The cause is appropriate in an abnormal condition, for a protection that is not possible, after an interruption for a handover, for a PDU session whose modification failed, for a UE context that is to be released or could not be updated, and for a NAS message that was not delivered; for a handover that is asked for, one that cannot be prepared, one that is cancelled because the AMF initiated a PDU session management procedure, and each PDU session released in a path switch. -/
 abbrev givesAppropriateCause : Rule FailureReported where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.1.4"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.3.4"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.6.4.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.1.4"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.3.4"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.occasion ∈ ["abnormal condition", "protection not possible", "handover"] ∨ x.message ∈ ["NAS NON DELIVERY INDICATION", "UE CONTEXT RELEASE REQUEST", "UE CONTEXT MODIFICATION FAILURE"] ∨ (x.about = "PDU session" ∧ (x.message = "PDU SESSION RESOURCE MODIFY RESPONSE" ∨ x.message = "PDU SESSION RESOURCE MODIFY CONFIRM"))
+  applies x := x.occasion ∈ ["abnormal condition", "protection not possible", "handover", "procedure of the AMF"] ∨ x.message ∈ ["NAS NON DELIVERY INDICATION", "UE CONTEXT RELEASE REQUEST", "UE CONTEXT MODIFICATION FAILURE", "HANDOVER REQUIRED", "HANDOVER PREPARATION FAILURE", "HANDOVER FAILURE", "PATH SWITCH REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST FAILURE"] ∨ (x.about = "PDU session" ∧ (x.message = "PDU SESSION RESOURCE MODIFY RESPONSE" ∨ x.message = "PDU SESSION RESOURCE MODIFY CONFIRM"))
   demands x := ∃ c ∈ x.fitting, x.cause = some c
   respected := ⟨setup.response, "PDU session", "abnormal condition", some "Multiple PDU session ID instances", ["Multiple PDU session ID instances"]⟩
   broken := ⟨modify.response, "PDU session", "abnormal condition", some "Normal Release", ["Unknown PDU session ID"]⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
+/-- The messages whose own cause `Act.fits` gives, without a session. -/
+def withOwnCause : List String := [releaseRequest, contextNotModified, handoverRequired, preparationFailure, handoverFailure, handoverCancel]
+/-- The AMF has initiated a PDU session management procedure since the source NG-RAN node sent its HANDOVER REQUIRED, and before the preparation was terminated. -/
+def UeView.metByAmf (u : UeView) : Option SentMessage := (u.waiting handoverRequired [handoverCommand, preparationFailure]).bind fun q => [setup, modify, release].findSome? fun p => (u.sent p.request).filter fun s => q.number < s.number && s.target == q.source
 /-- The failures that a response reports, when it was said which causes fit. -/
 def failuresReported (es : List Event) : List (Nat × FailureReported) := observe (fun m =>
     (match m.sending nonDelivery with
@@ -222,13 +228,17 @@ def failuresReported (es : List Event) : List (Nat × FailureReported) := observ
         | some (_, a) => [⟨nonDelivery, "NAS message", "other", wordIn s.message.ies "Cause", (a.ies.drop 1).filterMap (·.word?)⟩]
         | none => []
       | none => []) ++
-    each [releaseRequest, contextNotModified] (fun x => (m.sending x).bind fun s => (m.was.act "causes that fit").map fun (_, a) => ⟨x, "UE context", "other", wordIn s.message.ies "Cause", a.ies.filterMap (·.word?)⟩) ++
-    [setup, modify, indication].flatMap fun p => match m.answer p with
+    each withOwnCause (fun x => (m.sending x).bind fun s => ((m.was.act "causes that fit").filter fun (k, _) => withOwnCause.all (m.was.sentAt · < k)).map fun (_, a) =>
+      ⟨x, "UE context", if x == handoverCancel && m.was.metByAmf.isSome then "procedure of the AMF" else "other", wordIn s.message.ies "Cause", a.ies.filterMap (·.word?)⟩) ++
+    ([pathSwitchAcknowledge, pathSwitchFailure].flatMap fun x => match m.sending x with
+      | some r => each (r.message.sessionsIn pathSwitch.failedList) fun s => (m.was.since (m.was.sentAt pathSwitchRequest) "causes that fit" (some s)).map fun a => ⟨x, "PDU session", "other", wordIn ((pathSwitch.refused r.message s).getD []) "Cause", a.ies.filterMap (·.word?)⟩
+      | none => []) ++
+    [setup, modify, indication, handover].flatMap fun p => match m.result p with
       | some (q, r) =>
-        let handover := (m.was.since q.number "interrupts the procedure").any (·.yes)
+        let interrupted := (m.was.since q.number "interrupts the procedure").any (·.yes)
         (q.message.sessionsIn p.list).eraseDups.flatMap fun s =>
           let protection := p == setup && protections.any fun (kind, ie, _) => wordIn (partsIn (p.asked q.message s) "Security Indication") ie == some "required" && (m.was.act "can protect" (some s) none kind).any fun (_, b) => !b.yes
-          let occasion (wrong : Bool) := if wrong && p != indication then "abnormal condition" else if protection then "protection not possible" else if handover then "handover" else "other"
+          let occasion (wrong : Bool) := if wrong && p != indication && p != handover then "abnormal condition" else if protection then "protection not possible" else if interrupted then "handover" else "other"
           let fitting (f : Option Nat) := (m.was.since q.number "causes that fit" (some s) f).map fun a => a.ies.filterMap (·.word?)
           (match p.refused r.message s, fitting none with
             | some t, some l => [⟨p.response, "PDU session", occasion (decide (m.was.checkSession p q r.message s).wrong), wordIn t "Cause", l⟩]
@@ -240,12 +250,12 @@ def failuresReported (es : List Event) : List (Nat × FailureReported) := observ
       | none => []) es
 def givesAppropriateCause.watch : Watch givesAppropriateCause where read := failuresReported
 
-/-- For a setup, the cause of a PDU session or of a QoS flow that failed should be precise enough for the SMF to know the reason. -/
+/-- For a setup, the cause of a PDU session or of a QoS flow that failed should be precise enough for the SMF to know the reason; for a handover, that of a PDU session. -/
 abbrev givesPreciseCause : Rule FailureReported where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .should
   actors := ["NG-RAN node"]
-  applies x := x.message = "PDU SESSION RESOURCE SETUP RESPONSE"
+  applies x := x.message = "PDU SESSION RESOURCE SETUP RESPONSE" ∨ (x.message = "HANDOVER REQUEST ACKNOWLEDGE" ∧ x.about = "PDU session")
   demands x := ∃ c ∈ x.fitting, x.cause = some c
   respected := ⟨setup.response, "PDU session", "abnormal condition", some "Multiple PDU session ID instances", ["Multiple PDU session ID instances"]⟩
   broken := ⟨setup.response, "QoS flow", "other", some "Unspecified", ["Radio resources not available"]⟩
@@ -253,25 +263,25 @@ abbrev givesPreciseCause : Rule FailureReported where
   broken_ok := by decide +kernel
 def givesPreciseCause.watch : Watch givesPreciseCause where read := failuresReported
 
-/-- A PDU session reported as failed to be set up or modified, or refused by the AMF: whether its transfer has a cause.
-From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.5.2 -/
+/-- A PDU session reported as failed to be set up or modified, or refused or released by the AMF: whether its transfer has a cause.
+From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.5.2, 38.413 8.4.2.2, 38.413 8.4.4.2, 38.413 8.4.4.3 -/
 structure FailedSession where
   response : String
   cause : Option String
 deriving DecidableEq
 
 abbrev failedSessionHasACause : Rule FailedSession where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.response ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM"]
+  applies x := x.response ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM", "HANDOVER REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST FAILURE"]
   demands x := x.cause ≠ none
   respected := ⟨modify.response, some "Unknown PDU session ID"⟩
   broken := ⟨modify.response, none⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def failedSessionHasACause.watch : Watch failedSessionHasACause where
-  read := observe fun m => [setup, modify, indication].flatMap fun p => match m.sending p.response with
+  read := observe fun m => [setup, modify, indication, handover, pathSwitch, { pathSwitch with response := pathSwitchFailure }].flatMap fun p => match m.sending p.response with
     | some r => (itemsIn r.message.ies p.failedList).map fun i => ⟨p.response, wordIn (partsIn i p.failedTransfer) "Cause"⟩
     | none => []
 
@@ -371,8 +381,8 @@ def mayReportAnDelayBudget.watch : Watch mayReportAnDelayBudget where
           some ⟨p.response, has (partsIn (partsIn i "TSC Traffic Characteristics") "TSC Assistance Information Uplink") "Burst Arrival Time", has ((flowItem t (if p == setup then "QoS Flow TSC List" else "QoS Flow Add or Modify Response List") f).getD []) "AN Packet Delay Budget Uplink"⟩ else none
     | none => []
 
-/-- A PDU session set up whose redundancy requirement is fulfilled using a secondary NG-RAN node, with the Global RAN Node ID of this node and the one that the response transfer has.
-From: 38.413 8.2.1.2 -/
+/-- A PDU session set up, for a handover too, whose redundancy requirement is fulfilled using a secondary NG-RAN node, with the Global RAN Node ID of this node and the one that the response transfer has.
+From: 38.413 8.2.1.2, 38.413 8.4.2.2 -/
 structure SecondaryNodeReport where
   type : String
   supported : Bool
@@ -381,7 +391,7 @@ structure SecondaryNodeReport where
 deriving DecidableEq
 
 abbrev reportsSecondaryNode : Rule SecondaryNodeReport where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.type = "ethernet" ∧ x.supported = true
@@ -391,9 +401,9 @@ abbrev reportsSecondaryNode : Rule SecondaryNodeReport where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reportsSecondaryNode.watch : Watch reportsSecondaryNode where
-  read := observe fun m => match m.answer setup with
-    | some (q, r) => each (r.message.sessionsIn setup.okList) fun s => ((m.was.since q.number "redundancy by a secondary node" (some s)).bind (·.ies.head?)).bind fun i => (wordIn (setup.asked q.message s) "PDU Session Type").map fun w =>
-        let name := "Global RAN Node ID of Secondary NG-RAN Node"; ⟨w, m.supports r.source name, i, get ((setup.answered r.message s).getD []) name⟩
+  read := observe fun m => [setup, handover].flatMap fun p => match m.result p with
+    | some (q, r) => each (r.message.sessionsIn p.okList) fun s => ((m.was.since q.number "redundancy by a secondary node" (some s)).bind (·.ies.head?)).bind fun i => (wordIn (p.asked q.message s) "PDU Session Type").map fun w =>
+        let name := "Global RAN Node ID of Secondary NG-RAN Node"; ⟨w, m.supports r.source name, i, get ((p.answered r.message s).getD []) name⟩
     | none => []
 
 /-- The location information of the UE in a message of the NG-RAN node.
@@ -420,7 +430,7 @@ def reportsUserLocation.watch : Watch reportsUserLocation where
 /-! ## From the AMF to the SMF -/
 
 /-- An IE that the AMF receives for a PDU session, what it passes on, and to whom. `smf`: the SMF associated with the PDU session. `passed`: the SMF to which it passes it and the content, `none` if it does not.
-From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.4.2, 38.413 8.2.5.2, 38.413 8.3.1.2, 38.413 8.3.1.3 -/
+From: 38.413 8.2.1.2, 38.413 8.2.3.2, 38.413 8.2.4.2, 38.413 8.2.5.2, 38.413 8.3.1.2, 38.413 8.3.1.3, 38.413 8.4.1.2, 38.413 8.4.2.2, 38.413 8.4.4.2 -/
 structure TransferToSmf where
   message : String
   received : Ie
@@ -430,19 +440,20 @@ deriving DecidableEq
 
 /-- The AMF transfers the IE transparently, unchanged, to the SMF associated with the PDU session. -/
 abbrev amfTransfersToSmf : Rule TransferToSmf where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .must
   actors := ["AMF"]
-  applies x := x.message ∈ ["INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE", "PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE NOTIFY", "PDU SESSION RESOURCE MODIFY INDICATION"]
+  applies x := x.message ∈ ["INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE", "PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE NOTIFY", "PDU SESSION RESOURCE MODIFY INDICATION", "HANDOVER REQUIRED", "HANDOVER REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST"]
   demands x := x.passed = some (x.smf, x.received)
   respected := ⟨notify.request, group notify.transfer [], "SMF1", some ("SMF1", group notify.transfer [])⟩
   broken := ⟨notify.request, group notify.transfer [], "SMF1", some ("SMF2", group notify.transfer [])⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 /-- The transfers that go to the SMF: the message, its list of PDU sessions and the name of the IE. -/
-def toSmf : List (String × String × String) := [setup, modify].flatMap (fun p => [(p.response, p.okList, p.okTransfer), (p.response, p.failedList, p.failedTransfer)]) ++
+def toSmf : List (String × String × String) := [setup, modify, handover].flatMap (fun p => [(p.response, p.okList, p.okTransfer), (p.response, p.failedList, p.failedTransfer)]) ++
   [(contextSetup.response, setup.okList, setup.okTransfer), (contextSetup.response, setup.failedList, setup.failedTransfer), (contextSetupFailed.response, setup.failedList, setup.failedTransfer)] ++
-  [(notify.request, notify.list, notify.transfer), (notify.request, notify.failedList, notify.failedTransfer), (indication.request, indication.list, indication.transfer)]
+  [(notify.request, notify.list, notify.transfer), (notify.request, notify.failedList, notify.failedTransfer), (indication.request, indication.list, indication.transfer),
+    (handoverRequired, preparation.list, preparation.transfer), (pathSwitchRequest, pathSwitch.list, pathSwitch.transfer)]
 def amfTransfersToSmf.watch : Watch amfTransfersToSmf where
   read := observe fun m => match m.telling "transfers" with
     | some (n, a) => match a.session, a.ies.head? with

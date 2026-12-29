@@ -5,6 +5,8 @@ namespace FiveG.Ngap
 
 /-- The last message of the UE with one of these names. -/
 def UeView.lastOf (u : UeView) (names : List String) : Option SentMessage := (names.filterMap u.sent).foldl (fun b x => match b with | some y => if y.number < x.number then some x else b | none => some x) none
+/-- The last of these messages that this node received. -/
+def UeView.lastTo (u : UeView) (n : String) (names : List String) : Option SentMessage := (names.filterMap fun x => (u.sent x).filter (·.target == n)).foldl (fun b x => match b with | some y => if y.number < x.number then some x else b | none => some x) none
 
 /-- A rerouted INITIAL UE MESSAGE, for the UE: one sent after a REROUTE NAS REQUEST. -/
 def UeView.reroute (u : UeView) : Option SentMessage := (u.sent rerouteNas).filter fun r => u.sentAt initialUe < r.number
@@ -250,7 +252,7 @@ def missingTmsiFails.watch : Watch missingTmsiFails where
     | _, _ => []
 
 /-- The S-NSSAIs of the Allowed NSSAI IE and of the Partially Allowed NSSAI IE that came in one message (none if the IE is absent), and whether the receiver considers the procedure as failed.
-From: 38.413 8.3.1.4, 38.413 8.3.6.3, 38.413 8.3.10.3, 38.413 8.6.1.3, 38.413 8.6.2.3, 38.413 8.6.5.3 -/
+From: 38.413 8.3.1.4, 38.413 8.3.6.3, 38.413 8.3.10.3, 38.413 8.6.1.3, 38.413 8.6.2.3, 38.413 8.6.5.3, 38.413 8.4.2.4, 38.413 8.4.4.4 -/
 structure NssaisReceived where
   message : String
   allowed : List Ie
@@ -260,10 +262,10 @@ deriving DecidableEq
 
 /-- More than eight S-NSSAIs in total, or one that is both allowed and partially allowed: the AMF, for an INITIAL UE MESSAGE, and the NG-RAN node, for the other messages, consider the procedure as failed. -/
 abbrev contradictoryNssaiFails : Rule NssaisReceived where
-  sources := [⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.6.3"⟩, ⟨"38.413", "8.3.10.3"⟩, ⟨"38.413", "8.6.1.3"⟩, ⟨"38.413", "8.6.2.3"⟩, ⟨"38.413", "8.6.5.3"⟩]
+  sources := [⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.6.3"⟩, ⟨"38.413", "8.3.10.3"⟩, ⟨"38.413", "8.6.1.3"⟩, ⟨"38.413", "8.6.2.3"⟩, ⟨"38.413", "8.6.5.3"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.4"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.message ∈ ["INITIAL UE MESSAGE", "DOWNLINK NAS TRANSPORT", "REROUTE NAS REQUEST", "INITIAL CONTEXT SETUP REQUEST", "CONNECTION ESTABLISHMENT INDICATION", "UE INFORMATION TRANSFER"] ∧ x.partiallyAllowed ≠ [] ∧ (8 < x.allowed.length + x.partiallyAllowed.length ∨ ∃ s ∈ x.partiallyAllowed, s ∈ x.allowed)
+  applies x := x.message ∈ ["HANDOVER REQUEST", "PATH SWITCH REQUEST ACKNOWLEDGE", "INITIAL UE MESSAGE", "DOWNLINK NAS TRANSPORT", "REROUTE NAS REQUEST", "INITIAL CONTEXT SETUP REQUEST", "CONNECTION ESTABLISHMENT INDICATION", "UE INFORMATION TRANSFER"] ∧ x.partiallyAllowed ≠ [] ∧ (8 < x.allowed.length + x.partiallyAllowed.length ∨ ∃ s ∈ x.partiallyAllowed, s ∈ x.allowed)
   demands x := x.consideredFailed = true
   respected := ⟨downlinkNas, [slice1, slice2], [slice2], true⟩
   broken := ⟨downlinkNas, [slice1, slice2], [slice2], false⟩
@@ -272,13 +274,13 @@ abbrev contradictoryNssaiFails : Rule NssaisReceived where
 def contradictoryNssaiFails.watch : Watch contradictoryNssaiFails where
   read := observe fun m => match m.telling "considers failed" with
     | some (_, a) => let slices (s : SentMessage) (x : String) := (itemsIn s.message.ies x).filterMap (get · "S-NSSAI")
-        ((m.was.sent a.detail).filter fun _ => [initialUe, downlinkNas, rerouteNas, contextSetup.request, establishment, informationTransfer].contains a.detail).toList.map fun s => ⟨a.detail, slices s "Allowed NSSAI", slices s "Partially Allowed NSSAI", a.yes⟩
+        ((m.was.sent a.detail).filter fun _ => [initialUe, downlinkNas, rerouteNas, contextSetup.request, establishment, informationTransfer, handoverRequest, pathSwitchAcknowledge].contains a.detail).toList.map fun s => ⟨a.detail, slices s "Allowed NSSAI", slices s "Partially Allowed NSSAI", a.yes⟩
     | none => []
 
 /-! ## Mobility restrictions -/
 
-/-- What an NG-RAN node knows of mobility restrictions after a DOWNLINK NAS TRANSPORT or an INITIAL CONTEXT SETUP REQUEST. `received`: the message has the Mobility Restriction List IE. `stored`: the node had mobility restriction information. `unrestricted`: it considers that no roaming and no access restriction apply to the UE, except for the PNI NPN mobility. `particularArp`: one of the QoS flows includes the particular ARP value of TS 23.501.
-From: 38.413 8.3.1.2, 38.413 8.6.2.2 -/
+/-- What an NG-RAN node knows of mobility restrictions after a DOWNLINK NAS TRANSPORT, an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST. `received`: the message has the Mobility Restriction List IE. `stored`: the node had mobility restriction information. `unrestricted`: it considers that no roaming and no access restriction apply to the UE, except for the PNI NPN mobility. `particularArp`: one of the QoS flows includes the particular ARP value of TS 23.501.
+From: 38.413 8.3.1.2, 38.413 8.4.2.2, 38.413 8.6.2.2 -/
 structure RestrictionsKnown where
   message : String
   received : Bool
@@ -287,31 +289,31 @@ structure RestrictionsKnown where
   unrestricted : Bool
 deriving DecidableEq
 
-/-- No restriction applies without the Mobility Restriction List IE, for a DOWNLINK NAS TRANSPORT if nothing is stored either; and, for an INITIAL CONTEXT SETUP REQUEST, with the particular ARP value. -/
+/-- No restriction applies without the Mobility Restriction List IE, for a DOWNLINK NAS TRANSPORT if nothing is stored either; and, for an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST, with the particular ARP value. -/
 abbrev noListMeansNoRestriction : Rule RestrictionsKnown where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := (x.message = "DOWNLINK NAS TRANSPORT" ∧ x.received = false ∧ x.stored = false) ∨ (x.message = "INITIAL CONTEXT SETUP REQUEST" ∧ (x.received = false ∨ x.particularArp = true))
+  applies x := (x.message = "DOWNLINK NAS TRANSPORT" ∧ x.received = false ∧ x.stored = false) ∨ (x.message ∈ ["INITIAL CONTEXT SETUP REQUEST", "HANDOVER REQUEST"] ∧ (x.received = false ∨ x.particularArp = true))
   demands x := x.unrestricted = true
   respected := ⟨downlinkNas, false, false, false, true⟩
   broken := ⟨downlinkNas, false, false, false, false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noListMeansNoRestriction.watch : Watch noListMeansNoRestriction where
-  read := observe fun m => match m.telling "considers the UE unrestricted", m.was.lastOf [downlinkNas, contextSetup.request] with
+  read := observe fun m => match m.telling "considers the UE unrestricted", (m.telling "considers the UE unrestricted").bind fun (n, _) => m.was.lastTo n [downlinkNas, contextSetup.request, handoverRequest] with
     | some (_, a), some s => [⟨s.message.name, has s.message.ies "Mobility Restriction List", has m.was.kept "Mobility Restriction List", (m.was.act "has the particular ARP value").isSome, a.yes⟩]
     | _, _ => []
 
-/-- Whether a DOWNLINK NAS TRANSPORT, or an INITIAL CONTEXT SETUP REQUEST, contains the Allowed PNI-NPN List IE, and whether the node considers roaming or access to CAG cells as allowed for the UE.
-From: 38.413 8.3.1.2, 38.413 8.6.2.2 -/
+/-- Whether a DOWNLINK NAS TRANSPORT, an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST contains the Allowed PNI-NPN List IE, and whether the node considers roaming or access to CAG cells as allowed for the UE.
+From: 38.413 8.3.1.2, 38.413 8.4.2.2, 38.413 8.6.2.2 -/
 structure CagAccess where
   allowedList : Bool
   allowed : Bool
 deriving DecidableEq
 
 abbrev cagOnlyWithAllowedList : Rule CagAccess where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.allowedList = false
@@ -325,7 +327,7 @@ def anywhere (name : String) : (depth : Nat) → List Ie → Bool
   | 0, _ => false
   | d + 1, l => l.any fun i => i.name == name || anywhere name d i.parts
 def cagOnlyWithAllowedList.watch : Watch cagOnlyWithAllowedList where
-  read := observe fun m => match m.telling "considers CAG cells allowed", m.was.lastOf [downlinkNas, contextSetup.request] with
+  read := observe fun m => match m.telling "considers CAG cells allowed", (m.telling "considers CAG cells allowed").bind fun (n, _) => m.was.lastTo n [downlinkNas, contextSetup.request, handoverRequest] with
     | some (_, a), some s => [⟨anywhere "Allowed PNI-NPN List" 8 s.message.ies, a.yes⟩]
     | _, _ => []
 

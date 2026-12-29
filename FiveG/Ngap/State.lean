@@ -64,6 +64,31 @@ def notify : SessionProcedure := ⟨"PDU SESSION RESOURCE NOTIFY", "PDU Session 
 def contextSetup : SessionProcedure := { setup with request := "INITIAL CONTEXT SETUP REQUEST", response := "INITIAL CONTEXT SETUP RESPONSE" }
 /-- The same when it is unsuccessful: every PDU session failed. -/
 def contextSetupFailed : SessionProcedure := { contextSetup with response := "INITIAL CONTEXT SETUP FAILURE", okList := "", okTransfer := "" }
+/-- Handover Resource Allocation. Its "Handover Request Transfer" contains a PDU Session Resource Setup Request Transfer. -/
+def handover : SessionProcedure := ⟨"HANDOVER REQUEST", "PDU Session Resource Setup List", "Handover Request Transfer", "HANDOVER REQUEST ACKNOWLEDGE",
+  "PDU Session Resource Admitted List", "Handover Request Acknowledge Transfer", "PDU Session Resource Failed to Setup List", "Handover Resource Allocation Unsuccessful Transfer"⟩
+/-- Handover Preparation. -/
+def preparation : SessionProcedure := ⟨"HANDOVER REQUIRED", "PDU Session Resource List", "Handover Required Transfer", "HANDOVER COMMAND",
+  "PDU Session Resource Handover List", "Handover Command Transfer", "PDU Session Resource to Release List", "Handover Preparation Unsuccessful Transfer"⟩
+def pathSwitch : SessionProcedure := ⟨"PATH SWITCH REQUEST", "PDU Session Resource to be Switched in Downlink List", "Path Switch Request Transfer", "PATH SWITCH REQUEST ACKNOWLEDGE",
+  "PDU Session Resource Switched List", "Path Switch Request Acknowledge Transfer", "PDU Session Resource Released List", "Path Switch Request Unsuccessful Transfer"⟩
+def handoverRequired : String := preparation.request
+def handoverCommand : String := preparation.response
+def preparationFailure : String := "HANDOVER PREPARATION FAILURE"
+def handoverRequest : String := handover.request
+def handoverAcknowledge : String := handover.response
+def handoverFailure : String := "HANDOVER FAILURE"
+def handoverNotify : String := "HANDOVER NOTIFY"
+def pathSwitchRequest : String := pathSwitch.request
+def pathSwitchAcknowledge : String := pathSwitch.response
+def pathSwitchFailure : String := "PATH SWITCH REQUEST FAILURE"
+def handoverCancel : String := "HANDOVER CANCEL"
+def cancelAcknowledge : String := "HANDOVER CANCEL ACKNOWLEDGE"
+def uplinkStatus : String := "UPLINK RAN STATUS TRANSFER"
+def downlinkStatus : String := "DOWNLINK RAN STATUS TRANSFER"
+def handoverSuccess : String := "HANDOVER SUCCESS"
+def uplinkEarlyStatus : String := "UPLINK RAN EARLY STATUS TRANSFER"
+def downlinkEarlyStatus : String := "DOWNLINK RAN EARLY STATUS TRANSFER"
 def initialUe : String := "INITIAL UE MESSAGE"
 def downlinkNas : String := "DOWNLINK NAS TRANSPORT"
 def uplinkNas : String := "UPLINK NAS TRANSPORT"
@@ -96,6 +121,9 @@ def capabilityInfo : String := "UE RADIO CAPABILITY INFO INDICATION"
 /-- The procedures for the UE context that have a response: the request, the message that says that it succeeded, and the one that says that it did not. -/
 def contextProcedures : List (String × String × Option String) := [(contextSetup.request, contextSetup.response, some contextSetupFailed.response), (releaseCommand, releaseComplete, none), (modifyContext, contextModified, some contextNotModified),
   (suspendRequest, suspendResponse, some suspendFailure), (resumeRequest, resumeResponse, some resumeFailure), (mtRequest, mtResponse, some mtFailure)]
+/-- The same for the mobility of the UE. -/
+def mobilityProcedures : List (String × String × Option String) := [(handoverRequired, handoverCommand, some preparationFailure), (handoverRequest, handoverAcknowledge, some handoverFailure),
+  (pathSwitchRequest, pathSwitchAcknowledge, some pathSwitchFailure), (handoverCancel, cancelAcknowledge, none)]
 
 /-- The RAN UE NGAP ID and the AMF UE NGAP ID of a message, in the UE NGAP ID pair too. -/
 def Message.identifiers (m : Message) : Option Nat × Option Nat := let l := m.ies ++ partsIn m.ies "UE NGAP ID pair"; (numberIn l "RAN UE NGAP ID", numberIn l "AMF UE NGAP ID")
@@ -106,7 +134,7 @@ def Message.sessionItem? (m : Message) (list : String) (session : Nat) : Option 
 /-- The content of the transfer of a PDU session. -/
 def Message.transferOf (m : Message) (list transfer : String) (session : Nat) : Option (List Ie) := ((m.sessionItem? list session).bind (get · transfer)).map (·.parts)
 /-- What a request holds for a session. -/
-def SessionProcedure.asked (p : SessionProcedure) (m : Message) (session : Nat) : List Ie := (m.transferOf p.list p.transfer session).getD []
+def SessionProcedure.asked (p : SessionProcedure) (m : Message) (session : Nat) : List Ie := let l := (m.transferOf p.list p.transfer session).getD []; if p.request == handoverRequest then partsIn l setup.transfer else l
 def SessionProcedure.answered (p : SessionProcedure) (m : Message) (session : Nat) : Option (List Ie) := m.transferOf p.okList p.okTransfer session
 def SessionProcedure.refused (p : SessionProcedure) (m : Message) (session : Nat) : Option (List Ie) := m.transferOf p.failedList p.failedTransfer session
 
@@ -115,6 +143,13 @@ def tnlOf (i : Ie) : Nat × List Nat := ((numberIn i.parts "UP Transport Layer I
 /-- The NG-U transport bearers that a transfer gives, those for the redundant transmission left out. -/
 def bearersIn (l : List Ie) : List (Nat × List Nat) :=
   ((get l "DL QoS Flow per TNL Information").map tnlOf).toList ++ (itemsIn l "Additional DL QoS Flow per TNL Information").filterMap fun i => (get i "QoS Flow per TNL Information").map tnlOf
+/-- Those that a Handover Request Acknowledge Transfer gives. -/
+def bearersAdmitted (l : List Ie) : List (Nat × List Nat) :=
+  ((numberIn l "DL NG-U UP TNL Information").getD 0, flowsIn l "QoS Flow Setup Response List") :: (itemsIn l "Additional DL UP TNL Information for HO List").map fun i => ((numberIn i "Additional DL NG-U UP TNL Information").getD 0, flowsIn i "Additional QoS Flow Setup Response List")
+/-- Those that a Path Switch Request Transfer gives: the QoS flows accepted are on the first one, but for those that it associates with another. -/
+def bearersSwitched (l : List Ie) : List (Nat × List Nat) :=
+  let more := (itemsIn l "Additional DL QoS Flow per TNL Information").filterMap fun i => (get i "QoS Flow per TNL Information").map tnlOf
+  ((numberIn l "DL NG-U UP TNL Information").getD 0, (flowsIn l "QoS Flow Accepted List").filter fun f => !more.any (·.2.contains f)) :: more
 
 /-! ## What is known -/
 
@@ -156,7 +191,8 @@ structure SessionView where
   told : List (Nat × Act) := []
 
 /-- What is known of a UE. `last`: the last message of each name. `kept`: what the NG-RAN node has stored of what later messages depend on. `ambrSent`: its UE Aggregate Maximum Bit Rate was sent. `nas`: the NAS messages from the UE that are not sent yet; `nasCount`: how many came. `told`: the last act of each kind; what is said of a NAS message that is not delivered goes once it is reported. `down`: the NAS messages that the core sent for it in a DOWNLINK NAS TRANSPORT or a PDU SESSION RESOURCE SETUP REQUEST.
-`relocatedTo`: the node that sent a RAN CP RELOCATION INDICATION for it; `connection` is then with this node, and `oldConnection` is the one with the node before. `transition`: the last change of its RRC state, before and after, as long as it is not reported; one before the AMF asks for reports does not count. `reports`: how many RRC INACTIVE TRANSITION REPORTs came since the AMF last asked for them, or cancelled them; `inactiveThen`: the UE was in RRC_INACTIVE state at that time.
+`relocatedTo`: the node that sent a RAN CP RELOCATION INDICATION for it; `connection` is then with this node, and `oldConnection` is the one with the node before. `transition`: the last change of its RRC state, before and after, as long as it is not reported; one before the AMF asks for reports does not count. `reports`: how many RRC INACTIVE TRANSITION REPORTs came since the AMF last asked for them, or cancelled them; `inactiveThen`: the UE was in RRC_INACTIVE state at that time; `atOnce`: it asked with a PATH SWITCH REQUEST ACKNOWLEDGE, which also wants a report at once.
+`prepared`: a second NG-RAN node that has a UE-associated logical NG-connection for the UE, or is being given one, with its RAN UE NGAP ID once it is known and the AMF UE NGAP ID: the target of a handover until its HANDOVER NOTIFY, or the node that asks for a path switch until it is acknowledged. `keptNext`: what the target of the handover has stored of the HANDOVER REQUEST, as `kept`.
 From: none, a view of a course of events -/
 structure UeView where
   connection : Option (Nat × Nat) := none
@@ -173,6 +209,9 @@ structure UeView where
   transition : Option (String × String) := none
   reports : Nat := 0
   inactiveThen : Bool := false
+  atOnce : Bool := false
+  prepared : Option (String × Option Nat × Nat) := none
+  keptNext : List Ie := []
 
 /-- All that is known.
 From: none, a view of a course of events -/
@@ -190,13 +229,18 @@ def UeView.setSession (u : UeView) (s : Nat) (f : SessionView → SessionView) :
 def UeView.sent (u : UeView) (name : String) : Option SentMessage := u.last.lookup name
 def UeView.sentAt (u : UeView) (name : String) : Nat := ((u.sent name).map (·.number)).getD 0
 /-- The messages that answer the request. -/
-def SessionProcedure.answers (p : SessionProcedure) : List String := if p.request == contextSetup.request then [contextSetup.response, contextSetupFailed.response] else [p.response]
+def SessionProcedure.answers (p : SessionProcedure) : List String := if p.request == contextSetup.request then [contextSetup.response, contextSetupFailed.response] else
+  match mobilityProcedures.lookup p.request with | some (ok, failed) => ok :: failed.toList | none => [p.response]
 /-- The request with this name, if none of these answers came after it. -/
 def UeView.waiting (u : UeView) (request : String) (answers : List String) : Option SentMessage := (u.sent request).filter fun s => answers.all fun r => u.sentAt r < s.number || u.sentAt r == 0
 /-- The request that waits for its response. -/
 def UeView.pending (u : UeView) (p : SessionProcedure) : Option SentMessage := u.waiting p.request p.answers
+/-- This node is the one of `prepared`. -/
+def UeView.preparedAt (u : UeView) (n : String) : Bool := u.prepared.any (·.1 == n)
+/-- What this node has stored for the UE of what later messages depend on. -/
+def UeView.keptAt (u : UeView) (n : String) : List Ie := if u.preparedAt n && (u.sent handoverRequest).any (·.target == n) then u.keptNext else u.kept
 /-- The connection that a message between these two nodes is about. -/
-def UeView.connectionBetween (u : UeView) (a b : String) : Option (Nat × Nat) := match u.relocatedTo with | some n => if n == a || n == b then u.connection else u.oldConnection | none => u.connection
+def UeView.connectionBetween (u : UeView) (a b : String) : Option (Nat × Nat) := if u.preparedAt a || u.preparedAt b then u.prepared.bind fun (_, r, i) => r.map (·, i) else match u.relocatedTo with | some n => if n == a || n == b then u.connection else u.oldConnection | none => u.connection
 
 /-- The last act of this kind, about this session and flow. -/
 def UeView.act (u : UeView) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option (Nat × Act) :=
@@ -283,14 +327,32 @@ def UeView.sessionsAfter (u : UeView) (n : Nat) (m : Message) : UeView :=
     (transfers indication.okList indication.okTransfer).foldl (fun u (s, t) =>
       let asked := ((u.sent indication.request).map (indication.asked ·.message s)).getD []; let failed := flowsIn t "QoS Flow Failed to Modify List"
       u.setSession s fun v => { v with bearers := notEmpty (without (bearersIn asked) failed) ++ notEmpty (v.bearers.map fun (e, l) => (e, l.filter failed.contains)) }) u
+  else if m.name == handoverNotify then
+    match u.sent handoverAcknowledge, u.sent handoverRequest with
+    | some r, some q => let l := r.message.sessionsIn handover.okList
+      let u := (u.sessions.toList.filter fun (s, _) => !l.contains s).foldl (fun (u : UeView) (s, _) => { u with sessions := u.sessions.erase s }) u
+      l.foldl (fun (u : UeView) s =>
+        let asked := handover.asked q.message s; let b := bearersAdmitted ((handover.answered r.message s).getD [])
+        let given := (itemsIn asked "QoS Flow Setup Request List").filterMap fun i => (numberIn i "QoS Flow Identifier").map (·, i)
+        u.setSession s fun v => { v with established := true, bearers := b, flows := b.flatMap (·.2), security := get asked "Security Indication", given := given }) u
+    | _, _ => u
+  else if m.name == pathSwitchAcknowledge || m.name == pathSwitchFailure then
+    let u := (m.sessionsIn pathSwitch.failedList ++ ((u.sent pathSwitchRequest).map (·.message.sessionsIn "PDU Session Resource Failed to Setup List")).getD []).foldl (fun (u : UeView) s => { u with sessions := u.sessions.erase s }) u
+    (m.sessionsIn pathSwitch.okList).foldl (fun (u : UeView) s => match (u.sent pathSwitchRequest).map (pathSwitch.asked ·.message s) with
+      | some asked => let b := bearersSwitched asked; u.setSession s fun v => { v with established := true, bearers := b, flows := b.flatMap (·.2) }
+      | none => u) u
   else u
 
 /-- What the NG-RAN node keeps of these messages, because later ones depend on it. -/
-def keptFrom : List String := [downlinkNas, contextSetup.request, modifyContext, establishment]
+def keptFrom : List String := [downlinkNas, contextSetup.request, modifyContext, establishment, pathSwitchAcknowledge]
 def keptIes : List String := ["Mobility Restriction List", "Enhanced Coverage Restriction", "RRC Inactive Transition Report Request", "NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized"]
 /-- The connection after a message: see "What an event does to what exists already" in the vocabulary. -/
 def UeView.connectionAfter (u : UeView) (source target : String) (m : Message) : Option (Nat × Nat) :=
   if m.name == ranRelocation then none
+  else if u.preparedAt source || u.preparedAt target then
+    if m.name == handoverNotify then (u.prepared.bind fun (_, r, a) => r.map (·, a)).orElse fun _ => u.connection
+    else if m.name == pathSwitchAcknowledge then match numberIn m.ies "RAN UE NGAP ID", numberIn m.ies "AMF UE NGAP ID" with | some r, some a => some (r, a) | _, _ => u.connection
+    else u.connection
   else if m.name == modifyContext && has m.ies "New AMF UE NGAP ID" then u.connection.map fun (r, a) => (r, (numberIn m.ies "New AMF UE NGAP ID").getD a)
   else if m.name == contextNotModified then match u.connection, u.sent modifyContext, numberIn m.ies "AMF UE NGAP ID" with
     | some (r, a), some q, some i => if numberIn q.message.ies "AMF UE NGAP ID" == some i then some (r, i) else some (r, a)
@@ -298,20 +360,34 @@ def UeView.connectionAfter (u : UeView) (source target : String) (m : Message) :
   else u.connection.orElse fun _ => match numberIn m.ies "RAN UE NGAP ID", numberIn m.ies "AMF UE NGAP ID" with
     | some r, some a => if m.name == rerouteNas || u.relocatedTo.any (fun n => n != source && n != target) then none else some (r, a)
     | _, _ => none
+/-- The second node that has a connection for the UE, after a message. -/
+def UeView.preparedAfter (u : UeView) (source target : String) (m : Message) : Option (String × Option Nat × Nat) :=
+  if m.name == handoverRequest then (numberIn m.ies "AMF UE NGAP ID").map (target, none, ·)
+  else if m.name == pathSwitchRequest then (numberIn m.ies "Source AMF UE NGAP ID").map (source, numberIn m.ies "RAN UE NGAP ID", ·)
+  else if m.name == handoverAcknowledge then u.prepared.map fun (n, r, a) => if n == source then (n, (numberIn m.ies "RAN UE NGAP ID").orElse fun _ => r, a) else (n, r, a)
+  else if m.name == pathSwitchFailure then u.prepared.map fun (n, r, a) => if n == target then (n, r, (numberIn m.ies "AMF UE NGAP ID").getD a) else (n, r, a)
+  else if [handoverFailure, handoverNotify, pathSwitchAcknowledge].contains m.name && (u.preparedAt source || u.preparedAt target) then none
+  else u.prepared
 /-- What a message changes for the UE. -/
 def UeView.receive (u : UeView) (n : Nat) (source target : String) (m : Message) : UeView :=
   let existing := if m.name == setup.request || m.name == contextSetup.request || m.name == release.request || m.name == modify.request || m.name == indication.request then u.sessions.toList.filterMap fun (s, v) => if v.established then some s else none else []
   let kept := if keptFrom.contains m.name then m.ies.filter fun i => keptIes.contains i.name else []
+  let next := if m.name == handoverRequest then m.ies.filter fun i => keptIes.contains i.name else u.keptNext
+  let arrives := (m.name == handoverNotify && u.preparedAt source) || (m.name == pathSwitchAcknowledge && u.preparedAt target)
+  let asks := has kept "RRC Inactive Transition Report Request" || (m.name == handoverNotify && arrives)
   let u := u.sessionsAfter n m
   { u with
     last := (m.name, ⟨n, source, target, m, existing, u.connection.isSome⟩) :: u.last.filter (·.1 != m.name)
     connection := u.connectionAfter source target m
-    oldConnection := if m.name == ranRelocation then u.connection.orElse fun _ => u.oldConnection else u.oldConnection
-    relocatedTo := if m.name == ranRelocation then some source else u.relocatedTo
-    transition := if m.name == inactiveReport || has kept "RRC Inactive Transition Report Request" then none else u.transition
-    reports := if m.name == inactiveReport then u.reports + 1 else if has kept "RRC Inactive Transition Report Request" then 0 else u.reports
-    inactiveThen := if has kept "RRC Inactive Transition Report Request" then u.rrc == some "Inactive" else u.inactiveThen
-    kept := kept ++ u.kept.filter fun i => !kept.any (·.name == i.name)
+    oldConnection := if m.name == ranRelocation || arrives then u.connection.orElse fun _ => u.oldConnection else u.oldConnection
+    relocatedTo := if m.name == ranRelocation then some source else if arrives then u.prepared.map (·.1) else u.relocatedTo
+    prepared := u.preparedAfter source target m
+    keptNext := next
+    transition := if m.name == inactiveReport || asks then none else u.transition
+    reports := if m.name == inactiveReport then u.reports + 1 else if asks then 0 else u.reports
+    inactiveThen := if asks then u.rrc == some "Inactive" else u.inactiveThen
+    atOnce := if asks then m.name == pathSwitchAcknowledge else u.atOnce
+    kept := if m.name == handoverNotify && arrives then next else kept ++ u.kept.filter fun i => !kept.any (·.name == i.name)
     down := if m.name == downlinkNas then (octetsIn m.ies "NAS-PDU").toList ++ u.down else
       if m.name == setup.request then (octetsIn m.ies "NAS-PDU").toList ++ (itemsIn m.ies setup.list).filterMap (octetsIn · "PDU Session NAS-PDU") ++ u.down else u.down
     told := if m.name == nonDelivery then u.told.filter fun (_, a) => !(a.what == "does not deliver NAS" && (octetsIn a.ies "NAS-PDU") == octetsIn m.ies "NAS-PDU") else u.told
@@ -339,11 +415,13 @@ structure Moment where
 def World.forget (w : World) (ue : Nat) : World := { ues := w.ues.erase ue, nodes := w.nodes.map fun (k, v) => (k, { v with ids := v.ids.filter fun _ u => u != ue }) }
 /-- The UE has left the node with this message, but it can still be said what a node does with it: the messages that led to it are kept. -/
 def World.released (w : World) (n ue : Nat) (source target : String) (m : Message) : World :=
-  let u := w.ue ue; let after := u.receive n source target m
-  if u.relocatedTo.any (· != if m.name == releaseComplete then source else target) then { w with ues := w.ues.insert ue { after with oldConnection := none } } else
+  let u := w.ue ue; let after := u.receive n source target m; let ran := if m.name == releaseComplete then source else target
+  let free (w : World) := w.setNode ran fun v => { v with ids := v.ids.filter fun _ u => u != ue }
+  if u.preparedAt ran then { free w with ues := w.ues.insert ue { after with prepared := none } } else
+  if u.relocatedTo.any (· != ran) then { free w with ues := w.ues.insert ue { after with oldConnection := none } } else
     let w := w.forget ue; { w with ues := w.ues.insert ue { last := after.last.filter fun (x, _) => [releaseRequest, releaseCommand, releaseComplete, resumeRequest, resumeFailure].contains x } }
 /-- The messages with which a node gives an identifier to the UE: those of the NG-RAN node, and those of the AMF. -/
-def namesUe : List String × List String := ([initialUe, ranRelocation], [downlinkNas, contextSetup.request, establishment])
+def namesUe : List String × List String := ([initialUe, ranRelocation, handoverAcknowledge, pathSwitchRequest], [downlinkNas, contextSetup.request, establishment, handoverRequest, pathSwitchAcknowledge])
 def World.step (w : World) (n ue : Nat) : Said → World
   | .message source target m =>
     if m.name == releaseComplete || m.name == resumeFailure then w.released n ue source target m else

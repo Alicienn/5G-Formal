@@ -1,13 +1,17 @@
 import FiveG.Ngap.Nas
 
-/-! What a node does because of a message about the UE context, beyond storing and using IEs (38.413 8.3). -/
+/-! What a node does because of a message about the UE context, or about its mobility, beyond storing and using IEs (38.413 8.3, 8.4). -/
 namespace FiveG.Ngap
 
 /-- What can be true when a node does something because of a message. The node supports the IE that the sentence is about; the UE Security Capabilities IE only contains the EIA0 or NIA0 algorithm for integrity, and the node allows it; the UE is configured with MR-DC; it is, and the PSCell information is available;
 one or more IEs in the IE are "not authorized"; the node waits for the response of another class 1 procedure that it initiated; the message has neither the UE Radio Capability IE nor the UE Radio Capability ID IE;
 the CONNECTION ESTABLISHMENT INDICATION answers a RAN CP RELOCATION INDICATION and has no DL CP Security Information IE, or the AMF could not authenticate the UE; the UE is in RRC_INACTIVE state; the PDU session or QoS flow is in one of the lists of those that failed to resume;
 the PDU session was set up without splitting, and the request had Additional UL NG-U UP TNL Information; the INITIAL CONTEXT SETUP REQUEST had a NAS-PDU IE; the MDT Activation IE is not "Logged MDT only"; the Area Scope of MDT IE does not prevail over the PNI-NPN Area Scope of MDT IE (see `Circumstance`).
-From: 38.413 8.3 -/
+For the mobility of the UE (8.4): the handover is an intra-system one, or an inter-system one; the appropriate address space for direct data forwarding applies; the HANDOVER REQUEST has no No PDU Session Indication IE, or it has; the S-NSSAI is dedicated to the backhaul of a WAB-MT;
+the only PDU Session ID in the list is 0, "No PDU session identity assigned" (TS 24.007), and the UE is a mobile IAB-MT, or, for a path switch, a mobile IAB-MT or an IAB-MT; MT communication handling is active for a PDU session of the UE;
+the source NG-RAN node has sent a HANDOVER CANCEL for this preparation before the message came, or has not; the HANDOVER CANCEL ACKNOWLEDGE that it expects is missing; the target NG-RAN node uses Full Configuration, or no handover is prepared there for the UE; the context that the message refers to does not exist;
+the PDU session has no valid GTP tunnel address pair, for downlink nor for uplink; QoS parameters that the message gives for the PDU session, or the QoS flow, could not be accepted.
+From: 38.413 8.3, 38.413 8.4 -/
 inductive Occasion where
   | supported
   | nullIntegrityOnly
@@ -23,6 +27,22 @@ inductive Occasion where
   | nasIncluded
   | notLoggedMdtOnly
   | otherAreaScope
+  | intraSystem
+  | interSystem
+  | addressSpaceApplies
+  | sessionsToSetUp
+  | noSessionIndicated
+  | forWabMt
+  | noSessionIdentity
+  | mtHandlingActive
+  | cancelled
+  | notCancelled
+  | acknowledgeMissing
+  | fullConfiguration
+  | noPreparedHandover
+  | noContext
+  | noValidTunnel
+  | notAccepted
 deriving DecidableEq
 
 /-- What a node does, or does not, because of a message that it received, or sent. `path`: the IE of the message that calls for it; empty if the message itself does. `value`: its value, for an IE that is a word. `holds`: what is true.
@@ -53,6 +73,8 @@ def actionSupport (path : List String) : String := match path.getLastD "" with
   | "" => "UE Radio Capability"
   | "MDT Activation" => "Trace Activation"
   | "Ranging and Sidelink Positioning Authorized" => "Ranging and Sidelink Positioning Service Information"
+  | "PDU Session Resource Admitted List" => "No PDU Session Indication"
+  | "PDU Session Resource List" | "PDU Session Resource to be Switched in Downlink List" | "PDU Session Resource Switched List" => "IAB-MT without PDU session"
   | x => x
 
 /-- The class 1 procedures that an NG-RAN node initiates for a UE: the request and the messages that answer it. -/
@@ -65,6 +87,17 @@ def resumeLists : List (String × String) := [(resumeRequest, "UE Context Resume
 def Message.failedToResume (m : Message) (transfer : String) (session : Nat) (flow : Option Nat) : Bool := match flow with
   | none => (m.sessionsIn "PDU Session Resource Failed to Resume List").contains session
   | some f => ((m.transferOf "PDU Session Resource Resume List" transfer session).map (flowsIn · "QoS Flow Failed to Resume List")).any (·.contains f)
+
+/-- This was said to be so since this event. -/
+def UeView.isSo (u : UeView) (start : Nat) (fact : String) (session flow : Option Nat := none) : Option Bool := u.says start "is so" session flow fact
+/-- Which handover it is: the Handover Type of the message, or else of the HANDOVER REQUEST. -/
+def UeView.handoverType (u : UeView) (m : Message) : Option String := (wordIn m.ies "Handover Type").orElse fun _ => (u.sent handoverRequest).bind fun q => wordIn q.message.ies "Handover Type"
+/-- An UP Transport Layer Information with both a GTP-TEID and an Endpoint IP Address: written as a number, it has both; otherwise its parts say it. -/
+def Ie.validTunnel (i : Ie) : Bool := i.number?.isSome || (has i.parts "GTP-TEID" && has i.parts "Endpoint IP Address")
+/-- The tunnels for forwarded data in a Handover Command Transfer. -/
+def forwardingTunnels (t : List Ie) : List Ie := (t ++ (itemsIn t "Data Forwarding Response E-RAB List").flatten ++ (itemsIn t "Data Forwarding Response DRB List").flatten).filter fun i => ["DL Forwarding UP TNL Information", "UL Forwarding UP TNL Information"].contains i.name
+/-- No PDU session is meant by this list: its only identity is 0, "No PDU session identity assigned" in TS 24.007. -/
+def Message.noIdentity (m : Message) (list : String) : Bool := m.sessionsIn list == [0]
 
 def Moment.occasions (m : Moment) (n : String) (s : SentMessage) (path : List String) (i : Option Ie) (session flow : Option Nat) : List Occasion :=
   let u := m.was
@@ -84,7 +117,28 @@ def Moment.occasions (m : Moment) (n : String) (s : SentMessage) (path : List St
     | .nasIncluded => (u.sent contextSetup.request).any fun q => has q.message.ies "NAS-PDU"
     | .notLoggedMdtOnly => (m.circumstances n s path none none).contains .notLoggedMdtOnly
     | .otherAreaScope => (m.circumstances n s path none none).contains .otherAreaScope
-  [.supported, .nullIntegrityOnly, .mrDc, .pscellAvailable, .notAuthorized, .otherProcedureOngoing, .noRadioCapability, .authenticationFailed, .rrcInactive, .failedToResume, .notSplit, .nasIncluded, .notLoggedMdtOnly, .otherAreaScope].filter is
+    | .intraSystem => u.handoverType s.message == some "Intra5GS"
+    | .interSystem => (u.handoverType s.message).any (· != "Intra5GS")
+    | .addressSpaceApplies => u.isSo s.number "the appropriate address space applies" == some true
+    | .sessionsToSetUp => !has s.message.ies "No PDU Session Indication"
+    | .noSessionIndicated => (u.sent handoverRequest).any fun q => q.number < s.number && has q.message.ies "No PDU Session Indication"
+    | .forWabMt => u.isSo 0 "the S-NSSAI is dedicated to the backhaul of a WAB-MT" session == some true
+    | .noSessionIdentity => let (list, q) := if s.message.name == pathSwitchAcknowledge then (pathSwitch.list, u.sent pathSwitchRequest) else (path.headD "", some s)
+      q.any (·.message.noIdentity list) && (says "is a mobile IAB-MT" || (s.message.name != handoverRequired && u.isSo 0 "the UE is an IAB-MT" == some true))
+    | .mtHandlingActive => u.sessions.toList.any fun (_, v) => v.told.any fun (_, a) => a.what == "MT communication handling" && a.yes
+    | .cancelled => u.sentAt handoverRequired < u.sentAt handoverCancel && u.sentAt handoverCancel < s.number
+    | .notCancelled => !(u.sentAt handoverRequired < u.sentAt handoverCancel && u.sentAt handoverCancel < s.number)
+    | .acknowledgeMissing => u.isSo s.number "the expected HANDOVER CANCEL ACKNOWLEDGE is missing" == some true
+    | .fullConfiguration => u.isSo (u.sentAt handoverRequest) "it uses Full Configuration for the handover" == some true
+    | .noPreparedHandover => !u.preparedAt n && u.relocatedTo != some n
+    | .noContext => (u.connectionBetween s.source s.target).isNone
+    | .noValidTunnel => session.any fun k => ((s.message.transferOf preparation.okList preparation.okTransfer k).map fun t => !(forwardingTunnels t).any (·.validTunnel)) == some true
+    | .notAccepted => match session, flow with
+      | some k, some f => (u.act "becomes" (some k) (some f) "update not accepted").any (s.number < ·.1)
+      | some k, none => (u.session k).told.any fun (i, a) => a.what == "becomes" && a.detail == "update not accepted" && s.number < i
+      | _, _ => false
+  [.supported, .nullIntegrityOnly, .mrDc, .pscellAvailable, .notAuthorized, .otherProcedureOngoing, .noRadioCapability, .authenticationFailed, .rrcInactive, .failedToResume, .notSplit, .nasIncluded, .notLoggedMdtOnly, .otherAreaScope,
+    .intraSystem, .interSystem, .addressSpaceApplies, .sessionsToSetUp, .noSessionIndicated, .forWabMt, .noSessionIdentity, .mtHandlingActive, .cancelled, .notCancelled, .acknowledgeMissing, .fullConfiguration, .noPreparedHandover, .noContext, .noValidTunnel, .notAccepted].filter is
 
 /-- Every act `does` whose action is one of these cases, with the last message that calls for it: one that the node received, or that it sent, or for the SMF, one that the AMF did. -/
 def doingsOf (cases : List ActionCase) (es : List Event) : List (Nat × Doing) := observe (fun m => match m.telling "does" with
@@ -105,20 +159,21 @@ def inEachMdt (ie : String) : List (List String) := ["MDT Configuration-NR", "MD
 def requestActions : List ActionCase :=
   let first := contextSetup.request
   [⟨first, [setup.list], "attempts to execute the requested PDU session configuration", [], []⟩, ⟨first, [setup.list], "behaves as defined in the PDU Session Resource Setup procedure", [], []⟩, ⟨first, [], "stores an initial value for the Next Hop Chaining Count", [], []⟩,
-    ⟨first, ["Trace Activation"], "initiates the requested trace function", [.supported], []⟩, ⟨first, ["Trace Activation", "MDT Configuration", "MN Only MDT Collection"], "considers the MDT configuration as only applicable for the MN", [.supported, .mrDc], ["MN only"]⟩,
-    ⟨first, inMdtNr ["PNI-NPN Area Scope of MDT"], "considers the area scope in PNI-NPN areas as defined only by this IE", [.otherAreaScope], []⟩,
-    ⟨first, inMdtNr ["Network Slice Area Scope of MDT"], "considers the area scope as defined only by this IE and the Area Scope of MDT IE", [.notLoggedMdtOnly], []⟩,
-    ⟨first, ["UE Security Capabilities"], "takes the EIA0 or NIA0 algorithm into use", [.nullIntegrityOnly], []⟩, ⟨first, inAssistance "UE Radio Capability for Paging", "checks and updates it with all the radio capabilities for paging of the UE", [.supported], []⟩,
+    ⟨handoverRequest, [handover.list], "attempts to execute the requested PDU session configuration", [.sessionsToSetUp], []⟩, ⟨handoverRequest, [handover.list], "behaves as defined in the PDU Session Resource Setup procedure", [.sessionsToSetUp], []⟩] ++
+  ([first, handoverRequest].flatMap fun m => [⟨m, ["Trace Activation"], "initiates the requested trace function", [.supported], []⟩, ⟨m, ["Trace Activation", "MDT Configuration", "MN Only MDT Collection"], "considers the MDT configuration as only applicable for the MN", [.supported, .mrDc], ["MN only"]⟩,
+    ⟨m, inMdtNr ["PNI-NPN Area Scope of MDT"], "considers the area scope in PNI-NPN areas as defined only by this IE", [.otherAreaScope], []⟩,
+    ⟨m, inMdtNr ["Network Slice Area Scope of MDT"], "considers the area scope as defined only by this IE and the Area Scope of MDT IE", [.notLoggedMdtOnly], []⟩]) ++
+  [⟨first, ["UE Security Capabilities"], "takes the EIA0 or NIA0 algorithm into use", [.nullIntegrityOnly], []⟩, ⟨first, inAssistance "UE Radio Capability for Paging", "checks and updates it with all the radio capabilities for paging of the UE", [.supported], []⟩,
     ⟨first, inAssistance "UE Radio Capability for Paging", "uses it, once updated, for RAN paging", [.supported], []⟩] ++
-  (inEachMdt "MDT Activation").flatMap (fun p => [⟨first, p, "initiates the requested trace session and MDT session", [.supported], ["Immediate MDT and Trace"]⟩, ⟨first, p, "initiates the requested MDT session", [.supported], ["Immediate MDT only", "Logged MDT only"]⟩]) ++
+  [first, handoverRequest].flatMap (fun m => (inEachMdt "MDT Activation").flatMap fun p => [⟨m, p, "initiates the requested trace session and MDT session", [.supported], ["Immediate MDT and Trace"]⟩, ⟨m, p, "initiates the requested MDT session", [.supported], ["Immediate MDT only", "Logged MDT only"]⟩]) ++
   [first, establishment].map (fun m => ⟨m, [], "requests the UE Radio Capability information from the UE", [.supported, .noRadioCapability], []⟩) ++
-  [["NR V2X Services Authorized"], ["LTE V2X Services Authorized"], ["NR A2X Services Authorized"], ["LTE A2X Services Authorized"], ["5G ProSe Authorized"], ["Ranging and Sidelink Positioning Service Information", "Ranging and Sidelink Positioning Authorized"]].map
-    (fun p => ⟨modifyContext, p, "initiates actions so that the UE no longer accesses what is not authorized", [.supported, .notAuthorized], []⟩) ++
+  [modifyContext, pathSwitchAcknowledge].flatMap (fun m => [["NR V2X Services Authorized"], ["LTE V2X Services Authorized"], ["NR A2X Services Authorized"], ["LTE A2X Services Authorized"], ["5G ProSe Authorized"], ["Ranging and Sidelink Positioning Service Information", "Ranging and Sidelink Positioning Authorized"]].map
+    fun p => ⟨m, p, "initiates actions so that the UE no longer accesses what is not authorized", [.supported, .notAuthorized], []⟩) ++
   [⟨modifyContext, ["New AMF UE NGAP ID"], "is prepared to receive the response with the new AMF UE NGAP ID", [.otherProcedureOngoing], []⟩]
 
-/-- What the NG-RAN node does because of a message that gives it the UE context, or changes it. -/
+/-- What the NG-RAN node does because of a message that gives it the UE context, or changes it, a HANDOVER REQUEST and a PATH SWITCH REQUEST ACKNOWLEDGE included. -/
 abbrev actsOnContextRequest : Rule Doing where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.4"⟩, ⟨"38.413", "8.3.6.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.4"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ requestActions, c.covers x = true
@@ -128,6 +183,37 @@ abbrev actsOnContextRequest : Rule Doing where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def actsOnContextRequest.watch : Watch actsOnContextRequest where read := doingsOf requestActions
+
+/-- What the text of the mobility procedures asks beyond that. -/
+def mobilityActions : List ActionCase :=
+  let ofHistory := inSourceContainer ["UE History Information"]
+  -- the source NG-RAN node
+  [⟨handoverRequired, [], "starts the timer TNGRELOCprep", [], []⟩, ⟨handoverCommand, [], "stops the timer TNGRELOCprep", [.notCancelled], []⟩, ⟨handoverCommand, [], "starts the timer TNGRELOCOverall", [.notCancelled], []⟩,
+    ⟨handoverCommand, [preparation.okList], "considers it as a logical error and acts as described in clause 10.4", [.interSystem, .noValidTunnel, .notCancelled], []⟩,
+    ⟨handoverCommand, [], "ignores the message", [.cancelled], []⟩, ⟨preparationFailure, [], "ignores the message", [.cancelled], []⟩, ⟨handoverSuccess, [], "ignores the message", [.noContext], []⟩,
+    ⟨handoverCancel, [], "considers the Handover Cancellation procedure as successfully terminated", [.acknowledgeMissing], []⟩,
+  -- the target NG-RAN node
+    ⟨handoverRequest, ofHistory, "collects the mandatory information of the UE history for as long as the UE stays in one of its cells", [], []⟩, ⟨handoverRequest, ofHistory, "collects the optional information of the UE history for as long as the UE stays in one of its cells", [.supported], []⟩,
+    ⟨handoverRequest, ofHistory, "stores the information collected for future handover preparations", [], []⟩,
+    ⟨handoverRequest, inHandover ["Direct Forwarding Path Availability"], "assigns the information for direct data forwarding from the appropriate address space", [.supported, .intraSystem, .addressSpaceApplies], ["direct path available"]⟩,
+    ⟨handoverRequest, ["No PDU Session Indication"], "ignores the PDU Session Resource Setup List and takes no action to set up PDU sessions", [.supported], []⟩, ⟨handoverRequest, [handover.list, "S-NSSAI"], "acts as defined in TS 38.401", [.forWabMt], []⟩,
+    ⟨downlinkStatus, [], "ignores the message", [.fullConfiguration], []⟩, ⟨downlinkStatus, [], "ignores the message", [.noPreparedHandover], []⟩, ⟨downlinkEarlyStatus, [], "ignores the message", [.noPreparedHandover], []⟩,
+  -- the path switch
+    ⟨pathSwitchAcknowledge, [pathSwitch.okList], "ignores the PDU Session Resource Switched List", [.supported, .noSessionIdentity], []⟩] ++
+  [pathSwitchAcknowledge, pathSwitchFailure].flatMap fun m => ["releases the QoS flows of the PDU sessions listed", "regards the PDU sessions listed as released"].map fun a => ⟨m, [pathSwitch.failedList], a, [], []⟩
+
+/-- What an NG-RAN node does in a handover, as its source or its target, or in a path switch, because of a message or of its absence. -/
+abbrev actsOnMobility : Rule Doing where
+  sources := [⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.1.4"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.4"⟩, ⟨"38.413", "8.4.7.2"⟩, ⟨"38.413", "8.4.7.3"⟩, ⟨"38.413", "8.4.8.3"⟩, ⟨"38.413", "8.4.10.3"⟩]
+  strength := .must
+  actors := ["NG-RAN node"]
+  applies x := ∃ c ∈ mobilityActions, c.covers x = true
+  demands x := x.done = true
+  respected := ⟨handoverCommand, [], none, [.intraSystem, .sessionsToSetUp, .notCancelled], "stops the timer TNGRELOCprep", true⟩
+  broken := ⟨downlinkStatus, [], none, [.sessionsToSetUp, .noPreparedHandover], "ignores the message", false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def actsOnMobility.watch : Watch actsOnMobility where read := doingsOf mobilityActions
 
 def releaseActions : List ActionCase :=
   let ending (message : String) (path : List String) : List ActionCase := [⟨message, path, "suspends the UE context, the connection and the PDU session contexts", [], []⟩, ⟨message, path, "sends the UE to RRC_IDLE", [], []⟩]
@@ -149,11 +235,17 @@ abbrev actsOnReleaseSuspendOrPaging : Rule Doing where
   broken_ok := by decide +kernel
 def actsOnReleaseSuspendOrPaging.watch : Watch actsOnReleaseSuspendOrPaging where read := doingsOf releaseActions
 
-def amfActions : List ActionCase := [suspendRequest, resumeRequest].map fun m => ⟨m, [], "acts as defined in TS 23.502", [], []⟩
+def amfActions : List ActionCase :=
+  let without := [Occasion.supported, .noSessionIdentity]; let behaves := "behaves as specified in TS 23.501 for a UE without PDU session"
+  [suspendRequest, resumeRequest].map (fun m => ⟨m, [], "acts as defined in TS 23.502", [], []⟩) ++
+  ([(handoverRequired, preparation.list), (pathSwitchRequest, pathSwitch.list)].flatMap fun (m, list) => [⟨m, [list], "considers that the UE has no PDU session", without, []⟩, ⟨m, [list], behaves, without, []⟩]) ++
+  [⟨handoverRequired, [preparation.list], "ignores the PDU Session Resource List", without, []⟩, ⟨handoverAcknowledge, [handover.okList], "ignores the PDU Session Resource Admitted List", [.supported, .noSessionIndicated], []⟩,
+    ⟨pathSwitchRequest, [], "deactivates the MT communication handling", [.mtHandlingActive], []⟩]
 
-/-- The AMF acts as TS 23.502 defines upon a UE CONTEXT SUSPEND REQUEST and a UE CONTEXT RESUME REQUEST. -/
+/-- The AMF acts as TS 23.502 defines upon a UE CONTEXT SUSPEND REQUEST and a UE CONTEXT RESUME REQUEST, and deactivates the MT communication handling upon a PATH SWITCH REQUEST. It considers that a mobile IAB-MT, or for a path switch also an IAB-MT, without a PDU session identity has no PDU session, and ignores
+the list of the HANDOVER REQUIRED; it ignores the PDU Session Resource Admitted List IE after a HANDOVER REQUEST with the No PDU Session Indication IE. -/
 abbrev amfActsAsDefined : Rule Doing where
-  sources := [⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩]
+  sources := [⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := ∃ c ∈ amfActions, c.covers x = true
@@ -165,11 +257,16 @@ abbrev amfActsAsDefined : Rule Doing where
 def amfActsAsDefined.watch : Watch amfActsAsDefined where read := doingsOf amfActions
 
 def advisedActions : List ActionCase := [⟨contextSetup.request, ["Location Reporting Request Type"], "performs the requested location reporting", [], []⟩, ⟨contextSetup.response, [], "removes the Additional Transport Layer Information", [.notSplit], []⟩,
-  ⟨establishment, [], "locally releases the allocated NG resources", [.authenticationFailed], []⟩, ⟨ranRelocation, [], "locally releases the allocated NG resources", [.authenticationFailed], []⟩]
+  ⟨establishment, [], "locally releases the allocated NG resources", [.authenticationFailed], []⟩, ⟨ranRelocation, [], "locally releases the allocated NG resources", [.authenticationFailed], []⟩,
+  ⟨handoverRequest, ["Location Reporting Request Type"], "performs the requested location reporting", [], []⟩,
+  ⟨handoverCommand, inCommand ["QoS Flow to be Forwarded List"], "initiates data forwarding for the QoS flows", [.notCancelled], []⟩, ⟨handoverCommand, inCommand ["Data Forwarding Response DRB List"], "initiates data forwarding for the QoS flows", [.notCancelled], []⟩,
+  ⟨handoverCommand, inCommand ["Additional DL Forwarding UP TNL Information"], "initiates data forwarding of the PDU session split in different tunnels", [.notCancelled], []⟩,
+  ⟨handoverCommand, inCommand ["Additional UL Forwarding UP TNL Information"], "initiates data forwarding of the PDU session split in different tunnels, with the information received", [.notCancelled], []⟩,
+  ⟨pathSwitchAcknowledge, [pathSwitch.okList], "continues to use the old values received from the source NG-RAN node", [.notAccepted], []⟩]
 
-/-- The NG-RAN node should perform the location reporting that an INITIAL CONTEXT SETUP REQUEST asks for; the SMF should remove the Additional Transport Layer Information of a PDU session that is not split; after an authentication failure, the NG-RAN node and the AMF should locally release the allocated NG resources. -/
+/-- The NG-RAN node should perform the location reporting that an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST asks for, forward the data for which a HANDOVER COMMAND gives tunnels, and go on with the old QoS parameters if it could not accept those of a PATH SWITCH REQUEST ACKNOWLEDGE; the SMF should remove the Additional Transport Layer Information of a PDU session that is not split; after an authentication failure, the NG-RAN node and the AMF should locally release the allocated NG resources. -/
 abbrev shouldActOnContext : Rule Doing where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.8.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .should
   actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := ∃ c ∈ advisedActions, c.covers x = true
@@ -197,7 +294,7 @@ abbrev mayActOnContext : Rule Doing where
 def mayActOnContext.watch : Watch mayActOnContext where read := doingsOf permittedActions
 
 /-! Every action asked for is listed in the vocabulary, with its IE, and every action listed is asked for, but for the two of `servesReturnedUe`. -/
-def allActions : List ActionCase := requestActions ++ releaseActions ++ amfActions ++ advisedActions ++ permittedActions
+def allActions : List ActionCase := requestActions ++ mobilityActions ++ releaseActions ++ amfActions ++ advisedActions ++ permittedActions
 example : (allActions.all fun c => actions.any fun (_, a, l) => a == c.action && (c.path.isEmpty || l.contains (c.path.getLastD ""))) = true := by decide +kernel
 example : (actions.all fun (_, a, _) => allActions.any (·.action == a) || ["stops the timer TNGRELOCOverall", "continues to serve the UE"].contains a) = true := by decide +kernel
 example : (allActions.all fun c => !c.when_.contains .supported || supportable.any (·.2.contains (actionSupport c.path))) = true := by decide +kernel
