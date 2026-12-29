@@ -89,7 +89,7 @@ deriving DecidableEq
 /-! ## Circumstances -/
 
 /-- A circumstance that a node knows when it takes a decision or sends a message.
-From: 29.500 6.1, 29.500 6.2, 29.500 6.3, 29.500 6.4, 29.500 6.5, 29.500 6.6, 29.500 6.7, 29.500 6.8, 29.500 6.9, 29.500 6.11, 29.500 6.13 -/
+From: 29.500 6.1, 29.500 6.2, 29.500 6.3, 29.500 6.4, 29.500 6.5, 29.500 6.6, 29.500 6.7, 29.500 6.8, 29.500 6.9, 29.500 6.11, 29.500 6.13, 29.500 6.10, 29.500 6.12 -/
 inductive SbiCondition where
   /-- The node is a network function of the control plane. -/
   | controlPlaneFunction
@@ -581,6 +581,260 @@ inductive SbiCondition where
   | initiatesDiscovery
   /-- The SCP has reselected an alternative NF and sends it the request. -/
   | sendsToAlternative
+  /-- The NF knows the SCP, for example one that is deployed as an independent unit; false: it does not, as with a service mesh. -/
+  | scpKnown
+  /-- The NF is configured with a deployment-specific prefix of the SCP. -/
+  | scpPrefixConfigured
+  /-- The NF and its SCP are co-located. -/
+  | colocatedWithScp
+  /-- The communication is indirect with delegated discovery; false: it is indirect without delegated discovery. -/
+  | delegatedDiscovery
+  /-- TLS is used between the NF and the SCP, or between two SCPs. -/
+  | tlsWithScp
+  /-- The client has received information on whether the callback URI has a deployment-specific string. -/
+  | callbackPrefixReceived
+  /-- The sender does not know the target URI. -/
+  | targetUnknown
+  /-- The client may cache the response to this request, for example a GET. -/
+  | responseMayBeCached
+  /-- The request received has the pseudo target URI for default subscriptions in its path. -/
+  | pseudoTargetReceived
+  /-- The SCP leaves the discovery and selection of the target to the next hop SCP. -/
+  | delegatesToNextScp
+  /-- Delegated discovery is used and the SCP has not performed it yet, or the consumer has selected only an NF set or an NF service set; false: delegated discovery is not used, or the SCP has already performed it. -/
+  | targetNotYetSelected
+  /-- The SCP sends the request to a next hop SCP. -/
+  | addressesNextScp
+  /-- The SCP invokes the NF discovery of the NRF to select the target of a request. -/
+  | initiatesTargetDiscovery
+  /-- The request received has 3gpp-Sbi-Nrf-Uri. -/
+  | indicatedNrfReceived
+  /-- The request received has 3gpp-Sbi-Discovery headers that the SCP does not support. -/
+  | unsupportedFactorReceived
+  /-- The node rejects the request. -/
+  | rejectsTheRequest
+  /-- The target of the request has to be selected or reselected: the request has no apiRoot of a selected instance, or another instance has to be taken. -/
+  | selectionRequired
+  /-- The request received has 3gpp-Sbi-Discovery-preferred-api-versions. -/
+  | preferredVersionsReceived
+  /-- The sender delegates the reselection of the target to the SCP. -/
+  | delegatesReselection
+  /-- The request targets an existing resource context. -/
+  | targetsExistingContext
+  /-- The consumer has selected a target NF set or NF service set. -/
+  | setSelected
+  /-- The consumer has selected an NF set or an NF service set, and no instance. -/
+  | onlySetSelected
+  /-- If the target cannot be reached, the sender reselects itself; false: it leaves this to the SCP. -/
+  | reselectsItself
+  /-- The request creates a resource that requires specific features to be supported by the producer. -/
+  | needsProducerFeatures
+  /-- The SCP changed the target URI when it forwarded the request. -/
+  | targetUriChanged
+  /-- Another NF service consumer has been reselected for the notification. -/
+  | peerReselected
+  /-- The request received has 3gpp-Sbi-Callback. -/
+  | callbackHeaderReceived
+  /-- The SCP finds no NF profile that matches the major version of the request URI. -/
+  | noProfileForVersion
+  /-- No producer that supports the required features can be discovered. -/
+  | noProducerWithFeatures
+  /-- The NRF answered the discovery with 200 and no producer that matches the query parameters. -/
+  | noProducerFound
+  /-- The NRF is not reachable. -/
+  | nrfNotReachable
+  /-- The NRF rejected the discovery request with a 5xx code or 429. -/
+  | nrfFailedDiscovery
+  /-- The NRF rejected the discovery request with a 4xx code other than 429. -/
+  | nrfRejectedDiscovery
+  /-- Neither the target NF nor an alternative that the SCP tried to select is reachable. -/
+  | noTargetReachable
+  /-- The request of an NF has "encBlockIndex", which 33.501 5.9.3.2 does not allow. -/
+  | encBlockIndexReceived
+  /-- The request received, to be forwarded to a next hop SCP, has 3gpp-Sbi-Max-Forward-Hops with the value 0. -/
+  | hopsExhausted
+  /-- Loop detection with the Via header is enabled, and the request received has "SCP-" and the FQDN of this SCP in Via. -/
+  | ownNameInVia
+  /-- The SCP cannot request the access token because the request lacks information, or the NRF refused it with 403 and the cause MISSING_PARAMETER. -/
+  | tokenInfoMissing
+  /-- The NRF rejected the access token request for another cause than MISSING_PARAMETER. -/
+  | nrfRefusedToken
+  /-- The NRF gave an access token that does not grant all the scopes that the request requires. -/
+  | tokenLacksScopes
+  /-- Message Forwarding Depth Control is enabled. -/
+  | depthControlEnabled
+  /-- Loop detection through the Via header is enabled. -/
+  | loopDetectionEnabled
+  /-- An error response was received that has 3gpp-Sbi-Response-Info with no-retry set to true. -/
+  | noRetryReceived
+  /-- The request was rejected because of insufficient resources. -/
+  | rejectedForResources
+  /-- An error response was received that has 3gpp-Sbi-Response-Info with request-retransmitted. -/
+  | retransmissionInfoReceived
+  /-- The Server header of an error response is set to the next hop SCP or SEPP. -/
+  | serverNamesNextHop
+  /-- The Server header of an error response is set to the HTTP server. -/
+  | serverNamesHttpServer
+  /-- The Via header of an error response is set to the next hop SCP or SEPP. -/
+  | viaNamesNextHop
+  /-- The response redirects the request to another target NF service instance. -/
+  | redirectsToOtherTarget
+  /-- The new target is in another NF instance; false: it is another NF service instance of the same NF instance. -/
+  | otherNfInstance
+  /-- A 307 or 308 response redirects the request to another target NF service instance. -/
+  | redirectedToOtherTarget
+  /-- The Location header of the 3xx response received has another path than the request that was sent to the server. -/
+  | pathOfLocationDiffers
+  /-- A 307 or 308 response has the cause SCP_REDIRECTION or SEPP_REDIRECTION. -/
+  | redirectedToOtherRelay
+  /-- The client sends the request again, through the SCP or SEPP that the response indicates. -/
+  | resendsTheRequest
+  /-- The node has an access token that is valid for the request, received in a previous service response. -/
+  | validTokenAvailable
+  /-- The scope of the token matches the request. -/
+  | scopeMatches
+  /-- Of the scopes that the request requires, the token has the service-level scope and not the resource or operation-level one. -/
+  | serviceScopeMatches
+  /-- The audience of the token matches: the NF type or the NF instance ID of the producer. -/
+  | audienceMatches
+  /-- Each of NF set ID, S-NSSAI, NSI and PLMN ID that the token contains matches the producer. -/
+  | restrictionsMatch
+  /-- The access token has expired. -/
+  | tokenExpired
+  /-- The access token in the request has a matching service-level scope only. -/
+  | tokenHasServiceScopeOnly
+  /-- The access token in the request is for one NF instance. -/
+  | tokenIsInstanceSpecific
+  /-- The SCP may have to select or reselect the producer instance for this request. -/
+  | reselectionMayApply
+  /-- The consumer serves a PLMN that has more than one PLMN ID, or supports several SNPN IDs. -/
+  | servesSeveralNetworks
+  /-- The request received has 3gpp-Sbi-Access-Scope. -/
+  | accessScopeReceived
+  /-- The request received has 3gpp-Sbi-Other-Access-Scopes. -/
+  | otherScopesReceived
+  /-- A new access token is required for the request. -/
+  | newTokenRequired
+  /-- The SCP has in its cache a granted access token that matches the request. -/
+  | matchingTokenCached
+  /-- 3gpp-Sbi-Access-Scope has several scopes, and the access token of the request matches only a part of them. -/
+  | tokenHasPartOfScopes
+  /-- The producer requires a scope that the access token does not grant, by its NF profile. -/
+  | producerRequiresMissingScope
+  /-- The profile of the producer does not allow a token for all the scopes requested. -/
+  | someScopesNotAllowed
+  /-- The request for a token cannot be authorized for other reasons. -/
+  | notAuthorizedOtherwise
+  /-- The NRF grants an access token restricted to the allowed scope. -/
+  | grantsRestrictedToken
+  /-- A scope of 3gpp-Sbi-Other-Access-Scopes was not granted. -/
+  | otherScopeNotGranted
+  /-- All the scopes that the request requires are authorized. -/
+  | requiredScopesGranted
+  /-- A service response was received that has 3gpp-Sbi-Access-Token. -/
+  | accessTokenHeaderReceived
+  /-- The SCP had sent the request with the access token of the consumer. -/
+  | sentTokenOfConsumer
+  /-- The SCP had sent the request with an access token that it had cached or obtained from the NRF. -/
+  | sentOwnToken
+  /-- The SCP had sent the request without access token. -/
+  | sentNoToken
+  /-- The SCP repeats the request with a new access token. -/
+  | repeatsTheRequest
+  /-- The repeated request failed. -/
+  | repeatFailed
+  /-- The node requests a new access token after an error response that refused the old one. -/
+  | requestsNewToken
+  /-- The request goes from one PLMN or SNPN to another. -/
+  | betweenPlmns
+  /-- A target NF instance has been selected in the source PLMN. -/
+  | targetSelected
+  /-- The node is in the target PLMN. -/
+  | inTargetPlmn
+  /-- The request has the address of the target NF instance, in 3gpp-Sbi-Target-apiRoot or as a telescopic FQDN. -/
+  | addressOfTargetGiven
+  /-- The SEPP received the request from the peer SEPP. -/
+  | receivedFromPeerSepp
+  /-- The SCP that 3gpp-Sbi-Scp-apiRoot indicates is not reachable. -/
+  | scpNotReachable
+  /-- The message is a service response that creates or modifies a resource. -/
+  | changesResourceInResponse
+  /-- The message is a service request, and its sender can also act as a producer for later requests of the receiver. -/
+  | consumerCanAlsoProduce
+  /-- The message is a service request that creates or modifies an explicit or implicit subscription, or the response to a notification. -/
+  | givesSubscription
+  /-- The message is a service response that creates or updates an explicit or implicit subscription, or a notification request. -/
+  | answersSubscription
+  /-- The message is a service request that creates a callback resource other than for notifications, or the response to a callback request. -/
+  | givesCallbackResource
+  /-- The message is a callback request by which the producer updates the binding of the resource context. -/
+  | callbackUpdatesBinding
+  /-- The node received a Binding Indication. -/
+  | bindingReceived
+  /-- The node has a stored Binding Indication for the target of the request. -/
+  | bindingStored
+  /-- A new Binding Indication came for the same resource or scope. -/
+  | newBindingReceived
+  /-- The producer or the consumer that owns the resource has been replaced by another one. -/
+  | resourceOwnerChanged
+  /-- In an inter-AMF mobility, the target AMF notifies that the ID of the AMF event subscription has changed. -/
+  | subscriptionIdChanged
+  /-- The resource URI of a Location header, or the notification or callback URI, is available. -/
+  | storedUriAvailable
+  /-- This URI is not reachable. -/
+  | storedUriUnreachable
+  /-- The binding level is NF service set, NF instance or NF set, and alternative NF service instances are available within the preferred binding entity. -/
+  | alternativeInBoundEntity
+  /-- The binding entity of the binding level can be selected. -/
+  | boundEntityAvailable
+  /-- Only one NF service instance can serve the resource, as the instances of the service do not share it. -/
+  | onlyOneInstanceCanServe
+  /-- The receiver indicated that it supports the no-redundancy indication for the API. -/
+  | receiverSupportsNoRedundancy
+  /-- The instance that owns the resource is part of an NF set, an AMF set or an NF service set. -/
+  | ownerIsInASet
+  /-- The NF profile of the owner says that it supports NF service persistence within the NF instance. -/
+  | ownerHasServicePersistence
+  /-- The producer has different sets of NF service instances, for example for different slices. -/
+  | servesByDifferentSets
+  /-- The Binding Indication is for several contexts. -/
+  | bindingForSeveralContexts
+  /-- Binding Indications for several contexts are supported, as the features of the API indicate. -/
+  | groupBindingSupported
+  /-- The message creates the resource or session context. -/
+  | createsContext
+  /-- The message updates the Binding Indication of a group of contexts. -/
+  | updatesGroupBinding
+  /-- Several resource or session contexts have the same resilience information. -/
+  | severalContextsShareIt
+  /-- The Binding Indication is for services that the consumer can provide later as a producer. -/
+  | bindingForOtherServices
+  /-- The Binding Indication is for notifications of the change of a subscription. -/
+  | bindingForSubscriptionChanges
+  /-- The Binding Indication is for notification or callback requests. -/
+  | bindingForNotifications
+  /-- The other service is one of an SMF, and the request is related to the PDU session for which the Binding Indication came. -/
+  | smfServiceOfSameSession
+  /-- The other service is one of an AMF, and the request is related to the UE for which the Binding Indication came. -/
+  | amfServiceOfSameUe
+  /-- The NF profile of the consumer has a Binding Indication for the default notification subscription. -/
+  | bindingInProfile
+  /-- The notification is for a specific NF instance or NF service instance. -/
+  | targetsSpecificInstance
+  /-- The Binding Indication has a service name, or binds to an NF service instance or an NF service set. -/
+  | bindingNamesAService
+  /-- The binding information has changed. -/
+  | bindingHasChanged
+  /-- The service request creates a resource and a subscription. -/
+  | createsResourceAndSubscription
+  /-- The node has a cache. -/
+  | keepsCache
+  /-- The NF is prepared to consume a type of notifications. -/
+  | consumesNotifications
+  /-- The request received has 3gpp-Sbi-Max-Forward-Hops with the node type "scp". -/
+  | hopLimitReceived
+  /-- The request received has 3gpp-Sbi-Scp-apiRoot. -/
+  | scpApiRootReceived
 deriving DecidableEq
 
 /-! ## Messages and what their sender knows -/
@@ -612,6 +866,11 @@ deriving DecidableEq
   `"API URI of the service"`: the URI of the service to which the access failed. `"required scope"`: the scopes necessary to access the resource, as the scope attribute has them.
   `"content encoding supported in requests"`: one for each encoding. `"SUPI"`, `"UE identifier"`: those of the UE to which the message is related, as 3gpp-Sbi-Correlation-Info writes them; the second one is one that the sender knows. `"stored UE identifier"`: that stored with the subscription.
   `"own service instance"`: the NF service instance ID of the sender; `"FQDN of the destination"`: that of the destination NF. `"status of the upstream response"`: the status code that the producer received from another producer, such as `"503"`. `"milliseconds of the original request"`: the value of 3gpp-Sbi-Max-Rsp-Time in the request because of which this one is sent to an upstream service.
+  `""path and query after the apiRoot"`: those of the target URI without its deployment-specific string; for a callback URI of which it is not known whether it has one, the whole path. `"cache key of this apiRoot"`: the value of `ck` that the client gave before for the same apiRoot. `"authority by local configuration"`: what the client is configured to put in :authority when the target is not selected.
+  `""callback URI prefix"`: the deployment-specific string of the callback URI. `"NF type of the consumer"`, `"NF type of the producer"`. `"major version of the request URI"`, such as `"2"`. `"network on whose behalf"`: the PLMN ID or SNPN ID on whose behalf the request is sent, written as a value of the header.
+  `""absolute URI of the created resource"`: the Location received, resolved with the target URI of the request sent to the producer. `"URI of the new target"`: to which the request is redirected. `"access token obtained from the NRF"`: by the SCP, for this request.
+  `""stored Binding Indication"`: the one that the sender keeps for the resource, subscription, callback or service of the request, as 3gpp-Sbi-Binding has it. `"Binding Indication of the source NF"`: the one that an intermediate NF received for the event notifications.
+  `""clause of the callback"`: the specification and the clause that define the callback procedure, such as `"29.502 5.2.2.10"`. `"name built for the callback"`: the API name of the heading of the annex A.x of that specification, an underscore, and the name of the callback service operation in the OpenAPI file.
 * `networkFromConfiguration`: the sender could not determine the source network uniquely, and took a configured value.
 * `retryOf exchange`: this request repeats that one. `toAlternative`: it goes to another server than that one did. `firstServerOverloaded other`: the server of that one is overloaded; `other`: there is an alternative server.
 * `updatesSeveral`: the Binding Indication replaces one that was given for several contexts. `exclusive`: the target resource was given with a Binding Indication that has `no-redundancy`. `receiverKnowsNoRedundancy b`: the receiver is known to support this parameter, or not. `updatedBinding`: the message is the occasion to tell a changed Binding Indication.
@@ -735,7 +994,7 @@ inductive SbiDeed where
 deriving DecidableEq
 
 /-- What a node does, or decides, that its messages alone do not show. "A specification" is the subject of those that are about the definition of an API.
-From: 29.500 4.1, 29.500 6.1, 29.500 6.2, 29.500 6.3, 29.500 6.4, 29.500 6.5, 29.500 6.6, 29.500 6.7, 29.500 6.8, 29.500 6.9, 29.500 6.11, 29.500 6.13 -/
+From: 29.500 4.1, 29.500 6.1, 29.500 6.2, 29.500 6.3, 29.500 6.4, 29.500 6.5, 29.500 6.6, 29.500 6.7, 29.500 6.8, 29.500 6.9, 29.500 6.11, 29.500 6.13, 29.500 6.10, 29.500 6.12 -/
 inductive SbiChoice where
   /-- It interacts with the other functions as the service based architecture says, by offering and consuming services. -/
   | interactsThroughServices
@@ -1097,6 +1356,200 @@ inductive SbiChoice where
   | forbidsIdentifier
   /-- It includes in this request 3gpp-Sbi-Correlation-Info unmodified as it was received. -/
   | copiesCorrelationInfo
+  /-- It considers the deployment-specific prefix of the SCP to be empty. -/
+  | takesScpPrefixAsEmpty
+  /-- It uses delegated discovery through the SCP that it does not know. -/
+  | delegatesDiscoveryToUnknownScp
+  /-- It gives this communication the same level of security as direct communication has. -/
+  | keepsSecurityOfDirectCommunication
+  /-- It interacts with its SCP, or the SCP with it, by HTTP without TLS. -/
+  | usesPlainHttpWithScp
+  /-- It sends the request through another SCP on its way to the server. -/
+  | sendsThroughAnotherScp
+  /-- It applies the routing mechanisms of 6.1, with what 6.10.2 adds or modifies. -/
+  | followsGeneralRouting
+  /-- It uses the routing mechanism of 6.10.2, for an SCP that is known: the request is addressed to the SCP. -/
+  | routesByKnownScp
+  /-- It uses the routing mechanism of 6.10.2A: it addresses the target, and the SCP intercepts the request. -/
+  | routesThroughInterceptingScp
+  /-- It connects directly to an authority for the target resource, through an available SCP that acts as an interception proxy. -/
+  | connectsToTargetThroughInterceptingScp
+  /-- It sets up for this hop HTTP(S) connections that are separate from those of the other hops. -/
+  | setsUpSeparateConnections
+  /-- It manages these HTTP/2 connections as 5.2.6 says. -/
+  | followsConnectionManagement
+  /-- It distinguishes the objects of its cache by the cache key query parameter. -/
+  | distinguishesCacheObjectsByKey
+  /-- It selects, or reselects, the NF instance or NF service instance to which it sends the request. -/
+  | selectsServerInstance
+  /-- It delegates the discovery and selection of the instance to the next SCPs. -/
+  | leavesSelectionToNextScp
+  /-- It selects a target NF service instance for the request. -/
+  | selectsTarget
+  /-- It uses the NRF that 3gpp-Sbi-Nrf-Uri indicates. -/
+  | usesIndicatedNrf
+  /-- It discovers and selects the target by its own configuration, without the NRF. -/
+  | selectsWithoutNrf
+  /-- It includes in the discovery request to the NRF the query parameters of the discovery headers that it does not support. -/
+  | passesFactorToNrf
+  /-- It rejects the request because of these headers. -/
+  | rejectsUnsupportedFactor
+  /-- It selects an instance that supports the major version of the request URI. -/
+  | selectsRequestedMajorVersion
+  /-- It registers in its NF profile, or in its NF services, default notification subscriptions, with the notification endpoint for each type of notification. -/
+  | registersDefaultSubscriptions
+  /-- It is configured with the types of the default notifications that it has to generate, and lets the SCP discover and select the consumer. -/
+  | usesConfiguredNotificationTypes
+  /-- It asks the NRF for the default notification subscriptions of a consumer, and sends the notifications to their endpoints. -/
+  | discoversDefaultSubscriptions
+  /-- It uses the notification type, and with it the N1 message class or N2 information class, to select the endpoint, or to locate the default notification subscription. -/
+  | selectsEndpointByNotificationType
+  /-- It reselects another consumer for the default notification. -/
+  | reselectsNotificationTarget
+  /-- It uses the binding information associated with the default notification subscription to reselect. -/
+  | usesBindingOfDefaultSubscription
+  /-- It reselects with the Routing Binding Indication, or else with the discovery headers and 3gpp-Sbi-Request-Info. -/
+  | reselectsByBindingOrFactors
+  /-- It fetches the notification endpoint from the default notification subscription that the new consumer registered. -/
+  | fetchesEndpointOfNewConsumer
+  /-- It discovers the producer with the NRF, and selects an NF (service) set or an NF (service) instance. -/
+  | discoversAndSelectsItself
+  /-- It applies the feature negotiation of 6.6.2, with what 6.10.6 adds. -/
+  | followsFeatureNegotiation
+  /-- It derives from 3gpp-Sbi-Callback that the request is a notification or callback request. -/
+  | treatsRequestAsCallback
+  /-- It can tell whether the request failed at its next hop SCP or SEPP or at the HTTP server. -/
+  | tellsWhichHopFailed
+  /-- It sends the request again, or its next requests, through another SCP or SEPP if an SCP or SEPP rejected the request, or to another HTTP server if the server did. -/
+  | sendsByAnotherPath
+  /-- It considers that the request cannot be served anywhere. -/
+  | considersRequestUnservable
+  /-- It retries the request, at the same HTTP server instance or at another one. -/
+  | retriesAtAnyServer
+  /-- It can tell whether the SCP tried to send the request to another HTTP server instance. -/
+  | tellsWhetherScpRetried
+  /-- It uses request-retransmitted to determine whether it may send the request to another HTTP server instance. -/
+  | decidesRetryByResponseInfo
+  /-- It takes the entity that the Server header names, the next hop SCP or SEPP or the HTTP server, for the originator of the error. -/
+  | takesServerHeaderForOrigin
+  /-- It takes for granted that its next hop SCP or SEPP is not the originator of the error. -/
+  | rulesOutTheRelayAsOrigin
+  /-- It forwards the HTTP status code and the application error unmodified. -/
+  | forwardsErrorUnmodified
+  /-- It sends the request to the new target NF service instance, through the same or another SCP. -/
+  | followsRedirectionToNewTarget
+  /-- It forwards the 3xx response towards the client. -/
+  | forwardsRedirection
+  /-- It sends the request to the new target NF service instance, and does not forward the redirection. -/
+  | sendsToNewTargetItself
+  /-- It sends the request to the target NF service instance through the SCP or SEPP that the response indicates. -/
+  | sendsThroughIndicatedRelay
+  /-- It ignores the Location header. -/
+  | ignoresLocationHeader
+  /-- It uses the apiRoot in targetScp or targetSepp as the apiRoot of the request URI. -/
+  | usesApiRootOfIndicatedRelay
+  /-- It checks whether "SCP-" and its own FQDN is in the Via headers received. -/
+  | looksForItselfInVia
+  /-- It checks whether the value of 3gpp-Sbi-Max-Forward-Hops is zero. -/
+  | checksHopsLeft
+  /-- It applies 33.501 13.4.1.3 to the authorization of service access: 13.4.1.3.2 with delegated discovery, 13.4.1.3.1 without. -/
+  | followsIndirectAuthorization
+  /-- It includes in the Authorization header the access token that it received in a previous service response. -/
+  | includesTokenOfEarlierResponse
+  /-- It takes the access token received in a previous service response as valid for the new service request. -/
+  | takesTokenAsValid
+  /-- It determines the scope required for the request with 3gpp-Sbi-Access-Scope. -/
+  | determinesScopeByHeader
+  /-- It also uses, to determine this scope, the scopes that the producer requires by its NF profile. -/
+  | determinesScopeByProducerProfile
+  /-- It requests from the NRF an access token for the scopes that are both in 3gpp-Sbi-Access-Scope and expected by the producer. -/
+  | requestsIntersectionOfScopes
+  /-- It adds the scopes of 3gpp-Sbi-Other-Access-Scopes to those that it requests from the NRF. -/
+  | requestsOtherScopes
+  /-- It uses for the request the access token that is available: that of the request, or one of its cache. -/
+  | reusesAvailableToken
+  /-- It considers that the access token has a valid scope for the request. -/
+  | takesPartialTokenAsValid
+  /-- It requests an access token from the NRF for this service request. -/
+  | requestsTokenForRequest
+  /-- It grants an access token restricted to the scopes that are allowed. -/
+  | grantsTokenForAllowedScopes
+  /-- It indicates the allowed scope in the scope parameter of the Access Token Response. -/
+  | indicatesAllowedScope
+  /-- It fails the service request because a scope of 3gpp-Sbi-Other-Access-Scopes was not granted. -/
+  | failsForOtherScope
+  /-- It stores the access token of the response, and uses it in the next service requests for which it is valid. -/
+  | storesTokenOfResponse
+  /-- It forwards the 401 or 403 response to the consumer. -/
+  | forwardsTheRefusal
+  /-- It deletes the access token that was refused. -/
+  | deletesRefusedToken
+  /-- It repeats the request without access token, or with another one. -/
+  | repeatsWithoutTheToken
+  /-- It repeats the request with the access token that was refused. -/
+  | repeatsWithTheSameToken
+  /-- It requests a new access token from the NRF and repeats the request with it. -/
+  | repeatsWithTokenOfNrf
+  /-- It considers the error information of the response, for example the scopes or claims required. -/
+  | considersErrorInformation
+  /-- It includes in the service request an access token that is valid for the target NF type and the NF set of the producer, and not for one NF instance only. -/
+  | includesTokenForAnyInstance
+  /-- It reselects the target NF service instance within the same NF (service) set. -/
+  | reselectsWithinTheSet
+  /-- It applies the requirements of 6.10.5 on selection without delegated discovery. -/
+  | followsSelectionWithoutDelegation
+  /-- It applies the requirements of 6.10.11.2 on authorization with delegated discovery. -/
+  | followsAuthorizationWithDelegation
+  /-- It routes the request as 6.10.2 or 6.10.2A say for indirect communication. -/
+  | routesAsWithAnScp
+  /-- It routes the request as 6.10.2 says from an SCP to a next hop SCP. -/
+  | routesAsBetweenScps
+  /-- It determines the SEPP to which it sends the request with the target PLMN ID or SNPN ID of the discovery headers. -/
+  | choosesSeppByTargetNetwork
+  /-- It selects another SCP in the target domain. -/
+  | selectsAlternativeScp
+  /-- It routes the request to the target NF instance as 6.1 says, or as 6.10.2 says through another SCP. -/
+  | routesToTargetAsUsual
+  /-- It stores the Binding Indication, in the place of the one that it had for the same resource or scope. -/
+  | storesBinding
+  /-- It considers that the Binding Indication received earlier has not changed. -/
+  | keepsStoredBinding
+  /-- It deletes the Binding Indication received earlier from the old owner of the resource, and replaces it by the new one, if there is one. -/
+  | deletesOldBinding
+  /-- It sets the target with the URI received in the Location header, or with the notification or callback URI. -/
+  | addressesStoredUri
+  /-- It sends the request to another NF service instance of the preferred binding entity. -/
+  | addressesInstanceOfBoundEntity
+  /-- It selects the binding entity of the binding level. -/
+  | selectsBoundEntity
+  /-- It considers that the resource is bound exclusively to one NF service instance. -/
+  | considersExclusivelyBound
+  /-- It gives one Binding Indication for several resource or session contexts. -/
+  | givesOneBindingForSeveral
+  /-- It updates the Binding Indication of the group towards each resource URI with another apiRoot, or each notification URI with another authority or callback-uri-prefix. -/
+  | updatesBindingAtEachRoot
+  /-- It uses the binding information to select or reselect an NF that has access to the context. -/
+  | selectsByBinding
+  /-- It uses this binding information for its later requests to that service of the original consumer, for contexts that exist or for new ones. -/
+  | usesBindingForOtherService
+  /-- It gives in its NF profile a Binding Indication for the default notification subscription. -/
+  | registersBindingInProfile
+  /-- It fetches the Binding Indication from the NF profile of the consumer. -/
+  | fetchesBindingFromProfile
+  /-- It updates the Binding Indication in its NF profile. -/
+  | updatesBindingInProfile
+  /-- It sends the notifications to the entity to which they are bound: the NF instance or NF set of the binding level; if a service name was received, this service of it; or the NF service instance or NF service set of the binding level. -/
+  | sendsToBoundConsumer
+  /-- It looks for another notification endpoint in the NF service registered in the NRF; otherwise, in the NF profile. -/
+  | looksUpEndpointAtServiceLevel
+  /-- It derives the notification or callback URI as 6.5.2.2 and 6.5.3.2 say, and uses it in the next notifications. -/
+  | derivesAlternativeUri
+  /-- It binds the created resource and the created subscription to the same (service) set of producers, or to the same producer instance. -/
+  | bindsResourceAndSubscriptionAlike
+  /-- It does for the callback endpoint and the callback URI prefix what 6.12.4 says for the notification endpoint. -/
+  | treatsCallbackAsNotification
+  /-- It compares the value of 3gpp-Sbi-Callback without regard to case. -/
+  | comparesCallbackIgnoringCase
 deriving DecidableEq
 
 /-- A request, or an NF to select, to which a node may apply load or overload control information. Empty texts and lists: not known, or none.
@@ -1170,6 +1623,25 @@ structure SbiContext where
   group : String := ""
 deriving DecidableEq
 
+/-- Where an NF finds another NF service instance when it cannot take the binding entity of the binding level.
+From: 29.500 6.12.1 -/
+inductive SbiFallback where
+  /-- In the backup NF instance, or the backup NF service instance itself. -/
+  | backupInstance
+  /-- In the same NF service set. -/
+  | sameServiceSet
+  /-- An equivalent one in the same NF instance. -/
+  | sameInstance
+  /-- In an equivalent NF service set of the backup AMF. -/
+  | serviceSetOfBackupAmf
+  /-- An equivalent one in the backup AMF. -/
+  | backupAmf
+  /-- In an equivalent NF service set of another NF instance of the NF set. -/
+  | serviceSetInTheSet
+  /-- An equivalent one in another NF instance of the NF set. -/
+  | otherInstanceOfTheSet
+deriving DecidableEq
+
 /-! ## What a node can do -/
 
 /-- A status code for a method, and what the API says of it. `needed`: the API definition requires it to be processed. `query`: the method has query parameters. `otherBody`: the API specifies another response body than ProblemDetails for it. `indirect`: the node supports indirect communication.
@@ -1208,7 +1680,7 @@ inductive SbiCapability where
 deriving DecidableEq
 
 /-- Something that a node, or an API, can support.
-From: 29.500 4.3.1, 29.500 5.1, 29.500 6.1.4.3.1, 29.500 6.4, 29.500 6.7.4.2, 29.500 6.8.1 -/
+From: 29.500 4.3.1, 29.500 5.1, 29.500 6.1.4.3.1, 29.500 6.4, 29.500 6.7.4.2, 29.500 6.8.1, 29.500 6.10, 29.500 6.12 -/
 inductive SbiFeature where
   /-- NF service registration and deregistration at the NRF. -/
   | serviceRegistration
@@ -1262,6 +1734,20 @@ inductive SbiFeature where
   | ueCorrelation
   /-- The correlation of messages with information on the NF peers. -/
   | peerCorrelation
+  /-- Communication through an SCP. -/
+  | indirectCommunication
+  /-- As an HTTP client, a resource URI whose apiRoot has another authority or deployment-specific string than the request URI. -/
+  | differingApiRoot
+  /-- At an SCP, indirect communication without delegated discovery: the discovery and selection of an instance from the target set that the request names. -/
+  | indirectWithoutDelegatedDiscovery
+  /-- At an SCP, the reselection of another target when no binding indication is available, as 23.527 6.5.3 and 6.6.3 say. -/
+  | reselectionWithoutBinding
+  /-- The authorization of service access with indirect communication, as 33.501 13.4.1.3 says. -/
+  | indirectAuthorization
+  /-- Message Forwarding Depth Control, with 3gpp-Sbi-Max-Forward-Hops. -/
+  | forwardingDepthControl
+  /-- At an SCP, the detection of loops with the Via header. -/
+  | loopDetectionByVia
 deriving DecidableEq
 
 /-- Where a text is written as a part of a URI. `component`: a path segment or the value of a query parameter. `arrayInQuery`: the value of a query parameter that is an array of strings. `jsonAttribute`: a component of a URI in a JSON attribute. `headerParameter`: a component of a URI or of an absolute path in a header. `formBody`: a name or a value in a body of type `application/x-www-form-urlencoded`.
@@ -1290,6 +1776,8 @@ deriving DecidableEq
 * Decisions: `chooses exchange choice circumstances b`: it does this, or it does not, in these `circumstances`; each is written with whether it holds, and one that is not written is not known. `exchange` is the message that gives the occasion, `0` if there is none. `supports feature b`.
 * Load and overload control: `metricChanges overload units advertised`: its load metric, or its overload reduction metric, has changed by so many units since it last told it, and it tells the new value, or not. `appliesControlInfoTo exchange overload traffic b`: it applies the load or overload control information of this message to this traffic, or not; the message has only one element of this information. `reducesRequests metric expected sent`: over some time and for the scope of overload control information with this reduction metric, it would have sent `expected` requests to the overloaded peer, and sent it `sent`.
 * Priorities: `takesPriority exchange ofResponse priority`: it treats the request, or the response, of this exchange with this priority. `assignsPriorities first p second q ranked`: it gives the priority `p` to messages of the first class and `q` to those of the second one; `ranked`: messages of priority services and emergency calls are ranked by their own priority.
+* `fallsBack signalled available chosen`: it cannot select the binding entity of the binding level of a Binding Indication or Routing Binding Indication, and takes another instance. `signalled`: the names of the parameters that the indication has. `available`: where an instance is available. `chosen`: where it takes one.
+* `throttles k requests answers accepts perThousand`: an NF service consumer that uses the client-side adaptive throttling of annex A ends a time window. `k`: the parameter K, in hundredths. `requests`: how many it had to handle. `answers`: the status codes of the responses received. `accepts`: how many requests it counts as accepted. `perThousand`: the probability with which it then rejects a request locally.
 From: none, it gathers in one place what 29.500 says can happen to a node -/
 inductive SbiAct where
   | configured (node : SbiNode)
@@ -1332,6 +1820,8 @@ inductive SbiAct where
   | reducesRequests (metric expected sent : Nat)
   | takesPriority (exchange : Nat) (ofResponse : Bool) (priority : Nat)
   | assignsPriorities (first : SbiMessageClass) (p : Nat) (second : SbiMessageClass) (q : Nat) (ranked : Bool)
+  | fallsBack (signalled : List String) (available : List SbiFallback) (chosen : SbiFallback)
+  | throttles (k requests : Nat) (answers : List Nat) (accepts perThousand : Nat)
 deriving DecidableEq
 
 /-! ## As lines of a capture
@@ -1382,7 +1872,21 @@ def SbiCondition.all : List SbiCondition := [.controlPlaneFunction, .aspectSelfC
   .refusedWithBearerChallenge, .usesMessagePriority, .streamPriorityReceived, .definesPriorities, .mpsOrMcx, .priorityEstablishmentCause, .prioritySubscription, .ownPriorityKnown, .sendsRequests, .usesStreamPriority,
   .responseReceived, .requestReceived, .throttlesForOverload, .actsAsServer, .relaysRequest, .relaysResponse, .marksWithDscp, .wantsToKnowEncodings, .acceptEncodingReceived, .notifEncodingReceived, .detectsLateRequests,
   .timesReceived, .processingContinues, .timedOutAtClient, .refusedForTimeout, .upstreamResourcesCreated, .supportsCorrelation, .ueIdentifierReceived, .choosesUeIdentifier, .correlationInfoReceived, .initiatesDiscovery,
-  .sendsToAlternative]
+  .sendsToAlternative,
+  .scpKnown, .scpPrefixConfigured, .colocatedWithScp, .delegatedDiscovery, .tlsWithScp, .callbackPrefixReceived, .targetUnknown, .responseMayBeCached, .pseudoTargetReceived, .delegatesToNextScp,
+  .targetNotYetSelected, .addressesNextScp, .initiatesTargetDiscovery, .indicatedNrfReceived, .unsupportedFactorReceived, .rejectsTheRequest, .selectionRequired, .preferredVersionsReceived, .delegatesReselection,
+  .targetsExistingContext, .setSelected, .onlySetSelected, .reselectsItself, .needsProducerFeatures, .targetUriChanged, .peerReselected, .callbackHeaderReceived, .noProfileForVersion, .noProducerWithFeatures,
+  .noProducerFound, .nrfNotReachable, .nrfFailedDiscovery, .nrfRejectedDiscovery, .noTargetReachable, .encBlockIndexReceived, .hopsExhausted, .ownNameInVia, .tokenInfoMissing, .nrfRefusedToken,
+  .tokenLacksScopes, .depthControlEnabled, .loopDetectionEnabled, .noRetryReceived, .rejectedForResources, .retransmissionInfoReceived, .serverNamesNextHop, .serverNamesHttpServer, .viaNamesNextHop,
+  .redirectsToOtherTarget, .otherNfInstance, .redirectedToOtherTarget, .pathOfLocationDiffers, .redirectedToOtherRelay, .resendsTheRequest, .validTokenAvailable, .scopeMatches, .serviceScopeMatches,
+  .audienceMatches, .restrictionsMatch, .tokenExpired, .tokenHasServiceScopeOnly, .tokenIsInstanceSpecific, .reselectionMayApply, .servesSeveralNetworks, .accessScopeReceived, .otherScopesReceived,
+  .newTokenRequired, .matchingTokenCached, .tokenHasPartOfScopes, .producerRequiresMissingScope, .someScopesNotAllowed, .notAuthorizedOtherwise, .grantsRestrictedToken, .otherScopeNotGranted,
+  .requiredScopesGranted, .accessTokenHeaderReceived, .sentTokenOfConsumer, .sentOwnToken, .sentNoToken, .repeatsTheRequest, .repeatFailed, .requestsNewToken, .betweenPlmns, .targetSelected, .inTargetPlmn,
+  .addressOfTargetGiven, .receivedFromPeerSepp, .scpNotReachable, .changesResourceInResponse, .consumerCanAlsoProduce, .givesSubscription, .answersSubscription, .givesCallbackResource, .callbackUpdatesBinding,
+  .bindingReceived, .bindingStored, .newBindingReceived, .resourceOwnerChanged, .subscriptionIdChanged, .storedUriAvailable, .storedUriUnreachable, .alternativeInBoundEntity, .boundEntityAvailable,
+  .onlyOneInstanceCanServe, .receiverSupportsNoRedundancy, .ownerIsInASet, .ownerHasServicePersistence, .servesByDifferentSets, .bindingForSeveralContexts, .groupBindingSupported, .createsContext,
+  .updatesGroupBinding, .severalContextsShareIt, .bindingForOtherServices, .bindingForSubscriptionChanges, .bindingForNotifications, .smfServiceOfSameSession, .amfServiceOfSameUe, .bindingInProfile,
+  .targetsSpecificInstance, .bindingNamesAService, .bindingHasChanged, .createsResourceAndSubscription, .keepsCache, .consumesNotifications, .hopLimitReceived, .scpApiRootReceived]
 instance : Packs SbiCondition := ⟨fun c => pack (placeIn SbiCondition.all c), fun o => (SbiCondition.all[FiveG.Gtpu.valueOf o]?).getD .controlPlaneFunction⟩
 def SbiChoice.all : List SbiChoice := [.interactsThroughServices, .keepsServiceIndependent, .usesAdvertisedUri, .usesTls, .connectsToServerOrProxy, .connectsByAuthority, .connectsByOtherHeadersOrContent, .usesBothTlsMethods, .formsTelescopicFqdn,
   .appliesIndirectRouting, .routesByTelescopicFqdnOnly, .forwardsAsIsOnEstablishedTls, .usesHttpsToPeerSepp, .offersSeveralServices, .hasSeveralOperations, .communicatesIndirectly, .hasOwnConnectionAsClient, .actsAsHttpServer,
@@ -1404,14 +1908,29 @@ def SbiChoice.all : List SbiChoice := [.interactsThroughServices, .keepsServiceI
   .processesAsWithoutStreamPriority, .definesThemConsistently, .keepsHighPrioritiesRare, .usesSameValuesOnAllSbis, .blocksLowerPriorities, .selectsValueOfPriorityService, .ranksByOwnPriority, .prioritisesRequests,
   .mapsValueToWeight, .handlesResponseByPriority, .handlesRequestByPriority, .throttlesByMessagePriority, .throttlesByStreamPriority, .setsStreamPriority, .selectsRouteByPriority, .ordersRelayedMessages, .marksMessages,
   .hasConnectionPerDscp, .keepsOneDscpOnConnection, .choosesConnectionByPriority, .sendsOptions, .learnsFromAcceptEncoding, .learnsFromNotifEncoding, .isNtpSynchronized, .appliesLateDetection, .checksTimeout, .checksTimeoutAgain,
-  .rejectsOrDrops, .releasesUpstreamResources, .storesUeIdentifier, .followsSecurityForIdentifier, .forbidsIdentifier, .copiesCorrelationInfo]
-instance : Packs SbiChoice := packsIn SbiChoice.all .interactsThroughServices
+  .rejectsOrDrops, .releasesUpstreamResources, .storesUeIdentifier, .followsSecurityForIdentifier, .forbidsIdentifier, .copiesCorrelationInfo,
+  .takesScpPrefixAsEmpty, .delegatesDiscoveryToUnknownScp, .keepsSecurityOfDirectCommunication, .usesPlainHttpWithScp, .sendsThroughAnotherScp, .followsGeneralRouting, .routesByKnownScp, .routesThroughInterceptingScp,
+  .connectsToTargetThroughInterceptingScp, .setsUpSeparateConnections, .followsConnectionManagement, .distinguishesCacheObjectsByKey, .selectsServerInstance, .leavesSelectionToNextScp, .selectsTarget,
+  .usesIndicatedNrf, .selectsWithoutNrf, .passesFactorToNrf, .rejectsUnsupportedFactor, .selectsRequestedMajorVersion, .registersDefaultSubscriptions, .usesConfiguredNotificationTypes, .discoversDefaultSubscriptions,
+  .selectsEndpointByNotificationType, .reselectsNotificationTarget, .usesBindingOfDefaultSubscription, .reselectsByBindingOrFactors, .fetchesEndpointOfNewConsumer, .discoversAndSelectsItself,
+  .followsFeatureNegotiation, .treatsRequestAsCallback, .tellsWhichHopFailed, .sendsByAnotherPath, .considersRequestUnservable, .retriesAtAnyServer, .tellsWhetherScpRetried, .decidesRetryByResponseInfo,
+  .takesServerHeaderForOrigin, .rulesOutTheRelayAsOrigin, .forwardsErrorUnmodified, .followsRedirectionToNewTarget, .forwardsRedirection, .sendsToNewTargetItself, .sendsThroughIndicatedRelay,
+  .ignoresLocationHeader, .usesApiRootOfIndicatedRelay, .looksForItselfInVia, .checksHopsLeft, .followsIndirectAuthorization, .includesTokenOfEarlierResponse, .takesTokenAsValid, .determinesScopeByHeader,
+  .determinesScopeByProducerProfile, .requestsIntersectionOfScopes, .requestsOtherScopes, .reusesAvailableToken, .takesPartialTokenAsValid, .requestsTokenForRequest, .grantsTokenForAllowedScopes,
+  .indicatesAllowedScope, .failsForOtherScope, .storesTokenOfResponse, .forwardsTheRefusal, .deletesRefusedToken, .repeatsWithoutTheToken, .repeatsWithTheSameToken, .repeatsWithTokenOfNrf, .considersErrorInformation,
+  .includesTokenForAnyInstance, .reselectsWithinTheSet, .followsSelectionWithoutDelegation, .followsAuthorizationWithDelegation, .routesAsWithAnScp, .routesAsBetweenScps, .choosesSeppByTargetNetwork,
+  .selectsAlternativeScp, .routesToTargetAsUsual, .storesBinding, .keepsStoredBinding, .deletesOldBinding, .addressesStoredUri, .addressesInstanceOfBoundEntity, .selectsBoundEntity, .considersExclusivelyBound,
+  .givesOneBindingForSeveral, .updatesBindingAtEachRoot, .selectsByBinding, .usesBindingForOtherService, .registersBindingInProfile, .fetchesBindingFromProfile, .updatesBindingInProfile, .sendsToBoundConsumer,
+  .looksUpEndpointAtServiceLevel, .derivesAlternativeUri, .bindsResourceAndSubscriptionAlike, .treatsCallbackAsNotification, .comparesCallbackIgnoringCase]
+instance : Packs SbiChoice := ⟨fun c => pack (placeIn SbiChoice.all c), fun o => (SbiChoice.all[FiveG.Gtpu.valueOf o]?).getD .interactsThroughServices⟩
 def SbiFeature.all : List SbiFeature := [.serviceRegistration, .serviceDiscovery, .serviceAuthorization, .interServiceCommunication, .tls, .json, .telescopicFqdns, .targetApiRootTowardsOtherPlmn, .subscribeNotify, .statusCodeOverloadControl, .uriVersioning,
   .clientCredentialsGrant, .n32CapabilityNegotiation, .n32ParameterExchange, .n32JoseForwarding, .messagePriorityHeader, .streamPriority, .loadControlHeader, .overloadControlHeader, .loadControlBySlice, .overloadControlBySlice,
-  .gzipInRequests, .gzipInResponses, .lateRequestDetection, .ueCorrelation, .peerCorrelation]
+  .gzipInRequests, .gzipInResponses, .lateRequestDetection, .ueCorrelation, .peerCorrelation,
+  .indirectCommunication, .differingApiRoot, .indirectWithoutDelegatedDiscovery, .reselectionWithoutBinding, .indirectAuthorization, .forwardingDepthControl, .loopDetectionByVia]
 instance : Packs SbiFeature := packsIn SbiFeature.all .serviceRegistration
 def SbiMessageClass.all : List SbiMessageClass := [.priorityService, .emergencyCall, .restOfMessages, .laterInProcedure, .earlierInProcedure, .updatesOrEndsSession, .establishesSession, .failureDeregistersUser, .ofNonRegisteredUser, .mandatoryProcedure, .optionalOrDelayTolerant]
 instance : Packs SbiMessageClass := packsIn SbiMessageClass.all .priorityService
+instance : Packs SbiFallback := packsIn [.backupInstance, .sameServiceSet, .sameInstance, .serviceSetOfBackupAmf, .backupAmf, .serviceSetInTheSet, .otherInstanceOfTheSet] .sameInstance
 instance : Packs SbiNode where
   pack n := join [pack n.kind, pack n.nfType, pack n.instanceId, pack n.fqdn, pack n.network, pack n.represents, pack n.detectsDuplicates, pack n.judged]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
@@ -1625,6 +2144,8 @@ def SbiAct.words : SbiAct → String
   | .reducesRequests .. => "SBI reduces requests"
   | .takesPriority .. => "SBI takes priority"
   | .assignsPriorities .. => "SBI assigns priorities"
+  | .fallsBack .. => "SBI falls back"
+  | .throttles .. => "SBI throttles"
 
 def SbiAct.data : SbiAct → Octets
   | .configured n => pack n
@@ -1655,6 +2176,8 @@ def SbiAct.data : SbiAct → Octets
   | .reducesRequests m a b => join [pack m, pack a, pack b]
   | .takesPriority e r p => join [pack e, pack r, pack p]
   | .assignsPriorities a p b q r => join [pack a, pack p, pack b, pack q, pack r]
+  | .fallsBack g a c => join [pack g, pack a, pack c]
+  | .throttles k r l a p => join [pack k, pack r, pack l, pack a, pack p]
 
 /-- An act with these words and this payload. `none`: they are not of this vocabulary. -/
 def SbiAct.ofWords (words : String) (o : Octets) : Option SbiAct :=
@@ -1700,6 +2223,8 @@ def SbiAct.ofWords (words : String) (o : Octets) : Option SbiAct :=
   | "SBI reduces requests" => let l := l (); some (.reducesRequests (part l 0) (part l 1) (part l 2))
   | "SBI takes priority" => let l := l (); some (.takesPriority (part l 0) (part l 1) (part l 2))
   | "SBI assigns priorities" => let l := l (); some (.assignsPriorities (part l 0) (part l 1) (part l 2) (part l 3) (part l 4))
+  | "SBI falls back" => let l := l (); some (.fallsBack (part l 0) (part l 1) (part l 2))
+  | "SBI throttles" => let l := l (); some (.throttles (part l 0) (part l 1) (part l 2) (part l 3) (part l 4))
   | _ => none
 
 instance : Said SbiAct := ⟨SbiAct.words, SbiAct.data, SbiAct.ofWords⟩
@@ -1715,7 +2240,8 @@ example : ∀ a ∈ ([.configured { kind := .sepp, nfType := "SEPP", instanceId 
     .sendsPing 1, .receivesPing 2, .acknowledgesPing 3, .connectionFails 1 true, .pushDisabled 1, .pushes 1, .understands 1 "é" ["a", ""], .treatsAs 1 400 true, .selects 1 ⟨⟨"a", "b", "c", "d"⟩, true, ["e"], false⟩, .rebinds 1 ⟨"a", ⟨"b", "", "", ""⟩, "c", "d"⟩ true,
     .reselects 1 "a" ["b"] true, .callbackPrefix 1 true, .identifiesPeer 1 "a", .availableAgain "a", .allocatesGroup "a", .assumesInstance 1 "a" "b", .requestsToken 1 "a", .notProcessed 1, .limitsRetries (some 3), .limitsRetries none, .serversOverloaded true,
     .writes .formBody ["a", "b"] "c", .readsUri "a" "b", .ranks 0 5, .defines "a" "b", .supports .peerCorrelation true, .metricChanges true 300 false, .reducesRequests 20 100 80, .takesPriority 1 true 24,
-    .appliesControlInfoTo 1 true { notification := true, uri := "a", boundTo := ["b", "c"], boundInstance := "d", boundService := "e", relay := "f", slice := "g", dnn := "h" } true, .assignsPriorities .priorityService 1 .optionalOrDelayTolerant 2 true] : List SbiAct), SbiAct.ofWords a.words a.data = some a := by decide +kernel
+    .appliesControlInfoTo 1 true { notification := true, uri := "a", boundTo := ["b", "c"], boundInstance := "d", boundService := "e", relay := "f", slice := "g", dnn := "h" } true, .assignsPriorities .priorityService 1 .optionalOrDelayTolerant 2 true,
+    .fallsBack ["nfset"] [.sameInstance, .otherInstanceOfTheSet] .otherInstanceOfTheSet, .throttles 150 5 [200, 503] 1 583] : List SbiAct), SbiAct.ofWords a.words a.data = some a := by decide +kernel
 example : ∀ c ∈ SbiChoice.all, SbiAct.ofWords "SBI chooses" (SbiAct.chooses 7 c [(.controlPlaneFunction, true), (.sendsToAlternative, false)] true).data = some (.chooses 7 c [(.controlPlaneFunction, true), (.sendsToAlternative, false)] true) := by decide +kernel
 example : ∀ c ∈ SbiCondition.all, (unpack (pack (SbiFact.holds c true)) : SbiFact) = .holds c true := by decide +kernel
 example : ∀ d ∈ SbiDeed.all, SbiAct.ofWords "SBI does" (SbiAct.does 7 d true).data = some (.does 7 d true) := by decide +kernel

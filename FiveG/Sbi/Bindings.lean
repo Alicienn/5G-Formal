@@ -35,7 +35,7 @@ def fullBinding : BindingSent :=
 
 /-- The entity of the binding level is there: nfinst for nf-instance, nfset for nf-set, nfserviceset for nfservice-set. For nfservice-instance, nfservinst is there, with nfserviceset or nfinst. -/
 abbrev levelHasItsEntity : Rule BindingSent where
-  sources := [⟨"29.500", "5.2.3.2.5"⟩, ⟨"29.500", "5.2.3.2.6"⟩]
+  sources := [⟨"29.500", "5.2.3.2.5"⟩, ⟨"29.500", "5.2.3.2.6"⟩, ⟨"29.500", "6.12.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.level ∈ ["nf-instance", "nf-set", "nfservice-set", "nfservice-instance"]
@@ -75,7 +75,7 @@ def backupAmfIsWithoutSet.watch : Watch backupAmfIsWithoutSet where read := inMe
 
 /-- The scope of a Binding Indication is "other-service", "subscription-events" or "callback". Two scopes are there together only for callback and other services. -/
 abbrev scopeHasDefinedValues : Rule BindingSent where
-  sources := [⟨"29.500", "5.2.3.2.6"⟩]
+  sources := [⟨"29.500", "5.2.3.2.6"⟩, ⟨"29.500", "6.12.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.routing = false ∧ x.gives "scope" = true
@@ -101,7 +101,7 @@ def correlationIsInTheEndpoint.watch : Watch correlationIsInTheEndpoint where re
 
 /-- oldgroupid is there only to update the Binding Indication of several contexts, and with groupid, which gives the new group identifier. -/
 abbrev oldGroupHasItsSuccessor : Rule BindingSent where
-  sources := [⟨"29.500", "5.2.3.2.6"⟩]
+  sources := [⟨"29.500", "5.2.3.2.6"⟩, ⟨"29.500", "6.12.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.routing = false ∧ x.gives "oldgroupid" = true
@@ -373,7 +373,7 @@ def fullNotificationSent : NotificationSent :=
   ⟨[("3gpp-sbi-binding-indication-notify-restricted", "true"), ("3gpp-sbi-nrf-uri-callback", "nnrf-disc: \"https://nrf1/disc\"")], "https://a.example/n", true, true, [("3gpp-sbi-nrf-uri", "nnrf-disc: \"https://nrf1/disc\"")]⟩
 /-- If the request that created the subscription had 3gpp-Sbi-Binding-Indication-Notify-Restricted, no updated Binding Indication is sent in its notifications: in those to the callback URI that callback-root and callback-uri-prefix identify, or in all if neither is there. -/
 abbrev restrictedNotificationHasNoBinding : Rule NotificationSent where
-  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "5.2.3.3.15"⟩]
+  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "5.2.3.3.15"⟩, ⟨"29.500", "6.12.4"⟩]
   strength := .must
   actors := ["NF service producer"]
   applies x := x.restricted = true ∧ x.updated = true
@@ -386,7 +386,7 @@ def restrictedNotificationHasNoBinding.watch : Watch restrictedNotificationHasNo
 
 /-- If the NF service producer delegates the reselection of the NF service consumer to the SCP, its notification requests have 3gpp-Sbi-Nrf-Uri with the NRF URI received in 3gpp-Sbi-Nrf-Uri-Callback. -/
 abbrev producerGivesTheNrfOfTheConsumer : Rule NotificationSent where
-  sources := [⟨"29.500", "5.2.3.2.1"⟩]
+  sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "6.10.7"⟩]
   strength := .should
   actors := ["NF service producer"]
   applies x := x.delegates = true ∧ (headerIn x.created "3gpp-sbi-nrf-uri-callback").isSome = true
@@ -443,7 +443,7 @@ def HeaderRead.absent (x : HeaderRead) : List AbsenceMeaning := absences.filter 
   | _ => false
 /-- The receiver understands the absence of these parameters as the text says (`absences`). -/
 abbrev absencesAreUnderstood : Rule HeaderRead where
-  sources := [⟨"29.500", "5.2.3.2.6"⟩, ⟨"29.500", "5.2.3.2.12"⟩, ⟨"29.500", "5.2.3.3.10"⟩, ⟨"29.500", "5.2.3.3.15"⟩]
+  sources := [⟨"29.500", "5.2.3.2.6"⟩, ⟨"29.500", "5.2.3.2.12"⟩, ⟨"29.500", "5.2.3.3.10"⟩, ⟨"29.500", "5.2.3.3.15"⟩, ⟨"29.500", "6.12.1"⟩, ⟨"29.500", "6.12.4"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP"]
   applies x := x.absent ≠ []

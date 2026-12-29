@@ -435,7 +435,7 @@ def updatedBindingMayBeGiven.watch : Watch updatedBindingMayBeGiven where read :
 
 /-- A producer does not send an updated binding indication in a notification request when this is restricted for the callback URI. -/
 abbrev restrictedUpdateIsNotSent : Rule (Decided .givesUpdatedBinding) where
-  sources := [⟨"29.500", "6.5.3.3"⟩]
+  sources := [⟨"29.500", "6.5.3.3"⟩, ⟨"29.500", "6.12.4"⟩]
   strength := .must
   actors := ["NF service producer"]
   applies x := x.is .sendsNotificationRequest = true ∧ x.is .notificationBindingRestricted = true

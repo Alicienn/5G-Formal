@@ -173,7 +173,7 @@ def requiredStandardHeadersAreThere.watch : Watch requiredStandardHeadersAreTher
 
 /-- A message has each custom header that the text requires for it (`requiredCustomHeaders`). -/
 abbrev requiredCustomHeadersAreThere : Rule SbiSent where
-  sources := [⟨"29.500", "5.2.3.2.1"⟩]
+  sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "6.10.3.3"⟩, ⟨"29.500", "6.10.5.2"⟩, ⟨"29.500", "6.10.7"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := called requiredCustomHeaders x = true
@@ -186,7 +186,7 @@ def requiredCustomHeadersAreThere.watch : Watch requiredCustomHeadersAreThere wh
 
 /-- A client puts User-Agent in every request, and the originator of an error response puts Server in it (`recommendedStandardHeaders`). -/
 abbrev recommendedStandardHeadersAreThere : Rule SbiSent where
-  sources := [⟨"29.500", "5.2.2.2"⟩]
+  sources := [⟨"29.500", "5.2.2.2"⟩, ⟨"29.500", "6.10.8.2"⟩]
   strength := .should
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := called recommendedStandardHeaders x = true
@@ -295,7 +295,7 @@ def fullRelay : RelayedMessage :=
 
 /-- HTTP proxies insert Via in what they relay; an SCP or a SEPP inserts it when it relays a request or an error response. -/
 abbrev relaysInsertVia : Rule RelayedMessage where
-  sources := [⟨"29.500", "5.2.2.2"⟩]
+  sources := [⟨"29.500", "5.2.2.2"⟩, ⟨"29.500", "6.10.8.3"⟩, ⟨"29.500", "6.10.10.3"⟩]
   strength := .must
   actors := ["HTTP proxy", "SCP", "SEPP"]
   applies x := x.relay.kind = .httpProxy ∨ (x.relay.kind = .scp ∨ x.relay.kind = .sepp) ∧ (x.sent.isRequest = true ∨ x.sent.isError = true)

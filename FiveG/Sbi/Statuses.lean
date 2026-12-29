@@ -443,7 +443,7 @@ def statusIsOfTheTables.watch : Watch statusIsOfTheTables where read := inMessag
 
 /-- An SCP or a SEPP that decides to redirect requests to another, less loaded SCP or SEPP may answer 307 or 308 with the cause SCP_REDIRECTION or SEPP_REDIRECTION. -/
 abbrev relayMayRedirect : Rule RequestOutcome where
-  sources := [⟨"29.500", "5.2.7.4"⟩]
+  sources := [⟨"29.500", "5.2.7.4"⟩, ⟨"29.500", "6.10.9.1"⟩]
   strength := .may
   actors := ["SCP", "SEPP"]
   applies x := (x.node = .scp ∨ x.node = .sepp) ∧ x.status / 100 = 3 ∧ (.redirectsTo .scp ∈ x.facts ∨ .redirectsTo .sepp ∈ x.facts) ∧ x.faulty = false
