@@ -2938,6 +2938,32 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrIdle.broadcastSubject": {
+   "title": "38.304: reception of system information and MBS",
+   "rules": [
+    "FiveG.NrIdle.monitorsForChanges",
+    "FiveG.NrIdle.remoteNeedNotMonitor",
+    "FiveG.NrIdle.acquiresWhatChanged",
+    "FiveG.NrIdle.noShortMessageOverRelay",
+    "FiveG.NrIdle.relayMayForwardWarnings",
+    "FiveG.NrIdle.relayForwardsOnlyWarnings",
+    "FiveG.NrIdle.remoteReliesOnOthers",
+    "FiveG.NrIdle.relayActsForRemote",
+    "FiveG.NrIdle.intermediateRelayMayRely",
+    "FiveG.NrIdle.broadcastMcchAcquired",
+    "FiveG.NrIdle.broadcastServiceReceived",
+    "FiveG.NrIdle.multicastMcchAcquired",
+    "FiveG.NrIdle.multicastSessionIdentified",
+    "FiveG.NrIdle.multicastReceived",
+    "FiveG.NrIdle.groupNotificationExpected",
+    "FiveG.NrIdle.pagingWithTmgi"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrIdle.campingSubject": {
    "title": "38.304: selection of a cell, camping and release",
    "rules": [
@@ -2988,6 +3014,33 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrIdle.earlyPagingSubject": {
+   "title": "38.304: paging early indication and subgroups",
+   "rules": [
+    "FiveG.NrIdle.mayMonitorPei",
+    "FiveG.NrIdle.peiOnlyThen",
+    "FiveG.NrIdle.peiInCampedCell",
+    "FiveG.NrIdle.adaptedOccasions",
+    "FiveG.NrIdle.adaptedOccasionsOnlyThen",
+    "FiveG.NrIdle.poIndexOfEarlyOccasion",
+    "FiveG.NrIdle.frameOfEarlyOccasion",
+    "FiveG.NrIdle.peiOfTwoFrames",
+    "FiveG.NrIdle.symbolOfPei",
+    "FiveG.NrIdle.monitoringOccasionsOfPei",
+    "FiveG.NrIdle.poAfterPei",
+    "FiveG.NrIdle.pagingAfterWakeUp",
+    "FiveG.NrIdle.needNotMonitorPo",
+    "FiveG.NrIdle.subgroupsOfAPo",
+    "FiveG.NrIdle.subgroupInUse",
+    "FiveG.NrIdle.amfMayAssignSubgroup",
+    "FiveG.NrIdle.assignedSubgroupInRange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
    "open": [],
    "conflicts": []
   },
@@ -3094,6 +3147,61 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrIdle.pagingSubject": {
+   "title": "38.304: discontinuous reception for paging",
+   "rules": [
+    "FiveG.NrIdle.mayUseDrx",
+    "FiveG.NrIdle.relayMonitorsForRemote",
+    "FiveG.NrIdle.repeatedInAllBeams",
+    "FiveG.NrIdle.beamsAreItsChoice",
+    "FiveG.NrIdle.onePagingMessage",
+    "FiveG.NrIdle.resumesOnRanPaging",
+    "FiveG.NrIdle.idleOnCnPaging",
+    "FiveG.NrIdle.relayStaysInactive",
+    "FiveG.NrIdle.occasionsAsElsewhere",
+    "FiveG.NrIdle.needNotMonitorTheRest",
+    "FiveG.NrIdle.parametersInTheirPlace",
+    "FiveG.NrIdle.monitorsByConfiguredSpace",
+    "FiveG.NrIdle.atMostTwoOccasions",
+    "FiveG.NrIdle.oneOccasionPerCycle",
+    "FiveG.NrIdle.cycleOfPaging",
+    "FiveG.NrIdle.identityForPaging",
+    "FiveG.NrIdle.pagingFrame",
+    "FiveG.NrIdle.pagingOccasionIndex",
+    "FiveG.NrIdle.occasionWithSpaceZero",
+    "FiveG.NrIdle.monitoringOccasionsOfPo",
+    "FiveG.NrIdle.occasionsInWindow"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 22,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrIdle.powerSavingSubject": {
+   "title": "38.304: extended DRX and LP-WUS monitoring",
+   "rules": [
+    "FiveG.NrIdle.edrxMayBeConfigured",
+    "FiveG.NrIdle.edrxAsConfigured",
+    "FiveG.NrIdle.hyperframesInRange",
+    "FiveG.NrIdle.pagingHyperframe",
+    "FiveG.NrIdle.windowBounds",
+    "FiveG.NrIdle.hashedIdentity",
+    "FiveG.NrIdle.mayStartWakeUp",
+    "FiveG.NrIdle.wakeUpOnlyThen",
+    "FiveG.NrIdle.mayStopWakeUp",
+    "FiveG.NrIdle.nasMayDisableWakeUp",
+    "FiveG.NrIdle.thresholdsMayDiffer",
+    "FiveG.NrIdle.lrLevelsAreItsChoice",
+    "FiveG.NrIdle.thresholdsAreParameters",
+    "FiveG.NrIdle.occasionLeavesTimeToWakeUp"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrIdle.prioritiesSubject": {
    "title": "38.304: reselection priorities and candidates",
    "rules": [
@@ -3161,6 +3269,25 @@
     "FiveG.NrIdle.reselectsToBestOffer",
     "FiveG.NrIdle.ranksCellsFulfillingS",
     "FiveG.NrIdle.rankingValues"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrIdle.sidelinkSubject": {
+   "title": "38.304: sidelink operation",
+   "rules": [
+    "FiveG.NrIdle.sidelinkUnderConditions",
+    "FiveG.NrIdle.sidelinkOnlyThen",
+    "FiveG.NrIdle.configurationSources",
+    "FiveG.NrIdle.noOtherConfiguration",
+    "FiveG.NrIdle.noPreconfigurationWithCell",
+    "FiveG.NrIdle.mayMeasureElsewhere",
+    "FiveG.NrIdle.coverageBySCriterion",
+    "FiveG.NrIdle.reselectsForSidelink",
+    "FiveG.NrIdle.parametersOfConcernedCell"
    ],
    "level": "no conflict",
    "captures": [],
@@ -5384,7 +5511,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 9148,
+ "pairs": 9196,
  "skipped": [
   [
    "AIMLE client",

@@ -61,7 +61,7 @@ def ncrStopsForwarding.watch : Watch ncrStopsForwarding where read := occasions 
 
 /-- NAS is informed if the cell selection or reselection changes the received system information that is relevant for NAS. -/
 abbrev nasIsInformedOfChanges : Rule (IdleDeed [informsNasOfSystemInformation]) where
-  sources := [⟨"38.304", "5.2.1"⟩]
+  sources := [⟨"38.304", "5.2.1"⟩, ⟨"38.304", "6.1"⟩]
   strength := .must
   actors := ["AS"]
   applies x := x.is nasInformationChanged

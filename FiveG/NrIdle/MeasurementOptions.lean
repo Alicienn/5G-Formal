@@ -96,9 +96,9 @@ abbrev reportsCagsOnRequest : Rule (IdleDeed [reportsAvailableCags]) where
   broken_ok := by decide +kernel
 def reportsCagsOnRequest.watch : Watch reportsCagsOnRequest where read := occasions [reportsAvailableCags]
 
-/-- If the UE supports LR measurements based on LP-SS and on SSB, and thresholds are configured for both, it may choose either for the criteria of relaxation and offloading. -/
+/-- If the UE supports LR measurements based on LP-SS and on SSB, and thresholds are configured for both, it may choose either for the criteria of relaxation and offloading, and for the entry and exit conditions of LP-WUS monitoring. -/
 abbrev mayChooseLrSignal : Rule (IdleDeed [usesLpSs, usesSsbOnLr]) where
-  sources := [⟨"38.304", "5.2.4.12.2"⟩, ⟨"38.304", "5.2.4.12.4"⟩]
+  sources := [⟨"38.304", "5.2.4.12.2"⟩, ⟨"38.304", "5.2.4.12.4"⟩, ⟨"38.304", "7.5.1"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.is bothTypesConfigured

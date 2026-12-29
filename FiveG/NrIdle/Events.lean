@@ -73,6 +73,20 @@ What a cell broadcasts is a list of names with a value (`Parameters`), the names
 * **All other deeds are optional**: what is not written is unknown, and no rule is judged on it. To say that something was not done, use `omits`.
 * A level, a priority or a cell that is not written is unknown, and no rule is judged on it.
 
+## Broadcast information, paging and sidelink
+
+The acts of clauses 6, 7 and 8 are at the end of this file, under their own title. They need nothing else than what is said above.
+
+    holds 1 0 "UE" isUe,
+    holds 2 0 "UE" rrcIdle,
+    does 3 10 "UE" (monitorsPo { setup := { frames := { share := 1 }, defaultCycle := 128, tmsi := some [0, 0, 0, 0, 0, 5] }, sfn := some 5, index := some 0 }),
+
+* **An act that carries numbers is complete in itself**: it says the parameters of the cell and of the UE that count, and what the UE made of them. Only the facts are remembered from before: the RRC state, what the UE supports, what the cell broadcasts where this is a fact.
+* **None of these acts changes what the UE remembers**, except that a cause, as any other, takes the place of the last cause, and that a fact stays until `ceases` or `switchedOn`. To take itself as in-coverage, for instance, changes nothing: say `holds inSidelinkCoverage` too. When a paging moves the UE to RRC_IDLE, say `entersRrcIdle`. The state RRC_CONNECTED is the fact `rrcConnected`; it ends RRC_IDLE and RRC_INACTIVE.
+* Cycles are in radio frames, except those of a PTW, in hyperframes. An SFN is from 0 to 1023, an H-SFN too. A PTW length is in hundredths of a second, gaps and delays are in microseconds.
+* **Early signals.** After each occasion for one that the UE monitors, say what came of it: `peiForIt`, `noPeiForIt` or `peiMissed`, `wakeUpForIt`, `noWakeUpForIt` or `wakeUpMissed`. Then `does (goesOnWith poWay)`, `peiWay` or `noWay` says what it did.
+* **Coverage for sidelink** is judged on the cells of the frequency that the UE has measured: say `cellIs` and `measures` for each cell that it detects there. The levels are computed again with the parameters of that cell itself.
+
 ## Extending it
 
 An act is a verb and names, not a constructor of a closed list. Paging, system information and sidelink (clauses 6 to 9) add definitions of facts, causes and deeds at the end of this file, or in one of their own, and change none of those that exist. Numbers go in `about`, packed as the structures below are. For paging: `monitorsPaging` and `inRrc` are here already.
@@ -944,5 +958,399 @@ example : (unpack (pack ({ id := 3, rat := .eutra, frequency := 9, networks := [
     = { id := 3, rat := .eutra, frequency := 9, networks := [{ network := [0, 1, 2], tac := some [1, 2, 3], cags := [7], reserved := true, hrnns := [7], manual := [7] }], shared := true, fr2 := true, parameters := [("q-RxLevMin", -14000)], frequencies := [⟨9, [("ThreshX,HighP", 200)]⟩], neighbours := [⟨4, []⟩] } := by decide +kernel
 example : (unpack (pack ({ selected := some [1, 2, 3], registered := some [1, 2, 4], equivalents := [[1, 2, 5]], home := [[1, 2, 6]], forbiddenAreas := [[1, 2, 3, 4, 5, 6]], restricted := [([1, 2, 3], .eutra)], allowedCags := [([1, 2, 3], 7)], cagOnly := [[1, 2, 3]] } : NasLists)) : NasLists)
     = { selected := some [1, 2, 3], registered := some [1, 2, 4], equivalents := [[1, 2, 5]], home := [[1, 2, 6]], forbiddenAreas := [[1, 2, 3, 4, 5, 6]], restricted := [([1, 2, 3], .eutra)], allowedCags := [([1, 2, 3], 7)], cagOnly := [[1, 2, 3]] } := by decide +kernel
+
+/-! # Broadcast information, paging and sidelink (clauses 6, 7 and 8)
+
+How to write them is said at the head of this file. -/
+
+/-! ## What these acts are about -/
+
+/-- The paging frames of a cell. `share`: T divided by N, as nAndPagingFrameOffset gives it: 1 for oneT, 2 for halfT, up to 32. `offset`: PF_offset. `ns`: Ns. `first`: firstPDCCH-MonitoringOccasionOfPO, if it is present. For paging adaptation, the same from the parameters whose names begin with pagingAdapt.
+From: 38.304 7.1
+Also: nAndPagingFrameOffset, PF_offset, firstPDCCH-MonitoringOccasionOfPO -/
+structure PagingFrames where
+  share : Nat
+  offset : Nat := 0
+  ns : Nat := 1
+  first : Option (List Nat) := none
+deriving DecidableEq
+
+/-- What decides when a UE is paged, in the cell and in the UE. All cycles are in radio frames of 10 ms.
+* The cell: `frames`; `adapted`: those for paging adaptation, if pagingAdapt-NS and pagingAdaptNAndPagingFrameOffset are in SIB1; `defaultCycle`: the default DRX value; `searchSpace`: the SearchSpaceId of pagingSearchSpace; `ssbs`: S, the number of transmitted SSBs; `perSsb`: nrofPDCCH-MonitoringOccasionPerSSB-InPO, if it is configured; `idlePoForRan`: ranPagingInIdlePO is "true".
+* The UE that is paged: `tmsi`: its 5G-S-TMSI, six octets with the leftmost bits first, if it has one; `drxRrc`, `drxUpper`: the UE specific DRX values configured by RRC and by upper layers, if any; `edrxCn`, `edrxRan`: the cycles TeDRX,CN and TeDRX,RAN with which it operates in eDRX, `none` where it does not; `inCnWindow`, `inRanWindow`: it is now within the PTW configured by CN, by RAN.
+* `remote`: the UE that is paged is an L2 U2N Remote UE, and a relay UE monitors for it; `drxRemote`: the UE specific DRX value provided in PC5-RRC signalling.
+From: 38.304 7.1, 38.304 7.4
+Also: DRX cycle, TeDRX, ranPagingInIdlePO -/
+structure PagingSetup where
+  frames : PagingFrames
+  adapted : Option PagingFrames := none
+  defaultCycle : Nat
+  searchSpace : Nat := 1
+  ssbs : Nat := 1
+  perSsb : Option Nat := none
+  idlePoForRan : Bool := false
+  tmsi : Option Octets := none
+  drxRrc : Option Nat := none
+  drxUpper : Option Nat := none
+  edrxCn : Option Nat := none
+  edrxRan : Option Nat := none
+  inCnWindow : Bool := false
+  inRanWindow : Bool := false
+  remote : Bool := false
+  drxRemote : Option Nat := none
+deriving DecidableEq
+
+/-- A PDCCH monitoring occasion that the UE monitors. `place`: its place among all those of the search space, 0 for the first one in the PF (for paging) or in the PEI-O (for PEI), those that overlap with UL symbols included. `ssb`: K, the transmitted SSB to which the UE takes it to correspond, from 1.
+From: 38.304 7.1, 38.304 7.2.1
+Also: PDCCH MO -/
+structure MonitoringOccasion where
+  place : Nat
+  ssb : Nat
+deriving DecidableEq
+
+/-- A paging occasion that a UE monitors. What is `none` or `[]` is not known, and not judged. `cycle`: T as the UE uses it; `identity`: UE_ID; `sfn`: the SFN of the PF; `index`: i_s; `half`: 0 or 1, the half frame of the PF in which the PO is; `occasions`: its PDCCH monitoring occasions in order; `overlapping`: the places, in increasing order, of those that overlap with UL symbols.
+From: 38.304 7.1
+Also: PO, PF, i_s -/
+structure PoUse where
+  setup : PagingSetup
+  cycle : Option Nat := none
+  identity : Option Nat := none
+  sfn : Option Nat := none
+  index : Option Nat := none
+  half : Option Nat := none
+  occasions : List MonitoringOccasion := []
+  overlapping : List Nat := []
+deriving DecidableEq
+
+/-- An occasion for an early signal, a PEI-O or an LO, that a UE monitors for its PO. `channel`: `peiChannel` or `wakeUpChannel`. `sfn`, `index`: the SFN of the PF and the i_s of this PO. `posPerOccasion`: po-NumPerPEI or lpwus-PO-NumPerLO. `offsets`: pei-FrameOffset alone, or the values of the list that the UE uses in lpwus-LO-FrameOffsetList, in frames.
+What the UE makes of it, `none` or `[]` where it is not known: `poIndex`: iPO; `frame`: the SFN of the frame where the reference point plus the frame-level offset is; `frames`: the SFNs of the PFs that it takes as associated with the occasion. For PEI also: `symbol`: the offset in symbols from the start of this frame to the first PDCCH monitoring occasion, `symbols`: the values of firstPDCCH-MonitoringOccasionOfPEI-O, `occasions` and `overlapping` as in `PoUse`.
+From: 38.304 7.2.1, 38.304 7.5.0
+Also: PEI-O, LO, iPO -/
+structure EarlyUse where
+  channel : String
+  setup : PagingSetup
+  sfn : Nat
+  index : Nat
+  posPerOccasion : Nat := 1
+  offsets : List Nat := []
+  poIndex : Option Nat := none
+  frame : Option Nat := none
+  frames : List Nat := []
+  symbol : Option Nat := none
+  symbols : List Nat := []
+  occasions : List MonitoringOccasion := []
+  overlapping : List Nat := []
+deriving DecidableEq
+
+/-- The subgroup whose indication a UE looks for in PEI or in LP-WUS (`channel`), `none` if it takes itself to have none. `total`: subgroupsNumPerPO or lp-SubgroupsNumPerPO; `byIdentity`: subgroupsNumForUEID or lp-SubgroupsNumForUEID; `none` when they are absent. `peiByIdentity`: for LP-WUS, subgroupsNumForUEID if it is broadcast. `assigned`: the subgroup ID that CN assigned for this channel, `none` too when the UE does not support this.
+From: 38.304 7.3.0, 38.304 7.6.0
+Also: SubgroupID, lp-SubgroupID -/
+structure SubgroupUse where
+  channel : String
+  setup : PagingSetup
+  total : Option Nat := none
+  byIdentity : Option Nat := none
+  peiByIdentity : Option Nat := none
+  assigned : Option Nat := none
+  used : Option Nat
+deriving DecidableEq
+
+/-- With which eDRX cycle the UE operates, for CN paging or for RAN paging (`forRan`). `upper`: the cycle configured by upper layers; `allowedIdle`: eDRX-AllowedIdle is in SIB1. `r18`, `r17`: the cycle of ran-ExtendedPagingCycleConfig-r18 and of ran-ExtendedPagingCycle-r17; `allowed18`, `allowed17`: eDRX-AllowedInactive-r18 and -r17 are in SIB1. `used`: the cycle, `none` if the UE does not operate in eDRX. In radio frames.
+From: 38.304 7.4
+Also: extended DRX, eDRX-AllowedIdle, eDRX-AllowedInactive -/
+structure EdrxUse where
+  forRan : Bool
+  upper : Option Nat := none
+  allowedIdle : Bool := false
+  r18 : Option Nat := none
+  allowed18 : Bool := false
+  r17 : Option Nat := none
+  allowed17 : Bool := false
+  used : Option Nat
+deriving DecidableEq
+
+/-- A Paging Time Window that the UE uses, configured by CN or by RAN (`forRan`). `cnCycle`, `ranCycle`: TeDRX,CN and TeDRX_RAN **in hyperframes**, `none` if there is none longer than 1024 radio frames. `length`: L in hundredths of a second, which is a number of radio frames. `hyperframe`: the H-SFN of the PH; `start`, `last`: the SFNs of its first and last radio frames.
+From: 38.304 7.4
+Also: PTW, Paging Hyperframe -/
+structure WindowUse where
+  forRan : Bool
+  tmsi : Octets
+  cnCycle : Option Nat := none
+  ranCycle : Option Nat := none
+  length : Nat
+  hyperframe : Nat
+  start : Nat
+  last : Nat
+deriving DecidableEq
+
+/-- What a UE derives from its 5G-S-TMSI for eDRX: the Hashed ID and UE_ID_H.
+From: 38.304 7.4
+Also: Hashed ID, UE_ID_H, Frame Check Sequence -/
+structure HashedIdentity where
+  tmsi : Octets
+  hashed : Nat
+  high : Nat
+deriving DecidableEq
+
+/-- Which offset the UE uses to monitor an LO. `longerGap`, `shorterGap`: in microseconds, from the end of the last LP-WUS monitoring occasion that it would monitor, in the LO given by offsetForLongerWakeUpDelay or by offsetForShorterWakeUpDelay, to the start of its PO; `none` when this offset is not configured. `delay`: the wake-up delay that the UE reports, in microseconds. `chosen`: `longerOffset`, `shorterOffset`, or `pagingProcedure` when it follows clause 7.1 or 7.2 instead.
+From: 38.304 7.5.0
+Also: lpwus-LO-FrameOffsetList, wake-up delay -/
+structure LoChoice where
+  longerGap : Option Int := none
+  shorterGap : Option Int := none
+  delay : Int
+  chosen : String
+deriving DecidableEq
+
+instance : Packs PagingFrames where
+  pack x := join [pack x.share, pack x.offset, pack x.ns, pack x.first]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+instance : Packs PagingSetup where
+  pack x := join [pack x.frames, pack x.adapted, pack x.defaultCycle, pack x.searchSpace, pack x.ssbs, pack x.perSsb, pack x.idlePoForRan, pack x.tmsi, pack x.drxRrc, pack x.drxUpper, pack x.edrxCn, pack x.edrxRan, pack x.inCnWindow, pack x.inRanWindow, pack x.remote, pack x.drxRemote]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8, part l 9, part l 10, part l 11, part l 12, part l 13, part l 14, part l 15⟩
+instance : Packs MonitoringOccasion where
+  pack x := join [pack x.place, pack x.ssb]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+instance : Packs PoUse where
+  pack x := join [pack x.setup, pack x.cycle, pack x.identity, pack x.sfn, pack x.index, pack x.half, pack x.occasions, pack x.overlapping]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
+instance : Packs EarlyUse where
+  pack x := join [pack x.channel, pack x.setup, pack x.sfn, pack x.index, pack x.posPerOccasion, pack x.offsets, pack x.poIndex, pack x.frame, pack x.frames, pack x.symbol, pack x.symbols, pack x.occasions, pack x.overlapping]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8, part l 9, part l 10, part l 11, part l 12⟩
+instance : Packs SubgroupUse where
+  pack x := join [pack x.channel, pack x.setup, pack x.total, pack x.byIdentity, pack x.peiByIdentity, pack x.assigned, pack x.used]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6⟩
+instance : Packs EdrxUse where
+  pack x := join [pack x.forRan, pack x.upper, pack x.allowedIdle, pack x.r18, pack x.allowed18, pack x.r17, pack x.allowed17, pack x.used]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
+instance : Packs WindowUse where
+  pack x := join [pack x.forRan, x.tmsi, pack x.cnCycle, pack x.ranCycle, pack x.length, pack x.hyperframe, pack x.start, pack x.last]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
+instance : Packs HashedIdentity where
+  pack x := join [x.tmsi, pack x.hashed, pack x.high]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+instance : Packs LoChoice where
+  pack x := join [pack x.longerGap, pack x.shorterGap, pack x.delay, pack x.chosen]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-! ## Acts with numbers -/
+
+def peiChannel := "PEI"
+def wakeUpChannel := "LP-WUS"
+/-- Deed: the UE monitors this PO. Omitted: at this time it does not monitor its PO. -/
+def monitorsPo (x : PoUse) : Act := { verb := "monitors the paging occasion", about := pack x }
+/-- Deed: the UE monitors this PEI-O or this LO; the PEI of this cell. -/
+def monitorsEarly (x : EarlyUse) : Act := { verb := "monitors the early occasion", about := pack x }
+def monitorsPeiIn (cell : Nat) : Act := { verb := "monitors PEI in the cell", about := pack cell }
+/-- Deed: during one DRX cycle, the UE monitored for itself so many occasions of this kind. The act is said at the end of the cycle. -/
+def monitorsInCycle (occasion : String) (count : Nat) : Act := { verb := "monitored during a DRX cycle", name := occasion, about := pack count }
+def pagingOccasion := "PO"
+def peiOccasion := "PEI-O"
+def wakeUpOccasion := "LO"
+/-- Deed: the UE monitors PDCCH for this, paging or PEI, by the search space with the identity `used`, where pagingSearchSpace or pei-SearchSpace has `configured`. 0 is searchSpaceZero. -/
+def usesSearchSpace (occasion : String) (configured used : Nat) : Act := { verb := "monitors by the search space", name := occasion, about := pack [configured, used] }
+/-- Deed: what the UE does about its PO, once it knows whether an early signal is for it: it monitors its PO as clause 7.1 says, or first PEI as clause 7.2 says, or nothing. -/
+def goesOnWith (way : String) : Act := { verb := "goes on with", value := way }
+def poWay := "the paging occasion"
+def peiWay := "the paging early indication"
+def noWay := "neither"
+/-- Deed: the UE looks for the indication of this subgroup. -/
+def usesSubgroup (x : SubgroupUse) : Act := { verb := "looks for the subgroup", about := pack x }
+/-- Deed: the AMF assigns this subgroup ID to the UE for PEI or for LP-WUS through NAS signalling. -/
+def assignsSubgroup (channel : String) (id : Nat) : Act := { verb := "is assigned the subgroup", name := channel, about := pack id }
+/-- Deeds of 7.4: the UE operates in eDRX, or does not, as `used` says; it uses this window; it derives this identity; it is configured with this eDRX cycle in hyperframes. -/
+def operatesInEdrx (x : EdrxUse) : Act := { verb := "decides about eDRX", about := pack x }
+def usesWindow (x : WindowUse) : Act := { verb := "uses the Paging Time Window", about := pack x }
+def derivesHashedId (x : HashedIdentity) : Act := { verb := "derives the Hashed ID", about := pack x }
+def isGivenCycle (hyperframes : Nat) : Act := { verb := "is configured with the eDRX cycle in hyperframes", about := pack hyperframes }
+/-- Deed: the UE decides which LO it monitors. -/
+def choosesLo (x : LoChoice) : Act := { verb := "chooses the LP-WUS occasion", about := pack x }
+def longerOffset := "offsetForLongerWakeUpDelay"
+def shorterOffset := "offsetForShorterWakeUpDelay"
+def pagingProcedure := "paging monitoring as clause 7.1 or 7.2"
+/-- Deeds of 7.5: the UE starts, or stops, LP-WUS monitoring, with these levels in view. In `LowPowerLevels`, `mrP`, `mrQ`, `lrP`, `lrQ` are here the entry thresholds SLP_WUS_EntryThresholdP_MR, SLP_WUS_EntryThresholdQ_MR, QLP_WUS_EntryThresholdP_LR and QLP_WUS_EntryThresholdQ_LR, and `exitP`, `exitQ` the exit thresholds QLP_WUS_ExitThresholdP_LR and QLP_WUS_ExitThresholdQ_LR. -/
+def changesWakeUp (what : String) (x : LowPowerLevels) : Act := { verb := "changes LP-WUS monitoring", name := what, about := pack x }
+def startsWakeUp := "start"
+def stopsWakeUp := "stop"
+/-- Deed: the UE takes this parameter of 38.331 as this threshold of 7.5.1. -/
+def takesThreshold (threshold parameter : String) : Act := { verb := "takes as the threshold", name := threshold, value := parameter }
+/-- Deed of the network: this parameter is signalled there: in SIB1, in another system information, in the configuration of the BWP. -/
+def signals (parameter place : String) : Act := { verb := "is signalled the parameter", name := parameter, value := place }
+def inSib1 := "SIB1"
+def inOtherSib := "other system information"
+def inBwp := "configuration of the BWP"
+/-- Deed of 8.1: for this sidelink operation, the UE takes the configuration from this source. -/
+def takesConfiguration (operation source : String) : Act := { verb := "takes the sidelink configuration", name := operation, value := source }
+def nrOperation := "NR sidelink communication/discovery"
+def v2xOperation := "V2X sidelink communication"
+def rangingOperation := "ranging/sidelink positioning"
+def slDrxOperation := "SL DRX for NR sidelink broadcast and groupcast"
+def iucOperation := "inter-UE coordination"
+def fromSib12 := "SIB12"
+def fromInterCarrierSib12 := "SIB12 of the cell on the frequency which provides inter-carrier NR sidelink configuration"
+def fromRelaySib12 := "SIB12 received from the connected L2 U2N Relay UE"
+def fromV2xSib := "SIB13/SIB14 of the cell on an NR frequency"
+def fromSib23 := "SIB23"
+def fromPreconfiguration := "SL-PreconfigurationNR"
+/-- Deed of 8.2: the UE considers itself to be in-coverage, or out-of-coverage (`inCoverage` is false), on this frequency for these operations. -/
+def takesCoverage (operations : String) (frequency : Nat) (inCoverage : Bool) : Act := { verb := "considers its sidelink coverage", name := operations, value := if inCoverage then "in-coverage" else "out-of-coverage", about := pack frequency }
+def nrOrRanging := "NR sidelink communication/discovery and ranging/sidelink positioning"
+/-- Deed of 8.2.1: for a cell selection or reselection triggered for sidelink on a non-serving frequency, the UE evaluates this criterion for the cell `concerned`, that is the selected cell for the sidelink operation, with the parameters that the cell `source` broadcasts. -/
+def evaluatesForSidelink (criterion : String) (concerned source : Nat) : Act := { verb := "evaluates for sidelink", name := criterion, about := pack [concerned, source] }
+def sCriterion := "S criterion"
+def rCriterion := "R criterion"
+def interFrequencyCriterion := "inter-frequency cell reselection criterion"
+
+/-! ### Causes: broadcast information and paging -/
+
+def systemInformationChanges := occurs "change of system information"
+def changeNotified := occurs "Short Message that notifies a change of system information"
+def otherShortMessage := occurs "Short Message that notifies no change of system information"
+def multicastInRelease := occurs "indication in RRCRelease whether the multicast session is active"
+def multicastInMcch := occurs "multicast MCCH information that shows whether the multicast session is active"
+def multicastInPaging := occurs "group notification in a paging message"
+def ranPaging := occurs "RAN initiated paging"
+def cnPaging := occurs "CN initiated paging for the UE itself"
+def cnPagingForRemote := occurs "CN initiated paging for an L2 U2N Remote UE"
+def pagingPdcchDetected := occurs "detection within the PO of a PDCCH transmission addressed to P-RNTI"
+def peiDetected := occurs "detection of a PEI within the PEI-O"
+def peiForIt := occurs "PEI that indicates the subgroup of the UE to monitor its associated PO"
+def noPeiForIt := occurs "monitored PEI occasion without a PEI, or with one that does not indicate the subgroup of the UE"
+def peiMissed := occurs "inability to monitor the PEI occasion corresponding to the PO"
+def wakeUpForIt := occurs "LP-WUS that is associated with the UE"
+def noWakeUpForIt := occurs "monitored LO without an LP-WUS, or with one that is not associated with the UE"
+def wakeUpMissed := occurs "inability to monitor the LP-WUS occasion in all MOs corresponding to the PO"
+def loTooLate := occurs "gap between the LO and the PO below the reported wake-up delay for every configured offset"
+
+/-! ### Causes: sidelink -/
+
+def v2xCellSelected := occurs "selection of a cell on a non-serving frequency for V2X sidelink communication"
+def nrCellSelected := occurs "selection of a cell on a non-serving frequency for NR sidelink communication/discovery"
+def rangingCellSelected := occurs "selection of a cell on a non-serving frequency for ranging/sidelink positioning"
+
+/-! ### Facts: broadcast information and MBS -/
+
+/-- `inRrc` with the state in which the UE is neither idle nor inactive. -/
+def rrcConnected := inRrc "RRC_CONNECTED"
+def connectedToParent := fact "connected with a Parent UE"
+def l2LastRelayUe := fact "an L2 Last U2N Relay UE"
+def l2IntermediateRelayUe := fact "an L2 Intermediate U2N Relay UE"
+def servesRemote := fact "serving an L2 U2N Remote UE in RRC_IDLE or RRC_INACTIVE"
+def inUuCoverage := fact "in coverage on the Uu interface"
+def interestedInBroadcast := fact "interested to receive an MBS broadcast service"
+def broadcastServiceRuns := fact "finding in the MCCH information that the broadcast service of interest is started or ongoing"
+def joinedMulticast := fact "one that has joined a multicast session"
+def multicastInInactive := fact "configured to receive MBS multicast services in RRC_INACTIVE"
+def multicastMcchConfigured := fact "in a cell where the multicast MCCH is configured"
+def multicastSessionActive := fact "identifying the multicast session as active"
+def expectsGroupNotification := fact "expecting MBS group notification"
+def mbsTimesProvided := fact "given by upper layers an MBS start time or scheduled activation times"
+def duringMbsTimes := fact "in the MBS start time or a scheduled activation time"
+
+/-! ### Facts: paging -/
+
+def supportsPagingAdaptation := fact "supporting paging adaptation"
+def supportsIdlePo := fact "supporting inactiveStatePO-Determination"
+def multiBeam := fact "in multi-beam operations"
+def severalOccasionsPerSsb := fact "in a cell with nrofPDCCH-MonitoringOccasionPerSSB-InPO greater than 1"
+def pagingSearchSpaceZero := fact "in a cell with SearchSpaceId 0 for pagingSearchSpace"
+def peiSearchSpaceZero := fact "in a cell with SearchSpaceId 0 for pei-SearchSpace"
+def pagedInOtherBwp := fact "paged in a DL BWP other than the one configured by initialDownlinkBWP"
+def hasConnectedRemote := fact "having a PC5-RRC connected L2 U2N Remote UE"
+def hasDownstreamRemote := fact "having a downstream L2 U2N Remote UE"
+def supportsPei := fact "supporting PEI"
+def peiConfigured := fact "in a cell with PEI configuration in system information"
+def lastUsedCellOnly := fact "in a cell with lastUsedCellOnly in system information"
+def releasedInThisCell := fact "one whose most recent RRCRelease without noLastCellUpdate was received in this cell"
+def adaptedPeiSignalled := fact "in a cell with pagingAdaptPEI-Config in system information"
+def adaptedLoListSignalled := fact "in a cell with lpwus-LO-FrameOffsetListForPagingAdapt in system information"
+/-- `forChannel` says for which: a subgroup ID is assigned by CN; the UE supports this; the number of subgroups for UE_ID based subgrouping is configured; subgrouping is configured. -/
+def forChannel (a : Act) (channel : String) : Act := { a with value := channel }
+def hasCnSubgroup := fact "in possession of a CN assigned subgroup ID"
+def supportsCnSubgroups := fact "supporting CN assigned subgrouping"
+def identitySubgroupsConfigured := fact "in a cell with a number of subgroups for UE_ID based subgrouping"
+def subgroupingConfigured := fact "in a cell with subgrouping configured"
+def wakeUpConfigured := fact "in a cell with LP-WUS configuration in system information"
+def wakeUpDisabled := fact "given the LP-WUS disabled indication via NAS signalling"
+def cellHasBothTypes := fact "in a cell that supports LR measurements based on LP-SS and based on SSB"
+
+/-! ### Facts: sidelink -/
+
+def meetsSidelinkConditions := fact "fulfilling the conditions of 38.331, or for V2X of 36.331, for the sidelink operation in question"
+def cellProvidesNrSidelink := fact "detecting a cell that provides NR sidelink configuration for the frequency of interest"
+def cellProvidesInterCarrier := fact "detecting a cell that provides inter-carrier NR sidelink configuration for the frequency of interest"
+def sib12FromRelay := fact "one that has received SIB12 from the connected L2 U2N Relay UE"
+def sib12Available := fact "in possession of SIB12"
+def frequencyInSib12 := fact "about a sidelink frequency included in sl-FreqInfoList or sl-FreqInfoListSizeExt in SIB12"
+def wantsNrElsewhere := fact "interested to perform NR sidelink communication/discovery and ranging/sidelink positioning on a non-serving frequency"
+def wantsV2xElsewhere := fact "interested to perform V2X sidelink communication on a non-serving frequency"
+
+/-! ### Deeds: broadcast information -/
+
+def monitorsPosForChanges := performs "monitoring of the POs of clause 7.1 to receive System Information change notifications"
+def acquiresChangedInformation := performs "acquisition or re-acquisition of the concerned system information as 38.331 says"
+def shortMessageFromParent := performs "reception of a Short Message from an L2 Parent UE"
+def forwardsWarnings := performs "forwarding to the L2 U2N Remote UE of Public Warning System information"
+def forwardsOthers := performs "forwarding to the L2 U2N Remote UE of information that is not Public Warning System information, because of the Short Message"
+def reliesOnRelay := performs "reliance on the L2 U2N Relay UE or L2 Last U2N Relay UE for the changed system information"
+def reliesOnNetwork := performs "reliance on the network for the changed system information"
+def acquiresForRemote := performs "acquisition or re-acquisition of the changed system information for the L2 U2N Remote UE"
+def forwardsChanged := performs "forwarding of the changed system information to the L2 U2N Remote UE"
+def reliesOnParent := performs "reliance on the L2 Parent U2N Relay UE for the changed system information to be forwarded"
+def reliesOnUu := performs "direct reception on the Uu interface of the changed system information to be forwarded"
+
+/-! ### Deeds: MBS -/
+
+def mcchAcquisition := performs "MCCH information acquisition procedure of 38.331"
+def identifiesBroadcastService := performs "identification, by receiving the MCCH information, of whether the service of interest is started or ongoing"
+def broadcastMrbEstablishment := performs "Broadcast MRB establishment procedure of 38.331 for the MTCH"
+def broadcastReception := performs "reception of the MTCH by the DL-SCH reception and MBS broadcast DRX procedure of 38.321"
+def multicastMcchAcquisition := performs "multicast MCCH information acquisition procedure of 38.331"
+def identifiesMulticastSession := performs "identification of whether the multicast session is active"
+def multicastMrbConfiguration := performs "multicast MRB configuration procedure of 38.331 for the multicast MTCH"
+def multicastReception := performs "reception of the multicast MTCH by the DL-SCH reception and MBS multicast DRX procedure of 38.321"
+def pagingMessageReception := performs "reception of the paging message procedure of 38.331"
+def monitorsPagingWithTmgi := performs "monitoring of paging as clause 7.1 says, using the TMGI"
+
+/-! ### Deeds: paging -/
+
+def usesDrx := performs "use of DRX for paging"
+def monitorsRemotePos := performs "monitoring of the paging occasions of the L2 U2N Remote UE"
+def assumesRepeated (what : String) : Act := { verb := "assumes repeated in all transmitted beams", name := what }
+def choosesBeams (what : String) : Act := { verb := "chooses by itself the beams for the reception of", name := what }
+def pagingMessage := "paging message"
+def shortMessage := "Short Message"
+def usesSamePagingMessage := performs "use of the same paging message for RAN initiated and CN initiated paging"
+def resumesConnection := performs "RRC Connection Resume procedure"
+def informsNasOfPaging := performs "information of NAS about the CN initiated paging"
+/-- The PDCCH monitoring occasions for this, `pagingOccasion` or `peiOccasion`, for `follows`; taken to be the same as for RMSI. -/
+def occasionsFor (occasion : String) : String := "PDCCH monitoring occasions for the " ++ occasion
+def occasionsAsForRmsi (occasion : String) : Act := { verb := "takes the PDCCH monitoring occasions as for RMSI, as 38.213 clause 13 says", name := occasion }
+def skipsRestOfPo := performs "choice not to monitor the subsequent PDCCH monitoring occasions for this PO"
+def skipsRestOfPei := performs "choice not to monitor the subsequent monitoring occasions of this PEI-O"
+def monitorsPei := performs "monitoring of PEI using the PEI parameters in system information"
+def peiByAdaptation := performs "monitoring of the PEI occasion according to pagingAdaptPEI-Config, pei-FrameOffset-r19 and pagingAdaptFirstPDCCH-MonitoringOccasionOfPEI-O"
+def peiByOrdinary := performs "monitoring of the PEI occasion according to pei-Config-r17"
+def wakeUpByAdaptation := performs "monitoring of the LP-WUS occasion according to lpwus-LO-FrameOffsetListForPagingAdapt"
+def dividesPo (channel : String) : Act := { verb := "is divided into subgroups with the UEs of its PO", name := channel }
+def configuresEdrxCn := performs "configuration by upper layers of the eDRX cycle TeDRX,CN"
+def configuresEdrxRan := performs "configuration by RRC of the eDRX cycle TeDRX,RAN"
+def disablesWakeUp := performs "disabling of LP-WUS monitoring in the UE via NAS signalling"
+def separateThresholds := performs "separate configuration of the LP-WUS thresholds for LR measurements based on LP-SS and on SSB"
+def ownLrLevels := performs "derivation in its own way of the measured cell RX level and quality values of the serving cell based on LR"
+
+/-! ### Deeds: sidelink -/
+
+/-- The UE measures the frequency of interest, or one that can provide inter-carrier configuration for it, as 38.133 says: for NR sidelink and ranging for cell selection and reselection, for V2X for cell selection and intra-frequency reselection. -/
+def measuresNrSidelink := performs "measurements for NR sidelink and ranging on the non-serving frequency"
+def measuresNrInterCarrier := performs "measurements on a frequency which can provide inter-carrier NR sidelink configuration for the non-serving frequency"
+def measuresV2x := performs "measurements for V2X sidelink on the non-serving frequency"
+def measuresV2xInterCarrier := performs "measurements on a frequency which can provide inter-carrier V2X sidelink configuration for the non-serving frequency"
+def reselectsForV2x := performs "additional intra-frequency reselection process for V2X sidelink communication"
+def reselectsForNr := performs "additional reselection process for NR sidelink communication/discovery"
+def reselectsForRanging := performs "additional reselection process for ranging/sidelink positioning"
+
+example : (unpack (pack ({ setup := { frames := ⟨2, 1, 2, some [0, 4]⟩, adapted := some ⟨4, 0, 8, none⟩, defaultCycle := 128, tmsi := some [1, 2, 3, 4, 5, 6], edrxCn := some 512, remote := true, drxRemote := some 32 }, cycle := some 32, half := some 1, occasions := [⟨3, 1⟩], overlapping := [2] } : PoUse)) : PoUse)
+    = { setup := { frames := ⟨2, 1, 2, some [0, 4]⟩, adapted := some ⟨4, 0, 8, none⟩, defaultCycle := 128, tmsi := some [1, 2, 3, 4, 5, 6], edrxCn := some 512, remote := true, drxRemote := some 32 }, cycle := some 32, half := some 1, occasions := [⟨3, 1⟩], overlapping := [2] } := by decide +kernel
 
 end FiveG.NrIdle
