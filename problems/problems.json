@@ -4981,6 +4981,307 @@
   "why": "5.2.4.12.4 writes QLP_WUS_offloadingxEntryThresholdP_LR once, where all other occurrences read QLP_WUS_offloadingEntryThresholdP_LR."
  },
  {
+  "id": "38.304/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 6.1",
+   "38.304 7.1"
+  ],
+  "problem": "An L2 U2N Remote UE \"may not monitor\" the POs when connected with a Parent UE. This can be read as a permission to leave it out or as a ban. Only a note of 7.1, which says that it does not need to, points to the first reading.",
+  "quotes": [
+   [
+    "38.304 6.1",
+    "may not monitor POs as described in clause 7.1 to receive Short Message"
+   ]
+  ],
+  "reading": "A permission not to monitor.",
+  "rules": [
+   "FiveG.NrIdle.remoteNeedNotMonitor",
+   "FiveG.NrIdle.monitorsForChanges"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/18",
+  "kind": "contradiction",
+  "clauses": [
+   "38.304 6.1"
+  ],
+  "problem": "When it receives a Short Message, the L2 U2N Relay UE may forward only Public Warning System information. A Short Message is also what notifies a change of system information, and the next paragraph wants the relay to forward the system information that changed.",
+  "quotes": [
+   [
+    "38.304 6.1",
+    "may forward to the L2 U2N Remote UE only Public Warning System information"
+   ],
+   [
+    "38.304 6.1",
+    "to acquire or re-acquire the concerned system information and forward them"
+   ]
+  ],
+  "reading": "The limit to Public Warning System information is not applied to a Short Message that notifies a change of system information.",
+  "rules": [
+   "FiveG.NrIdle.relayForwardsOnlyWarnings",
+   "FiveG.NrIdle.relayActsForRemote"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/19",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 6.1",
+   "38.304 7.2.1",
+   "38.304 7.5.0"
+  ],
+  "problem": "The UE shall monitor the POs to receive notifications of system information changes, while 7.2.1 and 7.5.0 relieve it of a PO for which no PEI or LP-WUS came. It is not said that this also holds for the notifications.",
+  "quotes": [
+   [
+    "38.304 6.1",
+    "shall monitor the Paging Occasions (POs) as described in clause 7.1"
+   ],
+   [
+    "38.304 7.2.1",
+    "the UE is not required to monitor the associated PO as specified in clause 7.1"
+   ]
+  ],
+  "reading": "The duty is to monitor the POs as clause 7 as a whole says; an early signal relieves of one PO.",
+  "rules": [
+   "FiveG.NrIdle.monitorsForChanges",
+   "FiveG.NrIdle.needNotMonitorPo"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/20",
+  "kind": "gap",
+  "clauses": [
+   "38.304 7.1",
+   "38.304 7.4"
+  ],
+  "problem": "In RRC_INACTIVE, no value of T is given for a UE that operates in eDRX for RAN paging and not for CN paging, although 7.4 decides the two apart, nor for a TeDRX,RAN longer than 1024 radio frames with a TeDRX,CN that is not.",
+  "quotes": [
+   [
+    "38.304 7.1",
+    "If both TeDRX, CN and used TeDRX, RAN are no longer than 1024 radio frames"
+   ],
+   [
+    "38.304 7.4",
+    "TeDRX, CN and/or TeDRX, RAN"
+   ]
+  ],
+  "reading": "No value of T is judged in these cases.",
+  "rules": [
+   "FiveG.NrIdle.cycleOfPaging",
+   "FiveG.NrIdle.pagingFrame",
+   "FiveG.NrIdle.pagingOccasionIndex"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/21",
+  "kind": "contradiction",
+  "clauses": [
+   "38.304 7.1"
+  ],
+  "problem": "A UE in RRC_INACTIVE that supports inactiveStatePO-Determination, in a cell with ranPagingInIdlePO \"true\", shall use the i_s of RRC_IDLE. With an eDRX value of upper layers longer than 1024 radio frames, it shall use the i_s for RRC_INACTIVE outside the CN PTW. Both can hold at once.",
+  "quotes": [
+   [
+    "38.304 7.1",
+    "the UE shall use the same i_s as for RRC_IDLE state. Otherwise"
+   ],
+   [
+    "38.304 7.1",
+    "Outside CN PTW, the UE shall use the i_s for RRC_INACTIVE state"
+   ]
+  ],
+  "reading": "The index is not judged outside the CN PTW for such a UE.",
+  "rules": [
+   "FiveG.NrIdle.pagingOccasionIndex",
+   "FiveG.NrIdle.poIndexOfEarlyOccasion"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/22",
+  "kind": "gap",
+  "clauses": [
+   "38.304 7.1",
+   "38.304 7.3.2",
+   "38.304 7.4",
+   "38.304 7.6.2"
+  ],
+  "problem": "Without a 5G-S-TMSI, UE_ID is 0 in the formulas of the PF and of i_s. Nothing is said for the subgroup ID or for UE_ID_H.",
+  "quotes": [
+   [
+    "38.304 7.1",
+    "the UE shall use as default identity UE_ID = 0"
+   ]
+  ],
+  "reading": "The subgroup and the PTW are only judged with a 5G-S-TMSI.",
+  "rules": [
+   "FiveG.NrIdle.identityForPaging",
+   "FiveG.NrIdle.subgroupInUse"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/23",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 7.4"
+  ],
+  "problem": "The PTW_start of the RAN configured PTW is computed from TeDRX_CN, while its PH uses TeDRX_RAN. It is not clear whether this is intended, so that both windows overlap, or a slip; and nothing is said if there is no TeDRX,CN in hyperframes.",
+  "quotes": [
+   [
+    "38.304 7.4",
+    "ieDRX_CN = floor(UE_ID_H /TeDRX_CN) mod 8"
+   ]
+  ],
+  "reading": "As written, with the cycle of CN. Without one, the window of RAN is not judged.",
+  "rules": [
+   "FiveG.NrIdle.windowBounds"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/24",
+  "kind": "wording",
+  "clauses": [
+   "38.304 7.4"
+  ],
+  "problem": "Y3 is said to be the product of x32 by the bits of the 5G-S-TMSI, and then to be \"the generator polynomial\" times these bits. The example of annex A follows the first.",
+  "quotes": [
+   [
+    "38.304 7.4",
+    "Y3 is the generator polynomial x32"
+   ]
+  ],
+  "reading": "The product by x32.",
+  "rules": [
+   "FiveG.NrIdle.hashedIdentity"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/25",
+  "kind": "gap",
+  "clauses": [
+   "38.304 7.5.0"
+  ],
+  "problem": "Which value of offsetForLongerWakeUpDelay or offsetForShorterWakeUpDelay the UE uses is only said for an lpwus-PO-NumPerLO less than Ns. Otherwise only the number of entries in 38.331 lets one guess that there is a single value.",
+  "quotes": [
+   [
+    "38.304 7.5.0",
+    "If lpwus-PO-NumPerLO is less than Ns, the UE uses the"
+   ]
+  ],
+  "reading": "Otherwise the frame of the LO is only judged when the list has a single value.",
+  "rules": [
+   "FiveG.NrIdle.frameOfEarlyOccasion"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/26",
+  "kind": "reference",
+  "clauses": [
+   "38.304 7.2.1",
+   "38.304 7.3.0"
+  ],
+  "problem": "Clause 10.4a of 38.213 is cited, but it is numbered 10.4A.",
+  "quotes": [
+   [
+    "38.304 7.2.1",
+    "iPO is defined in clause 10.4a in TS 38.213"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/27",
+  "kind": "wording",
+  "clauses": [
+   "38.304 7.2.1"
+  ],
+  "problem": "The configuration of PEI for paging adaptation has two names in one paragraph: pagingAdaptPEI-Config, as in 38.331, and pagingAdaptationPEI-Config-r19.",
+  "quotes": [
+   [
+    "38.304 7.2.1",
+    "pei-Config-r17 is configured and pagingAdaptationPEI-Config-r19 is absent"
+   ]
+  ],
+  "reading": "Both are the same field.",
+  "rules": [
+   "FiveG.NrIdle.adaptedOccasions"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/28",
+  "kind": "wording",
+  "clauses": [
+   "38.304 6.1"
+  ],
+  "problem": "The L2 Parent U2N Relay UE is once written U2 Relay UE.",
+  "quotes": [
+   [
+    "38.304 6.1",
+    "may rely on the L2 Parent U2 Relay UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/29",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 8.1"
+  ],
+  "problem": "For the SL DRX configuration, \"if SIB12 is available\" ends a sentence that offers SIB12 or SL-PreconfigurationNR. It can limit both or only the first, and then nothing is said of a UE out of coverage without SIB12. The sentence on inter-UE coordination, otherwise the same, does not have it.",
+  "quotes": [
+   [
+    "38.304 8.1",
+    "which is not included in sl-FreqInfoList/sl-FreqInfoListSizeExt in SIB12), if SIB12 is available"
+   ]
+  ],
+  "reading": "The permission is only stated with SIB12 available; its lack is not made a ban.",
+  "rules": [
+   "FiveG.NrIdle.configurationSources",
+   "FiveG.NrIdle.noOtherConfiguration"
+  ],
+  "found_by": "author, 38.304 6 to 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.322/1",
   "kind": "contradiction",
   "clauses": [

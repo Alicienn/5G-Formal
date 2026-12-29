@@ -64,3 +64,16 @@ The repaired and new rules have to be read again. This waits for the end of the 
 ## Problems of the text
 
 The reports of the first slice were checked with those of NGAP, PFCP and the services, in one Opus 5.5 session: **$5.32 for 94 entries**. For 38.304, 12 are confirmed and 4 rejected. One rejection touches our rules: for 38.304/6, a UE with only Access Identity 11 or 15 away from home counts as Access Identity 0, so the cell is barred for it, where our rules give no verdict. This rests on two notes and on 24.501 4.5.2, and is left for the slice that writes 24.501 4.5.
+
+## Writing of the second slice
+
+Done on 2026-12-29 by one agent, not stopped by the safety filter: 77 new rules for clauses 6, 7 and 8, all proved, no open pair. No command of the transcript names a conformance test or a reserved specification. 13 problems of the text reported, 38.304/17 to 38.304/29.
+
+**$5.81: $0.84 a thousand words**, for $5 to $6 expected.
+
+- **A finished slice kept its readings while the next one was written**: the author only added to the vocabulary, and two readings lapsed, those of `nasIsInformedOfChanges` and `mayChooseLrSignal`, whose rules now cover clauses of this slice too. The repairs of the first slice, made at the same time, met this work in one place only.
+- Now every clause of 38.304 that asks for something has its rules. What is left before the checkpoint: 23.122, and the reading of 28 clauses: those of this slice, and those of the first one whose rules were repaired, added or widened.
+
+## Reading of the 28 clauses
+
+Protocol, written on 2026-12-29 before the reading: every clause of 38.304 whose rules are not all accepted, in 2 packets, by one new Opus 5.5 session, with one planted error in each clause. Expected at $0.12 a clause: $3 to $4.
