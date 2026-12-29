@@ -60,3 +60,28 @@ One event was added to the shared vocabulary, so every reading lapsed. The secon
 Prompt of the translator, in a folder that holds the vocabulary, the specifications and no rule:
 
 > You translate official tests into Lean for 5G-Formal. Work only in the folder WORKSPACE. `tests.txt` lists 18 tests of TS 38.523-1; read each with `python tools/spec.py read 38.523-1 <clause> --depth 3`, and any clause of any specification that it relies on, such as TS 38.322. Write `checkpoints/rlc.lean`, which defines `cases : List FiveG.Checkpoint.Case`, in the form explained in `checkpoints/Case.lean`, with the vocabulary documented in `FiveG/NrRlc/Events.lean`. For each test: `expected` is the whole course of events of the RLC entities of the UE when the UE does what the test expects, with real octets; `forbidden` has, for each verdict of the test, one course where the UE fails that verdict, and does everything else right as far as that is possible. The clauses in `cites` are those the test itself says it checks. Shorten repetitions when nothing of what is tested is lost, and say so in a comment. Translate the test as it is written: when it seems wrong, or to disagree with the specification, keep what the test says and write it in a comment. What the vocabulary cannot say goes in `left`. Other agents have written rules from the specification; your courses will judge them, so do not look for these rules. Finish when `python tools/compile.py` passes. Do not commit. Answer with, for each test, the number of forbidden courses, what you left out, and every doubt about the test or the vocabulary.
+
+## The 18 official tests
+
+Translated for $4.22 ($0.23 a test) by an agent that saw the vocabulary and no rule; not stopped by the safety filter. Frozen, then run once against the 180 rules, before any correction (SHA-256 `10d04df2…`, in `checkpoints/frozen.json`):
+
+| | |
+|---|---|
+| Expected courses that break no obligation | 17 of 18 |
+| Tests that put at work a rule of a clause they cite | 18 of 18 |
+| Forbidden courses that break an obligation | 84 of 91 |
+
+54 pairs of a rule and a test gave no answer (12 rules on 7.1.2.2.4, 7.1.2.3.3 and 7.1.2.3.6, 18 on 7.1.2.3.5): courses of up to 32,778 events, run in groups of six rules, and one slow rule loses its group. So these counts can still change, both ways.
+
+**The expected course refused, 7.1.2.3.12, looks like an error of the test.** Its step 31 has RLC re-established, which resets the state variables to 0 (38.322 5.1.2); from step 33 it goes on with SN 1 and expects ACK_SN 2. The translator said so before any run; eleven rules then broke at the same place. We keep the rules, and claim no more than an apparent contradiction.
+
+The seven forbidden courses that nothing objects to:
+
+| Test | What the UE did | Cause |
+|---|---|---|
+| 7.1.2.2.5, 7.1.2.2.6, 7.1.2.3.11, 7.1.2.3.12 | delivers an SDU, part of which it had to discard or never received | missing: nothing says that only a completely received SDU is delivered |
+| 7.1.2.3.7 | reports one missing SDU, where a NACK range would have reported four in the same room | weak: `reportsAllThatFits` counts a new set, never a longer range |
+| 7.1.2.3.5, step 2A | skips an SN | to be settled: the rule on this SN gave no answer |
+| 7.1.2.3.5, step 7 | does not use a grant though the window is open | to be settled: does the text oblige it? |
+
+So 3 kinds of error at most, for 109 courses, and no rule found wrong.
