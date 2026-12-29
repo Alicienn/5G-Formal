@@ -49,3 +49,14 @@ The next package starts when every error of ours is repaired. If the readers had
 - A test checks one path. Passing does not prove that a rule is right elsewhere.
 - Tests quote the text that they check, so a text that is ambiguous for us may have been read the same way by their authors.
 - Timing and radio measurements often cannot be put in a situation: these tests are counted apart.
+
+## Size and cost, measured on 2026-12-29
+
+49,742 clauses are to cover. The 49,592 of the plan hold 15.6 million words; 845 of them, 234,000 words, have their rules: **1.7% of the clauses, 1.5% of the words**.
+
+| | Words | Expected cost |
+|---|---|---|
+| Packages 1 to 13: a 5G network that stands alone, its phone, radio and core | 4.6 million | about $6,000 |
+| Packages 14 to 24: charging, 4G, voice, location, management, services | 10.9 million | about $14,000 |
+
+The cost is $1.30 a thousand words: $0.83 to write (seven slices, 115,000 words), $0.23 to read (38.304), and about $0.25, a guess, for repairs, second readings and the check of the problems. It leaves out the checkpoints and the session that leads the work. The slices written so far are mostly procedures; tables of elements and RRC messages may cost more or less.
