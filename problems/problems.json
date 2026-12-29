@@ -3209,6 +3209,358 @@
   "why": ""
  },
  {
+  "id": "38.304/1",
+  "kind": "contradiction",
+  "clauses": [
+   "38.304 4.4",
+   "38.304 4.5",
+   "38.304 4.3"
+  ],
+  "problem": "4.4 gives a UE in RRC_INACTIVE only normal and operator service, but 4.5 says that a cell of a tracking area forbidden for regional provision of service is suitable and provides only limited service. A UE in RRC_INACTIVE can camp on such a cell.",
+  "quotes": [
+   [
+    "38.304 4.4",
+    "The following two levels of services are provided"
+   ],
+   [
+    "38.304 4.5",
+    "is suitable but provides only limited service"
+   ]
+  ],
+  "reading": "Limited service is accepted in RRC_INACTIVE on such a cell only.",
+  "rules": [
+   "FiveG.NrIdle.serviceFitsTheCell"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/2",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 4.5"
+  ],
+  "problem": "For a suitable cell in a PLMN, the conditions on the CAG, on the tracking area and on the access technology each refer to a PLMN that fulfils the first bullet, but not to the same one: with several PLMNs in a cell, one could satisfy the tracking area and another the access technology.",
+  "quotes": [
+   [
+    "38.304 4.5",
+    "which belongs to a PLMN that fulfils the first bullet above"
+   ]
+  ],
+  "reading": "One and the same PLMN has to fulfil all of them.",
+  "rules": [
+   "FiveG.NrIdle.suitableCells"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 4.5"
+  ],
+  "problem": "During an emergency call, all acceptable cells of \"that PLMN/SNPN\" are treated as suitable, but no PLMN or SNPN has been named before in this sentence.",
+  "quotes": [
+   [
+    "38.304 4.5",
+    "all acceptable cells of that PLMN/SNPN are treated as suitable"
+   ]
+  ],
+  "reading": "It is the selected or the registered one.",
+  "rules": [
+   "FiveG.NrIdle.suitableCells"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.2.4.3.0"
+  ],
+  "problem": "Consecutive reselections where a cell is reselected again right after one reselection do not count for the mobility state. It is not said whether only the return is left out, or also the reselection before it.",
+  "quotes": [
+   [
+    "38.304 5.2.4.3.0",
+    "a cell is reselected again right after one reselection"
+   ]
+  ],
+  "reading": "Both counts are accepted.",
+  "rules": [
+   "FiveG.NrIdle.countsReselectionsInPeriod"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/5",
+  "kind": "wording",
+  "clauses": [
+   "38.304 5.2.4.7.1"
+  ],
+  "problem": "NCR_M and NCR_H are described as the maximum number of reselections to enter a state, while 5.2.4.3.0 uses them as a minimum: the state is entered when the count reaches NCR_M, or exceeds NCR_H.",
+  "quotes": [
+   [
+    "38.304 5.2.4.7.1",
+    "maximum number of cell reselections to enter Medium-mobility state"
+   ]
+  ],
+  "reading": "5.2.4.3.0 counts.",
+  "rules": [
+   "FiveG.NrIdle.mobilityStateFollowsCount"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/6",
+  "kind": "gap",
+  "clauses": [
+   "38.304 5.3.1"
+  ],
+  "problem": "For a cell reserved for operator use, nothing is said of a UE with only Access Identity 11 or 15 outside its HPLMN and EHPLMNs, nor of a UE with Access Identity 3 for an SNPN.",
+  "quotes": [
+   [
+    "38.304 5.3.1",
+    "UEs assigned to Access Identity 11 or 15 operating in their HPLMN/EHPLMN"
+   ]
+  ],
+  "reading": "Such a UE is not judged when this reservation concerns it.",
+  "rules": [
+   "FiveG.NrIdle.cellStatusFollowsFields",
+   "FiveG.NrIdle.suitableCells",
+   "FiveG.NrIdle.acceptableCells"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.3.1"
+  ],
+  "problem": "A UE may have Access Identity 11 or 15 together with 1, 2, 3 or 12 to 14. For a cell reserved for operator use, one bullet then makes the cell a candidate and another one makes it barred.",
+  "quotes": [
+   [
+    "38.304 5.3.1",
+    "UEs assigned to an Access Identity 0, 1, 2 and 12 to 14"
+   ]
+  ],
+  "reading": "Access Identity 11 or 15 prevails where it is valid.",
+  "rules": [
+   "FiveG.NrIdle.cellStatusFollowsFields",
+   "FiveG.NrIdle.suitableCells",
+   "FiveG.NrIdle.acceptableCells"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.3.1"
+  ],
+  "problem": "A RedCap or eRedCap UE that could not acquire SIB1 falls under two branches: it may exclude the cell for up to 300 seconds, because of SIB1, and it shall exclude it for 300 seconds, because its field for intra-frequency reselection is not available.",
+  "quotes": [
+   [
+    "38.304 5.3.1",
+    "due to being unable to acquire the SIB1"
+   ],
+   [
+    "38.304 5.3.1",
+    "the UE is a RedCap UE and intraFreqReselectionRedCap in SIB1 is not available"
+   ]
+  ],
+  "reading": "The branches are tried in the order of the text: up to 300 seconds if the reason is SIB1; 300 seconds for the three reasons of OD-SIB1.",
+  "rules": [
+   "FiveG.NrIdle.barredCellExcluded",
+   "FiveG.NrIdle.mayExcludeBarredCell"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/9",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.3.1"
+  ],
+  "problem": "A 2Rx XR UE shall consider intraFreqReselection2RxXR instead of the field in MIB, but the later branches name only RedCap and eRedCap UEs. For a 2Rx XR UE whose field is not available, only the order of the branches shows that intraFreqReselection in MIB counts.",
+  "quotes": [
+   [
+    "38.304 5.3.1",
+    "If the UE is neither a RedCap UE nor an eRedCap UE"
+   ]
+  ],
+  "reading": "intraFreqReselection in MIB counts then.",
+  "rules": [
+   "FiveG.NrIdle.barredCellExcluded",
+   "FiveG.NrIdle.barredFrequencyExcluded"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/10",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.2.4.4"
+  ],
+  "problem": "An unsuitable cell is no candidate for a maximum of 300 seconds. No minimum is given, so a UE that considers it again after an instant respects the words.",
+  "quotes": [
+   [
+    "38.304 5.2.4.4",
+    "as candidates for reselection for a maximum of 300 seconds"
+   ]
+  ],
+  "reading": "Any time above zero is accepted.",
+  "rules": [
+   "FiveG.NrIdle.excludesUnsuitableCells"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/11",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.2.4.1"
+  ],
+  "problem": "The current frequency is to be the lowest priority when the UE has dedicated priorities only for others, while the UE may consider a frequency that provides sidelink or MBS as the highest. The note on what these may override names HSDN, UAV, deprioritisationReq and slices, not this case.",
+  "quotes": [
+   [
+    "38.304 5.2.4.1",
+    "the UE shall consider the current frequency to be the lowest priority frequency"
+   ]
+  ],
+  "reading": "Both rules are kept; a frequency to which both apply cannot respect the obligation and use the permission.",
+  "rules": [
+   "FiveG.NrIdle.mustBeLowest",
+   "FiveG.NrIdle.mayBeHighest"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/12",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.2.4.5"
+  ],
+  "problem": "The case without threshServingLowQ starts with \"Otherwise\" after a condition that also asks for more than 1 second since the UE camped. Read by the letter, the criteria on Srxlev would apply with threshServingLowQ during the first second, but they ask for the same second.",
+  "quotes": [
+   [
+    "38.304 5.2.4.5",
+    "Otherwise, cell reselection to a cell on a higher priority NR frequency"
+   ]
+  ],
+  "reading": "\"Otherwise\" means that threshServingLowQ is not broadcast.",
+  "rules": [
+   "FiveG.NrIdle.reselectsOnlyWhenMet",
+   "FiveG.NrIdle.reselectsWhenMet"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/13",
+  "kind": "gap",
+  "clauses": [
+   "38.304 5.2.3.2"
+  ],
+  "problem": "A UE that supports SUL for a cell takes Qrxlevmin from q-RxLevMinSUL, \"if present\". If it is absent, it is not said outright that q-RxLevMin counts, nor whether Qrxlevminoffsetcell or QrxlevminoffsetcellSUL then does.",
+  "quotes": [
+   [
+    "38.304 5.2.3.2",
+    "Qrxlevmin is obtained from q-RxLevMinSUL, if present"
+   ]
+  ],
+  "reading": "q-RxLevMin and Qrxlevminoffsetcell count then.",
+  "rules": [
+   "FiveG.NrIdle.criterionS"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/14",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.304 5.2.4.9.0"
+  ],
+  "problem": "Relaxed measurements \"and no measurement\" are not applicable for frequencies of VarMeasIdleConfig. It is not said whether this only limits the relaxation methods, or also the permission of 5.2.4.2 not to measure.",
+  "quotes": [
+   [
+    "38.304 5.2.4.9.0",
+    "The above relaxed measurements and no measurement are not applicable"
+   ]
+  ],
+  "reading": "It limits the relaxed measurements of 5.2.4.9 only.",
+  "rules": [
+   "FiveG.NrIdle.relaxesOnlyThen",
+   "FiveG.NrIdle.mayRelaxMeasurements",
+   "FiveG.NrIdle.mayOmitMeasurements"
+  ],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/15",
+  "kind": "wording",
+  "clauses": [
+   "38.304 5.2.4.1"
+  ],
+  "problem": "Two notes have the same number 0g.",
+  "quotes": [
+   [
+    "38.304 5.2.4.1",
+    "It is up to UE implementation which frequency to select"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.304/16",
+  "kind": "wording",
+  "clauses": [
+   "38.304 5.2.4.12.4"
+  ],
+  "problem": "A threshold of the entry condition is once written with a stray x in its name.",
+  "quotes": [
+   [
+    "38.304 5.2.4.12.4",
+    "if QLP_WUS_offloadingxEntryThresholdP_LR is configured"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.304",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.322/1",
   "kind": "contradiction",
   "clauses": [
