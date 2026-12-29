@@ -48,6 +48,7 @@ inductive CpFeature where
   | addressUsageReporting
   | partialPfdAcceptance
   | partialSuccess
+  | additionalReports
 deriving DecidableEq
 /-- The features of a UP function that these clauses speak of.
 From: 29.244 8.2.25
@@ -73,18 +74,51 @@ inductive UpFeature where
   | qosFlowMonitoring
   | inactivityPerPdr
   | ueMeasurements
+  | notificationDelay
+  | bufferingDuration
+  | trafficSteering
+  | headerEnrichment
+  | redirection
+  | packetBuffering
+  | quotaAction
+  | deferredPdrs
+  | packetCounts
+  | severalEndpoints
+  | quotaValidity
+  | reportNumber
+  | earlyData
+  | anchorRelocation
+  | dropNotification
+  | quotaExemption
+  | pauseOfCharging
+  | directReporting
+  | serviceChaining
+  | redundantSteering
+  | bufferingInModification
+  | pduSets
+  | extendedNotification
+  | smallData
+  | headerHandling
+  | importanceMarking
 deriving DecidableEq
-/-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD, PSUCC: octet, counted from the first of the content, and bit. -/
+/-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD, PSUCC, ARDR: octet, counted from the first of the content, and bit. -/
 def CpFeature.place : CpFeature → Nat × Nat
   | .loadControl => (1, 1) | .overloadControl => (1, 2) | .enhancedRelease => (1, 3) | .smfSetSessions => (1, 4)
-  | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3) | .partialSuccess => (2, 1)
-/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM. -/
+  | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3) | .partialSuccess => (2, 1) | .additionalReports => (1, 7)
+/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM; DDND, DLBD, TRST, HEEU, TREU, UDBC, QUOAC, DPDRA, MNOP, MTE, VTIME, NORP, MT-EDT, ETHAR, DDDS, QUASF, NSPOC, DRQOS, AFSFC, REDSM, DBDM, PDUSM, EDBNC, MT-SDT, USHPH, PSITLM. -/
 def UpFeature.place : UpFeature → Nat × Nat
   | .pfdManagement => (1, 6) | .enhancedRelease => (2, 8) | .smfSetAssociations => (4, 1) | .sessionRestoration => (6, 6)
   | .perSliceResources => (7, 3) | .n6DelayMeasurement => (10, 2) | .partialPfdAcceptance => (11, 7)
   | .fteidAllocation => (1, 5) | .endMarkers => (2, 1) | .pdiOptimization => (2, 2) | .trace => (2, 5) | .framedRouting => (2, 6) | .multipleValuePfds => (2, 7)
   | .predefinedPdrs => (3, 2) | .addressAllocation => (3, 3) | .smfSetSessions => (3, 4) | .prefixLengths => (4, 6) | .qosFlowMonitoring => (5, 2)
   | .inactivityPerPdr => (7, 6) | .ueMeasurements => (11, 3)
+  | .notificationDelay => (1, 2) | .bufferingDuration => (1, 3) | .trafficSteering => (1, 4) | .headerEnrichment => (1, 7)
+  | .redirection => (1, 8) | .packetBuffering => (2, 3) | .quotaAction => (2, 4) | .deferredPdrs => (3, 1)
+  | .packetCounts => (3, 5) | .severalEndpoints => (3, 6) | .quotaValidity => (4, 3) | .reportNumber => (4, 4)
+  | .earlyData => (5, 4) | .anchorRelocation => (5, 6) | .dropNotification => (5, 7) | .quotaExemption => (6, 2)
+  | .pauseOfCharging => (6, 3) | .directReporting => (7, 1) | .serviceChaining => (7, 7) | .redundantSteering => (8, 1)
+  | .bufferingInModification => (8, 2) | .pduSets => (9, 1) | .extendedNotification => (9, 4) | .smallData => (9, 5)
+  | .headerHandling => (10, 4) | .importanceMarking => (11, 4)
 def cpHas (features : Octets) (f : CpFeature) : Bool := bitOf features f.place.1 f.place.2
 def upHas (features : Octets) (f : UpFeature) : Bool := bitOf features f.place.1 f.place.2
 
@@ -182,7 +216,7 @@ def sameRules (a b : List SessionRule) : Bool :=
   let inside (a b : List SessionRule) := a.all fun r => b.any fun q => q.kind == r.kind && q.id == r.id && sameElements 2 r.elements q.elements
   a.length == b.length && inside a b && inside b a
 
-/-- What a CP function has provisioned in a UP function for one PFCP session. `own`: the elements that belong to the session itself and stay, such as the User Plane Inactivity Timer. `previous`: its rules before the last request accepted. `fteids`: those that the UP function returned. `inactivityTold`: a User Plane Inactivity Report was sent since the timer was provisioned. `idle`: for how many seconds it has had no user plane packet, as said last.
+/-- What a CP function has provisioned in a UP function for one PFCP session. `own`: the elements that belong to the session itself and stay, such as the User Plane Inactivity Timer. `previous`: its rules before the last request accepted. `fteids`: those that the UP function returned. `inactivityTold`: a User Plane Inactivity Report was sent since the timer was provisioned. `idle`: for how many seconds it has had no user plane packet, as said last. `sequences`: for each URR ID, the UR-SEQN of its last usage report; `none`: the session began before the course.
 From: 29.244 6.3.2.3, 29.244 6.3.3.3, 29.244 5.11.2 -/
 structure SessionContent where
   cp : String
@@ -195,12 +229,13 @@ structure SessionContent where
   fteids : List Octets := []
   inactivityTold : Bool := false
   idle : Option Nat := none
+  sequences : Option (List (Nat × Nat)) := none
 /-- User Plane Inactivity Timer, Trace Information, Trace Collection Entity URI, UE Level Measurements Configuration, S-NSSAI. -/
 def ownTypes : List Nat := [113, 117, 152, 352, 353, 257]
 def SessionContent.changedBy (c : SessionContent) (request : Elements) : SessionContent :=
   let own := request.filter fun e => ownTypes.contains e.1
   let kept := if own.contains (152, []) then c.own.filter fun e => ![352, 353].contains e.1 else c.own
-  { c with rules := rulesAfter c.rules request, previous := c.rules, own := replaced kept own, inactivityTold := c.inactivityTold && !own.any (·.1 == 117), cpSeid := ((request.first 57).map fun o => number ((o.drop 1).take 8)).getD c.cpSeid }
+  { c with rules := rulesAfter c.rules request, previous := c.rules, sequences := c.sequences.map fun l => l.filter fun x => !(request.contents 17).any fun o => ((elementsOf o).first 81).any (number · == x.1), own := replaced kept own, inactivityTold := c.inactivityTold && !own.any (·.1 == 117), cpSeid := ((request.first 57).map fun o => number ((o.drop 1).take 8)).getD c.cpSeid }
 /-- What `SessionFacts.rules` says, or a Session Establishment Request. -/
 def contentFrom (cp up : String) (cpSeid upSeid : Nat) (l : Elements) : SessionContent :=
   { cp, up, cpSeid, upSeid, rules := rulesBy (·.create) l, own := l.filter fun e => ownTypes.contains e.1 }
@@ -279,6 +314,7 @@ structure PfcpNode where
   assigned : Option (List Octets) := none
   measurementWish : Option (List Nat × Nat) := none
   sliceTimer : Option Nat := none
+  reportsLeft : Option Nat := none
   foundAt : List (String × List Octets) := []
   threshold : Option Nat := none
   predefined : Option (List Octets) := none
@@ -371,11 +407,22 @@ def PfcpNet.contentAsked (s : PfcpNet) (m : Travelling) : Option SessionContent 
 /-- The F-TEIDs in the Created PDR (8), Updated PDR (256) and Created Traffic Endpoint (128) of a response. -/
 def fteidsReturned (l : Elements) : List Octets := l.flatMap fun e => if [8, 128, 256].contains e.1 then (elementsOf e.2).contents 21 else []
 
+/-- The usage reports of a message: in a PFCP Session Modification Response (78), Deletion Response (79) and Report Request (80). -/
+def usageReports (l : Elements) : List Elements := l.filterMap fun e => if [78, 79, 80].contains e.1 then some (elementsOf e.2) else none
+/-- The URR ID and the UR-SEQN of a usage report. -/
+def sequenceOf (report : Elements) : Option (Nat × Nat) := match report.first 81, report.first 104 with | some u, some n => some (number u, number n) | _, _ => none
+/-- The last UR-SEQN of each URR, once these usage reports have come too. -/
+def sequencesAfter (known : List (Nat × Nat)) (reports : List Elements) : List (Nat × Nat) := (reports.filterMap sequenceOf).foldl (fun l x => x :: l.filter (·.1 != x.1)) known
+/-- What the usage reports of a message about this session change. -/
+def PfcpNet.usageTold (s : PfcpNet) (about : Option SessionContent) (l : Elements) : PfcpNet := match about, usageReports l with
+  | some c, r :: more => s.setContent { c with sequences := c.sequences.map (sequencesAfter · (r :: more)) }
+  | _, _ => s
+
 /-- What an answer changes in the rules of a session. -/
 def PfcpNet.sessionAnswered (s : PfcpNet) (q x : Travelling) : PfcpNet :=
   let m := x.message; let done := m.cause == some 1
   if m.is .sessionEstablishmentResponse && m.accepts then match q.message.fseid, m.fseid with
-    | some cp, some up => if done then s.setContent { contentFrom q.source x.source cp up q.message.all with fteids := fteidsReturned m.all } else s.dropContent x.source up
+    | some cp, some up => if done then s.setContent { contentFrom q.source x.source cp up q.message.all with fteids := fteidsReturned m.all, sequences := some [] } else s.dropContent x.source up
     | _, _ => s
   else if m.is .sessionModificationResponse && m.accepts then match s.contentFor q with
     | some c => if done then s.setContent { c.changedBy q.message.all with fteids := c.fteids ++ fteidsReturned m.all } else s.dropContent c.up c.upSeid
@@ -453,7 +500,7 @@ def pathPeers (l : Elements) (recovered : Bool) : List Octets := (l.contents (if
 def Fact.key (f : Fact) : Nat := keyOfOctets (pack f)
 /-- What waited for this message no longer waits. -/
 def PfcpNode.hasSent (n : PfcpNode) (m : Message) (l : Elements) : PfcpNode :=
-  let n := { n with assigned := none }
+  let n := { n with assigned := none, reportsLeft := none }
   if m.is .sessionModificationRequest then { n with wantedRules := none, suspended := none, lost := none, measurementWish := none, sliceTimer := none }
   else if m.is .sessionEstablishmentRequest then { n with measurementWish := none }
   else if m.is .sessionDeletionRequest then { n with lost := none }
@@ -464,9 +511,9 @@ def PfcpNode.hasSent (n : PfcpNode) (m : Message) (l : Elements) : PfcpNode :=
 def PfcpNet.passed (s : PfcpNet) (x : Travelling) : PfcpNet :=
   let m := x.message; let l := m.all
   let s := (s.withNode x.source fun n => n.hasSent m l).withTold x.source x.target fun t => if t.kinds.contains m.typeValue then t else { t with kinds := m.typeValue :: t.kinds }
-  let s := match s.requestOf x with | some q => s.sessionAnswered q x | none => s
+  let s := match s.requestOf x with | some q => (s.usageTold (s.contentFor q) l).sessionAnswered q x | none => if m.is .sessionReportRequest then s.usageTold (s.contentFor x) l else s
   let s := (s.withNode x.source fun n => { n with lastSent := some x, lookedUp := if m.is .associationSetupRequest then n.lookedUp.filter (·.1 != x.target) else n.lookedUp }).withNode x.target
-    fun n => { n with lastReceived := some x, handled := none, couldAcceptPart := false, failedRule := none, associatedThen := s.associated x.source x.target }
+    fun n => { n with lastReceived := some x, handled := none, reportsLeft := none, couldAcceptPart := false, failedRule := none, associatedThen := s.associated x.source x.target }
   let answered := (s.requestOf x).isSome
   let s := if m.responseKind.isSome then s.waitsFor x else if answered || m.is .versionNotSupportedResponse then s.noLonger (answerKey x) else s
   let inAssociation := [5, 6, 7, 8].contains m.typeValue
@@ -534,6 +581,7 @@ def PfcpNet.does (s : PfcpNet) (time : Nat) (n : String) (a : PfcpAct) : PfcpNet
   | .hasAssigned l => s.withNode n fun x => { x with assigned := some l }
   | .wantsMeasurements types seconds => s.withNode n fun x => { x with measurementWish := some (types, seconds) }
   | .sliceTimerIs t => s.withNode n fun x => { x with sliceTimer := some t }
+  | .leavesReports k => s.withNode n fun x => { x with reportsLeft := some k }
   | .finds p l => s.withNode n fun x => { x with foundAt := (p, l) :: x.foundAt.filter (·.1 != p) }
   | .usageThreshold t => s.withNode n fun x => { x with threshold := some t }
   | .knowsPredefined l => s.withNode n fun x => { x with predefined := some l }

@@ -1,6 +1,6 @@
 import FiveG.NetworkSelection.Events
 
-/-! The lists of forbidden areas and PLMNs: what enters them, what leaves them, and who may pass over them (23.122 3.1). -/
+/-! The lists of forbidden areas and PLMNs: what enters them, what leaves them, and who may pass over them (23.122 3.1, 4.9.3.0). -/
 namespace FiveG.NetworkSelection
 open FiveG.Nas FiveG.NrIdle
 
@@ -19,9 +19,9 @@ abbrev areaIsListed : Rule (IdleDeed [addsTo laRoaming, addsTo taRoaming, addsTo
   broken_ok := by decide +kernel
 def areaIsListed.watch : Watch areaIsListed where read := occasions [addsTo laRoaming, addsTo taRoaming, addsTo ta5Roaming]
 
-/-- On cause #15, the current area is added to the list of the mode in which the message was received: "forbidden location areas for roaming" in A/Gb or Iu mode, "forbidden tracking areas for roaming" in S1 mode, "5GS forbidden tracking areas for roaming" in N1 mode. -/
+/-- On cause #15, the current area is added to the list of the mode in which the message was received: "forbidden location areas for roaming" in A/Gb or Iu mode, "forbidden tracking areas for roaming" in S1 mode, "5GS forbidden tracking areas for roaming" in N1 mode. A phone in SNPN access operation mode uses the list of the selected SNPN and, if it supports access to an SNPN using credentials from a credentials holder or equivalent SNPNs, of the selected entry of the "list of subscriber data" or PLMN subscription. -/
 abbrev areaAfterCause15 : Rule (IdleDeed [addsTo laRoaming, addsTo taRoaming, addsTo ta5Roaming]) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is (isRejected cause15) ∧ ((x.is inAGb ∨ x.is inIu) ∧ x.deed = addsTo laRoaming ∨ x.is inS1 ∧ x.deed = addsTo taRoaming ∨ x.is inN1 ∧ x.deed = addsTo ta5Roaming)
@@ -32,9 +32,9 @@ abbrev areaAfterCause15 : Rule (IdleDeed [addsTo laRoaming, addsTo taRoaming, ad
   broken_ok := by decide +kernel
 def areaAfterCause15.watch : Watch areaAfterCause15 where read := occasions [addsTo laRoaming, addsTo taRoaming, addsTo ta5Roaming]
 
-/-- On cause #15, the phone then searches for a suitable cell in the same PLMN. -/
+/-- On cause #15, the phone then searches for a suitable cell in the same PLMN or, in SNPN access operation mode, in the same SNPN. -/
 abbrev searchAfterCause15 : Rule (IdleDeed [sameplmnSearch]) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is (isRejected cause15)
@@ -47,7 +47,7 @@ def searchAfterCause15.watch : Watch searchAfterCause15 where read := occasions 
 
 /-- The cell searched for after cause #15 belongs to no listed area: in A/Gb, Iu or S1 mode, none of the "forbidden location areas for roaming" or "forbidden tracking areas for roaming"; in N1 mode, none of the "5GS forbidden tracking areas for roaming". -/
 abbrev areaAvoidedAfterCause15 : Rule (IdleDeed [choosesSamePlmnCell]) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := (x.is cause15In234 ∧ x.is cellInRoamingList) ∨ (x.is cause15InN1 ∧ x.is cellIn5gsRoamingList)
@@ -241,22 +241,22 @@ abbrev gprsForbiddenRemoved : Rule (IdleDeed [removesFrom forbiddenForGprs]) whe
   broken_ok := by decide +kernel
 def gprsForbiddenRemoved.watch : Watch gprsForbiddenRemoved where read := occasions [removesFrom forbiddenForGprs]
 
-/-- A phone attaching or attached for emergency bearer services or for access to RLOS, registering or registered for emergency services, or registered for disaster roaming services under the criteria of 4.4.3.1.1, may access PLMNs of the "forbidden PLMNs" and of the "forbidden PLMNs for GPRS service". -/
-abbrev emergencyPassesOver : Rule (IdleDeed [accessesDespite forbiddenPlmns, accessesDespite forbiddenForGprs]) where
-  sources := [⟨"23.122", "3.1"⟩]
+/-- A phone attaching or attached for emergency bearer services or for access to RLOS, registering or registered for emergency services, or registered for disaster roaming services under the criteria of 4.4.3.1.1, may access PLMNs of the "forbidden PLMNs" and of the "forbidden PLMNs for GPRS service". One registering or registered for emergency services may access the SNPNs of its lists of temporarily and permanently forbidden SNPNs, those for localized services and for onboarding services included. -/
+abbrev emergencyPassesOver : Rule (IdleDeed (accessesDespite forbiddenPlmns :: accessesDespite forbiddenForGprs :: snpnForbiddenLists.map accessesDespite)) where
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .may
   actors := ["MS", "UE"]
-  applies x := x.is emergencyBearer ∨ x.is rlosBearer ∨ x.is emergencyRegistration ∨ (x.is registeredForDisasterRoaming ∧ x.is disasterCriteria)
+  applies x := x.is emergencyRegistration ∨ (x.deed ∉ snpnForbiddenLists.map accessesDespite ∧ (x.is emergencyBearer ∨ x.is rlosBearer ∨ (x.is registeredForDisasterRoaming ∧ x.is disasterCriteria)))
   demands x := x.done = true
   respected := { deed := accessesDespite forbiddenPlmns, known := [emergencyBearer] }
   broken := { deed := accessesDespite forbiddenPlmns, done := false, known := [emergencyBearer] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def emergencyPassesOver.watch : Watch emergencyPassesOver where read := occasions [accessesDespite forbiddenPlmns, accessesDespite forbiddenForGprs]
+def emergencyPassesOver.watch : Watch emergencyPassesOver where read := occasions (accessesDespite forbiddenPlmns :: accessesDespite forbiddenForGprs :: snpnForbiddenLists.map accessesDespite)
 
-/-- As a result of such an access, the phone removes no entry from these two lists. -/
-abbrev emergencyRemovesNothing : Rule (IdleDeed [removesAfterAccess forbiddenPlmns, removesAfterAccess forbiddenForGprs]) where
-  sources := [⟨"23.122", "3.1"⟩]
+/-- As a result of such an access, the phone removes no entry from these lists. -/
+abbrev emergencyRemovesNothing : Rule (IdleDeed (removesAfterAccess forbiddenPlmns :: removesAfterAccess forbiddenForGprs :: snpnForbiddenLists.map removesAfterAccess)) where
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is emergencyBearer ∨ x.is rlosBearer ∨ x.is emergencyRegistration ∨ x.is registeredForDisasterRoaming
@@ -265,7 +265,7 @@ abbrev emergencyRemovesNothing : Rule (IdleDeed [removesAfterAccess forbiddenPlm
   broken := { deed := removesAfterAccess forbiddenPlmns, known := [emergencyBearer] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def emergencyRemovesNothing.watch : Watch emergencyRemovesNothing where read := occasions [removesAfterAccess forbiddenPlmns, removesAfterAccess forbiddenForGprs]
+def emergencyRemovesNothing.watch : Watch emergencyRemovesNothing where read := occasions (removesAfterAccess forbiddenPlmns :: removesAfterAccess forbiddenForGprs :: snpnForbiddenLists.map removesAfterAccess)
 
 /-- In A/Gb mode, an ME that does not support SoLSA may consider a cell with the escape PLMN code to be part of a forbidden PLMN. -/
 abbrev escapePlmn : Rule (IdleDeed [takesEscapeAsForbidden]) where

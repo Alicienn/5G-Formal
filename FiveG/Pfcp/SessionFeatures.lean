@@ -365,7 +365,7 @@ def measurementsAreActivatedOnRequest.watch : Watch measurementsAreActivatedOnRe
 
 /-- To activate UE level measurements, the CP function creates one new SRR, whose Reporting Control Information says that the measurements go to the trace collection entity, and which asks QoS monitoring for the QoS flows named by their QFIs: of the downlink, uplink or round trip packet delay as the measurements need, with periodic reporting and a Measurement Period not longer than the time period of the measurements. -/
 abbrev measurementsGetTheirSrr : Rule MeasurementsWished where
-  sources := [⟨"29.244", "5.15A.1"⟩]
+  sources := [⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.2.8.2.1"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.types ≠ []
@@ -595,7 +595,7 @@ def activationHasEndpointAndPrecedence.watch : Watch activationHasEndpointAndPre
 
 /-- When both functions support the ADPDP feature, the CP function may activate one or more pre-defined PDRs for a PFCP session, when it establishes or modifies the session. -/
 abbrev predefinedPdrsMayBeActivated : Rule PredefinedRequest where
-  sources := [⟨"29.244", "5.19"⟩]
+  sources := [⟨"29.244", "5.19"⟩, ⟨"29.244", "5.4.9"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.announced = true
@@ -638,7 +638,7 @@ def predefinedMatches (s : PfcpStep) : List PredefinedMatch := match s.happens w
 
 /--  -/
 abbrev packetMatchesAPredefinedPdr : Rule PredefinedMatch where
-  sources := [⟨"29.244", "5.19"⟩]
+  sources := [⟨"29.244", "5.19"⟩, ⟨"29.244", "5.2.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

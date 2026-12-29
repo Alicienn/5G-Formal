@@ -47,7 +47,7 @@ def onlyEmergencyInLimitedService.watch : Watch onlyEmergencyInLimitedService wh
 
 /-- In NB-S1 mode, the phone never attempts to make emergency calls or to access RLOS; in N1 mode, it never attempts to access RLOS. -/
 abbrev noEmergencyInNbS1 : Rule (IdleDeed [emergencyCallAttempt, rlosAccessAttempt]) where
-  sources := [⟨"23.122", "2"⟩]
+  sources := [⟨"23.122", "2"⟩, ⟨"23.122", "3.5"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is inNbS1 ∨ (x.is inN1 ∧ x.deed = rlosAccessAttempt)
@@ -160,7 +160,7 @@ def overviewSubject : Subject where
 
 /-- The phone performs the PLMN selection process unless it operates in SNPN access operation mode over 3GPP access; then it does not. -/
 abbrev plmnSelectionProcess : Rule (IdleDeed [performs plmnSelection]) where
-  sources := [⟨"23.122", "4.4.1"⟩]
+  sources := [⟨"23.122", "4.4.1"⟩, ⟨"23.122", "4.9.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies _ := True
@@ -171,9 +171,9 @@ abbrev plmnSelectionProcess : Rule (IdleDeed [performs plmnSelection]) where
   broken_ok := by decide +kernel
 def plmnSelectionProcess.watch : Watch plmnSelectionProcess where read := occasions [performs plmnSelection]
 
-/-- A phone that is capable of services which require registration registers on the PLMN; in eCall inactive state it does not. -/
+/-- A phone that is capable of services which require registration registers on the PLMN; in eCall inactive state it does not. The same holds for the SNPN in SNPN access operation mode. -/
 abbrev registersOnPlmn : Rule (IdleDeed [locationRegistration]) where
-  sources := [⟨"23.122", "4.4.2"⟩, ⟨"23.122", "2"⟩]
+  sources := [⟨"23.122", "4.4.2"⟩, ⟨"23.122", "2"⟩, ⟨"23.122", "4.9.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is campsOnSelected ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is eCallInactive
@@ -197,9 +197,9 @@ abbrev noRegistrationInECallInactive : Rule (IdleDeed [locationRegistration]) wh
   broken_ok := by decide +kernel
 def noRegistrationInECallInactive.watch : Watch noRegistrationInECallInactive where read := occasions [locationRegistration]
 
-/-- Once it has selected the registered or an equivalent PLMN at switch-on, at recovery from lack of coverage or when it stops operating in SNPN access operation mode, the phone attempts a location registration if necessary. -/
+/-- Once it has selected the registered or an equivalent PLMN at switch-on, at recovery from lack of coverage or when it stops operating in SNPN access operation mode, the phone attempts a location registration if necessary. The same holds for the registered or an equivalent SNPN, also when the phone starts operating in this mode. -/
 abbrev registersAfterReturn : Rule (IdleDeed [locationRegistration]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is returnedToRegistered ∧ x.is registrationNecessary ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is eCallInactive
@@ -210,9 +210,9 @@ abbrev registersAfterReturn : Rule (IdleDeed [locationRegistration]) where
   broken_ok := by decide +kernel
 def registersAfterReturn.watch : Watch registersAfterReturn where read := occasions [locationRegistration]
 
-/-- A phone has successfully registered on a PLMN when it has found a suitable cell of it to camp on and a location registration request has been accepted in the registration area of this cell; not otherwise. -/
+/-- A phone has successfully registered on a PLMN when it has found a suitable cell of it to camp on and a location registration request has been accepted in the registration area of this cell; not otherwise. The same holds for an SNPN. -/
 abbrev registeredWhen : Rule (IdleDeed [takesItselfAsRegistered]) where
-  sources := [⟨"23.122", "4.4.2"⟩]
+  sources := [⟨"23.122", "4.4.2"⟩, ⟨"23.122", "4.9.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies _ := True
@@ -341,7 +341,7 @@ def concerns (table : List (String × List String)) (known : List Act) (services
 
 /-- A rejected location registration brings the update state to Idle, No IMSI for IMSI unknown in HLR (non-GPRS only), illegal ME, illegal MS, GPRS services not allowed (GPRS only) and GPRS and non-GPRS services not allowed, or if there is no SIM; to Roaming not allowed for the causes a) to i) of state L3, GPRS services not allowed in this PLMN being for GPRS only. This holds for individual and combined signalling, and the other update state is not influenced. -/
 abbrev rejectionStates : Rule (IdleDeed [entersUpdateState gprs idleNoImsi, entersUpdateState nonGprs idleNoImsi, entersUpdateState gprs roamingNotAllowedState, entersUpdateState nonGprs roamingNotAllowedState]) where
-  sources := [⟨"23.122", "4.3.3"⟩]
+  sources := [⟨"23.122", "4.3.3"⟩, ⟨"23.122", "4.5.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is noSim ∨ (noImsiCauses ++ roamingCauses).any (fun r => x.is (isRejected r.1))
@@ -357,7 +357,7 @@ def otherUpdateStates : List (String × Act) := [("Null", isOff), (updatedState,
 
 /-- The location registration process is in Null when the phone is switched off, in Updated if a request is accepted, in Not updated after any failure not specified for Idle, No IMSI or Roaming not allowed, in LR request when the phone determines that a request is to be made, and in LR pending once it has started the registration and waits for the outcome. -/
 abbrev otherStates : Rule (IdleDeed (otherUpdateStates.map fun s => entersUpdateState servicesConcerned s.1)) where
-  sources := [⟨"23.122", "4.3.3"⟩, ⟨"23.122", "4.2"⟩]
+  sources := [⟨"23.122", "4.3.3"⟩, ⟨"23.122", "4.2"⟩, ⟨"23.122", "4.5.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := otherUpdateStates.any (fun s => x.is s.2)
@@ -383,7 +383,7 @@ def statusOfOutcome.watch : Watch statusOfOutcome where read := occasions [setsS
 
 /-- GPRS services not allowed sets the GPRS update status to ROAMING NOT ALLOWED, GPRS and non-GPRS services not allowed both statuses; illegal ME and illegal MS those that the location registration procedure concerns. If a SIM is present and the non-GPRS update state becomes Idle, No IMSI, the non-GPRS update status of the SIM is set to ROAMING NOT ALLOWED. -/
 abbrev statusAfterNoImsi : Rule (IdleDeed [setsStatus gprs statusRoaming, setsStatus nonGprs statusRoaming, setsStatus servicesConcerned statusRoaming]) where
-  sources := [⟨"23.122", "4.3.3"⟩]
+  sources := [⟨"23.122", "4.3.3"⟩, ⟨"23.122", "4.5.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := (x.deed = setsStatus gprs statusRoaming ∧ (x.is (isRejected gprsNotAllowed) ∨ x.is (isRejected gprsAndNonGprsNotAllowed))) ∨ (x.deed = setsStatus nonGprs statusRoaming ∧ (x.is (isRejected gprsAndNonGprsNotAllowed) ∨ (¬ x.is noSim ∧ concerns noImsiCauses x.known nonGprs = true))) ∨ (x.deed = setsStatus servicesConcerned statusRoaming ∧ (x.is (isRejected illegalMe) ∨ x.is (isRejected illegalMs)))
@@ -412,7 +412,7 @@ def overviewThirdSubject : Subject where
 
 /-- PLMN not allowed, and roaming not allowed in this location area or tracking area, start the network selection procedure of the mode in which the phone is, automatic or manual; so does GPRS services not allowed in this PLMN for a GPRS MS in MS operation mode C. -/
 abbrev procedureAfterRefusal : Rule (IdleDeed [automaticProcedure, manualProcedure]) where
-  sources := [⟨"23.122", "4.3.3"⟩, ⟨"23.122", "4.4.5"⟩]
+  sources := [⟨"23.122", "4.3.3"⟩, ⟨"23.122", "4.4.5"⟩, ⟨"23.122", "5"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := ((x.deed = automaticProcedure ∧ x.is automaticMode) ∨ (x.deed = manualProcedure ∧ x.is manualMode)) ∧ (x.is (isRejected plmnNotAllowed) ∨ x.is (isRejected roamingNotAllowedInLa) ∨ x.is (isRejected roamingNotAllowedInTa) ∨ (x.is (isRejected gprsNotAllowedInPlmn) ∧ x.is operationModeC))
@@ -475,9 +475,9 @@ abbrev procedureAfterManualLsp : Rule (IdleDeed [automaticProcedure, manualProce
   broken_ok := by decide +kernel
 def procedureAfterManualLsp.watch : Watch procedureAfterManualLsp where read := occasions [automaticProcedure, manualProcedure]
 
-/-- In automatic mode, a phone in the not updated state with one or more suitable cells to camp on may continue or start the user reselection procedure after the maximum allowed unsuccessful location registration requests. -/
+/-- In automatic mode, a phone in the not updated state with one or more suitable cells to camp on may continue or start the user reselection procedure after the maximum allowed unsuccessful location registration requests. In automatic SNPN selection mode, this is the user reselection procedure of 4.9.3.2.1. -/
 abbrev procedureMayContinue : Rule (IdleDeed [userReselectionProcedure]) where
-  sources := [⟨"23.122", "4.4.4.1"⟩]
+  sources := [⟨"23.122", "4.4.4.1"⟩, ⟨"23.122", "4.9.4"⟩]
   strength := .may
   actors := ["MS", "UE"]
   applies x := x.is attemptsExhausted ∧ x.is automaticMode ∧ x.is inNotUpdated ∧ x.is suitableAvailable

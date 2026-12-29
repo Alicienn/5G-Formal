@@ -1,5 +1,6 @@
 import FiveG.Pfcp.Allocation
 import FiveG.Pfcp.AssociationBehaviour
+import FiveG.Pfcp.DetectionRules
 import FiveG.Pfcp.NodeNotes
 import FiveG.Pfcp.SessionFeatures
 import FiveG.Pfcp.SessionProcedures
@@ -14,7 +15,7 @@ def sessionProcedures : Subject where
   members := [⟨newSessionHasItsSeidAndRules.watch⟩, ⟨startTimeMayBeInAnEstablishment.watch⟩, ⟨modificationBringsWhatIsWanted.watch⟩, ⟨updatesHaveOnlyChanges.watch⟩,
     ⟨oneChangeForEachRule.watch⟩, ⟨requestedRulesAreStored.watch⟩, ⟨refusedRequestChangesNothing.watch⟩, ⟨deletionLeavesNothing.watch⟩,
     ⟨cpRemovesTheReferences.watch⟩, ⟨failedEstablishmentNamesTheRule.watch⟩, ⟨failedModificationIsExplained.watch⟩, ⟨partialAcceptanceNeedsTheFeature.watch⟩,
-    ⟨establishmentShouldBeAcceptedInPart.watch⟩, ⟨modificationIsAcceptedInPart.watch⟩, ⟨unknownRuleIsRefused.watch⟩, ⟨pendingUsageComesWithTheDeletion.watch⟩,
+    ⟨requestShouldBeAcceptedInPart.watch⟩, ⟨unknownRuleIsRefused.watch⟩, ⟨pendingUsageComesWithTheDeletion.watch⟩,
     ⟨seidIsReleasedWithTheSession.watch⟩, ⟨whatIsRelatedToASessionIsReported.watch⟩, ⟨deletionByUpNeedsTheFeature.watch⟩, ⟨upMayDeleteASession.watch⟩,
     ⟨sessionDeletedByUpIsGone.watch⟩, ⟨successLetsTheProcedureGoOn.watch⟩, ⟨messagesGoTheirWay.watch⟩, ⟨mayStartProcedures.watch⟩,
     ⟨causeTellsTheOutcome.watch⟩]
@@ -94,7 +95,7 @@ def tableNotes : Subject where
   title := "The notes under the tables of the node related messages, and the mandatory features"
   members := [⟨multipleValuesNeedTheFeature.watch⟩, ⟨pathControlNamesItsPaths.watch⟩, ⟨measurementOrFailure.watch⟩, ⟨reportTellsItsNwTt.watch⟩,
     ⟨startTimeOfASetupIsIgnored.watch⟩, ⟨silentUpfMayInspect.watch⟩, ⟨untoldInspectionIsConfiguredOrAssumed.watch⟩, ⟨mandatoryFlagsAreSet.watch⟩,
-    ⟨featuresGoTogether.watch⟩]
+    ⟨featuresGoTogether.watch⟩, ⟨severalValuesMayBeProvisioned.watch⟩]
   scenario := noteScenario
   together := Or.inr (by decide +kernel)
 

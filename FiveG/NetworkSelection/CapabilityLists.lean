@@ -1,13 +1,13 @@
 import FiveG.NetworkSelection.Events
 
-/-! The lists of PLMNs where an access technology or a capability is not used: what they hold, for how long, and what they change (23.122 3.1). -/
+/-! The lists of PLMNs where an access technology or a capability is not used: what they hold, for how long, and what they change (23.122 3.1, 3.2, 4.9.3.0). -/
 namespace FiveG.NetworkSelection
 open FiveG.Nas FiveG.NrIdle
 
 /-! ## Lists of PLMNs without a capability -/
 
-/-- A list of PLMNs where a capability of the phone was disabled. `disabled`: what makes the phone put the PLMN there. `condition`: what the phone then is. `strength`: whether the text says that it shall, should or may do so.
-From: 23.122 3.1 -/
+/-- A list of PLMNs, or of SNPNs, where a capability of the phone was disabled. `disabled`: what makes the phone put the PLMN there. `condition`: what the phone then is. `strength`: whether the text says that it shall, should or may do so.
+From: 23.122 3.1, 23.122 4.9.3.0 -/
 structure CapabilityList where
   list : String
   timer : String
@@ -18,7 +18,8 @@ def capabilityLists : List CapabilityList :=
   [⟨noVoiceInEutran, timerTd, eutraReenabled, [voiceCentric], .should⟩, ⟨eutranNotAllowed, timerTe, eutraDisabledNotAllowed, [disablingEutra], .must⟩,
    ⟨satelliteNgranNotAllowed, timerTs, satelliteNgranDisabledNotAllowed, [disablingSatelliteNgran], .must⟩, ⟨satelliteEutranNotAllowed, timerTl, satelliteEutranDisabledNotAllowed, [disablingSatelliteEutran], .must⟩,
    ⟨noVoiceInN1, timerTf, n1DisabledForVoice, [voiceCentric], .should⟩, ⟨noVoiceInSatelliteNgran, timerTw, satelliteNgranDisabledForVoice, [voiceCentric], .should⟩,
-   ⟨n1NotAllowed, timerTg, n1DisabledAfterCause27, [], .should⟩, ⟨nbIotNotAllowed, timerTh, nbIotDisabled, [inNbS1], .may⟩]
+   ⟨n1NotAllowed, timerTg, n1DisabledAfterCause27, [], .should⟩, ⟨nbIotNotAllowed, timerTh, nbIotDisabled, [inNbS1], .may⟩,
+   ⟨n1DisabledSnpns, timerTj, n1DisabledInSnpnAfterCause27, [], .should⟩, ⟨noVoiceSnpns, timerTk, n1DisabledInSnpnForVoice, [voiceCentric], .should⟩]
 def CapabilityList.shall (r : CapabilityList) : Bool := match r.strength with | .must => true | _ => false
 def CapabilityList.should (r : CapabilityList) : Bool := match r.strength with | .should => true | _ => false
 def CapabilityList.may (r : CapabilityList) : Bool := match r.strength with | .may => true | _ => false
@@ -41,9 +42,9 @@ abbrev capabilityListed : Rule (IdleDeed capabilityDeeds) where
   broken_ok := by decide +kernel
 def capabilityListed.watch : Watch capabilityListed where read := occasions capabilityDeeds
 
-/-- The phone should add the PLMN to the list, and start TD, TF, TW or TG if this timer is not already running: when it re-enables, at a PLMN selection, the E-UTRA capability that it had disabled, or disables N1 mode or satellite NG-RAN because IMS voice was not available, if its usage setting is "voice centric"; and when it disables N1 mode after cause #27. -/
+/-- The phone should add the PLMN to the list, and start TD, TF, TW or TG if this timer is not already running: when it re-enables, at a PLMN selection, the E-UTRA capability that it had disabled, or disables N1 mode or satellite NG-RAN because IMS voice was not available, if its usage setting is "voice centric"; and when it disables N1 mode after cause #27. In the same way, when it disables N1 mode in an SNPN after cause #27, or because IMS voice was not available with the usage setting "voice centric", it should add the SNPN to the list of those for which N1 mode was disabled, or of those where voice service was not possible in N1 mode, and start TJ or TK. -/
 abbrev capabilityShouldBeListed : Rule (IdleDeed capabilityDeeds) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .should
   actors := ["MS", "UE"]
   applies x := capabilityLists.any (fun r => r.should && r.asksFor x.known x.deed) = true
@@ -69,7 +70,7 @@ def nbIotMayBeListed.watch : Watch nbIotMayBeListed where read := occasions capa
 
 /-- None of these timers is started by a new entry while it is already running. -/
 abbrev timerNotRestarted : Rule (IdleDeed capabilityDeeds) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is timerAlreadyRuns ∧ capabilityLists.any (fun r => x.deed == starts r.timer && x.is r.disabled) = true
@@ -93,18 +94,18 @@ abbrev listsKept : Rule (IdleDeed [maintains eutranNotAllowed, maintains satelli
   broken_ok := by decide +kernel
 def listsKept.watch : Watch listsKept where read := occasions [maintains eutranNotAllowed, maintains satelliteNgranNotAllowed, maintains satelliteEutranNotAllowed, maintains restrictedTechnologies]
 
-/-- The phone should maintain the lists of the PLMNs where voice service was not possible in N1 mode, where it was not possible over satellite NG-RAN in N1 mode, and where N1 mode is not allowed for 3GPP access. -/
-abbrev listsShouldBeKept : Rule (IdleDeed [maintains noVoiceInN1, maintains noVoiceInSatelliteNgran, maintains n1NotAllowed]) where
-  sources := [⟨"23.122", "3.1"⟩]
+/-- The phone should maintain the lists of the PLMNs where voice service was not possible in N1 mode, where it was not possible over satellite NG-RAN in N1 mode, and where N1 mode is not allowed for 3GPP access. So should it the lists of SNPNs for which N1 mode was disabled after cause #27, and where it was disabled because IMS voice was not available and the usage setting was "voice centric". -/
+abbrev listsShouldBeKept : Rule (IdleDeed [maintains noVoiceInN1, maintains noVoiceInSatelliteNgran, maintains n1NotAllowed, maintains n1DisabledSnpns, maintains noVoiceSnpns]) where
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .should
   actors := ["MS", "UE"]
-  applies _ := True
+  applies x := x.deed ∈ [maintains n1DisabledSnpns, maintains noVoiceSnpns] → x.is enabledForSnpn
   demands x := x.done = true
   respected := { deed := maintains noVoiceInN1 }
   broken := { deed := maintains noVoiceInN1, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def listsShouldBeKept.watch : Watch listsShouldBeKept where read := occasions [maintains noVoiceInN1, maintains noVoiceInSatelliteNgran, maintains n1NotAllowed]
+def listsShouldBeKept.watch : Watch listsShouldBeKept where read := occasions [maintains noVoiceInN1, maintains noVoiceInSatelliteNgran, maintains n1NotAllowed, maintains n1DisabledSnpns, maintains noVoiceSnpns]
 
 /-- The phone may support the disabling of E-UTRA, of satellite NG-RAN and of satellite E-UTRAN for cause #15; in NB-S1 mode, it may maintain the "PLMNs with NB-IoT not allowed". -/
 abbrev optionsOfTheLists : Rule (IdleDeed [supportsDisabling eutraName, supportsDisabling satelliteNgranName, supportsDisabling satelliteEutranName, maintains nbIotNotAllowed]) where
@@ -140,17 +141,18 @@ def capabilityListsSubject : Subject where
 /-- What deletes all that is stored in a list: the switch off, the removal of the SIM, the expiry of its timer and, for some, other events. -/
 def deletionCauses : List (String × List Act) :=
   let both := [isOff, uiccRemoved]
-  [(laRoaming, forbiddenAreaPeriod :: both), (taRoaming, forbiddenAreaPeriod :: both), (forbiddenExtension, both), (forbiddenForGprs, both),
+  [(laRoaming, forbiddenAreaPeriod :: both), (taRoaming, forbiddenAreaPeriod :: both), (laRegional, forbiddenAreaPeriod :: both), (taRegional, forbiddenAreaPeriod :: both), (ta5Regional, forbiddenAreaPeriod :: both),
+   (n1DisabledSnpns, expires timerTj :: subscriberEntriesUpdated :: both), (noVoiceSnpns, expires timerTk :: subscriberEntriesUpdated :: both), (equivalentSnpns, [uiccRemoved, subscriberEntriesUpdated]), (forbiddenExtension, both), (forbiddenForGprs, both),
    (noVoiceInEutran, expires timerTd :: voiceBackInEutran :: voiceDomainChanges :: both), (eutranNotAllowed, expires timerTe :: both), (satelliteNgranNotAllowed, expires timerTs :: both), (satelliteEutranNotAllowed, expires timerTl :: both),
    (noVoiceInN1, expires timerTf :: voiceBackInN1 :: usageChangesForN1 :: both), (noVoiceInSatelliteNgran, expires timerTw :: voiceBackInSatelliteNgran :: usageChangesForSatelliteNgran :: both),
    (n1NotAllowed, expires timerTg :: both), (nbIotNotAllowed, expires timerTh :: both), (restrictedTechnologies, [uiccRemoved])]
 /-- The lists that are kept over these events. -/
-def keptOver : List (String × List Act) := [(forbiddenPlmns, [isOff, uiccRemoved]), (restrictedTechnologies, [isOff])]
+def keptOver : List (String × List Act) := [(forbiddenPlmns, [isOff, uiccRemoved]), (restrictedTechnologies, [isOff]), (equivalentSnpns, [isOff])]
 def allDeletions : List Act := deletes forbiddenPlmns :: deletionCauses.map fun r => deletes r.1
 
-/-- At switch off and at the removal of the SIM, the phone deletes its lists of forbidden areas for roaming, the extension of the "forbidden PLMNs", the "forbidden PLMNs for GPRS service" and the lists of PLMNs without a capability. The areas are also deleted periodically; the others when their timer expires; those about voice when the upper layers indicate that voice is available in the IMS in a cell of the PLMN and technology concerned, or when the voice domain configuration or the usage setting changes so that the disabling is no longer necessary. The access technology restrictions are deleted when the USIM is removed. -/
+/-- At switch off and at the removal of the SIM, the phone deletes its lists of forbidden areas for roaming, the extension of the "forbidden PLMNs", the "forbidden PLMNs for GPRS service" and the lists of PLMNs without a capability. The areas are also deleted periodically; the others when their timer expires; those about voice when the upper layers indicate that voice is available in the IMS in a cell of the PLMN and technology concerned, or when the voice domain configuration or the usage setting changes so that the disabling is no longer necessary. The access technology restrictions are deleted when the USIM is removed. The lists of forbidden areas for regional provision of service are deleted as those for roaming are; those of 5GS that belong to an SNPN have rules of their own. The lists of SNPNs for which N1 mode was disabled, or where voice service was not possible in N1 mode, are deleted at switch off, at the removal of the USIM, when TJ or TK expires, and when the entries of the "list of subscriber data" for the SNPNs are updated; a list of equivalent SNPNs, when the USIM is removed or its entry of the "list of subscriber data" is updated. -/
 abbrev listsDeleted : Rule (IdleDeed allDeletions) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "3.2"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := deletionCauses.any (fun r => x.deed == deletes r.1 && r.2.any x.is) = true
@@ -161,12 +163,12 @@ abbrev listsDeleted : Rule (IdleDeed allDeletions) where
   broken_ok := by decide +kernel
 def listsDeleted.watch : Watch listsDeleted where read := occasions allDeletions
 
-/-- The "forbidden PLMNs" are retained when the phone is switched off or the SIM is removed; the "PLMNs with associated access technology restrictions", in the non-volatile memory of the ME, when it is switched off, unless the UICC is also removed. -/
+/-- The "forbidden PLMNs" are retained when the phone is switched off or the SIM is removed; the "PLMNs with associated access technology restrictions", in the non-volatile memory of the ME, when it is switched off, unless the UICC is also removed. The lists of equivalent SNPNs are kept when it is switched off. -/
 abbrev listsRetained : Rule (IdleDeed allDeletions) where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := keptOver.any (fun r => x.deed == deletes r.1 && r.2.any x.is) = true ∧ ¬ (x.deed = deletes restrictedTechnologies ∧ x.is uiccRemoved)
+  applies x := keptOver.any (fun r => x.deed == deletes r.1 && r.2.any x.is) = true ∧ deletionCauses.any (fun r => x.deed == deletes r.1 && r.2.any x.is) = false
   demands x := x.done = false
   respected := { deed := deletes forbiddenPlmns, done := false, known := [isOff] }
   broken := { deed := deletes forbiddenPlmns, known := [isOff] }
@@ -174,18 +176,18 @@ abbrev listsRetained : Rule (IdleDeed allDeletions) where
   broken_ok := by decide +kernel
 def listsRetained.watch : Watch listsRetained where read := occasions allDeletions
 
-/-- If the phone is not configured to use T3245 and maintains PLMN-specific N1 mode attempt counters for 3GPP access, the expiry of T3247 removes from the PLMNs where N1 mode is not allowed each PLMN whose counter is greater than zero and less than the maximum. -/
-abbrev counterReleasesN1 : Rule (IdleDeed [removesFrom n1NotAllowed]) where
-  sources := [⟨"23.122", "3.1"⟩]
+/-- If the phone is not configured to use T3245 and maintains PLMN-specific N1 mode attempt counters for 3GPP access, the expiry of T3247 removes from the PLMNs where N1 mode is not allowed each PLMN whose counter is greater than zero and less than the maximum. So it does from the list of SNPNs for which N1 mode was disabled, for a phone that maintains SNPN-specific attempt counters for 3GPP access. -/
+abbrev counterReleasesN1 : Rule (IdleDeed [removesFrom n1NotAllowed, removesFrom n1DisabledSnpns]) where
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is (expires t3247) ∧ ¬ x.is usesT3245 ∧ x.is maintainsN1Counters ∧ x.is n1CounterBetween
+  applies x := x.is (expires t3247) ∧ ¬ x.is usesT3245 ∧ ((x.deed = removesFrom n1NotAllowed ∧ x.is maintainsN1Counters ∧ x.is n1CounterBetween) ∨ (x.deed = removesFrom n1DisabledSnpns ∧ x.is maintainsSnpnCounters ∧ x.is snpnCounterBetween))
   demands x := x.done = true
   respected := { deed := removesFrom n1NotAllowed, known := [expires t3247, maintainsN1Counters, n1CounterBetween] }
   broken := { deed := removesFrom n1NotAllowed, done := false, known := [expires t3247, maintainsN1Counters, n1CounterBetween] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def counterReleasesN1.watch : Watch counterReleasesN1 where read := occasions [removesFrom n1NotAllowed]
+def counterReleasesN1.watch : Watch counterReleasesN1 where read := occasions [removesFrom n1NotAllowed, removesFrom n1DisabledSnpns]
 
 /-- A phone that supports access technology utilization control deletes the PLMN from the "PLMNs with E-UTRAN not allowed", or from the "PLMNs with satellite NG-RAN not allowed", when it receives information in which E-UTRAN, or satellite NG-RAN, is not a restricted access technology for the PLMN. -/
 abbrev controlReleasesPlmn : Rule (IdleDeed [removesFrom eutranNotAllowed, removesFrom satelliteNgranNotAllowed]) where

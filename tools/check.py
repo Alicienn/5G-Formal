@@ -1,4 +1,4 @@
-"""Every check that a commit must pass, side by side. The exit code is 1 if one fails.
+"""Every check that a commit must pass, three at a time. The exit code is 1 if one fails.
 
     python tools/check.py
 """
@@ -17,7 +17,7 @@ def one(c):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8"); bad = 0
-    with ThreadPoolExecutor(len(CHECKS)) as ex:
+    with ThreadPoolExecutor(3) as ex:      # more of them fill the memory: several start Lean
         for c, code, out in ex.map(one, CHECKS): bad += bool(code); print(f"{'FAILED' if code else 'ok':7}{c}" + (f"\n{out[-3000:]}" if code else ""), flush=True)
     sys.exit(bool(bad))
 

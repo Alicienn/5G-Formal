@@ -22,9 +22,10 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 ## Order
 
 * Start with `configured` for each node that you judge, then what exists already: `associated`, `sessionSet`, `holdsPfds`.
-* **What decides a message is written before it**: `fact`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `finds`, `handled`, `couldAcceptPart`, `couldNotApply`, `wantsRules`, `hasAssigned`, `suspends`, `losesBearer`, `wantsMeasurements`, `sliceTimerIs`, `mustReport`, `pathChanges`, `endsSession`.
-* **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`.
+* **What decides a message is written before it**: `fact`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `finds`, `handled`, `couldAcceptPart`, `couldNotApply`, `wantsRules`, `hasAssigned`, `suspends`, `losesBearer`, `wantsMeasurements`, `sliceTimerIs`, `mustReport`, `pathChanges`, `endsSession`, `leavesReports`.
+* **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`, `wants`, `sessionStandsFor`, `writesFilter`, `resumesUrr`.
 * **What a node does with a message that it received is written after it**, before the next message that it receives: `handled`, `holdsInformation`, `takesAsChanged`, `discards`, `linksTo`, `usesParameters`, `actsOn`, `believesDone`, `treatsAsPartial`, `holdsElement`, `storesIdentifier`, `sessionsHeld`, `associationHeld`, `measures`, `appliesPriority`, `holdsRules`, `did`, `measuresUe`, `learnsInspection`. `holdsRules` comes after the response, since this says what was accepted. `holdsPfds` is also the result of a PFD Management Request when it comes after `handled`.
+* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`. Each says by itself all that it is judged on.
 * **Say `settled` when the node has had all the time that it needs**: a request that it did not answer, a report or a release that it owes and did not send, will not come any more. Without it, an answer is missed only when this node sends something else more than ten seconds after the request, or when a minute has passed.
 
 ## What the nodes remember, and what changes it
@@ -38,6 +39,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * `handled`, `couldAcceptPart`, `couldNotApply`: hold for the last request received, and are forgotten when the next message comes.
 * `wantsRules`, `suspends`, `losesBearer`, `sliceTimerIs`: hold until the next PFCP Session Modification Request of the node, `losesBearer` also until its next Session Deletion Request, `wantsMeasurements` until its next Session Establishment or Modification Request; `hasAssigned` until its next message. Each replaces the last one that waits.
 * `finds`, `usageThreshold`, `knowsPredefined`: replace what was said before, for the same peer in the case of `finds`.
+* `leavesReports`: holds until the next message that the node sends or receives.
 * `mustReport`: the UP function owes this report until it sends a PFCP Session Report Request for this session with the bit of this reason in the Report Type. `pathChanges`: it owes a PFCP Node Report about this peer until it sends one that has a report of this kind with its address. A report that is owed when the node says `settled` will not come any more.
 * `endsSession id`: the PFCP Session Report Requests that the UP function sends for this session from now on are those of its deletion, the last one being the one before `sessionGone id` or `settled`.
 * `idleFor`: when the timer provisioned for the session, or for the URR, is not zero and shorter, the UP function owes from then on a report of this inactivity, as if `mustReport` said so; for a session, only if it has sent none since the timer was provisioned. Say it again after a new timer came, if the packets are still missing.
@@ -54,7 +56,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **Control information** (LCI, OCI, UE IP Address Usage Information) replaces, for its receiver, what it had from the same peer when its number is higher, or the sender has reset its numbers, or what it had is no longer valid. Its period then starts again. Otherwise nothing changes.
 * **A Session Set Modification Request** gives an alternative address to the sessions that it names; a later one for the same sessions replaces it.
 * **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
-* **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
+* **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. The last UR-SEQN of each URR is remembered with them, from the usage reports that pass; a URR removed is forgotten. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
 * No other act changes anything: it is judged with what the nodes remember, and forgotten.
 
 ## What is not written
@@ -113,7 +115,8 @@ instance : Packs Scope := packsIn [.nodeId, .sessionAddress] .nodeId
 
 /-- What a node may have to support. `sequenceNumber`, `loadMetric`, `reductionMetric`, `periodOfValidity`: the parameters. `lossAlgorithm`: message throttling with the algorithm Loss. `pfdManagement`: the PFCP PFD Management procedure. `setupByCp`, `setupByUp`: the PFCP Association Setup initiated by that function. The three controls stand for the features.
 `endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing.
-From: 29.244 5.3.2, 29.244 5.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1 -/
+`pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success.
+From: 29.244 5.2.1A.2, 29.244 5.2.1A.4, 29.244 5.2.4.1, 29.244 5.2.5.3, 29.244 5.2.9, 29.244 5.3.2, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.4.14, 29.244 5.5.1, 29.244 5.13.1, 29.244 5.13.6, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1 -/
 inductive Capability where
   | loadControl
   | overloadControl
@@ -136,8 +139,19 @@ inductive Capability where
   | trace
   | ueMeasurements
   | framedRouting
+  | pdiOptimization
+  | multipleValuePfds
+  | deferredPdrs
+  | ethernetSessions
+  | reflectiveQos
+  | trafficSteering
+  | steeringMetadata
+  | redirectionByUp
+  | extendedNotification
+  | anchorRelocation
+  | partialSuccess
 deriving DecidableEq
-instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting] .loadControl
+instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess] .loadControl
 
 /-- Why a node starts a procedure. `establishSession`, `modifySession`, `deleteSession`: for a PFCP session. `reportSession`: to report what is related to one PFCP session. `requestEndMarkers`: to make the UP function construct and send End Marker packets.
 From: 29.244 5.3.2, 29.244 6.3.2.1, 29.244 6.3.3.1, 29.244 6.3.4.1, 29.244 6.3.5.1, 29.244 6.2.6.1, 29.244 6.2.7.1, 29.244 6.2.8.1, 29.244 6.2.9.1, 29.244 7.4.6.1, 29.244 7.4.7.1 -/
@@ -671,6 +685,966 @@ instance : Packs PredefinedUse where
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
 
 
+/-! ### For the rules of a session: detection, usage, forwarding, buffering, quality, policy and charging, Ethernet -/
+
+/-- Something that a function does or not when it handles the rules of a PFCP session, for `handles`. In the CP function:
+* `storesTheFteid`: it updates the Traffic Endpoint that it has stored with the F-TEID that came in a response.
+* `namesAnUnconfirmedEndpoint`: it uses the ID of a Traffic Endpoint that another message creates, before the UP function has confirmed it.
+* `deletesTheSession`: it deletes a PFCP session whose deletion the UP function accepted.
+* `waitsBeforeDeleting`: it waits for some time before it deletes the PFCP session.
+* `modifiesAfterTheReport`: it starts the PFCP Session Modification procedure after a usage report.
+* `findsTheFailedRules`: it determines, from the Partial Failure Information, which rules failed to be activated.
+* `keepsTheBufferingTime`: it keeps the extended buffering time for itself, does not provision it, and goes on setting NOCP to 1.
+* `asksToDropTheBuffer`: it sets DROBU to 1 in a PFCP Session Modification Request.
+* `takesTheReport`: it is able to handle a usage report that comes from a predefined rule.
+* `redirectsTheTraffic`: it redirects the traffic towards a redirect destination.
+* `keepsTheChargingRequirements`: with a split architecture, it meets the charging requirements of TS 32.251.
+* `followsTheSdfHandling`: the FAR that it names in the FAR ID for Quota Action does what the "sdfHandl" instruction of the PCF or the local policies say.
+* `countsRedundantInTheQuota`: the quota that it provides counts redundant traffic.
+* `asksForTheIncomingMarking`: it sets TLMIP to 1 in the FARs of a QoS flow.
+* `startsApnControl`: it starts APN rate control.
+* `stopsApnControl`: it stops APN rate control.
+* `startsSmallDataControl`: it starts Small Data Rate Control.
+* `stopsSmallDataControl`: it stops Small Data Rate Control.
+* `answersForTheCache`: it responds to ARP or IPv6 Neighbour Solicitation from its cache.
+* `servesBothGateways`: it uses one PFCP session of a combined SGW/PGW for the functions of both, or provisions for both at the same time in a session or a message.
+* `ranksTheWildcardLast`: the UP function gives the lowest precedence to a PDR whose match fields are all wildcarded.
+* `looksFurther`: after a PDR that matches, it goes on looking for PDRs of other PFCP sessions.
+* `dropsTheUnmatched`: it drops a packet that no PDR matches.
+* `keepsRuleIdsApart`: it handles the Rule IDs of different CP functions independently of each other.
+* `translatesBeforeTheFar`: it translates the IP addresses of MPTCP traffic before it applies the FAR.
+* `appliesTheFilterChange`: it applies a change of a bidirectional filter to all the PDRs of the session that use it.
+* `keepsTheSharedFilter`: after a PDR with a bidirectional filter is deleted, it still applies the filter for the other PDRs that use it.
+* `startsTimeMetering`: it starts to measure the time for a URR.
+* `stopsMeasuring`: it stops the measurements for a URR.
+* `keepsTheUrr`: it keeps the URR.
+* `resetsTheCounts`: it resets the measurements of the URR.
+* `storesTheCounts`: it stores the current counts, and resumes them when the URR is activated again.
+* `continues`: it continues to apply what is provisioned in the URR or the SRR for which it reported.
+* `comparesAfterEnforcement`: it compares the thresholds of a URR with the traffic usage after the enforcement of QoS.
+* `usesTheOldDefinition`: it makes the usage report of a URR by its definition before the update that the same request brings.
+* `countsRedundantPackets`: it counts redundant packets in the usage reports, so the same traffic more than once.
+* `appliesTheNormalFar`: it applies the FAR of the PDR to the traffic buffered.
+* `discardsTheEndMarker`: it discards the End Marker packets.
+* `enrichesTheHeader`: it uses the Header Enrichment information of the FAR to enrich the header of the uplink traffic.
+* `deletesTheBufferingParameters`: it stops applying the DL Buffering Duration and the DL Buffering Suggested Packet Count, and deletes them from the BAR.
+* `stopsBuffering`: it stops buffering.
+* `keepsTheBufferedPackets`: it neither drops nor forwards the packets that it had buffered.
+* `supportsTheMar`: it supports the Multi-Access Rule.
+* `distributesByTheMar`: it distributes the downlink traffic over the two accesses by the instructions of the MAR and the feedback of the UE.
+* `choosesItsPercentages`: it takes its own percentages to split the traffic instead of the Weights of the MAR.
+* `reportsToTheCpFunction`: it sends a session report for a provisioned event to the CP function.
+* `detectsAStoppedEvent`: it detects and reports an event for which the CP function has asked to stop.
+* `marksTheDscp`: it marks downlink application traffic with the DSCP of the DL Flow Level Marking.
+* `addsTheServiceClass`: it sends downlink packets with the GTP-U Service Class Indicator Extension Header.
+* `marksTheInnerHeader`: it carries this DSCP in the inner IP header.
+* `takesTheGivenDestination`: it redirects to the destination that the CP function gave, not to the one that is preconfigured.
+* `enforcesTheRedirection`: it redirects the traffic as the FAR says.
+* `supportsTheRedirection`: it supports the enforcement of traffic redirection.
+* `enforcesThePolicy`: it does what is necessary to enforce the forwarding policy that the FAR names.
+* `tellsTheServiceLanTraffic`: it distinguishes by its local configuration the packets that come from the (S)Gi-LAN or N6-LAN.
+* `enforcesThePredefined`: it enforces the predefined rules for the traffic that matches the PDRs with which they are associated.
+* `keepsAnHttpPacket`: it has at least one HTTP packet left.
+* `marksTheTransport`: it marks the packets with the DSCP of the Transport Level Marking.
+* `marksByItsOwnLogic`: it does the transport level marking by its pre-configured logic.
+* `keepsTheInactivePdr`: it keeps an inactive PDR stored, with its FAR, URRs and QERs.
+* `appliesTheInactivePdr`: it treats packets by an inactive PDR.
+* `reportsMacAddresses`: it reports UE MAC addresses, with their VLAN tags if there are any.
+* `associatesTheAddresses`: it considers the MAC addresses, and VLAN tags, of an Ethernet Context Information as associated to the PDU session.
+* `updatesTheSwitches`: it assists in the update of the forwarding tables of the Ethernet switches in the DN.
+* `forwardsAddressResolution`: it forwards ARP or IPv6 Neighbour Solicitation to the SMF.
+* `answersAddressResolution`: it responds to ARP or IPv6 Neighbour Solicitation from its cache.
+* `supportsBothGateways`: it supports all the functionalities of Sxa and all those of Sxb over the association.
+* `tellsItsSplit`: a UE informs the UPF how it distributes the uplink traffic.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13 -/
+inductive RuleDeed where
+  | storesTheFteid
+  | namesAnUnconfirmedEndpoint
+  | deletesTheSession
+  | waitsBeforeDeleting
+  | modifiesAfterTheReport
+  | findsTheFailedRules
+  | keepsTheBufferingTime
+  | asksToDropTheBuffer
+  | takesTheReport
+  | redirectsTheTraffic
+  | keepsTheChargingRequirements
+  | followsTheSdfHandling
+  | countsRedundantInTheQuota
+  | asksForTheIncomingMarking
+  | startsApnControl
+  | stopsApnControl
+  | startsSmallDataControl
+  | stopsSmallDataControl
+  | answersForTheCache
+  | servesBothGateways
+  | ranksTheWildcardLast
+  | looksFurther
+  | dropsTheUnmatched
+  | keepsRuleIdsApart
+  | translatesBeforeTheFar
+  | appliesTheFilterChange
+  | keepsTheSharedFilter
+  | startsTimeMetering
+  | stopsMeasuring
+  | keepsTheUrr
+  | resetsTheCounts
+  | storesTheCounts
+  | continues
+  | comparesAfterEnforcement
+  | usesTheOldDefinition
+  | countsRedundantPackets
+  | appliesTheNormalFar
+  | discardsTheEndMarker
+  | enrichesTheHeader
+  | deletesTheBufferingParameters
+  | stopsBuffering
+  | keepsTheBufferedPackets
+  | supportsTheMar
+  | distributesByTheMar
+  | choosesItsPercentages
+  | reportsToTheCpFunction
+  | detectsAStoppedEvent
+  | marksTheDscp
+  | addsTheServiceClass
+  | marksTheInnerHeader
+  | takesTheGivenDestination
+  | enforcesTheRedirection
+  | supportsTheRedirection
+  | enforcesThePolicy
+  | tellsTheServiceLanTraffic
+  | enforcesThePredefined
+  | keepsAnHttpPacket
+  | marksTheTransport
+  | marksByItsOwnLogic
+  | keepsTheInactivePdr
+  | appliesTheInactivePdr
+  | reportsMacAddresses
+  | associatesTheAddresses
+  | updatesTheSwitches
+  | forwardsAddressResolution
+  | answersAddressResolution
+  | supportsBothGateways
+  | tellsItsSplit
+deriving DecidableEq
+instance : Packs RuleDeed := packsIn [.storesTheFteid, .namesAnUnconfirmedEndpoint, .deletesTheSession, .waitsBeforeDeleting, .modifiesAfterTheReport, .findsTheFailedRules, .keepsTheBufferingTime, .asksToDropTheBuffer, .takesTheReport, .redirectsTheTraffic, .keepsTheChargingRequirements, .followsTheSdfHandling, .countsRedundantInTheQuota, .asksForTheIncomingMarking, .startsApnControl, .stopsApnControl, .startsSmallDataControl, .stopsSmallDataControl, .answersForTheCache, .servesBothGateways, .ranksTheWildcardLast, .looksFurther, .dropsTheUnmatched, .keepsRuleIdsApart, .translatesBeforeTheFar, .appliesTheFilterChange, .keepsTheSharedFilter, .startsTimeMetering, .stopsMeasuring, .keepsTheUrr, .resetsTheCounts, .storesTheCounts, .continues, .comparesAfterEnforcement, .usesTheOldDefinition, .countsRedundantPackets, .appliesTheNormalFar, .discardsTheEndMarker, .enrichesTheHeader, .deletesTheBufferingParameters, .stopsBuffering, .keepsTheBufferedPackets, .supportsTheMar, .distributesByTheMar, .choosesItsPercentages, .reportsToTheCpFunction, .detectsAStoppedEvent, .marksTheDscp, .addsTheServiceClass, .marksTheInnerHeader, .takesTheGivenDestination, .enforcesTheRedirection, .supportsTheRedirection, .enforcesThePolicy, .tellsTheServiceLanTraffic, .enforcesThePredefined, .keepsAnHttpPacket, .marksTheTransport, .marksByItsOwnLogic, .keepsTheInactivePdr, .appliesTheInactivePdr, .reportsMacAddresses, .associatesTheAddresses, .updatesTheSwitches, .forwardsAddressResolution, .answersAddressResolution, .supportsBothGateways, .tellsItsSplit] .storesTheFteid
+
+/-- What is true when a function has the occasion for a `RuleDeed`:
+* `carryOn`: the PDR that matched is in a session with a Packet Replication and Detection Carry-On Information.
+* `ipMulticast`: the PDR that matched is a downlink PDR whose PDI has an IP multicast address.
+* `sameMbsSession`: the PDR that matched is a downlink PDR whose PDI has an MBS Session Identifier; the other PDRs have the same.
+* `ethernetSession`: the PDU session is an Ethernet one.
+* `verified`: the packet is an uplink one received on a bearer or tunnel whose PDRs verify the binding.
+* `immediateStart`: the URR has the flag ISTM set to 1, and it has just come.
+* `firstPacket`: the first packet for the URR comes.
+* `urrRemoved`: the CP function has the URR removed.
+* `lastPdrRemoved`: the CP function has the last PDR of the URR removed.
+* `madeInactive`: the CP function deactivates the measurement with the flag INAM.
+* `urrReported`: a usage report was generated for the URR.
+* `srrReported`: a session report was generated for the SRR.
+* `moreToCome`: the response to the deletion had the cause "More Usage Report to send".
+* `lastReportSeen`: a PFCP Session Report Request with PSDBU set to 1 has come since then.
+* `allReportsSeen`: as many usage reports have come since then as the response to the deletion said.
+* `timerExpired`: the timer of the implementation has expired since then.
+* `pendingTold`: the response to the deletion had the flag PURU.
+* `nonZeroQuota`: a non-zero quota came in a modification for a URR that had none left.
+* `bufferedByQuotaFar`: the FAR for the quota action had the traffic buffered.
+* `extendedBufferingEnds`: the extended buffering of downlink packets ends.
+* `newInstruction`: a new instruction for the buffered packets has come from the CP function.
+* `upBuffersForLong`: the UP function supports being configured with extended DL data buffering for the APN or DNN, or the S-NSSAI.
+* `longBufferingAsked`: the AMF, MME or SGSN asked for extended buffering.
+* `wantsFurtherReports`: the CP function wishes to receive further reports for other QoS flows or bearers.
+* `keptTheTime`: the CP function has kept the extended buffering time for itself, and it has expired.
+* `stillNoConnection`: the user plane connection is still not established.
+* `atsssSupported`: the UP function supports the ATSSS feature.
+* `autonomousBalance`: the Steering Mode Indicator has the autonomous load-balance flag.
+* `ueAssistance`: the Steering Mode Indicator has the UE-assistance flag.
+* `directReporting`: Direct Reporting of the QoS monitoring events to a consumer applies.
+* `toTheCollector`: the Reporting Control Information sends the reports to the trace collection entity.
+* `markingProvisioned`: the rule for this marking is provisioned, and neither removed nor emptied.
+* `tunnelled`: a tunnelling protocol is used between the TDF-U and the PGW-U.
+* `noMarkingInstruction`: the CP function has given no transport level marking instruction in the FARs.
+* `redirectionNeeded`: the traffic that the UP function can support may be subject to traffic redirection.
+* `finalQuotaReached`: the CP function was notified that the final quota has been reached, and the OCS has asked to redirect the traffic then.
+* `httpAtTheQuota`: the Volume or Time Quota is reached by traffic for which an HTTP redirection is wanted.
+* `anchorMarks`: the I-SMF or V-SMF was told by the anchor SMF that transport level marking is applied to QoS flows.
+* `movedToEpc`: the UE has moved from 5GS to EPS.
+* `movedTo5gc`: the UE has moved from EPS to 5GS.
+* `apnControlRequired`: APN rate control is required for the PDN connections of the UE to the APN.
+* `apnControlRan`: APN rate control was performed.
+* `smallDataControlRequired`: Small Data Rate Control is required for the PDU session.
+* `smallDataControlRan`: Small Data Rate Control was performed for the PDU session.
+* `askedWithKnown`: the SMF has just asked to report the UE MAC addresses, and the UPF knows some already.
+* `newAddress`: the SMF has asked to report the UE MAC addresses, and a new one is detected.
+* `addressGone`: the SMF has asked to report them with an Ethernet Inactivity Timer, and an address was removed since no traffic came during this timer.
+* `redirectedToSmf`: the SMF has asked to forward this traffic to itself.
+* `leftToUpf`: the SMF has asked the UPF to respond to this traffic.
+* `combinedSxaSxb`: the association is a combined Sxa/Sxb one, between a combined SGW/PGW-C and SGW/PGW-U.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13
+Differs: FiveG.Ngap.Circumstance, conditions on the elements of NGAP messages -/
+inductive Circumstance where
+  | carryOn
+  | ipMulticast
+  | sameMbsSession
+  | ethernetSession
+  | verified
+  | immediateStart
+  | firstPacket
+  | urrRemoved
+  | lastPdrRemoved
+  | madeInactive
+  | urrReported
+  | srrReported
+  | moreToCome
+  | lastReportSeen
+  | allReportsSeen
+  | timerExpired
+  | pendingTold
+  | nonZeroQuota
+  | bufferedByQuotaFar
+  | extendedBufferingEnds
+  | newInstruction
+  | upBuffersForLong
+  | longBufferingAsked
+  | wantsFurtherReports
+  | keptTheTime
+  | stillNoConnection
+  | atsssSupported
+  | autonomousBalance
+  | ueAssistance
+  | directReporting
+  | toTheCollector
+  | markingProvisioned
+  | tunnelled
+  | noMarkingInstruction
+  | redirectionNeeded
+  | finalQuotaReached
+  | httpAtTheQuota
+  | anchorMarks
+  | movedToEpc
+  | movedTo5gc
+  | apnControlRequired
+  | apnControlRan
+  | smallDataControlRequired
+  | smallDataControlRan
+  | askedWithKnown
+  | newAddress
+  | addressGone
+  | redirectedToSmf
+  | leftToUpf
+  | combinedSxaSxb
+deriving DecidableEq
+instance : Packs Circumstance := packsIn [.carryOn, .ipMulticast, .sameMbsSession, .ethernetSession, .verified, .immediateStart, .firstPacket, .urrRemoved, .lastPdrRemoved, .madeInactive, .urrReported, .srrReported, .moreToCome, .lastReportSeen, .allReportsSeen, .timerExpired, .pendingTold, .nonZeroQuota, .bufferedByQuotaFar, .extendedBufferingEnds, .newInstruction, .upBuffersForLong, .longBufferingAsked, .wantsFurtherReports, .keptTheTime, .stillNoConnection, .atsssSupported, .autonomousBalance, .ueAssistance, .directReporting, .toTheCollector, .markingProvisioned, .tunnelled, .noMarkingInstruction, .redirectionNeeded, .finalQuotaReached, .httpAtTheQuota, .anchorMarks, .movedToEpc, .movedTo5gc, .apnControlRequired, .apnControlRan, .smallDataControlRequired, .smallDataControlRan, .askedWithKnown, .newAddress, .addressGone, .redirectedToSmf, .leftToUpf, .combinedSxaSxb] .carryOn
+
+/-- What a CP function wants to obtain with the rules of its last request, for `wants`. `ids`: the PDRs concerned, all of them, unless another meaning is written; `value`: what is written here, otherwise `[]`.
+* `unmatchedPackets`: to control what is done with the packets that no other PDR matches.
+* `usageMeasured`: the usage of network resources is measured and reported. `value`: one octet, the methods, as in a Measurement Method.
+* `envelopeReporting`: Envelope Reporting for EPC.
+* `unlimitedReports`: a URR that had a Number of Reports is to measure without limit. `ids`: the URR.
+* `creditPool`: a Credit Pool for EPC. `ids`: the URRs that share it; `value`: the URR ID of the pool.
+* `linkedReport`: a usage report for one URR whenever there is one for another. `ids`: the first; `value`: the URR ID of the other.
+* `endMarkerAtNewUpf`: a new I-UPF replaces the old one, and tells when the End Marker comes from the old one. `ids`: the PDR for data from the anchor and the PDR for data buffered in the old I-UPF.
+* `endMarkerAtAnchor`: the old I-UPF is removed without a new one, and the anchor UPF tells when the End Marker comes. `ids`: the PDR for data across N6 and the PDR for data buffered in the old I-UPF.
+* `bufferedDataSent`: after the End Marker, the buffered downlink data is to be sent.
+* `qosEnforced`: QoS enforcement for the traffic.
+* `reflectiveQos`: Reflective QoS for the SDF of these downlink PDRs.
+* `noReflectiveQos`: no more Reflective QoS for the SDF of these downlink PDRs.
+* `noVerification`: the time after the end of Reflective QoS has passed, and the QoS flow binding is no longer to be verified for these uplink PDRs.
+* `multiAccess`: an MA PDU session with an anchor UPF that supports ATSSS. `ids`: the downlink PDRs for non-GBR traffic, and those for GBR traffic whose Steering Mode is "Redundant".
+* `separateSteering`: different steering functionalities for different packet flows. `ids`: one downlink PDR for each; `value`: for each, the functionality as in a Steering Functionality, 0 for the traffic that is not subject to MPTCP or MPQUIC.
+* `directReporting`: the UPF reports QoS monitoring events directly to a consumer. `ids`: the SRR.
+* `collectedMeasurements`: the UE level measurements go to the trace collection entity. `ids`: the SRR.
+* `eventsStopped`: an event of an SRR is no longer to be reported. `ids`: the SRR; `value`: the IE type of its control information, in two octets.
+* `serviceDetection`: the service data flow or the application of these PDRs is detected.
+* `bearerMapping`: downlink traffic is mapped to a bearer, in EPC. `value`: the F-TEID downstream, as TEID and IP address.
+* `flowMapping`: downlink traffic is mapped to a QoS flow, in 5GC. `value`: the QFI, then the F-TEID downstream.
+* `bearerVerified`: uplink bearer binding verification, in EPC.
+* `flowVerified`: uplink QoS flow binding verification, in 5GC. `value`: the QFI.
+* `gating`: gating control. `value`: the Gate Status wanted.
+* `sessionQos`: QoS enforcement at the level of the session. `ids`: all the PDRs defined for the session.
+* `sharedQos`: QoS enforcement for one SDF or application, or for an aggregate of SDFs with the same GBR QCI or QFI.
+* `applicationMarking`: the TDF marks downlink application traffic. `value`: the ToS or Traffic Class.
+* `serviceClassMarking`: the PGW marks downlink traffic with a Service Class Indicator. `value`: the indicator.
+* `noFlowMarking`: this marking stops.
+* `markedTraffic`: the PGW-C applies policy and charging control to an application that the TDF detects and marks. `value`: the DSCP, as the ToS or Traffic Class.
+* `usagePerKey`: usage monitoring or charging for one key. `value`: the URR ID for this key.
+* `httpRedirection`: HTTP traffic goes to a redirect destination that the CP function provides.
+* `otherRedirection`: other traffic goes to a redirect destination that the CP function provides.
+* `configuredRedirection`: traffic goes to a redirect destination preconfigured in the UP function. `value`: the content of the Forwarding Policy.
+* `steeringByPolicy`: traffic steering by a forwarding policy. `value`: the Traffic Steering Policy Identifier.
+* `steeringByAddress`: traffic steering by N6 routing information. `value`: the destination IP address.
+* `fromServiceLan`: the traffic that comes from the (S)Gi-LAN or N6-LAN is controlled.
+* `predefinedPccRule`: a predefined PCC or ADC rule that the PCRF or PCF has activated. `value`: the URR IDs for its keys, four octets each.
+* `namedRulesOff`: predefined rules activated by a Predefined Rule Name are deactivated. `value`: the name.
+* `numberedRulesOff`: predefined rules activated by their IDs are deactivated. `ids`: these IDs; `value`: one octet for each: 3 a FAR, 6 a URR, 7 a QER.
+* `quotaCharging`: online charging, or converged charging with quotas. `value`: one octet: bit 1 volume, bit 2 time, bit 3 a quota threshold was received. `ids`: the PDRs; the URR is the one for this key.
+* `tariffChange`: the usage before and after a change of tariff is reported apart. `value`: the time of the change, four octets.
+* `applicationReporting`: the start or stop of an application is reported. `value`: one octet: bit 1 the start, bit 2 the stop.
+* `unsolicitedReporting`: unsolicited application reporting.
+* `transportMarking`: transport level marking. `value`: the content of the Transport Level Marking.
+* `deferredRule`: a PCC rule in deferred mode, when both functions support DPDRA. `value`: the activation time and the deactivation time, four octets each, zero when there is none.
+* `packetRate`: packet rate enforcement.
+* `servingPlmnRate`: Serving PLMN rate control. `value`: the downlink rate that it permits, a time unit and two octets, as in a Packet Rate.
+* `smallDataRate`: Small Data Rate Control. `ids`: all the downlink and uplink PDRs of the PDU session, without those of S5/S8 tunnels.
+* `apnRate`: APN rate control. `ids`: all the PDRs of this PDN connection.
+* `bothRates`: Serving PLMN rate control and Small Data Rate Control, or APN rate control, at the same time. `ids`: the downlink PDRs.
+* `sameQerAfterMove`: the QER that served one rate control serves the other after a move between 5GS and EPS.
+* `interworkingTunnels`: additional PDRs for S5/S8 tunnels. `value`: the QER ID of the Small Data Rate Control.
+* `ipsecTraffic`: QoS differentiation for the traffic of an IPsec child SA. `value`: one octet: 1 if the QoS flow for it is established.
+* `ethernetSession`: a PFCP session for an Ethernet PDU session.
+* `arpToSmf`: ARP traffic goes to the SMF.
+* `neighbourToSmf`: IPv6 Neighbour Solicitation goes to the SMF.
+* `arpByUpf`: the UPF responds to ARP.
+* `neighbourByUpf`: the UPF responds to IPv6 Neighbour Solicitation.
+* `macReporting`: the UPF starts to report the UE MAC addresses. `ids`: the PDR for the uplink traffic.
+* `macReportingOff`: the UPF stops to report the UE MAC addresses.
+* `allowedTags`: only allowed VLAN tags. `value`: one octet: 1 when they are C-TAGs, 2 when they are S-TAGs, 3 for both.
+* `vlanHandling`: VLAN handling. `ids`: the uplink PDR and the downlink PDR; `value`: one octet: bit 1 a C-TAG, bit 2 an S-TAG is inserted and removed.
+* `vlanHandlingAndTags`: a list of allowed VLAN tags and VLAN handling together. `ids`: the downlink PDR.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13 -/
+inductive RuleGoal where
+  | unmatchedPackets
+  | usageMeasured
+  | envelopeReporting
+  | unlimitedReports
+  | creditPool
+  | linkedReport
+  | endMarkerAtNewUpf
+  | endMarkerAtAnchor
+  | bufferedDataSent
+  | qosEnforced
+  | reflectiveQos
+  | noReflectiveQos
+  | noVerification
+  | multiAccess
+  | separateSteering
+  | directReporting
+  | collectedMeasurements
+  | eventsStopped
+  | serviceDetection
+  | bearerMapping
+  | flowMapping
+  | bearerVerified
+  | flowVerified
+  | gating
+  | sessionQos
+  | sharedQos
+  | applicationMarking
+  | serviceClassMarking
+  | noFlowMarking
+  | markedTraffic
+  | usagePerKey
+  | httpRedirection
+  | otherRedirection
+  | configuredRedirection
+  | steeringByPolicy
+  | steeringByAddress
+  | fromServiceLan
+  | predefinedPccRule
+  | namedRulesOff
+  | numberedRulesOff
+  | quotaCharging
+  | tariffChange
+  | applicationReporting
+  | unsolicitedReporting
+  | transportMarking
+  | deferredRule
+  | packetRate
+  | servingPlmnRate
+  | smallDataRate
+  | apnRate
+  | bothRates
+  | sameQerAfterMove
+  | interworkingTunnels
+  | ipsecTraffic
+  | ethernetSession
+  | arpToSmf
+  | neighbourToSmf
+  | arpByUpf
+  | neighbourByUpf
+  | macReporting
+  | macReportingOff
+  | allowedTags
+  | vlanHandling
+  | vlanHandlingAndTags
+deriving DecidableEq
+instance : Packs RuleGoal := packsIn [.unmatchedPackets, .usageMeasured, .envelopeReporting, .unlimitedReports, .creditPool, .linkedReport, .endMarkerAtNewUpf, .endMarkerAtAnchor, .bufferedDataSent, .qosEnforced, .reflectiveQos, .noReflectiveQos, .noVerification, .multiAccess, .separateSteering, .directReporting, .collectedMeasurements, .eventsStopped, .serviceDetection, .bearerMapping, .flowMapping, .bearerVerified, .flowVerified, .gating, .sessionQos, .sharedQos, .applicationMarking, .serviceClassMarking, .noFlowMarking, .markedTraffic, .usagePerKey, .httpRedirection, .otherRedirection, .configuredRedirection, .steeringByPolicy, .steeringByAddress, .fromServiceLan, .predefinedPccRule, .namedRulesOff, .numberedRulesOff, .quotaCharging, .tariffChange, .applicationReporting, .unsolicitedReporting, .transportMarking, .deferredRule, .packetRate, .servingPlmnRate, .smallDataRate, .apnRate, .bothRates, .sameQerAfterMove, .interworkingTunnels, .ipsecTraffic, .ethernetSession, .arpToSmf, .neighbourToSmf, .arpByUpf, .neighbourByUpf, .macReporting, .macReportingOff, .allowedTags, .vlanHandling, .vlanHandlingAndTags] .unmatchedPackets
+
+/-- To what a PFCP session corresponds. `standalone`: it is not tied to any PDN connection, TDF session or PDU session.
+From: 29.244 5.2.1 -/
+inductive SessionMeaning where
+  | pdnConnection
+  | tdfSession
+  | pduSession
+  | mbsSession
+  | standalone
+deriving DecidableEq
+instance : Packs SessionMeaning := packsIn [.pdnConnection, .tdfSession, .pduSession, .mbsSession, .standalone] .pdnConnection
+
+/-- What a UP function does with a packet by the Apply Action of a FAR. `replicates`: it forwards and replicates MBS session data to GTP-U peers; `multicasts`: it forwards it to an LL SSM address. `copiesForRedundancy`, `eliminatesCopies`: for redundant transmission.
+From: 29.244 5.2.1, 29.244 5.2.3.1 -/
+inductive Treatment where
+  | drops
+  | forwards
+  | buffers
+  | duplicates
+  | acceptsJoin
+  | deniesJoin
+  | copiesForRedundancy
+  | eliminatesCopies
+  | multicasts
+  | replicates
+deriving DecidableEq
+instance : Packs Treatment := packsIn [.drops, .forwards, .buffers, .duplicates, .acceptsJoin, .deniesJoin, .copiesForRedundancy, .eliminatesCopies, .multicasts, .replicates] .drops
+
+/-- What a URR measures. `dropped`: the downlink traffic that is being dropped.
+From: 29.244 5.2.2.2.1 -/
+inductive UsageMeasure where
+  | volume
+  | time
+  | event
+  | dropped
+deriving DecidableEq
+instance : Packs UsageMeasure := packsIn [.volume, .time, .event, .dropped] .volume
+
+/-- Why a UP function generates a usage report for a URR. The trigger that is named is set in the URR.
+* `volumeThreshold`: the Volume Threshold is reached, with VOLTH.
+* `timeThreshold`: the Time Threshold is reached, with TIMTH.
+* `eventThreshold`: the Event Threshold is reached, with EVETH.
+* `volumeQuota`: the Volume Quota is reached, with VOLQU.
+* `timeQuota`: the Time Quota is reached, with TIMQU.
+* `eventQuota`: the Event Quota is reached, with EVEQU.
+* `droppedTraffic`: the Dropped DL Traffic Threshold is reached, with DROTH.
+* `period`: it is the time for a periodic report, with PERIO.
+* `holdingTime`: the Quota Holding Time has expired, with QUHTI.
+* `validityTime`: the Quota Validity Time has expired, with QUVTI.
+* `inactivityTimer`: the User Plane Inactivity Timer has expired, with UPINT.
+* `trafficStart`: the start of traffic is detected, with START.
+* `trafficStop`: the stop of traffic is detected, with STOPT.
+* `macAddresses`: UE MAC addresses are to be reported, with MACAR.
+* `linkedReport`: a usage report is generated for a URR to which this one is linked, with LIUSA.
+* `endMarker`: the End Marker is received, with REEMR.
+* `idleTime`: the Inactivity Detection Time has expired, with ENVCL.
+* `emptyInterval`: the first Base Time Interval without usage has passed, with CTP and ENVCL.
+* `intervalEnd`: a Base Time Interval ends, with DTP and ENVCL.
+* `monitoringTime`: the Monitoring Time has come.
+* `query`: the CP function queries the URR, or one to which it is linked, and there are non-null measurements.
+* `removal`: the CP function has the URR removed, or the last PDR of it, and there are non-null measurements.
+* `sessionEnd`: the PFCP session ends, and resources were consumed since the last report.
+* `zeroQuota`: a quota of zero has come, and there is usage since the last report.
+From: 29.244 5.2.2.3.1, 29.244 5.2.2.2.1, 29.244 5.2.2.4, 29.244 5.2.2.5, 29.244 5.4.11, 29.244 5.13.5
+Differs: FiveG.NrRlc.ReportCause, why an RLC entity sends a STATUS report -/
+inductive ReportCause where
+  | volumeThreshold
+  | timeThreshold
+  | eventThreshold
+  | volumeQuota
+  | timeQuota
+  | eventQuota
+  | droppedTraffic
+  | period
+  | holdingTime
+  | validityTime
+  | inactivityTimer
+  | trafficStart
+  | trafficStop
+  | macAddresses
+  | linkedReport
+  | endMarker
+  | idleTime
+  | emptyInterval
+  | intervalEnd
+  | monitoringTime
+  | query
+  | removal
+  | sessionEnd
+  | zeroQuota
+deriving DecidableEq
+instance : Packs ReportCause := packsIn [.volumeThreshold, .timeThreshold, .eventThreshold, .volumeQuota, .timeQuota, .eventQuota, .droppedTraffic, .period, .holdingTime, .validityTime, .inactivityTimer, .trafficStart, .trafficStop, .macAddresses, .linkedReport, .endMarker, .idleTime, .emptyInterval, .intervalEnd, .monitoringTime, .query, .removal, .sessionEnd, .zeroQuota] .volumeThreshold
+
+/-- Why a URR has no quota left. `zeroGiven`: the CP function provisioned a quota of zero. `holdingTime`, `validityTime`: the time expired; after the validity time, packets come.
+From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1 -/
+inductive QuotaEvent where
+  | exhausted
+  | zeroGiven
+  | holdingTime
+  | validityTime
+deriving DecidableEq
+instance : Packs QuotaEvent := packsIn [.exhausted, .zeroGiven, .holdingTime, .validityTime] .exhausted
+
+/-- What a UP function does with packets when no quota is left. `limited`: it stops all but some limited user plane traffic, by operator policy. `quotaFar`: it applies the FAR of the FAR ID for Quota Action. `normalFar`: the FAR of the PDR.
+From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1 -/
+inductive QuotaFate where
+  | stopped
+  | limited
+  | quotaFar
+  | normalFar
+deriving DecidableEq
+instance : Packs QuotaFate := packsIn [.stopped, .limited, .quotaFar, .normalFar] .stopped
+
+/-- How time is metered for a URR. `continuous`: without interruption. `idle`: suspended after an Inactivity Detection Time without packets. `ctp`, `dtp`: by Continuous or Discrete Time Periods.
+From: 29.244 5.2.2.2.1 -/
+inductive TimeMechanism where
+  | continuous
+  | idle
+  | ctp
+  | dtp
+deriving DecidableEq
+instance : Packs TimeMechanism := packsIn [.continuous, .idle, .ctp, .dtp] .continuous
+
+/-- Why a URR is inactive: `flagged`: INAM went from 0 to 1; `reportsDone`: the Number of Reports was reached; `chargingPaused`: SUMPC was set and the URR has ASPOC; `noPdr`: its last PDR was removed.
+From: 29.244 5.2.2.2.1 -/
+inductive InactiveCause where
+  | flagged
+  | reportsDone
+  | chargingPaused
+  | noPdr
+deriving DecidableEq
+instance : Packs InactiveCause := packsIn [.flagged, .reportsDone, .chargingPaused, .noPdr] .flagged
+
+/-- How a CP function resumes the measurement for a URR: `flag`: INAM set to 0; `newNumber`: a new Number of Reports, not zero, or with a null length; `flagWithCiam`: CIAM set to 1 and INAM to 0; `newPdr`: a PDR is associated with it.
+From: 29.244 5.2.2.2.1 -/
+inductive ResumeWay where
+  | flag
+  | newNumber
+  | flagWithCiam
+  | newPdr
+deriving DecidableEq
+instance : Packs ResumeWay := packsIn [.flag, .newNumber, .flagWithCiam, .newPdr] .flag
+
+/-- The flags of an Apply Action that ask to notify the CP function about a downlink packet: `nocp`: about the first one that is buffered; `ddpn`: the first discarded for a service data flow; `bdpn`: the first buffered for a service data flow.
+From: 29.244 5.2.3.1 -/
+inductive ArrivalFlag where
+  | nocp
+  | ddpn
+  | bdpn
+deriving DecidableEq
+instance : Packs ArrivalFlag := packsIn [.nocp, .ddpn, .bdpn] .nocp
+
+/-- For what a CP function gives a QoS Enforcement Rule Correlation ID.
+From: 29.244 5.2.1, 29.244 5.4.15.3 -/
+inductive RateUse where
+  | apnAmbr
+  | apnRateControl
+  | other
+deriving DecidableEq
+instance : Packs RateUse := packsIn [.apnAmbr, .apnRateControl, .other] .apnAmbr
+
+/-- How a UP function finds the PDR for a packet. `session`: the PFCP session to which the packet corresponds; `searched`: the one whose PDRs it searches. `matching`: the PDRs provisioned there that match the packet, as PDR ID and Precedence one after the other; `selected`: the PDR that it takes.
+From: 29.244 5.2.1 -/
+structure PacketLookup where
+  session : Nat
+  searched : Nat
+  matching : List (List Nat)
+  selected : Option Nat
+deriving DecidableEq
+instance : Packs PacketLookup where
+  pack x := join [pack x.session, pack x.searched, pack x.matching, pack x.selected]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- One match field of a PDI and a packet. `instances`: the values of the IEs with this type, each followed by its mask of the same length; `header`: what the packet has there.
+From: 29.244 5.2.1 -/
+structure FieldCompared where
+  instances : List (List Octets)
+  header : Octets
+deriving DecidableEq
+instance : Packs FieldCompared where
+  pack x := join [pack x.instances, pack x.header]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- A UP function compares a packet with the match fields of a PDR, one entry for each IE type in the PDI. `matched`: it finds that the packet matches.
+From: 29.244 5.2.1 -/
+structure PacketCompared where
+  fields : List FieldCompared
+  matched : Bool
+deriving DecidableEq
+instance : Packs PacketCompared where
+  pack x := join [pack x.fields, pack x.matched]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- What a UP function does with a packet by a FAR. `asked`: the content of the Apply Action. `treatments`: what it does. `forwarding`, `buffering`, `duplicating`: it uses these parameters of the FAR, or of its BAR, as far as there are any.
+From: 29.244 5.2.1 -/
+structure PacketTreated where
+  asked : Octets
+  treatments : List Treatment
+  forwarding : Bool := false
+  buffering : Bool := false
+  duplicating : Bool := false
+deriving DecidableEq
+instance : Packs PacketTreated where
+  pack x := join [pack x.asked, pack x.treatments, pack x.forwarding, pack x.buffering, pack x.duplicating]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- Two PFCP sessions of a CP function in one UP function. `overlap`: a packet can match a PDR of the one and a PDR of the other. `carryOn`: they have the Packet Replication and Detection Carry-On Information; `multicast`: the PDRs that overlap are downlink ones with an IP multicast address; `mbs`: they are downlink ones with an MBS Session Identifier; `wildcard`: one session is there for the packets that no other PDR matches, all the match fields of its PDR are wildcarded.
+From: 29.244 5.2.1 -/
+structure SessionsCompared where
+  overlap : Bool
+  carryOn : Bool := false
+  multicast : Bool := false
+  mbs : Bool := false
+  wildcard : Bool := false
+deriving DecidableEq
+instance : Packs SessionsCompared where
+  pack x := join [pack x.overlap, pack x.carryOn, pack x.multicast, pack x.mbs, pack x.wildcard]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- The QERs of several PFCP sessions to which a CP function gives the same QER Correlation ID. `ueInEpc`: the UE is in EPC; `mayMove`: the PDU session may move to EPC later. `contents`: what each QER has, without its QER ID. `concerned`: all the PDRs, by numbers of your choice, for the traffic to be limited together: for APN-AMBR those of the non-GBR bearers of all the PDN connections of the UE to the APN, for APN rate control all those of these PDN connections; `linked`: the PDRs with which these QERs are associated.
+From: 29.244 5.2.1, 29.244 5.4.15.3 -/
+structure QerCorrelation where
+  use : RateUse
+  ueInEpc : Bool := true
+  mayMove : Bool := false
+  contents : List Octets
+  concerned : List Nat
+  linked : List Nat
+deriving DecidableEq
+instance : Packs QerCorrelation where
+  pack x := join [pack x.use, pack x.ueInEpc, pack x.mayMove, pack x.contents, pack x.concerned, pack x.linked]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
+
+/-- A packet filter that a CP function writes in a PDI. `received`: the Flow Description that came from the PCRF or PCF, `[]` when there is none. `written`: the one in the PDI. `side`: the Source Interface of the PDR. `towardsUe`: the traffic goes to the UE, otherwise to the PDN. `sourceIsOrigin`: the "source" of the filter is the CP function or SGi-LAN from which the traffic comes; `destinationIsTarget`: its "destination" is the UE, or the PDN, to which it goes. `asDownlink`: the source and destination MAC addresses are set as for downlink flows; `none`: there are none.
+From: 29.244 5.2.1A.2A, 29.244 5.13.3A -/
+structure FilterWritten where
+  received : Octets := []
+  written : Octets
+  side : Nat
+  towardsUe : Bool := true
+  sourceIsOrigin : Bool := true
+  destinationIsTarget : Bool := true
+  asDownlink : Option Bool := none
+deriving DecidableEq
+instance : Packs FilterWritten where
+  pack x := join [pack x.received, pack x.written, pack x.side, pack x.towardsUe, pack x.sourceIsOrigin, pack x.destinationIsTarget, pack x.asDownlink]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6⟩
+
+/-- A packet filter that a UP function applies. `side`: the Source Interface of the PDR. `mac`: it is about MAC addresses, otherwise about IP addresses and ports. `swapped`: the UP function exchanges source and destination.
+From: 29.244 5.2.1A.2A, 29.244 5.13.3A, 29.244 5.13.4 -/
+structure FilterUsed where
+  side : Nat
+  mac : Bool := false
+  swapped : Bool
+deriving DecidableEq
+instance : Packs FilterUsed where
+  pack x := join [pack x.side, pack x.mac, pack x.swapped]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- A UP function compares traffic with the PFDs of an application. `values`: for each PFD Contents, for each property that it has, whether the traffic matches each value of it. `detected`: it finds that this is the application.
+From: 29.244 5.2.1A.4 -/
+structure ApplicationLookup where
+  values : List (List (List Bool))
+  detected : Bool
+deriving DecidableEq
+instance : Packs ApplicationLookup where
+  pack x := join [pack x.values, pack x.detected]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- The usage of a URR reaches a limit. `quota`: it is the quota, otherwise the threshold. `other`: the URR has the other one too. `trigger`: the reporting trigger for this limit is set. `reported`: the UP function generates a usage report for that.
+From: 29.244 5.2.2.2.1 -/
+structure LimitReached where
+  measure : UsageMeasure
+  quota : Bool
+  other : Bool := false
+  trigger : Bool := true
+  reported : Bool
+deriving DecidableEq
+instance : Packs LimitReached where
+  pack x := join [pack x.measure, pack x.quota, pack x.other, pack x.trigger, pack x.reported]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- What becomes of packets of a URR that has no quota left. `quotaFar`: the URR has a FAR ID for Quota Action; `exempted`: the packets match an Application ID or SDF Filter exempted from it.
+From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1 -/
+structure QuotaHandled where
+  event : QuotaEvent
+  quotaFar : Bool := false
+  exempted : Bool := false
+  fate : QuotaFate
+deriving DecidableEq
+instance : Packs QuotaHandled where
+  pack x := join [pack x.event, pack x.quotaFar, pack x.exempted, pack x.fate]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- The time that a UP function has metered for a URR. `period`: the Inactivity Detection Time or the Base Time Interval. `packets`: when packets came, from the first after metering started, in order; `ends`: the time of the measurement, not before the last packet. The Base Time Interval that runs then is over. `metered`: the result. All in seconds.
+From: 29.244 5.2.2.2.1 -/
+structure TimeMetered where
+  mechanism : TimeMechanism
+  period : Nat := 0
+  packets : List Nat
+  ends : Nat
+  metered : Nat
+deriving DecidableEq
+instance : Packs TimeMetered where
+  pack x := join [pack x.mechanism, pack x.period, pack x.packets, pack x.ends, pack x.metered]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- A threshold of a URR at the monitoring time. `before`: its value before; `used`: the usage accumulated against it; `subsequent`: the Subsequent Threshold of the URR; `after`: the value that the UP function takes.
+From: 29.244 5.2.2.2.1 -/
+structure ThresholdMoved where
+  before : Nat
+  used : Nat
+  subsequent : Option Nat := none
+  after : Nat
+deriving DecidableEq
+instance : Packs ThresholdMoved where
+  pack x := join [pack x.before, pack x.used, pack x.subsequent, pack x.after]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- The usage reports for a URR with a Number of Reports, or resumed. `received`: the Number of Reports in the request that provisioned or resumed it: `some 0` for a null length; `earlier`: the one provisioned before. `sent`: the reports since then. `split`: the URR has a Monitoring Time, or measures before QoS enforcement, which divide a report. `active`: the URR is still active.
+From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1 -/
+structure ReportsLimited where
+  received : Option Nat := none
+  earlier : Option Nat := none
+  sent : Nat
+  split : Bool := false
+  active : Bool
+deriving DecidableEq
+instance : Packs ReportsLimited where
+  pack x := join [pack x.received, pack x.earlier, pack x.sent, pack x.split, pack x.active]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- A URR just after a usage report. `byThreshold`: a threshold caused the report; `noQuotaLeft`: the triggers were QUHTI or QUVTI. `reported`: the usage reported. `provisioned`: the threshold in the URR; `running`: what the UP function used until now; `received`: a new threshold in the request that queried the URR. `quota`: what was left of the quota before. `count`, `threshold`, `quotaAfter`: what the UP function goes on with.
+From: 29.244 5.2.2.3.1 -/
+structure AfterReport where
+  byThreshold : Bool := false
+  noQuotaLeft : Bool := false
+  reported : Nat
+  provisioned : Option Nat := none
+  running : Nat := 0
+  received : Option Nat := none
+  quota : Option Nat := none
+  count : Nat
+  threshold : Option Nat := none
+  quotaAfter : Option Nat := none
+deriving DecidableEq
+instance : Packs AfterReport where
+  pack x := join [pack x.byThreshold, pack x.noQuotaLeft, pack x.reported, pack x.provisioned, pack x.running, pack x.received, pack x.quota, pack x.count, pack x.threshold, pack x.quotaAfter]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8, part l 9⟩
+
+/-- A new threshold or quota comes for a measurement that is going on. `given`: the new value; `counted`: what is counted since the last report; `former`: what was left of the former limit; `left`: what may still come before the limit is reached.
+From: 29.244 5.2.2.3.1 -/
+structure NewLimit where
+  given : Nat
+  counted : Nat
+  former : Nat
+  left : Nat
+deriving DecidableEq
+instance : Packs NewLimit where
+  pack x := join [pack x.given, pack x.counted, pack x.former, pack x.left]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- What a UP function makes of the events of a URR. `causes`: the reasons for a usage report that are there now, `[]` for none. `inactive`: the measurement is deactivated. `reported`: it generates a usage report. `trigger`: the content of the Usage Report Trigger.
+From: 29.244 5.2.2.3.1 -/
+structure UsageOccasion where
+  causes : List ReportCause
+  inactive : Bool := false
+  reported : Bool
+  trigger : Octets := []
+deriving DecidableEq
+instance : Packs UsageOccasion where
+  pack x := join [pack x.causes, pack x.inactive, pack x.reported, pack x.trigger]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- The PFCP Session Report Requests with the usage reports that did not fit in the response to a modification or deletion. `deletion`: it was a deletion. `total`: how many usage reports they have. `announced`: the content of the Additional Usage Reports Information in the response, and `infos` in each of these requests, in order, `[]` for none. `last`: for each, whether PSDBU was 1.
+From: 29.244 5.2.2.3.1 -/
+structure RemainingReports where
+  deletion : Bool := false
+  total : Nat
+  announced : Octets
+  infos : List Octets
+  last : List Bool := []
+deriving DecidableEq
+instance : Packs RemainingReports where
+  pack x := join [pack x.deletion, pack x.total, pack x.announced, pack x.infos, pack x.last]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- A URR for a Credit Pool. `counts`: the usage and the Multiplier of each aggregated URR. `usage`: what the UP function calculates. `threshold`, `quota`: those of this URR. `reported`: it generates a report; `stopped`: it stops forwarding for all the aggregated URRs, or forwards only some limited traffic.
+From: 29.244 5.2.2.3.2 -/
+structure PoolCounted where
+  counts : List (List Nat)
+  usage : Nat
+  threshold : Option Nat := none
+  quota : Option Nat := none
+  reported : Bool := false
+  stopped : Bool := false
+deriving DecidableEq
+instance : Packs PoolCounted where
+  pack x := join [pack x.counts, pack x.usage, pack x.threshold, pack x.quota, pack x.reported, pack x.stopped]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
+
+/-- How a CP function resumes the measurement of an inactive URR.
+From: 29.244 5.2.2.2.1 -/
+structure UrrResumed where
+  cause : InactiveCause
+  way : ResumeWay
+deriving DecidableEq
+instance : Packs UrrResumed where
+  pack x := join [pack x.cause, pack x.way]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- The quota or threshold that a CP function gives to the URR of a Credit Pool. `shares`: the quota and the Multiplier of each Rating Group; `given`: the value in the URR.
+From: 29.244 5.2.2.2.2 -/
+structure PoolQuota where
+  shares : List (List Nat)
+  given : Nat
+deriving DecidableEq
+instance : Packs PoolQuota where
+  pack x := join [pack x.shares, pack x.given]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- A downlink packet comes for a FAR that asks for a notification with `flag`, and is buffered, or discarded for `ddpn`. `epc`: in EPC, otherwise in 5GC. `firstOfFar`, `firstOfFlow`, `firstOfService`: it is the first such packet for the FAR, for its QoS flow under this FAR, and for its service data flow. `durationRuns`: a DL Buffering Duration is running for it; `extendedPolicy`: the BAR has EDBN set to 1. `notified`: the UP function reports it to the CP function.
+From: 29.244 5.2.3.1, 29.244 5.2.4.1, 29.244 5.2.4.2 -/
+structure DownlinkArrival where
+  flag : ArrivalFlag
+  epc : Bool := false
+  firstOfFar : Bool
+  firstOfFlow : Bool
+  firstOfService : Bool
+  durationRuns : Bool := false
+  extendedPolicy : Bool := false
+  notified : Bool
+deriving DecidableEq
+instance : Packs DownlinkArrival where
+  pack x := join [pack x.flag, pack x.epc, pack x.firstOfFar, pack x.firstOfFlow, pack x.firstOfService, pack x.durationRuns, pack x.extendedPolicy, pack x.notified]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
+
+/-- The time between a downlink packet and the report about it, with the Downlink Data Notification Delay of the BAR, in milliseconds.
+From: 29.244 5.2.4.2 -/
+structure NotificationDelayed where
+  delay : Nat
+  waited : Nat
+deriving DecidableEq
+instance : Packs NotificationDelayed where
+  pack x := join [pack x.delay, pack x.waited]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- A packet of a PDR whose QERs have a Gate Status. `source`: the Source Interface of the PDR; `destination`: the Destination Interface of its FAR. `gates`: the contents of the Gate Status of each QER. `discarded`: the UP function discards the packet because of a gate.
+From: 29.244 5.4.3 -/
+structure GateUsed where
+  source : Nat
+  destination : Option Nat := none
+  gates : List Octets
+  discarded : Bool
+deriving DecidableEq
+instance : Packs GateUsed where
+  pack x := join [pack x.source, pack x.destination, pack x.gates, pack x.discarded]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- The bit rate that a UP function enforces for a packet by a QER. `source`, `destination`: as for a gate. `uplink`, `downlink`: the rates of the QER; `enforced`: the one that it applies.
+From: 29.244 5.4.4 -/
+structure RateUsed where
+  source : Nat
+  destination : Option Nat := none
+  uplink : Nat
+  downlink : Nat
+  enforced : Nat
+deriving DecidableEq
+instance : Packs RateUsed where
+  pack x := join [pack x.source, pack x.destination, pack x.uplink, pack x.downlink, pack x.enforced]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- The precedence of PCC rules, and of the PDRs of their service data flows, two by two. In both, a lower value goes first.
+From: 29.244 5.4.4 -/
+structure PrecedencesMapped where
+  pairs : List (List Nat)
+deriving DecidableEq
+instance : Packs PrecedencesMapped where
+  pack x := join [pack x.pairs]
+  unpack o := let l := partsOf o; ⟨part l 0⟩
+
+/-- The URRs that a CP function creates, for monitoring keys, or for charging keys and their combinations with other identities. `keys`: the key, by a number of your choice, and its URR ID.
+From: 29.244 5.4.6, 29.244 5.4.9, 29.244 5.4.10 -/
+structure KeysMeasured where
+  keys : List (List Nat)
+deriving DecidableEq
+instance : Packs KeysMeasured where
+  pack x := join [pack x.keys]
+  unpack o := let l := partsOf o; ⟨part l 0⟩
+
+/-- The report of the start or stop of an application. `reduced`: the URR has the flag RADI. `deducible`: the traffic flow information is deducible. `instanceTold`: an Application Instance Identifier was given with the start. `addressKnown`: the PDI has a UE IP address. `overlapping`: several PDNs with overlapping IP addresses are used. `report`: the content of the Usage Report.
+From: 29.244 5.4.11 -/
+structure ApplicationReport where
+  start : Bool
+  reduced : Bool := false
+  deducible : Bool := true
+  instanceTold : Bool := true
+  addressKnown : Bool := true
+  overlapping : Bool := false
+  report : Octets
+deriving DecidableEq
+instance : Packs ApplicationReport where
+  pack x := join [pack x.start, pack x.reduced, pack x.deducible, pack x.instanceTold, pack x.addressKnown, pack x.overlapping, pack x.report]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6⟩
+
+/-- The status of a PDR in a UP function. `activation`, `deactivation`: the times provisioned; `now`: the present time, all in seconds, not before the PDR came. `active`: the UP function uses it.
+From: 29.244 5.4.14 -/
+structure PdrStatus where
+  activation : Option Nat := none
+  deactivation : Option Nat := none
+  now : Nat
+  active : Bool
+deriving DecidableEq
+instance : Packs PdrStatus where
+  pack x := join [pack x.activation, pack x.deactivation, pack x.now, pack x.active]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- A packet for which a QER limits the packet rate. `allowed`, `additional`: the numbers of packets allowed for one period, and in addition; `place`: the place of the packet in this period, from 1. `passed`: it is sent on at once, neither discarded nor delayed. The limits are those of the Packet Rate.
+From: 29.244 5.4.15.2 -/
+structure PacketLimited where
+  allowed : Nat
+  additional : Option Nat := none
+  place : Nat
+  passed : Bool
+deriving DecidableEq
+instance : Packs PacketLimited where
+  pack x := join [pack x.allowed, pack x.additional, pack x.place, pack x.passed]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- By which limits a UP function handles a packet. `remaining`: how many packets the Packet Rate Status of the CP function still allows, `none` when it gave none; `valid`: its validity time has not expired. `byStatus`: the packet is handled by the Packet Rate Status, otherwise by the Packet Rate.
+From: 29.244 5.4.15.2 -/
+structure RateStatusUsed where
+  remaining : Option Nat := none
+  valid : Bool := true
+  byStatus : Bool
+deriving DecidableEq
+instance : Packs RateStatusUsed where
+  pack x := join [pack x.remaining, pack x.valid, pack x.byStatus]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- A downlink Ethernet packet that a UPF compares with a PDR that has an Ethernet PDU Session Information. `oneToOne`: the N6 interface is for this PDU session alone, otherwise several PDU sessions share it. `fromInterface`: the packet comes from the N6 interface of the session. `used`: its destination MAC address, or its tags, are those that the UE used in the uplink. `matched`: the UPF finds that it matches.
+From: 29.244 5.13.1 -/
+structure SessionTraffic where
+  oneToOne : Bool
+  fromInterface : Bool := true
+  used : Bool
+  matched : Bool
+deriving DecidableEq
+instance : Packs SessionTraffic where
+  pack x := join [pack x.oneToOne, pack x.fromInterface, pack x.used, pack x.matched]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- A VLAN tag of a packet and the one of an Ethernet Packet Filter. `filter`: the content of the C-TAG or S-TAG IE. `priority`, `dropEligible`, `vlan`: PCP, DEI and VID of the packet, which has such a tag. `matched`: the UPF finds that they match.
+From: 29.244 5.13.1 -/
+structure TagCompared where
+  filter : Octets
+  priority : Nat
+  dropEligible : Bool
+  vlan : Nat
+  matched : Bool
+deriving DecidableEq
+instance : Packs TagCompared where
+  pack x := join [pack x.filter, pack x.priority, pack x.dropEligible, pack x.vlan, pack x.matched]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- An Ethernet packet of a PDU session with allowed VLAN tags. `allowed`: these tags; `outer`: the outer tag of the packet, the one closest to the source MAC address. `passed`: it is allowed.
+From: 29.244 5.13.7 -/
+structure TagAllowed where
+  allowed : List Nat
+  outer : Option Nat
+  passed : Bool
+deriving DecidableEq
+instance : Packs TagAllowed where
+  pack x := join [pack x.allowed, pack x.outer, pack x.passed]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
 /-- What can happen in a node that speaks PFCP, and what it notes about the messages that it sends and receives. The header of this file says what each act changes.
 From: none, it gathers what clauses 5 to 7 of 29.244 say of a CP function and a UP function -/
 inductive PfcpAct where
@@ -866,6 +1840,80 @@ inductive PfcpAct where
   | inspects (b : Bool)
   /-- The slice specific inactivity timer of the PDU session whose session the SMF modifies next is updated to this. -/
   | sliceTimerIs (seconds : Nat)
+  /-- The function had the occasion for `d`, and did it or not. `known`: all the circumstances that hold, of those that `Circumstance` has for this deed. -/
+  | handles (d : RuleDeed) (known : List Circumstance) (done : Bool)
+  /-- What the CP function wants to obtain with the last request that it sent for a PFCP session. -/
+  | wants (g : RuleGoal) (ids : List Nat) (value : Octets)
+  /-- To what the PFCP session of the last request corresponds, in EPC or in 5GC. -/
+  | sessionStandsFor (epc : Bool) (x : SessionMeaning)
+  /-- The UP function looks for the PDR of a packet. -/
+  | looksUpPdr (x : PacketLookup)
+  /-- The UP function compares a packet with a PDR. -/
+  | comparesPacket (x : PacketCompared)
+  /-- The UP function applies a FAR to a packet. -/
+  | treatsPacket (x : PacketTreated)
+  /-- Whether two PFCP sessions of the CP function overlap. -/
+  | comparesSessions (x : SessionsCompared)
+  /-- The CP function gives a QER Correlation ID. -/
+  | correlatesQers (x : QerCorrelation)
+  /-- How the CP function wrote a packet filter of its last request. -/
+  | writesFilter (x : FilterWritten)
+  /-- How the UP function applies a packet filter. -/
+  | usesFilter (x : FilterUsed)
+  /-- The UP function compares traffic with PFDs. -/
+  | looksForApplication (x : ApplicationLookup)
+  /-- The usage of a URR reaches a threshold or a quota. -/
+  | reachesLimit (x : LimitReached)
+  /-- What the UP function does with packets without quota. -/
+  | handlesWithoutQuota (x : QuotaHandled)
+  /-- How much time the UP function has metered. -/
+  | metersTime (x : TimeMetered)
+  /-- What becomes of a threshold at the monitoring time. -/
+  | movesThreshold (x : ThresholdMoved)
+  /-- How many usage reports the UP function has sent for a URR. -/
+  | limitsReports (x : ReportsLimited)
+  /-- What the UP function has for a URR just after a usage report. -/
+  | goesOnAfterReport (x : AfterReport)
+  /-- A new threshold or quota comes while the UP function measures. -/
+  | takesLimit (x : NewLimit)
+  /-- Whether the UP function generates a usage report for a URR. -/
+  | findsUsage (x : UsageOccasion)
+  /-- The UP function has sent all the usage reports that did not fit in its response. -/
+  | sentRemaining (x : RemainingReports)
+  /-- The UP function calculates the usage of a Credit Pool. -/
+  | countsPool (x : PoolCounted)
+  /-- The CP function resumes a measurement with its last request. -/
+  | resumesUrr (x : UrrResumed)
+  /-- The CP function gives a limit for a Credit Pool. -/
+  | givesPoolQuota (x : PoolQuota)
+  /-- A downlink packet comes that is buffered, or discarded. -/
+  | seesArrival (x : DownlinkArrival)
+  /-- The UP function reports a downlink packet after a delay. -/
+  | delaysNotification (x : NotificationDelayed)
+  /-- The UP function applies gating control to a packet. -/
+  | usesGate (x : GateUsed)
+  /-- The UP function enforces a bit rate. -/
+  | usesRate (x : RateUsed)
+  /-- The CP function gives precedences to the PDRs of PCC rules. -/
+  | mapsPrecedences (x : PrecedencesMapped)
+  /-- The CP function creates URRs for its keys. -/
+  | measuresKeys (x : KeysMeasured)
+  /-- The UP function reports the start or stop of an application. -/
+  | reportsApplication (x : ApplicationReport)
+  /-- Whether a PDR is active. -/
+  | statusOfPdr (x : PdrStatus)
+  /-- The UP function counts a packet against a packet rate. -/
+  | limitsPacket (x : PacketLimited)
+  /-- The UP function handles a packet by the Packet Rate Status or the Packet Rate. -/
+  | usesRateStatus (x : RateStatusUsed)
+  /-- The UPF compares a downlink Ethernet packet with an Ethernet PDU Session Information. -/
+  | comparesSessionTraffic (x : SessionTraffic)
+  /-- The UPF compares a VLAN tag with the one of a filter. -/
+  | comparesTag (x : TagCompared)
+  /-- The UPF checks the outer VLAN tag of a packet. -/
+  | checksTag (x : TagAllowed)
+  /-- How many usage reports do not fit in the response to the last request. -/
+  | leavesReports (n : Nat)
 deriving DecidableEq
 
 instance : Said PfcpAct where
@@ -966,6 +2014,43 @@ instance : Said PfcpAct where
     | .learnsInspection .. => "PFCP learns packet inspection"
     | .inspects .. => "PFCP inspects packets"
     | .sliceTimerIs .. => "PFCP has a new inactivity timer"
+    | .handles .. => "PFCP handles rules this way"
+    | .wants .. => "PFCP wants this from its rules"
+    | .sessionStandsFor .. => "PFCP set up a session for this"
+    | .looksUpPdr .. => "PFCP looks up a PDR"
+    | .comparesPacket .. => "PFCP compares a packet with a PDR"
+    | .treatsPacket .. => "PFCP treats a packet"
+    | .comparesSessions .. => "PFCP has two sessions"
+    | .correlatesQers .. => "PFCP correlates QERs"
+    | .writesFilter .. => "PFCP writes a packet filter"
+    | .usesFilter .. => "PFCP uses a packet filter"
+    | .looksForApplication .. => "PFCP looks for an application"
+    | .reachesLimit .. => "PFCP reaches a limit"
+    | .handlesWithoutQuota .. => "PFCP has no quota left"
+    | .metersTime .. => "PFCP meters time"
+    | .movesThreshold .. => "PFCP passes a monitoring time"
+    | .limitsReports .. => "PFCP limits its usage reports"
+    | .goesOnAfterReport .. => "PFCP goes on after a usage report"
+    | .takesLimit .. => "PFCP takes a new limit"
+    | .findsUsage .. => "PFCP finds a reason to report usage"
+    | .sentRemaining .. => "PFCP sent the remaining usage reports"
+    | .countsPool .. => "PFCP counts a credit pool"
+    | .resumesUrr .. => "PFCP resumes a measurement"
+    | .givesPoolQuota .. => "PFCP gives a pool quota"
+    | .seesArrival .. => "PFCP sees downlink data"
+    | .delaysNotification .. => "PFCP delays a notification"
+    | .usesGate .. => "PFCP applies a gate"
+    | .usesRate .. => "PFCP enforces a bit rate"
+    | .mapsPrecedences .. => "PFCP maps precedences"
+    | .measuresKeys .. => "PFCP measures by key"
+    | .reportsApplication .. => "PFCP reports an application"
+    | .statusOfPdr .. => "PFCP has a PDR with this status"
+    | .limitsPacket .. => "PFCP limits the packet rate"
+    | .usesRateStatus .. => "PFCP uses a packet rate status"
+    | .comparesSessionTraffic .. => "PFCP compares an Ethernet packet"
+    | .comparesTag .. => "PFCP compares a VLAN tag"
+    | .checksTag .. => "PFCP checks an allowed tag"
+    | .leavesReports .. => "PFCP has more usage reports than fit"
   data
     | .configured c => join [pack c]
     | .restarted startTime => join [pack startTime]
@@ -1063,6 +2148,43 @@ instance : Said PfcpAct where
     | .learnsInspection w => join [pack w]
     | .inspects b => join [pack b]
     | .sliceTimerIs seconds => join [pack seconds]
+    | .handles d known done => join [pack d, pack known, pack done]
+    | .wants g ids value => join [pack g, pack ids, pack value]
+    | .sessionStandsFor epc x => join [pack epc, pack x]
+    | .looksUpPdr x => join [pack x]
+    | .comparesPacket x => join [pack x]
+    | .treatsPacket x => join [pack x]
+    | .comparesSessions x => join [pack x]
+    | .correlatesQers x => join [pack x]
+    | .writesFilter x => join [pack x]
+    | .usesFilter x => join [pack x]
+    | .looksForApplication x => join [pack x]
+    | .reachesLimit x => join [pack x]
+    | .handlesWithoutQuota x => join [pack x]
+    | .metersTime x => join [pack x]
+    | .movesThreshold x => join [pack x]
+    | .limitsReports x => join [pack x]
+    | .goesOnAfterReport x => join [pack x]
+    | .takesLimit x => join [pack x]
+    | .findsUsage x => join [pack x]
+    | .sentRemaining x => join [pack x]
+    | .countsPool x => join [pack x]
+    | .resumesUrr x => join [pack x]
+    | .givesPoolQuota x => join [pack x]
+    | .seesArrival x => join [pack x]
+    | .delaysNotification x => join [pack x]
+    | .usesGate x => join [pack x]
+    | .usesRate x => join [pack x]
+    | .mapsPrecedences x => join [pack x]
+    | .measuresKeys x => join [pack x]
+    | .reportsApplication x => join [pack x]
+    | .statusOfPdr x => join [pack x]
+    | .limitsPacket x => join [pack x]
+    | .usesRateStatus x => join [pack x]
+    | .comparesSessionTraffic x => join [pack x]
+    | .comparesTag x => join [pack x]
+    | .checksTag x => join [pack x]
+    | .leavesReports n => join [pack n]
   ofWords w o :=
     let l := partsOf o
     match w with
@@ -1162,6 +2284,43 @@ instance : Said PfcpAct where
     | "PFCP learns packet inspection" => some (.learnsInspection (part l 0))
     | "PFCP inspects packets" => some (.inspects (part l 0))
     | "PFCP has a new inactivity timer" => some (.sliceTimerIs (part l 0))
+    | "PFCP handles rules this way" => some (.handles (part l 0) (part l 1) (part l 2))
+    | "PFCP wants this from its rules" => some (.wants (part l 0) (part l 1) (part l 2))
+    | "PFCP set up a session for this" => some (.sessionStandsFor (part l 0) (part l 1))
+    | "PFCP looks up a PDR" => some (.looksUpPdr (part l 0))
+    | "PFCP compares a packet with a PDR" => some (.comparesPacket (part l 0))
+    | "PFCP treats a packet" => some (.treatsPacket (part l 0))
+    | "PFCP has two sessions" => some (.comparesSessions (part l 0))
+    | "PFCP correlates QERs" => some (.correlatesQers (part l 0))
+    | "PFCP writes a packet filter" => some (.writesFilter (part l 0))
+    | "PFCP uses a packet filter" => some (.usesFilter (part l 0))
+    | "PFCP looks for an application" => some (.looksForApplication (part l 0))
+    | "PFCP reaches a limit" => some (.reachesLimit (part l 0))
+    | "PFCP has no quota left" => some (.handlesWithoutQuota (part l 0))
+    | "PFCP meters time" => some (.metersTime (part l 0))
+    | "PFCP passes a monitoring time" => some (.movesThreshold (part l 0))
+    | "PFCP limits its usage reports" => some (.limitsReports (part l 0))
+    | "PFCP goes on after a usage report" => some (.goesOnAfterReport (part l 0))
+    | "PFCP takes a new limit" => some (.takesLimit (part l 0))
+    | "PFCP finds a reason to report usage" => some (.findsUsage (part l 0))
+    | "PFCP sent the remaining usage reports" => some (.sentRemaining (part l 0))
+    | "PFCP counts a credit pool" => some (.countsPool (part l 0))
+    | "PFCP resumes a measurement" => some (.resumesUrr (part l 0))
+    | "PFCP gives a pool quota" => some (.givesPoolQuota (part l 0))
+    | "PFCP sees downlink data" => some (.seesArrival (part l 0))
+    | "PFCP delays a notification" => some (.delaysNotification (part l 0))
+    | "PFCP applies a gate" => some (.usesGate (part l 0))
+    | "PFCP enforces a bit rate" => some (.usesRate (part l 0))
+    | "PFCP maps precedences" => some (.mapsPrecedences (part l 0))
+    | "PFCP measures by key" => some (.measuresKeys (part l 0))
+    | "PFCP reports an application" => some (.reportsApplication (part l 0))
+    | "PFCP has a PDR with this status" => some (.statusOfPdr (part l 0))
+    | "PFCP limits the packet rate" => some (.limitsPacket (part l 0))
+    | "PFCP uses a packet rate status" => some (.usesRateStatus (part l 0))
+    | "PFCP compares an Ethernet packet" => some (.comparesSessionTraffic (part l 0))
+    | "PFCP compares a VLAN tag" => some (.comparesTag (part l 0))
+    | "PFCP checks an allowed tag" => some (.checksTag (part l 0))
+    | "PFCP has more usage reports than fit" => some (.leavesReports (part l 0))
     | _ => none
 
 /-! ## Writing messages -/

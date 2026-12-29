@@ -142,7 +142,7 @@ def procedureStarts (s : PfcpStep) : List ProcedureStart := match s.happens with
 
 /-- Either function may send Heartbeat Requests, set up an association and update it; the CP function may provision PFDs, release the association, and establish PFCP sessions. -/
 abbrev mayStartProcedures : Rule ProcedureStart where
-  sources := [⟨"29.244", "6.2.2.2"⟩, ⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "6.2.6.1"⟩, ⟨"29.244", "6.2.7.1"⟩, ⟨"29.244", "6.2.8.1"⟩, ⟨"29.244", "5.8.2"⟩]
+  sources := [⟨"29.244", "6.2.2.2"⟩, ⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "6.2.6.1"⟩, ⟨"29.244", "6.2.7.1"⟩, ⟨"29.244", "6.2.8.1"⟩, ⟨"29.244", "5.8.2"⟩, ⟨"29.244", "5.2.1A.4"⟩]
   strength := .may
   actors := ["CP function", "UP function"]
   applies x := (x.side, x.request) ∈ mayStart
@@ -337,7 +337,7 @@ def successLetsTheProcedureGoOn.watch : Watch successLetsTheProcedureGoOn where 
 
 /-- After a response with the cause "Request partially accepted", 3, the CP function behaves as 5.42 says for PFDs, and as 5.2.9 says for the establishment or the modification of a session if it had announced the PSUCC feature. -/
 abbrev partialSuccessHasItsClause : Rule ResponseTaken where
-  sources := [⟨"29.244", "6.2.5.2"⟩, ⟨"29.244", "6.3.2.2"⟩, ⟨"29.244", "6.3.3.2"⟩]
+  sources := [⟨"29.244", "6.2.5.2"⟩, ⟨"29.244", "6.3.2.2"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "5.2.9"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := (x.request = .pfdManagementRequest ∨ x.request ∈ [.sessionEstablishmentRequest, .sessionModificationRequest] ∧ x.partialAnnounced = true) ∧ x.cause = 3 ∧ x.asPartial.isSome = true

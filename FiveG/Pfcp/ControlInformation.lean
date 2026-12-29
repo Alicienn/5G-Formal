@@ -23,12 +23,12 @@ def capabilitySupports (s : PfcpStep) : List CapabilitySupport := match s.happen
   | .acts n (.supports c b) => (s.before.node n).config.toList.map fun k => ⟨k.side, k.loadControl, k.overloadControl, c, b⟩
   | _ => []
 
-/-- What a node may do without: load control, overload control, the PFD Management procedure, the Enhanced PFCP Association Release, the Activation and Deactivation of Pre-defined PDRs, the UE IP Address Usage Reporting; and a UP function also the allocation of UE IP addresses and Framed Routing. -/
+/-- What a node may do without: load control, overload control, the PFD Management procedure, the Enhanced PFCP Association Release, the Activation and Deactivation of Pre-defined PDRs, the UE IP Address Usage Reporting, the PFD Enhancement, Reflective QoS, the Deferred PDR activation and deactivation, Ethernet PDU sessions; and a UP function also the allocation of UE IP addresses and Framed Routing. -/
 abbrev featuresAreOptional : Rule CapabilitySupport where
-  sources := [⟨"29.244", "6.2.3.1"⟩, ⟨"29.244", "6.2.4.1"⟩, ⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.16"⟩, ⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.19"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.2"⟩]
+  sources := [⟨"29.244", "6.2.3.1"⟩, ⟨"29.244", "6.2.4.1"⟩, ⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.16"⟩, ⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.19"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.2"⟩, ⟨"29.244", "5.2.1A.4"⟩, ⟨"29.244", "5.2.5.3"⟩, ⟨"29.244", "5.4.14"⟩, ⟨"29.244", "5.13.1"⟩]
   strength := .may
   actors := ["CP function", "UP function"]
-  applies x := x.capability ∈ [.loadControl, .overloadControl, .pfdManagement, .enhancedRelease, .predefinedPdrs, .addressUsageReporting] ∨ x.side = .up ∧ x.capability ∈ [.addressesByUp, .framedRouting]
+  applies x := x.capability ∈ [.loadControl, .overloadControl, .pfdManagement, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .multipleValuePfds, .reflectiveQos, .deferredPdrs, .ethernetSessions] ∨ x.side = .up ∧ x.capability ∈ [.addressesByUp, .framedRouting]
   demands x := x.supported = false
   respected := { side := .up, capability := .loadControl, supported := false }
   broken := { side := .up, capability := .loadControl, supported := true }

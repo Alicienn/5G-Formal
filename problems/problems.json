@@ -505,6 +505,343 @@
   "why": ""
  },
  {
+  "id": "23.122/22",
+  "kind": "contradiction",
+  "clauses": [
+   "23.122 3.10.2"
+  ],
+  "problem": "Of the five parallel items stored from the USIM when it is inserted, the fourth, the applicability of the lists provided by a VPLMN, has the condition that the item is stored in the ME; the four others say that none is stored. As written, an ME without the indication never takes it from the USIM unless the SUPI differs.",
+  "quotes": [
+   [
+    "23.122 3.10.2",
+    "VPLMN' is stored in the non-volatile memory of the ME; or"
+   ]
+  ],
+  "reading": "The condition is read as in the parallel items: no indication is stored.",
+  "rules": [
+   "FiveG.NetworkSelection.storedAtInsertion"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/23",
+  "kind": "reference",
+  "clauses": [
+   "23.122 3.10.3",
+   "23.122 3.10.2"
+  ],
+  "problem": "For the storage, update and deletion of the information on disaster roaming in EPS, the text refers to 3.10.1, which says nothing of it; the description is in 3.10.2.",
+  "quotes": [
+   [
+    "23.122 3.10.3",
+    "and deletion, follows the description in clause 3.10.1"
+   ]
+  ],
+  "reading": "The rules of 3.10.2 are applied.",
+  "rules": [
+   "FiveG.NetworkSelection.disasterInformationStored",
+   "FiveG.NetworkSelection.storedAtInsertion"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/24",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 3.10.2",
+   "23.122 3.10.3"
+  ],
+  "problem": "The access identities or classes that exempt from the random wait differ without reason given: 1, 2, 12, 13, 14 for disaster roaming, 1, 2 and 11 to 15 for the return, access classes 11 to 15 for the return in EPS, and none for disaster roaming in EPS.",
+  "quotes": [
+   [
+    "23.122 3.10.2",
+    "access identity 1, 2, 12, 13, or 14 and the configured access identity is invalid"
+   ],
+   [
+    "23.122 3.10.2",
+    "access identity 1, 2, 11, 12, 13, 14, or 15 and the access"
+   ]
+  ],
+  "reading": "Each case is stated as written.",
+  "rules": [
+   "FiveG.NetworkSelection.waitTimerStarted"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/25",
+  "kind": "contradiction",
+  "clauses": [
+   "23.122 3.5",
+   "23.122 4.9.4"
+  ],
+  "problem": "In limited service state in SNPN access operation mode, 3.5 excepts only the initial registration for emergency services from the ban on LR requests, while 3.5 itself allows SNPN selection for onboarding services in item b and 4.9.4 excepts the registration for these services.",
+  "quotes": [
+   [
+    "23.122 3.5",
+    "no LR requests are made until a valid entry of the \"list of subscriber data\""
+   ],
+   [
+    "23.122 4.9.4",
+    "performs registration for onboarding services in SNPN, no further attempts at registration"
+   ]
+  ],
+  "reading": "The registration for onboarding services is left out of the ban of 3.5.",
+  "rules": [
+   "FiveG.NetworkSelection.noLrInLimitedService",
+   "FiveG.NetworkSelection.noFurtherRegistration"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/26",
+  "kind": "contradiction",
+  "clauses": [
+   "23.122 3.5",
+   "23.122 4.9.4"
+  ],
+  "problem": "To leave SNPN access operation mode for an emergency call, 3.5 asks that the phone has determined an available PLMN that supports emergency services; 4.9.4 asks for the same behaviour without this condition.",
+  "quotes": [
+   [
+    "23.122 3.5",
+    "the MS determines that there is an available PLMN supporting emergency services"
+   ],
+   [
+    "23.122 4.9.4",
+    "there is no available SNPN supporting emergency services, the MS shall stop operating"
+   ]
+  ],
+  "reading": "The condition is required, except in the state \"No SIM\" of 4.9.4.",
+  "rules": [
+   "FiveG.NetworkSelection.leavesSnpnModeForCall"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/27",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 3.9",
+   "23.122 4.9.3.1.1"
+  ],
+  "problem": "By 3.9 item c, a phone that supports access using credentials from a credentials holder selects an SNPN that supports this access. The last step of 4.9.3.1.1 lets it select an SNPN that only allows registration attempts from phones not configured for it, without asking for the indication that this access is supported.",
+  "quotes": [
+   [
+    "23.122 3.9",
+    "an SNPN which supports access using credentials from a credentials holder"
+   ],
+   [
+    "23.122 4.9.3.1.1",
+    "does not broadcast a GIN which is included in the credentials holder controlled prioritized list"
+   ]
+  ],
+  "reading": "The last step does not ask for the indication.",
+  "rules": [
+   "FiveG.NetworkSelection.snpnIsCandidate",
+   "FiveG.NetworkSelection.whichSnpnIsSelected"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/28",
+  "kind": "gap",
+  "clauses": [
+   "23.122 4.9.3.1.1",
+   "23.122 4.9.3.2.1"
+  ],
+  "problem": "The last step for SNPNs in no selection parameters excludes, in automatic selection, those that broadcast a GIN of the list of GINs; the parallel step of user reselection has no such exclusion.",
+  "quotes": [
+   [
+    "23.122 4.9.3.1.1",
+    "does not broadcast a GIN which is included in the credentials holder controlled prioritized list"
+   ]
+  ],
+  "reading": "Each procedure is stated as written.",
+  "rules": [
+   "FiveG.NetworkSelection.snpnIsCandidate"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/29",
+  "kind": "gap",
+  "clauses": [
+   "23.122 4.9.3.1.1"
+  ],
+  "problem": "What to do when no SNPN is available and allowable, and after failed registrations, is said only for SNPNs identified by an SNPN identity in an entry of the \"list of subscriber data\"; nothing is said for a phone that uses the PLMN subscription, or SNPNs reached by a GIN.",
+  "quotes": [],
+  "reading": "The rules concern the SNPNs of the list, as written.",
+  "rules": [
+   "FiveG.NetworkSelection.noSnpnService",
+   "FiveG.NetworkSelection.failedSnpnAgain"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/30",
+  "kind": "wording",
+  "clauses": [
+   "23.122 4.9.3.1.1",
+   "23.122 4.9.3.2.1"
+  ],
+  "problem": "The second condition for selecting an entry or the PLMN subscription begins with \"zero or more entries\", which is always true.",
+  "quotes": [
+   [
+    "23.122 4.9.3.1.1",
+    "there is zero or more entries in the \"list of subscriber data\""
+   ]
+  ],
+  "reading": "The part that is always true is left out.",
+  "rules": [
+   "FiveG.NetworkSelection.subscriptionSelected"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/31",
+  "kind": "reference",
+  "clauses": [
+   "23.122 4.9.3.1.4"
+  ],
+  "problem": "For the manual selection of an SNPN for onboarding services, the phone may tell the user which SNPNs are in the ordinary lists of forbidden SNPNs, although the sentence before speaks of the lists for onboarding services, the only ones that count here.",
+  "quotes": [
+   [
+    "23.122 4.9.3.1.4",
+    "The MS may indicate to the user whether the available SNPNs are present"
+   ]
+  ],
+  "reading": "The option is stated for the lists that the text names.",
+  "rules": [
+   "FiveG.NetworkSelection.snpnListsMayBeShown"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/32",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 4.9.3.0"
+  ],
+  "problem": "In the conditions that remove an SNPN from its list, the condition that EAP-AKA' or 5G AKA was performed in the selected SNPN can bind only the removal of the USIM, or also the update of the entry.",
+  "quotes": [
+   [
+    "23.122 4.9.3.0",
+    "identifying the SNPN is updated or the USIM is removed if:"
+   ]
+  ],
+  "reading": "It binds only the removal of the USIM.",
+  "rules": [
+   "FiveG.NetworkSelection.snpnReleasedFromList"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/33",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 4.9.4"
+  ],
+  "problem": "The state without a selected SNPN is reached if a refusal was received for each entry whose SNPN is available. If no such SNPN is available, the condition holds with no refusal at all, and a phone out of coverage would stop every registration until it is switched off and on.",
+  "quotes": [
+   [
+    "23.122 4.9.4",
+    "such that an SNPN with the SNPN identity of the entry or an equivalent SNPN"
+   ]
+  ],
+  "reading": "The event has to say that authentication failed or a refusal was received.",
+  "rules": [
+   "FiveG.NetworkSelection.noSimStateReached"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/34",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 4.9.3.3"
+  ],
+  "problem": "In the case for an emergency PDU session, the sentence that allows SNPN selection after its release follows the condition that the validity information is no longer met; it is unclear whether it also covers the other changes.",
+  "quotes": [
+   [
+    "23.122 4.9.3.3",
+    "after the emergency PDU session is released"
+   ]
+  ],
+  "reading": "It covers all the changes of the clause.",
+  "rules": [
+   "FiveG.NetworkSelection.localizedSelection"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/35",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 4.5.3"
+  ],
+  "problem": "Item ix speaks of a periodic timer that is not running because of the strictly periodic registration, although this feature keeps the timer running in connected mode; the case meant is probably a timer that expired there.",
+  "quotes": [
+   [
+    "23.122 4.5.3",
+    "If periodic timer is not running due to Strictly periodic registration feature"
+   ]
+  ],
+  "reading": "The case is stated in the words of the text.",
+  "rules": [
+   "FiveG.NetworkSelection.periodicTimerStarts"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/36",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.122 A"
+  ],
+  "problem": "Under a heading of guidance, the annex says that new operators shall not use 0 as third digit of the MNC.",
+  "quotes": [
+   [
+    "23.122 A",
+    "as an existing operator shall not use a 3rd digit of 0"
+   ]
+  ],
+  "reading": "It is stated as a demand on the operators.",
+  "rules": [
+   "FiveG.NetworkSelection.noZeroForNewOperators"
+  ],
+  "found_by": "author, 23.122",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.501/1",
   "kind": "gap",
   "clauses": [
@@ -4247,8 +4584,7 @@
   ],
   "reading": "Recommended for an establishment and for a modification.",
   "rules": [
-   "FiveG.Pfcp.establishmentShouldBeAcceptedInPart",
-   "FiveG.Pfcp.modificationIsAcceptedInPart"
+   "FiveG.Pfcp.requestShouldBeAcceptedInPart"
   ],
   "found_by": "author, 29.244",
   "check": "rejected",
@@ -4271,7 +4607,7 @@
   "reading": "The rejection holds for an unknown rule, partial acceptance for the other failures.",
   "rules": [
    "FiveG.Pfcp.unknownRuleIsRefused",
-   "FiveG.Pfcp.modificationIsAcceptedInPart"
+   "FiveG.Pfcp.requestShouldBeAcceptedInPart"
   ],
   "found_by": "author, 29.244",
   "check": "confirmed",
@@ -4584,6 +4920,322 @@
   "found_by": "author, 29.244",
   "check": "confirmed",
   "why": "5.3.4.1 and the title of 5.3.4 say PFCP-u tunnel while 5.3.4.2 says Sx-u tunnel in the FAR bullet, 5.3.1 and 5.3.3.2 say Sx-u and N4-u; 5.3.5.1 reads one one N4-u tunnel and 5.3.3.2 writes the PDU session of the PDN connection for 5GC; slips that mislead nobody."
+ },
+ {
+  "id": "29.244/43",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 5.2.1",
+   "29.244 5.4.15.3"
+  ],
+  "problem": "The QER Correlation ID is only for the APN-AMBR in 5.2.1; the APN rate control needs it too, to join the QERs of all the PDN connections to one APN.",
+  "quotes": [
+   [
+    "29.244 5.2.1",
+    "shall be only used to enforce the APN-AMBR when the UE is in EPC"
+   ],
+   [
+    "29.244 5.4.15.3",
+    "to the same APN, using the QER Correlation ID"
+   ]
+  ],
+  "reading": "The Correlation ID is for what is counted for the whole APN: the APN-AMBR or the APN rate control.",
+  "rules": [
+   "FiveG.Pfcp.correlationIsForAnApn",
+   "FiveG.Pfcp.packetRateHasItsQer"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/44",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 5.2.1",
+   "29.244 5.2.3.1"
+  ],
+  "problem": "A PDR points to one or more FARs in 5.2.1, and to one and only one in 5.2.3.1; with a MAR, to none directly.",
+  "quotes": [
+   [
+    "29.244 5.2.1",
+    "one or more FARs, which contains instructions"
+   ],
+   [
+    "29.244 5.2.3.1",
+    "one and only one FAR for each PDR"
+   ]
+  ],
+  "reading": "One FAR, or a MAR in its place.",
+  "rules": [
+   "FiveG.Pfcp.pdrHasOneFar"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/45",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 5.2.2.2.1",
+   "29.244 5.2.2.3.1"
+  ],
+  "problem": "A quota without a threshold makes the UP function also generate a usage report, whatever the triggers, in 5.2.2.2.1; in 5.2.2.3.1 it reports only if the reporting trigger of the quota is set.",
+  "quotes": [
+   [
+    "29.244 5.2.2.2.1",
+    "if no Volume Threshold is provisioned, to also generate a usage report"
+   ],
+   [
+    "29.244 5.2.2.3.1",
+    "generate the relevant usage report if the corresponding reporting trigger(s)"
+   ]
+  ],
+  "reading": "The report depends on the trigger.",
+  "rules": [
+   "FiveG.Pfcp.limitIsReportedByItsTrigger"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/46",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.4.10"
+  ],
+  "problem": "The CP function is to provision the Volume (or Time) Quota twice: the second time, for a quota threshold, the Volume (or Time) Threshold is meant.",
+  "quotes": [
+   [
+    "29.244 5.4.10",
+    "with the Volume (or Time) Quota if a quota threshold was received from the OCS"
+   ]
+  ],
+  "reading": "The second one is the threshold.",
+  "rules": [
+   "FiveG.Pfcp.quotaIsProvisioned"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/47",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.2.7.1"
+  ],
+  "problem": "One Steering Mode has two names in the same clause, Load Balancing and Load Sharing.",
+  "quotes": [
+   [
+    "29.244 5.2.7.1",
+    "when the Steering Mode is set to \"Load Sharing\""
+   ]
+  ],
+  "reading": "The two are the same mode.",
+  "rules": [
+   "FiveG.Pfcp.marOptionsNeedTheirCondition"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/48",
+  "kind": "reference",
+  "clauses": [
+   "29.244 5.13.4"
+  ],
+  "problem": "The clause on bidirectional Ethernet filters refers to clause 5.13.A, which does not exist: 5.13.3A is meant.",
+  "quotes": [
+   [
+    "29.244 5.13.4",
+    "SDF Filters in clause 5.13.A shall also apply"
+   ]
+  ],
+  "reading": "5.13.3A.",
+  "rules": [
+   "FiveG.Pfcp.macAddressesAreSetAsDownlink"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/49",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 5.4.11"
+  ],
+  "problem": "The report of the stop has the Application Instance Identifier if an Application Identifier was given at the start. It is always given; the Application Instance Identifier is probably meant.",
+  "quotes": [
+   [
+    "29.244 5.4.11",
+    "if an Application Identifier was provided when reporting the start of the application"
+   ]
+  ],
+  "reading": "The instance identifier is asked for if one was given at the start.",
+  "rules": [
+   "FiveG.Pfcp.applicationReportSaysWhatWasDetected"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/50",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 5.4.11",
+   "29.244 7.5.8.3"
+  ],
+  "problem": "The IP address of the UE and the Network Instance are to be in the Application Detection Information according to 5.4.11; in the table they are elements of the Usage Report itself.",
+  "quotes": [
+   [
+    "29.244 5.4.11",
+    "the following information in the Application Detection Information in the Usage Report"
+   ],
+   [
+    "29.244 7.5.8.3",
+    "no UE IP address was provisioned in the PDI. See NOTE 1"
+   ]
+  ],
+  "reading": "Either place is accepted.",
+  "rules": [
+   "FiveG.Pfcp.applicationReportSaysWhatWasDetected"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/51",
+  "kind": "gap",
+  "clauses": [
+   "29.244 5.4.14"
+  ],
+  "problem": "The six cases compare the Activation Time with the Deactivation Time by before and after only: when both are the same, nothing says whether the PDR ends up active.",
+  "quotes": [
+   [
+    "29.244 5.4.14",
+    "the Activation Time occurs before the Deactivation Time"
+   ]
+  ],
+  "reading": "Nothing is asked when both times are equal.",
+  "rules": [
+   "FiveG.Pfcp.pdrIsActiveByItsTimes"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/52",
+  "kind": "gap",
+  "clauses": [
+   "29.244 5.2.2.2.2",
+   "29.244 8.2.25"
+  ],
+  "problem": "The credit pool is used when the Credit Pool feature is supported, but no feature flag has this name.",
+  "quotes": [
+   [
+    "29.244 5.2.2.2.2",
+    "when the Credit Pool feature is supported"
+   ]
+  ],
+  "reading": "The rules apply when the CP function handles a credit pool.",
+  "rules": [
+   "FiveG.Pfcp.creditPoolHasItsUrr"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/53",
+  "kind": "gap",
+  "clauses": [
+   "29.244 5.4.14",
+   "29.244 5.2.1A.4",
+   "29.244 5.2.2.2.1",
+   "29.244 8.2.58"
+  ],
+  "problem": "DPDRA, PFDE and NSPOC may be used when both functions support them, but only the UP function has a flag for them: it cannot know whether the CP function does.",
+  "quotes": [
+   [
+    "29.244 5.4.14",
+    "If the feature DPDRA is supported in both CP function and UP function"
+   ],
+   [
+    "29.244 5.2.1A.4",
+    "When the feature is supported in both the CP function and UP function"
+   ],
+   [
+    "29.244 5.2.2.2.1",
+    "NSPOC feature is supported by the CP and UP functions"
+   ]
+  ],
+  "reading": "Only the flag of the UP function is checked.",
+  "rules": [
+   "FiveG.Pfcp.deferredTimesNeedTheFeature",
+   "FiveG.Pfcp.multipleValuesNeedTheFeature",
+   "FiveG.Pfcp.pauseFlagsNeedTheFeature"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/54",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.5.7.1",
+   "29.244 5.4.15.2"
+  ],
+  "problem": "The Packet Rate Status Report depends on the CIOT feature of the UP function in the table; the clause on packet rate enforcement asks for it whenever the CP function has requested it.",
+  "quotes": [
+   [
+    "29.244 7.5.7.1",
+    "when the PFCP session is released and the UP function supports CIOT feature"
+   ],
+   [
+    "29.244 5.4.15.2",
+    "If the CP function has requested to report the rate control status"
+   ]
+  ],
+  "reading": "As the clause says: whenever it was requested.",
+  "rules": [
+   "FiveG.Pfcp.rateStatusIsReportedAtRelease"
+  ],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/55",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.2.2.2.1",
+   "29.244 5.2.4.1"
+  ],
+  "problem": "Typing errors: NOTE 6 has a Volume Threshold and a Volume Threshold, where one is the quota; the MT-SDT is once written MD-SDT.",
+  "quotes": [
+   [
+    "29.244 5.2.2.2.1",
+    "both a Volume (or Time) Threshold and a Volume (or Time) Threshold"
+   ],
+   [
+    "29.244 5.2.4.1",
+    "the SMF may provide the MD-SDT (Mobile Terminated Small Data Transmission) Control Information"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 5.2, 5.4 and 5.13",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "29.281/1",

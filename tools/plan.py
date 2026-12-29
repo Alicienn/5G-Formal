@@ -3,6 +3,7 @@
     python tools/plan.py show            sizes, tests and progress of every package, in order
     python tools/plan.py show <id>       one package: its specifications, its tests, and the clauses they cite
     python tools/plan.py draw <id> <n>   the tests of a checkpoint, drawn with a fixed seed: fewer than n when there are fewer
+    python tools/plan.py left            the clauses with a "shall", "should" or "may" that no rule cites, in each specification that has rules
     python tools/plan.py check           fail unless every clause and every usable test is in exactly one package
 
 plan/packages.json, in order. `specs` and `tests` are patterns: `24.501` a whole specification, `24.501:6` a clause and those under it,
@@ -89,10 +90,17 @@ def draw(pid, n):
     return mine if len(mine) <= n else sorted(random.Random(pid).sample(mine, n))
 
 
+def left():
+    """{ts: [clause]} for each specification that has rules: the clauses with a demand in their words that no rule cites."""
+    cited = collections.defaultdict(set); [cited[ts].add(c) for e in status.load(status.STATUS / "evidence.json", {}).values() for ts, c in e["sources"]]
+    return {ts: [c for c, x in status.tree(ts).items() if c not in cited[ts] and re.search(r"\b(shall|should|may)\b", text(x))] for ts in sorted(cited)}
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("cmd", choices=["show", "draw", "check"]); a.add_argument("id", nargs="?"); a.add_argument("n", nargs="?", type=int, default=50)
+    a.add_argument("cmd", choices=["show", "draw", "check", "left"]); a.add_argument("id", nargs="?"); a.add_argument("n", nargs="?", type=int, default=50)
     o = a.parse_args(); sys.stdout.reconfigure(encoding="utf-8"); ps = load()["packages"]
+    if o.cmd == "left": return [print(f"{ts}: {len(v)}  {', '.join(v)}") for ts, v in left().items() if not o.id or ts == o.id]
     if o.id and o.id not in [p["id"] for p in ps]: sys.exit(f"unknown package {o.id}")
     if o.cmd == "check": bad = list(problems()); print(*bad[:40] or ["ok" if status.has_text() else "ok for the clauses; the tests were not checked, the text is not here"], sep="\n"); sys.exit(bool(bad))
     if not status.has_text(): sys.exit("this needs the text of the specifications: see `Rebuild everything` in README.md")

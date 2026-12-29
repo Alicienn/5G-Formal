@@ -74,32 +74,33 @@ abbrev nonLspTimer : Rule SearchTimer where
   broken_ok := by decide +kernel
 def nonLspTimer.watch : Watch nonLspTimer where read := carried "applies the timer T"
 
-/-- The least and the greatest value of a timer or of a duration, in seconds. The maximum possible value of T is 8 hours, or 240 hours for a phone that supports EC-GSM-IoT, Category M1 or Category NB1. The averaging window is shorter than TSENSE. -/
-def TimerValue.bounds (t : TimerValue) : Option (Nat × Nat) :=
-  if [timerTd, timerTe, timerTf, timerTg, timerTh].contains t.timer then some (0, if t.iot then 864000 else 28800)
-  else if [timerTs, timerTl].contains t.timer then some (0, 86400)
-  else if t.timer = timerTsense then some (120, t.limit)
-  else if t.timer = averagingWindow then some (0, t.limit - 1)
-  else if t.timer = areaPeriod then some (43200, 86400)
-  else if t.timer = emergencyListKept then some (0, 60)
+/-- The least and, if there is one, the greatest value of a timer or of a duration, in seconds. The maximum possible value of T is 8 hours, or 240 hours for a phone that supports EC-GSM-IoT, Category M1 or Category NB1. The averaging window is shorter than TSENSE. -/
+def TimerValue.bounds (t : TimerValue) : Option (Nat × Option Nat) :=
+  if [timerTd, timerTe, timerTf, timerTg, timerTh].contains t.timer then some (0, some (if t.iot then 864000 else 28800))
+  else if [timerTs, timerTl].contains t.timer then some (0, some (86400))
+  else if t.timer = timerTsense then some (120, some (t.limit))
+  else if t.timer = averagingWindow then some (0, some (t.limit - 1))
+  else if t.timer = areaPeriod then some (43200, some (86400))
+  else if t.timer = emergencyListKept then some (0, some (60))
+  else if t.timer = snpnForbiddenTimer then some (3600, none)
   else none
 
-/-- TD, TE, TF, TG and TH do not exceed the maximum possible value of the background scanning timer T: 8 hours, or 240 hours for a phone supporting EC-GSM-IoT, Category M1 or Category NB1. TS and TL do not exceed 24 hours. TSENSE is at least 2 minutes and at most the value applicable for T, and the averaging window is shorter than TSENSE. The lists of forbidden areas are deleted with a period of 12 to 24 hours, and the list of emergency call failures at the latest 60 seconds after the emergency call is no longer needed or is terminated. -/
+/-- TD, TE, TF, TG and TH do not exceed the maximum possible value of the background scanning timer T: 8 hours, or 240 hours for a phone supporting EC-GSM-IoT, Category M1 or Category NB1. TS and TL do not exceed 24 hours. TSENSE is at least 2 minutes and at most the value applicable for T, and the averaging window is shorter than TSENSE. The lists of forbidden areas are deleted with a period of 12 to 24 hours, and the list of emergency call failures at the latest 60 seconds after the emergency call is no longer needed or is terminated. The timer of the entries of the lists of temporarily forbidden SNPNs is not shorter than 60 minutes. -/
 abbrev timerBounds : Rule TimerValue where
-  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.4.3.5"⟩, ⟨"23.122", "4.4.4.2"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.4.3.5"⟩, ⟨"23.122", "4.4.4.2"⟩, ⟨"23.122", "3.2"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.bounds.isSome = true
-  demands x := (x.bounds.any fun b => decide (b.1 ≤ x.seconds) && decide (x.seconds ≤ b.2)) = true
+  demands x := (x.bounds.any fun b => decide (b.1 ≤ x.seconds) && b.2.all fun most => decide (x.seconds ≤ most)) = true
   respected := { timer := timerTe, seconds := 28800 }
   broken := { timer := timerTe, seconds := 28801 }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def timerBounds.watch : Watch timerBounds where read := carried "applies the timer value"
 
-/-- The number of entries that the phone can store is implementation specific but at least one, for the "forbidden PLMNs for GPRS service", for each list of PLMNs without a capability, and for the "PLMNs with associated access technology restrictions". -/
+/-- The number of entries that the phone can store is implementation specific but at least one, for the "forbidden PLMNs for GPRS service", for each list of PLMNs or SNPNs without a capability, and for the "PLMNs with associated access technology restrictions". -/
 abbrev roomInTheLists : Rule ListRoom where
-  sources := [⟨"23.122", "3.1"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.list ∈ forbiddenForGprs :: restrictedTechnologies :: capabilityLists.map (·.list)

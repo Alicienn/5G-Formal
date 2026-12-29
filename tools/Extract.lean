@@ -1,7 +1,7 @@
 import Lean
 /-! Lists the rules, the objects, the subjects and the settled pairs of the compiled library as JSON lines. A rule: name, sources, axioms, and the source ranges a reader must see.
 An object is any other declaration written in a file, except theorems, instances and the parts of a structure: name, documentation, place, shape.
-Run by tools/verify.py:  lake env lean --run tools/Extract.lean <module>... -/
+Run by tools/verify.py:  lake env lean --run tools/Extract.lean <i> <n> <module>...   It lists one declaration in n, from the i-th on: n processes share the work. -/
 open Lean Meta
 
 def moduleOf (env : Environment) (n : Name) : Option Name := do
@@ -105,17 +105,19 @@ def object (n : Name) (i : ConstantInfo) : MetaM (Option Json) := do
   return some <| Json.mkObj [("object", toJson n.toString), ("type", toJson isType), ("doc", toJson ((← findDocString? env n).getD "")),
     ("module", toJson ((moduleOf env n).get!.toString)), ("line", toJson r.range.pos.line), ("shape", toJson (← shape env n i))]
 
-unsafe def main (args : List String) : IO Unit := do
+unsafe def main (all : List String) : IO Unit := do
+  let i := all[0]!.toNat!; let n := all[1]!.toNat!; let args := all.drop 2
+  let share {α : Type} (a : Array α) : List α := (a.toList.zipIdx.filter fun x => x.2 % n == i).map (·.1)
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let env ← importModules ((args.map fun a => {module := a.toName : Import}).toArray) {} (loadExts := true)
   let names := env.constants.map₁.fold (init := #[]) fun a n i =>
     if (moduleOf env n).isSome && i.type.isAppOfArity `FiveG.Rule 1 && !n.isInternal then a.push n else a
-  for n in names.qsort (fun a b => a.toString < b.toString) do
+  for n in share (names.qsort fun a b => a.toString < b.toString) do
     let (j, _) ← (rule n).run'.toIO {fileName := "", fileMap := default} {env}
     IO.println j.compress
   let rest := env.constants.map₁.fold (init := #[]) fun a n i => if (moduleOf env n).isSome then a.push (n, i) else a
-  for (n, i) in rest.qsort (fun a b => a.1.toString < b.1.toString) do
+  for (n, i) in share (rest.qsort fun a b => a.1.toString < b.1.toString) do
     let (j, _) ← (object n i).run'.toIO {fileName := "", fileMap := default} {env}
     if let some j := j then IO.println j.compress
     if !n.isInternal && (i.type.isAppOf `FiveG.Subject || isPair i.type) then
