@@ -5817,11 +5817,391 @@
     "nfConsumerScope = ( \"NF-Instance:\" RWS nfinst"
    ]
   ],
-  "reading": "",
+  "reading": "The names of 5.2.3.2.9 are taken: its text and its examples have them too.",
   "rules": [
-   "FiveG.Sbi.controlScopeFitsTheSender"
+   "FiveG.Sbi.controlScopeFitsTheSender",
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
   ],
   "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/44",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 6.10.10.3",
+   "29.500 5.2.7.4"
+  ],
+  "problem": "An SCP that detects a loop shall reject the request by one clause, and should do so by the other.",
+  "quotes": [
+   [
+    "29.500 6.10.10.3",
+    "If present, the SCP shall reject the request"
+   ],
+   [
+    "29.500 5.2.7.4",
+    "it should reject the request with the HTTP status code"
+   ]
+  ],
+  "reading": "It is required of an SCP that has loop detection through the Via header enabled, and recommended otherwise.",
+  "rules": [
+   "FiveG.Sbi.failureGetsItsRejection",
+   "FiveG.Sbi.loopIsRejected"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/45",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 6.10.7",
+   "29.500 5.2.3.2.3"
+  ],
+  "problem": "The major version of the API, if higher than 1, shall be in 3gpp-Sbi-Callback by one clause, and should be there by the other.",
+  "quotes": [
+   [
+    "29.500 6.10.7",
+    "and the API major version if higher than 1"
+   ],
+   [
+    "29.500 5.2.3.2.3",
+    "should be present if the major version is higher than 1"
+   ]
+  ],
+  "reading": "It is required with indirect communication, and recommended otherwise.",
+  "rules": [
+   "FiveG.Sbi.callbackHeaderHasTheVersion",
+   "FiveG.Sbi.callbackHasTheVersion"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/46",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 6.10.3.4",
+   "29.500 6.10.5.1"
+  ],
+  "problem": "The NF Service Instance ID should be in 3gpp-Sbi-Producer-Id by one clause, which also covers indirect communication without delegated discovery; by the other, for this case, it shall be there.",
+  "quotes": [
+   [
+    "29.500 6.10.3.4",
+    "it should contain the NF Service Instance ID"
+   ],
+   [
+    "29.500 6.10.5.1",
+    "containing the NF Instance ID and the NF Service Instance ID"
+   ]
+  ],
+  "reading": "It is required without delegated discovery, and recommended with it.",
+  "rules": [
+   "FiveG.Sbi.producerIsNamed",
+   "FiveG.Sbi.producerIsNamedInDetail"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/47",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.10.2.4"
+  ],
+  "problem": "An SCP that forwards a request to another SCP sets :authority to the FQDN \"of the SCP\" with https: the next hop SCP is meant, as with http.",
+  "quotes": [
+   [
+    "29.500 6.10.2.4",
+    "or to the FQDN of the SCP (if the scheme is \"https\")."
+   ]
+  ],
+  "reading": "The authority is that of the next hop SCP.",
+  "rules": [
+   "FiveG.Sbi.uriIsThatOfTheHop"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/48",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.10.2.4"
+  ],
+  "problem": "\"f the pseudo target URI\" for \"if the pseudo target URI\".",
+  "quotes": [
+   [
+    "29.500 6.10.2.4",
+    "f the pseudo target URI for default subscription"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/49",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 6.10.2.4",
+   "29.500 6.10.2.5"
+  ],
+  "problem": "With delegated discovery the apiRoot of the target is included \"if available\"; without it, the authority and the prefix of a callback URI can be separated only if the prefix was received. If it was not, the prefix stays in the path, as Example 2 shows, although :path has to exclude it.",
+  "quotes": [
+   [
+    "29.500 6.10.2.4",
+    "shall behave assuming that there is no deployment specific string"
+   ]
+  ],
+  "reading": "A prefix that was not received is left in the path.",
+  "rules": [
+   "FiveG.Sbi.callbackPrefixIsNotGuessed",
+   "FiveG.Sbi.uriIsThatOfTheHop"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/50",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.10.12.3.4"
+  ],
+  "problem": "The target NF instance is said to be possibly selected or reselected by the target NF instance: the SCP in the target domain is meant.",
+  "quotes": [
+   [
+    "29.500 6.10.12.3.4",
+    "possibly (re)selected by the target NF instance"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/51",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.10.12.4.2"
+  ],
+  "problem": "A consumer that did not include an \"access token request\" in its service request: an access token is meant.",
+  "quotes": [
+   [
+    "29.500 6.10.12.4.2",
+    "did not include an access token request in its service request"
+   ]
+  ],
+  "reading": "The SCP adds an access token when the request has none.",
+  "rules": [
+   "FiveG.Sbi.sourceScpAddsTheToken"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/52",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.10.11.2.2A",
+   "29.500 6.10.11.2.1"
+  ],
+  "problem": "A note refers to NOTE 3 of 6.10.11.2.1, on other access scopes; NOTE 4 is on the case described.",
+  "quotes": [
+   [
+    "29.500 6.10.11.2.2A",
+    "See NOTE 3 of clause 6.10.11.2.1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/53",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.10.11.2.2A"
+  ],
+  "problem": "nrfId is the NRF \"that rejected\" the access token request, but in this clause the NRF granted a token, without all the scopes.",
+  "quotes": [
+   [
+    "29.500 6.10.11.2.2A",
+    "the FQDN of the NRF that rejected the access token request"
+   ]
+  ],
+  "reading": "nrfId is the NRF to which the request was sent.",
+  "rules": [
+   "FiveG.Sbi.tokenRequestMayBeShown"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/54",
+  "kind": "reference",
+  "clauses": [
+   "29.500 5.2.7.4",
+   "29.500 6.10.11.2.2"
+  ],
+  "problem": "The row of MISSING_ACCESS_TOKEN_INFO refers to 6.10.3.5, which is on the alternate CHF instance; the cause is used in 6.10.11.2.2.",
+  "quotes": [
+   [
+    "29.500 5.2.7.4",
+    "from requesting an access token to the Authorization Server. See clause 6.10.3.5"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/55",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.12.1"
+  ],
+  "problem": "The Routing Binding Indication is called Binding Routing Indication, and the parameter guami is written \"gumai\".",
+  "quotes": [
+   [
+    "29.500 6.12.1",
+    "for a group of UE contexts by including the gumai"
+   ]
+  ],
+  "reading": "The parameter is guami.",
+  "rules": [
+   "FiveG.Sbi.updateMayNameItsContexts"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/56",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.12.4",
+   "29.500 5.2.3.3.15"
+  ],
+  "problem": "3gpp-Sbi-Binding-Indication-Notify-Restricted is said to be in 5.2.2.3.15, which does not exist; it is in 5.2.3.3.15.",
+  "quotes": [
+   [
+    "29.500 6.12.4",
+    "(see clause 5.2.2.3.15)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/57",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.12.2",
+   "29.500 6.12.4",
+   "29.500 5.2.3.2.6"
+  ],
+  "problem": "For 3gpp-Sbi-Binding in a response the text refers to 5.2.3.2.5, which is on 3gpp-Sbi-Routing-Binding; the header is defined in 5.2.3.2.6.",
+  "quotes": [
+   [
+    "29.500 6.12.2",
+    "3gpp-Sbi-Binding header (see clause 5.2.3.2.5) in the HTTP response"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/58",
+  "kind": "gap",
+  "clauses": [
+   "29.500 6.10.8.2",
+   "29.500 6.10.8.3"
+  ],
+  "problem": "A Server header with the next hop SCP or SEPP says that it is the originator of the error, and a Via header with it says that it is not. Nothing is said for a response that has both.",
+  "quotes": [
+   [
+    "29.500 6.10.8.2",
+    "shall be an indication for the HTTP client that the next hop"
+   ],
+   [
+    "29.500 6.10.8.3",
+    "the next hop SCP or SEPP is not the originator of the error"
+   ]
+  ],
+  "reading": "Each header is read as its clause says.",
+  "rules": [
+   "FiveG.Sbi.serverHeaderNamesTheOrigin",
+   "FiveG.Sbi.viaHeaderExcludesTheRelay"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/59",
+  "kind": "gap",
+  "clauses": [
+   "29.500 6.10.3.2",
+   "29.500 6.10.6",
+   "29.500 6.10.8.2"
+  ],
+  "problem": "Several reasons to reject a request can hold together at an SCP, with different status codes and causes, for example an exhausted number of hops and a missing access token. No order is given.",
+  "quotes": [
+   [
+    "29.500 6.10.10.2",
+    "the SCP shall reject the request with the HTTP status code"
+   ]
+  ],
+  "reading": "The response is that for one of the reasons.",
+  "rules": [
+   "FiveG.Sbi.failureGetsItsRejection"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/60",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 A"
+  ],
+  "problem": "The annex is informative and calls its algorithm an example, but it says that the client \"shall\" start dropping requests and \"must\" drop 10% of them.",
+  "quotes": [
+   [
+    "29.500 A",
+    "the client shall start dropping some requests locally"
+   ]
+  ],
+  "reading": "The words are kept as requirements on a client that uses this algorithm; the formula is an option.",
+  "rules": [
+   "FiveG.Sbi.throttlingStartsAtItsPoint",
+   "FiveG.Sbi.rejectionMayFollowTheFormula"
+  ],
+  "found_by": "formalizer, 29.500 6.10",
   "check": "reported",
   "why": ""
  },

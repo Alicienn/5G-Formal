@@ -76,7 +76,7 @@ end About
 /-! ## Features -/
 
 /-- A node supports a feature, or does not.
-From: 29.500 4.3.1, 29.500 6.3.3.1, 29.500 6.4.3.1 -/
+From: 29.500 4.3.1, 29.500 6.3.3.1, 29.500 6.4.3.1, 29.500 6.10.10.1 -/
 structure FeatureTold where
   kind : SbiNodeKind := .nf
   nfType : String := ""
@@ -89,16 +89,18 @@ def featuresTold : List Event → List (Nat × FeatureTold) := inActs fun s a =>
 def requiredFeatures : List (SbiFeature × List SbiNodeKind) := [
   (.serviceRegistration, [.nf]), (.serviceDiscovery, [.nf]), (.serviceAuthorization, [.nf]), (.interServiceCommunication, [.nf]), (.tls, [.nf]), (.json, [.nf]),
   (.telescopicFqdns, [.sepp]), (.targetApiRootTowardsOtherPlmn, [.sepp]), (.subscribeNotify, [.nf]), (.statusCodeOverloadControl, [.nf]), (.uriVersioning, [.nf]), (.clientCredentialsGrant, [.nf]),
-  (.n32CapabilityNegotiation, [.sepp]), (.n32ParameterExchange, [.sepp]), (.n32JoseForwarding, [.sepp]), (.messagePriorityHeader, [.nf, .scp, .sepp, .httpProxy])]
+  (.n32CapabilityNegotiation, [.sepp]), (.n32ParameterExchange, [.sepp]), (.n32JoseForwarding, [.sepp]), (.messagePriorityHeader, [.nf, .scp, .sepp, .httpProxy]),
+  (.differingApiRoot, [.nf]), (.indirectWithoutDelegatedDiscovery, [.scp]), (.reselectionWithoutBinding, [.scp]), (.indirectAuthorization, [.nf, .scp])]
 /-- The features that are optional, and for which nodes. -/
 def optionalFeatures : List (SbiFeature × List SbiNodeKind) := [
   (.streamPriority, [.nf, .scp, .sepp, .httpProxy]), (.loadControlHeader, [.nf, .scp, .sepp]), (.overloadControlHeader, [.nf, .scp, .sepp]), (.loadControlBySlice, [.nf]), (.overloadControlBySlice, [.nf]),
-  (.gzipInRequests, [.nf]), (.gzipInResponses, [.nf]), (.lateRequestDetection, [.nf, .scp, .sepp]), (.ueCorrelation, [.nf, .scp, .sepp]), (.peerCorrelation, [.nf, .scp, .sepp])]
+  (.gzipInRequests, [.nf]), (.gzipInResponses, [.nf]), (.lateRequestDetection, [.nf, .scp, .sepp]), (.ueCorrelation, [.nf, .scp, .sepp]), (.peerCorrelation, [.nf, .scp, .sepp]),
+  (.indirectCommunication, [.nf]), (.forwardingDepthControl, [.nf, .scp]), (.loopDetectionByVia, [.scp])]
 def FeatureTold.isIn (x : FeatureTold) (l : List (SbiFeature × List SbiNodeKind)) : Bool := l.any fun (f, kinds) => f == x.feature && kinds.contains x.kind
 
-/-- The nodes support the features that the service based architecture requires from them (`requiredFeatures`): the four mechanisms of the NF service framework, TLS, JSON, Subscribe-Notify, overload control by status codes, versions in URIs, OAuth 2.0 with client credentials and 3gpp-Sbi-Message-Priority; at a SEPP, both solutions for TLS with the NFs, and the N32 procedures. -/
+/-- The nodes support the features that the service based architecture requires from them (`requiredFeatures`): the four mechanisms of the NF service framework, TLS, JSON, Subscribe-Notify, overload control by status codes, versions in URIs, OAuth 2.0 with client credentials and 3gpp-Sbi-Message-Priority; at a SEPP, both solutions for TLS with the NFs, and the N32 procedures; with indirect communication, another apiRoot in the response than in the request, the authorization of service access and, at an SCP, communication without delegated discovery and the reselection of the target without binding. -/
 abbrev requiredFeaturesAreSupported : Rule FeatureTold where
-  sources := [⟨"29.500", "4.3.1"⟩, ⟨"29.500", "5.1"⟩, ⟨"29.500", "6.1.4.3.1"⟩, ⟨"29.500", "6.2.1"⟩, ⟨"29.500", "6.4.2.1"⟩, ⟨"29.500", "6.6.2"⟩, ⟨"29.500", "6.7.3"⟩, ⟨"29.500", "6.7.4.2"⟩, ⟨"29.500", "6.8.1"⟩]
+  sources := [⟨"29.500", "4.3.1"⟩, ⟨"29.500", "5.1"⟩, ⟨"29.500", "6.1.4.3.1"⟩, ⟨"29.500", "6.2.1"⟩, ⟨"29.500", "6.4.2.1"⟩, ⟨"29.500", "6.6.2"⟩, ⟨"29.500", "6.7.3"⟩, ⟨"29.500", "6.7.4.2"⟩, ⟨"29.500", "6.8.1"⟩, ⟨"29.500", "6.10.4"⟩, ⟨"29.500", "6.10.5.1"⟩, ⟨"29.500", "6.10.11.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP", "HTTP proxy"]
   applies x := x.isIn requiredFeatures = true
@@ -109,9 +111,9 @@ abbrev requiredFeaturesAreSupported : Rule FeatureTold where
   broken_ok := by decide +kernel
 def requiredFeaturesAreSupported.watch : Watch requiredFeaturesAreSupported where read := featuresTold
 
-/-- These features are optional (`optionalFeatures`): stream priority, load and overload control with their headers, and by S-NSSAI and DNN at an SMF, gzip coding, the handling of late requests, and the correlation of messages. -/
+/-- These features are optional (`optionalFeatures`): stream priority, load and overload control with their headers, and by S-NSSAI and DNN at an SMF, gzip coding, the handling of late requests, the correlation of messages, indirect communication, and, against loops through SCPs, the control of the forwarding depth and the detection of loops with the Via header. -/
 abbrev optionalFeaturesMayBeSupported : Rule FeatureTold where
-  sources := [⟨"29.500", "6.3.3.1"⟩, ⟨"29.500", "6.3.3.4.4.2.2"⟩, ⟨"29.500", "6.4.3.1"⟩, ⟨"29.500", "6.4.3.4.5.2.2"⟩, ⟨"29.500", "6.8.1"⟩, ⟨"29.500", "6.9.2.1"⟩, ⟨"29.500", "6.9.2.2"⟩, ⟨"29.500", "6.11.1"⟩, ⟨"29.500", "6.13.1"⟩]
+  sources := [⟨"29.500", "6.3.3.1"⟩, ⟨"29.500", "6.3.3.4.4.2.2"⟩, ⟨"29.500", "6.4.3.1"⟩, ⟨"29.500", "6.4.3.4.5.2.2"⟩, ⟨"29.500", "6.8.1"⟩, ⟨"29.500", "6.9.2.1"⟩, ⟨"29.500", "6.9.2.2"⟩, ⟨"29.500", "6.11.1"⟩, ⟨"29.500", "6.13.1"⟩, ⟨"29.500", "6.10.1"⟩, ⟨"29.500", "6.10.10.1"⟩]
   strength := .may
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP", "HTTP proxy"]
   applies x := x.isIn optionalFeatures = true ∧ (x.feature ∈ [.loadControlBySlice, .overloadControlBySlice] → x.nfType = "SMF")

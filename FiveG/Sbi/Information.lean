@@ -169,7 +169,7 @@ def scopeList (s : Option String) : List String := match s with | some s => Http
 
 /-- 3gpp-Sbi-Access-Scope contains the name of the NF service to which the request belongs and, if the API defines one for this resource or operation, the additional scope. Case matters. -/
 abbrev scopeNamesTheService : Rule ScopesSent where
-  sources := [⟨"29.500", "5.2.3.2.16"⟩]
+  sources := [⟨"29.500", "5.2.3.2.16"⟩, ⟨"29.500", "6.10.11.2.1"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := x.access.isSome = true ∧ x.service ≠ []
@@ -182,7 +182,7 @@ def scopeNamesTheService.watch : Watch scopeNamesTheService where read := inMess
 
 /-- 3gpp-Sbi-Other-Access-Scopes contains one or more scopes that 3gpp-Sbi-Access-Scope does not already contain, and no other. -/
 abbrev otherScopesAreOthers : Rule ScopesSent where
-  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "5.2.3.3.14"⟩]
+  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "5.2.3.3.14"⟩, ⟨"29.500", "6.10.11.2.1"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := x.other.isSome = true
@@ -208,7 +208,7 @@ def fullFactors : FactorsSent :=
 
 /-- In indirect communication, each NF service discovery factor is conveyed to the SCP, or to the next SCP, in a header named "3gpp-Sbi-Discovery-" and the name of the discovery parameter, with the value of this parameter. -/
 abbrev factorsAreConveyed : Rule FactorsSent where
-  sources := [⟨"29.500", "5.2.3.2.7"⟩]
+  sources := [⟨"29.500", "5.2.3.2.7"⟩, ⟨"29.500", "6.10.3.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP"]
   applies x := x.factors ≠ []
@@ -291,7 +291,7 @@ def scpAvoidsTheExcluded.watch : Watch scpAvoidsTheExcluded where read := inActs
 
 /-- The SCP uses the discovery headers to select or reselect the target. If it supports 3gpp-Sbi-Selection-Info and received it, it uses it together with 3gpp-Sbi-Routing-Binding or the discovery headers, whichever are there. -/
 abbrev scpCombinesTheCriteria : Rule TargetChosen where
-  sources := [⟨"29.500", "5.2.3.2.7"⟩, ⟨"29.500", "5.2.3.3.10"⟩]
+  sources := [⟨"29.500", "5.2.3.2.7"⟩, ⟨"29.500", "5.2.3.3.10"⟩, ⟨"29.500", "6.10.3.2"⟩, ⟨"29.500", "6.10.5.1"⟩]
   strength := .must
   actors := ["SCP"]
   applies x := (x.headers.any fun h => isDiscovery h.1 || h.1 == "3gpp-sbi-selection-info" && x.selection.readsSelectionInfo) = true
@@ -401,7 +401,7 @@ def triedServersNeedARetransmission.watch : Watch triedServersNeedARetransmissio
 
 /-- In an error response with request-retransmitted set to "true", one or more of nfinst, nfset, nfservinst and nfserviceset may name what was tried. -/
 abbrev triedServersMayBeNamed : Rule ResponseInfoSent where
-  sources := [⟨"29.500", "5.2.3.3.8"⟩]
+  sources := [⟨"29.500", "5.2.3.3.8"⟩, ⟨"29.500", "6.10.8.1"⟩]
   strength := .may
   actors := ["SCP"]
   applies x := 400 ≤ x.status ∧ valuesOf x.parameters "request-retransmitted" = ["true"]

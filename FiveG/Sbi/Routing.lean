@@ -112,7 +112,7 @@ def authorityInsideMayOmitThePlmn.watch : Watch authorityInsideMayOmitThePlmn wh
 
 /-- A request to an authority in another PLMN goes to the SEPP. With indirect communication, it goes through an SCP on its way to the SEPP. -/
 abbrev otherPlmnIsReachedThroughTheSepp : Rule (About "next hop") where
-  sources := [⟨"29.500", "6.1.3"⟩, ⟨"29.500", "6.7.1"⟩]
+  sources := [⟨"29.500", "6.1.3"⟩, ⟨"29.500", "6.7.1"⟩, ⟨"29.500", "6.10.2.3"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP"]
   applies x := x.sent.isRequest = true ∧ x.sent.toOtherNetwork = true ∧ x.sent.next.isSome = true ∧ (x.kind = .nf ∨ x.kind = .scp)
@@ -192,7 +192,7 @@ def targetHeaderStaysInsideThePlmn.watch : Watch targetHeaderStaysInsideThePlmn 
 
 /-- Between SEPPs, the request URI has the apiRoot of the remote SEPP if PRINS is negotiated, or if TLS is and both support 3gpp-Sbi-Target-apiRoot. If TLS is negotiated and one of them does not support this header, it has the apiRoot of the target NF: that received in 3gpp-Sbi-Target-apiRoot, or derived from the telescopic FQDN or from the request URI. -/
 abbrev uriRootBetweenSepps : Rule (About "3gpp-sbi-target-apiroot") where
-  sources := [⟨"29.500", "6.1.4.3.4"⟩]
+  sources := [⟨"29.500", "6.1.4.3.4"⟩, ⟨"29.500", "6.10.12.3.3"⟩]
   strength := .must
   actors := ["SEPP"]
   applies x := betweenSepps x = true ∧ (x.is .prinsBetweenSepps = true ∨ x.is .tlsBetweenSepps = true ∧ (x.is .bothSeppsSupportTargetApiRoot = true ∨ x.isNot .bothSeppsSupportTargetApiRoot = true))
@@ -205,7 +205,7 @@ def uriRootBetweenSepps.watch : Watch uriRootBetweenSepps where read := about "3
 
 /-- With TLS between SEPPs that both support 3gpp-Sbi-Target-apiRoot, the sending SEPP forwards the header unmodified if the NF gave the target with it. Otherwise it inserts it, with the apiRoot of the target NF derived from the telescopic FQDN or from the request URI. -/
 abbrev targetHeaderBetweenSepps : Rule (About "3gpp-sbi-target-apiroot") where
-  sources := [⟨"29.500", "6.1.4.3.4"⟩]
+  sources := [⟨"29.500", "6.1.4.3.4"⟩, ⟨"29.500", "6.10.12.3.3"⟩]
   strength := .must
   actors := ["SEPP"]
   applies x := betweenSepps x = true ∧ x.is .tlsBetweenSepps = true ∧ ¬ x.is .prinsBetweenSepps = true ∧ x.is .bothSeppsSupportTargetApiRoot = true
@@ -307,7 +307,7 @@ def advertisedUriMayBeUsed.watch : Watch advertisedUriMayBeUsed where read := de
 
 /-- TLS is used within a PLMN if network security is not provided by other means. -/
 abbrev tlsProtectsThePlmn : Rule (Decided .usesTls) where
-  sources := [⟨"29.500", "5.1"⟩, ⟨"29.500", "6.7.2"⟩]
+  sources := [⟨"29.500", "5.1"⟩, ⟨"29.500", "6.7.2"⟩, ⟨"29.500", "6.10.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.is .insidePlmn = true ∧ x.isNot .protectedByOtherMeans = true
