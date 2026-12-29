@@ -48,9 +48,10 @@ def visible(own):
 
 
 def plant(own, rng=random):
-    """The same rule with one error, a discreet one if possible, in what it demands or else in when it applies."""
+    """The same rule with one error in what it demands, a discreet one if possible.
+    When it applies is changed only as a last resort: the same demand in another situation can still be true, and a reader who is right would be thrown away."""
     parts = re.split(FIELD, own)
-    for swaps, field in ((SUBTLE, "demands"), (SUBTLE, "applies"), (COARSE, "demands"), (COARSE, "applies"), ([], "demands")):
+    for swaps, field in ((SUBTLE, "demands"), (COARSE, "demands"), ([], "demands"), (SUBTLE, "applies"), (COARSE, "applies")):
         for i, p in enumerate(parts):
             if not re.match(rf"\s+{field}\b", p) or ":=" not in p and "|" not in p: continue
             at = p.index(":=") + 2 if ":=" in p else 0
