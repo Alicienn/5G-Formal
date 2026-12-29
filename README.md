@@ -25,6 +25,7 @@ Without it you can read and build the library and check the statuses; reading a 
 | `status/scope.json` | the areas kept for later, and why |
 | `status/reviews/` | what the independent readers answered |
 | `plan/packages.json` | the order of work; `docs/plan.md` explains it and the checkpoints |
+| `checkpoints/` | official tests translated into events; `status/checkpoints/` says what the rules answered |
 | `dashboard/index.html` | the status page: open it in a browser, no server needed |
 | `tools/` | the programs below; the header of each gives its format and options |
 

@@ -15,6 +15,8 @@ jobs:
       - uses: leanprover/lean-action@v1
       - run: python tests/test_evidence.py
       - run: python tests/test_find.py
+      - run: python tests/test_checkpoint.py
+      - run: python tools/checkpoint.py check
       - run: python tools/verify.py --check
       - run: python tools/status.py check
       - run: python tools/dashboard.py --check
