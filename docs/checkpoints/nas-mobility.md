@@ -1,0 +1,37 @@
+# Package 3: `nas-mobility` (24.501 mobility), first slice: de-registration
+
+Protocol, written on 2026-12-29 before any rule. Results go below the line at the end.
+
+The package has 624 clauses and 419,000 words: 670 words a clause, where packages 1 and 2 had about 135. Nobody knows yet whether the price follows the clauses or the words, and the two answers differ by a factor of three to five over the whole plan. One slice is written first, to measure it.
+
+- **Slice**: 24.501 5.5.2 (de-registration, 13 clauses, 16,700 words) and the four messages that it exchanges, 8.2.12 to 8.2.15 (5 clauses, 600 words).
+- **Marks set before**, for the writing alone, from package 2 ($17.92): about $2.50 if the price follows the clauses ($0.14 each), about $18 if it follows the words ($1.06 a thousand).
+- **Author**: one Opus 5.6 agent, as for package 2, so that only the kind of text changes. Its copy has the rules of packages 1 and 2 and no conformance test, translation or report. A trial of Sonnet as an author runs apart (`sonnet-author.md`).
+- **Vocabulary**: the slice defines the events of NAS mobility that the rest of the package will use and extend. This start is paid once, so the slice costs a little more than the clauses that follow.
+- **Readers**: Opus 5.5, the choice of the owner since Opus 5.6 is stopped by its safety filter. Checkpoint with the official tests: at the end of the package.
+- If the safety filter stops the author, it is not launched again.
+
+Prompt of the author:
+
+> You write Lean rules for 5G-Formal. Work only in the folder WORKSPACE, a copy of the repository; read its CLAUDE.md, README.md and docs/plan.md first. Formalize completely, in TS 24.501, clause 5.5.2 with all its subclauses (de-registration) and clauses 8.2.12 to 8.2.15 with their subclauses (its messages). The goal is rules that say exactly what the text says, so that an independent reader comparing them with each clause accepts each one and finds no demand missing, neither what must be done nor what a condition excludes. When the text only refers to another clause, state that the other procedure is started or applied, and leave its content to that clause. Choose the types, the grouping and the files yourself; `FiveG/NrPdcp/` is an example of the form. Put the rules in subjects, give each rule a watch, and settle open pairs. All watches must read one common vocabulary of events (messages, and what happens inside the UE or the network), defined and documented in one file, `FiveG/Nas/Events.lean`, that someone who never sees the rules can use to write down any course of events, and that the other procedures of 24.501 can extend later without a change to what exists. A watch must read a course of 30,000 events in a few seconds. Finish when `python tools/verify.py` passes. Do not run the review, do not look outside the folder, do not commit, do not open conformance tests. Answer with the list of clauses with the number of rules of each, and anything in the text that is ambiguous, contradictory or that you could not express.
+
+---
+
+# Results
+
+## Writing
+
+Done on 2026-12-29 by one agent, not stopped by the safety filter: 436 rules for 5.5.2 and 8.2.12 to 8.2.15, in 18 subjects, all proved, no open pair. The transcript opens no conformance test. Near half of the rules are in 5.5.2.3.2, the list of rejection causes.
+
+**$12.82: $0.71 a clause, $0.74 a thousand words.** The marks were $2.50 if the price followed the clauses and $18 if it followed the words. It follows the words, a little under the price of package 2 ($1.06 a thousand), start of the vocabulary included.
+
+Eleven comments that kept more than 25 words of the text in a row, or nearly, were rephrased at import. No rule was changed.
+
+The author reports, among others:
+
+- **A choice to check, cause #62**: for a rejection in the registration area, the general states conflict with LIMITED-SERVICE. It exempted this case instead of proving a contradiction of the text.
+- Several passages of 5.5.2.3.2 can be read in two ways (#3, #6 and #7, #12 and #13, #36, #72, #74, #76). The choices are in the comments of the rules.
+- **Pairs are compared only between rules about the same type of situation.** Rules on different causes meet only in the scenarios.
+- Changing one act at a time in its scenarios breaks 345 of the 436 rules; the other 91 are held by their own broken example.
+
+No independent reading yet: every clause stays `written`.
