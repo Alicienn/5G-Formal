@@ -4084,7 +4084,7 @@
    "38.413 8.3.6.2",
    "38.413 9.2.2.11"
   ],
-  "problem": "The Connection Establishment Indication procedure speaks of an IE of the HANDOVER REQUEST message. The CONNECTION ESTABLISHMENT INDICATION message has no Ranging and Sidelink Positioning Service Information IE.",
+  "problem": "In the Connection Establishment Indication procedure, one sentence on the Ranging and Sidelink Positioning Service Information IE names the HANDOVER REQUEST message instead of the CONNECTION ESTABLISHMENT INDICATION message. The CONNECTION ESTABLISHMENT INDICATION message has no such IE, so the sentence has nothing to act on in this procedure.",
   "quotes": [
    [
     "38.413 8.3.6.2",
@@ -4093,9 +4093,9 @@
   ],
   "reading": "No rule about it in this clause: it is left to the handover resource allocation.",
   "rules": [],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.6.2 names the HANDOVER REQUEST message in a list where every other sentence names the CONNECTION ESTABLISHMENT INDICATION message, and the table of 9.2.2.11 has no Ranging and Sidelink Positioning Service Information IE."
  },
  {
   "id": "38.413/17",
@@ -4104,7 +4104,7 @@
    "38.413 8.3.4.3",
    "38.413 9.2.2.9"
   ],
-  "problem": "An Old AMF UE NGAP ID IE is named, which no message and no clause of 9.3 defines; the failure message has one AMF UE NGAP ID IE. The text also leaves open which identifier the connection has after the failure.",
+  "problem": "On failure of a UE Context Modification that carried a New AMF UE NGAP ID, the node may use the new value or an Old AMF UE NGAP ID IE in the failure message. No IE of that name exists: the UE CONTEXT MODIFICATION FAILURE message has a single AMF UE NGAP ID IE, so the text means the old value in that IE but does not say so, nor which value the connection keeps afterwards.",
   "quotes": [
    [
     "38.413 8.3.4.3",
@@ -4115,9 +4115,9 @@
   "rules": [
    "FiveG.Ngap.usesUeAssociatedSignalling"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.4.3 names an Old AMF UE NGAP ID IE, while 9.2.2.9 has only the AMF UE NGAP ID IE and no clause of 9.3 defines an IE called Old AMF UE NGAP ID."
  },
  {
   "id": "38.413/18",
@@ -4125,7 +4125,7 @@
   "clauses": [
    "38.413 9.2.2.1"
   ],
-  "problem": "The condition of the UE Aggregate Maximum Bit Rate IE names a PDU Session Resource Setup List IE; the table has a PDU Session Resource Setup Request List.",
+  "problem": "The condition that makes the UE Aggregate Maximum Bit Rate IE mandatory in the INITIAL CONTEXT SETUP REQUEST refers to a PDU Session Resource Setup List IE. The message contains a PDU Session Resource Setup Request List; the name in the condition is the one used in the HANDOVER REQUEST.",
   "quotes": [
    [
     "38.413 9.2.2.1",
@@ -4136,9 +4136,9 @@
   "rules": [
    "FiveG.Ngap.setupHasWhatIsDue"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "The condition ifPDUsessionResourceSetup in 9.2.2.1 names the PDU Session Resource Setup List IE, whereas the table of 9.2.2.1 and 8.3.1.2 use PDU Session Resource Setup Request List; the former name belongs to the HANDOVER REQUEST (8.4.2.2)."
  },
  {
   "id": "38.413/19",
@@ -4164,9 +4164,9 @@
    "FiveG.Ngap.ignoresContextIes",
    "FiveG.Ngap.actsOnContextRequest"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "8.3.1.4 is the Abnormal Conditions clause of the same procedure and states the exact cases (Area Scope of MDT set to \"PNI-NPN Based MDT\", MDT Activation set to \"Logged MDT only\") in which the IEs are ignored; a specific abnormal case overriding the general behaviour of 8.3.1.2 is the normal structure of the procedure text, and both can be respected."
  },
  {
   "id": "38.413/20",
@@ -4191,9 +4191,9 @@
    "FiveG.Ngap.usesUeIes",
    "FiveG.Ngap.ignoresContextIes"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "In 8.3.1.2 storing the Security Key is unconditional and taking it into use is conditional; with only EIA0 or NIA0 the node takes the null algorithm into use and ignores the keys, which it can do while keeping them stored, so the two sentences can both be respected."
  },
  {
   "id": "38.413/21",
@@ -4202,7 +4202,7 @@
    "38.413 8.3.1.2",
    "38.413 8.6.2.2"
   ],
-  "problem": "Without a Mobility Restriction List IE in the INITIAL CONTEXT SETUP REQUEST no restriction applies, even if the node has one stored from a DOWNLINK NAS TRANSPORT; 8.6.2.2 asks for the same only if none is stored.",
+  "problem": "If the INITIAL CONTEXT SETUP REQUEST carries no Mobility Restriction List, the node is to consider that no roaming or access restriction applies. A DOWNLINK NAS TRANSPORT may already have set up the connection and stored a list, and in that procedure the absence of the IE removes restrictions only when none is stored. The text does not say whether a stored list survives an INITIAL CONTEXT SETUP REQUEST without one.",
   "quotes": [
    [
     "38.413 8.3.1.2",
@@ -4213,9 +4213,9 @@
   "rules": [
    "FiveG.Ngap.noListMeansNoRestriction"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.1.2 makes the absence of the IE mean no restriction without any condition, while 8.6.2.2 lets the DOWNLINK NAS TRANSPORT establish the connection and store a list, and keeps a stored list when the IE is absent; the two readings (stored list kept, or dropped) lead to different mobility decisions."
  },
  {
   "id": "38.413/22",
@@ -4235,18 +4235,19 @@
   "rules": [
    "FiveG.Ngap.usesUeIes"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "8.3.6.2 refers to TS 38.300 and 8.3.10.2 to TS 23.501 for the use of the UE Radio Capability; both documents describe how the capability is used and nothing in either reference conflicts, so both clauses can be followed (8.6.2.2 also refers to TS 38.300)."
  },
  {
   "id": "38.413/23",
   "kind": "ambiguity",
   "clauses": [
    "38.413 8.3.12.2",
-   "38.413 8.3.12.3"
+   "38.413 8.3.12.3",
+   "38.413 9.2.2.20"
   ],
-  "problem": "\"Not able to admit any suspended PDU sessions\" can mean that none can be admitted, or that some cannot. With the first reading the list would never name a single session that failed beside others that are resumed, and in the response it would describe the case of the UE CONTEXT RESUME FAILURE.",
+  "problem": "In UE Context Resume, a node that is not able to admit any suspended PDU sessions lists this in the PDU Session Resource Failed to Resume List. Read literally (none can be admitted), the list would never sit beside resumed sessions, and on the AMF side the case would be that of the UE CONTEXT RESUME FAILURE; read as some sessions, it fits the per-session list. The same words are used for the NG-RAN node and for the AMF.",
   "quotes": [
    [
     "38.413 8.3.12.2",
@@ -4257,9 +4258,9 @@
   "rules": [
    "FiveG.Ngap.indicatesFailedToResume"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.12.2 uses \"not able to admit any\" for both nodes, while 9.2.2.20 lists failed sessions per PDU Session ID with a cause beside a Resume List, and 8.3.12.3 sends the failure when no session can be resumed; the literal reading and the structure of the message disagree."
  },
  {
   "id": "38.413/24",
@@ -4278,9 +4279,9 @@
   "rules": [
    "FiveG.Ngap.answersWithTheOutcome"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "In 8.3.12.3 \"not able to resume a single PDU session\" is read as not even one, which the clause confirms by releasing the whole UE-associated connection, and 8.3.12.2 already provides the Failed to Resume List for sessions that fail individually."
  },
  {
   "id": "38.413/25",
@@ -4304,9 +4305,9 @@
   "rules": [
    "FiveG.Ngap.answersWithTheOutcome"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "8.3.13.1 states the procedure is to activate or deactivate, 8.3.13.2 says the AMF shall deactivate, and 4.1 requires a receiving node that cannot perform a \"shall\" function of a Class 1 procedure to answer with the unsuccessful outcome message, so a deactivation that fails is answered with MT COMMUNICATION HANDLING FAILURE."
  },
  {
   "id": "38.413/26",
@@ -4332,9 +4333,9 @@
    "FiveG.Ngap.reportsRrcTransitions",
    "FiveG.Ngap.reportsTheCurrentState"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "RRC_IDLE means the UE-associated NG connection no longer exists, so leaving RRC_INACTIVE for RRC_IDLE is signalled by the UE Context Release procedures and not by the RRC INACTIVE TRANSITION REPORT, which uses UE-associated signalling (8.3.5.1); the RRC State IE of 9.3.1.92 needs values only for the states in which that connection exists."
  },
  {
   "id": "38.413/27",
@@ -4353,9 +4354,9 @@
   "rules": [
    "FiveG.Ngap.releasesOnRequest"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "8.3.2.2 refers to TS 23.502 for this case, and TS 23.502 4.2.6 says that for a release requested for user inactivity the AMF continues the AN Release unless it is aware of pending MT traffic or signalling, so the case with downlink signalling is answered."
  },
  {
   "id": "38.413/28",
@@ -4374,9 +4375,9 @@
   "rules": [
    "FiveG.Ngap.actsOnReleaseSuspendOrPaging"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "The sentence in 8.3.2.2 names its actor, the NG-RAN node, and concerns what that node keeps when it triggers the release; its place under the interactions heading misleads nobody and is a matter of layout, not a slip of the text."
  },
  {
   "id": "38.413/29",
@@ -4384,7 +4385,7 @@
   "clauses": [
    "38.413 8.3.8.2"
   ],
-  "problem": "What the AMF does is told without \"shall\": the CONNECTION ESTABLISHMENT INDICATION without security information after a failed authentication, and the release in the old node after a successful one. It is not clear that a CONNECTION ESTABLISHMENT INDICATION must be sent after a failure.",
+  "problem": "In RAN CP Relocation Indication, what the AMF does after a failed authentication is told without \"shall\": the CONNECTION ESTABLISHMENT INDICATION is described as having no security information, and the next sentence lets both nodes release resources locally. It is not clear whether the AMF must send a CONNECTION ESTABLISHMENT INDICATION after a failure, which the NG-RAN node awaits to fail the RRC re-establishment. The release of the old connection after success is likewise stated in the present tense.",
   "quotes": [
    [
     "38.413 8.3.8.2",
@@ -4400,9 +4401,9 @@
    "FiveG.Ngap.answersRelocation",
    "FiveG.Ngap.releasesTheOldConnection"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.8.2 has \"shall\" for the authentication and for the NG-RAN node, but only descriptive present tense for the AMF's message after a failure and for the release of the old connection, while 4.1 says the behaviour of the terminating node is to be specified exactly with \"shall\"."
  },
  {
   "id": "38.413/30",
@@ -4422,9 +4423,9 @@
   "rules": [
    "FiveG.Ngap.usesUeAssociatedSignalling"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "9.2.2.13 and TS 38.410 5.23 say this message initiates the UE-associated logical NG-connection, which the RAN UE NGAP ID in it identifies until the AMF allocates its own in the CONNECTION ESTABLISHMENT INDICATION (8.3.6.2), so the procedure is UE-associated in the same way as an INITIAL UE MESSAGE."
  },
  {
   "id": "38.413/31",
@@ -4443,9 +4444,9 @@
   "rules": [
    "FiveG.Ngap.servesReturnedUe"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "\"Before the reception of the command or the expiry of the timer\" in 8.3.3.4 means before either event, and the same sentence asks the node to stop the timer, which is possible only while it runs; the expiry case is settled by the first sentence of the clause."
  },
  {
   "id": "38.413/32",
@@ -4454,7 +4455,7 @@
    "38.413 8.3.1.2",
    "38.413 9.3.1.169"
   ],
-  "problem": "A value of the MDT Activation IE is written \"Immediate MDT Only\" in the procedure and \"Immediate MDT only\" in the IE.",
+  "problem": "A value of the MDT Activation IE is written \"Immediate MDT Only\" in the procedure text, while the IE defines \"Immediate MDT only\"; in the same sentence the next value has the IE's lower case, and the two values are joined without \"or\".",
   "quotes": [
    [
     "38.413 8.3.1.2",
@@ -4465,9 +4466,9 @@
   "rules": [
    "FiveG.Ngap.actsOnContextRequest"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.1.2 writes \"Immediate MDT Only\" next to \"Logged MDT only\", and 9.3.1.169 enumerates Immediate MDT only; a typing slip that misleads nobody."
  },
  {
   "id": "38.413/33",
@@ -4488,9 +4489,9 @@
    "FiveG.Ngap.reportsRrcTransitions",
    "FiveG.Ngap.stopsReporting"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "Procedure text of 38.413 quotes enumerated values in lower case while the tables of clause 9 capitalise their first letter (for example \"cancel report\" in 8.3.4.2 against Cancel report in 9.3.1.91); this is a consistent convention of the document, not a slip."
  },
  {
   "id": "38.413/34",
@@ -4498,7 +4499,7 @@
   "clauses": [
    "38.413 8.3.1.2"
   ],
-  "problem": "The name of the message is misspelt.",
+  "problem": "The name of the INITIAL CONTEXT SETUP REQUEST message is misspelt in the sentence on the PDU Session Expected UE Activity Behaviour IE.",
   "quotes": [
    [
     "38.413 8.3.1.2",
@@ -4507,9 +4508,9 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author of FiveG/Ngap (UE context)",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.1.2 writes INTIAL CONTEXT SETUP REQUEST once, while the message is INITIAL CONTEXT SETUP REQUEST everywhere else."
  },
  {
   "id": "38.413/35",
@@ -4517,7 +4518,7 @@
   "clauses": [
    "38.413 8.3.1.2"
   ],
-  "problem": "The node that receives the Masked IMEISV IE in an INITIAL CONTEXT SETUP REQUEST is called the target NG-RAN node, a term of the handover.",
+  "problem": "In Initial Context Setup, the node that receives the Masked IMEISV IE is called the target NG-RAN node, a term of the handover procedures; Initial Context Setup has no source or target node.",
   "quotes": [
    [
     "38.413 8.3.1.2",
@@ -4528,7 +4529,26 @@
   "rules": [
    "FiveG.Ngap.usesUeIes"
   ],
-  "found_by": "author of FiveG/Ngap (UE context)",
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.3.1.2 says \"the target NG-RAN node\" only in the Masked IMEISV sentence and \"the NG-RAN node\" everywhere else; the same sentence in 8.3.6.2 and 8.3.10.2 has no \"target\", so it is a copied slip that misleads nobody."
+ },
+ {
+  "id": "38.413/36",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.1.169"
+  ],
+  "problem": "In the conditions of the MDT Configuration-NR IE, the word \"fifth\" is misspelt in the condition for the M6 Configuration IE.",
+  "quotes": [
+   [
+    "38.413 9.3.1.169",
+    "has the fitth bit set to \"1\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },

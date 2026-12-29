@@ -53,6 +53,11 @@ Done on 2026-12-29 by one agent, not stopped by the safety filter: 31 new rules,
 
 No independent reading of this slice yet.
 
+**Problems of the text**: an Opus 5.5 session that had not written the rules checked the 20 reports for **$1.72**: 9 confirmed, 11 rejected, and one more found, not checked by anyone else. The rejections were then held against our rules:
+
+- 38.413/20: 8.3.1.2 asks that the Security Key be stored without a condition, also when it is then ignored. `storesUeIes` does not ask for it in that case: **to repair**, once the third slice, which works on the same files, is in.
+- The other rejected reports ask for no change to a rule.
+
 # Third slice: UE mobility management
 
 Protocol, written on 2026-12-29 before any rule: 38.413 8.4 and its messages, 9.2.3, 63 clauses and 17,300 words. One Opus 5.6 agent, under the conditions of the first slice; its copy of the repository holds the list of known problems of the text. Expected at the price of the second slice: $15.
