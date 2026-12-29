@@ -44,3 +44,19 @@ Protocol, written on 2026-12-29 before any answer. Readers: Opus 5.5, new sessio
 - **A sample of NAS and NGAP**, whose vocabulary still grows: clauses with 4 to 60 rules, drawn with a fixed seed (`random.Random("<ts> sample 1")`), 6 of 24.501 (5.5.2.1, 5.5.2.2.3, 5.5.2.2.4, 5.5.2.2.6, 5.5.2.3.1, 5.6.1.4.1) and 7 of 38.413 (8.2.2.2, 8.2.3.4, 8.2.4.1, 8.2.5.2, 8.6.5.2, 9.2.1.6, 9.2.5.5). It shows whether the way of writing is right; it will lapse when the vocabulary grows.
 - **Mark**: writing goes on as it is if at least 95 % of the pairs of a rule and a clause are accepted and the refusals have no common cause. Otherwise the cause goes in the prompt of the authors first.
 - `tools/review.py` was changed before this reading: when no discreet error changes a rule of a clause, it now tries a coarser one instead of giving up.
+
+Results, 2026-12-29: 4 sessions, none stopped, **$11.86, or $0.08 a clause**.
+
+| | Clauses | Planted errors caught | Pairs of a rule and a clause accepted | Demands said missing | Clauses accepted |
+|---|---|---|---|---|---|
+| 29.281, 38.414, 38.415 | 139 | 138 | 424 of 429 | 16 | 123 |
+| 38.413, sample | 7 | 7 | 54 of 54 | 0 | 7 |
+| 24.501, sample | 6 | 6 | 218 of 221 | 4 | 3 |
+| Together | 152 | **151** | **696 of 704, 98.9 %** | 20 | 133 |
+
+- The reading of 29.281 4.3.1 is thrown away: the reader accepted the planted error. Another reader must take it.
+- **The first part of the mark is met, the second is not: four of the eight refusals have one cause.** `mayReportIfRequested`, `releaseMayRegister`, `releasesAfterConfiguration` and `providesMapped` state several cases at once and then say, for some of them, more than the text does. The prompt asked to state cases together; it did not ask to check each one. This goes in `docs/writing.md`, before anything else is written.
+- Two others make a duty of an option or of a note (`supportsSeveralSources`, `oneKindOfPdcpNumber`), one forbids what the text only leaves unsaid (`joinsOnlyThen`), one forgets a condition that stands in another specification (`mbsNumberGivesCount`).
+- Four of the missing demands are uses that the text allows for one purpose only.
+- The planted errors measure attention, not judgement: writer and reader are close models, and a misunderstanding that they share would not show here. No official test exists for these protocols, and the repository has no capture of them.
+- The refusals and the missing demands are not repaired yet.

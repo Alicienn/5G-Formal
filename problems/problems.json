@@ -633,6 +633,820 @@
   "why": ""
  },
  {
+  "id": "24.501/27",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.1",
+   "24.501 5.6.1.2.1"
+  ],
+  "problem": "While a service request is pending, the UE may abort it and start a new one for emergency services, yet the same clause forbids invoking the procedure in 5GMM-SERVICE-REQUEST-INITIATED or while a 5GMM specific procedure is ongoing.",
+  "quotes": [
+   [
+    "24.501 5.6.1.1",
+    "the UE as an implementation option may abort the ongoing service request procedure"
+   ]
+  ],
+  "reading": "The option is left out of the rules.",
+  "rules": [
+   "FiveG.Nas.restartsForEmergency",
+   "FiveG.Nas.invokesOnce"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The option first aborts the ongoing procedure and stops T3517, so the UE is no longer in the procedure when it re-initiates; the prohibition on invoking it in 5GMM-SERVICE-REQUEST-INITIATED does not then apply."
+ },
+ {
+  "id": "24.501/28",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.2.1"
+  ],
+  "problem": "For case h (emergency services fallback) the SERVICE REQUEST is sent without the Uplink data status IE, and in case m with a release request it must not carry it either. A later paragraph, written for all cases except o and p, requires the IE whenever an always-on PDU session lacks user-plane resources. A UE with such a session cannot obey both.",
+  "quotes": [
+   [
+    "24.501 5.6.1.2.1",
+    "with service type set to \"emergency services fallback\" and without an Uplink data status IE"
+   ],
+   [
+    "24.501 5.6.1.2.1",
+    "For all cases except cases o and p in clause 5.6.1.1"
+   ]
+  ],
+  "reading": "The always-on rule leaves out cases h, o and p and case m with a release request, so the specific prohibitions win.",
+  "rules": [
+   "FiveG.Nas.asksForAlwaysOn",
+   "FiveG.Nas.noUplinkStatus",
+   "FiveG.Nas.typeFallback"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.2.1 says case h is sent without the IE and case m with a release request shall not include it, while the always-on paragraph excepts only cases o and p and says the UE shall include the IE."
+ },
+ {
+  "id": "24.501/29",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.2.1"
+  ],
+  "problem": "For cases a and b the Uplink data status IE shall not be included unless uplink user data is pending, and for case c only for always-on sessions. A later paragraph lets the UE include it to indicate PDU sessions associated with active multicast MBS sessions, which has no exception for these cases.",
+  "quotes": [
+   [
+    "24.501 5.6.1.2.1",
+    "Otherwise, the Uplink data status IE shall not be included in the SERVICE REQUEST message."
+   ],
+   [
+    "24.501 5.6.1.2.1",
+    "have pending user data to be sent or are associated with active multicast MBS session(s)"
+   ]
+  ],
+  "reading": "The multicast permission is a separate rule of strength may, beside the prohibitions.",
+  "rules": [
+   "FiveG.Nas.mayAskForMulticast",
+   "FiveG.Nas.noUplinkStatusWithoutData"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Cases a and b end with 'shall not be included' when no uplink data is pending and case c allows only always-on sessions, while the general paragraph says 'may be included' for multicast MBS sessions without excepting them."
+ },
+ {
+  "id": "24.501/30",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.2.1"
+  ],
+  "problem": "Case m (removal of the paging restriction) is in the list of cases where a UE configured for high priority access sets the service type to high priority access, but the case m paragraph sets the service type to signalling without any condition.",
+  "quotes": [
+   [
+    "24.501 5.6.1.2.1",
+    "i, j, l, la, m, n, and q in clause 5.6.1.1"
+   ],
+   [
+    "24.501 5.6.1.2.1",
+    "For case m in clause 5.6.1.1, the UE shall not include the Paging restriction IE"
+   ]
+  ],
+  "reading": "A high priority UE sets high priority access in case m; signalling applies only to other UEs.",
+  "rules": [
+   "FiveG.Nas.typeHighPriority",
+   "FiveG.Nas.typeSignalling"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The high priority sentence lists case m, and the case m paragraph says 'set Service type to \"signalling\"' with no exception for high priority UEs; the report wrongly speaks of elevated signalling, but the conflict is there."
+ },
+ {
+  "id": "24.501/31",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.2.2",
+   "24.501 5.6.1.1"
+  ],
+  "problem": "The clause for a UE using control plane CIoT optimization sets the control plane service type only for cases a, b, c, d, h, i, j, k, m, o and p. Nothing is said for cases g, l, la, n and q, nor for case h in NB-N1 mode or when the UE has a PDU session with control plane only indication.",
+  "quotes": [
+   [
+    "24.501 5.6.1.2.2",
+    "For case h) in clause 5.6.1.1, if the UE is in WB-N1 mode"
+   ]
+  ],
+  "reading": "No rule sets the control plane service type in these cases.",
+  "rules": [
+   "FiveG.Nas.controlTypeOriginating",
+   "FiveG.Nas.controlTypeTerminating",
+   "FiveG.Nas.controlTypeFallback"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.2.2 has paragraphs for cases a to d, h (WB-N1 without control plane only sessions), i, j, k, m, o and p only, and the general text of 5.6.1.1 does not restrict cases g, l, la, n or q to UEs without control plane CIoT optimization."
+ },
+ {
+  "id": "24.501/32",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.1.2.2"
+  ],
+  "problem": "In the clause on the CONTROL PLANE SERVICE REQUEST message, the case m paragraph forbids the Uplink data status IE in the SERVICE REQUEST message, a message the UE does not send there.",
+  "quotes": [
+   [
+    "24.501 5.6.1.2.2",
+    "the UE shall not include the Uplink data status IE in the SERVICE REQUEST message"
+   ]
+  ],
+  "reading": "noUplinkStatus applies to both messages.",
+  "rules": [
+   "FiveG.Nas.noUplinkStatus"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/33",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.4.1"
+  ],
+  "problem": "For a UE with an emergency PDU session that is not allowed in the cell because of CAG restrictions, one paragraph says the AMF may accept the SERVICE REQUEST, and a later one says the network shall accept it and release the other sessions of 3GPP access.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.1",
+    "the AMF may accept the SERVICE REQUEST message"
+   ],
+   [
+    "24.501 5.6.1.4.1",
+    "the network shall accept the SERVICE REQUEST message and release all non-emergency PDU sessions"
+   ]
+  ],
+  "reading": "Both are rules: may for restrictions of the TA or the cell, shall for the CAG cases with an emergency session of 3GPP access.",
+  "rules": [
+   "FiveG.Nas.mayAcceptInEmergency",
+   "FiveG.Nas.acceptsInEmergency",
+   "FiveG.Nas.dropsOtherSessions"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The first paragraph covers 'due to CAG restrictions the UE is not allowed to access the cell' with 'may accept'; the second covers the same CAG cases a) and b) with 'shall accept'."
+ },
+ {
+  "id": "24.501/34",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.4.1"
+  ],
+  "problem": "When a UE with an emergency session is accepted despite CAG restrictions, the network releases the non-emergency sessions of 3GPP access and keeps those of non-3GPP access. A multi-access PDU session belongs to both, and the text does not say whether it is released, kept, or loses only its 3GPP user-plane resources.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.1",
+    "PDU sessions associated with non-3GPP access shall not be released"
+   ]
+  ],
+  "reading": "The keeping rule applies only to sessions on non-3GPP access alone.",
+  "rules": [
+   "FiveG.Nas.keepsNon3gppSessions",
+   "FiveG.Nas.dropsOtherSessions"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Both sentences of the CAG paragraph speak of PDU sessions 'associated with' one access, and nothing in 5.6.1.4.1 treats MA PDU sessions in this case, unlike the PDU session status paragraphs just above."
+ },
+ {
+  "id": "24.501/35",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.4.1",
+   "24.501 5.6.1.4.2"
+  ],
+  "problem": "For cases o and p, the AMF's release of the N1 NAS signalling connection is written as the end of a sentence that starts with the UE including the Paging restriction IE. If the UE asks for release without that IE, the text does not clearly say that the AMF releases the connection, although the UE waits for it (5.3.1.3).",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.1",
+    "if the UE requests restriction of paging by including the Paging restriction IE"
+   ]
+  ],
+  "reading": "The release rule for case o applies only when the Paging restriction IE is present, as written.",
+  "rules": [
+   "FiveG.Nas.releasesAfterService",
+   "FiveG.Nas.releasesAfterConfiguration"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In both clauses the accept/reject bullets and 'the AMF shall initiate the release' hang on one condition that includes the Paging restriction IE; no other sentence of 5.6.1.4 gives the release for o or p without it."
+ },
+ {
+  "id": "24.501/36",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.4.1",
+   "24.501 5.6.1.4.2"
+  ],
+  "problem": "The same AMF duty (send the service area list, LADN or S-NSSAI location validity information in a configuration update before SERVICE ACCEPT) applies to cases a, b and e in one clause and to cases a, b and d in the other. No reason is given, and case e is a connected-mode case, so one list is likely a wrong letter.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.1",
+    "For case a, b and e,"
+   ],
+   [
+    "24.501 5.6.1.4.2",
+    "For case a, b and d,"
+   ]
+  ],
+  "reading": "Each clause is followed as written.",
+  "rules": [
+   "FiveG.Nas.providesFirst",
+   "FiveG.Nas.acceptMayRegister"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.4.1 reads 'For case a, b and e' and 5.6.1.4.2 'For case a, b and d' for the same two requirements, and neither clause explains why the user-data case differs."
+ },
+ {
+  "id": "24.501/37",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.4.2",
+   "24.501 5.6.1.8"
+  ],
+  "problem": "In case d with DDX saying no further uplink or downlink data is expected, the AMF sends no SERVICE ACCEPT. Yet the same clause requires a SERVICE ACCEPT with T3448 in exactly that DDX case when congestion control is active, and 5.6.1.8 i) requires one when the data is for an inactive PDU session.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.2",
+    "except for case d when the DDX field of the Release assistance indication IE"
+   ],
+   [
+    "24.501 5.6.1.4.2",
+    "then the AMF shall send SERVICE ACCEPT message with the T3448 value IE included."
+   ]
+  ],
+  "reading": "The rule against SERVICE ACCEPT leaves out congestion and data for an inactive session.",
+  "rules": [
+   "FiveG.Nas.noAcceptAfterLastData",
+   "FiveG.Nas.givesT3448InAccept",
+   "FiveG.Nas.inactiveSessionShown"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The exception of 5.6.1.4.2 is unconditional, while the T3448 paragraph, with the same DDX value, and 5.6.1.8 i) both say the AMF shall send SERVICE ACCEPT; neither is written as an exception to the other."
+ },
+ {
+  "id": "24.501/38",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.4.2",
+   "24.501 5.6.1.1"
+  ],
+  "problem": "The network side for the control plane CIoT case lists the cases in which the AMF sends SERVICE ACCEPT (a, c, d, m) and forwards the data or handles the Uplink data status IE (a, c, d). Cases i and j, where the UE also sends a CONTROL PLANE SERVICE REQUEST with data or that IE, are in neither list.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.2",
+    "For case a, c and d:"
+   ],
+   [
+    "24.501 5.6.1.4.2",
+    "For cases c, d and m in clause 5.6.1.1, upon receipt"
+   ]
+  ],
+  "reading": "Forwarding and acceptance follow the listed cases.",
+  "rules": [
+   "FiveG.Nas.forwardsUplinkData",
+   "FiveG.Nas.acceptsControlPlane"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.2.2 gives cases i and j their own contents (data from the pending UL NAS TRANSPORT, Uplink data status IE), but 5.6.1.4.2 names only a, c, d, k and m, so what the AMF does with them is not said."
+ },
+ {
+  "id": "24.501/39",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.4.2"
+  ],
+  "problem": "The list of what the AMF does with the NAS message container chains independent items (PDU session status, Uplink data status) with 'or', and the last item, forwarding a location services payload, starts with 'otherwise'. Read literally, the location services message is forwarded only when none of the earlier items applies.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.2",
+    "otherwise, if the Payload container IE is included in the message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Items 3 to 5 of b) do not depend on the payload type, yet they are joined to item 6 by 'or' and 'otherwise', so whether a location services payload is forwarded when a PDU session status IE is also present depends on the reading."
+ },
+ {
+  "id": "24.501/40",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.4.2",
+   "24.501 5.6.1.4.1"
+  ],
+  "problem": "When user-plane resources cannot be set up because of network slice admission control, the clause for a UE not using control plane CIoT optimization requires cause #69. The control plane CIoT clause has no such item, so the cause for that failure is not given there.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.1",
+    "the S-NSSAI associated with the PDU session is unavailable due to NSAC"
+   ]
+  ],
+  "reading": "The rule giving #69 for slice admission control cites only 5.6.1.4.1.",
+  "rules": [
+   "FiveG.Nas.tellsWhyFailed"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.4.2 lists LADN (#43), prioritized services (#28), UPF resources or NB-N1 limit (#92) and NS-AoS (#69, may), but not the NSAC item d) of 5.6.1.4.1."
+ },
+ {
+  "id": "24.501/41",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.1.4.2"
+  ],
+  "problem": "Two typing slips: 'locaion' for location, and 'to the to the' before the location services application.",
+  "quotes": [
+   [
+    "24.501 5.6.1.4.2",
+    "S-NSSAI locaion validity information"
+   ],
+   [
+    "24.501 5.6.1.4.2",
+    "to the to the location services application"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/42",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "The AMF must put a PDU session status IE in SERVICE REJECT when one was in the SERVICE REQUEST, but the clause also covers CONTROL PLANE SERVICE REQUEST, which can carry that IE, and nothing is said for it.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "or a PDU session status IE was included in the SERVICE REQUEST message"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.answerGivesStatus"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.5 serves both messages (it treats CONTROL PLANE SERVICE REQUEST with uplink data) but this sentence names only SERVICE REQUEST, while 5.6.1.4.2 states the same duty for CONTROL PLANE SERVICE REQUEST in the accept case."
+ },
+ {
+  "id": "24.501/43",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "NOTE 2B of the service reject clause speaks of a REGISTRATION REJECT message, apparently copied from the registration clauses; SERVICE REJECT is meant.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "It is unexpected for network to send REGISTRATION REJECT message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The NOTE sits between the CAG paragraphs of 5.6.1.5, which are about SERVICE REJECT with #76, so the message name is a slip."
+ },
+ {
+  "id": "24.501/44",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Two typing slips: 'control control' in the access technology utilization paragraph, and '5U3.ROAMING NOT ALLOWED' with a stray full stop under #76.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "access technology utilization control control"
+   ],
+   [
+    "24.501 5.6.1.5",
+    "5U3.ROAMING NOT ALLOWED"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/45",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "The text does not say which 5GMM cause the network uses when two reasons to reject the service request hold at once, for example congestion and a restricted service area.",
+  "quotes": [],
+  "reading": "No rule sets a priority between causes.",
+  "rules": [
+   "FiveG.Nas.rejectionCause"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "Each cause paragraph of 5.6.1.5 is a duty that applies when its reason is the one for the rejection; the choice between two valid reasons is left to the network and each choice is defined for the UE, so nothing is missing."
+ },
+ {
+  "id": "24.501/46",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Under #15 the list is broken: item 1 ends with three sub-conditions and a separate 'then' sentence, a further sentence follows, and only then comes 'or 2)' for SNPN, which has none of the conditions on the Forbidden TAI or access technology utilization IEs.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "the Access technology utilization control IE is not included in the SERVICE REJECT message"
+   ]
+  ],
+  "reading": "Separate rules for PLMN and SNPN.",
+  "rules": [
+   "FiveG.Nas.noCellStoresTai",
+   "FiveG.Nas.noCellStoresTaiOfSnpn",
+   "FiveG.Nas.noCellUtilization"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The #15 paragraph places the memorize sentence between item 1 and 'or 2)', so the 'If:' that opens the list no longer governs item 2 cleanly; the meaning can still be recovered."
+ },
+ {
+  "id": "24.501/47",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Under #22, everything depends on a valid T3346 value; otherwise the reject is an abnormal case. But the AMF may reject control plane data for congestion with #22 and only T3448, which falls into the abnormal case before the T3448 text is reached. Conversely, a UE using control plane CIoT optimization treats a #22 without T3448 as abnormal, even when it carries a valid T3346 for general congestion.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "otherwise it shall be considered as an abnormal case"
+   ],
+   [
+    "24.501 5.6.1.5",
+    "if the T3448 value IE is not present in the SERVICE REJECT message"
+   ]
+  ],
+  "reading": "The rules follow the T3346 and T3448 sentences separately.",
+  "rules": [
+   "FiveG.Nas.congestionT3448",
+   "FiveG.Nas.congestionNoT3448",
+   "FiveG.Nas.congestionAborts",
+   "FiveG.Nas.assignsT3448"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.5 lets the AMF send #22 with T3448 for control plane data congestion without saying T3346, while the #22 entry opens with the T3346 condition and ends by calling a missing T3448 abnormal for any control plane CIoT UE."
+ },
+ {
+  "id": "24.501/48",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Under #28, the first sentence requires the UE to perform a registration for mobility unless the request was for elevated signalling. Later sentences forbid that registration for a high priority request when the network says such UEs are not exempt, and make it optional otherwise.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "the service type IE in the SERVICE REQUEST message was not set to \"elevated signalling\""
+   ],
+   [
+    "24.501 5.6.1.5",
+    "the UE may perform the procedure for mobility and periodic registration update"
+   ]
+  ],
+  "reading": "The high priority rules are separate from the general one.",
+  "rules": [
+   "FiveG.Nas.restrictedArea",
+   "FiveG.Nas.heldAfterHighPriority",
+   "FiveG.Nas.mayTryAgainWithHighPriority"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The first #28 sentence excepts only elevated signalling, while the two high priority sentences say 'shall not perform' and 'may perform' the same registration."
+ },
+ {
+  "id": "24.501/49",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Under #13, the UE stays registered and keeps its 5G-GUTI, unlike #13 in the de-registration clauses.",
+  "quotes": [],
+  "reading": "Each clause is followed separately.",
+  "rules": [
+   "FiveG.Nas.noRoamingStatus"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "A service reject leaves the UE registered while a de-registration does not, so different states and parameters for #13 in 5.6.1.5 and 5.5.2 are expected and neither clause refers to the other."
+ },
+ {
+  "id": "24.501/50",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Under #36, the reference is written '5.3.19a.1' instead of 5.3.19A.1, the SNPN branch speaks of a UE performing initial registration for onboarding although the procedure is a service request, and repeats 'or the selected PLMN subscription'.",
+  "quotes": [
+   [
+    "24.501 5.6.1.5",
+    "proceed as described in clause 5.3.19a.1"
+   ],
+   [
+    "24.501 5.6.1.5",
+    "if the UE is performing initial registration for onboarding services in SNPN"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.noIabListOnboarding",
+   "FiveG.Nas.noIabT3245"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The #36 text has the lower-case reference where #3, #7 and #11 use 5.3.19A.1, says 'performing initial registration' where #74 and #75 say 'registered for onboarding services', and doubles 'or the selected PLMN subscription'."
+ },
+ {
+  "id": "24.501/51",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.5"
+  ],
+  "problem": "Under #76 the UE stays in a registered state, and the single-registration sentence also resets the service request attempt counter, as if it were an EMM parameter.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.noCagStatus",
+   "FiveG.Nas.rejectKeepsEmmRegistered"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.6.1.5 already resets the counter on any SERVICE REJECT and 5.6.1.1 lists rejection as a reset event, so repeating it under #76 changes nothing; staying registered is consistent with the CAG list update that follows."
+ },
+ {
+  "id": "24.501/52",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.7"
+  ],
+  "problem": "When the service request attempt counter is 5 or more, T3525 is started even after a procedure exempt from counting, such as an emergency request.",
+  "quotes": [],
+  "reading": "Literal: T3525 starts whenever the counter is 5 or more.",
+  "rules": [
+   "FiveG.Nas.expiryStartsT3525"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The text is clear that T3525 starts when the counter reaches 5 or more, and the exempt procedures may still be attempted while it runs, so no behaviour is left open."
+ },
+ {
+  "id": "24.501/53",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.1.7"
+  ],
+  "problem": "In case l) the UE aborts the procedure, yet for case m it may retry it up to five times.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.lossAborts",
+   "FiveG.Nas.lossRetriesFive"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "Item l) first aborts the attempt and then allows new attempts of the procedure for case m, at most 5; aborting one attempt and starting another do not conflict."
+ },
+ {
+  "id": "24.501/54",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.6A",
+   "24.501 5.6.1.7"
+  ],
+  "problem": "For an emergency services fallback, the UE may select E-UTRA after abnormal cases other than a), but the text does not say which cases of 5.6.1.7 count.",
+  "quotes": [],
+  "reading": "Only b, ba, f, g, h, i and l are covered.",
+  "rules": [
+   "FiveG.Nas.fallbackMaySelectEutra"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.6.1.6A refers to the lettered cases of 5.6.1.7; every case other than a) in which a fallback request fails is meant, and those cases are listed there."
+ },
+ {
+  "id": "24.501/55",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.1.8"
+  ],
+  "problem": "Item h) begins 'based on operator policy' and then says 'shall', so it is unclear whether rejecting a UE that does not support CAG with a cause other than #76 is mandatory.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.no76ToOthers"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.6.1.5 states unconditionally that the network shall operate as described in bullet h), and the NOTE after h) shows the policy chooses which other cause is used; #76 is excluded in all readings."
+ },
+ {
+  "id": "24.501/56",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.16.2",
+   "24.501 5.6.1.2.1",
+   "24.501 5.3.5.2"
+  ],
+  "problem": "The message clause requires the Uplink data status IE whenever uplink user data is pending, but the procedure forbids it in cases h, o and p and in case m with a release request, and restricts it in non-allowed areas.",
+  "quotes": [
+   [
+    "24.501 8.2.16.2",
+    "shall be included if the UE has uplink user data pending to be sent."
+   ]
+  ],
+  "reading": "The inclusion rule follows the procedure's cases, not 8.2.16.2 alone.",
+  "rules": [
+   "FiveG.Nas.includesUplinkStatus",
+   "FiveG.Nas.noUplinkStatus"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "8.2.16.2 has no exception, while 5.6.1.2.1 says the IE shall not be included in cases h, o and p, and 5.3.5.2 limits it in a non-allowed area."
+ },
+ {
+  "id": "24.501/57",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.16.3",
+   "24.501 5.6.1.2.1"
+  ],
+  "problem": "The message clause says the PDU session status IE shall be included, while the procedure says it may be included.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.includesSessionStatus",
+   "FiveG.Nas.mayIncludeSessionStatus"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "8.2.16.3 applies 'when the UE needs to indicate' the sessions, which matches the procedure's 'may': the UE decides whether to indicate them, and if it does, the IE carries them."
+ },
+ {
+  "id": "24.501/58",
+  "kind": "gap",
+  "clauses": [
+   "24.501 8.2.17.3",
+   "24.501 5.6.1.4.2"
+  ],
+  "problem": "The message clause requires the PDU session reactivation result IE whenever an Uplink data status IE was sent, without the NB-N1 exception of the procedure.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.givesReactivation"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "In NB-N1 mode with too many sessions the procedure still includes the reactivation result IE, with cause #92 (5.6.1.4.2 c) 2)), so 8.2.17.3 needs no exception."
+ },
+ {
+  "id": "24.501/59",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.18.3",
+   "24.501 5.6.1.5"
+  ],
+  "problem": "The message clause says the AMF may include T3346 when general congestion control is active, while the procedure says the network shall assign T3346 for such a rejection. The procedure also uses T3346 for operator determined barring in NB-N1 mode and for service gap control, which the message clause does not mention.",
+  "quotes": [
+   [
+    "24.501 8.2.18.3",
+    "may include this IE when the general NAS level mobility management congestion control is active"
+   ],
+   [
+    "24.501 5.6.1.5",
+    "and assign a value for back-off timer T3346"
+   ]
+  ],
+  "reading": "One rule says shall for #22 congestion, another may as in 8.2.18.3.",
+  "rules": [
+   "FiveG.Nas.assignsT3346",
+   "FiveG.Nas.mayAssignT3346"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.5 says 'shall ... assign a value for back-off timer T3346' for congestion and for NB-N1 barring and 'may include' it for service gap, while 8.2.18.3 gives only 'may' and only for general congestion."
+ },
+ {
+  "id": "24.501/60",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.3.42",
+   "24.501 5.6.1.4.1"
+  ],
+  "problem": "In the PDU session reactivation result IE, bit value 0 means either that re-establishment was not requested or that it succeeded.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.tellsSuccess",
+   "FiveG.Nas.tellsFailure"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The UE knows which sessions it asked for in the Uplink data status or Allowed PDU session status IE, so for each bit it can tell 'not requested' from 'successful'."
+ },
+ {
+  "id": "24.501/61",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.1.4.1"
+  ],
+  "problem": "The AMF and SMF 'update the associated access type' of a reactivated PDU session, without detail of how.",
+  "quotes": [],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.networkMovesSession"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The sentence states the result, that the session becomes associated with 3GPP access, which is what the UE side also states; how the network nodes record it is outside a stage 3 NAS procedure."
+ },
+ {
+  "id": "24.501/62",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.3.18B",
+   "24.501 5.6.1.2.2"
+  ],
+  "problem": "The PDU session identity in the CIoT small data container has three bits, so only identities 1 to 7 can be sent there, while PDU session identities go up to 15. Nothing says what a UE with a session numbered 8 to 15 does with small data.",
+  "quotes": [
+   [
+    "24.501 9.11.3.18B",
+    "PDU session identity value 7"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.smallContainerUsed"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Figure 9.11.3.18B.2 and its table give three bits and values 1 to 7, while 5.6.1.2.2 tells the UE to use the container for any CIoT user data of 254 octets or less without other IEs."
+ },
+ {
+  "id": "24.501/63",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.3.18B"
+  ],
+  "problem": "The table of the CIoT small data container says the PDU session identity is in bits 1 to 4 and DDX in bits 5 to 6, but the figure and the value columns give the identity bits 1 to 3 and DDX bits 4 to 5.",
+  "quotes": [
+   [
+    "24.501 9.11.3.18B",
+    "PDU session identity (octet 3, bits 1 to 4)"
+   ],
+   [
+    "24.501 9.11.3.18B",
+    "Downlink data expected (DDX) (octet 3, bits 5 to 6)"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Nas.smallContainerDdx"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

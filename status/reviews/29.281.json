@@ -1,0 +1,2643 @@
+{
+ "1": {
+  "text": "d5e4c188eb01d673",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.discardsGtpv0": {
+    "digest": "7622803ebcb5db4aca3a",
+    "match": true,
+    "observable": true,
+    "why": "A GTPv1 entity listening on port 3386 shall silently discard any received GTPv0-U message: discarded and nothing sent."
+   },
+   "FiveG.Gtpu.doesNotListenToGtpv0": {
+    "digest": "84c2dd09a4db0351d2ad",
+    "match": true,
+    "observable": true,
+    "why": "Rel-8 onwards GTPv1-U entities should not listen to port 3386."
+   },
+   "FiveG.Gtpu.noFallback": {
+    "digest": "2e3595b85d07bf0b94be",
+    "match": true,
+    "observable": true,
+    "why": "Fallback from GTPv1-U to GTPv0-U shall not be supported."
+   },
+   "FiveG.Gtpu.versionIsOne": {
+    "digest": "74608119faa390cdfc87",
+    "match": true,
+    "observable": true,
+    "why": "Clause 1 forbids fallback to GTPv0-U and clause 5.1 sets the version to 1, so every sent GTP-U message carries version 1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "3.1": {
+  "text": "29e08981dae670a3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayReceiveFromSeveral": {
+    "digest": "599fbfec2f804c956c6d",
+    "match": true,
+    "observable": true,
+    "why": "A given tunnel endpoint may receive GTP-U packets from more than one source peer."
+   },
+   "FiveG.Gtpu.teidChosenByTheRightEnd": {
+    "digest": "3c654a2bd4919d49ec3c",
+    "match": true,
+    "observable": true,
+    "why": "The receiving end assigns the TEID of a unicast tunnel, the sending end assigns the C-TEID of a multicast tunnel."
+   },
+   "FiveG.Gtpu.teidIsSignalled": {
+    "digest": "e12ef9c61bc63e03f685",
+    "match": true,
+    "observable": true,
+    "why": "The TEID (or C-TEID for multicast) chosen by its allocating end is signalled to the peer by the control plane."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.1": {
+  "text": "5cb779687d43c488",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The TEID in the header identifies the tunnel, so the T-PDU goes to the context of the tunnel it arrived on."
+   },
+   "FiveG.Gtpu.teidIsSignalled": {
+    "digest": "e12ef9c61bc63e03f685",
+    "match": true,
+    "observable": true,
+    "why": "The TEID value shall be signalled to the peer GTP-U entity by a control plane protocol."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "The TEID in the GTP header shall indicate the tunnel the T-PDU belongs to, so it is the peer's TEID of that tunnel."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.2": {
+  "text": "237fd5c4771a2d9f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.avoidsFragmentation": {
+    "digest": "b5ec3412bd9a29982e93",
+    "match": true,
+    "observable": true,
+    "why": "Unnecessary fragmentation should be avoided: a packet that fits the known MTUs should not be fragmented."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.3": {
+  "text": "cd89b06d546a1ba3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.bufferIsLargeEnough": {
+    "digest": "c12a54c0d2a4ba304b25",
+    "match": true,
+    "observable": true,
+    "why": "The reassembly buffer shall be at least the inner MTU plus the tunnel headers."
+   },
+   "FiveG.Gtpu.coLocatedMayActOnInner": {
+    "digest": "6e087b9cc7e0f1650642",
+    "match": true,
+    "observable": true,
+    "why": "Co-located functions (GGSN/PGW/UPF) may change the TTL or discard inner packets."
+   },
+   "FiveG.Gtpu.fragmentsForFirstLink": {
+    "digest": "1383a8b9cce81c13ca29",
+    "match": true,
+    "observable": true,
+    "why": "A core sender shall fragment an outer packet larger than the first-link MTU into fragments that fit it."
+   },
+   "FiveG.Gtpu.fragmentsForSmallestLink": {
+    "digest": "a39c481a2422e5d78225",
+    "match": true,
+    "observable": true,
+    "why": "The sender should preferably fragment to the smallest MTU of any link on the path."
+   },
+   "FiveG.Gtpu.innerFragmentationInterworks": {
+    "digest": "6777a89f9992beeeeb78",
+    "match": true,
+    "observable": false,
+    "why": "Inner fragmentation shall interwork with RFC 791 for IPv4 and RFC 8200 for IPv6."
+   },
+   "FiveG.Gtpu.mayLeaveTtl": {
+    "digest": "1aae536ea8576b15c6a1",
+    "match": true,
+    "observable": true,
+    "why": "Core GTPv1-U endpoints do not need to change the inner hop count/TTL."
+   },
+   "FiveG.Gtpu.ranTransportIsElsewhere": {
+    "digest": "4ce25250ce690e39a4b9",
+    "match": true,
+    "observable": false,
+    "why": "IP transport at RNC on Iu/S12, eNB on S1-U/X2, NG-RAN on N3/Xn and ng-eNB on W1-U is defined in 25.414, 36.300, 38.300 and 37.470 respectively."
+   },
+   "FiveG.Gtpu.reassemblesFragments": {
+    "digest": "8273a12a78c8f91452f8",
+    "match": true,
+    "observable": true,
+    "why": "Fragments shall be reassembled and only the complete packet passed to the IP/UDP/GTP layers."
+   },
+   "FiveG.Gtpu.shouldSupportIpv6": {
+    "digest": "f1c54e2bc5cf45ed22c6",
+    "match": true,
+    "observable": true,
+    "why": "The outer layer should support IPv6."
+   },
+   "FiveG.Gtpu.supportsIpv4AndUdp": {
+    "digest": "7ae6e19babcb47e40e14",
+    "match": true,
+    "observable": true,
+    "why": "The outer layer shall support IPv4 (4.2.3) and UDP (4.4.1)."
+   }
+  },
+  "missing": [
+   "Core GTPv1-U endpoints need not perform IP routing functions on the inner packet beyond those stated; only the TTL part of this is covered."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.4": {
+  "text": "925d4f8d24962473",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.fragmentsForFirstLink": {
+    "digest": "1383a8b9cce81c13ca29",
+    "match": true,
+    "observable": true,
+    "why": "A core sender shall fragment an outer packet larger than the first-link MTU into fragments that fit it."
+   },
+   "FiveG.Gtpu.fragmentsForSmallestLink": {
+    "digest": "a39c481a2422e5d78225",
+    "match": true,
+    "observable": true,
+    "why": "The sender should preferably fragment to the smallest MTU of any link on the path."
+   },
+   "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
+    "digest": "adf71eed589e49490309",
+    "match": true,
+    "observable": true,
+    "why": "The inner packet is encapsulated unchanged as the G-PDU body behind the GTP header."
+   },
+   "FiveG.Gtpu.innerFragmentationInterworks": {
+    "digest": "6777a89f9992beeeeb78",
+    "match": true,
+    "observable": false,
+    "why": "Inner fragmentation shall interwork with RFC 791 for IPv4 and RFC 8200 for IPv6."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.5": {
+  "text": "5a950c23805125e7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.bufferIsLargeEnough": {
+    "digest": "c12a54c0d2a4ba304b25",
+    "match": true,
+    "observable": true,
+    "why": "The reassembly buffer shall be at least the inner MTU plus the tunnel headers."
+   },
+   "FiveG.Gtpu.reassemblesFragments": {
+    "digest": "8273a12a78c8f91452f8",
+    "match": true,
+    "observable": true,
+    "why": "Fragments shall be reassembled and only the completely reassembled packet passed on."
+   },
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The inner packet extracted from the tunnel is processed for the context its TEID names."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.1": {
+  "text": "abbbdeb3a6935601",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.individualDeliveryNotForBroadcast": {
+    "digest": "ca83a03f8f2296e0bde7",
+    "match": true,
+    "observable": true,
+    "why": "5GC Individual MBS traffic delivery applies only to multicast MBS sessions, not broadcast ones."
+   },
+   "FiveG.Gtpu.mayUseMulticast": {
+    "digest": "b21cab44458b6b9e3882",
+    "match": true,
+    "observable": true,
+    "why": "Multicast may be used GGSN to RNC, MBMS GW to eNB/RNC, and MB-UPF to NG-RAN (shared) or to UPF (individual)."
+   },
+   "FiveG.Gtpu.mayUseUnicastForMbs": {
+    "digest": "5e77f6c4a4a1715b6957",
+    "match": true,
+    "observable": true,
+    "why": "MB-UPF may use unicast tunnels to NG-RAN for shared delivery and to UPFs for individual delivery."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.2.6.2": {
+  "text": "fa696498aa79ea44",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.groupInRange": {
+    "digest": "0a645646f70a7d55c6d1",
+    "match": true,
+    "observable": true,
+    "why": "The multicast destination address shall be in the source-specific range of RFC 4607."
+   },
+   "FiveG.Gtpu.joinsAsTheRfcs": {
+    "digest": "35501a3378625b2d7723",
+    "match": true,
+    "observable": false,
+    "why": "RNC, eNB and gNB join the multicast group as specified in RFC 4604 and RFC 4607."
+   },
+   "FiveG.Gtpu.joinsGroup": {
+    "digest": "e19996f14dcc40b432d1",
+    "match": true,
+    "observable": true,
+    "why": "An RNC that decides to receive, an MBMS-capable eNB or an MBS-capable gNB shall join the multicast group."
+   },
+   "FiveG.Gtpu.joinsOnlyThen": {
+    "digest": "18c372b1bfd3c52ede2f",
+    "match": false,
+    "observable": true,
+    "why": "The text makes joining obligatory under these conditions but does not forbid joining otherwise; the eNB and gNB conditions are about capability, not a ban."
+   },
+   "FiveG.Gtpu.multicastIsOneWay": {
+    "digest": "fce810131314f04020df",
+    "match": true,
+    "observable": true,
+    "why": "Multicast tunnels carry T-PDUs one way, from the source endpoint to the listeners."
+   },
+   "FiveG.Gtpu.noSignallingOnMulticast": {
+    "digest": "913449205f0f07944656",
+    "match": true,
+    "observable": true,
+    "why": "Clause 7.1, to which 4.2.6.2 refers, forbids Echo, Error Indication, Supported Extension Headers Notification and End Marker on IP multicast."
+   },
+   "FiveG.Gtpu.oneCteidPerSession": {
+    "digest": "d9142eed0c10e9c1d714",
+    "match": true,
+    "observable": true,
+    "why": "One C-TEID shall be allocated per MBMS bearer service or per MBS session."
+   },
+   "FiveG.Gtpu.teidChosenByTheRightEnd": {
+    "digest": "3c654a2bd4919d49ec3c",
+    "match": true,
+    "observable": true,
+    "why": "The C-TEID is allocated at the source tunnel endpoint, a unicast TEID at the receiving end."
+   },
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The C-TEID in the header identifies the tunnel the T-PDU belongs to."
+   },
+   "FiveG.Gtpu.teidIsSignalled": {
+    "digest": "e12ef9c61bc63e03f685",
+    "match": true,
+    "observable": true,
+    "why": "The C-TEID shall be signalled to the destination endpoint by the control plane."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "The C-TEID present in the header shall indicate the tunnel of the T-PDU."
+   }
+  },
+  "missing": [
+   "The outer destination address of packets actually sent on a multicast tunnel shall be in the RFC 4607 range; the accepted item checks only the address configured for the tunnel."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.0": {
+  "text": "4246c5a5e84c5c9d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayReceiveFromSeveral": {
+    "digest": "599fbfec2f804c956c6d",
+    "match": true,
+    "observable": true,
+    "why": "One tunnel endpoint may receive packets from several remote endpoints."
+   },
+   "FiveG.Gtpu.oneEntityPerAddress": {
+    "digest": "0f3cd9fd2d476c6f717f",
+    "match": true,
+    "observable": false,
+    "why": "There is one GTP-U protocol entity per IP address."
+   },
+   "FiveG.Gtpu.supportsSeveralSources": {
+    "digest": "0cfc4fb8efd56cf592bb",
+    "match": false,
+    "observable": true,
+    "why": "Support is optional: the text says the capability may be used 'if supported by the receiving eNB', so it is not a must for every entity."
+   },
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The TEID is used to demultiplex incoming traffic to the right user plane context."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.1": {
+  "text": "",
+  "reader": "",
+  "date": "2026-12-29",
+  "rules": {},
+  "missing": [],
+  "out": null,
+  "failed": 1
+ },
+ "4.4.0": {
+  "text": "0e7b00c46cce309e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
+    "digest": "adf71eed589e49490309",
+    "match": true,
+    "observable": true,
+    "why": "The G-PDU is the GTP header plus the T-PDU carried unchanged."
+   },
+   "FiveG.Gtpu.udpIsThePath": {
+    "digest": "8c48e1c596b225d8fec8",
+    "match": true,
+    "observable": true,
+    "why": "UDP/IP is the path protocol: the outer protocol is UDP (17)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.1": {
+  "text": "f694cf86813df9b8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.marksAsMapped": {
+    "digest": "527ac4674280dab36c70",
+    "match": true,
+    "observable": true,
+    "why": "The DSCP shall be set from the QCI/5QI, priority level and optionally ARP, as mapped by the configured code points."
+   },
+   "FiveG.Gtpu.shouldSupportIpv6": {
+    "digest": "f1c54e2bc5cf45ed22c6",
+    "match": true,
+    "observable": true,
+    "why": "A GTPv1-U peer should support IPv6."
+   },
+   "FiveG.Gtpu.supportsIpv4AndUdp": {
+    "digest": "7ae6e19babcb47e40e14",
+    "match": true,
+    "observable": true,
+    "why": "A GTPv1-U peer shall support IPv4 and UDP."
+   },
+   "FiveG.Gtpu.udpIsThePath": {
+    "digest": "8c48e1c596b225d8fec8",
+    "match": true,
+    "observable": true,
+    "why": "UDP/IP is the only path protocol for GTPv1: the outer protocol is UDP (17)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.0": {
+  "text": "dfcf9c5149b32835",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.balancesTheLoad": {
+    "digest": "4ed73223f3356a70a118",
+    "match": true,
+    "observable": true,
+    "why": "The UDP source port or flow label should be set dynamically for load balancing, except for Echo Response."
+   },
+   "FiveG.Gtpu.zeroChecksumOnlyIfSupported": {
+    "digest": "465717175863ac5e8930",
+    "match": true,
+    "observable": true,
+    "why": "Over IPv6 the UDP checksum shall not be zero unless the peer and path support zero checksum."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.1": {
+  "text": "3f730b88f353a844",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "The destination port of Echo Request, G-PDU, Error Indication, Supported Extension Headers Notification, End Marker and Tunnel Status is 2152."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.2": {
+  "text": "3c8c1403c66264b5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.echoResponsePorts": {
+    "digest": "6931ddfccb3a525229f8",
+    "match": true,
+    "observable": true,
+    "why": "The response's destination port is the request's source port and its source port the request's destination port."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.3": {
+  "text": "cb285c4728720ec8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "The destination port of encapsulated T-PDUs shall be 2152."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.4": {
+  "text": "6608078d81bd9407",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "The destination port of Error Indication shall be 2152."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.5": {
+  "text": "1a6b65e6b24db96f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "The destination port of Supported Extension Headers Notification shall be 2152."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.6": {
+  "text": "c5edfd4609551a67",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.markerPortIsTheTunnels": {
+    "digest": "6f95d64c9929a57b32ba",
+    "match": true,
+    "observable": true,
+    "why": "The End Marker's UDP source port shall be that of the tunnel it is sent for."
+   },
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "The destination port of End Marker shall be 2152."
+   }
+  },
+  "missing": [
+   "The End Marker's UDP destination port shall be that of its tunnel; only 2152 is checked, not the tunnel's own port."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.7": {
+  "text": "d7077241e15a60c2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "The destination port of Tunnel Status shall be 2152."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.1": {
+  "text": "da005df487517646",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.echoGoesToAPeer": {
+    "digest": "907dbe68fe6bef33e499",
+    "match": true,
+    "observable": true,
+    "why": "The destination of the Echo Request shall be an address of the destination GTP-U entity."
+   },
+   "FiveG.Gtpu.sourceIsOwnAddress": {
+    "digest": "700c0b8aba99c0b8126f",
+    "match": true,
+    "observable": true,
+    "why": "The source address of the Echo Request is an address of the originating GTP-U entity."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.2": {
+  "text": "af96afd0526d72d7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.echoResponseAddresses": {
+    "digest": "9e26f72abccfb7a4c760",
+    "match": true,
+    "observable": true,
+    "why": "The Echo Response's source and destination addresses are the request's destination and source."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.3": {
+  "text": "5d6ec0a84150fa7d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.goesToTheTunnelEnd": {
+    "digest": "64697b0bb49a7ca0d54f",
+    "match": true,
+    "observable": true,
+    "why": "The destination address is that of the destination GTP-U entity of the tunnel."
+   },
+   "FiveG.Gtpu.sourceIsOwnAddress": {
+    "digest": "700c0b8aba99c0b8126f",
+    "match": true,
+    "observable": true,
+    "why": "The source address of encapsulated T-PDUs is an address of the originating entity."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.4": {
+  "text": "e53b0190d9363238",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.errorIndicationTarget": {
+    "digest": "458e37f1d02c5fffd760",
+    "match": true,
+    "observable": true,
+    "why": "Error Indication goes to the source address of the GTP-PDU that caused it."
+   },
+   "FiveG.Gtpu.sourceIsOwnAddress": {
+    "digest": "700c0b8aba99c0b8126f",
+    "match": true,
+    "observable": true,
+    "why": "The source address of Error Indication is an address of the originating entity."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.5": {
+  "text": "82104be7e3adec66",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.notificationAddresses": {
+    "digest": "2cdb97de2f2b761599c2",
+    "match": true,
+    "observable": true,
+    "why": "The notification's source is the trigger's destination and its destination the trigger's source."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.6": {
+  "text": "40cb260a25bcd355",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.goesToTheTunnelEnd": {
+    "digest": "64697b0bb49a7ca0d54f",
+    "match": true,
+    "observable": true,
+    "why": "The End Marker's destination address shall be that of the tunnel."
+   },
+   "FiveG.Gtpu.markerAddressIsTheTunnels": {
+    "digest": "6b9ed027cf8a65423a7f",
+    "match": true,
+    "observable": true,
+    "why": "The source address of End Marker and Tunnel Status shall be the same as that of the tunnel."
+   },
+   "FiveG.Gtpu.sourceIsOwnAddress": {
+    "digest": "700c0b8aba99c0b8126f",
+    "match": true,
+    "observable": true,
+    "why": "The End Marker's source address is an address of the originating entity."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.7": {
+  "text": "9f49b6cc265e95ab",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.goesToTheTunnelEnd": {
+    "digest": "64697b0bb49a7ca0d54f",
+    "match": true,
+    "observable": true,
+    "why": "The Tunnel Status destination address shall be that of the tunnel."
+   },
+   "FiveG.Gtpu.markerAddressIsTheTunnels": {
+    "digest": "6b9ed027cf8a65423a7f",
+    "match": true,
+    "observable": true,
+    "why": "The Tunnel Status source address shall be that of the tunnel used for G-PDUs."
+   },
+   "FiveG.Gtpu.sourceIsOwnAddress": {
+    "digest": "700c0b8aba99c0b8126f",
+    "match": true,
+    "observable": true,
+    "why": "The Tunnel Status source address is an address of the originating entity."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5": {
+  "text": "374010bb859de42b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.asIn29060": {
+    "digest": "9a55333084af9b2e5c26",
+    "match": true,
+    "observable": false,
+    "why": "Transmission order and bit definitions are as in TS 29.060."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.6": {
+  "text": "7d2fef36d3d18b5e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.newElementsAreOptional": {
+    "digest": "a87ce45624294ac272d2",
+    "match": true,
+    "observable": false,
+    "why": "New functions as information elements shall be TLV-encoded (type 128 or more) and optional."
+   },
+   "FiveG.Gtpu.newFunctionsAreCompatible": {
+    "digest": "c80747e1df1586aaffc5",
+    "match": true,
+    "observable": false,
+    "why": "New functions shall be fully backwards compatible with pre-Rel-8 nodes."
+   },
+   "FiveG.Gtpu.newHeadersNeedNoComprehension": {
+    "digest": "3bd058cd897e81619396",
+    "match": true,
+    "observable": false,
+    "why": "Extension headers for new functions shall have bits 8 and 7 set to 00 or 01, a type below 128."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.1": {
+  "text": "f47c71cbb412a73c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.fieldsOnlyWithFlags": {
+    "digest": "0bfcd7143673dd5fef43",
+    "match": true,
+    "observable": true,
+    "why": "The 4 octets of Sequence Number, N-PDU Number and Next Extension Header Type are present if and only if a flag is set."
+   },
+   "FiveG.Gtpu.flagsAnnounceFields": {
+    "digest": "407b6505b5bd5f52b4fa",
+    "match": true,
+    "observable": true,
+    "why": "When any of E, S or PN is set the 4 octets of optional fields shall be present."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.indirectForwardingKeepsFlag": {
+    "digest": "0123166532a855d25b12",
+    "match": true,
+    "observable": true,
+    "why": "When relaying a G-PDU by indirect forwarding for inter-RAT handover, a received S flag of 1 shall be kept."
+   },
+   "FiveG.Gtpu.lengthCountsTheRest": {
+    "digest": "cb1a1d4b5d172cedfff1",
+    "match": true,
+    "observable": true,
+    "why": "The length counts every octet after the first 8, optional fields and extension headers included."
+   },
+   "FiveG.Gtpu.notificationNumbersIgnored": {
+    "digest": "3c0fafbb49b8d0b638ba",
+    "match": true,
+    "observable": true,
+    "why": "For Supported Extension Headers Notification and Error Indication the sequence number shall be ignored by the receiver."
+   },
+   "FiveG.Gtpu.numberedMessages": {
+    "digest": "f6cb20418f6673a986ff",
+    "match": true,
+    "observable": true,
+    "why": "Echo Request, Echo Response, Error Indication and Supported Extension Headers Notification shall have S set to 1."
+   },
+   "FiveG.Gtpu.numbersIncrease": {
+    "digest": "9bc387406c2a78c2c0f8",
+    "match": true,
+    "observable": true,
+    "why": "When transmission order must be preserved, G-PDU sequence numbers increase per tunnel."
+   },
+   "FiveG.Gtpu.ownTeidIsNotZero": {
+    "digest": "2c52c1e078196c6ac0ff",
+    "match": true,
+    "observable": true,
+    "why": "A GTP-U entity shall not assign all zeros to its own TEID when setting up a tunnel."
+   },
+   "FiveG.Gtpu.pathMessagesHaveNoTeid": {
+    "digest": "df27c4ac0cec770ab561",
+    "match": true,
+    "observable": true,
+    "why": "Echo Request/Response, Supported Extension Headers Notification and Error Indication carry TEID all zeros."
+   },
+   "FiveG.Gtpu.pgwTeidsUnpredictable": {
+    "digest": "174542565a85054fd4da",
+    "match": true,
+    "observable": true,
+    "why": "TEIDs shall be assigned unpredictably on PGW S5/S8/S2a/S2b interfaces."
+   },
+   "FiveG.Gtpu.protocolTypeIsOne": {
+    "digest": "49dd8f34beebed9ca3ea",
+    "match": true,
+    "observable": true,
+    "why": "PT is 1 for GTP, the protocol this document defines."
+   },
+   "FiveG.Gtpu.shouldNotNumber": {
+    "digest": "52bdfa2c137fee38e782",
+    "match": true,
+    "observable": true,
+    "why": "Since sequence numbers are optional for G-PDUs, these nodes should set S to 0 when not relaying a numbered G-PDU."
+   },
+   "FiveG.Gtpu.spareBitIsZero": {
+    "digest": "290cf2057380a0d82305",
+    "match": true,
+    "observable": true,
+    "why": "The spare bit shall be sent as 0."
+   },
+   "FiveG.Gtpu.spareNotEvaluated": {
+    "digest": "a28c8b9c52e74c8d1aae",
+    "match": true,
+    "observable": true,
+    "why": "The spare bit shall not be evaluated by the receiver (and spare element bits per 8.1)."
+   },
+   "FiveG.Gtpu.teidChosenByTheRightEnd": {
+    "digest": "3c654a2bd4919d49ec3c",
+    "match": true,
+    "observable": true,
+    "why": "The receiving end assigns a unicast TEID, the source end a multicast C-TEID."
+   },
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The TEID shall be used by the receiving entity to find the context of the tunnel the packet arrived on."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "The TEID in the header is the one the receiving end assigned to the tunnel."
+   },
+   "FiveG.Gtpu.typeIsOfGtpu": {
+    "digest": "42e88da774551a426178",
+    "match": true,
+    "observable": true,
+    "why": "GTP-U messages are only those of table 6.1-1: 1, 2, 26, 31, 253, 254 and 255."
+   },
+   "FiveG.Gtpu.unnumberedMessages": {
+    "digest": "f44c607225dc956a76f7",
+    "match": true,
+    "observable": true,
+    "why": "In End Marker and Tunnel Status messages the S flag shall be set to 0."
+   },
+   "FiveG.Gtpu.unusedFieldsAreZero": {
+    "digest": "95eb2a8712cc0b1cffad",
+    "match": true,
+    "observable": true,
+    "why": "The sender shall set all bits of the unused fields to zero."
+   },
+   "FiveG.Gtpu.unusedFieldsNotEvaluated": {
+    "digest": "5c729dce5cc7c78357cd",
+    "match": true,
+    "observable": true,
+    "why": "A field whose flag is 0 shall not be interpreted."
+   },
+   "FiveG.Gtpu.usedFieldsInterpreted": {
+    "digest": "c3bcffe92d49b4a1dfc5",
+    "match": true,
+    "observable": true,
+    "why": "A field whose flag is 1 shall be interpreted, except the sequence number of Error Indication and Supported Extension Headers Notification."
+   },
+   "FiveG.Gtpu.versionIsOne": {
+    "digest": "74608119faa390cdfc87",
+    "match": true,
+    "observable": true,
+    "why": "The version number shall be set to 1."
+   },
+   "FiveG.Gtpu.zeroPeerTeidAccepted": {
+    "digest": "492e6871d2127cfed818",
+    "match": true,
+    "observable": true,
+    "why": "A peer TEID of all zeros received from the control plane shall be accepted as valid."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1": {
+  "text": "4fa899f55eb22766",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.longNumberType": {
+    "digest": "ee85283b132a2ce839f6",
+    "match": true,
+    "observable": true,
+    "why": "Table note 3: a source eNB or gNB of this release shall not use type 0x82 for Long PDCP PDU Number."
+   },
+   "FiveG.Gtpu.noControlPlaneHeaders": {
+    "digest": "50e8cee159d92da9e620",
+    "match": true,
+    "observable": true,
+    "why": "Types 0x01, 0x02, 0xC1 and 0xC2 are reserved for the control plane and not used in the user plane."
+   },
+   "FiveG.Gtpu.notificationAddresses": {
+    "digest": "2cdb97de2f2b761599c2",
+    "match": true,
+    "observable": true,
+    "why": "The notification goes back with the trigger's addresses swapped."
+   },
+   "FiveG.Gtpu.notificationOnlyThen": {
+    "digest": "a4531d8962ce1d9a3026",
+    "match": true,
+    "observable": true,
+    "why": "A Supported Extension Headers Notification is sent only for an unknown comprehension-required header (7.2.3)."
+   },
+   "FiveG.Gtpu.readsPastUnknownHeaders": {
+    "digest": "2ddb8000e9ace466b706",
+    "match": true,
+    "observable": true,
+    "why": "For an unknown header not requiring comprehension the recipient shall read its Next Extension Header Type."
+   },
+   "FiveG.Gtpu.sameQfiInBoth": {
+    "digest": "8655a535b13aaef936ae",
+    "match": true,
+    "observable": true,
+    "why": "Table note 6: when QFI is in both PDU Session and PDU Set Information Containers, the values shall be the same."
+   },
+   "FiveG.Gtpu.sessionContainerFirst": {
+    "digest": "59b8a06432cf2d7a2c3f",
+    "match": true,
+    "observable": true,
+    "why": "Table note 4: when several extension headers include the PDU Session Container, it should be the first."
+   },
+   "FiveG.Gtpu.setContainerNext": {
+    "digest": "2c1ca062a0a957825312",
+    "match": true,
+    "observable": true,
+    "why": "Table note 5: the PDU Set Information Container should come second after a PDU Session Container, otherwise first."
+   },
+   "FiveG.Gtpu.setContainerType": {
+    "digest": "751a5ac931217a1c224c",
+    "match": true,
+    "observable": true,
+    "why": "Table notes 7 and 8: a UPF or gNB of this version shall use 0x04, not 0x86, for the PDU Set Information Container."
+   },
+   "FiveG.Gtpu.udpPortIsTheTriggers": {
+    "digest": "ecbd565d11fa1818cffc",
+    "match": true,
+    "observable": true,
+    "why": "The UDP Port extension header carries the UDP source port of the triggering message."
+   },
+   "FiveG.Gtpu.unknownHeaderIsDiscarded": {
+    "digest": "80d6514f295d72af90e7",
+    "match": true,
+    "observable": true,
+    "why": "A request or G-PDU with an unknown comprehension-required header shall be discarded."
+   },
+   "FiveG.Gtpu.unknownHeaderIsLogged": {
+    "digest": "f981f2bf7d15191a4510",
+    "match": true,
+    "observable": true,
+    "why": "An error shall be logged for a request or G-PDU with an unknown comprehension-required header."
+   },
+   "FiveG.Gtpu.unknownHeaderIsNotified": {
+    "digest": "423a2363a9a5cd8b1e35",
+    "match": true,
+    "observable": true,
+    "why": "An unknown comprehension-required header in a request or G-PDU shall trigger a Supported Extension Headers Notification to the originator."
+   },
+   "FiveG.Gtpu.unknownHeadersDropped": {
+    "digest": "e07a2d12e6c5389f4b82",
+    "match": true,
+    "observable": true,
+    "why": "An intermediate node shall not forward an unknown header marked 01."
+   },
+   "FiveG.Gtpu.unknownHeadersForwarded": {
+    "digest": "083c605217c680700c2a",
+    "match": true,
+    "observable": true,
+    "why": "An intermediate node shall forward unknown headers marked 00 or 10 to the endpoint receiver."
+   }
+  },
+  "missing": [
+   "For an unknown header marked 01, an intermediate node shall treat the other extension headers independently of it; no item states this."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2": {
+  "text": "100a3edcbd6af2a2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.noControlPlaneHeaders": {
+    "digest": "50e8cee159d92da9e620",
+    "match": true,
+    "observable": true,
+    "why": "Control-plane-only extension header types are not used in the GTP user plane."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.1": {
+  "text": "38a47735d046872f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.errorIndicationMayGivePort": {
+    "digest": "6a21bca83326d92a70dc",
+    "match": true,
+    "observable": true,
+    "why": "The UDP Port extension header may be transmitted in Error Indication messages."
+   },
+   "FiveG.Gtpu.fixedLengths": {
+    "digest": "8e79ae1665608707d985",
+    "match": true,
+    "observable": true,
+    "why": "UDP Port, PDCP PDU Number and Service Class Indicator headers have length 1, Long PDCP PDU Number length 2."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.udpPortIsTheTriggers": {
+    "digest": "ecbd565d11fa1818cffc",
+    "match": true,
+    "observable": true,
+    "why": "The UDP Port header in an Error Indication gives the UDP source port of the triggering G-PDU."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2": {
+  "text": "a89c1fc664d16e1f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.fixedLengths": {
+    "digest": "8e79ae1665608707d985",
+    "match": true,
+    "observable": true,
+    "why": "UDP Port, PDCP PDU Number and Service Class Indicator headers have length 1, Long PDCP PDU Number length 2."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.pdcpNumberSpareBits": {
+    "digest": "3c212ec43f2653871320",
+    "match": true,
+    "observable": true,
+    "why": "With PDCP PDU Number in forwarding, 15 bits on X2/S1-U and 12 bits on Xn/N3, the spare bits being zero."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2A": {
+  "text": "af278953641b0e30",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.fixedLengths": {
+    "digest": "8e79ae1665608707d985",
+    "match": true,
+    "observable": true,
+    "why": "UDP Port, PDCP PDU Number and Service Class Indicator headers have length 1, Long PDCP PDU Number length 2."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.longNumberForForwarding": {
+    "digest": "0773b1a6dea8458c724d",
+    "match": true,
+    "observable": true,
+    "why": "The Long PDCP PDU Number is used for direct X2/Xn or indirect S1/N3 DL forwarding during handover."
+   },
+   "FiveG.Gtpu.longNumberSpareBits": {
+    "digest": "1ca97d17bdaf6719611d",
+    "match": true,
+    "observable": true,
+    "why": "The Long PDCP PDU number fits 18 bits and octets 5 to 7 are zero."
+   },
+   "FiveG.Gtpu.oneKindOfPdcpNumber": {
+    "digest": "1e273d00601add6480ca",
+    "match": false,
+    "observable": true,
+    "why": "This comes only from a NOTE, and notes ask for nothing."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.3": {
+  "text": "3de1d95a092dd746",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.fixedLengths": {
+    "digest": "8e79ae1665608707d985",
+    "match": true,
+    "observable": true,
+    "why": "UDP Port, PDCP PDU Number and Service Class Indicator headers have length 1, Long PDCP PDU Number length 2."
+   },
+   "FiveG.Gtpu.gpduStillHandled": {
+    "digest": "b1ca4574fab835dc7833",
+    "match": true,
+    "observable": true,
+    "why": "The eNB, RNC or MME shall still handle the G-PDU while ignoring the SCI."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.mayHaveContainer": {
+    "digest": "9d9838ba7b7342bdab4f",
+    "match": true,
+    "observable": true,
+    "why": "Service Class Indicator, RAN, Xw RAN, NR RAN and PDU Set Information Containers may be carried on the interfaces their clauses name."
+   },
+   "FiveG.Gtpu.sameTreatmentSameClass": {
+    "digest": "0558c48b48af84a750a0",
+    "match": true,
+    "observable": true,
+    "why": "Applications with similar GERAN RRM treatment shall be represented by the same SCI value."
+   },
+   "FiveG.Gtpu.serviceClassIgnored": {
+    "digest": "bf98703e9aeb68cc6c4d",
+    "match": true,
+    "observable": true,
+    "why": "An eNB, RNC or MME shall ignore an SCI received outside Gn/Gp, S5/S8 and S4."
+   },
+   "FiveG.Gtpu.serviceClassSpareOctet": {
+    "digest": "a08f3117a3270b0fc6bc",
+    "match": true,
+    "observable": true,
+    "why": "Octet 3 of the Service Class Indicator header is spare and shall be zero."
+   },
+   "FiveG.Gtpu.serviceClassValue": {
+    "digest": "70377a7b523869e372d8",
+    "match": true,
+    "observable": true,
+    "why": "Only operator-specific SCIs 0 to 15 are defined; the other values are spare."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.4": {
+  "text": "30b2888579b5b4d1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduHasATpdu": {
+    "digest": "977f9422ab127d4b9133",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU carries a T-PDU; only the RAN, Xw RAN, NR RAN and PDU Session Containers allow a G-PDU without one."
+   },
+   "FiveG.Gtpu.gpduMayBeEmpty": {
+    "digest": "7624ba04b89652c440cd",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU with a RAN, Xw RAN, NR RAN or PDU Session Container may be sent without a T-PDU."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.mayHaveContainer": {
+    "digest": "9d9838ba7b7342bdab4f",
+    "match": true,
+    "observable": true,
+    "why": "Service Class Indicator, RAN, Xw RAN, NR RAN and PDU Set Information Containers may be carried on the interfaces their clauses name."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.5": {
+  "text": "02cf3126d834d6f2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduHasATpdu": {
+    "digest": "977f9422ab127d4b9133",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU carries a T-PDU; only the RAN, Xw RAN, NR RAN and PDU Session Containers allow a G-PDU without one."
+   },
+   "FiveG.Gtpu.gpduMayBeEmpty": {
+    "digest": "7624ba04b89652c440cd",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU with a RAN, Xw RAN, NR RAN or PDU Session Container may be sent without a T-PDU."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.mayHaveContainer": {
+    "digest": "9d9838ba7b7342bdab4f",
+    "match": true,
+    "observable": true,
+    "why": "Service Class Indicator, RAN, Xw RAN, NR RAN and PDU Set Information Containers may be carried on the interfaces their clauses name."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.6": {
+  "text": "fb133b872a4e42c1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduHasATpdu": {
+    "digest": "977f9422ab127d4b9133",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU carries a T-PDU; only the RAN, Xw RAN, NR RAN and PDU Session Containers allow a G-PDU without one."
+   },
+   "FiveG.Gtpu.gpduMayBeEmpty": {
+    "digest": "7624ba04b89652c440cd",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU with a RAN, Xw RAN, NR RAN or PDU Session Container may be sent without a T-PDU."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.mayHaveContainer": {
+    "digest": "9d9838ba7b7342bdab4f",
+    "match": true,
+    "observable": true,
+    "why": "Service Class Indicator, RAN, Xw RAN, NR RAN and PDU Set Information Containers may be carried on the interfaces their clauses name."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.7": {
+  "text": "caacf4fda18a8aa2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.dummiesAreForwarded": {
+    "digest": "29ed79d73dc60308b678",
+    "match": true,
+    "observable": true,
+    "why": "An intermediate UPF shall forward a dummy G-PDU without T-PDU together with its PDU Session Container."
+   },
+   "FiveG.Gtpu.forwardingMarkerHasQfi": {
+    "digest": "b2c583802ca7bd23c51a",
+    "match": true,
+    "observable": true,
+    "why": "End Markers on 5GS-EPS forwarding tunnels carry a PDU Session Container with the QFI of a flow mapped to the E-RAB (7.3.2.3)."
+   },
+   "FiveG.Gtpu.gpduHasATpdu": {
+    "digest": "977f9422ab127d4b9133",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU carries a T-PDU; only the RAN, Xw RAN, NR RAN and PDU Session Containers allow a G-PDU without one."
+   },
+   "FiveG.Gtpu.gpduMayBeEmpty": {
+    "digest": "7624ba04b89652c440cd",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU with a RAN, Xw RAN, NR RAN or PDU Session Container may be sent without a T-PDU."
+   },
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.sessionContainerPresent": {
+    "digest": "2f661e248b2aea25e10f",
+    "match": true,
+    "observable": true,
+    "why": "The PDU Session Container shall be transmitted in G-PDUs over N3, N9, N3mb and N19mb."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.8": {
+  "text": "3161ca790114e60d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.headersFollowEachOther": {
+    "digest": "00e533dfa3b128aa6b81",
+    "match": true,
+    "observable": true,
+    "why": "When E is 1, the extension header chain shall be well formed: lengths in 4-octet units ending with Next Extension Header Type 0."
+   },
+   "FiveG.Gtpu.mayHaveContainer": {
+    "digest": "9d9838ba7b7342bdab4f",
+    "match": true,
+    "observable": true,
+    "why": "Service Class Indicator, RAN, Xw RAN, NR RAN and PDU Set Information Containers may be carried on the interfaces their clauses name."
+   },
+   "FiveG.Gtpu.setContainerType": {
+    "digest": "751a5ac931217a1c224c",
+    "match": true,
+    "observable": true,
+    "why": "Table notes 7 and 8: a UPF or gNB of this version shall use 0x04, not 0x86."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1": {
+  "text": "2f163640f6087345",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduHasATpdu": {
+    "digest": "977f9422ab127d4b9133",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU carries a T-PDU; only the RAN, Xw RAN, NR RAN and PDU Session Container headers (0x81, 0x83, 0x84, 0x85) allow one without (5.2.2.4 to 5.2.2.7)."
+   },
+   "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
+    "digest": "adf71eed589e49490309",
+    "match": true,
+    "observable": true,
+    "why": "In a G-PDU the GTP-U header is followed by the T-PDU it was given, unchanged."
+   },
+   "FiveG.Gtpu.typeIsOfGtpu": {
+    "digest": "42e88da774551a426178",
+    "match": true,
+    "observable": true,
+    "why": "Only the message types of Table 6.1-1 are GTP-U messages, so a sent GTP-U message must carry one of them."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2": {
+  "text": "054af83c782f571c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.asIn29060": {
+    "digest": "9a55333084af9b2e5c26",
+    "match": true,
+    "observable": false,
+    "why": "Clause 6.2 (with 4.5 and 9.1) defers to TS 29.060 for these topics."
+   },
+   "FiveG.Gtpu.mandatoryElementsPresent": {
+    "digest": "9134cf96d4c74bff3a13",
+    "match": true,
+    "observable": true,
+    "why": "Every mandatory element of the message must be present."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.1": {
+  "text": "135953d750209607",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduHasATpdu": {
+    "digest": "977f9422ab127d4b9133",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 2."
+   },
+   "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
+    "digest": "adf71eed589e49490309",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 3: the G-PDU body is the T-PDU it was given."
+   },
+   "FiveG.Gtpu.gpduMayHaveHeaders": {
+    "digest": "fbf9a1317cce8dbf2325",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU may include extension headers."
+   },
+   "FiveG.Gtpu.noSignallingOnMulticast": {
+    "digest": "913449205f0f07944656",
+    "match": true,
+    "observable": true,
+    "why": "Echo Request/Response, Error Indication, Supported Extension Headers Notification and End Marker shall not be used with IP multicast distribution."
+   },
+   "FiveG.Gtpu.teidChosenByTheRightEnd": {
+    "digest": "3c654a2bd4919d49ec3c",
+    "match": true,
+    "observable": true,
+    "why": "For multicast the source allocates the TEID; otherwise the receiving end does."
+   },
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The TEID indicates which tunnel a T-PDU belongs to, so it is delivered on the tunnel it arrived on."
+   },
+   "FiveG.Gtpu.teidIsSignalled": {
+    "digest": "e12ef9c61bc63e03f685",
+    "match": true,
+    "observable": true,
+    "why": "The TEID is signalled by the end that allocates it: the receiver for unicast, the source for multicast."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "The TEID in the header shall indicate the tunnel, i.e. the peer's TEID for it."
+   },
+   "FiveG.Gtpu.typeIsOfGtpu": {
+    "digest": "42e88da774551a426178",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.2.1": {
+  "text": "3961b8a658c6acd7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.echoEverySixtySeconds": {
+    "digest": "5e9daa80b88b026e6ae7",
+    "match": true,
+    "observable": true,
+    "why": "A new Echo Request (not a T3-RESPONSE resend) is not sent less than 60 s after the previous one on the path."
+   },
+   "FiveG.Gtpu.echoIsAnswered": {
+    "digest": "57bc0b433027985883c2",
+    "match": true,
+    "observable": true,
+    "why": "A GTP-U peer shall reply to an Echo Request with an Echo Response, even with no path in use."
+   },
+   "FiveG.Gtpu.mayExtendPrivately": {
+    "digest": "27f4fca031e097869240",
+    "match": true,
+    "observable": true,
+    "why": "A Private Extension may be included in any GTP-U signalling message (8.6)."
+   },
+   "FiveG.Gtpu.mayProbePaths": {
+    "digest": "2f1ec3c45b679da4e862",
+    "match": true,
+    "observable": true,
+    "why": "Echo Request messages may be sent for each path in use."
+   },
+   "FiveG.Gtpu.mayTellStartTime": {
+    "digest": "f644d47da5ccbbb14973",
+    "match": true,
+    "observable": true,
+    "why": "Recovery Time Stamp is optional in Echo Request, Echo Response and Error Indication."
+   },
+   "FiveG.Gtpu.noEchoForForwarding": {
+    "digest": "9164a11156030c1ed056",
+    "match": true,
+    "observable": true,
+    "why": "No Echo Request on a path used only for forwarding tunnels, unless normal data uses the same path."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Each message may carry only its listed elements plus Private Extension."
+   },
+   "FiveG.Gtpu.resendsUpToN3": {
+    "digest": "2ee84e937edccdc740e2",
+    "match": true,
+    "observable": true,
+    "why": "A resend with the same sequence number on T3-RESPONSE expiry is allowed, up to N3-REQUESTS attempts (11, 12.3)."
+   },
+   "FiveG.Gtpu.restorationIsElsewhere": {
+    "digest": "de94f10d85fba2f09ef9",
+    "match": true,
+    "observable": false,
+    "why": "Recovery Time Stamp handling is specified in TS 23.007 and TS 23.527, so following either one fits."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.2.2": {
+  "text": "728b7b5723192061",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.echoIsAnswered": {
+    "digest": "57bc0b433027985883c2",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 19."
+   },
+   "FiveG.Gtpu.echoResponseOnlyThen": {
+    "digest": "868b787d465577e08ea4",
+    "match": true,
+    "observable": true,
+    "why": "An Echo Response is sent only as a response to a received Echo Request."
+   },
+   "FiveG.Gtpu.mandatoryElementsPresent": {
+    "digest": "9134cf96d4c74bff3a13",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 7: the Recovery element is mandatory in Echo Response."
+   },
+   "FiveG.Gtpu.mayExtendPrivately": {
+    "digest": "27f4fca031e097869240",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20."
+   },
+   "FiveG.Gtpu.mayTellStartTime": {
+    "digest": "f644d47da5ccbbb14973",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 26."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   },
+   "FiveG.Gtpu.restartCounterIgnored": {
+    "digest": "1029aa4cc7c54b2ec08d",
+    "match": true,
+    "observable": true,
+    "why": "The receiver ignores the Restart Counter."
+   },
+   "FiveG.Gtpu.restartCounterIsZero": {
+    "digest": "20c2ba34b01a37ba0587",
+    "match": true,
+    "observable": true,
+    "why": "The Restart Counter is set to zero by the sender."
+   },
+   "FiveG.Gtpu.restorationIsElsewhere": {
+    "digest": "de94f10d85fba2f09ef9",
+    "match": true,
+    "observable": false,
+    "why": "Same as item 21."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.2.3": {
+  "text": "1255b531492e2351",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mandatoryElementsPresent": {
+    "digest": "9134cf96d4c74bff3a13",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 7: the Extension Header Type List is mandatory."
+   },
+   "FiveG.Gtpu.mayTryAgain": {
+    "digest": "e763268d77b83f5e156c",
+    "match": true,
+    "observable": true,
+    "why": "The peer may try the unknown extension headers again once to check for an upgrade."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   },
+   "FiveG.Gtpu.notificationListsTheSupported": {
+    "digest": "f8c042b43110fcd8fdff",
+    "match": true,
+    "observable": true,
+    "why": "The list holds exactly the extension headers that the entity supports."
+   },
+   "FiveG.Gtpu.notificationOnlyThen": {
+    "digest": "a4531d8962ce1d9a3026",
+    "match": true,
+    "observable": true,
+    "why": "The notification is sent only when the entity had to interpret a mandatory header it does not support."
+   },
+   "FiveG.Gtpu.notifierIsMarked": {
+    "digest": "bcc3a41738c106a6a2ae",
+    "match": true,
+    "observable": true,
+    "why": "The entity that sent the notification is marked as not able to handle some extension headers."
+   },
+   "FiveG.Gtpu.shouldNotInsist": {
+    "digest": "935f49d0d3d21480cc8c",
+    "match": true,
+    "observable": true,
+    "why": "Implementers should avoid repeated attempts to use unknown extension headers with that endpoint."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3.1": {
+  "text": "43cad590db051f23",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.errorIndicationAddress": {
+    "digest": "0585cd1fc75dfc434c78",
+    "match": true,
+    "observable": true,
+    "why": "The GTP-U Peer Address is the destination address of the triggering G-PDU."
+   },
+   "FiveG.Gtpu.errorIndicationMayGivePort": {
+    "digest": "6a21bca83326d92a70dc",
+    "match": true,
+    "observable": true,
+    "why": "The UDP Port extension header may be included in an Error Indication."
+   },
+   "FiveG.Gtpu.errorIndicationOnlyThen": {
+    "digest": "160249568822eb519b58",
+    "match": true,
+    "observable": true,
+    "why": "An Error Indication is returned only for a G-PDU with no context and a nonzero TEID."
+   },
+   "FiveG.Gtpu.errorIndicationTarget": {
+    "digest": "458e37f1d02c5fffd760",
+    "match": true,
+    "observable": true,
+    "why": "The Error Indication goes back to the originating node."
+   },
+   "FiveG.Gtpu.errorIndicationTeid": {
+    "digest": "246d7eec8a1ad16cb82d",
+    "match": true,
+    "observable": true,
+    "why": "TEID Data I is the TEID from the triggering G-PDU."
+   },
+   "FiveG.Gtpu.errorIsIndicated": {
+    "digest": "cd25faf166c7cb5e53e5",
+    "match": true,
+    "observable": true,
+    "why": "For a G-PDU with no context and a nonzero TEID, an Error Indication shall be returned."
+   },
+   "FiveG.Gtpu.gpduWithoutContextDiscarded": {
+    "digest": "d71a23ae380f9ebb2b34",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU with no context shall be discarded."
+   },
+   "FiveG.Gtpu.mandatoryElementsPresent": {
+    "digest": "9134cf96d4c74bff3a13",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 7."
+   },
+   "FiveG.Gtpu.mayExtendPrivately": {
+    "digest": "27f4fca031e097869240",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20."
+   },
+   "FiveG.Gtpu.mayTellStartTime": {
+    "digest": "f644d47da5ccbbb14973",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 26."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   },
+   "FiveG.Gtpu.restorationIsElsewhere": {
+    "digest": "de94f10d85fba2f09ef9",
+    "match": true,
+    "observable": false,
+    "why": "Same as item 21."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3.2.1": {
+  "text": "497f3e55f41d6a96",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.endMarkerOnlyThen": {
+    "digest": "e8c8eb2e3c315c61174d",
+    "match": true,
+    "observable": true,
+    "why": "An End Marker indicates the end of the stream, so it is sent only on a tunnel whose stream has ended."
+   },
+   "FiveG.Gtpu.gpduAfterMarkerMayGo": {
+    "digest": "e752fed1d158a5c60ed1",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU arriving after an End Marker on the tunnel may be silently discarded."
+   },
+   "FiveG.Gtpu.markerWithoutContextIgnored": {
+    "digest": "fc863ae7454bbbfa6344",
+    "match": true,
+    "observable": true,
+    "why": "An End Marker with a TEID that has no context is ignored."
+   },
+   "FiveG.Gtpu.mayExtendPrivately": {
+    "digest": "27f4fca031e097869240",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20."
+   },
+   "FiveG.Gtpu.noGpduAfterMarker": {
+    "digest": "cb2ca0e8fad9c8377811",
+    "match": true,
+    "observable": true,
+    "why": "Since the End Marker ends the stream, no G-PDU follows it on that tunnel (except the tunnel kept for flows still on it)."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3.2.2": {
+  "text": "7dafaa79f1bb0b6a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.endMarkerIsSent": {
+    "digest": "25e967f76695e6840c82",
+    "match": true,
+    "observable": true,
+    "why": "End Marker(s) shall be sent after the last G-PDU on each tunnel, including switched tunnels in E-RAB modification."
+   },
+   "FiveG.Gtpu.endMarkerOnlyThen": {
+    "digest": "e8c8eb2e3c315c61174d",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 62."
+   },
+   "FiveG.Gtpu.mmeDiscardsMarkers": {
+    "digest": "a59b1838fc05401d246f",
+    "match": true,
+    "observable": true,
+    "why": "The MME shall discard End Marker packets received on S11-U."
+   },
+   "FiveG.Gtpu.mmeMayRelease": {
+    "digest": "e83ba250de6f80dc5f42",
+    "match": true,
+    "observable": true,
+    "why": "The MME may also release the S11-U resources."
+   },
+   "FiveG.Gtpu.noGpduAfterMarker": {
+    "digest": "cb2ca0e8fad9c8377811",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 9."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3.2.3": {
+  "text": "91544187802c8911",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.endMarkerIsSent": {
+    "digest": "25e967f76695e6840c82",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 72, for 5GS."
+   },
+   "FiveG.Gtpu.endMarkerOnlyThen": {
+    "digest": "e8c8eb2e3c315c61174d",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 62."
+   },
+   "FiveG.Gtpu.forwardingMarkerHasQfi": {
+    "digest": "b2c583802ca7bd23c51a",
+    "match": true,
+    "observable": true,
+    "why": "End Markers on forwarding tunnels between 5GS and EPS carry the QFI of one of the flows mapped to the E-RAB."
+   },
+   "FiveG.Gtpu.noEndMarkerOnN19": {
+    "digest": "63395078909dd622ba4e",
+    "match": true,
+    "observable": true,
+    "why": "End Marker messages shall not be sent over N19."
+   },
+   "FiveG.Gtpu.noGpduAfterMarker": {
+    "digest": "cb2ca0e8fad9c8377811",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65."
+   },
+   "FiveG.Gtpu.transferMarkerHasNoQfi": {
+    "digest": "c6682fb00ce6b21902b2",
+    "match": true,
+    "observable": true,
+    "why": "End Markers for flows moved to or from a secondary node are sent without QFI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3.3": {
+  "text": "cb32d726ac7c091a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mandatoryElementsPresent": {
+    "digest": "9134cf96d4c74bff3a13",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 7."
+   },
+   "FiveG.Gtpu.mayExtendPrivately": {
+    "digest": "27f4fca031e097869240",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20."
+   },
+   "FiveG.Gtpu.maySendStatus": {
+    "digest": "d488b92d4446950e3780",
+    "match": true,
+    "observable": true,
+    "why": "An entity that supports Tunnel Status may send it about a tunnel to the peer."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   },
+   "FiveG.Gtpu.tunnelStatusIgnored": {
+    "digest": "286257278a2ae1f24cfe",
+    "match": true,
+    "observable": true,
+    "why": "A Tunnel Status with no context or not supported is ignored."
+   }
+  },
+  "missing": [
+   "An entity that does not support Tunnel Status shall not send it (the text allows it only to an entity that supports the message); no item objects to such a sending."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.1": {
+  "text": "9e275eb27c97d6ea",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.elementsAreWhole": {
+    "digest": "ea27402c8a1f2506008b",
+    "match": true,
+    "observable": true,
+    "why": "Elements use TV or TLV format with the length excluding Type and Length."
+   },
+   "FiveG.Gtpu.elementsInOrder": {
+    "digest": "568425d0ebf3542ffa6b",
+    "match": true,
+    "observable": true,
+    "why": "Information elements are sorted with types in ascending order (repeats allowed for Private Extension)."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   },
+   "FiveG.Gtpu.spareNotEvaluated": {
+    "digest": "a28c8b9c52e74c8d1aae",
+    "match": true,
+    "observable": true,
+    "why": "The receiver does not evaluate spare bits."
+   },
+   "FiveG.Gtpu.statusSpareIsZero": {
+    "digest": "7ee13587b13f123dbc64",
+    "match": true,
+    "observable": true,
+    "why": "The spare bits 2 to 8 of the status octet are sent as zero; only SPOC may be 1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2": {
+  "text": "3a6df2e554b75ada",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.restartCounterIgnored": {
+    "digest": "1029aa4cc7c54b2ec08d",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 33."
+   },
+   "FiveG.Gtpu.restartCounterIsZero": {
+    "digest": "20c2ba34b01a37ba0587",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 35."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.3": {
+  "text": "aae96e6b61d56eed",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.errorIndicationTeid": {
+    "digest": "246d7eec8a1ad16cb82d",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 49."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.4": {
+  "text": "2f7dd68d256fa433",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.errorIndicationAddress": {
+    "digest": "0585cd1fc75dfc434c78",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 57."
+   },
+   "FiveG.Gtpu.peerAddressLength": {
+    "digest": "452181219d4bf28c39b8",
+    "match": true,
+    "observable": true,
+    "why": "The Peer Address length is 4 or 16."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.5": {
+  "text": "cd3712992dc554ef",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.elementsAreWhole": {
+    "digest": "ea27402c8a1f2506008b",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 89."
+   },
+   "FiveG.Gtpu.notificationListsTheSupported": {
+    "digest": "f8c042b43110fcd8fdff",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 44."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.6": {
+  "text": "e0c886b0c3bd5a0d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayExtendPrivately": {
+    "digest": "27f4fca031e097869240",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 20."
+   },
+   "FiveG.Gtpu.noOtherElements": {
+    "digest": "3acd0c54f1779297614f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 24."
+   },
+   "FiveG.Gtpu.privateExtensionIsIdentified": {
+    "digest": "e5eb8c29fd48f52814ac",
+    "match": true,
+    "observable": true,
+    "why": "The Private Extension carries an Extension Identifier and that identifier is a registered enterprise number."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.7": {
+  "text": "93a5c199718fdba7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.noExtraOctets": {
+    "digest": "090e95c0d315752c6821",
+    "match": true,
+    "observable": true,
+    "why": "No octets follow the status octet or the 4 time stamp octets unless explicitly specified, and none are."
+   },
+   "FiveG.Gtpu.pauseStopsMeasurement": {
+    "digest": "aab08153ed870469bc28",
+    "match": true,
+    "observable": true,
+    "why": "SPOC set to 1 asks the receiver to stop usage measurement."
+   },
+   "FiveG.Gtpu.statusGoesUpstream": {
+    "digest": "29af3a13d57eb9031d34",
+    "match": true,
+    "observable": true,
+    "why": "Tunnel Status is forwarded upstream unless the entity is a PSA UPF or PGW-U."
+   },
+   "FiveG.Gtpu.statusSpareIsZero": {
+    "digest": "7ee13587b13f123dbc64",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 86."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 9."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.8": {
+  "text": "5ffc2fd49ffb2f7b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.noExtraOctets": {
+    "digest": "090e95c0d315752c6821",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 107."
+   },
+   "FiveG.Gtpu.timeStampIsStartTime": {
+    "digest": "386298c88c1da10d74dd",
+    "match": true,
+    "observable": true,
+    "why": "The Recovery Time Stamp is the time the GTP-U entity started."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.1": {
+  "text": "792e01a6117d1a2e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.asIn29060": {
+    "digest": "9a55333084af9b2e5c26",
+    "match": true,
+    "observable": false,
+    "why": "Protocol error handling, like transmission order and presence (4.5, 6.2), follows TS 29.060."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.2": {
+  "text": "30288c9155de0374",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.restorationIsElsewhere": {
+    "digest": "de94f10d85fba2f09ef9",
+    "match": true,
+    "observable": false,
+    "why": "Path failure handling is specified in TS 23.007 and TS 23.527."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "10": {
+  "text": "65323d27ab2a23cc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.securityIsElsewhere": {
+    "digest": "095899ff4e37a76686f0",
+    "match": true,
+    "observable": false,
+    "why": "Network domain security is specified in TS 33.102 and TS 33.401."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "11": {
+  "text": "afa0c4cfd3111db8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.duplicateResponseDiscarded": {
+    "digest": "fca705a8ef78338965e0",
+    "match": true,
+    "observable": true,
+    "why": "Duplicated response messages shall be discarded."
+   },
+   "FiveG.Gtpu.echoIsAnswered": {
+    "digest": "57bc0b433027985883c2",
+    "match": true,
+    "observable": true,
+    "why": "All received request messages shall be responded to, Echo Request included."
+   },
+   "FiveG.Gtpu.failureIsTold": {
+    "digest": "700735b1a3ec5341f422",
+    "match": true,
+    "observable": false,
+    "why": "When transfer fails after the last attempt, the upper layer shall be told; not while attempts remain."
+   },
+   "FiveG.Gtpu.requestIsHeld": {
+    "digest": "0eaa9e028f10af2d958c",
+    "match": true,
+    "observable": true,
+    "why": "A request is held in the path list until a response is received."
+   },
+   "FiveG.Gtpu.requestIsNumbered": {
+    "digest": "fbfee716b22d52bc00a2",
+    "match": true,
+    "observable": true,
+    "why": "A request with a defined response is sent with a Sequence Number."
+   },
+   "FiveG.Gtpu.requestNumberIsUnique": {
+    "digest": "a0e4d2019ac66ac72df2",
+    "match": true,
+    "observable": true,
+    "why": "A new request's Sequence Number is unique among outstanding requests from the same IP/UDP endpoint."
+   },
+   "FiveG.Gtpu.resendsUpToN3": {
+    "digest": "2ee84e937edccdc740e2",
+    "match": true,
+    "observable": true,
+    "why": "On T3-RESPONSE expiry the request is resent if the attempts so far are fewer than N3-REQUESTS."
+   },
+   "FiveG.Gtpu.sameResponseEachTime": {
+    "digest": "ab96d96c34c400c20424",
+    "match": true,
+    "observable": true,
+    "why": "All responses to the same request always include the same information."
+   },
+   "FiveG.Gtpu.strayResponseDiscarded": {
+    "digest": "220009381f825dd30fa2",
+    "match": true,
+    "observable": true,
+    "why": "A response without a matching request should be treated as a duplicate, so discarded; strength should fits."
+   },
+   "FiveG.Gtpu.t3StartsWithRequest": {
+    "digest": "b8bd71d6c0e57e6cacf1",
+    "match": true,
+    "observable": true,
+    "why": "T3-RESPONSE is started when a request with a defined response (Echo Request) is sent, and not for other messages."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "12.1": {
+  "text": "cb72273800eb0743",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.timersCanBeConfigured": {
+    "digest": "0113668c0d906c663782",
+    "match": true,
+    "observable": false,
+    "why": "T3-RESPONSE and N3-REQUESTS shall be configurable, not fixed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "12.2": {
+  "text": "5d9112342754f672",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.t3StartsWithRequest": {
+    "digest": "b8bd71d6c0e57e6cacf1",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 10."
+   },
+   "FiveG.Gtpu.timersCanBeConfigured": {
+    "digest": "0113668c0d906c663782",
+    "match": true,
+    "observable": false,
+    "why": "Same as item 19."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "12.3": {
+  "text": "6662b60a8ae657ac",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.n3RecommendedValue": {
+    "digest": "53ec9ecf5e337d1bf959",
+    "match": true,
+    "observable": true,
+    "why": "The recommended N3-REQUESTS value is 5, a recommendation."
+   },
+   "FiveG.Gtpu.resendsUpToN3": {
+    "digest": "2ee84e937edccdc740e2",
+    "match": true,
+    "observable": true,
+    "why": "N3-REQUESTS bounds the number of attempts to send a request."
+   },
+   "FiveG.Gtpu.timersCanBeConfigured": {
+    "digest": "0113668c0d906c663782",
+    "match": true,
+    "observable": false,
+    "why": "Same as item 19."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.2": {
+  "text": "c9d3da40b8363c03",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   },
+   "FiveG.Gtpu.sgwToSgwOnlyThen": {
+    "digest": "c97f2570ce3dc0664e7b",
+    "match": true,
+    "observable": true,
+    "why": "SGW-to-SGW tunnelling is used only for indirect forwarding in S1 or inter-RAT handover with SGW relocation, or TAU/RAU with SGW change."
+   },
+   "FiveG.Gtpu.sgwsNeedNoEcho": {
+    "digest": "368abd98dccaa4994498",
+    "match": true,
+    "observable": true,
+    "why": "Path maintenance messages do not need to be sent between SGWs, so not probing is allowed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.3": {
+  "text": "945cba306d2fbb63",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gatewaysUseSgi": {
+    "digest": "3d77eb407c29055da5e9",
+    "match": true,
+    "observable": true,
+    "why": "Traffic between PDN GWs or GGSNs uses SGi/Gi, not a GTP tunnel."
+   },
+   "FiveG.Gtpu.noTunnelBetweenGateways": {
+    "digest": "e9777e2f013c447bfab4",
+    "match": true,
+    "observable": true,
+    "why": "GTP does not tunnel between PDN GWs or between GGSNs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.4": {
+  "text": "4b0d4ce6711da0a5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   },
+   "FiveG.Gtpu.oldSgsnForwards": {
+    "digest": "00ba7894f398cf6f0c62",
+    "match": true,
+    "observable": true,
+    "why": "T-PDUs stored in the old SGSN, or still arriving there, shall be tunnelled to the new SGSN."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.5": {
+  "text": "64f72fd1cf088b40",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [
+   "Forwarding tunnels between RNCs are for SRNS relocation only; no item objects to an RNC-to-RNC forwarding tunnel for another procedure."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.6": {
+  "text": "a59dc806259fa8e2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gatewaysUseSgi": {
+    "digest": "3d77eb407c29055da5e9",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 33."
+   },
+   "FiveG.Gtpu.noTunnelBetweenGateways": {
+    "digest": "e9777e2f013c447bfab4",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 32."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.7": {
+  "text": "12b55b7ae73312d0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [
+   "Forwarding tunnels between RNC and eNodeB are for inter-RAT handover only; no item objects to one set up for another procedure."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.8": {
+  "text": "2dc3b6d613057208",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.forwardingNeedsSupport": {
+    "digest": "7bf48ac0361fe9e1bcca",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding to the eNodeB or RNC in these TAU/RAU cases needs that node to support it."
+   },
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.9": {
+  "text": "5ce29037fd5a4a3c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [
+   "Forwarding tunnels between eNodeBs are for X2 handover and E-UTRAN initiated E-RAB modification only; no item objects to one set up for another procedure."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "13.10": {
+  "text": "e559afb207e943a5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.forwardingNeedsSupport": {
+    "digest": "7bf48ac0361fe9e1bcca",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 46."
+   },
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.11": {
+  "text": "2551455d875dbda2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.12": {
+  "text": "8ece6f44b9a310cc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.forwardingNeedsSupport": {
+    "digest": "7bf48ac0361fe9e1bcca",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 46."
+   },
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.13": {
+  "text": "d815a7cbbf656c4f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.forwardingNeedsSupport": {
+    "digest": "7bf48ac0361fe9e1bcca",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 46."
+   },
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "13.14": {
+  "text": "58c673208013f657",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayForwardBetween": {
+    "digest": "73f05995df5106e915d7",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding tunnels may be set up between these node kinds for the procedures that clauses 13.2 to 13.14 list."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "A": {
+  "text": "0bae838b342c4c36",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.supportsSessionProtocol": {
+    "digest": "6d00816bbe16af13adec",
+    "match": true,
+    "observable": true,
+    "why": "The PDU session user plane protocol shall be supported over N9, N3mb and N19mb."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}
