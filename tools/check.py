@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHECKS = ["tools/verify.py --check", "tools/status.py check", "tools/dashboard.py --check", "tools/plan.py check", "tools/checkpoint.py check", *(f"tests/{p.name}" for p in sorted((ROOT / "tests").glob("test_*.py")))]
+CHECKS = ["tools/verify.py --check", "tools/status.py check", "tools/dashboard.py --check", "tools/plan.py check", "tools/checkpoint.py check", "tools/problems.py check", *(f"tests/{p.name}" for p in sorted((ROOT / "tests").glob("test_*.py")))]
 
 
 def one(c):

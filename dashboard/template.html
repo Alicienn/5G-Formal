@@ -16,7 +16,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 10px
 .p{display:flex;height:8px;background:var(--l3);min-width:70px;margin-top:6px}.p i{display:block}
 button,input,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:3px;min-height:32px;padding:0 9px}button{cursor:pointer}
 .link{border:0;padding:0;min-height:0;background:none;text-align:left}.link:hover{text-decoration:underline}th .link{color:inherit}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}#q{flex:1 1 200px;max-width:360px}:focus-visible{outline:2px solid var(--l1);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}#q,#pq{flex:1 1 200px;max-width:360px}:focus-visible{outline:2px solid var(--l1);outline-offset:1px}
 #rows tr.r{cursor:pointer}#rows tr.r:hover{background:var(--alt)}.det td{background:var(--alt);padding:10px 12px;white-space:normal}.det code{overflow-wrap:anywhere}.det p{margin:0 0 6px}
 svg{display:block;width:100%;min-width:600px;height:auto;fill:var(--ink);font-size:15px;border:1px solid var(--line)}.box{fill:var(--alt);stroke:var(--mut)}.lk{cursor:pointer}.lk path{fill:none;stroke-width:7}.lk .hit{stroke:transparent;stroke-width:30}.lk .base{stroke:var(--l3)}.lk:hover .base,.lk.on .base{stroke-width:13}.lk.on text{font-weight:700}.sub{fill:var(--mut);font-size:13px}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.hide{display:none}button,input,select{min-height:44px;font-size:16px}.link{min-height:0;font-size:14px}.p{min-width:44px}}
@@ -29,6 +29,10 @@ svg{display:block;width:100%;min-width:600px;height:auto;fill:var(--ink);font-si
 <h2 id="list">Specifications</h2>
 <div class="bar"><input id="q" type="search" placeholder="Number or title" aria-label="Search by number or title"><select id="fa" aria-label="Area"></select><select id="fs" aria-label="Status"></select><button id="clear">Clear filters</button><span class="mut" id="count" aria-live="polite"></span></div>
 <table><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table><p><button id="more">Show 100 more</button></p>
+<h2 id="problems">Problems found in the text of the specifications</h2>
+<p class="mut" style="margin:0 0 8px">Confirmed: someone other than the finder read the clauses and agrees. Rejected ones are kept so that they are not reported again. Source: <a href="https://github.com/Alicienn/5G-Formal/blob/main/problems/problems.json" style="color:inherit">problems/problems.json</a></p>
+<div class="bar"><input id="pq" type="search" placeholder="Clause or words" aria-label="Search the problems"><select id="pk" aria-label="Kind"></select><select id="pc" aria-label="Check"></select><span class="mut" id="pn" aria-live="polite"></span></div>
+<div class="wrap"><table><thead><tr><th>Problem<th>Kind<th>Check<th>Clauses<th>What is wrong</tr></thead><tbody id="ps"></tbody></table></div>
 </main><script>{
 const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US'),cap=s=>s[0].toUpperCase()+s.slice(1);
 const S=D.specs.map(([ts,t,ver,area,st,a,b,c,d,out,words,tables,figures,url])=>({ts,t,ver,area,st,n:[a,b,c,d],all:a+b+c+d,out,words,tables,figures,url})),by=Object.fromEntries(S.map(s=>[s.ts,s])),NAMES=['Confirmed','Checked','Written','To do'],ORDER=['confirmed','checked','in progress','not started','later','to sort','out of scope'];
@@ -57,5 +61,9 @@ $('areas').onclick=$('later').onclick=e=>{const b=e.target.closest('[data-a]');i
 $('hd').onclick=e=>{const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;dir=k==key?-dir:['all','n0','pr'].includes(k)?-1:1;key=k;rows()}};
 $('rows').onclick=e=>{const r=e.target.closest('.r');if(r){open=open==r.dataset.t?'':r.dataset.t;rows()}};
 for(const i of ['q','fa','fs'])$(i).oninput=()=>{shown=100;rows()};$('clear').onclick=()=>{$('q').value=$('fa').value=$('fs').value='';link=-1;shown=100;net();rows()};$('more').onclick=()=>{shown+=100;rows()};
-net();rows();
+const P=D.problems,uniq=k=>[...new Set(P.map(p=>p[k]))].sort();opt($('pk'),uniq('kind'),'All kinds');opt($('pc'),uniq('check'),'All checks');
+function probs(){const q=$('pq').value.trim().toLowerCase(),R=P.filter(p=>(!$('pk').value||p.kind==$('pk').value)&&(!$('pc').value||p.check==$('pc').value)&&(!q||[p.id,p.problem,p.reading,...p.clauses].join(' ').toLowerCase().includes(q)));$('pn').textContent=`${f(R.length)} of ${f(P.length)}`;
+ $('ps').innerHTML=R.map(p=>`<tr><td>${esc(p.id)}<td>${cap(p.kind)}<td>${cap(p.check)}<td>${p.clauses.map(esc).join('<br>')}<td>${esc(p.problem)}${p.why?`<div class="mut">${cap(p.check)}: ${esc(p.why)}</div>`:''}${p.reading?`<div class="mut">Our rules: ${esc(p.reading)}</div>`:''}</tr>`).join('')||'<tr><td colspan="5">No problem matches.</tr>'}
+for(const i of ['pq','pk','pc'])$(i).oninput=probs;
+net();rows();probs();
 }</script></body></html>
