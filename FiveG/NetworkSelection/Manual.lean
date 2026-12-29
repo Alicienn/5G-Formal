@@ -1,6 +1,6 @@
 import FiveG.NetworkSelection.Events
 
-/-! Manual selection of a PLMN: what is indicated to the user, the registration that follows, and when the phone leaves the choice of the user (23.122 3.1, 4.4.3.1.2). -/
+/-! Manual selection of a PLMN: what is indicated to the user, the registration that follows, and when the phone leaves the choice of the user (23.122 3.1, 4.4.3.1.2, 4.9.3.1.2, 4.9.3.1.4). -/
 namespace FiveG.NetworkSelection
 open FiveG.Nas FiveG.NrIdle
 
@@ -10,6 +10,10 @@ open FiveG.Nas FiveG.NrIdle
 def indicatedLists : List String := [forbiddenPlmns, forbiddenForGprs, unsupportedServices, plmnsAtPlace, nbIotNotAllowed, n1NotAllowed, noVoiceInSatelliteNgran, noVoiceInN1, satelliteEutranNotAllowed, satelliteNgranNotAllowed, eutranNotAllowed, noVoiceInEutran, restrictedTechnologies, lspPlmnsAtPlace]
 /-- The lists that the phone ignores for the registration on the PLMN that the user selected. -/
 def ignoredLists : List String := [laRoaming, taRoaming, ta5Roaming, laRegional, taRegional, ta5Regional, forbiddenForGprs, plmnsAtPlace, forbiddenPlmns, nbIotNotAllowed, n1NotAllowed, noVoiceInSatelliteNgran, noVoiceInN1, satelliteEutranNotAllowed, satelliteNgranNotAllowed, eutranNotAllowed, noVoiceInEutran, restrictedTechnologies, lspPlmnsAtPlace]
+/-- The lists that it ignores for the registration on the SNPN that the user selected, and on the one selected for onboarding services in SNPN. -/
+def ignoredForSnpn : List String := [ta5Roaming, ta5Regional, temporarySnpns, permanentSnpns, permanentLocalized, temporaryLocalized]
+def ignoredForOnboarding : List String := [ta5Roaming, ta5Regional, temporaryOnboarding, permanentOnboarding]
+def allIgnored : List String := ignoredLists ++ snpnForbiddenLists
 /-- The lists that it ignores after a manual selection of a CSG in the registered PLMN; in another PLMN, also the "forbidden PLMNs". -/
 def ignoredForCsg : List String := [laRoaming, taRoaming, laRegional, taRegional, forbiddenForGprs]
 
@@ -177,12 +181,12 @@ abbrev selectionGoesToAs : Rule (IdleDeed [providesSelectedPlmn, providesSelecte
   broken_ok := by decide +kernel
 def selectionGoesToAs.watch : Watch selectionGoesToAs where read := occasions [providesSelectedPlmn, providesSelectedCag, indicatesNonCagCell]
 
-/-- The phone then initiates registration on this PLMN and, if the user selected a CAG-ID, on a cell which broadcasts it, using the access technology chosen by the user for this PLMN or, without such a choice, the highest priority one available for it if the associated access technologies have a priority order. -/
+/-- The phone then initiates registration on this PLMN and, if the user selected a CAG-ID, on a cell which broadcasts it, using the access technology chosen by the user for this PLMN or, without such a choice, the highest priority one available for it if the associated access technologies have a priority order. If the user selects an SNPN, the phone initiates registration on this SNPN. -/
 abbrev registersOnSelected : Rule (IdleDeed [registrationOnSelected, usesChosenTechnology, usesHighestTechnology]) where
-  sources := [⟨"23.122", "4.4.3.1.2"⟩]
+  sources := [⟨"23.122", "4.4.3.1.2"⟩, ⟨"23.122", "4.9.3.1.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is plmnSelectedByUser ∧ (x.deed = registrationOnSelected ∨ (x.deed = usesChosenTechnology ∧ x.is technologyChosenByUser) ∨ (x.deed = usesHighestTechnology ∧ ¬ x.is technologyChosenByUser ∧ x.is technologiesHaveOrder))
+  applies x := (x.is snpnChosenByUser ∧ x.deed = registrationOnSelected) ∨ x.is plmnSelectedByUser ∧ (x.deed = registrationOnSelected ∨ (x.deed = usesChosenTechnology ∧ x.is technologyChosenByUser) ∨ (x.deed = usesHighestTechnology ∧ ¬ x.is technologyChosenByUser ∧ x.is technologiesHaveOrder))
   demands x := x.done = true
   respected := { deed := registrationOnSelected, known := [plmnSelectedByUser] }
   broken := { deed := registrationOnSelected, done := false, known := [plmnSelectedByUser] }
@@ -190,18 +194,18 @@ abbrev registersOnSelected : Rule (IdleDeed [registrationOnSelected, usesChosenT
   broken_ok := by decide +kernel
 def registersOnSelected.watch : Watch registersOnSelected where read := occasions [registrationOnSelected, usesChosenTechnology, usesHighestTechnology]
 
-/-- For the registration that follows a selection by the user, the phone ignores the contents of its lists: after the selection of a PLMN, those of forbidden areas and PLMNs, of PLMNs not allowed at the present location, and of PLMNs without a capability or with restrictions; after the selection of a CSG that is in neither CSG list, in the registered PLMN, the forbidden areas of location and tracking areas and the "forbidden PLMNs for GPRS service"; after the selection of a CSG in another PLMN, these and the "forbidden PLMNs". -/
-abbrev listsIgnored : Rule (IdleDeed (ignoredLists.map ignoresList)) where
-  sources := [⟨"23.122", "4.4.3.1.2"⟩, ⟨"23.122", "4.4.3.1.3.2"⟩, ⟨"23.122", "4.4.3.1.3.3"⟩]
+/-- For the registration that follows a selection by the user, the phone ignores the contents of its lists: after the selection of a PLMN, those of forbidden areas and PLMNs, of PLMNs not allowed at the present location, and of PLMNs without a capability or with restrictions; after the selection of a CSG that is in neither CSG list, in the registered PLMN, the forbidden areas of location and tracking areas and the "forbidden PLMNs for GPRS service"; after the selection of a CSG in another PLMN, these and the "forbidden PLMNs". After the selection of an SNPN, it ignores the 5GS forbidden tracking areas for roaming and for regional provision of service, and the temporarily and permanently forbidden SNPNs, those for localized services included; after that of an SNPN for onboarding services in SNPN, the same tracking areas and the temporarily and permanently forbidden SNPNs for onboarding services. -/
+abbrev listsIgnored : Rule (IdleDeed (allIgnored.map ignoresList)) where
+  sources := [⟨"23.122", "4.4.3.1.2"⟩, ⟨"23.122", "4.4.3.1.3.2"⟩, ⟨"23.122", "4.4.3.1.3.3"⟩, ⟨"23.122", "4.9.3.1.2"⟩, ⟨"23.122", "4.9.3.1.4"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := (x.is registeringOnUserPlmn ∧ x.deed ∈ ignoredLists.map ignoresList) ∨ (x.is registeringOnUserCsg ∧ x.deed ∈ ignoredForCsg.map ignoresList) ∨ (x.is registeringOnOtherCsg ∧ x.deed ∈ (forbiddenPlmns :: ignoredForCsg).map ignoresList)
+  applies x := (x.is registeringOnUserPlmn ∧ x.deed ∈ ignoredLists.map ignoresList) ∨ (x.is registeringOnUserSnpn ∧ x.deed ∈ ignoredForSnpn.map ignoresList) ∨ (x.is registeringOnUserOnboardingSnpn ∧ x.deed ∈ ignoredForOnboarding.map ignoresList) ∨ (x.is registeringOnUserCsg ∧ x.deed ∈ ignoredForCsg.map ignoresList) ∨ (x.is registeringOnOtherCsg ∧ x.deed ∈ (forbiddenPlmns :: ignoredForCsg).map ignoresList)
   demands x := x.done = true
   respected := { deed := ignoresList forbiddenPlmns, known := [registeringOnUserPlmn] }
   broken := { deed := ignoresList forbiddenPlmns, done := false, known := [registeringOnUserPlmn] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def listsIgnored.watch : Watch listsIgnored where read := occasions (ignoredLists.map ignoresList)
+def listsIgnored.watch : Watch listsIgnored where read := occasions (allIgnored.map ignoresList)
 
 /-- For this registration, if NAS has indicated to select a non-CAG cell, the phone ignores the indication that it is only allowed to access 5GS via CAG cells for the selected PLMN; if it has indicated a CAG-ID that is not authorized, the phone considers it as authorized for this registration attempt. -/
 abbrev cagRestrictionsLifted : Rule (IdleDeed [ignoresCagOnly, takesCagAsAuthorized]) where
@@ -216,12 +220,12 @@ abbrev cagRestrictionsLifted : Rule (IdleDeed [ignoresCagOnly, takesCagAsAuthori
   broken_ok := by decide +kernel
 def cagRestrictionsLifted.watch : Watch cagRestrictionsLifted where read := occasions [ignoresCagOnly, takesCagAsAuthorized]
 
-/-- Manual network selection is not performed while the phone has or is establishing a PDU session for emergency services, a PDN connection or PDP context for emergency bearer services or a CS emergency call, is registered for emergency services, or has an ongoing emergency services fallback procedure. -/
+/-- Manual network selection is not performed while the phone has or is establishing a PDU session for emergency services, a PDN connection or PDP context for emergency bearer services or a CS emergency call, is registered for emergency services, or has an ongoing emergency services fallback procedure. Manual SNPN selection is not performed while the phone has a PDU session for emergency services; the other cases concern PLMNs. -/
 abbrev noManualSelectionInEmergency : Rule (IdleDeed [manualSelection]) where
-  sources := [⟨"23.122", "4.4.3.1.2"⟩]
+  sources := [⟨"23.122", "4.4.3.1.2"⟩, ⟨"23.122", "4.9.3.1.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is emergencySessionOrCall ∨ x.is registeredForEmergency ∨ x.is emergencyFallbackRuns
+  applies x := (x.is snpnMode ∧ x.is emergencyPduSession) ∨ (¬ x.is snpnMode ∧ (x.is emergencySessionOrCall ∨ x.is registeredForEmergency ∨ x.is emergencyFallbackRuns))
   demands x := x.done = false
   respected := { deed := manualSelection, done := false, known := [emergencySessionOrCall] }
   broken := { deed := manualSelection, known := [emergencySessionOrCall] }
@@ -278,12 +282,13 @@ def manualSecondSubject : Subject where
 def mayLeaveUserPlmn (known : List Act) : Bool :=
   let has := known.contains
   (has newPlmnEquivalent && (!has registeredForDisasterRoaming || has sameDisasterInNewPlmn)) || has automaticModeAsked ||
-  (has emergencyCallAsked && has inLimitedService && has emergencyNotPossibleHere) || (has rlosAsked && has inLimitedService && has rlosNotPossibleHere) || (has emergencyCallAsked && has inNormalService && has imsEmergencyFails) ||
-  ((has supportsMint || has supportsMintEps) && has disasterRoamingEnabled && !has equivalentAvailable && has registeredInDisaster)
+  (has emergencyCallAsked && has inLimitedService && has emergencyNotPossibleHere) ||
+  (!has snpnMode && ((has rlosAsked && has inLimitedService && has rlosNotPossibleHere) || (has emergencyCallAsked && has inNormalService && has imsEmergencyFails) ||
+    ((has supportsMint || has supportsMintEps) && has disasterRoamingEnabled && !has equivalentAvailable && has registeredInDisaster)))
 
-/-- Once registered on a PLMN selected by the user, the phone does not automatically register on a different one unless one of the cases of the text is met: a new PLMN equivalent to it (which, if the phone is registered for disaster roaming services, offers them for the same PLMN with disaster condition); automatic mode selected by the user; an emergency call, or an access to RLOS, that the network of a phone in limited service does not support or rejects; an IMS emergency call from normal service that cannot be completed successfully in the current combination; or a disaster condition of the registered PLMN, for a phone that supports MINT or MINT-EPS with disaster roaming enabled, without an available equivalent PLMN. -/
+/-- Once registered on a PLMN selected by the user, the phone does not automatically register on a different one unless one of the cases of the text is met: a new PLMN equivalent to it (which, if the phone is registered for disaster roaming services, offers them for the same PLMN with disaster condition); automatic mode selected by the user; an emergency call, or an access to RLOS, that the network of a phone in limited service does not support or rejects; an IMS emergency call from normal service that cannot be completed successfully in the current combination; or a disaster condition of the registered PLMN, for a phone that supports MINT or MINT-EPS with disaster roaming enabled, without an available equivalent PLMN. Once registered on an SNPN selected by the user, it does not automatically register on a different one either, unless one of the first three cases, that of access to RLOS left aside, is met for SNPNs. -/
 abbrev staysOnUserPlmn : Rule (IdleDeed [registrationOnOtherPlmn]) where
-  sources := [⟨"23.122", "4.4.3.1.2"⟩]
+  sources := [⟨"23.122", "4.4.3.1.2"⟩, ⟨"23.122", "4.9.3.1.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is onUserSelected ∧ x.done = true
@@ -299,7 +304,7 @@ abbrev disasterLeavesUserPlmn : Rule (IdleDeed [registrationOnOtherPlmn]) where
   sources := [⟨"23.122", "4.4.3.1.2"⟩]
   strength := .may
   actors := ["MS", "UE"]
-  applies x := x.is onUserSelected ∧ (x.is supportsMint ∨ x.is supportsMintEps) ∧ x.is disasterRoamingEnabled ∧ ¬ x.is equivalentAvailable ∧ x.is registeredInDisaster
+  applies x := x.is onUserSelected ∧ ¬ x.is snpnMode ∧ (x.is supportsMint ∨ x.is supportsMintEps) ∧ x.is disasterRoamingEnabled ∧ ¬ x.is equivalentAvailable ∧ x.is registeredInDisaster
   demands x := x.done = true
   respected := { deed := registrationOnOtherPlmn, known := [onUserSelected, supportsMint, disasterRoamingEnabled, registeredInDisaster] }
   broken := { deed := registrationOnOtherPlmn, done := false, known := [onUserSelected, supportsMint, disasterRoamingEnabled, registeredInDisaster] }
@@ -307,9 +312,9 @@ abbrev disasterLeavesUserPlmn : Rule (IdleDeed [registrationOnOtherPlmn]) where
   broken_ok := by decide +kernel
 def disasterLeavesUserPlmn.watch : Watch disasterLeavesUserPlmn where read := occasions [registrationOnOtherPlmn]
 
-/-- If the user does not select a PLMN, the selected PLMN is the one that was selected before the procedure started. If there was none or it is no longer available, the phone attempts to camp on any acceptable cell and enters the limited service state. -/
+/-- If the user does not select a PLMN, the selected PLMN is the one that was selected before the procedure started. If there was none or it is no longer available, the phone attempts to camp on any acceptable cell and enters the limited service state. The same holds for the SNPN. -/
 abbrev withoutChoiceOfUser : Rule (IdleDeed [keepsPreviousPlmn, campsOnAnyAcceptable, entersLimitedService]) where
-  sources := [⟨"23.122", "4.4.3.1.2"⟩]
+  sources := [⟨"23.122", "4.4.3.1.2"⟩, ⟨"23.122", "4.9.3.1.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is userSelectsNothing

@@ -22,7 +22,7 @@ def pfdContentsSent (s : PfcpStep) : List PfdContentsSent := match s.happens wit
 
 /-- The CP function provisions a PFD Contents that has a property with multiple values only if the UP function supports the PFDE feature. -/
 abbrev multipleValuesNeedTheFeature : Rule PfdContentsSent where
-  sources := [⟨"29.244", "7.4.3.1"⟩]
+  sources := [⟨"29.244", "7.4.3.1"⟩, ⟨"29.244", "5.2.1A.4"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := x.multiple = true

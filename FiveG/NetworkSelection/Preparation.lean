@@ -1,6 +1,6 @@
 import FiveG.NetworkSelection.Events
 
-/-! What the phone uses to select a PLMN: the files of the SIM and of the ME, the equivalent PLMNs, shared cells (23.122 4.4.3.0). -/
+/-! What the phone uses to select a PLMN: the files of the SIM and of the ME, the equivalent PLMNs, shared cells (23.122 4.4.3.0, 4.9.3.0). -/
 namespace FiveG.NetworkSelection
 open FiveG.Nas FiveG.NrIdle
 
@@ -101,7 +101,7 @@ def selectionWithoutRegistration.watch : Watch selectionWithoutRegistration wher
 
 /-- The phone may support MINT, MINT-EPS or both. -/
 abbrev mintSupportOptional : Rule (IdleDeed [mintSupport, mintEpsSupport]) where
-  sources := [⟨"23.122", "4.4.3.0"⟩]
+  sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "3.10.1"⟩, ⟨"23.122", "3.10.3"⟩]
   strength := .may
   actors := ["MS", "UE"]
   applies _ := True
@@ -131,9 +131,9 @@ def preparationSubject : Subject where
 
 /-! ## Equivalent PLMNs and shared cells -/
 
-/-- The list of equivalent PLMNs is replaced or deleted at the end of each location update, routing area update, GPRS attach, tracking area update, EPS attach and registration procedure. -/
+/-- The list of equivalent PLMNs is replaced or deleted at the end of each location update, routing area update, GPRS attach, tracking area update, EPS attach and registration procedure. The list of equivalent SNPNs associated with the selected entry of the "list of subscriber data" or the selected PLMN subscription is created, replaced or deleted at the end of each registration procedure. -/
 abbrev equivalentsReplaced : Rule (IdleDeed [renewsEquivalents]) where
-  sources := [⟨"23.122", "4.4.3.0"⟩]
+  sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is mobilityProcedureEnds
@@ -157,9 +157,9 @@ abbrev equivalentsDeletedAfterEmergency : Rule (IdleDeed [deletes Nas.equivalent
   broken_ok := by decide +kernel
 def equivalentsDeletedAfterEmergency.watch : Watch equivalentsDeletedAfterEmergency where read := occasions [deletes Nas.equivalentPlmns]
 
-/-- The stored list consists of the equivalent PLMNs downloaded by the network and the code of the registered PLMN that downloaded it. -/
+/-- The stored list consists of the equivalent PLMNs downloaded by the network and the code of the registered PLMN that downloaded it. The stored list of equivalent SNPNs consists in the same way of those provided by the network and the registered SNPN that provided the list. -/
 abbrev registeredIsEquivalent : Rule (IdleDeed [storesEquivalentsWithRegistered]) where
-  sources := [⟨"23.122", "4.4.3.0"⟩]
+  sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is equivalentsDownloaded
@@ -170,9 +170,9 @@ abbrev registeredIsEquivalent : Rule (IdleDeed [storesEquivalentsWithRegistered]
   broken_ok := by decide +kernel
 def registeredIsEquivalent.watch : Watch registeredIsEquivalent where read := occasions [storesEquivalentsWithRegistered]
 
-/-- All PLMNs of the stored list, in all access technologies that they support, are regarded as equivalent to each other for PLMN selection, cell selection and reselection, and handover. -/
+/-- All PLMNs of the stored list, in all access technologies that they support, are regarded as equivalent to each other for PLMN selection, cell selection and reselection, and handover. So are the SNPNs of the list of the selected entry or PLMN subscription, for SNPN selection, cell selection and cell reselection. -/
 abbrev equivalentsAreEquivalent : Rule (IdleDeed [treatsAsEquivalent]) where
-  sources := [⟨"23.122", "4.4.3.0"⟩]
+  sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is bothInEquivalents
@@ -183,9 +183,9 @@ abbrev equivalentsAreEquivalent : Rule (IdleDeed [treatsAsEquivalent]) where
   broken_ok := by decide +kernel
 def equivalentsAreEquivalent.watch : Watch equivalentsAreEquivalent where read := occasions [treatsAsEquivalent]
 
-/-- When the phone reselects to a cell of a shared network that is suitable for several of its PLMNs, it chooses one of these PLMNs. -/
+/-- When the phone reselects to a cell of a shared network that is suitable for several of its PLMNs, it chooses one of these PLMNs. If the cell is suitable for several SNPN identities, it selects one of these SNPNs. -/
 abbrev onePlmnOfSharedCell : Rule (IdleDeed [choosesPlmnOfCell]) where
-  sources := [⟨"23.122", "4.4.3.0"⟩]
+  sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is sharedCellReselected
@@ -196,9 +196,9 @@ abbrev onePlmnOfSharedCell : Rule (IdleDeed [choosesPlmnOfCell]) where
   broken_ok := by decide +kernel
 def onePlmnOfSharedCell.watch : Watch onePlmnOfSharedCell where read := occasions [choosesPlmnOfCell]
 
-/-- If the registered PLMN is among them, the phone does not choose a different one. -/
+/-- If the registered PLMN is among them, the phone does not choose a different one. The same holds for the registered SNPN. -/
 abbrev registeredPlmnKept : Rule (IdleDeed [choosesOtherPlmnOfCell]) where
-  sources := [⟨"23.122", "4.4.3.0"⟩]
+  sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is sharedCellReselected ∧ x.is registeredAmongThem

@@ -71,9 +71,9 @@ abbrev hplmnSelectorOptimises : Rule (IdleDeed [optimisesWithHplmnSelector]) whe
   broken_ok := by decide +kernel
 def hplmnSelectorOptimises.watch : Watch hplmnSelectorOptimises where read := occasions [optimisesWithHplmnSelector]
 
-/-- At any time the user may request the phone to initiate reselection and registration onto an available PLMN. -/
+/-- At any time the user may request the phone to initiate reselection and registration onto an available PLMN. The same holds for an available SNPN. -/
 abbrev reselectionAtAnyTime : Rule (IdleDeed [startsUserReselection]) where
-  sources := [⟨"23.122", "4.4.3.2.0"⟩]
+  sources := [⟨"23.122", "4.4.3.2.0"⟩, ⟨"23.122", "4.9.3.2.0"⟩]
   strength := .may
   actors := ["MS", "UE"]
   applies x := x.is reselectionAsked
@@ -84,9 +84,9 @@ abbrev reselectionAtAnyTime : Rule (IdleDeed [startsUserReselection]) where
   broken_ok := by decide +kernel
 def reselectionAtAnyTime.watch : Watch reselectionAtAnyTime where read := occasions [startsUserReselection]
 
-/-- The list of equivalent PLMNs is not applied to the user reselection in automatic mode. -/
+/-- The list of equivalent PLMNs is not applied to the user reselection in automatic mode. Nor is the list of equivalent SNPNs in automatic SNPN selection mode. -/
 abbrev equivalentsNotForUser : Rule (IdleDeed [appliesEquivalents]) where
-  sources := [⟨"23.122", "4.4.3.2.1"⟩]
+  sources := [⟨"23.122", "4.4.3.2.1"⟩, ⟨"23.122", "4.9.3.2.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is inUserReselection ∧ x.is automaticMode

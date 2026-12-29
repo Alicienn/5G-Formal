@@ -1,7 +1,7 @@
 import FiveG.NrIdle.Reading
 
 /-! What can happen to a phone that selects a network, as TS 23.122 sees it, and how to write it down.
-Every rule about 23.122 reads its situations from this vocabulary, and the later slices (SNPN selection, location registration, steering of roaming) add to it. The phone is the MS of the text; "The present document makes no distinction between MS and UE".
+Every rule about 23.122 reads its situations from this vocabulary, and the later slices add to it. The phone is the MS of the text; "The present document makes no distinction between MS and UE".
 
 ## Writing a course of events
 
@@ -17,7 +17,7 @@ A course of events is a `List Event`, written with the words of `FiveG/Nas/Event
 
 ## Networks, lists and qualities
 
-* A PLMN is its three octets, as in the messages of NAS: `[0x00, 0xf1, 0x10]` is MCC 001, MNC 01. Two PLMNs are the same when their octets are; the matching of annex A belongs to a later slice, so write a PLMN found as it is in the lists that match it.
+* A PLMN is its three octets, as in the messages of NAS: `[0x00, 0xf1, 0x10]` is MCC 001, MNC 01. Two PLMNs are the same when their octets are; the matching of annex A has rules of its own, in `HomeMatching.lean`, so write a PLMN found as it is in the lists that match it.
 * `simHolds` gives the files of the SIM, `meHolds` the lists of the ME. A file that is absent is `none`; one that is there and empty is `some []`.
 * What NAS and AS share is said with `nasGives` of 38.304: the registered PLMN, the equivalent PLMNs, the "CAG information list" (`allowedCags`: only the CAG-IDs that are authorized now; `cagOnly`).
 * `networksFound` gives all the PLMN/access technology combinations that are available now. `quality` is in hundredths of a dB, or of a dBm, in the measure of its access technology. `high`: a high quality signal.
@@ -34,6 +34,17 @@ A course of events is a `List Event`, written with the words of `FiveG/Nas/Event
 * `previouslySelected c`: the combination selected before a user reselection.
 * `switchedOn`: the facts, the networks found, the attempts and the serving combination are forgotten. The files of the SIM and the lists of the ME stay as they were last said.
 * A fact stays until `ceases` or `switchedOn`. Of the causes, only the last one is known. An act that is not named here changes nothing else than what the files of NAS and 38.304 say of it.
+
+## Limited service, registration, SNPNs
+
+The sections "Added" at the end of this file serve clauses 3.2 to 3.11, 4.5 to 4.9, 5, 6 and annexes A and B.
+
+* **None of these acts changes what is remembered**, except as every fact and cause does: a fact holds until `ceases` or `switchedOn`, and a cause until the next one. In particular `addsTo temporarySnpns` does not make `presentInList` true, `startsSnpnMode` does not make `snpnMode` true, and `selectsSubscription` selects nothing for the acts below: say the new fact with `holds` or `ceases`.
+* A fact that begins with "about" speaks of the thing that the next deeds concern, one list, one entry or one SNPN. Say `ceases` before the course turns to another one.
+* `limitedBy "a"` to `limitedBy "m"` name the items of 3.5; say `inLimitedService` too.
+* **SNPN selection is written in one act.** `selectsSnpn c`, `presentsSnpns c` and `considersSelected c` carry an `SnpnView`: the subscription selected and the others, the SNPNs available, the lists, and what was tried before. They read nothing said earlier, and `networksFound` and `meHolds` do not concern them. Write the view as it is at the moment of the choice, with in `tried` the SNPNs already attempted in this procedure.
+* `holdsLocalizedEntry`, `decidesValidity`, and the acts that carry a timer, a matching of PLMN codes or an entry of the "CAG information list", are complete in themselves too.
+* `performs snpnSelection` and `performs plmnSelection` are the two selection processes; `automaticSnpnProcedure`, `manualSnpnProcedure` and their counterparts for onboarding services are the procedures within the former.
 
 ## What is not written
 
@@ -978,5 +989,790 @@ def supportsDisabling (capability : String) : Act := { verb := "supports the dis
 def postpones (attempt : Act) : Act := { verb := "postpones", name := attempt.name }
 def takenSuitable : Act := FiveG.NrIdle.kind (FiveG.NrIdle.takesAs FiveG.NrIdle.suitable 0)
 def takenAcceptable : Act := FiveG.NrIdle.kind (FiveG.NrIdle.takesAs FiveG.NrIdle.acceptable 0)
+
+/-! ## Added: SNPN selection (3.2, 4.9) -/
+
+def n1DisabledSnpns := "SNPNs for which the N1 mode capability was disabled"
+def noVoiceSnpns := "SNPNs where voice service was not possible in N1 mode"
+def timerTj := "TJ"
+def timerTk := "TK"
+def snpnForbiddenTimer := "timer of the temporarily forbidden SNPNs, not shorter than 60 minutes"
+/-- The six lists of forbidden SNPNs. -/
+def snpnForbiddenLists : List String := [temporarySnpns, permanentSnpns, temporaryLocalized, permanentLocalized, temporaryOnboarding, permanentOnboarding]
+def n1DisabledInSnpnAfterCause27 := occurs "disabling of N1 mode in an SNPN after cause #27"
+def n1DisabledInSnpnForVoice := occurs "disabling of N1 mode in an SNPN because IMS voice was not available"
+def subscriberEntriesUpdated := occurs "update of the entry of the list of subscriber data concerned"
+def snpnModeStarts := occurs "start of the operation in SNPN access operation mode"
+def snpnChosenByUser := occurs "selection of an SNPN by the user"
+def maintainsSnpnCounters := fact "maintaining SNPN-specific attempt counters for 3GPP access"
+def snpnCounterBetween := fact "with an SNPN-specific attempt counter greater than zero and less than the maximum"
+def subscribedSnpnAvailable := fact "finding coverage of the subscribed SNPN of the selected entry of the list of subscriber data"
+def registeringOnUserSnpn := fact "registering on the SNPN that the user selected"
+def registeringOnUserOnboardingSnpn := fact "registering for onboarding services on the SNPN that the user selected"
+
+/-! ## Added: areas without service, access control (3.2, 3.3, 3.4) -/
+
+def cause12 := "#12"
+def solsaExclusiveCell := fact "about a cell reserved for SoLSA exclusive access"
+def hasLsaSubscription := fact "with a Localised Service Area subscription to the cell"
+/-- The area is in the "forbidden location areas" or the "forbidden tracking areas for regional provision of service". For the list of 5GS, say `inRegionallyForbiddenArea`. -/
+def regionalArea := fact "camped on a cell of an area of the forbidden location or tracking areas for regional provision of service"
+def requestIsEmergency := fact "making the request for an emergency call, emergency bearer services or emergency services"
+def requestIsRlos := fact "making the request for access to RLOS"
+def campsNormallyOnExclusive := performs "normal camping on a cell reserved for SoLSA exclusive access"
+def borderMechanism := performs "provision of a mechanism that limits the effect of repeated changes between registration areas"
+def cmConnectionRequest := performs "initiation of the establishment of a CM connection"
+def gprsServicesRequest := performs "request for GPRS services"
+def fiveGsServicesRequest := performs "request for 5GS services"
+def pagingAnswer := performs "response to paging"
+def supportsEab := fact "supporting EAB"
+def configuredForEab := fact "configured for EAB"
+def supportsAcdc := fact "supporting ACDC"
+def configuredForAcdc := fact "configured for ACDC"
+def supportsOverridingEab := fact "supporting overriding EAB"
+def configuredToOverrideEab := fact "configured to allow overriding EAB"
+def specialAccessClass := fact "accessing the network with a special access class, 11 to 15"
+def initiatesEmergencyCall := fact "initiating an emergency call"
+def answersPaging := fact "responding to paging"
+def startsMmtelVoice := fact "starting an MO MMTEL voice call"
+def startsMmtelVideo := fact "starting an MO MMTEL video call"
+def startsSmsOverIp := fact "starting an MO SMSoIP"
+def restrictedPhones := fact "restricting the access of some phones"
+def followsEab := performs "use of the EAB mechanism"
+def followsAcdc := performs "use of the ACDC mechanism"
+def followsOverridingEab := performs "use of the overriding EAB mechanism"
+def commonRestriction := performs "restriction of the access of some phones by common access control"
+def domainRestriction := performs "restriction of the access of some phones by domain specific access control"
+def eabRestriction := performs "restriction of the access of the phones configured for EAB, in addition to common and domain specific access control"
+def allowsPagingAnswer := performs "permission for restricted phones to respond to paging messages"
+def allowsRegistration := performs "permission for restricted phones to perform location registrations"
+def registrationRestriction := performs "restriction of the access for location registration of phones that may access the network for other purposes"
+/-- Deed: this behaviour is configured for the phone in this place, the USIM or the ME. -/
+def configuredIn (what place : String) : Act := { verb := "is configured", name := what, value := place }
+def inUsimPlace := "in the USIM"
+def inMePlace := "in the ME"
+def eabConfiguration := "EAB"
+def acdcConfiguration := "ACDC"
+def overrideConfiguration := "overriding EAB"
+def nasBehaviour := "NAS behaviour"
+def parameterInBoth := fact "in possession of a parameter of the NAS behaviour both in the USIM and in the ME"
+/-- For `follows`: which of the USIM and the ME has precedence for a parameter of the NAS behaviour that is in both. -/
+def parameterPrecedence := "precedence between the USIM and the ME"
+
+/-! ## Added: limited service state (3.5) -/
+
+def cause74 := "#74"
+def cause75 := "#75"
+def epsNotAllowed := "EPS services not allowed"
+def fiveGsNotAllowed := "5GS services not allowed"
+def illegalUe := "illegal UE"
+/-- Fact: the phone is in limited service state because of this item of the list of 3.5, by its letter. Say `inLimitedService` too. -/
+def limitedBy (item : String) : Act := fact ("in limited service state due to item " ++ item ++ " of 3.5")
+def severalEntries := fact "with two or more entries in the list of subscriber data"
+/-- A SIM that an answer of the network has made invalid does not count. -/
+def validSim := fact "in possession of a valid SIM"
+def onCagCell := fact "camped on a CAG cell of the PLMN"
+def onNonCagCell := fact "camped on a non-CAG cell of the PLMN"
+def cellAsUserSelected := fact "on a cell with the CAG-ID, or without any, that the user manually selected"
+def noEntryForPlmn := fact "without an entry for the PLMN in the CAG information list"
+def selectedForDisasterRoaming := fact "one that selected the PLMN for disaster roaming"
+def selectedPreviousDisaster := fact "one that determined the end of the disaster condition and selected the PLMN previously with disaster condition"
+def roamingWaitRuns := fact "with the timer that precludes registration for disaster roaming running"
+def returnWaitRuns := fact "with the timer that precludes registration in the PLMN previously with disaster condition running"
+def enabledForSnpn := fact "enabled for SNPN"
+def supportsPlmnAccess := fact "supporting access to a PLMN"
+def noEmergencyPlmn := fact "finding no available PLMN that supports emergency services"
+def emergencyPlmnFound := fact "finding an available PLMN that supports emergency services"
+def noEmergencySnpn := fact "finding no available SNPN that supports emergency services"
+def emergencySnpnFound := fact "finding an available SNPN that supports emergency services"
+def changedModeForEmergency := fact "one that started or stopped operating in SNPN access operation mode to make an emergency call"
+def changedModeForOnboarding := fact "one that started to operate in SNPN access operation mode for onboarding services in SNPN"
+def changedModeForConfiguration := fact "one that stopped operating in SNPN access operation mode to be configured in a PLMN"
+def wantsSnpnConfiguration := fact "in need of the configuration of SNPN subscription parameters"
+def noPlmnForNormalService := fact "finding no available PLMN for normal services"
+def noOnboardingSnpn := fact "finding no suitable SNPN for onboarding services in SNPN"
+def hasDefaultCredentials := fact "configured with default UE credentials for primary authentication"
+def hasPlmnCredentials := fact "configured with PLMN credentials in the USIM"
+def supportsLocalizedServices := fact "supporting access to an SNPN providing access for localized services in SNPN"
+def noSnpnAvailable := fact "finding no SNPN available"
+def inNoSimState := fact "in the No SIM state of 4.9.4, without a selected SNPN"
+def investigationInSim := fact "told by the SIM to search as 4.4.3.4 says"
+def manualReselectionDone := fact "one that has performed a manual network reselection"
+def cagStillAuthorized := fact "finding CAG-IDs of the other PLMN still authorized by their time validity information"
+def needsSidelink := fact "in need of ProSe communications, V2X communication over PC5 or A2X communication over PC5"
+def emergencyCallReleased := occurs "release of an emergency call"
+def onboardingComplete := occurs "completion of the onboarding services in SNPN"
+def snpnConfigurationComplete := occurs "completion of the configuration of SNPN subscription parameters in a PLMN via the user plane"
+def localizedValidityMet := occurs "change from not met to met of the validity information of an SNPN or a GIN of the lists for localized services"
+def cagBecomesAuthorized := occurs "change to authorized of a CAG-ID of a PLMN other than the current one, by its time validity information"
+def takesSimInvalid := performs "consideration of the SIM as invalid"
+def takesEntryInvalid := performs "consideration of the entry of the list of subscriber data as invalid"
+def takesSimInvalidForNonGprs := performs "consideration of the SIM as invalid for non-GPRS services"
+def searchAsAtSwitchOn := performs "search for available and allowable PLMNs in the manner of 4.4.3.1"
+def searchAsInvestigation := performs "search for available and allowable PLMNs in the manner of 4.4.3.4"
+def snpnSearchAsAtSwitchOn := performs "search for available and allowable SNPNs in the manner of 4.9.3.1"
+def staysUnknown := performs "stay on the cell without making its presence known to the network"
+def startsSnpnMode := performs "start of the operation in SNPN access operation mode over 3GPP access"
+def stopsSnpnMode := performs "end of the operation in SNPN access operation mode over 3GPP access"
+def campsOnEmergencySnpn := performs "attempt to camp on a cell of an SNPN that supports emergency services"
+def campsOnEmergencyPlmn := performs "attempt to camp on a cell of a PLMN that supports emergency services"
+def onboardingSelection := performs "SNPN selection for onboarding services in SNPN"
+def proseCommunication := performs "ProSe communications"
+def v2xCommunication := performs "V2X communication over PC5"
+def a2xCommunication := performs "A2X communication over PC5"
+def makesLrRequest := performs "location registration request"
+
+/-! ## Added: CTS, CAG, SNPN and ProSe (3.6 to 3.9A) -/
+
+def ctsCoverageLost := occurs "loss of CTS coverage"
+def ctsC1Positive := fact "finding the C1_CTS criterion greater than zero"
+def ctsC2Negative := fact "finding the C2_CTS criterion below zero"
+def selectingCtsPart := fact "selecting a CTS fixed part"
+def ctsPeriodicAttempt := performs "periodic attempt to select again a CTS fixed part"
+def listensToCtsbch := performs "listening to the CTSBCH frequencies of all the fixed parts on which it is enrolled"
+def ctsAttachment := performs "attachment to a CTS fixed part"
+def takesNoCtsCoverage := performs "consideration of itself as no more under CTS coverage"
+def supportsEnhancedCag := fact "supporting enhanced CAG information"
+def usimListHasRange := fact "given by the USIM an allowed CAG list with a range of CAG-IDs"
+def aboutUnauthorizedCag := fact "about a CAG-ID that the allowed CAG list does not authorize now"
+def inEps := fact "in EPS"
+def cagListProvisioned := occurs "provision of a CAG information list by the network"
+def cagListChanges := occurs "change of the contents of the CAG information list"
+def cagValidityChanges := occurs "start or end of the match between the current time and the time validity information of an entry of an allowed CAG list"
+def plmnSelectedAutomatically := occurs "selection of a PLMN by the automatic network selection mode procedure"
+def cagSupport := performs "support of CAG"
+def enhancedCagSupport := performs "support of enhanced CAG information"
+def storesCagInNonVolatile := performs "storage of the CAG information list in the non-volatile memory of the ME"
+def replacesCagRange := performs "replacement of a range of CAG-IDs by the individual CAG-IDs that match it"
+def providesCagList := performs "provision to AS of the CAG information list"
+def providesUnauthorizedCag := performs "provision to AS of the CAG-ID in the CAG information list"
+def appliesCagOnly := performs "application of the indication that it is only allowed to access 5GS via CAG cells"
+def givesCagToPhone := performs "provision to the phone of a CAG information list"
+def preconfiguresCag := performs "pre-configuration of a CAG information list in the USIM"
+def preconfiguresCagRange := performs "use of a range of CAG-IDs in the allowed CAG list for the HPLMN or an EHPLMN, in the USIM"
+def automaticCagSelection := performs "automatic CAG selection as part of 4.4.3.1.1"
+def manualCagSelection := performs "manual CAG selection as part of 4.4.3.1.2"
+/-- An entry of a "CAG information list". `plmn`: it has a PLMN ID. `allowed`: how many CAG-IDs its "Allowed CAG list" holds, if the list is there. `periods`: for each CAG-ID with time validity information, how many time periods this has. `cagOnly`: the indication that the phone is only allowed to access 5GS via CAG cells. `enhanced`: the phone supports enhanced CAG information.
+From: 23.122 3.8 -/
+structure CagListEntry where
+  plmn : Bool := true
+  allowed : Option Nat := none
+  periods : List Nat := []
+  cagOnly : Bool := false
+  enhanced : Bool := false
+deriving DecidableEq
+instance : Packs CagListEntry where
+  pack c := join [pack c.plmn, pack c.allowed, pack c.periods, pack c.cagOnly, pack c.enhanced]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+/-- Deed: the network provisions the phone with this entry in the "CAG information list". -/
+def givesCagEntry (e : CagListEntry) : Act := { verb := "provides the entry of the CAG information list", about := pack e }
+def snpnEnabling := performs "support of SNPN, being enabled for it"
+def snpnModeOperation := performs "operation in SNPN access operation mode over 3GPP access"
+def onboardingSupport := performs "support of onboarding services in SNPN"
+def credentialsHolderSupport := performs "support of access to an SNPN using credentials from a credentials holder"
+def localizedSupport := performs "support of access to an SNPN providing access for localized services in SNPN"
+def equivalentSnpnSupport := performs "support of equivalent SNPNs"
+def ownIdentityForSnpn := fact "configured with a subscriber identifier and credentials for the SNPN"
+def snpnIsEquivalent := fact "about an SNPN that is equivalent to the registered or selected one"
+def snpnTakesCredentials := fact "about an SNPN that supports access using credentials from a credentials holder"
+def onboardingAllowedThere := fact "about an SNPN that indicates that onboarding is allowed"
+def matchesOnboardingInformation := fact "about an SNPN that matches the onboarding SNPN selection information"
+def hasOnboardingInformation := fact "pre-configured with onboarding SNPN selection information"
+def chosenByLocalizedBullet := fact "about an SNPN selected according to bullet a0) of 4.9.3.1.1 or 4.9.3.2.1"
+def snpnSelectedByUser := fact "about an SNPN that the user manually selected"
+def snpnValidityMet := fact "finding the validity information of the SNPN met"
+def ginValidityMet := fact "finding the validity information of a GIN broadcast by the SNPN met"
+def needsOnboarding := fact "in need of access to an SNPN for onboarding services in SNPN"
+def snpnChoice := performs "selection of the SNPN"
+def onboardingChoice := performs "selection of the SNPN for onboarding services in SNPN"
+def takesAsLocalizedSelection := performs "consideration of the SNPN as an SNPN selected for localized services in SNPN"
+def needsSnpnForProse := fact "enabled for SNPN, supporting ProSe communications and in need of SNPN selection for them"
+def followsProseSelection := fact "one whose SNPN selection follows another SNPN selection due to ProSe communications"
+def advertisedByNrCell := fact "about an SNPN advertised by the NR cell in the radio resources provisioned for ProSe communications"
+def providesProseResources := fact "about an SNPN that provides radio resources for 5G ProSe communications over NR PC5"
+def authorizedForProse := fact "about an SNPN authorized for 5G ProSe communications over PC5"
+def layer2RemoteUe := fact "acting as a 5G ProSe layer-2 remote UE"
+def snpnOfRelay := fact "about an SNPN advertised by its 5G ProSe layer-2 UE-to-network relay UE"
+def snpnAllowable := fact "about an allowable SNPN"
+def noVoiceInN1There := fact "about an SNPN in the list of those where voice service was not possible in N1 mode"
+def n1DisabledThere := fact "about an SNPN in the list of those for which the N1 mode capability was disabled after cause #27"
+def failedThere := fact "about an SNPN on which it has failed to register"
+def proseSnpnFound := fact "finding an SNPN that meets the conditions for ProSe communications"
+def onProseSnpn := fact "on the SNPN selected for ProSe communications"
+def refusedForProse := fact "refused by the SNPN with temporarily or permanently not authorized for this SNPN, or 5GS services not allowed"
+def failedForOtherCause := fact "refused by the SNPN with another cause than these three"
+def failureUpdatesList := fact "handling a failure that requires updating a list of forbidden SNPNs"
+def commonProseResources := fact "about an SNPN that provides common radio resources needed for ProSe communications"
+def proseSnpnCoverageLost := fact "no longer in the coverage of the SNPN selected for ProSe communications"
+def noSuitableProseCell := fact "unable to find a suitable cell on the SNPN selected for ProSe communications"
+def proseInLimitedService := fact "performing ProSe communications in limited service state"
+def switchedOffOnProse := fact "one that was switched off while on the SNPN selected for ProSe communications"
+def selectionLeftProse := fact "performing the SNPN selection that the user initiated on the SNPN selected for ProSe communications"
+def snpnSelectionAsked := occurs "initiation of an SNPN selection by the user"
+def snpnRegistered := occurs "successful registration to the selected SNPN"
+def proseEnds := occurs "end of the need for ProSe communications"
+def proseSelectionStarts := occurs "start of the SNPN selection due to ProSe communications"
+def storesSnpnDuplicates := performs "storage of a duplicate of the registered SNPN and of the SNPN selection mode"
+def entersAutomaticSnpnMode := performs "entry into the automatic mode of SNPN selection"
+def proseSnpnChoice := performs "choice of the SNPN for ProSe communications"
+def registersOnProseSnpn := performs "attempt to register on the SNPN chosen for ProSe communications"
+def restoresSnpnMode := performs "return to the stored SNPN selection mode"
+def restoresSnpn := performs "use of the stored registered SNPN for further action"
+def updatesForbiddenSnpns := performs "update of the appropriate list of forbidden SNPNs"
+def remembersFailedSnpn := performs "memory of the SNPN as one on which it has failed to register"
+def deletesStoredSnpnMode := performs "deletion of the stored SNPN selection mode"
+def deletesStoredSnpn := performs "deletion of the stored registered SNPN"
+def snpnProceduresOfSwitchOn := performs "procedures of 4.9.3.1"
+/-- Ways, for `goesOnWith`, in which the phone goes on when it cannot use the SNPN selected for ProSe communications as intended: ProSe communications on it, or on another refusing SNPN of the cell, in limited service state; the return to the stored mode and registered SNPN; a new choice; ProSe procedures to use provisioned radio resources. `noWay` of 38.304: none of them. -/
+def limitedProse := "ProSe communications in limited service state"
+def returnToStored := "return to the stored SNPN selection mode and registered SNPN"
+def newProseChoice := "new choice of an SNPN for ProSe communications"
+def provisionedProse := "ProSe communications procedures to use provisioned radio resources"
+def proseChoiceFails := occurs "absence of any SNPN that meets the conditions for ProSe communications"
+def refusedElsewhereForProse := fact "finding an SNPN of the cell for ProSe communications on which its registration has previously failed with one of these three causes"
+
+/-! ## Added: disaster roaming and signal level enhanced network selection (3.10, 3.11) -/
+
+def disasterEnabledItem := "indication of whether disaster roaming is enabled in the UE"
+def disasterApplicability := "indication of applicability of the lists of PLMN(s) to be used in disaster condition provided by a VPLMN"
+def disasterPlmnsOfHome := "list of PLMN(s) to be used in disaster condition, provided by the HPLMN"
+def disasterPlmnsOfVplmn := "list of PLMN(s) to be used in disaster condition, provided by a VPLMN"
+def epsDisasterEnabledItem := "indication of whether disaster roaming in EPS is enabled in the UE"
+/-- What the network provides to a phone for disaster roaming, in 5GS and in EPS. The wait ranges are `roamingWaitRange` and `waitRange` of 24.501. -/
+def disasterItems : List String := [disasterEnabledItem, disasterApplicability, disasterPlmnsOfHome, disasterPlmnsOfVplmn, FiveG.Nas.roamingWaitRange, FiveG.Nas.waitRange]
+def epsDisasterItems : List String := [epsDisasterEnabledItem, disasterPlmnsOfHome, disasterPlmnsOfVplmn, FiveG.Nas.roamingWaitRange, FiveG.Nas.waitRange]
+/-- Deeds: the network provides this to the phone; it is pre-configured in the USIM. Deeds: the phone stores this, received from the network, in the non-volatile memory of the ME, a list with the identity of the PLMN that provided it; stores it from the USIM into this memory, with the SUPI of the USIM. -/
+def givesToPhone (item : String) : Act := { verb := "provides to the phone", name := item }
+def isInUsim (item : String) : Act := { verb := "is pre-configured in the USIM with", name := item }
+def storesInMe (item : String) : Act := { verb := "stores in the non-volatile memory of the ME", name := item }
+def storesFromUsim (item : String) : Act := { verb := "stores from the USIM into the non-volatile memory of the ME", name := item }
+/-- Cause: a USAT REFRESH command indicates that this has been updated in the USIM. -/
+def usimUpdated (item : String) : Act := { verb := "receives a USAT REFRESH command for the updated", name := item }
+def duringSuccessfulRegistration := fact "about a phone in a successful registration procedure"
+def duringConfigurationUpdate := fact "about a phone in a generic UE configuration update procedure"
+def duringParametersUpdate := fact "about a phone in a UE parameters update procedure"
+def duringNetworkDeregistration := fact "about a phone in a network initiated de-registration procedure"
+def duringFailedRegistration := fact "about a phone in an unsuccessful registration procedure"
+def duringFailedService := fact "about a phone in an unsuccessful service request procedure"
+def duringEpsMobility := fact "about a phone in an attach or tracking area updating procedure"
+def phoneSupportsMint := fact "about a phone that supports MINT"
+def phoneSupportsMintEps := fact "about a phone that supports MINT-EPS"
+def itemInUsim := fact "in possession of this information in the USIM"
+def itemNotInMe := fact "without this information in the non-volatile memory of the ME"
+def supiDiffers := fact "using a USIM whose SUPI does not match the one stored together with this information"
+def inEpsDisaster := fact "using or about to use disaster roaming in EPS"
+def cagCellOfDisasterPlmn := fact "about a CAG cell for a PLMN that provides disaster roaming services, with a CAG-ID that its allowed CAG list authorizes"
+def csgCellOfDisasterPlmn := fact "about a CSG cell of a PLMN that provides disaster roaming services, with a CSG identity of its Allowed CSG list or Operator CSG List"
+def nationalRoaming := fact "in 5G-only national roaming access to a VPLMN"
+def inDisasterArea := fact "in the area where a disaster condition applies"
+def usimInsertion := occurs "insertion of a USIM"
+def disasterItemReceived := occurs "reception from the network of this information about disaster roaming"
+def disasterPlmnSelected := occurs "selection of a PLMN for disaster roaming"
+def returnPlmnSelected := occurs "selection of the PLMN previously with disaster condition, once the end of this condition is determined"
+def roamingRangeStored := fact "in possession of a disaster roaming wait range in the ME"
+def returnRangeStored := fact "in possession of a disaster return wait range in the ME, provided by the PLMN providing disaster roaming services or by the selected PLMN"
+def identityForRoaming := fact "configured with access identity 1, 2, 12, 13 or 14, valid in the selected PLMN"
+def identityForReturn := fact "configured with access identity 1, 2, 11, 12, 13, 14 or 15, valid in the selected PLMN"
+def allowedClass11To15 := fact "allowed to access the network with access class 11 to 15"
+def stillOnSelected := fact "still camped on the selected PLMN"
+def roamingWaitTimer := "timer drawn from the disaster roaming wait range"
+def returnWaitTimer := "timer drawn from the disaster return wait range"
+def emergencyPdnReleased := occurs "release of the PDN connection for emergency bearer services"
+def disasterRoaming := performs "disaster roaming"
+def epsDisasterRoaming := performs "disaster roaming in EPS"
+def mintUse := performs "use of MINT"
+def accessOnCagForDisaster := performs "attempt to access the PLMN on the CAG cell for disaster roaming services"
+def accessOnCsgForDisaster := performs "access to the CSG cell for disaster roaming services"
+def epsServiceInDisaster := performs "connectivity service in EPS from the VPLMN of its 5G-only national roaming"
+def waitedRegistration := performs "initiation of the registration or attach that the wait timer held back"
+def stopsWaitTimer := performs "stop of the wait timer"
+def determinesDisasterEnd := performs "determination that the disaster condition has ended"
+def registeredElsewhereNon3gpp := occurs "successful registration over non-3GPP access on a PLMN"
+def epdgConnected := occurs "successful establishment of a PDN connection via an ePDG connected to EPC"
+def registeredOnAllowable := occurs "successful registration with an allowable PLMN"
+def cellWithoutDisaster := occurs "camping on a cell of the selected PLMN that broadcasts neither the disaster related indication nor a list with the determined PLMN with disaster condition"
+def mobilityOrServiceRequest := fact "performing a mobility registration update, a tracking area update or a service request, or being de-registered or detached by the network"
+def normalRegistrationResult := occurs "end of a registration procedure for mobility registration update that leaves it registered for normal services"
+def onAllowablePlmn := fact "on an allowable PLMN"
+def scanFindsPlmnIn5gs := occurs "periodic scan that finds available a PLMN providing service in 5GS"
+def changeToN1 := occurs "successful intersystem change to N1 mode"
+/-- The wait time that the phone draws, in seconds, from a range with a minimum and a maximum wait time.
+From: 23.122 3.10.2, 23.122 3.10.3 -/
+structure WaitDraw where
+  minimum : Nat
+  maximum : Nat
+  drawn : Nat
+deriving DecidableEq
+instance : Packs WaitDraw where
+  pack w := join [pack w.minimum, pack w.maximum, pack w.drawn]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+/-- Deed: the phone sets its disaster wait timer to this time. -/
+def drawsWait (w : WaitDraw) : Act := { verb := "sets the disaster wait timer to the random number", about := pack w }
+def waitExpires := occurs "expiry of the wait timer"
+def returnWithoutWait := occurs "selection of the PLMN previously with disaster condition without a start of the timer"
+def waitExpiredInEmergency := fact "one whose wait timer expired during an emergency PDU session or PDN connection"
+def emergencyConnectionThere := fact "with a PDU session for emergency services or a PDN connection for emergency bearer services"
+def supportsIotTechnology := fact "supporting NB-IoT, GERAN EC-GSM-IoT, Category M1 or Category M2 of E-UTRA"
+def supportsThresholds := fact "supporting the Operator controlled signal threshold per access technology"
+def senseInMe := fact "configured in the ME, as 24.368 says, for using signal level enhanced network selection"
+def senseInUsim := fact "configured in the USIM, as 31.102 says, for using signal level enhanced network selection"
+def thresholdsInUsim := fact "in possession of the Operator controlled signal threshold per access technology in the USIM"
+def refreshedThresholds := fact "one whose USIM thresholds were updated, as a USAT REFRESH command indicated"
+def aboutListedTechnology := fact "about an allowable PLMN in an access technology for which a threshold is configured"
+def senseUse := performs "use of signal level enhanced network selection"
+def usesNewThresholds := performs "use of the updated thresholds for the PLMN selection"
+def appliesThreshold := performs "application of the threshold of the access technology to the PLMN"
+def senseSupportOfOperator := performs "support of signal level enhanced network selection"
+def configuresThresholds := performs "configuration in the USIM of the Operator controlled signal threshold per access technology"
+def steersThresholds := performs "update by steering of roaming information, or provision over the control plane steering of roaming, of the Operator controlled signal threshold per access technology"
+/-- An SNPN as a phone finds it. `snpn`: its SNPN identity, PLMN ID and NID. `holder`: it broadcasts the indication that access using credentials from a credentials holder is supported. `gins`: the GINs that it broadcasts. `open_`: it broadcasts the indication that it allows registration attempts from phones that are not explicitly configured to select it.
+From: 23.122 4.9.3.1.1, 23.122 4.9.3.1.2, 23.122 4.9.3.2.1 -/
+structure SnpnOffer where
+  snpn : Octets
+  holder : Bool := false
+  gins : List Nat := []
+  open_ : Bool := false
+deriving DecidableEq
+/-- An entry of the "list of subscriber data" as far as the selection uses it, or the PLMN subscription with its SNPN selection parameters, which has no subscribed SNPN. `user` and `byHolder`: the user controlled and the credentials holder controlled prioritized list of preferred SNPNs; `gins`: that of GINs; `localized` and `localizedGins`: those for access for localized services in SNPN, each entry with whether its validity information is met.
+From: 23.122 4.9.3.0 -/
+structure SnpnSubscription where
+  subscribed : Option Octets := none
+  user : List Octets := []
+  byHolder : List Octets := []
+  gins : List Nat := []
+  localized : List (Octets × Bool) := []
+  localizedGins : List (Nat × Bool) := []
+deriving DecidableEq
+/-- What counts when an SNPN is chosen or presented. `selected`: the entry or PLMN subscription selected; `others`: the others of the phone. `credentials`, `localizedUse`: it supports access using credentials from a credentials holder, and access to an SNPN providing access for localized services; `enabled`: the latter is enabled. `offers`: the SNPNs available. `listed`: the SNPNs in the lists of forbidden SNPNs, and in those where N1 mode is disabled or without voice, that are associated with the selection. `registered`, `equivalents`: the SNPN with which it was last registered, and its equivalents; `byLocalized`: the former was selected as result of an entry for localized services, with whether the validity information of this entry is still met. `previous`: the SNPN selected before the user reselection. `tried`: those already tried in this procedure.
+From: none, it is what the events said before the choice -/
+structure SnpnView where
+  selected : SnpnSubscription := {}
+  others : List SnpnSubscription := []
+  credentials : Bool := false
+  localizedUse : Bool := false
+  enabled : Bool := false
+  offers : List SnpnOffer := []
+  listed : List (String × Octets) := []
+  registered : Option Octets := none
+  equivalents : List Octets := []
+  byLocalized : Option Bool := none
+  previous : Option Octets := none
+  tried : List Octets := []
+deriving DecidableEq
+/-- The phone selects an SNPN in automatic mode, for the procedure of 4.9.3.1.1 or, if `reselection`, for the user reselection of 4.9.3.2.1.
+From: 23.122 4.9.3.1.1, 23.122 4.9.3.2.1 -/
+structure SnpnChoice where
+  view : SnpnView
+  reselection : Bool := false
+  chosen : Octets
+deriving DecidableEq
+/-- The SNPNs that the phone indicates to the user, in this order.
+From: 23.122 4.9.3.1.2 -/
+structure SnpnPresentation where
+  view : SnpnView
+  shown : List Octets
+deriving DecidableEq
+/-- The entry of the "list of subscriber data", or the PLMN subscription, that is considered as selected for the registration on the SNPN that the user selected.
+From: 23.122 4.9.3.1.2 -/
+structure SnpnCredentials where
+  view : SnpnView
+  chosen : Octets
+  used : SnpnSubscription
+deriving DecidableEq
+/-- An entry of a list of preferred SNPNs or GINs for access for localized services in SNPN. `named`: it has its SNPN identity or GIN. `periods`: the number of time periods of its time validity information, if this is there. `places`: the number of location information in its location validity information, if this is there. `assistance`: it has location assistance information.
+From: 23.122 4.9.3.0 -/
+structure LocalizedEntry where
+  named : Bool := true
+  periods : Option Nat := none
+  places : Option Nat := none
+  assistance : Bool := false
+deriving DecidableEq
+/-- The phone decides whether validity information is met. `periods`: the time periods, from and to; `places`: the locations, if the location validity information is there; `here`: those that match the current location of the phone.
+From: 23.122 4.9.3.0 -/
+structure ValidityReading where
+  periods : List (Nat × Nat)
+  now : Nat
+  places : Option (List Nat) := none
+  here : List Nat := []
+  met : Bool
+deriving DecidableEq
+instance : Packs SnpnOffer where
+  pack c := join [pack c.snpn, pack c.holder, pack c.gins, pack c.open_]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+instance : Packs SnpnSubscription where
+  pack c := join [pack c.subscribed, pack c.user, pack c.byHolder, pack c.gins, pack c.localized, pack c.localizedGins]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
+instance : Packs SnpnView where
+  pack c := join [pack c.selected, pack c.others, pack c.credentials, pack c.localizedUse, pack c.enabled, pack c.offers, pack c.listed, pack c.registered, pack c.equivalents, pack c.byLocalized, pack c.previous, pack c.tried]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8, part l 9, part l 10, part l 11⟩
+instance : Packs SnpnChoice where
+  pack c := join [pack c.view, pack c.reselection, pack c.chosen]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+instance : Packs SnpnPresentation where
+  pack c := join [pack c.view, pack c.shown]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+instance : Packs SnpnCredentials where
+  pack c := join [pack c.view, pack c.chosen, pack c.used]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+instance : Packs LocalizedEntry where
+  pack c := join [pack c.named, pack c.periods, pack c.places, pack c.assistance]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+instance : Packs ValidityReading where
+  pack c := join [pack c.periods, pack c.now, pack c.places, pack c.here, pack c.met]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+/-- Deeds that carry all that they need: the phone selects an SNPN in automatic mode, indicates SNPNs to the user, considers a subscription as selected, holds an entry for localized services, decides whether validity information is met. -/
+def selectsSnpn (c : SnpnChoice) : Act := { verb := "selects the SNPN", about := pack c }
+def presentsSnpns (c : SnpnPresentation) : Act := { verb := "indicates to the user the SNPNs", about := pack c }
+def considersSelected (c : SnpnCredentials) : Act := { verb := "considers as selected for the SNPN the subscription", about := pack c }
+def holdsLocalizedEntry (c : LocalizedEntry) : Act := { verb := "holds the entry for localized services in SNPN", about := pack c }
+def decidesValidity (c : ValidityReading) : Act := { verb := "decides whether the validity information is met", about := pack c }
+/-- Deeds: an entry of the "list of subscriber data" in the ME, or the ME for the PLMN subscription of the USIM, holds this. -/
+def entryHolds (item : String) : Act := { verb := "holds in the entry of the list of subscriber data", name := item }
+def forSubscriptionHolds (item : String) : Act := { verb := "holds in the ME for the PLMN subscription", name := item }
+def subscriberIdentifier := "subscriber identifier: a SUPI of the format network specific identifier or IMSI"
+def snpnCredentials := "credentials"
+def mskIndication := "indication to use MSK for the derivation of KAUSF"
+def routingIndicator := "routing indicator"
+def protectionScheme := "protection scheme identifier"
+def homeKeyAndIdentifier := "home network public key and its identifier"
+def subscribedIdentity := "SNPN identity of the subscribed SNPN"
+def accessControlConfiguration := "unified access control configuration, with the access identities"
+def urspRules := "sets of pre-configured URSP rules, each for one SNPN or the HPLMN"
+def defaultNssai := "default configured NSSAI"
+def selectionParameters := "SNPN selection parameters: the user controlled and the credentials holder controlled prioritized lists of preferred SNPNs, and the prioritized list of GINs"
+def localizedParameters := "SNPN selection parameters for access for localized services in SNPN: the lists of preferred SNPNs and of preferred GINs"
+def steeringExpected := "indication to expect to receive the steering of roaming information due to initial registration in a non-subscribed SNPN"
+def warningsSubscribed := "indication of whether to ignore all warning messages in the subscribed SNPN or an equivalent one"
+def warningsOthers := "indication of whether to ignore all warning messages in a non-subscribed SNPN or an equivalent one"
+/-- Deed: the phone applies this configured access identity of the entry in the SNPN. -/
+def appliesAccessIdentity (identity : Nat) : Act := { verb := "applies the access identity", value := toString identity }
+/-- Deeds on the lists of forbidden areas and SNPNs that belong to an SNPN, to an entry of the "list of subscriber data" or to the PLMN subscription. `maintainsOnePer` such a unit; use of those associated with the selected SNPN and entry or subscription; deletion of the list associated with the SNPN selected before, of the oldest list, of all of them, and of the one associated with this SNPN, entry or subscription. -/
+def maintainsOnePer (unit list : String) : Act := { verb := "maintains one list per unit", name := list, value := unit }
+def perSnpn := "SNPN"
+def perEntry := "entry of the list of subscriber data"
+def perPlmnSubscription := "PLMN subscription"
+def usesListOfSelected (list : String) : Act := { verb := "uses the one associated with the selection, of the lists", name := list }
+def deletesListOfPrevious (list : String) : Act := { verb := "deletes, at the selection of a new SNPN, the one of the previous selection, of the lists", name := list }
+def deletesOldest (list : String) : Act := { verb := "deletes the oldest of the lists", name := list }
+def deletesAllOf (list : String) : Act := { verb := "deletes all the lists", name := list }
+def deletesListOf (list : String) : Act := { verb := "deletes the one concerned, of the lists", name := list }
+def akaForSubscribed := fact "about an entry whose subscribed SNPN uses EAP-AKA prime or 5G AKA"
+def schemeNotNull := fact "about an entry with a protection scheme identifier that is not set to null-scheme"
+def hasPlmnSubscription := fact "in possession of a USIM with a PLMN subscription"
+def inSubscribedSnpn := fact "in the subscribed SNPN"
+def subscribedMcc999 := fact "one whose subscribed SNPN has the MCC 999"
+def sameCountryAsSubscribed := fact "in a non-subscribed SNPN of the same country as the subscribed SNPN"
+def equivalentToSubscribed := fact "in an SNPN equivalent to the subscribed SNPN"
+def supportsOnboarding := fact "supporting onboarding services in SNPN"
+def holdsDefaultCredentials := performs "pre-configuration with default UE credentials for primary authentication"
+def holdsOnboardingInformation := performs "pre-configuration with onboarding SNPN selection information"
+def newSnpnSelected := occurs "selection of a new SNPN"
+def tooManyLists := fact "with more lists to be kept than it supports"
+def snpnOfEntryUpdated := fact "about a list of the SNPN that the updated entry identifies as subscribed SNPN"
+def listOfUpdatedEntry := fact "about a list associated with the updated entry"
+def listOfPlmnSubscription := fact "about a list associated with the PLMN subscription"
+def attemptInManual := fact "one whose user manually selected the SNPN after it was listed"
+def entryIdentifiesSnpn := fact "about an SNPN that the updated entry identifies as subscribed SNPN"
+def entryIsSelected := fact "about the selected entry of the list of subscriber data"
+def plmnSubscriptionSelected := fact "with the PLMN subscription selected"
+def snpnCounterBelowMaximum := fact "with an SNPN-specific attempt counter for the SNPN less than the maximum"
+def leftTemporaryList := occurs "removal of an SNPN from a list of temporarily forbidden SNPNs"
+def localizedValidityOfListed := fact "about a listed SNPN for localized services whose validity information changes from not met to met"
+def snpnSearchOutsideNgran := performs "search for an SNPN in another access technology than NG-RAN"
+def indicatesSnpnsOfCell := performs "indication to NAS of the SNPN identities for which the shared cell is suitable"
+def selectsSubscription := performs "selection of an entry of the list of subscriber data or of the PLMN subscription for the automatic SNPN selection"
+def entryInList := fact "with at least one entry in the list of subscriber data"
+def parametersOfPlmnSubscription := fact "provisioned with the SNPN selection parameters associated with the PLMN subscription"
+def selectingSnpnAutomatically := fact "selecting an SNPN in automatic mode"
+def noRegisteredSnpn := occurs "absence of a registered SNPN"
+def automaticOnboardingMode := fact "in automatic SNPN selection mode for onboarding services in SNPN"
+def manualOnboardingMode := fact "in manual SNPN selection mode for onboarding services in SNPN"
+def automaticOnboardingProcedure := performs "Automatic SNPN selection mode procedure for onboarding services in SNPN"
+def manualOnboardingProcedure := performs "Manual SNPN selection mode procedure for onboarding services in SNPN"
+def previousOnboardingMode := performs "use of the SNPN selection mode for onboarding services in SNPN that was used before switching off"
+def snpnSelected := fact "one that has selected an SNPN and is not registered on it"
+def forUserReselection := fact "one that performs the user reselection"
+def isPreviousSnpn := fact "on the previously selected SNPN"
+def registersWithSubscription := performs "attempt of registration on the selected SNPN, with the subscriber identifier and credentials of the selected entry of the list of subscriber data or, if the PLMN subscription is selected, of the USIM"
+def noLocalizedSnpn := fact "unable to select an SNPN for access for localized services in SNPN"
+def localizedEntryStillMet := fact "with an entry of the lists for localized services of the selected subscription whose validity information is still met"
+def localizedReattempt := performs "new attempt to perform the SNPN selection for access for localized services in SNPN"
+def reattemptedBefore := fact "one that has made such a new attempt before"
+def noSnpnOfList := fact "finding no SNPN that is available, allowable and identified by an SNPN identity in an entry of the list of subscriber data"
+def newSnpnOfList := occurs "availability of a new SNPN that is allowable and identified by an SNPN identity in an entry of the list of subscriber data"
+def waitsForSnpns := fact "waiting for such an SNPN"
+def waitsForSnpn := performs "wait for a new available and allowable SNPN of the list of subscriber data"
+def repeatsSnpnProcedure := performs "repetition of the automatic SNPN selection mode procedure"
+def snpnsOfListFailed := fact "one that found such SNPNs, on which an LR failure made registration unsuccessful"
+def selectsFailedSnpnAgain := performs "selection again of one of the SNPNs on which registration failed"
+def leftSnpnList := occurs "removal of an SNPN from a list of temporarily or permanently forbidden SNPNs"
+def leftLocalizedList := occurs "removal of an SNPN from a list of temporarily or permanently forbidden SNPNs for access for localized services in SNPN"
+def listLeftInEmergency := fact "one that had an SNPN removed from such a list while it had an emergency PDU session"
+def indicatesSnpnListed := performs "indication to the user of whether an available SNPN is in a list of temporarily or permanently forbidden SNPNs"
+def indicatesLocalizedListed := performs "indication to the user of whether an available SNPN is in a list of temporarily or permanently forbidden SNPNs for localized services"
+def indicatesLocalizedPreferred := performs "indication to the user of whether an available SNPN is in a list of preferred SNPNs, or broadcasts a GIN of a list of preferred GINs, for localized services, and whether the validity information is met"
+def forwardsSnpnName := performs "provision to the upper layers of the human-readable network name along with the SNPN identity"
+def snpnNameBroadcast := fact "about an SNPN whose system information includes its human-readable network name"
+def snpnShown := fact "about an SNPN that it indicates to the user or the upper layers"
+def snpnSelectionByUser := performs "selection of an SNPN by the user"
+def manualSnpnProcedureRuns := fact "performing the Manual SNPN selection mode procedure"
+def manualOnboardingRuns := fact "performing the Manual SNPN selection mode procedure for onboarding services in SNPN"
+def localizedReattemptLater := performs "trigger of this new attempt, and of the subsequent ones if still required"
+def onboardingSnpnSelected := fact "one that has selected an SNPN for onboarding services in SNPN"
+def registersForOnboarding := performs "attempt of initial registration for onboarding services on the selected SNPN, with the default UE credentials for primary authentication"
+def indicatesOnboardingSnpn := performs "indication to the upper layers of the SNPN selected for onboarding services"
+def otherOnboardingSnpn := fact "finding another SNPN that indicates that onboarding is allowed and matches the onboarding SNPN selection information, if pre-configured"
+def onboardingRegistrationFails := occurs "failure of the registration for onboarding services in SNPN"
+def triesOtherOnboardingSnpn := performs "selection of such an SNPN, and attempt of initial registration for onboarding services on it"
+def noOnboardingRegistration := fact "without such an SNPN available, or refused by all of them"
+def indicatesNoOnboarding := performs "indication of no onboarding services to the upper layers"
+def waitsForOnboardingSnpn := performs "wait for a new SNPN that indicates that onboarding is allowed and matches the information, to repeat the procedure"
+def ordinarySnpnSelection := performs "SNPN selection not for onboarding services, by the procedure of its SNPN selection mode"
+def indicatesOnboardingSnpns := performs "indication to the upper layers of one or more SNPNs that are available and indicate that onboarding is allowed"
+def hidesForbiddenOnboarding := performs "exclusion from these SNPNs of those in the lists of forbidden SNPNs for onboarding services"
+def indicatesOnboardingMatch := performs "indication to the upper layers of whether the SNPN matches the onboarding SNPN selection information"
+def localizedSwitched := occurs "change of the access for localized services in SNPN between disabled and enabled"
+def validityOfSelectedEnds := occurs "end of the validity information of the selected SNPN, which is no longer met"
+def localizedChangeInEmergency := fact "one for which such a change occurred while it had an emergency PDU session or was registered for emergency services"
+def selectedNoLongerValid := fact "on an SNPN selected for localized services in SNPN whose validity information is no longer met"
+def localizedNewSelection := performs "SNPN selection by 4.9.3.1.1 because of a change in the access for localized services in SNPN"
+def releasesOtherSessions := performs "local release of all PDU sessions except the emergency PDU session"
+def emptySubscriberList := fact "with an empty list of subscriber data"
+def allEntriesRefused := fact "one for which, for each entry of the list of subscriber data whose SNPN, or an equivalent one, is available, authentication failed or illegal ME or illegal UE was received there"
+def allHolderSnpnsRefused := fact "one for which, in each available SNPN that supports access using credentials from a credentials holder and that a step of 4.9.3.1.1 c) or, with the access enabled and the validity information met, a0) allows it to select, authentication failed or illegal ME or illegal UE was received"
+def withoutUsim := fact "without a USIM"
+def takesNoSimState := performs "state of having no selected SNPN, the No SIM state of 4.9.4"
+
+/-! ## Added: location registration process, pageability, tables (4.5 to 4.8, 5, 6) -/
+
+/-- Deed: the phone makes an LR request that indicates this, or performs the attach or the detach that this names. -/
+def requestsLr (kind : String) : Act := { verb := "makes an LR request indicating", name := kind }
+def normalUpdating := "normal updating"
+def periodicLocationUpdating := "periodic location updating"
+def periodicRoutingAreaUpdate := "periodic routing area update"
+def periodicTrackingAreaUpdate := "periodic tracking area update"
+def periodicRegistrationUpdating := "periodic registration updating"
+def imsiAttach := "IMSI attach"
+def gprsAttach := "GPRS attach"
+def disasterRegistrationUpdating := "disaster roaming registration updating"
+def disasterAttach := "disaster roaming attach"
+def attachWithImsiAsIdentity := "attach using IMSI as mobile identity"
+/-- The periodic timers of location registration, by the names of 4.5.3. -/
+def periodicLuTimer := "periodic location updating timer"
+def periodicRauTimer := "periodic routing area update timer"
+def periodicTauTimer := "periodic tracking area update timer"
+def periodicRegTimer := "periodic registration update timer"
+/-- Fact: the update status of these services, "non-GPRS services", "GPRS services", "EPS services" or "5GS services", is this one: `statusUpdated`, `statusNotUpdated`, `statusRoaming`. -/
+def hasStatus (services status : String) : Act := { fact "in the update status" with name := services, value := status }
+def epsServices := "EPS services"
+def fiveGsServices := "5GS services"
+/-- Fact: the phone is in this state of table 2. The states of "Roaming not allowed" are named by their reason. -/
+def inTaskState (state : String) : Act := { fact "in the location registration task state" with value := state }
+def lrNullState := "Null"
+def idlePlmnNotAllowed := "Idle, PLMN not allowed"
+def idleAreaNotAllowed := "LA not allowed or TA not allowed"
+def idleRoamingNotAllowed := "Roaming not allowed in this LA or TA"
+def idleNoSuitableCells := "No suitable cells in location area or tracking area"
+def idleCsgNotAuthorized := "Not authorized for this CSG"
+/-- Deed: in idle mode, the phone makes a new LR request because of this event. -/
+def requestsLrOn (event : String) : Act := { verb := "makes a new LR request because of", name := event }
+def cellChange := "change of cell"
+def areaChange := "change of registration area"
+def plmnChange := "change of PLMN"
+def periodicExpiry := "expiry of the periodic registration timer"
+def callRequested := "normal call request"
+/-- Deeds: the phone takes its registration status, and its registered PLMN, to be this. -/
+def takesStatusAs (status : String) : Act := { verb := "takes its registration status as", value := status }
+def takesRegisteredAs (what : String) : Act := { verb := "takes as registered PLMN", value := what }
+def indeterminate := "indeterminate"
+def storedAreaPlmn := "the one indicated in the stored registration area identity"
+def noRegistered := "no registered PLMN"
+/-- A periodic timer is loaded. `occasion`: `atStart` when it is not running at switch on or when the system information starts to ask for periodic registration, `atExpiry`, `atReturn` to idle mode or Standby state, `atChange` of the time-out value. Times in seconds; `left`: the old time to expiry.
+From: 23.122 4.5.3 -/
+structure PeriodicLoad where
+  timer : String := periodicLuTimer
+  occasion : String
+  timeout : Nat
+  left : Nat := 0
+  loaded : Nat
+deriving DecidableEq
+instance : Packs PeriodicLoad where
+  pack p := join [pack p.timer, pack p.occasion, pack p.timeout, pack p.left, pack p.loaded]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+def atStart := "start of the timer"
+def atExpiry := "expiry"
+def atReturn := "return to idle mode or Standby state"
+def atChange := "change of the time-out value"
+/-- Deed: the phone loads this periodic timer in this way and lets it run. -/
+def loadsPeriodic (p : PeriodicLoad) : Act := { verb := "loads the periodic timer", about := pack p }
+def statusIsUpdated := fact "in the update status UPDATED for the services concerned"
+def noLrNeeded := fact "in need of no location registration"
+def idleNow := fact "in idle mode"
+def idleAgain := occurs "return to idle mode from connected mode"
+def returnsToStandby := occurs "transition from Ready to Standby state"
+def cellChanged := occurs "change of cell"
+def newAreaEntered := occurs "entry into a new registration area"
+def sameAreaEntered := occurs "entry into a registration area with the same identity as the stored one"
+def newPlmnEntered := occurs "entry into a new PLMN or SNPN"
+def atLeastOneNotUpdated := fact "in an update status NOT UPDATED for at least one of its services"
+def atLeastOneRoamingNotAllowed := fact "in the update status ROAMING NOT ALLOWED for the services concerned"
+def inForbiddenAreaOrPlmn := fact "on a cell whose LAI, TAI or PLMN identity is in a list of forbidden location or tracking areas, for roaming or for regional provision of service, in the forbidden PLMNs for GPRS service or in the forbidden PLMNs"
+def onTerrestrialCell := fact "on a non-satellite NG-RAN or E-UTRAN cell"
+def barredByLocationList := fact "on a cell that fulfils the conditions related to the list of PLMNs not allowed to operate at the present UE location"
+def barredByLspList := fact "on a cell that fulfils the conditions related to the list of LSP PLMNs not allowed to operate at the present UE location"
+def manualReselectionPerformed := occurs "manual network reselection"
+def acceptableOfSelected := fact "finding an acceptable cell of the selected PLMN or SNPN"
+def updatedOnSelected := fact "in the update status UPDATED on the selected PLMN or SNPN"
+def emergencyBearerRequested := occurs "request of emergency bearer services over packet services by the upper layers"
+def unknownInRegister := occurs "response that shows that the phone is unknown in the VLR or SGSN"
+def attachedForPs := fact "attached for PS services other than RLOS"
+def attachedForRlos := fact "attached for access to RLOS"
+def taiInList := fact "on a cell whose TAI is in its stored TAI list"
+def attachWithImsiConfigured := fact "configured to perform the attach procedure with IMSI at PLMN change"
+def newIsRegistered := fact "in a new PLMN that is the registered PLMN"
+def newIsEquivalent := fact "in a new PLMN that is an equivalent PLMN"
+def readyState := fact "in Ready state"
+def afterCombinedUpdate := fact "one that has performed a successful combined routing area update and has not started using the location updating procedure"
+def attachDetachApplies := fact "told by the system information that IMSI attach/detach shall be used"
+def activatedInSameArea := fact "activated in the same registration area in which it was deactivated"
+def activatedElsewhere := fact "activated in another registration area than the one in which it was deactivated"
+def activated := occurs "activation of the phone"
+def deactivated := occurs "power down of the phone, or removal of the SIM"
+def isGprsPhone := fact "a GPRS MS"
+def plmnForbiddenForGprs := fact "on a selected PLMN that is in the list of forbidden PLMNs for GPRS service"
+def mscNotReachable := occurs "acceptance of the combined routing area update or GPRS attach with the indication MSC not reachable"
+def combinedUnanswered := occurs "absence of an answer to the combined routing area update or GPRS attach"
+def combinedRequest := fact "one that requested a combined routing area update or GPRS attach"
+def needsDisasterRegistration := fact "in need of a registration to the PLMN offering disaster roaming services for the first time"
+def needsDisasterAttach := fact "in need of an attach to the PLMN offering disaster roaming services for the first time"
+def simultaneousOperation := fact "capable of simultaneous operation of GPRS and non-GPRS services"
+def inConnectedMode := fact "in connected mode"
+def newRoutingAreaEntered := occurs "entry into a new routing area"
+def areaPartOfForbiddenLa := fact "in a routing area that is part of a location area of a list of forbidden location areas, for roaming or for regional provision of service"
+def areaUpdate := performs "routing area update or tracking area update"
+def detachesLocally := performs "local detach"
+def imsiDetach := performs "sending of the IMSI detach message"
+def gprsAttachDetach := performs "GPRS attach and detach procedures independent of the IMSI attach/detach indicator"
+def acknowledgesDetach := performs "acknowledgement of the IMSI detach message"
+def fallsBackToGprsOnly := performs "fall back to a GPRS only phone or location updating procedure"
+def looksForAnotherArea := performs "attempt to find another LA or TA of the same PLMN or SNPN, or of an equivalent one"
+def registersInAnotherArea := performs "attempt of registration in another LA or TA"
+def otherAreaFound := fact "able to find another LA or TA"
+def noOtherArea := fact "unable to find another LA or TA"
+def automaticSnpnProcedure := performs "Automatic SNPN selection mode procedure"
+def manualSnpnProcedure := performs "Manual SNPN selection mode procedure"
+def selectsStateAfterConnection := performs "selection of the appropriate state"
+def unansweredArea := fact "refused with No Suitable Cells In Location Area or No Suitable Cells In Tracking Area"
+def supportsNonGprsOperation := fact "supporting non-GPRS operation"
+def supportsGprsOperation := fact "supporting GPRS operation"
+def supportsEpsOperation := fact "supporting EPS operation"
+def supports5gsOperation := fact "supporting 5GS operation"
+def periodicIndicated := occurs "indication in the system information that periodic location registration shall be applied"
+def timeoutChanged := occurs "change in the time-out value of a periodic timer"
+def timeoutConcerned := fact "about the periodic timer whose time-out value has changed"
+def inUpdatedState := fact "in updated state"
+def connectedFromSuitable := fact "in connected mode, having been camped on a suitable cell"
+def attachedToCtsPart := fact "attached to a CTS fixed part"
+def serviceIndicationSet := performs "setting of the service indication"
+def ctsIndicationSet := performs "setting of the CTS service indication"
+def withinTenSecondsAfter := fact "at most 10 seconds after the conditions of the service indication ceased to be met"
+def withinFirstSecond := fact "at most 1 second after the conditions of the service indication are met"
+def simInserted := fact "one with a SIM inserted"
+def campedOnCell := fact "camped on a cell"
+def searchesNetworks := fact "performing the task to search for available PLMNs or available SNPNs"
+def searchIsPeriodic := fact "performing its regular search for a higher priority PLMN"
+def listeningPossible := fact "able to listen for paging during its search"
+def pagingIsForIt := fact "paged with a message that could address it"
+def listensToPaging := performs "listening to the paging messages that could address it"
+def pagedWithImsi := fact "paged with IMSI"
+def normalCall := performs "normal call"
+def mmRestartNeeded := occurs "need for a restart of the MM"
+def behavesAsNewSim := performs "behaviour as if the SIM is removed and a new SIM is inserted afterwards"
+def supports3gppAnd3gpp2 := fact "supporting access technologies defined both by 3GPP and by 3GPP2"
+def selected3gpp2 := fact "on a 3GPP2 network selected by the common PLMN selection procedure"
+def registeredVia3gpp2 := fact "registered to a VPLMN via 3GPP2 access"
+def considersAllTechnologies := performs "consideration of all supported access technologies in all supported bands"
+def followsThisDocument := performs "following of the requirements of 23.122 for the PLMN selection procedures across 3GPP and 3GPP2 access technologies"
+def followsTowards3gpp := performs "following of the requirements of 23.122 in the signalling procedures towards the 3GPP network"
+def follows3gpp2 := performs "following of the 3GPP2 specifications for system selection constraints and signalling procedures"
+def follows3gpp2Scan := performs "following of the 3GPP2 specifications for the scan of higher priority PLMNs"
+def followsPeriodicSelection := performs "following of 4.4.3.3 on 3GPP2 access"
+def towards3gpp := fact "in signalling procedures towards a 3GPP network"
+def inForbiddenArea := fact "in an area of a list of forbidden location or tracking areas, for roaming or for regional provision of service"
+def onUnlistedCsgCell := fact "on a CSG cell that is in neither the Allowed nor the Operator CSG list"
+def eventHappens := fact "one to which the event of the LR request has just happened"
+def cellSelectionAgain := performs "cell selection after a refused location registration"
+def triesOtherCellOfPlmn := performs "attempt of registration on another cell of the same PLMN or of an equivalent PLMN"
+def anotherCellAvailable := fact "finding another cell of the same PLMN or of an equivalent PLMN available"
+def refusedForArea := fact "refused with LA not allowed or TA not allowed"
+def refusedForCsg := fact "refused with not authorized for this CSG"
+def accessControlPermits := fact "permitted by access control to make the call"
+def rplmnExcluded := fact "refused with a cause that excludes the registered PLMN"
+def rplmnNotExcluded := fact "refused with a cause that does not exclude the registered PLMN"
+def newCellSelected := occurs "selection of a new cell"
+def areaHasChanged := fact "one whose registration area has changed"
+def csgOfRplmnChosen := fact "one whose user selected a CSG associated with the registered PLMN"
+def csgOfOtherChosen := fact "one whose user selected a CSG associated with another PLMN than the registered one"
+def plmnChosen := occurs "selection of a PLMN"
+def cellCamped := occurs "camping on a cell"
+def cellOfPlmnSelection := performs "selection of a cell of the selected PLMN"
+def selectsWithinCsg := performs "restriction of this selection to the selected CSG"
+def otherCellInRplmn := performs "another cell selection within the registered PLMN"
+def entersLrProcess := performs "entry into the location registration process"
+def cellOfCsgSelection := performs "selection of a cell of the selected CSG"
+def plmnProcessAfterManual := performs "entry into the PLMN selection process at the parts applicable after manual selection of a PLMN"
+def givesCsgsToSelection := performs "provision of the available CSGs, with PLMN information, to the CSG selection"
+def givesPlmnsToSelection := performs "provision of the information on available PLMNs to the PLMN selection process"
+def selectsPlmnAgain := performs "PLMN selection after a refused registration"
+def plmnFromManualCsg := fact "one whose PLMN selection was triggered by a manual CSG selection"
+def supportsCsgs := fact "supporting CSGs"
+def plmnsDetected := occurs "detection of available PLMNs by the cell selection process"
+
+/-! ## Added: matching of the home PLMN (A) -/
+
+/-- The digits of a PLMN as a phone compares them: the MCC, and the three places of the MNC, the last `none` for the filler "F" of a two-digit MNC.
+From: 23.122 A -/
+structure MatchDigits where
+  mcc : Nat
+  first : Nat
+  second : Nat
+  third : Option Nat := none
+deriving DecidableEq
+instance : Packs MatchDigits where
+  pack p := join [pack p.mcc, pack p.first, pack p.second, pack p.third]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+/-- A matching that the phone has made: `imsi` and the EHPLMN list, if there is one, are those of the SIM.
+From: 23.122 A -/
+structure HomeMatching where
+  na : Bool := false
+  imsi : MatchDigits
+  equivalents : Option (List MatchDigits) := none
+  broadcast : MatchDigits
+  found : Bool
+deriving DecidableEq
+instance : Packs HomeMatching where
+  pack p := join [pack p.na, pack p.imsi, pack p.equivalents, pack p.broadcast, pack p.found]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+/-- Deed: the phone decides whether the broadcast PLMN is its home PLMN. -/
+def decidesHome (m : HomeMatching) : Act := { verb := "decides on the match of the home PLMN", about := pack m }
+/-- The MNCs that networks broadcast and SIMs store. `sims`: the numbers of MNC digits in the SIMs that the network issues; `transition`: North America in the transition period.
+From: 23.122 A -/
+structure MncUse where
+  mcc : Nat
+  digits : Nat
+  filler : Bool
+  sims : List Nat := []
+  othersInCountry : List Nat := []
+  transition : Bool := false
+deriving DecidableEq
+instance : Packs MncUse where
+  pack p := join [pack p.mcc, pack p.digits, pack p.filler, pack p.sims, pack p.othersInCountry, pack p.transition]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
+/-- Deed: the network broadcasts an MNC in this way. -/
+def broadcastsMnc (m : MncUse) : Act := { verb := "broadcasts an MNC", about := pack m }
+def usesTwoDigitCode := fact "in current use of a 2-digit MNC in PCS1900 for North America"
+def newOperatorSameDigits := fact "a new operator of PCS1900 for North America with a 3-digit MNC whose first two digits are those of an existing operator"
+def usesCodeWithZero := performs "use of the new MNC made of the 2 digits in use and a 3rd digit 0"
+def usesThirdDigitZero := performs "use of an MNC with 0 as 3rd digit"
 
 end FiveG.NetworkSelection

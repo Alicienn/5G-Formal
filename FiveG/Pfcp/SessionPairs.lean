@@ -84,14 +84,11 @@ theorem pdrFromTheCpFunction_pdrTowardsTheCpFunctionMatchesItsDirection : Apart 
 
 /-! ## SessionAnswer -/
 
-theorem establishmentShouldBeAcceptedInPart_failedModificationIsExplained : Apart establishmentShouldBeAcceptedInPart failedModificationIsExplained := ⟨fun x h k => by dsimp only at h k; grind⟩
-theorem establishmentShouldBeAcceptedInPart_modificationIsAcceptedInPart : Apart establishmentShouldBeAcceptedInPart modificationIsAcceptedInPart := ⟨fun x h k => by dsimp only at h k; grind⟩
-theorem establishmentShouldBeAcceptedInPart_unknownRuleIsRefused : Apart establishmentShouldBeAcceptedInPart unknownRuleIsRefused := ⟨fun x h k => by dsimp only at h k; grind⟩
+def failedModificationIsExplained_requestShouldBeAcceptedInPart : Agree failedModificationIsExplained requestShouldBeAcceptedInPart := ⟨{ request := .sessionModificationRequest, failed := some (1, 4), partialAnnounced := some true, possible := true, cause := 3 }, by decide +kernel⟩
+theorem requestShouldBeAcceptedInPart_unknownRuleIsRefused : Apart requestShouldBeAcceptedInPart unknownRuleIsRefused := ⟨fun x h k => by dsimp only at h k; grind⟩
 theorem failedEstablishmentNamesTheRule_failedModificationIsExplained : Apart failedEstablishmentNamesTheRule failedModificationIsExplained := ⟨fun x h k => by dsimp only at h k; grind⟩
-theorem failedEstablishmentNamesTheRule_modificationIsAcceptedInPart : Apart failedEstablishmentNamesTheRule modificationIsAcceptedInPart := ⟨fun x h k => by dsimp only at h k; grind⟩
 theorem failedEstablishmentNamesTheRule_unknownRuleIsRefused : Apart failedEstablishmentNamesTheRule unknownRuleIsRefused := ⟨fun x h k => by dsimp only at h k; grind⟩
 def failedModificationIsExplained_unknownRuleIsRefused : Agree failedModificationIsExplained unknownRuleIsRefused := ⟨refusedForBoth, by decide +kernel⟩
-theorem modificationIsAcceptedInPart_unknownRuleIsRefused : Apart modificationIsAcceptedInPart unknownRuleIsRefused := ⟨fun x h k => by dsimp only at h k; grind⟩
 def partialAcceptanceNeedsTheFeature_unknownRuleIsRefused : Agree partialAcceptanceNeedsTheFeature unknownRuleIsRefused := ⟨refusedForBoth, by decide +kernel⟩
 
 /-! ## InactivityTimerSent -/

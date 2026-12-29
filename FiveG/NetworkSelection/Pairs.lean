@@ -1,4 +1,11 @@
 import FiveG.NetworkSelection.Overview
+import FiveG.NetworkSelection.RegionalService
+import FiveG.NetworkSelection.LimitedService
+import FiveG.NetworkSelection.Mint
+import FiveG.NetworkSelection.LocationRegistration
+import FiveG.NetworkSelection.IdleStates
+import FiveG.NetworkSelection.SnpnData
+import FiveG.NetworkSelection.SnpnProcedures
 import FiveG.NetworkSelection.ForbiddenLists
 import FiveG.NetworkSelection.CapabilityLists
 import FiveG.NetworkSelection.SwitchOn
@@ -109,20 +116,7 @@ theorem capabilityShouldBeListed_never_nbIotMayBeListed : Apart capabilityShould
 theorem capabilityListed_never_timerNotRestarted : Apart capabilityListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ k.1 h k.2⟩
 theorem capabilityShouldBeListed_never_timerNotRestarted : Apart capabilityShouldBeListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ k.1 h k.2⟩
 theorem nbIotMayBeListed_never_timerNotRestarted : Apart nbIotMayBeListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ k.1 h k.2⟩
-/-- A list is deleted, or kept, over an event: only the access technology restrictions are in both tables, and the removal of the UICC decides. -/
-theorem deleted_or_kept (x : IdleDeed allDeletions) (h : listsDeleted.applies x) (k : listsRetained.applies x) : False := by
-  obtain ⟨k, u⟩ := k
-  simp only [keptOver, List.any_cons, List.any_nil, Bool.or_false, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq] at k
-  have none : ∀ r ∈ deletionCauses, deletes forbiddenPlmns ≠ deletes r.1 := by decide +kernel
-  have only : deletionCauses.all (fun r => !(deletes restrictedTechnologies == deletes r.1) || r.2 == [uiccRemoved]) = true := by decide +kernel
-  obtain ⟨r, hr, e⟩ := List.any_eq_true.mp h
-  simp only [Bool.and_eq_true, beq_iff_eq] at e
-  rcases k with k | k
-  · exact none r hr (k.1.symm.trans e.1)
-  · have o := List.all_eq_true.mp only r hr
-    simp only [← e.1, k.1, beq_self_eq_true, Bool.not_true, Bool.false_or, beq_iff_eq] at o
-    exact u ⟨k.1, by simpa [o] using e.2⟩
-theorem listsDeleted_never_listsRetained : Apart listsDeleted listsRetained := ⟨deleted_or_kept⟩
+theorem listsDeleted_never_listsRetained : Apart listsDeleted listsRetained := ⟨fun _ h k => absurd (h.symm.trans k.2) (by decide)⟩
 theorem csgInRegisteredEnds_never_staysInManualCsgMode : Apart csgInRegisteredEnds staysInManualCsgMode := ⟨fun _ h k => k.2.1 h.1⟩
 theorem manualCsgFollowed_never_noCsgSelectionInEmergency : Apart manualCsgFollowed noCsgSelectionInEmergency := ⟨fun _ h k => h.2 k⟩
 theorem forbiddenPlmnListed_never_gprsForbiddenListed : Apart forbiddenPlmnListed gprsForbiddenListed := ⟨fun _ h k => absurd (h.1.symm.trans k.1) (by decide +kernel)⟩
@@ -154,5 +148,45 @@ theorem firstAttempt_never_followingAttempts : Apart firstAttempt followingAttem
 theorem neverBelowMinimum_never_searchTimerRange : Apart neverBelowMinimum searchTimerRange := ⟨fun _ h k => by simp [k.2.1] at h⟩
 theorem nonLspTimer_never_searchTimerRange : Apart nonLspTimer searchTimerRange := ⟨fun _ h k => absurd (h.2.symm.trans k.2.2) (by decide)⟩
 theorem nonLspTimer_never_searchTimerValue : Apart nonLspTimer searchTimerValue := ⟨fun _ h k => absurd (h.2.symm.trans k.2.1) (by decide)⟩
+
+/-! ## Clauses 3.2 to 3.11, 4.5 to 4.9, 5 and 6 -/
+def equivalentsDeletedAfterEmergency_with_equivalentsMayGo : Agree equivalentsDeletedAfterEmergency equivalentsMayGo := ⟨{ deed := deletes equivalentPlmns, known := [detached, emergencyBearer, inTaskState notUpdatedState] }, by decide +kernel⟩
+def limitedAfterCause12_with_limitedServiceCases : Agree limitedAfterCause12 limitedServiceCases := ⟨{ deed := entersLimitedService, known := [noSim, isRejected cause12] }, by decide +kernel⟩
+def limitedAfterCause12_with_solsaOthersLimited : Agree limitedAfterCause12 solsaOthersLimited := ⟨{ deed := entersLimitedService, known := [inAGb, solsaExclusiveCell, isRejected cause12] }, by decide +kernel⟩
+def limitedServiceCases_with_solsaOthersLimited : Agree limitedServiceCases solsaOthersLimited := ⟨{ deed := entersLimitedService, known := [inAGb, solsaExclusiveCell, noSim] }, by decide +kernel⟩
+def listensDuringSearch_with_listensForPaging : Agree listensDuringSearch listensForPaging := ⟨{ deed := listensToPaging, known := [searchesNetworks, listeningPossible, campedOnCell, registeredOnPlmn, searchIsPeriodic] }, by decide +kernel⟩
+def mayStopSnpnMode_with_returnsToPlmnAfterCall : Agree mayStopSnpnMode returnsToPlmnAfterCall := ⟨{ deed := stopsSnpnMode, known := [snpnMode, enabledForSnpn, noOnboardingSnpn, hasPlmnCredentials, changedModeForEmergency, emergencyCallReleased] }, by decide +kernel⟩
+def noRegistrationDuringWait_with_registersAfterEmergency : Agree noRegistrationDuringWait registersAfterEmergency := ⟨{ deed := waitedRegistration, known := [roamingWaitRuns, emergencyInitialRegistration, waitExpiredInEmergency, stillOnSelected, emergencySessionReleased] }, by decide +kernel⟩
+def noRegistrationDuringWait_with_registersAfterWait : Agree noRegistrationDuringWait registersAfterWait := ⟨{ deed := waitedRegistration, known := [roamingWaitRuns, emergencyInitialRegistration, stillOnSelected, returnWithoutWait] }, by decide +kernel⟩
+def registersAfterEmergency_with_registersAfterWait : Agree registersAfterEmergency registersAfterWait := ⟨{ deed := waitedRegistration, known := [waitExpiredInEmergency, stillOnSelected, returnWithoutWait, emergencySessionReleased] }, by decide +kernel⟩
+def pagingByState_with_regionalAreaPaging : Agree pagingByState regionalAreaPaging := ⟨{ deed := pagingAnswer, known := [inTaskState updatedState, regionalArea] }, by decide +kernel⟩
+def pagingOptional_with_regionalAreaPaging : Agree pagingOptional regionalAreaPaging := ⟨{ deed := pagingAnswer, known := [inTaskState idlePlmnNotAllowed, regionalArea, pagedWithImsi] }, by decide +kernel⟩
+def selectionWhenListShrinks_with_selectionWhenValidityMet : Agree selectionWhenListShrinks selectionWhenValidityMet := ⟨{ deed := performs snpnSelection, known := [snpnMode, supportsLocalizedServices, localizedServicesEnabled, inLimitedService, noSnpnAvailable, listLeftInEmergency, emergencySessionReleased, localizedValidityMet] }, by decide +kernel⟩
+theorem noLrInLimitedService_never_requestWhenNeeded : Apart noLrInLimitedService requestWhenNeeded := ⟨fun _ h k => k.2.2.2 h.1⟩
+theorem serviceIndicated_never_serviceIndicationLags : Apart serviceIndicated serviceIndicationLags := ⟨fun _ h k => h.2.1 k.2.1⟩
+theorem serviceIndicated_never_serviceIndicationLate : Apart serviceIndicated serviceIndicationLate := ⟨fun _ h k => h.2.2 k.2⟩
+theorem serviceIndicationLags_never_serviceIndicationLate : Apart serviceIndicationLags serviceIndicationLate := ⟨fun _ h k => h.2.2 k.2⟩
+theorem pagingByState_never_pagingOptional : Apart pagingByState pagingOptional := ⟨fun x h k => by
+  have a := h.2 k.2; have b := k.1
+  cases e : rowOf x.known with
+  | none => simp [e] at b
+  | some r => cases p : r.paging <;> simp [e, p] at a b⟩
+theorem entryHoldsNothingElse_never_entryOptionsAllowed : Apart entryHoldsNothingElse entryOptionsAllowed := ⟨fun _ h k => absurd (h.symm.trans k.2) (by decide)⟩
+/-- What an entry must hold is no option of it. -/
+theorem notAnOption {d : Act} (h : d ∈ [subscribedIdentity, subscriberIdentifier, snpnCredentials, homeKeyAndIdentifier].map entryHolds) : entryOptions.lookup d.name = none := by
+  have all : ∀ d ∈ [subscribedIdentity, subscriberIdentifier, snpnCredentials, homeKeyAndIdentifier].map entryHolds, entryOptions.lookup d.name = none := by decide +kernel
+  exact all d h
+theorem mustBeOneOf (x : IdleDeed (allEntryItems.map entryHolds)) (h : entryHoldsWhatItMust.applies x) : x.deed ∈ [subscribedIdentity, subscriberIdentifier, snpnCredentials, homeKeyAndIdentifier].map entryHolds := by
+  rcases h with h | ⟨_, h | h | ⟨h, _⟩⟩ <;> rw [h] <;> decide +kernel
+theorem entryHoldsWhatItMust_never_entryOptionsAllowed : Apart entryHoldsWhatItMust entryOptionsAllowed := ⟨fun x h k => by have := k.1; rw [notAnOption (mustBeOneOf x h)] at this; exact absurd this (by decide)⟩
+theorem entryHoldsNothingElse_never_entryHoldsWhatItMust : Apart entryHoldsNothingElse entryHoldsWhatItMust := ⟨fun x h k => by
+  have o := notAnOption (mustBeOneOf x k)
+  have e : (x.known.contains akaForSubscribed && (mskIndication :: heldByUsim).contains x.deed.name) = true := by
+    have h' : entryExcludes x.known x.deed.name = true := h
+    unfold entryExcludes at h'; rw [o] at h'; simpa using h'
+  rw [Bool.and_eq_true] at e
+  rcases k with k | ⟨n, _⟩
+  · rw [k] at e; exact absurd e.2 (by decide +kernel)
+  · exact n e.1⟩
 
 end FiveG.NetworkSelection

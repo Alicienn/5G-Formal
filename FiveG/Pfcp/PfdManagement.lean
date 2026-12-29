@@ -36,14 +36,15 @@ abbrev requestHasTheFullSet : Rule PfdRequest where
 def requestHasTheFullSet.watch : Watch requestHasTheFullSet where read := observe pfdRequests
 
 /-- Whether a UP function supports something, and whether it sets the flag for it in the UP Function Features of an association setup.
-From: 29.244 6.2.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.21.1 -/
+From: 29.244 6.2.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.21.1, 29.244 5.2.4.1, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.13.6 -/
 structure FeatureFlag where
   feature : UpFeature
   supported : Bool
   announced : Bool
 deriving DecidableEq
-/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM and UEIP. -/
-def announcedCapabilities : List (Capability × UpFeature) := [(.pfdManagement, .pfdManagement), (.trace, .trace), (.ueMeasurements, .ueMeasurements), (.addressesByUp, .addressAllocation)]
+/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC and ETHAR. -/
+def announcedCapabilities : List (Capability × UpFeature) := [(.pfdManagement, .pfdManagement), (.trace, .trace), (.ueMeasurements, .ueMeasurements), (.addressesByUp, .addressAllocation),
+  (.extendedNotification, .extendedNotification), (.redirectionByUp, .redirection), (.trafficSteering, .trafficSteering), (.steeringMetadata, .serviceChaining), (.anchorRelocation, .anchorRelocation)]
 /-- The UP Function Features of a message that sets up an association. -/
 def featuresToldBy (s : PfcpNet) (m : Travelling) : Option Octets :=
   if s.side m.source m.target != some .up || !(m.message.is .associationSetupRequest || m.message.is .associationSetupResponse && m.message.accepts) then none else some ((m.message.element 43).getD [])
@@ -53,9 +54,9 @@ def featureFlags (s : PfcpStep) : List FeatureFlag := match s.happens with
     | none => []
   | _ => []
 
-/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, or the allocation of UE IP addresses sets the flag for it: PFDM, TRACE, ULM, UEIP; one that does not leaves it at 0. -/
+/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, the allocation of UE IP addresses, the Extended DL Buffering Notification Control, the enforcement of traffic redirection, Traffic Steering, Traffic Steering with Metadata, or the relocation of the Ethernet PDU session anchor sets the flag for it: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC, ETHAR; one that does not leaves it at 0. -/
 abbrev supportIsAnnounced : Rule FeatureFlag where
-  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩]
+  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.4.7"⟩, ⟨"29.244", "5.4.8"⟩, ⟨"29.244", "5.13.6"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.feature ∈ announcedCapabilities.map (·.2)

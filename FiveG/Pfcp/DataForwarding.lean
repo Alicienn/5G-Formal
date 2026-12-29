@@ -78,7 +78,7 @@ def fromCpFunction : List RuleUse := [.uePacketsBack, .pdnPacketsBack, .buffered
 
 /-- To have packets of the UE, of the external network, to be buffered, or of the Control Plane CIoT optimisation forwarded to it, the CP function provisions PDRs whose FAR forwards to the CP function side, with an Outer Header Creation for GTP-U/UDP/IPv4 or IPv6 and the F-TEID assigned in the CP function. This F-TEID is of this PFCP session and PDR alone, unless one tunnel serves the UP function or the external network. -/
 abbrev farTowardsTheCpFunction : Rule ProvisionSeen where
-  sources := [⟨"29.244", "5.3.1"⟩, ⟨"29.244", "5.3.3.2"⟩, ⟨"29.244", "5.3.4.2"⟩, ⟨"29.244", "5.3.5.2"⟩]
+  sources := [⟨"29.244", "5.3.1"⟩, ⟨"29.244", "5.3.3.2"⟩, ⟨"29.244", "5.3.4.2"⟩, ⟨"29.244", "5.3.5.2"⟩, ⟨"29.244", "5.13.2"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.what.use ∈ toCpFunction

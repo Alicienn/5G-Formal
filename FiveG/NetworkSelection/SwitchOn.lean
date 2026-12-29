@@ -1,20 +1,20 @@
 import FiveG.NetworkSelection.Events
 
-/-! What the phone does at switch-on, at recovery from lack of coverage, and when it stops operating in SNPN access operation mode, before any procedure of automatic or manual mode (23.122 4.4.3.1.0). -/
+/-! What the phone does at switch-on, at recovery from lack of coverage, and when it stops operating in SNPN access operation mode, before any procedure of automatic or manual mode (23.122 4.4.3.1.0); the same for SNPNs (4.9.3.1.0). -/
 namespace FiveG.NetworkSelection
 open FiveG.Nas FiveG.NrIdle
 
 /-! ## Return to the registered PLMN -/
 
-/-- The occasions of 4.4.3.1.0. -/
-def returnOccasion (known : List Act) : Bool := known.contains switchedOn || known.contains coverageRecovered || known.contains snpnModeEnds
+/-- The occasions of 4.4.3.1.0 and of 4.9.3.1.0. -/
+def returnOccasion (known : List Act) : Bool := known.contains switchedOn || known.contains coverageRecovered || known.contains snpnModeEnds || known.contains snpnModeStarts
 /-- The registered PLMN, last used for disaster roaming, is to be ignored at switch on. -/
 def ignoresOldDisasterPlmn (known : List Act) : Bool :=
   known.contains switchedOn && known.contains registeredForbidden && known.contains registeredWasForDisaster && (known.contains (registered .non) || !known.contains registeredOffersDisaster || known.contains allowablePlmnAvailable)
 
-/-- At switch-on, at recovery from lack of coverage, or when the phone stops operating in SNPN access operation mode, it selects the registered PLMN or an equivalent PLMN if it is available, unless it uses one of the alternative options of 4.4.3.1.0. With signal level enhanced network selection applicable, its signal must be equal to or greater than the threshold of the access technology. -/
+/-- At switch-on, at recovery from lack of coverage, or when the phone stops operating in SNPN access operation mode, it selects the registered PLMN or an equivalent PLMN if it is available, unless it uses one of the alternative options of 4.4.3.1.0. With signal level enhanced network selection applicable, its signal must be equal to or greater than the threshold of the access technology. In the same way, at switch-on, at recovery from lack of coverage, or when it starts operating in SNPN access operation mode, it selects the registered SNPN or an equivalent SNPN if it is available. -/
 abbrev selectsRegisteredPlmn : Rule (IdleDeed [registeredSelection]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := returnOccasion x.known = true ∧ x.is registeredAvailable ∧ ¬ x.is usesAlternative ∧ (x.is senseApplicable → x.is registeredStrongEnough) ∧ ignoresOldDisasterPlmn x.known = false
@@ -51,12 +51,12 @@ abbrev allTechnologiesForRegistered : Rule (IdleDeed [allTechnologiesSearch, thr
   broken_ok := by decide +kernel
 def allTechnologiesForRegistered.watch : Watch allTechnologiesForRegistered where read := occasions [allTechnologiesSearch, thresholdUse]
 
-/-- As an alternative in automatic mode, the phone may register to an EHPLMN of which it finds coverage or, if the EHPLMN list is not present or is empty, to the available HPLMN, and not return to the registered or equivalent PLMN. -/
+/-- As an alternative in automatic mode, the phone may register to an EHPLMN of which it finds coverage or, if the EHPLMN list is not present or is empty, to the available HPLMN, and not return to the registered or equivalent PLMN. In automatic SNPN selection mode, it may register to a subscribed SNPN, for the selected entry of the "list of subscriber data", of which it finds coverage, and not return to the registered or equivalent SNPN. -/
 abbrev homeInstead : Rule (IdleDeed [homeRegistrationInstead]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .may
   actors := ["MS", "UE"]
-  applies x := returnOccasion x.known = true ∧ x.is automaticMode ∧ x.is homeAvailable ∧ ¬ x.is homeOptionBarred ∧ (x.is senseApplicable → x.is homeStrongEnough)
+  applies x := returnOccasion x.known = true ∧ x.is automaticMode ∧ ((x.is snpnMode ∧ x.is subscribedSnpnAvailable) ∨ (¬ x.is snpnMode ∧ x.is homeAvailable ∧ ¬ x.is homeOptionBarred ∧ (x.is senseApplicable → x.is homeStrongEnough)))
   demands x := x.done = true
   respected := { deed := homeRegistrationInstead, known := [switchedOn, automaticMode, homeAvailable] }
   broken := { deed := homeRegistrationInstead, done := false, known := [switchedOn, automaticMode, homeAvailable] }
@@ -64,13 +64,13 @@ abbrev homeInstead : Rule (IdleDeed [homeRegistrationInstead]) where
   broken_ok := by decide +kernel
 def homeInstead.watch : Watch homeInstead where read := occasions [homeRegistrationInstead]
 
-/-- The phone uses this alternative only if the SIM configuration of the operator permits it and, when signal level enhanced network selection is applicable, only over an access technology for which the signal is equal to or greater than the threshold. -/
+/-- The phone uses this alternative only if the SIM configuration of the operator permits it and, when signal level enhanced network selection is applicable, only over an access technology for which the signal is equal to or greater than the threshold. The SIM configuration and the threshold do not concern SNPNs. -/
 abbrev homeInsteadOnlyIf : Rule (IdleDeed [homeRegistrationInstead]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.done = true
-  demands x := ¬ x.is homeOptionBarred ∧ (x.is senseApplicable → x.is homeStrongEnough) ∧ x.is automaticMode
+  demands x := (¬ x.is snpnMode → ¬ x.is homeOptionBarred ∧ (x.is senseApplicable → x.is homeStrongEnough)) ∧ x.is automaticMode
   respected := { deed := homeRegistrationInstead, known := [switchedOn, automaticMode, homeAvailable] }
   broken := { deed := homeRegistrationInstead, known := [switchedOn, automaticMode, homeAvailable, homeOptionBarred] }
   respected_ok := by decide +kernel
@@ -135,12 +135,12 @@ def switchOnSubject : Subject where
 
 /-! ## Mode and outcome at switch-on -/
 
-/-- If successful registration is achieved, the phone indicates the selected PLMN. -/
+/-- If successful registration is achieved, the phone indicates the selected PLMN. The same holds for the selected SNPN, except after a registration for onboarding services in SNPN. -/
 abbrev selectedPlmnIndicated : Rule (IdleDeed [indicatesSelected]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.4.3.1.1"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.4.3.1.1"⟩, ⟨"23.122", "4.9.3.1.0"⟩, ⟨"23.122", "4.9.3.1.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is lrAccepted
+  applies x := x.is lrAccepted ∧ ¬ x.is registeringForOnboarding ∧ ¬ x.is registeredForOnboarding
   demands x := x.done = true
   respected := { deed := indicatesSelected, known := [lrAccepted] }
   broken := { deed := indicatesSelected, done := false, known := [lrAccepted] }
@@ -148,13 +148,13 @@ abbrev selectedPlmnIndicated : Rule (IdleDeed [indicatesSelected]) where
   broken_ok := by decide +kernel
 def selectedPlmnIndicated.watch : Watch selectedPlmnIndicated where read := occasions [indicatesSelected]
 
-/-- At switch-on, a phone that provides the optional feature of user preferred PLMN selection operating mode at switch on uses this mode; otherwise it uses the PLMN selection mode that was used before switching off. -/
+/-- At switch-on, a phone that provides the optional feature of user preferred PLMN selection operating mode at switch on uses this mode; otherwise it uses the PLMN selection mode that was used before switching off. In SNPN access operation mode, it uses the SNPN selection mode that was used before switching off. -/
 abbrev modeAtSwitchOn : Rule (IdleDeed [usesPreferredMode, usesPreviousMode]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is switchedOn ∧ ¬ x.is switchedOffOnCsg
-  demands x := x.done = (x.is hasPreferredMode == (x.deed == usesPreferredMode))
+  demands x := x.done = ((x.is hasPreferredMode && !x.is snpnMode) == (x.deed == usesPreferredMode))
   respected := { deed := usesPreferredMode, known := [switchedOn, hasPreferredMode] }
   broken := { deed := usesPreferredMode, done := false, known := [switchedOn, hasPreferredMode] }
   respected_ok := by decide +kernel
@@ -200,12 +200,12 @@ abbrev staysInManualMode : Rule (IdleDeed [leavesManualMode]) where
   broken_ok := by decide +kernel
 def staysInManualMode.watch : Watch staysInManualMode where read := occasions [leavesManualMode]
 
-/-- If registration is not possible on recovery from lack of coverage because the registered PLMN is unavailable, a phone attached to GPRS services, attached via E-UTRAN or registered via the NG-RAN may continue looking for it for an implementation dependent time. -/
+/-- If registration is not possible on recovery from lack of coverage because the registered PLMN is unavailable, a phone attached to GPRS services, attached via E-UTRAN or registered via the NG-RAN may continue looking for it for an implementation dependent time. In SNPN access operation mode, a phone may do so for the registered SNPN or an equivalent one. -/
 abbrev mayKeepLooking : Rule (IdleDeed [continuedSearchForRegistered]) where
-  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .may
   actors := ["MS", "UE"]
-  applies x := x.is coverageRecovered ∧ ¬ x.is registeredAvailable ∧ (x.is attachedToGprs ∨ x.is attachedEutran ∨ x.is (registered .gpp))
+  applies x := x.is coverageRecovered ∧ ¬ x.is registeredAvailable ∧ (x.is attachedToGprs ∨ x.is attachedEutran ∨ x.is (registered .gpp) ∨ x.is snpnMode)
   demands x := x.done = true
   respected := { deed := continuedSearchForRegistered, known := [coverageRecovered, registered .gpp] }
   broken := { deed := continuedSearchForRegistered, done := false, known := [coverageRecovered, registered .gpp] }

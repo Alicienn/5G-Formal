@@ -18,10 +18,12 @@
 6. Coherence, for tools/coherence.py: which rules hold together. Its header says how.
 A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas.
 """
-import hashlib, json, re, subprocess, sys, tempfile
+import functools, hashlib, json, os, re, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SIDE = int(os.environ.get("VERIFY_JOBS") or min(3, os.cpu_count() or 1))      # Lean processes at the same time; each one loads the library
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(r"#\w+|\b(axiom|unsafe|partial|native_decide|implemented_by|extern|opaque|include_str|run_cmd|run_tac|run_elab|run_meta|by_elab|elab|elab_rules|macro|macro_rules|"
                        r"syntax|notation|infix[lr]?|prefix|postfix|initialize|builtin_initialize|csimp|debug|IO|attribute|variable|unsafeCast|unsafeIO|dbg_trace|reduceBool|ofReduceBool)\b")
@@ -51,9 +53,14 @@ def module(root, p): return ".".join(p.relative_to(root).with_suffix("").parts)
 
 
 def run(root, *args, timeout=1800):
-    r = subprocess.run(args, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    r = subprocess.run([str(a) for a in args], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     if r.returncode: raise Fail(f"{' '.join(map(str, args[:4]))}: " + (r.stdout + r.stderr).strip()[-3000:])
     return r.stdout
+
+
+def side_by_side(f, items):
+    """[f(x) for x in items], several at the same time, in the order of the items."""
+    with ThreadPoolExecutor(SIDE) as ex: return list(ex.map(f, items))
 
 
 # Lean warnings of files written before 2026-12-29, when they began to be refused. Never add a file or raise a number.
@@ -125,7 +132,7 @@ def judge(root, mods, rules, caps):
     if not rules or not caps: return {}
     out = {r: {} for r in rules}
     parts = [rules[i:i + 100] for i in range(0, len(rules), 100)]                      # Lean cannot compile one block of several hundred lines
-    for line in (l for part in parts for l in lean_run(root, mods, "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in part), [p for p, _ in caps.values()])):
+    for line in sum(side_by_side(lambda part: lean_run(root, mods, "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in part), [p for p, _ in caps.values()]), parts), []):
         r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
         src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
         seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
@@ -135,11 +142,15 @@ def judge(root, mods, rules, caps):
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def stripped(p, stamp): return strip(p.read_text(encoding="utf-8")).split("\n")
+
+
 def dossier(root, ranges):
     """The text a reader must see, grouped by file, without comments."""
     out = []
     for m in sorted({r[0] for r in ranges}):
-        lines = strip((root / Path(*m.split("."))).with_suffix(".lean").read_text(encoding="utf-8")).split("\n"); spans = []
+        p = (root / Path(*m.split("."))).with_suffix(".lean"); lines = stripped(p, p.stat().st_mtime_ns); spans = []
         for a, b in sorted((r[1], r[2]) for r in ranges if r[0] == m):
             if spans and a <= spans[-1][1]: spans[-1][1] = max(b, spans[-1][1])
             else: spans.append([a, b])
@@ -152,7 +163,9 @@ def key(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 
 def catalogue(root, rows, clauses=None):
     """{object: {...}} for tools/find.py, after refusing what is undocumented or there twice."""
-    out = {}; differs = {}; kind = {}; rules = [r for r in rows if "rule" in r]
+    out = {}; differs = {}; kind = {}; users = {}
+    for r in rows:
+        for o in r.get("rests", []): users.setdefault(o, []).append(r["rule"])
     for o in (r for r in rows if "object" in r):
         n = o["object"]; tags = {t: m[1].strip() for t in ("From", "Also", "Differs") if (m := re.search(rf"^\s*{t}:(.*?)(?=^\s*(?:From|Also|Differs):|\Z)", o["doc"], re.S | re.M))}
         doc = " ".join(re.split(r"^\s*(?:From|Also|Differs):", o["doc"], flags=re.M)[0].split()); src = " ".join(tags.get("From", "").split()); src = [] if src.lower().startswith("none") else [s.strip() for s in src.split(",") if s.strip()]
@@ -160,7 +173,7 @@ def catalogue(root, rows, clauses=None):
         for s in src:
             if clauses and (len(s.split()) != 2 or s.split()[1] not in clauses(s.split()[0])): raise Fail(f"{n}: `From: {s}` is not a clause")
         differs[n] = tags.get("Differs", ""); kind[n] = (o["type"], o["shape"])
-        out[n] = {"doc": doc, "from": src, "also": [a.strip() for a in " ".join(tags.get("Also", "").split()).split(",") if a.strip()], "type": o["type"], "file": o["module"].replace(".", "/") + ".lean", "line": o["line"], "rules": sorted(r["rule"] for r in rules if n in r["rests"])}
+        out[n] = {"doc": doc, "from": src, "also": [a.strip() for a in " ".join(tags.get("Also", "").split()).split(",") if a.strip()], "type": o["type"], "file": o["module"].replace(".", "/") + ".lean", "line": o["line"], "rules": sorted(users.get(n, []))}
     # functions are compared within their type (`Msg.length` and `Header.length` are two things), types everywhere
     seen = {}
     for n, e in out.items():
@@ -179,7 +192,9 @@ def evidence(root=ROOT, clauses=None, objs=None, coh=None):
     if not mods:
         if coh is not None: import coherence; coh.update(coherence.EMPTY)
         return {}
-    rows = [json.loads(l) for l in run(root, "lake", "env", "lean", "--run", ROOT / "tools/Extract.lean", *mods).splitlines()]
+    n = SIDE if len(mods) > 20 else 1      # a small library is not worth more than one
+    rows = sum(side_by_side(lambda i: [json.loads(l) for l in run(root, "lake", "env", "lean", "--run", ROOT / "tools/Extract.lean", i, n, *mods).splitlines()], range(n)), [])
+    rows.sort(key=lambda r: ("rule" not in r, r.get("rule") or r.get("object") or r.get("subject") or r.get("pair")))
     found = [r for r in rows if "rule" in r]; objs.update(catalogue(root, rows, clauses))
     frame = strip((root / "FiveG/Rule.lean").read_text(encoding="utf-8")); out = {}
     names = {}

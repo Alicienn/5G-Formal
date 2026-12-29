@@ -86,7 +86,7 @@ def reported_response : Agree finalUsageIsReported responseComesBeforeTheReports
 /-- One capability cannot be in two lists that have nothing in common. -/
 theorem supported_among {x : CapabilitySupport} (h : controlParametersSupported.applies x) : x.capability ∈ [.loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity] := by
   rcases h with h | h <;> (have h := h.2; revert h; cases x.capability <;> decide)
-theorem optional_among {x : CapabilitySupport} (h : featuresAreOptional.applies x) : x.capability ∈ [.loadControl, .overloadControl, .pfdManagement, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .addressesByUp, .framedRouting] := by
+theorem optional_among {x : CapabilitySupport} (h : featuresAreOptional.applies x) : x.capability ∈ [.loadControl, .overloadControl, .pfdManagement, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .multipleValuePfds, .reflectiveQos, .deferredPdrs, .ethernetSessions, .addressesByUp, .framedRouting] := by
   rcases h with h | h
   · revert h; cases x.capability <;> decide
   · have h := h.2; revert h; cases x.capability <;> decide

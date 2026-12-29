@@ -196,7 +196,7 @@ def allocationsReturned (s : PfcpStep) : List AllocationReturned := match s.happ
 
 /-- When the PDRs and Traffic Endpoints are created or modified successfully, the UP function returns, for each of those for which it was asked to allocate an F-TEID, one for redundant transmission, or a UE IP address or prefix, what it has assigned. -/
 abbrev whatWasAllocatedIsReturned : Rule AllocationReturned where
-  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "5.21.3.1"⟩]
+  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "5.2.1A.2"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

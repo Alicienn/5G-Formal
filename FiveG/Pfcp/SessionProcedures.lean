@@ -72,7 +72,7 @@ def changesSomething (old new : Elements) (e : Nat × Octets) : Bool :=
 
 /--  -/
 abbrev modificationBringsWhatIsWanted : Rule ModificationSent where
-  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "7.5.4.2"⟩]
+  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "7.5.4.2"⟩, ⟨"29.244", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := x.wanted.isSome = true
@@ -139,9 +139,9 @@ def rulesHeld (s : PfcpStep) : List RulesHeld := match s.happens with
     | _, _ => []
   | _ => []
 
-/-- When it accepts all the rules of a request, the UP function stores and applies them. A new session has the rules received. In an existing one, it adds, updates and removes what the request says: a rule removed goes, and its Rule ID goes from the PDRs that referred to it; an IE with a null length removes all those of its type; everything that is neither modified nor removed stays as it was. -/
+/-- When it accepts all the rules of a request, the UP function stores and applies them. A new session has the rules received. In an existing one, it adds, updates and removes what the request says: a rule removed goes, and its Rule ID goes from the PDRs that referred to it; an IE with a null length removes all those of its type; everything that is neither modified nor removed stays as it was. With a Traffic Endpoint that is removed go the PDRs that refer to it, and one that is updated holds for all of them. -/
 abbrev requestedRulesAreStored : Rule RulesHeld where
-  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.2.1"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩]
+  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.2.1"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "5.2.1A.2"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.side = .up ∧ x.accepted = true ∧ x.request ∈ [.sessionEstablishmentRequest, .sessionModificationRequest]
@@ -167,7 +167,7 @@ def refusedRequestChangesNothing.watch : Watch refusedRequestChangesNothing wher
 
 /--  -/
 abbrev deletionLeavesNothing : Rule RulesHeld where
-  sources := [⟨"29.244", "6.3.4.1"⟩, ⟨"29.244", "6.3.4.3"⟩]
+  sources := [⟨"29.244", "6.3.4.1"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "5.2.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.side = .up ∧ x.accepted = true ∧ x.request = .sessionDeletionRequest
@@ -253,7 +253,7 @@ def failedModificationIsExplained.watch : Watch failedModificationIsExplained wh
 
 /-- The UP function accepts a request partially only if the CP function had announced the PSUCC feature. -/
 abbrev partialAcceptanceNeedsTheFeature : Rule SessionAnswer where
-  sources := [⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩]
+  sources := [⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "5.2.9"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.partialAnnounced.isSome = true
@@ -264,31 +264,18 @@ abbrev partialAcceptanceNeedsTheFeature : Rule SessionAnswer where
   broken_ok := by decide +kernel
 def partialAcceptanceNeedsTheFeature.watch : Watch partialAcceptanceNeedsTheFeature where read := observe sessionAnswers
 
-/-- When a rule of an establishment fails, both functions support partial success, and it is possible, the UP function accepts the request partially. -/
-abbrev establishmentShouldBeAcceptedInPart : Rule SessionAnswer where
-  sources := [⟨"29.244", "6.3.2.3"⟩]
+/-- When a rule of an establishment or modification fails, both functions support partial success, and it is possible, the UP function accepts the request partially. A modification of a rule that is not there is refused. -/
+abbrev requestShouldBeAcceptedInPart : Rule SessionAnswer where
+  sources := [⟨"29.244", "5.2.9"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩]
   strength := .should
   actors := ["UP function"]
-  applies x := x.request = .sessionEstablishmentRequest ∧ x.failed.isSome = true ∧ x.partialAnnounced = some true ∧ x.possible = true
+  applies x := x.request ∈ [.sessionEstablishmentRequest, .sessionModificationRequest] ∧ x.failed.isSome = true ∧ x.partialAnnounced = some true ∧ x.possible = true ∧ x.unknownRule = false
   demands x := x.cause = 3
   respected := { request := .sessionEstablishmentRequest, failed := some (0, 2), partialAnnounced := some true, possible := true, cause := 3 }
   broken := { request := .sessionEstablishmentRequest, failed := some (0, 2), partialAnnounced := some true, possible := true, cause := 73, failedRule := some (0, 2) }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def establishmentShouldBeAcceptedInPart.watch : Watch establishmentShouldBeAcceptedInPart where read := observe sessionAnswers
-
-/-- When a part of a modification fails, both functions support partial success, and the UP function could accept the request partially, it does. 6.3.3.3 gives the cause to send; the acceptance itself is advice of 5.2.9. -/
-abbrev modificationIsAcceptedInPart : Rule SessionAnswer where
-  sources := [⟨"29.244", "6.3.3.3"⟩]
-  strength := .should
-  actors := ["UP function"]
-  applies x := x.request = .sessionModificationRequest ∧ x.failed.isSome = true ∧ x.partialAnnounced = some true ∧ x.possible = true ∧ x.unknownRule = false
-  demands x := x.cause = 3
-  respected := { request := .sessionModificationRequest, failed := some (1, 4), partialAnnounced := some true, possible := true, cause := 3 }
-  broken := { request := .sessionModificationRequest, failed := some (1, 4), partialAnnounced := some true, possible := true, cause := 73, failedRule := some (1, 4) }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def modificationIsAcceptedInPart.watch : Watch modificationIsAcceptedInPart where read := observe sessionAnswers
+def requestShouldBeAcceptedInPart.watch : Watch requestShouldBeAcceptedInPart where read := observe sessionAnswers
 
 /-- The UP function rejects a modification that updates or removes a rule that it does not have. -/
 abbrev unknownRuleIsRefused : Rule SessionAnswer where
@@ -316,7 +303,7 @@ def deletionAnswers (s : PfcpStep) : List DeletionAnswer := match s.happens with
 
 /-- The PFCP Session Deletion Response includes the Usage Reports that are pending. -/
 abbrev pendingUsageComesWithTheDeletion : Rule DeletionAnswer where
-  sources := [⟨"29.244", "6.3.4.3"⟩]
+  sources := [⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "5.2.2.3.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.pending = true
@@ -378,7 +365,7 @@ def ReportOwed.complete (x : ReportOwed) : Bool := match x.reason with
 
 /-- What the UP function has to report for a PFCP session, it sends in a PFCP Session Report Request for this session, which includes the information. For an Error Indication received, it is an Error Indication Report with the remote F-TEID signalled in it; for a session without user plane traffic, a User Plane Inactivity Report; for PDRs without traffic, a usage report that says so. -/
 abbrev whatIsRelatedToASessionIsReported : Rule ReportOwed where
-  sources := [⟨"29.244", "6.3.5.1"⟩, ⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "5.10"⟩, ⟨"29.244", "5.11.2"⟩, ⟨"29.244", "5.11.3"⟩]
+  sources := [⟨"29.244", "6.3.5.1"⟩, ⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "5.10"⟩, ⟨"29.244", "5.11.2"⟩, ⟨"29.244", "5.11.3"⟩, ⟨"29.244", "5.2.2.1"⟩, ⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.8.3.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

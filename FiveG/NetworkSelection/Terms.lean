@@ -68,9 +68,9 @@ def countryPairsSeen (es : List Event) : List (Nat × CountryPair) := seek (fun 
 def mccsSeen (es : List Event) : List (Nat × MccReading) := seek (fun s => if s.act.verb == "takes as a shared MCC" then [⟨FiveG.Gtpu.unpack s.act.about, s.view.me.sharedCountries, s.done⟩] else []) es [] []
 def carriersSeen (es : List Event) : List (Nat × CarrierReading) := seek (fun s => if s.done && s.act.verb == "takes the carrier as" then [⟨s.act.value == "with cellBarredNTN", FiveG.Gtpu.unpack s.act.about⟩] else []) es [] []
 
-/-- A country is identified by a single MCC value, except that the ranges 310 to 316 (USA), 404 to 406 (India), 440 to 441 (Japan), 460 to 461 (China) and 234 to 235 (United Kingdom) each identify a single country. -/
+/-- A country is identified by a single MCC value, except that the ranges 310 to 316 (USA), 404 to 406 (India), 440 to 441 (Japan), 460 to 461 (China) and 234 to 235 (United Kingdom) each identify a single country. So it is told whether a PLMN is of the same country as the VPLMN on which a phone roams. -/
 abbrev countriesByMcc : Rule CountryPair where
-  sources := [⟨"23.122", "1.2"⟩]
+  sources := [⟨"23.122", "1.2"⟩, ⟨"23.122", "B"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies _ := True
