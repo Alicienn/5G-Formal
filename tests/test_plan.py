@@ -1,7 +1,7 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import plan
+import plan, status
 
 
 class Plan(unittest.TestCase):
@@ -13,6 +13,7 @@ class Plan(unittest.TestCase):
         self.assertEqual([name("38.331", "RRCReconfigurationSidelink"), name("38.331", "SIB2")], ["direct", "rrc"])
         self.assertEqual([name("38.523-1", "7.1.2.3.3", "tests"), name("38.523-1", "11.3.1a", "tests")], ["rlc", "rrc"])
 
+    @unittest.skipUnless(status.has_text(), "needs the text of the specifications")
     def test_draw_is_fixed(self):
         a = plan.draw("rrc", 50); self.assertEqual(len(a), 50); self.assertEqual(a, plan.draw("rrc", 50)); self.assertEqual(len(plan.draw("rlc", 50)), 18)
 

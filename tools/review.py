@@ -97,6 +97,7 @@ def shown(ts, cid):
 
 
 def packet(ts, cids, why=None, ev=None):
+    if not status.has_text(): raise verify.Fail("a reader needs the text of the specifications: see `Rebuild everything` in README.md")
     cids = [cids] if isinstance(cids, str) else list(dict.fromkeys(cids)); t = status.tree(ts)
     if lost := [c for c in cids if c not in t]: raise verify.Fail(f"no clause {', '.join(lost)} in {ts}")
     ev = verify.evidence(clauses=status.tree) if ev is None else ev; by = status.rules_of(ev).get(ts, {}); pid = secrets.token_hex(4)

@@ -2,7 +2,7 @@
 
 Read `README.md`. Then:
 
-- The repository contains copyrighted 3GPP text. Never make it public, and never send that text to an outside service.
+- This repository is public and the 3GPP text is copyrighted. The text stays in `specs/<series>/`, which git ignores: never commit it, never send it to an outside service, and quote at most a sentence in a comment.
 - Write Lean from the specification text only. Do not copy from 5G-Lean or any earlier formalization.
 - Before you write anything about a clause, run `python tools/find.py --clause <ts> <clause>`; before you define a type, `python tools/find.py <name>`. Reuse the Lean object that exists if it says what your clause says. If not, define another and document it as the README says.
 - Read with `tools/spec.py`, not the raw JSON: it is far shorter. Read a whole procedure or table, and open the clauses it cites.

@@ -7,7 +7,7 @@
     python tools/spec.py read 29.244 <clause> [--depth N]     content; deeper clauses are listed, not shown
     python tools/spec.py find 29.244 <regex>                  clauses whose content matches
 
-The text is copyrighted by the 3GPP partners: keep the repository private. Written to specs/: specs/index.json,
+The text is copyrighted by the 3GPP partners: it stays on your computer, git ignores it. Written to specs/: specs/index.json,
 specs/<series>/<number>.json, <number>-figures/ and <number>-files/ (YAML, ABNF, XSD... shipped with the text).
 One JSON file per specification: {ts, version, title, clauses: [{id, title, level, parent, blocks, refs}]}, in document order.
 A block is {t: para|list|note|editor|example|code|table|figure, ...}. A cell merged downwards is repeated, so a row stands alone;

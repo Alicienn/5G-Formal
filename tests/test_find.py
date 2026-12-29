@@ -3,11 +3,12 @@ import contextlib, io, sys, unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import find
+import find, status
 
 OBJ = {"FiveG.Slice": {"doc": "A slice.", "from": ["23.003 28.4.2"], "also": ["S-NSSAI"], "type": True, "file": "FiveG/Slice.lean", "line": 3, "rules": ["r"]}}
 
 
+@unittest.skipUnless(status.has_text(), "needs the text of the specifications")
 class Find(unittest.TestCase):
     def ask(self, *a):
         out = io.StringIO(); out.reconfigure = lambda **k: None

@@ -145,6 +145,7 @@ class Evidence(unittest.TestCase):
     def test_watch_of_another_rule_does_not_count(self): self.assertFalse(self.ok("watch of another rule")["FiveG.Trial.neverSession"]["watched"])
 
 
+@unittest.skipUnless(status.has_text(), "needs the text of the specifications")
 class Reading(unittest.TestCase):
     own = 'abbrev r : Rule Msg where\n  sources := [⟨"29.244", "7.2.2.1"⟩]\n  applies m := 8 ≤ m.bytes.length\n  demands m := m.bytes.length = m.length + 4\n  respected := ⟨[4]⟩\n  broken := ⟨[9]⟩\n  respected_ok := by decide\n  broken_ok := by decide\n\ndef r.watch : Watch r where read := pfcp'
     ev = {"T.r": {"sources": [["29.244", "7.2.2.1"]], "digest": "d", "proved": True, "unobservable": "", "strength": "must", "watched": True, "captures": {}, "own": own, "base": []}}

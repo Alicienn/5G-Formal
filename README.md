@@ -3,18 +3,20 @@
 Formalization of the 5G specifications (3GPP Release 19, with the LTE parts needed for NSA) in Lean 4, written from the text.
 It starts from nothing: no Lean file comes from an earlier project.
 
-**Keep this repository private.** `specs/` contains the full text of 684 specifications, whose copyright belongs to the 3GPP partners.
+**The text of the specifications is not here.** Its copyright belongs to the 3GPP partners, and git ignores it. The [last section](#rebuild-everything-from-the-3gpp-site) says how to rebuild it on your computer from the 3GPP site.
+Without it you can read and build the library and check the statuses; reading a clause, searching and reviewing need it.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
 | `specs/index.json` | the 684 specifications: title, version, counts, source file |
-| `specs/<series>/<number>.json` | one specification as a tree of clauses |
-| `specs/<series>/<number>-files/` | code shipped with it: YAML, ABNF, XSD |
-| `specs/<series>/<number>-figures/` | its figures as PNG; not in git, see below |
+| `specs/outline.json` | the clauses of each specification without a word of their text: number, parent, fingerprint, whether they ask for something |
+| `specs/<series>/<number>.json` | rebuilt, not in git: one specification as a tree of clauses |
+| `specs/<series>/<number>-files/` | rebuilt, not in git: code shipped with it, YAML, ABNF, XSD |
+| `specs/<series>/<number>-figures/` | rebuilt, not in git: its figures as PNG |
 | `specs/sources.json` | address, size and SHA-256 of every original |
-| `FiveG/` | the Lean library; only the definition of a rule for now |
+| `FiveG/` | the Lean library |
 | `captures/` | real traffic, the rules are held against it |
 | `status/index.json` | the status of the 684 specifications, computed |
 | `status/evidence.json` | what the programs found about each rule |
@@ -117,7 +119,7 @@ When the clause, a rule or anything the rule rests on changes, the review lapses
 `later` marks the areas that wait: conformance tests and radio performance (`status/scope.json`). They are not in the totals.
 `to sort` marks specifications without any duty word: emptied documents, pointers to another one, algorithms.
 
-GitHub builds the library again on every push, and fails if `status/evidence.json`, the catalogue, the index or the page says anything else than what it finds.
+GitHub builds the library again on every push, and fails if `status/evidence.json`, the catalogue, the index or the page says anything else than what it finds. It has no text: it trusts `specs/outline.json`, which `status.py check` compares with the text wherever the text is. Run it locally before every commit.
 When this passes on `main`, the page is put on <https://alicienn.github.io/5G-Formal/>. **Anyone can open it.** It holds titles, counts, statuses and names of rules, no specification text.
 
 What this does not guarantee:
@@ -129,13 +131,6 @@ What this does not guarantee:
 
 `captures/*.tsv`, separated by tabs: packet number, microseconds since the first packet, protocol, source, destination, payload in hexadecimal, and the deciphered payload or `-`. `manifest.json` gives the software, the date, the SHA-256, and `ours`: the senders that are our own scripts, whose packets are never judged.
 The two files there are PFCP traffic of Open5GS 2.7.5. They are the only thing taken from earlier work: observations, not formalization.
-
-## Figures
-
-```
-gh release download specs-r19 --pattern "figures.zip" --dir .cache
-python -m zipfile -e .cache/figures.zip specs
-```
 
 ## Rebuild everything from the 3GPP site
 

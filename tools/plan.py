@@ -72,13 +72,14 @@ def problems():
     for ts, i, o in clauses():
         if o is None: yield f"{ts} {i}: in no package"
         else: used.add(o)
+    text = status.has_text()                                                     # without it nobody can tell what is a test
     for (ts, i) in tests():
         o = owner(ts, i, "tests")
         if o is None: yield f"test {ts} {i}: in no package"
         else: used.add((*o, "t"))
     known = [r["ts"] for r in status.load(status.SPECS / "index.json")]          # a specification may have nothing to cover, a named clause may not
     for n, p in enumerate(ps):
-        for x in p["specs"] + p["tests"]:
+        for x in p["specs"] + (p["tests"] if text else []):
             ts, _, c = x.partition(":")
             if not any(re.fullmatch(ts, k) for k in known) or c and not {(n, x), (n, x, "t")} & used: yield f"{p['id']}: `{x}` matches nothing"
 
@@ -93,7 +94,8 @@ def main():
     a.add_argument("cmd", choices=["show", "draw", "check"]); a.add_argument("id", nargs="?"); a.add_argument("n", nargs="?", type=int, default=50)
     o = a.parse_args(); sys.stdout.reconfigure(encoding="utf-8"); ps = load()["packages"]
     if o.id and o.id not in [p["id"] for p in ps]: sys.exit(f"unknown package {o.id}")
-    if o.cmd == "check": bad = list(problems()); print(*bad[:40] or ["ok"], sep="\n"); sys.exit(bool(bad))
+    if o.cmd == "check": bad = list(problems()); print(*bad[:40] or ["ok" if status.has_text() else "ok for the clauses; the tests were not checked, the text is not here"], sep="\n"); sys.exit(bool(bad))
+    if not status.has_text(): sys.exit("this needs the text of the specifications: see `Rebuild everything` in README.md")
     if o.cmd == "draw":
         for t in draw(o.id, o.n): print(*t, tests()[t][0])
         return
