@@ -79,3 +79,28 @@ The same frozen translations, run again:
 | Package 1: expected, forbidden | 17 of 18, 90 of 91 | 17 of 18, 90 of 91 |
 
 This shows that the repair works on known errors, not that the rules are complete. Some new rules judge only when the course says what happened (the calculated MAC-I, the ROHC CID, the session ID, the content of a UDC block): a course that does not say it breaks nothing.
+
+## Second reading: none
+
+The six packets that had been read to the end the first time (56 clauses, with 5.7.1) went to six new Opus 5.6 readers, same groups, same prompt. **All six were stopped by the model's safety filter** (category "cryptanalysis") on their first message. None was launched again, nor its packet reworded, cut differently, or read by another model or by the coordinator.
+
+The repair had changed the state that the rules share, so all the first readings have lapsed. **No clause of this package has a valid independent reading: 129 of 129 stay `written`.** The rules are proved, free of conflicts, and hold against the 28 official tests; nobody independent has compared them, as they are now, with the text.
+
+## Cost by phase
+
+| Phase | Price | Share |
+|---|---|---|
+| Writing | $17.92 | 47 % |
+| First reading (6 of 13 readers finished) | $5.80 | 15 % |
+| Translation of the tests | $5.22 | 14 % |
+| Repair | $9.07 | 24 % |
+| Second reading (blocked) | $0 | 0 % |
+| **Total** | **$38.01, $0.29 a clause** | |
+
+Package 1: $34.58, $0.54 a clause. The price a clause is lower partly because fewer than half of the clauses were read. The time of the coordinator is in neither. Writing and repair are 71 %.
+
+## What package 2 says about the method
+
+- One repair, after both the reading and the tests, instead of two: cheaper, and it answered both lists.
+- Stating what a condition excludes, asked of the author from the start: 111 of 113 forbidden courses caught before any repair, against 84 of 91. The tests and the protocol differ, so this is a sign, not a measure.
+- **The independent reading no longer works.** Over the two packages 21 Opus readers of 32 were stopped: 8 of 13 for RLC, 13 of 19 here. Until this is settled, a new package would add rules that nobody independent has read. Package 3 is not started: how to go on is the owner's decision.
