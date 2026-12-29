@@ -497,7 +497,7 @@ def protectionsPerformed (es : List Event) : List (Nat × UserPlaneProtection) :
 
 /-- "required": the protection is performed. An ng-eNB behaves as TS 33.501 says instead. -/
 abbrev performsRequiredProtection : Rule UserPlaneProtection where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "9.3.1.27"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.indication = "required" ∧ x.possible = true ∧ x.ngEnb = false
@@ -510,7 +510,7 @@ def performsRequiredProtection.watch : Watch performsRequiredProtection where re
 
 /-- "preferred": the protection should be performed, if supported. -/
 abbrev performsPreferredProtection : Rule UserPlaneProtection where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "9.3.1.27"⟩]
   strength := .should
   actors := ["NG-RAN node"]
   applies x := x.indication = "preferred" ∧ x.supported = true
@@ -523,7 +523,7 @@ def performsPreferredProtection.watch : Watch performsPreferredProtection where 
 
 /-- "not needed": the protection is not performed. -/
 abbrev omitsUnneededProtection : Rule UserPlaneProtection where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "9.3.1.27"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.indication = "not needed"
@@ -572,7 +572,7 @@ deriving DecidableEq
 
 /-- "preferred": the response says whether the protection is performed; this is the security result of the PDU session. -/
 abbrev notifiesPreferredProtection : Rule ProtectionReport where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "9.3.1.59"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.indication = "preferred"
@@ -661,7 +661,7 @@ deriving DecidableEq
 
 /-- The index of the alternative set that is fulfilled is indicated; none is when the requested parameters are fulfilled. -/
 abbrev indicatesTheSetFulfilled : Rule AlternativeReport where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "9.3.1.152"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies _ := True
@@ -694,7 +694,7 @@ def preemptionTriggers (es : List Event) : List (Nat × PreemptionTrigger) := ob
     | none => []) es
 
 abbrev mayTriggerPreemption : Rule PreemptionTrigger where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "9.3.1.19"⟩]
   strength := .may
   actors := ["NG-RAN node"]
   applies x := x.capability = "may trigger pre-emption" ∧ x.needed = true
@@ -707,7 +707,7 @@ def mayTriggerPreemption.watch : Watch mayTriggerPreemption where read := preemp
 
 /-- With "shall not trigger pre-emption", or when the resource situation does not require it, the pre-emption procedure is not triggered. -/
 abbrev triggersPreemptionOnlyIfAllowed : Rule PreemptionTrigger where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "9.3.1.19"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.capability = "shall not trigger pre-emption" ∨ x.needed = false
@@ -727,7 +727,7 @@ deriving DecidableEq
 
 /-- "pre-emptable": it is included. "not pre-emptable": it is not. -/
 abbrev includesOnlyPreemptable : Rule PreemptionCandidate where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "9.3.1.19"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.vulnerability = "pre-emptable" ∨ x.vulnerability = "not pre-emptable"

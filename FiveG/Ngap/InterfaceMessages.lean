@@ -140,7 +140,7 @@ deriving DecidableEq
 
 /-- After a failure with the Time to Wait IE, the node waits at least for this time before it starts the same procedure again towards the same node. -/
 abbrev waitsBeforeReinitiating : Rule SentAgain where
-  sources := [⟨"38.413", "8.7.1.3"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.3"⟩]
+  sources := [⟨"38.413", "8.7.1.3"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "9.3.1.56"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := x.request ∈ [setupNg, ranUpdate, amfUpdate]
@@ -550,7 +550,7 @@ def OverloadedSignalling.concerned (x : OverloadedSignalling) : Bool := !has x.o
 /-- As long as the AMF is overloaded and gives no percentage, the NG-RAN node does not send it the signalling traffic indicated as to be rejected: by the Overload Action IE of the AMF Overload Response IE, for the RRC cause; and by the Overload Start NSSAI List IE, for a UE whose requested NSSAI only has S-NSSAIs of the list, for the causes of the Slice Overload Response IE or, without it, for any.
 With a percentage, the traffic is reduced by it: see `usesInterfaceIes`. -/
 abbrev rejectsSignallingInOverload : Rule OverloadedSignalling where
-  sources := [⟨"38.413", "8.7.7.2"⟩]
+  sources := [⟨"38.413", "8.7.7.2"⟩, ⟨"38.413", "9.3.1.105"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.concerned = true ∧ (x.rejectedByAction = true ∨ x.rejectedBySlices = true)

@@ -87,7 +87,7 @@ def ContainerEncoding.same (c x : ContainerEncoding) : Bool := c.message == x.me
 
 /-- The information in the container is encoded according to the definition for this kind of handover. -/
 abbrev encodesForTheTarget : Rule ContainerEncoding where
-  sources := [⟨"38.413", "8.4.1.2"⟩]
+  sources := [⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "9.3.1.20"⟩, ⟨"38.413", "9.3.1.21"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ c ∈ containerEncodings, c.same x = true
@@ -364,7 +364,7 @@ deriving DecidableEq
 
 /-- The HANDOVER REQUEST ACKNOWLEDGE, or the HANDOVER FAILURE, says for each IE whether its functionality is supported and whether the IE was received; the value for one that was not is written "not present" in 38.413 9.3.1.241. -/
 abbrev answersOnIeSupport : Rule SupportAnswer where
-  sources := [⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩]
+  sources := [⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "9.3.1.240"⟩, ⟨"38.413", "9.3.1.241"⟩, ⟨"38.413", "9.3.1.242"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.answer ∈ ["HANDOVER REQUEST ACKNOWLEDGE", "HANDOVER FAILURE"] ∧ x.able = true

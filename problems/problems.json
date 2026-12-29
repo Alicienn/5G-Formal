@@ -9930,6 +9930,502 @@
   "why": ""
  },
  {
+  "id": "38.413/81",
+  "kind": "reference",
+  "clauses": [
+   "38.413 9.3.1.178"
+  ],
+  "problem": "The condition of the WLAN Measurement Configuration Name List names the Bluetooth Measurement Configuration IE, which this element does not have; the WLAN Measurement Configuration IE is meant.",
+  "quotes": [
+   [
+    "38.413 9.3.1.178",
+    "present if the Bluetooth Measurement Configuration IE is set to \"Setup\""
+   ]
+  ],
+  "reading": "The list is present when the WLAN Measurement Configuration IE is \"Setup\".",
+  "rules": [
+   "FiveG.Ngap.presentOnItsCondition"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/82",
+  "kind": "reference",
+  "clauses": [
+   "38.413 9.3.1.101",
+   "38.413 9.3.1.121",
+   "38.413 9.3.1.236",
+   "38.413 9.3.1.261"
+  ],
+  "problem": "The range bound of the list and the one explained below the table have different names: maxnoofRecommendedRANNodes and maxnoofRedommendedRANNodes, maxnoofERABs and maxnoofE-RABs, maxnoofMBSQoSFlows and maxnoofMBSQoSflows, maxnoofAllowedS-NSSAIs and maxnoofPartiallyAllowedS-NSSAIs.",
+  "quotes": [
+   [
+    "38.413 9.3.1.101",
+    "maxnoofRedommendedRANNodes"
+   ],
+   [
+    "38.413 9.3.1.121",
+    "maxnoofERABs"
+   ],
+   [
+    "38.413 9.3.1.236",
+    "maxnoofMBSQoSFlows"
+   ],
+   [
+    "38.413 9.3.1.261",
+    "maxnoofPartiallyAllowedS-NSSAIs"
+   ]
+  ],
+  "reading": "The bound explained below the table.",
+  "rules": [
+   "FiveG.Ngap.partsWithinRange"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/83",
+  "kind": "gap",
+  "clauses": [
+   "38.413 9.3.1.101",
+   "38.413 9.3.1.237",
+   "38.413 9.3.1.169"
+  ],
+  "problem": "The table gives no presence for the CHOICE AMF Paging Target, for the CHOICE Reporting System, nor for one of the CAG List for MDT rows.",
+  "quotes": [
+   [
+    "38.413 9.3.1.101",
+    "CHOICE AMF Paging Target"
+   ],
+   [
+    "38.413 9.3.1.237",
+    "CHOICE Reporting System"
+   ],
+   [
+    "38.413 9.3.1.169",
+    "CAG List for MDT"
+   ]
+  ],
+  "reading": "They are mandatory, like the other choices.",
+  "rules": [
+   "FiveG.Ngap.hasMandatoryParts"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/84",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.1.2"
+  ],
+  "problem": "Some cause values have one name in the ENUMERATED and another one in the table of their meanings: \"Indicated MBS Session Area Information ...\" and \"Indicated MBS Service Area Information ...\", \"Unspecified\" and \"Unspecified failure\".",
+  "quotes": [
+   [
+    "38.413 9.3.1.2",
+    "Indicated MBS Session Area Information not served by the gNB"
+   ],
+   [
+    "38.413 9.3.1.2",
+    "Indicated MBS Service Area Information not served by the gNB"
+   ],
+   [
+    "38.413 9.3.1.2",
+    "Unspecified failure"
+   ]
+  ],
+  "reading": "The names of the ENUMERATED.",
+  "rules": [
+   "FiveG.Ngap.valuesWithinType",
+   "FiveG.Ngap.valuesMeanWhatTheTextSays"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/85",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 9.3.1.2",
+   "38.413 10.3.6"
+  ],
+  "problem": "The meaning of \"Abstract syntax error (falsely constructed message)\" only speaks of IEs in wrong order or with too many occurrences, while 10.3.6 has the same value reported for conditional IEs erroneously present.",
+  "quotes": [
+   [
+    "38.413 9.3.1.2",
+    "contained IEs or IE groups in wrong order or with too many occurrences"
+   ],
+   [
+    "38.413 10.3.6",
+    "in wrong order or with too many occurrences or erroneously present"
+   ]
+  ],
+  "reading": "The value also stands for IEs erroneously present.",
+  "rules": [
+   "FiveG.Ngap.valuesMeanWhatTheTextSays",
+   "FiveG.Ngap.causeReflectsTheEndingError"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/86",
+  "kind": "reference",
+  "clauses": [
+   "38.413 9.3.1.25"
+  ],
+  "problem": "The Global eNB ID of the E-UTRAN target has the type Global ng-eNB ID of 9.3.1.8, although 9.3.1.165 defines a Global eNB ID.",
+  "quotes": [
+   [
+    "38.413 9.3.1.25",
+    "Global ng-eNB ID"
+   ]
+  ],
+  "reading": "The type that the table gives, 9.3.1.8.",
+  "rules": [
+   "FiveG.Ngap.hasMandatoryParts",
+   "FiveG.Ngap.nodeIdStartsItsCells"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/87",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.1.144"
+  ],
+  "problem": "The Time of Day End is described as a time to start, and the text names IEs by names that the table does not have: Day-Of-Week, Time-Of-Day-Start.",
+  "quotes": [
+   [
+    "38.413 9.3.1.144",
+    "This IE indicates the time to start of the day"
+   ],
+   [
+    "38.413 9.3.1.144",
+    "If Day-Of-Week is not"
+   ],
+   [
+    "38.413 9.3.1.144",
+    "If Time-Of-Day-Start is not provided"
+   ]
+  ],
+  "reading": "The Time of Day End is the time at which the communication ends.",
+  "rules": [
+   "FiveG.Ngap.valuesMeanWhatTheTextSays",
+   "FiveG.Ngap.endsAfterItStarts"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/88",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 9.3.1.155"
+  ],
+  "problem": "The first sentence is about coverage enhancement as a whole, the next ones about its mode B only.",
+  "quotes": [
+   [
+    "38.413 9.3.1.155",
+    "Indicates whether the UE is restricted to use coverage enhancement"
+   ],
+   [
+    "38.413 9.3.1.155",
+    "not allowed to use coverage enhancement mode B"
+   ]
+  ],
+  "reading": "The restriction is on mode B only.",
+  "rules": [
+   "FiveG.Ngap.valuesMeanWhatTheTextSays"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/89",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.1.86"
+  ],
+  "problem": "The bitmap of the E-UTRA integrity protection algorithms is said to represent encryption algorithms, though its values are EIA algorithms.",
+  "quotes": [
+   [
+    "38.413 9.3.1.86",
+    "Each position in the bitmap represents an encryption algorithm"
+   ],
+   [
+    "38.413 9.3.1.86",
+    "UE supports no other algorithm than EIA0"
+   ]
+  ],
+  "reading": "Each position is an integrity protection algorithm.",
+  "rules": [
+   "FiveG.Ngap.valuesMeanWhatTheTextSays"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/90",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 9.3.1.181"
+  ],
+  "problem": "The NR Frequency Band List has the range 1, thus has to be there, and is said to be neither used nor read.",
+  "quotes": [
+   [
+    "38.413 9.3.1.181",
+    "This IE is not used in this specification and is ignored"
+   ]
+  ],
+  "reading": "It is sent, and the receiver ignores it.",
+  "rules": [
+   "FiveG.Ngap.hasMandatoryParts",
+   "FiveG.Ngap.ignoresParts"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/91",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 9.3.1.18",
+   "38.413 9.3.1.151"
+  ],
+  "problem": "For a delay critical flow, the Maximum Data Burst Volume \"shall\" be included in the Dynamic 5QI Descriptor, whose table says O, and \"may\" be in an alternative QoS parameters set.",
+  "quotes": [
+   [
+    "38.413 9.3.1.18",
+    "This IE shall be included if the Delay Critical IE is set to"
+   ],
+   [
+    "38.413 9.3.1.151",
+    "This IE may be included if the Delay Critical IE is set to"
+   ]
+  ],
+  "reading": "Each clause as written: due in the descriptor, optional in the alternative set.",
+  "rules": [
+   "FiveG.Ngap.presentOnItsCondition",
+   "FiveG.Ngap.mayBePresent"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/92",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 9.3.1.255"
+  ],
+  "problem": "The start of the window has the type INTEGER (0..640000), which has no negative number, and its integer values are said to be negative.",
+  "quotes": [
+   [
+    "38.413 9.3.1.255",
+    "INTEGER (0..640000, …)"
+   ],
+   [
+    "38.413 9.3.1.255",
+    "Integer values are negative"
+   ]
+  ],
+  "reading": "The number sent is the distance before the Burst Arrival Time.",
+  "rules": [
+   "FiveG.Ngap.valuesWithinType",
+   "FiveG.Ngap.givesAmountsInTheirUnit"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/93",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.1.251",
+   "38.413 9.3.1.252"
+  ],
+  "problem": "The same time source is written \"handset\" in one element and \"handSet\" in the other.",
+  "quotes": [
+   [
+    "38.413 9.3.1.251",
+    "handset (7)"
+   ],
+   [
+    "38.413 9.3.1.252",
+    "handSet"
+   ]
+  ],
+  "reading": "Each clause as written.",
+  "rules": [
+   "FiveG.Ngap.valuesWithinType"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/94",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 9.3.1.71",
+   "38.413 9.3.1.93"
+  ],
+  "problem": "The Time Stayed in Cell is optional in the table and \"included for visited cells\" in the semantics description: whether a visited cell may lack it is not clear.",
+  "quotes": [
+   [
+    "38.413 9.3.1.71",
+    "This is included for visited cells"
+   ],
+   [
+    "38.413 9.3.1.93",
+    "Included for visited cells"
+   ]
+  ],
+  "reading": "Included for a visited cell, and not for one that was not visited.",
+  "rules": [
+   "FiveG.Ngap.timeStayedOfVisitedCells"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/95",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 10.3.4.1A",
+   "38.413 10.2"
+  ],
+  "problem": "When the Type of Message cannot be decoded, the Error Indication procedure \"shall\" be initiated, while for any Transfer Syntax Error, that is when the message cannot be decoded, it only \"should\".",
+  "quotes": [
+   [
+    "38.413 10.3.4.1A",
+    "cannot decode the Type of Message IE, the Error Indication procedure shall be initiated"
+   ],
+   [
+    "38.413 10.2",
+    "the receiver should initiate Error Indication procedure"
+   ]
+  ],
+  "reading": "\"shall\" for the Type of Message, \"should\" for the rest.",
+  "rules": [
+   "FiveG.Ngap.handlesUnknownProcedures",
+   "FiveG.Ngap.indicatesTransferSyntaxErrors"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/96",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 10.2",
+   "38.413 10.3.1"
+  ],
+  "problem": "A mandatory element that is missing is a Transfer Syntax Error or an Abstract Syntax Error, depending on whether ASN.1 or only the presence field makes it mandatory; the tables of clause 9 do not say which. The same goes for a value out of range and for a wrong order.",
+  "quotes": [
+   [
+    "38.413 10.2",
+    "Missing mandatory elements in ASN.1 SEQUENCE definitions"
+   ],
+   [
+    "38.413 10.3.1",
+    "does not receive IEs or IE groups but according to the specified presence"
+   ]
+  ],
+  "reading": "The course says which of the two the node found.",
+  "rules": [
+   "FiveG.Ngap.treatsErrorsByClass"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/97",
+  "kind": "gap",
+  "clauses": [
+   "38.413 10.4"
+  ],
+  "problem": "For a logical error in a request whose procedure has a message for the unsuccessful outcome, nothing is said for the case where the request lacks what this message needs; 10.3.4.2, 10.3.5 and 10.3.6 have the procedure terminated with an Error Indication.",
+  "quotes": [
+   [
+    "38.413 10.4",
+    "the procedure has a message to report this unsuccessful outcome, this message shall be sent"
+   ]
+  ],
+  "reading": "This case is not judged.",
+  "rules": [
+   "FiveG.Ngap.rejectsOrTerminates"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/98",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 10.3.4.2"
+  ],
+  "problem": "When a message has an IE to be rejected and others to be ignored, the text asks for the rejection of the procedure and, for each of the others, to continue with it.",
+  "quotes": [
+   [
+    "38.413 10.3.4.2",
+    "none of the functional requests of the message shall be executed"
+   ],
+   [
+    "38.413 10.3.4.2",
+    "ignore the content of the not comprehended IEs/IE groups and continue with the procedure"
+   ]
+  ],
+  "reading": "The rejection prevails, and the node continues only if nothing ends the procedure.",
+  "rules": [
+   "FiveG.Ngap.ignoresAndContinues",
+   "FiveG.Ngap.rejectsOrTerminates"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/99",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 10.6"
+  ],
+  "problem": "For a last message with an erroneous AP ID only the local release is stated: that no Error Indication is due is only implied by the contrast with the other case, and nothing is said of the peer.",
+  "quotes": [
+   [
+    "38.413 10.6",
+    "the receiving node shall initiate a local release"
+   ]
+  ],
+  "reading": "No ERROR INDICATION, and nothing is asked of the peer.",
+  "rules": [
+   "FiveG.Ngap.indicatesApIdErrors",
+   "FiveG.Ngap.releasesErroneousConnections"
+  ],
+  "found_by": "author, 38.413 9.3.1 and 10",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.415/1",
   "kind": "gap",
   "clauses": [
