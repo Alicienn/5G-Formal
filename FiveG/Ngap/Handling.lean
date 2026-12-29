@@ -1,13 +1,18 @@
 import FiveG.Ngap.Messages
 
-/-! What a node does with the IEs that it receives: it stores them, uses them, or hands them to another specification (38.413 8.2, 8.6).
+/-! What a node does with the IEs that it receives: it stores them, uses them, or hands them to another specification (38.413 8.2, 8.3, 8.6).
 Many sentences have this one form. Each rule here states it once, over the list of the IEs for which the text says it. -/
 namespace FiveG.Ngap
 
 /-- What a sentence can add to "if the IE is included": the node supports it; the PDU session or the QoS flow was set up or modified successfully; the Common Network Instance IE, or the Extended Old AMF IE, is absent; integrity protection is performed for the PDU session;
 the Delay Critical IE is "delay critical" and the Maximum Data Burst Volume IE is absent from the Alternative QoS Parameters Set List IE, which is there; neither the Enhanced Coverage Restriction IE nor the one stored is "restricted"; the UE is a mobile IAB-MT;
 the NG-RAN node is an ng-eNB; the NPN Access Information IE has PNI-NPN related information; the item is for a QoS flow that existed.
-From: 38.413 8.2, 38.413 8.6 -/
+For the UE context (8.3): the UE is not known as one without authorization for the service that the IE is about (the table of the message says that the IE applies only with it);
+the NG-RAN node is required to activate security for the UE; the keys of the Security Key IE are not to be ignored, which they are when the UE Security Capabilities IE only contains the EIA0 or NIA0 algorithm and the node allows it;
+the Emergency Fallback Indicator IE is absent (with it, a note of 8.3.4.4 lets the NG-RAN node leave the Security Key IE aside); neither MICO All PLMN, which the node supports, is there, nor the Further Extended UE Identity Index Value IE;
+the MDT Activation IE is neither "Immediate MDT only" nor "Logged MDT only", for a node that supports the Trace Activation IE; it is not "Logged MDT only";
+the Area Scope of MDT IE is neither "PNI-NPN Based MDT", for a node that supports the PNI-NPN Area Scope of MDT IE, nor "PLMN wide"; the Area Scope of MDT IE is "PNI-NPN Based MDT" and the PNI-NPN Area Scope of MDT IE is there.
+From: 38.413 8.2, 38.413 8.3, 38.413 8.6 -/
 inductive Circumstance where
   | supported
   | successful
@@ -20,6 +25,16 @@ inductive Circumstance where
   | ngEnb
   | pniNpn
   | flowExisted
+  | authorized
+  | securityNeeded
+  | keysApply
+  | noEmergencyFallback
+  | noMicoAllPlmn
+  | noFurtherExtendedIndex
+  | notMdtOnly
+  | notLoggedMdtOnly
+  | otherAreaScope
+  | pniNpnAreaScope
 deriving DecidableEq
 
 /-- What a node does with an IE that it received. `path`: where the IE is, from the message down. `holds`: the circumstances that are true. `received`: the IE. `purpose`: what the node uses it for. `used`: the content that it uses for this, `none` if it does not.
@@ -84,11 +99,32 @@ def flowStore (path : List String) (inFirst inSecond : List Circumstance) : List
 /-! ## Finding the situations -/
 
 /-- The IE that a sentence "if supported" is about: the last of the path. For the maximum rates in a modification it is the Security Indication, and for the PDU session it is stated without "if supported". -/
-def supportName (path : List String) : String := if path.contains "Security Indication" then "Security Indication" else path.getLastD ""
+def supportName (path : List String) : String :=
+  if path.contains "Security Indication" then "Security Indication" else match path.getLastD "" with
+    | "PNI-NPN Based MDT" => "PNI-NPN Area Scope of MDT"
+    | "Emergency Service Target CN" => "Emergency Fallback Indicator"
+    | x => x
+/-- For an IE that applies only if the UE is authorized for a service: the IEs that authorize it. One of them is enough. -/
+def authorizedBy : List (String × List String) := [("NR UE Sidelink Aggregate Maximum Bit Rate", ["NR V2X Services Authorized"]), ("LTE UE Sidelink Aggregate Maximum Bit Rate", ["LTE V2X Services Authorized"]), ("PC5 QoS Parameters", ["NR V2X Services Authorized"]),
+  ("NR A2X UE PC5 Aggregate Maximum Bit Rate", ["NR A2X Services Authorized"]), ("LTE A2X UE PC5 Aggregate Maximum Bit Rate", ["LTE A2X Services Authorized"]), ("A2X PC5 QoS Parameters", ["NR A2X Services Authorized", "LTE A2X Services Authorized"]),
+  ("5G ProSe UE PC5 Aggregate Maximum Bit Rate", ["5G ProSe Authorized"]), ("5G ProSe PC5 QoS Parameters", ["5G ProSe Authorized"]), ("Ranging and Sidelink Positioning Service Information", ["NR V2X Services Authorized", "5G ProSe Authorized"])]
+/-- The UE is known as one without authorization for what this IE is about: the node has all the IEs that could authorize it, and none says "authorized". -/
+def UeView.unauthorized (u : UeView) (ie : String) : Bool := match authorizedBy.lookup ie with
+  | some l => l.all fun x => match get u.kept x with | some i => !i.parts.any (·.word? == some "authorized") | none => false
+  | none => false
+/-- The integrity protection algorithms of the UE Security Capabilities IE are the null ones only, and the node allows one of them. -/
+def UeView.nullIntegrityOnly (u : UeView) (m : Message) : Bool :=
+  let c := partsIn m.ies "UE Security Capabilities"
+  (["NR Integrity Protection Algorithms", "E-UTRA Integrity Protection Algorithms"].all fun x => (octetsIn c x).any (·.all (· == 0))) &&
+    (u.act "allows algorithms" none none "integrity protection").any fun (_, a) => a.ies.any fun i => i.word? == some "NIA0" || i.word? == some "EIA0"
+/-- The MDT configuration that is for this node: the MDT Configuration-NR IE for a gNB, the MDT Configuration-EUTRA IE for an ng-eNB. -/
+def Moment.mdtName (m : Moment) (n : String) : String := if (m.node n).kind == "ng-eNB" then "MDT Configuration-EUTRA" else "MDT Configuration-NR"
+/-- What this IE holds in the message. -/
+def Moment.mdtConfiguration (m : Moment) (n : String) (s : Message) : List Ie := partsIn (partsIn (partsIn s.ies "Trace Activation") "MDT Configuration") (m.mdtName n)
 /-- The circumstances that are true for a message received by a node, about a session and a flow. -/
 def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : List String) (session flow : Option Nat) : List Circumstance :=
   let u := m.was
-  let p := [setup, modify, indication].find? fun p => p.request == s.message.name
+  let p := [setup, modify, indication, contextSetup].find? fun p => p.request == s.message.name
   let transfer := match p, session with | some p, some i => p.asked s.message i | _, _ => []
   let after := u.last.map (·.2) |>.find? fun r => p.any (·.response == r.message.name) && s.number < r.number
   let succeeded : Bool := match session, p with
@@ -104,6 +140,7 @@ def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : Lis
   let q := partsIn item "QoS Flow Level QoS Parameters"
   let d := partsIn q "Dynamic 5QI Descriptor"
   let sets := partsIn q "GBR QoS Flow Information"
+  let mdt := m.mdtConfiguration n s.message; let activation := wordIn mdt "MDT Activation"
   let restricted (l : List Ie) := wordIn l "Enhanced Coverage Restriction" == some "restricted"
   let is : Circumstance → Bool := fun
     | .supported => m.supports n (supportName path)
@@ -117,7 +154,18 @@ def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : Lis
     | .ngEnb => (m.node s.source).kind == "ng-eNB"
     | .pniNpn => !(follow none none ["NPN Access Information", "PNI-NPN Access Information"] s.message.ies).isEmpty
     | .flowExisted => match session, flow with | some i, some f => (u.session i).flows.contains f || (u.session i).change.any fun c => c.number == s.number && c.before.any (·.2.contains f) | _, _ => false
-  [.supported, .successful, .noCommonNetworkInstance, .noExtendedOldAmf, .integrityPerformed, .burstVolumeOnlyInDescriptor, .coverageNotRestricted, .mobileIabMt, .ngEnb, .pniNpn, .flowExisted].filter is
+    | .authorized => !u.unauthorized (path.getLastD "")
+    | .securityNeeded => (u.act "has to activate security").any (·.2.yes)
+    | .keysApply => !u.nullIntegrityOnly s.message
+    | .noEmergencyFallback => !has s.message.ies "Emergency Fallback Indicator"
+    | .noMicoAllPlmn => !(has (partsIn s.message.ies "Core Network Assistance Information for RRC INACTIVE") "MICO All PLMN" && m.supports n "MICO All PLMN")
+    | .noFurtherExtendedIndex => !has (partsIn s.message.ies "Core Network Assistance Information for RRC INACTIVE") "Further Extended UE Identity Index Value"
+    | .notMdtOnly => !((activation == some "Immediate MDT only" || activation == some "Logged MDT only") && m.supports n "Trace Activation")
+    | .notLoggedMdtOnly => activation != some "Logged MDT only"
+    | .otherAreaScope => !(has mdt "PNI-NPN Based MDT" && m.supports n "PNI-NPN Area Scope of MDT") && !has mdt "PLMN wide"
+    | .pniNpnAreaScope => has mdt "PNI-NPN Based MDT" && has mdt "PNI-NPN Area Scope of MDT"
+  [.supported, .successful, .noCommonNetworkInstance, .noExtendedOldAmf, .integrityPerformed, .burstVolumeOnlyInDescriptor, .coverageNotRestricted, .mobileIabMt, .ngEnb, .pniNpn, .flowExisted, .authorized, .securityNeeded, .keysApply,
+    .noEmergencyFallback, .noMicoAllPlmn, .noFurtherExtendedIndex, .notMdtOnly, .notLoggedMdtOnly, .otherAreaScope, .pniNpnAreaScope].filter is
 
 /-- Where the IE named by an act was received last: among these places, the one of the last message to this node that has it; if this message has it in several places, the one with the content that the act names. The SMF, `forSmf`, gets it through the AMF. If the IE comes several times there, the one that the act names, or else the first. -/
 def Moment.received (m : Moment) (n : String) (forSmf : Bool) (a : Act) (places : List (String × List String)) : Option (SentMessage × List String × Ie) :=
@@ -196,11 +244,12 @@ def sessionUseCases : List UseCase :=
     ⟨setup.request, inSetup ["Downlink TL Container"], "TS 29.585", [.supported], none⟩,
     ⟨setup.request, [setup.list, "PDU Session Expected UE Activity Behaviour"], "TS 23.501", [.supported], none⟩, ⟨modify.request, [modify.list, "PDU Session Expected UE Activity Behaviour"], "TS 23.501", [.supported], none⟩,
     ⟨modify.request, [modify.list, "S-NSSAI"], "TS 23.502", [], none⟩,
-    ⟨modify.request, inModify ["User Plane Failure Indication"], "failure of the NG-U tunnel", [.supported], none⟩]
+    ⟨modify.request, inModify ["User Plane Failure Indication"], "failure of the NG-U tunnel", [.supported], none⟩,
+    ⟨contextSetup.request, [setup.list, "PDU Session Expected UE Activity Behaviour"], "TS 23.501", [.supported], none⟩]
 
 /-- For each PDU session, the NG-RAN node uses what the request gives for it, for what the text says. The Network Instance IE is used only if the Common Network Instance IE is absent. -/
 abbrev usesSessionIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.3.1.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ sessionUseCases, c.covers x = true
@@ -233,11 +282,11 @@ def flowStoreCases : List StoreCase :=
   flowStore (qos ["QoS Monitoring Request"]) [.successful] [.successful] ++ flowStore (qos ["QoS Monitoring Reporting Frequency"]) [.successful] [.successful] ++
   flowStore (gbr ["Monitoring Request on Available Bitrate"]) [.supported, .successful] [.supported, .successful] ++
   flowStore (qos ["PDU Set QoS Parameters"]) [.supported] [.supported] ++ flowStore (qos ["Indication of Bitrate Adaptation"]) [.supported] [.supported] ++
-  [⟨setup.request, inSetupFlow ["E-RAB ID"], [.successful]⟩]
+  [⟨setup.request, inSetupFlow ["E-RAB ID"], [.successful]⟩, ⟨contextSetup.request, inSetupFlow (qos ["PDU Set QoS Parameters"]), [.supported]⟩]
 
 /-- For a QoS flow, the NG-RAN node stores what the request gives for it. -/
 abbrev storesFlowIes : Rule Storing where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.3.1.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ flowStoreCases, c.covers x = true
@@ -273,12 +322,13 @@ def flowUseCases : List UseCase :=
   both (qos ["Dynamic 5QI Descriptor", "Maximum Data Burst Volume"]) "alternative QoS parameters sets" [.burstVolumeOnlyInDescriptor] ++
   [⟨setup.request, inSetupFlow ["QoS Flow Level QoS Parameters"], "resource allocation", [], none⟩, ⟨setup.request, inSetupFlow (qos ["Allocation and Retention Priority", "Priority Level"]), "resource allocation", [], none⟩,
     ⟨setup.request, inSetupFlow ["E-RAB ID"], "TS 38.300", [.successful], none⟩,
+    ⟨contextSetup.request, inSetupFlow (qos ["PDU Set QoS Parameters"]), "TS 23.501", [.supported], none⟩,
     ⟨modify.request, inModifyFlow ["Downlink TL Container"], "TS 29.585", [.supported], none⟩,
     ⟨release.request, [release.list, release.transfer, "QoS Flow Additional Information List", "Downlink TL Container"], "TS 29.585", [.supported], none⟩]
 
 /-- For a QoS flow, the NG-RAN node uses what the request gives for it, for what the text says. -/
 abbrev usesFlowIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.3.1.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ flowUseCases, c.covers x = true
@@ -291,14 +341,42 @@ def usesFlowIes.watch : Watch usesFlowIes where read := usesOf flowUseCases
 
 /-! ## NG-RAN node: the UE -/
 
-def ueStoreCases : List StoreCase := [
+/-- In the Core Network Assistance Information for RRC INACTIVE IE. -/
+def inAssistance (ie : String) : List String := ["Core Network Assistance Information for RRC INACTIVE", ie]
+/-- In the MDT Configuration-NR IE. The MDT Mode IE of the MDT Configuration-EUTRA IE is an OCTET STRING of another specification: what is in it cannot be found here. -/
+def inMdtNr (path : List String) : List String := "Trace Activation" :: "MDT Configuration" :: "MDT Configuration-NR" :: path
+/-- The same case for several IEs, or several messages. -/
+def storeAll (messages ies : List String) (when_ : List Circumstance) : List StoreCase := messages.flatMap fun m => ies.map fun i => ⟨m, [i], when_⟩
+def useAll (messages ies : List String) (purpose : String) (when_ : List Circumstance) : List UseCase := messages.flatMap fun m => ies.map fun i => ⟨m, [i], purpose, when_, none⟩
+/-- The IEs of the UE context whose content an INITIAL CONTEXT SETUP REQUEST or a UE CONTEXT MODIFICATION REQUEST gives, and that the node stores, or stores again, in both cases if it supports them. -/
+def storedInBoth : List String := ["Core Network Assistance Information for RRC INACTIVE", "RRC Inactive Transition Report Request", "SRVCC Operation Possible", "NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized",
+  "5G ProSe Authorized", "IAB Authorized", "Mobile IAB Authorized", "Network Controlled Repeater Authorized", "Time Synchronisation Assistance Information", "UE Slice Maximum Bit Rate List", "Aerial UE Subscription Information"]
+/-- The maximum bit rates for sidelink communication in network scheduled mode, with the service that each is for. -/
+def sidelinkRates : List (String × String) := [("NR UE Sidelink Aggregate Maximum Bit Rate", "NR V2X"), ("LTE UE Sidelink Aggregate Maximum Bit Rate", "LTE V2X"), ("NR A2X UE PC5 Aggregate Maximum Bit Rate", "NR A2X"), ("LTE A2X UE PC5 Aggregate Maximum Bit Rate", "LTE A2X"),
+  ("5G ProSe UE PC5 Aggregate Maximum Bit Rate", "5G ProSe")]
+
+/-- What the UE context management procedures (8.3) give to be stored. -/
+def contextStoreCases : List StoreCase :=
+  let first := contextSetup.request; let both := [first, modifyContext]
+  storeAll both ["UE Aggregate Maximum Bit Rate", "UE Security Capabilities"] [] ++ [⟨first, ["Security Key"], [.keysApply]⟩, ⟨modifyContext, ["Security Key"], [.noEmergencyFallback]⟩] ++
+  storeAll [first] ["Mobility Restriction List", "UE Radio Capability", "Index to RAT/Frequency Selection Priority"] [] ++
+  storeAll both storedInBoth [.supported] ++ storeAll both ("Ranging and Sidelink Positioning Service Information" :: sidelinkRates.map (·.1)) [.supported, .authorized] ++
+  storeAll [first] ["PC5 QoS Parameters", "A2X PC5 QoS Parameters", "5G ProSe PC5 QoS Parameters"] [.supported, .authorized] ++
+  (both.flatMap fun m => ["Paging Cause Indication for Voice Service", "PEIPS Assistance Information", "CN MT Communication Handling", "LP-WUSPS Assistance Information", "Further Extended UE Identity Index Value", "LP-WUS Disable Indication"].map fun i => ⟨m, inAssistance i, [.supported]⟩) ++
+  storeAll [first] ["Management Based MDT PLMN List", "Redirection for Voice EPS Fallback", "Enhanced Coverage Restriction", "UE Differentiation Information", "UE User Plane CIoT Support Indicator", "Partially Allowed NSSAI", "AMF UE NGAP ID 2"] [.supported] ++
+  [⟨first, inMdtNr ["Immediate MDT", "MDT Location Information"], [.supported]⟩, ⟨first, ["CE-mode-B Restricted"], [.supported, .coverageNotRestricted]⟩, ⟨modifyContext, ["New GUAMI"], []⟩, ⟨modifyContext, ["Management Based MDT PLMN Modification List"], [.supported]⟩] ++
+  storeAll [establishment, informationTransfer] ["UE Radio Capability", "S-NSSAI", "Allowed NSSAI"] [] ++ storeAll [establishment, informationTransfer] ["Partially Allowed NSSAI", "UE Differentiation Information"] [.supported] ++
+  [⟨establishment, ["NB-IoT UE Priority"], [.supported]⟩, ⟨informationTransfer, ["NB-IoT UE Priority"], []⟩, ⟨establishment, ["Enhanced Coverage Restriction"], [.supported]⟩, ⟨establishment, ["CE-mode-B Restricted"], [.supported, .coverageNotRestricted]⟩,
+    ⟨suspendResponse, ["Security Context"], []⟩, ⟨resumeResponse, ["Security Context"], []⟩]
+
+def ueStoreCases : List StoreCase := contextStoreCases ++ [
   ⟨setup.request, ["UE Aggregate Maximum Bit Rate"], []⟩, ⟨downlinkNas, ["UE Aggregate Maximum Bit Rate"], []⟩, ⟨setup.request, ["UE Slice Maximum Bit Rate List"], [.supported]⟩, ⟨downlinkNas, ["Mobility Restriction List"], []⟩,
   ⟨downlinkNas, ["SRVCC Operation Possible"], [.supported]⟩, ⟨downlinkNas, ["Enhanced Coverage Restriction"], [.supported]⟩, ⟨downlinkNas, ["UE Differentiation Information"], [.supported]⟩,
   ⟨downlinkNas, ["CE-mode-B Restricted"], [.supported, .coverageNotRestricted]⟩, ⟨downlinkNas, ["UE Radio Capability"], []⟩, ⟨downlinkNas, ["Partially Allowed NSSAI"], [.supported]⟩, ⟨downlinkNas, ["Mobile IAB Authorized"], [.supported]⟩]
 
 /-- The NG-RAN node stores in the UE context what the message gives about the UE, in the place of what it had. -/
 abbrev storesUeIes : Rule Storing where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "8.6.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ ueStoreCases, c.covers x = true
@@ -311,18 +389,58 @@ def storesUeIes.watch : Watch storesUeIes where read := storingsOf ueStoreCases
 
 /-- The CE-mode-B Restricted IE is stored only if neither the Enhanced Coverage Restriction IE nor the information stored is "restricted". -/
 abbrev coverageRestrictionPrevails : Rule Storing where
-  sources := [⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.message = "DOWNLINK NAS TRANSPORT" ∧ x.path = ["CE-mode-B Restricted"] ∧ Circumstance.coverageNotRestricted ∉ x.holds
+  applies x := x.message ∈ ["DOWNLINK NAS TRANSPORT", "INITIAL CONTEXT SETUP REQUEST", "CONNECTION ESTABLISHMENT INDICATION"] ∧ x.path = ["CE-mode-B Restricted"] ∧ Circumstance.coverageNotRestricted ∉ x.holds
   demands x := x.stored ≠ some x.received
   respected := ⟨downlinkNas, ["CE-mode-B Restricted"], [.supported], word "CE-mode-B Restricted" "restricted", none⟩
   broken := ⟨downlinkNas, ["CE-mode-B Restricted"], [.supported], word "CE-mode-B Restricted" "restricted", some (word "CE-mode-B Restricted" "restricted")⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def coverageRestrictionPrevails.watch : Watch coverageRestrictionPrevails where read := storingsOf [⟨downlinkNas, ["CE-mode-B Restricted"], []⟩]
+def coverageRestrictionPrevails.watch : Watch coverageRestrictionPrevails where read := storingsOf (storeAll [downlinkNas, contextSetup.request, establishment] ["CE-mode-B Restricted"] [])
 
-def ueUseCases : List UseCase := [
+/-- What the UE context management procedures (8.3) give to be used. The UE Radio Capability for Paging in the Core Network Assistance Information of an INITIAL CONTEXT SETUP REQUEST is first updated: see `actsOnContextRequest`. -/
+def contextUseCases : List UseCase :=
+  let first := contextSetup.request; let both := [first, modifyContext]; let assistance := "Core Network Assistance Information for RRC INACTIVE"
+  let ofAssistance (ie purpose : String) (when_ : List Circumstance := []) : List UseCase := both.map fun m => ⟨m, inAssistance ie, purpose, .supported :: when_, none⟩
+  -- both requests
+  [⟨first, ["UE Aggregate Maximum Bit Rate"], "Non-GBR QoS flows", [], none⟩, ⟨modifyContext, ["UE Aggregate Maximum Bit Rate"], "all Non-GBR QoS flows", [], none⟩,
+    ⟨first, ["Index to RAT/Frequency Selection Priority"], "TS 23.501", [], none⟩, ⟨modifyContext, ["Index to RAT/Frequency Selection Priority"], "TS 23.501", [.supported], none⟩,
+    ⟨first, ["Security Key"], "security of the UE", [.securityNeeded, .keysApply], none⟩, ⟨modifyContext, ["Security Key"], "AS key re-keying", [.noEmergencyFallback], none⟩, ⟨modifyContext, ["UE Security Capabilities"], "security with the received keys", [], none⟩] ++
+  useAll both [assistance] "RRC_INACTIVE state decision and RNA configuration" [.supported] ++ useAll both [assistance] "RAN paging" [.supported] ++
+  ofAssistance "UE Specific DRX" "RAN paging" ++ ofAssistance "MICO Mode Indication" "UE configured with MICO mode" ++ ofAssistance "Expected UE Behaviour" "UE RRC state transition decision" ++ ofAssistance "E-UTRA Paging eDRX Information" "configuration of the RAN paging" ++
+  ofAssistance "Extended UE Identity Index Value" "RAN paging" [.noFurtherExtendedIndex] ++ [⟨modifyContext, inAssistance "UE Radio Capability for Paging", "RAN paging", [.supported], none⟩] ++ ofAssistance "MICO All PLMN" "registration area of the UE is the full PLMN" ++
+  ofAssistance "NR Paging eDRX Information" "configuration of the RAN paging" ++ ofAssistance "Paging Cause Indication for Voice Service" "TS 38.300" ++ ofAssistance "PEIPS Assistance Information" "paging subgrouping" ++
+  ofAssistance "Hashed UE Identity Index Value" "start point of the PTW" ++ ofAssistance "LP-WUSPS Assistance Information" "LP-WUS paging subgrouping" ++ ofAssistance "Further Extended UE Identity Index Value" "TS 38.304" ++ ofAssistance "LP-WUS Disable Indication" "disabling LP-WUS" ++
+  useAll both ["SRVCC Operation Possible"] "TS 23.216" [.supported] ++ useAll both ["IAB Authorized"] "TS 38.401" [.supported] ++ useAll both ["PC5 QoS Parameters"] "TS 23.287" [.supported, .authorized] ++ useAll both ["A2X PC5 QoS Parameters"] "TS 23.256" [.supported, .authorized] ++
+  useAll both ["5G ProSe PC5 QoS Parameters"] "TS 23.304" [.supported, .authorized] ++ (sidelinkRates.flatMap fun (i, service) => useAll both [i] (service ++ " sidelink communication in network scheduled mode") [.supported, .authorized]) ++
+  useAll both ["UE Radio Capability ID", "Time Synchronisation Assistance Information"] "TS 23.501" [.supported] ++ useAll both ["UE Radio Capability ID"] "TS 23.502" [.supported] ++ useAll both ["QMC Configuration Information"] "QoE management" [.supported] ++
+  useAll both ["UE Slice Maximum Bit Rate List"] "each S-NSSAI" [.supported] ++ useAll both ["Aerial UE Subscription Information"] "TS 38.300" [.supported] ++
+  -- INITIAL CONTEXT SETUP REQUEST
+  useAll [first] ["Mobility Restriction List"] "target of a mobility action" [] ++ useAll [first] ["Mobility Restriction List"] "selection of an SCG" [] ++ useAll [first] ["Mobility Restriction List"] "assignment of RNAs" [] ++
+  useAll [first] ["5G ProSe Authorized"] "5G ProSe sidelink communication in network scheduled mode" [.supported] ++ useAll [first] ["Mobile IAB Authorized"] "mobile IAB-MT" [.supported] ++
+  [⟨first, inMdtNr ["Immediate MDT", "MDT Location Information"], "requested MDT session", [.supported], none⟩, ⟨first, inMdtNr ["PNI-NPN Area Scope of MDT"], "MDT area scope in PNI-NPN areas", [.supported, .otherAreaScope], none⟩,
+    ⟨first, inMdtNr ["PNI-NPN Based MDT"], "MDT area scope in PNI-NPN areas", [.supported, .pniNpnAreaScope], none⟩, ⟨first, inMdtNr ["Network Slice Area Scope of MDT"], "MDT area scope", [.supported, .notLoggedMdtOnly], none⟩] ++
+  (["Immediate MDT", "Logged MDT"].flatMap fun mode => ["Bluetooth Measurement Configuration", "WLAN Measurement Configuration", "Sensor Measurement Configuration"].map fun i => ⟨first, inMdtNr [mode, i], "MDT Configuration", [.supported], none⟩) ++
+  useAll [first] ["Redirection for Voice EPS Fallback"] "decision of EPS fallback for voice" [.supported] ++ useAll [first] ["UE User Plane CIoT Support Indicator"] "UE supports User Plane CIoT 5GS Optimisation" [.supported] ++
+  useAll [first] ["Management Based MDT PLMN List"] "selection of the UE for management based MDT" [.supported] ++ useAll [first] ["AMF UE NGAP ID 2"] "subsequent Xn handovers" [.supported] ++
+  useAll [first] ["Extended Connected Time", "UE Radio Capability for Paging"] "TS 23.501" [.supported] ++ useAll [first] ["AMF UE NGAP ID", "RAN UE NGAP ID"] "identification of the logical connection" [] ++
+  -- UE CONTEXT MODIFICATION REQUEST
+  [⟨modifyContext, ["Mobile IAB Authorized"], "no UE served by the mobile IAB node", [.supported, .mobileIabMt], some "not authorized"⟩] ++ useAll [modifyContext] ["QMC Deactivation"] "deactivation of QMC configurations" [.supported] ++
+  useAll [modifyContext] ["Management Based MDT PLMN Modification List"] "selection of the UE for management based MDT" [.supported] ++ useAll [modifyContext] ["Network Controlled Repeater Authorized"] "configuring UE information" [.supported] ++
+  -- INITIAL CONTEXT SETUP REQUEST, CONNECTION ESTABLISHMENT INDICATION and UE INFORMATION TRANSFER
+  useAll [first, establishment] ["Enhanced Coverage Restriction"] "TS 23.501" [.supported] ++ useAll [first, establishment] ["CE-mode-B Restricted"] "TS 23.501" [.supported, .coverageNotRestricted] ++
+  useAll [first, establishment] ["Old AMF"] "AMF from which the connection was redirected" [.noExtendedOldAmf] ++ useAll [first, establishment] ["Extended Old AMF"] "AMF from which the connection was redirected" [.supported] ++
+  useAll [first, establishment, informationTransfer] ["Masked IMEISV"] "characteristics of the UE" [.supported] ++ useAll [first, establishment, informationTransfer] ["UE Differentiation Information", "Partially Allowed NSSAI"] "TS 23.501" [.supported] ++
+  useAll [first, establishment, informationTransfer] ["Partially Allowed NSSAI"] "partially allowed network slices" [.supported] ++
+  useAll [establishment, informationTransfer] ["S-NSSAI", "Allowed NSSAI"] "TS 23.501" [] ++ useAll [establishment] ["UE Radio Capability ID", "NB-IoT UE Priority"] "TS 23.501" [.supported] ++ useAll [establishment] ["UE Radio Capability ID"] "TS 23.502" [.supported] ++
+  useAll [establishment] ["UE Radio Capability"] "TS 38.300" [] ++ useAll [informationTransfer] ["UE Radio Capability", "NB-IoT UE Priority"] "TS 23.501" [] ++ useAll [establishment] ["DL CP Security Information"] "forwarding to the UE" [] ++
+  [⟨establishment, ["End Indication"], "no further NAS PDUs", [], some "no further data"⟩] ++
+  -- UE CONTEXT RESUME RESPONSE and RAN PAGING REQUEST
+  useAll [resumeResponse] ["Security Context"] "next suspend, resume or handover" [] ++ useAll [resumeResponse] ["Extended Connected Time"] "TS 23.501" [.supported] ++ useAll [ranPaging] ["Paging Policy Differentiation", "DL Signalling"] "RAN paging" [.supported]
+
+def ueUseCases : List UseCase := contextUseCases ++ [
   ⟨setup.request, ["UE Aggregate Maximum Bit Rate"], "all Non-GBR QoS flows", [], none⟩, ⟨downlinkNas, ["UE Aggregate Maximum Bit Rate"], "all Non-GBR QoS flows", [], none⟩, ⟨setup.request, ["UE Slice Maximum Bit Rate List"], "each S-NSSAI", [.supported], none⟩,
   ⟨downlinkNas, ["Mobility Restriction List"], "target of a mobility action", [], none⟩, ⟨downlinkNas, ["Mobility Restriction List"], "selection of an SCG", [], none⟩, ⟨downlinkNas, ["Mobility Restriction List"], "assignment of RNAs", [], none⟩,
   ⟨downlinkNas, ["Index to RAT/Frequency Selection Priority"], "TS 23.501", [.supported], none⟩,
@@ -336,7 +454,7 @@ def ueUseCases : List UseCase := [
 
 /-- The NG-RAN node uses what the message gives about the UE, for what the text says. -/
 abbrev usesUeIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "9.2.5.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.14.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.5.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ ueUseCases, c.covers x = true
@@ -349,28 +467,75 @@ def usesUeIes.watch : Watch usesUeIes where read := usesOf ueUseCases
 
 /-- The Old AMF IE is ignored if the Extended Old AMF IE is present. -/
 abbrev extendedOldAmfPrevails : Rule Use where
-  sources := [⟨"38.413", "9.2.5.2"⟩]
+  sources := [⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.11"⟩, ⟨"38.413", "9.2.5.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.message = "DOWNLINK NAS TRANSPORT" ∧ x.path = ["Old AMF"] ∧ Circumstance.noExtendedOldAmf ∉ x.holds
+  applies x := x.message ∈ ["DOWNLINK NAS TRANSPORT", "INITIAL CONTEXT SETUP REQUEST", "CONNECTION ESTABLISHMENT INDICATION"] ∧ x.path = ["Old AMF"] ∧ Circumstance.noExtendedOldAmf ∉ x.holds
   demands x := x.used = none
   respected := ⟨downlinkNas, ["Old AMF"], [], word "Old AMF" "AMF2", "AMF from which the connection was redirected", none⟩
   broken := ⟨downlinkNas, ["Old AMF"], [], word "Old AMF" "AMF2", "AMF from which the connection was redirected", some (word "Old AMF" "AMF2")⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def extendedOldAmfPrevails.watch : Watch extendedOldAmfPrevails where read := usesOf [⟨downlinkNas, ["Old AMF"], "AMF from which the connection was redirected", [], none⟩]
+def extendedOldAmfPrevails.watch : Watch extendedOldAmfPrevails where read := usesOf (useAll [downlinkNas, contextSetup.request, establishment] ["Old AMF"] "AMF from which the connection was redirected" [])
+
+/-- An IE that the NG-RAN node ignores, whatever it would use it for, in all circumstances or unless this one holds.
+From: 38.413 8.3.1.2, 38.413 8.3.1.4, 38.413 9.2.2 -/
+structure IgnoreCase where
+  message : String
+  path : List String
+  unless_ : Option Circumstance := none
+deriving DecidableEq
+
+def IgnoreCase.covers (c : IgnoreCase) (x : Use) : Bool := c.message == x.message && c.path == x.path && !c.unless_.any x.holds.contains
+
+def ignoreCases : List IgnoreCase :=
+  let first := contextSetup.request; let both := [first, modifyContext]
+  [⟨first, ["Security Key"], some .keysApply⟩, ⟨first, ["Trace Activation", "Interfaces to Trace"], some .notMdtOnly⟩, ⟨first, ["Trace Activation", "Trace Depth"], some .notMdtOnly⟩,
+    ⟨first, inMdtNr ["PNI-NPN Area Scope of MDT"], some .otherAreaScope⟩, ⟨first, inMdtNr ["Network Slice Area Scope of MDT"], some .notLoggedMdtOnly⟩] ++
+  (both.flatMap fun m => [⟨m, inAssistance "TAI List for RRC Inactive", some .noMicoAllPlmn⟩, ⟨m, inAssistance "Extended UE Identity Index Value", some .noFurtherExtendedIndex⟩]) ++
+  (both.flatMap fun m => authorizedBy.map fun (i, _) => ⟨m, [i], some .authorized⟩) ++
+  ["S-NSSAI", "Allowed NSSAI", "Partially Allowed NSSAI"].map fun i => ⟨amfRelocation, [i], none⟩
+
+/-- The NG-RAN node ignores: the Security Key IE if the UE only has the EIA0 or NIA0 algorithm and the node allows it; what to trace and how deep, for MDT only; the PNI-NPN Area Scope of MDT IE if the Area Scope of MDT IE is "PNI-NPN Based MDT" or "PLMN wide";
+the Network Slice Area Scope of MDT IE for "Logged MDT only"; the TAI List for RRC Inactive IE with the MICO All PLMN IE; the Extended UE Identity Index Value IE with the Further Extended one; what applies only to a UE authorized for a service, if it is not;
+the network slices of an AMF CP RELOCATION INDICATION. -/
+abbrev ignoresContextIes : Rule Use where
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.12"⟩, ⟨"38.413", "9.3.1.15"⟩, ⟨"38.413", "9.3.1.169"⟩]
+  strength := .must
+  actors := ["NG-RAN node"]
+  applies x := ∃ c ∈ ignoreCases, c.covers x = true
+  demands x := x.used = none
+  respected := ⟨amfRelocation, ["S-NSSAI"], [], slice1, "TS 23.501", none⟩
+  broken := ⟨contextSetup.request, ["Security Key"], [.securityNeeded], num "Security Key" 1, "security of the UE", some (num "Security Key" 1)⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def ignoresContextIes.watch : Watch ignoresContextIes where
+  read := observe fun m => match m.telling "uses" with
+    | none => []
+    | some (n, a) =>
+      let mine := ignoreCases.filter fun c => some (c.path.getLastD "") == a.ies.head?.map (·.name)
+      let others := ueUseCases.filter fun c => c.purpose == a.detail && some (c.path.getLastD "") == a.ies.head?.map (·.name)
+      if mine.isEmpty then [] else match m.received n false a (mine.map (fun c => (c.message, c.path)) ++ others.map fun c => (c.message, c.path)) with
+        | none => []
+        | some (s, path, i) => [⟨s.message.name, path, m.circumstances n s path a.session a.flow, i, a.detail, if a.yes then a.ies.head? else none⟩]
 
 /-! ## NG-RAN node: what it may use -/
 
 def permittedUseCases : List UseCase :=
   let whole := "whether the setup is performed unconditionally and immediately"; let arp (x : String) := inSetupFlow (qos ["Allocation and Retention Priority", x])
-  ([setup.request, release.request, modify.request, downlinkNas].map fun m => ⟨m, ["RAN Paging Priority"], "priority for paging in RRC_INACTIVE", [], none⟩) ++
+  ([setup.request, release.request, modify.request, modifyContext, downlinkNas].map fun m => ⟨m, ["RAN Paging Priority"], "priority for paging in RRC_INACTIVE", [], none⟩) ++
   [⟨setup.request, inSetupFlow (qos ["Additional QoS Flow Information"]), "DRB allocation", [], none⟩, ⟨setup.request, arp "Priority Level", whole, [], none⟩, ⟨setup.request, arp "Pre-emption Capability", whole, [], none⟩, ⟨setup.request, arp "Pre-emption Vulnerability", whole, [], none⟩,
-    ⟨setup.request, inSetup ["Redundant PDU Session Information", "PDU Session Pair ID"], "identifying the paired PDU sessions", [], none⟩, ⟨downlinkNas, ["Target NSSAI Information"], "TS 23.501", [], none⟩]
+    ⟨setup.request, inSetup ["Redundant PDU Session Information", "PDU Session Pair ID"], "identifying the paired PDU sessions", [], none⟩, ⟨downlinkNas, ["Target NSSAI Information"], "TS 23.501", [], none⟩,
+    ⟨contextSetup.request, ["Target NSSAI Information"], "TS 23.501", [], none⟩, ⟨contextSetup.request, ["CN Assisted RAN Parameters Tuning"], "TS 23.501", [], none⟩, ⟨modifyContext, ["CN Assisted RAN Parameters Tuning"], "TS 23.501", [], none⟩,
+    ⟨modifyContext, ["Emergency Fallback Indicator", "Emergency Service Target CN"], "mobility actions for emergency service fallback", [.supported], none⟩,
+    ⟨contextSetup.request, inMdtNr ["Signalling Based MDT PLMN List"], "propagation of the MDT Configuration", [], none⟩,
+    ⟨contextSetup.request, ["Trace Activation", "MDT Configuration", "MDT Configuration-EUTRA", "Signalling Based MDT PLMN List"], "propagation of the MDT Configuration", [], none⟩] ++
+  [contextSetup.request, modifyContext].map fun m => ⟨m, ["QMC Configuration Information", "UE Application Layer Measurement Information List", "UE Application Layer Measurement Configuration Information", "Assistance Information for QoE Measurement"],
+    "reporting of application layer measurement when overloaded", [], none⟩
 
 /-- The NG-RAN node may use these IEs, for what the text says. -/
 abbrev mayUseIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
   strength := .may
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ permittedUseCases, c.covers x = true
@@ -389,11 +554,15 @@ def amfUseCases : List UseCase :=
     ⟨initialUe, ["Source to Target AMF Information Reroute"], "TS 23.502", [], none⟩, ⟨initialUe, ["IAB Node Indication"], "related to an IAB node", [], none⟩, ⟨initialUe, ["Mobile IAB Node Indication"], "related to a mobile IAB-node", [], none⟩,
     ⟨initialUe, ["CE-mode-B Support Indicator"], "extended NAS timer settings", [.supported], some "supported"⟩, ⟨initialUe, ["LTE-M Indication"], "TS 23.501", [.supported], none⟩,
     ⟨initialUe, ["EDT Session"], "EDT session initiated by the UE", [.supported, .ngEnb], some "true"⟩, ⟨initialUe, ["NPN Access Information"], "cell and PLMN of the first NAS message", [.supported, .pniNpn], none⟩,
-    ⟨initialUe, ["NPN Access Information"], "TS 23.501", [.supported, .pniNpn], none⟩, ⟨initialUe, ["RedCap Indication"], "TS 23.501", [.supported], none⟩, ⟨initialUe, ["eRedCap Indication"], "TS 23.501", [.supported], none⟩]
+    ⟨initialUe, ["NPN Access Information"], "TS 23.501", [.supported, .pniNpn], none⟩, ⟨initialUe, ["RedCap Indication"], "TS 23.501", [.supported], none⟩, ⟨initialUe, ["eRedCap Indication"], "TS 23.501", [.supported], none⟩,
+    ⟨releaseRequest, ["PDU Session Resource List"], "TS 23.502", [], none⟩, ⟨releaseRequest, ["GW Context Release Indication"], "UE context may be released", [.supported], none⟩, ⟨releaseComplete, ["PDU Session Resource List"], "TS 23.502", [], none⟩,
+    ⟨releaseComplete, ["User Location Information"], "TS 23.502", [], none⟩, ⟨inactiveReport, ["RRC State"], "actions for the RRC state", [], none⟩, ⟨ranRelocation, ["UL CP Security Information"], "authentication of the request", [], none⟩,
+    ⟨resumeRequest, ["Suspend Request Indication"], "immediate transition to RRC IDLE with Suspend", [.supported], none⟩, ⟨mtRequest, ["HLCom Activate", "NR Paging Long eDRX Information for RRC INACTIVE"], "MT communication handling", [], none⟩] ++
+  useAll [suspendRequest, resumeRequest] ["User Location Information"] "TS 23.501" [.supported] ++ useAll [releaseComplete, suspendRequest, resumeRequest] ["Paging Assistance Data for CE Capable UE"] "subsequent paging" [.supported]
 
 /-- The AMF uses what the NG-RAN node sends, for what the text says. -/
 abbrev amfUsesIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.6.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.6.1.2"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := ∃ c ∈ amfUseCases, c.covers x = true
@@ -403,6 +572,37 @@ abbrev amfUsesIes : Rule Use where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def amfUsesIes.watch : Watch amfUsesIes where read := usesOf amfUseCases
+
+def recommendedCells : String := "Information on Recommended Cells and RAN Nodes for Paging"
+def amfStoreCases : List StoreCase := storeAll [releaseComplete, suspendRequest, resumeRequest] [recommendedCells, "Paging Assistance Data for CE Capable UE"] [.supported]
+
+/-- The AMF stores what the NG-RAN node gives for paging when it releases, suspends or resumes the UE context. -/
+abbrev amfStoresIes : Rule Storing where
+  sources := [⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := ∃ c ∈ amfStoreCases, c.covers x = true
+  demands x := x.stored = some x.received
+  respected := ⟨releaseComplete, [recommendedCells], [.supported], num recommendedCells 1, some (num recommendedCells 1)⟩
+  broken := ⟨suspendRequest, [recommendedCells], [.supported], num recommendedCells 1, none⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def amfStoresIes.watch : Watch amfStoresIes where read := storingsOf amfStoreCases
+
+def amfPermittedCases : List UseCase := useAll [releaseComplete, suspendRequest, resumeRequest] [recommendedCells] "subsequent paging" []
+
+/-- The AMF may use the recommended cells and RAN nodes for subsequent paging. -/
+abbrev amfMayUseIes : Rule Use where
+  sources := [⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩]
+  strength := .may
+  actors := ["AMF"]
+  applies x := ∃ c ∈ amfPermittedCases, c.covers x = true
+  demands x := x.used = some x.received
+  respected := ⟨releaseComplete, [recommendedCells], [], num recommendedCells 1, "subsequent paging", some (num recommendedCells 1)⟩
+  broken := ⟨releaseComplete, [recommendedCells], [], num recommendedCells 1, "subsequent paging", none⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def amfMayUseIes.watch : Watch amfMayUseIes where read := usesOf amfPermittedCases
 
 /-! ## SMF -/
 
@@ -416,11 +616,12 @@ def smfUseCases : List UseCase :=
     ⟨release.response, inOk release rat, "TS 23.502", [], none⟩, ⟨modify.response, inOk modify rat, "TS 23.502", [], none⟩, ⟨indication.request, inAsked rat, "TS 23.502", [], none⟩,
     ⟨notify.request, [notify.list, notify.transfer, rat], "TS 23.502", [], none⟩, ⟨notify.request, [notify.failedList, notify.failedTransfer, rat], "TS 23.502", [], none⟩,
     ⟨modify.response, inOk modify "User Plane Failure Indication Report", "TS 23.527", [.supported], none⟩,
-    ⟨notify.request, [notify.failedList, notify.failedTransfer, "User Plane Error Indicator"], "release due to a GTP-U Error Indication", [.supported], some "GTP-U Error Indication Received"⟩]
+    ⟨notify.request, [notify.failedList, notify.failedTransfer, "User Plane Error Indicator"], "release due to a GTP-U Error Indication", [.supported], some "GTP-U Error Indication Received"⟩,
+    ⟨releaseComplete, ["PDU Session Resource List", release.okTransfer, rat], "TS 23.502", [], none⟩, ⟨suspendRequest, ["PDU Session Resource Suspend List", "UE Context Suspend Request Transfer", "Suspend Indicator"], "PDU session considered as suspended", [.supported], none⟩]
 
 /-- The SMF uses what the NG-RAN node sends it through the AMF, for what the text says. -/
 abbrev smfUsesIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.11.2"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := ∃ c ∈ smfUseCases, c.covers x = true
@@ -455,9 +656,11 @@ abbrev smfTakesNewValues : Rule Use where
 def smfTakesNewValues.watch : Watch smfTakesNewValues where read := usesOf smfAddressCases true
 
 /-! Every purpose used here is listed in the vocabulary, for this IE. -/
-example : ∀ c ∈ sessionUseCases ++ flowUseCases ++ ueUseCases ++ permittedUseCases ++ amfUseCases ++ smfUseCases ++ smfAddressCases, (purposes.any fun (p, l) => p == c.purpose && l.contains (c.path.getLastD "")) = true := by decide +kernel
+example : ∀ c ∈ sessionUseCases ++ flowUseCases ++ ueUseCases ++ permittedUseCases ++ amfUseCases ++ amfPermittedCases ++ smfUseCases ++ smfAddressCases, (purposes.any fun (p, l) => p == c.purpose && l.contains (c.path.getLastD "")) = true := by decide +kernel
 /-! So is every IE that a node has to support for one of these cases. -/
-example : ((sessionUseCases ++ flowUseCases ++ ueUseCases ++ permittedUseCases ++ amfUseCases ++ smfUseCases ++ smfAddressCases).all fun c => !c.when_.contains .supported || supportable.any (·.2.contains (supportName c.path))) = true := by decide +kernel
-example : ((sessionStoreCases ++ flowStoreCases ++ ueStoreCases).all fun c => !c.when_.contains .supported || supportable.any (·.2.contains (supportName c.path))) = true := by decide +kernel
+example : ((sessionUseCases ++ flowUseCases ++ ueUseCases ++ permittedUseCases ++ amfUseCases ++ amfPermittedCases ++ smfUseCases ++ smfAddressCases).all fun c => !c.when_.contains .supported || supportable.any (·.2.contains (supportName c.path))) = true := by decide +kernel
+example : ((sessionStoreCases ++ flowStoreCases ++ ueStoreCases ++ amfStoreCases).all fun c => !c.when_.contains .supported || supportable.any (·.2.contains (supportName c.path))) = true := by decide +kernel
+
+example : (ignoreCases.all fun c => purposes.any (·.2.contains (c.path.getLastD "")) || c.message == amfRelocation) = true := by decide +kernel
 
 end FiveG.Ngap

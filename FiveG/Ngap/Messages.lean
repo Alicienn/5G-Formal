@@ -1,11 +1,11 @@
 import FiveG.Ngap.State
 
-/-! The messages of PDU session management and of the transport of NAS messages (38.413 9.2.1, 9.2.5), and who sends them. -/
+/-! The messages of PDU session management, of UE context management and of the transport of NAS messages (38.413 9.2.1, 9.2.2, 9.2.5), and who sends them. -/
 namespace FiveG.Ngap
 
-/-! ## The tables of 9.2.1 and 9.2.5 -/
+/-! ## The tables of 9.2.1, 9.2.2 and 9.2.5 -/
 
-/-- A row of the table of a message. `path`: the IE, or the list and then the IE in each of its items. `mandatory`: M, or a list with range 1. `criticality`: the Assigned Criticality, `none` when it is "-". `isList`: a list of PDU sessions, with 1 to 256 items.
+/-- A row of the table of a message. `path`: the IE, or the list and then the IE in each of its items; a CHOICE by its name, and then what is in one of its alternatives by the alternative and the IE. `mandatory`: M, or a list with range 1. `criticality`: the Assigned Criticality, `none` when it is "-". `isList`: a list of PDU sessions, with 1 to 256 items.
 From: 38.413 9.1 -/
 structure IeRow where
   path : List String
@@ -15,7 +15,7 @@ structure IeRow where
 deriving DecidableEq
 
 /-- The table of a message, with its direction.
-From: 38.413 9.2.1, 38.413 9.2.5 -/
+From: 38.413 9.2.1, 38.413 9.2.2, 38.413 9.2.5 -/
 structure MessageTable where
   name : String
   source : String
@@ -72,19 +72,113 @@ def nonDeliveryTable : MessageTable := ⟨"NAS NON DELIVERY INDICATION", "NG-RAN
 def rerouteTable : MessageTable := ⟨"REROUTE NAS REQUEST", "AMF", "NG-RAN node",
   [must_ "Message Type" .reject, must_ "RAN UE NGAP ID" .reject, may_ "AMF UE NGAP ID" .ignore, must_ "NGAP Message" .reject, must_ "AMF Set ID" .reject, may_ "Allowed NSSAI" .reject, may_ "Source to Target AMF Information Reroute" .ignore, may_ "Partially Allowed NSSAI" .ignore]⟩
 
+def contextSetupRequestTable : MessageTable := ⟨"INITIAL CONTEXT SETUP REQUEST", "AMF", "NG-RAN node",
+  heads_ .reject .reject ++ [may_ "Old AMF" .reject, may_ "UE Aggregate Maximum Bit Rate" .reject, may_ "Core Network Assistance Information for RRC INACTIVE" .ignore, must_ "GUAMI" .reject] ++
+    sessions_ "PDU Session Resource Setup Request List" "PDU Session Resource Setup Request Transfer" false .reject ++ [⟨["PDU Session Resource Setup Request List", "PDU Session NAS-PDU"], false, none, false⟩,
+    ⟨["PDU Session Resource Setup Request List", "S-NSSAI"], true, none, false⟩, ⟨["PDU Session Resource Setup Request List", "PDU Session Expected UE Activity Behaviour"], false, some .ignore, false⟩,
+    must_ "Allowed NSSAI" .reject, must_ "UE Security Capabilities" .reject, must_ "Security Key" .reject, may_ "Trace Activation" .ignore, may_ "Mobility Restriction List" .ignore, may_ "UE Radio Capability" .ignore,
+    may_ "Index to RAT/Frequency Selection Priority" .ignore, may_ "Masked IMEISV" .ignore, may_ "NAS-PDU" .ignore, may_ "Emergency Fallback Indicator" .reject, may_ "RRC Inactive Transition Report Request" .ignore,
+    may_ "UE Radio Capability for Paging" .ignore, may_ "Redirection for Voice EPS Fallback" .ignore, may_ "Location Reporting Request Type" .ignore, may_ "CN Assisted RAN Parameters Tuning" .ignore,
+    may_ "SRVCC Operation Possible" .ignore, may_ "IAB Authorized" .ignore, may_ "Enhanced Coverage Restriction" .ignore, may_ "Extended Connected Time" .ignore, may_ "UE Differentiation Information" .ignore,
+    may_ "NR V2X Services Authorized" .ignore, may_ "LTE V2X Services Authorized" .ignore, may_ "NR UE Sidelink Aggregate Maximum Bit Rate" .ignore, may_ "LTE UE Sidelink Aggregate Maximum Bit Rate" .ignore,
+    may_ "PC5 QoS Parameters" .ignore, may_ "CE-mode-B Restricted" .ignore, may_ "UE User Plane CIoT Support Indicator" .ignore, may_ "RG Level Wireline Access Characteristics" .ignore,
+    may_ "Management Based MDT PLMN List" .ignore, may_ "UE Radio Capability ID" .reject, may_ "Time Synchronisation Assistance Information" .ignore, may_ "QMC Configuration Information" .ignore,
+    may_ "Target NSSAI Information" .ignore, may_ "UE Slice Maximum Bit Rate List" .ignore, may_ "5G ProSe Authorized" .ignore, may_ "5G ProSe UE PC5 Aggregate Maximum Bit Rate" .ignore,
+    may_ "5G ProSe PC5 QoS Parameters" .ignore, may_ "Network Controlled Repeater Authorized" .ignore, may_ "Aerial UE Subscription Information" .ignore, may_ "NR A2X Services Authorized" .ignore,
+    may_ "LTE A2X Services Authorized" .ignore, may_ "NR A2X UE PC5 Aggregate Maximum Bit Rate" .ignore, may_ "LTE A2X UE PC5 Aggregate Maximum Bit Rate" .ignore, may_ "A2X PC5 QoS Parameters" .ignore,
+    may_ "Mobile IAB Authorized" .ignore, may_ "Partially Allowed NSSAI" .ignore, may_ "Ranging and Sidelink Positioning Service Information" .ignore, may_ "Extended Old AMF" .ignore, may_ "AMF UE NGAP ID 2" .ignore]⟩
+def contextSetupResponseTable : MessageTable := ⟨"INITIAL CONTEXT SETUP RESPONSE", "NG-RAN node", "AMF",
+  heads_ .reject .ignore ++ sessions_ "PDU Session Resource Setup Response List" "PDU Session Resource Setup Response Transfer" false .ignore ++
+    sessions_ "PDU Session Resource Failed to Setup List" "PDU Session Resource Setup Unsuccessful Transfer" false .ignore ++ [may_ "Criticality Diagnostics" .ignore]⟩
+def contextSetupFailureTable : MessageTable := ⟨"INITIAL CONTEXT SETUP FAILURE", "NG-RAN node", "AMF",
+  heads_ .reject .ignore ++ sessions_ "PDU Session Resource Failed to Setup List" "PDU Session Resource Setup Unsuccessful Transfer" false .ignore ++ [must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def contextReleaseRequestTable : MessageTable := ⟨"UE CONTEXT RELEASE REQUEST", "NG-RAN node", "AMF",
+  heads_ .ignore .reject ++ [⟨["PDU Session Resource List"], false, some .reject, true⟩, ⟨["PDU Session Resource List", "PDU Session ID"], true, none, false⟩, must_ "Cause" .ignore,
+    may_ "GW Context Release Indication" .reject]⟩
+def contextReleaseCommandTable : MessageTable := ⟨"UE CONTEXT RELEASE COMMAND", "AMF", "NG-RAN node",
+  [must_ "Message Type" .reject, must_ "UE NGAP IDs" .reject, ⟨["UE NGAP ID pair", "AMF UE NGAP ID"], true, none, false⟩, ⟨["UE NGAP ID pair", "RAN UE NGAP ID"], true, none, false⟩, must_ "Cause" .ignore]⟩
+def contextReleaseCompleteTable : MessageTable := ⟨"UE CONTEXT RELEASE COMPLETE", "NG-RAN node", "AMF",
+  heads_ .reject .ignore ++ [may_ "User Location Information" .ignore, may_ "Information on Recommended Cells and RAN Nodes for Paging" .ignore, ⟨["PDU Session Resource List"], false, some .reject, true⟩,
+    ⟨["PDU Session Resource List", "PDU Session ID"], true, none, false⟩, ⟨["PDU Session Resource List", "PDU Session Resource Release Response Transfer"], false, some .ignore, false⟩, may_ "Criticality Diagnostics" .ignore,
+    may_ "Paging Assistance Data for CE Capable UE" .ignore]⟩
+def contextModificationRequestTable : MessageTable := ⟨"UE CONTEXT MODIFICATION REQUEST", "AMF", "NG-RAN node",
+  heads_ .reject .reject ++ [may_ "RAN Paging Priority" .ignore, may_ "Security Key" .reject, may_ "Index to RAT/Frequency Selection Priority" .ignore, may_ "UE Aggregate Maximum Bit Rate" .ignore,
+    may_ "UE Security Capabilities" .reject, may_ "Core Network Assistance Information for RRC INACTIVE" .ignore, may_ "Emergency Fallback Indicator" .reject, may_ "New AMF UE NGAP ID" .reject,
+    may_ "RRC Inactive Transition Report Request" .ignore, may_ "New GUAMI" .reject, may_ "CN Assisted RAN Parameters Tuning" .ignore, may_ "SRVCC Operation Possible" .ignore, may_ "IAB Authorized" .ignore,
+    may_ "NR V2X Services Authorized" .ignore, may_ "LTE V2X Services Authorized" .ignore, may_ "NR UE Sidelink Aggregate Maximum Bit Rate" .ignore, may_ "LTE UE Sidelink Aggregate Maximum Bit Rate" .ignore,
+    may_ "PC5 QoS Parameters" .ignore, may_ "UE Radio Capability ID" .reject, may_ "RG Level Wireline Access Characteristics" .ignore, may_ "Time Synchronisation Assistance Information" .ignore,
+    may_ "QMC Configuration Information" .ignore, may_ "QMC Deactivation" .ignore, may_ "UE Slice Maximum Bit Rate List" .ignore, may_ "Management Based MDT PLMN Modification List" .ignore, may_ "5G ProSe Authorized" .ignore,
+    may_ "5G ProSe UE PC5 Aggregate Maximum Bit Rate" .ignore, may_ "5G ProSe PC5 QoS Parameters" .ignore, may_ "Network Controlled Repeater Authorized" .ignore, may_ "Aerial UE Subscription Information" .ignore,
+    may_ "NR A2X Services Authorized" .ignore, may_ "LTE A2X Services Authorized" .ignore, may_ "NR A2X UE PC5 Aggregate Maximum Bit Rate" .ignore, may_ "LTE A2X UE PC5 Aggregate Maximum Bit Rate" .ignore,
+    may_ "A2X PC5 QoS Parameters" .ignore, may_ "Mobile IAB Authorized" .ignore, may_ "Ranging and Sidelink Positioning Service Information" .ignore]⟩
+def contextModificationResponseTable : MessageTable := ⟨"UE CONTEXT MODIFICATION RESPONSE", "NG-RAN node", "AMF",
+  heads_ .reject .ignore ++ [may_ "RRC State" .ignore, may_ "User Location Information" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def contextModificationFailureTable : MessageTable := ⟨"UE CONTEXT MODIFICATION FAILURE", "NG-RAN node", "AMF",
+  heads_ .reject .ignore ++ [must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def inactiveTransitionReportTable : MessageTable := ⟨"RRC INACTIVE TRANSITION REPORT", "NG-RAN node", "AMF",
+  heads_ .ignore .reject ++ [must_ "RRC State" .ignore, must_ "User Location Information" .ignore]⟩
+def connectionEstablishmentTable : MessageTable := ⟨"CONNECTION ESTABLISHMENT INDICATION", "AMF", "NG-RAN node",
+  heads_ .reject .reject ++ [may_ "UE Radio Capability" .ignore, may_ "End Indication" .ignore, may_ "S-NSSAI" .ignore, may_ "Allowed NSSAI" .ignore, may_ "UE Differentiation Information" .ignore,
+    may_ "DL CP Security Information" .ignore, may_ "NB-IoT UE Priority" .ignore, may_ "Enhanced Coverage Restriction" .ignore, may_ "CE-mode-B Restricted" .ignore, may_ "UE Radio Capability ID" .reject,
+    may_ "Masked IMEISV" .ignore, may_ "Old AMF" .reject, may_ "Partially Allowed NSSAI" .ignore, may_ "Extended Old AMF" .ignore]⟩
+def amfCpRelocationTable : MessageTable := ⟨"AMF CP RELOCATION INDICATION", "AMF", "NG-RAN node",
+  heads_ .reject .reject ++ [may_ "S-NSSAI" .ignore, may_ "Allowed NSSAI" .ignore, may_ "Partially Allowed NSSAI" .ignore]⟩
+def ranCpRelocationTable : MessageTable := ⟨"RAN CP RELOCATION INDICATION", "NG-RAN node", "AMF",
+  [must_ "Message Type" .reject, must_ "RAN UE NGAP ID" .reject, must_ "5G-S-TMSI" .reject, must_ "E-UTRA CGI" .ignore, must_ "TAI" .ignore, must_ "UL CP Security Information" .reject]⟩
+def retrieveUeInformationTable : MessageTable := ⟨"RETRIEVE UE INFORMATION", "NG-RAN node", "AMF",
+  [must_ "Message Type" .reject, must_ "5G-S-TMSI" .reject]⟩
+def ueInformationTransferTable : MessageTable := ⟨"UE INFORMATION TRANSFER", "AMF", "NG-RAN node",
+  [must_ "Message Type" .reject, must_ "5G-S-TMSI" .reject, may_ "NB-IoT UE Priority" .ignore, may_ "UE Radio Capability" .ignore, may_ "S-NSSAI" .ignore, may_ "Allowed NSSAI" .ignore,
+    may_ "UE Differentiation Information" .ignore, may_ "Masked IMEISV" .ignore, may_ "Partially Allowed NSSAI" .ignore]⟩
+def contextSuspendRequestTable : MessageTable := ⟨"UE CONTEXT SUSPEND REQUEST", "NG-RAN node", "AMF",
+  heads_ .reject .reject ++ [may_ "Information on Recommended Cells and RAN Nodes for Paging" .ignore, may_ "Paging Assistance Data for CE Capable UE" .ignore] ++
+    sessions_ "PDU Session Resource Suspend List" "UE Context Suspend Request Transfer" false .reject ++ [may_ "User Location Information" .ignore]⟩
+def contextSuspendResponseTable : MessageTable := ⟨"UE CONTEXT SUSPEND RESPONSE", "AMF", "NG-RAN node",
+  heads_ .reject .ignore ++ [may_ "Security Context" .reject, may_ "Criticality Diagnostics" .ignore]⟩
+def contextSuspendFailureTable : MessageTable := ⟨"UE CONTEXT SUSPEND FAILURE", "AMF", "NG-RAN node",
+  heads_ .reject .ignore ++ [must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def contextResumeRequestTable : MessageTable := ⟨"UE CONTEXT RESUME REQUEST", "NG-RAN node", "AMF",
+  heads_ .reject .reject ++ [must_ "RRC Resume Cause" .ignore] ++ sessions_ "PDU Session Resource Resume List" "UE Context Resume Request Transfer" false .reject ++
+    sessions_ "PDU Session Resource Failed to Resume List" "Cause" false .reject ++ [may_ "Suspend Request Indication" .ignore, may_ "Information on Recommended Cells and RAN Nodes for Paging" .ignore,
+    may_ "Paging Assistance Data for CE Capable UE" .ignore, may_ "User Location Information" .ignore]⟩
+def contextResumeResponseTable : MessageTable := ⟨"UE CONTEXT RESUME RESPONSE", "AMF", "NG-RAN node",
+  heads_ .reject .ignore ++ sessions_ "PDU Session Resource Resume List" "UE Context Resume Response Transfer" false .reject ++ sessions_ "PDU Session Resource Failed to Resume List" "Cause" false .reject ++
+    [may_ "Security Context" .reject, may_ "Suspend Response Indication" .ignore, may_ "Extended Connected Time" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def contextResumeFailureTable : MessageTable := ⟨"UE CONTEXT RESUME FAILURE", "AMF", "NG-RAN node",
+  heads_ .reject .ignore ++ [must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def mtHandlingRequestTable : MessageTable := ⟨"MT COMMUNICATION HANDLING REQUEST", "NG-RAN node", "AMF",
+  heads_ .reject .reject ++ [must_ "5GC Action" .reject, ⟨["HLCom Activate", "NR Paging Long eDRX Information for RRC INACTIVE"], true, none, false⟩, ⟨["HLCom Deactivate", "UE Reachability Indication"], true, none, false⟩,
+    ⟨["PDU Session Resource List"], true, some .reject, true⟩, ⟨["PDU Session Resource List", "PDU Session ID"], true, none, false⟩]⟩
+def mtHandlingResponseTable : MessageTable := ⟨"MT COMMUNICATION HANDLING RESPONSE", "AMF", "NG-RAN node",
+  heads_ .reject .reject ++ [may_ "Criticality Diagnostics" .ignore]⟩
+def mtHandlingFailureTable : MessageTable := ⟨"MT COMMUNICATION HANDLING FAILURE", "AMF", "NG-RAN node",
+  heads_ .reject .reject ++ [must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def ranPagingRequestTable : MessageTable := ⟨"RAN PAGING REQUEST", "AMF", "NG-RAN node",
+  heads_ .ignore .ignore ++ [may_ "Paging Policy Differentiation" .ignore, may_ "DL Signalling" .ignore]⟩
+
+/-- The CHOICEs of these messages, with their alternatives: one of them is written, without the CHOICE. -/
+def choices : List (String × List String) := [("UE NGAP IDs", ["UE NGAP ID pair", "AMF UE NGAP ID"]), ("5GC Action", ["HLCom Activate", "HLCom Deactivate"])]
+
 def messageTables : List MessageTable := [setupRequestTable, setupResponseTable, releaseCommandTable, releaseResponseTable, modifyRequestTable, modifyResponseTable, notifyTable, modifyIndicationTable, modifyConfirmTable,
+  contextSetupRequestTable, contextSetupResponseTable, contextSetupFailureTable, contextReleaseRequestTable, contextReleaseCommandTable, contextReleaseCompleteTable, contextModificationRequestTable, contextModificationResponseTable, contextModificationFailureTable,
+  inactiveTransitionReportTable, connectionEstablishmentTable, amfCpRelocationTable, ranCpRelocationTable, retrieveUeInformationTable, ueInformationTransferTable, contextSuspendRequestTable, contextSuspendResponseTable, contextSuspendFailureTable,
+  contextResumeRequestTable, contextResumeResponseTable, contextResumeFailureTable, mtHandlingRequestTable, mtHandlingResponseTable, mtHandlingFailureTable, ranPagingRequestTable,
   initialUeTable, downlinkNasTable, uplinkNasTable, nonDeliveryTable, rerouteTable]
 
+/-- The names under which an IE can be there: those of the alternatives, for a CHOICE. -/
+def writtenAs (name : String) : List String := (choices.lookup name).getD [name]
+/-- What is in each item of a list, or in an alternative of a CHOICE that is there. -/
+def inside (l : List Ie) (name : String) : List (List Ie) := if choices.any (·.2.contains name) then (l.filter (·.name == name)).map (·.parts) else itemsIn l name
 /-- The IE is there: in the message, or in every item of the list. The Message Type is the name of the message. -/
 def IeRow.isIn (r : IeRow) (l : List Ie) : Bool := match r.path with
   | ["Message Type"] => true
-  | [x] => has l x
-  | [x, y] => (itemsIn l x).all (has · y)
+  | [x] => (writtenAs x).any (has l)
+  | [x, y] => (inside l x).all (has · y)
   | _ => false
 /-- How many times it is there, at most in one item. -/
 def IeRow.times (r : IeRow) (l : List Ie) : Nat := match r.path with
-  | [x] => l.countP (·.name == x)
-  | [x, y] => ((itemsIn l x).map fun i => i.countP (·.name == y)).foldl max 0
+  | [x] => l.countP fun i => (writtenAs x).contains i.name
+  | [x, y] => ((inside l x).map fun i => i.countP (·.name == y)).foldl max 0
   | _ => 0
 
 /-! ## Examples of messages -/
@@ -108,11 +202,14 @@ structure Passage where
 deriving DecidableEq
 
 def allMessageClauses : List Source := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.3"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.5"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.7"⟩, ⟨"38.413", "9.2.1.8"⟩, ⟨"38.413", "9.2.1.9"⟩,
+  ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.4"⟩, ⟨"38.413", "9.2.2.5"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.10"⟩, ⟨"38.413", "9.2.2.11"⟩, ⟨"38.413", "9.2.2.12"⟩,
+  ⟨"38.413", "9.2.2.13"⟩, ⟨"38.413", "9.2.2.14"⟩, ⟨"38.413", "9.2.2.15"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.22"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩, ⟨"38.413", "9.2.2.25"⟩,
   ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.4"⟩, ⟨"38.413", "9.2.5.5"⟩]
 
 /-- Each message goes in its direction: a node of the kind that initiates the procedure, or responds, sends it to a node of the other kind. -/
 abbrev sentInItsDirection : Rule Passage where
-  sources := allMessageClauses ++ [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.6.3.2"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.6.5.2"⟩]
+  sources := allMessageClauses ++ [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.7.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.3.9.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.14.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.3"⟩,
+    ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.6.3.2"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.6.5.2"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.message
@@ -171,16 +268,17 @@ abbrev criticalityAsAssigned : Rule Message where
   broken_ok := by decide +kernel
 def criticalityAsAssigned.watch : Watch criticalityAsAssigned where read := observe messageSent
 
-/-- The IEs of 9.2.5.1 that are ENUMERATED in the table itself, with their values. -/
-def enumeratedIes : List (String × List String) := [("UE Context Request", ["requested"]), ("IAB Node Indication", ["true"]), ("EDT Session", ["true"]), ("Authenticated Indication", ["true"]), ("Mobile IAB Node Indication", ["true"]),
-  ("eRedCap Indication", ["true"]), ("GUAMI Type", ["native", "mapped"])]
+/-- The IEs that are ENUMERATED in the table of the message itself: the message, the path of the IE and its values. -/
+def enumeratedIes : List (String × List String × List String) := [("INITIAL UE MESSAGE", ["UE Context Request"], ["requested"]), ("INITIAL UE MESSAGE", ["IAB Node Indication"], ["true"]), ("INITIAL UE MESSAGE", ["EDT Session"], ["true"]),
+  ("INITIAL UE MESSAGE", ["Authenticated Indication"], ["true"]), ("INITIAL UE MESSAGE", ["Mobile IAB Node Indication"], ["true"]), ("INITIAL UE MESSAGE", ["eRedCap Indication"], ["true"]), ("INITIAL UE MESSAGE", ["GUAMI Type"], ["native", "mapped"]),
+  ("MT COMMUNICATION HANDLING REQUEST", ["HLCom Deactivate", "UE Reachability Indication"], ["true"]), ("RAN PAGING REQUEST", ["DL Signalling"], ["true"])]
 
 abbrev enumeratedValues : Rule Message where
-  sources := [⟨"38.413", "9.2.5.1"⟩]
+  sources := [⟨"38.413", "9.2.2.22"⟩, ⟨"38.413", "9.2.2.25"⟩, ⟨"38.413", "9.2.5.1"⟩]
   strength := .must
-  actors := ["NG-RAN node"]
-  applies x := x.name = "INITIAL UE MESSAGE" ∧ ∃ e ∈ enumeratedIes, has x.ies e.1 = true
-  demands x := ∀ e ∈ enumeratedIes, has x.ies e.1 = true → ∃ w ∈ e.2, wordIn x.ies e.1 = some w
+  actors := ["AMF", "NG-RAN node"]
+  applies x := ∃ e ∈ enumeratedIes, e.1 = x.name ∧ follow none none e.2.1 x.ies ≠ []
+  demands x := ∀ e ∈ enumeratedIes, e.1 = x.name → ∀ i ∈ follow none none e.2.1 x.ies, ∃ w ∈ e.2.2, i.word? = some w
   respected := simpleInitial
   broken := { simpleInitial with ies := [num "RAN UE NGAP ID" 5, raw "NAS-PDU" [126, 0], location, word "RRC Establishment Cause" "mo-Signalling", word "GUAMI Type" "requested"] }
   respected_ok := by decide +kernel
@@ -188,7 +286,7 @@ abbrev enumeratedValues : Rule Message where
 def enumeratedValues.watch : Watch enumeratedValues where read := observe messageSent
 
 /-- An OCTET STRING of a message that contains something: the message, the list of PDU sessions if it is in one, the name of the row and what it contains.
-From: 38.413 9.2.1, 38.413 9.2.5 -/
+From: 38.413 9.2.1, 38.413 9.2.2, 38.413 9.2.5 -/
 structure ContainerRow where
   message : String
   list : String
@@ -197,10 +295,14 @@ structure ContainerRow where
 deriving DecidableEq
 
 def containerRows : List ContainerRow :=
-  [setup, modify, indication].flatMap (fun p => [⟨p.request, p.list, p.transfer, p.transfer⟩, ⟨p.response, p.okList, p.okTransfer, p.okTransfer⟩, ⟨p.response, p.failedList, p.failedTransfer, p.failedTransfer⟩]) ++
+  [setup, modify, indication, contextSetup].flatMap (fun p => [⟨p.request, p.list, p.transfer, p.transfer⟩, ⟨p.response, p.okList, p.okTransfer, p.okTransfer⟩, ⟨p.response, p.failedList, p.failedTransfer, p.failedTransfer⟩]) ++
   [⟨release.request, release.list, release.transfer, release.transfer⟩, ⟨release.response, release.okList, release.okTransfer, release.okTransfer⟩, ⟨notify.request, notify.list, notify.transfer, notify.transfer⟩,
     ⟨notify.request, notify.failedList, notify.failedTransfer, notify.failedTransfer⟩, ⟨"UPLINK NAS TRANSPORT", "", "W-AGF Identity Information", "WAgfInfo"⟩, ⟨"UPLINK NAS TRANSPORT", "", "TNGF Identity Information", "TngfInfo"⟩,
-    ⟨"UPLINK NAS TRANSPORT", "", "TWIF Identity Information", "TwifInfo"⟩, ⟨"REROUTE NAS REQUEST", "", "NGAP Message", "INITIAL UE MESSAGE"⟩]
+    ⟨"UPLINK NAS TRANSPORT", "", "TWIF Identity Information", "TwifInfo"⟩, ⟨"REROUTE NAS REQUEST", "", "NGAP Message", "INITIAL UE MESSAGE"⟩,
+    ⟨"INITIAL CONTEXT SETUP FAILURE", setup.failedList, setup.failedTransfer, setup.failedTransfer⟩, ⟨"UE CONTEXT RELEASE COMPLETE", "PDU Session Resource List", release.okTransfer, release.okTransfer⟩,
+    ⟨"UE CONTEXT SUSPEND REQUEST", "PDU Session Resource Suspend List", "UE Context Suspend Request Transfer", "UE Context Suspend Request Transfer"⟩,
+    ⟨"UE CONTEXT RESUME REQUEST", "PDU Session Resource Resume List", "UE Context Resume Request Transfer", "UE Context Resume Request Transfer"⟩,
+    ⟨"UE CONTEXT RESUME RESPONSE", "PDU Session Resource Resume List", "UE Context Resume Response Transfer", "UE Context Resume Response Transfer"⟩]
 
 /-- The IE holds what it has to contain: the IEs of the one with the same name, or one with that name. Octets that cannot be read as this are written `raw`. -/
 def Ie.contains (i : Ie) (what : String) : Bool := i.value == .none_ && (i.name == what || i.parts.map (·.name) == [what])
@@ -208,7 +310,8 @@ def ContainerRow.found (r : ContainerRow) (m : Message) : List Ie := if m.name =
 
 /-- Each OCTET STRING contains the IE or the message that the table says. -/
 abbrev containersHoldTheirContent : Rule Message where
-  sources := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.3"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.5"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.7"⟩, ⟨"38.413", "9.2.1.8"⟩, ⟨"38.413", "9.2.1.9"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.5"⟩]
+  sources := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.3"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.5"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.7"⟩, ⟨"38.413", "9.2.1.8"⟩, ⟨"38.413", "9.2.1.9"⟩,
+    ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.5"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ r ∈ containerRows, r.found x ≠ []
@@ -222,7 +325,7 @@ def containersHoldTheirContent.watch : Watch containersHoldTheirContent where re
 /-! ## What an IE stands for -/
 
 /-- An IE that a node sends, and what the node knows of the thing that it stands for. `truth`: its true content, `none` if it does not hold.
-From: 38.413 9.2.5 -/
+From: 38.413 9.2.2, 38.413 9.2.5 -/
 structure Indicated where
   message : String
   sent : Ie
@@ -230,13 +333,15 @@ structure Indicated where
 deriving DecidableEq
 
 /-- The IEs whose Semantics description says what they indicate: the selected PLMN and NID for the non-3GPP access, an IAB node, the FN-RG authenticated by the access network, a UE that is a mobile IAB-node,
-the S-NSSAIs permitted, or partially permitted, by the network, and those requested by the UE. -/
+the S-NSSAIs permitted, or partially permitted, by the network, those requested by the UE, the AMF UE NGAP ID assigned by the AMF, and the QoS information of a wireline access subscription. -/
 def indicationRows : List (String × List String) := [
   ("INITIAL UE MESSAGE", ["Selected PLMN Identity", "Selected NID", "IAB Node Indication", "Authenticated Indication", "Mobile IAB Node Indication", "Partially Allowed NSSAI", "Requested NSSAI"]),
+  ("INITIAL CONTEXT SETUP REQUEST", ["Allowed NSSAI", "Partially Allowed NSSAI", "AMF UE NGAP ID 2", "RG Level Wireline Access Characteristics"]), ("UE CONTEXT MODIFICATION REQUEST", ["RG Level Wireline Access Characteristics"]),
+  ("CONNECTION ESTABLISHMENT INDICATION", ["Allowed NSSAI", "Partially Allowed NSSAI"]), ("AMF CP RELOCATION INDICATION", ["Allowed NSSAI", "Partially Allowed NSSAI"]), ("UE INFORMATION TRANSFER", ["Allowed NSSAI", "Partially Allowed NSSAI"]),
   ("DOWNLINK NAS TRANSPORT", ["Allowed NSSAI", "Partially Allowed NSSAI"]), ("REROUTE NAS REQUEST", ["Partially Allowed NSSAI"])]
 
 abbrev indicationsAreTrue : Rule Indicated where
-  sources := [⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.5"⟩]
+  sources := [⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.11"⟩, ⟨"38.413", "9.2.2.12"⟩, ⟨"38.413", "9.2.2.15"⟩, ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.5"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ r ∈ indicationRows, r.1 = x.message ∧ x.sent.name ∈ r.2
@@ -252,31 +357,38 @@ def indicationsAreTrue.watch : Watch indicationsAreTrue where
 
 /-! ## UE-associated signalling, requests and responses -/
 
-/-- A message about a UE that has a UE-associated logical NG-connection: the RAN UE NGAP ID and the AMF UE NGAP ID in the message, and those of the connection.
+/-- A message about a UE that has a UE-associated logical NG-connection: the RAN UE NGAP ID and the AMF UE NGAP ID in the message, and those of the connection. `former`: the AMF UE NGAP ID that the New AMF UE NGAP ID IE of the last UE CONTEXT MODIFICATION REQUEST replaced.
 From: 38.413 8.1, 38.413 9.3.3.1, 38.413 9.3.3.2 -/
 structure Identification where
   message : String
   given : Option Nat × Option Nat
   connection : Nat × Nat
+  former : Option Nat := none
 deriving DecidableEq
 
 def sessionMessages : List String := [setup, release, modify, indication, notify].flatMap fun p => [p.request, p.response]
+/-- Those of the UE context, but for the UE CONTEXT RELEASE COMMAND, which can have the AMF UE NGAP ID alone, and the RAN CP RELOCATION INDICATION, which comes before the AMF UE NGAP ID. -/
+def contextMessages : List String := ["INITIAL CONTEXT SETUP REQUEST", "INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE", "UE CONTEXT RELEASE REQUEST", "UE CONTEXT RELEASE COMPLETE", "UE CONTEXT MODIFICATION REQUEST", "UE CONTEXT MODIFICATION RESPONSE",
+  "UE CONTEXT MODIFICATION FAILURE", "RRC INACTIVE TRANSITION REPORT", "CONNECTION ESTABLISHMENT INDICATION", "AMF CP RELOCATION INDICATION", "UE CONTEXT SUSPEND REQUEST", "UE CONTEXT SUSPEND RESPONSE", "UE CONTEXT SUSPEND FAILURE",
+  "UE CONTEXT RESUME REQUEST", "UE CONTEXT RESUME RESPONSE", "UE CONTEXT RESUME FAILURE", "MT COMMUNICATION HANDLING REQUEST", "MT COMMUNICATION HANDLING RESPONSE", "MT COMMUNICATION HANDLING FAILURE", "RAN PAGING REQUEST"]
 
-/-- The procedures for PDU sessions use UE-associated signalling: their messages have the two identifiers of the connection of the UE. -/
+/-- The procedures for PDU sessions and for the UE context use UE-associated signalling: their messages have the two identifiers of the connection of the UE. A New AMF UE NGAP ID counts from the UE CONTEXT MODIFICATION REQUEST on;
+the UE CONTEXT MODIFICATION FAILURE that answers it may have the one before. -/
 abbrev usesUeAssociatedSignalling : Rule Identification where
-  sources := [⟨"38.413", "8.2.1.1"⟩, ⟨"38.413", "8.2.2.1"⟩, ⟨"38.413", "8.2.3.1"⟩, ⟨"38.413", "8.2.4.1"⟩, ⟨"38.413", "8.2.5.1"⟩]
+  sources := [⟨"38.413", "8.2.1.1"⟩, ⟨"38.413", "8.2.2.1"⟩, ⟨"38.413", "8.2.3.1"⟩, ⟨"38.413", "8.2.4.1"⟩, ⟨"38.413", "8.2.5.1"⟩,
+    ⟨"38.413", "8.3.1.1"⟩, ⟨"38.413", "8.3.2.1"⟩, ⟨"38.413", "8.3.3.1"⟩, ⟨"38.413", "8.3.4.1"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.5.1"⟩, ⟨"38.413", "8.3.6.1"⟩, ⟨"38.413", "8.3.7.1"⟩, ⟨"38.413", "8.3.11.1"⟩, ⟨"38.413", "8.3.12.1"⟩, ⟨"38.413", "8.3.13.1"⟩, ⟨"38.413", "8.3.14.1"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.message ∈ sessionMessages
-  demands x := x.given = (some x.connection.1, some x.connection.2)
-  respected := ⟨"PDU SESSION RESOURCE NOTIFY", (some 5, some 70), (5, 70)⟩
-  broken := ⟨"PDU SESSION RESOURCE NOTIFY", (some 5, some 71), (5, 70)⟩
+  applies x := x.message ∈ sessionMessages ∨ x.message ∈ contextMessages
+  demands x := x.given = (some x.connection.1, some x.connection.2) ∨ (x.message = "UE CONTEXT MODIFICATION FAILURE" ∧ x.former ≠ none ∧ x.given = (some x.connection.1, x.former))
+  respected := ⟨"PDU SESSION RESOURCE NOTIFY", (some 5, some 70), (5, 70), none⟩
+  broken := ⟨"PDU SESSION RESOURCE NOTIFY", (some 5, some 71), (5, 70), none⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def usesUeAssociatedSignalling.watch : Watch usesUeAssociatedSignalling where
-  read := observe fun m => match m.anySending, m.was.connection with
-    | some s, some c => [⟨s.message.name, (numberIn s.message.ies "RAN UE NGAP ID", numberIn s.message.ies "AMF UE NGAP ID"), c⟩]
-    | _, _ => []
+  read := observe fun m => match m.anySending.bind fun s => (m.was.connectionBetween s.source s.target).map (s, ·) with
+    | some (s, c) => [⟨s.message.name, (numberIn s.message.ies "RAN UE NGAP ID", numberIn s.message.ies "AMF UE NGAP ID"), c, ((m.was.sent modifyContext).filter fun q => has q.message.ies "New AMF UE NGAP ID").bind fun q => numberIn q.message.ies "AMF UE NGAP ID"⟩]
+    | none => []
 
 /-- A response, and whether a request of its procedure waits for it.
 From: 38.413 8.1 -/
@@ -287,17 +399,20 @@ deriving DecidableEq
 
 /-- These messages are sent as a response to the request, or to confirm its outcome: only when there is one that waits for it. -/
 abbrev respondsToARequest : Rule ResponseSent where
-  sources := [⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.9"⟩]
+  sources := [⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.9"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.message ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE RELEASE RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM"]
+  applies x := x.message ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE RELEASE RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM", "INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE",
+    "UE CONTEXT RELEASE COMPLETE", "UE CONTEXT MODIFICATION RESPONSE", "UE CONTEXT MODIFICATION FAILURE", "UE CONTEXT SUSPEND RESPONSE", "UE CONTEXT SUSPEND FAILURE", "UE CONTEXT RESUME RESPONSE", "UE CONTEXT RESUME FAILURE",
+    "MT COMMUNICATION HANDLING RESPONSE", "MT COMMUNICATION HANDLING FAILURE"]
   demands x := x.waiting = true
   respected := ⟨"PDU SESSION RESOURCE SETUP RESPONSE", true⟩
   broken := ⟨"PDU SESSION RESOURCE MODIFY CONFIRM", false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def respondsToARequest.watch : Watch respondsToARequest where
-  read := observe fun m => each [setup, release, modify, indication] fun p => (m.sending p.response).map fun _ => ⟨p.response, (m.was.pending p).isSome⟩
+  read := observe fun m => each [setup, release, modify, indication] (fun p => (m.sending p.response).map fun _ => ⟨p.response, (m.was.pending p).isSome⟩) ++
+    contextProcedures.flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).map fun _ => ⟨r, (m.was.waiting request (ok :: failed.toList)).isSome⟩
 
 /-- The PDU sessions that a message is about, and those established for the UE.
 From: 38.413 8.2.2.1, 38.413 8.2.3.1 -/
@@ -329,12 +444,14 @@ structure RequestSettled where
   answered : Bool
 deriving DecidableEq
 
-/-- The request is answered: the NG-RAN node, or the AMF for a modification indication, reports the result in the response of the procedure. -/
+/-- The request is answered: its receiver reports the result in a response of the procedure, for the UE context the one that says that it succeeded or the one that says that it did not. -/
 abbrev answersTheRequest : Rule RequestSettled where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩,
+    ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.request ∈ ["PDU SESSION RESOURCE SETUP REQUEST", "PDU SESSION RESOURCE RELEASE COMMAND", "PDU SESSION RESOURCE MODIFY REQUEST", "PDU SESSION RESOURCE MODIFY INDICATION"]
+  applies x := x.request ∈ ["PDU SESSION RESOURCE SETUP REQUEST", "PDU SESSION RESOURCE RELEASE COMMAND", "PDU SESSION RESOURCE MODIFY REQUEST", "PDU SESSION RESOURCE MODIFY INDICATION", "INITIAL CONTEXT SETUP REQUEST",
+    "UE CONTEXT RELEASE COMMAND", "UE CONTEXT MODIFICATION REQUEST", "UE CONTEXT SUSPEND REQUEST", "UE CONTEXT RESUME REQUEST", "MT COMMUNICATION HANDLING REQUEST"]
   demands x := x.answered = true
   respected := ⟨"PDU SESSION RESOURCE SETUP REQUEST", true⟩
   broken := ⟨"PDU SESSION RESOURCE MODIFY REQUEST", false⟩
@@ -342,7 +459,8 @@ abbrev answersTheRequest : Rule RequestSettled where
   broken_ok := by decide +kernel
 def answersTheRequest.watch : Watch answersTheRequest where
   read := observe fun m => match m.telling "settled" with
-    | some (n, _) => each [setup, release, modify, indication] fun p => ((m.was.sent p.request).filter (·.target == n)).map fun _ => ⟨p.request, (m.was.pending p).isNone⟩
+    | some (n, _) => each [setup, release, modify, indication] (fun p => ((m.was.sent p.request).filter (·.target == n)).map fun _ => ⟨p.request, (m.was.pending p).isNone⟩) ++
+        each contextProcedures fun (request, ok, failed) => ((m.was.sent request).filter (·.target == n)).map fun _ => ⟨request, (m.was.waiting request (ok :: failed.toList)).isNone⟩
     | none => []
 
 end FiveG.Ngap

@@ -4078,6 +4078,461 @@
   "why": "8.6.1.2 ties its inclusion to the NG-RAN node having received it on the radio, which the AMF cannot see, and no clause tells the AMF when to expect it."
  },
  {
+  "id": "38.413/16",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.3.6.2",
+   "38.413 9.2.2.11"
+  ],
+  "problem": "The Connection Establishment Indication procedure speaks of an IE of the HANDOVER REQUEST message. The CONNECTION ESTABLISHMENT INDICATION message has no Ranging and Sidelink Positioning Service Information IE.",
+  "quotes": [
+   [
+    "38.413 8.3.6.2",
+    "Positioning Service Information IE is contained in the HANDOVER REQUEST message"
+   ]
+  ],
+  "reading": "No rule about it in this clause: it is left to the handover resource allocation.",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/17",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.3.4.3",
+   "38.413 9.2.2.9"
+  ],
+  "problem": "An Old AMF UE NGAP ID IE is named, which no message and no clause of 9.3 defines; the failure message has one AMF UE NGAP ID IE. The text also leaves open which identifier the connection has after the failure.",
+  "quotes": [
+   [
+    "38.413 8.3.4.3",
+    "or Old AMF UE NGAP ID IE in the UE CONTEXT MODIFICATION FAILURE message"
+   ]
+  ],
+  "reading": "The failure may have the new or the former value in its AMF UE NGAP ID IE; the connection then keeps the one that it names.",
+  "rules": [
+   "FiveG.Ngap.usesUeAssociatedSignalling"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/18",
+  "kind": "reference",
+  "clauses": [
+   "38.413 9.2.2.1"
+  ],
+  "problem": "The condition of the UE Aggregate Maximum Bit Rate IE names a PDU Session Resource Setup List IE; the table has a PDU Session Resource Setup Request List.",
+  "quotes": [
+   [
+    "38.413 9.2.2.1",
+    "if the PDU Session Resource Setup List IE is present"
+   ]
+  ],
+  "reading": "The condition is read as being about the PDU Session Resource Setup Request List.",
+  "rules": [
+   "FiveG.Ngap.setupHasWhatIsDue"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/19",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.3.1.2",
+   "38.413 8.3.1.4"
+  ],
+  "problem": "8.3.1.2 has the area scope in PNI-NPN areas defined only by the PNI-NPN Area Scope of MDT IE upon its reception; 8.3.1.4 has this IE ignored if the Area Scope of MDT IE is \"PNI-NPN Based MDT\". Likewise the Network Slice Area Scope of MDT IE is used in 8.3.1.2 and ignored in 8.3.1.4 for \"Logged MDT only\". The first clause does not mention the exceptions.",
+  "quotes": [
+   [
+    "38.413 8.3.1.2",
+    "is defined only by the areas included in the PNI-NPN Area Scope of MDT IE"
+   ],
+   [
+    "38.413 8.3.1.4",
+    "and ignore the PNI-NPN Area Scope of MDT"
+   ]
+  ],
+  "reading": "The abnormal conditions of 8.3.1.4 are exceptions to 8.3.1.2.",
+  "rules": [
+   "FiveG.Ngap.usesUeIes",
+   "FiveG.Ngap.ignoresContextIes",
+   "FiveG.Ngap.actsOnContextRequest"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/20",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.3.1.2"
+  ],
+  "problem": "The received Security Key is stored without a condition, but with only the EIA0 or NIA0 algorithm the node ignores the keys received in this IE.",
+  "quotes": [
+   [
+    "38.413 8.3.1.2",
+    "store the received Security Key in the UE context"
+   ],
+   [
+    "38.413 8.3.1.2",
+    "ignore the keys received in the Security Key IE"
+   ]
+  ],
+  "reading": "The key need not be stored nor used when it is to be ignored.",
+  "rules": [
+   "FiveG.Ngap.storesUeIes",
+   "FiveG.Ngap.usesUeIes",
+   "FiveG.Ngap.ignoresContextIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/21",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.3.1.2",
+   "38.413 8.6.2.2"
+  ],
+  "problem": "Without a Mobility Restriction List IE in the INITIAL CONTEXT SETUP REQUEST no restriction applies, even if the node has one stored from a DOWNLINK NAS TRANSPORT; 8.6.2.2 asks for the same only if none is stored.",
+  "quotes": [
+   [
+    "38.413 8.3.1.2",
+    "Mobility Restriction List IE is not contained in the INITIAL CONTEXT SETUP REQUEST message"
+   ]
+  ],
+  "reading": "Taken literally: a list stored before does not count for the INITIAL CONTEXT SETUP REQUEST.",
+  "rules": [
+   "FiveG.Ngap.noListMeansNoRestriction"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/22",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.3.6.2",
+   "38.413 8.3.10.2"
+  ],
+  "problem": "The UE Radio Capability IE is used as defined in TS 38.300 in one clause and as specified in TS 23.501 in the other, for the same purpose in the two procedures for NB-IoT.",
+  "quotes": [
+   [
+    "38.413 8.3.6.2",
+    "and use it as defined in TS 38.300 [8]"
+   ]
+  ],
+  "reading": "Each clause is followed as it is written.",
+  "rules": [
+   "FiveG.Ngap.usesUeIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/23",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.3.12.2",
+   "38.413 8.3.12.3"
+  ],
+  "problem": "\"Not able to admit any suspended PDU sessions\" can mean that none can be admitted, or that some cannot. With the first reading the list would never name a single session that failed beside others that are resumed, and in the response it would describe the case of the UE CONTEXT RESUME FAILURE.",
+  "quotes": [
+   [
+    "38.413 8.3.12.2",
+    "If the AMF is not able to admit any suspended PDU sessions"
+   ]
+  ],
+  "reading": "Every PDU session that is not admitted is listed.",
+  "rules": [
+   "FiveG.Ngap.indicatesFailedToResume"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/24",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.3.12.3"
+  ],
+  "problem": "\"Not able to resume a single PDU session\" can mean that no PDU session can be resumed, or that one cannot.",
+  "quotes": [
+   [
+    "38.413 8.3.12.3",
+    "If the AMF is not able to resume a single PDU session"
+   ]
+  ],
+  "reading": "The failure is sent when no PDU session can be resumed.",
+  "rules": [
+   "FiveG.Ngap.answersWithTheOutcome"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/25",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.3.13.3",
+   "38.413 9.2.2.24"
+  ],
+  "problem": "The failure message is asked for only when the AMF is not able to activate the MT communication handling; nothing is said when it cannot deactivate it, although the message is described as for both.",
+  "quotes": [
+   [
+    "38.413 8.3.13.3",
+    "If the AMF is not able to activate CN based MT communication handling"
+   ],
+   [
+    "38.413 9.2.2.24",
+    "to indicate that CN based MT Communication handling was unsuccessful"
+   ]
+  ],
+  "reading": "The failure answers a request that cannot be carried out, whether it asks to activate or to deactivate.",
+  "rules": [
+   "FiveG.Ngap.answersWithTheOutcome"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/26",
+  "kind": "gap",
+  "clauses": [
+   "38.413 9.3.1.92",
+   "38.413 8.3.4.2",
+   "38.413 8.3.5.1"
+  ],
+  "problem": "A UE leaves RRC_INACTIVE state for RRC_IDLE too, and this is to be reported, but the RRC State IE only has the values Inactive and Connected.",
+  "quotes": [
+   [
+    "38.413 9.3.1.92",
+    "Indicates the current RRC state of the UE"
+   ],
+   [
+    "38.413 8.3.5.1",
+    "to notify the AMF when the UE enters or leaves RRC_INACTIVE state"
+   ]
+  ],
+  "reading": "A report is asked for, with no demand on its value.",
+  "rules": [
+   "FiveG.Ngap.reportsRrcTransitions",
+   "FiveG.Ngap.reportsTheCurrentState"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/27",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.3.2.2"
+  ],
+  "problem": "For a UE CONTEXT RELEASE REQUEST with the cause \"User inactivity\" while there is downlink signalling, nothing says what the AMF does.",
+  "quotes": [
+   [
+    "38.413 8.3.2.2",
+    "set to \"User inactivity\" and there is no downlink signaling"
+   ]
+  ],
+  "reading": "No rule for this case.",
+  "rules": [
+   "FiveG.Ngap.releasesOnRequest"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/28",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.3.2.2"
+  ],
+  "problem": "The sentence on the PSCell information, which the NG-RAN node stores when it requests the release, stands among the interactions with the UE Context Release procedure of the AMF.",
+  "quotes": [
+   [
+    "38.413 8.3.2.2",
+    "the NG-RAN node shall store the PSCell information in the UE context"
+   ]
+  ],
+  "reading": "It is read as an action of the NG-RAN node that sends the UE CONTEXT RELEASE REQUEST.",
+  "rules": [
+   "FiveG.Ngap.actsOnReleaseSuspendOrPaging"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/29",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.3.8.2"
+  ],
+  "problem": "What the AMF does is told without \"shall\": the CONNECTION ESTABLISHMENT INDICATION without security information after a failed authentication, and the release in the old node after a successful one. It is not clear that a CONNECTION ESTABLISHMENT INDICATION must be sent after a failure.",
+  "quotes": [
+   [
+    "38.413 8.3.8.2",
+    "the CONNECTION ESTABLISHMENT INDICATION message does not contain security information"
+   ],
+   [
+    "38.413 8.3.8.2",
+    "the AMF initiates the UE Context Release procedure to release the UE's NG-connection"
+   ]
+  ],
+  "reading": "The release in the old node is a demand. After a failed authentication the message must not have the information if it is sent, but it need not be sent.",
+  "rules": [
+   "FiveG.Ngap.answersRelocation",
+   "FiveG.Ngap.releasesTheOldConnection"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/30",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.3.8.1",
+   "38.413 9.2.2.13"
+  ],
+  "problem": "The procedure is said to use UE-associated signalling, but its only message comes before the connection exists at this node and has no AMF UE NGAP ID.",
+  "quotes": [
+   [
+    "38.413 8.3.8.1",
+    "The procedure uses UE-associated signalling"
+   ]
+  ],
+  "reading": "The message is not held to the identifiers of a connection.",
+  "rules": [
+   "FiveG.Ngap.usesUeAssociatedSignalling"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/31",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.3.3.4"
+  ],
+  "problem": "The UE returns \"before the reception of the UE CONTEXT RELEASE COMMAND message or the expiry of the timer\": before both, or before one of them.",
+  "quotes": [
+   [
+    "38.413 8.3.3.4",
+    "before the reception of the UE CONTEXT RELEASE COMMAND message or the expiry of"
+   ]
+  ],
+  "reading": "The node continues to serve the UE if neither has happened.",
+  "rules": [
+   "FiveG.Ngap.servesReturnedUe"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/32",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.3.1.2",
+   "38.413 9.3.1.169"
+  ],
+  "problem": "A value of the MDT Activation IE is written \"Immediate MDT Only\" in the procedure and \"Immediate MDT only\" in the IE.",
+  "quotes": [
+   [
+    "38.413 8.3.1.2",
+    "\"Immediate MDT Only\", \"Logged MDT only\""
+   ]
+  ],
+  "reading": "The value of the IE is taken.",
+  "rules": [
+   "FiveG.Ngap.actsOnContextRequest"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/33",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.3.4.2",
+   "38.413 9.3.1.91"
+  ],
+  "problem": "The values of the RRC Inactive Transition Report Request IE begin with a small letter in the procedures and with a capital in the IE.",
+  "quotes": [
+   [
+    "38.413 8.3.4.2",
+    "set to \"single RRC connected state report\""
+   ]
+  ],
+  "reading": "The values of the IE are taken.",
+  "rules": [
+   "FiveG.Ngap.reportsRrcTransitions",
+   "FiveG.Ngap.stopsReporting"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/34",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.3.1.2"
+  ],
+  "problem": "The name of the message is misspelt.",
+  "quotes": [
+   [
+    "38.413 8.3.1.2",
+    "is included in the INTIAL CONTEXT SETUP REQUEST message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/35",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.3.1.2"
+  ],
+  "problem": "The node that receives the Masked IMEISV IE in an INITIAL CONTEXT SETUP REQUEST is called the target NG-RAN node, a term of the handover.",
+  "quotes": [
+   [
+    "38.413 8.3.1.2",
+    "the target NG-RAN node shall, if supported, use it to determine the characteristics"
+   ]
+  ],
+  "reading": "It is the node that receives the message.",
+  "rules": [
+   "FiveG.Ngap.usesUeIes"
+  ],
+  "found_by": "author of FiveG/Ngap (UE context)",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.415/1",
   "kind": "gap",
   "clauses": [

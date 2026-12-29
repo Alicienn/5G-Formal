@@ -83,3 +83,13 @@ Opus 5.5, new session, the 7 clauses that a repair touched or that had no readin
 - `usesMbsNumber` refused again: its names still let the reader take the sequence number for the PDCP COUNT. Renamed.
 - Of the 6 missing demands, 3 come from these two rules, and 3 are not stated: the permission to start the procedure whenever there are packets to transfer (5.4.1.1 and 5.4.2.1), and both RFCs rather than one of them for joining a group.
 - 5.4.1.1, 5.5.2.1, 5.5.2.2 and 5.5.3.5 of 38.415, and 5.5.1, must be read again.
+
+### Third reading, of 5 clauses of 38.415, 2026-12-29
+
+Opus 5.5, new session: **$1.16**. All 5 planted errors caught, 28 of 30 pairs accepted. 5.5.1, 5.5.2.1, 5.5.2.2 and 5.5.3.5 have a valid reading, the padding included. 5.4.1.1 does not:
+
+- `frameTypeForDirection` refused, rightly, though two earlier readers had accepted it: it demanded the type 0 between two UPFs when data is forwarded, and the clause does not name them. Repaired, not read again yet.
+- `usesMbsNumber` refused a third time. The reader takes the number from which the node starts for the PDCP COUNT itself. The rule asks what 5.4.1.1 asks, that the number received be used, and leaves the derivation to 38.300. It is kept as it is, and stays without a valid reading.
+- Said missing and not stated: that duplicates are not eliminated for a flow that is not eligible, which the clause does not forbid; that the padding comes after a future extension, since a receiver that does not know the extension cannot tell them apart.
+
+The repairs had left 29 pairs of rules open in GTP-U. They are settled. One of them showed that `mayReportN3n9Delay` also covered a UL frame sent to the NG-RAN: it is now for a frame between UPFs.

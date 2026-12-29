@@ -32,6 +32,9 @@ A course of events is a `List Event`. An event is either a message that passes f
   `group "NGAP Message" [group "INITIAL UE MESSAGE" [...]]`. If it holds something else, write `raw`.
 * A transport layer address (UP Transport Layer Information, and every "... UP TNL Information" that is not a list) is a number of your choice, one for each endpoint. A NAS-PDU is `raw`.
 * An S-NSSAI is `raw` too: its SST and SD octets.
+* The MDT Mode and the Area Scope of MDT are CHOICEs too: `group "MDT Configuration-NR" [word "MDT Activation" "Immediate MDT only", group "PLMN wide" [], group "Immediate MDT" [...]]`. So are the UE NGAP IDs of a UE CONTEXT RELEASE COMMAND, `group "UE NGAP ID pair" [num "AMF UE NGAP ID" 70, num "RAN UE NGAP ID" 5]`
+  or `num "AMF UE NGAP ID" 70`, and the 5GC Action of an MT COMMUNICATION HANDLING REQUEST, `group "HLCom Activate" [...]` or `group "HLCom Deactivate" [...]`.
+* A bitmap of algorithms in the UE Security Capabilities IE is `raw`: two octets, the first bit of the text is the most significant one of the first.
 * What you do not know, or do not care about, of the content of an IE: write its name with any value, always the same. An IE that is not written is absent from the message.
 * `Message.criticality` is optional: the criticality that the message gives to some of its IEs, by name, `"Message Type"` included.
 
@@ -50,25 +53,35 @@ A course of events is a `List Event`. An event is either a message that passes f
 * First `nodeIs` and `nodeSupports`, then what exists already: `connection`, `hasSession`.
 * What a node does because of a message is written after the message. What a message reports, such as `accepts` or `fits`, is written before that message, and after the request that it answers.
 * What a node does with an IE (`uses`, `holds`) is about the last message received that has this IE for this PDU session and this QoS flow. If it depends on the success of the request, write it after the response.
+* What the node was before a message matters for `does`, and is written before it: `dualConnectivity`, `pscellKnown`, `rrcState`, `allows`, `securityNeeded`. `does` itself is written after the message, or the act, that calls for it.
 
 ## What an event does to what exists already
 
 * `nodeIs`, `nodeSupports` again: the last one holds. A node can support several things; `nodeSupports ... false` takes one back.
-* `connection` again: the new identifiers replace the old ones. `leaves`: all about this UE is forgotten, its identifiers are free, its PDU sessions are gone. A UE CONTEXT RELEASE COMPLETE message does the same.
-* A message with an AMF UE NGAP ID and a RAN UE NGAP ID, for a UE without a connection, gives it one with these identifiers. The connection of a UE does not change with a later message.
+* `connection` again: the new identifiers replace the old ones. `leaves`: all about this UE is forgotten, its identifiers are free, its PDU sessions are gone. A UE CONTEXT RELEASE COMPLETE or a UE CONTEXT RESUME FAILURE message does the same,
+  but what a node does with this message, and because of it, can still be said after it.
+* A message with an AMF UE NGAP ID and a RAN UE NGAP ID, for a UE without a connection, gives it one with these identifiers. The connection of a UE does not change with a later message, with two exceptions:
+  a UE CONTEXT MODIFICATION REQUEST with the New AMF UE NGAP ID IE changes the AMF UE NGAP ID of the connection from then on;
+  after a RAN CP RELOCATION INDICATION the UE has its old connection at the old node, and none yet at the node that sent this message: the CONNECTION ESTABLISHMENT INDICATION gives it. The UE CONTEXT RELEASE COMPLETE of the old node ends the old connection only.
 * `hasSession` again for the same PDU session: the session is replaced by the new one, with nothing of the old. `hasNoSession`: it is gone.
+* INITIAL CONTEXT SETUP RESPONSE: the PDU sessions of its Setup Response List exist from then on. INITIAL CONTEXT SETUP FAILURE: nothing changes, the connection stays.
+* UE CONTEXT MODIFICATION FAILURE after a New AMF UE NGAP ID: the connection has from then on the AMF UE NGAP ID that the failure names, the new one or the one before.
+* UE CONTEXT SUSPEND RESPONSE, UE CONTEXT RESUME RESPONSE: the connection and the PDU sessions are still there, suspended or not. A PDU session that the node released because it failed to resume is said with `hasNoSession`.
+* `rrcState` again: the UE goes from the state before to this one. The first one says only where the UE is.
+* `timer` again for the same timer: the last one holds.
+* What the NG-RAN node had stored of an IE is replaced by a message that has this IE. An INITIAL CONTEXT SETUP REQUEST does not erase what it does not have.
 * A second request of the same procedure for a UE replaces the first: responses answer the last one. What was said to describe the outcome of the first (`accepts`, `fits`, `resources`...) no longer counts.
 * PDU SESSION RESOURCE SETUP RESPONSE: the sessions of its Setup Response List exist from then on, those of the Failed to Setup List are as before the request. PDU SESSION RESOURCE RELEASE RESPONSE: the sessions of its list are gone, with all that was said about them.
   PDU SESSION RESOURCE MODIFY RESPONSE: the QoS flows added are added, and those to be released are gone, for the sessions of its Modify Response List. PDU SESSION RESOURCE NOTIFY: the flows and sessions released are gone.
   PDU SESSION RESOURCE MODIFY CONFIRM: the QoS flows confirmed are on the NG-U transport bearers that the indication gave.
-* A PDU session set up by a procedure that is not one of 38.413 8.2 (Initial Context Setup, handover...) is said with `hasSession`.
+* A PDU session set up by a procedure that is not one of 38.413 8.2 nor Initial Context Setup (handover...) is said with `hasSession`.
 * `holds ie` again: the new content replaces what the node held under this name, for this session and flow. A message with such an IE does the same, as long as no `holds` or `holdsNot` says otherwise.
 * Any other act again, for the same session and flow: the last one holds. `releasesSession`, on the contrary, is counted.
 
 ## Extending
 
 Another procedure of 38.413 needs no change here for its messages. For an act that no existing one can say, add a function `Act.<name>` that gives an `Act` with words of its own: `Act` and the way events are written stay as they are.
-New purposes for `uses` are new strings, listed beside the rules that read them.
+New purposes for `uses` are new strings, listed in `purposes`; what a node does because of a message, with no content of an IE to compare, is said with `does`, and listed in `actions`.
 -/
 namespace FiveG.Ngap
 
@@ -211,7 +224,7 @@ def holdsNot (name : String) (session flow : Option Nat := none) : Act := { what
 
 /-- NG-RAN node, or for a PDU SESSION RESOURCE MODIFY INDICATION the core: it sets up or modifies this PDU session, or this QoS flow, successfully, or not. -/
 def accepts (session : Nat) (b : Bool := true) (flow : Option Nat := none) : Act := { what := "accepts", session := some session, flow, yes := b }
-/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. -/
+/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the UE CONTEXT RELEASE REQUEST or the UE CONTEXT MODIFICATION FAILURE to come. -/
 def fits (causes : List String) (session flow : Option Nat := none) : Act := { what := "causes that fit", session, flow, ies := causes.map (word "Cause") }
 /-- Resources are available for the requested configuration of the session, or not. -/
 def resources (session : Nat) (b : Bool := true) : Act := { what := "has resources", session := some session, yes := b }
@@ -356,11 +369,50 @@ def isMobileIabMt : Act := { what := "is a mobile IAB-MT" }
 /-- NG-RAN node: UE capability related information was successfully retrieved from the UE, or not. -/
 def capabilityRetrieved (b : Bool := true) : Act := { what := "UE capability retrieved", yes := b }
 
+/-! ### The UE context (38.413 8.3) -/
+
+/-- The node does this, one of `actions`, or does not. `ie`: the IE that calls for it, by its name, if the list `actions` gives one. -/
+def does (action : String) (ie : String := "") (b : Bool := true) (session flow : Option Nat := none) : Act := { what := "does", session, flow, yes := b, detail := action, ies := if ie == "" then [] else [group ie []] }
+/-- The receiver of this request can do what it asks for the UE, and decides to, or not. INITIAL CONTEXT SETUP REQUEST: it is able to establish the UE context. UE CONTEXT MODIFICATION REQUEST: the update can be performed. UE CONTEXT SUSPEND REQUEST: the AMF decides to suspend.
+UE CONTEXT RESUME REQUEST: the AMF is able to resume at least one PDU session. MT COMMUNICATION HANDLING REQUEST: the AMF is able to activate, or deactivate, the MT communication handling. -/
+def succeeds (request : String) (b : Bool := true) : Act := { what := "can do what is asked", detail := request, yes := b }
+/-- AMF: this IE, with this content, is available for the UE: `"Index to RAT/Frequency Selection Priority"`. -/
+def available (ie : Ie) : Act := { what := "has available", detail := ie.name, ies := [ie] }
+/-- NG-RAN node: its configured list of allowed algorithms, for `"integrity protection"` or `"ciphering"`: `"NIA0"`, `"NIA1"`, `"EIA2"`, `"NEA0"`, `"EEA1"`... -/
+def allows (kind : String) (algorithms : List String) : Act := { what := "allows algorithms", detail := kind, ies := algorithms.map (word "Algorithm") }
+/-- NG-RAN node: it is required to activate security for the UE, or not. -/
+def securityNeeded (b : Bool := true) : Act := { what := "has to activate security", yes := b }
+/-- NG-RAN node: the UE is now in this RRC state: `"Inactive"`, `"Connected"` or `"Idle"`. -/
+def rrcState (state : String) : Act := { what := "RRC state", ies := [word "RRC State" state] }
+/-- NG-RAN node: the UE is configured with MR-DC, that is with DC radio resources, or not. -/
+def dualConnectivity (b : Bool := true) : Act := { what := "is configured with DC", yes := b }
+/-- NG-RAN node: the PSCell information is available, or not. -/
+def pscellKnown (b : Bool := true) : Act := { what := "PSCell information available", yes := b }
+/-- NG-RAN node: one of the QoS flows of the UE includes the particular ARP value of TS 23.501 with which no restriction applies. -/
+def exemptArp : Act := { what := "has the particular ARP value" }
+/-- NG-RAN node: the RATs for which the UE has radio capabilities for paging, according to the UE Radio Capability IE: `"NR"`, `"E-UTRA"`, `"NB-IoT"`. -/
+def pagingRats (rats : List String) : Act := { what := "RATs of the UE", ies := rats.map (word "RAT") }
+/-- NG-RAN node: the timer with this name, such as `"TNGRELOCOverall"`, starts (`true`), or expires. -/
+def timer (name : String) (starts : Bool := true) : Act := { what := "timer", detail := name, yes := starts }
+/-- NG-RAN node: the UE returns to it, after a handover was prepared. -/
+def ueReturns : Act := { what := "the UE returns" }
+/-- AMF: there is downlink signalling, or data, for the UE, or not. -/
+def downlinkPending (b : Bool := true) : Act := { what := "has downlink signalling", yes := b }
+/-- AMF: with the UL CP Security Information IE of the RAN CP RELOCATION INDICATION just received, the authentication is successful, or not. -/
+def authenticates (b : Bool := true) : Act := { what := "authenticates the UE", yes := b }
+/-- NG-RAN node before a UE CONTEXT RESUME REQUEST, AMF or, for a QoS flow, SMF before the UE CONTEXT RESUME RESPONSE: it is able to admit the suspended PDU session, or QoS flow, or not. -/
+def admits (session : Nat) (b : Bool := true) (flow : Option Nat := none) : Act := { what := "admits what was suspended", session := some session, flow, yes := b }
+/-- AMF: the MT communication handling is now active for the PDU session, or not. -/
+def mtHandling (session : Nat) (active : Bool := true) : Act := { what := "MT communication handling", session := some session, yes := active }
+/-- AMF or SMF: the 5GC is prepared to receive user data of the PDU session, or not. -/
+def preparedForData (session : Nat) (b : Bool := true) : Act := { what := "is prepared for user data", session := some session, yes := b }
+
 end Act
 
 /-! ## Purposes
 
-What an IE can be used for, with `uses` and `usesNot`. For each purpose, the names of the IEs that 38.413 8.2 and 8.6 give it.
+What an IE can be used for, with `uses` and `usesNot`. For each purpose, the names of the IEs that 38.413 8.2, 8.3 and 8.6 give it.
+An IE that a message gives under another name than the one it replaces is written under the name that it has in this message: `"New GUAMI"`, `"Management Based MDT PLMN Modification List"`.
 Two IEs have one purpose in a PDU SESSION RESOURCE SETUP REQUEST and another in a PDU SESSION RESOURCE MODIFY REQUEST: the Network Instance ("selecting the transport network resource", then "TS 23.501") and the Redundant Common Network Instance
 ("selecting the transport network resource for the redundant transmission", then "redundant transmission"). "TS ..." stands for "as specified in TS ...". -/
 def purposes : List (String × List String) := [
@@ -396,6 +448,47 @@ def purposes : List (String × List String) := [
   ("selection of an SCG", ["Mobility Restriction List"]),
   ("assignment of RNAs", ["Mobility Restriction List"]),
   ("AMF from which the connection was redirected", ["Old AMF", "Extended Old AMF"]),
+  ("Non-GBR QoS flows", ["UE Aggregate Maximum Bit Rate"]),
+  ("security of the UE", ["Security Key"]),
+  ("AS key re-keying", ["Security Key"]),
+  ("security with the received keys", ["UE Security Capabilities"]),
+  ("next suspend, resume or handover", ["Security Context"]),
+  ("subsequent Xn handovers", ["AMF UE NGAP ID 2"]),
+  ("NR V2X sidelink communication in network scheduled mode", ["NR UE Sidelink Aggregate Maximum Bit Rate"]),
+  ("LTE V2X sidelink communication in network scheduled mode", ["LTE UE Sidelink Aggregate Maximum Bit Rate"]),
+  ("NR A2X sidelink communication in network scheduled mode", ["NR A2X UE PC5 Aggregate Maximum Bit Rate"]),
+  ("LTE A2X sidelink communication in network scheduled mode", ["LTE A2X UE PC5 Aggregate Maximum Bit Rate"]),
+  ("5G ProSe sidelink communication in network scheduled mode", ["5G ProSe Authorized", "5G ProSe UE PC5 Aggregate Maximum Bit Rate"]),
+  ("mobile IAB-MT", ["Mobile IAB Authorized"]),
+  ("configuring UE information", ["Network Controlled Repeater Authorized"]),
+  ("Ranging and Sidelink Positioning service", ["Ranging and Sidelink Positioning Service Information"]),
+  ("UE supports User Plane CIoT 5GS Optimisation", ["UE User Plane CIoT Support Indicator"]),
+  ("decision of EPS fallback for voice", ["Redirection for Voice EPS Fallback"]),
+  ("mobility actions for emergency service fallback", ["Emergency Service Target CN"]),
+  ("forwarding to the UE", ["DL CP Security Information"]),
+  -- NG-RAN node, RRC_INACTIVE and paging; the first two are also those of the whole Core Network Assistance Information
+  ("RRC_INACTIVE state decision and RNA configuration", ["Core Network Assistance Information for RRC INACTIVE"]),
+  ("RAN paging", ["Core Network Assistance Information for RRC INACTIVE", "UE Specific DRX", "Extended UE Identity Index Value", "UE Radio Capability for Paging", "Paging Policy Differentiation", "DL Signalling"]),
+  ("configuration of the RAN paging", ["E-UTRA Paging eDRX Information", "NR Paging eDRX Information"]),
+  ("UE configured with MICO mode", ["MICO Mode Indication"]),
+  ("UE RRC state transition decision", ["Expected UE Behaviour"]),
+  ("registration area of the UE is the full PLMN", ["MICO All PLMN"]),
+  ("registration area of the UE", ["TAI List for RRC Inactive"]),
+  ("paging subgrouping", ["PEIPS Assistance Information"]),
+  ("start point of the PTW", ["Hashed UE Identity Index Value"]),
+  ("LP-WUS paging subgrouping", ["LP-WUSPS Assistance Information"]),
+  ("disabling LP-WUS", ["LP-WUS Disable Indication"]),
+  -- NG-RAN node, trace, MDT and QoE
+  ("trace", ["Interfaces to Trace", "Trace Depth"]),
+  ("requested MDT session", ["MDT Location Information"]),
+  ("propagation of the MDT Configuration", ["Signalling Based MDT PLMN List"]),
+  ("MDT Configuration", ["Bluetooth Measurement Configuration", "WLAN Measurement Configuration", "Sensor Measurement Configuration"]),
+  ("MDT area scope in PNI-NPN areas", ["PNI-NPN Area Scope of MDT", "PNI-NPN Based MDT"]),
+  ("MDT area scope", ["Network Slice Area Scope of MDT"]),
+  ("selection of the UE for management based MDT", ["Management Based MDT PLMN List", "Management Based MDT PLMN Modification List"]),
+  ("QoE management", ["QMC Configuration Information"]),
+  ("reporting of application layer measurement when overloaded", ["Assistance Information for QoE Measurement"]),
+  ("deactivation of QMC configurations", ["QMC Deactivation"]),
   ("no further NAS PDUs", ["End Indication"]),
   ("partially allowed network slices", ["Partially Allowed NSSAI"]),
   ("characteristics of the UE", ["Masked IMEISV"]),
@@ -408,6 +501,12 @@ def purposes : List (String × List String) := [
   ("extended NAS timer settings", ["CE-mode-B Support Indicator"]),
   ("EDT session initiated by the UE", ["EDT Session"]),
   ("cell and PLMN of the first NAS message", ["NPN Access Information"]),
+  ("UE context may be released", ["GW Context Release Indication"]),
+  ("subsequent paging", ["Information on Recommended Cells and RAN Nodes for Paging", "Paging Assistance Data for CE Capable UE"]),
+  ("actions for the RRC state", ["RRC State"]),
+  ("authentication of the request", ["UL CP Security Information"]),
+  ("immediate transition to RRC IDLE with Suspend", ["Suspend Request Indication"]),
+  ("MT communication handling", ["NR Paging Long eDRX Information for RRC INACTIVE"]),
   -- SMF
   ("whether ECN marking or congestion information reporting is active", ["ECN Marking or Congestion Information Reporting Status"]),
   ("new DL transport layer address", ["DL NG-U UP TNL Information", "Additional NG-U UP TNL Information"]),
@@ -416,16 +515,22 @@ def purposes : List (String × List String) := [
   ("DL transport layer address of the associated QoS flows for the redundant transmission", ["Redundant DL QoS Flow per TNL Information", "Additional Redundant DL QoS Flow per TNL Information"]),
   ("security status of the PDU session", ["Security Result"]),
   ("release due to a GTP-U Error Indication", ["User Plane Error Indicator"]),
+  ("PDU session considered as suspended", ["Suspend Indicator"]),
   -- any node, for another specification
   ("TS 23.216", ["SRVCC Operation Possible"]),
   ("TS 23.247", ["MBS Support Indicator"]),
   ("TS 23.501", ["Network Instance", "TSC Traffic Characteristics", "PDU Set QoS Parameters", "PDU Session Expected UE Activity Behaviour", "Index to RAT/Frequency Selection Priority", "Extended Connected Time", "Enhanced Coverage Restriction",
     "UE Differentiation Information", "CE-mode-B Restricted", "UE Radio Capability ID", "Target NSSAI Information", "Partially Allowed NSSAI", "User Location Information", "LTE-M Indication", "NPN Access Information", "RedCap Indication", "eRedCap Indication",
-    "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator"]),
-  ("TS 23.502", ["S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information"]),
+    "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "Time Synchronisation Assistance Information", "S-NSSAI", "Allowed NSSAI", "NB-IoT UE Priority", "UE Radio Capability", "UE Radio Capability for Paging", "CN Assisted RAN Parameters Tuning"]),
+  ("TS 23.256", ["A2X PC5 QoS Parameters"]),
+  ("TS 23.287", ["PC5 QoS Parameters"]),
+  ("TS 23.304", ["5G ProSe PC5 QoS Parameters"]),
+  ("TS 23.502", ["PDU Session Resource List", "User Location Information", "S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information"]),
   ("TS 23.527", ["User Plane Failure Indication Report"]),
   ("TS 29.585", ["Downlink TL Container"]),
-  ("TS 38.300", ["E-RAB ID", "UE Radio Capability"])]
+  ("TS 38.300", ["E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information"]),
+  ("TS 38.304", ["Further Extended UE Identity Index Value"]),
+  ("TS 38.401", ["IAB Authorized"])]
 
 /-! ## What a node can support
 
@@ -437,11 +542,64 @@ def supportable : List (String × List String) := [
     "UE Slice Maximum Bit Rate List", "Index to RAT/Frequency Selection Priority", "Extended Old AMF", "SRVCC Operation Possible", "Extended Connected Time", "Enhanced Coverage Restriction",
     "UE Differentiation Information", "CE-mode-B Restricted", "UE Radio Capability ID", "Partially Allowed NSSAI", "Masked IMEISV", "Mobile IAB Authorized", "DL PDU Set Information Marking Support Indication",
     "UL NG-U UP TNL Information", "Global RAN Node ID of Secondary NG-RAN Node", "User Location Information", "Additional Redundant UL NG-U UP TNL Information", "AMF Set ID", "IMS voice",
-    "NAS Node Selection Function"]),
-  ("AMF", ["AMF Set ID", "Partially Allowed NSSAI", "CE-mode-B Support Indicator", "LTE-M Indication", "EDT Session", "NPN Access Information", "RedCap Indication", "eRedCap Indication"]),
+    "NAS Node Selection Function",
+    -- 38.413 8.3. "Trace Activation" also covers the MDT Activation in it. "UE Radio Capability": to ask the UE for its capability when the message does not have it
+    "Trace Activation", "MDT Location Information", "Bluetooth Measurement Configuration", "WLAN Measurement Configuration", "Sensor Measurement Configuration", "MN Only MDT Collection", "PNI-NPN Area Scope of MDT", "Network Slice Area Scope of MDT",
+    "NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "NR UE Sidelink Aggregate Maximum Bit Rate", "LTE UE Sidelink Aggregate Maximum Bit Rate", "NR A2X UE PC5 Aggregate Maximum Bit Rate",
+    "LTE A2X UE PC5 Aggregate Maximum Bit Rate", "PC5 QoS Parameters", "A2X PC5 QoS Parameters", "5G ProSe Authorized", "5G ProSe UE PC5 Aggregate Maximum Bit Rate", "5G ProSe PC5 QoS Parameters", "Ranging and Sidelink Positioning Service Information",
+    "Management Based MDT PLMN List", "Management Based MDT PLMN Modification List", "IAB Authorized", "Network Controlled Repeater Authorized", "QMC Configuration Information", "QMC Deactivation", "Core Network Assistance Information for RRC INACTIVE",
+    "UE Specific DRX", "MICO Mode Indication", "Expected UE Behaviour", "E-UTRA Paging eDRX Information", "Extended UE Identity Index Value", "UE Radio Capability for Paging", "MICO All PLMN", "NR Paging eDRX Information", "Paging Cause Indication for Voice Service",
+    "PEIPS Assistance Information", "Hashed UE Identity Index Value", "CN MT Communication Handling", "LP-WUSPS Assistance Information", "Further Extended UE Identity Index Value", "LP-WUS Disable Indication", "RRC Inactive Transition Report Request",
+    "Emergency Fallback Indicator", "Redirection for Voice EPS Fallback", "UE User Plane CIoT Support Indicator", "Time Synchronisation Assistance Information", "Aerial UE Subscription Information", "AMF UE NGAP ID 2", "UE Radio Capability", "NB-IoT UE Priority",
+    "Paging Policy Differentiation", "DL Signalling"]),
+  ("AMF", ["GW Context Release Indication", "Information on Recommended Cells and RAN Nodes for Paging", "Paging Assistance Data for CE Capable UE", "User Location Information", "Suspend Request Indication", "AMF Set ID", "Partially Allowed NSSAI", "CE-mode-B Support Indicator", "LTE-M Indication", "EDT Session", "NPN Access Information", "RedCap Indication", "eRedCap Indication"]),
   ("SMF", ["ECN Marking or Congestion Information Reporting Status", "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "MBS Support Indicator", "User Plane Failure Indication Report",
     "User Plane Error Indicator", "Additional NG-U UP TNL Information", "Additional Redundant NG-U UP TNL Information", "Additional DL QoS Flow per TNL Information", "Redundant DL QoS Flow per TNL Information",
-    "Additional Redundant DL QoS Flow per TNL Information"])]
+    "Additional Redundant DL QoS Flow per TNL Information", "Suspend Indicator"])]
+
+/-! ## Actions
+
+What a node does because of a message, or of another act, with `does`: the kind of the node, the action, and the names of the IEs to give as `ie`; no name: no IE. -/
+def actions : List (String × String × List String) := [
+  -- INITIAL CONTEXT SETUP REQUEST. The names with NR or EUTRA are written without: "MDT Activation"
+  ("NG-RAN node", "attempts to execute the requested PDU session configuration", ["PDU Session Resource Setup Request List"]),
+  ("NG-RAN node", "behaves as defined in the PDU Session Resource Setup procedure", ["PDU Session Resource Setup Request List"]),
+  ("NG-RAN node", "stores an initial value for the Next Hop Chaining Count", []),
+  ("NG-RAN node", "initiates the requested trace function", ["Trace Activation"]),
+  ("NG-RAN node", "initiates the requested trace session and MDT session", ["MDT Activation"]),
+  ("NG-RAN node", "initiates the requested MDT session", ["MDT Activation"]),
+  ("NG-RAN node", "considers the MDT configuration as only applicable for the MN", ["MN Only MDT Collection"]),
+  ("NG-RAN node", "considers the area scope in PNI-NPN areas as defined only by this IE", ["PNI-NPN Area Scope of MDT"]),
+  ("NG-RAN node", "considers the area scope as defined only by this IE and the Area Scope of MDT IE", ["Network Slice Area Scope of MDT"]),
+  ("NG-RAN node", "takes the EIA0 or NIA0 algorithm into use", ["UE Security Capabilities"]),
+  ("NG-RAN node", "checks and updates it with all the radio capabilities for paging of the UE", ["UE Radio Capability for Paging"]),
+  ("NG-RAN node", "uses it, once updated, for RAN paging", ["UE Radio Capability for Paging"]),
+  ("NG-RAN node", "performs the requested location reporting", ["Location Reporting Request Type"]),
+  ("SMF", "removes the Additional Transport Layer Information", []),
+  ("AMF", "considers the NAS PDU of the request as not delivered", []),
+  -- UE CONTEXT MODIFICATION REQUEST, too
+  ("NG-RAN node", "takes mobility actions for the emergency service fallback", ["Emergency Fallback Indicator"]),
+  ("NG-RAN node", "initiates actions so that the UE no longer accesses what is not authorized", ["NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized", "Ranging and Sidelink Positioning Authorized"]),
+  ("NG-RAN node", "is prepared to receive the response with the new AMF UE NGAP ID", ["New AMF UE NGAP ID"]),
+  -- release, suspension, resumption
+  ("NG-RAN node", "stores the PSCell information in the UE context", []),
+  ("NG-RAN node", "releases all related signalling and user data transport resources", []),
+  ("NG-RAN node", "releases the RRC connection", []),
+  ("NG-RAN node", "stops the timer TNGRELOCOverall", []),
+  ("NG-RAN node", "continues to serve the UE", []),
+  ("NG-RAN node", "suspends the UE context, the connection and the PDU session contexts", ["Suspend Response Indication"]),
+  ("NG-RAN node", "sends the UE to RRC_IDLE", ["Suspend Response Indication"]),
+  ("NG-RAN node", "removes any existing unused stored NH and NCC", ["Security Context"]),
+  ("NG-RAN node", "releases the resources of what failed to resume", []),
+  ("NG-RAN node", "assumes that the 5GC has released what failed to resume", []),
+  ("AMF", "acts as defined in TS 23.502", []),
+  -- relocation, paging
+  ("NG-RAN node", "requests the UE Radio Capability information from the UE", []),
+  ("NG-RAN node", "terminates the delivery of the NAS messages received from the AMF", []),
+  ("NG-RAN node", "fails the RRC re-establishment", []),
+  ("NG-RAN node", "locally releases the allocated NG resources", []),
+  ("AMF", "locally releases the allocated NG resources", []),
+  ("NG-RAN node", "performs RAN Paging for the UE", [])]
 
 /-! ## Events as lines of a capture
 
@@ -558,6 +716,12 @@ def misspelt (known : List (String × List String)) (es : List Event) : List (Na
 def misspeltSupport (known : List (String × List String)) (es : List Event) : List (Nat × String) := es.filterMap fun
   | .inside n _ _ "supports" o => match (getNat o).bind fun (_, o) => Act.ofOctets "supports" o with
     | some a => if known.any (·.2.contains a.detail) then none else some (n, a.detail)
+    | none => some (n, "")
+  | _ => none
+/-- The acts `does` of a course whose action is not listed for the IE given, or for none. An action that also has an IE in the list may be written without it, for the message that calls for it alone. -/
+def misspeltActions (known : List (String × String × List String)) (es : List Event) : List (Nat × String) := es.filterMap fun
+  | .inside n _ _ "does" o => match (getNat o).bind fun (_, o) => Act.ofOctets "does" o with
+    | some a => if known.any fun (_, x, l) => x == a.detail && a.ies.all (l.contains ·.name) then none else some (n, a.detail)
     | none => some (n, "")
   | _ => none
 

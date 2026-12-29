@@ -8,6 +8,8 @@ open FiveG.NrRlc (Octets octets)
 def everyField (type : Nat) : SessionFrameSent :=
   { kind := .upf, peerKind := some .gnb, ipType := some true, frame := ⟨type, 14, 0xc5, some [(.ppiOctet, 0x63), (.dlSendingTimeStamp, 1000), (.dlQfiSequenceNumber, 9), (.burstSize, 7), (.dlSendingTimeStampRepeated, 1000), (.dlDelayResult, 11), (.ulDelayResult, 12), (.n3n9DelayResult, 13), (.newFlagsOctet, 31), (.d1Octet, 1), (.ulCongestion, 9574), (.ulBitrate, 5)], [], 58⟩,
     flow := some { flow := 5, monitoring := true, delayReporting := true, congestion := true, bitrate := true }, facts := { reflective := some true, pagingPolicy := some 3, sequence := some 9, sentAt := some 1000, dlDelayRan := some 5, dlDelayUu := some 6, n3n9Delay := some 13, pdcpDelayIncluded := some true, ulCongestion := some 9574, burstSize := some 7 }, repeats := some true }
+/-- A G-PDU with both extension headers for the PDCP PDU Number: only a note says that there is one or the other. -/
+def bothPdcpNumbers : HeadersSent := ⟨.gnb, 255, some .xn, .directForwarding, false, [⟨0xc0, 1, [0, 1]⟩, ⟨0x03, 2, [0, 0, 1, 0, 0, 0]⟩], none, none⟩
 def everyElement (type : Nat) : ElementsSent := ⟨type, [⟨14, [0], true⟩, ⟨133, [10, 0, 0, 1], true⟩, ⟨230, [1], true⟩, ⟨231, [0xee, 0, 0, 1], true⟩], none, some 0xee000001⟩
 
 def d1IsIndicated_with_frameBurst : Agree d1IsIndicated frameBurst := ⟨everyField 0, by decide +kernel⟩
@@ -321,5 +323,34 @@ theorem supportsMarkingOnNg_or_supportsSessionProtocol : Apart supportsMarkingOn
 theorem udpPortIsTheTriggers_or_unknownHeaderIsNotified : Apart udpPortIsTheTriggers unknownHeaderIsNotified := ⟨fun x h k => by simp_all⟩
 theorem unknownHeadersDropped_or_unknownHeadersForwarded : Apart unknownHeadersDropped unknownHeadersForwarded := ⟨fun x h k => by simp_all⟩
 theorem unusedFieldsNotEvaluated_or_usedFieldsInterpreted : Apart unusedFieldsNotEvaluated usedFieldsInterpreted := ⟨fun x h k => by simp_all⟩
+def d1IsIndicated_with_mayReportN3n9Delay : Agree d1IsIndicated mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def frameBurst_with_mayReportBitrate : Agree frameBurst mayReportBitrate := ⟨everyField 1, by decide +kernel⟩
+def frameBurst_with_mayReportDelays : Agree frameBurst mayReportDelays := ⟨everyField 1, by decide +kernel⟩
+def frameBurst_with_mayReportN3n9Delay : Agree frameBurst mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def frameLoads_with_mayReportN3n9Delay : Agree frameLoads mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def framePpi_with_mayReportBitrate : Agree framePpi mayReportBitrate := ⟨everyField 1, by decide +kernel⟩
+def framePpi_with_mayReportDelays : Agree framePpi mayReportDelays := ⟨everyField 1, by decide +kernel⟩
+def framePpi_with_mayReportN3n9Delay : Agree framePpi mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+theorem frameRqi_or_mayReportBitrate : Apart frameRqi mayReportBitrate := ⟨fun x h k => by simp_all [SessionFrame.uplink, SessionFrame.downlink]⟩
+theorem frameRqi_or_mayReportDelays : Apart frameRqi mayReportDelays := ⟨fun x h k => by simp_all [SessionFrame.uplink, SessionFrame.downlink]⟩
+theorem frameRqi_or_mayReportN3n9Delay : Apart frameRqi mayReportN3n9Delay := ⟨fun x h k => by simp_all [SessionFrame.uplink, SessionFrame.downlink]⟩
+def frameSequenceNumbers_with_mayReportN3n9Delay : Agree frameSequenceNumbers mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def frameTimes_with_mayReportN3n9Delay : Agree frameTimes mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+theorem frameTypeForDirection_or_mayReportN3n9Delay : Apart frameTypeForDirection mayReportN3n9Delay := ⟨fun x h k => by obtain ⟨kind, peer, use, _, _, _, _, _⟩ := x; cases kind <;> cases peer <;> simp_all [frameTypeFor, GtpNodeKind.isNgRan, GtpNodeKind.isUpf] <;> grind⟩
+def frameValuesInRange_with_mayReportN3n9Delay : Agree frameValuesInRange mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def longNumberForForwarding_with_pdcpNumberSpareBits : Agree longNumberForForwarding pdcpNumberSpareBits := ⟨bothPdcpNumbers, by decide +kernel⟩
+def longNumberSpareBits_with_pdcpNumberSpareBits : Agree longNumberSpareBits pdcpNumberSpareBits := ⟨bothPdcpNumbers, by decide +kernel⟩
+def longNumberType_with_pdcpNumberSpareBits : Agree longNumberType pdcpNumberSpareBits := ⟨bothPdcpNumbers, by decide +kernel⟩
+def mayHaveOptionalFields_with_mayReportN3n9Delay : Agree mayHaveOptionalFields mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def mayReportBitrate_with_mayReportN3n9Delay : Agree mayReportBitrate mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def mayReportBitrate_with_n3n9DelayFromUpf : Agree mayReportBitrate n3n9DelayFromUpf := ⟨everyField 1, by decide +kernel⟩
+def mayReportBitrate_with_ppiForIpOnly : Agree mayReportBitrate ppiForIpOnly := ⟨everyField 1, by decide +kernel⟩
+def mayReportDelays_with_mayReportN3n9Delay : Agree mayReportDelays mayReportN3n9Delay := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def mayReportDelays_with_n3n9DelayFromUpf : Agree mayReportDelays n3n9DelayFromUpf := ⟨everyField 1, by decide +kernel⟩
+def mayReportDelays_with_ppiForIpOnly : Agree mayReportDelays ppiForIpOnly := ⟨everyField 1, by decide +kernel⟩
+def mayReportN3n9Delay_with_newFlagsOnlyIfNeeded : Agree mayReportN3n9Delay newFlagsOnlyIfNeeded := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def mayReportN3n9Delay_with_ppiForIpOnly : Agree mayReportN3n9Delay ppiForIpOnly := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def mayReportN3n9Delay_with_shouldReportCongestion : Agree mayReportN3n9Delay shouldReportCongestion := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
+def mayReportN3n9Delay_with_timeStampIsRepeated : Agree mayReportN3n9Delay timeStampIsRepeated := ⟨{ everyField 1 with peerKind := some .upf }, by decide +kernel⟩
 
 end FiveG.Gtpu

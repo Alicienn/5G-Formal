@@ -60,11 +60,45 @@ def indication : SessionProcedure := ⟨"PDU SESSION RESOURCE MODIFY INDICATION"
   "PDU Session Resource Modify Confirm List", "PDU Session Resource Modify Confirm Transfer", "PDU Session Resource Failed to Modify List", "PDU Session Resource Modify Indication Unsuccessful Transfer"⟩
 /-- The notification: it has no response. -/
 def notify : SessionProcedure := ⟨"PDU SESSION RESOURCE NOTIFY", "PDU Session Resource Notify List", "PDU Session Resource Notify Transfer", "", "", "", "PDU Session Resource Released List", "PDU Session Resource Notify Released Transfer"⟩
+/-- Initial Context Setup, for the PDU sessions in it: the lists are those of the setup of PDU sessions. -/
+def contextSetup : SessionProcedure := { setup with request := "INITIAL CONTEXT SETUP REQUEST", response := "INITIAL CONTEXT SETUP RESPONSE" }
+/-- The same when it is unsuccessful: every PDU session failed. -/
+def contextSetupFailed : SessionProcedure := { contextSetup with response := "INITIAL CONTEXT SETUP FAILURE", okList := "", okTransfer := "" }
 def initialUe : String := "INITIAL UE MESSAGE"
 def downlinkNas : String := "DOWNLINK NAS TRANSPORT"
 def uplinkNas : String := "UPLINK NAS TRANSPORT"
 def nonDelivery : String := "NAS NON DELIVERY INDICATION"
 def rerouteNas : String := "REROUTE NAS REQUEST"
+def releaseRequest : String := "UE CONTEXT RELEASE REQUEST"
+def releaseCommand : String := "UE CONTEXT RELEASE COMMAND"
+def releaseComplete : String := "UE CONTEXT RELEASE COMPLETE"
+def modifyContext : String := "UE CONTEXT MODIFICATION REQUEST"
+def contextModified : String := "UE CONTEXT MODIFICATION RESPONSE"
+def contextNotModified : String := "UE CONTEXT MODIFICATION FAILURE"
+def inactiveReport : String := "RRC INACTIVE TRANSITION REPORT"
+def establishment : String := "CONNECTION ESTABLISHMENT INDICATION"
+def amfRelocation : String := "AMF CP RELOCATION INDICATION"
+def ranRelocation : String := "RAN CP RELOCATION INDICATION"
+def retrieveInformation : String := "RETRIEVE UE INFORMATION"
+def informationTransfer : String := "UE INFORMATION TRANSFER"
+def suspendRequest : String := "UE CONTEXT SUSPEND REQUEST"
+def suspendResponse : String := "UE CONTEXT SUSPEND RESPONSE"
+def suspendFailure : String := "UE CONTEXT SUSPEND FAILURE"
+def resumeRequest : String := "UE CONTEXT RESUME REQUEST"
+def resumeResponse : String := "UE CONTEXT RESUME RESPONSE"
+def resumeFailure : String := "UE CONTEXT RESUME FAILURE"
+def mtRequest : String := "MT COMMUNICATION HANDLING REQUEST"
+def mtResponse : String := "MT COMMUNICATION HANDLING RESPONSE"
+def mtFailure : String := "MT COMMUNICATION HANDLING FAILURE"
+def ranPaging : String := "RAN PAGING REQUEST"
+def capabilityInfo : String := "UE RADIO CAPABILITY INFO INDICATION"
+
+/-- The procedures for the UE context that have a response: the request, the message that says that it succeeded, and the one that says that it did not. -/
+def contextProcedures : List (String × String × Option String) := [(contextSetup.request, contextSetup.response, some contextSetupFailed.response), (releaseCommand, releaseComplete, none), (modifyContext, contextModified, some contextNotModified),
+  (suspendRequest, suspendResponse, some suspendFailure), (resumeRequest, resumeResponse, some resumeFailure), (mtRequest, mtResponse, some mtFailure)]
+
+/-- The RAN UE NGAP ID and the AMF UE NGAP ID of a message, in the UE NGAP ID pair too. -/
+def Message.identifiers (m : Message) : Option Nat × Option Nat := let l := m.ies ++ partsIn m.ies "UE NGAP ID pair"; (numberIn l "RAN UE NGAP ID", numberIn l "AMF UE NGAP ID")
 
 /-- The PDU Session IDs of a list of PDU sessions, as they come. -/
 def Message.sessionsIn (m : Message) (list : String) : List Nat := (itemsIn m.ies list).filterMap (numberIn · "PDU Session ID")
@@ -122,6 +156,7 @@ structure SessionView where
   told : List (Nat × Act) := []
 
 /-- What is known of a UE. `last`: the last message of each name. `kept`: what the NG-RAN node has stored of what later messages depend on. `ambrSent`: its UE Aggregate Maximum Bit Rate was sent. `nas`: the NAS messages from the UE that are not sent yet; `nasCount`: how many came. `told`: the last act of each kind; what is said of a NAS message that is not delivered goes once it is reported. `down`: the NAS messages that the core sent for it in a DOWNLINK NAS TRANSPORT or a PDU SESSION RESOURCE SETUP REQUEST.
+`relocatedTo`: the node that sent a RAN CP RELOCATION INDICATION for it; `connection` is then with this node, and `oldConnection` is the one with the node before. `transition`: the last change of its RRC state, before and after, as long as it is not reported; one before the AMF asks for reports does not count. `reports`: how many RRC INACTIVE TRANSITION REPORTs came since the AMF last asked for them, or cancelled them; `inactiveThen`: the UE was in RRC_INACTIVE state at that time.
 From: none, a view of a course of events -/
 structure UeView where
   connection : Option (Nat × Nat) := none
@@ -133,6 +168,11 @@ structure UeView where
   nas : List (List UInt8) := []
   nasCount : Nat := 0
   down : List (List UInt8) := []
+  relocatedTo : Option String := none
+  oldConnection : Option (Nat × Nat) := none
+  transition : Option (String × String) := none
+  reports : Nat := 0
+  inactiveThen : Bool := false
 
 /-- All that is known.
 From: none, a view of a course of events -/
@@ -149,8 +189,14 @@ def UeView.session (u : UeView) (s : Nat) : SessionView := (u.sessions[s]?).getD
 def UeView.setSession (u : UeView) (s : Nat) (f : SessionView → SessionView) : UeView := { u with sessions := u.sessions.insert s (f (u.session s)) }
 def UeView.sent (u : UeView) (name : String) : Option SentMessage := u.last.lookup name
 def UeView.sentAt (u : UeView) (name : String) : Nat := ((u.sent name).map (·.number)).getD 0
+/-- The messages that answer the request. -/
+def SessionProcedure.answers (p : SessionProcedure) : List String := if p.request == contextSetup.request then [contextSetup.response, contextSetupFailed.response] else [p.response]
+/-- The request with this name, if none of these answers came after it. -/
+def UeView.waiting (u : UeView) (request : String) (answers : List String) : Option SentMessage := (u.sent request).filter fun s => answers.all fun r => u.sentAt r < s.number || u.sentAt r == 0
 /-- The request that waits for its response. -/
-def UeView.pending (u : UeView) (p : SessionProcedure) : Option SentMessage := (u.sent p.request).filter fun s => u.sentAt p.response < s.number || u.sentAt p.response == 0
+def UeView.pending (u : UeView) (p : SessionProcedure) : Option SentMessage := u.waiting p.request p.answers
+/-- The connection that a message between these two nodes is about. -/
+def UeView.connectionBetween (u : UeView) (a b : String) : Option (Nat × Nat) := match u.relocatedTo with | some n => if n == a || n == b then u.connection else u.oldConnection | none => u.connection
 
 /-- The last act of this kind, about this session and flow. -/
 def UeView.act (u : UeView) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option (Nat × Act) :=
@@ -158,6 +204,9 @@ def UeView.act (u : UeView) (what : String) (session flow : Option Nat := none) 
 /-- The same, if it was said after this event. -/
 def UeView.since (u : UeView) (start : Nat) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option Act := ((u.act what session flow detail).filter (start < ·.1)).map (·.2)
 def UeView.says (u : UeView) (start : Nat) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option Bool := (u.since start what session flow detail).map (·.yes)
+
+/-- The RRC state of the UE, if it was said. -/
+def UeView.rrc (u : UeView) : Option String := (u.act "RRC state").bind fun (_, a) => wordIn a.ies "RRC State"
 
 /-- All that was said of this kind about the QoS flows of a session after this event. -/
 def UeView.flowActs (u : UeView) (start : Nat) (what : String) (session : Nat) : List (Nat × Act) := (u.session session).told.filterMap fun (n, a) => if a.what == what && start < n then a.flow.map (·, a) else none
@@ -186,6 +235,8 @@ def UeView.tell (u : UeView) (n : Nat) (a : Act) : UeView :=
   | "holds", none => { u with told := remember n a u.told, kept := (if a.yes then a.ies else []) ++ u.kept.filter fun i => !a.ies.any (·.name == i.name) }
   | "holds", some s => u.setSession s fun v => { v with told := remember n a v.told, security := if a.ies.any (·.name == "Security Indication") then (if a.yes then a.ies.head? else none) else v.security }
   | "settled", _ => u
+  | "RRC state", _ => let now := (wordIn a.ies "RRC State").getD ""; let old := u.rrc
+    { u with told := remember n a u.told, transition := match old with | some o => if o == now then u.transition else some (o, now) | none => none }
   -- the configuration before a modification request is kept beside the one after it
   | "configuration", some s => let last := u.sentAt modify.request
     u.setSession s fun v => let (same, others) := v.told.partition fun (_, b) => b.what == a.what && b.flow == a.flow
@@ -205,10 +256,10 @@ def UeView.sessionsAfter (u : UeView) (n : Nat) (m : Message) : UeView :=
     if new.isEmpty then u else u.setSession s fun v =>
       let old := if p == setup && !v.established then [] else v.given
       { v with given := new ++ (new.filterMap fun (f, _) => (old.lookup f).map (f, ·)) ++ old.filter fun (f, _) => !new.any (·.1 == f) }) u
-  if m.name == setup.request then giving setup
-  else if m.name == setup.response then
+  if m.name == setup.request || m.name == contextSetup.request then giving setup
+  else if m.name == setup.response || m.name == contextSetup.response then
     (transfers setup.okList setup.okTransfer).foldl (fun u (s, t) =>
-      let asked := ((u.sent setup.request).map (setup.asked ·.message s)).getD []
+      let asked := ((u.sent (if m.name == setup.response then setup.request else contextSetup.request)).map (setup.asked ·.message s)).getD []
       let b := bearersIn t
       u.setSession s fun v => { v with established := true, bearers := b, flows := b.flatMap (·.2), security := get asked "Security Indication" }) u
   else if m.name == release.response then (m.sessionsIn release.okList).foldl (fun u s => { u with sessions := u.sessions.erase s }) u
@@ -234,14 +285,32 @@ def UeView.sessionsAfter (u : UeView) (n : Nat) (m : Message) : UeView :=
       u.setSession s fun v => { v with bearers := notEmpty (without (bearersIn asked) failed) ++ notEmpty (v.bearers.map fun (e, l) => (e, l.filter failed.contains)) }) u
   else u
 
+/-- What the NG-RAN node keeps of these messages, because later ones depend on it. -/
+def keptFrom : List String := [downlinkNas, contextSetup.request, modifyContext, establishment]
+def keptIes : List String := ["Mobility Restriction List", "Enhanced Coverage Restriction", "RRC Inactive Transition Report Request", "NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized"]
+/-- The connection after a message: see "What an event does to what exists already" in the vocabulary. -/
+def UeView.connectionAfter (u : UeView) (source target : String) (m : Message) : Option (Nat × Nat) :=
+  if m.name == ranRelocation then none
+  else if m.name == modifyContext && has m.ies "New AMF UE NGAP ID" then u.connection.map fun (r, a) => (r, (numberIn m.ies "New AMF UE NGAP ID").getD a)
+  else if m.name == contextNotModified then match u.connection, u.sent modifyContext, numberIn m.ies "AMF UE NGAP ID" with
+    | some (r, a), some q, some i => if numberIn q.message.ies "AMF UE NGAP ID" == some i then some (r, i) else some (r, a)
+    | c, _, _ => c
+  else u.connection.orElse fun _ => match numberIn m.ies "RAN UE NGAP ID", numberIn m.ies "AMF UE NGAP ID" with
+    | some r, some a => if m.name == rerouteNas || u.relocatedTo.any (fun n => n != source && n != target) then none else some (r, a)
+    | _, _ => none
 /-- What a message changes for the UE. -/
 def UeView.receive (u : UeView) (n : Nat) (source target : String) (m : Message) : UeView :=
-  let existing := if m.name == setup.request || m.name == release.request || m.name == modify.request || m.name == indication.request then u.sessions.toList.filterMap fun (s, v) => if v.established then some s else none else []
-  let kept := if m.name == downlinkNas then m.ies.filter fun i => i.name == "Mobility Restriction List" || i.name == "Enhanced Coverage Restriction" else []
+  let existing := if m.name == setup.request || m.name == contextSetup.request || m.name == release.request || m.name == modify.request || m.name == indication.request then u.sessions.toList.filterMap fun (s, v) => if v.established then some s else none else []
+  let kept := if keptFrom.contains m.name then m.ies.filter fun i => keptIes.contains i.name else []
   let u := u.sessionsAfter n m
   { u with
     last := (m.name, ⟨n, source, target, m, existing, u.connection.isSome⟩) :: u.last.filter (·.1 != m.name)
-    connection := u.connection.orElse fun _ => match numberIn m.ies "RAN UE NGAP ID", numberIn m.ies "AMF UE NGAP ID" with | some r, some a => if m.name == rerouteNas then none else some (r, a) | _, _ => none
+    connection := u.connectionAfter source target m
+    oldConnection := if m.name == ranRelocation then u.connection.orElse fun _ => u.oldConnection else u.oldConnection
+    relocatedTo := if m.name == ranRelocation then some source else u.relocatedTo
+    transition := if m.name == inactiveReport || has kept "RRC Inactive Transition Report Request" then none else u.transition
+    reports := if m.name == inactiveReport then u.reports + 1 else if has kept "RRC Inactive Transition Report Request" then 0 else u.reports
+    inactiveThen := if has kept "RRC Inactive Transition Report Request" then u.rrc == some "Inactive" else u.inactiveThen
     kept := kept ++ u.kept.filter fun i => !kept.any (·.name == i.name)
     down := if m.name == downlinkNas then (octetsIn m.ies "NAS-PDU").toList ++ u.down else
       if m.name == setup.request then (octetsIn m.ies "NAS-PDU").toList ++ (itemsIn m.ies setup.list).filterMap (octetsIn · "PDU Session NAS-PDU") ++ u.down else u.down
@@ -268,13 +337,20 @@ structure Moment where
 
 /-- The UE is gone: nothing is left of it, and its identifiers are free. -/
 def World.forget (w : World) (ue : Nat) : World := { ues := w.ues.erase ue, nodes := w.nodes.map fun (k, v) => (k, { v with ids := v.ids.filter fun _ u => u != ue }) }
+/-- The UE has left the node with this message, but it can still be said what a node does with it: the messages that led to it are kept. -/
+def World.released (w : World) (n ue : Nat) (source target : String) (m : Message) : World :=
+  let u := w.ue ue; let after := u.receive n source target m
+  if u.relocatedTo.any (· != if m.name == releaseComplete then source else target) then { w with ues := w.ues.insert ue { after with oldConnection := none } } else
+    let w := w.forget ue; { w with ues := w.ues.insert ue { last := after.last.filter fun (x, _) => [releaseRequest, releaseCommand, releaseComplete, resumeRequest, resumeFailure].contains x } }
+/-- The messages with which a node gives an identifier to the UE: those of the NG-RAN node, and those of the AMF. -/
+def namesUe : List String × List String := ([initialUe, ranRelocation], [downlinkNas, contextSetup.request, establishment])
 def World.step (w : World) (n ue : Nat) : Said → World
   | .message source target m =>
-    if m.name == "UE CONTEXT RELEASE COMPLETE" then w.forget ue else
+    if m.name == releaseComplete || m.name == resumeFailure then w.released n ue source target m else
     let w := { w with ues := w.ues.insert ue ((w.ue ue).receive n source target m) }
     let give (w : World) (node : String) (id : Option Nat) := match id with | some i => w.setNode node fun v => if v.ids.contains i then v else { v with ids := v.ids.insert i ue } | none => w
-    let ran := if m.name == initialUe then source else if m.name == downlinkNas then target else ""; let amf := if m.name == initialUe then target else if m.name == downlinkNas then source else ""
-    if ran == "" then w else give (give w ran (numberIn m.ies "RAN UE NGAP ID")) amf (numberIn m.ies "AMF UE NGAP ID")
+    let (ran, amf) := if namesUe.1.contains m.name then (source, target) else if namesUe.2.contains m.name then (target, source) else ("", "")
+    if m.name == modifyContext then give w source (numberIn m.ies "New AMF UE NGAP ID") else if ran == "" then w else give (give w ran (numberIn m.ies "RAN UE NGAP ID")) amf (numberIn m.ies "AMF UE NGAP ID")
   | .act node a =>
     if ue = 0 then w.setNode node fun v => match a.what with
       | "is" => { v with kind := a.detail }

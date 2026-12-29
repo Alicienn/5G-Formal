@@ -23,10 +23,10 @@ def sessionFramesSent (s : GtpuStep) : List SessionFrameSent := s.sent.flatMap f
   { kind := s.before.config.kind, peerKind := t.bind (·.peerKind), use := (t.map (·.use)).getD .normal, ipType := t.bind (·.ipType), frame := f, flow := t.bind fun t => t.flows.find? (·.flow == f.qfi), facts := x.facts,
     repeats := if s.before.config.kind.isNgRan then (f.field .dlSendingTimeStampRepeated).map fun n => s.before.stampsSeen.contains (keyOf [f.qfi, n]) else none }
 
-/-- The PDU type of a frame. In usual traffic, 1 from the NG-RAN to a UPF, 0 from a UPF to the NG-RAN; 0 between NG-RAN nodes and on every tunnel that forwards data. Between two UPFs, the direction is not known. -/
+/-- The PDU type of a frame. In usual traffic, 1 from the NG-RAN to a UPF, 0 from a UPF to the NG-RAN; 0 between NG-RAN nodes, and between the NG-RAN and a UPF on a tunnel that forwards data. The text names no type between two UPFs. -/
 def frameTypeFor (kind : GtpNodeKind) (peer : Option GtpNodeKind) (use : TunnelUse) : Option Nat := match peer with
   | none => none
-  | some p => if (kind.isNgRan || kind.isUpf) && (p.isNgRan || p.isUpf) then if use != .normal then some 0 else if kind.isNgRan then some (if p.isUpf then 1 else 0) else if p.isNgRan then some 0 else none else none
+  | some p => if (kind.isNgRan || kind.isUpf) && (p.isNgRan || p.isUpf) && !(kind.isUpf && p.isUpf) then if use != .normal then some 0 else if kind.isNgRan then some (if p.isUpf then 1 else 0) else if p.isNgRan then some 0 else none else none
 /-- The field is there. -/
 def SessionFrame.has (f : SessionFrame) (l : List FrameField) : Bool := l.any fun x => (f.field x).isSome
 /-- Each of these fields has the value known for it, when it is there and a value is known. -/
@@ -344,12 +344,12 @@ abbrev mayReportDelays : Rule SessionFrameSent where
   broken_ok := by decide +kernel
 def mayReportDelays.watch : Watch mayReportDelays where read := observe sessionFramesSent
 
-/-- If QoS monitoring with N3/N9 delay reporting was requested for the QoS flow, an intermediate UPF may put the N3/N9 delay result, with its indication, in a UL frame. -/
+/-- If QoS monitoring with N3/N9 delay reporting was requested for the QoS flow, an intermediate UPF may put the N3/N9 delay result, with its indication, in a UL frame to another UPF. -/
 abbrev mayReportN3n9Delay : Rule SessionFrameSent where
   sources := [⟨"38.415", "5.4.2.1"⟩]
   strength := .may
   actors := ["GTP-U entity", "UPF"]
-  applies x := x.frame.uplink = true ∧ x.kind.isUpf = true ∧ ∃ c ∈ x.flow, c.delayReporting = true
+  applies x := x.frame.uplink = true ∧ x.kind.isUpf = true ∧ x.use = .normal ∧ (∀ p ∈ x.peerKind, p.isUpf = true) ∧ ∃ c ∈ x.flow, c.delayReporting = true
   demands x := x.frame.has [.n3n9DelayResult] = true
   respected := reportingUplink
   broken := { kind := .upf, frame := frameOf [0x10, 5], flow := some { flow := 5, delayReporting := true } }

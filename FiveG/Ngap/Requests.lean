@@ -275,7 +275,7 @@ def mayChangeConfiguration.watch : Watch mayChangeConfiguration where
 /-! ## NAS messages in the requests -/
 
 /-- A NAS message of a request, for a PDU session or, without a session, for the UE. `outcome`: the setup or modification of the session succeeded or not, if it is known. `passed`: the NAS message that the node passes to the UE for it.
-From: 38.413 8.2.1.2, 38.413 8.2.2.2, 38.413 8.2.3.2 -/
+From: 38.413 8.2.1.2, 38.413 8.2.2.2, 38.413 8.2.3.2, 38.413 8.3.1.2 -/
 structure NasForUe where
   request : String
   session : Option Nat
@@ -302,7 +302,7 @@ def nasForUe (es : List Event) : List (Nat × NasForUe) := observe (fun m => mat
         | some (p, r) => [⟨p.request, some s, m.was.outcome p r s, octetsIn ((r.message.sessionItem? p.list s).getD []) (if p == setup then "PDU Session NAS-PDU" else "NAS-PDU"), if a.yes then octetsIn a.ies "NAS-PDU" else none⟩]
         | none => []
       | none =>
-        let l := [setup.request, release.request, downlinkNas].filterMap fun x => (m.was.sent x).filter fun s => s.target == n && has s.message.ies "NAS-PDU"
+        let l := [setup.request, release.request, downlinkNas, contextSetup.request].filterMap fun x => (m.was.sent x).filter fun s => s.target == n && has s.message.ies "NAS-PDU"
         match l.foldl (fun b x => match b with | some y => if y.number < x.number then some x else b | none => some x) none with
           | some s => [⟨s.message.name, none, none, octetsIn s.message.ies "NAS-PDU", if a.yes then octetsIn a.ies "NAS-PDU" else none⟩]
           | none => []) es
@@ -323,10 +323,10 @@ def withholdsNasOfFailedSession.watch : Watch withholdsNasOfFailedSession where 
 
 /-- The NAS-PDU IE of the whole request is passed to the UE. -/
 abbrev passesNasOfRequest : Rule NasForUe where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.3.1.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.session = none ∧ (x.request = "PDU SESSION RESOURCE SETUP REQUEST" ∨ x.request = "PDU SESSION RESOURCE RELEASE COMMAND") ∧ x.received ≠ none
+  applies x := x.session = none ∧ (x.request = "PDU SESSION RESOURCE SETUP REQUEST" ∨ x.request = "PDU SESSION RESOURCE RELEASE COMMAND" ∨ x.request = "INITIAL CONTEXT SETUP REQUEST") ∧ x.received ≠ none
   demands x := x.passed = x.received
   respected := ⟨release.request, none, none, some [1], some [1]⟩
   broken := ⟨release.request, none, none, some [1], some [2]⟩
