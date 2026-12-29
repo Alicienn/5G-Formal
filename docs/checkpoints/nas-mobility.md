@@ -81,3 +81,5 @@ Done on 2026-12-29 by one agent, not stopped by the safety filter: 157 rules cit
 - By the author's own measure, the slowest watch takes 1.8 s on 30,000 events.
 
 No independent reading yet: every clause stays `written`.
+
+**Problems of the text**: an Opus 5.5 session that had not written the rules checked the reports for **$3.61**: 25 confirmed, 6 rejected, and 5 more found, not checked by anyone else. 24.501/64 to 24.501/99. Held against our rules, the rejections ask for no change: in each case the rule already follows the reading that the checker found in the text.
