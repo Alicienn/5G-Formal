@@ -11,3 +11,4 @@ For code written from 2026-12-29 on. Older files are left as they are. Every poi
 7. **A `{ ... }` over several lines** ends its first line at `{`. If a field follows `{` and the next line is indented less than this field, Lean says `expected '}'`.
 8. **Write a constructor in full** (`GtpuAct.configured`) where nothing beside it gives its type, as in a list handed to a general function: protocols share constructor names.
 9. **Scripts, outputs and throwaway `.lean` files go in `.cache/tmp/` of your own copy**, never in a folder above it nor in `/tmp`: other agents write there.
+10. **When one rule states several cases, check it case by case.** For each case, and each value or element that the rule allows or asks for, the text must say this very thing. A rule over a list of cases and a list of elements easily allows a pair that the text does not: then split it, or let the demand depend on the case. Half of the refusals of the reading of 2026-12-29 come from this.

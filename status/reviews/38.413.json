@@ -1,0 +1,396 @@
+{
+ "8.2.2.2": {
+  "text": "dea720a86d75c81e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.allocatesOrFreesResources": {
+    "digest": "75ab4fd2d44af1657031",
+    "match": true,
+    "observable": true,
+    "why": "On a RELEASE COMMAND the NG-RAN node releases the resources over Uu and NG; on a setup with resources available it allocates them."
+   },
+   "FiveG.Ngap.amfUsesIes": {
+    "digest": "17edda8f909bd162e33d",
+    "match": true,
+    "observable": true,
+    "why": "If the User Location Information IE is in the RELEASE RESPONSE the AMF shall handle it per TS 23.501; the other cases match their clauses."
+   },
+   "FiveG.Ngap.answersTheRequest": {
+    "digest": "aed587f89e96b3369ad7",
+    "match": true,
+    "observable": true,
+    "why": "Each of these requests is answered by its response message."
+   },
+   "FiveG.Ngap.executesTheRequest": {
+    "digest": "c822e638bb5787fdf5ae",
+    "match": true,
+    "observable": true,
+    "why": "On a RELEASE COMMAND the NG-RAN node shall release the requested PDU sessions."
+   },
+   "FiveG.Ngap.includesTheReplyDue": {
+    "digest": "8614ffb20bcc462acbe4",
+    "match": true,
+    "observable": true,
+    "why": "If the Downlink TL Container IE is given for a QoS flow, the NG-RAN node that supports it shall include the Uplink TL Container IE for that flow in the Release Response Transfer."
+   },
+   "FiveG.Ngap.listsEverySessionAsked": {
+    "digest": "72324dc1d90724626ab4",
+    "match": true,
+    "observable": true,
+    "why": "The RELEASE COMMAND shall cover at least one PDU session and list each PDU session resource to release."
+   },
+   "FiveG.Ngap.mayUseIes": {
+    "digest": "929a8ca1a2e40b244912",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN node may use the RAN Paging Priority IE to set a priority for paging in RRC_INACTIVE, and the other optional uses are permissions in their clauses."
+   },
+   "FiveG.Ngap.passesNasOfRequest": {
+    "digest": "d74f19107afc63fb88b8",
+    "match": true,
+    "observable": true,
+    "why": "A NAS-PDU IE in the RELEASE COMMAND shall be passed to the UE."
+   },
+   "FiveG.Ngap.preparedForNewSetup": {
+    "digest": "ad2474eace495f7ad23f",
+    "match": true,
+    "observable": true,
+    "why": "After sending the RELEASE RESPONSE the NG-RAN node shall be prepared for a setup reusing a released PDU Session ID."
+   },
+   "FiveG.Ngap.reportsUserLocation": {
+    "digest": "0c280e04a7c7803968be",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN node shall, if supported, report the UE's location in the User Location Information IE of these messages."
+   },
+   "FiveG.Ngap.sentInItsDirection": {
+    "digest": "213c79133007010288a7",
+    "match": true,
+    "observable": true,
+    "why": "Each message goes in the direction its table gives: RELEASE COMMAND and REROUTE NAS REQUEST from AMF to NG-RAN node, MODIFY RESPONSE and MODIFY INDICATION from NG-RAN node to AMF."
+   },
+   "FiveG.Ngap.smfUsesIes": {
+    "digest": "ac06e0997cb0bc58efef",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall handle Secondary RAT Usage Information and, if supported, ECN status and the secondary node ID as specified."
+   },
+   "FiveG.Ngap.usesFlowIes": {
+    "digest": "50214a303475a392e8e0",
+    "match": true,
+    "observable": true,
+    "why": "For a Downlink TL Container IE in the Release Command Transfer, the NG-RAN node shall, if supported, handle it as TS 29.585 specifies."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.3.4": {
+  "text": "632db525b6e94b7d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.givesAppropriateCause": {
+    "digest": "f548e51ded9065817c58",
+    "match": true,
+    "observable": true,
+    "why": "Failures shall be reported with an appropriate cause value."
+   },
+   "FiveG.Ngap.keepsFlowInBothLists": {
+    "digest": "441333f572c70016e5b4",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN node shall not release an existing QoS flow listed in both the Add or Modify and the Release lists."
+   },
+   "FiveG.Ngap.wrongFlowFails": {
+    "digest": "b5dd1380042133e7ff94",
+    "match": true,
+    "observable": true,
+    "why": "A GBR flow without GBR QoS Flow Information, a delay-critical flow without Maximum Data Burst Volume, or a flow in both lists shall be reported as failed."
+   },
+   "FiveG.Ngap.wrongSessionFails": {
+    "digest": "26c0040c8d94f0c3d996",
+    "match": true,
+    "observable": true,
+    "why": "Duplicated or unrecognised PDU Session IDs in a MODIFY REQUEST shall be reported as failed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.4.1": {
+  "text": "19b22cd84c63fc18",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.concernsEstablishedSessions": {
+    "digest": "f39c25c41a37b19a1ed5",
+    "match": true,
+    "observable": true,
+    "why": "These procedures concern PDU sessions that are already established."
+   },
+   "FiveG.Ngap.notifiesInTheRightList": {
+    "digest": "9128540a8e115ec277d6",
+    "match": true,
+    "observable": true,
+    "why": "Released flows go in the QoS Flow Released List, not fulfilled or fulfilled again in the QoS Flow Notify List with a Notification Cause, refused path switch updates in the QoS Flow Feedback List."
+   },
+   "FiveG.Ngap.notifiesOnlyWithNotificationControl": {
+    "digest": "99a37b5ef340e811fe5d",
+    "match": true,
+    "observable": true,
+    "why": "The QoS Flow Notify List holds GBR QoS flows for which notification control is requested."
+   },
+   "FiveG.Ngap.notifiesReleasedSession": {
+    "digest": "d5f43d657abe03c1bec3",
+    "match": true,
+    "observable": true,
+    "why": "Each PDU session released by the NG-RAN node shall be listed with a Notify Released Transfer that holds the cause."
+   },
+   "FiveG.Ngap.usesUeAssociatedSignalling": {
+    "digest": "6ec5b3c834de41e4adf4",
+    "match": true,
+    "observable": true,
+    "why": "The procedure uses UE-associated signalling: the messages carry the UE's AMF and RAN UE NGAP IDs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.5.2": {
+  "text": "e802029b2d6d473f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.amfTransfersToSmf": {
+    "digest": "947c8551a4ba4b7ed610",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall transfer each Modify Indication Transfer IE transparently to the SMF of the concerned PDU session."
+   },
+   "FiveG.Ngap.answersTheRequest": {
+    "digest": "aed587f89e96b3369ad7",
+    "match": true,
+    "observable": true,
+    "why": "Each of these requests is answered by its response message."
+   },
+   "FiveG.Ngap.emptyBearerIsRemoved": {
+    "digest": "8aee6ede86497498460b",
+    "match": true,
+    "observable": true,
+    "why": "An NG-U bearer left with no QoS flow is considered removed, and its TNL information available again."
+   },
+   "FiveG.Ngap.failedSessionHasACause": {
+    "digest": "80aa65a9062b83f936f9",
+    "match": true,
+    "observable": true,
+    "why": "Each PDU session that failed is reported with an Unsuccessful Transfer holding its cause."
+   },
+   "FiveG.Ngap.givesAppropriateCause": {
+    "digest": "f548e51ded9065817c58",
+    "match": true,
+    "observable": true,
+    "why": "Failures shall be reported with an appropriate cause value."
+   },
+   "FiveG.Ngap.indicatesBearersWithFlows": {
+    "digest": "2562d8a176e8d42300c7",
+    "match": true,
+    "observable": true,
+    "why": "With more than one NG-U bearer, the DL QoS Flow per TNL Information of a bearer that keeps at least one QoS flow shall be included."
+   },
+   "FiveG.Ngap.proceedsWithIndication": {
+    "digest": "d5e1361cb9a7c3c862d9",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall proceed with, and the SMF shall process, a MODIFY INDICATION received during an ongoing setup or modification."
+   },
+   "FiveG.Ngap.releasesOrKeepsAfterRefusal": {
+    "digest": "df6abbc5ec9f4113153d",
+    "match": true,
+    "observable": true,
+    "why": "After a refusal the NG-RAN node shall either release (de-associate) or keep the previous transport layer information, one of the two."
+   },
+   "FiveG.Ngap.reportsEachResult": {
+    "digest": "d7a434a2b32bfeb20e81",
+    "match": true,
+    "observable": true,
+    "why": "Each PDU session and QoS flow is reported once, either as successful or as failed."
+   },
+   "FiveG.Ngap.reportsTheTrueResult": {
+    "digest": "c943e640f72c9a8d0ca0",
+    "match": true,
+    "observable": true,
+    "why": "Each session and flow is reported in the list matching its real outcome."
+   },
+   "FiveG.Ngap.reportsUserLocation": {
+    "digest": "0c280e04a7c7803968be",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN node shall, if supported, report the UE's location in the User Location Information IE of these messages."
+   },
+   "FiveG.Ngap.sentInItsDirection": {
+    "digest": "213c79133007010288a7",
+    "match": true,
+    "observable": true,
+    "why": "Each message goes in the direction its table gives: RELEASE COMMAND and REROUTE NAS REQUEST from AMF to NG-RAN node, MODIFY RESPONSE and MODIFY INDICATION from NG-RAN node to AMF."
+   },
+   "FiveG.Ngap.smfConfirmsUplinkAddress": {
+    "digest": "0c9c84a1ded3b0f49e40",
+    "match": true,
+    "observable": true,
+    "why": "If the request is accepted, the SMF shall provide the UL address in the UL NG-U UP TNL Information IE of the confirm."
+   },
+   "FiveG.Ngap.smfMayConfirmFurtherAddresses": {
+    "digest": "638b6b137f8628f7f1c3",
+    "match": true,
+    "observable": true,
+    "why": "For additional and redundant DL addresses the SMF may provide the associated UL addresses."
+   },
+   "FiveG.Ngap.smfTakesNewValues": {
+    "digest": "49bf9aad4b972abacbff",
+    "match": true,
+    "observable": true,
+    "why": "The SMF takes the included DL addresses for the associated QoS flows (if accepted, or if supported for the additional and redundant ones) and the Security Result as the new security status."
+   },
+   "FiveG.Ngap.smfUsesIes": {
+    "digest": "ac06e0997cb0bc58efef",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall handle Secondary RAT Usage Information and, if supported, ECN status and the secondary node ID as specified."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.6.5.2": {
+  "text": "762880fc0084b4a6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.propagatesInReroutedMessage": {
+    "digest": "da46a481bdb1dfb3be78",
+    "match": true,
+    "observable": true,
+    "why": "Allowed NSSAI and Source to Target AMF Information Reroute, and Partially Allowed NSSAI if supported, shall be propagated in the rerouted INITIAL UE MESSAGE."
+   },
+   "FiveG.Ngap.reroutesTheSameMessage": {
+    "digest": "af6fa2d7a8695474ac44",
+    "match": true,
+    "observable": true,
+    "why": "The rerouted INITIAL UE MESSAGE is the message carried in the NGAP Message IE, apart from the IEs the procedure adds."
+   },
+   "FiveG.Ngap.reroutesToTheAmfSet": {
+    "digest": "a6f67739d9ad0f333daf",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN node shall, if supported, reroute the INITIAL UE MESSAGE to an AMF of the indicated AMF Set."
+   },
+   "FiveG.Ngap.sentInItsDirection": {
+    "digest": "213c79133007010288a7",
+    "match": true,
+    "observable": true,
+    "why": "Each message goes in the direction its table gives: RELEASE COMMAND and REROUTE NAS REQUEST from AMF to NG-RAN node, MODIFY RESPONSE and MODIFY INDICATION from NG-RAN node to AMF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.2.1.6": {
+  "text": "7db784cd606fda04",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.containersHoldTheirContent": {
+    "digest": "77b57c016bfd6dc6c382",
+    "match": true,
+    "observable": true,
+    "why": "Each container IE holds the content the table names: the transfer IE, or the INITIAL UE MESSAGE in the NGAP Message IE."
+   },
+   "FiveG.Ngap.criticalityAsAssigned": {
+    "digest": "1ae8ea422655f35bbd94",
+    "match": true,
+    "observable": true,
+    "why": "Each IE has the assigned criticality of the table."
+   },
+   "FiveG.Ngap.hasMandatoryIes": {
+    "digest": "5d130fedaba354137030",
+    "match": true,
+    "observable": true,
+    "why": "All mandatory IEs of the table are present."
+   },
+   "FiveG.Ngap.listsWithinRange": {
+    "digest": "15ef41976cb349a4df37",
+    "match": true,
+    "observable": true,
+    "why": "Each IE appears at most once and each list holds 1 to 256 items, as the table gives."
+   },
+   "FiveG.Ngap.respondsToARequest": {
+    "digest": "472bd289ee6feb1cf8f9",
+    "match": true,
+    "observable": true,
+    "why": "The response reports the outcome of a pending request."
+   },
+   "FiveG.Ngap.sentInItsDirection": {
+    "digest": "213c79133007010288a7",
+    "match": true,
+    "observable": true,
+    "why": "Each message goes in the direction its table gives: RELEASE COMMAND and REROUTE NAS REQUEST from AMF to NG-RAN node, MODIFY RESPONSE and MODIFY INDICATION from NG-RAN node to AMF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.2.5.5": {
+  "text": "b6ff981139e1365f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Ngap.containersHoldTheirContent": {
+    "digest": "77b57c016bfd6dc6c382",
+    "match": true,
+    "observable": true,
+    "why": "Each container IE holds the content the table names: the transfer IE, or the INITIAL UE MESSAGE in the NGAP Message IE."
+   },
+   "FiveG.Ngap.criticalityAsAssigned": {
+    "digest": "1ae8ea422655f35bbd94",
+    "match": true,
+    "observable": true,
+    "why": "Each IE has the assigned criticality of the table."
+   },
+   "FiveG.Ngap.hasMandatoryIes": {
+    "digest": "5d130fedaba354137030",
+    "match": true,
+    "observable": true,
+    "why": "All mandatory IEs of the table are present."
+   },
+   "FiveG.Ngap.indicationsAreTrue": {
+    "digest": "694273d8f6afbe1cd152",
+    "match": true,
+    "observable": true,
+    "why": "The Partially Allowed NSSAI IE carries the S-NSSAIs partially permitted by the network."
+   },
+   "FiveG.Ngap.listsWithinRange": {
+    "digest": "15ef41976cb349a4df37",
+    "match": true,
+    "observable": true,
+    "why": "Each IE appears at most once and each list holds 1 to 256 items, as the table gives."
+   },
+   "FiveG.Ngap.sentInItsDirection": {
+    "digest": "213c79133007010288a7",
+    "match": true,
+    "observable": true,
+    "why": "Each message goes in the direction its table gives: RELEASE COMMAND and REROUTE NAS REQUEST from AMF to NG-RAN node, MODIFY RESPONSE and MODIFY INDICATION from NG-RAN node to AMF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

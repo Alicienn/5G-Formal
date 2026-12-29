@@ -1,0 +1,1215 @@
+{
+ "4.1": {
+  "text": "427a65cb59cb7918",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.instanceForOneSession": {
+    "digest": "af2afb95aa2a7e4f65cc",
+    "match": true,
+    "observable": false,
+    "why": "Each PDU Session user plane instance is associated to a single PDU Session."
+   }
+  },
+  "missing": [
+   "No item requires that PDU Session User Plane data be carried in the PDU Session Container extension header and PDU Set Information data in the PDU Set Information Container extension header."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.1.1": {
+  "text": "9bd6e811202daafd",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.duplicatesEliminated": {
+    "digest": "4cee52ed9d6312a96df8",
+    "match": true,
+    "observable": true,
+    "why": "For a flow eligible for redundant transport, duplicated packets shall be eliminated using the QFI sequence number."
+   },
+   "FiveG.Gtpu.framePpi": {
+    "digest": "a1e2688f8c9c67183425",
+    "match": true,
+    "observable": true,
+    "why": "A PPI present in the frame must be the paging policy associated with the packet."
+   },
+   "FiveG.Gtpu.frameQfi": {
+    "digest": "ad196037291f6bc6fb3e",
+    "match": true,
+    "observable": true,
+    "why": "The frame includes the QFI of the QoS flow of the transferred packet."
+   },
+   "FiveG.Gtpu.frameRqi": {
+    "digest": "3be87f457b1d77254d27",
+    "match": true,
+    "observable": true,
+    "why": "The DL frame carries the RQI telling whether reflective QoS is to be activated for the packet."
+   },
+   "FiveG.Gtpu.frameSequenceNumbers": {
+    "digest": "48a5658eea71773e2969",
+    "match": true,
+    "observable": true,
+    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+   },
+   "FiveG.Gtpu.frameTypeForDirection": {
+    "digest": "1d1c0919983e45556800",
+    "match": true,
+    "observable": true,
+    "why": "DL frames go from UPF to NG-RAN and in data forwarding, UL frames from NG-RAN to UPF."
+   },
+   "FiveG.Gtpu.informationIsPropagated": {
+    "digest": "3edbb81ad9de32ddd9ff",
+    "match": true,
+    "observable": true,
+    "why": "When needed, the NG-RAN shall propagate the DL PDU Session Information to a peer NG-RAN."
+   },
+   "FiveG.Gtpu.instanceForOneSession": {
+    "digest": "af2afb95aa2a7e4f65cc",
+    "match": true,
+    "observable": false,
+    "why": "Each PDU Session user plane instance is associated to a single PDU Session."
+   },
+   "FiveG.Gtpu.mayHaveOptionalFields": {
+    "digest": "d100ad6533ca52b25dab",
+    "match": true,
+    "observable": true,
+    "why": "The frames may include the optional PPI, DL Sending Time Stamp, DL/UL QFI and DL MBS QFI sequence numbers."
+   },
+   "FiveG.Gtpu.mbsNumberGivesCount": {
+    "digest": "6967aa743bd6e50ca53d",
+    "match": false,
+    "observable": true,
+    "why": "Too strong: TS 38.300 16.10.5.1 sets the PDCP COUNT equal to the MBS QFI SN only when one QoS flow maps to the MRB; with several flows it may be derived from their sum."
+   },
+   "FiveG.Gtpu.ppiIsUsed": {
+    "digest": "f801066cb6fa38d30bc2",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN shall use the received PPI to determine paging policy differentiation."
+   },
+   "FiveG.Gtpu.qfiGivesTheFlow": {
+    "digest": "2f04c7afb9970123bcf5",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN shall use the received QFI to determine the QoS flow of the packet."
+   },
+   "FiveG.Gtpu.qmpUsedIfConfigured": {
+    "digest": "fa084fa6ca748ae2cd82",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN performs QoS monitoring on QMP if monitoring is configured for the QFI and ignores QMP otherwise (5.5.3.8)."
+   },
+   "FiveG.Gtpu.rqiUsedIfConfigured": {
+    "digest": "dea4a2db80a4f7a9e56c",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN takes RQI into account if RQA is configured for the flow and shall ignore it otherwise (5.5.3.4)."
+   },
+   "FiveG.Gtpu.sequenceUsedIfRedundant": {
+    "digest": "bab88afd2b8a34d24f32",
+    "match": true,
+    "observable": true,
+    "why": "The receiving NG-RAN (DL) or UPF (UL) shall use the QFI sequence number for a flow configured eligible for redundant transport."
+   }
+  },
+  "missing": [
+   "No accepted item states that the NG-RAN shall use the received DL MBS QFI Sequence Number to determine the PDCP COUNT as TS 38.300 specifies (equal to it when one QoS flow maps to the MRB)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2.1": {
+  "text": "ea841acedc0e5e9e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.duplicatesEliminated": {
+    "digest": "4cee52ed9d6312a96df8",
+    "match": true,
+    "observable": true,
+    "why": "For a flow eligible for redundant transport, duplicated packets shall be eliminated using the QFI sequence number."
+   },
+   "FiveG.Gtpu.frameQfi": {
+    "digest": "ad196037291f6bc6fb3e",
+    "match": true,
+    "observable": true,
+    "why": "The frame includes the QFI of the QoS flow of the transferred packet."
+   },
+   "FiveG.Gtpu.frameSequenceNumbers": {
+    "digest": "48a5658eea71773e2969",
+    "match": true,
+    "observable": true,
+    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+   },
+   "FiveG.Gtpu.frameTypeForDirection": {
+    "digest": "1d1c0919983e45556800",
+    "match": true,
+    "observable": true,
+    "why": "DL frames go from UPF to NG-RAN and in data forwarding, UL frames from NG-RAN to UPF."
+   },
+   "FiveG.Gtpu.instanceForOneSession": {
+    "digest": "af2afb95aa2a7e4f65cc",
+    "match": true,
+    "observable": false,
+    "why": "Each PDU Session user plane instance is associated to a single PDU Session."
+   },
+   "FiveG.Gtpu.mayHaveOptionalFields": {
+    "digest": "d100ad6533ca52b25dab",
+    "match": true,
+    "observable": true,
+    "why": "The frames may include the optional PPI, DL Sending Time Stamp, DL/UL QFI and DL MBS QFI sequence numbers."
+   },
+   "FiveG.Gtpu.mayReportIfRequested": {
+    "digest": "333607b216754898d56e",
+    "match": false,
+    "observable": true,
+    "why": "Too broad: it allows, for example, bitrate fields when only QoS monitoring is requested, or the N3/N9 Delay Result without N3/N9 delay reporting being requested."
+   },
+   "FiveG.Gtpu.n3n9DelayFromUpf": {
+    "digest": "fc08cefde6593cd946fe",
+    "match": true,
+    "observable": true,
+    "why": "Only the I-UPF includes the N3/N9 Delay Result."
+   },
+   "FiveG.Gtpu.reportsOnlyIfRequested": {
+    "digest": "8987f5c6a0418903dc1e",
+    "match": true,
+    "observable": true,
+    "why": "Each group of report fields is tied to its request, so it is excluded when that request is absent."
+   },
+   "FiveG.Gtpu.sequenceUsedIfRedundant": {
+    "digest": "bab88afd2b8a34d24f32",
+    "match": true,
+    "observable": true,
+    "why": "The receiving NG-RAN (DL) or UPF (UL) shall use the QFI sequence number for a flow configured eligible for redundant transport."
+   },
+   "FiveG.Gtpu.shouldReportCongestion": {
+    "digest": "d2eb4e2522d6af3dc95e",
+    "match": true,
+    "observable": true,
+    "why": "If ECN marking or congestion information reporting is active for the flow, the UL frame should include UL and/or DL Congestion Information."
+   },
+   "FiveG.Gtpu.upfUsesReports": {
+    "digest": "5066ce3a472e9348bc9c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+   }
+  },
+  "missing": [
+   "No accepted item allows the UL frame to include QMP, DL Sending Time Stamp Repeated, DL Received Time Stamp, UL Sending Time Stamp and/or delay results when QoS monitoring is requested for the QFI.",
+   "No accepted item allows the I-UPF to include the N3/N9 Delay Ind., N3/N9 Delay Result and UL/DL delay results when N3/N9 delay reporting is requested.",
+   "No item objects when the I-UPF includes UL or DL delay results that it did not receive from the RAN.",
+   "No accepted item allows the UL frame to include UL and/or DL Available Bitrate when bitrate monitoring is requested."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1": {
+  "text": "97622d7b3e0d581a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.framePadding": {
+    "digest": "1063cead7bb2f17de04e",
+    "match": true,
+    "observable": true,
+    "why": "The frame length is 4n-2 octets with 0 to 3 padding octets."
+   },
+   "FiveG.Gtpu.frameSpareIsZero": {
+    "digest": "7e98bbe17398c097fb22",
+    "match": true,
+    "observable": true,
+    "why": "Spare bits should be set to 0 by the sender."
+   },
+   "FiveG.Gtpu.frameSpareNotChecked": {
+    "digest": "ea897e42bfb8ecc4e412",
+    "match": true,
+    "observable": true,
+    "why": "The receiver should not check or interpret spare bits."
+   },
+   "FiveG.Gtpu.shouldRemoveFutureExtension": {
+    "digest": "c15a23507eed80bd6d85",
+    "match": true,
+    "observable": true,
+    "why": "The receiver should be able to remove an additional Future Extension field."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.1": {
+  "text": "a9e597bbe72844c4",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   },
+   "FiveG.Gtpu.framePadding": {
+    "digest": "1063cead7bb2f17de04e",
+    "match": true,
+    "observable": true,
+    "why": "The frame length is 4n-2 octets with 0 to 3 padding octets."
+   },
+   "FiveG.Gtpu.frameTypeIsDefined": {
+    "digest": "06a38d93d096ff368c7a",
+    "match": true,
+    "observable": true,
+    "why": "PDU types 2-15 are reserved; only types 0 and 1 are defined."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2.2": {
+  "text": "e7bbb23ea27d3006",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   },
+   "FiveG.Gtpu.framePadding": {
+    "digest": "1063cead7bb2f17de04e",
+    "match": true,
+    "observable": true,
+    "why": "The frame length is 4n-2 octets with 0 to 3 padding octets."
+   },
+   "FiveG.Gtpu.frameTypeIsDefined": {
+    "digest": "06a38d93d096ff368c7a",
+    "match": true,
+    "observable": true,
+    "why": "PDU types 2-15 are reserved; only types 0 and 1 are defined."
+   },
+   "FiveG.Gtpu.newFlagsOnlyIfNeeded": {
+    "digest": "9403ba81d0905aec8bc2",
+    "match": true,
+    "observable": true,
+    "why": "The New IE Flags octet is present only if at least one new IE is present."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.1": {
+  "text": "18b6765d499fea35",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameTypeIsDefined": {
+    "digest": "06a38d93d096ff368c7a",
+    "match": true,
+    "observable": true,
+    "why": "PDU types 2-15 are reserved; only types 0 and 1 are defined."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.2": {
+  "text": "3ba77ab4e5c00ae9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameSpareIsZero": {
+    "digest": "7e98bbe17398c097fb22",
+    "match": true,
+    "observable": true,
+    "why": "Spare bits should be set to 0 by the sender."
+   },
+   "FiveG.Gtpu.frameSpareNotChecked": {
+    "digest": "ea897e42bfb8ecc4e412",
+    "match": true,
+    "observable": true,
+    "why": "The receiver should not check or interpret spare bits."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.3": {
+  "text": "2914e784a1052aa9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameQfi": {
+    "digest": "ad196037291f6bc6fb3e",
+    "match": true,
+    "observable": true,
+    "why": "The frame includes the QFI of the QoS flow of the transferred packet."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.4": {
+  "text": "8a1cc63f7bb2d16b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameRqi": {
+    "digest": "3be87f457b1d77254d27",
+    "match": true,
+    "observable": true,
+    "why": "The DL frame carries the RQI telling whether reflective QoS is to be activated for the packet."
+   },
+   "FiveG.Gtpu.rqiUsedIfConfigured": {
+    "digest": "dea4a2db80a4f7a9e56c",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN takes RQI into account if RQA is configured for the flow and shall ignore it otherwise (5.5.3.4)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.5": {
+  "text": "49ad96cd6e2d85f1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.framePadding": {
+    "digest": "1063cead7bb2f17de04e",
+    "match": true,
+    "observable": true,
+    "why": "The frame length is 4n-2 octets with 0 to 3 padding octets."
+   }
+  },
+  "missing": [
+   "No item checks that, when a Future Extension is present, the padding is added after it and the length is still 4n-2 octets: the padding items leave out frames with extension flags."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.6": {
+  "text": "3f06fcd277456efc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.7": {
+  "text": "1d95d20a27c7a0f5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.framePpi": {
+    "digest": "a1e2688f8c9c67183425",
+    "match": true,
+    "observable": true,
+    "why": "A PPI present in the frame must be the paging policy associated with the packet."
+   },
+   "FiveG.Gtpu.ppiForIpOnly": {
+    "digest": "157e81d600f7c63f9a8d",
+    "match": true,
+    "observable": true,
+    "why": "The PPI applies to PDU sessions of IP type only."
+   },
+   "FiveG.Gtpu.ppiIsUsed": {
+    "digest": "f801066cb6fa38d30bc2",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN shall use the received PPI to determine paging policy differentiation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.8": {
+  "text": "7bedb7067ffb8bfc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   },
+   "FiveG.Gtpu.qmpUsedIfConfigured": {
+    "digest": "fa084fa6ca748ae2cd82",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN performs QoS monitoring on QMP if monitoring is configured for the QFI and ignores QMP otherwise (5.5.3.8)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.9": {
+  "text": "ffd6727006466fd3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameTimes": {
+    "digest": "4507d3a34659f887136d",
+    "match": true,
+    "observable": true,
+    "why": "Time stamps must carry the sending and receiving times they stand for."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.10": {
+  "text": "478bd5bbd7ed2a73",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.timeStampIsRepeated": {
+    "digest": "230d3606b9df0aa9b23c",
+    "match": true,
+    "observable": true,
+    "why": "The DL Sending Time Stamp Repeated is the value the NG-RAN received in a DL frame with QMP for that flow."
+   },
+   "FiveG.Gtpu.upfUsesReports": {
+    "digest": "5066ce3a472e9348bc9c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.11": {
+  "text": "15b33153445d9008",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameTimes": {
+    "digest": "4507d3a34659f887136d",
+    "match": true,
+    "observable": true,
+    "why": "Time stamps must carry the sending and receiving times they stand for."
+   },
+   "FiveG.Gtpu.upfUsesReports": {
+    "digest": "5066ce3a472e9348bc9c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.12": {
+  "text": "aee536508a68e8bb",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameTimes": {
+    "digest": "4507d3a34659f887136d",
+    "match": true,
+    "observable": true,
+    "why": "Time stamps must carry the sending and receiving times they stand for."
+   },
+   "FiveG.Gtpu.upfUsesReports": {
+    "digest": "5066ce3a472e9348bc9c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.13": {
+  "text": "dabb6226313ccb48",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.14": {
+  "text": "a99e4c68353ed19a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameDelays": {
+    "digest": "25da0f403220aa0f9073",
+    "match": true,
+    "observable": true,
+    "why": "Delay results are the stated sums of delays and the I-UPF's accumulated N3/N9 delay."
+   },
+   "FiveG.Gtpu.upfUsesReports": {
+    "digest": "5066ce3a472e9348bc9c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.15": {
+  "text": "1bf1aa563011bad0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.16": {
+  "text": "cf739b8d55627b48",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameDelays": {
+    "digest": "25da0f403220aa0f9073",
+    "match": true,
+    "observable": true,
+    "why": "Delay results are the stated sums of delays and the I-UPF's accumulated N3/N9 delay."
+   },
+   "FiveG.Gtpu.upfUsesReports": {
+    "digest": "5066ce3a472e9348bc9c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.17": {
+  "text": "113c84a4ff9b3e4e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.18": {
+  "text": "382f62c2611b6855",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameSequenceNumbers": {
+    "digest": "48a5658eea71773e2969",
+    "match": true,
+    "observable": true,
+    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.19": {
+  "text": "b3a095c2ea08cdb6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameSequenceNumbers": {
+    "digest": "48a5658eea71773e2969",
+    "match": true,
+    "observable": true,
+    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.20": {
+  "text": "a6ac49a46487c773",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.21": {
+  "text": "4aadae20f875a365",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameDelays": {
+    "digest": "25da0f403220aa0f9073",
+    "match": true,
+    "observable": true,
+    "why": "Delay results are the stated sums of delays and the I-UPF's accumulated N3/N9 delay."
+   },
+   "FiveG.Gtpu.n3n9DelayFromUpf": {
+    "digest": "fc08cefde6593cd946fe",
+    "match": true,
+    "observable": true,
+    "why": "Only the I-UPF includes the N3/N9 Delay Result."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.22": {
+  "text": "6a11b1eee5f0121d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.d1IgnoredWithoutDelay": {
+    "digest": "302fc31cfb30aba982fa",
+    "match": true,
+    "observable": true,
+    "why": "The D1 indication shall be ignored if the UL Delay Ind is 0."
+   },
+   "FiveG.Gtpu.d1IsIndicated": {
+    "digest": "b62ef7621b65e07d683b",
+    "match": true,
+    "observable": true,
+    "why": "The D1 indication tells whether the UL Delay Result includes the D1 measurement."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.23": {
+  "text": "0b6dd8c31c739cef",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.24": {
+  "text": "727a0a56a1149797",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameSequenceNumbers": {
+    "digest": "48a5658eea71773e2969",
+    "match": true,
+    "observable": true,
+    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.25": {
+  "text": "0e7ab070c5bc2b7f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameLoads": {
+    "digest": "a1f61ddc23f3d13362bd",
+    "match": true,
+    "observable": true,
+    "why": "Congestion and bitrate fields must carry the measured values."
+   },
+   "FiveG.Gtpu.frameValuesInRange": {
+    "digest": "5301f480e5cce139c7ce",
+    "match": true,
+    "observable": true,
+    "why": "Congestion values range 0..10000 and available bitrates 0..4,000,000,000."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.26": {
+  "text": "b4e38e8e81c6dee1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameLoads": {
+    "digest": "a1f61ddc23f3d13362bd",
+    "match": true,
+    "observable": true,
+    "why": "Congestion and bitrate fields must carry the measured values."
+   },
+   "FiveG.Gtpu.frameValuesInRange": {
+    "digest": "5301f480e5cce139c7ce",
+    "match": true,
+    "observable": true,
+    "why": "Congestion values range 0..10000 and available bitrates 0..4,000,000,000."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.27": {
+  "text": "7f64ff88acbda0b8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameLoads": {
+    "digest": "a1f61ddc23f3d13362bd",
+    "match": true,
+    "observable": true,
+    "why": "Congestion and bitrate fields must carry the measured values."
+   },
+   "FiveG.Gtpu.frameValuesInRange": {
+    "digest": "5301f480e5cce139c7ce",
+    "match": true,
+    "observable": true,
+    "why": "Congestion values range 0..10000 and available bitrates 0..4,000,000,000."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.28": {
+  "text": "ef1c539fef5e3c3a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameLoads": {
+    "digest": "a1f61ddc23f3d13362bd",
+    "match": true,
+    "observable": true,
+    "why": "Congestion and bitrate fields must carry the measured values."
+   },
+   "FiveG.Gtpu.frameValuesInRange": {
+    "digest": "5301f480e5cce139c7ce",
+    "match": true,
+    "observable": true,
+    "why": "Congestion values range 0..10000 and available bitrates 0..4,000,000,000."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.29": {
+  "text": "151c38345cffa92d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.30": {
+  "text": "8bdd34aca656aede",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameBurst": {
+    "digest": "ab19bc995513166c431a",
+    "match": true,
+    "observable": true,
+    "why": "Burst Size and Time To Next Burst must carry the burst facts."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.31": {
+  "text": "54513e0a729aeae5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.3.32": {
+  "text": "17b8904ebfb1b405",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameBurst": {
+    "digest": "ab19bc995513166c431a",
+    "match": true,
+    "observable": true,
+    "why": "Burst Size and Time To Next Burst must carry the burst facts."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.4.1.1": {
+  "text": "bf36f33ca41ba147",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayGiveSetSize": {
+    "digest": "43ec3ea500338d69cebe",
+    "match": true,
+    "observable": true,
+    "why": "The DL PDU SET INFORMATION frame may include the PDU Set Size."
+   },
+   "FiveG.Gtpu.qfiGivesTheFlow": {
+    "digest": "2f04c7afb9970123bcf5",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN shall use the received QFI to determine the QoS flow of the packet."
+   },
+   "FiveG.Gtpu.setFrameIsWhole": {
+    "digest": "5ec30ee9123ee935dbe3",
+    "match": true,
+    "observable": true,
+    "why": "The frame includes all mandatory fields, and the PSSize when PSSI announces it."
+   },
+   "FiveG.Gtpu.setFrameQfi": {
+    "digest": "b4ae02d495ac3da2a86f",
+    "match": true,
+    "observable": true,
+    "why": "The set frame's QFI is that of the packet's QoS flow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.1": {
+  "text": "6fea7c3f71043806",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameSpareNotChecked": {
+    "digest": "ea897e42bfb8ecc4e412",
+    "match": true,
+    "observable": true,
+    "why": "The receiver should not check or interpret spare bits."
+   },
+   "FiveG.Gtpu.setFrameSpareIsZero": {
+    "digest": "101f787fe54a5cda9aaf",
+    "match": true,
+    "observable": true,
+    "why": "Spare bits are set to 0 by the sender."
+   },
+   "FiveG.Gtpu.shouldRemoveFutureExtension": {
+    "digest": "c15a23507eed80bd6d85",
+    "match": true,
+    "observable": true,
+    "why": "The receiver should be able to remove an additional Future Extension field."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.2.1": {
+  "text": "4078613f70943213",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setFrameIsWhole": {
+    "digest": "5ec30ee9123ee935dbe3",
+    "match": true,
+    "observable": true,
+    "why": "The frame includes all mandatory fields, and the PSSize when PSSI announces it."
+   },
+   "FiveG.Gtpu.setFramePadding": {
+    "digest": "aaf1b95ccadaccb726e0",
+    "match": true,
+    "observable": true,
+    "why": "The set frame length is 4n-2 octets with 0 to 3 padding octets."
+   },
+   "FiveG.Gtpu.setFrameType": {
+    "digest": "1aec71a3c435dfaacc6d",
+    "match": true,
+    "observable": true,
+    "why": "The DL PDU SET INFORMATION frame has PDU type 0; 1-15 are reserved."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.1": {
+  "text": "2c4a6beab0f71dac",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setFrameType": {
+    "digest": "1aec71a3c435dfaacc6d",
+    "match": true,
+    "observable": true,
+    "why": "The DL PDU SET INFORMATION frame has PDU type 0; 1-15 are reserved."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.2": {
+  "text": "3ba77ab4e5c00ae9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.frameSpareNotChecked": {
+    "digest": "ea897e42bfb8ecc4e412",
+    "match": true,
+    "observable": true,
+    "why": "The receiver should not check or interpret spare bits."
+   },
+   "FiveG.Gtpu.setFrameSpareIsZero": {
+    "digest": "101f787fe54a5cda9aaf",
+    "match": true,
+    "observable": true,
+    "why": "Spare bits are set to 0 by the sender."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.3": {
+  "text": "2914e784a1052aa9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setFrameQfi": {
+    "digest": "b4ae02d495ac3da2a86f",
+    "match": true,
+    "observable": true,
+    "why": "The set frame's QFI is that of the packet's QoS flow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.5": {
+  "text": "2a58a3cdbe3814d1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.mayGiveSetSize": {
+    "digest": "43ec3ea500338d69cebe",
+    "match": true,
+    "observable": true,
+    "why": "The DL PDU SET INFORMATION frame may include the PDU Set Size."
+   },
+   "FiveG.Gtpu.setFrameIsWhole": {
+    "digest": "5ec30ee9123ee935dbe3",
+    "match": true,
+    "observable": true,
+    "why": "The frame includes all mandatory fields, and the PSSize when PSSI announces it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.7": {
+  "text": "63ea3463b035f4ee",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.lastPduIsMarked": {
+    "digest": "1ebcfebfe2c959d4778c",
+    "match": true,
+    "observable": true,
+    "why": "EPDU tells whether the PDU is the last of its PDU Set."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.8": {
+  "text": "3632151cdf829e89",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.endOfBurstIsMarked": {
+    "digest": "e9704682429288cec096",
+    "match": true,
+    "observable": true,
+    "why": "EDB tells whether the PDU is the last of a data burst."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.9": {
+  "text": "fdc4fb975e51f162",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setImportance": {
+    "digest": "eebf25320bcf2e79dba8",
+    "match": true,
+    "observable": true,
+    "why": "PSI carries the PDU Set importance, 0 when the sender cannot define it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.10": {
+  "text": "976ec82ef7cc779a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setNumberIdentifiesSet": {
+    "digest": "7b9656c528c64b24f27c",
+    "match": true,
+    "observable": true,
+    "why": "The PSSN identifies the PDU Set: same set, same number."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.11": {
+  "text": "7ca5c56bdaddd630",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.pduNumberInSet": {
+    "digest": "84adad2d16119618c5a0",
+    "match": true,
+    "observable": true,
+    "why": "The PSN is the position of the PDU in its set, from 0 in transmission order."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.12": {
+  "text": "2cd6fd5e972bc55f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setSize": {
+    "digest": "48cd6389f41ecaf7b757",
+    "match": true,
+    "observable": true,
+    "why": "PSSize carries the total size of the PDU Set."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3.13": {
+  "text": "14e7a35e0b367437",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.setFramePadding": {
+    "digest": "aaf1b95ccadaccb726e0",
+    "match": true,
+    "observable": true,
+    "why": "The set frame length is 4n-2 octets with 0 to 3 padding octets."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "A.1.1": {
+  "text": "c5363b51fe568b4b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.announcedFieldsPresent": {
+    "digest": "5c0f87e437fa131b7d9e",
+    "match": true,
+    "observable": true,
+    "why": "Every field that a flag announces must be present in the frame."
+   },
+   "FiveG.Gtpu.newFlagsOnlyIfNeeded": {
+    "digest": "9403ba81d0905aec8bc2",
+    "match": true,
+    "observable": true,
+    "why": "The New IE Flags octet is present only if at least one new IE is present."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "5.1": {
+  "text": "0b68203486391020",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.goesToTheTunnelEnd": {
+    "digest": "64697b0bb49a7ca0d54f",
+    "match": true,
+    "observable": true,
+    "why": "The transport bearer is identified by TEID and IP address, so packets go to the peer address of the tunnel received in NGAP."
+   },
+   "FiveG.Gtpu.supportsGtpuOnNg": {
+    "digest": "d7d079e6e1c12aef6bc6",
+    "match": true,
+    "observable": true,
+    "why": "GTP-U over UDP over IP shall be supported as the transport for data streams on NG (N3)."
+   },
+   "FiveG.Gtpu.teidFindsTheContext": {
+    "digest": "3bfe36400b7e49ed558b",
+    "match": true,
+    "observable": true,
+    "why": "The GTP-U TEID identifies the transport bearer, so a T-PDU is delivered on the tunnel it arrived on."
+   },
+   "FiveG.Gtpu.teidTellsTheTunnel": {
+    "digest": "95fd21d31a413240fcbe",
+    "match": true,
+    "observable": true,
+    "why": "The header TEID is the one that identifies the transport bearer."
+   },
+   "FiveG.Gtpu.udpIsThePath": {
+    "digest": "8c48e1c596b225d8fec8",
+    "match": true,
+    "observable": true,
+    "why": "The path protocol is UDP, IP protocol number 17."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2": {
+  "text": "e77f1072f6c31c30",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
+    "digest": "adf71eed589e49490309",
+    "match": true,
+    "observable": true,
+    "why": "GTP-U is used over NG-U, so a G-PDU is the GTP-U header followed by the T-PDU."
+   },
+   "FiveG.Gtpu.udpIsThePath": {
+    "digest": "8c48e1c596b225d8fec8",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 2."
+   }
+  },
+  "missing": [
+   "GTP-U shall be used over NG-U toward the 5GC: item 1 asks only for support, and no item objects when user data on NG-U goes without GTP-U."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3": {
+  "text": "17a171b98af8ba7e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.goesToTheTunnelEnd": {
+    "digest": "64697b0bb49a7ca0d54f",
+    "match": true,
+    "observable": true,
+    "why": "Downstream and upstream packets of a PDU session go to the peer IP address received in NGAP for that session."
+   },
+   "FiveG.Gtpu.ngapAddressLength": {
+    "digest": "edcaefe4eca2714bdb05",
+    "match": true,
+    "observable": true,
+    "why": "The NGAP Transport Layer Address is 32, 128 or 160 bits, with the IPv4 address first when both are given."
+   },
+   "FiveG.Gtpu.portIs2152": {
+    "digest": "5fad564fd226c49e53a6",
+    "match": true,
+    "observable": true,
+    "why": "Requests, G-PDUs, Error Indication, notification, End Marker and Tunnel Status go to UDP port 2152 (29.281 4.4.2)."
+   },
+   "FiveG.Gtpu.supportsAnIpVersion": {
+    "digest": "983e1c5f631ff625cf3d",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN node and the 5GC shall support IPv6 and/or IPv4."
+   },
+   "FiveG.Gtpu.supportsFragmentationOnNg": {
+    "digest": "54c435e7c9c3590a133f",
+    "match": true,
+    "observable": true,
+    "why": "IP fragmentation and reassembly of GTP packets shall be supported on NG."
+   },
+   "FiveG.Gtpu.udpIsThePath": {
+    "digest": "8c48e1c596b225d8fec8",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4": {
+  "text": "c21c0138e12c7665",
+  "reader": "Opus 5.5",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Gtpu.markingCanBeConfigured": {
+    "digest": "b75ffdf7d7ea258ce413",
+    "match": true,
+    "observable": false,
+    "why": "The mapping between traffic categories and code points shall be configurable by O&M."
+   },
+   "FiveG.Gtpu.marksAsMapped": {
+    "digest": "527ac4674280dab36c70",
+    "match": true,
+    "observable": true,
+    "why": "When a mapping applies to the traffic, the packet carries the code point that the configured mapping gives."
+   },
+   "FiveG.Gtpu.supportsMarkingOnNg": {
+    "digest": "1a8e589f72eed041f37f",
+    "match": true,
+    "observable": true,
+    "why": "Diffserv code point marking shall be supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}
