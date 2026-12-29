@@ -238,7 +238,7 @@ structure Beam where
   power : Nat
 deriving DecidableEq
 
-/-- How the UE derives the measurement quantity of a cell from its beams for cell reselection. `average`: nrofSS-BlocksToAverage, `threshold`: absThreshSS-BlocksConsolidation, if they are configured. `result`: the quantity; only its `level` counts when it is the one of the highest beam, only its `power` when it is an average.
+/-- How the UE derives the measurement quantity of a cell from its beams. `forReselection`: for cell reselection; otherwise for cell selection. `average`: nrofSS-BlocksToAverage, `threshold`: absThreshSS-BlocksConsolidation, if they are configured. `result`: the quantity; only its `level` counts when it is the one of the highest beam, only its `power` when it is an average.
 From: 38.304 5.2.1
 Also: nrofSS-BlocksToAverage, absThreshSS-BlocksConsolidation -/
 structure CellQuantity where
@@ -246,6 +246,7 @@ structure CellQuantity where
   average : Option Nat := none
   threshold : Option Int := none
   result : Beam
+  forReselection : Bool := true
 deriving DecidableEq
 
 /-- What the UE does when it does not consider a cell, and others, as candidates. `reason`: one of those of 5.2.4.4, below. `kept`: whom it is about: `thisCell`, `sameFrequency` or `sameFrequencyAndRat`. `seconds`: for how long they are excluded; 0 if they are not.
@@ -387,8 +388,8 @@ instance : Packs Beam where
   pack b := join [pack b.level, pack b.power]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
 instance : Packs CellQuantity where
-  pack q := join [pack q.beams, pack q.average, pack q.threshold, pack q.result]
-  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+  pack q := join [pack q.beams, pack q.average, pack q.threshold, pack q.result, pack q.forReselection]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
 instance : Packs Exclusion where
   pack e := join [pack e.cell, pack e.reason, pack e.whom, pack e.seconds]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
@@ -598,6 +599,7 @@ def relayedAccessAttempt := occurs "access attempt of an L2 U2N Remote UE that t
 def micoEnds := occurs "deactivation of MICO mode"
 def suitableCellFound := occurs "finding of a suitable cell by the cell selection procedure"
 def bestCellFound := occurs "highest ranked cell, or best cell according to absolute priority reselection criteria"
+def bestCellUnsuitable := occurs "highest ranked cell, or best cell according to absolute priority reselection criteria, found not suitable for one of the reasons of 5.2.4.4"
 def bestCellChanges := occurs "change of the highest ranked cell"
 def otherCellSelected := occurs "(re)selection of a cell other than the last serving cell on which side control configuration was received"
 def noSuitableCellDetected := occurs "detection of no suitable cell"
@@ -886,12 +888,8 @@ def lowMobilityOnLr := performs "evaluation of the low mobility criterion for LP
 
 /-! ### Deeds: camping, release and barred cells -/
 
+def excludesBestCell := performs "exclusion from the candidates of this cell, and of the other cells that 5.2.4.4 names for the reason"
 def monitorsControlChannels := performs "monitoring of the control channels of the cell"
-def receivesSystemInformation := performs "reception of system information from the PLMN or SNPN"
-def receivesAreaInformation := performs "reception of registration area information from the PLMN or SNPN"
-def receivesOtherInformation := performs "reception of other AS and NAS information"
-def receivesPaging := performs "reception of paging and notification messages from the PLMN or SNPN"
-def transfersToConnected := performs "initiation of the transfer to Connected mode"
 def searchesBetterCell := performs "regular search for a better cell according to the cell reselection criteria"
 def selectsFoundCell := performs "selection of the suitable cell found"
 def storedSelectionStart := performs "cell selection by leveraging stored information"

@@ -1,10 +1,10 @@
 {
  "rules": {
-  "written": 2512,
-  "proved": 2512,
+  "written": 2513,
+  "proved": 2513,
   "seen": 44,
   "contradicted": 2,
-  "reader": 881,
+  "reader": 962,
   "confirmed": 35
  },
  "later": {
@@ -23410,8 +23410,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 28,
-   "checked": 36,
+   "written": 6,
+   "checked": 58,
    "confirmed": 0,
    "out": 0,
    "words": 31293,
@@ -23468,6 +23468,10 @@
       ],
       [
        "FiveG.NrIdle.micoMayStopAs",
+       "checked"
+      ],
+      [
+       "FiveG.NrIdle.monitorsSuitableCell",
        "checked"
       ],
       [
@@ -23543,10 +23547,6 @@
        "checked"
       ],
       [
-       "FiveG.NrIdle.servedOnSuitableCell",
-       "checked"
-      ],
-      [
        "FiveG.NrIdle.sidelinkInAndOutOfCoverage",
        "checked"
       ],
@@ -23556,7 +23556,7 @@
       ]
      ],
      [
-      "When NAS triggers a search for available CAGs, no item obliges the AS to then report the available CAG-IDs with their HRNN and PLMNs."
+      "The UE reselects onto a more suitable cell when it finds one according to the reselection criteria; no accepted item demands the reselection (the reselectsWhenMet items demand every met case)."
      ]
     ],
     [
@@ -23658,7 +23658,7 @@
     ],
     [
      "4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.acceptableCells",
@@ -23731,7 +23731,7 @@
     ],
     [
      "5.1.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cagsAreReported",
@@ -23786,9 +23786,7 @@
        "checked"
       ]
      ],
-     [
-      "No item obliges the UE, upon a NAS request for CAG search, to report the available CAG-IDs."
-     ]
+     []
     ],
     [
      "5.1.1.3",
@@ -23876,6 +23874,10 @@
        "checked"
       ],
       [
+       "FiveG.NrIdle.monitorsSuitableCell",
+       "checked"
+      ],
+      [
        "FiveG.NrIdle.nasIsInformedOfChanges",
        "checked"
       ],
@@ -23900,15 +23902,15 @@
        "checked"
       ],
       [
-       "FiveG.NrIdle.servedOnSuitableCell",
-       "checked"
-      ],
-      [
        "FiveG.NrIdle.suitableCells",
        "checked"
       ]
      ],
-     []
+     [
+      "If a better cell is found according to the reselection criteria, that cell is selected; no accepted item demands the reselection.",
+      "For normal service the UE camped on a suitable cell shall monitor the control channel(s) of that cell; the item that states it was rejected for also demanding paging reception and transfer to Connected mode.",
+      "For cell reselection in multi-beam operations the cell measurement quantity is the highest beam value or the linear average of up to nrofSS-BlocksToAverage beams above absThreshSS-BlocksConsolidation; no accepted item states it for reselection only."
+     ]
     ],
     [
      "5.2.2",
@@ -23980,7 +23982,7 @@
     ],
     [
      "5.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.atMost300Seconds",
@@ -24071,11 +24073,7 @@
        "checked"
       ]
      ],
-     [
-      "The UE on a vehicle with a mobile-IAB cell may narrow its search for mobile-IAB cells to mobileIAB-CellList when SIB4 broadcasts it (item 3 drops the vehicle condition).",
-      "No item objects when, in camped normally state, the UE deletes dedicated priorities or stored deprioritisation requests without any of the events the clause names (item 13 covers only camped on any cell).",
-      "No item objects when the UE considers a frequency highest or lowest priority outside the cases the clause allows (item 23 leaves those values out)."
-     ]
+     []
     ],
     [
      "5.2.4.2",
@@ -24110,7 +24108,7 @@
     ],
     [
      "5.2.4.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.countsReselectionsInPeriod",
@@ -24133,9 +24131,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when the UE determines a mobility state, or leaves Normal-mobility state, while TCRmax, NCR_H, NCR_M, TCRmaxHyst and cellEquivalentSize are not broadcast for the serving cell."
-     ]
+     []
     ],
     [
      "5.2.4.3.1",
@@ -24169,6 +24165,10 @@
        "checked"
       ],
       [
+       "FiveG.NrIdle.excludesUnsuitableBestCell",
+       "checked"
+      ],
+      [
        "FiveG.NrIdle.excludesUnsuitableCells",
        "checked"
       ],
@@ -24186,13 +24186,12 @@
       ]
      ],
      [
-      "No item requires the UE to exclude the unsuitable highest ranked/best cell and the cells the reason names (same frequency, licensed spectrum, or restricted RAT): item 41 only bounds the length of an exclusion the UE makes.",
-      "No item objects to an exclusion the text does not call for, such as a wider scope than the reason allows (for example all cells on the frequency for an access technology restriction) or a cell that is not the highest ranked/best."
+      "When the highest ranked or best cell is unsuitable for a PLMN, CAG or SNPN reason, a forbidden TA or a restricted access technology, the UE shall not consider it (and the cells named for the case) as candidates; no item objects when the UE keeps them as candidates, only the duration of a recorded exclusion is checked."
      ]
     ],
     [
      "5.2.4.5",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrIdle.reselectsOnlyWhenMet",
@@ -24215,7 +24214,7 @@
     ],
     [
      "5.2.4.6",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrIdle.excludesUnsuitableCells",
@@ -24317,9 +24316,7 @@
        "checked"
       ]
      ],
-     [
-      "absThreshSS-BlocksConsolidation and nrofSS-BlocksToAverage come from SIB2 for the serving frequency and from SIB4 for an inter-frequency; item 74 takes them from the UE's own report and never checks where they came from."
-     ]
+     []
     ],
     [
      "5.2.4.7.1",
@@ -24346,16 +24343,14 @@
     ],
     [
      "5.2.4.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.orderOfFrequencies",
        "checked"
       ]
      ],
-     [
-      "With items 82 and 83 rejected, no accepted item states how nsag-CellReselectionPriority and its sub-priority, read from the serving cell, order the frequencies."
-     ]
+     []
     ],
     [
      "5.2.4.8",
@@ -24456,7 +24451,7 @@
     ],
     [
      "5.2.4.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.atMost300Seconds",
@@ -24483,9 +24478,7 @@
        "checked"
       ]
      ],
-     [
-      "With item 23 rejected, no accepted item states how frequencies are ordered: those supporting a NAS NSAG come before those supporting none, then by the NAS priority of the best NSAG supported (lower value higher), then by the highest nsag-CellReselectionPriority (lowest if none is given), and frequencies supporting no NSAG by cellReselectionPriority."
-     ]
+     []
     ],
     [
      "5.2.4.12.1",
@@ -24504,7 +24497,7 @@
     ],
     [
      "5.2.4.12.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lowPowerOnlyThen",
@@ -24542,7 +24535,7 @@
     ],
     [
      "5.2.4.12.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lowPowerOnlyThen",
@@ -24787,7 +24780,7 @@
     ],
     [
      "6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.acquiresWhatChanged",
@@ -24834,7 +24827,7 @@
     ],
     [
      "6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.broadcastMcchAcquired",
@@ -24869,7 +24862,7 @@
     ],
     [
      "7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.atMostTwoOccasions",
@@ -24960,7 +24953,7 @@
     ],
     [
      "7.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.adaptedOccasions",
@@ -25043,7 +25036,7 @@
     ],
     [
      "7.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.parametersInTheirPlace",
@@ -25066,7 +25059,7 @@
     ],
     [
      "7.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.amfMayAssignSubgroup",
@@ -25085,7 +25078,7 @@
     ],
     [
      "7.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.parametersInTheirPlace",
@@ -25100,7 +25093,7 @@
     ],
     [
      "7.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cycleOfPaging",
@@ -25139,7 +25132,7 @@
     ],
     [
      "7.5.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.adaptedOccasions",
@@ -25206,7 +25199,7 @@
     ],
     [
      "7.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lrLevelsAreItsChoice",
@@ -25241,7 +25234,7 @@
     ],
     [
      "7.6.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.pagingAfterWakeUp",
@@ -25264,7 +25257,7 @@
     ],
     [
      "7.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.amfMayAssignSubgroup",
@@ -25283,7 +25276,7 @@
     ],
     [
      "7.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.subgroupInUse",
@@ -25294,7 +25287,7 @@
     ],
     [
      "8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.configurationSources",
@@ -25321,7 +25314,7 @@
     ],
     [
      "8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.coverageBySCriterion",
@@ -25344,7 +25337,7 @@
     ],
     [
      "8.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.coverageBySCriterion",

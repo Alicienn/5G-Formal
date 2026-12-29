@@ -294,12 +294,12 @@ def averagedPowers (beams : List Beam) (upTo : Nat) (threshold : Int) : List Nat
 /-- The average, to less than one unit. -/
 def isLinearAverage (average : Nat) (powers : List Nat) : Bool := decide (average * powers.length < powers.sum + powers.length) && decide (powers.sum < average * powers.length + powers.length)
 
-/-- For cell reselection in multi-beam operations, the measurement quantity of a cell is the highest beam measurement quantity value, if nrofSS-BlocksToAverage or absThreshSS-BlocksConsolidation is not configured or the highest value is not above this threshold; otherwise the linear average of the power values of the highest beams above the threshold, up to nrofSS-BlocksToAverage of them. The average may be rounded to a whole unit. -/
+/-- For cell reselection in multi-beam operations, the measurement quantity of a cell is the highest beam measurement quantity value, if nrofSS-BlocksToAverage or absThreshSS-BlocksConsolidation is not configured or the highest value is not above this threshold; otherwise the linear average of the power values of the highest beams above the threshold, up to nrofSS-BlocksToAverage of them. The average may be rounded to a whole unit. For cell selection, the quantity is up to the UE. -/
 abbrev cellQuantityFromBeams : Rule CellQuantity where
   sources := [⟨"38.304", "5.2.1"⟩, ⟨"38.304", "5.2.4.7.0"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.beams ≠ []
+  applies x := x.forReselection = true ∧ x.beams ≠ []
   demands x := if x.average.isNone ∨ x.threshold.isNone ∨ ∃ t ∈ x.threshold, highestLevel x.beams ≤ t then x.result.level = highestLevel x.beams
     else ∀ n ∈ x.average, ∀ t ∈ x.threshold, isLinearAverage x.result.power (averagedPowers x.beams n t)
   respected := { beams := [⟨-9000, 100⟩, ⟨-9300, 50⟩, ⟨-11000, 1⟩], average := some 4, threshold := some (-10000), result := ⟨0, 75⟩ }

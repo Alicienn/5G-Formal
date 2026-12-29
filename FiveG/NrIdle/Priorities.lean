@@ -284,6 +284,19 @@ abbrev limitationsRemoved : Rule (IdleDeed [removesBestCellLimitation, removesAl
   broken_ok := by decide +kernel
 def limitationsRemoved.watch : Watch limitationsRemoved where read := occasions [removesBestCellLimitation, removesAllLimitations, removesFrequencyLimitation]
 
+/-- When the highest ranked or best cell is found not suitable for one of the reasons of 5.2.4.4, the UE no longer considers it as a candidate, nor the other cells that go with this reason. Which cells, and for how long, is in `excludesUnsuitableCells`. -/
+abbrev excludesUnsuitableBestCell : Rule (IdleDeed [excludesBestCell]) where
+  sources := [⟨"38.304", "5.2.4.4"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.is bestCellUnsuitable
+  demands x := x.done = true
+  respected := { deed := excludesBestCell, known := [bestCellUnsuitable] }
+  broken := { deed := excludesBestCell, done := false, known := [bestCellUnsuitable] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def excludesUnsuitableBestCell.watch : Watch excludesUnsuitableBestCell where read := occasions [excludesBestCell]
+
 /-- A UE may use an autonomous search function to detect CAG cells on serving and non-serving frequencies. -/
 abbrev maySearchCags : Rule (IdleDeed [autonomousCagSearch]) where
   sources := [⟨"38.304", "5.2.4.10"⟩]
@@ -378,7 +391,8 @@ def prioritiesScenario : List Event :=
   story 75 "ue 23" [(.fact, isUe), (.fact, cagResultFulfilsCriteria), (.deed, followsCagResult)] ++
   story 78 "ue 24" [(.fact, isUe), (.fact, sliceCellWithoutNsag), (.deed, rederivesWithoutNsag)] ++
   story 81 "ue 25" [(.fact, isUe), (.fact, newSliceInformation), (.omission, rederivedPriorityInUse)] ++
-  story 84 "ue 26" [(.fact, isUe), (.fact, priorityRederived), (.deed, reselectionCheckedAgain)]
+  story 84 "ue 26" [(.fact, isUe), (.fact, priorityRederived), (.deed, reselectionCheckedAgain)] ++
+  story 94 "ue 27" [(.fact, isUe), (.cause, bestCellUnsuitable), (.deed, excludesBestCell)]
 
 def prioritiesSubject : Subject where
   title := "38.304: reselection priorities and candidates"
@@ -387,7 +401,7 @@ def prioritiesSubject : Subject where
     ⟨dedicatedDeleted.watch⟩, ⟨deprioritisationDeleted.watch⟩, ⟨inheritsFromOtherRat.watch⟩, ⟨evaluatesOnlyListedFrequencies.watch⟩,
     ⟨mustBeLowest.watch⟩, ⟨hsdnCells.watch⟩, ⟨mayBeHighest.watch⟩, ⟨mayBeLowest.watch⟩,
     ⟨mobileIabIsIdentified.watch⟩, ⟨mayNarrowToMobileIab.watch⟩, ⟨notCandidates.watch⟩, ⟨checksAccessOfBestCell.watch⟩,
-    ⟨limitationsRemoved.watch⟩, ⟨maySearchCags.watch⟩, ⟨cagSearchWithinCriteria.watch⟩, ⟨rederivesPriority.watch⟩,
+    ⟨limitationsRemoved.watch⟩, ⟨excludesUnsuitableBestCell.watch⟩, ⟨maySearchCags.watch⟩, ⟨cagSearchWithinCriteria.watch⟩, ⟨rederivesPriority.watch⟩,
     ⟨rederivedUntilNews.watch⟩, ⟨criteriaCheckedAgain.watch⟩]
   scenario := prioritiesScenario
   together := Or.inr (by decide +kernel)
