@@ -13,4 +13,4 @@ Read `README.md`. Then:
 - Work follows `plan/packages.json`, in order (`python tools/plan.py show`); `docs/plan.md` says how a package ends. A clause of a later package may be written early when a rule needs it.
 - Never open a conformance test or a specification `reserved` in the plan while writing or reviewing rules: they check the rules afterwards. Only the agent who translates tests at a checkpoint reads them.
 - Everything in the repository is in English.
-- Before a commit: `python tools/verify.py --check`, `python tools/status.py check`, `python tools/dashboard.py --check`, `python tests/test_tools.py`, `python tests/test_evidence.py`, `python tests/test_find.py`, `python tests/test_plan.py`.
+- Before a commit: `python tools/verify.py --check`, `python tools/status.py check`, `python tools/dashboard.py --check`, `python tests/test_tools.py`, `python tests/test_evidence.py`, `python tests/test_find.py`, `python tests/test_plan.py`, `python tests/test_checkpoint.py`, `python tools/checkpoint.py check`.
