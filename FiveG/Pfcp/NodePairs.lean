@@ -60,7 +60,7 @@ theorem outcome_release : Apart causeTellsTheOutcome releaseIsAlwaysAccepted := 
   have k : x.request = .associationReleaseRequest := k
   rcases h.2 with h | h
   · rw [k] at h; revert h; decide
-  · exact absurd (k.symm.trans h.1) (by decide)⟩
+  · have h := h.1; rw [k] at h; revert h; decide⟩
 theorem release_unknown : Apart releaseIsAlwaysAccepted unknownNodeIsRefused := ⟨fun _ h k => absurd (h.symm.trans k.1) (by decide)⟩
 theorem partial_success : Apart partialSuccessHasItsClause successMeansDone := ⟨fun _ h k => absurd (h.2.1.symm.trans k.2.1) (by decide)⟩
 
@@ -84,20 +84,27 @@ def reported_response : Agree finalUsageIsReported responseComesBeforeTheReports
 /-! ## Load and overload control -/
 
 /-- One capability cannot be in two lists that have nothing in common. -/
-theorem supported_optional : Apart controlParametersSupported featuresAreOptional := ⟨fun x h k => by
-  have h : x.capability ∈ [.loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity] := by
-    rcases h with h | h <;> (have h := h.2; revert h; cases x.capability <;> decide)
-  have k : x.capability ∈ [.loadControl, .overloadControl, .pfdManagement] := k
-  generalize x.capability = c at h k; revert h k; cases c <;> decide⟩
-theorem supported_loss : Apart controlParametersSupported lossSupported := ⟨fun x h k => by revert h; simp [k.2.2]⟩
-theorem supported_byCp : Apart controlParametersSupported setupByCpSupported := ⟨fun x h k => by revert h; simp [show x.capability = _ from k]⟩
-theorem supported_byUp : Apart controlParametersSupported setupByUpMayBeSupported := ⟨fun x h k => by revert h; simp [show x.capability = _ from k]⟩
-theorem optional_loss : Apart featuresAreOptional lossSupported := ⟨fun x h k => by revert h; simp [k.2.2]⟩
-theorem optional_byCp : Apart featuresAreOptional setupByCpSupported := ⟨fun x h k => by have k : x.capability = _ := k; have h : x.capability ∈ _ := h; rw [k] at h; revert h; decide⟩
-theorem optional_byUp : Apart featuresAreOptional setupByUpMayBeSupported := ⟨fun x h k => by have k : x.capability = _ := k; have h : x.capability ∈ _ := h; rw [k] at h; revert h; decide⟩
-theorem loss_byCp : Apart lossSupported setupByCpSupported := ⟨fun _ h k => absurd (h.2.2.symm.trans k) (by decide)⟩
+theorem supported_among {x : CapabilitySupport} (h : controlParametersSupported.applies x) : x.capability ∈ [.loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity] := by
+  rcases h with h | h <;> (have h := h.2; revert h; cases x.capability <;> decide)
+theorem optional_among {x : CapabilitySupport} (h : featuresAreOptional.applies x) : x.capability ∈ [.loadControl, .overloadControl, .pfdManagement, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .addressesByUp, .framedRouting] := by
+  rcases h with h | h
+  · revert h; cases x.capability <;> decide
+  · have h := h.2; revert h; cases x.capability <;> decide
+theorem mandatory_among {x : CapabilitySupport} (h : mandatoryCapabilitiesSupported.applies x) : x.capability ∈ [.setupByCp, .fteidByUp, .endMarkersByUp, .addressesByCp] := by
+  have h : (x.side, x.capability) ∈ mandatoryCapabilities := h
+  revert h; cases x.side <;> cases x.capability <;> decide
+theorem in_neither {c : Capability} {a b : List Capability} (h : c ∈ a) (k : c ∈ b) (n : a.all (fun x => !b.contains x) = true) : False := by
+  have p := List.all_eq_true.mp n c h; simp [k] at p
+theorem supported_optional : Apart controlParametersSupported featuresAreOptional := ⟨fun _ h k => in_neither (supported_among h) (optional_among k) (by decide)⟩
+theorem supported_loss : Apart controlParametersSupported lossSupported := ⟨fun _ h k => in_neither (supported_among h) (List.mem_singleton.mpr k.2.2) (by decide)⟩
+theorem supported_mandatory : Apart controlParametersSupported mandatoryCapabilitiesSupported := ⟨fun _ h k => in_neither (supported_among h) (mandatory_among k) (by decide)⟩
+theorem supported_byUp : Apart controlParametersSupported setupByUpMayBeSupported := ⟨fun _ h k => in_neither (supported_among h) (List.mem_singleton.mpr k) (by decide)⟩
+theorem optional_loss : Apart featuresAreOptional lossSupported := ⟨fun _ h k => in_neither (optional_among h) (List.mem_singleton.mpr k.2.2) (by decide)⟩
+theorem features_mandatory : Apart featuresAreOptional mandatoryCapabilitiesSupported := ⟨fun _ h k => in_neither (optional_among h) (mandatory_among k) (by decide)⟩
+theorem optional_byUp : Apart featuresAreOptional setupByUpMayBeSupported := ⟨fun _ h k => in_neither (optional_among h) (List.mem_singleton.mpr k) (by decide)⟩
+theorem loss_mandatory : Apart lossSupported mandatoryCapabilitiesSupported := ⟨fun _ h k => in_neither (List.mem_singleton.mpr h.2.2) (mandatory_among k) (by decide)⟩
 theorem loss_byUp : Apart lossSupported setupByUpMayBeSupported := ⟨fun _ h k => absurd (h.2.2.symm.trans k) (by decide)⟩
-theorem byCp_byUp : Apart setupByCpSupported setupByUpMayBeSupported := ⟨fun _ h k => absurd (h.symm.trans k) (by decide)⟩
+theorem mandatory_byUp : Apart mandatoryCapabilitiesSupported setupByUpMayBeSupported := ⟨fun _ h k => in_neither (mandatory_among h) (List.mem_singleton.mpr k) (by decide)⟩
 theorem critical_uncritical : Apart criticalParameterNeedsSupport uncriticalParameterMayBeSent := ⟨fun _ h k => no_bool h.2.1 k.2⟩
 theorem larger_small : Apart largerVariationsAreEnough smallVariationsAreKept := ⟨fun _ h k => no_bool k.2 h.2.1⟩
 theorem afterReset_newest : Apart lowerNumberAfterResetIsProcessed newestInformationIsKept := ⟨fun _ h k => no_bool h.2.2.1 k.2⟩

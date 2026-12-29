@@ -2,7 +2,7 @@ import FiveG.Gtpu.Events
 import FiveG.Pfcp.Seid
 
 /-! What can happen to the nodes that speak PFCP (29.244), CP functions and UP functions, and how to write it down.
-The rules of the node related procedures (6.2, 7.4) read their situations from this vocabulary; the rules of the PFCP sessions add to it. The rules of the header (`Header.lean`, `Seid.lean`) read only the messages.
+The rules of the node related procedures (6.2, 7.4) and of the PFCP sessions (5.3 to 5.21, 6.3) read their situations from this vocabulary. The rules of the header (`Header.lean`, `Seid.lean`) read only the messages.
 
 ## Writing a course of events
 
@@ -22,9 +22,9 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 ## Order
 
 * Start with `configured` for each node that you judge, then what exists already: `associated`, `sessionSet`, `holdsPfds`.
-* **What decides a message is written before it**: `fact`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `handled`, `couldAcceptPart`.
-* **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`.
-* **What a node does with a message that it received is written after it**, before the next message that it receives: `handled`, `holdsInformation`, `takesAsChanged`, `discards`, `linksTo`, `usesParameters`, `actsOn`, `believesDone`, `treatsAsPartial`, `holdsElement`, `storesIdentifier`, `sessionsHeld`, `associationHeld`, `measures`, `appliesPriority`. `holdsPfds` is also the result of a PFD Management Request when it comes after `handled`.
+* **What decides a message is written before it**: `fact`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `finds`, `handled`, `couldAcceptPart`, `couldNotApply`, `wantsRules`, `hasAssigned`, `suspends`, `losesBearer`, `wantsMeasurements`, `sliceTimerIs`, `mustReport`, `pathChanges`, `endsSession`.
+* **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`.
+* **What a node does with a message that it received is written after it**, before the next message that it receives: `handled`, `holdsInformation`, `takesAsChanged`, `discards`, `linksTo`, `usesParameters`, `actsOn`, `believesDone`, `treatsAsPartial`, `holdsElement`, `storesIdentifier`, `sessionsHeld`, `associationHeld`, `measures`, `appliesPriority`, `holdsRules`, `did`, `measuresUe`, `learnsInspection`. `holdsRules` comes after the response, since this says what was accepted. `holdsPfds` is also the result of a PFD Management Request when it comes after `handled`.
 * **Say `settled` when the node has had all the time that it needs**: a request that it did not answer, a report or a release that it owes and did not send, will not come any more. Without it, an answer is missed only when this node sends something else more than ten seconds after the request, or when a minute has passed.
 
 ## What the nodes remember, and what changes it
@@ -35,7 +35,12 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * `fact f b`: replaces what was said of the same `f`, until the next one.
 * `sessionSet s`: one more session, or, if the node has one with this `id`, `s` replaces all that was said of it, also what `s` leaves by default. `sessionGone id`: it is no longer there.
 * `computes c n`: replaces the last value for the same `c`. `overloadIs`: replaces the last state. `holdsPfds l`, `wantsPfds l`: replace the whole list.
-* `handled`, `couldAcceptPart`: hold for the last request received, and are forgotten when the next message comes.
+* `handled`, `couldAcceptPart`, `couldNotApply`: hold for the last request received, and are forgotten when the next message comes.
+* `wantsRules`, `suspends`, `losesBearer`, `sliceTimerIs`: hold until the next PFCP Session Modification Request of the node, `losesBearer` also until its next Session Deletion Request, `wantsMeasurements` until its next Session Establishment or Modification Request; `hasAssigned` until its next message. Each replaces the last one that waits.
+* `finds`, `usageThreshold`, `knowsPredefined`: replace what was said before, for the same peer in the case of `finds`.
+* `mustReport`: the UP function owes this report until it sends a PFCP Session Report Request for this session with the bit of this reason in the Report Type. `pathChanges`: it owes a PFCP Node Report about this peer until it sends one that has a report of this kind with its address. A report that is owed when the node says `settled` will not come any more.
+* `endsSession id`: the PFCP Session Report Requests that the UP function sends for this session from now on are those of its deletion, the last one being the one before `sessionGone id` or `settled`.
+* `idleFor`: when the timer provisioned for the session, or for the URR, is not zero and shorter, the UP function owes from then on a report of this inactivity, as if `mustReport` said so; for a session, only if it has sent none since the timer was provisioned. Say it again after a new timer came, if the packets are still missing.
 * `looksUp`: holds until the node sends an Association Setup Request to this peer.
 * `releaseExpires`: the peer is late to release the association. Nothing is deleted by that: write `releasesLocally`.
 * `supports c b`: replaces what was said of the same `c`. `stopsDetecting`: holds until the next one.
@@ -48,7 +53,8 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **The Features IEs** of the messages of an association replace what the same node announced to the same peer before.
 * **Control information** (LCI, OCI, UE IP Address Usage Information) replaces, for its receiver, what it had from the same peer when its number is higher, or the sender has reset its numbers, or what it had is no longer valid. Its period then starts again. Otherwise nothing changes.
 * **A Session Set Modification Request** gives an alternative address to the sessions that it names; a later one for the same sessions replaces it.
-* **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes anything here: establishments, modifications and deletions are told by `sessionSet` and `sessionGone`.
+* **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
+* **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
 * No other act changes anything: it is judged with what the nodes remember, and forgotten.
 
 ## What is not written
@@ -106,7 +112,8 @@ deriving DecidableEq
 instance : Packs Scope := packsIn [.nodeId, .sessionAddress] .nodeId
 
 /-- What a node may have to support. `sequenceNumber`, `loadMetric`, `reductionMetric`, `periodOfValidity`: the parameters. `lossAlgorithm`: message throttling with the algorithm Loss. `pfdManagement`: the PFCP PFD Management procedure. `setupByCp`, `setupByUp`: the PFCP Association Setup initiated by that function. The three controls stand for the features.
-From: 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1 -/
+`endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing.
+From: 29.244 5.3.2, 29.244 5.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1 -/
 inductive Capability where
   | loadControl
   | overloadControl
@@ -119,11 +126,21 @@ inductive Capability where
   | pfdManagement
   | setupByCp
   | setupByUp
+  | endMarkersByUp
+  | fteidByUp
+  | addressesByCp
+  | addressesByUp
+  | enhancedRelease
+  | predefinedPdrs
+  | addressUsageReporting
+  | trace
+  | ueMeasurements
+  | framedRouting
 deriving DecidableEq
-instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp] .loadControl
+instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting] .loadControl
 
-/-- Why a node starts a node related procedure.
-From: 29.244 6.2.6.1, 29.244 6.2.7.1, 29.244 6.2.8.1, 29.244 6.2.9.1, 29.244 7.4.6.1, 29.244 7.4.7.1 -/
+/-- Why a node starts a procedure. `establishSession`, `modifySession`, `deleteSession`: for a PFCP session. `reportSession`: to report what is related to one PFCP session. `requestEndMarkers`: to make the UP function construct and send End Marker packets.
+From: 29.244 5.3.2, 29.244 6.3.2.1, 29.244 6.3.3.1, 29.244 6.3.4.1, 29.244 6.3.5.1, 29.244 6.2.6.1, 29.244 6.2.7.1, 29.244 6.2.8.1, 29.244 6.2.9.1, 29.244 7.4.6.1, 29.244 7.4.7.1 -/
 inductive Purpose where
   | setUpAssociation
   | modifyAssociation
@@ -132,8 +149,13 @@ inductive Purpose where
   | deleteSessionsOfPartialFailure
   | moveSessionReports
   | provisionPfds
+  | establishSession
+  | modifySession
+  | deleteSession
+  | reportSession
+  | requestEndMarkers
 deriving DecidableEq
-instance : Packs Purpose := packsIn [.setUpAssociation, .modifyAssociation, .endAssociation, .reportNodeInformation, .deleteSessionsOfPartialFailure, .moveSessionReports, .provisionPfds] .setUpAssociation
+instance : Packs Purpose := packsIn [.setUpAssociation, .modifyAssociation, .endAssociation, .reportNodeInformation, .deleteSessionsOfPartialFailure, .moveSessionReports, .provisionPfds, .establishSession, .modifySession, .deleteSession, .reportSession, .requestEndMarkers] .setUpAssociation
 
 /-- What a message is related to: priority traffic (eMPS), an emergency, or another type of session.
 From: 29.244 6.2.4.5.1 -/
@@ -228,7 +250,16 @@ instance : Packs LearningWay := packsIn [.localConfiguration, .dns, .otherwise] 
 * `snssaiAvailable`: the S-NSSAI is available.
 * `n6DelaysReported`: N6 delay measurements are being reported.
 * `n6DelaysImpossible`: N6 delay measurements cannot be performed towards the endpoint.
-From: 29.244 7.4.1 -/
+* `severalNwTts`: the UPF supports more than one NW-TT.
+* `fteidsSwitched`: the UP function has switched to the new F-TEIDs that the last request brought in the Outer Header Creation of a FAR. Write it before the response.
+* `releaseDetermined`: the node has determined that the PFCP association is to be released.
+* `exposesSeveralAddresses`: the function exposes more than one IP address for the PFCP Association signalling.
+* `associationOfTheSmfSet`: the PFCP association is a single one between an SMF set and the UPF.
+* `perSliceEnabled`: the feature Per Slice UP Resource management is enabled in the UP function.
+* `allocatesAddresses`: the UP function allocates the UE IP addresses.
+* `shutsDown`: the UP function will shut down within a graceful period.
+* `outOfService`: the UP function fails and becomes out of service, and it is possible to indicate it.
+From: 29.244 7.4.1, 29.244 5.3.2, 29.244 5.8.1, 29.244 5.8.2, 29.244 5.18.1, 29.244 5.21.3.1 -/
 inductive Fact where
   | poolsConfigured
   | instanceIdAvailable
@@ -264,8 +295,17 @@ inductive Fact where
   | snssaiAvailable
   | n6DelaysReported
   | n6DelaysImpossible
+  | severalNwTts
+  | fteidsSwitched
+  | releaseDetermined
+  | exposesSeveralAddresses
+  | associationOfTheSmfSet
+  | perSliceEnabled
+  | allocatesAddresses
+  | shutsDown
+  | outOfService
 deriving DecidableEq
-instance : Packs Fact := packsIn [.poolsConfigured, .instanceIdAvailable, .ipups, .operatorCapabilities, .operatorCapabilitiesChanged, .n6ProtocolsChanged, .smfSetNameChanged, .clockDriftToModify, .pathQosToModify, .n6ControlToModify, .releaseWanted, .gracefulReleaseWanted, .usageReportingSupported, .sessionsRetained, .preparesRelease, .overloadForNode, .otherSmfOfSetAssociated, .natDeployed, .csidOfSgwC, .csidOfSmf, .csidOfUpf, .csidOfTwan, .csidOfEpdg, .csidOfMme, .pfdToProvision, .dscpAvailable, .interfaceTypeAvailable, .minimumDelayAvailable, .maximumDelayAvailable, .networkInstanceAvailable, .dnnAvailable, .snssaiAvailable, .n6DelaysReported, .n6DelaysImpossible] .poolsConfigured
+instance : Packs Fact := packsIn [.poolsConfigured, .instanceIdAvailable, .ipups, .operatorCapabilities, .operatorCapabilitiesChanged, .n6ProtocolsChanged, .smfSetNameChanged, .clockDriftToModify, .pathQosToModify, .n6ControlToModify, .releaseWanted, .gracefulReleaseWanted, .usageReportingSupported, .sessionsRetained, .preparesRelease, .overloadForNode, .otherSmfOfSetAssociated, .natDeployed, .csidOfSgwC, .csidOfSmf, .csidOfUpf, .csidOfTwan, .csidOfEpdg, .csidOfMme, .pfdToProvision, .dscpAvailable, .interfaceTypeAvailable, .minimumDelayAvailable, .maximumDelayAvailable, .networkInstanceAvailable, .dnnAvailable, .snssaiAvailable, .n6DelaysReported, .n6DelaysImpossible, .severalNwTts, .fteidsSwitched, .releaseDetermined, .exposesSeveralAddresses, .associationOfTheSmfSet, .perSliceEnabled, .allocatesAddresses, .shutsDown, .outOfService] .poolsConfigured
 
 /-- What a node is, one PFCP entity. `nodeId`: the content of its Node ID IE. `interfaces`: the reference points on which it speaks with its peers; two for combined Sxa/Sxb. `startTime`: when it started, in seconds, as its Recovery Time Stamp says it. `features`: the content of its UP Function Features or CP Function Features IE, `[]` when it supports none.
 `highestVersion`: the highest PFCP version that it supports; it supports no lower one but 1. `setsUpWith`: the CP functions with which a UP function is configured to set up an association. `headerPriority`: whether the policy of the operator is to use the message priority in the PFCP header; `none`: not known.
@@ -289,7 +329,8 @@ instance : Packs PfcpConfig where
 
 /-- A PFCP session, as one node knows it. `id`: a number of your choice, different for each session of the node. `cpSeid`, `upSeid`: the SEIDs that the CP function and the UP function gave. `cpAddress`: the IP address in the CP F-SEID. `csids`, `groups`: the contents of the PGW-C/SMF FQ-CSIDs and of the Group Id of the session.
 `usageLeft`: the UP function has a non-zero usage report for it that was not sent. `finalReportWanted`: the CP function needs its final usage reports.
-From: 29.244 6.2.7.2.2, 29.244 6.2.8.1, 29.244 7.4.7.1
+`rules`: what the CP function has provisioned for it, each rule written as the IE that would create it (`group 1 [..]` for a PDR), with the IEs that belong to the session itself, such as a User Plane Inactivity Timer. The messages change this by themselves.
+From: 29.244 6.2.7.2.2, 29.244 6.2.8.1, 29.244 6.3.2.3, 29.244 7.4.7.1
 Differs: FiveG.Pfcp.SessionSeen, a session as packets alone show it -/
 structure SessionFacts where
   id : Nat
@@ -301,10 +342,11 @@ structure SessionFacts where
   groups : List Octets := []
   usageLeft : Bool := false
   finalReportWanted : Bool := false
+  rules : List Octets := []
 deriving DecidableEq
 instance : Packs SessionFacts where
-  pack s := join [pack s.id, pack s.peer, pack s.cpSeid, pack s.upSeid, pack s.cpAddress, pack s.csids, pack s.groups, pack s.usageLeft, pack s.finalReportWanted]
-  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8⟩
+  pack s := join [pack s.id, pack s.peer, pack s.cpSeid, pack s.upSeid, pack s.cpAddress, pack s.csids, pack s.groups, pack s.usageLeft, pack s.finalReportWanted, pack s.rules]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8, part l 9⟩
 
 /-- The PFDs of one Application ID: its content, and the content of each PFD context.
 From: 29.244 6.2.5.1, 29.244 7.4.3.1
@@ -330,6 +372,303 @@ deriving DecidableEq
 instance : Packs ThrottledMessage where
   pack x := join [pack x.request, pack x.related, pack x.alternative, pack x.fate, pack x.reachableWithout, pack x.lowerPriorityKept, pack x.sparedByPolicy]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6⟩
+
+
+/-! ### For the PFCP sessions -/
+
+/-- Something that a node did or did not do, after the last message that it received:
+* `goesOn`: it continues with the procedure that made it send its request.
+* `usesStartTime`: it makes use of the Recovery Time Stamp of the message.
+* `keepsSession`: it considers that the PFCP session that the message is about still exists in the UP function.
+* `keepsForwarding`: after a User Plane Inactivity Report, it processes further user plane packets by the rules provisioned.
+* `ignoresVendorElement`: it handles a vendor-specific IE that it does not recognize as an unknown optional IE.
+* `refusesAddress`: it refuses an F-SEID because its IP address is not the one of the Node ID.
+* `usesSnssai`: it takes the S-NSSAI of the PFCP session into account when it allocates a UE IP address.
+* `tellsFailure`: it has indicated to its peer that it fails and becomes out of service.
+* `followsRestoration`: it proceeds as the clause on restoration says for the report received: for an Error Indication Report 21.7 and 21.8 of TS 23.007 in EPC and 5.3 of TS 23.527 in 5GC, for a report on a user plane path 20.3 of TS 23.007 and 5.4 of TS 23.527.
+* `reportsToCollector`: it reports the QoS monitoring results as UE level measurements to the trace collection entity.
+* `checksPeer`: it checks with the Heartbeat procedure, now and then, that the peers with which it has an association respond. A Heartbeat Request to one of them says the same.
+From: 29.244 5.8.1, 29.244 5.8.2, 29.244 5.9, 29.244 5.10, 29.244 5.10A, 29.244 5.11.2, 29.244 5.15A.1, 29.244 5.21.3.1, 29.244 6.3.2.2, 29.244 6.3.5.3, 29.244 7.4.4.1.1 -/
+inductive Deed where
+  | goesOn
+  | usesStartTime
+  | keepsSession
+  | keepsForwarding
+  | ignoresVendorElement
+  | refusesAddress
+  | usesSnssai
+  | tellsFailure
+  | followsRestoration
+  | reportsToCollector
+  | checksPeer
+deriving DecidableEq
+instance : Packs Deed := packsIn [.goesOn, .usesStartTime, .keepsSession, .keepsForwarding, .ignoresVendorElement, .refusesAddress, .usesSnssai, .tellsFailure, .followsRestoration, .reportsToCollector, .checksPeer] .goesOn
+
+/-- What a CP function wants with some rules. The packets go to the CP function: `uePackets` from the UE, `pdnPackets` from the external network, `toBuffer` to be buffered there, `ciotData` for Control Plane CIoT 5GS Optimisation. They come from it: `uePacketsBack`, `pdnPacketsBack`, `bufferedBack`, `ciotDataBack`, and `endMarkers`, those that the CP function constructs.
+`interception`: they are duplicated for lawful interception. `toEps`, `fromEps`: indirect data forwarding during a handover from 5GS to EPS, and from EPS to 5GS.
+From: 29.244 5.3.1, 29.244 5.7.2, 29.244 5.17.3 -/
+inductive RuleUse where
+  | uePackets
+  | pdnPackets
+  | toBuffer
+  | ciotData
+  | uePacketsBack
+  | pdnPacketsBack
+  | bufferedBack
+  | ciotDataBack
+  | endMarkers
+  | interception
+  | toEps
+  | fromEps
+deriving DecidableEq
+instance : Packs RuleUse := packsIn [.uePackets, .pdnPackets, .toBuffer, .ciotData, .uePacketsBack, .pdnPacketsBack, .bufferedBack, .ciotDataBack, .endMarkers, .interception, .toEps, .fromEps] .uePackets
+
+/-- For what one tunnel between the CP function and the UP function is set up.
+From: 29.244 5.3.1 -/
+inductive TunnelGrain where
+  | bearer
+  | pduSession
+  | upFunction
+  | dataNetwork
+deriving DecidableEq
+instance : Packs TunnelGrain := packsIn [.bearer, .pduSession, .upFunction, .dataNetwork] .bearer
+
+/-- Between which nodes a user plane packet is forwarded: from the UP function to the CP function, back, from the UP function to the RAN, or to the SX3LIF or LMISF for lawful interception.
+From: 29.244 5.3.3.2, 29.244 5.3.3.3, 29.244 5.7.2 -/
+inductive PacketLeg where
+  | upToCp
+  | cpToUp
+  | upToRan
+  | upToInterception
+deriving DecidableEq
+instance : Packs PacketLeg := packsIn [.upToCp, .cpToUp, .upToRan, .upToInterception] .upToCp
+
+/-- What a node recognizes by an F-TEID: `forwardedData`: the PDN connection and the bearer of data forwarded to the CP function; `interceptedTraffic`: the traffic intercepted; `errorIndication`: the bearer for which an Error Indication Report came.
+From: 29.244 5.3.1, 29.244 5.7.2, 29.244 5.10 -/
+inductive Identified where
+  | forwardedData
+  | interceptedTraffic
+  | errorIndication
+deriving DecidableEq
+instance : Packs Identified := packsIn [.forwardedData, .interceptedTraffic, .errorIndication] .forwardedData
+
+/-- What the UP function may allocate for a session: an F-TEID, one for redundant transmission, or a UE IP address or prefix.
+From: 29.244 5.5.3, 29.244 5.21.3.1 -/
+inductive Allocated where
+  | fteid
+  | redundantFteid
+  | ueAddress
+deriving DecidableEq
+instance : Packs Allocated := packsIn [.fteid, .redundantFteid, .ueAddress] .fteid
+
+/-- What a CP function asks to remove or delete.
+From: 29.244 5.5.3, 29.244 5.21.3.1 -/
+inductive RemovedThing where
+  | pdr
+  | trafficEndpoint
+  | session
+deriving DecidableEq
+instance : Packs RemovedThing := packsIn [.pdr, .trafficEndpoint, .session] .pdr
+
+/-- What the UP function has to report for a PFCP session.
+From: 29.244 6.3.5.2, 29.244 5.10, 29.244 5.11.2, 29.244 5.11.3 -/
+inductive ReportReason where
+  | downlinkData
+  | usage
+  | errorIndication
+  | inactivity
+  | pdrInactivity
+deriving DecidableEq
+instance : Packs ReportReason := packsIn [.downlinkData, .usage, .errorIndication, .inactivity, .pdrInactivity] .downlinkData
+
+/-- What the CP function has to delete after an Error Indication Report: nothing, a bearer, or the PDN connection.
+From: 29.244 5.10 -/
+inductive BearerLoss where
+  | nothing
+  | bearer
+  | pdnConnection
+deriving DecidableEq
+instance : Packs BearerLoss := packsIn [.nothing, .bearer, .pdnConnection] .nothing
+
+/-- How a CP function finds the packet inspection capabilities of a UPF that did not tell them: by local configuration, by assuming all those required for all the network instances of the UPF, or in another way.
+From: 29.244 7.4.4.1.1 -/
+inductive InspectionLearning where
+  | localConfiguration
+  | allRequired
+  | otherwise
+deriving DecidableEq
+instance : Packs InspectionLearning := packsIn [.localConfiguration, .allRequired, .otherwise] .localConfiguration
+
+/-- How a UPF divides the uplink traffic of a PDU session between several anchors: as an Uplink Classifier, or as a Branching Point.
+From: 29.244 5.17.2 -/
+inductive Splitter where
+  | uplinkClassifier
+  | branchingPoint
+deriving DecidableEq
+instance : Packs Splitter := packsIn [.uplinkClassifier, .branchingPoint] .uplinkClassifier
+
+/-- What an SMF does about an IP address leased by a DHCP or AAA server.
+From: 29.244 5.21.2.2 -/
+inductive LeaseAction where
+  | requests
+  | renews
+  | releases
+  | nothing
+deriving DecidableEq
+instance : Packs LeaseAction := packsIn [.requests, .renews, .releases, .nothing] .requests
+
+/-- What some PDRs are for. `sharedTunnel`: the tunnel is one per UP function or PDN. `inGtp`: the packets that they match arrive as G-PDUs, with a GTP-U header; `ipv6`: over IPv6. `wholePacket`: the complete G-PDU is to be forwarded. `target`: the F-TEID assigned in the node to which the packets go, as TEID and IP address; `reused`: it is also assigned for another PFCP session or PDR. `qfis`: the QoS flows mapped to the E-RAB.
+From: 29.244 5.3.1, 29.244 5.3.4.2, 29.244 5.17.3 -/
+structure Provision where
+  use : RuleUse
+  sharedTunnel : Bool := false
+  inGtp : Bool := true
+  ipv6 : Bool := false
+  wholePacket : Bool := false
+  target : Octets := []
+  reused : Bool := false
+  qfis : List Nat := []
+deriving DecidableEq
+instance : Packs Provision where
+  pack x := join [pack x.use, pack x.sharedTunnel, pack x.inGtp, pack x.ipv6, pack x.wholePacket, pack x.target, pack x.reused, pack x.qfis]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
+
+/-- A tunnel between a CP function and a UP function for user plane data. `epc`: in EPC, otherwise in 5GC. `scenario`: its number in Table 5.3.1-1. `per`: for what there is one.
+From: 29.244 5.3.1 -/
+structure TunnelSet where
+  epc : Bool := false
+  scenario : Nat
+  per : TunnelGrain
+deriving DecidableEq
+instance : Packs TunnelSet where
+  pack x := join [pack x.epc, pack x.scenario, pack x.per]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- A user plane packet that a node forwards. `epc`: in EPC, otherwise in 5GC. `scenario`: its number in Table 5.3.1-1, 0 for lawful interception. `sharedTunnel`: the tunnel is one per UP function or PDN. `encapsulated`: it travels in GTP-U; `fteid`: TEID and IP address in this header; `assigned`: the F-TEID uniquely assigned in the receiver for this tunnel.
+`gPdu`: what is encapsulated is itself a G-PDU, otherwise a T-PDU. `towardsNetwork`: it is to be sent towards SGi or N6, otherwise over a bearer; `innerFteid`: the F-TEID in the inner GTP-U header; `bearerFteid`: the one that the downstream GTP-U peer assigned to this bearer.
+`toKeep`: the types of the GTP-U extension headers that the sender received with it, or that a QER made it create; `extensions`: those of the packet sent.
+From: 29.244 5.3.1, 29.244 5.3.3.2, 29.244 5.3.3.3, 29.244 5.3.4.3, 29.244 5.3.5.2, 29.244 5.7.2 -/
+structure ForwardedPacket where
+  leg : PacketLeg
+  epc : Bool := false
+  scenario : Nat
+  sharedTunnel : Bool := false
+  encapsulated : Bool := true
+  fteid : Octets
+  assigned : Octets
+  gPdu : Bool := false
+  towardsNetwork : Bool := false
+  innerFteid : Octets := []
+  bearerFteid : Octets := []
+  toKeep : List Nat := []
+  extensions : List Nat := []
+deriving DecidableEq
+instance : Packs ForwardedPacket where
+  pack x := join [pack x.leg, pack x.epc, pack x.scenario, pack x.sharedTunnel, pack x.encapsulated, pack x.fteid, pack x.assigned, pack x.gPdu, pack x.towardsNetwork, pack x.innerFteid, pack x.bearerFteid, pack x.toKeep, pack x.extensions]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8, part l 9, part l 10, part l 11, part l 12⟩
+
+/-- What a node recognizes, the F-TEID in the header of the packet, or in the Error Indication Report, and the one by which it recognizes it.
+From: 29.244 5.3.1, 29.244 5.7.2, 29.244 5.10 -/
+structure FteidIdentification where
+  what : Identified
+  given : Octets
+  used : Octets
+deriving DecidableEq
+instance : Packs FteidIdentification where
+  pack x := join [pack x.what, pack x.given, pack x.used]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- An End Marker packet that a CP function constructed. `destination`: the F-TEID to which it is addressed, as TEID and IP address; `oldFteid`: the old F-TEID; `source`: its source IP address; `upAddress`: the one of the F-TEID of the UP function. `encapsulated`: it is sent inside a GTP-U packet; `sentTo`: the F-TEID to which this one goes; `assigned`: the F-TEID assigned in the UP function for the PFCP session that forwards End Marker packets. `afterSwitch`: the PFCP Session Modification Response that says that the UP function has switched to the new F-TEID had come.
+From: 29.244 5.3.2 -/
+structure BuiltEndMarker where
+  destination : Octets
+  oldFteid : Octets
+  source : Octets
+  upAddress : Octets
+  encapsulated : Bool := true
+  sentTo : Octets
+  assigned : Octets
+  afterSwitch : Bool := true
+deriving DecidableEq
+instance : Packs BuiltEndMarker where
+  pack x := join [pack x.destination, pack x.oldFteid, pack x.source, pack x.upAddress, pack x.encapsulated, pack x.sentTo, pack x.assigned, pack x.afterSwitch]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
+
+/-- What a UP function does with something that it allocated, after a removal that the CP function asked for. `assignedTo`: to what it was assigned, and what was removed. `stillUsed`: another PDR has the same one. `freed`: it is free again.
+From: 29.244 5.5.3, 29.244 5.21.3.1 -/
+structure AllocationFreed where
+  what : Allocated
+  assignedTo : RemovedThing
+  stillUsed : Bool := false
+  freed : Bool
+deriving DecidableEq
+instance : Packs AllocationFreed where
+  pack x := join [pack x.what, pack x.assignedTo, pack x.stillUsed, pack x.freed]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- An IPv6 prefix for a PDN connection or a PDU session. `delegation`: it is for IPv6 prefix delegation. `byUp`: the UP function is to assign it. `length`: the prefix length that the CP function determines; `none`: the UP function determines it.
+From: 29.244 5.14, 29.244 5.21.3.1 -/
+structure PrefixPlan where
+  delegation : Bool
+  byUp : Bool
+  length : Option Nat
+deriving DecidableEq
+instance : Packs PrefixPlan where
+  pack x := join [pack x.delegation, pack x.byUp, pack x.length]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- An IP address of a PDU session, leased by a DHCP or AAA server for an SMF set. `servers`: how many such servers the 5GC has. `action`: what an SMF does about the address. `sameSmf`: this SMF is the one that acted before for the address. `nearExpiry`: the lease time is approaching expiry. `sameAddress`: the IP address stays unchanged. `longTime`: the operator made the lease time long to minimize renewals.
+From: 29.244 5.21.2.2 -/
+structure AddressLease where
+  servers : Nat := 1
+  action : LeaseAction
+  sameSmf : Bool := true
+  nearExpiry : Bool := false
+  sameAddress : Bool := true
+  longTime : Bool := false
+deriving DecidableEq
+instance : Packs AddressLease where
+  pack x := join [pack x.servers, pack x.action, pack x.sameSmf, pack x.nearExpiry, pack x.sameAddress, pack x.longTime]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
+
+/-- A packet that a UP function compares with a PDR. `uplink`: the PDR is for the uplink. `source`, `destination`: the IP addresses of the packet. `matched`: the UP function finds that it matches the framed routes of the PDR.
+From: 29.244 5.16 -/
+structure PacketMatch where
+  pdr : Nat
+  uplink : Bool
+  source : Octets
+  destination : Octets
+  matched : Bool
+deriving DecidableEq
+instance : Packs PacketMatch where
+  pack x := join [pack x.pdr, pack x.uplink, pack x.source, pack x.destination, pack x.matched]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- A packet that a UP function compares with a PDR for which pre-defined PDRs are activated. `endpoint`: it matches the traffic endpoint. `qfi`: it matches the QFI; `none`: none is provisioned. `predefined`: it matches one of the activated pre-defined PDRs. `matched`: the UP function finds that it matches the PDR.
+From: 29.244 5.19 -/
+structure PredefinedMatch where
+  endpoint : Bool
+  qfi : Option Bool := none
+  predefined : Bool
+  matched : Bool
+deriving DecidableEq
+instance : Packs PredefinedMatch where
+  pack x := join [pack x.endpoint, pack x.qfi, pack x.predefined, pack x.matched]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- The rules that a UP function applies to the packets of a pre-defined PDR. `far`: the FAR that the CP function gave with the PDR; `ownFar`: the one of the pre-defined PDR. `others`, `ownOthers`: the URRs and QERs, in the same way. `appliedFar`, `applied`: what the UP function applies.
+From: 29.244 5.19 -/
+structure PredefinedUse where
+  far : Option Nat
+  ownFar : Option Nat
+  others : List Nat := []
+  ownOthers : List Nat := []
+  appliedFar : Option Nat
+  applied : List Nat := []
+deriving DecidableEq
+instance : Packs PredefinedUse where
+  pack x := join [pack x.far, pack x.ownFar, pack x.others, pack x.ownOthers, pack x.appliedFar, pack x.applied]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
 
 
 /-- What can happen in a node that speaks PFCP, and what it notes about the messages that it sends and receives. The header of this file says what each act changes.
@@ -451,6 +790,82 @@ inductive PfcpAct where
   | releasesLocally (peer : String) (b : Bool)
   /-- The IP address to which the UP function sends a PFCP Session Report Request for this session. -/
   | reportsTo (session : Nat) (address : Octets)
+  /-- The rules that the node holds for the PFCP session of the last request received or, for a CP function, of its last accepted request, now that it has dealt with it: each as the IE that would create it. `none`: it has no such session. -/
+  | holdsRules (rules : Option (List Octets))
+  /-- The rules that the CP function wants the PFCP session of its next PFCP Session Modification Request to have after it, written in the same way. -/
+  | wantsRules (rules : List Octets)
+  /-- The first rule of the last request that the node could not store or apply: its Rule ID Type and its Rule ID (8.2.80). -/
+  | couldNotApply (kind id : Nat)
+  /-- Whether the node did this. -/
+  | did (d : Deed) (b : Bool)
+  /-- What the CP function wants with these PDRs, by PDR ID, of its last PFCP Session Establishment or Modification Request; one act for each bearer, PDU session or E-RAB. -/
+  | provisionsFor (x : Provision) (pdrs : List Nat)
+  /-- The CP function sets up a tunnel for user plane data. -/
+  | setsTunnel (x : TunnelSet)
+  /-- The node forwards a user plane packet. -/
+  | forwards (x : ForwardedPacket)
+  /-- The node recognizes to what something belongs. -/
+  | identifies (x : FteidIdentification)
+  /-- Which function constructs End Marker packets by the configuration of the network, and which does. -/
+  | endMarkersBuiltBy (configured builder : Side)
+  /-- The CP function sends an End Marker packet that it constructed. -/
+  | sendsEndMarker (x : BuiltEndMarker)
+  /-- The CP function establishes a PFCP session to forward End Marker packets through a UP function. `existing`: it has one there already. `tied`: this one is tied to a PDN connection or a PDU session. -/
+  | setsMarkerSession (existing tied : Bool)
+  /-- What becomes of something that the UP function had allocated. -/
+  | frees (x : AllocationFreed)
+  /-- The UP function has this to report for the PFCP session with this CP SEID. `content`: what the report has to have: of an Error Indication Report, the remote F-TEID; otherwise the content of the element of the report, `[]` when it does not matter. -/
+  | mustReport (r : ReportReason) (seid : Nat) (content : Octets)
+  /-- The UP function needs to delete this PFCP session. -/
+  | endsSession (id : Nat)
+  /-- The UP function tells for how long no user plane packet came for the session with this UP SEID, or, with a URR ID other than 0, for the PDRs associated with this URR. -/
+  | idleFor (seid urr seconds : Nat)
+  /-- The IP addresses of `peer` that the node found when it looked it up. -/
+  | finds (peer : String) (addresses : List Octets)
+  /-- The IP address to which the node sent its last message. -/
+  | sendsTo (address : Octets)
+  /-- The UP function detects that the user plane path to this remote GTP-U peer has failed, or has recovered. `peer`: the IP address. -/
+  | pathChanges (recovered : Bool) (peer : Octets)
+  /-- The PGW-C receives a Suspend Notification for the PDN connection of the session that it modifies next, or, with `false`, a request to resume it, which nothing forbids. -/
+  | suspends (b : Bool)
+  /-- What the CP function has to delete after the Error Indication Report that it received. -/
+  | losesBearer (l : BearerLoss)
+  /-- All the UE IP addresses and prefixes that the node has assigned to the PDR or Traffic Endpoint of its next message, 4 octets for IPv4 and 16 for IPv6. -/
+  | hasAssigned (addresses : List Octets)
+  /-- The IPv6 prefix that the last request sent is to provision or to ask for. -/
+  | wantsPrefix (x : PrefixPlan)
+  /-- Which function allocates the UE IP addresses by the configuration of the network, and which one the CP function chooses. -/
+  | allocatorIs (configured used : Side)
+  /-- The entities that control one IP address pool: SMF or PGW-C, UPF or PGW-U, external servers. -/
+  | poolHas (controllers : List String)
+  /-- The SMF deals with an IP address leased for its SMF set. -/
+  | leases (x : AddressLease)
+  /-- The configured threshold: beyond this ratio of occupied UE IP addresses, the UP function reports their usage. -/
+  | usageThreshold (percent : Nat)
+  /-- The CP function received a request to start collecting UE level measurements of these types, with this time period, for the session of its next request; or, with `[]`, a request to stop. -/
+  | wantsMeasurements (types : List Nat) (seconds : Nat)
+  /-- The Measurement Types that the UPF supports, and those of the UE level measurements that it performs now for the PFCP session of the last request received. -/
+  | measuresUe (supported performed : List Nat)
+  /-- The names of the pre-defined PDRs, and groups of them, that are configured in the UP function. -/
+  | knowsPredefined (names : List Octets)
+  /-- The UP function compares a packet with the framed routes of a PDR. -/
+  | matchesRoutes (x : PacketMatch)
+  /-- The UP function compares a packet with a PDR that has pre-defined PDRs. -/
+  | matchesPredefined (x : PredefinedMatch)
+  /-- The UP function applies rules to the packets of a pre-defined PDR. -/
+  | appliesPredefined (x : PredefinedUse)
+  /-- Whether the F-SEIDs of the PFCP session deleted last are released. -/
+  | releasesSeid (b : Bool)
+  /-- Whether the SMF inserts, or removes, this in a PDU session with its last request. -/
+  | changesClassifier (x : Splitter) (insert : Bool) (b : Bool)
+  /-- Whether downlink data is forwarded directly, or indirectly, during a handover between 5GS and EPS. -/
+  | handsOver (direct indirect : Bool)
+  /-- How the CP function finds the packet inspection capabilities of the UPF that sent the last message. -/
+  | learnsInspection (w : InspectionLearning)
+  /-- Whether the UPF supports one or more packet inspection capabilities. -/
+  | inspects (b : Bool)
+  /-- The slice specific inactivity timer of the PDU session whose session the SMF modifies next is updated to this. -/
+  | sliceTimerIs (seconds : Nat)
 deriving DecidableEq
 
 instance : Said PfcpAct where
@@ -513,6 +928,44 @@ instance : Said PfcpAct where
     | .releaseExpires .. => "PFCP waited for the release"
     | .releasesLocally .. => "PFCP releases by itself"
     | .reportsTo .. => "PFCP sends a session report"
+    | .holdsRules .. => "PFCP holds these rules"
+    | .wantsRules .. => "PFCP wants these rules"
+    | .couldNotApply .. => "PFCP could not apply a rule"
+    | .did .. => "PFCP did this"
+    | .provisionsFor .. => "PFCP gives rules for this"
+    | .setsTunnel .. => "PFCP sets up a tunnel"
+    | .forwards .. => "PFCP forwards user data"
+    | .identifies .. => "PFCP identifies by an F-TEID"
+    | .endMarkersBuiltBy .. => "PFCP builds End Markers here"
+    | .sendsEndMarker .. => "PFCP sends an End Marker"
+    | .setsMarkerSession .. => "PFCP sets up a session for End Markers"
+    | .frees .. => "PFCP frees what it allocated"
+    | .mustReport .. => "PFCP has something to report"
+    | .endsSession .. => "PFCP ends a session by itself"
+    | .idleFor .. => "PFCP sees no packet"
+    | .finds .. => "PFCP found these addresses"
+    | .sendsTo .. => "PFCP sent it to this address"
+    | .pathChanges .. => "PFCP sees a path change"
+    | .suspends .. => "PFCP is asked to suspend"
+    | .losesBearer .. => "PFCP finds what is lost"
+    | .hasAssigned .. => "PFCP has assigned addresses"
+    | .wantsPrefix .. => "PFCP wants a prefix"
+    | .allocatorIs .. => "PFCP chooses who allocates"
+    | .poolHas .. => "PFCP sees who controls a pool"
+    | .leases .. => "PFCP deals with a lease"
+    | .usageThreshold .. => "PFCP has a usage threshold"
+    | .wantsMeasurements .. => "PFCP is asked for measurements"
+    | .measuresUe .. => "PFCP measures for a UE"
+    | .knowsPredefined .. => "PFCP has pre-defined rules"
+    | .matchesRoutes .. => "PFCP compares a packet with framed routes"
+    | .matchesPredefined .. => "PFCP compares a packet with pre-defined rules"
+    | .appliesPredefined .. => "PFCP applies pre-defined rules"
+    | .releasesSeid .. => "PFCP releases an F-SEID"
+    | .changesClassifier .. => "PFCP changes an Uplink Classifier"
+    | .handsOver .. => "PFCP forwards during a handover"
+    | .learnsInspection .. => "PFCP learns packet inspection"
+    | .inspects .. => "PFCP inspects packets"
+    | .sliceTimerIs .. => "PFCP has a new inactivity timer"
   data
     | .configured c => join [pack c]
     | .restarted startTime => join [pack startTime]
@@ -572,6 +1025,44 @@ instance : Said PfcpAct where
     | .releaseExpires peer => join [pack peer]
     | .releasesLocally peer b => join [pack peer, pack b]
     | .reportsTo session address => join [pack session, pack address]
+    | .holdsRules rules => join [pack rules]
+    | .wantsRules rules => join [pack rules]
+    | .couldNotApply kind id => join [pack kind, pack id]
+    | .did d b => join [pack d, pack b]
+    | .provisionsFor x pdrs => join [pack x, pack pdrs]
+    | .setsTunnel x => join [pack x]
+    | .forwards x => join [pack x]
+    | .identifies x => join [pack x]
+    | .endMarkersBuiltBy configured builder => join [pack configured, pack builder]
+    | .sendsEndMarker x => join [pack x]
+    | .setsMarkerSession existing tied => join [pack existing, pack tied]
+    | .frees x => join [pack x]
+    | .mustReport r seid content => join [pack r, pack seid, pack content]
+    | .endsSession id => join [pack id]
+    | .idleFor seid urr seconds => join [pack seid, pack urr, pack seconds]
+    | .finds peer addresses => join [pack peer, pack addresses]
+    | .sendsTo address => join [pack address]
+    | .pathChanges recovered peer => join [pack recovered, pack peer]
+    | .suspends b => join [pack b]
+    | .losesBearer l => join [pack l]
+    | .hasAssigned addresses => join [pack addresses]
+    | .wantsPrefix x => join [pack x]
+    | .allocatorIs configured used => join [pack configured, pack used]
+    | .poolHas controllers => join [pack controllers]
+    | .leases x => join [pack x]
+    | .usageThreshold percent => join [pack percent]
+    | .wantsMeasurements types seconds => join [pack types, pack seconds]
+    | .measuresUe supported performed => join [pack supported, pack performed]
+    | .knowsPredefined names => join [pack names]
+    | .matchesRoutes x => join [pack x]
+    | .matchesPredefined x => join [pack x]
+    | .appliesPredefined x => join [pack x]
+    | .releasesSeid b => join [pack b]
+    | .changesClassifier x insert b => join [pack x, pack insert, pack b]
+    | .handsOver direct indirect => join [pack direct, pack indirect]
+    | .learnsInspection w => join [pack w]
+    | .inspects b => join [pack b]
+    | .sliceTimerIs seconds => join [pack seconds]
   ofWords w o :=
     let l := partsOf o
     match w with
@@ -633,6 +1124,44 @@ instance : Said PfcpAct where
     | "PFCP waited for the release" => some (.releaseExpires (part l 0))
     | "PFCP releases by itself" => some (.releasesLocally (part l 0) (part l 1))
     | "PFCP sends a session report" => some (.reportsTo (part l 0) (part l 1))
+    | "PFCP holds these rules" => some (.holdsRules (part l 0))
+    | "PFCP wants these rules" => some (.wantsRules (part l 0))
+    | "PFCP could not apply a rule" => some (.couldNotApply (part l 0) (part l 1))
+    | "PFCP did this" => some (.did (part l 0) (part l 1))
+    | "PFCP gives rules for this" => some (.provisionsFor (part l 0) (part l 1))
+    | "PFCP sets up a tunnel" => some (.setsTunnel (part l 0))
+    | "PFCP forwards user data" => some (.forwards (part l 0))
+    | "PFCP identifies by an F-TEID" => some (.identifies (part l 0))
+    | "PFCP builds End Markers here" => some (.endMarkersBuiltBy (part l 0) (part l 1))
+    | "PFCP sends an End Marker" => some (.sendsEndMarker (part l 0))
+    | "PFCP sets up a session for End Markers" => some (.setsMarkerSession (part l 0) (part l 1))
+    | "PFCP frees what it allocated" => some (.frees (part l 0))
+    | "PFCP has something to report" => some (.mustReport (part l 0) (part l 1) (part l 2))
+    | "PFCP ends a session by itself" => some (.endsSession (part l 0))
+    | "PFCP sees no packet" => some (.idleFor (part l 0) (part l 1) (part l 2))
+    | "PFCP found these addresses" => some (.finds (part l 0) (part l 1))
+    | "PFCP sent it to this address" => some (.sendsTo (part l 0))
+    | "PFCP sees a path change" => some (.pathChanges (part l 0) (part l 1))
+    | "PFCP is asked to suspend" => some (.suspends (part l 0))
+    | "PFCP finds what is lost" => some (.losesBearer (part l 0))
+    | "PFCP has assigned addresses" => some (.hasAssigned (part l 0))
+    | "PFCP wants a prefix" => some (.wantsPrefix (part l 0))
+    | "PFCP chooses who allocates" => some (.allocatorIs (part l 0) (part l 1))
+    | "PFCP sees who controls a pool" => some (.poolHas (part l 0))
+    | "PFCP deals with a lease" => some (.leases (part l 0))
+    | "PFCP has a usage threshold" => some (.usageThreshold (part l 0))
+    | "PFCP is asked for measurements" => some (.wantsMeasurements (part l 0) (part l 1))
+    | "PFCP measures for a UE" => some (.measuresUe (part l 0) (part l 1))
+    | "PFCP has pre-defined rules" => some (.knowsPredefined (part l 0))
+    | "PFCP compares a packet with framed routes" => some (.matchesRoutes (part l 0))
+    | "PFCP compares a packet with pre-defined rules" => some (.matchesPredefined (part l 0))
+    | "PFCP applies pre-defined rules" => some (.appliesPredefined (part l 0))
+    | "PFCP releases an F-SEID" => some (.releasesSeid (part l 0))
+    | "PFCP changes an Uplink Classifier" => some (.changesClassifier (part l 0) (part l 1) (part l 2))
+    | "PFCP forwards during a handover" => some (.handsOver (part l 0) (part l 1))
+    | "PFCP learns packet inspection" => some (.learnsInspection (part l 0))
+    | "PFCP inspects packets" => some (.inspects (part l 0))
+    | "PFCP has a new inactivity timer" => some (.sliceTimerIs (part l 0))
     | _ => none
 
 /-! ## Writing messages -/

@@ -23,12 +23,12 @@ def capabilitySupports (s : PfcpStep) : List CapabilitySupport := match s.happen
   | .acts n (.supports c b) => (s.before.node n).config.toList.map fun k => ⟨k.side, k.loadControl, k.overloadControl, c, b⟩
   | _ => []
 
-/-- Load control, overload control and the PFD Management procedure are optional: a node may do without. -/
+/-- What a node may do without: load control, overload control, the PFD Management procedure, the Enhanced PFCP Association Release, the Activation and Deactivation of Pre-defined PDRs, the UE IP Address Usage Reporting; and a UP function also the allocation of UE IP addresses and Framed Routing. -/
 abbrev featuresAreOptional : Rule CapabilitySupport where
-  sources := [⟨"29.244", "6.2.3.1"⟩, ⟨"29.244", "6.2.4.1"⟩, ⟨"29.244", "6.2.5.1"⟩]
+  sources := [⟨"29.244", "6.2.3.1"⟩, ⟨"29.244", "6.2.4.1"⟩, ⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.16"⟩, ⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.19"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.2"⟩]
   strength := .may
   actors := ["CP function", "UP function"]
-  applies x := x.capability ∈ [.loadControl, .overloadControl, .pfdManagement]
+  applies x := x.capability ∈ [.loadControl, .overloadControl, .pfdManagement, .enhancedRelease, .predefinedPdrs, .addressUsageReporting] ∨ x.side = .up ∧ x.capability ∈ [.addressesByUp, .framedRouting]
   demands x := x.supported = false
   respected := { side := .up, capability := .loadControl, supported := false }
   broken := { side := .up, capability := .loadControl, supported := true }
@@ -63,22 +63,24 @@ abbrev lossSupported : Rule CapabilitySupport where
   broken_ok := by decide +kernel
 def lossSupported.watch : Watch lossSupported where read := observe capabilitySupports
 
-/-- Both functions support the PFCP Association Setup initiated by the CP function. -/
-abbrev setupByCpSupported : Rule CapabilitySupport where
-  sources := [⟨"29.244", "6.2.6.1"⟩]
+/-- What each function has to support: both the PFCP Association Setup initiated by the CP function; the UP function the allocation of F-TEIDs and the construction of End Marker packets; the CP function the allocation of UE IP addresses and prefixes. -/
+def mandatoryCapabilities : List (Side × Capability) := [(.cp, .setupByCp), (.up, .setupByCp), (.up, .fteidByUp), (.up, .endMarkersByUp), (.cp, .addressesByCp)]
+/-- A function supports what the text makes mandatory for it. -/
+abbrev mandatoryCapabilitiesSupported : Rule CapabilitySupport where
+  sources := [⟨"29.244", "6.2.6.1"⟩, ⟨"29.244", "5.3.2"⟩, ⟨"29.244", "5.5.1"⟩, ⟨"29.244", "5.8.1"⟩, ⟨"29.244", "5.21.1"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
-  applies x := x.capability = .setupByCp
+  applies x := (x.side, x.capability) ∈ mandatoryCapabilities
   demands x := x.supported = true
   respected := { side := .up, capability := .setupByCp, supported := true }
   broken := { side := .up, capability := .setupByCp, supported := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def setupByCpSupported.watch : Watch setupByCpSupported where read := observe capabilitySupports
+def mandatoryCapabilitiesSupported.watch : Watch mandatoryCapabilitiesSupported where read := observe capabilitySupports
 
 /-- Both may also support the one initiated by the UP function. -/
 abbrev setupByUpMayBeSupported : Rule CapabilitySupport where
-  sources := [⟨"29.244", "6.2.6.1"⟩]
+  sources := [⟨"29.244", "6.2.6.1"⟩, ⟨"29.244", "5.8.1"⟩]
   strength := .may
   actors := ["CP function", "UP function"]
   applies x := x.capability = .setupByUp
@@ -236,13 +238,13 @@ def informationRenewals (s : PfcpStep) : List InformationRenewed := (information
   let now := readInformation c o
   (((s.before.node m.source).generated.get? (informationKey c o)).filter (· != now)).toList.map fun old => ⟨c, old, now, resetSince (s.before.toldBy m.source m.target) old.number now.number⟩
 
-/-- The sequence number is incremented when some of the information is modified, and not otherwise. -/
+/-- The sequence number is incremented when some of the information is modified, and not otherwise. That of the UE IP Address Usage Information is also incremented when only its validity timer is renewed: so each time that the information is given anew. -/
 abbrev numberFollowsTheContent : Rule InformationRenewed where
-  sources := [⟨"29.244", "6.2.3.3.1"⟩, ⟨"29.244", "6.2.3.3.2.1"⟩, ⟨"29.244", "6.2.4.3.1"⟩, ⟨"29.244", "6.2.4.3.2.1"⟩]
+  sources := [⟨"29.244", "6.2.3.3.1"⟩, ⟨"29.244", "6.2.3.3.2.1"⟩, ⟨"29.244", "6.2.4.3.1"⟩, ⟨"29.244", "6.2.4.3.2.1"⟩, ⟨"29.244", "5.21.3.2"⟩]
   strength := .must
   actors := ["UP function"]
-  applies x := x.control ∈ [.load, .overload] ∧ x.numbersReset = false
-  demands x := if x.now.rest = x.before.rest then x.now.number = x.before.number else x.before.number < x.now.number
+  applies x := x.numbersReset = false
+  demands x := if x.control ≠ .addressUsage ∧ x.now.rest = x.before.rest then x.now.number = x.before.number else x.before.number < x.now.number
   respected := ⟨.load, { number := 7, metric := 20, rest := [(53, [20])] }, { number := 8, metric := 40, rest := [(53, [40])] }, false⟩
   broken := ⟨.load, { number := 7, metric := 20, rest := [(53, [20])] }, { number := 7, metric := 40, rest := [(53, [40])] }, false⟩
   respected_ok := by decide +kernel
@@ -516,7 +518,7 @@ def informationReceived (s : PfcpStep) : List InformationReceived := match s.hap
 
 /-- The receiver replaces the information that it stored, still valid, by the information received only if the sequence number received is higher. Without such information, it stores what it receives. -/
 abbrev newestInformationIsKept : Rule InformationReceived where
-  sources := [⟨"29.244", "6.2.3.3.1"⟩, ⟨"29.244", "6.2.3.3.2.1"⟩, ⟨"29.244", "6.2.4.3.1"⟩, ⟨"29.244", "6.2.4.3.2.1"⟩, ⟨"29.244", "7.4.4.3.1"⟩]
+  sources := [⟨"29.244", "6.2.3.3.1"⟩, ⟨"29.244", "6.2.3.3.2.1"⟩, ⟨"29.244", "6.2.4.3.1"⟩, ⟨"29.244", "6.2.4.3.2.1"⟩, ⟨"29.244", "7.4.4.3.1"⟩, ⟨"29.244", "5.21.3.2"⟩]
   strength := .must
   actors := ["CP function", "receiver"]
   applies x := x.holds.isSome = true ∧ x.numbersReset = false
@@ -543,7 +545,7 @@ def lowerNumberAfterResetIsProcessed.watch : Watch lowerNumberAfterResetIsProces
 
 /-- The receiver uses the sequence number to determine whether the information has changed. -/
 abbrev numberTellsTheChange : Rule InformationReceived where
-  sources := [⟨"29.244", "6.2.3.3.2.1"⟩, ⟨"29.244", "6.2.4.3.2.1"⟩, ⟨"29.244", "7.4.4.3.1"⟩]
+  sources := [⟨"29.244", "6.2.3.3.2.1"⟩, ⟨"29.244", "6.2.4.3.2.1"⟩, ⟨"29.244", "7.4.4.3.1"⟩, ⟨"29.244", "5.21.3.2"⟩]
   strength := .must
   actors := ["CP function", "receiver"]
   applies x := x.takenAsChanged.isSome = true ∧ x.stored.isSome = true
@@ -692,9 +694,9 @@ abbrev overloadLastsItsPeriod : Rule InformationInForce where
   broken_ok := by decide +kernel
 def overloadLastsItsPeriod.watch : Watch overloadLastsItsPeriod where read := observe informationInForce
 
-/-- The UE IP Address Usage Information is considered valid during the time of its Validity Timer. -/
+/-- The UE IP Address Usage Information is considered valid during the time of its Validity Timer, also when a later message brings none; then it is deleted. -/
 abbrev usageLastsItsTime : Rule InformationInForce where
-  sources := [⟨"29.244", "7.4.4.3.1"⟩]
+  sources := [⟨"29.244", "7.4.4.3.1"⟩, ⟨"29.244", "5.21.3.2"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := x.control = .addressUsage

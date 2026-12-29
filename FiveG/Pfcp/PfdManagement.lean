@@ -1,6 +1,6 @@
 import FiveG.Pfcp.ControlInformation
 
-/-! The PFDs that a CP function provisions in a UP function (29.244 6.2.5). Its messages are in `NodeTables.lean`, its responses in `NodeExchanges.lean`. -/
+/-! The features that a UP function announces, and the PFDs that a CP function provisions in it (29.244 6.2.5). Its messages are in `NodeTables.lean`, its responses in `NodeExchanges.lean`. -/
 namespace FiveG.Pfcp
 open FiveG.NrRlc (Octets)
 
@@ -35,29 +35,73 @@ abbrev requestHasTheFullSet : Rule PfdRequest where
   broken_ok := by decide +kernel
 def requestHasTheFullSet.watch : Watch requestHasTheFullSet where read := observe pfdRequests
 
-/-- Whether a UP function supports the PFD Management procedure, and whether it sets the PFDM flag in its UP Function Features.
-From: 29.244 6.2.5.1 -/
-structure PfdFeature where
+/-- Whether a UP function supports something, and whether it sets the flag for it in the UP Function Features of an association setup.
+From: 29.244 6.2.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.21.1 -/
+structure FeatureFlag where
+  feature : UpFeature
   supported : Bool
   announced : Bool
 deriving DecidableEq
-def pfdFeatures (s : PfcpStep) : List PfdFeature := match s.happens with
-  | .passes m _ => if s.before.side m.source m.target != some .up || !(m.message.is .associationSetupRequest || m.message.is .associationSetupResponse && m.message.accepts) then [] else
-    ((s.before.node m.source).supportSaid .pfdManagement).toList.map fun b => ⟨b, upHas ((m.message.element 43).getD []) .pfdManagement⟩
+/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM and UEIP. -/
+def announcedCapabilities : List (Capability × UpFeature) := [(.pfdManagement, .pfdManagement), (.trace, .trace), (.ueMeasurements, .ueMeasurements), (.addressesByUp, .addressAllocation)]
+/-- The UP Function Features of a message that sets up an association. -/
+def featuresToldBy (s : PfcpNet) (m : Travelling) : Option Octets :=
+  if s.side m.source m.target != some .up || !(m.message.is .associationSetupRequest || m.message.is .associationSetupResponse && m.message.accepts) then none else some ((m.message.element 43).getD [])
+def featureFlags (s : PfcpStep) : List FeatureFlag := match s.happens with
+  | .passes m _ => match featuresToldBy s.before m with
+    | some o => announcedCapabilities.filterMap fun (c, f) => ((s.before.node m.source).supportSaid c).map fun b => ⟨f, b, upHas o f⟩
+    | none => []
   | _ => []
 
-/-- A UP function that supports the procedure sets the PFDM flag; one that does not leaves it at 0. -/
-abbrev pfdManagementIsAnnounced : Rule PfdFeature where
-  sources := [⟨"29.244", "6.2.5.1"⟩]
+/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, or the allocation of UE IP addresses sets the flag for it: PFDM, TRACE, ULM, UEIP; one that does not leaves it at 0. -/
+abbrev supportIsAnnounced : Rule FeatureFlag where
+  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩]
   strength := .must
   actors := ["UP function"]
-  applies _ := True
+  applies x := x.feature ∈ announcedCapabilities.map (·.2)
   demands x := x.announced = x.supported
-  respected := ⟨true, true⟩
-  broken := ⟨true, false⟩
+  respected := ⟨.pfdManagement, true, true⟩
+  broken := ⟨.pfdManagement, true, false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def pfdManagementIsAnnounced.watch : Watch pfdManagementIsAnnounced where read := observe pfdFeatures
+def supportIsAnnounced.watch : Watch supportIsAnnounced where read := observe featureFlags
+
+/-- The UP Function Features of a UP function that sets up an association, or accepts one. `interfaces`: the reference points between the two nodes.
+From: 29.244 5.3.2, 29.244 5.5.1, 29.244 5.15A.1, 29.244 5.21.1 -/
+structure FeaturesTold where
+  interfaces : List Interface
+  features : Octets
+deriving DecidableEq
+def featuresTold (s : PfcpStep) : List FeaturesTold := match s.happens with
+  | .passes m _ => (featuresToldBy s.before m).toList.map fun o => ⟨s.before.interfaces m.source m.target, o⟩
+  | _ => []
+
+/-- Every UP function sets FTUP, for the allocation of F-TEIDs, and EMPU, for the construction of End Marker packets, over Sxa, Sxb and N4, where these flags exist. -/
+abbrev mandatoryFlagsAreSet : Rule FeaturesTold where
+  sources := [⟨"29.244", "5.3.2"⟩, ⟨"29.244", "5.5.1"⟩]
+  strength := .must
+  actors := ["UP function"]
+  applies x := ∃ i ∈ x.interfaces, i ∈ [.sxa, .sxb, .n4]
+  demands x := upHas x.features .fteidAllocation = true ∧ upHas x.features .endMarkers = true
+  respected := ⟨[.n4], [0x10, 1]⟩
+  broken := ⟨[.n4], [0x10]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def mandatoryFlagsAreSet.watch : Watch mandatoryFlagsAreSet where read := observe featuresTold
+
+/-- A UP function that sets ULM also sets QFQM, for the monitoring of the packet delay of a QoS flow; a UPF that sets SSET or MPAS also sets UEIP, since it has to support the allocation of UE IP addresses. -/
+abbrev featuresGoTogether : Rule FeaturesTold where
+  sources := [⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := .n4 ∈ x.interfaces ∧ (upHas x.features .ueMeasurements = true ∨ upHas x.features .smfSetSessions = true ∨ upHas x.features .smfSetAssociations = true)
+  demands x :=
+    (upHas x.features .ueMeasurements = true → upHas x.features .qosFlowMonitoring = true) ∧ (upHas x.features .smfSetSessions = true ∨ upHas x.features .smfSetAssociations = true → upHas x.features .addressAllocation = true)
+  respected := ⟨[.n4], [0x10, 1, 0x0c, 0, 2, 0, 0, 0, 0, 0, 4]⟩
+  broken := ⟨[.n4], [0x10, 1, 0x0c, 0, 0, 0, 0, 0, 0, 0, 4]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def featuresGoTogether.watch : Watch featuresGoTogether where read := observe featuresTold
 
 /-! ## What the UP function does with it -/
 

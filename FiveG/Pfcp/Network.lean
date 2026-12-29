@@ -1,7 +1,7 @@
 import Std.Data.TreeMap
 import FiveG.Pfcp.Events
 
-/-! What the nodes that speak PFCP remember after a course of events, and how the course is cut into steps. The watches of the node related procedures need it to know the situation in which a node acts.
+/-! What the nodes that speak PFCP remember after a course of events, and how the course is cut into steps. The watches of the node related procedures and of the PFCP sessions need it to know the situation in which a node acts.
 No rule demands that a node agrees with this file. -/
 namespace FiveG.Pfcp
 open FiveG.NrRlc (Octets)
@@ -47,6 +47,7 @@ inductive CpFeature where
   | smfSetAssociations
   | addressUsageReporting
   | partialPfdAcceptance
+  | partialSuccess
 deriving DecidableEq
 /-- The features of a UP function that these clauses speak of.
 From: 29.244 8.2.25
@@ -59,15 +60,31 @@ inductive UpFeature where
   | perSliceResources
   | n6DelayMeasurement
   | partialPfdAcceptance
+  | fteidAllocation
+  | endMarkers
+  | pdiOptimization
+  | trace
+  | framedRouting
+  | multipleValuePfds
+  | predefinedPdrs
+  | addressAllocation
+  | smfSetSessions
+  | prefixLengths
+  | qosFlowMonitoring
+  | inactivityPerPdr
+  | ueMeasurements
 deriving DecidableEq
-/-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD: octet, counted from the first of the content, and bit. -/
+/-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD, PSUCC: octet, counted from the first of the content, and bit. -/
 def CpFeature.place : CpFeature → Nat × Nat
   | .loadControl => (1, 1) | .overloadControl => (1, 2) | .enhancedRelease => (1, 3) | .smfSetSessions => (1, 4)
-  | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3)
-/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD. -/
+  | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3) | .partialSuccess => (2, 1)
+/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM. -/
 def UpFeature.place : UpFeature → Nat × Nat
   | .pfdManagement => (1, 6) | .enhancedRelease => (2, 8) | .smfSetAssociations => (4, 1) | .sessionRestoration => (6, 6)
   | .perSliceResources => (7, 3) | .n6DelayMeasurement => (10, 2) | .partialPfdAcceptance => (11, 7)
+  | .fteidAllocation => (1, 5) | .endMarkers => (2, 1) | .pdiOptimization => (2, 2) | .trace => (2, 5) | .framedRouting => (2, 6) | .multipleValuePfds => (2, 7)
+  | .predefinedPdrs => (3, 2) | .addressAllocation => (3, 3) | .smfSetSessions => (3, 4) | .prefixLengths => (4, 6) | .qosFlowMonitoring => (5, 2)
+  | .inactivityPerPdr => (7, 6) | .ueMeasurements => (11, 3)
 def cpHas (features : Octets) (f : CpFeature) : Bool := bitOf features f.place.1 f.place.2
 def upHas (features : Octets) (f : UpFeature) : Bool := bitOf features f.place.1 f.place.2
 
@@ -104,6 +121,90 @@ structure HeldInformation where
   since : Nat
 def HeldInformation.validAt (h : HeldInformation) (time : Nat) : Bool := h.information.validity.all fun v => time < h.since + v
 
+/-! ## The rules of a PFCP session -/
+
+/-- A kind of rule of a PFCP session: the IE types that create, update and remove one, the one of its ID, and its Rule ID Type. A Traffic Endpoint is handled in the same way, without Rule ID Type.
+From: 29.244 7.5.4.1, 29.244 8.2.80 -/
+structure RuleKind where
+  create : Nat
+  update : Nat
+  remove : Nat
+  idType : Nat
+  ruleIdType : Option Nat
+/-- PDR, FAR, URR, QER, BAR, MAR, SRR, Traffic Endpoint. -/
+def ruleKinds : List RuleKind :=
+  [⟨1, 9, 15, 56, some 0⟩, ⟨3, 10, 16, 108, some 1⟩, ⟨6, 13, 17, 81, some 3⟩, ⟨7, 14, 18, 109, some 2⟩, ⟨85, 86, 87, 88, some 4⟩, ⟨165, 169, 168, 170, some 5⟩, ⟨212, 213, 211, 215, some 6⟩, ⟨127, 129, 130, 131, none⟩]
+/-- A rule that a CP function provisioned. `kind`: the IE type that creates it. `elements`: its elements, without its ID.
+From: 29.244 6.3.2.3 -/
+structure SessionRule where
+  kind : Nat
+  id : Nat
+  elements : Elements
+deriving DecidableEq
+
+/-- The User Plane Inactivity Timer (117) in these elements, in seconds; 0 means none. -/
+def inactivityTimer (l : Elements) : Nat := number (((l.first 117).getD []).take 4)
+def packed (l : Elements) : Octets := l.flatMap fun e => ie e.1 e.2
+def ruleOf (k : RuleKind) (content : Octets) : SessionRule := let l := elementsOf content; ⟨k.create, number ((l.first k.idType).getD []), l.filter (·.1 != k.idType)⟩
+/-- The rules in these elements, by one of the three IE types of their kind. -/
+def rulesBy (which : RuleKind → Nat) (l : Elements) : List SessionRule := l.flatMap fun e => match ruleKinds.find? (which · == e.1) with
+  | some k => [ruleOf k e.2]
+  | none => []
+/-- The types of the elements, each once. -/
+def typesIn (l : Elements) : List Nat := (l.map (·.1)).foldl (fun t x => if t.contains x then t else t ++ [x]) []
+/-- What an update replaces: the elements of the types that it has; those with a null length are removed. -/
+def replaced (old new : Elements) : Elements := (old.filter fun e => !(new.any (·.1 == e.1))) ++ new.filter fun e => !e.2.isEmpty
+/-- An update of a rule. Predefined rules (106) are added and, by their name in 107, taken away. The Update Forwarding Parameters (11) and Update Duplicating Parameters (105) change what the FAR has (4, 5); the flags in them (49) are not kept. -/
+def updated (old new : Elements) : Elements :=
+  let nested (group change : Nat) (l : Elements) : Elements := match new.contents change with
+    | [o] => (l.filter (·.1 != group)) ++ [(group, packed (replaced (elementsOf ((l.first group).getD [])) ((elementsOf o).filter (·.1 != 49))))]
+    | [] => l
+    | many => (l.filter (·.1 != group)) ++ many.map (group, ·)
+  let names := new.contents 107
+  let l := replaced old (new.filter fun e => ![11, 105, 106, 107].contains e.1)
+  nested 5 105 (nested 4 11 ((l.filter fun e => !(e.1 == 106 && names.contains e.2)) ++ new.filter (·.1 == 106)))
+/-- The rule refers to the rule of this kind with this ID: a PDR does so with an element of its own, or, for a Traffic Endpoint, in its PDI. -/
+def SessionRule.refersTo (r : SessionRule) (k : RuleKind) (id : Nat) : Bool :=
+  r.kind == 1 && ((r.elements.contents k.idType).any (number · == id) || k.create == 127 && (elementsOf ((r.elements.first 2).getD [])).any fun e => e.1 == 131 && number e.2 == id)
+/-- The rules after a PFCP Session Modification Request with these elements. A PDR loses its reference to a rule removed; it goes with a Traffic Endpoint that is removed. -/
+def rulesAfter (rules : List SessionRule) (request : Elements) : List SessionRule :=
+  let removed := request.flatMap fun e => match ruleKinds.find? (·.remove == e.1) with | some k => [(k, (ruleOf k e.2).id)] | none => []
+  let left := removed.foldl (fun l (k, id) => (l.filter fun r => !(r.kind == k.create && r.id == id) && !(k.create == 127 && r.refersTo k id)).map fun r =>
+    if r.kind == 1 then { r with elements := r.elements.filter fun e => !(e.1 == k.idType && number e.2 == id) } else r) rules
+  let updates := rulesBy (·.update) request
+  (left.map fun r => { r with elements := (updates.filter fun u => u.kind == r.kind && u.id == r.id).foldl (fun e u => updated e u.elements) r.elements }) ++ rulesBy (·.create) request
+/-- The same elements, whatever the order of their types. `fuel`: how deep it looks into the parameters of a FAR. -/
+def sameElements : Nat → Elements → Elements → Bool
+  | 0, a, b => a == b
+  | fuel + 1, a, b => (typesIn (a ++ b)).all fun t => a.contents t == b.contents t || (t == 4 || t == 5) &&
+      match a.contents t, b.contents t with | [x], [y] => sameElements fuel (elementsOf x) (elementsOf y) | _, _ => false
+def sameRules (a b : List SessionRule) : Bool :=
+  let inside (a b : List SessionRule) := a.all fun r => b.any fun q => q.kind == r.kind && q.id == r.id && sameElements 2 r.elements q.elements
+  a.length == b.length && inside a b && inside b a
+
+/-- What a CP function has provisioned in a UP function for one PFCP session. `own`: the elements that belong to the session itself and stay, such as the User Plane Inactivity Timer. `previous`: its rules before the last request accepted. `fteids`: those that the UP function returned. `inactivityTold`: a User Plane Inactivity Report was sent since the timer was provisioned. `idle`: for how many seconds it has had no user plane packet, as said last.
+From: 29.244 6.3.2.3, 29.244 6.3.3.3, 29.244 5.11.2 -/
+structure SessionContent where
+  cp : String
+  up : String
+  cpSeid : Nat
+  upSeid : Nat
+  rules : List SessionRule := []
+  own : Elements := []
+  previous : List SessionRule := []
+  fteids : List Octets := []
+  inactivityTold : Bool := false
+  idle : Option Nat := none
+/-- User Plane Inactivity Timer, Trace Information, Trace Collection Entity URI, UE Level Measurements Configuration, S-NSSAI. -/
+def ownTypes : List Nat := [113, 117, 152, 352, 353, 257]
+def SessionContent.changedBy (c : SessionContent) (request : Elements) : SessionContent :=
+  let own := request.filter fun e => ownTypes.contains e.1
+  let kept := if own.contains (152, []) then c.own.filter fun e => ![352, 353].contains e.1 else c.own
+  { c with rules := rulesAfter c.rules request, previous := c.rules, own := replaced kept own, inactivityTold := c.inactivityTold && !own.any (·.1 == 117), cpSeid := ((request.first 57).map fun o => number ((o.drop 1).take 8)).getD c.cpSeid }
+/-- What `SessionFacts.rules` says, or a Session Establishment Request. -/
+def contentFrom (cp up : String) (cpSeid upSeid : Nat) (l : Elements) : SessionContent :=
+  { cp, up, cpSeid, upSeid, rules := rulesBy (·.create) l, own := l.filter fun e => ownTypes.contains e.1 }
+
 /-! ## Memory -/
 
 /-- A message on its way.
@@ -126,7 +227,7 @@ structure ReleaseUnderWay where
   prepared : Option Side := none
   expired : Bool := false
 
-/-- What one node told another in the messages of their association, or in control information. `sent`: for each kind of control information, the last one sent. `held`: what the receiver has now. `controls`: the last control elements 203, 238 and 355. `drift`: for each time domain, the last clock drift report.
+/-- What one node told another in the messages of their association, or in control information. `sent`: for each kind of control information, the last one sent. `held`: what the receiver has now. `controls`: the last elements 203, 238, 355 and 360. `drift`: for each time domain, the last clock drift report.
 From: 29.244 7.4.4 -/
 structure Told where
   features : Option Octets := none
@@ -139,6 +240,8 @@ structure Told where
   previous : Std.TreeMap Nat (Option HeldInformation × Bool) := ∅
   controls : Std.TreeMap Nat (List Octets) := ∅
   drift : Std.TreeMap Nat Elements := ∅
+  /-- The message types that it sent since the association was set up, each once. -/
+  kinds : List Nat := []
 
 /-- What a node remembers for itself.
 From: 29.244 6.2 -/
@@ -168,6 +271,22 @@ structure PfcpNode where
   associatedThen : Bool := false
   /-- The contents of the PFCP Session Change Info received, the latest first. -/
   changes : List Elements := []
+  /-- What waits for the next message of its kind, or holds until it is replaced: see the acts with these names in `Events.lean`. -/
+  failedRule : Option (Nat × Nat) := none
+  wantedRules : Option (List Octets) := none
+  suspended : Option Bool := none
+  lost : Option BearerLoss := none
+  assigned : Option (List Octets) := none
+  measurementWish : Option (List Nat × Nat) := none
+  sliceTimer : Option Nat := none
+  foundAt : List (String × List Octets) := []
+  threshold : Option Nat := none
+  predefined : Option (List Octets) := none
+  /-- The reports that it owes: for a session, by its CP SEID, and about a path. -/
+  owed : List (ReportReason × Nat × Octets) := []
+  pathsOwed : List (Bool × Octets) := []
+  /-- The Session Report Requests of the sessions that it ends by itself, the latest first. -/
+  ending : Std.TreeMap Nat (List Elements) := ∅
   lastSent : Option Travelling := none
   lastReceived : Option Travelling := none
 
@@ -182,6 +301,9 @@ structure PfcpNet where
   waiting : Std.TreeMap Nat (Nat × Travelling) := ∅
   order : Std.TreeMap Nat Nat := ∅
   requests : Nat := 0
+  /-- What the sessions have, by the UP function and its SEID; and this key, by the CP function and its SEID. -/
+  contents : Std.TreeMap Nat SessionContent := ∅
+  contentKeys : Std.TreeMap Nat Nat := ∅
 
 def keyOfOctets (o : Octets) : Nat := o.foldl (fun n x => n * 256 + x.toNat) 1
 def keyOfName (s : String) : Nat := s.toList.foldl (fun n c => n * 2 ^ 21 + c.toNat) 1
@@ -227,7 +349,41 @@ def PfcpNet.featuresOf (s : PfcpNet) (side : Side) (a b : String) (now : Element
 def PfcpNet.cpAnnounces (s : PfcpNet) (a b : String) (f : CpFeature) (now : Elements := []) : Option Bool := (s.featuresOf .cp a b now).map (cpHas · f)
 def PfcpNet.upAnnounces (s : PfcpNet) (a b : String) (f : UpFeature) (now : Elements := []) : Option Bool := (s.featuresOf .up a b now).map (upHas · f)
 
+def contentKey (node : String) (seid : Nat) : Nat := both (keyOfName node) seid
+/-- What the session with this SEID of the UP function, or of the CP function, has. -/
+def PfcpNet.contentAt (s : PfcpNet) (up : String) (seid : Nat) : Option SessionContent := s.contents.get? (contentKey up seid)
+def PfcpNet.contentOf (s : PfcpNet) (cp : String) (seid : Nat) : Option SessionContent := ((s.contentKeys.get? (contentKey cp seid)).bind s.contents.get?).filter fun c => c.cp == cp && c.cpSeid == seid
+def PfcpNet.setContent (s : PfcpNet) (c : SessionContent) : PfcpNet :=
+  { s with contents := s.contents.insert (contentKey c.up c.upSeid) c, contentKeys := s.contentKeys.insert (contentKey c.cp c.cpSeid) (contentKey c.up c.upSeid) }
+def PfcpNet.dropContent (s : PfcpNet) (up : String) (seid : Nat) : PfcpNet := { s with contents := s.contents.erase (contentKey up seid) }
+/-- The session that a session related message is about, as it was before it: the one of the SEID in a request, and for a response the one of its request. -/
+def PfcpNet.contentFor (s : PfcpNet) (q : Travelling) : Option SessionContent := q.message.seid.bind fun seid => if q.message.is .sessionReportRequest then s.contentOf q.target seid else s.contentAt q.target seid
+
 /-! ## What a message changes -/
+
+/-- The rules that a session has once this PFCP Session Establishment or Modification Request of its CP function is accepted: what the message alone says when the response has not come, what is remembered afterwards. -/
+def PfcpNet.contentAsked (s : PfcpNet) (m : Travelling) : Option SessionContent :=
+  let waits := (s.waiting.get? (both (oneWay m.source m.target) (m.message.sequenceNumber.getD 0))).any fun q => q.2.number == m.number
+  if m.message.is .sessionEstablishmentRequest then (if waits then some (contentFrom m.source m.target (m.message.fseid.getD 0) 0 m.message.all) else m.message.fseid.bind (s.contentOf m.source))
+  else if m.message.is .sessionModificationRequest then (s.contentFor m).map fun c => if waits then c.changedBy m.message.all else c
+  else none
+
+/-- The F-TEIDs in the Created PDR (8), Updated PDR (256) and Created Traffic Endpoint (128) of a response. -/
+def fteidsReturned (l : Elements) : List Octets := l.flatMap fun e => if [8, 128, 256].contains e.1 then (elementsOf e.2).contents 21 else []
+
+/-- What an answer changes in the rules of a session. -/
+def PfcpNet.sessionAnswered (s : PfcpNet) (q x : Travelling) : PfcpNet :=
+  let m := x.message; let done := m.cause == some 1
+  if m.is .sessionEstablishmentResponse && m.accepts then match q.message.fseid, m.fseid with
+    | some cp, some up => if done then s.setContent { contentFrom q.source x.source cp up q.message.all with fteids := fteidsReturned m.all } else s.dropContent x.source up
+    | _, _ => s
+  else if m.is .sessionModificationResponse && m.accepts then match s.contentFor q with
+    | some c => if done then s.setContent { c.changedBy q.message.all with fteids := c.fteids ++ fteidsReturned m.all } else s.dropContent c.up c.upSeid
+    | none => s
+  else if m.is .sessionDeletionResponse && m.accepts || m.is .sessionReportResponse && m.accepts && q.message.all.bit 161 1 then match s.contentFor q with
+    | some c => s.dropContent c.up c.upSeid
+    | none => s
+  else s
 
 /-- The control information of these two nodes that is about the same thing: for UE IP addresses, the same network instance, pool and S-NSSAI. -/
 def informationKey (c : Control) (o : Octets) : Nat :=
@@ -287,24 +443,48 @@ def PfcpNet.updates (s : PfcpNet) (x : Travelling) (l : Elements) : PfcpNet :=
     let s := { s with associations := s.associations.insert (eitherWay x.source x.target) (some new) }
     if prepares then s.withNode (if up then x.source else x.target) fun n => { n with reported := ∅ } else s
 
+/-- The bit of a Report Type that a reason sets, and the IE type of its report. The usage report of an idle URR is one for the second bit. -/
+def ReportReason.place : ReportReason → Nat × Option Nat
+  | .downlinkData => (1, some 83) | .usage => (2, some 80) | .errorIndication => (3, some 99) | .inactivity => (4, none) | .pdrInactivity => (2, some 80)
+/-- The IP address of a Remote GTP-U Peer: after the flags, IPv4 (bit 2) or IPv6 (bit 1). -/
+def peerAddressIn (o : Octets) : Octets := if bitOf o 1 2 then (o.drop 1).take 4 else (o.drop 1).take 16
+/-- The peers of the User Plane Path Failure Reports (102) or Recovery Reports (187) of a message. -/
+def pathPeers (l : Elements) (recovered : Bool) : List Octets := (l.contents (if recovered then 187 else 102)).flatMap fun o => ((elementsOf o).contents 103).map peerAddressIn
+def Fact.key (f : Fact) : Nat := keyOfOctets (pack f)
+/-- What waited for this message no longer waits. -/
+def PfcpNode.hasSent (n : PfcpNode) (m : Message) (l : Elements) : PfcpNode :=
+  let n := { n with assigned := none }
+  if m.is .sessionModificationRequest then { n with wantedRules := none, suspended := none, lost := none, measurementWish := none, sliceTimer := none }
+  else if m.is .sessionEstablishmentRequest then { n with measurementWish := none }
+  else if m.is .sessionDeletionRequest then { n with lost := none }
+  else if m.is .sessionReportRequest then { n with owed := n.owed.filter fun (r, seid, _) => !(m.seid == some seid && l.bit 39 r.place.1) }
+  else if m.is .nodeReportRequest then { n with pathsOwed := n.pathsOwed.filter fun (b, p) => !(pathPeers l b).contains p }
+  else n
+
 def PfcpNet.passed (s : PfcpNet) (x : Travelling) : PfcpNet :=
   let m := x.message; let l := m.all
+  let s := (s.withNode x.source fun n => n.hasSent m l).withTold x.source x.target fun t => if t.kinds.contains m.typeValue then t else { t with kinds := m.typeValue :: t.kinds }
+  let s := match s.requestOf x with | some q => s.sessionAnswered q x | none => s
   let s := (s.withNode x.source fun n => { n with lastSent := some x, lookedUp := if m.is .associationSetupRequest then n.lookedUp.filter (·.1 != x.target) else n.lookedUp }).withNode x.target
-    fun n => { n with lastReceived := some x, handled := none, couldAcceptPart := false, associatedThen := s.associated x.source x.target }
+    fun n => { n with lastReceived := some x, handled := none, couldAcceptPart := false, failedRule := none, associatedThen := s.associated x.source x.target }
   let answered := (s.requestOf x).isSome
   let s := if m.responseKind.isSome then s.waitsFor x else if answered || m.is .versionNotSupportedResponse then s.noLonger (answerKey x) else s
   let inAssociation := [5, 6, 7, 8].contains m.typeValue
   let s := if inAssociation then s.withTold x.source x.target fun t => { t with
       features := ((l.first 43).or (l.first 89)).or (if m.typeValue ≤ 6 then some [] else t.features)
       nodeId := if m.typeValue ≤ 6 then (l.first 60).or t.nodeId else t.nodeId.or (l.first 60)
-      controls := [203, 238, 355].foldl (fun c k => if (l.contents k).isEmpty then c else c.insert k (l.contents k)) t.controls } else s
+      controls := [203, 238, 355, 360].foldl (fun c k => if (l.contents k).isEmpty then c else c.insert k (l.contents k)) t.controls } else s
   let s := match l.first 96 with | some o => s.withTold x.source x.target fun t => { t with startTime := some (number o) } | none => s
   let s := s.carries x l
-  if m.is .associationSetupResponse && m.accepts then { s with associations := s.associations.insert (eitherWay x.source x.target) none }
+  if m.is .sessionModificationRequest then s.withNode x.target fun n => { n with facts := n.facts.erase Fact.fteidsSwitched.key }
+  else if m.is .associationSetupResponse && m.accepts then { (s.withTold x.source x.target ({ · with kinds := [] })).withTold x.target x.source ({ · with kinds := [] }) with associations := s.associations.insert (eitherWay x.source x.target) none }
   else if m.is .associationReleaseResponse && m.accepts then { s with associations := s.associations.erase (eitherWay x.source x.target) }
   else if m.is .associationUpdateRequest then s.updates x l
-  else if m.is .sessionReportRequest then s.withNode x.source fun n =>
-    match m.seid.bind (n.sessionWith x.target .cp) with | some y => { n with reported := n.reported.insert y.id () } | none => n
+  else if m.is .sessionReportRequest then
+    let s := if l.bit 39 4 then match m.seid.bind (s.contentOf x.target) with | some c => s.setContent { c with inactivityTold := true } | none => s else s
+    s.withNode x.source fun n => match m.seid.bind (n.sessionWith x.target .cp) with
+      | some y => { n with reported := n.reported.insert y.id (), ending := match n.ending.get? y.id with | some old => n.ending.insert y.id (l :: old) | none => n.ending }
+      | none => n
   else if m.is .sessionDeletionRequest then s.withNode x.source fun n =>
     match m.seid.bind (n.sessionWith x.target .up) with | some y => { n with deletionAsked := n.deletionAsked.insert y.id x.time } | none => n
   else if m.is .sessionSetModificationRequest then s.withNode x.target fun n => { n with changes := (l.contents 290).map elementsOf ++ n.changes }
@@ -314,7 +494,6 @@ def PfcpNet.passed (s : PfcpNet) (x : Travelling) : PfcpNet :=
 
 /-! ## What an act changes -/
 
-def Fact.key (f : Fact) : Nat := keyOfOctets (pack f)
 def Control.key (c : Control) : Nat := keyOfOctets (pack c)
 def PfcpNode.knows (n : PfcpNode) (f : Fact) : Option Bool := n.facts.get? f.key
 def PfcpNode.value (n : PfcpNode) (c : Control) : Option Nat := n.computed.get? c.key
@@ -325,13 +504,17 @@ def PfcpNet.startsAgain (s : PfcpNet) (n : String) : PfcpNet :=
 
 def PfcpNet.does (s : PfcpNet) (time : Nat) (n : String) (a : PfcpAct) : PfcpNet := match a with
   | .configured c => s.withNode n fun x => { x with config := some c }
-  | .restarted t => (s.withNode n fun x => { x with config := x.config.map ({ · with startTime := t }), sessions := ∅, pfds := [], computed := ∅, overload := none, generated := ∅, changes := [], reported := ∅, deletionAsked := ∅ }).startsAgain n
+  | .restarted t => (({ s with contents := s.contents.filter fun _ c => c.up != n } : PfcpNet).withNode n fun x => { x with config := x.config.map ({ · with startTime := t }), sessions := ∅, pfds := [], computed := ∅, overload := none, generated := ∅, changes := [], reported := ∅, deletionAsked := ∅, owed := [], pathsOwed := [], ending := ∅ }).startsAgain n
   | .associated p nodeId mine theirs =>
-    let s := (s.withTold p n fun t => { t with features := some theirs, nodeId := some nodeId }).withTold n p fun t => { t with features := some mine }
+    let s := (s.withTold p n fun t => { t with features := some theirs, nodeId := some nodeId, kinds := [] }).withTold n p fun t => { t with features := some mine, kinds := [] }
     { s with associations := s.associations.insert (eitherWay n p) none }
   | .fact f b => s.withNode n fun x => { x with facts := x.facts.insert f.key b }
-  | .sessionSet y => s.withNode n fun x => { x with sessions := x.sessions.insert y.id y, bySeid := (x.bySeid.insert (seidKey y.peer .cp y.cpSeid) y.id).insert (seidKey y.peer .up y.upSeid) y.id, reported := x.reported.erase y.id, deletionAsked := x.deletionAsked.erase y.id }
-  | .sessionGone id => s.withNode n fun x => { x with sessions := x.sessions.erase id }
+  | .sessionSet y =>
+    let s := if y.rules.isEmpty || s.side n y.peer != some Side.up then s else s.setContent (contentFrom y.peer n y.cpSeid y.upSeid (elementsOf y.rules.flatten))
+    s.withNode n fun x => { x with sessions := x.sessions.insert y.id y, bySeid := (x.bySeid.insert (seidKey y.peer .cp y.cpSeid) y.id).insert (seidKey y.peer .up y.upSeid) y.id, reported := x.reported.erase y.id, deletionAsked := x.deletionAsked.erase y.id }
+  | .sessionGone id =>
+    let s := match (s.node n).sessions.get? id with | some y => if s.side n y.peer == some Side.up then s.dropContent n y.upSeid else s | none => s
+    s.withNode n fun x => { x with sessions := x.sessions.erase id, ending := x.ending.erase id }
   | .computes c v => s.withNode n fun x => { x with computed := x.computed.insert c.key v }
   | .overloadIs o => s.withNode n fun x => { x with overload := some o }
   | .holdsPfds l => s.withNode n fun x => { x with pfds := l }
@@ -344,6 +527,26 @@ def PfcpNet.does (s : PfcpNet) (time : Nat) (n : String) (a : PfcpAct) : PfcpNet
   | .releaseExpires p => match s.association n p with
     | some r => { s with associations := s.associations.insert (eitherWay n p) (some { r.getD ⟨time, false, none, false, none, false⟩ with expired := true }) }
     | none => s
+  | .couldNotApply kind id => s.withNode n fun x => { x with failedRule := some (kind, id) }
+  | .wantsRules l => s.withNode n fun x => { x with wantedRules := some l }
+  | .suspends b => s.withNode n fun x => { x with suspended := some b }
+  | .losesBearer l => s.withNode n fun x => { x with lost := some l }
+  | .hasAssigned l => s.withNode n fun x => { x with assigned := some l }
+  | .wantsMeasurements types seconds => s.withNode n fun x => { x with measurementWish := some (types, seconds) }
+  | .sliceTimerIs t => s.withNode n fun x => { x with sliceTimer := some t }
+  | .finds p l => s.withNode n fun x => { x with foundAt := (p, l) :: x.foundAt.filter (·.1 != p) }
+  | .usageThreshold t => s.withNode n fun x => { x with threshold := some t }
+  | .knowsPredefined l => s.withNode n fun x => { x with predefined := some l }
+  | .mustReport r seid o => s.withNode n fun x => { x with owed := (r, seid, o) :: x.owed }
+  | .pathChanges b p => s.withNode n fun x => { x with pathsOwed := (b, p) :: x.pathsOwed }
+  | .endsSession id => s.withNode n fun x => { x with ending := x.ending.insert id [] }
+  | .idleFor seid urr t => match s.contentAt n seid with
+    | none => s
+    | some c =>
+      let timer := if urr == 0 then inactivityTimer c.own else ((c.rules.find? fun r => r.kind == 6 && r.id == urr).map fun r => inactivityTimer r.elements).getD 0
+      let owes := (if urr == 0 then ReportReason.inactivity else .pdrInactivity, c.cpSeid, ([] : Octets))
+      let s := if urr == 0 then s.setContent { c with idle := some t } else s
+      if timer == 0 || t ≤ timer || urr == 0 && c.inactivityTold then s else s.withNode n fun x => if x.owed.contains owes then x else { x with owed := owes :: x.owed }
   | .releasesLocally p true => { s with associations := s.associations.erase (eitherWay n p) }
   | _ => s
 

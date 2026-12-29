@@ -77,7 +77,7 @@ def sendings (es : List Event) : List (Nat × Sending) :=
 
 /-- The SEID field has the value that the receiving entity provided. -/
 abbrev seidProvidedByPeer : Rule Sending where
-  sources := [⟨"29.244", "7.2.2.4.1"⟩]
+  sources := [⟨"29.244", "7.2.2.4.1"⟩, ⟨"29.244", "5.6.2"⟩, ⟨"29.244", "6.3.4.2"⟩, ⟨"29.244", "6.3.5.2"⟩]
   strength := .must
   actors := ["sending entity", "CP function", "UP function"]
   applies x := x.message.sFlag = true ∧ x.peerSeid ≠ none
@@ -176,7 +176,7 @@ def deleted (seid cause : UInt8) : Message := compose 0x21 55 (some [0, 0, 0, 0,
 /-- No session for the request: the response says "Session context not found" (65), with SEID 0. A node that uses the option of the next point,
 not to look up after a protocol error, does not find that out: that point forbids it this cause. -/
 abbrev unknownSessionAnswer : Rule Answering where
-  sources := [⟨"29.244", "7.2.2.4.2"⟩]
+  sources := [⟨"29.244", "7.2.2.4.2"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩]
   strength := .must
   actors := ["node"]
   applies a := a.sessionUnknown = true ∧ (a.error ≠ none → a.optionNoLookUp = false)
