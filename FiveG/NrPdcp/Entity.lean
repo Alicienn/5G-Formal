@@ -173,7 +173,7 @@ def UdcSetup.filled (u : UdcSetup) : Octets := let d := u.dictionary.getD []; le
 `waiting`: the SDUs for which the COUNT is not known yet, in the order in which they came, by a number `arrivals` that increases; those discarded meanwhile stay, because they may have taken a COUNT. `held`: the others, by COUNT. `lost`: those that the entity no longer has, by COUNT.
 `places`: where each SDU is, by its id: `true` and its arrival, or `false` and its COUNT. `sets`: the PDU Sets discarded. `reasons`: why SDUs were dropped until now.
 `due`: the COUNTs still to be submitted again, in ascending order; `why`: because of what. `renewed`: something had to be submitted again since the last `settled`. `last`: the last PDU submitted since the last cause, its SDU and the links through which it went.
-`contexts`: the EHC contexts of the compressor, by CID, and whether feedback was received for them. `udc`: the UDC buffer; `udcReset`: it was reset and nothing was compressed since; `none` when it was only configured.
+`contexts`: the EHC contexts of the compressor, by CID, and whether feedback was received for them. `udc`: the UDC buffer; `udcReset`: the UDC buffer reset procedure was done and nothing was compressed since. `udcRenewed`: a re-establishment reset it, and nothing was compressed since.
 From: 38.323 5.2.1, 38.323 5.3 -/
 structure TransmissionMemory where
   next : Nat := 0
@@ -190,7 +190,8 @@ structure TransmissionMemory where
   last : Option (Octets × Nat × List Nat) := none
   contexts : Std.TreeMap Nat (Octets × Bool) := ∅
   udc : Option UdcStream := none
-  udcReset : Option Bool := none
+  udcReset : Bool := false
+  udcRenewed : Bool := false
 
 namespace TransmissionMemory
 
@@ -280,7 +281,7 @@ end TransmissionMemory
 `duplicating`, `active`: PDCP duplication is activated for the RB, and for these links besides the primary one. `switched`: uplink data switching was requested. `lowImportance`: PSI based SDU discard is activated.
 `ciphering`, `integrity`: the security functions are active. `rekeyed`: it was re-established, maybe with new keys. `statusDue`: a status report was triggered and is not submitted yet; `overtaken`: another PDU was submitted since; `moved`: a PDU was received since. `gapSaid`: the course says that an SN gap report is triggered, and none was submitted since.
 `feedback`: the feedback generated and not submitted yet, with the cell of its protocol. `established`: the CIDs of the EHC full header packets received since the last EHC feedback for them.
-`gaps`: the COUNTs of the SDUs discarded for which an SN gap report is triggered and not submitted, one list for each trigger.
+`gaps`: the COUNTs of the SDUs discarded for which an SN gap report is triggered and not submitted, one list for each trigger. `session`: the KNRP-sess ID, when the course gives it.
 From: 38.323 4.2.2 -/
 structure PdcpEntity where
   config : PdcpConfig := { bearer := .drb }
@@ -305,11 +306,15 @@ structure PdcpEntity where
   feedback : List (ControlKind × Bool × Octets) := []
   established : List Nat := []
   gaps : List (List Nat) := []
+  session : Option Nat := none
 
 /-- The links for which duplication can be active, besides the primary one. -/
 def PdcpConfig.others (c : PdcpConfig) : List Nat := c.sendingLinks.filter (· != c.primary)
 
-/-- PDCP duplication as the configuration sets it: always for an SRB, or as duplicationState says for a DRB. -/
+/-- RRC gives the state of PDCP duplication anew: the links, pdcp-Duplication or duplicationState are not as before. The state is then the one of these fields "at the time of receiving this IE" (38.331 6.3.2, PDCP-Config). -/
+def PdcpConfig.newDuplication (old new : PdcpConfig) : Bool := new.links != old.links || new.primary != old.primary || new.duplication != old.duplication || new.duplicationState != old.duplicationState
+
+/-- PDCP duplication as the configuration sets it: always for an SRB, or as pdcp-Duplication and duplicationState say for a DRB. -/
 def PdcpEntity.withDuplication (e : PdcpEntity) (c : PdcpConfig) : PdcpEntity :=
   if c.sidelinkDuplication then { e with duplicating := true, active := c.others } else if !c.duplication then { e with duplicating := false, active := [] } else
   if c.bearer.isSrb then { e with duplicating := true, active := c.others } else { e with duplicating := !c.duplicationState.isEmpty, active := c.duplicationState }
@@ -331,7 +336,7 @@ def PdcpConfig.compressesUdc (c : PdcpConfig) : Bool := c.atUe && c.udc.isSome
 /-- 38.323 5.1.2. -/
 def PdcpEntity.reestablish (e : PdcpEntity) (c : PdcpConfig) : PdcpEntity :=
   let t := { e.tx with last := none, contexts := if c.continueEhcSend then e.tx.contexts else ∅ }
-  let t := if c.amDrb && c.compressesUdc && !c.continueUdc then { t with udc := c.udc.map fun u => .of u.filled, udcReset := some true } else t
+  let t := if c.amDrb && c.compressesUdc && !c.continueUdc then { t with udc := c.udc.map fun u => .of u.filled, udcRenewed := true } else t
   let t := if c.bearer.isSrb then { t.dropAll .reset with next := initialNext c, due := [] } else
     if c.umDrb then { t.renew (·.links.isEmpty) with next := 0 } else
     if c.amDrb && !e.suspended then { t with due := t.fromUnconfirmed (fun _ => true), why := .reestablishment, renewed := true } else t
@@ -342,7 +347,7 @@ def PdcpEntity.reestablish (e : PdcpEntity) (c : PdcpConfig) : PdcpEntity :=
       if c.initialDeliv.isSome then { ReceptionMemory.initial c with stored := r.stored, gone := r.gone, running := r.running, reord := r.reord } else r
     else r
   let due := (c.amDrb && (c.statusReport || c.bearer.isSidelink)) || (c.amMrb && c.statusReport)
-  let e := if c.links = e.config.links && c.duplication = e.config.duplication then e else e.withDuplication c
+  let e := if e.config.newDuplication c then e.withDuplication c else e
   { e with
     config := c, tx := t, rx := r, rekeyed := true, suspended := false, statusDue := e.statusDue || due, overtaken := false, moved := false, established := [], ciphering := e.ciphering || (e.config.security.ciphering.isNone && c.security.ciphering.isSome),
     integrity := e.integrity || (e.config.security.integrity.isNone && c.security.integrity.isSome) }
@@ -359,13 +364,13 @@ def PdcpEntity.suspend (e : PdcpEntity) : PdcpEntity :=
 /-- The integrity verification of the PDU received fails: the course says so, or gives an X-MAC that is not the MAC-I. -/
 def verificationFails (notes : List PdcpAct) (pdu : Octets) : Bool := notes.any fun | .verified b => !b | .computesXMac x => !notes.contains (.verified true) && x != macField pdu | _ => false
 
-/-- What the Data field becomes once decompressed: what the course says; or the same octets, without header compression; or, with EHC alone, what its packets and contexts give. `none`: not known. -/
+/-- What the Data field becomes once decompressed: what the course says; or the same octets, without header compression; or, with EHC alone or for a non-IP packet, which bypasses ROHC (38.323 5.12.7), what its packets and contexts give. `none`: not known. -/
 def PdcpEntity.decompressed (e : PdcpEntity) (link : Nat) (data : Octets) (notes : List PdcpAct) : Option Octets :=
   let c := e.config
   match notes.findSome? fun | .decompressesTo o => some o | _ => none with
   | some o => some o
   | none =>
-    if (if (c.links[link]?).any (·.target) then c.targetRohcReceive else c.rohcReceive).isSome || (!c.atUe && c.udc.isSome) then none else if !c.ehcReceive then some data else
+    if ((if (c.links[link]?).any (·.target) then c.targetRohcReceive else c.rohcReceive).isSome && !(c.ehcReceive && notes.contains .carriesNoIp)) || (!c.atUe && c.udc.isSome) then none else if !c.ehcReceive then some data else
     let n := sdapLength c false data
     if isSdapControl c false data then some data else match readEhc c.ehcCidBits (data.drop n) with
       | some p => if p.first = 0 ∨ p.cid = 0 then some (data.take n ++ p.rest) else (e.rx.contexts[p.cid]?).map fun h => data.take n ++ h ++ p.rest
@@ -416,7 +421,7 @@ def PdcpEntity.receive (e : PdcpEntity) (link : Nat) (pdu : Octets) (notes : Lis
   if isControl c pdu then match controlKind pdu with
     | some .status => if c.amDrb then { e with tx := e.tx.report (firstCount pdu) (countsSet (firstCount pdu) (bitmapField pdu)) } else e
     | some .gapReport => { e with rx := e.rx.giveUp (firstCount pdu :: countsSet (firstCount pdu) (bitmapField pdu)) }
-    | some .udcFeedback => if bitsAt pdu 4 1 = 1 then { e with tx := { e.tx with udc := c.udc.map fun u => .of (List.replicate u.bufferSize 0), udcReset := some true } } else e
+    | some .udcFeedback => if bitsAt pdu 4 1 = 1 then { e with tx := { e.tx with udc := c.udc.map fun u => .of (List.replicate u.bufferSize 0), udcReset := true } } else e
     | some .ehcFeedback => match readEhc c.ehcCidBits (pdu.drop 1) with
       | some p => { e with tx := { e.tx with contexts := match e.tx.contexts[p.cid]? with | some (h, _) => e.tx.contexts.insert p.cid (h, true) | none => e.tx.contexts } }
       | none => e
@@ -512,7 +517,7 @@ def PdcpEntity.submit (e : PdcpEntity) (link : Nat) (pdu : Octets) (as_ : SentAs
     | some .status => { e with statusDue := false, overtaken := false }
     | some .gapReport => { e with gaps := [], gapSaid := false }
     | some .ehcFeedback => { e with feedback := e.feedback.eraseP fun f => f.1 == .ehcFeedback && f.2.2 == pdu.drop 1, established := match readEhc c.ehcCidBits (pdu.drop 1) with | some p => e.established.erase p.cid | none => e.established }
-    | some k => { e with feedback := e.feedback.eraseP fun f => f.1 == k && f.2.2 == pdu.drop 1 }
+    | some k => { e with feedback := e.feedback.eraseP fun f => f.1 == k && (f.2.2 == pdu.drop 1 || f.2.2 == pdu) }
     | none => e
   else
   let e := { e with overtaken := e.statusDue }
@@ -521,7 +526,7 @@ def PdcpEntity.submit (e : PdcpEntity) (link : Nat) (pdu : Octets) (as_ : SentAs
       { t with contexts := match t.contexts[p.cid]? with | some (o, fed) => t.contexts.insert p.cid (h, fed && o == h) | none => t.contexts.insert p.cid (h, false) }
     | none => t
   let t := match e.udcSent link pdu, as_.sdu, t.udc with
-    | some p, some g, some u => if as_.origin = PduOrigin.copy ∨ p.fu = 0 ∨ (e.udcKept link as_).isSome then t else { t with udc := some (u.push (g.sdu.drop (if c.sdapSend then 1 else 0))), udcReset := some false }
+    | some p, some g, some u => if as_.origin = PduOrigin.copy ∨ p.fu = 0 ∨ (e.udcKept link as_).isSome then t else { t with udc := some (u.push (g.sdu.drop (if c.sdapSend then 1 else 0))), udcReset := false, udcRenewed := false }
     | _, _, _ => t
   let m := 2 ^ c.sendBits; let sn := (readHeader c c.sendBits pdu).sn
   match as_.sdu with
@@ -547,11 +552,11 @@ def PdcpEntity.effect (e : PdcpEntity) (a : PdcpAct) (notes : List PdcpAct) (as_
   | .configured c => e.new c
   | .reconfigured d =>
     let released := c.daps && !d.daps
-    let e := if d.links = c.links && d.duplication = c.duplication then e else e.withDuplication d
+    let e := if c.newDuplication d then e.withDuplication d else e
     { e with
       config := d, switched := e.switched && !released, statusDue := e.statusDue || (released && d.dapsSourceRelease && d.amDrb && d.statusReport), overtaken := if released then false else e.overtaken, moved := if released then false else e.moved,
       ciphering := e.ciphering || (c.security.ciphering.isNone && d.security.ciphering.isSome), integrity := e.integrity || (c.security.integrity.isNone && d.security.integrity.isSome),
-      tx := if d.udc = c.udc then e.tx else { e.tx with udc := d.udc.map fun u => .of u.filled, udcReset := none } }
+      tx := if d.udc = c.udc then e.tx else { e.tx with udc := d.udc.map fun u => .of u.filled, udcReset := false, udcRenewed := false } }
   | .upperLayersUnseen => { e with hidden := true }
   | .establishmentAsked => e.new c
   | .reestablishmentAsked d => e.reestablish d
@@ -612,6 +617,7 @@ def PdcpEntity.heed (e : PdcpEntity) (a : PdcpAct) : PdcpEntity := match a with
   | .triggers .status b => { e with statusDue := b }
   | .triggers .gapReport b => { e with gapSaid := b }
   | .duplicates b links => { e with duplicating := b, active := links }
+  | .sessionIs n => { e with session := some n }
   | _ => e
 
 /-! ## A course of events, one step at a time -/

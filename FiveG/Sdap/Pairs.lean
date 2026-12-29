@@ -43,6 +43,7 @@ theorem downlinkPdu_or_sidelinkPdu : Apart downlinkPdu sidelinkPdu := ⟨fun x h
 theorem downlinkPdu_or_uplinkPdu : Apart downlinkPdu uplinkPdu := ⟨fun x h k => by simp_all⟩
 theorem drbReleaseRemovesRules_or_noReflectionFromMrb : Apart drbReleaseRemovesRules noReflectionFromMrb := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem drbReleaseRemovesRules_or_noReflectionInSidelink : Apart drbReleaseRemovesRules noReflectionInSidelink := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem drbReleaseRemovesRules_or_noReflectionWithoutHeader : Apart drbReleaseRemovesRules noReflectionWithoutHeader := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem drbReleaseRemovesRules_or_rdiZeroChangesNoRule : Apart drbReleaseRemovesRules rdiZeroChangesNoRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem drbReleaseRemovesRules_or_removesSidelinkRule : Apart drbReleaseRemovesRules removesSidelinkRule := ⟨fun x h k => by simp_all⟩
 theorem drbReleaseRemovesRules_or_removesUplinkRule : Apart drbReleaseRemovesRules removesUplinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
@@ -90,6 +91,7 @@ theorem noHeaderForMrb_or_noHeaderInGroupcast : Apart noHeaderForMrb noHeaderInG
 theorem noHeaderForMrb_or_oneBearerPerFlow : Apart noHeaderForMrb oneBearerPerFlow := ⟨fun x h k => by simp_all⟩
 theorem noHeaderForMrb_or_othersUseNoMrb : Apart noHeaderForMrb othersUseNoMrb := ⟨fun x h k => by simp_all⟩
 theorem noReflectionFromMrb_or_noReflectionInSidelink : Apart noReflectionFromMrb noReflectionInSidelink := ⟨fun x h k => by simp_all⟩
+theorem noReflectionFromMrb_or_noReflectionWithoutHeader : Apart noReflectionFromMrb noReflectionWithoutHeader := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem noReflectionFromMrb_or_rdiZeroChangesNoRule : Apart noReflectionFromMrb rdiZeroChangesNoRule := ⟨fun x h k => by simp_all⟩
 theorem noReflectionFromMrb_or_removesSidelinkRule : Apart noReflectionFromMrb removesSidelinkRule := ⟨fun x h k => by simp_all⟩
 theorem noReflectionFromMrb_or_removesUplinkRule : Apart noReflectionFromMrb removesUplinkRule := ⟨fun x h k => by simp_all⟩
@@ -98,6 +100,7 @@ theorem noReflectionFromMrb_or_slDrbReleaseRemovesRules : Apart noReflectionFrom
 theorem noReflectionFromMrb_or_storesReflectedRule : Apart noReflectionFromMrb storesReflectedRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem noReflectionFromMrb_or_storesSidelinkRule : Apart noReflectionFromMrb storesSidelinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem noReflectionFromMrb_or_storesUplinkRule : Apart noReflectionFromMrb storesUplinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionInSidelink_or_noReflectionWithoutHeader : Apart noReflectionInSidelink noReflectionWithoutHeader := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem noReflectionInSidelink_or_rdiZeroChangesNoRule : Apart noReflectionInSidelink rdiZeroChangesNoRule := ⟨fun x h k => by simp_all⟩
 theorem noReflectionInSidelink_or_removesSidelinkRule : Apart noReflectionInSidelink removesSidelinkRule := ⟨fun x h k => by simp_all⟩
 theorem noReflectionInSidelink_or_removesUplinkRule : Apart noReflectionInSidelink removesUplinkRule := ⟨fun x h k => by simp_all⟩
@@ -106,6 +109,14 @@ theorem noReflectionInSidelink_or_slDrbReleaseRemovesRules : Apart noReflectionI
 theorem noReflectionInSidelink_or_storesReflectedRule : Apart noReflectionInSidelink storesReflectedRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem noReflectionInSidelink_or_storesSidelinkRule : Apart noReflectionInSidelink storesSidelinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem noReflectionInSidelink_or_storesUplinkRule : Apart noReflectionInSidelink storesUplinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_rdiZeroChangesNoRule : Apart noReflectionWithoutHeader rdiZeroChangesNoRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_removesSidelinkRule : Apart noReflectionWithoutHeader removesSidelinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_removesUplinkRule : Apart noReflectionWithoutHeader removesUplinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_rulesStayOtherwise : Apart noReflectionWithoutHeader rulesStayOtherwise := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_slDrbReleaseRemovesRules : Apart noReflectionWithoutHeader slDrbReleaseRemovesRules := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_storesReflectedRule : Apart noReflectionWithoutHeader storesReflectedRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_storesSidelinkRule : Apart noReflectionWithoutHeader storesSidelinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
+theorem noReflectionWithoutHeader_or_storesUplinkRule : Apart noReflectionWithoutHeader storesUplinkRule := ⟨fun x h k => by simp_all [RuleCause.takesAway, RuleCause.configures, RuleCause.reflects]⟩
 theorem oneSdapPerDestination_or_oneSdapPerSession : Apart oneSdapPerDestination oneSdapPerSession := ⟨fun x h k => by simp_all⟩
 theorem plainPdu_or_pqfiIsTheFlow : Apart plainPdu pqfiIsTheFlow := ⟨fun x h k => by simp_all⟩
 theorem plainPdu_or_qfiIsTheFlow : Apart plainPdu qfiIsTheFlow := ⟨fun x h k => by simp_all⟩

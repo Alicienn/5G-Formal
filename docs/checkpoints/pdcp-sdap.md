@@ -61,3 +61,21 @@ Translated for $5.22 ($0.19 a test) by an agent that saw the vocabulary and no r
 The two tests without a cited rule at work cite nothing that our rules name: 7.1.3.2.6 only cites clauses of LTE, and 7.1.3.5.7 cites 5.12 as a whole, where our rules cite its subclauses.
 
 **The threshold.** Four clauses accepted by a reader are cited by a test (5.4.1, 5.4.2, 6.3.5, B.2.1), and six more are under a clause cited as a whole (5.12.2, 5.12.3, 5.12.5, 5.12.6.2, B.2.2.2, B.2.2.3). The tests find something in one, B.2.2.2, and it is the ambiguity above. That is 1 of 10 at most, not more than one in ten: the method stays. Ten clauses are few, and this does not show that the new question made the difference with package 1.
+
+## Repair
+
+$9.07, one new author, with the list of the readers' defects and the two kinds of disagreement with the tests, not named as tests. 750 rules in the library, 414 for this package (15 more), all proved, no open pair.
+
+- Every defect got an answer: a rule corrected or added, or a clause added to or taken from the sources of a rule. For two, part of the demand was declined, because no text states it: what the sender writes in FR and Checksum when FU is 0, and the decoding of DEFLATE beyond what the course says.
+- Looking for the same kinds in the clauses that no one had read, the author found six more, mostly rules that refused what another clause allows (a PDU stored before it is decompressed, a PDU sent again without being processed again).
+- `udcSaysReset` now obliges only after the reset procedure of 5.14.7. FR after the reset of a re-establishment is not judged: the text can be read in two ways.
+
+The same frozen translations, run again:
+
+| | Before | After |
+|---|---|---|
+| Expected courses that break no obligation | 24 of 28 | 28 of 28 |
+| Forbidden courses that break an obligation | 111 of 113 | 111 of 113 |
+| Package 1: expected, forbidden | 17 of 18, 90 of 91 | 17 of 18, 90 of 91 |
+
+This shows that the repair works on known errors, not that the rules are complete. Some new rules judge only when the course says what happened (the calculated MAC-I, the ROHC CID, the session ID, the content of a UDC block): a course that does not say it breaks nothing.

@@ -80,6 +80,26 @@ structure SdapEntityCount where
 deriving DecidableEq
 def SdapMoment.entityCounts (m : SdapMoment) : List SdapEntityCount := m.notes.filterMap fun | .serves a b => some ⟨m.after.scope.isSidelink, a, b⟩ | _ => none
 
+/-- How many SDAP entities a UE has in all.
+From: 37.324 4.2.2 -/
+structure SdapEntitiesOfUe where
+  entities : Nat
+deriving DecidableEq
+def SdapMoment.entitiesOfUe (m : SdapMoment) : List SdapEntitiesOfUe := if !m.after.atUe then [] else m.notes.filterMap fun | .amongEntities n => some ⟨n⟩ | _ => none
+
+/-- A UE may have several SDAP entities. -/
+abbrev mayHaveSeveralSdap : Rule SdapEntitiesOfUe where
+  sources := [⟨"37.324", "4.2.2"⟩]
+  strength := .may
+  actors := ["RRC"]
+  applies _ := True
+  demands x := 2 ≤ x.entities
+  respected := ⟨2⟩
+  broken := ⟨1⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def mayHaveSeveralSdap.watch : Watch mayHaveSeveralSdap where read := survey SdapMoment.entitiesOfUe
+
 /-- How an entity is configured after RRC configures something of it. -/
 def SdapMoment.setup (m : SdapMoment) : List SdapConfig :=
   let s (rules : List FlowRule) : SdapConfig := ⟨m.after.scope, m.after.atUe, m.after.bearers, m.after.default, rules⟩
@@ -192,9 +212,9 @@ abbrev noHeaderInGroupcast : Rule SdapConfig where
   broken_ok := by decide +kernel
 def noHeaderInGroupcast.watch : Watch noHeaderInGroupcast where read := survey SdapMoment.setup
 
-/-- The default DRB is always configured with UL SDAP header. -/
+/-- The default DRB is always configured with UL SDAP header (sdap-HeaderUL). -/
 abbrev defaultHasUplinkHeader : Rule SdapConfig where
-  sources := [⟨"37.324", "5.2.1"⟩]
+  sources := [⟨"38.331", "6.3.2"⟩]
   strength := .must
   actors := ["RRC"]
   applies x := x.scope = .pduSession ∧ x.default ≠ none
@@ -296,9 +316,9 @@ inductive SdapFormat where
   | sidelink
 deriving DecidableEq
 
-/-- The format of the data PDUs that an entity sends on this bearer, or receives from it. -/
+/-- The format of the data PDUs that an entity sends on this bearer, or receives from it. In groupcast and broadcast, it is the one without SDAP header, whatever is configured. -/
 def SdapEntity.format (e : SdapEntity) (sending : Bool) (bearer : Nat) : Option SdapFormat := (e.bearer bearer).map fun b =>
-  if !(if sending then b.sendHeader else b.receiveHeader) then .plain else if e.scope.isSidelink then .sidelink else if e.atUe == sending then .uplink else .downlink
+  if e.neverHeaded || !(if sending then b.sendHeader else b.receiveHeader) then .plain else if e.scope.isSidelink then .sidelink else if e.atUe == sending then .uplink else .downlink
 
 /-- A data PDU that an entity submits for an SDAP SDU of a flow.
 From: 37.324 6.2.2, 37.324 6.3 -/
@@ -312,9 +332,9 @@ def SdapMoment.sentData (m : SdapMoment) : List SentDataPdu := match m.act with
   | .sduFromAbove f s => m.submitted.filterMap fun (b, p) => (m.before.format true b).map (⟨·, f, s, p⟩)
   | _ => []
 
-/-- On a bearer without SDAP header, the data PDU consists only of a data field: the SDAP SDU. -/
+/-- On a bearer without SDAP header, and always in groupcast and broadcast of NR sidelink communication, the data PDU consists only of a data field: the SDAP SDU. It carries no QFI and no PQFI. -/
 abbrev plainPdu : Rule SentDataPdu where
-  sources := [⟨"37.324", "6.2.2.1"⟩, ⟨"37.324", "5.2.1"⟩, ⟨"37.324", "5.2.3"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩]
+  sources := [⟨"37.324", "6.2.2.1"⟩, ⟨"37.324", "5.2.1"⟩, ⟨"37.324", "5.2.3"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩, ⟨"37.324", "4.2.2"⟩, ⟨"37.324", "4.4"⟩]
   strength := .must
   actors := ["transmitting SDAP entity"]
   applies x := x.format = .plain
@@ -327,7 +347,7 @@ def plainPdu.watch : Watch plainPdu where read := survey SdapMoment.sentData
 
 /-- On a DRB with DL SDAP header, a DL data PDU is one octet with RDI, RQI and QFI, then the SDAP SDU. -/
 abbrev downlinkPdu : Rule SentDataPdu where
-  sources := [⟨"37.324", "6.2.2.2"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩]
+  sources := [⟨"37.324", "6.2.2.2"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩, ⟨"37.324", "4.2.2"⟩]
   strength := .must
   actors := ["transmitting SDAP entity"]
   applies x := x.format = .downlink
@@ -340,7 +360,7 @@ def downlinkPdu.watch : Watch downlinkPdu where read := survey SdapMoment.sentDa
 
 /-- On a DRB with UL SDAP header, an UL data PDU is one octet with D/C, R and QFI, then the SDAP SDU. -/
 abbrev uplinkPdu : Rule SentDataPdu where
-  sources := [⟨"37.324", "6.2.2.3"⟩, ⟨"37.324", "5.2.1"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩]
+  sources := [⟨"37.324", "6.2.2.3"⟩, ⟨"37.324", "5.2.1"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩, ⟨"37.324", "4.2.2"⟩]
   strength := .must
   actors := ["transmitting SDAP entity"]
   applies x := x.format = .uplink
@@ -353,7 +373,7 @@ def uplinkPdu.watch : Watch uplinkPdu where read := survey SdapMoment.sentData
 
 /-- On an SL-DRB with SDAP header, for unicast, a data PDU is one octet with D/C, R and PQFI, then the SDAP SDU. -/
 abbrev sidelinkPdu : Rule SentDataPdu where
-  sources := [⟨"37.324", "6.2.2.4"⟩, ⟨"37.324", "5.2.3"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩]
+  sources := [⟨"37.324", "6.2.2.4"⟩, ⟨"37.324", "5.2.3"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩, ⟨"37.324", "4.2.2"⟩]
   strength := .must
   actors := ["transmitting SDAP entity"]
   applies x := x.format = .sidelink
@@ -510,9 +530,9 @@ abbrev deliversFromUplink : Rule SduRetrieval where
   broken_ok := by decide +kernel
 def deliversFromUplink.watch : Watch deliversFromUplink where read := survey SdapMoment.retrieval
 
-/-- The SDU of a data PDU from an SL-DRB without SDAP header is the whole PDU, and it is delivered to upper layers. -/
+/-- The SDU of a data PDU from an SL-DRB without SDAP header, and of any in groupcast and broadcast, is the whole PDU, and it is delivered to upper layers. -/
 abbrev deliversPlainSidelink : Rule SduRetrieval where
-  sources := [⟨"37.324", "5.2.4"⟩, ⟨"37.324", "4.2.2"⟩, ⟨"37.324", "6.2.2.1"⟩, ⟨"37.324", "6.3.2"⟩]
+  sources := [⟨"37.324", "5.2.4"⟩, ⟨"37.324", "4.2.2"⟩, ⟨"37.324", "6.2.2.1"⟩, ⟨"37.324", "6.3.2"⟩, ⟨"37.324", "6.2.1"⟩]
   strength := .must
   actors := ["receiving SDAP entity"]
   applies x := x.sidelink = true ∧ x.format = some .plain
@@ -594,7 +614,7 @@ def informsNasOfRqi.watch : Watch informsNasOfRqi where read := survey SdapMomen
 
 /-- When RQI is 0, and when no DL SDAP data PDU with SDAP header is received, there is nothing to tell NAS. -/
 abbrev informsNasOnlyThen : Rule NasInformed where
-  sources := [⟨"37.324", "6.3.6"⟩, ⟨"37.324", "5.4"⟩]
+  sources := [⟨"37.324", "6.3.6"⟩, ⟨"37.324", "5.4"⟩, ⟨"37.324", "5.2.2"⟩]
   strength := .must
   actors := ["receiving SDAP entity"]
   applies x := x.rqi = false

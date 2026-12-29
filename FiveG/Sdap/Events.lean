@@ -79,7 +79,7 @@ Causes:
 What it does:
 * `submits bearer pdu`: to lower layers. `delivers sdu`: to upper layers.
 * `informsNas flow b`: it informs the NAS layer of the RQI and this QFI, or not. `keepsRule flow bearer`: the mapping rule that it has now for this flow; `none`: it has none. `exists_ b`: the entity exists or not.
-* `serves sessions entities`: it is for so many PDU sessions, MBS sessions, or pairs of destination and cast type, and each of these has so many SDAP entities.
+* `serves sessions entities`: it is for so many PDU sessions, MBS sessions, or pairs of destination and cast type, and each of these has so many SDAP entities. `amongEntities n`: the UE has so many SDAP entities in all, this one included.
 
 From: none, it gathers in one place what 37.324 says can happen to an SDAP entity
 Also: SDAP event -/
@@ -100,11 +100,12 @@ inductive SdapAct where
   | keepsRule (flow : Nat) (bearer : Option Nat)
   | exists_ (b : Bool)
   | serves (sessions entities : Nat)
+  | amongEntities (n : Nat)
 deriving DecidableEq
 
 /-- The acts that come from outside the entity. All the others are what the entity does, and belong to the last cause. -/
 def SdapAct.isCause : SdapAct → Bool
-  | .submits .. | .delivers _ | .informsNas .. | .keepsRule .. | .exists_ _ | .serves .. => false
+  | .submits .. | .delivers _ | .informsNas .. | .keepsRule .. | .exists_ _ | .serves .. | .amongEntities _ => false
   | _ => true
 
 /-! ## Acts as lines of a capture
@@ -147,11 +148,12 @@ def SdapAct.words : SdapAct → String
   | .keepsRule .. => "keeps rule"
   | .exists_ _ => "exists"
   | .serves .. => "serves"
+  | .amongEntities _ => "is among entities"
 
 def SdapAct.data : SdapAct → Octets
   | .configured c => c.data
   | .ruleConfigured a b | .serves a b => numbers [a, b]
-  | .ruleReleased a | .bearerReleased a => numbers [a]
+  | .ruleReleased a | .bearerReleased a | .amongEntities a => numbers [a]
   | .bearerAdded b => numbers b.numbers
   | .defaultIs b => numbers (optional b)
   | .sduFromAbove a o | .receives a o | .submits a o => numbers [a] ++ o
@@ -181,6 +183,7 @@ def SdapAct.ofWords (words : String) (o : Octets) : Option SdapAct :=
   | "keeps rule" => some (.keepsRule (n 0) (maybeAt 1))
   | "exists" => some (.exists_ (n 0 == 1))
   | "serves" => some (.serves (n 0) (n 1))
+  | "is among entities" => some (.amongEntities (n 0))
   | _ => none
 
 /-- The event that says this act of this entity. -/
@@ -213,6 +216,6 @@ def endMarker (flow : Nat) : Octets := [flow.toUInt8]
 
 example : ∀ a ∈ ([.configured { scope := .sidelinkUnicast, atUe := false, bearers := [⟨1, true, false, true⟩, ⟨2, false, true, false⟩], default := some 2, rules := [⟨5, 1⟩, ⟨6, 2⟩] }, .configured { bearers := [] }, .upperLayersUnseen,
     .releaseAsked, .ruleConfigured 5 1, .ruleReleased 5, .bearerAdded ⟨3, false, true, true⟩, .defaultIs none, .defaultIs (some 3), .bearerReleased 2, .sduFromAbove 5 [1, 2], .receives 1 [3], .submits 1 [4], .delivers [],
-    .informsNas 5 true, .keepsRule 5 none, .keepsRule 5 (some 1), .exists_ false, .serves 1 2] : List SdapAct), SdapAct.of "e" (say 7 0 "e" a) = some (7, a) := by decide +kernel
+    .informsNas 5 true, .keepsRule 5 none, .keepsRule 5 (some 1), .exists_ false, .serves 1 2, .amongEntities 3] : List SdapAct), SdapAct.of "e" (say 7 0 "e" a) = some (7, a) := by decide +kernel
 
 end FiveG.Sdap

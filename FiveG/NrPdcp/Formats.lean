@@ -177,6 +177,53 @@ abbrev unprotectedHasNoSession : Rule WrittenData where
   broken_ok := by decide +kernel
 def unprotectedHasNoSession.watch : Watch unprotectedHasNoSession where read := observe (atOnce Moment.writtenData)
 
+/-- The KNRP-sess ID in a PDCP Data PDU of a SLRB for unicast that needs protection. `expected`: the one of the security context of the link.
+From: 38.323 6.3.13, 33.536 5.3.3.1.5.4 -/
+structure SessionWritten where
+  expected : Nat
+  written : Nat
+deriving DecidableEq
+def Moment.sessionWritten (b : Moment) : List SessionWritten := match b.data? with
+  | some (l, _) => let c := b.before.config; if !b.before.exists_ || c.unprotected || c.securityOf l = {} then [] else
+    match b.after.session, b.writtenData.head?.bind (·.header.session) with | some n, some s => [⟨n, s⟩] | _, _ => []
+  | none => []
+
+/-- For a SLRB that needs integrity or ciphering protection, the KNRP-sess ID field carries the KNRP-sess ID of TS 33.536. -/
+abbrev protectedHasSession : Rule SessionWritten where
+  sources := [⟨"38.323", "6.3.13"⟩, ⟨"33.536", "5.3.3.1.5.4"⟩]
+  strength := .must
+  actors := ["transmitting PDCP entity", "UE"]
+  applies _ := True
+  demands x := x.written = x.expected
+  respected := ⟨77, 77⟩
+  broken := ⟨77, 0⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def protectedHasSession.watch : Watch protectedHasSession where read := observe (atOnce Moment.sessionWritten)
+
+/-- The MAC-I field of a PDCP Data PDU submitted, and the message authentication code calculated for it.
+From: 38.323 6.3.4, 38.323 5.9 -/
+structure MacWritten where
+  calculated : Octets
+  written : Octets
+deriving DecidableEq
+def Moment.macWritten (b : Moment) : List MacWritten := match b.data? with
+  | some (l, p) => let c := b.before.config; let s := c.securityOf l; if !b.before.exists_ || s.integrity.isNone || !c.hasMac s then [] else b.notes.filterMap fun | .computesMacI o => some ⟨o, macField p⟩ | _ => none
+  | none => []
+
+/-- With integrity protection, the MAC-I field carries the message authentication code calculated for the PDU. -/
+abbrev macIsCalculated : Rule MacWritten where
+  sources := [⟨"38.323", "6.3.4"⟩, ⟨"38.323", "5.9"⟩]
+  strength := .must
+  actors := ["transmitting PDCP entity", "UE"]
+  applies _ := True
+  demands x := x.written = x.calculated
+  respected := ⟨[1, 2, 3, 4], [1, 2, 3, 4]⟩
+  broken := ⟨[1, 2, 3, 4], [1, 2, 3, 5]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def macIsCalculated.watch : Watch macIsCalculated where read := observe (atOnce Moment.macWritten)
+
 /-- For an SRB of Uu, the MAC-I field is always present, integrity protection configured or not. -/
 abbrev srbAlwaysHasMac : Rule WrittenData where
   sources := [⟨"38.323", "6.3.4"⟩, ⟨"38.323", "6.1.1"⟩]
@@ -285,9 +332,9 @@ abbrev statusFormat : Rule WrittenControl where
   broken_ok := by decide +kernel
 def statusFormat.watch : Watch statusFormat where read := observe (atOnce Moment.writtenControl)
 
-/-- One for interspersed ROHC feedback has D/C, PDU type 1, four R bits and one interspersed ROHC feedback. It is for UM DRBs, AM DRBs, sidelink ones for unicast included, UM MRBs and AM MRBs. -/
+/-- One for interspersed ROHC feedback has D/C, PDU type 1, four R bits and one interspersed ROHC feedback, without a PDCP SN. It is for UM DRBs, AM DRBs, sidelink ones for unicast included, UM MRBs and AM MRBs. -/
 abbrev rohcFeedbackFormat : Rule WrittenControl where
-  sources := [⟨"38.323", "6.2.3.2"⟩, ⟨"38.323", "6.3.11"⟩, ⟨"38.323", "6.1.2"⟩, ⟨"38.323", "6.3.8"⟩]
+  sources := [⟨"38.323", "6.2.3.2"⟩, ⟨"38.323", "6.3.11"⟩, ⟨"38.323", "6.1.2"⟩, ⟨"38.323", "6.3.8"⟩, ⟨"38.323", "5.7.6.1"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.kind = some .rohcFeedback
@@ -298,9 +345,9 @@ abbrev rohcFeedbackFormat : Rule WrittenControl where
   broken_ok := by decide +kernel
 def rohcFeedbackFormat.watch : Watch rohcFeedbackFormat where read := observe (atOnce Moment.writtenControl)
 
-/-- One for EHC feedback has D/C, PDU type 2, four R bits and one EHC feedback packet: an R bit and a CID. It is for UM DRBs, AM DRBs, UM MRBs and AM MRBs. -/
+/-- One for EHC feedback has D/C, PDU type 2, four R bits and one EHC feedback packet: an R bit and a CID, without a PDCP SN. It is for UM DRBs, AM DRBs, UM MRBs and AM MRBs. -/
 abbrev ehcFeedbackFormat : Rule WrittenControl where
-  sources := [⟨"38.323", "6.2.3.3"⟩, ⟨"38.323", "A.2.1.2"⟩, ⟨"38.323", "6.1.2"⟩, ⟨"38.323", "6.3.8"⟩]
+  sources := [⟨"38.323", "6.2.3.3"⟩, ⟨"38.323", "A.2.1.2"⟩, ⟨"38.323", "6.1.2"⟩, ⟨"38.323", "6.3.8"⟩, ⟨"38.323", "5.12.6.1"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.kind = some .ehcFeedback
@@ -365,7 +412,7 @@ def controlReservedBitsZero.watch : Watch controlReservedBitsZero where read := 
 
 /-! ## What a receiver does with them -/
 
-/-- A PDCP PDU received, for what is reserved or invalid in it. `reserved`: it has a reserved PDU type or SDU type. `short`: it is too short for its fields. `session`: its KNRP-sess ID is not a valid value. `bits`: some of its R bits are 1. `judged`: everything else in it is fine, and it is a Data PDU that has to be stored.
+/-- A PDCP PDU received, for what is reserved or invalid in it. `reserved`: it has a reserved PDU type or SDU type. `short`: it is too short for its fields. `session`: its KNRP-sess ID is not a valid value. `bits`: some of its R bits are 1. `judged`: everything else in it is fine, and it is a Data PDU that has to be stored, or a Control PDU of a kind that the entity uses. The R bits are those of the PDCP header and, in the uplink with UDC, those of the UDC header.
 `discarded`: the entity discards it. `acts`: it does something because of it, as storing or delivering an SDU, or giving a feedback to a protocol.
 From: 38.323 5.10, 38.323 6.3.6 -/
 structure OddPdu where
@@ -379,9 +426,20 @@ structure OddPdu where
 deriving DecidableEq
 /-- The least that can be seen of an effect. -/
 def Moment.actsOnPdu (b : Moment) : Bool := b.notes.any fun | .delivers _ | .stores | .starts | .stops | .determines _ | .givesFeedback _ _ true | .resets _ true | .considersDelivered (_ :: _) | .considersDiscarded (_ :: _) => true | _ => false
+/-- Control PDUs of this kind are for this entity: status reports for an AM DRB, SN gap reports for a DRB, and the feedback of the protocols that it uses. -/
+def PdcpConfig.heedsControl (c : PdcpConfig) : ControlKind → Bool
+  | .status => c.amDrb
+  | .gapReport => c.bearer == .drb
+  | .rohcFeedback => c.rohcSend.isSome || (c.daps && c.targetRohcSend.isSome)
+  | .ehcFeedback => c.ehcSend
+  | .udcFeedback => c.compressesUdc
+/-- The R bits of the UDC header of a PDU received are not 0. -/
+def PdcpConfig.oddUdc (c : PdcpConfig) (link : Nat) (pdu : Octets) : Bool :=
+  let data := dataField (readHeader c c.receiveBits pdu) (c.macLength (c.securityOf link)) pdu
+  !c.atUe && c.udc.isSome && !isControl c pdu && !isSdapControl c false data && (readUdc (data.drop (sdapLength c false data))).any (·.reserved != 0)
 def Moment.oddPdus (b : Moment) : List OddPdu := match b.act with
   | .receives l p => if !b.before.canReceive then [] else let c := b.before.config
-    let x : OddPdu := { reserved := reservedValue c p, short := tooShort c l p, session := b.notes.contains .sessionUnknown, bits := withoutReserved c c.receiveBits p != p, judged := b.reception.any fun d => !d.fails && !d.old, discarded := b.notes.contains .discards, acts := b.actsOnPdu }
+    let x : OddPdu := { reserved := reservedValue c p, short := tooShort c l p, session := b.notes.contains .sessionUnknown, bits := withoutReserved c c.receiveBits p != p || c.oddUdc l p, judged := if isControl c p then (controlKind p).any c.heedsControl else b.reception.any fun d => !d.fails && !d.old, discarded := b.notes.contains .discards, acts := b.actsOnPdu }
     if x.reserved || x.short || x.session || x.bits then [x] else []
   | _ => []
 
@@ -411,7 +469,7 @@ abbrev discardsInvalidValues : Rule OddPdu where
   broken_ok := by decide +kernel
 def discardsInvalidValues.watch : Watch discardsInvalidValues where read := observe (atOnce Moment.oddPdus)
 
-/-- Reserved bits are ignored by the receiver: they are no reason to discard a PDU. -/
+/-- Reserved bits are ignored by the receiver: those of a Data PDU, of a Control PDU or of the UDC header are no reason to discard the PDU. -/
 abbrev ignoresReservedBits : Rule OddPdu where
   sources := [⟨"38.323", "6.3.6"⟩]
   strength := .must
@@ -427,7 +485,7 @@ def ignoresReservedBits.watch : Watch ignoresReservedBits where read := observe 
 /-! ## Ciphering and integrity protection -/
 
 /-- How ciphering or integrity protection is applied to a PDU submitted or, reversed, to one received. `sending`: which of the two. `link`: the PDU goes to the target cell (DAPS) or not, so `configured` is the algorithm and key of the right cell. `active`: the function is activated, not suspended. `control`: a PDCP Control PDU.
-`command`: it carries a Direct Security Mode Command message. `sn`: its SN. `count`: the COUNT associated with its SDU, or RCVD_COUNT, when it is known. `length`, `header`, `sdap`, `mac`: the octets of the PDU, of its header, of what comes first in the Data field and is not ciphered (the SDAP header or an SDAP Control PDU), and of the MAC-I. `rekeyed`: for a sidelink bearer, the entity was re-established. `use`: what goes into the algorithm; `none`: it is not applied.
+`command`: it carries a Direct Security Mode Command message. `same`: it is a PDU that was submitted before, already protected: a copy for another link, or for a data recovery. `sn`: its SN. `count`: the COUNT associated with its SDU, or RCVD_COUNT, when it is known. `length`, `header`, `sdap`, `mac`: the octets of the PDU, of its header, of what comes first in the Data field and is not ciphered (the SDAP header or an SDAP Control PDU), and of the MAC-I. `rekeyed`: for a sidelink bearer, the entity was re-established. `use`: what goes into the algorithm; `none`: it is not applied.
 From: 38.323 5.8, 38.323 5.9 -/
 structure SecurityApplied where
   config : PdcpConfig
@@ -437,6 +495,7 @@ structure SecurityApplied where
   active : Bool := true
   control : Bool := false
   command : Bool := false
+  same : Bool := false
   sn : Nat := 5
   count : Option Nat := some 5
   length : Nat := 12
@@ -452,7 +511,7 @@ def Moment.securityApplied (b : Moment) : List SecurityApplied :=
     | .protects s u => if s ≠ .ciphering ∧ s ≠ .integrity then none else
       let c := b.before.config; let e := b.before; let k := c.securityOf l; let bits := if sending then c.sendBits else c.receiveBits; let h := readHeader c bits p; let mac := c.macLength k
       some { config := c, step := s, sending := sending, configured := if s = .ciphering then k.ciphering else k.integrity, active := if s = .ciphering then e.ciphering || b.after.ciphering else e.integrity || b.after.integrity, control := isControl c p,
-             command := sending && b.as_.sdu.any (·.facts.securityCommand), sn := h.sn, count := if sending then b.as_.sdu.bind fun g => (b.after.tx.find g.id).bind (·.count) else b.reception.bind fun d => if d.count < 0 then none else some d.count.toNat,
+             command := sending && b.as_.sdu.any (·.facts.securityCommand), same := sending && (b.as_.origin = .copy || (b.as_.origin = .again && b.before.tx.why = .recovery)), sn := h.sn, count := if sending then b.as_.sdu.bind fun g => (b.after.tx.find g.id).bind (·.count) else b.reception.bind fun d => if d.count < 0 then none else some d.count.toNat,
              length := p.length, header := h.length, sdap := sdapLength c sending (dataField h mac p), mac := mac, rekeyed := e.rekeyed && c.bearer.isSidelink, use := u }
     | _ => none
   match b.act with
@@ -460,14 +519,14 @@ def Moment.securityApplied (b : Moment) : List SecurityApplied :=
   | .receives l p => if invalidPdu b.before.config l p || !b.before.canReceive then [] else make false l p
   | _ => []
 
-/-- Neither function is for these bearers: MRBs and sidelink SRB4. -/
-def SecurityApplied.never (x : SecurityApplied) : Bool := x.config.bearer == .mrb || x.config.bearer == .slSrb4
+/-- Neither function is for these bearers: MRBs, sidelink SRB4, and sidelink DRBs for groupcast and broadcast, because both functions are activated for a PC5 unicast link. -/
+def SecurityApplied.never (x : SecurityApplied) : Bool := x.config.bearer == .mrb || x.config.bearer == .slSrb4 || (x.config.bearer == .slDrb && x.config.scope != .unicast)
 /-- It is applied, to a PDU to which it can be. When it is applied to another, another rule says so. -/
 def SecurityApplied.applied (x : SecurityApplied) : Bool :=
-  x.use.isSome && !x.control && !x.never && x.active && x.configured.isSome && (x.step == .integrity || !(x.config.bearer == .slSrb0 || x.command && x.config.bearer.isSidelink))
-/-- Its function has to be applied to the PDU. Ciphering is not activated for sidelink SRB0, nor applied to a Direct Security Mode Command message; in the sidelink, both are for PC5 unicast links. -/
+  x.use.isSome && !x.control && !x.never && x.active && x.configured.isSome && x.config.bearer != .slSrb0 && (x.step == .integrity || !(x.command && x.config.bearer.isSidelink))
+/-- Its function has to be applied to the PDU. Ciphering is not activated for sidelink SRB0, nor applied to a Direct Security Mode Command message; in the sidelink, both are for PC5 unicast links. A PDU received on sidelink SRB1 may carry this message, and the course does not say so: its deciphering is not judged. -/
 def SecurityApplied.needed (x : SecurityApplied) : Bool :=
-  !x.control && !x.never && !x.config.plainSidelink && x.active && x.configured.isSome && (x.step == .integrity || !x.command)
+  !x.control && !x.same && !x.never && !x.config.plainSidelink && x.active && x.configured.isSome && (x.step == .integrity || !x.command && (x.sending || x.config.bearer != .slSrb1))
 
 /-- When security is activated and not suspended, ciphering or deciphering is applied to all PDCP Data PDUs of the bearer; not, in the sidelink, to one that carries a Direct Security Mode Command message. -/
 abbrev cipheringApplied : Rule SecurityApplied where
@@ -521,7 +580,7 @@ abbrev controlNotProtected : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def controlNotProtected.watch : Watch controlNotProtected where read := observe (atOnce Moment.securityApplied)
 
-/-- Ciphering and deciphering are not applied to MRBs and sidelink SRB4. -/
+/-- Ciphering and deciphering are not applied to MRBs and sidelink SRB4, nor to sidelink DRBs for groupcast and broadcast: in the sidelink, ciphering is activated for a PC5 unicast link. -/
 abbrev someBearersNotCiphered : Rule SecurityApplied where
   sources := [⟨"38.323", "5.8"⟩]
   strength := .must
@@ -534,7 +593,7 @@ abbrev someBearersNotCiphered : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def someBearersNotCiphered.watch : Watch someBearersNotCiphered where read := observe (atOnce Moment.securityApplied)
 
-/-- Integrity protection and verification are not applied to MRBs and sidelink SRB4. -/
+/-- Integrity protection and verification are not applied to MRBs and sidelink SRB4, nor to sidelink DRBs for groupcast and broadcast: they are for sidelink DRBs for unicast. -/
 abbrev someBearersNotProtected : Rule SecurityApplied where
   sources := [⟨"38.323", "5.9"⟩]
   strength := .must
@@ -559,6 +618,19 @@ abbrev sidelinkSrb0NotCiphered : Rule SecurityApplied where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def sidelinkSrb0NotCiphered.watch : Watch sidelinkSrb0NotCiphered where read := observe (atOnce Moment.securityApplied)
+
+/-- Integrity protection is applied to sidelink SRB1, SRB2 and SRB3: not to sidelink SRB0, whose PDCP Data PDU has no MAC-I. -/
+abbrev sidelinkSrb0NotProtected : Rule SecurityApplied where
+  sources := [⟨"38.323", "5.9"⟩, ⟨"38.323", "6.2.2.4"⟩]
+  strength := .must
+  actors := ["PDCP entity"]
+  applies x := x.step = .integrity ∧ x.config.bearer = .slSrb0
+  demands x := x.use = none
+  respected := { config := { bearer := .slSrb0 }, step := .integrity, use := none }
+  broken := { config := { bearer := .slSrb0 }, step := .integrity, use := some ⟨⟨1, 1⟩, .nrpik, 5, 0, 0, 0, 12⟩ }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sidelinkSrb0NotProtected.watch : Watch sidelinkSrb0NotProtected where read := observe (atOnce Moment.securityApplied)
 
 /-- In the sidelink, a PDCP Data PDU that carries a Direct Security Mode Command message is not ciphered. -/
 abbrev securityCommandNotCiphered : Rule SecurityApplied where
@@ -599,9 +671,9 @@ abbrev usesConfiguredAlgorithm : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def usesConfiguredAlgorithm.watch : Watch usesConfiguredAlgorithm where read := observe (atOnce Moment.securityApplied)
 
-/-- The COUNT that goes into the algorithm is the one associated with the PDU: its last bits are the SN of the PDU. -/
+/-- The COUNT that goes into the algorithm is the one associated with the PDU: its last bits are the SN of the PDU. It is the one of the SDU, compressed or not, also when the SDU is submitted again after a re-establishment or for uplink data switching. -/
 abbrev usesCount : Rule SecurityApplied where
-  sources := [⟨"38.323", "5.8"⟩, ⟨"38.323", "5.9"⟩, ⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.2.2.1"⟩, ⟨"38.323", "6.3.5"⟩]
+  sources := [⟨"38.323", "5.8"⟩, ⟨"38.323", "5.9"⟩, ⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.2.2.1"⟩, ⟨"38.323", "6.3.5"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.13"⟩, ⟨"38.323", "5.7.4"⟩, ⟨"38.323", "5.12.4"⟩, ⟨"38.323", "5.14.4"⟩]
   strength := .must
   actors := ["PDCP entity"]
   applies x := x.applied = true
@@ -697,13 +769,13 @@ abbrev u2uBearerInput : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def u2uBearerInput.watch : Watch u2uBearerInput where read := observe (atOnce Moment.securityApplied)
 
-/-- For the signalling of a PC5 unicast link, DIRECTION is 1 for what the UE that sent the Direct Security Mode Command transmits, and 0 otherwise. -/
+/-- For a PC5 unicast link, DIRECTION is 1 for the signalling that the UE that sent the Direct Security Mode Command transmits, and 0 otherwise: for the signalling of the other UE, and for the sidelink DRBs. -/
 abbrev sidelinkDirection : Rule SecurityApplied where
   sources := [⟨"38.323", "5.8"⟩, ⟨"38.323", "5.9"⟩, ⟨"33.536", "5.3.3.1.5.2"⟩, ⟨"33.536", "5.3.3.1.5.3"⟩]
   strength := .must
   actors := ["PDCP entity"]
-  applies x := x.applied = true ∧ x.config.bearer.isSidelink = true ∧ x.config.bearer.isSrb = true
-  demands x := ∀ u ∈ x.use, u.direction = if x.config.sentSecurityCommand = x.sending then 1 else 0
+  applies x := x.applied = true ∧ x.config.bearer.isSidelink = true
+  demands x := ∀ u ∈ x.use, u.direction = if x.config.bearer.isSrb = true ∧ x.config.sentSecurityCommand = x.sending then 1 else 0
   respected := { config := { bearer := .slSrb1, identity := 37, sentSecurityCommand := true }, step := .integrity, use := some ⟨⟨1, 1⟩, .nrpik, 5, 5, 1, 0, 12⟩ }
   broken := { config := { bearer := .slSrb1, identity := 37, sentSecurityCommand := true }, step := .integrity, use := some ⟨⟨1, 1⟩, .nrpik, 5, 5, 0, 0, 12⟩ }
   respected_ok := by decide +kernel

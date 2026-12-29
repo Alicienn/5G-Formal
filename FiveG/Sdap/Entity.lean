@@ -35,12 +35,14 @@ def readSdap (pdu : Octets) : Option SdapHeader := match pdu with
   | [] => none
   | _ :: r => some ⟨bitsAt pdu 0 1, bitsAt pdu 1 1, bitsAt pdu 2 6, r⟩
 
+/-- For groupcast or broadcast of NR sidelink communication: 37.324 6.2.1 knows no SDAP header there, whatever is configured. -/
+def SdapEntity.neverHeaded (e : SdapEntity) : Bool := e.scope == .sidelinkGroupcast || e.scope == .sidelinkBroadcast
 /-- What it sends has a D/C bit: in the uplink and in the sidelink, not in the downlink. The first bit of the downlink header is RDI. -/
 def SdapEntity.sendsDc (e : SdapEntity) : Bool := e.atUe || e.scope.isSidelink
 /-- The PDU that it submits on this bearer is a Control PDU. -/
-def SdapEntity.sendsControl (e : SdapEntity) (bearer : Nat) (pdu : Octets) : Bool := e.sendsDc && ((e.bearer bearer).any (·.sendHeader)) && bitsAt pdu 0 1 == 0
+def SdapEntity.sendsControl (e : SdapEntity) (bearer : Nat) (pdu : Octets) : Bool := e.sendsDc && !e.neverHeaded && ((e.bearer bearer).any (·.sendHeader)) && bitsAt pdu 0 1 == 0
 /-- The PDU that it receives from this bearer is a Control PDU. -/
-def SdapEntity.receivesControl (e : SdapEntity) (bearer : Nat) (pdu : Octets) : Bool := (!e.atUe || e.scope.isSidelink) && ((e.bearer bearer).any (·.receiveHeader)) && bitsAt pdu 0 1 == 0
+def SdapEntity.receivesControl (e : SdapEntity) (bearer : Nat) (pdu : Octets) : Bool := (!e.atUe || e.scope.isSidelink) && !e.neverHeaded && ((e.bearer bearer).any (·.receiveHeader)) && bitsAt pdu 0 1 == 0
 
 /-- The header of a DL SDAP Data PDU received by a UE, if it has one. -/
 def SdapEntity.downlinkHeader (e : SdapEntity) (bearer : Nat) (pdu : Octets) : Option SdapHeader :=

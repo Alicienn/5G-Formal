@@ -9,7 +9,7 @@ def bare (id : Nat) : SdapBearer := { id := id }
 
 /-- A PDU session with a default DRB and a DRB without SDAP header: SDUs of flows with and without rule; RRC configures, changes and releases rules, and releases a DRB. -/
 def uplinkScenario : List Event :=
-  story 1 "UE session 5" [.configured { bearers := [headed 1, bare 2, headed 3], default := some 1, rules := [⟨6, 2⟩, ⟨7, 2⟩] }, .exists_ true, .serves 1 1,
+  story 1 "UE session 5" [.configured { bearers := [headed 1, bare 2, headed 3], default := some 1, rules := [⟨6, 2⟩, ⟨7, 2⟩] }, .exists_ true, .serves 1 1, .amongEntities 2,
     .sduFromAbove 9 [1, 2], .submits 1 (ulPdu 9 [1, 2]), .sduFromAbove 6 [3], .submits 2 [3],
     .ruleConfigured 9 3, .submits 1 (endMarker 9), .keepsRule 9 (some 3), .keepsRule 6 (some 2), .exists_ true, .sduFromAbove 9 [4], .submits 3 (ulPdu 9 [4]),
     .ruleConfigured 9 2, .submits 3 (endMarker 9), .keepsRule 9 (some 2), .ruleConfigured 9 3, .keepsRule 9 (some 3), .ruleConfigured 9 3, .ruleReleased 9, .keepsRule 9 none, .sduFromAbove 9 [5], .submits 1 (ulPdu 9 [5]),
@@ -20,7 +20,7 @@ def uplinkSubject : Subject where
   title := "SDAP: uplink"
   members := [⟨storesUplinkRule.watch⟩, ⟨removesUplinkRule.watch⟩, ⟨drbReleaseRemovesRules.watch⟩, ⟨rulesStayOtherwise.watch⟩, ⟨markerUplinkRuleOnDefault.watch⟩, ⟨markerUplinkRuleOnOldBearer.watch⟩,
     ⟨markerOnlyThen.watch⟩, ⟨markerIsOneOctet.watch⟩, ⟨markerReservedBitIsZero.watch⟩, ⟨establishesSdap.watch⟩, ⟨establishesSdapOnlyThen.watch⟩, ⟨releasesSdap.watch⟩,
-    ⟨keepsSdapOtherwise.watch⟩, ⟨oneSdapPerSession.watch⟩, ⟨oneBearerPerFlow.watch⟩, ⟨mayShareBearer.watch⟩, ⟨othersUseNoMrb.watch⟩, ⟨defaultHasUplinkHeader.watch⟩,
+    ⟨keepsSdapOtherwise.watch⟩, ⟨oneSdapPerSession.watch⟩, ⟨mayHaveSeveralSdap.watch⟩, ⟨oneBearerPerFlow.watch⟩, ⟨mayShareBearer.watch⟩, ⟨othersUseNoMrb.watch⟩, ⟨defaultHasUplinkHeader.watch⟩,
     ⟨submitsEachSdu.watch⟩, ⟨unruledGoesToDefaultDrb.watch⟩, ⟨ruledGoesToItsDrb.watch⟩, ⟨plainPdu.watch⟩, ⟨uplinkPdu.watch⟩, ⟨dcTellsData.watch⟩,
     ⟨reservedBitIsZero.watch⟩, ⟨qfiIsTheFlow.watch⟩, ⟨dataOnlyForSdus.watch⟩]
   scenario := uplinkScenario
@@ -29,12 +29,12 @@ def uplinkSubject : Subject where
 /-- DL PDUs with each value of RDI and RQI, from a DRB with SDAP header and from one without; the same bearers seen from the network. -/
 def downlinkScenario : List Event :=
   story 1 "UE session 5" [.configured { bearers := [headed 1, bare 2, headed 3], default := some 1 }, .receives 3 (dlPdu false true 9 [1]), .informsNas 9 true, .keepsRule 9 none, .delivers [1], .receives 3 (dlPdu true false 9 [2]), .submits 1 (endMarker 9), .keepsRule 9 (some 3), .informsNas 9 false, .delivers [2],
-    .sduFromAbove 9 [3], .submits 3 (ulPdu 9 [3]), .receives 1 (dlPdu true false 9 [4]), .submits 3 (endMarker 9), .keepsRule 9 (some 1), .keepsRule 8 none, .delivers [4], .receives 1 (dlPdu true false 9 [4]), .delivers [4], .receives 2 [5, 6], .delivers [5, 6]]
+    .sduFromAbove 9 [3], .submits 3 (ulPdu 9 [3]), .receives 1 (dlPdu true false 9 [4]), .submits 3 (endMarker 9), .keepsRule 9 (some 1), .keepsRule 8 none, .delivers [4], .receives 1 (dlPdu true false 9 [4]), .delivers [4], .receives 2 [5, 6], .keepsRule 9 (some 1), .delivers [5, 6]]
   ++ story 101 "gNB session 5" [.configured { atUe := false, bearers := [headed 1, bare 2], default := some 1 }, .sduFromAbove 9 [1], .submits 1 (dlPdu true false 9 [1]), .receives 1 (ulPdu 9 [2]), .delivers [2], .receives 1 (0xc9 :: [2]), .delivers [2], .receives 1 (endMarker 9), .receives 2 [3], .delivers [3]]
 
 def downlinkSubject : Subject where
   title := "SDAP: downlink and reflective mapping"
-  members := [⟨storesReflectedRule.watch⟩, ⟨rdiZeroChangesNoRule.watch⟩, ⟨rulesStayOtherwise.watch⟩, ⟨markerReflectionOnDefault.watch⟩, ⟨markerReflectionOnOldBearer.watch⟩, ⟨markerOnlyThen.watch⟩,
+  members := [⟨storesReflectedRule.watch⟩, ⟨rdiZeroChangesNoRule.watch⟩, ⟨noReflectionWithoutHeader.watch⟩, ⟨rulesStayOtherwise.watch⟩, ⟨markerReflectionOnDefault.watch⟩, ⟨markerReflectionOnOldBearer.watch⟩, ⟨markerOnlyThen.watch⟩,
     ⟨markerIsOneOctet.watch⟩, ⟨markerReservedBitIsZero.watch⟩, ⟨oneBearerPerFlow.watch⟩, ⟨othersUseNoMrb.watch⟩, ⟨defaultHasUplinkHeader.watch⟩, ⟨submitsEachSdu.watch⟩,
     ⟨ruledGoesToItsDrb.watch⟩, ⟨downlinkPdu.watch⟩, ⟨uplinkPdu.watch⟩, ⟨dcTellsData.watch⟩, ⟨reservedBitIsZero.watch⟩, ⟨qfiIsTheFlow.watch⟩,
     ⟨dataOnlyForSdus.watch⟩, ⟨deliversPlain.watch⟩, ⟨deliversFromDownlink.watch⟩, ⟨deliversFromUplink.watch⟩, ⟨ignoresReservedBit.watch⟩, ⟨deliversOnlyData.watch⟩,
