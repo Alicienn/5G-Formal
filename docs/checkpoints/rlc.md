@@ -7,6 +7,8 @@ Protocol, written on 2026-12-29 before any rule. Results go below the line at th
 - **Readers**: new Opus 5.6 agents, several related clauses each, one planted error in each clause. One repair, one more reading of what changed. What is still refused stays refused.
 - **Checkpoint**: as in `docs/plan.md`, with all 18 official tests. The translator gets the tests, the types and the event vocabulary, not the rules. Translations are frozen (SHA-256 here) before they are run against the rules.
 - **Cost**: tokens of the agents at list price, for writing and reading, and apart for the checkpoint. Marks to compare with: $1.20 per clause in trial 1, $0.25 to $0.50 wanted.
+- **Cost by phase** (asked by the owner, added before any rule): writing, first reading, repair, second reading, translation of tests, repair after the checkpoint, each priced apart, to see which could go to a cheaper model.
+- **Sonnet 5.6 as a reader** (same request): the packets of trial 1 with known errors are read again by Sonnet, two readers each, same prompt. 24.560 5.12.2.3.2 is left out, because one reading of it was stopped by a safety filter: 9 clauses, 21 errors remain. Compared with Opus on the same 9 clauses: errors found, right rules refused, price. Sonnet takes over readings only if it finds as many errors to within one reading in twenty and refuses no more than one right rule in fifty.
 - **Closed books**: at the end, the transcripts of author and readers are searched for 38.523, 38.508 and 38.509.
 
 Prompt of the author:
