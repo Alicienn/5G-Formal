@@ -1,34 +1,9 @@
-import FiveG.Ngap.State
+import FiveG.Ngap.InterfaceTables
 
-/-! The messages of PDU session management, of UE context management, of UE mobility management and of the transport of NAS messages (38.413 9.2.1, 9.2.2, 9.2.3, 9.2.5), and who sends them. -/
+/-! The messages of NGAP: the tables of PDU session management, of UE context management, of UE mobility management and of the transport of NAS messages (38.413 9.2.1, 9.2.2, 9.2.3, 9.2.5), and for all of them who sends what, and what a message is made of. -/
 namespace FiveG.Ngap
 
 /-! ## The tables of 9.2.1, 9.2.2, 9.2.3 and 9.2.5 -/
-
-/-- A row of the table of a message. `path`: the IE, or the list and then the IE in each of its items; a CHOICE by its name, and then what is in one of its alternatives by the alternative and the IE. `mandatory`: M, or a list with range 1. `criticality`: the Assigned Criticality, `none` when it is "-". `isList`: a list of PDU sessions, with 1 to 256 items.
-From: 38.413 9.1 -/
-structure IeRow where
-  path : List String
-  mandatory : Bool
-  criticality : Option IeCriticality
-  isList : Bool := false
-deriving DecidableEq
-
-/-- The table of a message, with its direction.
-From: 38.413 9.2.1, 38.413 9.2.2, 38.413 9.2.3, 38.413 9.2.5 -/
-structure MessageTable where
-  name : String
-  source : String
-  target : String
-  rows : List IeRow
-deriving DecidableEq
-
-def must_ (name : String) (c : IeCriticality) : IeRow := ⟨[name], true, some c, false⟩
-def may_ (name : String) (c : IeCriticality) : IeRow := ⟨[name], false, some c, false⟩
-/-- A list of PDU sessions whose items have a PDU Session ID and this transfer. -/
-def sessions_ (name transfer : String) (mandatory : Bool) (c : IeCriticality) : List IeRow := [⟨[name], mandatory, some c, true⟩, ⟨[name, "PDU Session ID"], true, none, false⟩, ⟨[name, transfer], true, none, false⟩]
-/-- The Message Type and the two identifiers of the UE. -/
-def heads_ (type ids : IeCriticality) : List IeRow := [must_ "Message Type" type, must_ "AMF UE NGAP ID" ids, must_ "RAN UE NGAP ID" ids]
 
 def setupRequestTable : MessageTable := ⟨"PDU SESSION RESOURCE SETUP REQUEST", "AMF", "NG-RAN node",
   heads_ .reject .reject ++ [may_ "RAN Paging Priority" .ignore, may_ "NAS-PDU" .reject] ++ sessions_ "PDU Session Resource Setup Request List" "PDU Session Resource Setup Request Transfer" true .reject ++
@@ -213,31 +188,12 @@ def handoverSuccessTable : MessageTable := ⟨"HANDOVER SUCCESS", "AMF", "NG-RAN
 def uplinkEarlyStatusTable : MessageTable := ⟨"UPLINK RAN EARLY STATUS TRANSFER", "NG-RAN node", "AMF", heads_ .reject .reject ++ [must_ "Early Status Transfer Transparent Container" .reject]⟩
 def downlinkEarlyStatusTable : MessageTable := ⟨"DOWNLINK RAN EARLY STATUS TRANSFER", "AMF", "NG-RAN node", heads_ .ignore .reject ++ [must_ "Early Status Transfer Transparent Container" .reject]⟩
 
-/-- The CHOICEs of these messages, with their alternatives: one of them is written, without the CHOICE. -/
-def choices : List (String × List String) := [("UE NGAP IDs", ["UE NGAP ID pair", "AMF UE NGAP ID"]), ("5GC Action", ["HLCom Activate", "HLCom Deactivate"])]
-
 def messageTables : List MessageTable := [setupRequestTable, setupResponseTable, releaseCommandTable, releaseResponseTable, modifyRequestTable, modifyResponseTable, notifyTable, modifyIndicationTable, modifyConfirmTable,
   contextSetupRequestTable, contextSetupResponseTable, contextSetupFailureTable, contextReleaseRequestTable, contextReleaseCommandTable, contextReleaseCompleteTable, contextModificationRequestTable, contextModificationResponseTable, contextModificationFailureTable,
   inactiveTransitionReportTable, connectionEstablishmentTable, amfCpRelocationTable, ranCpRelocationTable, retrieveUeInformationTable, ueInformationTransferTable, contextSuspendRequestTable, contextSuspendResponseTable, contextSuspendFailureTable,
   contextResumeRequestTable, contextResumeResponseTable, contextResumeFailureTable, mtHandlingRequestTable, mtHandlingResponseTable, mtHandlingFailureTable, ranPagingRequestTable,
   handoverRequiredTable, handoverCommandTable, handoverPreparationFailureTable, handoverRequestTable, handoverRequestAcknowledgeTable, handoverFailureTable, handoverNotifyTable, pathSwitchRequestTable, pathSwitchAcknowledgeTable, pathSwitchFailureTable,
-  handoverCancelTable, handoverCancelAcknowledgeTable, uplinkStatusTable, downlinkStatusTable, handoverSuccessTable, uplinkEarlyStatusTable, downlinkEarlyStatusTable, initialUeTable, downlinkNasTable, uplinkNasTable, nonDeliveryTable, rerouteTable]
-
-/-- The names under which an IE can be there: those of the alternatives, for a CHOICE. -/
-def writtenAs (name : String) : List String := (choices.lookup name).getD [name]
-/-- What is in each item of a list, or in an alternative of a CHOICE that is there. -/
-def inside (l : List Ie) (name : String) : List (List Ie) := if choices.any (·.2.contains name) then (l.filter (·.name == name)).map (·.parts) else itemsIn l name
-/-- The IE is there: in the message, or in every item of the list. The Message Type is the name of the message. -/
-def IeRow.isIn (r : IeRow) (l : List Ie) : Bool := match r.path with
-  | ["Message Type"] => true
-  | [x] => (writtenAs x).any (has l)
-  | [x, y] => (inside l x).all (has · y)
-  | _ => false
-/-- How many times it is there, at most in one item. -/
-def IeRow.times (r : IeRow) (l : List Ie) : Nat := match r.path with
-  | [x] => l.countP fun i => (writtenAs x).contains i.name
-  | [x, y] => ((inside l x).map fun i => i.countP (·.name == y)).foldl max 0
-  | _ => 0
+  handoverCancelTable, handoverCancelAcknowledgeTable, uplinkStatusTable, downlinkStatusTable, handoverSuccessTable, uplinkEarlyStatusTable, downlinkEarlyStatusTable, initialUeTable, downlinkNasTable, uplinkNasTable, nonDeliveryTable, rerouteTable] ++ interfaceTables
 
 /-! ## Examples of messages -/
 
@@ -263,17 +219,34 @@ def allMessageClauses : List Source := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", 
   ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.4"⟩, ⟨"38.413", "9.2.2.5"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.10"⟩, ⟨"38.413", "9.2.2.11"⟩, ⟨"38.413", "9.2.2.12"⟩,
   ⟨"38.413", "9.2.2.13"⟩, ⟨"38.413", "9.2.2.14"⟩, ⟨"38.413", "9.2.2.15"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.22"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩, ⟨"38.413", "9.2.2.25"⟩,
   ⟨"38.413", "9.2.3.1"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.7"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.3.11"⟩, ⟨"38.413", "9.2.3.12"⟩, ⟨"38.413", "9.2.3.13"⟩, ⟨"38.413", "9.2.3.14"⟩, ⟨"38.413", "9.2.3.15"⟩, ⟨"38.413", "9.2.3.16"⟩, ⟨"38.413", "9.2.3.17"⟩,
-  ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.4"⟩, ⟨"38.413", "9.2.5.5"⟩]
+  ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.4"⟩, ⟨"38.413", "9.2.5.5"⟩,
+  ⟨"38.413", "9.2.4.1"⟩, ⟨"38.413", "9.2.4.2"⟩, ⟨"38.413", "9.2.6.1"⟩, ⟨"38.413", "9.2.6.2"⟩, ⟨"38.413", "9.2.6.3"⟩, ⟨"38.413", "9.2.6.4"⟩, ⟨"38.413", "9.2.6.5"⟩, ⟨"38.413", "9.2.6.6"⟩, ⟨"38.413", "9.2.6.7"⟩,
+  ⟨"38.413", "9.2.6.8"⟩, ⟨"38.413", "9.2.6.9"⟩, ⟨"38.413", "9.2.6.10"⟩, ⟨"38.413", "9.2.6.11"⟩, ⟨"38.413", "9.2.6.12"⟩, ⟨"38.413", "9.2.6.13"⟩, ⟨"38.413", "9.2.6.14"⟩, ⟨"38.413", "9.2.6.15"⟩, ⟨"38.413", "9.2.6.16"⟩,
+  ⟨"38.413", "9.2.6.17"⟩, ⟨"38.413", "9.2.6.18"⟩, ⟨"38.413", "9.2.7.1"⟩, ⟨"38.413", "9.2.7.2"⟩, ⟨"38.413", "9.2.8.1"⟩, ⟨"38.413", "9.2.8.2"⟩, ⟨"38.413", "9.2.8.3"⟩, ⟨"38.413", "9.2.8.4"⟩, ⟨"38.413", "9.2.8.5"⟩,
+  ⟨"38.413", "9.2.8.6"⟩, ⟨"38.413", "9.2.9.1"⟩, ⟨"38.413", "9.2.9.2"⟩, ⟨"38.413", "9.2.9.3"⟩, ⟨"38.413", "9.2.9.4"⟩, ⟨"38.413", "9.2.10.1"⟩, ⟨"38.413", "9.2.10.2"⟩, ⟨"38.413", "9.2.10.3"⟩, ⟨"38.413", "9.2.10.4"⟩,
+  ⟨"38.413", "9.2.11.1"⟩, ⟨"38.413", "9.2.11.2"⟩, ⟨"38.413", "9.2.11.3"⟩, ⟨"38.413", "9.2.12.1"⟩, ⟨"38.413", "9.2.13.1"⟩, ⟨"38.413", "9.2.13.2"⟩, ⟨"38.413", "9.2.13.3"⟩, ⟨"38.413", "9.2.13.4"⟩, ⟨"38.413", "9.2.13.5"⟩,
+  ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.15.1"⟩, ⟨"38.413", "9.2.15.2"⟩, ⟨"38.413", "9.2.16.1"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.4"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩,
+  ⟨"38.413", "9.2.16.7"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.9"⟩, ⟨"38.413", "9.2.16.10"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.1"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩,
+  ⟨"38.413", "9.2.17.4"⟩, ⟨"38.413", "9.2.17.5"⟩, ⟨"38.413", "9.2.17.6"⟩, ⟨"38.413", "9.2.17.7"⟩, ⟨"38.413", "9.2.17.8"⟩, ⟨"38.413", "9.2.17.9"⟩, ⟨"38.413", "9.2.17.10"⟩, ⟨"38.413", "9.2.17.11"⟩, ⟨"38.413", "9.2.17.12"⟩,
+  ⟨"38.413", "9.2.17.13"⟩, ⟨"38.413", "9.2.18.1"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩, ⟨"38.413", "9.2.18.4"⟩]
 
-/-- Each message goes in its direction: a node of the kind that initiates the procedure, or responds, sends it to a node of the other kind. -/
+/-- The messages that pass between an NG-RAN node and the AIOTF, for A-IoT, as they do between an NG-RAN node and the AMF. -/
+def alsoWithAiotf : List String := ["NG SETUP REQUEST", "NG SETUP RESPONSE", "NG SETUP FAILURE", "RAN CONFIGURATION UPDATE", "RAN CONFIGURATION UPDATE ACKNOWLEDGE", "RAN CONFIGURATION UPDATE FAILURE", "NG RESET", "NG RESET ACKNOWLEDGE", "ERROR INDICATION"]
+/-- Who can send this message to whom. -/
+def MessageTable.directions (t : MessageTable) : List (String × String) :=
+  let ways := (t.source, t.target) :: if sentByBoth.contains t.name then [(t.target, t.source)] else []
+  let aiotf (x : String) := if x == "AMF" then "AIOTF" else x
+  ways ++ if alsoWithAiotf.contains t.name then ways.map fun (a, b) => (aiotf a, aiotf b) else []
+
+/-- Each message goes in its direction: a node of the kind that initiates the procedure, or responds, sends it to a node of the other kind. NG RESET, its acknowledgement and ERROR INDICATION go both ways. NG Setup, RAN Configuration Update, NG Reset and Error Indication are also executed between an NG-RAN node that supports A-IoT and the AIOTF. -/
 abbrev sentInItsDirection : Rule Passage where
   sources := allMessageClauses ++ [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.7.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.3.9.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.14.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.3"⟩,
     ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.3.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.2"⟩, ⟨"38.413", "8.4.6.2"⟩, ⟨"38.413", "8.4.7.2"⟩, ⟨"38.413", "8.4.8.2"⟩, ⟨"38.413", "8.4.9.2"⟩, ⟨"38.413", "8.4.10.2"⟩,
-    ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.6.3.2"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.6.5.2"⟩]
+    ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.6.3.2"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.6.5.2"⟩, ⟨"38.413", "8.7.1.1"⟩, ⟨"38.413", "8.7.2.1"⟩, ⟨"38.413", "8.7.4.1"⟩, ⟨"38.413", "8.7.5.1"⟩, ⟨"38.413", "8.5.1.2"⟩, ⟨"38.413", "8.5.2.2"⟩, ⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.1.3"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.4.2.1"⟩, ⟨"38.413", "8.7.4.2.2"⟩, ⟨"38.413", "8.7.5.2"⟩, ⟨"38.413", "8.7.6.2"⟩, ⟨"38.413", "8.7.7.2"⟩, ⟨"38.413", "8.7.8.2"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.8.1.2"⟩, ⟨"38.413", "8.8.2.2"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.9.3.2"⟩, ⟨"38.413", "8.9.4.2"⟩, ⟨"38.413", "8.10.2.1"⟩, ⟨"38.413", "8.10.2.2"⟩, ⟨"38.413", "8.10.2.3"⟩, ⟨"38.413", "8.10.2.4"⟩, ⟨"38.413", "8.11.1.2"⟩, ⟨"38.413", "8.11.2.2"⟩, ⟨"38.413", "8.11.3.2"⟩, ⟨"38.413", "8.11.4.2"⟩, ⟨"38.413", "8.12.1.2"⟩, ⟨"38.413", "8.12.2.2"⟩, ⟨"38.413", "8.12.3.2"⟩, ⟨"38.413", "8.13.1.2"⟩, ⟨"38.413", "8.14.1.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.15.1.2"⟩, ⟨"38.413", "8.16.1.2"⟩, ⟨"38.413", "8.16.2.2"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.17.4.2"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.2"⟩, ⟨"38.413", "8.19.1.3"⟩, ⟨"38.413", "8.19.2.2"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.message
-  demands x := ∀ t ∈ messageTables, t.name = x.message → x.source = t.source ∧ x.target = t.target
+  demands x := ∀ t ∈ messageTables, t.name = x.message → (x.source, x.target) ∈ t.directions
   respected := ⟨"PDU SESSION RESOURCE SETUP REQUEST", "AMF", "NG-RAN node"⟩
   broken := ⟨"PDU SESSION RESOURCE NOTIFY", "AMF", "NG-RAN node"⟩
   respected_ok := by decide +kernel
@@ -293,7 +266,7 @@ def messageSent (m : Moment) : List Message := (m.anySending.map (·.message)).t
 abbrev hasMandatoryIes : Rule Message where
   sources := allMessageClauses
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.name
   demands x := ∀ t ∈ messageTables, t.name = x.name → ∀ r ∈ t.rows, r.mandatory = true → r.isIn x.ies = true
   respected := simpleRelease
@@ -302,13 +275,18 @@ abbrev hasMandatoryIes : Rule Message where
   broken_ok := by decide +kernel
 def hasMandatoryIes.watch : Watch hasMandatoryIes where read := observe messageSent
 
-/-- Each IE of the table comes at most once, in the message or in an item, and a list of PDU sessions that is there has 1 to 256 items. -/
+/-- How many items this list has, in each place where it is. -/
+def IeRow.sizes (r : IeRow) (l : List Ie) : List Nat := (places r.path.dropLast l).filterMap fun k => (get k r.name).map (·.parts.length)
+/-- The least number of items: the range of a list starts at 1, but for one, that starts at 0. -/
+def leastItems (list : String) : Nat := if list = "Emergency Area ID List for Restart" then 0 else 1
+
+/-- Each IE of the table comes at most once, in the message or in an item, and a list that is there has as many items as its range allows: 1 to 256 for a list of PDU sessions, and for the others up to the number of `mostItems`. -/
 abbrev listsWithinRange : Rule Message where
   sources := allMessageClauses
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.name
-  demands x := ∀ t ∈ messageTables, t.name = x.name → ∀ r ∈ t.rows, r.times x.ies ≤ 1 ∧ (r.isList = true → r.isIn x.ies = true → 1 ≤ (r.path.flatMap (itemsIn x.ies)).length ∧ (r.path.flatMap (itemsIn x.ies)).length ≤ 256)
+  demands x := ∀ t ∈ messageTables, t.name = x.name → ∀ r ∈ t.rows, r.times x.ies ≤ 1 ∧ (r.isList = true → ∀ n ∈ r.sizes x.ies, leastItems r.name ≤ n ∧ n ≤ (mostItems.lookup r.name).getD 256)
   respected := simpleRelease
   broken := { simpleRelease with ies := ids ++ [list release.list []] }
   respected_ok := by decide +kernel
@@ -319,7 +297,7 @@ def listsWithinRange.watch : Watch listsWithinRange where read := observe messag
 abbrev criticalityAsAssigned : Rule Message where
   sources := allMessageClauses
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.criticality ≠ [] ∧ ∃ t ∈ messageTables, t.name = x.name
   demands x := ∀ t ∈ messageTables, t.name = x.name → ∀ c ∈ x.criticality, ∀ r ∈ t.rows, r.path.getLast? = some c.1 → r.criticality ≠ none → r.criticality = some c.2
   respected := simpleRelease
@@ -332,10 +310,17 @@ def criticalityAsAssigned.watch : Watch criticalityAsAssigned where read := obse
 def enumeratedIes : List (String × List String × List String) := [("INITIAL UE MESSAGE", ["UE Context Request"], ["requested"]), ("INITIAL UE MESSAGE", ["IAB Node Indication"], ["true"]), ("INITIAL UE MESSAGE", ["EDT Session"], ["true"]),
   ("INITIAL UE MESSAGE", ["Authenticated Indication"], ["true"]), ("INITIAL UE MESSAGE", ["Mobile IAB Node Indication"], ["true"]), ("INITIAL UE MESSAGE", ["eRedCap Indication"], ["true"]), ("INITIAL UE MESSAGE", ["GUAMI Type"], ["native", "mapped"]),
   ("MT COMMUNICATION HANDLING REQUEST", ["HLCom Deactivate", "UE Reachability Indication"], ["true"]), ("RAN PAGING REQUEST", ["DL Signalling"], ["true"]),
-  ("HANDOVER REQUEST", ["No PDU Session Indication"], ["true"]), ("HANDOVER REQUEST ACKNOWLEDGE", ["eRedCap Indication"], ["true"]), ("HANDOVER NOTIFY", ["Notify Source NG-RAN Node"], ["NotifySource"]), ("PATH SWITCH REQUEST", ["eRedCap Indication"], ["true"])]
+  ("HANDOVER REQUEST", ["No PDU Session Indication"], ["true"]), ("HANDOVER REQUEST ACKNOWLEDGE", ["eRedCap Indication"], ["true"]), ("HANDOVER NOTIFY", ["Notify Source NG-RAN Node"], ["NotifySource"]), ("PATH SWITCH REQUEST", ["eRedCap Indication"], ["true"]),
+  ("PAGING", ["Paging Cause"], ["voice"]), ("PAGING", ["LP-WUS Disable Indication"], ["true"]), ("NG SETUP RESPONSE", ["Served GUAMI List", "GUAMI Type"], ["native", "mapped"]),
+  ("NG SETUP RESPONSE", ["PLMN Support List", "Onboarding Support"], ["true"]), ("NG SETUP RESPONSE", ["IAB Supported"], ["true"]), ("NG SETUP RESPONSE", ["Mobile IAB Supported"], ["true"]),
+  ("AMF CONFIGURATION UPDATE", ["Served GUAMI List", "GUAMI Type"], ["native", "mapped"]), ("AMF CONFIGURATION UPDATE", ["PLMN Support List", "Onboarding Support"], ["true"]),
+  ("AMF STATUS INDICATION", ["Unavailable GUAMI List", "Timer Approach for GUAMI Removal"], ["apply timer"]), ("NG RESET", ["NG interface", "Reset All"], ["Reset all"]),
+  ("CELL TRAFFIC TRACE", ["Privacy Indicator"], ["Immediate MDT", "Logged MDT"]), ("LOCATION REPORTING FAILURE INDICATION", ["Aerial UE Flight Information Ongoing Reporting Failed"], ["true"]),
+  ("UE RADIO CAPABILITY INFO INDICATION", ["XR Device with 2Rx"], ["true"]), ("SECONDARY RAT DATA USAGE REPORT", ["Handover Flag"], ["handover_preparation"]),
+  ("TIMING SYNCHRONISATION STATUS REQUEST", ["RAN TSS Request Type"], ["start", "stop"])]
 
 abbrev enumeratedValues : Rule Message where
-  sources := [⟨"38.413", "9.2.2.22"⟩, ⟨"38.413", "9.2.2.25"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.7"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.5.1"⟩]
+  sources := [⟨"38.413", "9.2.2.22"⟩, ⟨"38.413", "9.2.2.25"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.7"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.4.1"⟩, ⟨"38.413", "9.2.6.2"⟩, ⟨"38.413", "9.2.6.7"⟩, ⟨"38.413", "9.2.6.10"⟩, ⟨"38.413", "9.2.6.11"⟩, ⟨"38.413", "9.2.10.4"⟩, ⟨"38.413", "9.2.11.2"⟩, ⟨"38.413", "9.2.13.1"⟩, ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.18.1"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ e ∈ enumeratedIes, e.1 = x.name ∧ follow none none e.2.1 x.ies ≠ []
@@ -366,7 +351,27 @@ def containerRows : List ContainerRow :=
     ⟨"UE CONTEXT RESUME RESPONSE", "PDU Session Resource Resume List", "UE Context Resume Response Transfer", "UE Context Resume Response Transfer"⟩] ++
   [preparation, pathSwitch].flatMap (fun p => [⟨p.request, p.list, p.transfer, p.transfer⟩, ⟨p.response, p.okList, p.okTransfer, p.okTransfer⟩, ⟨p.response, p.failedList, p.failedTransfer, p.failedTransfer⟩]) ++
   [⟨handover.request, handover.list, handover.transfer, setup.transfer⟩, ⟨handover.response, handover.okList, handover.okTransfer, handover.okTransfer⟩, ⟨handover.response, handover.failedList, handover.failedTransfer, handover.failedTransfer⟩,
-    ⟨pathSwitch.request, "PDU Session Resource Failed to Setup List", "Path Switch Request Setup Failed Transfer", "Path Switch Request Setup Failed Transfer"⟩, ⟨pathSwitchFailure, pathSwitch.failedList, pathSwitch.failedTransfer, pathSwitch.failedTransfer⟩]
+    ⟨pathSwitch.request, "PDU Session Resource Failed to Setup List", "Path Switch Request Setup Failed Transfer", "Path Switch Request Setup Failed Transfer"⟩, ⟨pathSwitchFailure, pathSwitch.failedList, pathSwitch.failedTransfer, pathSwitch.failedTransfer⟩] ++
+  [⟨"UPLINK RAN CONFIGURATION TRANSFER", "", "EN-DC SON Configuration Transfer", "EN-DC SON Configuration Transfer"⟩,
+    ⟨"DOWNLINK RAN CONFIGURATION TRANSFER", "", "EN-DC SON Configuration Transfer", "EN-DC SON Configuration Transfer"⟩,
+    ⟨"SECONDARY RAT DATA USAGE REPORT", "PDU Session Resource Secondary RAT Usage List", "Secondary RAT Data Usage Report Transfer", "Secondary RAT Data Usage Report Transfer"⟩,
+    ⟨"BROADCAST SESSION SETUP REQUEST", "", "MBS Session Setup Request Transfer", "MBS Session Setup or Modification Request Transfer"⟩,
+    ⟨"BROADCAST SESSION SETUP RESPONSE", "", "MBS Session Setup Response Transfer", "MBS Session Setup or Modification Response Transfer"⟩,
+    ⟨"BROADCAST SESSION SETUP FAILURE", "", "MBS Session Setup Failure Transfer", "MBS Session Setup or Modification Failure Transfer"⟩,
+    ⟨"BROADCAST SESSION MODIFICATION REQUEST", "", "MBS Session Modification Request Transfer", "MBS Session Setup or Modification Request Transfer"⟩,
+    ⟨"BROADCAST SESSION MODIFICATION RESPONSE", "", "MBS Session Modification Response Transfer", "MBS Session Setup or Modification Response Transfer"⟩,
+    ⟨"BROADCAST SESSION MODIFICATION FAILURE", "", "MBS Session Modification Failure Transfer", "MBS Session Setup or Modification Failure Transfer"⟩,
+    ⟨"BROADCAST SESSION RELEASE RESPONSE", "", "MBS Session Release Response Transfer", "MBS Session Release Response Transfer"⟩,
+    ⟨"BROADCAST SESSION TRANSPORT REQUEST", "", "Broadcast Transport Request Transfer", "Broadcast Transport Request Transfer"⟩,
+    ⟨"BROADCAST SESSION TRANSPORT RESPONSE", "", "Broadcast Transport Response Transfer", "Broadcast Transport Response Transfer"⟩,
+    ⟨"BROADCAST SESSION TRANSPORT FAILURE", "", "Broadcast Transport Failure Transfer", "Broadcast Transport Failure Transfer"⟩,
+    ⟨"DISTRIBUTION SETUP REQUEST", "", "MBS Distribution Setup Request Transfer", "MBS Distribution Setup Request Transfer"⟩,
+    ⟨"DISTRIBUTION SETUP RESPONSE", "", "MBS Distribution Setup Response Transfer", "MBS Distribution Setup Response Transfer"⟩,
+    ⟨"DISTRIBUTION SETUP FAILURE", "", "MBS Distribution Setup Unsuccessful Transfer", "MBS Distribution Setup Unsuccessful Transfer"⟩,
+    ⟨"DISTRIBUTION RELEASE REQUEST", "", "MBS Distribution Release Request Transfer", "MBS Distribution Release Request Transfer"⟩,
+    ⟨"MULTICAST SESSION ACTIVATION REQUEST", "", "Multicast Session Activation Request Transfer", "Multicast Session Activation Request Transfer"⟩,
+    ⟨"MULTICAST SESSION DEACTIVATION REQUEST", "", "Multicast Session Deactivation Request Transfer", "Multicast Session Deactivation Request Transfer"⟩,
+    ⟨"MULTICAST SESSION UPDATE REQUEST", "", "Multicast Session Update Request Transfer", "Multicast Session Update Request Transfer"⟩]
 
 /-- The IE holds what it has to contain: the IEs of the one with the same name, or one with that name. Octets that cannot be read as this are written `raw`. -/
 def Ie.contains (i : Ie) (what : String) : Bool := i.value == .none_ && (i.name == what || i.parts.map (·.name) == [what])
@@ -375,7 +380,7 @@ def ContainerRow.found (r : ContainerRow) (m : Message) : List Ie := if m.name =
 /-- Each OCTET STRING contains the IE or the message that the table says. -/
 abbrev containersHoldTheirContent : Rule Message where
   sources := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.3"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.5"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.7"⟩, ⟨"38.413", "9.2.1.8"⟩, ⟨"38.413", "9.2.1.9"⟩,
-    ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.3.1"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.5"⟩]
+    ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.3.1"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.5"⟩, ⟨"38.413", "9.2.7.1"⟩, ⟨"38.413", "9.2.7.2"⟩, ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.16.1"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.4"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.10"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.1"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩, ⟨"38.413", "9.2.17.4"⟩, ⟨"38.413", "9.2.17.6"⟩, ⟨"38.413", "9.2.17.9"⟩, ⟨"38.413", "9.2.17.11"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ r ∈ containerRows, r.found x ≠ []
@@ -397,16 +402,24 @@ structure Indicated where
 deriving DecidableEq
 
 /-- The IEs whose Semantics description says what they indicate: the selected PLMN and NID for the non-3GPP access, an IAB node, the FN-RG authenticated by the access network, a UE that is a mobile IAB-node,
-the S-NSSAIs permitted, or partially permitted, by the network, those requested by the UE, the AMF UE NGAP ID assigned by the AMF, the source AMF, and the QoS information of a wireline access subscription. -/
+the S-NSSAIs permitted, or partially permitted, by the network, those requested by the UE, the AMF UE NGAP ID assigned by the AMF, the source AMF, and the QoS information of a wireline access subscription;
+the GUAMIs configured to be unavailable at the AMF; the TAs that the NG-RAN node supports, with their S-NSSAIs, and the S-NSSAIs that the AMF supports for each PLMN or SNPN; the support of IAB, and of mobile IAB; the NG-RAN Trace ID of the Trace Activation IE; the request to which a location report refers; a 2Rx XR UE;
+whether the radio capability of the UE is compatible with the network configuration for IMS voice; the radio capability mapped to the UE Radio Capability ID of the request; a report due to a handover; the TSCTSF. -/
 def indicationRows : List (String × List String) := [
   ("INITIAL UE MESSAGE", ["Selected PLMN Identity", "Selected NID", "IAB Node Indication", "Authenticated Indication", "Mobile IAB Node Indication", "Partially Allowed NSSAI", "Requested NSSAI"]),
   ("INITIAL CONTEXT SETUP REQUEST", ["Allowed NSSAI", "Partially Allowed NSSAI", "AMF UE NGAP ID 2", "RG Level Wireline Access Characteristics"]), ("UE CONTEXT MODIFICATION REQUEST", ["RG Level Wireline Access Characteristics"]),
   ("CONNECTION ESTABLISHMENT INDICATION", ["Allowed NSSAI", "Partially Allowed NSSAI"]), ("AMF CP RELOCATION INDICATION", ["Allowed NSSAI", "Partially Allowed NSSAI"]), ("UE INFORMATION TRANSFER", ["Allowed NSSAI", "Partially Allowed NSSAI"]),
   ("DOWNLINK NAS TRANSPORT", ["Allowed NSSAI", "Partially Allowed NSSAI"]), ("REROUTE NAS REQUEST", ["Partially Allowed NSSAI"]),
-  ("HANDOVER REQUEST", ["Allowed NSSAI", "Partially Allowed NSSAI", "AMF UE NGAP ID 2"]), ("PATH SWITCH REQUEST ACKNOWLEDGE", ["Allowed NSSAI", "Partially Allowed NSSAI", "AMF UE NGAP ID 2"]), ("PATH SWITCH REQUEST", ["Source AMF GUAMI"])]
+  ("HANDOVER REQUEST", ["Allowed NSSAI", "Partially Allowed NSSAI", "AMF UE NGAP ID 2"]), ("PATH SWITCH REQUEST ACKNOWLEDGE", ["Allowed NSSAI", "Partially Allowed NSSAI", "AMF UE NGAP ID 2"]), ("PATH SWITCH REQUEST", ["Source AMF GUAMI"]),
+  ("AMF STATUS INDICATION", ["Unavailable GUAMI List"]), ("NG SETUP REQUEST", ["Supported TA List"]), ("RAN CONFIGURATION UPDATE", ["Supported TA List"]),
+  ("NG SETUP RESPONSE", ["PLMN Support List", "IAB Supported", "Mobile IAB Supported"]), ("AMF CONFIGURATION UPDATE", ["PLMN Support List"]), ("TRACE FAILURE INDICATION", ["NG-RAN Trace ID"]),
+  ("DEACTIVATE TRACE", ["NG-RAN Trace ID"]), ("CELL TRAFFIC TRACE", ["NG-RAN Trace ID"]), ("LOCATION REPORT", ["Location Reporting Request Type"]), ("UE RADIO CAPABILITY INFO INDICATION", ["XR Device with 2Rx"]),
+  ("UE RADIO CAPABILITY CHECK RESPONSE", ["IMS Voice Support Indicator"]), ("UE RADIO CAPABILITY ID MAPPING RESPONSE", ["UE Radio Capability"]), ("SECONDARY RAT DATA USAGE REPORT", ["Handover Flag"]),
+  ("TIMING SYNCHRONISATION STATUS REQUEST", ["Routing ID"]), ("TIMING SYNCHRONISATION STATUS RESPONSE", ["Routing ID"]), ("TIMING SYNCHRONISATION STATUS FAILURE", ["Routing ID"]),
+  ("TIMING SYNCHRONISATION STATUS REPORT", ["Routing ID"])]
 
 abbrev indicationsAreTrue : Rule Indicated where
-  sources := [⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.11"⟩, ⟨"38.413", "9.2.2.12"⟩, ⟨"38.413", "9.2.2.15"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.5"⟩]
+  sources := [⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.11"⟩, ⟨"38.413", "9.2.2.12"⟩, ⟨"38.413", "9.2.2.15"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.5.1"⟩, ⟨"38.413", "9.2.5.2"⟩, ⟨"38.413", "9.2.5.5"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.15.1.2"⟩, ⟨"38.413", "8.19.1.2"⟩, ⟨"38.413", "8.19.2.2"⟩, ⟨"38.413", "9.2.6.1"⟩, ⟨"38.413", "9.2.6.2"⟩, ⟨"38.413", "9.2.6.4"⟩, ⟨"38.413", "9.2.6.7"⟩, ⟨"38.413", "9.2.6.10"⟩, ⟨"38.413", "9.2.10.2"⟩, ⟨"38.413", "9.2.10.3"⟩, ⟨"38.413", "9.2.10.4"⟩, ⟨"38.413", "9.2.11.3"⟩, ⟨"38.413", "9.2.13.1"⟩, ⟨"38.413", "9.2.13.3"⟩, ⟨"38.413", "9.2.13.5"⟩, ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.18.1"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩, ⟨"38.413", "9.2.18.4"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ r ∈ indicationRows, r.1 = x.message ∧ x.sent.name ∈ r.2
@@ -441,15 +454,20 @@ def contextMessages : List String := ["INITIAL CONTEXT SETUP REQUEST", "INITIAL 
 def mobilityMessages : List String := ["HANDOVER REQUIRED", "HANDOVER COMMAND", "HANDOVER PREPARATION FAILURE", "HANDOVER NOTIFY", "HANDOVER CANCEL", "HANDOVER CANCEL ACKNOWLEDGE", "UPLINK RAN STATUS TRANSFER", "DOWNLINK RAN STATUS TRANSFER", "HANDOVER SUCCESS",
   "UPLINK RAN EARLY STATUS TRANSFER", "DOWNLINK RAN EARLY STATUS TRANSFER"]
 
-/-- The procedures for PDU sessions, for the UE context and for the mobility of the UE use UE-associated signalling: their messages have the two identifiers of the connection of the UE. A New AMF UE NGAP ID counts from the UE CONTEXT MODIFICATION REQUEST on;
+/-- Those of NRPPa transport, trace, location reporting, UE TNLA binding, UE radio capability and data usage. -/
+def connectionMessages : List String := ["DOWNLINK UE ASSOCIATED NRPPA TRANSPORT", "UPLINK UE ASSOCIATED NRPPA TRANSPORT", "TRACE START", "TRACE FAILURE INDICATION", "DEACTIVATE TRACE", "CELL TRAFFIC TRACE", "LOCATION REPORTING CONTROL",
+  "LOCATION REPORTING FAILURE INDICATION", "LOCATION REPORT", "UE TNLA BINDING RELEASE REQUEST", "UE RADIO CAPABILITY INFO INDICATION", "UE RADIO CAPABILITY CHECK REQUEST", "UE RADIO CAPABILITY CHECK RESPONSE",
+  "SECONDARY RAT DATA USAGE REPORT"]
+
+/-- The procedures for PDU sessions, for the UE context and for the mobility of the UE, and those of `connectionMessages`, use UE-associated signalling: their messages have the two identifiers of the connection of the UE. A New AMF UE NGAP ID counts from the UE CONTEXT MODIFICATION REQUEST on;
 the UE CONTEXT MODIFICATION FAILURE that answers it may have the one before. -/
 abbrev usesUeAssociatedSignalling : Rule Identification where
   sources := [⟨"38.413", "8.2.1.1"⟩, ⟨"38.413", "8.2.2.1"⟩, ⟨"38.413", "8.2.3.1"⟩, ⟨"38.413", "8.2.4.1"⟩, ⟨"38.413", "8.2.5.1"⟩,
     ⟨"38.413", "8.3.1.1"⟩, ⟨"38.413", "8.3.2.1"⟩, ⟨"38.413", "8.3.3.1"⟩, ⟨"38.413", "8.3.4.1"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.5.1"⟩, ⟨"38.413", "8.3.6.1"⟩, ⟨"38.413", "8.3.7.1"⟩, ⟨"38.413", "8.3.11.1"⟩, ⟨"38.413", "8.3.12.1"⟩, ⟨"38.413", "8.3.13.1"⟩, ⟨"38.413", "8.3.14.1"⟩,
-    ⟨"38.413", "8.4.1.1"⟩, ⟨"38.413", "8.4.3.1"⟩, ⟨"38.413", "8.4.5.1"⟩, ⟨"38.413", "8.4.6.1"⟩, ⟨"38.413", "8.4.7.1"⟩, ⟨"38.413", "8.4.8.1"⟩, ⟨"38.413", "8.4.9.1"⟩, ⟨"38.413", "8.4.10.1"⟩]
+    ⟨"38.413", "8.4.1.1"⟩, ⟨"38.413", "8.4.3.1"⟩, ⟨"38.413", "8.4.5.1"⟩, ⟨"38.413", "8.4.6.1"⟩, ⟨"38.413", "8.4.7.1"⟩, ⟨"38.413", "8.4.8.1"⟩, ⟨"38.413", "8.4.9.1"⟩, ⟨"38.413", "8.4.10.1"⟩, ⟨"38.413", "8.10.1"⟩, ⟨"38.413", "8.11.1.1"⟩, ⟨"38.413", "8.11.2.1"⟩, ⟨"38.413", "8.11.3.1"⟩, ⟨"38.413", "8.11.4.1"⟩, ⟨"38.413", "8.12.1.1"⟩, ⟨"38.413", "8.12.2.1"⟩, ⟨"38.413", "8.12.3.1"⟩, ⟨"38.413", "8.13.1.1"⟩, ⟨"38.413", "8.14.1.1"⟩, ⟨"38.413", "8.14.2.1"⟩, ⟨"38.413", "8.15.1.1"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.message ∈ sessionMessages ∨ x.message ∈ contextMessages ∨ x.message ∈ mobilityMessages
+  applies x := x.message ∈ sessionMessages ∨ x.message ∈ contextMessages ∨ x.message ∈ mobilityMessages ∨ x.message ∈ connectionMessages
   demands x := x.given = (some x.connection.1, some x.connection.2) ∨ (x.message = "UE CONTEXT MODIFICATION FAILURE" ∧ x.former ≠ none ∧ x.given = (some x.connection.1, x.former))
   respected := ⟨"PDU SESSION RESOURCE NOTIFY", (some 5, some 70), (5, 70), none⟩
   broken := ⟨"PDU SESSION RESOURCE NOTIFY", (some 5, some 71), (5, 70), none⟩
@@ -502,12 +520,17 @@ deriving DecidableEq
 /-- These messages are sent as a response to the request, or to confirm its outcome: only when there is one that waits for it. -/
 abbrev respondsToARequest : Rule ResponseSent where
   sources := [⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.9"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩,
-    ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.3.12"⟩]
+    ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.3.12"⟩, ⟨"38.413", "9.2.6.2"⟩, ⟨"38.413", "9.2.6.3"⟩, ⟨"38.413", "9.2.6.5"⟩, ⟨"38.413", "9.2.6.6"⟩, ⟨"38.413", "9.2.6.8"⟩, ⟨"38.413", "9.2.6.9"⟩, ⟨"38.413", "9.2.6.12"⟩, ⟨"38.413", "9.2.6.17"⟩, ⟨"38.413", "9.2.6.18"⟩, ⟨"38.413", "9.2.8.2"⟩, ⟨"38.413", "9.2.8.4"⟩, ⟨"38.413", "9.2.13.3"⟩, ⟨"38.413", "9.2.13.5"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩, ⟨"38.413", "9.2.17.5"⟩, ⟨"38.413", "9.2.17.7"⟩, ⟨"38.413", "9.2.17.8"⟩, ⟨"38.413", "9.2.17.10"⟩, ⟨"38.413", "9.2.17.12"⟩, ⟨"38.413", "9.2.17.13"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.message ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE RELEASE RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM", "INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE",
     "UE CONTEXT RELEASE COMPLETE", "UE CONTEXT MODIFICATION RESPONSE", "UE CONTEXT MODIFICATION FAILURE", "UE CONTEXT SUSPEND RESPONSE", "UE CONTEXT SUSPEND FAILURE", "UE CONTEXT RESUME RESPONSE", "UE CONTEXT RESUME FAILURE",
-    "MT COMMUNICATION HANDLING RESPONSE", "MT COMMUNICATION HANDLING FAILURE", "HANDOVER COMMAND", "HANDOVER PREPARATION FAILURE", "HANDOVER REQUEST ACKNOWLEDGE", "HANDOVER FAILURE", "PATH SWITCH REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST FAILURE", "HANDOVER CANCEL ACKNOWLEDGE"]
+    "MT COMMUNICATION HANDLING RESPONSE", "MT COMMUNICATION HANDLING FAILURE", "HANDOVER COMMAND", "HANDOVER PREPARATION FAILURE", "HANDOVER REQUEST ACKNOWLEDGE", "HANDOVER FAILURE", "PATH SWITCH REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST FAILURE", "HANDOVER CANCEL ACKNOWLEDGE",
+    "NG SETUP RESPONSE", "NG SETUP FAILURE", "RAN CONFIGURATION UPDATE ACKNOWLEDGE", "RAN CONFIGURATION UPDATE FAILURE", "AMF CONFIGURATION UPDATE ACKNOWLEDGE", "AMF CONFIGURATION UPDATE FAILURE", "NG RESET ACKNOWLEDGE",
+    "NG REMOVAL RESPONSE", "NG REMOVAL FAILURE", "WRITE-REPLACE WARNING RESPONSE", "PWS CANCEL RESPONSE", "UE RADIO CAPABILITY CHECK RESPONSE", "UE RADIO CAPABILITY ID MAPPING RESPONSE", "BROADCAST SESSION SETUP RESPONSE",
+    "BROADCAST SESSION SETUP FAILURE", "BROADCAST SESSION MODIFICATION RESPONSE", "BROADCAST SESSION MODIFICATION FAILURE", "BROADCAST SESSION RELEASE RESPONSE", "BROADCAST SESSION TRANSPORT RESPONSE",
+    "BROADCAST SESSION TRANSPORT FAILURE", "DISTRIBUTION SETUP RESPONSE", "DISTRIBUTION SETUP FAILURE", "DISTRIBUTION RELEASE RESPONSE", "MULTICAST SESSION ACTIVATION RESPONSE", "MULTICAST SESSION ACTIVATION FAILURE",
+    "MULTICAST SESSION DEACTIVATION RESPONSE", "MULTICAST SESSION UPDATE RESPONSE", "MULTICAST SESSION UPDATE FAILURE", "TIMING SYNCHRONISATION STATUS RESPONSE", "TIMING SYNCHRONISATION STATUS FAILURE"]
   demands x := x.waiting = true
   respected := ⟨"PDU SESSION RESOURCE SETUP RESPONSE", true⟩
   broken := ⟨"PDU SESSION RESOURCE MODIFY CONFIRM", false⟩
@@ -515,7 +538,7 @@ abbrev respondsToARequest : Rule ResponseSent where
   broken_ok := by decide +kernel
 def respondsToARequest.watch : Watch respondsToARequest where
   read := observe fun m => each [setup, release, modify, indication] (fun p => (m.sending p.response).map fun _ => ⟨p.response, (m.was.pending p).isSome⟩) ++
-    (contextProcedures ++ mobilityProcedures).flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).map fun _ => ⟨r, (m.was.waiting request (ok :: failed.toList)).isSome⟩
+    answeredProcedures.flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).map fun _ => ⟨r, (m.was.waiting request (ok :: failed.toList)).isSome⟩
 
 /-- The PDU sessions that a message is about, and those established for the UE.
 From: 38.413 8.2.2.1, 38.413 8.2.3.1 -/
@@ -547,15 +570,18 @@ structure RequestSettled where
   answered : Bool
 deriving DecidableEq
 
-/-- The request is answered: its receiver reports the result in a response of the procedure, for the UE context and the mobility of the UE the one that says that it succeeded or the one that says that it did not. -/
+/-- The request is answered: its receiver reports the result in a response of the procedure, for the procedures that have two, the one that says that it succeeded or the one that says that it did not. For an NG SETUP REQUEST see `answersNgSetup`. -/
 abbrev answersTheRequest : Rule RequestSettled where
   sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩,
     ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩,
-    ⟨"38.413", "8.1"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.2"⟩]
+    ⟨"38.413", "8.1"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.2"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.4.2.1"⟩, ⟨"38.413", "8.7.4.2.2"⟩, ⟨"38.413", "8.7.4.4.3"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.3"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.request ∈ ["PDU SESSION RESOURCE SETUP REQUEST", "PDU SESSION RESOURCE RELEASE COMMAND", "PDU SESSION RESOURCE MODIFY REQUEST", "PDU SESSION RESOURCE MODIFY INDICATION", "INITIAL CONTEXT SETUP REQUEST",
-    "UE CONTEXT RELEASE COMMAND", "UE CONTEXT MODIFICATION REQUEST", "UE CONTEXT SUSPEND REQUEST", "UE CONTEXT RESUME REQUEST", "MT COMMUNICATION HANDLING REQUEST", "HANDOVER REQUIRED", "HANDOVER REQUEST", "PATH SWITCH REQUEST", "HANDOVER CANCEL"]
+    "UE CONTEXT RELEASE COMMAND", "UE CONTEXT MODIFICATION REQUEST", "UE CONTEXT SUSPEND REQUEST", "UE CONTEXT RESUME REQUEST", "MT COMMUNICATION HANDLING REQUEST", "HANDOVER REQUIRED", "HANDOVER REQUEST", "PATH SWITCH REQUEST", "HANDOVER CANCEL",
+    "RAN CONFIGURATION UPDATE", "AMF CONFIGURATION UPDATE", "NG RESET", "NG REMOVAL REQUEST", "WRITE-REPLACE WARNING REQUEST", "PWS CANCEL REQUEST", "UE RADIO CAPABILITY CHECK REQUEST", "UE RADIO CAPABILITY ID MAPPING REQUEST",
+    "BROADCAST SESSION SETUP REQUEST", "BROADCAST SESSION MODIFICATION REQUEST", "BROADCAST SESSION RELEASE REQUEST", "BROADCAST SESSION TRANSPORT REQUEST", "DISTRIBUTION SETUP REQUEST", "DISTRIBUTION RELEASE REQUEST",
+    "MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION UPDATE REQUEST", "TIMING SYNCHRONISATION STATUS REQUEST"]
   demands x := x.answered = true
   respected := ⟨"PDU SESSION RESOURCE SETUP REQUEST", true⟩
   broken := ⟨"PDU SESSION RESOURCE MODIFY REQUEST", false⟩
@@ -565,7 +591,7 @@ abbrev answersTheRequest : Rule RequestSettled where
 def answersTheRequest.watch : Watch answersTheRequest where
   read := observe fun m => match m.telling "settled" with
     | some (n, _) => each [setup, release, modify, indication] (fun p => ((m.was.sent p.request).filter (·.target == n)).map fun _ => ⟨p.request, (m.was.pending p).isNone⟩) ++
-        each (contextProcedures ++ mobilityProcedures) fun (request, ok, failed) => ((m.was.sent request).filter fun q => q.target == n && !(request == handoverRequired && q.number < m.was.sentAt handoverCancel)).map fun _ => ⟨request, (m.was.waiting request (ok :: failed.toList)).isNone⟩
+        each answeredProcedures fun (request, ok, failed) => ((m.was.sent request).filter fun q => q.target == n && !(request == handoverRequired && q.number < m.was.sentAt handoverCancel)).map fun _ => ⟨request, (m.was.waiting request (ok :: failed.toList)).isNone⟩
     | none => []
 
 end FiveG.Ngap

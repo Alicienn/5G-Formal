@@ -190,6 +190,17 @@ structure IeOnOccasion where
   included : Bool
 deriving DecidableEq
 
+/-- The occasions of the messages of 38.413 8.7 to 8.18: the message, the occasion, the IE, whether only "if supported", and the IEs that it is in, `"Item"` for any item of a list. The occasion is one of the `facts` that the vocabulary lists, or what the message itself, or its request, shows. -/
+def duePlaces : List (String × String × String × Bool × List String) :=
+  let area := "the multicast session is location dependent"; let backup := "a backup AMF name is available for a GUAMI served"
+  [("NG SETUP RESPONSE", "it supports IAB", "IAB Supported", false, []), ("NG SETUP RESPONSE", "it supports mobile IAB", "Mobile IAB Supported", false, []), ("NG SETUP RESPONSE", backup, "Backup AMF Name", false, ["Served GUAMI List"]),
+    ("NG SETUP RESPONSE", "answer of the AIOTF", "AIOTF Name", false, []), ("NG SETUP RESPONSE", "answer of the AIOTF", "AIOTF Identifier", false, []),
+    ("WRITE-REPLACE WARNING RESPONSE", "the warning message is already being broadcast", "Broadcast Completed Area List", false, []), ("PWS RESTART INDICATION", "the Emergency Area ID is available", "Emergency Area ID List for Restart", false, []),
+    ("LOCATION REPORT", "PSCell asked for while Dual Connectivity is activated", "PSCell Information", false, ["User Location Information"]), ("SECONDARY RAT DATA USAGE REPORT", "any", "User Location Information", true, []),
+    ("DISTRIBUTION SETUP REQUEST", area, "MBS Area Session ID", false, []), ("DISTRIBUTION RELEASE REQUEST", area, "MBS Area Session ID", false, []), ("MULTICAST SESSION UPDATE REQUEST", area, "MBS Area Session ID", false, []),
+    ("DISTRIBUTION SETUP RESPONSE", "the request has no Shared NG-U Unicast TNL Information", "Shared NG-U Multicast TNL Information", false, ["MBS Distribution Setup Response Transfer"]),
+    ("DISTRIBUTION RELEASE REQUEST", "unicast shared NG-U transport is used", "Shared NG-U Unicast TNL Information", false, ["MBS Distribution Release Request Transfer"])]
+
 /-- An occasion, and the IE that it calls for; whether only "if supported". A HANDOVER REQUEST ACKNOWLEDGE has some of them for the UE, some for a PDU session admitted, a QoS flow set up, a DRB, an E-RAB or an MBS session; a PATH SWITCH REQUEST for each PDU session to be switched. -/
 def iesDue : List (String × String × String × Bool) := [
   ("HANDOVER COMMAND", "intra-system handover", "PDU Session Resource Handover List", false), ("HANDOVER COMMAND", "handover to EPS or UTRA", "NAS Security Parameters from NG-RAN", false),
@@ -203,13 +214,14 @@ def iesDue : List (String × String × String × Bool) := [
   ("HANDOVER REQUEST ACKNOWLEDGE", "DAPS handover requested for the DRB", "DAPS Response Information", false),
   ("HANDOVER REQUEST ACKNOWLEDGE", "direct forwarding path available from the node of the Source Node ID", "Direct Forwarding Path Availability", true),
   ("HANDOVER REQUEST ACKNOWLEDGE", "resources for data forwarding of the active MBS session", "Data Forwarding Response MRB List", false),
-  ("PATH SWITCH REQUEST", "PDU session to be switched", "PDU Set based Handling Indicator", true), ("PATH SWITCH REQUEST", "PDU session to be switched", "ECN Marking or Congestion Information Reporting Status", true)]
+  ("PATH SWITCH REQUEST", "PDU session to be switched", "PDU Set based Handling Indicator", true), ("PATH SWITCH REQUEST", "PDU session to be switched", "ECN Marking or Congestion Information Reporting Status", true)] ++
+  duePlaces.map fun (message, occasion, ie, support, _) => (message, occasion, ie, support)
 
 /-- On each of these occasions, the message has the IE. -/
 abbrev includesWhatIsDue : Rule IeOnOccasion where
-  sources := [⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.3.2"⟩]
+  sources := [⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.3.2"⟩, ⟨"38.413", "8.12.1.2"⟩, ⟨"38.413", "8.15.1.2"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.5.2"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
+  actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node"]
   applies x := ∃ d ∈ iesDue, d.1 = x.message ∧ d.2.1 = x.occasion ∧ d.2.2.1 = x.ie ∧ (d.2.2.2 = true → x.supported = true)
   demands x := x.included = true
   respected := ⟨handoverAcknowledge, "from E-UTRAN to a CAG cell", "NPN Access Information", true, true⟩
@@ -237,8 +249,20 @@ def Moment.dueInAcknowledge (m : Moment) (q r : SentMessage) : List IeOnOccasion
     (if fromEutran && wordIn asked "Direct Forwarding Path Availability" == some "direct path available" then ((u.numbersOf start "it accepts downlink data forwarding for E-RABs" (some k)).getD []).flatMap fun e =>
       row true "from E-UTRAN with a direct path, downlink data forwarding accepted for the E-RAB" "DL Forwarding UP TNL Information" "Direct Forwarding Path Availability" (itemWith t "Data Forwarding Response E-RAB List" "E-RAB ID" e) else []) ++
     row (type.any (· != "Intra5GS") && u.isSo start "direct data forwarding is applied" == some false && !accepted.isEmpty) "inter-system handover with indirect data forwarding, downlink data forwarding accepted for a QoS flow" "DL Forwarding UP TNL Information" "" t
+/-- The occasions of `duePlaces`, for the message being sent. The MB-SMF writes the transfer of a DISTRIBUTION SETUP RESPONSE. -/
+def Moment.duePlaced (m : Moment) : List IeOnOccasion := match m.anySending with
+  | none => []
+  | some s =>
+    let u := m.was; let l := s.message.ies
+    let is (occasion : String) : Bool :=
+      if occasion == "any" then true
+      else if occasion == "answer of the AIOTF" then (m.node s.source).kind == "AIOTF"
+      else if occasion == "PSCell asked for while Dual Connectivity is activated" then u.saysSo "Dual Connectivity is activated" && (u.sent "LOCATION REPORTING CONTROL").any fun q => q.target == s.source && !(everywhere ["Location Reporting Request Type", "Additional Location Information"] q.message.ies).isEmpty
+      else if occasion == "the request has no Shared NG-U Unicast TNL Information" then (u.sent "DISTRIBUTION SETUP REQUEST").any fun q => (everywhere ["MBS Distribution Setup Request Transfer", "Shared NG-U Unicast TNL Information"] q.message.ies).isEmpty
+      else u.saysSo occasion
+    (duePlaces.filter fun d => d.1 == s.message.name && is d.2.1).map fun (message, occasion, ie, support, path) => ⟨message, occasion, ie, !support || m.supports s.source ie, anywhere ie 3 (if path.isEmpty then l else (everywhere path l).flatMap (·.parts))⟩
 def includesWhatIsDue.watch : Watch includesWhatIsDue where
-  read := observe fun m =>
+  read := observe fun m => m.duePlaced ++
     (match m.answer handover with | some (q, r) => m.dueInAcknowledge q r | none => []) ++
     (match m.sending handoverCommand with
       | some s => each [("Intra5GS", "intra-system handover", preparation.okList), ("5GStoEPS", "handover to EPS or UTRA", "NAS Security Parameters from NG-RAN"), ("5GStoUTRA", "handover to EPS or UTRA", "NAS Security Parameters from NG-RAN")] fun (t, occasion, ie) =>
@@ -256,11 +280,11 @@ def iesAllowed : List (String × String × String × Bool) := [
   ("HANDOVER REQUEST ACKNOWLEDGE", "intra-system handover, data forwarding accepted for the DRB", "DL Forwarding UP TNL Information", true),
   ("HANDOVER FAILURE", "the Allowed PNI-NPN List does not allow access to the target cell", "Cell CAG Information", true),
   ("PATH SWITCH REQUEST ACKNOWLEDGE", "User Plane Security Information received for the PDU session", "Security Indication", true),
-  ("UPLINK RAN STATUS TRANSFER", "uplink forwarding accepted for the DRB", "Receive Status of UL PDCP SDUs", true)]
+  ("UPLINK RAN STATUS TRANSFER", "uplink forwarding accepted for the DRB", "Receive Status of UL PDCP SDUs", true), ("UE RADIO CAPABILITY INFO INDICATION", "paging specific UE radio capability information", "UE Radio Capability for Paging", true)]
 
 /-- On each of these occasions the node may include the IE, or, if data forwarding is not possible, omit it. -/
 abbrev mayIncludeOrOmit : Rule IeOnOccasion where
-  sources := [⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.6.2"⟩]
+  sources := [⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.6.2"⟩, ⟨"38.413", "8.14.1.2"⟩]
   strength := .may
   actors := ["NG-RAN node", "SMF"]
   applies x := ∃ d ∈ iesAllowed, d.1 = x.message ∧ d.2.1 = x.occasion ∧ d.2.2.1 = x.ie
@@ -276,6 +300,7 @@ def statusOf (m : Message) : List (Nat × List Ie) := (itemsIn (partsIn m.ies "R
 def mayIncludeOrOmit.watch : Watch mayIncludeOrOmit where
   read := observe fun m =>
     let row (is : Bool) (name occasion ie : String) (l : List Ie) : List IeOnOccasion := if is then [⟨name, occasion, ie, true, has l ie⟩] else []
+    (match m.sending "UE RADIO CAPABILITY INFO INDICATION" with | some s => row true "UE RADIO CAPABILITY INFO INDICATION" "paging specific UE radio capability information" "UE Radio Capability for Paging" s.message.ies | none => []) ++
     (match m.result handover with
       | some (q, r) => let intra := wordIn q.message.ies "Handover Type" == some "Intra5GS"; let source := sourceContainer q.message
         (r.message.sessionsIn handover.okList).flatMap fun k => let t := (handover.answered r.message k).getD []; let asked := handover.asked q.message k

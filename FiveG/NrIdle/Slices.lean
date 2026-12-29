@@ -110,6 +110,39 @@ abbrev considersOthersInSharedSpectrum : Rule CandidatesExcluded where
   broken_ok := by decide +kernel
 def considersOthersInSharedSpectrum.watch : Watch considersOthersInSharedSpectrum where read := candidatesExcluded
 
+/-- The UE excludes, on account of an unsuitable best cell, only the cells that go with one of these reasons. With shared spectrum, the other cells of the frequency are in `considersOthersInSharedSpectrum`, as the text only says "should". -/
+abbrev excludesOnlyForAReason : Rule CandidatesExcluded where
+  sources := [⟨"38.304", "5.2.4.4"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies _ := True
+  demands x := x.seconds = 0 ∨ x.excluded = true ∨ (x.nr = true ∧ x.licensed = false ∧ x.reason ∈ networkReasons ∧ x.whom = sameFrequency)
+  respected := { reason := cagNotAllowed, whom := sameFrequency, seconds := 300 }
+  broken := { reason := cagNotAllowed, whom := sameFrequency, nr := false, seconds := 300 }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def excludesOnlyForAReason.watch : Watch excludesOnlyForAReason where read := candidatesExcluded
+
+/-- With shared spectrum channel access, the UE takes a frequency as the lowest priority for these seconds on account of its unsuitable cells. `known`: the facts that hold.
+From: 38.304 5.2.4.4 -/
+structure SharedFrequencyLowered where
+  known : List Act
+  seconds : Nat
+deriving DecidableEq
+/-- It does so only if the highest ranked or best cell of the frequency is no candidate for one of the reasons of PLMN, CAG or SNPN, and the second highest ranked one is unsuitable for one of them too. -/
+abbrev lowersOnlyIfSecondUnsuitable : Rule SharedFrequencyLowered where
+  sources := [⟨"38.304", "5.2.4.4"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := 0 < x.seconds
+  demands x := sharedSpectrum ∈ x.known ∧ bestNotCandidate ∈ x.known ∧ secondAlsoUnsuitable ∈ x.known
+  respected := ⟨[sharedSpectrum, bestNotCandidate, secondAlsoUnsuitable], 300⟩
+  broken := ⟨[sharedSpectrum, bestNotCandidate], 300⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def lowersOnlyIfSecondUnsuitable.watch : Watch lowersOnlyIfSecondUnsuitable where
+  read := observe fun s => if s.deed? "lets last" && s.act.name == sharedFrequencyLowest then [⟨s.before.known, Gtpu.unpack s.act.about⟩] else []
+
 /-- The UE lets something last for these seconds; 0 if it does not do it at all.
 From: 38.304 5.2.4.1, 38.304 5.2.4.4, 38.304 5.2.4.11 -/
 structure LastingChoice where
@@ -153,11 +186,12 @@ def slicesScenario : List Event :=
     (.deed, takesSupport { groups, group := 1, frequency := first, taken := true }), (.deed, takesSupport { groups, group := 1, frequency := first, cell := some 7, taken := true }), (.omission, takesSupport { groups, group := 1, frequency := first, cell := some 8, taken := false }),
     (.deed, ordersFrequencies { groups, first, second := ⟨20, [{ group := 2, tac := [0, 0, 1], priority := some 7 }], 70⟩ }),
     (.deed, excludes ⟨1, forbiddenArea, thisCell, 300⟩), (.deed, excludes ⟨1, forbiddenArea, sameFrequency, 300⟩), (.deed, excludes ⟨2, notOwnSnpn, thisCell, 200⟩), (.deed, excludes ⟨2, notOwnSnpn, sameFrequency, 0⟩),
-    (.deed, lastsFor withoutMobileIab 200), (.deed, lastsFor rederivedPriority 300)]
+    (.deed, lastsFor withoutMobileIab 200), (.deed, lastsFor rederivedPriority 300),
+    (.fact, sharedSpectrum), (.fact, bestNotCandidate), (.fact, secondAlsoUnsuitable), (.deed, lastsFor sharedFrequencyLowest 300)]
 
 def slicesSubject : Subject where
   title := "38.304: slice-based reselection and cells excluded for a time"
-  members := [⟨supportOfSlices.watch⟩, ⟨orderOfFrequencies.watch⟩, ⟨excludesUnsuitableCells.watch⟩, ⟨considersOthersInSharedSpectrum.watch⟩, ⟨atMost300Seconds.watch⟩, ⟨mayExcludeOrdinaryCell.watch⟩]
+  members := [⟨supportOfSlices.watch⟩, ⟨orderOfFrequencies.watch⟩, ⟨excludesUnsuitableCells.watch⟩, ⟨considersOthersInSharedSpectrum.watch⟩, ⟨excludesOnlyForAReason.watch⟩, ⟨lowersOnlyIfSecondUnsuitable.watch⟩, ⟨atMost300Seconds.watch⟩, ⟨mayExcludeOrdinaryCell.watch⟩]
   scenario := slicesScenario
   together := Or.inr (by decide +kernel)
 

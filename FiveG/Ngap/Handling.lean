@@ -1,4 +1,5 @@
 import FiveG.Ngap.Messages
+import FiveG.Ngap.Conditions
 
 /-! What a node does with the IEs that it receives: it stores them, uses them, or hands them to another specification (38.413 8.2, 8.3, 8.4, 8.6).
 Many sentences have this one form. Each rule here states it once, over the list of the IEs for which the text says it. -/
@@ -14,7 +15,8 @@ the MDT Activation IE is neither "Immediate MDT only" nor "Logged MDT only", for
 the Area Scope of MDT IE is neither "PNI-NPN Based MDT", for a node that supports the PNI-NPN Area Scope of MDT IE, nor "PLMN wide"; the Area Scope of MDT IE is "PNI-NPN Based MDT" and the PNI-NPN Area Scope of MDT IE is there.
 For the mobility of the UE (8.4): the handover is an inter-system one from E-UTRAN; it is, and a direct forwarding path is available; the ACL functionality for direct data forwarding is deployed and a direct forwarding path to the source node is available;
 the IE has a part that is "authorized"; what the text asks for the MBS sessions "if applicable" is applicable; the Management Based MDT PLMN Modification List IE is absent; the handover is an intra-system one, or one to EPS with direct data forwarding; the target NG-RAN node does not use Full Configuration; a handover is prepared for the UE at the node; the source NG-RAN node has not initiated the cancellation of the handover preparation before the message came.
-From: 38.413 8.2, 38.413 8.3, 38.413 8.4, 38.413 8.6 -/
+For what is not about a UE (8.7): the message does not come from the AIOTF, and the NG-RAN node does not support A-IoT only, according to its NG SETUP REQUEST; the A-IoT Support IE is not "A-IoT only", for a node that supports it. `given`: any other `Condition`.
+From: 38.413 8.2, 38.413 8.3, 38.413 8.4, 38.413 8.6, 38.413 8.7 -/
 inductive Circumstance where
   | supported
   | successful
@@ -48,6 +50,9 @@ inductive Circumstance where
   | noFullConfiguration
   | handoverPrepared
   | notCancelled
+  | notForAiot
+  | notAiotOnly
+  | given (c : Condition)
 deriving DecidableEq
 
 /-- What a node does with an IE that it received. `path`: where the IE is, from the message down. `holds`: the circumstances that are true. `received`: the IE. `purpose`: what the node uses it for. `used`: the content that it uses for this, `none` if it does not.
@@ -126,11 +131,13 @@ def flowStore (path : List String) (inFirst inSecond : List Circumstance) : List
 
 /-! ## Finding the situations -/
 
-/-- The IE that a sentence "if supported" is about: the last of the path. For the maximum rates in a modification it is the Security Indication, and for the PDU session it is stated without "if supported". -/
+/-- The IE that a sentence "if supported" is about: the last of the path. For the maximum rates in a modification it is the Security Indication, and for the PDU session it is stated without "if supported". An item of the PLMN Support List IE is about UE onboarding, and to ignore the Global RAN Node ID IE of a target about the NR CGI IE. -/
 def supportName (path : List String) : String :=
   if path.contains "Security Indication" then "Security Indication" else match path.getLastD "" with
     | "PNI-NPN Based MDT" => "PNI-NPN Area Scope of MDT"
     | "Emergency Service Target CN" => "Emergency Fallback Indicator"
+    | "Item" => "Onboarding Support"
+    | "Global RAN Node ID" => "NR CGI"
     | x => x
 /-- For an IE that applies only if the UE is authorized for a service: the IEs that authorize it. One of them is enough. -/
 def authorizedBy : List (String × List String) := [("NR UE Sidelink Aggregate Maximum Bit Rate", ["NR V2X Services Authorized"]), ("LTE UE Sidelink Aggregate Maximum Bit Rate", ["LTE V2X Services Authorized"]), ("PC5 QoS Parameters", ["NR V2X Services Authorized"]),
@@ -149,8 +156,8 @@ def UeView.nullIntegrityOnly (u : UeView) (m : Message) : Bool :=
 def Moment.mdtName (m : Moment) (n : String) : String := if (m.node n).kind == "ng-eNB" then "MDT Configuration-EUTRA" else "MDT Configuration-NR"
 /-- What this IE holds in the message. -/
 def Moment.mdtConfiguration (m : Moment) (n : String) (s : Message) : List Ie := partsIn (partsIn (partsIn s.ies "Trace Activation") "MDT Configuration") (m.mdtName n)
-/-- The circumstances that are true for a message received by a node, about a session and a flow. -/
-def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : List String) (session flow : Option Nat) : List Circumstance :=
+/-- The circumstances that are true for a message received by a node, about a session and a flow; of the conditions, those that are `asked`, for the IE that was received. -/
+def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : List String) (session flow : Option Nat) (got : Option Ie := none) (asked : List Circumstance := []) : List Circumstance :=
   let u := m.was
   let p := [setup, modify, indication, contextSetup, handover, pathSwitch].find? fun p => p.request == s.message.name
   let transfer := match p, session with | some p, some i => p.asked s.message i | _, _ => []
@@ -169,7 +176,7 @@ def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : Lis
   let d := partsIn q "Dynamic 5QI Descriptor"
   let sets := partsIn q "GBR QoS Flow Information"
   let mdt := m.mdtConfiguration n s.message; let activation := wordIn mdt "MDT Activation"
-  let asked := ((u.sent handoverRequest).map (·.message.ies)).getD []; let type := (wordIn s.message.ies "Handover Type").orElse fun _ => wordIn asked "Handover Type"; let fromEutran := type == some "EPSto5GS"
+  let before := ((u.sent handoverRequest).map (·.message.ies)).getD []; let type := (wordIn s.message.ies "Handover Type").orElse fun _ => wordIn before "Handover Type"; let fromEutran := type == some "EPSto5GS"
   let restricted (l : List Ie) := wordIn l "Enhanced Coverage Restriction" == some "restricted"
   let is : Circumstance → Bool := fun
     | .supported => m.supports n (supportName path)
@@ -194,7 +201,7 @@ def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : Lis
     | .otherAreaScope => !(has mdt "PNI-NPN Based MDT" && m.supports n "PNI-NPN Area Scope of MDT") && !has mdt "PLMN wide"
     | .pniNpnAreaScope => has mdt "PNI-NPN Based MDT" && has mdt "PNI-NPN Area Scope of MDT"
     | .fromEutran => fromEutran
-    | .fromEutranDirectly => fromEutran && (itemsIn asked handover.list).any fun i => has (partsIn (partsIn i handover.transfer) setup.transfer) "Direct Forwarding Path Availability"
+    | .fromEutranDirectly => fromEutran && (itemsIn before handover.list).any fun i => has (partsIn (partsIn i handover.transfer) setup.transfer) "Direct Forwarding Path Availability"
     | .aclApplies => (u.since s.number "is so" none none "the ACL functionality is deployed and a direct forwarding path is available").any (·.yes)
     | .someAuthorized => (follow session flow path s.message.ies).any fun i => i.parts.any (·.word? == some "authorized")
     | .mbsApplies => (u.since s.number "is so" none none "the MBS session resources are applicable").any (·.yes)
@@ -204,13 +211,16 @@ def Moment.circumstances (m : Moment) (n : String) (s : SentMessage) (path : Lis
     | .noFullConfiguration => !(u.since (u.sentAt handoverRequest) "is so" none none "it uses Full Configuration for the handover").any (·.yes)
     | .handoverPrepared => u.preparedAt n || u.relocatedTo == some n
     | .notCancelled => !(u.sentAt handoverRequired < u.sentAt handoverCancel && u.sentAt handoverCancel < s.number)
+    | .notForAiot => (m.node s.source).kind != "AIOTF" && !(u.sent "NG SETUP REQUEST").any fun q => wordIn q.message.ies "A-IoT Support" == some "A-IoT only"
+    | .notAiotOnly => !(wordIn s.message.ies "A-IoT Support" == some "A-IoT only" && m.supports n "A-IoT Support")
+    | .given c => m.meets s path got c
   [.supported, .successful, .noCommonNetworkInstance, .noExtendedOldAmf, .integrityPerformed, .burstVolumeOnlyInDescriptor, .coverageNotRestricted, .mobileIabMt, .ngEnb, .pniNpn, .flowExisted, .authorized, .securityNeeded, .keysApply,
-    .noEmergencyFallback, .noMicoAllPlmn, .noFurtherExtendedIndex, .notMdtOnly, .notLoggedMdtOnly, .otherAreaScope, .pniNpnAreaScope, .fromEutran, .fromEutranDirectly, .aclApplies, .someAuthorized, .mbsApplies, .noModificationList, .intraSystem, .toEpsDirectly, .noFullConfiguration, .handoverPrepared, .notCancelled].filter is
+    .noEmergencyFallback, .noMicoAllPlmn, .noFurtherExtendedIndex, .notMdtOnly, .notLoggedMdtOnly, .otherAreaScope, .pniNpnAreaScope, .fromEutran, .fromEutranDirectly, .aclApplies, .someAuthorized, .mbsApplies, .noModificationList, .intraSystem, .toEpsDirectly, .noFullConfiguration, .handoverPrepared, .notCancelled, .notForAiot, .notAiotOnly].filter is ++ asked.filter fun | .given c => is (.given c) | _ => false
 
-/-- Where the IE named by an act was received last: among these places, the one of the last message to this node that has it; if this message has it in several places, the one with the content that the act names. The SMF, `forSmf`, gets it through the AMF. If the IE comes several times there, the one that the act names, or else the first. The PDU sessions of a HANDOVER REQUEST with the No PDU Session Indication IE do not count. -/
+/-- Where the IE named by an act was received last: among these places, the one of the last message to this node that has it; if this message has it in several places, the one with the content that the act names. The SMF, or the MB-SMF, `forSmf`, gets it through the AMF. If the IE comes several times there, the one that the act names, or else the first. The PDU sessions of a HANDOVER REQUEST with the No PDU Session Indication IE do not count. -/
 def Moment.received (m : Moment) (n : String) (forSmf : Bool) (a : Act) (places : List (String × List String)) : Option (SentMessage × List String × Ie) :=
   let found := places.filterMap fun (name, path) => (m.was.sent name).bind fun s =>
-    if s.target != n && !(forSmf && (m.node n).kind == "SMF") || (path.head? == some handover.list && has s.message.ies "No PDU Session Indication") then none else
+    if s.target != n && !(forSmf && ["SMF", "MB-SMF"].contains (m.node n).kind) || (path.head? == some handover.list && has s.message.ies "No PDU Session Indication") then none else
     let l := follow a.session a.flow path s.message.ies
     ((l.find? fun i => a.yes && a.ies.head? == some i).orElse fun _ => l.head?).map (s, path, ·)
   found.foldl (fun b x => match b with | some y => if y.1.number < x.1.number || (y.1.number == x.1.number && a.yes && a.ies.head? == some x.2.2 && a.ies.head? != some y.2.2) then some x else b | none => some x) none
@@ -222,16 +232,17 @@ def usesOf (cases : List UseCase) (forSmf : Bool := false) (es : List Event) : L
     let mine := cases.filter fun c => c.purpose == a.detail && some ((c.path.getLastD "")) == a.ies.head?.map (·.name)
     if mine.isEmpty then [] else match m.received n forSmf a (mine.map fun c => (c.message, c.path)) with
       | none => []
-      | some (s, path, i) => [⟨s.message.name, path, m.circumstances n s path a.session a.flow, i, a.detail, if a.yes then a.ies.head? else none⟩]) es
+      | some (s, path, i) => [⟨s.message.name, path, m.circumstances n s path a.session a.flow (some i) (mine.flatMap (·.when_)), i, a.detail, if a.yes then a.ies.head? else none⟩]) es
 
-/-- Every act `holds` whose IE is one of these cases. -/
+/-- Every act `holds` whose IE is one of these cases. What an NG Removal or a new NG Setup has erased since is left out. -/
 def storingsOf (cases : List StoreCase) (es : List Event) : List (Nat × Storing) := observe (fun m => match m.telling "holds" with
   | none => []
   | some (n, a) =>
     let mine := cases.filter fun c => some (c.path.getLastD "") == a.ies.head?.map (·.name)
     if mine.isEmpty then [] else match m.received n false a (mine.map fun c => (c.message, c.path)) with
       | none => []
-      | some (s, path, i) => [⟨s.message.name, path, m.circumstances n s path a.session a.flow, i, if a.yes then a.ies.head? else none⟩]) es
+      | some (s, path, i) => if s.number < m.was.sentAt "NG REMOVAL RESPONSE" || (["RAN CONFIGURATION UPDATE", "AMF CONFIGURATION UPDATE"].contains s.message.name && s.number < m.was.sentAt "NG SETUP RESPONSE") then [] else
+          [⟨s.message.name, path, m.circumstances n s path a.session a.flow (some i) (mine.flatMap (·.when_)), i, if a.yes then a.ies.head? else none⟩]) es
 
 /-! ## NG-RAN node: PDU sessions -/
 
@@ -437,7 +448,7 @@ def mobilityStoreCases : List StoreCase :=
     "UE User Plane CIoT Support Indicator", "Time Synchronisation Assistance Information", "Aerial UE Subscription Information", "Partially Allowed NSSAI", "AMF UE NGAP ID 2"] [.supported] ++
   (both.flatMap fun m => storedAssistance.map fun i => ⟨m, inAssistance i, [.supported]⟩) ++ storeAll both ["CE-mode-B Restricted"] [.supported, .coverageNotRestricted] ++
   storeAll [h] ["UE Slice Maximum Bit Rate List", "Management Based MDT PLMN List"] [.supported] ++
-  [⟨h, inMdtNr ["Immediate MDT", "MDT Location Information"], [.supported]⟩, ⟨h, inSourceContainer ["UE History Information from UE"], [.supported]⟩, ⟨h, inSourceContainer ["Index to RAT/Frequency Selection Priority"], []⟩] ++
+  [⟨traceStart, inMdtNr ["Immediate MDT", "MDT Location Information"], [.supported]⟩, ⟨h, inMdtNr ["Immediate MDT", "MDT Location Information"], [.supported]⟩, ⟨h, inSourceContainer ["UE History Information from UE"], [.supported]⟩, ⟨h, inSourceContainer ["Index to RAT/Frequency Selection Priority"], []⟩] ++
   (sourceAddresses.map fun i => ⟨h, inSourceContainer ["E-RAB Information List", i], [.supported, .aclApplies]⟩) ++
   storeAll [p] ["NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized", "IAB Authorized", "Mobile IAB Authorized", "Management Based MDT PLMN Modification List"] [.supported] ++
   storeAll [p] ["Management Based MDT PLMN List"] [.noModificationList] ++ [⟨preparationFailure, inFailureContainer ["Cell CAG Information"], [.supported, .notCancelled]⟩] ++ storeAll [p] ("Ranging and Sidelink Positioning Service Information" :: sidelinkRates.map (·.1)) [.supported, .authorized]
@@ -450,7 +461,7 @@ def ueStoreCases : List StoreCase := contextStoreCases ++ mobilityStoreCases ++ 
 /-- The NG-RAN node stores in the UE context what the message gives about the UE, in the place of what it had. -/
 abbrev storesUeIes : Rule Storing where
   sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "8.6.2.2"⟩,
-    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.3.9"⟩]
+    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "8.11.1.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ ueStoreCases, c.covers x = true
@@ -531,9 +542,9 @@ def mobilityUseCases : List UseCase :=
   useAll [h] ["NASC"] "towards the UE, as specified in TS 33.501" [] ++ useAll [h] ["IAB Authorized"] "handover for an IAB node" [.supported] ++ useAll [h] ["Mobile IAB Authorized"] "handover for a mobile IAB-node" [.supported] ++
   useAll [h] ["No PDU Session Indication"] "mobile IAB-MT without PDU sessions" [.supported] ++ useAll [h] ["Management Based MDT PLMN List"] "selection of the UE for management based MDT" [.supported] ++ useAll [h] ["Target RAN Node ID"] "routing of the HANDOVER REQUEST" [.supported] ++
   useAll [h] ["NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized"] "services for which the UE is authorized" [.supported, .someAuthorized] ++
-  [⟨h, inMdtNr ["Immediate MDT", "MDT Location Information"], "requested MDT session", [.supported], none⟩, ⟨h, inMdtNr ["PNI-NPN Area Scope of MDT"], "MDT area scope in PNI-NPN areas", [.supported, .otherAreaScope], none⟩,
+  ([h, traceStart].flatMap fun h => [⟨h, inMdtNr ["Immediate MDT", "MDT Location Information"], "requested MDT session", [.supported], none⟩, ⟨h, inMdtNr ["PNI-NPN Area Scope of MDT"], "MDT area scope in PNI-NPN areas", [.supported, .otherAreaScope], none⟩,
     ⟨h, inMdtNr ["PNI-NPN Based MDT"], "MDT area scope in PNI-NPN areas", [.supported, .pniNpnAreaScope], none⟩, ⟨h, inMdtNr ["Network Slice Area Scope of MDT"], "MDT area scope", [.supported, .notLoggedMdtOnly], none⟩] ++
-  (["Immediate MDT", "Logged MDT"].flatMap fun mode => ["Bluetooth Measurement Configuration", "WLAN Measurement Configuration", "Sensor Measurement Configuration"].map fun i => ⟨h, inMdtNr [mode, i], "MDT Configuration", [.supported], none⟩) ++
+  (["Immediate MDT", "Logged MDT"].flatMap fun mode => ["Bluetooth Measurement Configuration", "WLAN Measurement Configuration", "Sensor Measurement Configuration"].map fun i => ⟨h, inMdtNr [mode, i], "MDT Configuration", [.supported], none⟩)) ++
   -- the container in it
   [⟨h, inSourceContainer ["Index to RAT/Frequency Selection Priority"], "TS 23.501", [], none⟩, ⟨h, inSourceContainer ["UE History Information from UE"], "future handover preparations", [.supported], none⟩,
     ⟨h, inSourceContainer ["Source Node ID"], "whether a direct forwarding path is available", [.supported], none⟩, ⟨h, inSourceContainer ["Candidate Relay UE Information List"], "path switch to an indirect path", [.supported], none⟩,
@@ -570,7 +581,7 @@ def ueUseCases : List UseCase := contextUseCases ++ mobilityUseCases ++ [
 /-- The NG-RAN node uses what the message gives about the UE, for what the text says. -/
 abbrev usesUeIes : Rule Use where
   sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.14.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.5.2"⟩,
-    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.7.2"⟩, ⟨"38.413", "8.4.10.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.9"⟩]
+    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.7.2"⟩, ⟨"38.413", "8.4.10.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "8.11.1.2"⟩, ⟨"38.413", "8.11.1.3"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ ueUseCases, c.covers x = true
@@ -604,10 +615,20 @@ deriving DecidableEq
 
 def IgnoreCase.covers (c : IgnoreCase) (x : Use) : Bool := c.message == x.message && c.path == x.path && !c.unless_.any x.holds.contains
 
+/-- Every act `uses` whose IE is one of these to be ignored; `others`: where else an IE of the same name can come from. -/
+def usesToIgnore (cases : List IgnoreCase) (others : List UseCase) (es : List Event) : List (Nat × Use) := observe (fun m => match m.telling "uses" with
+  | none => []
+  | some (n, a) =>
+    let mine := cases.filter fun c => some (c.path.getLastD "") == a.ies.head?.map (·.name)
+    let others := others.filter fun c => c.purpose == a.detail && some (c.path.getLastD "") == a.ies.head?.map (·.name)
+    if mine.isEmpty then [] else match m.received n false a (mine.map (fun c => (c.message, c.path)) ++ others.map fun c => (c.message, c.path)) with
+      | none => []
+      | some (s, path, i) => [⟨s.message.name, path, m.circumstances n s path a.session a.flow (some i) (mine.filterMap (·.unless_)), i, a.detail, if a.yes then a.ies.head? else none⟩]) es
+
 def ignoreCases : List IgnoreCase :=
   let first := contextSetup.request; let both := [first, modifyContext, handoverRequest, pathSwitchAcknowledge]
   ⟨first, ["Security Key"], some .keysApply⟩ :: ⟨pathSwitchAcknowledge, ["Management Based MDT PLMN List"], some .noModificationList⟩ ::
-  ([first, handoverRequest].flatMap fun m => [⟨m, ["Trace Activation", "Interfaces to Trace"], some .notMdtOnly⟩, ⟨m, ["Trace Activation", "Trace Depth"], some .notMdtOnly⟩,
+  ([first, handoverRequest, traceStart].flatMap fun m => [⟨m, ["Trace Activation", "Interfaces to Trace"], some .notMdtOnly⟩, ⟨m, ["Trace Activation", "Trace Depth"], some .notMdtOnly⟩,
     ⟨m, inMdtNr ["PNI-NPN Area Scope of MDT"], some .otherAreaScope⟩, ⟨m, inMdtNr ["Network Slice Area Scope of MDT"], some .notLoggedMdtOnly⟩]) ++
   (both.flatMap fun m => [⟨m, inAssistance "TAI List for RRC Inactive", some .noMicoAllPlmn⟩, ⟨m, inAssistance "Extended UE Identity Index Value", some .noFurtherExtendedIndex⟩]) ++
   (both.flatMap fun m => authorizedBy.map fun (i, _) => ⟨m, [i], some .authorized⟩) ++
@@ -617,7 +638,7 @@ def ignoreCases : List IgnoreCase :=
 the Network Slice Area Scope of MDT IE for "Logged MDT only"; the TAI List for RRC Inactive IE with the MICO All PLMN IE; the Extended UE Identity Index Value IE with the Further Extended one; what applies only to a UE authorized for a service, if it is not;
 the Management Based MDT PLMN List IE with the Management Based MDT PLMN Modification List IE; the network slices of an AMF CP RELOCATION INDICATION. -/
 abbrev ignoresContextIes : Rule Use where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.12"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.3.1.15"⟩, ⟨"38.413", "9.3.1.169"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.7"⟩, ⟨"38.413", "9.2.2.12"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.3.1.15"⟩, ⟨"38.413", "9.3.1.169"⟩, ⟨"38.413", "8.11.1.2"⟩, ⟨"38.413", "8.11.1.3"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ ignoreCases, c.covers x = true
@@ -626,15 +647,7 @@ abbrev ignoresContextIes : Rule Use where
   broken := ⟨contextSetup.request, ["Security Key"], [.securityNeeded], num "Security Key" 1, "security of the UE", some (num "Security Key" 1)⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def ignoresContextIes.watch : Watch ignoresContextIes where
-  read := observe fun m => match m.telling "uses" with
-    | none => []
-    | some (n, a) =>
-      let mine := ignoreCases.filter fun c => some (c.path.getLastD "") == a.ies.head?.map (·.name)
-      let others := ueUseCases.filter fun c => c.purpose == a.detail && some (c.path.getLastD "") == a.ies.head?.map (·.name)
-      if mine.isEmpty then [] else match m.received n false a (mine.map (fun c => (c.message, c.path)) ++ others.map fun c => (c.message, c.path)) with
-        | none => []
-        | some (s, path, i) => [⟨s.message.name, path, m.circumstances n s path a.session a.flow, i, a.detail, if a.yes then a.ies.head? else none⟩]
+def ignoresContextIes.watch : Watch ignoresContextIes where read := usesToIgnore ignoreCases ueUseCases
 
 /-! ## NG-RAN node: what it may use -/
 
@@ -652,12 +665,13 @@ def permittedUseCases : List UseCase :=
     ⟨downlinkStatus, inStatus ["12 bits", "Receive Status of UL PDCP SDUs"], "Status Report to the UE", [.noFullConfiguration, .handoverPrepared], none⟩, ⟨downlinkStatus, inStatus ["18 bits", "Receive Status of UL PDCP SDUs"], "Status Report to the UE", [.noFullConfiguration, .handoverPrepared], none⟩] ++
   ([contextSetup.request, handoverRequest].flatMap fun m => [⟨m, inMdtNr ["Signalling Based MDT PLMN List"], "propagation of the MDT Configuration", [], none⟩,
     ⟨m, ["Trace Activation", "MDT Configuration", "MDT Configuration-EUTRA", "Signalling Based MDT PLMN List"], "propagation of the MDT Configuration", [], none⟩]) ++
+  (["MDT Configuration-NR", "MDT Configuration-EUTRA"].map fun c => ⟨traceStart, ["Trace Activation", "MDT Configuration", c, "Signalling Based MDT PLMN List"], "propagation of the MDT Configuration", [.given (.is ["Trace Activation", "MDT Configuration", c, "MDT Activation"] ["Immediate MDT only", "Logged MDT only"])], none⟩) ++
   [contextSetup.request, modifyContext].map fun m => ⟨m, ["QMC Configuration Information", "UE Application Layer Measurement Information List", "UE Application Layer Measurement Configuration Information", "Assistance Information for QoE Measurement"],
     "reporting of application layer measurement when overloaded", [], none⟩
 
 /-- The NG-RAN node may use these IEs, for what the text says. -/
 abbrev mayUseIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.7.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.7.2"⟩, ⟨"38.413", "8.11.1.2"⟩]
   strength := .may
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ permittedUseCases, c.covers x = true
@@ -743,7 +757,7 @@ def smfUseCases : List UseCase :=
     ⟨notify.request, [notify.list, notify.transfer, rat], "TS 23.502", [], none⟩, ⟨notify.request, [notify.failedList, notify.failedTransfer, rat], "TS 23.502", [], none⟩,
     ⟨modify.response, inOk modify "User Plane Failure Indication Report", "TS 23.527", [.supported], none⟩,
     ⟨notify.request, [notify.failedList, notify.failedTransfer, "User Plane Error Indicator"], "release due to a GTP-U Error Indication", [.supported], some "GTP-U Error Indication Received"⟩,
-    ⟨releaseComplete, ["PDU Session Resource List", release.okTransfer, rat], "TS 23.502", [], none⟩, ⟨suspendRequest, ["PDU Session Resource Suspend List", "UE Context Suspend Request Transfer", "Suspend Indicator"], "PDU session considered as suspended", [.supported], none⟩,
+    ⟨releaseComplete, ["PDU Session Resource List", release.okTransfer, rat], "TS 23.502", [], none⟩, ⟨"SECONDARY RAT DATA USAGE REPORT", ["PDU Session Resource Secondary RAT Usage List", "Secondary RAT Data Usage Report Transfer", rat], "TS 23.502", [], none⟩, ⟨suspendRequest, ["PDU Session Resource Suspend List", "UE Context Suspend Request Transfer", "Suspend Indicator"], "PDU session considered as suspended", [.supported], none⟩,
     ⟨preparation.request, [preparation.list, preparation.transfer, "Direct Forwarding Path Availability"], "TS 23.502", [], none⟩,
     ⟨handover.response, inOk handover node, "TS 23.501", [.supported], none⟩, ⟨handover.response, inOk handover ecn, ecnFor, [.supported], none⟩, ⟨handover.response, inOk handover "MBS Support Indicator", "TS 23.247", [.supported], none⟩,
     ⟨pathSwitch.request, inSwitch "QoS Flow Accepted List", "TS 23.502", [], none⟩, ⟨pathSwitch.request, inSwitch "User Plane Security Information", "TS 33.501", [], none⟩, ⟨pathSwitch.request, inSwitch node, "TS 23.501", [.supported], none⟩,
@@ -752,7 +766,7 @@ def smfUseCases : List UseCase :=
 
 /-- The SMF uses what the NG-RAN node sends it through the AMF, for what the text says. -/
 abbrev smfUsesIes : Rule Use where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.15.1.2"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := ∃ c ∈ smfUseCases, c.covers x = true

@@ -197,7 +197,7 @@ def keepsFlowInBothLists.watch : Watch keepsFlowInBothLists where
 /-! ## Causes -/
 
 /-- Something reported as failed, with a cause. `occasion`: "abnormal condition" (8.2.1.4, 8.2.3.4), "protection not possible" (a required user plane protection that the node cannot perform), "handover" (the procedure was interrupted for one, or terminated because one was being prepared), "procedure of the AMF" (a handover preparation cancelled because the AMF initiated a PDU session management procedure), or "other". `fitting`: the causes that are appropriate for the failure, and precise enough to know its reason.
-From: 38.413 8.2.1.2, 38.413 8.2.1.4, 38.413 8.2.3.2, 38.413 8.2.3.4, 38.413 8.2.5.2, 38.413 8.3.2.2, 38.413 8.3.4.3, 38.413 8.6.4.2, 38.413 8.4.1.2, 38.413 8.4.1.3, 38.413 8.4.2.2, 38.413 8.4.2.3, 38.413 8.4.2.4, 38.413 8.4.4.2, 38.413 8.4.4.3 -/
+From: 38.413 8.2.1.2, 38.413 8.2.1.4, 38.413 8.2.3.2, 38.413 8.2.3.4, 38.413 8.2.5.2, 38.413 8.3.2.2, 38.413 8.3.4.3, 38.413 8.6.4.2, 38.413 8.4.1.2, 38.413 8.4.1.3, 38.413 8.4.2.2, 38.413 8.4.2.3, 38.413 8.4.2.4, 38.413 8.4.4.2, 38.413 8.4.4.3, 38.413 8.7.2.3, 38.413 8.7.3.3, 38.413 8.7.9.3, 38.413 8.11.1.2, 38.413 8.11.3.2, 38.413 8.12.1.3, 38.413 8.17.5.3, 38.413 8.18.1.3, 38.413 8.18.3.3, 38.413 8.18.5.3 -/
 structure FailureReported where
   message : String
   about : String
@@ -206,19 +206,23 @@ structure FailureReported where
   fitting : List String
 deriving DecidableEq
 
-/-- The cause is appropriate in an abnormal condition, for a protection that is not possible, after an interruption for a handover, for a PDU session whose modification failed, for a UE context that is to be released or could not be updated, and for a NAS message that was not delivered; for a handover that is asked for, one that cannot be prepared, one that is cancelled because the AMF initiated a PDU session management procedure, and each PDU session released in a path switch. -/
+/-- The messages about the interface, about trace and location reporting, and about MBS sessions whose cause has to be appropriate. -/
+def failureMessages : List String := ["RAN CONFIGURATION UPDATE FAILURE", "AMF CONFIGURATION UPDATE FAILURE", "NG REMOVAL FAILURE", "TRACE FAILURE INDICATION", "LOCATION REPORTING FAILURE INDICATION", "BROADCAST SESSION TRANSPORT FAILURE",
+  "DISTRIBUTION SETUP FAILURE", "MULTICAST SESSION ACTIVATION FAILURE", "MULTICAST SESSION UPDATE FAILURE"]
+
+/-- The cause is appropriate in an abnormal condition, for a protection that is not possible, after an interruption for a handover, for a PDU session whose modification failed, for a UE context that is to be released or could not be updated, and for a NAS message that was not delivered; for a handover that is asked for, one that cannot be prepared, one that is cancelled because the AMF initiated a PDU session management procedure, and each PDU session released in a path switch; and for `failureMessages`. The cause of an NG SETUP FAILURE is in `answersNgSetup`, that of an ERROR INDICATION in `errorIndicationIdentifies`. -/
 abbrev givesAppropriateCause : Rule FailureReported where
-  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.1.4"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.3.4"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.1.4"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.3.4"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.2.4"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.11.1.2"⟩, ⟨"38.413", "8.11.3.2"⟩, ⟨"38.413", "8.12.1.3"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.5.3"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
-  applies x := x.occasion ∈ ["abnormal condition", "protection not possible", "handover", "procedure of the AMF"] ∨ x.message ∈ ["NAS NON DELIVERY INDICATION", "UE CONTEXT RELEASE REQUEST", "UE CONTEXT MODIFICATION FAILURE", "HANDOVER REQUIRED", "HANDOVER PREPARATION FAILURE", "HANDOVER FAILURE", "PATH SWITCH REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST FAILURE"] ∨ (x.about = "PDU session" ∧ (x.message = "PDU SESSION RESOURCE MODIFY RESPONSE" ∨ x.message = "PDU SESSION RESOURCE MODIFY CONFIRM"))
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
+  applies x := x.occasion ∈ ["abnormal condition", "protection not possible", "handover", "procedure of the AMF"] ∨ x.message ∈ ["NAS NON DELIVERY INDICATION", "UE CONTEXT RELEASE REQUEST", "UE CONTEXT MODIFICATION FAILURE", "HANDOVER REQUIRED", "HANDOVER PREPARATION FAILURE", "HANDOVER FAILURE", "PATH SWITCH REQUEST ACKNOWLEDGE", "PATH SWITCH REQUEST FAILURE"] ∨ x.message ∈ failureMessages ∨ (x.about = "PDU session" ∧ (x.message = "PDU SESSION RESOURCE MODIFY RESPONSE" ∨ x.message = "PDU SESSION RESOURCE MODIFY CONFIRM"))
   demands x := ∃ c ∈ x.fitting, x.cause = some c
   respected := ⟨setup.response, "PDU session", "abnormal condition", some "Multiple PDU session ID instances", ["Multiple PDU session ID instances"]⟩
   broken := ⟨modify.response, "PDU session", "abnormal condition", some "Normal Release", ["Unknown PDU session ID"]⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 /-- The messages whose own cause `Act.fits` gives, without a session. -/
-def withOwnCause : List String := [releaseRequest, contextNotModified, handoverRequired, preparationFailure, handoverFailure, handoverCancel]
+def withOwnCause : List String := [releaseRequest, contextNotModified, handoverRequired, preparationFailure, handoverFailure, handoverCancel] ++ failureMessages
 /-- The AMF has initiated a PDU session management procedure since the source NG-RAN node sent its HANDOVER REQUIRED, and before the preparation was terminated. -/
 def UeView.metByAmf (u : UeView) : Option SentMessage := (u.waiting handoverRequired [handoverCommand, preparationFailure]).bind fun q => [setup, modify, release].findSome? fun p => (u.sent p.request).filter fun s => q.number < s.number && s.target == q.source
 /-- The failures that a response reports, when it was said which causes fit. -/
@@ -229,7 +233,7 @@ def failuresReported (es : List Event) : List (Nat × FailureReported) := observ
         | none => []
       | none => []) ++
     each withOwnCause (fun x => (m.sending x).bind fun s => ((m.was.act "causes that fit").filter fun (k, _) => withOwnCause.all (m.was.sentAt · < k)).map fun (_, a) =>
-      ⟨x, "UE context", if x == handoverCancel && m.was.metByAmf.isSome then "procedure of the AMF" else "other", wordIn s.message.ies "Cause", a.ies.filterMap (·.word?)⟩) ++
+      ⟨x, if failureMessages.contains x then "procedure" else "UE context", if x == handoverCancel && m.was.metByAmf.isSome then "procedure of the AMF" else "other", wordIn s.message.ies "Cause", a.ies.filterMap (·.word?)⟩) ++
     ([pathSwitchAcknowledge, pathSwitchFailure].flatMap fun x => match m.sending x with
       | some r => each (r.message.sessionsIn pathSwitch.failedList) fun s => (m.was.since (m.was.sentAt pathSwitchRequest) "causes that fit" (some s)).map fun a => ⟨x, "PDU session", "other", wordIn ((pathSwitch.refused r.message s).getD []) "Cause", a.ies.filterMap (·.word?)⟩
       | none => []) ++

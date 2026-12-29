@@ -92,7 +92,7 @@ def usesNasTransportWhenItApplies.watch : Watch usesNasTransportWhenItApplies wh
 /-! ## Identifiers and connection -/
 
 /-- The identifier that a node gives to a UE without a UE-associated logical NG-connection, in this message. `included`: the message has it. `usedForAnotherUe`: the node has already allocated the same to another UE.
-From: 38.413 8.3.6.2, 38.413 8.3.8.2, 38.413 8.6.1.2, 38.413 8.6.2.2 -/
+From: 38.413 8.3.6.2, 38.413 8.3.8.2, 38.413 8.6.1.2, 38.413 8.6.2.2, 38.413 8.14.2.2 -/
 structure IdentifierAllocated where
   message : String
   identifier : String
@@ -100,42 +100,42 @@ structure IdentifierAllocated where
   usedForAnotherUe : Bool
 deriving DecidableEq
 
-/-- The NG-RAN node allocates a unique RAN UE NGAP ID and includes it in the INITIAL UE MESSAGE or the RAN CP RELOCATION INDICATION; the AMF, without a connection, a unique AMF UE NGAP ID in the DOWNLINK NAS TRANSPORT or the CONNECTION ESTABLISHMENT INDICATION. -/
+/-- The NG-RAN node allocates a unique RAN UE NGAP ID and includes it in the INITIAL UE MESSAGE or the RAN CP RELOCATION INDICATION; the AMF, without a connection, a unique AMF UE NGAP ID in the DOWNLINK NAS TRANSPORT, the CONNECTION ESTABLISHMENT INDICATION or the UE RADIO CAPABILITY CHECK REQUEST. -/
 abbrev allocatesUniqueIdentifier : Rule IdentifierAllocated where
-  sources := [⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.14.2.2"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := (x.message, x.identifier) ∈ [("RAN CP RELOCATION INDICATION", "RAN UE NGAP ID"), ("CONNECTION ESTABLISHMENT INDICATION", "AMF UE NGAP ID"), ("INITIAL UE MESSAGE", "RAN UE NGAP ID"), ("DOWNLINK NAS TRANSPORT", "AMF UE NGAP ID")]
+  applies x := (x.message, x.identifier) ∈ [("RAN CP RELOCATION INDICATION", "RAN UE NGAP ID"), ("CONNECTION ESTABLISHMENT INDICATION", "AMF UE NGAP ID"), ("INITIAL UE MESSAGE", "RAN UE NGAP ID"), ("DOWNLINK NAS TRANSPORT", "AMF UE NGAP ID"), ("UE RADIO CAPABILITY CHECK REQUEST", "AMF UE NGAP ID")]
   demands x := x.included = true ∧ x.usedForAnotherUe = false
   respected := ⟨initialUe, "RAN UE NGAP ID", true, false⟩
   broken := ⟨downlinkNas, "AMF UE NGAP ID", true, true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def allocatesUniqueIdentifier.watch : Watch allocatesUniqueIdentifier where
-  read := observe fun m => each [(initialUe, "RAN UE NGAP ID"), (ranRelocation, "RAN UE NGAP ID"), (downlinkNas, "AMF UE NGAP ID"), (establishment, "AMF UE NGAP ID")] fun (x, i) => (m.sending x).bind fun s => if x != ranRelocation && m.was.connection.isSome then none else
+  read := observe fun m => each [(initialUe, "RAN UE NGAP ID"), (ranRelocation, "RAN UE NGAP ID"), (downlinkNas, "AMF UE NGAP ID"), (establishment, "AMF UE NGAP ID"), (capabilityCheck, "AMF UE NGAP ID")] fun (x, i) => (m.sending x).bind fun s => if x != ranRelocation && m.was.connection.isSome then none else
     let id := numberIn s.message.ies i; some ⟨x, i, id.isSome, (id.bind ((m.node s.source).ids[·]?)).any (· != m.ue)⟩
 
-/-- A DOWNLINK NAS TRANSPORT, or an INITIAL CONTEXT SETUP REQUEST, for a UE without a UE-associated logical NG-connection, with the AMF UE NGAP ID IE or not, and whether the NG-RAN node establishes the connection by receiving it.
-From: 38.413 8.3.1.2, 38.413 8.6.2.2 -/
+/-- A DOWNLINK NAS TRANSPORT, an INITIAL CONTEXT SETUP REQUEST, a TRACE START or a UE RADIO CAPABILITY CHECK REQUEST, for a UE without a UE-associated logical NG-connection, with the AMF UE NGAP ID IE or not, and whether the NG-RAN node establishes the connection by receiving it.
+From: 38.413 8.3.1.2, 38.413 8.6.2.2, 38.413 8.11.1.1, 38.413 8.14.2.2 -/
 structure ConnectionEstablishment where
   message : String
   amfIdentifier : Bool
   establishes : Bool
 deriving DecidableEq
 
-/-- The connection is established at the reception of an INITIAL CONTEXT SETUP REQUEST in any case, and of a DOWNLINK NAS TRANSPORT with the AMF UE NGAP ID. -/
+/-- The connection is established at the reception of an INITIAL CONTEXT SETUP REQUEST or a TRACE START in any case, and of a DOWNLINK NAS TRANSPORT or a UE RADIO CAPABILITY CHECK REQUEST with the AMF UE NGAP ID. -/
 abbrev establishesConnectionByDownlinkNas : Rule ConnectionEstablishment where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.11.1.1"⟩, ⟨"38.413", "8.14.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.message = "INITIAL CONTEXT SETUP REQUEST" ∨ (x.message = "DOWNLINK NAS TRANSPORT" ∧ x.amfIdentifier = true)
+  applies x := x.message ∈ ["INITIAL CONTEXT SETUP REQUEST", "TRACE START"] ∨ (x.message ∈ ["DOWNLINK NAS TRANSPORT", "UE RADIO CAPABILITY CHECK REQUEST"] ∧ x.amfIdentifier = true)
   demands x := x.establishes = true
   respected := ⟨downlinkNas, true, true⟩
   broken := ⟨downlinkNas, true, false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def establishesConnectionByDownlinkNas.watch : Watch establishesConnectionByDownlinkNas where
-  read := observe fun m => match m.telling "establishes the connection", m.was.lastOf [downlinkNas, contextSetup.request] with
+  read := observe fun m => match m.telling "establishes the connection", m.was.lastOf [downlinkNas, contextSetup.request, traceStart, capabilityCheck] with
     | some (_, a), some s => if s.connected then [] else [⟨s.message.name, has s.message.ies "AMF UE NGAP ID", a.yes⟩]
     | _, _ => []
 

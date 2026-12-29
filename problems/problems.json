@@ -7749,6 +7749,396 @@
   "why": "9.3.1.241 writes the value as not present in the tabular form and 9.4.5 as not-present in ASN.1, where identifiers cannot contain spaces; the tabular texts of 38.413 routinely write enumerated values with spaces, and 8.4.2.2 follows the ASN.1."
  },
  {
+  "id": "38.413/64",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.7.1.3",
+   "38.413 8.7.1.4"
+  ],
+  "problem": "An AMF that cannot accept the setup \"should\" answer with NG SETUP FAILURE; one that knows none of the PLMNs or supports none of the RATs \"shall\". For the updates and the removal, a refusal is always a \"shall\".",
+  "quotes": [
+   [
+    "38.413 8.7.1.3",
+    "it should respond with an NG SETUP FAILURE message"
+   ],
+   [
+    "38.413 8.7.1.4",
+    "it shall reject the NG Setup procedure with an appropriate cause value"
+   ]
+  ],
+  "reading": "An obligation in the two cases of 8.7.1.4, advice in any other.",
+  "rules": [
+   "FiveG.Ngap.answersNgSetup",
+   "FiveG.Ngap.shouldRefuseNgSetup"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/65",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.7.3.2"
+  ],
+  "problem": "The same IE, the AMF Name in an AMF CONFIGURATION UPDATE, is to be overwritten by one paragraph, and may be stored or updated by the next.",
+  "quotes": [
+   [
+    "38.413 8.7.3.2",
+    "the NG-RAN node shall overwrite the previously stored AMF name"
+   ],
+   [
+    "38.413 8.7.3.2",
+    "the NG-RAN node may store it or update this IE value"
+   ]
+  ],
+  "reading": "The node stores the name and identifies the AMF by it; that it uses it as a human readable name is optional. Beside an Extended AMF Name IE, the AMF Name is ignored.",
+  "rules": [
+   "FiveG.Ngap.storesInterfaceIes",
+   "FiveG.Ngap.mayStoreNames",
+   "FiveG.Ngap.ignoresInterfaceIes"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/66",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.9.1.2",
+   "38.413 8.9.1.4"
+  ],
+  "problem": "With the Concurrent Warning Message Indicator IE, a Repetition Period of 0 and a number of broadcasts other than 1, the warning message is not to be broadcast; but if there is a Warning Type IE, the Primary Notification is, irrespective of these two IEs. Without the indicator, the text speaks of the secondary notification only.",
+  "quotes": [
+   [
+    "38.413 8.9.1.2",
+    "shall broadcast the Primary Notification irrespective of the setting"
+   ],
+   [
+    "38.413 8.9.1.4",
+    "shall not broadcast the received warning message except if"
+   ]
+  ],
+  "reading": "Nothing is asked in that case, neither that the Primary Notification is broadcast nor that it is not; the secondary notification is not broadcast.",
+  "rules": [
+   "FiveG.Ngap.broadcastsTheWarning",
+   "FiveG.Ngap.broadcastsEachPart"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/67",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.12.1.2",
+   "38.413 8.12.1.3"
+  ],
+  "problem": "The Area of Interest List IE is to be stored and used whenever it is included, and to be ignored for the event types that do not report the presence of the UE.",
+  "quotes": [
+   [
+    "38.413 8.12.1.3",
+    "the NG-RAN node shall ignore the Area of Interest List IE"
+   ]
+  ],
+  "reading": "The abnormal condition is an exception. The several Location Reporting Reference IDs with one value call for a failure only if the list is not ignored.",
+  "rules": [
+   "FiveG.Ngap.storesInterfaceIes",
+   "FiveG.Ngap.usesInterfaceIes",
+   "FiveG.Ngap.ignoresInterfaceIes",
+   "FiveG.Ngap.sendsMessageDue"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/68",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.7.4.2.2"
+  ],
+  "problem": "The AMF, the AIOTF and, towards the AMF, the NG-RAN node have to send NG RESET after the loss of transaction reference information. For an NG-RAN node connected to an AIOTF no sentence says so, though the procedure is described.",
+  "quotes": [
+   [
+    "38.413 8.7.4.2.2",
+    "At reception of the NG RESET message the AIOTF shall release all allocated NG resources"
+   ]
+  ],
+  "reading": "The NG-RAN node is not asked to reset towards an AIOTF.",
+  "rules": [
+   "FiveG.Ngap.sendsMessageDue"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/69",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.7.7.2"
+  ],
+  "problem": "The reduction by the AMF Traffic Load Reduction Indication IE, and the rejection without it, are described only for a message with the Overload Action IE. What the percentage is about when the Overload Action IE is absent is not said.",
+  "quotes": [
+   [
+    "38.413 8.7.7.2",
+    "reduce the signalling traffic by the indicated percentage"
+   ]
+  ],
+  "reading": "Only used with the Overload Action IE.",
+  "rules": [
+   "FiveG.Ngap.usesInterfaceIes",
+   "FiveG.Ngap.rejectsSignallingInOverload"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/70",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.7.7.2",
+   "38.413 9.3.1.105"
+  ],
+  "problem": "The values of the Overload Action IE are not written in the same words in the procedure and in the table of the IE.",
+  "quotes": [
+   [
+    "38.413 8.7.7.2",
+    "reject RRC connection establishments for non-emergency mobile originated data transfer"
+   ],
+   [
+    "38.413 9.3.1.105",
+    "Reject RRC connection establishments for non-emergency MO DT"
+   ]
+  ],
+  "reading": "The words of the table.",
+  "rules": [
+   "FiveG.Ngap.rejectsSignallingInOverload"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/71",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.7.1.1"
+  ],
+  "problem": "NG Setup is the first procedure after the TNL association has become operational: with several TNL associations on one interface, a second NG Setup would erase the first.",
+  "quotes": [
+   [
+    "38.413 8.7.1.1",
+    "triggered after the TNL association has become operational"
+   ]
+  ],
+  "reading": "Only the first TNL association of the interface is meant.",
+  "rules": [
+   "FiveG.Ngap.ngSetupComesFirst"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/72",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.8.2.3"
+  ],
+  "problem": "The behaviour for a Requested TNL Information IE with a PLMN that is neither that of the target nor that of the source is not specified.",
+  "quotes": [
+   [
+    "38.413 8.8.2.3",
+    "the behaviour of the receiving NG-RAN node is not specified"
+   ]
+  ],
+  "reading": "Nothing is asked in that case.",
+  "rules": [
+   "FiveG.Ngap.givesXnConfiguration"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/73",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.8.1.2",
+   "38.413 8.16.1.2",
+   "38.413 9.3.3.6"
+  ],
+  "problem": "The procedures name a Target RAN Node ID IE; the tables have the Target RAN Node ID SON IE and the Target RAN Node ID RIM IE.",
+  "quotes": [
+   [
+    "38.413 8.16.1.2",
+    "towards the NG-RAN node indicated in the Target RAN Node ID IE"
+   ]
+  ],
+  "reading": "The IEs of the tables.",
+  "rules": [
+   "FiveG.Ngap.forwardsTransparently",
+   "FiveG.Ngap.targetCellPrevails"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/74",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.5.2.2",
+   "38.413 9.2.4.2"
+  ],
+  "problem": "The procedure speaks of a Paging DRX IE in the MULTICAST GROUP PAGING message; the table has it only in each item of the UE Paging List IE.",
+  "quotes": [
+   [
+    "38.413 9.2.4.2",
+    "UE Paging List"
+   ]
+  ],
+  "reading": "The Paging DRX IE of each item.",
+  "rules": [
+   "FiveG.Ngap.usesInterfaceIes"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/75",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.17.1.2",
+   "38.413 8.17.2.2",
+   "38.413 9.3.5.3"
+  ],
+  "problem": "The MBS Session FSA ID List IE and the Supported UE Type List IE are said to be in the message; the tables have them in the MBS Session Setup or Modification Request Transfer IE.",
+  "quotes": [
+   [
+    "38.413 8.17.1.2",
+    "If the MBS Session FSA ID List IE is included in the BROADCAST"
+   ]
+  ],
+  "reading": "In the transfer.",
+  "rules": [
+   "FiveG.Ngap.usesInterfaceIes"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/76",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.17.3.2",
+   "38.413 8.17.5.2",
+   "38.413 8.18.2.2",
+   "38.413 8.18.5.2",
+   "38.413 8.14.3.2"
+  ],
+  "problem": "IEs are named otherwise in the procedures than in the tables: Broadcast Session Release Response Transfer, MBS Session Transport Request Transfer, Shared NG-U TNL Information, MBS Service Area Information, MBS QoS Flows To Be Setup or Modify List, UE Capability ID.",
+  "quotes": [
+   [
+    "38.413 8.17.3.2",
+    "transfer transparently the Broadcast Session Release Response Transfer IE"
+   ],
+   [
+    "38.413 8.18.2.2",
+    "include the Shared NG-U TNL Information IE"
+   ],
+   [
+    "38.413 8.14.3.2",
+    "mapped to the UE Capability ID"
+   ]
+  ],
+  "reading": "The names of the tables.",
+  "rules": [
+   "FiveG.Ngap.forwardsTransparently",
+   "FiveG.Ngap.mbSmfUsesIes",
+   "FiveG.Ngap.includesWhatIsDue",
+   "FiveG.Ngap.actsOnInterfaceMessage",
+   "FiveG.Ngap.providesMappedCapability"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/77",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.15.1.2",
+   "38.413 9.3.4.23"
+  ],
+  "problem": "The procedure names a Secondary RAT Data Usage Transfer IE and a Secondary RAT Usage Information List IE that the tables do not have under these names.",
+  "quotes": [
+   [
+    "38.413 8.15.1.2",
+    "included in the Secondary RAT Data Usage Transfer IE"
+   ]
+  ],
+  "reading": "The names of the tables.",
+  "rules": [
+   "FiveG.Ngap.smfUsesIes"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/78",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.2.8.4",
+   "38.413 8.9.2.2"
+  ],
+  "problem": "The message is said to list the areas where the cancellation was successful and unsuccessful; it only has a list of the areas where a broadcast was stopped.",
+  "quotes": [
+   [
+    "38.413 9.2.8.4",
+    "was successful and unsuccessful"
+   ]
+  ],
+  "reading": "The list has the areas where an ongoing broadcast was stopped.",
+  "rules": [
+   "FiveG.Ngap.reportsCancelledAreas"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/79",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.2.14.1",
+   "38.413 9.2.15.1",
+   "38.413 9.2.15.2"
+  ],
+  "problem": "The direction of these messages names \"NG-RAN\" where the others name the NG-RAN node.",
+  "quotes": [
+   [
+    "38.413 9.2.14.1",
+    "Direction: NG-RAN"
+   ]
+  ],
+  "reading": "The NG-RAN node.",
+  "rules": [
+   "FiveG.Ngap.sentInItsDirection"
+  ],
+  "found_by": "author of FiveG/Ngap (paging, interface and MBS)",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.415/1",
   "kind": "gap",
   "clauses": [

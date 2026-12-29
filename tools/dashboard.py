@@ -6,13 +6,25 @@
 """
 import argparse, json, sys
 from pathlib import Path
+import plan
 from status import ROOT, STATUS, load
+
+LEVELS = ["confirmed", "checked", "written"]
+FIRST_GOAL = "ran-split"          # the last package of a stand-alone 5G network
+
+
+def packages(ix):
+    """[title, part of the first goal, confirmed, checked, written, to do] for each package of the plan, in clauses."""
+    done = {(s["ts"], w[0]): w[1] for s in ix["specs"] for w in s.get("work", [])}; ps = plan.load()["packages"]; last = [p["id"] for p in ps].index(FIRST_GOAL)
+    out = [[p["title"], n <= last, 0, 0, 0, 0] for n, p in enumerate(ps)]
+    for ts, i, (n, _) in plan.clauses(): level = done.get((ts, i)); out[n][2 + (LEVELS.index(level) if level in LEVELS else 3)] += 1
+    return out
 
 
 def page(public=False, made=""):
     ix = load(STATUS / "index.json"); co = load(STATUS / "coherence.json", {"subjects": {}, "loose": []}); url = {s["ts"]: s["url"] for s in load(ROOT / "specs/sources.json")}
     work = lambda r: [[*w[:3], [f"{len(w[3])} demands"] if public and w[3] else w[3]] for w in r.get("work", [])]
-    data = {"made": made, "problems": load(ROOT / "problems/problems.json", []), "rules": ix["rules"], "later": ix["later"], "loose": len(co["loose"]), "subjects": [[s["title"], len(s["rules"]), s["level"], len(s["open"]), [c[:2] for c in s["conflicts"]]] for s in co["subjects"].values()], "detail": {r["ts"]: {"out": r.get("why", ""), "clauses": work(r)} for r in ix["specs"] if "work" in r or "why" in r},
+    data = {"made": made, "packages": packages(ix), "problems": load(ROOT / "problems/problems.json", []), "rules": ix["rules"], "later": ix["later"], "loose": len(co["loose"]), "subjects": [[s["title"], len(s["rules"]), s["level"], len(s["open"]), [c[:2] for c in s["conflicts"]]] for s in co["subjects"].values()], "detail": {r["ts"]: {"out": r.get("why", ""), "clauses": work(r)} for r in ix["specs"] if "work" in r or "why" in r},
             "specs": [[r["ts"], r["title"], r["version"], r["area"], r["status"], r["confirmed"], r["checked"], r["written"], r["todo"], r["out"], r["words"], r["tables"], r["figures"], url[r["ts"]]] for r in ix["specs"]]}
     return (ROOT / "dashboard/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 

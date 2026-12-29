@@ -503,7 +503,8 @@ def normalMobility := "Normal-mobility"
 def mediumMobility := "Medium-mobility"
 def highMobility := "High-mobility"
 def appliesHysteresis (value : Int) : Act := { verb := "applies Qhyst", about := pack value }
-def appliesTimer (rat : Rat) (seconds : Nat) : Act := { verb := "applies Treselection", about := pack (rat, seconds) }
+/-- Deed: the UE applies this Treselection, in seconds, to the cells of a RAT; for NR, to those of this frequency. -/
+def appliesTimer (rat : Rat) (seconds : Nat) (frequency : Nat := 0) : Act := { verb := "applies Treselection", about := pack (rat, seconds, frequency) }
 /-- Deeds of 5.2.4.11: the order of two frequencies; what a frequency or a cell supports. -/
 def ordersFrequencies (s : SliceOrder) : Act := { verb := "gives a higher priority to the first frequency", about := pack s }
 def takesSupport (s : SliceSupport) : Act := { verb := "takes as supporting the NSAG", about := pack s }
@@ -888,6 +889,7 @@ def lowMobilityOnLr := performs "evaluation of the low mobility criterion for LP
 
 /-! ### Deeds: camping, release and barred cells -/
 
+def ranksWithAveragedRsrp := performs "calculation of the R values using averaged RSRP results"
 def excludesBestCell := performs "exclusion from the candidates of this cell, and of the other cells that 5.2.4.4 names for the reason"
 def monitorsControlChannels := performs "monitoring of the control channels of the cell"
 def searchesBetterCell := performs "regular search for a better cell according to the cell reselection criteria"

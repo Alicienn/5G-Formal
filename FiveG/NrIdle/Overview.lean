@@ -243,6 +243,19 @@ abbrev relayDiscoveryAllowed : Rule (IdleDeed [relayDiscovery]) where
   broken_ok := by decide +kernel
 def relayDiscoveryAllowed.watch : Watch relayDiscoveryAllowed where read := occasions [relayDiscovery]
 
+/-- A U2N Relay UE that is none of the other three makes these transmissions only in coverage. -/
+abbrev relayDiscoversInCoverage : Rule (IdleDeed [relayDiscovery]) where
+  sources := [⟨"38.304", "4.1"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.done = true ∧ x.is u2nRelayUe ∧ ¬ (x.is u2nRemoteUe ∨ x.is u2uRemoteUe ∨ x.is u2uRelayUe)
+  demands x := x.is inSidelinkCoverage
+  respected := { deed := relayDiscovery, known := [u2nRelayUe, inSidelinkCoverage] }
+  broken := { deed := relayDiscovery, known := [u2nRelayUe] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def relayDiscoversInCoverage.watch : Watch relayDiscoversInCoverage where read := occasions [relayDiscovery]
+
 /-- An L2 U2N Remote UE in RRC_IDLE or RRC_INACTIVE may perform all the relevant procedures via the L2 U2N Relay UE, and report to NAS the tracking area information received from its L2 Parent UE. An L2 U2N Remote UE may choose not to perform cell selection and reselection. -/
 abbrev remoteUeMayUseItsRelay : Rule (IdleDeed [proceduresViaRelay, areaFromParentUe, skipsCellSelection]) where
   sources := [⟨"38.304", "4.1"⟩, ⟨"38.304", "5.4"⟩]
@@ -451,6 +464,7 @@ def overviewScenario : List Event :=
   story 47 "ue 16" [(.fact, isUe), (.cause, cellChosen), (.deed, reportsTrackingArea)] ++
   story 50 "ue 17" [(.fact, isUe), (.deed, nrSidelinkCommunication)] ++
   story 52 "ue 18" [(.fact, isUe), (.fact, u2nRemoteUe), (.deed, relayDiscovery)] ++
+  story 9000 "ue 90" [(.fact, isUe), (.fact, u2nRelayUe), (.fact, inSidelinkCoverage), (.deed, relayDiscovery)] ++
   story 55 "ue 19" [(.fact, isUe), (.fact, l2RemoteUe), (.deed, skipsCellSelection)] ++
   story 58 "ue 20" [(.fact, isUe), (.fact, meetsLimitedSidelink), (.fact, rrcIdle), (.deed, nrSidelinkCommunication)] ++
   story 62 "ue 21" [(.fact, isUe), (.fact, Nas.micoMode), (.fact, rrcIdle), (.deed, deactivatesAs)] ++
@@ -472,7 +486,7 @@ def overviewSubject : Subject where
     ⟨registersInChosenCell.watch⟩, ⟨registersOutsideAreas.watch⟩, ⟨noRegistrationWithoutNeed.watch⟩, ⟨selectedBecomesRegistered.watch⟩,
     ⟨rnaUpdateWhenDue.watch⟩, ⟨rnaUpdateOnlyInactive.watch⟩, ⟨searchesHigherPriorityNetworks.watch⟩, ⟨nasMayAskForCags.watch⟩,
     ⟨nasMayGiveSlices.watch⟩, ⟨afterLossOfCoverage.watch⟩, ⟨automaticOrManual.watch⟩, ⟨reportsAreaInformation.watch⟩,
-    ⟨sidelinkInAndOutOfCoverage.watch⟩, ⟨relayDiscoveryAllowed.watch⟩, ⟨remoteUeMayUseItsRelay.watch⟩, ⟨sidelinkInLimitedService.watch⟩,
+    ⟨sidelinkInAndOutOfCoverage.watch⟩, ⟨relayDiscoveryAllowed.watch⟩, ⟨relayDiscoversInCoverage.watch⟩, ⟨remoteUeMayUseItsRelay.watch⟩, ⟨sidelinkInLimitedService.watch⟩,
     ⟨micoMayStopAs.watch⟩, ⟨micoKeeps.watch⟩, ⟨micoMaySkipTasks.watch⟩, ⟨micoMayActAtOnce.watch⟩,
     ⟨micoActsAtTheEnd.watch⟩, ⟨micoEndsAndTasksResume.watch⟩, ⟨noAccessControlForIabAndNcr.watch⟩, ⟨loadControlAllowed.watch⟩,
     ⟨restrictionsDoNotReselect.watch⟩, ⟨restrictionsForAccess.watch⟩, ⟨relayNeedNotControl.watch⟩, ⟨elsewhereSpecified.watch⟩]
