@@ -159,15 +159,15 @@ abbrev waitsForConfiguration : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def waitsForConfiguration.watch : Watch waitsForConfiguration where read := fun es => onlyAbout [performs connectionRelease] (networkSteps answersService .whole es)
 
-/-- For case p, the AMF initiates the release after the completion of the generic UE configuration update procedure triggered after the completion of the service request procedure. -/
+/-- For case p, when the accepted request asked for restriction of paging with the Paging restriction IE, the AMF initiates the release after the completion of the generic UE configuration update procedure triggered after the completion of the service request procedure. -/
 abbrev releasesAfterConfiguration : Rule (Step (gets configurationCompleteName)) where
   sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is (serviceFor caseP) ∧ x.concerns [performs connectionRelease]
+  applies x := x.is (serviceFor caseP) ∧ x.is acceptedWithRestriction ∧ x.concerns [performs connectionRelease]
   demands x := x.done = true
-  respected := { facts := [(serviceFor caseP, true)], deed := performs connectionRelease, done := true }
-  broken := { facts := [(serviceFor caseP, true)], deed := performs connectionRelease, done := false }
+  respected := { facts := [(serviceFor caseP, true), (acceptedWithRestriction, true)], deed := performs connectionRelease, done := true }
+  broken := { facts := [(serviceFor caseP, true), (acceptedWithRestriction, true)], deed := performs connectionRelease, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def releasesAfterConfiguration.watch : Watch releasesAfterConfiguration where read := fun es => onlyAbout [performs connectionRelease] (networkSteps (gets configurationCompleteName) .whole es)

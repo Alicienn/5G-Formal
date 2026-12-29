@@ -118,7 +118,6 @@
     "FiveG.Gtpu.noFallback",
     "FiveG.Gtpu.supportsIpv4AndUdp",
     "FiveG.Gtpu.shouldSupportIpv6",
-    "FiveG.Gtpu.supportsSeveralSources",
     "FiveG.Gtpu.ggsnTakesGivenNumbers",
     "FiveG.Gtpu.supportsSessionProtocol",
     "FiveG.Gtpu.supportsGtpuOnNg",
@@ -148,7 +147,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 65,
+   "pairs": 56,
    "open": [],
    "conflicts": []
   },
@@ -173,6 +172,7 @@
     "FiveG.Gtpu.goesToTheTunnelEnd",
     "FiveG.Gtpu.markerAddressIsTheTunnels",
     "FiveG.Gtpu.markerPortIsTheTunnels",
+    "FiveG.Gtpu.markerGoesToTheTunnelsPort",
     "FiveG.Gtpu.mmeDiscardsMarkers",
     "FiveG.Gtpu.mmeMayRelease",
     "FiveG.Gtpu.ownTeidIsNotZero",
@@ -199,7 +199,6 @@
     "FiveG.Gtpu.pdcpNumberSpareBits",
     "FiveG.Gtpu.longNumberSpareBits",
     "FiveG.Gtpu.longNumberForForwarding",
-    "FiveG.Gtpu.oneKindOfPdcpNumber",
     "FiveG.Gtpu.longNumberType",
     "FiveG.Gtpu.sessionContainerFirst",
     "FiveG.Gtpu.sessionContainerPresent",
@@ -209,10 +208,41 @@
     "FiveG.Gtpu.framePadding",
     "FiveG.Gtpu.frameSpareIsZero"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 329,
-   "open": [],
+   "pairs": 331,
+   "open": [
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePadding",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTypeForDirection",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTypeForDirection",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.longNumberForForwarding",
+     "FiveG.Gtpu.pdcpNumberSpareBits",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.longNumberSpareBits",
+     "FiveG.Gtpu.pdcpNumberSpareBits",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.longNumberType",
+     "FiveG.Gtpu.pdcpNumberSpareBits",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Gtpu.multicastSubject": {
@@ -239,7 +269,6 @@
     "FiveG.Gtpu.groupInRange",
     "FiveG.Gtpu.oneCteidPerSession",
     "FiveG.Gtpu.joinsGroup",
-    "FiveG.Gtpu.joinsOnlyThen",
     "FiveG.Gtpu.multicastIsOneWay",
     "FiveG.Gtpu.noSignallingOnMulticast",
     "FiveG.Gtpu.mayUseMulticast",
@@ -255,10 +284,26 @@
     "FiveG.Gtpu.framePadding",
     "FiveG.Gtpu.frameSpareIsZero"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 204,
-   "open": [],
+   "pairs": 217,
+   "open": [
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePadding",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTypeForDirection",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTypeForDirection",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Gtpu.orderSubject": {
@@ -299,13 +344,28 @@
     "FiveG.Gtpu.ggsnNeedNotNotify",
     "FiveG.Gtpu.noGpduAfterMarker",
     "FiveG.Gtpu.fixedLengths",
-    "FiveG.Gtpu.pdcpNumberSpareBits",
-    "FiveG.Gtpu.oneKindOfPdcpNumber"
+    "FiveG.Gtpu.pdcpNumberSpareBits"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 160,
-   "open": [],
+   "pairs": 147,
+   "open": [
+    [
+     "FiveG.Gtpu.longNumberForForwarding",
+     "FiveG.Gtpu.pdcpNumberSpareBits",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.longNumberSpareBits",
+     "FiveG.Gtpu.pdcpNumberSpareBits",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.longNumberType",
+     "FiveG.Gtpu.pdcpNumberSpareBits",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Gtpu.pathSubject": {
@@ -390,6 +450,7 @@
     "FiveG.Gtpu.goesToTheTunnelEnd",
     "FiveG.Gtpu.markerAddressIsTheTunnels",
     "FiveG.Gtpu.markerPortIsTheTunnels",
+    "FiveG.Gtpu.markerGoesToTheTunnelsPort",
     "FiveG.Gtpu.n3RecommendedValue",
     "FiveG.Gtpu.ownTeidIsNotZero",
     "FiveG.Gtpu.gpduIsHeaderAndTpdu",
@@ -402,6 +463,7 @@
     "FiveG.Gtpu.shouldNotNumber",
     "FiveG.Gtpu.noGpduAfterMarker",
     "FiveG.Gtpu.maySendStatus",
+    "FiveG.Gtpu.statusOnlyIfSupported",
     "FiveG.Gtpu.pauseStopsMeasurement",
     "FiveG.Gtpu.statusGoesUpstream",
     "FiveG.Gtpu.mandatoryElementsPresent",
@@ -420,10 +482,26 @@
     "FiveG.Gtpu.framePadding",
     "FiveG.Gtpu.frameSpareIsZero"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 299,
-   "open": [],
+   "pairs": 313,
+   "open": [
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePadding",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTypeForDirection",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTypeForDirection",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Gtpu.serviceClassSubject": {
@@ -461,7 +539,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 144,
+   "pairs": 140,
    "open": [],
    "conflicts": []
   },
@@ -493,6 +571,7 @@
     "FiveG.Gtpu.frameTypeForDirection",
     "FiveG.Gtpu.announcedFieldsPresent",
     "FiveG.Gtpu.framePadding",
+    "FiveG.Gtpu.extendedFrameLength",
     "FiveG.Gtpu.newFlagsOnlyIfNeeded",
     "FiveG.Gtpu.frameSpareIsZero",
     "FiveG.Gtpu.frameQfi",
@@ -509,7 +588,10 @@
     "FiveG.Gtpu.frameBurst",
     "FiveG.Gtpu.mayHaveOptionalFields",
     "FiveG.Gtpu.reportsOnlyIfRequested",
-    "FiveG.Gtpu.mayReportIfRequested",
+    "FiveG.Gtpu.mayReportDelays",
+    "FiveG.Gtpu.mayReportN3n9Delay",
+    "FiveG.Gtpu.mayReportBitrate",
+    "FiveG.Gtpu.delaysComeFromTheRan",
     "FiveG.Gtpu.shouldReportCongestion",
     "FiveG.Gtpu.n3n9DelayFromUpf",
     "FiveG.Gtpu.rqiUsedIfConfigured",
@@ -521,13 +603,249 @@
     "FiveG.Gtpu.frameSpareNotChecked",
     "FiveG.Gtpu.qfiGivesTheFlow",
     "FiveG.Gtpu.duplicatesEliminated",
-    "FiveG.Gtpu.mbsNumberGivesCount",
+    "FiveG.Gtpu.usesMbsNumber",
     "FiveG.Gtpu.informationIsPropagated"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 380,
-   "open": [],
+   "pairs": 451,
+   "open": [
+    [
+     "FiveG.Gtpu.d1IsIndicated",
+     "FiveG.Gtpu.extendedFrameLength",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.d1IsIndicated",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameBurst",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameDelays",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameLoads",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePadding",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePpi",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameQfi",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameRqi",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameSequenceNumbers",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTimes",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTypeForDirection",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameValuesInRange",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.mayHaveOptionalFields",
+     "they meet, and one is broken each time"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.mayReportBitrate",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.mayReportDelays",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.n3n9DelayFromUpf",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.ppiForIpOnly",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.reportsOnlyIfRequested",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.shouldReportCongestion",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.timeStampIsRepeated",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameBurst",
+     "FiveG.Gtpu.mayReportBitrate",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameBurst",
+     "FiveG.Gtpu.mayReportDelays",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameBurst",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameLoads",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.framePpi",
+     "FiveG.Gtpu.mayReportBitrate",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.framePpi",
+     "FiveG.Gtpu.mayReportDelays",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.framePpi",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameRqi",
+     "FiveG.Gtpu.mayReportBitrate",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameRqi",
+     "FiveG.Gtpu.mayReportDelays",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameRqi",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameSequenceNumbers",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTimes",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTypeForDirection",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameValuesInRange",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayHaveOptionalFields",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "they meet, and one is broken each time"
+    ],
+    [
+     "FiveG.Gtpu.mayReportBitrate",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportBitrate",
+     "FiveG.Gtpu.n3n9DelayFromUpf",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportBitrate",
+     "FiveG.Gtpu.ppiForIpOnly",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportDelays",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "they meet, and one is broken each time"
+    ],
+    [
+     "FiveG.Gtpu.mayReportDelays",
+     "FiveG.Gtpu.n3n9DelayFromUpf",
+     "they meet, and one is broken each time"
+    ],
+    [
+     "FiveG.Gtpu.mayReportDelays",
+     "FiveG.Gtpu.ppiForIpOnly",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "FiveG.Gtpu.newFlagsOnlyIfNeeded",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "FiveG.Gtpu.ppiForIpOnly",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "FiveG.Gtpu.shouldReportCongestion",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "FiveG.Gtpu.timeStampIsRepeated",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Gtpu.setSubject": {
@@ -580,10 +898,31 @@
     "FiveG.Gtpu.setSize",
     "FiveG.Gtpu.mayGiveSetSize"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 345,
-   "open": [],
+   "pairs": 357,
+   "open": [
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePadding",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameQfi",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTypeForDirection",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTypeForDirection",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Gtpu.tunnelSubject": {
@@ -663,7 +1002,6 @@
     "FiveG.Gtpu.mayExtendPrivately",
     "FiveG.Gtpu.privateExtensionIsIdentified",
     "FiveG.Gtpu.fixedLengths",
-    "FiveG.Gtpu.oneKindOfPdcpNumber",
     "FiveG.Gtpu.sessionContainerFirst",
     "FiveG.Gtpu.sessionContainerPresent",
     "FiveG.Gtpu.frameTypeIsDefined",
@@ -672,10 +1010,26 @@
     "FiveG.Gtpu.framePadding",
     "FiveG.Gtpu.frameSpareIsZero"
    ],
-   "level": "no conflict",
+   "level": "scenario",
    "captures": [],
-   "pairs": 467,
-   "open": [],
+   "pairs": 469,
+   "open": [
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.framePadding",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.extendedFrameLength",
+     "FiveG.Gtpu.frameTypeForDirection",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ],
+    [
+     "FiveG.Gtpu.frameTypeForDirection",
+     "FiveG.Gtpu.mayReportN3n9Delay",
+     "never seen together: write a situation (`Agree`), or prove that there is none (`Apart`)"
+    ]
+   ],
    "conflicts": []
   },
   "FiveG.Nas.abnormalUeSubject": {
@@ -725,7 +1079,7 @@
     "FiveG.Nas.failureElsewhereAborts",
     "FiveG.Nas.failureElsewhereWaits",
     "FiveG.Nas.failureElsewhereLeavesLocally",
-    "FiveG.Nas.failureElsewhereStopsT3521",
+    "FiveG.Nas.failureStopsT3521",
     "FiveG.Nas.restartsAfterFailure",
     "FiveG.Nas.suspendedMayLeaveLocally",
     "FiveG.Nas.suspendedWaits",
@@ -3980,7 +4334,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 7867,
+ "pairs": 7917,
  "skipped": [
   [
    "AIMLE client",
@@ -4200,6 +4554,6 @@
    "FiveG.NrRlc.umFitsOpportunity"
   ]
  ],
- "open": 0,
+ "open": 50,
  "conflicts": 0
 }

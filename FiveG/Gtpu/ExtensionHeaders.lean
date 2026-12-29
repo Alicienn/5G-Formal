@@ -93,19 +93,6 @@ abbrev longNumberForForwarding : Rule HeadersSent where
   broken_ok := by decide +kernel
 def longNumberForForwarding.watch : Watch longNumberForForwarding where read := observe headersSent
 
-/-- A G-PDU has either the PDCP PDU Number or the Long PDCP PDU Number extension header, not both. -/
-abbrev oneKindOfPdcpNumber : Rule HeadersSent where
-  sources := [⟨"29.281", "5.2.2.2A"⟩]
-  strength := .must
-  actors := ["GTP-U entity"]
-  applies x := 0xc0 ∈ x.types ∨ 0x03 ∈ x.types ∨ 0x82 ∈ x.types
-  demands x := ¬ (0xc0 ∈ x.types ∧ (0x03 ∈ x.types ∨ 0x82 ∈ x.types))
-  respected := longForwardedHeaders
-  broken := ⟨.gnb, 255, some .xn, .directForwarding, false, [⟨0xc0, 1, [0, 1]⟩, ⟨0x03, 2, [0, 0, 1, 0, 0, 0]⟩], none, none⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def oneKindOfPdcpNumber.watch : Watch oneKindOfPdcpNumber where read := observe headersSent
-
 /-- For the Long PDCP PDU Number, a source eNB or gNB uses the type 0000 0011 and not 1000 0010. -/
 abbrev longNumberType : Rule HeadersSent where
   sources := [⟨"29.281", "5.2.1"⟩]

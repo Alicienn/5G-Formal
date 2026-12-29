@@ -331,6 +331,27 @@ abbrev markerPortIsTheTunnels : Rule MarkerOrigin where
   broken_ok := by decide +kernel
 def markerPortIsTheTunnels.watch : Watch markerPortIsTheTunnels where read := observe markerOrigins
 
+/-- The UDP destination port of an End Marker. `ofTunnel`: the one to which the node sends on the tunnel that the End Marker is for.
+From: 29.281 4.4.2.6 -/
+structure MarkerTarget where
+  port : Nat
+  ofTunnel : Nat
+deriving DecidableEq
+def markerTargets (s : GtpuStep) : List MarkerTarget := s.sent.flatMap fun x => if x.message.type != 254 then [] else ((x.tunnel.or (s.asked x)).bind (·.there)).toList.map fun e => ⟨x.datagram.targetPort, e.port⟩
+
+/-- The UDP destination port of an End Marker is the one of its tunnel. -/
+abbrev markerGoesToTheTunnelsPort : Rule MarkerTarget where
+  sources := [⟨"29.281", "4.4.2.6"⟩]
+  strength := .must
+  actors := ["GTP-U entity"]
+  applies _ := True
+  demands x := x.port = x.ofTunnel
+  respected := ⟨2152, 2152⟩
+  broken := ⟨2153, 2152⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def markerGoesToTheTunnelsPort.watch : Watch markerGoesToTheTunnelsPort where read := observe markerTargets
+
 /-- A Transport Layer Address in an NGAP message.
 From: 38.414 5.3 -/
 structure AddressInNgap where

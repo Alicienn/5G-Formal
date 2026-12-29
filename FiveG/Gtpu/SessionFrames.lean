@@ -107,6 +107,19 @@ abbrev framePadding : Rule SessionFrameSent where
   broken_ok := by decide +kernel
 def framePadding.watch : Watch framePadding where read := observe sessionFramesSent
 
+/-- With a future extension too, padding included, the length of the frame is n times 4, minus 2 octets. -/
+abbrev extendedFrameLength : Rule SessionFrameSent where
+  sources := [⟨"38.415", "5.5.3.5"⟩]
+  strength := .must
+  actors := ["GTP-U entity", "NG-RAN node", "UPF"]
+  applies x := x.frame.fields.isSome = true ∧ x.frame.type ≤ 1 ∧ x.frame.has [.flagsExtension] = true
+  demands x := x.frame.length % 4 = 2
+  respected := { kind := .gnb, frame := frameOf [0x10, 0x45, 0x80, 1, 9, 0] }
+  broken := { kind := .gnb, frame := frameOf [0x10, 0x45, 0x80, 1, 9] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def extendedFrameLength.watch : Watch extendedFrameLength where read := observe sessionFramesSent
+
 /-- The New IE Flags are there only if at least one new element is: a flag of the first octet or of an extension octet, other than the bit 7, is 1. -/
 abbrev newFlagsOnlyIfNeeded : Rule SessionFrameSent where
   sources := [⟨"38.415", "A.1.1"⟩, ⟨"38.415", "5.5.2.2"⟩]
@@ -318,18 +331,67 @@ abbrev reportsOnlyIfRequested : Rule SessionFrameSent where
   broken_ok := by decide +kernel
 def reportsOnlyIfRequested.watch : Watch reportsOnlyIfRequested where read := observe sessionFramesSent
 
-/-- If QoS monitoring, N3/N9 delay reporting or monitoring of the available bitrate was requested for the QoS flow, a UL frame may report what was requested. -/
-abbrev mayReportIfRequested : Rule SessionFrameSent where
+/-- If QoS monitoring was requested for the QoS flow, a UL frame may have a QMP field, which announces the three time stamps, and the delay results for UL or DL. -/
+abbrev mayReportDelays : Rule SessionFrameSent where
   sources := [⟨"38.415", "5.4.2.1"⟩]
   strength := .may
   actors := ["GTP-U entity", "NG-RAN node", "UPF"]
-  applies x := x.frame.uplink = true ∧ ∃ c ∈ x.flow, c.monitoring = true ∨ c.delayReporting = true ∨ c.bitrate = true
-  demands x := x.frame.has [.ulSendingTimeStamp, .dlDelayResult, .ulDelayResult, .n3n9DelayResult, .ulBitrate, .dlBitrate] = true
+  applies x := x.frame.uplink = true ∧ ∃ c ∈ x.flow, c.monitoring = true
+  demands x := x.frame.has [.dlSendingTimeStampRepeated, .dlReceivedTimeStamp, .ulSendingTimeStamp, .dlDelayResult, .ulDelayResult] = true
   respected := fullUplink
   broken := { kind := .gnb, frame := frameOf [0x10, 5], flow := some { flow := 5, monitoring := true } }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def mayReportIfRequested.watch : Watch mayReportIfRequested where read := observe sessionFramesSent
+def mayReportDelays.watch : Watch mayReportDelays where read := observe sessionFramesSent
+
+/-- If QoS monitoring with N3/N9 delay reporting was requested for the QoS flow, an intermediate UPF may put the N3/N9 delay result, with its indication, in a UL frame. -/
+abbrev mayReportN3n9Delay : Rule SessionFrameSent where
+  sources := [⟨"38.415", "5.4.2.1"⟩]
+  strength := .may
+  actors := ["GTP-U entity", "UPF"]
+  applies x := x.frame.uplink = true ∧ x.kind.isUpf = true ∧ ∃ c ∈ x.flow, c.delayReporting = true
+  demands x := x.frame.has [.n3n9DelayResult] = true
+  respected := reportingUplink
+  broken := { kind := .upf, frame := frameOf [0x10, 5], flow := some { flow := 5, delayReporting := true } }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def mayReportN3n9Delay.watch : Watch mayReportN3n9Delay where read := observe sessionFramesSent
+
+/-- If monitoring of the available bitrate was requested for the QoS flow, a UL frame may have the UL or the DL available bitrate, or both. -/
+abbrev mayReportBitrate : Rule SessionFrameSent where
+  sources := [⟨"38.415", "5.4.2.1"⟩]
+  strength := .may
+  actors := ["GTP-U entity", "NG-RAN node", "UPF"]
+  applies x := x.frame.uplink = true ∧ ∃ c ∈ x.flow, c.bitrate = true
+  demands x := x.frame.has [.ulBitrate, .dlBitrate] = true
+  respected := fullUplink
+  broken := { kind := .gnb, frame := frameOf [0x10, 5], flow := some { flow := 5, bitrate := true } }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def mayReportBitrate.watch : Watch mayReportBitrate where read := observe sessionFramesSent
+
+/-- A delay result for UL or DL that a UPF puts in a UL frame that it relays. `uplink`: which of the two. `came`: the frame that it relays has it, with the same value.
+From: 38.415 5.4.2.1 -/
+structure RelayedDelay where
+  uplink : Bool
+  came : Bool
+deriving DecidableEq
+def relayedDelays (s : GtpuStep) : List RelayedDelay := if !s.before.config.kind.isUpf then [] else s.sent.flatMap fun x => match x.relayed, x.message.sessionFrame with
+  | true, some f => if !f.uplink then [] else [(true, FrameField.ulDelayResult), (false, FrameField.dlDelayResult)].filterMap fun (u, k) => (f.field k).map fun v => ⟨u, ((s.brought.bind (·.message.sessionFrame)).bind (·.field k)) == some v⟩
+  | _, _ => []
+
+/-- An intermediate UPF puts a delay result for UL or DL in a UL frame only if it received it from the RAN. -/
+abbrev delaysComeFromTheRan : Rule RelayedDelay where
+  sources := [⟨"38.415", "5.4.2.1"⟩]
+  strength := .must
+  actors := ["GTP-U entity", "UPF"]
+  applies _ := True
+  demands x := x.came = true
+  respected := ⟨true, true⟩
+  broken := ⟨false, false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def delaysComeFromTheRan.watch : Watch delaysComeFromTheRan where read := observe relayedDelays
 
 /-- If ECN marking or congestion information reporting is active for the QoS flow, a UL frame should have UL or DL congestion information, or both. -/
 abbrev shouldReportCongestion : Rule SessionFrameSent where
@@ -530,28 +592,28 @@ abbrev duplicatesEliminated : Rule DuplicatePacket where
   broken_ok := by decide +kernel
 def duplicatesEliminated.watch : Watch duplicatesEliminated where read := observe duplicatePackets
 
-/-- The PDCP COUNT of a packet of an MBS QoS flow at the NG-RAN. `received`: the DL MBS QFI Sequence Number. `countedFrom`: the sequence number from which the node determines the COUNT.
+/-- What a NG-RAN node uses to determine the PDCP COUNT of a packet of an MBS QoS flow. `received`: the DL MBS QFI Sequence Number that came with the packet. `numberUsed`: the one from which it starts, before what 38.300 makes of it: the COUNT itself is not told.
 From: 38.415 5.4.1.1 -/
 structure MbsCount where
   received : Nat
-  countedFrom : Nat
+  numberUsed : Nat
 deriving DecidableEq
 def mbsCounts (s : GtpuStep) : List MbsCount := match s.act, s.brought with
   | .countsFrom n, some m => if s.start.config.kind.isNgRan then ((m.message.sessionFrame.bind (·.field .dlMbsQfiSequenceNumber)).map (⟨·, n⟩)).toList else []
   | _, _ => []
 
 /-- The NG-RAN uses the DL MBS QFI Sequence Number received to determine the PDCP COUNT of the packet over the radio. -/
-abbrev mbsNumberGivesCount : Rule MbsCount where
+abbrev usesMbsNumber : Rule MbsCount where
   sources := [⟨"38.415", "5.4.1.1"⟩]
   strength := .must
   actors := ["GTP-U entity", "NG-RAN node"]
   applies _ := True
-  demands x := x.countedFrom = x.received
+  demands x := x.numberUsed = x.received
   respected := ⟨8, 8⟩
   broken := ⟨8, 9⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def mbsNumberGivesCount.watch : Watch mbsNumberGivesCount where read := observe mbsCounts
+def usesMbsNumber.watch : Watch usesMbsNumber where read := observe mbsCounts
 
 /-- A DL PDU SESSION INFORMATION frame that a NG-RAN node receives and a peer NG-RAN node needs, or not. `propagated`: the node sends the same information on to it.
 From: 38.415 5.4.1.1 -/

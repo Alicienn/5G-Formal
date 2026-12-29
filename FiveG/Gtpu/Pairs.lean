@@ -20,7 +20,6 @@ def flagsAnnounceFields_with_unnumberedMessages : Agree flagsAnnounceFields unnu
 def frameBurst_with_frameDelays : Agree frameBurst frameDelays := ⟨everyField 0, by decide +kernel⟩
 def frameBurst_with_frameLoads : Agree frameBurst frameLoads := ⟨everyField 0, by decide +kernel⟩
 def frameBurst_with_frameValuesInRange : Agree frameBurst frameValuesInRange := ⟨everyField 0, by decide +kernel⟩
-def frameBurst_with_mayReportIfRequested : Agree frameBurst mayReportIfRequested := ⟨everyField 1, by decide +kernel⟩
 def frameBurst_with_n3n9DelayFromUpf : Agree frameBurst n3n9DelayFromUpf := ⟨everyField 0, by decide +kernel⟩
 def frameBurst_with_newFlagsOnlyIfNeeded : Agree frameBurst newFlagsOnlyIfNeeded := ⟨everyField 0, by decide +kernel⟩
 def frameBurst_with_reportsOnlyIfRequested : Agree frameBurst reportsOnlyIfRequested := ⟨everyField 1, by decide +kernel⟩
@@ -34,7 +33,6 @@ def frameLoads_with_frameRqi : Agree frameLoads frameRqi := ⟨everyField 0, by 
 def frameLoads_with_n3n9DelayFromUpf : Agree frameLoads n3n9DelayFromUpf := ⟨everyField 0, by decide +kernel⟩
 def frameLoads_with_ppiForIpOnly : Agree frameLoads ppiForIpOnly := ⟨everyField 0, by decide +kernel⟩
 def framePpi_with_frameValuesInRange : Agree framePpi frameValuesInRange := ⟨everyField 0, by decide +kernel⟩
-def framePpi_with_mayReportIfRequested : Agree framePpi mayReportIfRequested := ⟨everyField 1, by decide +kernel⟩
 def framePpi_with_n3n9DelayFromUpf : Agree framePpi n3n9DelayFromUpf := ⟨everyField 0, by decide +kernel⟩
 def framePpi_with_newFlagsOnlyIfNeeded : Agree framePpi newFlagsOnlyIfNeeded := ⟨everyField 0, by decide +kernel⟩
 def framePpi_with_reportsOnlyIfRequested : Agree framePpi reportsOnlyIfRequested := ⟨everyField 1, by decide +kernel⟩
@@ -72,7 +70,6 @@ def markerWithoutContextIgnored_with_unknownHeaderIsLogged : Agree markerWithout
 def mayHaveOptionalFields_with_n3n9DelayFromUpf : Agree mayHaveOptionalFields n3n9DelayFromUpf := ⟨everyField 0, by decide +kernel⟩
 def mayLeaveOutTheNumber_with_numbersIncrease : Agree mayLeaveOutTheNumber numbersIncrease := ⟨{ kind := .enb, relayed := true, received := some 7, given := some 7, withPdcpNumbers := true, use := .directForwarding, procedure := .x2Handover, inOrder := true, previous := some 6 }, by decide +kernel⟩
 def mayLeaveOutTheNumber_with_sendsTheNumberGiven : Agree mayLeaveOutTheNumber sendsTheNumberGiven := ⟨{ kind := .enb, relayed := true, received := some 7, given := some 7, withPdcpNumbers := true, use := .directForwarding, procedure := .x2Handover, inOrder := true, previous := some 6 }, by decide +kernel⟩
-def mayReportIfRequested_with_ppiForIpOnly : Agree mayReportIfRequested ppiForIpOnly := ⟨everyField 1, by decide +kernel⟩
 def mayTellStartTime_with_statusSpareIsZero : Agree mayTellStartTime statusSpareIsZero := ⟨everyElement 2, by decide +kernel⟩
 def mmeDiscardsMarkers_with_unknownHeaderIsDiscarded : Agree mmeDiscardsMarkers unknownHeaderIsDiscarded := ⟨⟨.mme, 254, 7, some .s11u, false, true, true, false, some true, some true⟩, by decide +kernel⟩
 def mmeDiscardsMarkers_with_unknownHeaderIsLogged : Agree mmeDiscardsMarkers unknownHeaderIsLogged := ⟨⟨.mme, 254, 7, some .s11u, false, true, true, false, some true, some true⟩, by decide +kernel⟩
@@ -87,8 +84,6 @@ def noControlPlaneHeaders_with_unnumberedMessages : Agree noControlPlaneHeaders 
 def notificationNumbersIgnored_with_unusedFieldsNotEvaluated : Agree notificationNumbersIgnored unusedFieldsNotEvaluated := ⟨⟨.sequenceNumber, 26, false, false, false⟩, by decide +kernel⟩
 def numbersIncrease_with_relaysTheNumber : Agree numbersIncrease relaysTheNumber := ⟨{ kind := .sgw, relayed := true, received := some 7, given := some 7, sent := some 7, use := .indirectForwarding, procedure := .interRatHandover, inOrder := true, previous := some 6 }, by decide +kernel⟩
 def numbersIncrease_with_shouldNotNumber : Agree numbersIncrease shouldNotNumber := ⟨{ kind := .upf, given := some 5, inOrder := true, previous := some 4 }, by decide +kernel⟩
-def oneKindOfPdcpNumber_with_serviceClassSpareOctet : Agree oneKindOfPdcpNumber serviceClassSpareOctet := ⟨{ longForwardedHeaders with headers := longForwardedHeaders.headers ++ [⟨0x20, 1, [3, 0]⟩] }, by decide +kernel⟩
-def oneKindOfPdcpNumber_with_serviceClassValue : Agree oneKindOfPdcpNumber serviceClassValue := ⟨{ longForwardedHeaders with headers := longForwardedHeaders.headers ++ [⟨0x20, 1, [3, 0]⟩] }, by decide +kernel⟩
 def pdcpNumberSpareBits_with_serviceClassSpareOctet : Agree pdcpNumberSpareBits serviceClassSpareOctet := ⟨{ forwardedHeaders with headers := forwardedHeaders.headers ++ [⟨0x20, 1, [3, 0]⟩] }, by decide +kernel⟩
 def pdcpNumberSpareBits_with_serviceClassValue : Agree pdcpNumberSpareBits serviceClassValue := ⟨{ forwardedHeaders with headers := forwardedHeaders.headers ++ [⟨0x20, 1, [3, 0]⟩] }, by decide +kernel⟩
 def peerAddressLength_with_restartCounterIsZero : Agree peerAddressLength restartCounterIsZero := ⟨everyElement 2, by decide +kernel⟩
@@ -208,7 +203,6 @@ theorem errorIsIndicated_or_unknownHeaderIsNotified : Apart errorIsIndicated unk
 theorem forwardingMarkerHasQfi_or_transferMarkerHasNoQfi : Apart forwardingMarkerHasQfi transferMarkerHasNoQfi := ⟨fun x h k => by simp_all⟩
 theorem forwardingNeedsSupport_or_noTunnelBetweenGateways : Apart forwardingNeedsSupport noTunnelBetweenGateways := ⟨fun x h k => by simp at h k; grind⟩
 theorem forwardingNeedsSupport_or_sgwToSgwOnlyThen : Apart forwardingNeedsSupport sgwToSgwOnlyThen := ⟨fun x h k => by simp_all⟩
-theorem frameRqi_or_mayReportIfRequested : Apart frameRqi mayReportIfRequested := ⟨fun x h k => by simp_all [SessionFrame.uplink, SessionFrame.downlink]⟩
 theorem frameRqi_or_reportsOnlyIfRequested : Apart frameRqi reportsOnlyIfRequested := ⟨fun x h k => by simp_all [SessionFrame.uplink, SessionFrame.downlink]⟩
 theorem frameRqi_or_shouldReportCongestion : Apart frameRqi shouldReportCongestion := ⟨fun x h k => by simp_all [SessionFrame.uplink, SessionFrame.downlink]⟩
 theorem frameSpareNotChecked_or_ppiIsUsed : Apart frameSpareNotChecked ppiIsUsed := ⟨fun x h k => by simp_all⟩
@@ -232,7 +226,6 @@ theorem ggsnTakesGivenNumbers_or_supportsGtpuOnNg : Apart ggsnTakesGivenNumbers 
 theorem ggsnTakesGivenNumbers_or_supportsIpv4AndUdp : Apart ggsnTakesGivenNumbers supportsIpv4AndUdp := ⟨fun x h k => by simp_all⟩
 theorem ggsnTakesGivenNumbers_or_supportsMarkingOnNg : Apart ggsnTakesGivenNumbers supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem ggsnTakesGivenNumbers_or_supportsSessionProtocol : Apart ggsnTakesGivenNumbers supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem ggsnTakesGivenNumbers_or_supportsSeveralSources : Apart ggsnTakesGivenNumbers supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem givesNumbersInOrder_or_indirectForwardingKeepsFlag : Apart givesNumbersInOrder indirectForwardingKeepsFlag := ⟨fun x h k => by simp [GpduNumbering.betweenRats] at h k; simp_all⟩
 theorem givesNumbersInOrder_or_mayLeaveOutTheNumber : Apart givesNumbersInOrder mayLeaveOutTheNumber := ⟨fun x h k => by simp [GpduNumbering.betweenRats, GpduNumbering.withPdcpToTarget] at h k; simp_all⟩
 theorem givesNumbersInOrder_or_relaysTheNumber : Apart givesNumbersInOrder relaysTheNumber := ⟨fun x h k => by simp_all⟩
@@ -252,7 +245,6 @@ theorem innerFragmentationInterworks_or_securityIsElsewhere : Apart innerFragmen
 theorem joinsAsTheRfcs_or_ranTransportIsElsewhere : Apart joinsAsTheRfcs ranTransportIsElsewhere := ⟨fun x h k => by simp_all⟩
 theorem joinsAsTheRfcs_or_restorationIsElsewhere : Apart joinsAsTheRfcs restorationIsElsewhere := ⟨fun x h k => by simp_all⟩
 theorem joinsAsTheRfcs_or_securityIsElsewhere : Apart joinsAsTheRfcs securityIsElsewhere := ⟨fun x h k => by simp_all⟩
-theorem joinsGroup_or_joinsOnlyThen : Apart joinsGroup joinsOnlyThen := ⟨fun x h k => by simp at h k; grind⟩
 theorem markerWithoutContextIgnored_or_tunnelStatusIgnored : Apart markerWithoutContextIgnored tunnelStatusIgnored := ⟨fun x h k => by simp_all⟩
 theorem markingCanBeConfigured_or_timersCanBeConfigured : Apart markingCanBeConfigured timersCanBeConfigured := ⟨fun x h k => by simp_all⟩
 theorem mayForwardBetween_or_noTunnelBetweenGateways : Apart mayForwardBetween noTunnelBetweenGateways := ⟨fun x h k => by have : ∀ d p, forwardingProcedures .pgw p d = [] ∧ forwardingProcedures .ggsn p d = [] := by { intro d p; cases d <;> cases p <;> decide }; simp at k; rcases k with k | k <;> simp_all⟩
@@ -268,7 +260,6 @@ theorem noFallback_or_supportsGtpuOnNg : Apart noFallback supportsGtpuOnNg := �
 theorem noFallback_or_supportsIpv4AndUdp : Apart noFallback supportsIpv4AndUdp := ⟨fun x h k => by simp_all⟩
 theorem noFallback_or_supportsMarkingOnNg : Apart noFallback supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem noFallback_or_supportsSessionProtocol : Apart noFallback supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem noFallback_or_supportsSeveralSources : Apart noFallback supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem noTunnelBetweenGateways_or_sgwToSgwOnlyThen : Apart noTunnelBetweenGateways sgwToSgwOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem notificationAddresses_or_responseCopiesSequence : Apart notificationAddresses responseCopiesSequence := ⟨fun x h k => by simp_all⟩
 theorem notificationAddresses_or_udpPortIsTheTriggers : Apart notificationAddresses udpPortIsTheTriggers := ⟨fun x h k => by simp_all⟩
@@ -310,30 +301,23 @@ theorem shouldRemoveFutureExtension_or_supportsGtpuOnNg : Apart shouldRemoveFutu
 theorem shouldRemoveFutureExtension_or_supportsIpv4AndUdp : Apart shouldRemoveFutureExtension supportsIpv4AndUdp := ⟨fun x h k => by simp_all⟩
 theorem shouldRemoveFutureExtension_or_supportsMarkingOnNg : Apart shouldRemoveFutureExtension supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem shouldRemoveFutureExtension_or_supportsSessionProtocol : Apart shouldRemoveFutureExtension supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem shouldRemoveFutureExtension_or_supportsSeveralSources : Apart shouldRemoveFutureExtension supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem shouldSupportIpv6_or_supportsFragmentationOnNg : Apart shouldSupportIpv6 supportsFragmentationOnNg := ⟨fun x h k => by simp_all⟩
 theorem shouldSupportIpv6_or_supportsGtpuOnNg : Apart shouldSupportIpv6 supportsGtpuOnNg := ⟨fun x h k => by simp_all⟩
 theorem shouldSupportIpv6_or_supportsIpv4AndUdp : Apart shouldSupportIpv6 supportsIpv4AndUdp := ⟨fun x h k => by simp_all⟩
 theorem shouldSupportIpv6_or_supportsMarkingOnNg : Apart shouldSupportIpv6 supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem shouldSupportIpv6_or_supportsSessionProtocol : Apart shouldSupportIpv6 supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem shouldSupportIpv6_or_supportsSeveralSources : Apart shouldSupportIpv6 supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem spareNotEvaluated_or_unusedFieldsNotEvaluated : Apart spareNotEvaluated unusedFieldsNotEvaluated := ⟨fun x h k => by simp at h k; grind⟩
 theorem spareNotEvaluated_or_usedFieldsInterpreted : Apart spareNotEvaluated usedFieldsInterpreted := ⟨fun x h k => by simp at h k; grind⟩
 theorem supportsFragmentationOnNg_or_supportsGtpuOnNg : Apart supportsFragmentationOnNg supportsGtpuOnNg := ⟨fun x h k => by simp_all⟩
 theorem supportsFragmentationOnNg_or_supportsIpv4AndUdp : Apart supportsFragmentationOnNg supportsIpv4AndUdp := ⟨fun x h k => by simp at h k; grind⟩
 theorem supportsFragmentationOnNg_or_supportsMarkingOnNg : Apart supportsFragmentationOnNg supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem supportsFragmentationOnNg_or_supportsSessionProtocol : Apart supportsFragmentationOnNg supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem supportsFragmentationOnNg_or_supportsSeveralSources : Apart supportsFragmentationOnNg supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem supportsGtpuOnNg_or_supportsIpv4AndUdp : Apart supportsGtpuOnNg supportsIpv4AndUdp := ⟨fun x h k => by simp_all⟩
 theorem supportsGtpuOnNg_or_supportsMarkingOnNg : Apart supportsGtpuOnNg supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem supportsGtpuOnNg_or_supportsSessionProtocol : Apart supportsGtpuOnNg supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem supportsGtpuOnNg_or_supportsSeveralSources : Apart supportsGtpuOnNg supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem supportsIpv4AndUdp_or_supportsMarkingOnNg : Apart supportsIpv4AndUdp supportsMarkingOnNg := ⟨fun x h k => by simp_all⟩
 theorem supportsIpv4AndUdp_or_supportsSessionProtocol : Apart supportsIpv4AndUdp supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem supportsIpv4AndUdp_or_supportsSeveralSources : Apart supportsIpv4AndUdp supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem supportsMarkingOnNg_or_supportsSessionProtocol : Apart supportsMarkingOnNg supportsSessionProtocol := ⟨fun x h k => by simp_all⟩
-theorem supportsMarkingOnNg_or_supportsSeveralSources : Apart supportsMarkingOnNg supportsSeveralSources := ⟨fun x h k => by simp_all⟩
-theorem supportsSessionProtocol_or_supportsSeveralSources : Apart supportsSessionProtocol supportsSeveralSources := ⟨fun x h k => by simp_all⟩
 theorem udpPortIsTheTriggers_or_unknownHeaderIsNotified : Apart udpPortIsTheTriggers unknownHeaderIsNotified := ⟨fun x h k => by simp_all⟩
 theorem unknownHeadersDropped_or_unknownHeadersForwarded : Apart unknownHeadersDropped unknownHeadersForwarded := ⟨fun x h k => by simp_all⟩
 theorem unusedFieldsNotEvaluated_or_usedFieldsInterpreted : Apart unusedFieldsNotEvaluated usedFieldsInterpreted := ⟨fun x h k => by simp_all⟩

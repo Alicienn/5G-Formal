@@ -180,6 +180,10 @@ def networkIeis : List Nat := [0x58, 0x5f, 0x6d, 0x75, 0x68, 0x2c, 0x71, 0x3a, 0
 `forFallback`: this value is "emergency services fallback". `urgent`: it is that, or "emergency services". `serviceCarries iei`: it has this IE. `requestTypeIs n`: its UE request type. `dataTypeIs n`, `carriesRouting`, `ddxIs n`: its uplink data. `uplinkForEmergency`: its Uplink data status indicates an emergency PDU session.
 `fromIdle`: it was sent in 5GMM-IDLE mode. `lastAttempt`: the service request attempt counter was 4 or more before this attempt; `attemptsUsedUp`: 5 or more. `againstPending`: another one is under way; `differsFromPending`: with other information elements. -/
 def servicePending : Act := { verb := "service request under way" }
+/-- About the last service request that was accepted, until the next wish for service: it was a CONTROL PLANE SERVICE REQUEST; it asked for the release of the connection or for the rejection of paging, with the Paging restriction IE; T3540 was started since. -/
+def acceptedAsControlPlane : Act := { verb := "accepted request was CONTROL PLANE SERVICE REQUEST" }
+def acceptedWithRestriction : Act := { verb := "accepted request asked for restriction of paging" }
+def startedT3540 : Act := { verb := "T3540 started since the service was accepted" }
 def asksControlPlane : Act := { verb := "service request is CONTROL PLANE SERVICE REQUEST" }
 def serviceTypeIs (n : Nat) : Act := { verb := "service request with service type", about := [n.toUInt8] }
 def controlPlaneTypeIs (n : Nat) : Act := { verb := "service request with control plane service type", about := [n.toUInt8] }
@@ -237,7 +241,7 @@ def factsOfUeRequest (m : Message) : Facts := (asksSwitchOff, m.switchOff) :: Ac
 def factsOfRequest (m : Message) : Facts := if m.type = some 0x47 then factsOfNetworkRequest m else factsOfUeRequest m
 
 /-- What the reader of a course of events remembers of a node. `own`: the DEREGISTRATION REQUEST of its own procedure while it is under way; `peer`: the one of the other side, not yet accepted. `reason`: why the node de-registers. `expiries`: of T3521 or T3522 since its request.
-`service`: the SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST under way; `idle`: it was sent in 5GMM-IDLE mode; `case`: the case of 5.6.1.1 of the last wish for service; `wants`: this wish is not yet answered; `attempts`: the service request attempt counter.
+`accepted`: the last service request that was accepted, and whether T3540 was started since. `service`: the SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST under way; `idle`: it was sent in 5GMM-IDLE mode; `case`: the case of 5.6.1.1 of the last wish for service; `wants`: this wish is not yet answered; `attempts`: the service request attempt counter.
 `due`: the accesses for which a re-registration is due; `released`: the connection was released since. `again`: a de-registration aborted because of the TAI is to be initiated again. `suci`: the SUCI stored. `uas`: UAS services were refused. `former`: what was known of the PDU sessions when a re-registration was asked.
 From: none, it is the memory of the reader of a course of events -/
 structure Knowledge where
@@ -253,6 +257,7 @@ structure Knowledge where
   uas : Bool := false
   former : Facts := []
   service : Option Message := none
+  accepted : Option (Message × Bool) := none
   idle : Option Bool := none
   case : String := ""
   wants : Bool := false
@@ -264,7 +269,9 @@ def Knowledge.is (k : Knowledge) (a : Act) : Bool := k.facts.lookup a == some tr
 def Knowledge.ofService (k : Knowledge) : Facts :=
   (if k.case == "" then [] else serviceCases.map fun c => (serviceFor c, c == k.case)) ++ match k.service with
     | some m => factsOfService k.facts m ++ (match k.idle with | some b => [(fromIdle, b)] | none => [])
-    | none => [(servicePending, false)]
+    | none => (servicePending, false) :: match k.accepted with
+      | some (m, t) => let m := m.entire; [(acceptedAsControlPlane, m.type == some 0x4f), (acceptedWithRestriction, (m.requestType == 1 || m.requestType == 2) && m.ies.any (·.1 == 0x28)), (startedT3540, t)]
+      | none => []
 /-- Whether some PDU session has this. -/
 def Facts.some (f : Facts) (a : Act) : Bool := f.any fun (b, v) => v && b.name == a.name
 
@@ -287,11 +294,11 @@ def Knowledge.noService (k : Knowledge) : Knowledge := { k with service := none,
 /-- What a cause changes for the service request procedure. After SERVICE REJECT with #28, the UE remembers that elevated signalling, or high priority access without exemption, is refused in this area. -/
 def Knowledge.serviceAfterCause (k : Knowledge) (a : Act) : Knowledge :=
   match a.verb with
-  | "is to request service" => { k with case := a.name, wants := true }
+  | "is to request service" => { k with case := a.name, wants := true, accepted := none }
   | "expires" => if a.name == t3517 then k.noService else k
   | "receives" => match Message.type a.about with
     | some 0x4c | some 0x4f => { k with service := some a.about, idle := none }
-    | some 0x4e => { k.noService with wants := false, attempts := 0 }
+    | some 0x4e => { k.noService with wants := false, attempts := 0, accepted := k.service.map (·, false) }
     | some 0x4d =>
       -- the UE discards it
       if (Message.cause a.about == some 76 || Message.cause a.about == some 78) && k.facts.lookup integrityProtected == some false then k else
@@ -309,10 +316,11 @@ def Knowledge.serviceAfterDeed (k : Knowledge) (a : Act) : Knowledge :=
   match a.verb with
   | "increments" => if a.name == serviceCounter then { k with attempts := k.attempts + 1 } else k
   | "resets" => if a.name == serviceCounter then { k with attempts := 0 } else k
+  | "starts" => if a.name == t3540 then { k with accepted := k.accepted.map fun (m, _) => (m, true) } else k
   | "aborts" => if a.name == serviceProcedure then k.noService else k
   | "sets the 5GS update status" => if a.access == some .non then k else { k with facts := k.facts.put updated (a.value == "5U1 UPDATED") }
   | "sends" =>
-    if Message.isServiceRequest a.about then { k with service := some a.about, idle := (k.facts.lookup (connected (a.access.getD .gpp))).map (!·) } else if Message.isServiceAnswer a.about then k.noService else k
+    if Message.isServiceRequest a.about then { k with service := some a.about, idle := (k.facts.lookup (connected (a.access.getD .gpp))).map (!·) } else if Message.isServiceAnswer a.about then { k.noService with accepted := if Message.type a.about == some 0x4e then k.service.map (·, false) else none } else k
   | _ => k
 
 /-- What a cause changes in what is known, once the node has done what 24.501 prescribes. -/

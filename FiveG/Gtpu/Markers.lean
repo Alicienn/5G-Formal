@@ -134,6 +134,19 @@ abbrev maySendStatus : Rule StatusSent where
   broken_ok := by decide +kernel
 def maySendStatus.watch : Watch maySendStatus where read := observe statusesSent
 
+/-- A GTP-U entity that does not support the Tunnel Status message does not send it. -/
+abbrev statusOnlyIfSupported : Rule StatusSent where
+  sources := [⟨"29.281", "7.3.3"⟩]
+  strength := .must
+  actors := ["GTP-U entity"]
+  applies _ := True
+  demands x := x.supported = true
+  respected := ⟨true, true⟩
+  broken := ⟨false, true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def statusOnlyIfSupported.watch : Watch statusOnlyIfSupported where read := observe statusesSent
+
 /-- A Tunnel Status received for a tunnel by a node that supports it. `pause`: its SPOC bit is 1. `anchor`: the node is a PSA UPF or a PGW-U connected to N6 or SGi. `stopped`: it stops the usage measurement for the URRs concerned. `forwarded`: it sends the message on to the upstream GTP-U entity. `none`: the course does not say.
 From: 29.281 8.7 -/
 structure StatusReceived where

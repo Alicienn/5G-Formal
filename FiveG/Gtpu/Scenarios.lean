@@ -127,7 +127,10 @@ def sessionScenario : List Event :=
     .receives (between 2 1 (gpdu 7 [2] [(0x85, padded [0x10, 0x45, 1, 1])])), .uses .d1Indication false]
   ++ storyAt 31 31 "gNB" [.configured { kind := .gnb, addresses := [ip 2] }, .tunnelSet { n3 with here := n3.there, there := n3.here, peerKind := some .upf }, .tunnelSet { id := 2, interface := .xn, there := some ⟨ip 3, 5, 2152⟩, peerKind := some .gnb },
     .receives (between 1 2 (down 9 9)), .treatsAsFlow 5, .uses .rqi true, .uses .ppi true, .uses .qmp true, .uses .flowSequence true, .uses .frameSpare false, .countsFrom 8, .neededByPeer true, .relays (between 2 3 (down 5 9)), .receives (between 1 2 (down 9 9)), .discards true,
-    .tpduFromAbove 1 [2] {}, .sends (between 2 1 up), .frameIsAbout fullUplink.facts]
+    .tpduFromAbove 1 [2] {}, .sends (between 2 1 up), .frameIsAbout fullUplink.facts,
+    .tpduFromAbove 1 [2] {}, .sends (between 2 1 (gpdu 7 [2] [(0x85, [0x10, 0x46, 0x80, 1, 9, 0])])), .frameIsAbout { flow := some 6 }]
+  ++ storyAt 51 51 "R-UPF" [.configured { kind := .upf, addresses := [ip 5] }, .tunnelSet { id := 1, interface := .n3, here := some ⟨ip 5, 3, 2152⟩, peerKind := some .gnb, onward := some 2 }, .tunnelSet { id := 2, interface := .n9, there := some ⟨ip 1, 8, 2152⟩, peerKind := some .upf, flows := [richFlow] },
+    .receives (between 2 5 (gpdu 3 [2] [(0x85, upFrame)])), .relays (between 5 1 (gpdu 8 [2] [(0x85, upFrame)]))]
   ++ storyAt 61 61 "I-UPF" [.configured { kind := .upf, addresses := [ip 4] }, .tunnelSet { id := 1, interface := .n9, there := some ⟨ip 1, 8, 2152⟩, peerKind := some .upf, flows := [{ flow := 5, delayReporting := true }] }, .tpduFromAbove 1 [3] {}, .sends (between 4 1 (gpdu 8 [3] [(0x85, padded ([0x10, 0x85] ++ octets 4 13))])), .frameIsAbout { flow := some 5, n3n9Delay := some 13 }]
 
 def setScenario : List Event :=

@@ -68,15 +68,15 @@ abbrev acceptMayRegister : Rule (Step (gets serviceAcceptName)) where
   broken_ok := by decide +kernel
 def acceptMayRegister.watch : Watch acceptMayRegister where read := fun es => onlyAbout [mobility (comesToSend registrationRequestName)] (ueSteps (gets serviceAcceptName) .whole es)
 
-/-- In the same cases, if T3540 is started and the UE receives no CONFIGURATION UPDATE COMMAND before the network releases the N1 NAS signalling connection, or T3540 expires or is stopped, the UE may initiate this registration procedure upon release of the connection. Whether the request was a SERVICE REQUEST is then no longer known: cases d and e both count. -/
+/-- In the same cases, if T3540 is started and the UE receives no CONFIGURATION UPDATE COMMAND before the network releases the N1 NAS signalling connection, or T3540 expires or is stopped, the UE may initiate this registration procedure upon release of the connection. -/
 abbrev releaseMayRegister : Rule (Step n1Released) where
   sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := x.isFor [caseA, caseB, caseD, caseE] ∧ x.isNot servicePending ∧ x.isNot gotConfigurationUpdate ∧ x.concerns [mobility (comesToSend registrationRequestName)]
+  applies x := (x.isFor [caseA, caseB] ∨ x.is (serviceFor caseE) ∧ x.isNot acceptedAsControlPlane ∨ x.is (serviceFor caseD) ∧ x.is acceptedAsControlPlane) ∧ x.is startedT3540 ∧ x.isNot gotConfigurationUpdate ∧ x.concerns [mobility (comesToSend registrationRequestName)]
   demands x := x.done = true
-  respected := { facts := [(serviceFor caseA, true), (servicePending, false), (gotConfigurationUpdate, false)], deed := mobility (comesToSend registrationRequestName), done := true }
-  broken := { facts := [(serviceFor caseA, true), (servicePending, false), (gotConfigurationUpdate, false)], deed := mobility (comesToSend registrationRequestName), done := false }
+  respected := { facts := [(serviceFor caseA, true), (startedT3540, true), (gotConfigurationUpdate, false)], deed := mobility (comesToSend registrationRequestName), done := true }
+  broken := { facts := [(serviceFor caseA, true), (startedT3540, true), (gotConfigurationUpdate, false)], deed := mobility (comesToSend registrationRequestName), done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def releaseMayRegister.watch : Watch releaseMayRegister where read := fun es => onlyAbout [mobility (comesToSend registrationRequestName)] (ueSteps n1Released .whole es)

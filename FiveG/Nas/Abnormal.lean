@@ -584,18 +584,18 @@ abbrev failureElsewhereLeavesLocally : Rule (Step requestNotTransmitted) where
   broken_ok := by decide +kernel
 def failureElsewhereLeavesLocally.watch : Watch failureElsewhereLeavesLocally where read := ueSteps requestNotTransmitted
 
-/-- The DEREGISTRATION REQUEST could not be transmitted and the current TAI is not in the TAI list: T3521 is stopped if still running. -/
-abbrev failureElsewhereStopsT3521 : Rule (Step requestNotTransmitted) where
+/-- The DEREGISTRATION REQUEST could not be transmitted, whatever the current TAI: T3521 is stopped if still running. -/
+abbrev failureStopsT3521 : Rule (Step requestNotTransmitted) where
   sources := [⟨"24.501", "5.5.2.2.6"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is underWay ∧ x.isNot inTaiList ∧ x.is (runs t3521) ∧ x.concerns [stops t3521]
+  applies x := x.is underWay ∧ x.is (runs t3521) ∧ x.concerns [stops t3521]
   demands x := x.done = true
-  respected := { facts := [(underWay, true), (inTaiList, false), (runs t3521, true)], deed := stops t3521, done := true }
-  broken := { facts := [(underWay, true), (inTaiList, false), (runs t3521, true)], deed := stops t3521, done := false }
+  respected := { facts := [(underWay, true), (runs t3521, true)], deed := stops t3521, done := true }
+  broken := { facts := [(underWay, true), (runs t3521, true)], deed := stops t3521, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def failureElsewhereStopsT3521.watch : Watch failureElsewhereStopsT3521 where read := ueSteps requestNotTransmitted
+def failureStopsT3521.watch : Watch failureStopsT3521 where read := ueSteps requestNotTransmitted
 
 /-- The DEREGISTRATION REQUEST could not be transmitted and the current TAI did not change, or is still in the TAI list: the UE restarts the de-registration procedure. -/
 abbrev restartsAfterFailure : Rule (Step requestNotTransmitted) where

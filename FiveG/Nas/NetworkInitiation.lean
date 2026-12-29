@@ -257,13 +257,13 @@ abbrev rejectedForNssaa : Rule SentByNetwork where
   broken_ok := by decide +kernel
 def rejectedForNssaa.watch : Watch rejectedForNssaa where read := requestsOfNetwork
 
-/-- If the Extended rejected NSSAI IE is included and mapped S-NSSAIs are required as 4.6.1 says, the AMF provides mapped S-NSSAIs for the rejected NSSAI. -/
+/-- If the Extended rejected NSSAI IE is included and mapped S-NSSAIs are required as 4.6.1 says, the AMF provides mapped S-NSSAIs for the rejected NSSAI. An S-NSSAI rejected for failed or revoked slice-specific authentication (cause value 2) is one of the HPLMN already, and 9.11.3.75 leaves no place for a mapped one. -/
 abbrev providesMapped : Rule SentByNetwork where
   sources := [⟨"24.501", "5.5.2.3.1"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.has 0x68 ∧ x.is mappedRequired
-  demands x := ∀ s ∈ x.extended, s.mapped = true
+  demands x := ∀ s ∈ x.extended, s.why ≠ 2 → s.mapped = true
   respected := { facts := [(mappedRequired, true)], ies := [(0x68, [])], extended := [{ slice := [1], mapped := true, why := 3, backOff := none }] }
   broken := { facts := [(mappedRequired, true)], ies := [(0x68, [])], extended := [{ slice := [1], mapped := false, why := 3, backOff := none }] }
   respected_ok := by decide +kernel
