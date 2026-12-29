@@ -18,3 +18,20 @@ Prompt of the author:
 ---
 
 # Results
+
+## Writing
+
+Done on 2026-12-29 by one agent, not stopped by the safety filter: 436 rules for 5.5.2 and 8.2.12 to 8.2.15, in 18 subjects, all proved, no open pair. The transcript opens no conformance test. Near half of the rules are in 5.5.2.3.2, the list of rejection causes.
+
+**$12.82: $0.71 a clause, $0.74 a thousand words.** The marks were $2.50 if the price followed the clauses and $18 if it followed the words. It follows the words, a little under the price of package 2 ($1.06 a thousand), start of the vocabulary included.
+
+Eleven comments that kept more than 25 words of the text in a row, or nearly, were rephrased at import. No rule was changed.
+
+The author reports, among others:
+
+- **A choice to check, cause #62**: for a rejection in the registration area, the general states conflict with LIMITED-SERVICE. It exempted this case instead of proving a contradiction of the text.
+- Several passages of 5.5.2.3.2 can be read in two ways (#3, #6 and #7, #12 and #13, #36, #72, #74, #76). The choices are in the comments of the rules.
+- **Pairs are compared only between rules about the same type of situation.** Rules on different causes meet only in the scenarios.
+- Changing one act at a time in its scenarios breaks 345 of the 436 rules; the other 91 are held by their own broken example.
+
+No independent reading yet: every clause stays `written`.
