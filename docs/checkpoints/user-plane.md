@@ -35,3 +35,12 @@ By the author's own account, which does not count as a reading:
 - not expressed: the direction of a frame between two UPFs, the use of N-PDU numbers (only described), the content of TS 29.060 (not in the repository).
 
 No independent reading yet: every clause stays `written`.
+
+## Reading
+
+Protocol, written on 2026-12-29 before any answer. Readers: Opus 5.5, new sessions, with nothing but the printed prompts.
+
+- **GTP-U whole**: the 139 clauses of 29.281, 38.414 and 38.415 that a rule cites, in six packets. These specifications are finished, so their vocabulary has no reason to change.
+- **A sample of NAS and NGAP**, whose vocabulary still grows: clauses with 4 to 60 rules, drawn with a fixed seed (`random.Random("<ts> sample 1")`), 6 of 24.501 (5.5.2.1, 5.5.2.2.3, 5.5.2.2.4, 5.5.2.2.6, 5.5.2.3.1, 5.6.1.4.1) and 7 of 38.413 (8.2.2.2, 8.2.3.4, 8.2.4.1, 8.2.5.2, 8.6.5.2, 9.2.1.6, 9.2.5.5). It shows whether the way of writing is right; it will lapse when the vocabulary grows.
+- **Mark**: writing goes on as it is if at least 95 % of the pairs of a rule and a clause are accepted and the refusals have no common cause. Otherwise the cause goes in the prompt of the authors first.
+- `tools/review.py` was changed before this reading: when no discreet error changes a rule of a clause, it now tries a coarser one instead of giving up.

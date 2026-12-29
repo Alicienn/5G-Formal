@@ -47,19 +47,24 @@ def visible(own):
     return "".join(p for p in re.split(FIELD, own) if not re.match(r"\s+(respected|broken)", p)).strip()
 
 
-def plant(own, rng=random):
-    """The same rule with one error in what it demands, a discreet one if possible.
+def errors(own):
+    """The same rule with one error in what it demands: a list of versions for each degree, from the most discreet to the coarsest.
     When it applies is changed only as a last resort: the same demand in another situation can still be true, and a reader who is right would be thrown away."""
     parts = re.split(FIELD, own)
     for swaps, field in ((SUBTLE, "demands"), (COARSE, "demands"), ([], "demands"), (SUBTLE, "applies"), (COARSE, "applies")):
+        found = []
         for i, p in enumerate(parts):
             if not re.match(rf"\s+{field}\b", p) or ":=" not in p and "|" not in p: continue
             at = p.index(":=") + 2 if ":=" in p else 0
-            spots = [(m, f) for r, f in swaps for m in re.finditer(r, p[at:])]
-            if spots: m, f = rng.choice(spots); new = p[:at + m.start()] + f(m[0]) + p[at + m.end():]
-            elif not swaps and at: new = p[:at] + " ¬ (" + p[at:].strip() + ")\n"
-            else: continue
-            return "".join(parts[:i] + [new] + parts[i + 1:])
+            new = [p[:at + m.start()] + f(m[0]) + p[at + m.end():] for r, f in swaps for m in re.finditer(r, p[at:])]
+            if not swaps and at: new = [p[:at] + " ¬ (" + p[at:].strip() + ")\n"]
+            found += ["".join(parts[:i] + [n] + parts[i + 1:]) for n in new]
+        yield found
+
+
+def plant(own, rng=random):
+    """One of the most discreet errors that the rule allows."""
+    if found := next((f for f in errors(own) if f), None): return rng.choice(found)
     raise verify.Fail("no error can be planted: state `demands` in the rule itself")
 
 
@@ -82,14 +87,13 @@ def bites(own, bad):
     raise verify.Fail("the planted rule is in no file of the library")
 
 
-def trap(owns, tries=30):
-    """One rule of the clause with an error that changes its meaning."""
-    seen = set()
-    for _ in range(tries):
-        own = random.choice(owns); bad = plant(own)
-        if bad not in seen and bites(own, bad): return visible(bad)
-        seen.add(bad)
-    raise verify.Fail("no error that changes a rule was found: give its examples values that a wrong rule would refuse")
+def trap(owns, tries=12, name=""):
+    """One rule of the clause with an error that changes its meaning, as discreet as possible: a coarser one is tried only when no finer one changes anything."""
+    for degree in zip(*(list(errors(o)) for o in owns)):
+        some = [(o, b) for o, found in zip(owns, degree) for b in found]; random.shuffle(some)
+        for own, bad in some[:tries]:
+            if bites(own, bad): return visible(bad)
+    raise verify.Fail(f"{name}: no error that changes a rule was found: give its examples values that a wrong rule would refuse")
 
 
 def shown(ts, cid):
@@ -111,7 +115,7 @@ def packet(ts, cids, why=None, ev=None):
     else:
         rules = {r: e for c in cids for r, e in by[c].items()}; shared = verify.dossier(verify.ROOT, {tuple(x) for e in rules.values() for x in e["base"]})
         body += ["# What a rule is\n\n```lean\n" + "\n".join(l for l in verify.strip((verify.ROOT / "FiveG/Rule.lean").read_text(encoding="utf-8")).split("\n") if l.strip()) + "\n```", f"# Definitions the items use\n\n```lean\n{shared}\n```"]
-        with ThreadPoolExecutor(4) as ex: traps = list(ex.map(lambda c: trap([e["own"] for e in by[c].values()]), cids))
+        with ThreadPoolExecutor(4) as ex: traps = list(ex.map(lambda c: trap([e["own"] for e in by[c].values()], name=c), cids))
         for c, bad in zip(cids, traps):
             items = [(r, visible(e["own"]), e["digest"]) for r, e in by[c].items()] + [(None, bad, None)]; random.shuffle(items); body.append(shown(ts, c))
             for r, own, d in items: n = str(len(key["items"]) + 1); key["items"][n] = [r, d, c]; body.append(f"## Item {n}, for clause {c}\n\n```lean\n{own}\n```")
