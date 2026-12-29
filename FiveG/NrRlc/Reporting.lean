@@ -27,10 +27,10 @@ def Beat.triggered (b : Beat) (r : List Beat) : Option Bool :=
     let quiet (x : Beat) : Bool := match x.act with | .receives p => dcField p == 0 | .expires .reassembly | .expires .rxDiscard => false | _ => true
     let rec first : List Beat → Option Bool
       | [] => none
-      | x :: r => if !quiet x then none else match x.act with
+      | x :: r => if x.newLife || !quiet x then none else match x.act with
         | .opportunity n => if x.before.am.prohibit || n < 3 then first r else some ((underIt r).any Beat.sendsStatus)
         | _ => first r
-    first (sameLife r)
+    first r
 
 def reportCauses (b : Beat) (r : List Beat) : List ReportCause :=
   let c := b.before.config; let e := b.before.am; let bits := c.receiveBits
@@ -204,10 +204,13 @@ def sequences (l : List Nat) : List (Nat × Nat) := l.foldr (fun i acc => match 
   | (a, b) :: r => if i + 1 = a then (i, b) :: r else (i, i) :: (a, b) :: r
   | [] => [(i, i)]) []
 
-/-- What is missing of one SDU, in increasing byte order. While its last segment is not there, what comes after the last byte received is missing too. -/
-def missingOf (l : List ReceivedSegment) (sn : Nat) : List MissingBytes :=
-  let stop := endReceived l sn
-  ((sequences ((List.range stop).filter fun i => (octetOf l sn i).isNone)).map fun (a, b) => ⟨sn, a, b⟩) ++ if (sizeOf_ l sn).isNone then [⟨sn, stop, toLastByte⟩] else []
+/-- What is missing of one SDU, of which these are the segments received, in increasing byte order. While its last segment is not there, what comes after the last byte received is missing too. -/
+def missingOf (own : List ReceivedSegment) (sn : Nat) : List MissingBytes :=
+  let stop := endIn own
+  ((sequences ((List.range stop).filter fun i => (octetIn own i).isNone)).map fun (a, b) => ⟨sn, a, b⟩) ++ if (sizeIn own).isNone then [⟨sn, stop, toLastByte⟩] else []
+
+/-- The segments of a reception buffer, sorted by SN. -/
+def bySn (l : List ReceivedSegment) : Std.TreeMap Nat (List ReceivedSegment) := l.foldr (fun s t => t.insert s.sn (s :: (t[s.sn]?).getD [])) ∅
 
 /-- A STATUS PDU submitted by an AM entity. `room`: the octets that the transmission opportunity has for it. `length`: its own. `next`, `highestStatus`: RX_Next and RX_Highest_Status when it is constructed.
 `buffer`: what was received of the SDUs of the window. `ack`, `nacks`: what the PDU says. `prohibitStarted`: whether t-StatusProhibit is then started, when the course says it.
@@ -241,7 +244,8 @@ def received (x : ConstructedStatus) (sn : Nat) : Bool := allReceived x.buffer s
 
 /-- All that is missing of the SDUs with RX_Next <= SN < RX_Highest_Status not completely received yet, in increasing SN order, then in increasing byte order. -/
 def missing (x : ConstructedStatus) : List MissingBytes :=
-  (((List.range (x.rank x.highestStatus)).map fun k => (x.next + k) % x.modulus).filter fun sn => !x.received sn).flatMap (missingOf x.buffer)
+  let own := bySn x.buffer
+  (List.range (x.rank x.highestStatus)).flatMap fun k => let sn := (x.next + k) % x.modulus; let l := (own[sn]?).getD []; if allIn l then [] else missingOf l sn
 
 /-- A set of the STATUS PDU names this SDU, and reports just these bytes of it. -/
 def reports (x : ConstructedStatus) (p : MissingBytes) : Bool := x.nacks.any fun n => n.names x.modulus p.sn && n.portion x.modulus p.sn == (p.first, p.last)
@@ -254,6 +258,13 @@ def setLength (x : ConstructedStatus) (p : MissingBytes) : Nat := (if x.snBits =
 
 /-- The last SN that a set names. -/
 def lastNamed (x : ConstructedStatus) (n : NackSet) : Nat := (n.sn + n.range.getD 1 - 1) % x.modulus
+
+/-- The octets that the PDU grows by when it also reports `p`, the first thing missing that it does not report. When `p` is an RLC SDU of which nothing was received, just after one of which nothing was received either,
+the last set covers both with its NACK range (5.3.4 for a continuous sequence of such SDUs): nothing more if it has one, one octet if not. A NACK range counts up to 255 SDUs. -/
+def growth (x : ConstructedStatus) (p : MissingBytes) : Nat := match x.nacks.getLast? with
+  | some n => if p.isWhole ∧ x.rank (x.lastNamed n) + 1 = x.rank p.sn ∧ n.range.getD 1 < 255 ∧ x.buffer.any (·.sn == x.lastNamed n) = false ∧ (n.portion x.modulus (x.lastNamed n)).2 = toLastByte
+      then (if n.range = none then 1 else 0) else x.setLength p
+  | none => x.setLength p
 
 /-- The second set is about later bytes than the first: of an SDU with a higher SN, or further in the same SDU. -/
 def ordered (x : ConstructedStatus) (n k : NackSet) : Bool :=
@@ -273,8 +284,8 @@ abbrev reportsUnreceived : Rule ConstructedStatus where
   demands x := ∀ p ∈ x.missing, p.isWhole = true ∧ x.rank p.sn < x.rank x.ack → x.reports p = true
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def reportsUnreceived.watch : Watch reportsUnreceived where read := look (one Beat.constructedStatus)
 
 /-- Each continuous sequence of missing bytes of a partly received RLC SDU is reported by a set of NACK_SN, SOstart and SOend, or by the end of a sequence of SDUs that has them. The STATUS PDU may stop before it, when one more set does not fit. -/
@@ -286,21 +297,22 @@ abbrev reportsPartlyReceived : Rule ConstructedStatus where
   demands x := ∀ p ∈ x.missing, p.isWhole = false ∧ x.rank p.sn < x.rank x.ack → x.reports p = true ∨ x.length + x.setLength p > x.room
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 65535) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def reportsPartlyReceived.watch : Watch reportsPartlyReceived where read := look (one Beat.constructedStatus)
 
-/-- A continuous sequence of two RLC SDUs or more, of which no byte was received, is reported by one set of NACK_SN and NACK range that covers it. A NACK range counts up to 255 SDUs. -/
+/-- A continuous sequence of two RLC SDUs or more, of which no byte was received, is reported by one set of NACK_SN and NACK range that covers it. A NACK range counts up to 255 SDUs: a longer sequence takes several such sets, and only its last SDU can be left alone in a set without range. -/
 abbrev reportsRunsByRange : Rule ConstructedStatus where
   sources := [⟨"38.322", "5.3.4"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := ∃ s ∈ x.unreceivedRuns, s.1 < s.2 ∧ s.2 - s.1 < 255
-  demands x := ∀ s ∈ x.unreceivedRuns, s.1 < s.2 ∧ s.2 - s.1 < 255 → ∃ n ∈ x.nacks, n.range ≠ none ∧ n.names x.modulus ((x.next + s.1) % x.modulus) = true ∧ n.names x.modulus ((x.next + s.2) % x.modulus) = true
+  applies x := ∃ s ∈ x.unreceivedRuns, s.1 < s.2
+  demands x := ∀ s ∈ x.unreceivedRuns, s.1 < s.2 →
+    if 255 ≤ s.2 - s.1 then ∀ n ∈ x.nacks, n.range = none → ¬ (s.1 ≤ x.rank n.sn ∧ x.rank n.sn < s.2) else ∃ n ∈ x.nacks, n.range ≠ none ∧ n.names x.modulus ((x.next + s.1) % x.modulus) = true ∧ n.names x.modulus ((x.next + s.2) % x.modulus) = true
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6 }, { sn := 7 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def reportsRunsByRange.watch : Watch reportsRunsByRange where read := look (one Beat.constructedStatus)
 
 /-- The sets are in increasing SN order of RLC SDUs, and in increasing byte order within an SDU. -/
@@ -312,8 +324,8 @@ abbrev reportsInOrder : Rule ConstructedStatus where
   demands x := ∀ s ∈ x.nacks.zip x.nacks.tail, x.ordered s.1 s.2 = true
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 6, range := some 2 }, { sn := 4, so := some (2, 3) }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def reportsInOrder.watch : Watch reportsInOrder where read := look (one Beat.constructedStatus)
 
 /-- The STATUS PDU starts with what is missing from RX_Next on, and skips nothing: once something missing is not reported, nothing after it is. -/
@@ -325,21 +337,21 @@ abbrev reportsFromNext : Rule ConstructedStatus where
   demands x := ∀ p ∈ x.missing.dropWhile x.reports, x.reports p = false
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def reportsFromNext.watch : Watch reportsFromNext where read := look (one Beat.constructedStatus)
 
-/-- It goes up to the point where it still fits in the total size of RLC PDUs indicated by the lower layer: if something missing is not reported, one more set for the first such part does not fit. -/
+/-- It goes up to the point where it still fits in the total size of RLC PDUs indicated by the lower layer: if something missing is not reported, the first such part does not fit, in one more set or, for one more RLC SDU of a sequence, in the NACK range of the last one. -/
 abbrev reportsAllThatFits : Rule ConstructedStatus where
   sources := [⟨"38.322", "5.3.4"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := ∃ p ∈ x.missing, x.reports p = false
-  demands x := ∀ p ∈ (x.missing.filter fun p => !x.reports p).head?, x.length + x.setLength p > x.room
+  demands x := ∀ p ∈ (x.missing.filter fun p => !x.reports p).head?, x.length + x.growth p > x.room
   respected := { room := 10, length := 9, next := 4, highestStatus := 7, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩], ack := 6, nacks := [{ sn := 4, so := some (2, 3) }] }
   broken := { room := 40, length := 9, next := 4, highestStatus := 7, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩], ack := 6, nacks := [{ sn := 4, so := some (2, 3) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def reportsAllThatFits.watch : Watch reportsAllThatFits where read := look (one Beat.constructedStatus)
 
 /-- ACK_SN is the SN of the next RLC SDU not received which the STATUS PDU does not indicate as missing. Those discarded at the expiry of t-RxDiscard are below RX_Next: they are not considered. -/
@@ -351,8 +363,8 @@ abbrev ackIsNextNotReceived : Rule ConstructedStatus where
   demands x := x.ack = firstNot x.modulus (fun sn => x.received sn || x.names sn) (x.rank x.highestStatus + x.buffer.length) x.next
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 10, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def ackIsNextNotReceived.watch : Watch ackIsNextNotReceived where read := look (one Beat.constructedStatus)
 
 /-- RX_Highest_Status is the highest possible value of ACK_SN. -/
@@ -364,8 +376,8 @@ abbrev ackAtMostHighestStatus : Rule ConstructedStatus where
   demands x := x.rank x.ack ≤ x.rank x.highestStatus
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 13, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def ackAtMostHighestStatus.watch : Watch ackAtMostHighestStatus where read := look (one Beat.constructedStatus)
 
 /-- A NACK_SN is the SN of an RLC SDU of which something was detected as lost: RX_Next <= SN < RX_Highest_Status, and not all its bytes have been received. -/
@@ -377,8 +389,8 @@ abbrev nackIsLost : Rule ConstructedStatus where
   demands x := ∀ n ∈ x.nacks, x.rank n.sn < x.rank x.highestStatus ∧ x.received n.sn = false
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 5 }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def nackIsLost.watch : Watch nackIsLost where read := look (one Beat.constructedStatus)
 
 /-- SOstart is the position in the SDU of NACK_SN, from 0, of the first byte of a portion that was lost. -/
@@ -390,8 +402,8 @@ abbrev soStartIsFirstLost : Rule ConstructedStatus where
   demands x := ∀ n ∈ x.nacks, ∀ s ∈ n.so, ∃ p ∈ x.missing, p.sn = n.sn ∧ p.first = s.1
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (3, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def soStartIsFirstLost.watch : Watch soStartIsFirstLost where read := look (one Beat.constructedStatus)
 
 /-- SOend is the position of the last byte of the lost portion, or 1111111111111111 when it goes to the last byte of the SDU: without a NACK range, of the portion of the SDU of NACK_SN that starts at SOstart; with one, of the SDU with SN = NACK_SN + NACK range - 1. -/
@@ -403,8 +415,8 @@ abbrev soEndIsLastLost : Rule ConstructedStatus where
   demands x := ∀ n ∈ x.nacks, ∀ s ∈ n.so, ∃ p ∈ x.missing, p.last = s.2 ∧ (n.range = none → p.sn = n.sn ∧ p.first = s.1) ∧ (n.range ≠ none → p.sn = x.lastNamed n ∧ (p.sn = n.sn ∨ p.first = 0))
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 4) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def soEndIsLastLost.watch : Watch soEndIsLastLost where read := look (one Beat.constructedStatus)
 
 /-- A NACK range is the number of consecutively lost RLC SDUs from NACK_SN on, this one included. -/
@@ -416,8 +428,8 @@ abbrev rangeCountsLost : Rule ConstructedStatus where
   demands x := ∀ n ∈ x.nacks, ∀ k ∈ n.range, 0 < k ∧ ∀ i ∈ List.range k, x.received ((n.sn + i) % x.modulus) = false
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 3 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def rangeCountsLost.watch : Watch rangeCountsLost where read := look (one Beat.constructedStatus)
 
 /-- The STATUS PDU tells the peer what was received: all RLC SDUs from RX_Next up to but not including ACK_SN that no set names were completely received. -/
@@ -429,8 +441,8 @@ abbrev acknowledgedIsReceived : Rule ConstructedStatus where
   demands x := ∀ i ∈ List.range (x.rank x.ack), x.names ((x.next + i) % x.modulus) = false → x.received ((x.next + i) % x.modulus) = true
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def acknowledgedIsReceived.watch : Watch acknowledgedIsReceived where read := look (one Beat.constructedStatus)
 
 /-- The entity detects the loss of AMD PDUs at lower layers and requests retransmissions to its peer: when something is missing and there is room for a set, the STATUS PDU names the first SDU concerned. -/
@@ -442,8 +454,8 @@ abbrev requestsRetransmission : Rule ConstructedStatus where
   demands x := ∀ p ∈ x.missing.head?, x.names p.sn = true
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 4, nacks := [] }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def requestsRetransmission.watch : Watch requestsRetransmission where read := look (one Beat.constructedStatus)
 
 /-- When a STATUS PDU has been submitted, t-StatusProhibit is started. -/
@@ -455,8 +467,8 @@ abbrev startsStatusProhibit : Rule ConstructedStatus where
   demands x := x.prohibitStarted = some true
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }], prohibitStarted := some false }
-  respected_ok := by decide
-  broken_ok := by decide
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
 def startsStatusProhibit.watch : Watch startsStatusProhibit where read := look (one Beat.constructedStatus)
 
 /-! ## RLC data volume (5.5) -/
@@ -473,7 +485,7 @@ structure CountedSdu where
 deriving DecidableEq
 
 /-- What a UE considers as RLC data volume of an entity, for one purpose. `sdus`: the SDUs of the entity. `reportDue`: a STATUS PDU has been triggered and t-StatusProhibit does not run.
-`fresh`, `again`: the SDUs of which it counts octets not submitted yet, and those of which it counts PDUs pending for retransmission. `status`: the size of the STATUS PDU that it counts, 0 for none. `evaluated`: the thresholds for which it has just calculated a volume.
+`fresh`, `again`: the SDUs of which it counts octets not submitted yet, and those of which it counts PDUs pending for retransmission. `status`: the size of the STATUS PDU that it counts, 0 for none. `evaluated`: the thresholds for which it has already calculated a volume in the same evaluation.
 From: 38.322 5.5 -/
 structure DataVolume where
   purpose : VolumePurpose
@@ -485,15 +497,22 @@ structure DataVolume where
   evaluated : List Nat := []
 deriving DecidableEq
 
+/-- An evaluation ends with a count for another purpose, or when a threshold comes again: this one belongs to the next evaluation. -/
 def volumesIn (sdus : List CountedSdu) (due : Bool) : List Nat → List Act → List DataVolume
   | _, [] => []
-  | done, .counts p fresh again status :: r => ⟨p, sdus, due, fresh, again, status, done⟩ :: volumesIn sdus due (match p with | .delayStatusThreshold i => i :: done | _ => done) r
+  | done, .counts p fresh again status :: r =>
+    let done := match p with | .delayStatusThreshold i => if done.contains i then [] else done | _ => []
+    ⟨p, sdus, due, fresh, again, status, done⟩ :: volumesIn sdus due (match p with | .delayStatusThreshold i => i :: done | _ => []) r
   | done, _ :: r => volumesIn sdus due done r
 
 /-- SDUs of which the transmission and retransmission are stopped (5.2.3.1.1) are left out: 5.5 does not speak of them. -/
 def Beat.dataVolumes (b : Beat) : List DataVolume :=
+  if !b.notes.any (fun | .counts .. => true | _ => false) then [] else
   let c := b.before.config; let e := b.after
-  volumesIn ((e.tx.sdus.filter fun o => !o.stopped c && !o.acked).map fun o => ⟨o.id, o.unsent, !o.again.isEmpty, o.critical, o.thresholds⟩) (e.am.pending && !e.am.prohibit) [] b.notes
+  volumesIn ((e.tx.sdus.toList.filter fun o => !o.stopped c && !o.acked).map fun o => ⟨o.id, o.unsent, !o.again.isEmpty, o.critical, o.thresholds⟩) (e.am.pending && !e.am.prohibit) [] b.notes
+
+/-- Only when it is known what the entity has to send. -/
+def Beat.knownVolumes (b : Beat) : List DataVolume := if b.after.blind then [] else b.dataVolumes
 
 /-- The two lists have the same members. -/
 def sameMembers (l k : List Nat) : Bool := l.all k.contains && k.all l.contains
@@ -512,7 +531,7 @@ abbrev volumeForBufferStatus : Rule DataVolume where
   broken := { purpose := .bufferStatus, sdus := [⟨1, false, true, false, []⟩, ⟨2, true, false, true, [1]⟩, ⟨3, true, false, false, [2]⟩, ⟨4, false, false, true, []⟩], reportDue := true, fresh := [2, 3], again := [], status := 3 }
   respected_ok := by decide
   broken_ok := by decide
-def volumeForBufferStatus.watch : Watch volumeForBufferStatus where read := look fun b _ => b.dataVolumes
+def volumeForBufferStatus.watch : Watch volumeForBufferStatus where read := look fun b _ => b.knownVolumes
 
 /-- For MAC single entry delay status reporting, the delay-critical RLC data volume is the same with delay-critical RLC SDUs only, except that all RLC data PDUs pending for retransmission count. -/
 abbrev volumeForDelayStatus : Rule DataVolume where
@@ -525,7 +544,7 @@ abbrev volumeForDelayStatus : Rule DataVolume where
   broken := { purpose := .delayStatus, sdus := [⟨1, false, true, false, []⟩, ⟨2, true, false, true, [1]⟩, ⟨3, true, false, false, [2]⟩, ⟨4, false, false, true, []⟩], reportDue := true, fresh := [2, 3], again := [1], status := 3 }
   respected_ok := by decide
   broken_ok := by decide
-def volumeForDelayStatus.watch : Watch volumeForDelayStatus where read := look fun b _ => b.dataVolumes
+def volumeForDelayStatus.watch : Watch volumeForDelayStatus where read := look fun b _ => b.knownVolumes
 
 /-- For MAC multiple entry delay status reporting, the volume associated with the i:th DSR-ReportingThreshold is that of the RLC SDUs with a DSR data indication associated with it and not already considered for a k:th one with k < i; and, if i = 1, the RLC data PDUs pending for retransmission. -/
 abbrev volumeForThreshold : Rule DataVolume where
@@ -538,7 +557,7 @@ abbrev volumeForThreshold : Rule DataVolume where
   broken := { purpose := (.delayStatusThreshold 2), sdus := [⟨1, false, true, false, []⟩, ⟨2, true, false, true, [1]⟩, ⟨3, true, false, false, [2]⟩, ⟨4, false, false, true, []⟩], reportDue := true, fresh := [3], again := [1], status := 0, evaluated := [1] }
   respected_ok := by decide
   broken_ok := by decide
-def volumeForThreshold.watch : Watch volumeForThreshold where read := look fun b _ => b.dataVolumes
+def volumeForThreshold.watch : Watch volumeForThreshold where read := look fun b _ => b.knownVolumes
 
 /-- The volumes are evaluated in ascending order of DSR-ReportingThreshold. -/
 abbrev thresholdsAscending : Rule DataVolume where
@@ -565,5 +584,18 @@ abbrev volumeCountsStatus : Rule DataVolume where
   respected_ok := by decide
   broken_ok := by decide
 def volumeCountsStatus.watch : Watch volumeCountsStatus where read := look fun b _ => b.dataVolumes
+
+/-- Otherwise no STATUS PDU counts: when none was triggered, while t-StatusProhibit runs, or for another DSR-ReportingThreshold than the first. -/
+abbrev volumeCountsStatusOnlyThen : Rule DataVolume where
+  sources := [⟨"38.322", "5.5"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.reportDue = false ∨ (x.purpose ≠ .bufferStatus ∧ x.purpose ≠ .delayStatus ∧ x.purpose ≠ .delayStatusThreshold 1)
+  demands x := x.status = 0
+  respected := { purpose := .bufferStatus, sdus := [⟨1, false, true, false, []⟩], reportDue := false, fresh := [], again := [1], status := 0 }
+  broken := { purpose := .bufferStatus, sdus := [⟨1, false, true, false, []⟩], reportDue := false, fresh := [], again := [1], status := 3 }
+  respected_ok := by decide
+  broken_ok := by decide
+def volumeCountsStatusOnlyThen.watch : Watch volumeCountsStatusOnlyThen where read := look fun b _ => b.dataVolumes
 
 end FiveG.NrRlc

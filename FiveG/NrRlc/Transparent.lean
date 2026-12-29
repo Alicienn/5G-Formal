@@ -3,7 +3,7 @@ import FiveG.NrRlc.Formats
 /-! Transparent mode (38.322 4.2.1.1, 5.2.1): the PDU is the SDU. -/
 namespace FiveG.NrRlc
 
-/-- A TMD PDU submitted by a transmitting TM RLC entity, and the RLC SDUs that it had not submitted yet.
+/-- A TMD PDU submitted by a transmitting TM RLC entity, and the RLC SDUs that it had not submitted yet. When the PDU is one of them, `waiting` gives this one only.
 From: 38.322 4.2.1.1.2, 38.322 6.2.2.2
 Also: TMD PDU -/
 structure SubmittedTmd where
@@ -12,7 +12,9 @@ structure SubmittedTmd where
 deriving DecidableEq
 
 def Beat.submittedTmd (b : Beat) : Option SubmittedTmd :=
-  if b.before.config.kind = .tmTransmitting then b.dataPdu?.map fun p => ⟨(b.before.tx.waiting b.before.config).map (·.sdu), p⟩ else none
+  if b.before.config.kind = .tmTransmitting ∧ b.before.blind = false then b.dataPdu?.map fun p =>
+    let t := b.before.tx.sdus
+    ⟨if (t.firstIn t.unsent (·.sdu == p)).isSome then [p] else t.unsent.toList.filterMap fun q => (t.at_ q).map (·.sdu), p⟩ else none
 
 /-- `x` is a part of `s`, but not all of it. -/
 def properPart (x s : Octets) : Bool := !x.isEmpty && decide (x.length < s.length) && (List.range (s.length - x.length + 1)).any fun i => (s.drop i).take x.length == x

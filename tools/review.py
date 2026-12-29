@@ -26,7 +26,7 @@ ASK = """You check a formalization against its source. Read this whole file. You
 Each item below is one rule in Lean: `strength` says whether the text obliges (`must`, for shall), recommends (`should`) or allows (`may`), `actors` who is concerned, `applies` when it speaks, `demands` what it then asks for, recommends or allows. The two example situations that every rule needs are proved by Lean and left out here. Items are independent: two of them can be versions of the same rule. Some may be wrong.
 
 The file goes clause by clause. For each item, decide whether the clause above it really says this: same strength, same actors, same condition, same demand, same values, no stronger and no weaker. `watch` must find in a capture the situations that `applies` describes.
-Then compare each clause with all the items you accept, whatever clause they are under, and list every demand of the clause that none of them states. Notes and examples ask for nothing.
+Then compare each clause with all the items you accept, whatever clause they are under, and list every demand of the clause that none of them states. A clause that says when to do something may exclude, by this, doing it at another time or to something else: for each action that it ties to a condition, look for an item that objects when the action is done without it. If the text excludes this and no item objects, list it. Notes and examples ask for nothing.
 
 Write your answers as JSON in `{answers}`:
 {{"items": {{"A": {{"match": true or false, "observable": true or false, "why": "one sentence"}}, ...}}, "missing": {{"<clause>": ["one sentence for each demand left out"], ...}}}}

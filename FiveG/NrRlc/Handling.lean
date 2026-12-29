@@ -37,23 +37,26 @@ def Beat.handlingCause (b : Beat) : Option HandlingCause := match b.act with
   | .establishmentAsked => some .establishmentAsked
   | .reestablishmentAsked => some .reestablishmentAsked
   | .releaseAsked => some .releaseAsked
-  | .receives _ => if b.before.config.kind = .umReceiving ∧ b.before.config.cast ≠ .usual ∧ b.before.exists_ = false then some .firstSidelinkPdu else none
+  | .receives p => if b.before.config.kind = .umReceiving ∧ b.before.config.cast ≠ .usual ∧ b.before.exists_ = false ∧ invalidValues b.before.config p = false then some .firstSidelinkPdu else none
   | _ => none
 
 /-- How many PDUs, submitted later, carry an SDU given before the entity was handled and not given again since. -/
-def revived (b : Beat) (r : List Beat) : Nat := ((sameLife r).filterMap Beat.submittedData).countP fun x =>
-  x.carried == none && !x.dataField.isEmpty && b.before.tx.sdus.any fun o => (o.sdu.drop (x.header.so.getD 0)).take x.dataField.length == x.dataField
+def revived (b : Beat) (r : List Beat) : Nat := let old := b.before.tx.sdus.toList; if old.isEmpty then 0 else ((sameLife r).filterMap Beat.submittedData).countP fun x =>
+  x.carried == none && !x.dataField.isEmpty && old.any fun o => (o.sdu.drop (x.header.so.getD 0)).take x.dataField.length == x.dataField
+
+/-- After a release, the entity still submits or delivers something, although it was not established again. A receiving entity of NR sidelink groupcast or broadcast is left out: the next PDU may establish another. -/
+def livesOn (b : Beat) (r : List Beat) : Bool := b.act == .releaseAsked && b.before.config.cast == .usual && (inLife (fun x _ => if x.pdu?.isSome || !x.delivered.isEmpty then some () else none) r).isSome
 
 def handled (b : Beat) (r : List Beat) : Option HandledEntity := b.handlingCause.map fun k =>
-  { config := b.before.config, cause := k, exists_ := b.notes.contains (.exists_ true),
+  { config := b.before.config, cause := k, exists_ := b.notes.contains (.exists_ true) || livesOn b r,
     kept := (b.notes.findSome? fun | .keepsInAll n => some n | _ => none).getD (revived b r),
     timers := RlcTimer.all.filterMap fun t => (b.timer t false).map fun s => (t, s.started),
     values := b.notes.filterMap fun | .initially q n => some (q, n) | .has q n => if k = .firstSidelinkPdu then none else some (q, n) | _ => none }
 
-/-- The situations where the course says whether the entity exists. -/
-def handledExistence (b : Beat) (r : List Beat) : List HandledEntity := if b.notes.any fun | .exists_ _ => true | _ => false then (handled b r).toList else []
+/-- The situations where the course shows whether the entity exists. -/
+def handledExistence (b : Beat) (r : List Beat) : List HandledEntity := if (b.notes.any fun | .exists_ _ => true | _ => false) || livesOn b r then (handled b r).toList else []
 /-- The situations where the course shows whether something was kept. -/
-def handledContents (b : Beat) (r : List Beat) : List HandledEntity := if (b.notes.any fun | .keepsInAll _ => true | _ => false) || revived b r != 0 then (handled b r).toList else []
+def handledContents (b : Beat) (r : List Beat) : List HandledEntity := if b.handlingCause.isNone then [] else if (b.notes.any fun | .keepsInAll _ => true | _ => false) || revived b r != 0 then (handled b r).toList else []
 def handledTimers (b : Beat) (r : List Beat) : List HandledEntity := (handled b r).toList.filter (!·.timers.isEmpty)
 def handledValues (b : Beat) (r : List Beat) : List HandledEntity := (handled b r).toList.filter (!·.values.isEmpty)
 
@@ -255,13 +258,21 @@ structure PduConstruction where
   waited : Bool
 deriving DecidableEq
 
-def constructions (b : Beat) (r : List Beat) : List PduConstruction := match b.act with
-  | .sduFromAbove id .. =>
-    let made (b : Beat) := b.notes.findSome? fun | .constructs i p => if i = id then some p else none | _ => none
-    let before := (b :: sameLife r).takeWhile (fun x => (made x).isNone)
-    match ((b :: sameLife r).drop before.length).head? with
-    | some x => ((made x).map fun p => ⟨id, p, (x :: before).any fun y => match y.act with | .opportunity _ => true | _ => false⟩).toList
-    | none => []
+/-- What comes after a beat about the construction of PDUs: how many opportunities, and for each SDU the PDU that the next construction makes from it, with how many opportunities come after the beat where it is.
+From: 38.322 4.2.1 -/
+structure LaterConstructions where
+  opportunities : Nat := 0
+  made : Std.TreeMap Nat (Octets × Nat) := ∅
+
+def Beat.constructsLater (b : Beat) (l : LaterConstructions) : LaterConstructions :=
+  { opportunities := l.opportunities + match b.act with | .opportunity _ => 1 | _ => 0
+    made := if b.newLife then ∅ else b.notes.foldr (fun a t => match a with | .constructs i p => t.insert i (p, l.opportunities) | _ => t) l.made }
+
+/-- `l`: what comes after `b`. -/
+def Beat.constructions (b : Beat) (l : LaterConstructions) : List PduConstruction := match b.act with
+  | .sduFromAbove id .. => match b.notes.findSome? fun | .constructs i p => if i = id then some p else none | _ => none with
+    | some p => [⟨id, p, false⟩]
+    | none => match l.made[id]? with | some (p, n) => [⟨id, p, n < l.opportunities⟩] | none => []
   | _ => []
 
 /-- Each RLC SDU is used to construct an RLC PDU without waiting for the lower layer to notify a transmission opportunity. -/
@@ -275,7 +286,7 @@ abbrev constructsWithoutWaiting : Rule PduConstruction where
   broken := ⟨1, [0x80, 0, 7], true⟩
   respected_ok := by decide
   broken_ok := by decide
-def constructsWithoutWaiting.watch : Watch constructsWithoutWaiting where read := look constructions
+def constructsWithoutWaiting.watch : Watch constructsWithoutWaiting where read := lookBack {} Beat.constructsLater Beat.constructions
 
 /-- What goes through a channel, in one direction.
 From: 38.322 4.2.1 -/
@@ -306,9 +317,18 @@ def Beat.channelUse (b : Beat) : Option (Bool × ChannelTraffic × Nat) :=
   | .sduFromAbove .. => rlc.map fun n => (true, .sdu, n)
   | _ => none
 
-/-- Each use with all the ones that follow it. -/
-def channelUses (b : Beat) (r : List Beat) : List ChannelUses := match b.channelUse with
-  | some (d, t, n) => (r.filterMap Beat.channelUse).filterMap fun (d', t', n') => if d = d' ∧ (t = .sdu ↔ t' = .sdu) then some ⟨t, n, t', n'⟩ else none
+/-- The channels used after a beat, for each direction and traffic.
+From: 38.322 4.2.1 -/
+structure LaterUses where
+  uses : List (Bool × ChannelTraffic × Nat) := []
+
+def Beat.usesLater (b : Beat) (l : LaterUses) : LaterUses := match b.channelUse with
+  | some (d, t, n) => ⟨(d, t, n) :: l.uses.filter (· != (d, t, n))⟩
+  | none => l
+
+/-- Each use with the channels used later, each once. -/
+def Beat.channelUses (b : Beat) (l : LaterUses) : List ChannelUses := match b.channelUse with
+  | some (d, t, n) => l.uses.filterMap fun (d', t', n') => if d = d' ∧ (t = .sdu ↔ t' = .sdu) then some ⟨t, n, t', n'⟩ else none
   | none => []
 
 /-- An entity submits its RLC data PDUs through a single logical channel, and receives them through a single one. -/
@@ -322,7 +342,7 @@ abbrev oneLogicalChannel : Rule ChannelUses where
   broken := ⟨.dataPdu, 4, .dataPdu, 5⟩
   respected_ok := by decide
   broken_ok := by decide
-def oneLogicalChannel.watch : Watch oneLogicalChannel where read := look channelUses
+def oneLogicalChannel.watch : Watch oneLogicalChannel where read := lookBack {} Beat.usesLater Beat.channelUses
 
 /-- It submits, or receives, RLC control PDUs through the same logical channel as RLC data PDUs. -/
 abbrev controlWithData : Rule ChannelUses where
@@ -335,7 +355,7 @@ abbrev controlWithData : Rule ChannelUses where
   broken := ⟨.dataPdu, 4, .controlPdu, 5⟩
   respected_ok := by decide
   broken_ok := by decide
-def controlWithData.watch : Watch controlWithData where read := look channelUses
+def controlWithData.watch : Watch controlWithData where read := lookBack {} Beat.usesLater Beat.channelUses
 
 /-- It receives RLC SDUs from upper layers through a single RLC channel, and delivers them through a single one. -/
 abbrev oneRlcChannel : Rule ChannelUses where
@@ -348,7 +368,7 @@ abbrev oneRlcChannel : Rule ChannelUses where
   broken := ⟨.sdu, 1, .sdu, 2⟩
   respected_ok := by decide
   broken_ok := by decide
-def oneRlcChannel.watch : Watch oneRlcChannel where read := look channelUses
+def oneRlcChannel.watch : Watch oneRlcChannel where read := lookBack {} Beat.usesLater Beat.channelUses
 
 /-! ## Functions (4.4, 5.3.1) -/
 
@@ -586,11 +606,27 @@ structure WindowJudgement where
   isInside : Bool
 deriving DecidableEq
 
-def Beat.windowJudgements (b : Beat) : List WindowJudgement := b.notes.filterMap fun
-  | .takesAsInside w sn x => some (match w with
-    | .reassembly => ⟨w, b.before.config.receiveBits, b.after.um.vars.nextHighest, sn, x⟩
-    | .transmitting => ⟨w, b.before.config.sendBits, b.after.tx.nextAck, sn, x⟩
-    | .receiving => ⟨w, b.before.config.receiveBits, b.after.am.vars.next, sn, x⟩)
+/-- The variable that a window follows, and its value. -/
+def Entity.edge (e : Entity) : RlcWindow → Quantity × Nat
+  | .reassembly => (.rxNextHighest, e.um.vars.nextHighest)
+  | .transmitting => (.txNextAck, e.tx.nextAck)
+  | .receiving => (.rxNext, e.am.vars.next)
+
+/-- The SN is in the window whose variable has this value. -/
+def windowHolds (w : RlcWindow) (bits edge sn : Nat) : Bool := match w with
+  | .reassembly => UmVariables.window { nextHighest := edge } bits sn
+  | _ => inside (2 ^ bits) edge (amWindowSize bits) sn
+
+/-- When the event moves the window, the entity may look at it before or after. The course tells when, by the place of the new value of the variable among what it says.
+When it does not, there is a situation only if the answer is the same before and after. -/
+def Beat.windowJudgements (b : Beat) : List WindowJudgement := b.notes.zipIdx.filterMap fun
+  | (.takesAsInside w sn x, i) =>
+    let bits := if w = .transmitting then b.before.config.sendBits else b.before.config.receiveBits
+    let (q, old) := b.before.edge w; let new := (b.after.edge w).2
+    let gives : Act → Bool := fun | .has p _ | .initially p _ => p == q | _ => false
+    if old = new ∨ (b.notes.take i).any gives then some ⟨w, bits, new, sn, x⟩
+    else if (b.notes.drop i).any gives then some ⟨w, bits, old, sn, x⟩
+    else if windowHolds w bits old sn = windowHolds w bits new sn then some ⟨w, bits, new, sn, x⟩ else none
   | _ => none
 
 /-- A SN is inside the reassembly window if (RX_Next_Highest - UM_Window_Size) <= SN < RX_Next_Highest, outside otherwise. The lower edge is the modulus base: it is taken from all the values, modulo 2 to the SN length, before they are compared. -/

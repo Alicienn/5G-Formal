@@ -92,7 +92,7 @@ abbrev amDropsDuplicateBytes : Rule ReceivedAmd where
   sources := [⟨"38.322", "5.2.3.2.2"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := x.vars.window x.snBits x.segment.sn = true ∧ (∃ i ∈ x.bytes, x.had i = false) ∧ ∃ i ∈ x.bytes, x.had i = true
+  applies x := x.vars.window x.snBits x.segment.sn = true ∧ ∃ i ∈ x.bytes, x.had i = false
   demands x := ∀ i ∈ x.bytes, x.had i = true ↔ ∃ d ∈ x.dropped, d.1 ≤ i ∧ i ≤ d.2
   respected := { snBits := 12, vars := ⟨4, 7, 4, 0, 0⟩, segment := ⟨4, 1, [2, 3], true⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 0, [9], true⟩], fates := [.placed], dropped := [(1, 1)] }
   broken := { snBits := 12, vars := ⟨4, 7, 4, 0, 0⟩, segment := ⟨4, 1, [2, 3], true⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 0, [9], true⟩], fates := [.placed], dropped := [(2, 2)] }
@@ -121,11 +121,13 @@ def Beat.placedAmd (b : Beat) : Option PlacedAmd := b.amdSegment.bind fun s =>
   let c := b.before.config; let r := b.before.am
   let story (t : RlcTimer) (was : Bool) : TimerStory := (b.timer t was).getD ⟨was, false, false⟩
   if fateSaid b.notes (amFate c.receiveBits r.vars r.buffer s) = .placed then
-    some ⟨c.receiveBits, s.sn, r.vars, b.after.am.vars, r.buffer ++ [s], c.tRxDiscard, b.delivered, story .reassembly r.reassembly, story .rxDiscard r.discard⟩ else none
+    some ⟨c.receiveBits, s.sn, r.vars, b.after.am.vars, s :: r.buffer, c.tRxDiscard, b.delivered, story .reassembly r.reassembly, story .rxDiscard r.discard⟩ else none
 
 /-- Only when the course says a variable, or a timer. -/
 def Beat.placedAmdSaying (q : Quantity) (b : Beat) : Option PlacedAmd := if (b.said q).isSome then b.placedAmd else none
-def Beat.placedAmdTimed (t : RlcTimer) (b : Beat) : Option PlacedAmd := if (b.timer t true).isSome then b.placedAmd else none
+/-- When the course only says that the timer runs, although it has to run now anyway, nothing tells whether it was stopped before. -/
+def Beat.placedAmdTimed (t : RlcTimer) (b : Beat) : Option PlacedAmd :=
+  if (b.timer t true).isNone then none else b.placedAmd.filter fun x => !(b.onlyRuns t && (match t with | .rxDiscard => x.discard.was | _ => x.reassembly.was) && amStarts x.snBits x.after_ x.buffer)
 
 /-- `high > low + 1`, with RX_Next as modulus base; or `high = low + 1` and at least one byte segment of the SDU with SN = `low` is missing before the last byte of all received segments of this SDU. -/
 def waitsForBytes (snBits next low high : Nat) (buffer : List ReceivedSegment) : Prop :=
@@ -141,7 +143,7 @@ instance (a b c : Nat) (l : List ReceivedSegment) : Decidable (triggerPassed a b
 
 /-- If x >= RX_Next_Highest, with RX_Next as modulus base, RX_Next_Highest becomes x + 1. -/
 abbrev amUpdatesNextHighest : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := after (2 ^ x.snBits) x.before.next x.sn ≥ after (2 ^ x.snBits) x.before.next x.before.nextHighest
@@ -154,7 +156,7 @@ def amUpdatesNextHighest.watch : Watch amUpdatesNextHighest where read := look (
 
 /-- If all bytes of the RLC SDU with SN = x are received, it is reassembled from its AMD PDUs, without the headers, and delivered to upper layers. -/
 abbrev amDelivers : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "4.2.1.3.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "4.2.1.3.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := allReceived x.buffer x.sn = true
@@ -167,7 +169,7 @@ def amDelivers.watch : Watch amDelivers where read := look (one fun b => if b.be
 
 /-- Then, if x = RX_Highest_Status, this variable goes to the SN of the first RLC SDU after it of which not all bytes have been received. -/
 abbrev amUpdatesHighestStatus : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := allReceived x.buffer x.sn = true ∧ x.sn = x.before.highestStatus
@@ -180,7 +182,7 @@ def amUpdatesHighestStatus.watch : Watch amUpdatesHighestStatus where read := lo
 
 /-- And, if x = RX_Next, RX_Next goes to the SN of the first RLC SDU after it of which not all bytes have been received. -/
 abbrev amUpdatesNext : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "7.1"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "7.1"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := allReceived x.buffer x.sn = true ∧ x.sn = x.before.next
@@ -193,13 +195,14 @@ def amUpdatesNext.watch : Watch amUpdatesNext where read := look (one (·.placed
 
 /-- If t-Reassembly runs, it is stopped and reset, with the variables up to date, if RX_Next_Status_Trigger = RX_Next;
 or if RX_Next_Status_Trigger = RX_Next + 1 and no byte segment of the SDU of RX_Next is missing before the last byte of all its received segments;
-or if RX_Next_Status_Trigger falls outside of the receiving window and is not equal to RX_Next + AM_Window_Size. -/
+or if RX_Next_Status_Trigger falls outside of the receiving window and is not equal to RX_Next + AM_Window_Size. Otherwise it goes on. -/
 abbrev amStopsReassembly : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := x.reassembly.was = true ∧ triggerPassed x.snBits x.before.statusTrigger x.after_.next x.buffer
-  demands x := x.reassembly.stopped = true
+  applies x := x.reassembly.was = true
+  demands x := x.reassembly.stopped = true ↔
+    triggerPassed x.snBits x.before.statusTrigger x.after_.next x.buffer
   respected := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, true⟩, discard := ⟨true, true, true⟩ }
   broken := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, false, false⟩, discard := ⟨true, true, true⟩ }
   respected_ok := by decide
@@ -207,13 +210,14 @@ abbrev amStopsReassembly : Rule PlacedAmd where
 def amStopsReassembly.watch : Watch amStopsReassembly where read := look (one (·.placedAmdTimed .reassembly))
 
 /-- If it does not run, or no longer, t-Reassembly is started if RX_Next_Highest > RX_Next + 1;
-or if RX_Next_Highest = RX_Next + 1 and at least one byte segment of the SDU of RX_Next is missing before the last byte of all its received segments. -/
+or if RX_Next_Highest = RX_Next + 1 and at least one byte segment of the SDU of RX_Next is missing before the last byte of all its received segments. Otherwise it is not started. -/
 abbrev amStartsReassembly : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := (x.reassembly.was = false ∨ x.reassembly.stopped = true) ∧ waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
-  demands x := x.reassembly.started = true
+  applies x := x.reassembly.was = false ∨ x.reassembly.stopped = true
+  demands x := x.reassembly.started = true ↔
+    waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
   respected := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, true⟩, discard := ⟨true, true, true⟩ }
   broken := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, false⟩, discard := ⟨true, true, true⟩ }
   respected_ok := by decide
@@ -222,7 +226,7 @@ def amStartsReassembly.watch : Watch amStartsReassembly where read := look (one 
 
 /-- When t-Reassembly is started so, RX_Next_Status_Trigger becomes RX_Next_Highest. -/
 abbrev amSetsStatusTrigger : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := (x.reassembly.was = false ∨ x.reassembly.stopped = true) ∧ waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
@@ -235,13 +239,14 @@ def amSetsStatusTrigger.watch : Watch amSetsStatusTrigger where read := look (on
 
 /-- If t-RxDiscard is configured and runs, it is stopped and reset, with the variables up to date, if RX_Next_Discard_Trigger = RX_Next;
 or if RX_Next_Discard_Trigger = RX_Next + 1 and no byte segment of the SDU of RX_Next is missing before the last byte of all its received segments;
-or if RX_Next_Discard_Trigger falls outside of the receiving window and is not equal to RX_Next + AM_Window_Size. -/
+or if RX_Next_Discard_Trigger falls outside of the receiving window and is not equal to RX_Next + AM_Window_Size. Otherwise it goes on. -/
 abbrev amStopsRxDiscard : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := x.hasRxDiscard = true ∧ x.discard.was = true ∧ triggerPassed x.snBits x.before.discardTrigger x.after_.next x.buffer
-  demands x := x.discard.stopped = true
+  applies x := x.hasRxDiscard = true ∧ x.discard.was = true
+  demands x := x.discard.stopped = true ↔
+    triggerPassed x.snBits x.before.discardTrigger x.after_.next x.buffer
   respected := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, true⟩, discard := ⟨true, true, true⟩ }
   broken := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, true⟩, discard := ⟨true, false, false⟩ }
   respected_ok := by decide
@@ -249,13 +254,14 @@ abbrev amStopsRxDiscard : Rule PlacedAmd where
 def amStopsRxDiscard.watch : Watch amStopsRxDiscard where read := look (one (·.placedAmdTimed .rxDiscard))
 
 /-- If it does not run, or no longer, t-RxDiscard is started if RX_Next_Highest > RX_Next + 1;
-or if RX_Next_Highest = RX_Next + 1 and at least one byte segment of the SDU of RX_Next is missing before the last byte of all its received segments. -/
+or if RX_Next_Highest = RX_Next + 1 and at least one byte segment of the SDU of RX_Next is missing before the last byte of all its received segments. Otherwise it is not started. -/
 abbrev amStartsRxDiscard : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := x.hasRxDiscard = true ∧ (x.discard.was = false ∨ x.discard.stopped = true) ∧ waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
-  demands x := x.discard.started = true
+  applies x := x.hasRxDiscard = true ∧ (x.discard.was = false ∨ x.discard.stopped = true)
+  demands x := x.discard.started = true ↔
+    waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
   respected := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, true⟩, discard := ⟨true, true, true⟩ }
   broken := { snBits := 12, sn := 4, before := ⟨4, 7, 4, 5, 5⟩, after_ := ⟨6, 7, 6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨5, 0, [7], true⟩, ⟨6, 1, [9], true⟩, ⟨4, 2, [3], true⟩], hasRxDiscard := true, delivered := [[1, 2, 3]], reassembly := ⟨true, true, true⟩, discard := ⟨true, true, false⟩ }
   respected_ok := by decide
@@ -264,7 +270,7 @@ def amStartsRxDiscard.watch : Watch amStartsRxDiscard where read := look (one (�
 
 /-- When t-RxDiscard is started so, RX_Next_Discard_Trigger becomes RX_Next_Highest. -/
 abbrev amSetsDiscardTrigger : Rule PlacedAmd where
-  sources := [⟨"38.322", "5.2.3.2.3"⟩]
+  sources := [⟨"38.322", "5.2.3.2.3"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := x.hasRxDiscard = true ∧ (x.discard.was = false ∨ x.discard.stopped = true) ∧ waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
@@ -294,7 +300,7 @@ def Beat.amReassemblyExpirySaying (q : Quantity) (b : Beat) : Option AmReassembl
 
 /-- RX_Highest_Status goes to the SN of the first RLC SDU, from RX_Next_Status_Trigger on, of which not all bytes have been received. -/
 abbrev amExpiryUpdatesHighestStatus : Rule AmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.3.2.4"⟩]
+  sources := [⟨"38.322", "5.2.3.2.4"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies _ := True
@@ -305,13 +311,14 @@ abbrev amExpiryUpdatesHighestStatus : Rule AmReassemblyExpiry where
   broken_ok := by decide
 def amExpiryUpdatesHighestStatus.watch : Watch amExpiryUpdatesHighestStatus where read := look (one (·.amReassemblyExpirySaying .rxHighestStatus))
 
-/-- If RX_Next_Highest > RX_Highest_Status + 1, or if RX_Next_Highest = RX_Highest_Status + 1 and at least one byte segment of the SDU of RX_Highest_Status is missing before the last byte of all its received segments, t-Reassembly is started. -/
+/-- If RX_Next_Highest > RX_Highest_Status + 1, or if RX_Next_Highest = RX_Highest_Status + 1 and at least one byte segment of the SDU of RX_Highest_Status is missing before the last byte of all its received segments, t-Reassembly is started. Otherwise it is not. -/
 abbrev amExpiryStartsReassembly : Rule AmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.3.2.4"⟩]
+  sources := [⟨"38.322", "5.2.3.2.4"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := waitsForBytes x.snBits x.after_.next x.after_.highestStatus x.after_.nextHighest x.buffer
-  demands x := x.started = true
+  applies _ := True
+  demands x := x.started = true ↔
+    waitsForBytes x.snBits x.after_.next x.after_.highestStatus x.after_.nextHighest x.buffer
   respected := { snBits := 12, before := ⟨4, 9, 4, 6, 6⟩, after_ := ⟨4, 9, 7, 9, 6⟩, buffer := [⟨4, 0, [1], false⟩, ⟨6, 0, [7], true⟩, ⟨8, 0, [9], true⟩], started := true }
   broken := { snBits := 12, before := ⟨4, 9, 4, 6, 6⟩, after_ := ⟨4, 9, 7, 9, 6⟩, buffer := [⟨4, 0, [1], false⟩, ⟨6, 0, [7], true⟩, ⟨8, 0, [9], true⟩], started := false }
   respected_ok := by decide
@@ -320,7 +327,7 @@ def amExpiryStartsReassembly.watch : Watch amExpiryStartsReassembly where read :
 
 /-- And RX_Next_Status_Trigger becomes RX_Next_Highest. -/
 abbrev amExpirySetsStatusTrigger : Rule AmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.3.2.4"⟩]
+  sources := [⟨"38.322", "5.2.3.2.4"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := waitsForBytes x.snBits x.after_.next x.after_.highestStatus x.after_.nextHighest x.buffer
@@ -344,7 +351,7 @@ deriving DecidableEq
 
 def Beat.rxDiscardExpiry (b : Beat) : Option RxDiscardExpiry :=
   if b.act = .expires .rxDiscard ∧ b.before.config.kind = .am then
-    some ⟨b.before.config.receiveBits, b.before.am.vars, b.after.am.vars, b.before.am.buffer, b.left b.before.am.buffer b.after.am.buffer, ((b.timer .rxDiscard false).map (·.started)).getD false⟩ else none
+    some ⟨b.before.config.receiveBits, b.before.am.vars, b.after.am.vars, b.before.am.buffer, if b.notes.any (fun | .keepsSegments .. => true | _ => false) then b.left b.before.am.buffer b.after.am.buffer else [], ((b.timer .rxDiscard false).map (·.started)).getD false⟩ else none
 def Beat.rxDiscardExpirySaying (q : Quantity) (b : Beat) : Option RxDiscardExpiry := if (b.said q).isSome then b.rxDiscardExpiry else none
 
 /-- The AMD PDUs in the reception buffer with SN < RX_Next_Discard_Trigger are discarded. -/
@@ -362,7 +369,7 @@ def rxDiscardDiscards.watch : Watch rxDiscardDiscards where read := look (one fu
 
 /-- RX_Next goes to the SN of the first RLC SDU, from RX_Next_Discard_Trigger on, of which not all bytes have been received. -/
 abbrev rxDiscardUpdatesNext : Rule RxDiscardExpiry where
-  sources := [⟨"38.322", "5.2.3.2.5"⟩, ⟨"38.322", "7.1"⟩]
+  sources := [⟨"38.322", "5.2.3.2.5"⟩, ⟨"38.322", "7.1"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies _ := True
@@ -375,7 +382,7 @@ def rxDiscardUpdatesNext.watch : Watch rxDiscardUpdatesNext where read := look (
 
 /-- If RX_Highest_Status then falls outside of the receiving window, it becomes RX_Next. -/
 abbrev rxDiscardUpdatesHighestStatus : Rule RxDiscardExpiry where
-  sources := [⟨"38.322", "5.2.3.2.5"⟩]
+  sources := [⟨"38.322", "5.2.3.2.5"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := x.after_.window x.snBits x.before.highestStatus = false
@@ -386,13 +393,14 @@ abbrev rxDiscardUpdatesHighestStatus : Rule RxDiscardExpiry where
   broken_ok := by decide
 def rxDiscardUpdatesHighestStatus.watch : Watch rxDiscardUpdatesHighestStatus where read := look (one (·.rxDiscardExpirySaying .rxHighestStatus))
 
-/-- If RX_Next_Highest > RX_Next + 1, or if RX_Next_Highest = RX_Next + 1 and at least one byte segment of the SDU of RX_Next is missing before the last byte of all its received segments, t-RxDiscard is started. -/
+/-- If RX_Next_Highest > RX_Next + 1, or if RX_Next_Highest = RX_Next + 1 and at least one byte segment of the SDU of RX_Next is missing before the last byte of all its received segments, t-RxDiscard is started. Otherwise it is not. -/
 abbrev rxDiscardStartsAgain : Rule RxDiscardExpiry where
-  sources := [⟨"38.322", "5.2.3.2.5"⟩]
+  sources := [⟨"38.322", "5.2.3.2.5"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
-  applies x := waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
-  demands x := x.started = true
+  applies _ := True
+  demands x := x.started = true ↔
+    waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
   respected := { snBits := 12, before := ⟨4, 9, 4, 6, 6⟩, after_ := ⟨7, 9, 7, 6, 9⟩, buffer := [⟨4, 0, [1], false⟩, ⟨6, 0, [7], true⟩, ⟨8, 0, [9], true⟩], keeps := [⟨8, 0, [9], true⟩], started := true }
   broken := { snBits := 12, before := ⟨4, 9, 4, 6, 6⟩, after_ := ⟨7, 9, 7, 6, 9⟩, buffer := [⟨4, 0, [1], false⟩, ⟨6, 0, [7], true⟩, ⟨8, 0, [9], true⟩], keeps := [⟨8, 0, [9], true⟩], started := false }
   respected_ok := by decide
@@ -401,7 +409,7 @@ def rxDiscardStartsAgain.watch : Watch rxDiscardStartsAgain where read := look (
 
 /-- And RX_Next_Discard_Trigger becomes RX_Next_Highest. -/
 abbrev rxDiscardSetsTrigger : Rule RxDiscardExpiry where
-  sources := [⟨"38.322", "5.2.3.2.5"⟩]
+  sources := [⟨"38.322", "5.2.3.2.5"⟩, ⟨"38.322", "5.2.3.2.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := waitsForBytes x.snBits x.after_.next x.after_.next x.after_.nextHighest x.buffer
