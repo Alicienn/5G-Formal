@@ -1,0 +1,325 @@
+import Std.Data.TreeMap
+import FiveG.Ngap.Events
+
+/-! What the nodes and the UEs are, after a course of events: the watches need it to find the situation in which a node acts.
+No rule demands that a node agrees with this file: rules state the text by themselves, on what is found here. -/
+namespace FiveG.Ngap
+
+/-! ## Reading messages -/
+
+def Ie.number? (i : Ie) : Option Nat := match i.value with | .number n => some n | _ => none
+def Ie.word? (i : Ie) : Option String := match i.value with | .word w => some w | _ => none
+def Ie.octets? (i : Ie) : Option (List UInt8) := match i.value with | .octets o => some o | _ => none
+
+/-- The IE with this name among others. -/
+def get (l : List Ie) (name : String) : Option Ie := l.find? (·.name == name)
+def has (l : List Ie) (name : String) : Bool := l.any (·.name == name)
+def numberIn (l : List Ie) (name : String) : Option Nat := (get l name).bind (·.number?)
+def wordIn (l : List Ie) (name : String) : Option String := (get l name).bind (·.word?)
+def octetsIn (l : List Ie) (name : String) : Option (List UInt8) := (get l name).bind (·.octets?)
+def partsIn (l : List Ie) (name : String) : List Ie := match get l name with | some i => i.parts | none => []
+/-- The items of a list, each as the IEs in it. -/
+def itemsIn (l : List Ie) (name : String) : List (List Ie) := (partsIn l name).map (·.parts)
+
+/-- The QoS Flow Identifiers of a list of QoS flows. -/
+def flowsIn (l : List Ie) (name : String) : List Nat := (itemsIn l name).filterMap (numberIn · "QoS Flow Identifier")
+/-- The item of a list for one QoS flow. -/
+def flowItem (l : List Ie) (name : String) (flow : Nat) : Option (List Ie) := (itemsIn l name).find? (numberIn · "QoS Flow Identifier" == some flow)
+
+/-- The IEs at the end of a path. In a list of PDU sessions or of QoS flows, only the item of this session or flow is entered; in another list, every item. `"Item"` at the end is the item itself. -/
+def follow (session flow : Option Nat) : List String → List Ie → List Ie
+  | [], _ => []
+  | [x], l => l.filter fun i => i.name == x && (x != "Item" || mine i)
+  | x :: path, l => (l.filter (·.name == x)).flatMap fun i =>
+    if path != ["Item"] && has i.parts "Item" then (i.parts.filter mine).flatMap fun k => follow session flow path k.parts else follow session flow path i.parts
+where mine (i : Ie) : Bool := match numberIn i.parts "PDU Session ID", numberIn i.parts "QoS Flow Identifier" with
+  | some s, _ => session == some s
+  | _, some f => flow == some f
+  | none, none => true
+
+/-- The names of one procedure of 38.413 8.2: its request, the list of PDU sessions in it and their transfer; its response, with the sessions for which it succeeded and those for which it failed.
+From: 38.413 9.2.1 -/
+structure SessionProcedure where
+  request : String
+  list : String
+  transfer : String
+  response : String
+  okList : String
+  okTransfer : String
+  failedList : String
+  failedTransfer : String
+deriving DecidableEq
+
+def setup : SessionProcedure := ⟨"PDU SESSION RESOURCE SETUP REQUEST", "PDU Session Resource Setup Request List", "PDU Session Resource Setup Request Transfer", "PDU SESSION RESOURCE SETUP RESPONSE",
+  "PDU Session Resource Setup Response List", "PDU Session Resource Setup Response Transfer", "PDU Session Resource Failed to Setup List", "PDU Session Resource Setup Unsuccessful Transfer"⟩
+def release : SessionProcedure := ⟨"PDU SESSION RESOURCE RELEASE COMMAND", "PDU Session Resource to Release List", "PDU Session Resource Release Command Transfer", "PDU SESSION RESOURCE RELEASE RESPONSE",
+  "PDU Session Resource Released List", "PDU Session Resource Release Response Transfer", "", ""⟩
+def modify : SessionProcedure := ⟨"PDU SESSION RESOURCE MODIFY REQUEST", "PDU Session Resource Modify Request List", "PDU Session Resource Modify Request Transfer", "PDU SESSION RESOURCE MODIFY RESPONSE",
+  "PDU Session Resource Modify Response List", "PDU Session Resource Modify Response Transfer", "PDU Session Resource Failed to Modify List", "PDU Session Resource Modify Unsuccessful Transfer"⟩
+def indication : SessionProcedure := ⟨"PDU SESSION RESOURCE MODIFY INDICATION", "PDU Session Resource Modify Indication List", "PDU Session Resource Modify Indication Transfer", "PDU SESSION RESOURCE MODIFY CONFIRM",
+  "PDU Session Resource Modify Confirm List", "PDU Session Resource Modify Confirm Transfer", "PDU Session Resource Failed to Modify List", "PDU Session Resource Modify Indication Unsuccessful Transfer"⟩
+/-- The notification: it has no response. -/
+def notify : SessionProcedure := ⟨"PDU SESSION RESOURCE NOTIFY", "PDU Session Resource Notify List", "PDU Session Resource Notify Transfer", "", "", "", "PDU Session Resource Released List", "PDU Session Resource Notify Released Transfer"⟩
+def initialUe : String := "INITIAL UE MESSAGE"
+def downlinkNas : String := "DOWNLINK NAS TRANSPORT"
+def uplinkNas : String := "UPLINK NAS TRANSPORT"
+def nonDelivery : String := "NAS NON DELIVERY INDICATION"
+def rerouteNas : String := "REROUTE NAS REQUEST"
+
+/-- The PDU Session IDs of a list of PDU sessions, as they come. -/
+def Message.sessionsIn (m : Message) (list : String) : List Nat := (itemsIn m.ies list).filterMap (numberIn · "PDU Session ID")
+def Message.sessionItem? (m : Message) (list : String) (session : Nat) : Option (List Ie) := (itemsIn m.ies list).find? (numberIn · "PDU Session ID" == some session)
+/-- The content of the transfer of a PDU session. -/
+def Message.transferOf (m : Message) (list transfer : String) (session : Nat) : Option (List Ie) := ((m.sessionItem? list session).bind (get · transfer)).map (·.parts)
+/-- What a request holds for a session. -/
+def SessionProcedure.asked (p : SessionProcedure) (m : Message) (session : Nat) : List Ie := (m.transferOf p.list p.transfer session).getD []
+def SessionProcedure.answered (p : SessionProcedure) (m : Message) (session : Nat) : Option (List Ie) := m.transferOf p.okList p.okTransfer session
+def SessionProcedure.refused (p : SessionProcedure) (m : Message) (session : Nat) : Option (List Ie) := m.transferOf p.failedList p.failedTransfer session
+
+/-- The endpoint and the QoS flows of a QoS Flow per TNL Information. -/
+def tnlOf (i : Ie) : Nat × List Nat := ((numberIn i.parts "UP Transport Layer Information").getD 0, flowsIn i.parts "Associated QoS Flow List")
+/-- The NG-U transport bearers that a transfer gives, those for the redundant transmission left out. -/
+def bearersIn (l : List Ie) : List (Nat × List Nat) :=
+  ((get l "DL QoS Flow per TNL Information").map tnlOf).toList ++ (itemsIn l "Additional DL QoS Flow per TNL Information").filterMap fun i => (get i "QoS Flow per TNL Information").map tnlOf
+
+/-! ## What is known -/
+
+/-- A message sent, with the number of its event. `existing`: for a request about PDU sessions, those established just before. `connected`: the UE had a UE-associated logical NG-connection just before.
+From: none, a view of a course of events -/
+structure SentMessage where
+  number : Nat
+  source : String
+  target : String
+  message : Message
+  existing : List Nat := []
+  connected : Bool := false
+
+/-- What is known of a node: its kind, what it supports or not, its AMF set, and the identifiers it has allocated to UEs.
+From: none, a view of a course of events -/
+structure NodeView where
+  kind : String := ""
+  supports : List (String × Bool) := []
+  set : Option Nat := none
+  ids : Std.TreeMap Nat Nat := ∅
+
+/-- A change of the NG-U transport bearers of a session, by a message: before and after.
+From: none, a view of a course of events -/
+structure BearerChange where
+  number : Nat
+  message : String
+  before : List (Nat × List Nat)
+  after_ : List (Nat × List Nat)
+
+/-- What is known of a PDU session: whether it is established, its QoS flows, its NG-U transport bearers with their flows, the Security Indication that holds, the last change of the bearers, the items of its QoS flows that a request gave with their QoS parameters (the last two of each QoS flow, the last one first), and the last act said of each kind, with its number.
+From: none, a view of a course of events -/
+structure SessionView where
+  established : Bool := false
+  flows : List Nat := []
+  bearers : List (Nat × List Nat) := []
+  security : Option Ie := none
+  change : Option BearerChange := none
+  given : List (Nat × List Ie) := []
+  told : List (Nat × Act) := []
+
+/-- What is known of a UE. `last`: the last message of each name. `kept`: what the NG-RAN node has stored of what later messages depend on. `ambrSent`: its UE Aggregate Maximum Bit Rate was sent. `nas`: the NAS messages from the UE that are not sent yet; `nasCount`: how many came. `told`: the last act of each kind; what is said of a NAS message that is not delivered goes once it is reported. `down`: the NAS messages that the core sent for it in a DOWNLINK NAS TRANSPORT or a PDU SESSION RESOURCE SETUP REQUEST.
+From: none, a view of a course of events -/
+structure UeView where
+  connection : Option (Nat × Nat) := none
+  last : List (String × SentMessage) := []
+  sessions : Std.TreeMap Nat SessionView := ∅
+  told : List (Nat × Act) := []
+  kept : List Ie := []
+  ambrSent : Bool := false
+  nas : List (List UInt8) := []
+  nasCount : Nat := 0
+  down : List (List UInt8) := []
+
+/-- All that is known.
+From: none, a view of a course of events -/
+structure World where
+  nodes : List (String × NodeView) := []
+  ues : Std.TreeMap Nat UeView := ∅
+
+def World.node (w : World) (n : String) : NodeView := (w.nodes.lookup n).getD {}
+def World.ue (w : World) (u : Nat) : UeView := (w.ues[u]?).getD {}
+def World.setNode (w : World) (n : String) (f : NodeView → NodeView) : World :=
+  if w.nodes.any (·.1 == n) then { w with nodes := w.nodes.map fun (k, v) => if k == n then (k, f v) else (k, v) } else { w with nodes := (n, f {}) :: w.nodes }
+def NodeView.isRan (n : NodeView) : Bool := n.kind == "NG-RAN node" || n.kind == "ng-eNB"
+def UeView.session (u : UeView) (s : Nat) : SessionView := (u.sessions[s]?).getD {}
+def UeView.setSession (u : UeView) (s : Nat) (f : SessionView → SessionView) : UeView := { u with sessions := u.sessions.insert s (f (u.session s)) }
+def UeView.sent (u : UeView) (name : String) : Option SentMessage := u.last.lookup name
+def UeView.sentAt (u : UeView) (name : String) : Nat := ((u.sent name).map (·.number)).getD 0
+/-- The request that waits for its response. -/
+def UeView.pending (u : UeView) (p : SessionProcedure) : Option SentMessage := (u.sent p.request).filter fun s => u.sentAt p.response < s.number || u.sentAt p.response == 0
+
+/-- The last act of this kind, about this session and flow. -/
+def UeView.act (u : UeView) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option (Nat × Act) :=
+  (match session with | some s => (match u.sessions[s]? with | some v => v.told | none => []) | none => u.told).find? fun (_, a) => a.what == what && a.flow == flow && a.detail == detail
+/-- The same, if it was said after this event. -/
+def UeView.since (u : UeView) (start : Nat) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option Act := ((u.act what session flow detail).filter (start < ·.1)).map (·.2)
+def UeView.says (u : UeView) (start : Nat) (what : String) (session flow : Option Nat := none) (detail : String := "") : Option Bool := (u.since start what session flow detail).map (·.yes)
+
+/-- All that was said of this kind about the QoS flows of a session after this event. -/
+def UeView.flowActs (u : UeView) (start : Nat) (what : String) (session : Nat) : List (Nat × Act) := (u.session session).told.filterMap fun (n, a) => if a.what == what && start < n then a.flow.map (·, a) else none
+
+/-! ## What an event changes -/
+
+/-- An act replaces the last one of its kind. For `holds`, the name of the IE counts too; for a NAS message that is not delivered, the message itself; for an NG-U transport bearer, its endpoint. -/
+def aboutABearer : List String := ["bearer will carry", "sends uplink data", "considers the bearer removed"]
+def remember (n : Nat) (a : Act) (l : List (Nat × Act)) : List (Nat × Act) :=
+  (n, a) :: l.filter fun (_, b) => !(b.what == a.what && b.flow == a.flow && b.detail == a.detail && (a.what != "holds" || b.ies.map (·.name) == a.ies.map (·.name)) && (a.what != "does not deliver NAS" || b.ies.head? == a.ies.head?) && (!aboutABearer.contains a.what || b.numbers.head? == a.numbers.head?))
+
+/-- The bearers that `Act.hasBearers` writes. -/
+def bearersOf : (fuel : Nat) → List Nat → List (Nat × List Nat)
+  | f + 1, e :: n :: l => (e, l.take n) :: bearersOf f (l.drop n)
+  | _, _ => []
+def UeView.tell (u : UeView) (n : Nat) (a : Act) : UeView :=
+  match a.what, a.session with
+  | "has a connection", _ => { u with connection := some (a.numbers.getD 0 0, a.numbers.getD 1 0) }
+  | "had sent", _ => { u with ambrSent := u.ambrSent || a.detail == "UE Aggregate Maximum Bit Rate" }
+  | "has NG-U bearers", some s => let b := bearersOf a.numbers.length a.numbers; u.setSession s fun v => { v with established := true, bearers := b, flows := b.flatMap (·.2) }
+  | "has a PDU session", some s => if a.yes then { u with sessions := u.sessions.insert s { established := true, flows := a.numbers.drop 1, bearers := [(a.numbers.headD 0, a.numbers.drop 1)] } } else { u with sessions := u.sessions.erase s }
+  | "receives NAS from the UE", _ => { u with nas := u.nas ++ (octetsIn a.ies "NAS-PDU").toList, nasCount := u.nasCount + 1 }
+  | "releases the PDU session", some s =>
+    let c := (u.since (u.sentAt release.request) a.what (some s)).elim 0 (·.numbers.headD 0)
+    u.setSession s fun v => { v with told := remember n { a with numbers := [c + 1] } v.told }
+  | "holds", none => { u with told := remember n a u.told, kept := (if a.yes then a.ies else []) ++ u.kept.filter fun i => !a.ies.any (·.name == i.name) }
+  | "holds", some s => u.setSession s fun v => { v with told := remember n a v.told, security := if a.ies.any (·.name == "Security Indication") then (if a.yes then a.ies.head? else none) else v.security }
+  | "settled", _ => u
+  -- the configuration before a modification request is kept beside the one after it
+  | "configuration", some s => let last := u.sentAt modify.request
+    u.setSession s fun v => let (same, others) := v.told.partition fun (_, b) => b.what == a.what && b.flow == a.flow
+      { v with told := (n, a) :: (same.find? fun (k, _) => k < last).toList ++ others }
+  | _, none => { u with told := remember n a u.told }
+  | _, some s => u.setSession s fun v => { v with told := remember n a v.told }
+
+def without (b : List (Nat × List Nat)) (gone : List Nat) : List (Nat × List Nat) := b.map fun (e, l) => (e, l.filter fun f => !gone.contains f)
+def notEmpty (b : List (Nat × List Nat)) : List (Nat × List Nat) := b.filter fun (_, l) => !l.isEmpty
+
+/-- What a message changes for the PDU sessions of the UE. -/
+def UeView.sessionsAfter (u : UeView) (n : Nat) (m : Message) : UeView :=
+  let transfers (list transfer : String) := (itemsIn m.ies list).filterMap fun i => (numberIn i "PDU Session ID").map (·, partsIn i transfer)
+  let changing (u : UeView) (l : List (Nat × List Ie)) (f : SessionView → List Ie → List (Nat × List Nat)) := l.foldl (fun (u : UeView) (s, t) => u.setSession s fun v => { v with change := some ⟨n, m.name, v.bearers, f v t⟩ }) u
+  let giving (p : SessionProcedure) := (transfers p.list p.transfer).foldl (fun (u : UeView) (s, t) =>
+    let new := (itemsIn t "QoS Flow Setup Request List" ++ itemsIn t "QoS Flow Add or Modify Request List").filterMap fun i => if has i "QoS Flow Level QoS Parameters" then (numberIn i "QoS Flow Identifier").map (·, i) else none
+    if new.isEmpty then u else u.setSession s fun v =>
+      let old := if p == setup && !v.established then [] else v.given
+      { v with given := new ++ (new.filterMap fun (f, _) => (old.lookup f).map (f, ·)) ++ old.filter fun (f, _) => !new.any (·.1 == f) }) u
+  if m.name == setup.request then giving setup
+  else if m.name == setup.response then
+    (transfers setup.okList setup.okTransfer).foldl (fun u (s, t) =>
+      let asked := ((u.sent setup.request).map (setup.asked ·.message s)).getD []
+      let b := bearersIn t
+      u.setSession s fun v => { v with established := true, bearers := b, flows := b.flatMap (·.2), security := get asked "Security Indication" }) u
+  else if m.name == release.response then (m.sessionsIn release.okList).foldl (fun u s => { u with sessions := u.sessions.erase s }) u
+  else if m.name == modify.request then changing (giving modify) (transfers modify.list modify.transfer) fun v t => without v.bearers (flowsIn t "QoS Flow to Release List")
+  else if m.name == modify.response then
+    (transfers modify.okList modify.okTransfer).foldl (fun u (s, t) =>
+      let asked := ((u.sent modify.request).map (modify.asked ·.message s)).getD []
+      let gone := (flowsIn asked "QoS Flow to Release List").filter fun f => !(flowsIn t "QoS Flow Failed to Add or Modify List").contains f; let added := flowsIn t "QoS Flow Add or Modify Response List"
+      let further := bearersIn t; let moved := further.flatMap (·.2)
+      u.setSession s fun v =>
+        let b := without v.bearers (gone ++ moved); let new := added.filter fun f => !moved.contains f && !b.any (·.2.contains f)
+        let b := match b with | (e, l) :: r => (e, l ++ new) :: r | [] => []
+        let b := match b, numberIn t "DL NG-U UP TNL Information" with | [(_, l)], some e => [(e, l)] | _, _ => b
+        { v with bearers := notEmpty b ++ further, flows := (v.flows.filter fun f => !gone.contains f) ++ added.filter fun f => !v.flows.contains f, security := (get asked "Security Indication").orElse fun _ => v.security }) u
+  else if m.name == notify.request then
+    let u := (transfers notify.list notify.transfer).foldl (fun u (s, t) => let gone := flowsIn t "QoS Flow Released List"
+      u.setSession s fun v => { v with change := some ⟨n, m.name, v.bearers, without v.bearers gone⟩, bearers := notEmpty (without v.bearers gone), flows := v.flows.filter fun f => !gone.contains f }) u
+    (m.sessionsIn notify.failedList).foldl (fun u s => u.setSession s fun v => { v with established := false, flows := [], bearers := [] }) u
+  else if m.name == indication.request then changing u (transfers indication.list indication.transfer) fun v t => let b := bearersIn t; b ++ (v.bearers.filter fun (e, _) => !b.any (·.1 == e)).map fun (e, _) => (e, [])
+  else if m.name == indication.response then
+    (transfers indication.okList indication.okTransfer).foldl (fun u (s, t) =>
+      let asked := ((u.sent indication.request).map (indication.asked ·.message s)).getD []; let failed := flowsIn t "QoS Flow Failed to Modify List"
+      u.setSession s fun v => { v with bearers := notEmpty (without (bearersIn asked) failed) ++ notEmpty (v.bearers.map fun (e, l) => (e, l.filter failed.contains)) }) u
+  else u
+
+/-- What a message changes for the UE. -/
+def UeView.receive (u : UeView) (n : Nat) (source target : String) (m : Message) : UeView :=
+  let existing := if m.name == setup.request || m.name == release.request || m.name == modify.request || m.name == indication.request then u.sessions.toList.filterMap fun (s, v) => if v.established then some s else none else []
+  let kept := if m.name == downlinkNas then m.ies.filter fun i => i.name == "Mobility Restriction List" || i.name == "Enhanced Coverage Restriction" else []
+  let u := u.sessionsAfter n m
+  { u with
+    last := (m.name, ⟨n, source, target, m, existing, u.connection.isSome⟩) :: u.last.filter (·.1 != m.name)
+    connection := u.connection.orElse fun _ => match numberIn m.ies "RAN UE NGAP ID", numberIn m.ies "AMF UE NGAP ID" with | some r, some a => if m.name == rerouteNas then none else some (r, a) | _, _ => none
+    kept := kept ++ u.kept.filter fun i => !kept.any (·.name == i.name)
+    down := if m.name == downlinkNas then (octetsIn m.ies "NAS-PDU").toList ++ u.down else
+      if m.name == setup.request then (octetsIn m.ies "NAS-PDU").toList ++ (itemsIn m.ies setup.list).filterMap (octetsIn · "PDU Session NAS-PDU") ++ u.down else u.down
+    told := if m.name == nonDelivery then u.told.filter fun (_, a) => !(a.what == "does not deliver NAS" && (octetsIn a.ies "NAS-PDU") == octetsIn m.ies "NAS-PDU") else u.told
+    ambrSent := u.ambrSent || has m.ies "UE Aggregate Maximum Bit Rate"
+    nas := if m.name == initialUe || m.name == uplinkNas then match octetsIn m.ies "NAS-PDU" with | some o => u.nas.erase o | none => u.nas else u.nas }
+
+/-- What an event says, once read.
+From: none, a view of a course of events
+Differs: FiveG.Nas.Said, the same idea for NAS, a tuple of its own messages and acts -/
+inductive Said where
+  | message (source target : String) (m : Message)
+  | act (node : String) (a : Act)
+
+/-- An event with what was known before it and what is known after.
+From: none, a view of a course of events
+Differs: FiveG.NrPdcp.Moment, the same idea for the state of a PDCP entity; FiveG.Nas.Moment, the same idea for the state of a UE or an AMF in NAS -/
+structure Moment where
+  number : Nat
+  ue : Nat
+  said : Said
+  before : World
+  after_ : World
+
+/-- The UE is gone: nothing is left of it, and its identifiers are free. -/
+def World.forget (w : World) (ue : Nat) : World := { ues := w.ues.erase ue, nodes := w.nodes.map fun (k, v) => (k, { v with ids := v.ids.filter fun _ u => u != ue }) }
+def World.step (w : World) (n ue : Nat) : Said → World
+  | .message source target m =>
+    if m.name == "UE CONTEXT RELEASE COMPLETE" then w.forget ue else
+    let w := { w with ues := w.ues.insert ue ((w.ue ue).receive n source target m) }
+    let give (w : World) (node : String) (id : Option Nat) := match id with | some i => w.setNode node fun v => if v.ids.contains i then v else { v with ids := v.ids.insert i ue } | none => w
+    let ran := if m.name == initialUe then source else if m.name == downlinkNas then target else ""; let amf := if m.name == initialUe then target else if m.name == downlinkNas then source else ""
+    if ran == "" then w else give (give w ran (numberIn m.ies "RAN UE NGAP ID")) amf (numberIn m.ies "AMF UE NGAP ID")
+  | .act node a =>
+    if ue = 0 then w.setNode node fun v => match a.what with
+      | "is" => { v with kind := a.detail }
+      | "supports" => { v with supports := (a.detail, a.yes) :: v.supports.filter (·.1 != a.detail) }
+      | "is in the AMF set" => { v with set := a.numbers.head? }
+      | _ => v
+    else
+      if a.what == "leaves" then w.forget ue else
+      let w := { w with ues := w.ues.insert ue ((w.ue ue).tell n a) }
+      if a.what == "has a connection" then
+        let id := if (w.node node).isRan then a.numbers.getD 0 0 else a.numbers.getD 1 0
+        w.setNode node fun v => { v with ids := (v.ids.filter fun _ u => u != ue).insert id ue }
+      else w
+
+/-- What an event says, with its number and its UE. -/
+def Said.of : Event → Option (Nat × Nat × Said)
+  | .packet p => if p.proto != "ngap-ies" then none else (getNat p.data).bind fun (ue, o) => (Message.ofOctets o).map fun m => (p.number, ue, .message p.src p.dst m)
+  | .inside n _ node what o => (getNat o).bind fun (ue, o) => (Act.ofOctets what o).map fun a => (n, ue, .act node a)
+
+/-- The moments of a course of events. -/
+def moments (es : List Event) : List Moment :=
+  (es.foldl (fun (w, l) e => match Said.of e with
+    | some (n, ue, s) => let w' := World.step w n ue s; (w', ⟨n, ue, s, w, w'⟩ :: l)
+    | none => (w, l)) (({} : World), ([] : List Moment))).2.reverse
+
+/-- The situations found in each moment, with the number of its event. -/
+def observe {α : Type} (f : Moment → List α) (es : List Event) : List (Nat × α) := (moments es).flatMap fun m => (f m).map (m.number, ·)
+
+namespace Moment
+def was (m : Moment) : UeView := m.before.ue m.ue
+def is (m : Moment) : UeView := m.after_.ue m.ue
+/-- The message with this name, if it is what happens. -/
+def sending (m : Moment) (name : String) : Option SentMessage := match m.said with | .message s t x => if x.name == name then some { number := m.number, source := s, target := t, message := x } else none | _ => none
+def anySending (m : Moment) : Option SentMessage := match m.said with | .message s t x => some { number := m.number, source := s, target := t, message := x } | _ => none
+/-- The node and the act, if it is one of this kind. -/
+def telling (m : Moment) (what : String) : Option (String × Act) := match m.said with | .act n a => if a.what == what then some (n, a) else none | _ => none
+def node (m : Moment) (n : String) : NodeView := m.before.node n
+def supports (m : Moment) (n ie : String) : Bool := (m.node n).supports.lookup ie == some true
+/-- What was said about a support, if anything. -/
+def supportOf (m : Moment) (n ie : String) : Option Bool := (m.node n).supports.lookup ie
+/-- A response, with the request that it answers. -/
+def answer (m : Moment) (p : SessionProcedure) : Option (SentMessage × SentMessage) := (m.sending p.response).bind fun r => (m.was.pending p).map (·, r)
+end Moment
+
+/-- Once for each value given. -/
+def each {α β : Type} (l : List α) (f : α → Option β) : List β := l.filterMap f
+
+end FiveG.Ngap
