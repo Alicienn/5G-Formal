@@ -740,14 +740,14 @@ theorem extendedForNssaa_or_updatesUtilization : Apart extendedForNssaa updatesU
 theorem extendedForNssaa_or_updatesUtilizationBySatellite : Apart extendedForNssaa updatesUtilizationBySatellite := ⟨fun x h k => by simp_all [nssaaFailure, utilizationUpdate]⟩
 def extendedForNssaa_with_utilizationRestricts : Agree extendedForNssaa utilizationRestricts := ⟨{ facts := [(supportsExtendedRejectedNssai, true)], reason := nssaaFailure, cause := some 62, ies := [(0x68, []), (0x63, [0, 8])] }, by decide +kernel⟩
 theorem failureElsewhereAborts_or_failureElsewhereLeavesLocally : Apart failureElsewhereAborts failureElsewhereLeavesLocally := ⟨fun x h k => by simp_all⟩
-theorem failureElsewhereAborts_or_failureElsewhereStopsT3521 : Apart failureElsewhereAborts failureElsewhereStopsT3521 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
+theorem failureElsewhereAborts_or_failureStopsT3521 : Apart failureElsewhereAborts failureStopsT3521 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem failureElsewhereAborts_or_failureElsewhereWaits : Apart failureElsewhereAborts failureElsewhereWaits := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem failureElsewhereAborts_or_restartsAfterFailure : Apart failureElsewhereAborts restartsAfterFailure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
-theorem failureElsewhereLeavesLocally_or_failureElsewhereStopsT3521 : Apart failureElsewhereLeavesLocally failureElsewhereStopsT3521 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
+theorem failureElsewhereLeavesLocally_or_failureStopsT3521 : Apart failureElsewhereLeavesLocally failureStopsT3521 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem failureElsewhereLeavesLocally_or_failureElsewhereWaits : Apart failureElsewhereLeavesLocally failureElsewhereWaits := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem failureElsewhereLeavesLocally_or_restartsAfterFailure : Apart failureElsewhereLeavesLocally restartsAfterFailure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
-theorem failureElsewhereStopsT3521_or_failureElsewhereWaits : Apart failureElsewhereStopsT3521 failureElsewhereWaits := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
-theorem failureElsewhereStopsT3521_or_restartsAfterFailure : Apart failureElsewhereStopsT3521 restartsAfterFailure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
+theorem failureStopsT3521_or_failureElsewhereWaits : Apart failureStopsT3521 failureElsewhereWaits := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2.2⟩
+theorem failureStopsT3521_or_restartsAfterFailure : Apart failureStopsT3521 restartsAfterFailure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem failureElsewhereWaits_or_restartsAfterFailure : Apart failureElsewhereWaits restartsAfterFailure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem fifthExpiryAborts_or_fifthExpiryEntersDeregistered : Apart fifthExpiryAborts fifthExpiryEntersDeregistered := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
 theorem fifthExpiryAborts_or_fifthExpiryEntersNull : Apart fifthExpiryAborts fifthExpiryEntersNull := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩

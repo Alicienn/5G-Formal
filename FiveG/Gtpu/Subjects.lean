@@ -19,7 +19,7 @@ def pathSubject : Subject where
 
 def capabilitySubject : Subject where
   title := "GTP-U: what a node supports and follows"
-  members := [⟨doesNotListenToGtpv0.watch⟩, ⟨discardsGtpv0.watch⟩, ⟨noFallback.watch⟩, ⟨supportsIpv4AndUdp.watch⟩, ⟨shouldSupportIpv6.watch⟩, ⟨supportsSeveralSources.watch⟩,
+  members := [⟨doesNotListenToGtpv0.watch⟩, ⟨discardsGtpv0.watch⟩, ⟨noFallback.watch⟩, ⟨supportsIpv4AndUdp.watch⟩, ⟨shouldSupportIpv6.watch⟩,
     ⟨ggsnTakesGivenNumbers.watch⟩, ⟨supportsSessionProtocol.watch⟩, ⟨supportsGtpuOnNg.watch⟩, ⟨supportsFragmentationOnNg.watch⟩, ⟨supportsMarkingOnNg.watch⟩, ⟨shouldRemoveFutureExtension.watch⟩,
     ⟨supportsAnIpVersion.watch⟩, ⟨ranTransportIsElsewhere.watch⟩, ⟨innerFragmentationInterworks.watch⟩, ⟨asIn29060.watch⟩, ⟨restorationIsElsewhere.watch⟩, ⟨securityIsElsewhere.watch⟩,
     ⟨joinsAsTheRfcs.watch⟩, ⟨newFunctionsAreCompatible.watch⟩, ⟨newHeadersNeedNoComprehension.watch⟩, ⟨newElementsAreOptional.watch⟩, ⟨bufferIsLargeEnough.watch⟩, ⟨mayLeaveTtl.watch⟩,
@@ -42,7 +42,7 @@ def tunnelSubject : Subject where
     ⟨teidFindsTheContext.watch⟩, ⟨mayReceiveFromSeveral.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduHasATpdu.watch⟩, ⟨gpduMayBeEmpty.watch⟩, ⟨gpduMayHaveHeaders.watch⟩,
     ⟨noTunnelBetweenGateways.watch⟩, ⟨shouldNotNumber.watch⟩, ⟨noGpduAfterMarker.watch⟩, ⟨mandatoryElementsPresent.watch⟩, ⟨noOtherElements.watch⟩, ⟨elementsInOrder.watch⟩,
     ⟨elementsAreWhole.watch⟩, ⟨peerAddressLength.watch⟩, ⟨noExtraOctets.watch⟩, ⟨timeStampIsStartTime.watch⟩, ⟨mayTellStartTime.watch⟩, ⟨mayExtendPrivately.watch⟩,
-    ⟨privateExtensionIsIdentified.watch⟩, ⟨fixedLengths.watch⟩, ⟨oneKindOfPdcpNumber.watch⟩, ⟨sessionContainerFirst.watch⟩, ⟨sessionContainerPresent.watch⟩, ⟨frameTypeIsDefined.watch⟩,
+    ⟨privateExtensionIsIdentified.watch⟩, ⟨fixedLengths.watch⟩, ⟨sessionContainerFirst.watch⟩, ⟨sessionContainerPresent.watch⟩, ⟨frameTypeIsDefined.watch⟩,
     ⟨frameTypeForDirection.watch⟩, ⟨announcedFieldsPresent.watch⟩, ⟨framePadding.watch⟩, ⟨frameSpareIsZero.watch⟩]
   scenario := tunnelScenario
   together := Or.inr (by decide +kernel)
@@ -52,9 +52,9 @@ def relaySubject : Subject where
   members := [⟨versionIsOne.watch⟩, ⟨protocolTypeIsOne.watch⟩, ⟨spareBitIsZero.watch⟩, ⟨typeIsOfGtpu.watch⟩, ⟨unnumberedMessages.watch⟩, ⟨lengthCountsTheRest.watch⟩,
     ⟨flagsAnnounceFields.watch⟩, ⟨unusedFieldsAreZero.watch⟩, ⟨headersFollowEachOther.watch⟩, ⟨noControlPlaneHeaders.watch⟩, ⟨portIs2152.watch⟩, ⟨fieldsOnlyWithFlags.watch⟩,
     ⟨usedFieldsInterpreted.watch⟩, ⟨readsPastUnknownHeaders.watch⟩, ⟨udpIsThePath.watch⟩, ⟨sourceIsOwnAddress.watch⟩, ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩,
-    ⟨markerAddressIsTheTunnels.watch⟩, ⟨markerPortIsTheTunnels.watch⟩, ⟨n3RecommendedValue.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduMayBeEmpty.watch⟩,
+    ⟨markerAddressIsTheTunnels.watch⟩, ⟨markerPortIsTheTunnels.watch⟩, ⟨markerGoesToTheTunnelsPort.watch⟩, ⟨n3RecommendedValue.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduMayBeEmpty.watch⟩,
     ⟨gpduMayHaveHeaders.watch⟩, ⟨dummiesAreForwarded.watch⟩, ⟨unknownHeadersForwarded.watch⟩, ⟨unknownHeadersDropped.watch⟩, ⟨relaysTheNumber.watch⟩, ⟨shouldNotNumber.watch⟩,
-    ⟨noGpduAfterMarker.watch⟩, ⟨maySendStatus.watch⟩, ⟨pauseStopsMeasurement.watch⟩, ⟨statusGoesUpstream.watch⟩, ⟨mandatoryElementsPresent.watch⟩, ⟨noOtherElements.watch⟩,
+    ⟨noGpduAfterMarker.watch⟩, ⟨maySendStatus.watch⟩, ⟨statusOnlyIfSupported.watch⟩, ⟨pauseStopsMeasurement.watch⟩, ⟨statusGoesUpstream.watch⟩, ⟨mandatoryElementsPresent.watch⟩, ⟨noOtherElements.watch⟩,
     ⟨elementsInOrder.watch⟩, ⟨elementsAreWhole.watch⟩, ⟨statusSpareIsZero.watch⟩, ⟨noExtraOctets.watch⟩, ⟨mayExtendPrivately.watch⟩, ⟨privateExtensionIsIdentified.watch⟩,
     ⟨sessionContainerFirst.watch⟩, ⟨sessionContainerPresent.watch⟩, ⟨frameTypeIsDefined.watch⟩, ⟨frameTypeForDirection.watch⟩, ⟨announcedFieldsPresent.watch⟩, ⟨framePadding.watch⟩,
     ⟨frameSpareIsZero.watch⟩]
@@ -66,7 +66,7 @@ def multicastSubject : Subject where
   members := [⟨versionIsOne.watch⟩, ⟨protocolTypeIsOne.watch⟩, ⟨spareBitIsZero.watch⟩, ⟨typeIsOfGtpu.watch⟩, ⟨lengthCountsTheRest.watch⟩, ⟨flagsAnnounceFields.watch⟩,
     ⟨unusedFieldsAreZero.watch⟩, ⟨headersFollowEachOther.watch⟩, ⟨noControlPlaneHeaders.watch⟩, ⟨portIs2152.watch⟩, ⟨udpIsThePath.watch⟩, ⟨sourceIsOwnAddress.watch⟩,
     ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨teidChosenByTheRightEnd.watch⟩, ⟨teidIsSignalled.watch⟩, ⟨teidFindsTheContext.watch⟩,
-    ⟨groupInRange.watch⟩, ⟨oneCteidPerSession.watch⟩, ⟨joinsGroup.watch⟩, ⟨joinsOnlyThen.watch⟩, ⟨multicastIsOneWay.watch⟩, ⟨noSignallingOnMulticast.watch⟩,
+    ⟨groupInRange.watch⟩, ⟨oneCteidPerSession.watch⟩, ⟨joinsGroup.watch⟩, ⟨multicastIsOneWay.watch⟩, ⟨noSignallingOnMulticast.watch⟩,
     ⟨mayUseMulticast.watch⟩, ⟨mayUseUnicastForMbs.watch⟩, ⟨individualDeliveryNotForBroadcast.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduMayHaveHeaders.watch⟩, ⟨noGpduAfterMarker.watch⟩,
     ⟨sessionContainerPresent.watch⟩, ⟨frameTypeIsDefined.watch⟩, ⟨frameTypeForDirection.watch⟩, ⟨announcedFieldsPresent.watch⟩, ⟨framePadding.watch⟩, ⟨frameSpareIsZero.watch⟩]
   scenario := multicastScenario
@@ -79,8 +79,7 @@ def orderSubject : Subject where
     ⟨sourceIsOwnAddress.watch⟩, ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨teidFindsTheContext.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩,
     ⟨gpduHasATpdu.watch⟩, ⟨gpduMayHaveHeaders.watch⟩, ⟨mayForwardBetween.watch⟩, ⟨relaysTheNumber.watch⟩, ⟨mayLeaveOutTheNumber.watch⟩, ⟨indirectForwardingKeepsFlag.watch⟩,
     ⟨shouldNotNumber.watch⟩, ⟨givesNumbersInOrder.watch⟩, ⟨sendsTheNumberGiven.watch⟩, ⟨ggsnMayGenerateNumbers.watch⟩, ⟨numbersIncrease.watch⟩, ⟨deliversInSequence.watch⟩,
-    ⟨sgsnMayReorderForUtran.watch⟩, ⟨notifiesTheNumber.watch⟩, ⟨ggsnNeedNotNotify.watch⟩, ⟨noGpduAfterMarker.watch⟩, ⟨fixedLengths.watch⟩, ⟨pdcpNumberSpareBits.watch⟩,
-    ⟨oneKindOfPdcpNumber.watch⟩]
+    ⟨sgsnMayReorderForUtran.watch⟩, ⟨notifiesTheNumber.watch⟩, ⟨ggsnNeedNotNotify.watch⟩, ⟨noGpduAfterMarker.watch⟩, ⟨fixedLengths.watch⟩, ⟨pdcpNumberSpareBits.watch⟩]
   scenario := orderScenario
   together := Or.inr (by decide +kernel)
 
@@ -88,12 +87,12 @@ def markerSubject : Subject where
   title := "GTP-U: End Markers and forwarding between nodes"
   members := [⟨versionIsOne.watch⟩, ⟨protocolTypeIsOne.watch⟩, ⟨spareBitIsZero.watch⟩, ⟨typeIsOfGtpu.watch⟩, ⟨unnumberedMessages.watch⟩, ⟨lengthCountsTheRest.watch⟩,
     ⟨flagsAnnounceFields.watch⟩, ⟨unusedFieldsAreZero.watch⟩, ⟨headersFollowEachOther.watch⟩, ⟨noControlPlaneHeaders.watch⟩, ⟨portIs2152.watch⟩, ⟨fieldsOnlyWithFlags.watch⟩,
-    ⟨udpIsThePath.watch⟩, ⟨sourceIsOwnAddress.watch⟩, ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩, ⟨markerAddressIsTheTunnels.watch⟩, ⟨markerPortIsTheTunnels.watch⟩,
+    ⟨udpIsThePath.watch⟩, ⟨sourceIsOwnAddress.watch⟩, ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩, ⟨markerAddressIsTheTunnels.watch⟩, ⟨markerPortIsTheTunnels.watch⟩, ⟨markerGoesToTheTunnelsPort.watch⟩,
     ⟨mmeDiscardsMarkers.watch⟩, ⟨mmeMayRelease.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduHasATpdu.watch⟩, ⟨gpduMayHaveHeaders.watch⟩,
     ⟨mayForwardBetween.watch⟩, ⟨sgwToSgwOnlyThen.watch⟩, ⟨forwardingNeedsSupport.watch⟩, ⟨sgwsNeedNoEcho.watch⟩, ⟨oldSgsnForwards.watch⟩, ⟨shouldNotNumber.watch⟩,
     ⟨endMarkerIsSent.watch⟩, ⟨endMarkerOnlyThen.watch⟩, ⟨noEndMarkerOnN19.watch⟩, ⟨forwardingMarkerHasQfi.watch⟩, ⟨transferMarkerHasNoQfi.watch⟩, ⟨noGpduAfterMarker.watch⟩,
     ⟨noOtherElements.watch⟩, ⟨elementsAreWhole.watch⟩, ⟨mayExtendPrivately.watch⟩, ⟨privateExtensionIsIdentified.watch⟩, ⟨fixedLengths.watch⟩, ⟨pdcpNumberSpareBits.watch⟩,
-    ⟨longNumberSpareBits.watch⟩, ⟨longNumberForForwarding.watch⟩, ⟨oneKindOfPdcpNumber.watch⟩, ⟨longNumberType.watch⟩, ⟨sessionContainerFirst.watch⟩, ⟨sessionContainerPresent.watch⟩,
+    ⟨longNumberSpareBits.watch⟩, ⟨longNumberForForwarding.watch⟩, ⟨longNumberType.watch⟩, ⟨sessionContainerFirst.watch⟩, ⟨sessionContainerPresent.watch⟩,
     ⟨frameTypeIsDefined.watch⟩, ⟨frameTypeForDirection.watch⟩, ⟨announcedFieldsPresent.watch⟩, ⟨framePadding.watch⟩, ⟨frameSpareIsZero.watch⟩]
   scenario := markerScenario
   together := Or.inr (by decide +kernel)
@@ -114,11 +113,11 @@ def sessionSubject : Subject where
     ⟨unusedFieldsAreZero.watch⟩, ⟨headersFollowEachOther.watch⟩, ⟨noControlPlaneHeaders.watch⟩, ⟨portIs2152.watch⟩, ⟨udpIsThePath.watch⟩, ⟨sourceIsOwnAddress.watch⟩,
     ⟨teidTellsTheTunnel.watch⟩, ⟨goesToTheTunnelEnd.watch⟩, ⟨ownTeidIsNotZero.watch⟩, ⟨teidFindsTheContext.watch⟩, ⟨gpduIsHeaderAndTpdu.watch⟩, ⟨gpduMayHaveHeaders.watch⟩,
     ⟨shouldNotNumber.watch⟩, ⟨noGpduAfterMarker.watch⟩, ⟨sessionContainerPresent.watch⟩, ⟨frameTypeIsDefined.watch⟩, ⟨frameTypeForDirection.watch⟩, ⟨announcedFieldsPresent.watch⟩,
-    ⟨framePadding.watch⟩, ⟨newFlagsOnlyIfNeeded.watch⟩, ⟨frameSpareIsZero.watch⟩, ⟨frameQfi.watch⟩, ⟨frameRqi.watch⟩, ⟨framePpi.watch⟩,
+    ⟨framePadding.watch⟩, ⟨frameLengthWithPadding.watch⟩, ⟨newFlagsOnlyIfNeeded.watch⟩, ⟨frameSpareIsZero.watch⟩, ⟨frameQfi.watch⟩, ⟨frameRqi.watch⟩, ⟨framePpi.watch⟩,
     ⟨ppiForIpOnly.watch⟩, ⟨frameSequenceNumbers.watch⟩, ⟨frameTimes.watch⟩, ⟨timeStampIsRepeated.watch⟩, ⟨frameDelays.watch⟩, ⟨d1IsIndicated.watch⟩,
-    ⟨frameLoads.watch⟩, ⟨frameValuesInRange.watch⟩, ⟨frameBurst.watch⟩, ⟨mayHaveOptionalFields.watch⟩, ⟨reportsOnlyIfRequested.watch⟩, ⟨mayReportIfRequested.watch⟩,
+    ⟨frameLoads.watch⟩, ⟨frameValuesInRange.watch⟩, ⟨frameBurst.watch⟩, ⟨mayHaveOptionalFields.watch⟩, ⟨reportsOnlyIfRequested.watch⟩, ⟨mayReportDelays.watch⟩, ⟨mayReportN3n9Delay.watch⟩, ⟨mayReportBitrate.watch⟩, ⟨delaysComeFromTheRan.watch⟩,
     ⟨shouldReportCongestion.watch⟩, ⟨n3n9DelayFromUpf.watch⟩, ⟨rqiUsedIfConfigured.watch⟩, ⟨ppiIsUsed.watch⟩, ⟨qmpUsedIfConfigured.watch⟩, ⟨sequenceUsedIfRedundant.watch⟩,
-    ⟨upfUsesReports.watch⟩, ⟨d1IgnoredWithoutDelay.watch⟩, ⟨frameSpareNotChecked.watch⟩, ⟨qfiGivesTheFlow.watch⟩, ⟨duplicatesEliminated.watch⟩, ⟨mbsNumberGivesCount.watch⟩,
+    ⟨upfUsesReports.watch⟩, ⟨d1IgnoredWithoutDelay.watch⟩, ⟨frameSpareNotChecked.watch⟩, ⟨qfiGivesTheFlow.watch⟩, ⟨duplicatesEliminated.watch⟩, ⟨usesMbsNumber.watch⟩,
     ⟨informationIsPropagated.watch⟩]
   scenario := sessionScenario
   together := Or.inr (by decide +kernel)

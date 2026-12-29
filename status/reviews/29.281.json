@@ -273,74 +273,68 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Gtpu.groupInRange": {
-    "digest": "0a645646f70a7d55c6d1",
+    "digest": "4b7bb267c0969e37d455",
     "match": true,
     "observable": true,
-    "why": "The multicast destination address shall be in the source-specific range of RFC 4607."
+    "why": "The outer destination address of a multicast tunnel shall be in the source-specific multicast range of RFC 4607 (232/8, FF3x::/32)."
    },
    "FiveG.Gtpu.joinsAsTheRfcs": {
     "digest": "35501a3378625b2d7723",
     "match": true,
-    "observable": false,
-    "why": "RNC, eNB and gNB join the multicast group as specified in RFC 4604 and RFC 4607."
+    "observable": true,
+    "why": "RNC, eNodeB and gNB join the multicast group as RFC 4604 and RFC 4607 specify, so any document they follow for group membership must be one of these (following both is listed as missing)."
    },
    "FiveG.Gtpu.joinsGroup": {
     "digest": "e19996f14dcc40b432d1",
     "match": true,
     "observable": true,
-    "why": "An RNC that decides to receive, an MBMS-capable eNB or an MBS-capable gNB shall join the multicast group."
-   },
-   "FiveG.Gtpu.joinsOnlyThen": {
-    "digest": "18c372b1bfd3c52ede2f",
-    "match": false,
-    "observable": true,
-    "why": "The text makes joining obligatory under these conditions but does not forbid joining otherwise; the eNB and gNB conditions are about capability, not a ban."
+    "why": "An RNC that decides to receive, an eNodeB supporting MBMS and a gNB supporting MBS shall join the IP multicast group."
    },
    "FiveG.Gtpu.multicastIsOneWay": {
     "digest": "fce810131314f04020df",
     "match": true,
     "observable": true,
-    "why": "Multicast tunnels carry T-PDUs one way, from the source endpoint to the listeners."
+    "why": "Multicast tunnels carry T-PDUs one way, from the multicast source to the listeners, so a G-PDU sent towards a group must be sent by the source on a multicast tunnel."
    },
    "FiveG.Gtpu.noSignallingOnMulticast": {
     "digest": "913449205f0f07944656",
     "match": true,
     "observable": true,
-    "why": "Clause 7.1, to which 4.2.6.2 refers, forbids Echo, Error Indication, Supported Extension Headers Notification and End Marker on IP multicast."
+    "why": "Clause 7.1, which 4.2.6.2 points to, forbids Echo Request, Echo Response, Error Indication, Supported Extension Headers Notification and End Marker for IP multicast distribution."
    },
    "FiveG.Gtpu.oneCteidPerSession": {
     "digest": "d9142eed0c10e9c1d714",
     "match": true,
     "observable": true,
-    "why": "One C-TEID shall be allocated per MBMS bearer service or per MBS session."
+    "why": "One C-TEID shall be allocated per MBMS bearer service or per MBS session, so a C-TEID serves a single session."
    },
    "FiveG.Gtpu.teidChosenByTheRightEnd": {
     "digest": "3c654a2bd4919d49ec3c",
     "match": true,
     "observable": true,
-    "why": "The C-TEID is allocated at the source tunnel endpoint, a unicast TEID at the receiving end."
+    "why": "A C-TEID is allocated by the multicast source, while a unicast TEID is assigned by the receiving end."
    },
    "FiveG.Gtpu.teidFindsTheContext": {
     "digest": "3bfe36400b7e49ed558b",
     "match": true,
     "observable": true,
-    "why": "The C-TEID in the header identifies the tunnel the T-PDU belongs to."
+    "why": "The (C-)TEID in the header indicates which tunnel a T-PDU belongs to, so a T-PDU must be delivered to the context of the tunnel it arrived on."
    },
    "FiveG.Gtpu.teidIsSignalled": {
     "digest": "e12ef9c61bc63e03f685",
     "match": true,
     "observable": true,
-    "why": "The C-TEID shall be signalled to the destination endpoint by the control plane."
+    "why": "The C-TEID allocated at the source shall be signalled to the destination by the control plane (and a unicast TEID by its receiving end), which NGAP or other signalling shows."
    },
    "FiveG.Gtpu.teidTellsTheTunnel": {
     "digest": "95fd21d31a413240fcbe",
     "match": true,
     "observable": true,
-    "why": "The C-TEID present in the header shall indicate the tunnel of the T-PDU."
+    "why": "The TEID in the header of a G-PDU, End Marker or Tunnel Status sent on a tunnel must be the one the peer gave for that tunnel (the C-TEID for a multicast tunnel)."
    }
   },
   "missing": [
-   "The outer destination address of packets actually sent on a multicast tunnel shall be in the RFC 4607 range; the accepted item checks only the address configured for the tunnel."
+   "The RNC, eNodeB or gNB shall join the multicast group as specified by both RFC 4604 and RFC 4607; no accepted item requires following both rather than either."
   ],
   "out": null,
   "failed": 0
@@ -380,10 +374,107 @@
   "failed": 0
  },
  "4.3.1": {
-  "text": "",
-  "reader": "",
+  "text": "37bf4eec33c28946",
+  "reader": "Opus 5.5",
   "date": "2026-12-29",
-  "rules": {},
+  "rules": {
+   "FiveG.Gtpu.deliversInSequence": {
+    "digest": "2773eafc03fc9059ba80",
+    "match": true,
+    "observable": true,
+    "why": "RNC, SGSN (except for UTRAN) and GGSN shall reorder and deliver only in-sequence T-PDUs when in-sequence delivery is required."
+   },
+   "FiveG.Gtpu.ggsnMayGenerateNumbers": {
+    "digest": "42ea3ca6b0549f08deb9",
+    "match": true,
+    "observable": true,
+    "why": "GTP-U at the GGSN may generate sequence numbers autonomously."
+   },
+   "FiveG.Gtpu.ggsnNeedNotNotify": {
+    "digest": "6455d9f87ebd2e9acb94",
+    "match": true,
+    "observable": false,
+    "why": "Notification of the sequence number is not necessary at the GGSN; this internal notification never appears in traffic."
+   },
+   "FiveG.Gtpu.ggsnTakesGivenNumbers": {
+    "digest": "144c62d16de8a9d2837b",
+    "match": true,
+    "observable": false,
+    "why": "The GGSN should be able to use sequence numbers provided by the user plane entity; a capability that no traffic can show."
+   },
+   "FiveG.Gtpu.givesNumbersInOrder": {
+    "digest": "a06063230186e9cefd98",
+    "match": true,
+    "observable": true,
+    "why": "The user plane entity shall provide a sequence number with T-PDUs to be transmitted in sequence (the GGSN may generate its own), which radio-side and GTP-U captures can relate."
+   },
+   "FiveG.Gtpu.mayLeaveOutTheNumber": {
+    "digest": "c94b3c179bdfaa9ddf3b",
+    "match": true,
+    "observable": true,
+    "why": "During relocations and handovers, a buffered packet forwarded with PDCP extension headers may be sent without relaying its sequence number (inter-RAT indirect forwarding being kept by 5.1)."
+   },
+   "FiveG.Gtpu.notificationNumbersIgnored": {
+    "digest": "3c0fafbb49b8d0b638ba",
+    "match": true,
+    "observable": false,
+    "why": "The receiver shall ignore the sequence number of Supported Extension Headers Notification and Error Indication; ignoring a field leaves no mark in traffic."
+   },
+   "FiveG.Gtpu.notifiesTheNumber": {
+    "digest": "2bb6f943c8b47a50f87e",
+    "match": true,
+    "observable": true,
+    "why": "Notification of the sequence number with each in-sequence T-PDU is mandatory at the SGSN and RNC, and reappears as PDCP or SNDCP N-PDU numbers."
+   },
+   "FiveG.Gtpu.numbersIncrease": {
+    "digest": "9bc387406c2a78c2c0f8",
+    "match": true,
+    "observable": true,
+    "why": "Per 5.1 and 4.3.1, an increasing sequence number per TEID is transmitted when transmission order must be preserved."
+   },
+   "FiveG.Gtpu.relaysTheNumber": {
+    "digest": "c47cb7e4b5ff31a47640",
+    "match": true,
+    "observable": true,
+    "why": "An entity relaying G-PDUs shall relay their sequence numbers, outside the handover exception."
+   },
+   "FiveG.Gtpu.requestIsNumbered": {
+    "digest": "fbfee716b22d52bc00a2",
+    "match": true,
+    "observable": true,
+    "why": "A signalling request with a defined response carries a sequence number that is a message number valid for the path."
+   },
+   "FiveG.Gtpu.requestNumberIsNew": {
+    "digest": "4cf6af25e17160c4adc6",
+    "match": true,
+    "observable": true,
+    "why": "A new request's sequence number must unambiguously identify it on the path within a set of 65536 numbers."
+   },
+   "FiveG.Gtpu.responseCopiesSequence": {
+    "digest": "f5676bcba48a6cbd0390",
+    "match": true,
+    "observable": true,
+    "why": "The sequence number of the Echo Response shall be copied from the Echo Request."
+   },
+   "FiveG.Gtpu.sendsTheNumberGiven": {
+    "digest": "5517cf21afb2735bb10d",
+    "match": true,
+    "observable": true,
+    "why": "A sequence number provided by the user plane entity is the one to transmit with that T-PDU."
+   },
+   "FiveG.Gtpu.sgsnMayReorderForUtran": {
+    "digest": "935aff184d2d863fc886",
+    "match": true,
+    "observable": true,
+    "why": "Reordering is optional at the SGSN for UTRAN access, so in-sequence delivery there is a permission."
+   },
+   "FiveG.Gtpu.shouldNotNumber": {
+    "digest": "52bdfa2c137fee38e782",
+    "match": true,
+    "observable": true,
+    "why": "Outside relaying, PGW, SGW, ePDG, eNodeB, TWAN, MME, gNB, N3IWF and UPF should set S to 0 in G-PDUs."
+   }
+  },
   "missing": [],
   "out": null,
   "failed": 1
@@ -551,22 +642,26 @@
   "reader": "Opus 5.5",
   "date": "2026-12-29",
   "rules": {
+   "FiveG.Gtpu.markerGoesToTheTunnelsPort": {
+    "digest": "06d35310d4362e1d83c8",
+    "match": true,
+    "observable": true,
+    "why": "The End Marker's UDP destination port shall be that of the corresponding tunnel."
+   },
    "FiveG.Gtpu.markerPortIsTheTunnels": {
     "digest": "6f95d64c9929a57b32ba",
     "match": true,
     "observable": true,
-    "why": "The End Marker's UDP source port shall be that of the tunnel it is sent for."
+    "why": "The End Marker's UDP source port shall be that of the corresponding tunnel."
    },
    "FiveG.Gtpu.portIs2152": {
     "digest": "5fad564fd226c49e53a6",
     "match": true,
     "observable": true,
-    "why": "The destination port of End Marker shall be 2152."
+    "why": "Clauses 4.4.2.x set the UDP destination port 2152 for Echo Request, G-PDU, Error Indication, Supported Extension Headers Notification, End Marker and Tunnel Status."
    }
   },
-  "missing": [
-   "The End Marker's UDP destination port shall be that of its tunnel; only 2152 is checked, not the tunnel's own port."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1927,36 +2022,40 @@
     "digest": "9134cf96d4c74bff3a13",
     "match": true,
     "observable": true,
-    "why": "Same as item 7."
+    "why": "The GTP-U Tunnel Status Information element is mandatory in Tunnel Status (and the other mandatory elements in their messages)."
    },
    "FiveG.Gtpu.mayExtendPrivately": {
     "digest": "27f4fca031e097869240",
     "match": true,
     "observable": true,
-    "why": "Same as item 20."
+    "why": "Clause 8.6 allows a Private Extension in any GTP signalling message, Tunnel Status included."
    },
    "FiveG.Gtpu.maySendStatus": {
     "digest": "d488b92d4446950e3780",
     "match": true,
     "observable": true,
-    "why": "An entity that supports Tunnel Status may send it about a tunnel to the peer."
+    "why": "A GTP-U entity supporting it may send Tunnel Status to the peer for the corresponding tunnel."
    },
    "FiveG.Gtpu.noOtherElements": {
     "digest": "3acd0c54f1779297614f",
     "match": true,
     "observable": true,
-    "why": "Same as item 24."
+    "why": "Messages carry only their mandatory and optional elements and Private Extensions, as Table 7.3.3-1 and the other tables list."
+   },
+   "FiveG.Gtpu.statusOnlyIfSupported": {
+    "digest": "5bec8b73fce15ce422e4",
+    "match": true,
+    "observable": false,
+    "why": "Only an entity supporting the message may send Tunnel Status; whether a sender supports it is not visible beyond its sending."
    },
    "FiveG.Gtpu.tunnelStatusIgnored": {
     "digest": "286257278a2ae1f24cfe",
     "match": true,
     "observable": true,
-    "why": "A Tunnel Status with no context or not supported is ignored."
+    "why": "A Tunnel Status received for a TEID without context, or when not supported, shall be ignored; acting on it could show in traffic."
    }
   },
-  "missing": [
-   "An entity that does not support Tunnel Status shall not send it (the text allows it only to an entity that supports the message); no item objects to such a sending."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

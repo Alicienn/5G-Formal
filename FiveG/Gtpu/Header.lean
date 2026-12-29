@@ -417,19 +417,6 @@ abbrev shouldSupportIpv6 : Rule FeatureSupport where
   broken_ok := by decide +kernel
 def shouldSupportIpv6.watch : Watch shouldSupportIpv6 where read := observe featuresSupported
 
-/-- One GTP-U tunnel endpoint can receive packets from several remote GTP-U endpoints. -/
-abbrev supportsSeveralSources : Rule FeatureSupport where
-  sources := [⟨"29.281", "4.3.0"⟩]
-  strength := .must
-  actors := ["GTP-U entity"]
-  applies x := x.feature = .severalSources
-  demands x := x.supported = true
-  respected := ⟨.upf, .severalSources, .n9, true⟩
-  broken := ⟨.upf, .severalSources, .n9, false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def supportsSeveralSources.watch : Watch supportsSeveralSources where read := observe featuresSupported
-
 /-- A GTP-U entity at a GGSN should be able to use the sequence numbers that the user plane entity provides. -/
 abbrev ggsnTakesGivenNumbers : Rule FeatureSupport where
   sources := [⟨"29.281", "4.3.1"⟩]

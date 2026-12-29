@@ -193,12 +193,14 @@ def oneEntityPerAddress.watch : Watch oneEntityPerAddress where read := observe 
 
 /-! ## IP multicast distribution -/
 
-/-- The IP address of a GTP-U Multicast Tunnel. `inRange`: it is in the range of RFC 4607, 232/8 or FF3x::/32.
+/-- The IP address of a GTP-U Multicast Tunnel when it is set up, and the destination of each packet sent on it. `inRange`: it is in the range of RFC 4607, 232/8 or FF3x::/32.
 From: 29.281 4.2.6.2 -/
 structure GroupAddress where
   inRange : Bool
 deriving DecidableEq
-def groupAddresses (s : GtpuStep) : List GroupAddress := match s.act with | .tunnelSet t => if t.multicast then (t.there.or t.here).toList.map fun e => ⟨sourceSpecific e.address⟩ else [] | _ => []
+def groupAddresses (s : GtpuStep) : List GroupAddress := match s.act with
+  | .tunnelSet t => if t.multicast then (t.there.or t.here).toList.map fun e => ⟨sourceSpecific e.address⟩ else []
+  | _ => s.sent.filterMap fun x => if (x.tunnel.or (s.asked x)).any (·.multicast) then some ⟨sourceSpecific x.datagram.target⟩ else none
 
 /-- The destination address of the outer IP header is in the multicast address range that RFC 4607 specifies. -/
 abbrev groupInRange : Rule GroupAddress where
@@ -259,19 +261,6 @@ abbrev joinsGroup : Rule GroupJoining where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def joinsGroup.watch : Watch joinsGroup where read := observe groupJoinings
-
-/-- A RNC that has not decided to receive, an eNodeB that does not support MBMS and a gNB that does not support MBS do not join. -/
-abbrev joinsOnlyThen : Rule GroupJoining where
-  sources := [⟨"29.281", "4.2.6.2"⟩]
-  strength := .must
-  actors := ["GTP-U entity", "RAN node"]
-  applies x := (x.kind = .rnc ∧ x.wanted = false) ∨ (x.kind = .enb ∧ x.mbms = false) ∨ (x.kind = .gnb ∧ x.mbs = false)
-  demands x := x.joined = false
-  respected := ⟨.gnb, true, false, false, false⟩
-  broken := ⟨.gnb, true, false, false, true⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def joinsOnlyThen.watch : Watch joinsOnlyThen where read := observe groupJoinings
 
 /-- A message about IP multicast: sent to a group, or caused by a message that came to a group. `multicastTunnel`: it goes on a GTP-U Multicast Tunnel, and `asSource`: this node only sends on it.
 From: 29.281 4.2.6.2, 29.281 7.1 -/

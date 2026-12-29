@@ -369,7 +369,7 @@ def abnormalUeSubject : Subject where
     ⟨fifthExpiryEntersDeregistered.watch⟩, ⟨ignoresRequestWhileSwitchingOff.watch⟩, ⟨noAcceptWhileSwitchingOff.watch⟩, ⟨treatsRequestOtherwise.watch⟩, ⟨doesNotIgnoreRequest.watch⟩, ⟨needNotReregister.watch⟩,
     ⟨reregistersOverOther.watch⟩, ⟨ignoresCommonWhileSwitchingOff.watch⟩, ⟨ignoresConfigurationUpdate.watch⟩, ⟨ignoresServiceLevelAa.watch⟩, ⟨commonProcedureGoesOn.watch⟩, ⟨doesNotIgnoreCommon.watch⟩,
     ⟨taiChangeAborts.watch⟩, ⟨taiChangeWaits.watch⟩, ⟨taiChangeLeavesLocally.watch⟩, ⟨taiChangeStopsT3521.watch⟩, ⟨initiatesAgain.watch⟩, ⟨failureElsewhereAborts.watch⟩,
-    ⟨failureElsewhereWaits.watch⟩, ⟨failureElsewhereLeavesLocally.watch⟩, ⟨failureElsewhereStopsT3521.watch⟩, ⟨restartsAfterFailure.watch⟩, ⟨suspendedMayLeaveLocally.watch⟩, ⟨suspendedWaits.watch⟩,
+    ⟨failureElsewhereWaits.watch⟩, ⟨failureElsewhereLeavesLocally.watch⟩, ⟨failureStopsT3521.watch⟩, ⟨restartsAfterFailure.watch⟩, ⟨suspendedMayLeaveLocally.watch⟩, ⟨suspendedWaits.watch⟩,
     ⟨suspendedStartsWait.watch⟩, ⟨restartsAfterWait.watch⟩, ⟨suspendedStopsT3521.watch⟩]
   scenario := abnormalUeScenario
   together := Or.inr (by decide +kernel)

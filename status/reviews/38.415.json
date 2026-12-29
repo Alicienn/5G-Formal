@@ -26,37 +26,37 @@
     "digest": "4cee52ed9d6312a96df8",
     "match": true,
     "observable": true,
-    "why": "For a flow eligible for redundant transport, duplicated packets shall be eliminated using the QFI sequence number."
+    "why": "The NG-RAN (DL) and UPF (UL) shall eliminate duplicated packets of a QoS flow eligible for redundant transport using the QFI sequence number."
    },
    "FiveG.Gtpu.framePpi": {
     "digest": "a1e2688f8c9c67183425",
     "match": true,
     "observable": true,
-    "why": "A PPI present in the frame must be the paging policy associated with the packet."
+    "why": "The PPI the frame carries must be the paging policy associated with the transferred packet, as 5.4.1.1 and 5.5.3.7 say."
    },
    "FiveG.Gtpu.frameQfi": {
     "digest": "ad196037291f6bc6fb3e",
     "match": true,
     "observable": true,
-    "why": "The frame includes the QFI of the QoS flow of the transferred packet."
+    "why": "The frame includes the QFI associated with the transferred packet."
    },
    "FiveG.Gtpu.frameRqi": {
     "digest": "3be87f457b1d77254d27",
     "match": true,
     "observable": true,
-    "why": "The DL frame carries the RQI telling whether reflective QoS is to be activated for the packet."
+    "why": "The DL frame shall include the RQI telling whether reflective QoS is to be activated, so its value must match that decision."
    },
    "FiveG.Gtpu.frameSequenceNumbers": {
     "digest": "48a5658eea71773e2969",
     "match": true,
     "observable": true,
-    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+    "why": "Any DL QFI, UL QFI or DL MBS QFI sequence number carried must be the one associated with the transferred packet."
    },
    "FiveG.Gtpu.frameTypeForDirection": {
     "digest": "1d1c0919983e45556800",
     "match": true,
     "observable": true,
-    "why": "DL frames go from UPF to NG-RAN and in data forwarding, UL frames from NG-RAN to UPF."
+    "why": "DL frames go from UPF to NG-RAN and, for data forwarding, in every direction between NG-RAN and UPF; UL frames go from NG-RAN to UPF in normal use."
    },
    "FiveG.Gtpu.informationIsPropagated": {
     "digest": "3edbb81ad9de32ddd9ff",
@@ -67,54 +67,55 @@
    "FiveG.Gtpu.instanceForOneSession": {
     "digest": "af2afb95aa2a7e4f65cc",
     "match": true,
-    "observable": false,
-    "why": "Each PDU Session user plane instance is associated to a single PDU Session."
+    "observable": true,
+    "why": "The clause (and 4.1) associates each PDU Session user plane instance with a single PDU Session; a capture with NGAP could show one instance carrying two sessions."
    },
    "FiveG.Gtpu.mayHaveOptionalFields": {
     "digest": "d100ad6533ca52b25dab",
     "match": true,
     "observable": true,
-    "why": "The frames may include the optional PPI, DL Sending Time Stamp, DL/UL QFI and DL MBS QFI sequence numbers."
-   },
-   "FiveG.Gtpu.mbsNumberGivesCount": {
-    "digest": "6967aa743bd6e50ca53d",
-    "match": false,
-    "observable": true,
-    "why": "Too strong: TS 38.300 16.10.5.1 sets the PDCP COUNT equal to the MBS QFI SN only when one QoS flow maps to the MRB; with several flows it may be derived from their sum."
+    "why": "The clauses allow the DL frame to carry PPI, QMP with DL Sending Time Stamp, DL QFI SN and DL MBS QFI SN, and the UL frame a UL QFI SN; a permission covering these fields matches."
    },
    "FiveG.Gtpu.ppiIsUsed": {
     "digest": "f801066cb6fa38d30bc2",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN shall use the received PPI to determine paging policy differentiation."
+    "why": "The NG-RAN shall use a received PPI to determine paging policy differentiation, which this item asks whenever an NG-RAN gets a frame with PPI."
    },
    "FiveG.Gtpu.qfiGivesTheFlow": {
     "digest": "2f04c7afb9970123bcf5",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN shall use the received QFI to determine the QoS flow of the packet."
+    "why": "The NG-RAN shall use the received QFI (of the DL PDU Session or PDU Set frame, 6.4.1.1) to determine the QoS flow of the packet."
    },
    "FiveG.Gtpu.qmpUsedIfConfigured": {
     "digest": "fa084fa6ca748ae2cd82",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN performs QoS monitoring on QMP if monitoring is configured for the QFI and ignores QMP otherwise (5.5.3.8)."
+    "why": "The NG-RAN shall, if QoS monitoring is configured for the QFI, perform delay measurement and QoS monitoring, and the condition excludes doing it otherwise."
    },
    "FiveG.Gtpu.rqiUsedIfConfigured": {
     "digest": "dea4a2db80a4f7a9e56c",
     "match": true,
     "observable": true,
-    "why": "The NG-RAN takes RQI into account if RQA is configured for the flow and shall ignore it otherwise (5.5.3.4)."
+    "why": "The NG-RAN shall take the RQI into account if RQA is configured for the QoS flow, and the condition excludes it otherwise."
    },
    "FiveG.Gtpu.sequenceUsedIfRedundant": {
     "digest": "bab88afd2b8a34d24f32",
     "match": true,
     "observable": true,
-    "why": "The receiving NG-RAN (DL) or UPF (UL) shall use the QFI sequence number for a flow configured eligible for redundant transport."
+    "why": "For a flow eligible for redundant transport, the receiver shall use the received QFI sequence number."
+   },
+   "FiveG.Gtpu.usesMbsNumber": {
+    "digest": "704c837d650cce80b324",
+    "match": false,
+    "observable": true,
+    "why": "Per TS 38.300 16.10.5.1 the PDCP COUNT equals the DL MBS QFI SN only when one QoS flow maps to the MRB; with several flows it may be the sum of their numbers, so demanding equality always is too strong."
    }
   },
   "missing": [
-   "No accepted item states that the NG-RAN shall use the received DL MBS QFI Sequence Number to determine the PDCP COUNT as TS 38.300 specifies (equal to it when one QoS flow maps to the MRB)."
+   "The NG-RAN shall use the received DL MBS QFI Sequence Number to determine the PDCP COUNT as TS 38.300 specifies (equal to it with one QoS flow per MRB, derived from the sum otherwise); no accepted item states it.",
+   "The procedure may be invoked whenever packets of the PDU Session need to be transferred across the interface instance; no item states this permission."
   ],
   "out": null,
   "failed": 0
@@ -124,65 +125,83 @@
   "reader": "Opus 5.5",
   "date": "2026-12-29",
   "rules": {
+   "FiveG.Gtpu.delaysComeFromTheRan": {
+    "digest": "fafdecb0fd184b0b1085",
+    "match": true,
+    "observable": true,
+    "why": "The I-UPF may include the UL and DL delay results only if received from the RAN, so a relayed value must be the one received."
+   },
    "FiveG.Gtpu.duplicatesEliminated": {
     "digest": "4cee52ed9d6312a96df8",
     "match": true,
     "observable": true,
-    "why": "For a flow eligible for redundant transport, duplicated packets shall be eliminated using the QFI sequence number."
+    "why": "Same as item 13 for the UPF on the UL QFI sequence number."
    },
    "FiveG.Gtpu.frameQfi": {
     "digest": "ad196037291f6bc6fb3e",
     "match": true,
     "observable": true,
-    "why": "The frame includes the QFI of the QoS flow of the transferred packet."
+    "why": "Same as item 14 for the UL frame."
    },
    "FiveG.Gtpu.frameSequenceNumbers": {
     "digest": "48a5658eea71773e2969",
     "match": true,
     "observable": true,
-    "why": "A QFI or MBS QFI sequence number present in the frame must be the one associated with the packet."
+    "why": "Same as item 12; the UL QFI sequence number must be the packet's."
    },
    "FiveG.Gtpu.frameTypeForDirection": {
     "digest": "1d1c0919983e45556800",
     "match": true,
     "observable": true,
-    "why": "DL frames go from UPF to NG-RAN and in data forwarding, UL frames from NG-RAN to UPF."
+    "why": "Same rule as item 10: UL frames from NG-RAN to UPF, DL frames otherwise and for forwarding."
    },
    "FiveG.Gtpu.instanceForOneSession": {
     "digest": "af2afb95aa2a7e4f65cc",
     "match": true,
-    "observable": false,
-    "why": "Each PDU Session user plane instance is associated to a single PDU Session."
+    "observable": true,
+    "why": "Same as item 2: an UL PDU Session user plane instance is associated to a single PDU Session."
    },
    "FiveG.Gtpu.mayHaveOptionalFields": {
     "digest": "d100ad6533ca52b25dab",
     "match": true,
     "observable": true,
-    "why": "The frames may include the optional PPI, DL Sending Time Stamp, DL/UL QFI and DL MBS QFI sequence numbers."
+    "why": "Same as item 4."
    },
-   "FiveG.Gtpu.mayReportIfRequested": {
-    "digest": "333607b216754898d56e",
-    "match": false,
+   "FiveG.Gtpu.mayReportBitrate": {
+    "digest": "756ca50b99028fd8cfa6",
+    "match": true,
     "observable": true,
-    "why": "Too broad: it allows, for example, bitrate fields when only QoS monitoring is requested, or the N3/N9 Delay Result without N3/N9 delay reporting being requested."
+    "why": "If available bitrate monitoring is requested for the flow, the UL frame may include UL and/or DL Available Bitrate."
+   },
+   "FiveG.Gtpu.mayReportDelays": {
+    "digest": "43e621eed4234f270cbf",
+    "match": true,
+    "observable": true,
+    "why": "With QoS monitoring requested, the UL frame may include the time stamps and delay results."
+   },
+   "FiveG.Gtpu.mayReportN3n9Delay": {
+    "digest": "56ab586bf8672da766e5",
+    "match": true,
+    "observable": true,
+    "why": "With N3/N9 delay reporting requested, the I-UPF may include the N3/N9 Delay Result in the UL frame."
    },
    "FiveG.Gtpu.n3n9DelayFromUpf": {
     "digest": "fc08cefde6593cd946fe",
     "match": true,
     "observable": true,
-    "why": "Only the I-UPF includes the N3/N9 Delay Result."
+    "why": "The N3/N9 Delay Result is included by the I-UPF (5.4.2.1, 5.5.3.21), not by NG-RAN."
    },
    "FiveG.Gtpu.reportsOnlyIfRequested": {
     "digest": "8987f5c6a0418903dc1e",
     "match": true,
     "observable": true,
-    "why": "Each group of report fields is tied to its request, so it is excluded when that request is absent."
+    "why": "Each report group is allowed only under its request (QoS monitoring, N3/N9 delay reporting, congestion reporting, bitrate monitoring), so a field sent without its request is excluded."
    },
    "FiveG.Gtpu.sequenceUsedIfRedundant": {
     "digest": "bab88afd2b8a34d24f32",
     "match": true,
     "observable": true,
-    "why": "The receiving NG-RAN (DL) or UPF (UL) shall use the QFI sequence number for a flow configured eligible for redundant transport."
+    "why": "Same as item 16."
    },
    "FiveG.Gtpu.shouldReportCongestion": {
     "digest": "d2eb4e2522d6af3dc95e",
@@ -194,14 +213,11 @@
     "digest": "5066ce3a472e9348bc9c",
     "match": true,
     "observable": true,
-    "why": "The UPF shall, if supported, use the delay, congestion and bitrate information."
+    "why": "The UPF shall, if supported, use delay, congestion and bitrate information as the clause says."
    }
   },
   "missing": [
-   "No accepted item allows the UL frame to include QMP, DL Sending Time Stamp Repeated, DL Received Time Stamp, UL Sending Time Stamp and/or delay results when QoS monitoring is requested for the QFI.",
-   "No accepted item allows the I-UPF to include the N3/N9 Delay Ind., N3/N9 Delay Result and UL/DL delay results when N3/N9 delay reporting is requested.",
-   "No item objects when the I-UPF includes UL or DL delay results that it did not receive from the RAN.",
-   "No accepted item allows the UL frame to include UL and/or DL Available Bitrate when bitrate monitoring is requested."
+   "The procedure may be invoked whenever packets of the PDU Session need to be transferred across the interface instance; no item states this permission."
   ],
   "out": null,
   "failed": 0
@@ -383,15 +399,22 @@
   "reader": "Opus 5.5",
   "date": "2026-12-29",
   "rules": {
-   "FiveG.Gtpu.framePadding": {
-    "digest": "1063cead7bb2f17de04e",
+   "FiveG.Gtpu.extendedFrameLength": {
+    "digest": "f0a3919e863589eebf13",
     "match": true,
     "observable": true,
-    "why": "The frame length is 4n-2 octets with 0 to 3 padding octets."
+    "why": "The frame length including padding and future extension must be 4n-2 octets."
+   },
+   "FiveG.Gtpu.framePadding": {
+    "digest": "1063cead7bb2f17de04e",
+    "match": false,
+    "observable": true,
+    "why": "Limiting everything after the known fields to 3 octets forbids the Future Extension (0-m octets, 5.5.1) that may precede the padding, so it is stronger than the text."
    }
   },
   "missing": [
-   "No item checks that, when a Future Extension is present, the padding is added after it and the length is still 4n-2 octets: the padding items leave out frames with extension flags."
+   "Padding is 0 to 3 octets; no accepted item limits the padding length.",
+   "If there is a future extension, padding should be added after it; no item states this order."
   ],
   "out": null,
   "failed": 0

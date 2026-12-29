@@ -60,3 +60,26 @@ Results, 2026-12-29: 4 sessions, none stopped, **$11.86, or $0.08 a clause**.
 - Four of the missing demands are uses that the text allows for one purpose only.
 - The planted errors measure attention, not judgement: writer and reader are close models, and a misunderstanding that they share would not show here. No official test exists for these protocols, and the repository has no capture of them.
 - The refusals and the missing demands are not repaired yet.
+
+### Repairs, 2026-12-29
+
+The 8 refused rules are repaired, and the 20 missing demands sorted. No type or event that the rules of GTP-U share was changed, so the readings of the other clauses still hold.
+
+- **Refused**: three rules of GTP-U are withdrawn, because the text does not ask for them (`joinsOnlyThen`, `supportsSeveralSources`, `oneKindOfPdcpNumber`). `mayReportIfRequested` becomes three rules, one for each thing requested. `usesMbsNumber` says which number the node starts from, and no longer what the PDCP COUNT is. In NAS, `providesMapped`, `releaseMayRegister` and `releasesAfterConfiguration` got the condition that they lacked.
+- **Missing, now stated**: 13. In GTP-U: the destination of packets sent to a multicast group, the port of an End Marker, Tunnel Status only from a node that supports it, the length of a frame with a future extension, delay results only if they came from the RAN, and the three permissions of 38.415 5.4.2.1; what 5.4.1.1 lacked came back with its rule. In NAS: T3521 stopped in case g, whatever the TAI, and what the repaired rules of 5.6.1.4.1 and 5.5.2.3.1 now cover.
+- **Not stated, 7**:
+  - 29.281 13.5, 13.7, 13.9: these clauses say in which procedures a tunnel is used, not that it is excluded elsewhere. The permission is stated.
+  - 29.281 5.2.1, extension headers treated independently: each rule already judges each header by itself, whatever the others are.
+  - 29.281 4.2.3: a node need not route inner packets. The vocabulary has only the TTL and the discarding.
+  - 38.414 5.2, GTP-U used over NG-U: the vocabulary has no event for user data sent without GTP-U.
+  - 38.415 4.1: the reader of events finds a frame only in its extension header, so the rule could not be broken.
+- The NAS clauses are not read again now: their vocabulary grows with the next slice, and the reading would lapse.
+
+### Reading of the repairs, 2026-12-29
+
+Opus 5.5, new session, the 7 clauses that a repair touched or that had no reading: **$2.11**. All 7 planted errors caught, 4.3.1 of 29.281 included, which now has a valid reading. 65 of 67 pairs accepted, 6 demands said missing.
+
+- `framePadding` refused, rightly: it allowed at most 3 octets after the known fields, and forbade so the future extension of a later version. An earlier reader had accepted it in three other clauses. It is now two rules, one for the length of every frame, one for the padding of a frame that announces nothing unknown.
+- `usesMbsNumber` refused again: its names still let the reader take the sequence number for the PDCP COUNT. Renamed.
+- Of the 6 missing demands, 3 come from these two rules, and 3 are not stated: the permission to start the procedure whenever there are packets to transfer (5.4.1.1 and 5.4.2.1), and both RFCs rather than one of them for joining a group.
+- 5.4.1.1, 5.5.2.1, 5.5.2.2 and 5.5.3.5 of 38.415, and 5.5.1, must be read again.
