@@ -34,3 +34,20 @@ On the 14 packets that both have read:
 - One error escaped both Sonnet readers (`sFlagUnlessNodeRelated`, in 29.244 7.2.2.4.1), so a second reading does not make up for it. The other is a wrong actor in 29.338 5.3.3.9; Opus also missed it once in trial 1, in a packet that is not in this table.
 - The five refusals are not all mistakes. One is right: the watch of `nodeHeaderFields` skips a message whose elements fit from octet 9 and from octet 17, such as a heartbeat that carries only its time stamp, so the rule is blind to common traffic. Opus had not reported it. Four turn on how far a note of 26.238 7.4.2.2 relaxes the clause.
 - Decision, by the marks set before: **Sonnet does not take over readings.** It misses 9 % of the errors where 5 % was allowed, and refuses 6 % of the rules where 2 % was allowed, or 5 % without the refusal that was right.
+
+## Writing
+
+One Opus 5.6 agent wrote 178 rules for 64 clauses, all proved, in 11 subjects without an open pair, for $10.88: $0.06 a rule, $0.17 a clause. Trial 1: $0.11 a rule. The transcript opens none of the closed specifications.
+The contradictions and ambiguities that it reports in the text are in the comments of the rules concerned.
+`verify.py` and `coherence.py` now run Lean by groups of about 100 rules: one block of 325 was too much for the compiler.
+
+## First reading
+
+The 64 clauses went to ten readers, several clauses each. **Seven readers were stopped by the model's safety filter** (category "cryptanalysis") on their first message. They were not launched again, nor their packets reworded, cut differently, or read by the coordinator or by another model. Their 42 clauses have no reading, and stay `written`.
+
+The three others read 22 clauses:
+
+- all 22 planted errors found, one in each clause;
+- 75 of 77 pairs of a rule and a clause accepted, demands reported missing in 3 clauses, so that 19 clauses are accepted;
+- two real defects, both in how a rule finds its situations in a trace: `pollRecordsSn` and `volumeForDelayStatus`;
+- $2.17, or **$0.10 a clause**. The readings of trial 1, one clause each, cost about $0.40.

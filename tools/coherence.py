@@ -65,6 +65,14 @@ def at_work(e, c):
 
 def verdicts(root, mods, groups, caps):
     """{rule: one character for each situation of its type}: `1` respected, `0` broken, `-` does not apply. First the two situations of each rule."""
+    parts = [[]]                                              # Lean cannot compile one block of several hundred lines
+    for g in groups:
+        if parts[-1] and sum(map(len, parts[-1])) + len(g) > 100: parts.append([])
+        parts[-1].append(g)
+    return {r: v for part in parts for r, v in verdicts_of(root, mods, part, caps).items()}
+
+
+def verdicts_of(root, mods, groups, caps):
     body = """    pure ()
   let all ← files.mapM load
   let mark (v : Option Bool) : String := match v with | none => "-" | some true => "1" | some false => "0"
