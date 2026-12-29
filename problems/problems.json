@@ -3430,6 +3430,558 @@
   "why": "Table 1a of 23.040 3.3.2 has no MME-specific reason, and neither 29.338 nor 23.040 maps the MME's view of an absent user onto those values."
  },
  {
+  "id": "29.500/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.3.2.6",
+   "29.500 5.2.3.3.7"
+  ],
+  "problem": "The ABNF of 3gpp-Sbi-Binding has the bare literal \"callback-uri-prefix\" without a value, while the parameter is defined with a value, which Example 18 shows.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.6",
+    "[\";\" OWS \"callback-uri-prefix\" ]"
+   ],
+   [
+    "29.500 5.2.3.2.6",
+    "callback-uri-prefix=\"/abc\""
+   ]
+  ],
+  "reading": "The production callback-uri-prefix of 5.2.3.3.7 is used, with its value.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar",
+   "FiveG.Sbi.prefixIsInTheCallbackUri"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/2",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.3.2.6"
+  ],
+  "problem": "The ABNF lacks the closing quotation mark of \"oldnfinst\".",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.6",
+    "\"oldnfinst / \"oldservset\""
+   ]
+  ],
+  "reading": "Read as \"oldnfinst\".",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/3",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.3.2.6"
+  ],
+  "problem": "A broken sentence on oldgroupid.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.6",
+    "When the if the oldgroupid is present"
+   ]
+  ],
+  "reading": "If oldgroupid is present, groupid is too.",
+  "rules": [
+   "FiveG.Sbi.oldGroupHasItsSuccessor"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/4",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.3.2.20"
+  ],
+  "problem": "The ABNF of 3gpp-Sbi-Nrf-Uri-Callback allows no space after the semicolon, but Example 2 has one, and so has the ABNF of 3gpp-Sbi-Nrf-Uri.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.20",
+    "*( OWS \";\" nrfUriCallbackParam )"
+   ],
+   [
+    "29.500 5.2.3.2.20",
+    "nnrf-disc/v1\"; nnrf-nfm:"
+   ]
+  ],
+  "reading": "Both forms are accepted.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/5",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.3.2.17",
+   "29.500 5.2.3.1"
+  ],
+  "problem": "The ABNF rule Sbi-Access-Token does not end with \"-Header\", as 5.2.3.1 recommends for the names of these rules.",
+  "quotes": [
+   [
+    "29.500 5.2.3.1",
+    "should end with string \"-Header\""
+   ],
+   [
+    "29.500 5.2.3.2.17",
+    "Sbi-Access-Token = \"3gpp-Sbi-Access-Token:\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/6",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.3.2.21"
+  ],
+  "problem": "The examples of 3gpp-Sbi-NF-Peer-Info are not valid: in Example 1 the last group of dstinst has 13 hexadecimal digits instead of 12, so it is not an NF Instance ID, and in Example 2 white space follows \"dstfqdn=\".",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.21",
+    "dstinst=54804518-4191-4453-569c-ac631f74765cd"
+   ]
+  ],
+  "reading": "The definition of the parameters is followed, not the examples.",
+  "rules": [
+   "FiveG.Sbi.instanceIdsAreUuids",
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/7",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.3.3.7"
+  ],
+  "problem": "In Example 5 the value of interPlmnCallbackRoot has no quotation marks, which the ABNF requires and Example 6 has.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.7",
+    "interPlmnCallbackRoot=https://5gc.mnc012.mcc345.3gppnetwork.org"
+   ],
+   [
+    "29.500 5.2.3.3.7",
+    "interPlmnCallbackRoot = \"interPlmnCallbackRoot=\" DQUOTE"
+   ]
+  ],
+  "reading": "The ABNF is followed.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/8",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.3.3.12",
+   "29.500 5.2.3.3.7"
+  ],
+  "problem": "The ABNF gives every parameter of 3gpp-Sbi-Request-Info a token as its value, but the value of callback-uri-prefix is a path between quotation marks, and that of redirection-cause in Example 5 a quoted text with spaces: neither is a token.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.12",
+    "req-param-value = token"
+   ],
+   [
+    "29.500 5.2.3.3.12",
+    "callback-uri-prefix=\"/abc\""
+   ],
+   [
+    "29.500 5.2.3.3.12",
+    "redirection-cause=\"NF service instance shutting down\""
+   ]
+  ],
+  "reading": "callback-uri-prefix has the form of 5.2.3.3.7; the other values are tokens.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/9",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.3.3.11",
+   "29.573 6.1.5.3.9"
+  ],
+  "problem": "The ABNF lists the purpose INDIRECT_NETWORK_SHARING, which the enumeration of 29.573 to which the clause refers does not have.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.11",
+    "INDIRECT_NETWORK_SHARING"
+   ]
+  ],
+  "reading": "The list of the ABNF is accepted.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/10",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 5.2.3.3.10"
+  ],
+  "problem": "not-select-nfservinst has to come with not-select-nfserviceset or not-select-nfinst, but the definitions of these two say that not-select-nfservinst shall not be present.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.10",
+    "one of not-select-nfserviceset or not-select-nfinst shall be present"
+   ],
+   [
+    "29.500 5.2.3.3.10",
+    "in this case, not-select-nfservinst shall not be present"
+   ]
+  ],
+  "reading": "The prohibition is for an element that excludes a whole NF service set or NF instance; beside not-select-nfservinst, these parameters only identify the service instance.",
+  "rules": [
+   "FiveG.Sbi.excludedInstanceIsIdentified",
+   "FiveG.Sbi.excludedTargetsAreNamed"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/11",
+  "kind": "reference",
+  "clauses": [
+   "29.500 5.2.3.2.1"
+  ],
+  "problem": "The text refers to Table 5.2.3.2-1, which does not exist: the table is 5.2.3.2.1-1.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.1",
+    "are also provided in Table 5.2.3.2-1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/12",
+  "kind": "reference",
+  "clauses": [
+   "29.500 5.2.3.2.9",
+   "29.500 5.2.3.2.8",
+   "29.500 5.2.3.2.5"
+  ],
+  "problem": "The overload control information refers to 5.2.3.2.8 for the parameter servname, which that clause does not define; 5.2.3.2.5 does, and the load control information refers to it.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.9",
+    "nfserviceset and servname parameters are defined in clause 5.2.3.2.8"
+   ]
+  ],
+  "reading": "The productions of 5.2.3.2.5 and 5.2.3.2.8 give the same values.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 5.2.3.2.11"
+  ],
+  "problem": "A client credentials assertion includes \"one of\" the headers x5u and x5c; it is not said whether both may be there.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.11",
+    "one of the following JOSE headers"
+   ]
+  ],
+  "reading": "At least one of them is there.",
+  "rules": [
+   "FiveG.Sbi.assertionHasItsClaims"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/14",
+  "kind": "reference",
+  "clauses": [
+   "29.500 5.2.3.2.11"
+  ],
+  "problem": "The header x5c is defined in 4.1.6 of RFC 7515; the text gives 4.1.5, which is x5u, for both. TS 33.501 is cited as [15], which is TS 23.003; it is [17].",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.11",
+    "X.509 Certificate Chain (x5c) header (see clause 4.1.5"
+   ],
+   [
+    "29.500 5.2.3.2.11",
+    "clause 13.3.8.1 of TS 33.501 [15]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/15",
+  "kind": "reference",
+  "clauses": [
+   "29.500 5.2.4"
+  ],
+  "problem": "TS 29.501 is cited as [3], which is TS 23.501; it is [5].",
+  "quotes": [
+   [
+    "29.500 5.2.4",
+    "clause 4.8 of TS 29.501 [3]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/16",
+  "kind": "reference",
+  "clauses": [
+   "29.500 5.2.3.3.1"
+  ],
+  "problem": "The row of 3gpp-Sbi-Binding-Indication-Notify-Restricted refers to 5.2.3.3.3, the maximum response time; 5.2.3.3.15 is meant.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.1",
+    "See clauses 5.2.3.3.3 and 6.12.4"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/17",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.3.3.15"
+  ],
+  "problem": "\"sbi-scheme\" is listed twice; the second one should be \"sbi-authority\".",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.15",
+    "\"sbi-scheme\", \"sbi-scheme\" and \"prefix\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/18",
+  "kind": "gap",
+  "clauses": [
+   "29.500 5.2.3.2.9"
+  ],
+  "problem": "The clause does not say when the timer Period-of-Validity starts.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.9",
+    "Once the timer expires, the OCI becomes invalid"
+   ]
+  ],
+  "reading": "It starts when the information is received, as 6.4.3.4.4 says.",
+  "rules": [
+   "FiveG.Sbi.overloadInfoExpires"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/19",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.3.1",
+   "29.500 5.2.3.2.9"
+  ],
+  "problem": "The example of percent-encoding calls \"snssai\" the parameter that 3gpp-Sbi-Oci names \"S-NSSAI\".",
+  "quotes": [
+   [
+    "29.500 5.2.3.1",
+    "can include an optional parameter \"snssai\""
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/20",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 5.2.10.3",
+   "29.500 5.2.10.2"
+  ],
+  "problem": "In a form body a space is written \"+\", but the plus sign is not among the characters that have to be encoded; it only may be. The receiver of a \"+\" cannot tell a space from a plus sign.",
+  "quotes": [
+   [
+    "29.500 5.2.10.3",
+    "escaped by replacing it with character PLUS SIGN"
+   ],
+   [
+    "29.500 5.2.10.3",
+    "may also percent-encode any of the characters listed in clause 5.2.10.2"
+   ]
+  ],
+  "reading": "A plus sign may be written as it is in a form body, as the text allows.",
+  "rules": [
+   "FiveG.Sbi.formBodiesAreEncoded"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/21",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.7.1",
+   "29.500 5.2.7.3"
+  ],
+  "problem": "Table 5.2.7.1-1 marks 100 and 300 as not applicable for all methods, so that they are never used, while 5.2.7.3 recommends that a client handles the 1xx and 3xx codes of this table and gives guidelines for both.",
+  "quotes": [
+   [
+    "29.500 5.2.7.1",
+    "shall not be used for the specific HTTP method within the 3GPP NFs"
+   ],
+   [
+    "29.500 5.2.7.3",
+    "should support handling of 1xx, 3xx, 4xx and 5xx"
+   ]
+  ],
+  "reading": "No NF sends them, and a client should handle them if they come.",
+  "rules": [
+   "FiveG.Sbi.notApplicableCodesAreNotUsed",
+   "FiveG.Sbi.clientsHandleTheOtherClasses",
+   "FiveG.Sbi.clientMayFollowTheGuidelines"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/22",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 5.2.7.4"
+  ],
+  "problem": "The sentence on 429 has no word that says whether this is required.",
+  "quotes": [
+   [
+    "29.500 5.2.7.4",
+    "\"429 Too Many Requests (NF_CONGESTION_RISK)\" is sent"
+   ]
+  ],
+  "reading": "Taken as a requirement.",
+  "rules": [
+   "FiveG.Sbi.excessiveTrafficIsRejected"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/23",
+  "kind": "gap",
+  "clauses": [
+   "29.500 5.2.7.2",
+   "29.500 5.2.7.4"
+  ],
+  "problem": "Several faults of one request can call for different status codes, for example an unknown resource and a content that is too large; no order is given.",
+  "quotes": [
+   [
+    "29.500 5.2.7.2",
+    "the NF shall reject the HTTP method with the HTTP status code \"404 Not Found\""
+   ],
+   [
+    "29.500 5.2.7.2",
+    "shall reject the HTTP request with the HTTP status code \"413 Content Too Large\""
+   ]
+  ],
+  "reading": "The answer for any of the faults found is accepted.",
+  "rules": [
+   "FiveG.Sbi.nfRejectsWithTheRightCode",
+   "FiveG.Sbi.relayRejectsTooLarge",
+   "FiveG.Sbi.loopIsRejected",
+   "FiveG.Sbi.excessiveTrafficIsRejected",
+   "FiveG.Sbi.failureIsTold",
+   "FiveG.Sbi.nonCompliantRequestIsRejected"
+  ],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/24",
+  "kind": "wording",
+  "clauses": [
+   "29.500 5.2.2.2"
+  ],
+  "problem": "\"If-If-None-Match\" for \"If-None-Match\" in the row of ETag.",
+  "quotes": [
+   [
+    "29.500 5.2.2.2",
+    "If-If-None-Match header"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 5.2",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.536/1",
   "kind": "gap",
   "clauses": [
