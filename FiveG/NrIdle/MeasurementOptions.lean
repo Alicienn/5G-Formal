@@ -7,7 +7,7 @@ open FiveG.Nas
 
 /-- If t-Service of the serving cell is in SIB19 and the UE supports time-based measurement initiation, it performs intra-frequency, inter-frequency or inter-RAT measurements before the t-Service, whatever the distance and the level of the serving cell. -/
 abbrev measuresBeforeEndOfService : Rule (IdleDeed [measuresBeforeTService]) where
-  sources := [⟨"38.304", "5.2.4.2"⟩]
+  sources := [⟨"38.304", "5.2.4.2"⟩, ⟨"38.304", "5.2.4.7.0"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is tServicePresent ∧ x.is supportsTimeBasedMeasurement

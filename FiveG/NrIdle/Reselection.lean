@@ -293,6 +293,19 @@ abbrev rankingValues : Rule CellRanking where
   broken_ok := by decide +kernel
 def rankingValues.watch : Watch rankingValues where read := cellRankings
 
+/-- The UE calculates the R values using averaged RSRP results. -/
+abbrev ranksWithAverages : Rule (IdleDeed [ranksWithAveragedRsrp]) where
+  sources := [⟨"38.304", "5.2.4.6"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies _ := True
+  demands x := x.done = true
+  respected := { deed := ranksWithAveragedRsrp }
+  broken := { deed := ranksWithAveragedRsrp, done := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def ranksWithAverages.watch : Watch ranksWithAverages where read := occasions [ranksWithAveragedRsrp]
+
 /-! ## At work -/
 
 /-- A UE selects a cell, then reselects: to the better of two cells on the same frequency, then to a cell of higher priority while another one of lower priority meets nothing. -/
@@ -307,11 +320,11 @@ def reselectionScenario : List Event :=
   story 1 "ue" [(.fact, isUe), (.fact, rrcIdle), (.fact, cellIs (cell 1 10 4)), (.fact, cellIs (cell 2 10 4)), (.fact, cellIs (cell 3 10 4)), (.fact, cellIs (cell 4 20 5)), (.fact, cellIs (cell 5 20 5)), (.cause, nasGives { selected := some a }),
     (.cause, finds networkWithoutInformation), (.deed, entersCellState initialSelection), (.cause, level 1 (-10000)), (.cause, finds suitableFound), (.deed, entersCellState campedNormallyState), (.deed, campsOn 1 true), (.deed, takesPriority 20 50)] ++
   [at' .cause 21 5 (level 2 (-9000)), at' .cause 22 5 (level 3 (-9500)), at' .deed 23 5 (ranksCell 1 (-9800)), at' .deed 24 5 (ranksCell 2 (-9000)), at' .deed 25 7 (campsOn 2 true),
-   at' .cause 26 10 (level 4 (-9000)), at' .cause 27 10 (level 5 (-9900)), at' .deed 28 12 (campsOn 4 true), settles 29 20000000 "ue"]
+   at' .cause 26 10 (level 4 (-9000)), at' .cause 27 10 (level 5 (-9900)), at' .deed 28 12 (campsOn 4 true), settles 29 20000000 "ue", at' .deed 30 21 ranksWithAveragedRsrp]
 
 def reselectionSubject : Subject where
   title := "38.304: states, ranking and reselection to another cell"
-  members := [⟨statesFollowFigure.watch⟩, ⟨priorityOfFrequency.watch⟩, ⟨reselectsOnlyWhenMet.watch⟩, ⟨reselectsWhenMet.watch⟩, ⟨reselectsToHighestRanked.watch⟩, ⟨reselectsToBestOffer.watch⟩, ⟨ranksCellsFulfillingS.watch⟩, ⟨rankingValues.watch⟩]
+  members := [⟨statesFollowFigure.watch⟩, ⟨priorityOfFrequency.watch⟩, ⟨reselectsOnlyWhenMet.watch⟩, ⟨reselectsWhenMet.watch⟩, ⟨reselectsToHighestRanked.watch⟩, ⟨reselectsToBestOffer.watch⟩, ⟨ranksCellsFulfillingS.watch⟩, ⟨rankingValues.watch⟩, ⟨ranksWithAverages.watch⟩]
   scenario := reselectionScenario
   together := Or.inr (by decide +kernel)
 

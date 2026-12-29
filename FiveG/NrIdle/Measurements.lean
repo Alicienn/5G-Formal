@@ -165,7 +165,7 @@ structure TimerApplied where
   applied : Nat
 deriving DecidableEq
 
-/-- In High- or Medium-mobility state, the UE multiplies TreselectionNR for NR cells and TreselectionEUTRA for E-UTRA cells by the sf-High, or the sf-Medium, of the scaling factor for it, if it is broadcast, and rounds the result up to the next second. In Normal-mobility state, no scaling is applied. -/
+/-- In High- or Medium-mobility state, the UE multiplies TreselectionNR for NR cells and TreselectionEUTRA for E-UTRA cells by the sf-High, or the sf-Medium, of the scaling factor for it, if it is broadcast, and rounds the result up to the next second. In Normal-mobility state, no scaling is applied. TreselectionNR is the one set for the target NR frequency, if there is one. -/
 abbrev timerIsScaled : Rule TimerApplied where
   sources := [⟨"38.304", "5.2.4.3.1"⟩, ⟨"38.304", "5.2.4.3.0"⟩, ⟨"38.304", "5.2.4.7.0"⟩, ⟨"38.304", "5.2.4.7.1"⟩]
   strength := .must
@@ -178,10 +178,10 @@ abbrev timerIsScaled : Rule TimerApplied where
   broken_ok := by decide +kernel
 def timerIsScaled.watch : Watch timerIsScaled where
   read := observe fun s => if !s.deed? "applies Treselection" then [] else
-    let (rat, n) : Rat × Nat := Gtpu.unpack s.act.about
+    let (rat, n, frequency) : Rat × Nat × Nat := Gtpu.unpack s.act.about
     let name := if rat == .nr then "NR" else "EUTRA"
     match s.before.servingCell with
-    | some c => (c.parameters.lookup ("Treselection" ++ name)).toList.map fun t => ⟨rat, s.before.mobility, t.toNat, c.parameters.lookup ("sf-" ++ name ++ "-High"), c.parameters.lookup ("sf-" ++ name ++ "-Medium"), n⟩
+    | some c => ((if rat == .nr then (c.saysOf frequency).lookup "TreselectionNR" else none).or (c.parameters.lookup ("Treselection" ++ name))).toList.map fun t => ⟨rat, s.before.mobility, t.toNat, c.parameters.lookup ("sf-" ++ name ++ "-High"), c.parameters.lookup ("sf-" ++ name ++ "-Medium"), n⟩
     | none => []
 
 /-! ## Relaxed measurements -/
@@ -415,7 +415,7 @@ def measurementsScenario : List Event :=
   let at' (s : Saying) (n t : Nat) (a : Act) := say s n (t * 1000000) "ue" a
   let good : LowPowerLevels := { srxlev := 3000, squal := 1000, lrLevel := -9000, lrQuality := -1000, mrP := 2000, exitP := -8000 }
   story 1 "ue" [(.fact, isUe), (.fact, cellIs (cell 1)), (.fact, cellIs (cell 2)), (.fact, cellIs (cell 3)), (.fact, supportsLpWus), (.fact, lowMobilityConfigured), (.fact, inSystemInformation), (.fact, hasPriorityForIt), (.cause, level 1 (-9000)), (.cause, level 3 (-9000)), (.deed, campsOn 1 true)] ++
-  [at' .deed 21 10 (campsOn 2 true), at' .deed 22 20 (campsOn 3 true), at' .deed 23 20 (setsReference lowMobility 3000), at' .deed 24 21 (countsReselections 2), at' .deed 25 21 (takesMobility mediumMobility), at' .deed 26 21 (appliesHysteresis 200), at' .deed 27 21 (appliesTimer .nr 2),
+  [at' .deed 21 10 (campsOn 2 true), at' .deed 22 20 (campsOn 3 true), at' .deed 23 20 (setsReference lowMobility 3000), at' .deed 24 21 (countsReselections 2), at' .deed 25 21 (takesMobility mediumMobility), at' .deed 26 21 (appliesHysteresis 200), at' .deed 27 21 (appliesTimer .nr 2 10),
    at' .omission 28 22 (performsMeasurements intraFrequency), at' .deed 29 22 (performsMeasurements otherFrequencies), at' .deed 30 22 (performsMeasurements higherFrequencies), at' .deed 31 23 (takesCriterion lowMobility), at' .deed 32 23 (takesCriterion notAtCellEdge),
    at' .fact 33 26 measuredNormally, at' .deed 34 26 (relaxes ⟨intraFrequency, "4.2.2.9", 10⟩), at' .deed 35 26 (onLowPower offloadsToLr good), at' .deed 36 27 (onLowPower stopsOffloadToLr good)]
 
