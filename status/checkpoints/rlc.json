@@ -1,6 +1,6 @@
 {
  "translation": "10d04df27c30e4b9613307ec791b13ffdcc874ad6c7656d7e20170a4e28bbe46",
- "library": "7997f458f6e56ff0",
+ "library": "8a8ee7a6a036e6e5",
  "cases": {
   "7.1.2.2.1": {
    "cites": [
@@ -117,20 +117,7 @@
     "38.322 7.1"
    ],
    "left": [],
-   "not computed": [
-    "FiveG.NrRlc.reassemblyNotStartedTwice",
-    "FiveG.NrRlc.reassemblyWindow",
-    "FiveG.NrRlc.receivingWindow",
-    "FiveG.NrRlc.reestablishmentDiscards",
-    "FiveG.NrRlc.reestablishmentResets",
-    "FiveG.NrRlc.reestablishmentStopsTimers",
-    "FiveG.NrRlc.releaseDiscards",
-    "FiveG.NrRlc.releasedOnRequest",
-    "FiveG.NrRlc.repeatedBeforeNew",
-    "FiveG.NrRlc.reportsAllThatFits",
-    "FiveG.NrRlc.reportsAtFirstOpportunity",
-    "FiveG.NrRlc.reportsFromNext"
-   ],
+   "not computed": [],
    "breaks": {},
    "at work": [
     "FiveG.NrRlc.umSnLength",
@@ -191,6 +178,7 @@
    "not computed": [],
    "breaks": {},
    "at work": [
+    "FiveG.NrRlc.deliversOnlyWhole",
     "FiveG.NrRlc.rxNextReassemblyEarliest",
     "FiveG.NrRlc.umDelivers",
     "FiveG.NrRlc.umDiscardsOld",
@@ -216,11 +204,14 @@
     ],
     [
      "Step 6: the first segment of SDU#1 was kept after its SN fell outside the window, and SDU#1 is delivered",
-     []
+     [
+      "FiveG.NrRlc.deliversOnlyWhole"
+     ]
     ],
     [
      "Step 10: the first segment of SDU#3 was kept after t-Reassembly expired, and SDU#3 is delivered",
      [
+      "FiveG.NrRlc.deliversOnlyWhole",
       "FiveG.NrRlc.umDiscardsOld"
      ]
     ],
@@ -246,7 +237,9 @@
    "not computed": [],
    "breaks": {},
    "at work": [
+    "FiveG.NrRlc.deliversOnlyWhole",
     "FiveG.NrRlc.rxNextReassemblyEarliest",
+    "FiveG.NrRlc.timersStartOnOccasion",
     "FiveG.NrRlc.umDelivers",
     "FiveG.NrRlc.umExpiryDiscards",
     "FiveG.NrRlc.umExpiryUpdates",
@@ -264,6 +257,7 @@
     [
      "Step 8: SDU#2 is delivered though t-ReassemblyExt-r17 expired between its segments",
      [
+      "FiveG.NrRlc.deliversOnlyWhole",
       "FiveG.NrRlc.umDiscardsOld"
      ]
     ]
@@ -281,6 +275,7 @@
    "not computed": [],
    "breaks": {},
    "at work": [
+    "FiveG.NrRlc.deliversOnlyWhole",
     "FiveG.NrRlc.reestablishmentDiscards",
     "FiveG.NrRlc.reestablishmentResets",
     "FiveG.NrRlc.umVariableRange"
@@ -288,7 +283,9 @@
    "forbidden": [
     [
      "Step 6: the first segment of SDU#2 was kept through the re-establishment, and SDU#2 is delivered",
-     []
+     [
+      "FiveG.NrRlc.deliversOnlyWhole"
+     ]
     ],
     [
      "Step 9: the first segment of SDU#3 has SN 1 and not 0",
@@ -381,6 +378,7 @@
     "FiveG.NrRlc.amdSnIsSduSn",
     "FiveG.NrRlc.considersNacked",
     "FiveG.NrRlc.countIncrements",
+    "FiveG.NrRlc.countKept",
     "FiveG.NrRlc.countStartsAtZero",
     "FiveG.NrRlc.dataIsOneSduOrSegment",
     "FiveG.NrRlc.indicatesDelivered",
@@ -444,13 +442,16 @@
    "at work": [
     "FiveG.NrRlc.ackAtMostHighestStatus",
     "FiveG.NrRlc.amVariableRange",
+    "FiveG.NrRlc.deliversOnlyWhole",
     "FiveG.NrRlc.reestablishmentDiscards",
     "FiveG.NrRlc.reestablishmentResets"
    ],
    "forbidden": [
     [
      "Step 12: the last segment of SDU#2 was kept through the re-establishment, and SDU#2 is delivered; cut there",
-     []
+     [
+      "FiveG.NrRlc.deliversOnlyWhole"
+     ]
     ],
     [
      "Step 14: SDU#2 has SN 2 and not 1, as if TX_Next still counted what was sent before the re-establishment",
@@ -519,12 +520,15 @@
    },
    "at work": [
     "FiveG.NrRlc.ackAtMostHighestStatus",
+    "FiveG.NrRlc.deliversOnlyWhole",
     "FiveG.NrRlc.reestablishmentDiscards"
    ],
    "forbidden": [
     [
      "Step 16: the last segment of SDU#2 was kept through the first cell switch, and SDU#2 is delivered; cut there",
-     []
+     [
+      "FiveG.NrRlc.deliversOnlyWhole"
+     ]
     ],
     [
      "Step 19: SDU#2 has SN 1 and not 0: TX_Next was not reset",
@@ -539,6 +543,7 @@
       "FiveG.NrRlc.ackIsNextNotReceived",
       "FiveG.NrRlc.acknowledgedIsReceived",
       "FiveG.NrRlc.amdSnIsSduSn",
+      "FiveG.NrRlc.deliversOnlyWhole",
       "FiveG.NrRlc.pollReportDelayed"
      ]
     ],
@@ -574,6 +579,7 @@
     "FiveG.NrRlc.amInsideWindow",
     "FiveG.NrRlc.amdSnIsSduSn",
     "FiveG.NrRlc.indicatesDelivered",
+    "FiveG.NrRlc.indicatesOnlyDelivered",
     "FiveG.NrRlc.repeatedBeforeNew",
     "FiveG.NrRlc.stopsRetransmission"
    ],
@@ -595,20 +601,7 @@
     "38.322 7.1"
    ],
    "left": [],
-   "not computed": [
-    "FiveG.NrRlc.reassemblyNotStartedTwice",
-    "FiveG.NrRlc.reassemblyWindow",
-    "FiveG.NrRlc.receivingWindow",
-    "FiveG.NrRlc.reestablishmentDiscards",
-    "FiveG.NrRlc.reestablishmentResets",
-    "FiveG.NrRlc.reestablishmentStopsTimers",
-    "FiveG.NrRlc.releaseDiscards",
-    "FiveG.NrRlc.releasedOnRequest",
-    "FiveG.NrRlc.repeatedBeforeNew",
-    "FiveG.NrRlc.reportsAllThatFits",
-    "FiveG.NrRlc.reportsAtFirstOpportunity",
-    "FiveG.NrRlc.reportsFromNext"
-   ],
+   "not computed": [],
    "breaks": {},
    "at work": [
     "FiveG.NrRlc.amDelivers",
@@ -618,7 +611,9 @@
     "FiveG.NrRlc.amSnLength",
     "FiveG.NrRlc.amdHeaderWithoutSo",
     "FiveG.NrRlc.amdSnIsSduSn",
-    "FiveG.NrRlc.indicatesDelivered"
+    "FiveG.NrRlc.indicatesDelivered",
+    "FiveG.NrRlc.indicatesOnlyDelivered",
+    "FiveG.NrRlc.repeatedBeforeNew"
    ],
    "forbidden": [
     [
@@ -645,37 +640,21 @@
    "left": [
     "Step 5 watches only for t-PollRetransmit/2 (150 ms): the course says it by having no expiry of t-PollRetransmit before the STATUS PDU of step 6."
    ],
-   "not computed": [
-    "FiveG.NrRlc.amdHeaderWithoutSo",
-    "FiveG.NrRlc.amdIsData",
-    "FiveG.NrRlc.amdSnIsSduSn",
-    "FiveG.NrRlc.arqOnlyInAm",
-    "FiveG.NrRlc.broadcastInitialHighest",
-    "FiveG.NrRlc.broadcastInitialReassembly",
-    "FiveG.NrRlc.reassemblyNotStartedTwice",
-    "FiveG.NrRlc.reassemblyWindow",
-    "FiveG.NrRlc.receivingWindow",
-    "FiveG.NrRlc.reestablishmentDiscards",
-    "FiveG.NrRlc.reestablishmentResets",
-    "FiveG.NrRlc.reestablishmentStopsTimers",
-    "FiveG.NrRlc.releaseDiscards",
-    "FiveG.NrRlc.releasedOnRequest",
-    "FiveG.NrRlc.repeatedBeforeNew",
-    "FiveG.NrRlc.reportsAllThatFits",
-    "FiveG.NrRlc.reportsAtFirstOpportunity",
-    "FiveG.NrRlc.reportsFromNext"
-   ],
+   "not computed": [],
    "breaks": {},
    "at work": [
     "FiveG.NrRlc.amDelivers",
     "FiveG.NrRlc.amDiscardsOutside",
     "FiveG.NrRlc.amOneFate",
-    "FiveG.NrRlc.amPlacesOther"
+    "FiveG.NrRlc.amPlacesOther",
+    "FiveG.NrRlc.deliversOnlyWhole"
    ],
    "forbidden": [
     [
      "Step 2A: SDU#256 has SN 256 and not 255",
-     []
+     [
+      "FiveG.NrRlc.amdSnIsSduSn"
+     ]
     ],
     [
      "Step 3: no poll in SN W-1, though no new SDU can be sent after it",
@@ -697,7 +676,8 @@
      "Step 10: the PDU outside the receiving window is delivered, and no STATUS PDU answers its poll; cut there",
      [
       "FiveG.NrRlc.amDiscardsOutside",
-      "FiveG.NrRlc.pollOfDiscardedReports"
+      "FiveG.NrRlc.pollOfDiscardedReports",
+      "FiveG.NrRlc.reportsAtFirstOpportunity"
      ]
     ],
     [
@@ -725,20 +705,7 @@
    "left": [
     "Step 4, check 2: the time from the poll to the next one is t-PollRetransmit (400 ms). The course only says that the timer expired."
    ],
-   "not computed": [
-    "FiveG.NrRlc.reassemblyNotStartedTwice",
-    "FiveG.NrRlc.reassemblyWindow",
-    "FiveG.NrRlc.receivingWindow",
-    "FiveG.NrRlc.reestablishmentDiscards",
-    "FiveG.NrRlc.reestablishmentResets",
-    "FiveG.NrRlc.reestablishmentStopsTimers",
-    "FiveG.NrRlc.releaseDiscards",
-    "FiveG.NrRlc.releasedOnRequest",
-    "FiveG.NrRlc.repeatedBeforeNew",
-    "FiveG.NrRlc.reportsAllThatFits",
-    "FiveG.NrRlc.reportsAtFirstOpportunity",
-    "FiveG.NrRlc.reportsFromNext"
-   ],
+   "not computed": [],
    "breaks": {},
    "at work": [
     "FiveG.NrRlc.pollExpiryPolls",
@@ -860,7 +827,9 @@
     ],
     [
      "Step 37: the STATUS PDU has NACK_SN 13 without a NACK range, and stops there with ACK_SN 14",
-     []
+     [
+      "FiveG.NrRlc.reportsAllThatFits"
+     ]
     ],
     [
      "Step 40: the STATUS PDU leaves out NACK_SN 18, though there is room for it, and has ACK_SN 18",
@@ -958,6 +927,7 @@
     "FiveG.NrRlc.amExpiryUpdatesHighestStatus",
     "FiveG.NrRlc.amOneFate",
     "FiveG.NrRlc.amPlacesOther",
+    "FiveG.NrRlc.deliversOnlyWhole",
     "FiveG.NrRlc.pollReportsAtOnce",
     "FiveG.NrRlc.reassemblyExpiryReports",
     "FiveG.NrRlc.reportsAtFirstOpportunity",
@@ -972,13 +942,15 @@
     [
      "Step 7: SDU#1 is put together with one octet lost where its segments meet",
      [
-      "FiveG.NrRlc.amDelivers"
+      "FiveG.NrRlc.amDelivers",
+      "FiveG.NrRlc.deliversOnlyWhole"
      ]
     ],
     [
      "Step 8: SDU#2 is put together with one octet lost where its segments meet",
      [
-      "FiveG.NrRlc.amDelivers"
+      "FiveG.NrRlc.amDelivers",
+      "FiveG.NrRlc.deliversOnlyWhole"
      ]
     ],
     [
@@ -997,7 +969,8 @@
     [
      "Step 15: SDU#3 is put together with one octet lost where its segments meet",
      [
-      "FiveG.NrRlc.amDelivers"
+      "FiveG.NrRlc.amDelivers",
+      "FiveG.NrRlc.deliversOnlyWhole"
      ]
     ],
     [
@@ -1024,7 +997,8 @@
     [
      "Step 22B: SDU#5 is put together with one octet lost where its segments meet",
      [
-      "FiveG.NrRlc.amDelivers"
+      "FiveG.NrRlc.amDelivers",
+      "FiveG.NrRlc.deliversOnlyWhole"
      ]
     ],
     [
@@ -1054,7 +1028,8 @@
     [
      "Step 30B: SDU#6 is put together with one octet lost where its segments meet",
      [
-      "FiveG.NrRlc.amDelivers"
+      "FiveG.NrRlc.amDelivers",
+      "FiveG.NrRlc.deliversOnlyWhole"
      ]
     ]
    ]
@@ -1084,7 +1059,8 @@
     "FiveG.NrRlc.reportsAtFirstOpportunity",
     "FiveG.NrRlc.reportsFromNext",
     "FiveG.NrRlc.reportsPartlyReceived",
-    "FiveG.NrRlc.requestsRetransmission"
+    "FiveG.NrRlc.requestsRetransmission",
+    "FiveG.NrRlc.timersStartOnOccasion"
    ],
    "forbidden": [
     [
