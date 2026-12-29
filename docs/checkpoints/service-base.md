@@ -28,3 +28,7 @@ Done on 2026-12-29 by one agent, not stopped by the safety filter: 178 rules for
 - No capture carries HTTP between core functions: no real traffic has met these rules.
 
 No independent reading yet: every clause stays `written`.
+
+## Problems of the text
+
+Checked by an Opus 5.5 session: 21 confirmed, 5 rejected, the two that the author named only in the report among these (29.500/25 and 29.500/26). No rejection asks for a change of a rule. The question of the table notes is settled: they are rules, as here.

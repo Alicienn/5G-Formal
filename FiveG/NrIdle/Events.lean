@@ -280,7 +280,7 @@ structure LowPowerLevels where
   exitQ : Option Int := none
 deriving DecidableEq
 
-/-- A Network Slice AS Group, as NAS gives it: `priority`, the greater the more important; `areas`: the TACs where it applies, `[]` for all.
+/-- A Network Slice AS Group, as NAS gives it: `priority`: from 0, the highest, to 255, the lowest (24.501 9.11.3.87); `areas`: the TACs where it applies, `[]` for all.
 From: 38.304 4.1, 38.304 5.2.4.11
 Also: NSAG, Network Slice AS Group -/
 structure SliceGroup where
@@ -565,6 +565,7 @@ def usimInserted := "USIM inserted or SNPN subscription added"
 def networkSelectedAnew := occurs "selection of a new PLMN or SNPN"
 def networkSelectionAsked := occurs "PLMN or SNPN selection on request by NAS"
 def coverageLost := occurs "loss of coverage of the registered PLMN or SNPN"
+def cagsRequested := occurs "request of NAS for available CAG-IDs, for a manual CAG selection"
 def networksRequested := occurs "request of NAS for available PLMNs or SNPNs"
 def stopRequested := occurs "request of NAS to stop the search for PLMNs or SNPNs"
 def cagSelected := occurs "selection of a CAG by NAS, provided to AS"
@@ -710,6 +711,7 @@ def oamAllowed := fact "about a cell in the allowed cell list of OAM"
 def oamForbidden := fact "about a cell in the forbidden cell list of OAM"
 def odIntraListGiven := fact "given intraFreqOD-SIB1-ExcludedCellList in system information"
 def odInterListGiven := fact "given interFreqOD-SIB1-ExcludedCellList in system information"
+def cagsFound := fact "CAG-IDs found available"
 def aboutIntraFrequency := fact "about an intra-frequency cell"
 def aboutInterFrequency := fact "about an inter-frequency cell"
 def odExcluded := fact "about a cell in intraFreqOD-SIB1-ExcludedCellList or interFreqOD-SIB1-ExcludedCellList, whichever is for its frequency"
@@ -820,8 +822,8 @@ def ceaseForwarding := performs "indication to NCR-Fwd to cease forwarding"
 /-! ### Deeds: priorities and candidates -/
 
 def priorityFromSystemInformation := performs "use of reselection priorities provided in system information"
-def priorityFromRelease := performs "use of reselection priorities provided in the RRCRelease message"
-def priorityFromOtherRat := performs "use of reselection priorities inherited from another RAT at inter-RAT cell (re)selection"
+def givesPrioritiesInSystemInformation := performs "provision of reselection priorities in system information"
+def givesPrioritiesInRelease := performs "provision of reselection priorities in the RRCRelease message"
 def listsWithoutPriority := performs "listing in system information of a frequency without a priority"
 def slicePriorities := performs "derivation of the reselection priorities according to clause 5.2.4.11"
 def ordinaryPriorities := performs "use of cellReselectionPriority and cellReselectionSubPriority of the system information, for OD-SIB1"
@@ -831,6 +833,7 @@ def keepsDedicated := performs "preservation of the priorities provided by dedic
 def keepsDeprioritisation := performs "preservation of the deprioritisationReq received in RRCRelease"
 def hsdnHighest := performs "consideration of the HSDN cells to be the highest priority"
 def hsdnLowest := performs "consideration of the HSDN cells to be the lowest priority"
+def reportsAvailableCags := performs "report to NAS of the available CAG-IDs with their PLMNs"
 def identifiesMobileIab := performs "identification of the cell as a mobile-IAB cell"
 def narrowsToMobileIabList := performs "narrowing of the search for mobile-IAB cells to mobileIAB-CellList"
 def evaluatesFrequency := performs "cell reselection evaluation for the frequency"
@@ -859,6 +862,8 @@ def offloadsAs52412 := performs "serving cell measurement offloading from MR to 
 def prioritizesAltitudeSsbs := performs "priority to the SSBs listed for the altitude range"
 def measuresAllSsbs := performs "measurements on all SS-blocks"
 def usesOrdinarySsbList := performs "use of ssb-ToMeasure without suffix"
+def beamParametersFromSib2 := performs "use of absThreshSS-BlocksConsolidation and nrofSS-BlocksToAverage of SIB2 of the serving cell"
+def beamParametersFromSib4 := performs "use of absThreshSS-BlocksConsolidation and nrofSS-BlocksToAverage of SIB4 of the serving cell for the frequency"
 def determinesMobility := performs "determination of the mobility state"
 def usesLpSs := performs "choice of the LR measurements based on LP-SS"
 def usesSsbOnLr := performs "choice of the LR measurements based on SSB"

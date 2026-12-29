@@ -38,7 +38,8 @@ def supportOfSlices.watch : Watch supportOfSlices where read := observe fun s =>
 /-- The NSAGs of NAS that the frequency supports, each with its priority from NAS and its nsag-CellReselectionPriority with the sub-priority; without this one, the lowest value. -/
 def SliceOrder.supported (x : SliceOrder) (f : SliceFrequency) : List (Nat × Int) := f.slices.flatMap fun s => if s.countsFor x.groups x.dedicatedPairs f.frequency then
   (x.groups.filter (·.id == s.group)).map fun g => (g.priority, (s.priority.map fun p => priorityWithSub p s.subPriority).getD lowestPriority) else []
-def bestNasPriority (l : List (Nat × Int)) : Nat := l.foldl (fun m g => max m g.1) 0
+/-- The highest priority from NAS, which is the lowest value: 24.501 9.11.3.87 has 0 as the highest priority and 255 as the lowest. -/
+def bestNasPriority (l : List (Nat × Int)) : Nat := l.foldl (fun m g => min m g.1) 255
 /-- The highest nsag-CellReselectionPriority among the NSAGs with the highest priority from NAS. -/
 def bestGroupPriority (l : List (Nat × Int)) : Int := (l.filter fun g => g.1 == bestNasPriority l).foldl (fun m g => max m g.2) lowestPriority
 /-- `f` has a higher reselection priority than `g`. -/
@@ -46,16 +47,16 @@ def SliceOrder.above (x : SliceOrder) (f g : SliceFrequency) : Bool := match x.s
   | [], [] => f.priority > g.priority
   | [], _ :: _ => false
   | _ :: _, [] => true
-  | a, b => bestNasPriority a > bestNasPriority b || (bestNasPriority a == bestNasPriority b && bestGroupPriority a > bestGroupPriority b)
+  | a, b => bestNasPriority a < bestNasPriority b || (bestNasPriority a == bestNasPriority b && bestGroupPriority a > bestGroupPriority b)
 
-/-- In slice-based cell reselection, frequencies that support an NSAG received from NAS have a higher priority than those that support none. They are in the order of the priority that NAS gives to the highest NSAG supported on the frequency; for the same priority, in the order of the highest nsag-CellReselectionPriority of these NSAGs, an NSAG without one having the lowest value. Frequencies that support none are in the order of their cellReselectionPriority. -/
+/-- In slice-based cell reselection, frequencies that support an NSAG received from NAS have a higher priority than those that support none. They are in the order of the priority that NAS gives to the highest NSAG supported on the frequency; a lower value being a higher priority; for the same priority, in the order of the highest nsag-CellReselectionPriority of these NSAGs, an NSAG without one having the lowest value. Frequencies that support none are in the order of their cellReselectionPriority. -/
 abbrev orderOfFrequencies : Rule SliceOrder where
   sources := [⟨"38.304", "5.2.4.11"⟩, ⟨"38.304", "5.2.4.7.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.above x.first x.second ≠ x.above x.second x.first
   demands x := x.above x.first x.second = true
-  respected := { groups := [⟨1, 5, []⟩, ⟨2, 3, []⟩], first := ⟨10, [{ group := 1, tac := [0, 0, 1] }], 10⟩, second := ⟨20, [{ group := 2, tac := [0, 0, 1], priority := some 7 }], 70⟩ }
+  respected := { groups := [⟨1, 3, []⟩, ⟨2, 5, []⟩], first := ⟨10, [{ group := 1, tac := [0, 0, 1] }], 10⟩, second := ⟨20, [{ group := 2, tac := [0, 0, 1], priority := some 7 }], 70⟩ }
   broken := { groups := [⟨1, 5, []⟩], first := ⟨10, [{ group := 1, tac := [0, 0, 1] }], 70⟩, second := ⟨20, [{ group := 1, tac := [0, 0, 1], priority := some 0 }], 10⟩ }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
@@ -146,7 +147,7 @@ def mayExcludeOrdinaryCell.watch : Watch mayExcludeOrdinaryCell where read := la
 /-! ## At work -/
 
 def slicesScenario : List Event :=
-  let groups : List SliceGroup := [⟨1, 5, []⟩, ⟨2, 3, [[0, 0, 1]]⟩]
+  let groups : List SliceGroup := [⟨1, 3, []⟩, ⟨2, 5, [[0, 0, 1]]⟩]
   let first : SliceFrequency := ⟨10, [{ group := 1, tac := [0, 0, 1], priority := some 3, allowed := some [7] }], 10⟩
   story 1 "ue" [(.fact, isUe), (.fact, cellIs { id := 1, frequency := 10 }), (.fact, cellIs { id := 2, frequency := 20, shared := true }),
     (.deed, takesSupport { groups, group := 1, frequency := first, taken := true }), (.deed, takesSupport { groups, group := 1, frequency := first, cell := some 7, taken := true }), (.omission, takesSupport { groups, group := 1, frequency := first, cell := some 8, taken := false }),

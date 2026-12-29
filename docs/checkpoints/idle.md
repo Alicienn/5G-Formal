@@ -40,3 +40,27 @@ Protocol, written on 2026-12-29 before the reading: the 48 clauses that have rul
 Protocol, written on 2026-12-29 before any rule: 38.304 6, 7 and 8, 23 clauses and 6,900 words. One Opus 5.6 agent, under the conditions of the first slice. Expected: $5 to $6. The vocabulary may only grow by new definitions, because the first slice is read at the same time: this tests whether a finished slice can keep its readings while the next one is written.
 
 > You write Lean rules for 5G-Formal. Work only in the folder WORKSPACE, a copy of the repository; read its CLAUDE.md, README.md and docs/plan.md first. Formalize completely, in TS 38.304 (UE procedures in idle and inactive mode), clauses 6, 7 and 8 with all their subclauses: reception of broadcast information, paging, sidelink operation. The goal is rules that say exactly what the text says, so that an independent reader comparing them with each clause accepts each one and finds no demand missing, neither what must be done nor what a condition excludes. An option of the text stays an option. A note of the body asks for nothing; a note under a table that says shall, should or may is stated as a rule. When the text only refers to another clause, state that the other procedure is started or applied, and leave its content to that clause. When several cases of the text ask for the same thing, state it once over the list of cases, not once for each. `FiveG/NrIdle/` holds clauses 4 and 5, with the vocabulary of events that the whole of 38.304 shares, `FiveG/NrIdle/Events.lean`: reuse its types, its readings and its general rules. Extend the vocabulary only by new definitions, documented there: an independent reading of clauses 4 and 5 is under way, and it lapses for each rule that rests on a definition that changes. If you cannot avoid changing one, say which and why. Measured levels, offsets and times are whole numbers or fractions computed exactly, with their unit said; a formula of the text is one definition, used by every rule that needs it. Where the text asks for the same as in a rule that exists, extend this rule to the clause instead of writing it again. Read `docs/writing.md` before you write; its point 10 matters most: when one rule states several cases, check each case, and each value or element that it allows or asks for, against the text. Choose the grouping and the files yourself. Put the rules in subjects, give each rule a watch, and settle open pairs. The vocabulary says what each event does to a state that exists already. A watch must read a course of 30,000 events in a few seconds. Put scripts and temporary files in `.cache/tmp/` of your folder. Finish when `python tools/verify.py` passes. Do not run the review, do not look outside the folder, do not commit, do not open conformance tests or specifications that the plan reserves. Answer with the list of clauses with the number of rules of each, and anything in the text that is ambiguous, contradictory or that you could not express.
+
+# Results, second part
+
+## Reading of the first slice
+
+Done on 2026-12-29 by two new Opus 5.5 sessions for **$5.67, $0.12 a clause** ($4 to $5 expected). Every planted error was found. Of the 48 clauses, **44 had all their rules accepted**, and 4 rules were refused, all rightly:
+
+- `orderOfFrequencies` (5.2.4.7.2, 5.2.4.11) took the greatest NSAG priority for the highest. 24.501 9.11.3.87 says the lowest value is. The most serious error of the slice: the UE would have camped on the wrong frequency.
+- `prioritiesMayBeGiven` (5.2.4.1) gave the UE an option of the network.
+- `mayNarrowToMobileIab` (5.2.4.1) gave every UE an option of a UE on a vehicle with a mobile-IAB cell.
+- `reservedAsIndicated` (4.5) counted the reservation of any network of the cell, not only of the registered or the selected one.
+
+All four are repaired. Demands found missing, and what was done:
+
+- Added: the report of the available CAG-IDs when NAS requests it (4.1, 5.1.1.2); SIB2 or SIB4 as the source of the two beam parameters (5.2.4.7.0); no mobility state without its broadcast parameters (5.2.4.3.0).
+- Answered by the repairs: the order of the frequencies, and the vehicle UE.
+- Not added: that an unsuitable best cell is excluded at all (5.2.4.4). `excludesUnsuitableCells` already refuses 0 seconds, which stands for no exclusion.
+- Not added, because no sentence forbids it: deleting dedicated priorities at another time while camped normally, a highest or lowest priority outside the listed cases, an exclusion wider than the reason allows. To be judged again if a reader insists.
+
+The repaired and new rules have to be read again. This waits for the end of the second slice, which extends the same vocabulary.
+
+## Problems of the text
+
+The reports of the first slice were checked with those of NGAP, PFCP and the services, in one Opus 5.5 session: **$5.32 for 94 entries**. For 38.304, 12 are confirmed and 4 rejected. One rejection touches our rules: for 38.304/6, a UE with only Access Identity 11 or 15 away from home counts as Access Identity 0, so the cell is barred for it, where our rules give no verdict. This rests on two notes and on 24.501 4.5.2, and is left for the slice that writes 24.501 4.5.
