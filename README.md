@@ -22,6 +22,7 @@ It starts from nothing: no Lean file comes from an earlier project.
 | `status/coherence.json` | which rules hold together, by subject |
 | `status/scope.json` | the areas kept for later, and why |
 | `status/reviews/` | what the independent readers answered |
+| `plan/packages.json` | the order of work; `docs/plan.md` explains it and the checkpoints |
 | `dashboard/index.html` | the status page: open it in a browser, no server needed |
 | `tools/` | the programs below; the header of each gives its format and options |
 

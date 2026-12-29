@@ -1,0 +1,515 @@
+{
+ "reserved": [
+  "33.117",
+  "33.226",
+  "33.326",
+  "33.51[1-9]",
+  "33.52[0-9]",
+  "33.530",
+  "33.537"
+ ],
+ "packages": [
+  {
+   "id": "rlc",
+   "title": "Radio link control",
+   "why": "Leans on almost nothing and has the most tests for its size: the cheapest place to learn what a checkpoint is worth.",
+   "specs": [
+    "38.322"
+   ],
+   "tests": [
+    "38.523-1:7.1.2"
+   ],
+   "other": ""
+  },
+  {
+   "id": "pdcp-sdap",
+   "title": "Packet order, protection and quality flows on the radio",
+   "why": "Sits directly on RLC.",
+   "specs": [
+    "38.323",
+    "37.324"
+   ],
+   "tests": [
+    "38.523-1:7.1.3",
+    "38.523-1:7.1.4"
+   ],
+   "other": ""
+  },
+  {
+   "id": "nas-mobility",
+   "title": "The phone registers, is authenticated, is reached",
+   "why": "First contact between phone and core, and the messages that carry everything else.",
+   "specs": [
+    "24.501",
+    "24.007",
+    "23.003:2"
+   ],
+   "tests": [
+    "38.523-1:9.1"
+   ],
+   "other": "captures of two independent implementations; 23.502 4.2.2 and 4.2.3 as expected flows"
+  },
+  {
+   "id": "nas-session",
+   "title": "The phone opens, changes and closes a session",
+   "why": "Carried by the previous one.",
+   "specs": [
+    "24.501:6",
+    "24.501:8.3",
+    "24.501:9.11.4"
+   ],
+   "tests": [
+    "38.523-1:10.1"
+   ],
+   "other": "captures of two independent implementations; 23.502 4.3 as expected flows"
+  },
+  {
+   "id": "user-plane",
+   "title": "The session is set up in the user plane: N3, N4",
+   "why": "Already begun with the PFCP header. No official protocol test exists.",
+   "specs": [
+    "29.244",
+    "29.281",
+    "38.415",
+    "38.414",
+    "23.527",
+    "23.502:4.4",
+    "23.501:5.8"
+   ],
+   "tests": [
+    "33.513"
+   ],
+   "other": "captures of two independent implementations; broken requests sent to them on purpose; 23.502 4.4 as expected flows"
+  },
+  {
+   "id": "ngap",
+   "title": "Between the radio network and the core",
+   "why": "Carries NAS and creates the tunnels of the previous one. No official protocol test exists.",
+   "specs": [
+    "38.410",
+    "38.411",
+    "38.412",
+    "38.413",
+    "29.413"
+   ],
+   "tests": [],
+   "other": "captures of two independent implementations; 23.502 4.2 and 4.3 as expected flows"
+  },
+  {
+   "id": "service-base",
+   "title": "How core functions talk: HTTP, discovery, common types",
+   "why": "Cited by almost every core service; written before them.",
+   "specs": [
+    "29.500",
+    "29.501",
+    "29.510",
+    "29.524",
+    "29.570",
+    "29.571",
+    "29.573",
+    "29.641",
+    "23.003:28"
+   ],
+   "tests": [
+    "33.517",
+    "33.518"
+   ],
+   "other": "captures of two independent implementations; the OpenAPI files as an independent check of formats"
+  },
+  {
+   "id": "core-services",
+   "title": "Core functions, and the procedures from end to end",
+   "why": "Closes the loop: one session crosses all the packages before it.",
+   "specs": [
+    "23.501",
+    "23.502",
+    "23.008",
+    "29.502",
+    "29.503",
+    "29.504",
+    "29.505",
+    "29.509",
+    "29.511",
+    "29.518",
+    "29.526",
+    "29.531",
+    "29.536",
+    "29.561",
+    "29.564",
+    "29.598",
+    "29.673",
+    "29.675"
+   ],
+   "tests": [
+    "33.512",
+    "33.514",
+    "33.515",
+    "33.516",
+    "33.530",
+    "33.326"
+   ],
+   "other": "captures of two independent implementations; one capture of a whole registration and session, held against every rule of the library"
+  },
+  {
+   "id": "security",
+   "title": "Security architecture",
+   "why": "Cited by most specifications. Its clauses are written earlier when a package needs them; this finishes the rest.",
+   "specs": [
+    "33.501",
+    "33.210",
+    "33.310",
+    "33.220",
+    "33.535",
+    "29.535",
+    "29.309",
+    "33.102",
+    "35\\..*"
+   ],
+   "tests": [
+    "33.117",
+    "33.511",
+    "33.523",
+    "33.527",
+    "33.537"
+   ],
+   "other": "test vectors published with the algorithms (35.207, 35.232 and others)"
+  },
+  {
+   "id": "idle",
+   "title": "The phone chooses a network and a cell",
+   "why": "Needs the registration states of NAS.",
+   "specs": [
+    "38.304",
+    "23.122"
+   ],
+   "tests": [
+    "38.523-1:6",
+    "38.523-1:11.7",
+    "38.523-1:9.4"
+   ],
+   "other": ""
+  },
+  {
+   "id": "mac-phy",
+   "title": "Scheduling, random access, physical procedures",
+   "why": "Many tests, but formulas and radio timing that no other package has.",
+   "specs": [
+    "38.321",
+    "38.201",
+    "38.202",
+    "38.211",
+    "38.212",
+    "38.213",
+    "38.214",
+    "38.215",
+    "37.213"
+   ],
+   "tests": [
+    "38.523-1:7.1.1"
+   ],
+   "other": ""
+  },
+  {
+   "id": "rrc",
+   "title": "Radio resource control",
+   "why": "The largest radio text: it configures every layer above, which are then known.",
+   "specs": [
+    "38.331",
+    "38.300",
+    "38.306",
+    "38.314",
+    "37.320"
+   ],
+   "tests": [
+    "38.523-1:8.1",
+    "38.523-1:11.3"
+   ],
+   "other": ""
+  },
+  {
+   "id": "ran-split",
+   "title": "Inside the radio network: F1, E1, Xn",
+   "why": "Carries RRC containers. No official protocol test exists.",
+   "specs": [
+    "38.401",
+    "38.42\\d",
+    "38.46\\d",
+    "38.47\\d",
+    "37.4[678]\\d",
+    "38.340"
+   ],
+   "tests": [],
+   "other": "captures of two independent implementations; 38.401 procedures as expected flows"
+  },
+  {
+   "id": "policy-charging",
+   "title": "Policies, quality of service, charging",
+   "why": "Builds on sessions and core services.",
+   "specs": [
+    "23.503",
+    "24.526",
+    "29.507",
+    "29.508",
+    "29.512",
+    "29.513",
+    "29.514",
+    "29.519",
+    "29.521",
+    "29.523",
+    "29.525",
+    "29.534",
+    "29.543",
+    "29.551",
+    "29.554",
+    "29.594",
+    "32.2[4-9]\\d",
+    "28.20[12]"
+   ],
+   "tests": [
+    "33.528"
+   ],
+   "other": "captures of two independent implementations; 23.502 4.16 as expected flows"
+  },
+  {
+   "id": "lte-nsa",
+   "title": "LTE and its use with 5G",
+   "why": "Reuses the shape of the 5G packages.",
+   "specs": [
+    "36\\..*",
+    "37.340",
+    "24.301",
+    "24.008",
+    "23.401",
+    "29.274",
+    "29.272",
+    "29.303",
+    "29.674",
+    "33.401",
+    "23.216",
+    "23.272",
+    "23.632",
+    "29.562",
+    "29.563",
+    "23.501:5.17",
+    "23.502:4.11"
+   ],
+   "tests": [
+    "38.523-1:8.2",
+    "38.523-1:9.3",
+    "38.523-1:10.2",
+    "38.523-1:11.1",
+    "38.523-1:11.2"
+   ],
+   "other": ""
+  },
+  {
+   "id": "ims-voice",
+   "title": "Voice, IMS and media",
+   "why": "An application above the session.",
+   "specs": [
+    "23.003",
+    "23.218",
+    "23.228",
+    "23.380",
+    "23.392",
+    "24.1[678]\\d",
+    "24.196",
+    "24.2[23]\\d",
+    "24.275",
+    "24.323",
+    "24.341",
+    "24.39\\d",
+    "24.417",
+    "24.424",
+    "24.6\\d\\d",
+    "29.16\\d",
+    "29.17\\d",
+    "29.2[123]\\d",
+    "29.292",
+    "29.3[23]\\d",
+    "29.392",
+    "33.328",
+    "26\\..*"
+   ],
+   "tests": [
+    "34.229-5",
+    "33.226",
+    "38.523-1:11.4",
+    "38.523-1:11.5",
+    "38.523-1:11.6"
+   ],
+   "other": ""
+  },
+  {
+   "id": "sms",
+   "title": "Short messages and cell broadcast",
+   "why": "Small, above NAS and core services.",
+   "specs": [
+    "23.038",
+    "23.040",
+    "23.041",
+    "23.042",
+    "23.142",
+    "23.540",
+    "24.011",
+    "24.080",
+    "29.338",
+    "29.540",
+    "29.541",
+    "29.542",
+    "29.577",
+    "29.578",
+    "29.579"
+   ],
+   "tests": [
+    "33.529"
+   ],
+   "other": ""
+  },
+  {
+   "id": "other-access",
+   "title": "Wi-Fi, fixed lines, several accesses at once",
+   "why": "Same procedures over other links.",
+   "specs": [
+    "24.502",
+    "24.193",
+    "23.316",
+    "23.402",
+    "24.302",
+    "24.305",
+    "24.368",
+    "29.273",
+    "33.402",
+    "23.501:5.5",
+    "23.501:5.32",
+    "23.502:4.12",
+    "23.502:4.12a",
+    "23.502:4.12b"
+   ],
+   "tests": [
+    "33.520",
+    "38.523-1:9.2",
+    "38.523-1:10.3",
+    "38.523-1:10.4",
+    "38.523-1:10.5",
+    "38.523-1:10.6",
+    "38.523-1:11.8",
+    "38.523-1:11.9"
+   ],
+   "other": ""
+  },
+  {
+   "id": "direct",
+   "title": "Phone to phone and vehicles",
+   "why": "Extends RRC and MAC.",
+   "specs": [
+    "23.304",
+    "24.554",
+    "24.555",
+    "23.287",
+    "24.587",
+    "24.588",
+    "29.553",
+    "29.555",
+    "29.557",
+    "29.559",
+    "33.185",
+    "33.503",
+    "33.536",
+    "38.351",
+    "38.331:5.8",
+    "38.331:6.6",
+    "38.331:9.3"
+   ],
+   "tests": [
+    "38.523-1:12",
+    "38.523-1:13"
+   ],
+   "other": ""
+  },
+  {
+   "id": "broadcast",
+   "title": "Multicast and broadcast",
+   "why": "Extends RRC, sessions and core services.",
+   "specs": [
+    "23.247",
+    "24.575",
+    "29.116",
+    "29.532",
+    "29.537",
+    "29.580",
+    "29.581",
+    "38.331:5.9",
+    "38.331:5.10"
+   ],
+   "tests": [
+    "38.523-1:14"
+   ],
+   "other": ""
+  },
+  {
+   "id": "location",
+   "title": "Positioning",
+   "why": "Its own protocols, beside the others.",
+   "specs": [
+    "23.273",
+    "23.586",
+    "24.171",
+    "24.514",
+    "24.57[1278]",
+    "29.515",
+    "29.572",
+    "29.586",
+    "33.533",
+    "37.355",
+    "38.305",
+    "38.355",
+    "38.455"
+   ],
+   "tests": [
+    "37.571-2"
+   ],
+   "other": ""
+  },
+  {
+   "id": "management",
+   "title": "Management of the network",
+   "why": "Few links with the protocols above.",
+   "specs": [
+    "28\\..*",
+    "32\\..*"
+   ],
+   "tests": [
+    "33.526"
+   ],
+   "other": ""
+  },
+  {
+   "id": "sim",
+   "title": "The SIM card",
+   "why": "Its own tests, for another object.",
+   "specs": [
+    "31\\..*",
+    "21.111"
+   ],
+   "tests": [
+    "31.121",
+    "31.124"
+   ],
+   "other": ""
+  },
+  {
+   "id": "services",
+   "title": "Services for applications, analytics, lawful interception, and the rest",
+   "why": "Whatever nothing above depends on.",
+   "specs": [
+    ".*"
+   ],
+   "tests": [
+    "33.519",
+    "33.521"
+   ],
+   "other": ""
+  }
+ ]
+}
