@@ -94,31 +94,31 @@ abbrev announcedFieldsPresent : Rule SessionFrameSent where
   broken_ok := by decide +kernel
 def announcedFieldsPresent.watch : Watch announcedFieldsPresent where read := observe sessionFramesSent
 
-/-- After these fields come at most 3 octets of padding, so that the length of the frame is n times 4, minus 2 octets. -/
+/-- After these fields come at most 3 octets of padding, when no bit that this version calls spare is set and no flags octet is unknown: otherwise a future extension can stand before the padding. -/
 abbrev framePadding : Rule SessionFrameSent where
   sources := [⟨"38.415", "5.5.3.5"⟩, ⟨"38.415", "5.5.1"⟩, ⟨"38.415", "5.5.2.1"⟩, ⟨"38.415", "5.5.2.2"⟩]
   strength := .must
   actors := ["GTP-U entity", "NG-RAN node", "UPF"]
-  applies x := x.frame.fields.isSome = true ∧ x.frame.type ≤ 1 ∧ x.frame.has [.flagsExtension] = false
-  demands x := x.frame.length % 4 = 2 ∧ x.frame.rest.length ≤ 3
+  applies x := x.frame.fields.isSome = true ∧ x.frame.type ≤ 1 ∧ x.frame.has [.flagsExtension] = false ∧ (∀ n ∈ x.frame.spares, n = 0)
+  demands x := x.frame.rest.length ≤ 3
   respected := fullUplink
   broken := { kind := .upf, frame := frameOf [0, 5, 0, 0, 0, 0] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def framePadding.watch : Watch framePadding where read := observe sessionFramesSent
 
-/-- With a future extension too, padding included, the length of the frame is n times 4, minus 2 octets. -/
-abbrev extendedFrameLength : Rule SessionFrameSent where
-  sources := [⟨"38.415", "5.5.3.5"⟩]
+/-- With its padding, and with a future extension if there is one, the length of the frame is n times 4, minus 2 octets. -/
+abbrev frameLengthWithPadding : Rule SessionFrameSent where
+  sources := [⟨"38.415", "5.5.3.5"⟩, ⟨"38.415", "5.5.2.1"⟩, ⟨"38.415", "5.5.2.2"⟩]
   strength := .must
   actors := ["GTP-U entity", "NG-RAN node", "UPF"]
-  applies x := x.frame.fields.isSome = true ∧ x.frame.type ≤ 1 ∧ x.frame.has [.flagsExtension] = true
+  applies x := x.frame.fields.isSome = true ∧ x.frame.type ≤ 1
   demands x := x.frame.length % 4 = 2
   respected := { kind := .gnb, frame := frameOf [0x10, 0x45, 0x80, 1, 9, 0] }
   broken := { kind := .gnb, frame := frameOf [0x10, 0x45, 0x80, 1, 9] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def extendedFrameLength.watch : Watch extendedFrameLength where read := observe sessionFramesSent
+def frameLengthWithPadding.watch : Watch frameLengthWithPadding where read := observe sessionFramesSent
 
 /-- The New IE Flags are there only if at least one new element is: a flag of the first octet or of an extension octet, other than the bit 7, is 1. -/
 abbrev newFlagsOnlyIfNeeded : Rule SessionFrameSent where
@@ -592,28 +592,28 @@ abbrev duplicatesEliminated : Rule DuplicatePacket where
   broken_ok := by decide +kernel
 def duplicatesEliminated.watch : Watch duplicatesEliminated where read := observe duplicatePackets
 
-/-- What a NG-RAN node uses to determine the PDCP COUNT of a packet of an MBS QoS flow. `received`: the DL MBS QFI Sequence Number that came with the packet. `numberUsed`: the one from which it starts, before what 38.300 makes of it: the COUNT itself is not told.
+/-- What a NG-RAN node uses to determine the PDCP COUNT of a packet of an MBS QoS flow. `received`: the DL MBS QFI Sequence Number that came with the packet. `usedForCount`: the one from which it starts, before what 38.300 makes of it: the COUNT itself is not told.
 From: 38.415 5.4.1.1 -/
-structure MbsCount where
+structure MbsNumberUse where
   received : Nat
-  numberUsed : Nat
+  usedForCount : Nat
 deriving DecidableEq
-def mbsCounts (s : GtpuStep) : List MbsCount := match s.act, s.brought with
+def mbsNumbersUsed (s : GtpuStep) : List MbsNumberUse := match s.act, s.brought with
   | .countsFrom n, some m => if s.start.config.kind.isNgRan then ((m.message.sessionFrame.bind (·.field .dlMbsQfiSequenceNumber)).map (⟨·, n⟩)).toList else []
   | _, _ => []
 
 /-- The NG-RAN uses the DL MBS QFI Sequence Number received to determine the PDCP COUNT of the packet over the radio. -/
-abbrev usesMbsNumber : Rule MbsCount where
+abbrev usesMbsNumber : Rule MbsNumberUse where
   sources := [⟨"38.415", "5.4.1.1"⟩]
   strength := .must
   actors := ["GTP-U entity", "NG-RAN node"]
   applies _ := True
-  demands x := x.numberUsed = x.received
+  demands x := x.usedForCount = x.received
   respected := ⟨8, 8⟩
   broken := ⟨8, 9⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def usesMbsNumber.watch : Watch usesMbsNumber where read := observe mbsCounts
+def usesMbsNumber.watch : Watch usesMbsNumber where read := observe mbsNumbersUsed
 
 /-- A DL PDU SESSION INFORMATION frame that a NG-RAN node receives and a peer NG-RAN node needs, or not. `propagated`: the node sends the same information on to it.
 From: 38.415 5.4.1.1 -/

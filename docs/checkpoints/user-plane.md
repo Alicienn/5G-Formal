@@ -74,3 +74,12 @@ The 8 refused rules are repaired, and the 20 missing demands sorted. No type or 
   - 38.414 5.2, GTP-U used over NG-U: the vocabulary has no event for user data sent without GTP-U.
   - 38.415 4.1: the reader of events finds a frame only in its extension header, so the rule could not be broken.
 - The NAS clauses are not read again now: their vocabulary grows with the next slice, and the reading would lapse.
+
+### Reading of the repairs, 2026-12-29
+
+Opus 5.5, new session, the 7 clauses that a repair touched or that had no reading: **$2.11**. All 7 planted errors caught, 4.3.1 of 29.281 included, which now has a valid reading. 69 of 71 pairs accepted, 6 demands said missing.
+
+- `framePadding` refused, rightly: it allowed at most 3 octets after the known fields, and forbade so the future extension of a later version. An earlier reader had accepted it in three other clauses. It is now two rules, one for the length of every frame, one for the padding of a frame that announces nothing unknown.
+- `usesMbsNumber` refused again: its names still let the reader take the sequence number for the PDCP COUNT. Renamed.
+- Of the 6 missing demands, 3 come from these two rules, and 3 are not stated: the permission to start the procedure whenever there are packets to transfer (5.4.1.1 and 5.4.2.1), and both RFCs rather than one of them for joining a group.
+- 5.4.1.1, 5.5.2.1, 5.5.2.2 and 5.5.3.5 of 38.415, and 5.5.1, must be read again.

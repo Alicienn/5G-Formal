@@ -4,7 +4,7 @@
   "proved": 1810,
   "seen": 35,
   "contradicted": 1,
-  "reader": 729,
+  "reader": 751,
   "confirmed": 35
  },
  "later": {
@@ -10209,8 +10209,8 @@
    "status": "in progress",
    "clauses": 82,
    "todo": 0,
-   "written": 11,
-   "checked": 71,
+   "written": 8,
+   "checked": 74,
    "confirmed": 0,
    "out": 0,
    "words": 15549,
@@ -10445,7 +10445,7 @@
       ]
      ],
      [
-      "The outer destination address of packets actually sent on a multicast tunnel shall be in the RFC 4607 range; the accepted item checks only the address configured for the tunnel."
+      "The RNC, eNodeB or gNB shall join the multicast group as specified by both RFC 4604 and RFC 4607; no accepted item requires following both rather than either."
      ]
     ],
     [
@@ -10469,7 +10469,7 @@
     ],
     [
      "4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Gtpu.deliversInSequence",
@@ -10648,7 +10648,7 @@
     ],
     [
      "4.4.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Gtpu.markerGoesToTheTunnelsPort",
@@ -10663,9 +10663,7 @@
        "checked"
       ]
      ],
-     [
-      "The End Marker's UDP destination port shall be that of its tunnel; only 2152 is checked, not the tunnel's own port."
-     ]
+     []
     ],
     [
      "4.4.2.7",
@@ -11575,7 +11573,7 @@
     ],
     [
      "7.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Gtpu.mandatoryElementsPresent",
@@ -11602,9 +11600,7 @@
        "checked"
       ]
      ],
-     [
-      "An entity that does not support Tunnel Status shall not send it (the text allows it only to an entity that supports the message); no item objects to such a sending."
-     ]
+     []
     ],
     [
      "8.1",
@@ -25391,8 +25387,8 @@
    "status": "in progress",
    "clauses": 53,
    "todo": 0,
-   "written": 4,
-   "checked": 49,
+   "written": 7,
+   "checked": 46,
    "confirmed": 0,
    "out": 0,
    "words": 6271,
@@ -25478,7 +25474,8 @@
       ]
      ],
      [
-      "No accepted item states that the NG-RAN shall use the received DL MBS QFI Sequence Number to determine the PDCP COUNT as TS 38.300 specifies (equal to it when one QoS flow maps to the MRB)."
+      "The NG-RAN shall use the received DL MBS QFI Sequence Number to determine the PDCP COUNT as TS 38.300 specifies (equal to it with one QoS flow per MRB, derived from the sum otherwise); no accepted item states it.",
+      "The procedure may be invoked whenever packets of the PDU Session need to be transferred across the interface instance; no item states this permission."
      ]
     ],
     [
@@ -25547,15 +25544,12 @@
       ]
      ],
      [
-      "No accepted item allows the UL frame to include QMP, DL Sending Time Stamp Repeated, DL Received Time Stamp, UL Sending Time Stamp and/or delay results when QoS monitoring is requested for the QFI.",
-      "No accepted item allows the I-UPF to include the N3/N9 Delay Ind., N3/N9 Delay Result and UL/DL delay results when N3/N9 delay reporting is requested.",
-      "No item objects when the I-UPF includes UL or DL delay results that it did not receive from the RAN.",
-      "No accepted item allows the UL frame to include UL and/or DL Available Bitrate when bitrate monitoring is requested."
+      "The procedure may be invoked whenever packets of the PDU Session need to be transferred across the interface instance; no item states this permission."
      ]
     ],
     [
      "5.5.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.Gtpu.framePadding",
@@ -25578,10 +25572,14 @@
     ],
     [
      "5.5.2.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.Gtpu.announcedFieldsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Gtpu.frameLengthWithPadding",
        "checked"
       ],
       [
@@ -25597,10 +25595,14 @@
     ],
     [
      "5.5.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Gtpu.announcedFieldsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Gtpu.frameLengthWithPadding",
        "checked"
       ],
       [
@@ -25675,7 +25677,7 @@
      "written",
      [
       [
-       "FiveG.Gtpu.extendedFrameLength",
+       "FiveG.Gtpu.frameLengthWithPadding",
        "checked"
       ],
       [
@@ -25684,7 +25686,8 @@
       ]
      ],
      [
-      "No item checks that, when a Future Extension is present, the padding is added after it and the length is still 4n-2 octets: the padding items leave out frames with extension flags."
+      "Padding is 0 to 3 octets; no accepted item limits the padding length.",
+      "If there is a future extension, padding should be added after it; no item states this order."
      ]
     ],
     [
