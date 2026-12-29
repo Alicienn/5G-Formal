@@ -7,6 +7,7 @@ Read `README.md`. Then:
 - Before you write anything about a clause, run `python tools/find.py --clause <ts> <clause>`; before you define a type, `python tools/find.py <name>`. Reuse the Lean object that exists if it says what your clause says. If not, define another and document it as the README says.
 - When a clause ties an action to a condition, ask also what it excludes. If the text leaves no other occasion for the action, write the rule that objects when it is done without one. If another reason stays possible, write no such rule.
 - A rule cites every clause whose demand it states, or part of it: a reader is shown only the rules that cite the clause.
+- Before you write Lean, read `docs/writing.md`.
 - Read with `tools/spec.py`, not the raw JSON: it is far shorter. Read a whole procedure or table, and open the clauses it cites.
 - Never edit `specs/`, `status/` or `dashboard/index.html` by hand: use the tools.
 - A review goes to a new agent with exactly the prompt printed by `tools/review.py packet`, nothing added. Never review rules you wrote, never open `.cache/keys/`, never write the answers yourself.
@@ -15,4 +16,4 @@ Read `README.md`. Then:
 - Work follows `plan/packages.json`, in order (`python tools/plan.py show`); `docs/plan.md` says how a package ends. A clause of a later package may be written early when a rule needs it.
 - Never open a conformance test or a specification `reserved` in the plan while writing or reviewing rules: they check the rules afterwards. Only the agent who translates tests at a checkpoint reads them.
 - Everything in the repository is in English.
-- Before a commit: `python tools/verify.py --check`, `python tools/status.py check`, `python tools/dashboard.py --check`, `python tests/test_tools.py`, `python tests/test_evidence.py`, `python tests/test_find.py`, `python tests/test_plan.py`, `python tests/test_checkpoint.py`, `python tools/checkpoint.py check`.
+- Before a commit: `python tools/check.py` runs every check. Commit only if it exits with 0.
