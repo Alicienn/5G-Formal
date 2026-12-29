@@ -139,7 +139,7 @@ deriving DecidableEq
 
 /-- A message of NGAP. `criticality`: what the message gives to some of its IEs, by name; optional.
 From: 38.413 9.2
-Differs: FiveG.Diameter.Message, FiveG.Http.Message and FiveG.Pfcp.Message, the messages of other protocols, with other contents -/
+Differs: FiveG.Diameter.Message, FiveG.Http.Message, FiveG.Pfcp.Message and FiveG.Nas.Message, the messages of other protocols, with other contents -/
 structure Message where
   name : String
   ies : List Ie := []
@@ -165,7 +165,7 @@ def causes (name : String) (flows : List (Nat × String)) : Ie := list name (flo
 /-- Something that happens in a node, about a PDU session, a QoS flow of it, both or none. `what`: which act it is. `yes`: it happens, or it does not. The rest are its details.
 Never write one directly: use the functions `Act....` below.
 From: none, a notation for what no message shows
-Differs: FiveG.NrRlc.Act, what an RLC entity does: it has the acts of RLC as cases -/
+Differs: FiveG.NrRlc.Act, what an RLC entity does: it has the acts of RLC as cases; FiveG.Nas.Act, what a UE or an AMF does in NAS, said by a verb and one value: here an act can carry information elements, sessions and flows -/
 structure Act where
   what : String
   session : Option Nat := none

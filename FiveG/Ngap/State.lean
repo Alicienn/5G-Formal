@@ -250,14 +250,15 @@ def UeView.receive (u : UeView) (n : Nat) (source target : String) (m : Message)
     nas := if m.name == initialUe || m.name == uplinkNas then match octetsIn m.ies "NAS-PDU" with | some o => u.nas.erase o | none => u.nas else u.nas }
 
 /-- What an event says, once read.
-From: none, a view of a course of events -/
+From: none, a view of a course of events
+Differs: FiveG.Nas.Said, the same idea for NAS, a tuple of its own messages and acts -/
 inductive Said where
   | message (source target : String) (m : Message)
   | act (node : String) (a : Act)
 
 /-- An event with what was known before it and what is known after.
 From: none, a view of a course of events
-Differs: FiveG.NrPdcp.Moment, the same idea for the state of a PDCP entity -/
+Differs: FiveG.NrPdcp.Moment, the same idea for the state of a PDCP entity; FiveG.Nas.Moment, the same idea for the state of a UE or an AMF in NAS -/
 structure Moment where
   number : Nat
   ue : Nat
