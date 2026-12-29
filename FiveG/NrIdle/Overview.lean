@@ -9,7 +9,7 @@ open FiveG.Nas
 
 /-- When the UE is switched on, NAS selects a PLMN or an SNPN. -/
 abbrev networkSelectedAtSwitchOn : Rule (IdleDeed [selectsNetwork]) where
-  sources := [⟨"38.304", "4.1"⟩]
+  sources := [⟨"38.304", "4.1"⟩, ⟨"23.122", "2"⟩]
   strength := .must
   actors := ["NAS"]
   applies x := x.is switchedOn
@@ -59,12 +59,12 @@ abbrev ratsMayBeSet : Rule (IdleDeed [setsAssociatedRats]) where
   broken_ok := by decide +kernel
 def ratsMayBeSet.watch : Watch ratsMayBeSet where read := occasions [setsAssociatedRats]
 
-/-- If necessary, the UE registers its presence in the tracking area of the chosen cell by a NAS registration procedure. -/
+/-- If necessary, the UE registers its presence in the tracking area of the chosen cell by a NAS registration procedure. In eCall inactive state it does not. -/
 abbrev registersInChosenCell : Rule (IdleDeed [registers]) where
-  sources := [⟨"38.304", "4.1"⟩]
+  sources := [⟨"38.304", "4.1"⟩, ⟨"23.122", "2"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is cellChosen ∧ x.is registrationNecessary ∧ ¬ x.is onlyServicesWithoutRegistration
+  applies x := x.is cellChosen ∧ x.is registrationNecessary ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is eCallInactive
   demands x := x.done = true
   respected := { deed := registers, known := [cellChosen, registrationNecessary] }
   broken := { deed := registers, done := false, known := [cellChosen, registrationNecessary] }
@@ -72,12 +72,12 @@ abbrev registersInChosenCell : Rule (IdleDeed [registers]) where
   broken_ok := by decide +kernel
 def registersInChosenCell.watch : Watch registersInChosenCell where read := occasions [registers]
 
-/-- The UE performs location registration when it has reselected onto a cell that does not belong to a tracking area to which it is registered. -/
+/-- The UE performs location registration when it has reselected onto a cell that does not belong to a tracking area to which it is registered. In eCall inactive state it does not. -/
 abbrev registersOutsideAreas : Rule (IdleDeed [registers]) where
-  sources := [⟨"38.304", "4.1"⟩]
+  sources := [⟨"38.304", "4.1"⟩, ⟨"23.122", "2"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is cellReselected ∧ ¬ x.is inTaiList ∧ ¬ x.is onlyServicesWithoutRegistration
+  applies x := x.is cellReselected ∧ ¬ x.is inTaiList ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is eCallInactive
   demands x := x.done = true
   respected := { deed := registers, known := [cellReselected] }
   broken := { deed := registers, done := false, known := [cellReselected] }
@@ -87,7 +87,7 @@ def registersOutsideAreas.watch : Watch registersOutsideAreas where read := occa
 
 /-- A UE that is only capable of services that need no registration does not register. -/
 abbrev noRegistrationWithoutNeed : Rule (IdleDeed [registers]) where
-  sources := [⟨"38.304", "4.1"⟩]
+  sources := [⟨"38.304", "4.1"⟩, ⟨"23.122", "2"⟩, ⟨"23.122", "4.4.3.0"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is onlyServicesWithoutRegistration
@@ -100,7 +100,7 @@ def noRegistrationWithoutNeed.watch : Watch noRegistrationWithoutNeed where read
 
 /-- When the location registration succeeds, the selected PLMN or SNPN becomes the registered one. -/
 abbrev selectedBecomesRegistered : Rule (IdleDeed [takesSelectedAsRegistered]) where
-  sources := [⟨"38.304", "4.1"⟩]
+  sources := [⟨"38.304", "4.1"⟩, ⟨"23.122", "4.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (registrationSucceeds .gpp)
@@ -178,7 +178,7 @@ def nasMayGiveSlices.watch : Watch nasMayGiveSlices where read := occasions [pro
 
 /-- When the UE loses coverage of the registered PLMN or SNPN: in automatic mode, a new one is selected automatically; in manual mode, the available ones are indicated to the user. -/
 abbrev afterLossOfCoverage : Rule (IdleDeed [selectsNetworkAutomatically, indicatesNetworksToUser]) where
-  sources := [⟨"38.304", "4.1"⟩]
+  sources := [⟨"38.304", "4.1"⟩, ⟨"23.122", "2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is coverageLost ∧ (((x.deed = selectsNetworkAutomatically) ∧ x.is automaticMode) ∨ ((x.deed = indicatesNetworksToUser) ∧ x.is manualMode))
@@ -191,7 +191,7 @@ def afterLossOfCoverage.watch : Watch afterLossOfCoverage where read := occasion
 
 /-- The PLMN or SNPN may be selected automatically or manually. -/
 abbrev automaticOrManual : Rule (IdleDeed [selectsNetworkAutomatically, selectsNetworkManually]) where
-  sources := [⟨"38.304", "5.1"⟩]
+  sources := [⟨"38.304", "5.1"⟩, ⟨"23.122", "2"⟩, ⟨"23.122", "3.1"⟩, ⟨"23.122", "4.4.1"⟩]
   strength := .may
   actors := ["UE"]
   applies _ := True

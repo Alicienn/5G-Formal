@@ -1,0 +1,187 @@
+import FiveG.NetworkSelection.Events
+
+/-! Location registration and emergency calls that fail, and the USAT REFRESH command of type "Steering of Roaming" (23.122 4.4.4, 4.4.6). -/
+namespace FiveG.NetworkSelection
+open FiveG.Nas FiveG.NrIdle
+
+/-! ## Registration without a selected PLMN, emergency calls -/
+
+/-- There is no SIM, authentication failed, or the answer was IMSI unknown in HLR, illegal ME or illegal MS: no PLMN is selected. -/
+def withoutSelectedPlmn (known : List Act) : Bool := known.contains noSim || known.contains refusedForGood
+/-- The registrations that remain possible then. -/
+def limitedRegistration (known : List Act) : Bool := known.contains emergencyAttach || known.contains emergencyInitialRegistration || known.contains rlosAttach
+
+/-- Without a SIM, after an authentication failure, or after the answers IMSI unknown in HLR, illegal ME or illegal MS, there is no selected PLMN: no further registration on any PLMN is attempted until the phone is switched off and on again or a SIM is inserted, except GPRS attach or EPS attach for emergency bearer services, an initial registration for emergency services, or EPS attach for access to RLOS. -/
+abbrev noFurtherRegistration : Rule (IdleDeed [registrationAttempt]) where
+  sources := [⟨"23.122", "4.4.4.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := withoutSelectedPlmn x.known = true
+  demands x := x.done = true → limitedRegistration x.known = true
+  respected := { deed := registrationAttempt, done := false, known := [noSim] }
+  broken := { deed := registrationAttempt, known := [noSim] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noFurtherRegistration.watch : Watch noFurtherRegistration where read := occasions [registrationAttempt]
+
+/-- In these cases, no PLMN selection information is used for the cell selection. -/
+abbrev noSelectionInformation : Rule (IdleDeed [usesSelectionInformation]) where
+  sources := [⟨"23.122", "4.4.4.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := withoutSelectedPlmn x.known = true
+  demands x := x.done = false
+  respected := { deed := usesSelectionInformation, done := false, known := [noSim] }
+  broken := { deed := usesSelectionInformation, known := [noSim] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noSelectionInformation.watch : Watch noSelectionInformation where read := occasions [usesSelectionInformation]
+
+/-- When the phone performs one of these exceptional procedures, the PLMN of the current serving cell is temporarily considered as the selected PLMN. -/
+abbrev servingPlmnIsSelected : Rule (IdleDeed [takesServingAsSelected]) where
+  sources := [⟨"23.122", "4.4.4.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := withoutSelectedPlmn x.known = true ∧ limitedRegistration x.known = true
+  demands x := x.done = true
+  respected := { deed := takesServingAsSelected, known := [noSim, emergencyAttach] }
+  broken := { deed := takesServingAsSelected, done := false, known := [noSim, emergencyAttach] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def servingPlmnIsSelected.watch : Watch servingPlmnIsSelected where read := occasions [takesServingAsSelected]
+
+/-- A multi mode phone that also supports 3GPP2 access technology may fall back to 3GPP2 mode if no SIM is inserted. -/
+abbrev fallsBackTo3gpp2 : Rule (IdleDeed [goesTo3gpp2]) where
+  sources := [⟨"23.122", "4.4.4.1"⟩]
+  strength := .may
+  actors := ["MS", "UE"]
+  applies x := x.is supports3gpp2 ∧ x.is noSim
+  demands x := x.done = true
+  respected := { deed := goesTo3gpp2, known := [supports3gpp2, noSim] }
+  broken := { deed := goesTo3gpp2, done := false, known := [supports3gpp2, noSim] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def fallsBackTo3gpp2.watch : Watch fallsBackTo3gpp2 where read := occasions [goesTo3gpp2]
+
+/-- If the phone needs to make an IMS emergency call and determines that the attempt cannot be completed successfully in the PLMN/access technology combination, it adds the combination to the "PLMN/access technology combinations with emergency call failure". -/
+abbrev failedEmergencyListed : Rule (IdleDeed [addsTo emergencyFailures]) where
+  sources := [⟨"23.122", "4.4.4.2"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is emergencyAttemptFails
+  demands x := x.done = true
+  respected := { deed := addsTo emergencyFailures, known := [emergencyAttemptFails] }
+  broken := { deed := addsTo emergencyFailures, done := false, known := [emergencyAttemptFails] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def failedEmergencyListed.watch : Watch failedEmergencyListed where read := occasions [addsTo emergencyFailures]
+
+/-- While it needs to make an emergency call, the phone finds a suitable or acceptable cell by excluding the cells of the combinations in this list. -/
+abbrev failedEmergencyExcluded : Rule (IdleDeed [selectsCellForEmergency]) where
+  sources := [⟨"23.122", "4.4.4.2"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is needsEmergencyCall ∧ x.is cellInEmergencyFailures
+  demands x := x.done = false
+  respected := { deed := selectsCellForEmergency, done := false, known := [needsEmergencyCall, cellInEmergencyFailures] }
+  broken := { deed := selectsCellForEmergency, known := [needsEmergencyCall, cellInEmergencyFailures] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def failedEmergencyExcluded.watch : Watch failedEmergencyExcluded where read := occasions [selectsCellForEmergency]
+
+/-- The phone deletes all entries of this list if it detects that only cells of the combinations in it are available while it needs to make the call, or that the call is no longer needed or is terminated. -/
+abbrev emergencyFailuresDeleted : Rule (IdleDeed [deletes emergencyFailures]) where
+  sources := [⟨"23.122", "4.4.4.2"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := (x.is onlyFailedAvailable ∧ x.is needsEmergencyCall) ∨ x.is emergencyCallOver
+  demands x := x.done = true
+  respected := { deed := deletes emergencyFailures, known := [emergencyCallOver] }
+  broken := { deed := deletes emergencyFailures, done := false, known := [emergencyCallOver] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def emergencyFailuresDeleted.watch : Watch emergencyFailuresDeleted where read := occasions [deletes emergencyFailures]
+
+def abnormalScenario : List Event :=
+  story 1 "ue 1" [(.fact, isUe), (.fact, noSim), (.omission, registrationAttempt)] ++
+  story 4 "ue 2" [(.fact, isUe), (.fact, noSim), (.omission, usesSelectionInformation)] ++
+  story 7 "ue 3" [(.fact, isUe), (.fact, noSim), (.fact, emergencyAttach), (.deed, takesServingAsSelected)] ++
+  story 11 "ue 4" [(.fact, isUe), (.fact, supports3gpp2), (.fact, noSim), (.deed, goesTo3gpp2)] ++
+  story 15 "ue 5" [(.fact, isUe), (.cause, emergencyAttemptFails), (.deed, addsTo emergencyFailures)] ++
+  story 18 "ue 6" [(.fact, isUe), (.fact, needsEmergencyCall), (.fact, cellInEmergencyFailures), (.omission, selectsCellForEmergency)] ++
+  story 22 "ue 7" [(.fact, isUe), (.cause, emergencyCallOver), (.deed, deletes emergencyFailures)]
+
+def abnormalSubject : Subject where
+  title := "23.122: registration without a selected PLMN, emergency calls"
+  members := [⟨noFurtherRegistration.watch⟩, ⟨noSelectionInformation.watch⟩, ⟨servingPlmnIsSelected.watch⟩, ⟨fallsBackTo3gpp2.watch⟩,
+    ⟨failedEmergencyListed.watch⟩, ⟨failedEmergencyExcluded.watch⟩, ⟨emergencyFailuresDeleted.watch⟩]
+  scenario := abnormalScenario
+  together := Or.inr (by decide +kernel)
+
+/-! ## Steering of roaming by USAT REFRESH -/
+
+/-- On a USAT REFRESH command of type "Steering of Roaming", the phone replaces the highest priority entries of the Operator Controlled PLMN Selector stored in the ME with the list provided, if any, and the SOR-CMCI in the ME with the one provided, if any. -/
+abbrev refreshReplaces : Rule (IdleDeed [replacesOperatorEntries, replacesCmci]) where
+  sources := [⟨"23.122", "4.4.6"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is steeringRefresh ∧ ((x.deed = replacesOperatorEntries ∧ x.is refreshHasList) ∨ (x.deed = replacesCmci ∧ x.is refreshHasCmci))
+  demands x := x.done = true
+  respected := { deed := replacesOperatorEntries, known := [steeringRefresh, refreshHasList] }
+  broken := { deed := replacesOperatorEntries, done := false, known := [steeringRefresh, refreshHasList] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def refreshReplaces.watch : Watch refreshReplaces where read := occasions [replacesOperatorEntries, replacesCmci]
+
+/-- It deletes the PLMNs of this list from the "forbidden PLMNs" and the "forbidden PLMNs for GPRS service", in the SIM and in the memory of the ME, and from the "PLMNs with associated access technology restrictions". -/
+abbrev refreshCleansLists : Rule (IdleDeed [removesFrom forbiddenPlmns, removesFrom forbiddenForGprs, removesFrom restrictedTechnologies, removesFrom forbiddenExtension]) where
+  sources := [⟨"23.122", "4.4.6"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is steeringRefresh ∧ x.is refreshHasList ∧ x.is presentInList
+  demands x := x.done = true
+  respected := { deed := removesFrom forbiddenPlmns, known := [steeringRefresh, refreshHasList, presentInList] }
+  broken := { deed := removesFrom forbiddenPlmns, done := false, known := [steeringRefresh, refreshHasList, presentInList] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def refreshCleansLists.watch : Watch refreshCleansLists where read := occasions [removesFrom forbiddenPlmns, removesFrom forbiddenForGprs, removesFrom restrictedTechnologies, removesFrom forbiddenExtension]
+
+/-- It takes the new information into account in subsequent attempts to access a higher priority PLMN, and attempts to obtain service on one as if timer T had expired. -/
+abbrev refreshActs : Rule (IdleDeed [usesSteeringInformation, periodicSearchNow]) where
+  sources := [⟨"23.122", "4.4.6"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is steeringRefresh
+  demands x := x.done = true
+  respected := { deed := usesSteeringInformation, known := [steeringRefresh] }
+  broken := { deed := usesSteeringInformation, done := false, known := [steeringRefresh] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def refreshActs.watch : Watch refreshActs where read := occasions [usesSteeringInformation, periodicSearchNow]
+
+/-- The network operator should avoid repeatedly using steering of roaming of a particular phone. -/
+abbrev steeringNotRepeated : Rule (IdleDeed [repeatsSteering]) where
+  sources := [⟨"23.122", "4.4.6"⟩]
+  strength := .should
+  actors := ["network operator"]
+  applies x := x.is recentlySteered
+  demands x := x.done = false
+  respected := { deed := repeatsSteering, done := false, known := [recentlySteered] }
+  broken := { deed := repeatsSteering, known := [recentlySteered] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def steeringNotRepeated.watch : Watch steeringNotRepeated where read := occasions [repeatsSteering]
+
+def abnormalSecondScenario : List Event :=
+  story 1 "ue 1" [(.fact, isUe), (.fact, refreshHasList), (.cause, steeringRefresh), (.deed, replacesOperatorEntries)] ++
+  story 5 "ue 2" [(.fact, isUe), (.fact, refreshHasList), (.fact, presentInList), (.cause, steeringRefresh), (.deed, removesFrom forbiddenPlmns)] ++
+  story 10 "ue 3" [(.fact, isUe), (.cause, steeringRefresh), (.deed, usesSteeringInformation)] ++
+  story 13 "ue 4" [(.fact, isUe), (.fact, recentlySteered), (.omission, repeatsSteering)]
+
+def abnormalSecondSubject : Subject where
+  title := "23.122: steering of roaming by USAT REFRESH"
+  members := [⟨refreshReplaces.watch⟩, ⟨refreshCleansLists.watch⟩, ⟨refreshActs.watch⟩, ⟨steeringNotRepeated.watch⟩]
+  scenario := abnormalSecondScenario
+  together := Or.inr (by decide +kernel)
+
+end FiveG.NetworkSelection

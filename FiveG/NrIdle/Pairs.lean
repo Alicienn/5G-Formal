@@ -29,8 +29,8 @@ theorem suitableCells_apart_acceptableCells : Apart suitableCells acceptableCell
 theorem suitableCells_apart_exemptedForEmergencyCalls : Apart suitableCells exemptedForEmergencyCalls := ⟨fun _ h k => suitable_is_not_acceptable (h.2.symm.trans k.2.1)⟩
 theorem barredFrequencyExcluded_apart_maySelectSameFrequency : Apart barredFrequencyExcluded maySelectSameFrequency := ⟨fun _ h k => Bool.noConfusion (h.symm.trans k)⟩
 theorem mayChooseMrOrLr_apart_usesLrWhenRelaxed : Apart mayChooseMrOrLr usesLrWhenRelaxed := ⟨fun _ h k => h k⟩
-theorem noRegistrationWithoutNeed_apart_registersInChosenCell : Apart noRegistrationWithoutNeed registersInChosenCell := ⟨fun _ h k => k.2.2 h⟩
-theorem noRegistrationWithoutNeed_apart_registersOutsideAreas : Apart noRegistrationWithoutNeed registersOutsideAreas := ⟨fun _ h k => k.2.2 h⟩
+theorem noRegistrationWithoutNeed_apart_registersInChosenCell : Apart noRegistrationWithoutNeed registersInChosenCell := ⟨fun _ h k => k.2.2.1 h⟩
+theorem noRegistrationWithoutNeed_apart_registersOutsideAreas : Apart noRegistrationWithoutNeed registersOutsideAreas := ⟨fun _ h k => k.2.2.1 h⟩
 theorem stopIsNoStart : stopsOffloadToLr ∉ [relaxesOnMr, offloadsToLr] := by decide +kernel
 theorem lowPowerOnlyThen_apart_offloadingStops : Apart lowPowerOnlyThen offloadingStops := ⟨fun _ h k => stopIsNoStart (k.1 ▸ h.1)⟩
 theorem mayUseLowPower_apart_offloadingStops : Apart mayUseLowPower offloadingStops := ⟨fun _ h k => stopIsNoStart (k.1 ▸ h.1)⟩

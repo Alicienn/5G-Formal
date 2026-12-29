@@ -664,6 +664,8 @@ def configuredForRanging := fact "configured to perform ranging/sidelink positio
 /-! ### Facts: networks, registration and services -/
 
 def hasEquivalents := fact "in possession of equivalent PLMNs or SNPNs to provide to AS"
+/-- eCall inactive state of 23.122 2. -/
+def eCallInactive := fact "in eCall inactive state"
 def registrationNecessary := fact "in need of registering its presence in the tracking area of the chosen cell"
 def automaticMode := fact "in automatic mode of PLMN or SNPN selection"
 def manualMode := fact "in manual mode of PLMN or SNPN selection"

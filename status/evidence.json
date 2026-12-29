@@ -6344,6 +6344,33 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.abandonsCommon": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.collides FiveG.Nas.Part.whole",
+  "digest": "e4fc306d0399a8617927",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.abnormalAttempts": {
   "sources": [
    [
@@ -6597,6 +6624,29 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.abortsAtFailure": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.losesCommon FiveG.Nas.Part.whole",
+  "digest": "adb510f5d03e62055094",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.abortsOrSendsAgain": {
   "sources": [
    [
@@ -6611,6 +6661,25 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.guardExpires FiveG.Nas.Part.whole",
   "digest": "dc5c30dfe3d9ea0ac73a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.abortsTrigger": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityRejectName) FiveG.Nas.Part.whole",
+  "digest": "8927700f3110c81e094f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -6917,6 +6986,25 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.whole",
   "digest": "0e3ab3cce29ba06b4b97",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.activatesOverOther": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.securityCompletes FiveG.Nas.Part.whole",
+  "digest": "efe62c2821c5e5b9abb4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -7660,6 +7748,68 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.answersCommand": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ],
+   [
+    "24.501",
+    "5.4.2.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "0cccc52cd56f58dfdf93",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.answersCommandOnlySo": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ],
+   [
+    "24.501",
+    "5.4.2.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "4d99b7cb9c2f620da837",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.answersIdentityRequest": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.identityRequestName) FiveG.Nas.Part.whole",
+  "digest": "6d52a63fe4ab4ea508bf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.answersNotificationByService": {
   "sources": [
    [
@@ -7876,6 +8026,29 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.asksForRetransmission": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "8.2.25.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "73fb7c2ec697e1e45f99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.asksRelease": {
   "sources": [
    [
@@ -7954,6 +8127,29 @@
   ],
   "on": "FiveG.Nas.SentByUe",
   "digest": "ece31fc6e24f0bd5aacf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.authenticatesNoOther": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.eapGiven FiveG.Nas.Part.whole",
+  "digest": "10958b37845e53205a1b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -8345,6 +8541,62 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.checksCommand": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "c342e3f2fdcdde387b60",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.checksEpsProvision": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsKnownRegistration FiveG.Nas.Part.whole",
+  "digest": "9a8e4d55371a69e51e5e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.checksInOrder": {
+  "sources": [
+   [
+    "24.501",
+    "7.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "543aedddfc9bd4323c28",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.commandHasContent": {
   "sources": [
    [
@@ -8359,6 +8611,159 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.configurationCommandName) FiveG.Nas.Part.whole",
   "digest": "2d5568de12f4ca544817",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.commonDirections": {
+  "sources": [
+   [
+    "24.501",
+    "8.2.21.1"
+   ],
+   [
+    "24.501",
+    "8.2.22.1"
+   ],
+   [
+    "24.501",
+    "8.2.25.1"
+   ],
+   [
+    "24.501",
+    "8.2.26.1"
+   ],
+   [
+    "24.501",
+    "8.6.27.1"
+   ],
+   [
+    "24.501",
+    "8.2.29.1"
+   ],
+   [
+    "24.501",
+    "8.2.31.1"
+   ],
+   [
+    "24.501",
+    "8.2.32.1"
+   ],
+   [
+    "24.501",
+    "8.2.33.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.WrittenMessage",
+  "digest": "c3f0253e92e53acc294f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.commonMandatory": {
+  "sources": [
+   [
+    "24.501",
+    "8.2.21.1"
+   ],
+   [
+    "24.501",
+    "8.2.22.1"
+   ],
+   [
+    "24.501",
+    "8.2.25.1"
+   ],
+   [
+    "24.501",
+    "8.2.26.1"
+   ],
+   [
+    "24.501",
+    "8.6.27.1"
+   ],
+   [
+    "24.501",
+    "8.2.29.1"
+   ],
+   [
+    "24.501",
+    "8.2.31.1"
+   ],
+   [
+    "24.501",
+    "8.2.32.1"
+   ],
+   [
+    "24.501",
+    "8.2.33.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.WrittenMessage",
+  "digest": "5790a57d4326ca7e4b63",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.commonOptional": {
+  "sources": [
+   [
+    "24.501",
+    "8.2.21.1"
+   ],
+   [
+    "24.501",
+    "8.2.22.1"
+   ],
+   [
+    "24.501",
+    "8.2.25.1"
+   ],
+   [
+    "24.501",
+    "8.2.26.1"
+   ],
+   [
+    "24.501",
+    "8.6.27.1"
+   ],
+   [
+    "24.501",
+    "8.2.29.1"
+   ],
+   [
+    "24.501",
+    "8.2.31.1"
+   ],
+   [
+    "24.501",
+    "8.2.32.1"
+   ],
+   [
+    "24.501",
+    "8.2.33.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.WrittenMessage",
+  "digest": "44f5a8d11103e3521426",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -8413,6 +8818,25 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.configurationCommandName) FiveG.Nas.Part.whole",
   "digest": "559015dddb8cc639a6e8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.completesWithContained": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "1e0461a88d3559ceb1ec",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -9352,6 +9776,61 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.derivesLocalContext": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "d7104254f5f46c2f5cff",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.derivesNewKamf": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "262f479ff176cfebdd46",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.diagnosesNoContainer": {
+  "sources": [
+   [
+    "24.501",
+    "7.5.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "1314c4fa91abfdf8db0b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.disablesN1AfterDeregistration": {
   "sources": [
    [
@@ -9452,6 +9931,33 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.doesNotAbandonCommon": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.collides FiveG.Nas.Part.whole",
+  "digest": "d27fb00eed67e9ef4fb3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.doesNotAbortBeforeFifth": {
   "sources": [
    [
@@ -9511,6 +10017,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.doesNotCipherCommand": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "f63755265b89ba024287",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.doesNotIgnoreCommon": {
   "sources": [
    [
@@ -9524,6 +10049,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsCommon FiveG.Nas.Part.whole",
   "digest": "fd193e814c75a0f6d06b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.doesNotIgnoreNssaa": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsCommon FiveG.Nas.Part.whole",
+  "digest": "7862cedd3a9d74663fa6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -9583,6 +10126,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.toReach FiveG.Nas.Part.whole",
   "digest": "407ad7d2013790a5d403",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.doesNotRegenerate": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "3138a94247c1ea127f48",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -10348,6 +10909,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.fallsBackToEutra": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityRejectName) FiveG.Nas.Part.whole",
+  "digest": "192f34b49446b2b23e88",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.fifthExpiryAborts": {
   "sources": [
    [
@@ -10397,6 +10976,55 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.expires FiveG.Nas.t3521) FiveG.Nas.Part.whole",
   "digest": "781dc5dcd8474bfa4797",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.fillsNssaaComplete": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsNssaa FiveG.Nas.Part.whole",
+  "digest": "759bfc6b989759f0e616",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.fillsNssaaMessage": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsNssaa FiveG.Nas.Part.whole",
+  "digest": "f85fe8b1314643e487fd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -10626,6 +11254,29 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.givesEpsAlgorithms": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "8.2.25.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "3fc5e01307c12429b4d5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.givesForbiddenTais": {
   "sources": [
    [
@@ -10684,6 +11335,70 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.givesIdentity": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.identityResponseName) FiveG.Nas.Part.whole",
+  "digest": "c6b97727655f703f45a0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.givesItsIdentity": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ],
+   [
+    "24.501",
+    "8.2.26.2"
+   ],
+   [
+    "24.501",
+    "8.2.26.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "5G-RG",
+   "W-AGF"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "4a50b6d8710a37497057",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.givesMismatch": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityRejectName) FiveG.Nas.Part.whole",
+  "digest": "26096ad0523649951205",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.givesReactivation": {
   "sources": [
    [
@@ -10706,6 +11421,29 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.answersService FiveG.Nas.Part.whole",
   "digest": "65be0ce3cf7e2afa5a1f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.givesSameKsi": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "a6503f5f92f6181ee002",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -10888,6 +11626,41 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.givesWhatGoesWith": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "8.2.25.6"
+   ],
+   [
+    "24.501",
+    "8.2.25.7"
+   ],
+   [
+    "24.501",
+    "8.2.25.8"
+   ],
+   [
+    "24.501",
+    "8.2.25.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "bd67d034924819910ef4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.goesOnDespiteService": {
   "sources": [
    [
@@ -10902,6 +11675,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.whole",
   "digest": "9f9517a5558df7d7920c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.handlesEapSuccess": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "c392a0482a74b3a646cd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -11288,6 +12079,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.ignoresNssaaCommand": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsCommon FiveG.Nas.Part.whole",
+  "digest": "be6ac23726c9f277c63e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.ignoresOnceConnected": {
   "sources": [
    [
@@ -11357,6 +12166,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsForbiddenTais FiveG.Nas.Part.trackingArea",
   "digest": "f775d742d50af447d64c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.ignoresReplayedS1": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "32e756b9bb3bc83fbe73",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -11895,6 +12722,44 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.indicatesContext": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "503937029454fdfbcbad",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.indicatesNativeContext": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "178af86374a415458859",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.indicatesNon3gppOnlyThen": {
   "sources": [
    [
@@ -12101,6 +12966,29 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.initiatesCommon": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "5.4.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.initiation FiveG.Nas.Part.whole",
+  "digest": "cb4e6373a47013e2da1f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.initiatesForTheRest": {
   "sources": [
    [
@@ -12115,6 +13003,25 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.ueRequestName) FiveG.Nas.Part.whole",
   "digest": "603f47ef9fe7682f3a6f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.initiatesSecondControl": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "ccd4331158f4d140589a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -12223,6 +13130,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.keepsCountsOfOther": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.securityCompletes FiveG.Nas.Part.whole",
+  "digest": "14f0d3baaea1d5b95866",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.keepsEmergencyConnection": {
   "sources": [
    [
@@ -12265,6 +13191,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.keepsEpsOfMme": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.arrivesFromS1 FiveG.Nas.Part.whole",
+  "digest": "dd5b03d8a75e7b6c4a50",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.keepsN1AfterDeregistration": {
   "sources": [
    [
@@ -12301,6 +13245,25 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.session",
   "digest": "a1d558a7c136dad77228",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.keepsOutcome": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.anyTime FiveG.Nas.Part.whole",
+  "digest": "63853c25e10e7f181cb8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -12535,6 +13498,25 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.configurationCommandName) FiveG.Nas.Part.whole",
   "digest": "9eb2af11e25fea72dfe9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.leavesSameRequest": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.collides FiveG.Nas.Part.whole",
+  "digest": "855bf90a4d59a140321f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -12884,6 +13866,29 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.mayAskForImeisv": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "8.2.25.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "67fafe33d8a7c69700aa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.mayAskForMulticast": {
   "sources": [
    [
@@ -12965,6 +13970,44 @@
   ],
   "on": "FiveG.Nas.SentByNetwork",
   "digest": "8bb4ab0aa41075cc8780",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.mayAuthenticateAgain": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.collides FiveG.Nas.Part.whole",
+  "digest": "34153aed1db567f692e0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.mayAuthenticateSlice": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsNssaa FiveG.Nas.Part.whole",
+  "digest": "8adb32f327ce6037b89d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -13327,6 +14370,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.mayGiveRejectCauses": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.5"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityRejectName) FiveG.Nas.Part.whole",
+  "digest": "dc19d6266a1ef557298d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.mayGiveRejected": {
   "sources": [
    [
@@ -13639,6 +14700,51 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.mayReportError": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.6.1"
+   ],
+   [
+    "24.501",
+    "7.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "e38a0c920342e5ab874d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.mayRerunTrigger": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.answerLost FiveG.Nas.Part.whole",
+  "digest": "cffa91afcdf9f12feeed",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.mayRestoreSlice": {
   "sources": [
    [
@@ -13672,6 +14778,47 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.whole",
   "digest": "1a0e7378747d5bb6a555",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.mayReturnUplinkStatus": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "1d66170faee6f94b7d02",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.maySecure": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.1"
+   ],
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.reasonToSecure FiveG.Nas.Part.whole",
+  "digest": "e1b17771f5251ab503e6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14211,6 +15358,18 @@
    [
     "24.501",
     "5.6.3.4"
+   ],
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
    ]
   ],
   "strength": "must",
@@ -14219,7 +15378,7 @@
    "network"
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.guardExpires FiveG.Nas.Part.whole",
-  "digest": "a515c50dafe47b6779c3",
+  "digest": "fc836e70ab0a1f635636",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14258,6 +15417,48 @@
   ],
   "on": "FiveG.Nas.WrittenMessage",
   "digest": "f53b57c6c64cb36a4b5d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkAnswersIdentities": {
+  "sources": [
+   [
+    "24.501",
+    "7.3.1"
+   ],
+   [
+    "24.501",
+    "7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "4866c739d45bb02f0559",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkAnswersMandatoryFault": {
+  "sources": [
+   [
+    "24.501",
+    "7.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "056aa70babafc8151d93",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14318,6 +15519,18 @@
    [
     "24.501",
     "5.6.3.4"
+   ],
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
    ]
   ],
   "strength": "must",
@@ -14326,7 +15539,7 @@
    "network"
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.guardExpires FiveG.Nas.Part.whole",
-  "digest": "cb09edf8176a3ae3ca03",
+  "digest": "3bc00d78766de9651a4d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14346,6 +15559,68 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.networkRequestName) FiveG.Nas.Part.whole",
   "digest": "81ed7eab011bea941757",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkIgnoresElements": {
+  "sources": [
+   [
+    "24.501",
+    "7.6.1"
+   ],
+   [
+    "24.501",
+    "7.6.4.1"
+   ],
+   [
+    "24.501",
+    "7.7.1"
+   ],
+   [
+    "24.501",
+    "7.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "5a8efce3107a178debe8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkIgnoresMessage": {
+  "sources": [
+   [
+    "24.501",
+    "7.2.1"
+   ],
+   [
+    "24.501",
+    "7.3.1"
+   ],
+   [
+    "24.501",
+    "7.3.2"
+   ],
+   [
+    "24.501",
+    "7.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "5db5e0e5db37a97875aa",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14431,6 +15706,29 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.networkMayReactItsWay": {
+  "sources": [
+   [
+    "24.501",
+    "7.1"
+   ],
+   [
+    "24.501",
+    "7.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "afcb51b8d5f9bbf30d19",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.networkMovesSession": {
   "sources": [
    [
@@ -14482,6 +15780,18 @@
    [
     "24.501",
     "5.6.3.4"
+   ],
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
    ]
   ],
   "strength": "must",
@@ -14490,7 +15800,7 @@
    "network"
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.guardExpires FiveG.Nas.Part.whole",
-  "digest": "4c5d9b76c5a6fcb594d7",
+  "digest": "46f06f3d36f1031e776e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -14553,6 +15863,106 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.networkReturnsNoStatus": {
+  "sources": [
+   [
+    "24.501",
+    "7.8"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "a70e166c6f60486cc5cc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkShouldFollow": {
+  "sources": [
+   [
+    "24.501",
+    "7.8"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "6e4f038e2abdd3c85eac",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkShouldIgnoreElements": {
+  "sources": [
+   [
+    "24.501",
+    "7.6.2"
+   ],
+   [
+    "24.501",
+    "7.6.3"
+   ],
+   [
+    "24.501",
+    "7.6.4.2"
+   ],
+   [
+    "24.501",
+    "7.6.4.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "c777b40d34f036748374",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkShouldReturnStatus": {
+  "sources": [
+   [
+    "24.501",
+    "7.4"
+   ],
+   [
+    "24.501",
+    "7.5.1"
+   ],
+   [
+    "24.501",
+    "7.7.2"
+   ],
+   [
+    "24.501",
+    "7.7.3.2"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "c296d8971954002382d6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.networkStopsRepeating": {
   "sources": [
    [
@@ -14566,6 +15976,18 @@
    [
     "24.501",
     "5.6.3.4"
+   ],
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
    ]
   ],
   "strength": "must",
@@ -14574,7 +15996,34 @@
    "network"
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.guardExpires FiveG.Nas.Part.whole",
-  "digest": "31a2cc0f6bb7dfd5f47e",
+  "digest": "fc647953cf698c6ac61b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.networkTreatsOrIgnores": {
+  "sources": [
+   [
+    "24.501",
+    "7.5.1"
+   ],
+   [
+    "24.501",
+    "7.7.2"
+   ],
+   [
+    "24.501",
+    "7.7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "0a86e2e1df5e146a6765",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -18071,6 +19520,32 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.nssaaIsTransparent": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.2"
+   ],
+   [
+    "24.501",
+    "5.4.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsNssaa FiveG.Nas.Part.whole",
+  "digest": "5384b09b86031989f089",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.nullOver3gpp": {
   "sources": [
    [
@@ -18452,6 +19927,47 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.passesEapUp": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsNssaa FiveG.Nas.Part.whole",
+  "digest": "8a2bd44e0885bf2da4e3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.passesResponseOn": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsNssaa FiveG.Nas.Part.whole",
+  "digest": "c917cf6a770260889326",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.payloadContainerType": {
   "sources": [
    [
@@ -18608,6 +20124,43 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.proceedsWithInitial": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.3.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.collides FiveG.Nas.Part.whole",
+  "digest": "1b9a24d4105bfd7fef6a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.proceedsWithNssaa": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsCommon FiveG.Nas.Part.whole",
+  "digest": "e285bdb53bc24c1231b0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.proceedsWithUpdate": {
   "sources": [
    [
@@ -18640,6 +20193,108 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.whole",
   "digest": "a1b51b96e55def6d3a48",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.processesNullCommand": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "ef6089c510295857f69f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.progressesBoth": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.3.6"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.collides FiveG.Nas.Part.whole",
+  "digest": "1e5a3135255b04c4200a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.protectedLayout": {
+  "sources": [
+   [
+    "24.501",
+    "8.2.28.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.ProtectedMessage",
+  "digest": "c1239881be3ab58f5f45",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.protectsCommand": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "1268b138ffc202cac3e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.protectsComplete": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "650eded9e088e203f5e5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -18770,6 +20425,51 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.session",
   "digest": "e51f9531ddce989a59fc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.recoversLostAnswer": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.6"
+   ],
+   [
+    "24.501",
+    "5.4.3.5"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.answerLost FiveG.Nas.Part.whole",
+  "digest": "3c8b21284d25d37c70d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.rederivesKeys": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "b2c5220d89ae08f4e2b9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -19355,6 +21055,55 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.relaysEap": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.eapGiven FiveG.Nas.Part.whole",
+  "digest": "da60c144421721dd4c64",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.relaysEapResponse": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.eapGiven FiveG.Nas.Part.whole",
+  "digest": "9d45216126a26beb5ce1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.releaseCompletesService": {
   "sources": [
    [
@@ -19561,6 +21310,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.renewsKausf": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "215e44238586540ab25a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.repeatsAtExpiry": {
   "sources": [
    [
@@ -19574,6 +21342,25 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.expires FiveG.Nas.t3521) FiveG.Nas.Part.whole",
   "digest": "4fa51f486c926bc85e39",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.replaysCapabilities": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "026f07300230b99ad344",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -19767,6 +21554,43 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.rejectedService (List.cons.{0} Nat (OfNat.ofNat.{0} Nat 31 (instOfNatNat 31)) (List.cons.{0} Nat (OfNat.ofNat.{0} Nat 76 (instOfNatNat 76)) (List.cons.{0} Nat (OfNat.ofNat.{0} Nat 78 (instOfNatNat 78)) (List.nil.{0} Nat))))) FiveG.Nas.Part.whole",
   "digest": "7a6c04d839dab30078f4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.resetsDownlinkCount": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "ef05e545d4a1053eb4b8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.resetsUplinkCount": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "2c701f88c65555f45b3b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -20001,6 +21825,88 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.retainsOutcome": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsNssaa FiveG.Nas.Part.whole",
+  "digest": "1052651146a81da38202",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.retransmitsAfterHandover": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.7"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.handoverEnds FiveG.Nas.Part.whole",
+  "digest": "75ad1a6b3483ec580726",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.returnsOnlyCleartext": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "720c1a2882e4927e3674",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.returnsRequest": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ],
+   [
+    "24.501",
+    "8.2.26.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "cd2ed6d11ae6b6ef3709",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.roamingTaisViaSatellite": {
   "sources": [
    [
@@ -20053,6 +21959,24 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsServiceRequest FiveG.Nas.Part.whole",
   "digest": "d7da88f73c269e38e585",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.saysNoIdentity": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.identityResponseName) FiveG.Nas.Part.whole",
+  "digest": "20350e49146e2763ad18",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -20125,6 +22049,82 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.acceptNotTransmitted FiveG.Nas.Part.whole",
   "digest": "239622ec2782555394b9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.sendsCommandOverOther": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.securityCompletes FiveG.Nas.Part.whole",
+  "digest": "9de8493634d14015826b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.sendsNoCommandThen": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.skipsAuthentication FiveG.Nas.Part.whole",
+  "digest": "b54892a61ff9659c8275",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.sendsNullAlgorithms": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "d72cca9bf0a979f266c0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.sendsNullAlgorithmsOnlyThen": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "e27d31d4ad02802e28a2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -20320,6 +22320,62 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.setsAuthenticatorTimer": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.7.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsNssaa FiveG.Nas.Part.whole",
+  "digest": "0c791ee362a854a76137",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.setsDownlink": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "190448458b76ec04f98e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.setsKeyOfAun3": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.sendsKind FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "7ea327313562ce635f3c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.shouldGiveCagList": {
   "sources": [
    [
@@ -20353,6 +22409,25 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.toReach FiveG.Nas.Part.whole",
   "digest": "b4431ba9818882f70b2c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.shouldInitiateSecondSoon": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.4"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCompleteName) FiveG.Nas.Part.whole",
+  "digest": "a370db20976dd7cc293c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -21074,6 +23149,33 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.startsGuardTimer": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ],
+   [
+    "24.501",
+    "5.4.3.2"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsCommonRequest FiveG.Nas.Part.whole",
+  "digest": "75238e205db46afcd87c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.startsOnceFree": {
   "sources": [
    [
@@ -21256,6 +23358,52 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.statusChangesNothing": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.6.2"
+   ],
+   [
+    "24.501",
+    "5.4.6.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.mmStatusName) FiveG.Nas.Part.whole",
+  "digest": "969545531ceef5abe2ad",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.statusMayActLocally": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.6.2"
+   ],
+   [
+    "24.501",
+    "5.4.6.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.mmStatusName) FiveG.Nas.Part.whole",
+  "digest": "3c4f91bb322a35645048",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.statusOfActiveSessions": {
   "sources": [
    [
@@ -21416,6 +23564,37 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.stopsGuardTimer": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.4"
+   ],
+   [
+    "24.501",
+    "5.4.2.5"
+   ],
+   [
+    "24.501",
+    "5.4.3.4"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.getsCommonAnswer FiveG.Nas.Part.whole",
+  "digest": "0996e15b1615ab8eacbd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.stopsSliceTimer": {
   "sources": [
    [
@@ -21447,6 +23626,10 @@
    [
     "24.501",
     "5.6.3.2"
+   ],
+   [
+    "24.501",
+    "5.4.7.2.1"
    ]
   ],
   "strength": "must",
@@ -21454,7 +23637,7 @@
    "UE"
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.endsT3346 FiveG.Nas.Part.whole",
-  "digest": "72a44071bf1e2aa116a5",
+  "digest": "867d8394b58f3d0e21b5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -22009,6 +24192,43 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.takesContext": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "02d91b27653d08d45d2d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.takesContextOverOther": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "AMF",
+   "network"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.skipsAuthentication FiveG.Nas.Part.whole",
+  "digest": "d03b5ac0c1c7395f9ec5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.takesNewConfiguration": {
   "sources": [
    [
@@ -22518,6 +24738,46 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.ueAnswersIdentities": {
+  "sources": [
+   [
+    "24.501",
+    "7.3.1"
+   ],
+   [
+    "24.501",
+    "7.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "24484172c56a6db44b01",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.ueAnswersMandatoryFault": {
+  "sources": [
+   [
+    "24.501",
+    "7.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "ec958c99c3cc7f064d31",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.ueAskedFreesUserPlane3gpp": {
   "sources": [
    [
@@ -22776,6 +25036,90 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.ueIgnoresElements": {
+  "sources": [
+   [
+    "24.501",
+    "7.6.1"
+   ],
+   [
+    "24.501",
+    "7.6.2"
+   ],
+   [
+    "24.501",
+    "7.6.3"
+   ],
+   [
+    "24.501",
+    "7.6.4.1"
+   ],
+   [
+    "24.501",
+    "7.6.4.2"
+   ],
+   [
+    "24.501",
+    "7.6.4.3"
+   ],
+   [
+    "24.501",
+    "7.7.1"
+   ],
+   [
+    "24.501",
+    "7.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "2e1bc6591c3cd7ecd6c2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.ueIgnoresMessage": {
+  "sources": [
+   [
+    "24.501",
+    "7.2.1"
+   ],
+   [
+    "24.501",
+    "7.3.1"
+   ],
+   [
+    "24.501",
+    "7.3.2"
+   ],
+   [
+    "24.501",
+    "7.7.2"
+   ],
+   [
+    "24.501",
+    "7.7.3.2"
+   ],
+   [
+    "24.501",
+    "7.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "65284d9a7806cf6898d1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.ueKeepsOtherSessions": {
   "sources": [
    [
@@ -22850,6 +25194,24 @@
   ],
   "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.ueRequestName) FiveG.Nas.Part.whole",
   "digest": "023d73298211990a9dec",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.ueReactsAsForeseen": {
+  "sources": [
+   [
+    "24.501",
+    "7.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "94577d3cf616a186c601",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -22981,6 +25343,40 @@
   ],
   "on": "FiveG.Nas.WrittenMessage",
   "digest": "c2cbb1453867c0fb4e18",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.ueReturnsStatus": {
+  "sources": [
+   [
+    "24.501",
+    "7.4"
+   ],
+   [
+    "24.501",
+    "7.5.1"
+   ],
+   [
+    "24.501",
+    "7.7.2"
+   ],
+   [
+    "24.501",
+    "7.7.3.2"
+   ],
+   [
+    "24.501",
+    "7.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.checksMessage FiveG.Nas.Part.whole",
+  "digest": "03ba6eb0a331cbb7aca7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -23317,6 +25713,51 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.usesEpsAlgorithms": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step (FiveG.Nas.gets FiveG.Nas.securityCommandName) FiveG.Nas.Part.whole",
+  "digest": "7d94ebc5fbd135f0f2d5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nas.usesSelectedAlgorithms": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.3"
+   ],
+   [
+    "24.501",
+    "5.4.2.4"
+   ],
+   [
+    "24.501",
+    "5.4.2.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE",
+   "AMF"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.sendsAfterSecurity FiveG.Nas.Part.whole",
+  "digest": "0aa540ff3232c8a40d67",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.usimInvalidFor5gs": {
   "sources": [
    [
@@ -23424,6 +25865,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nas.verifiesWithKausf": {
+  "sources": [
+   [
+    "24.501",
+    "5.4.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "ME",
+   "UE"
+  ],
+  "on": "FiveG.Nas.Step FiveG.Nas.verifiesContainer FiveG.Nas.Part.whole",
+  "digest": "7bb0318b53c3c2573724",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nas.waitsForConfiguration": {
   "sources": [
    [
@@ -23501,6 +25961,4371 @@
   ],
   "on": "FiveG.Nas.Step FiveG.Nas.getsRejection FiveG.Nas.Part.slice",
   "digest": "120536d3bffecc4c4367",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.aboveTheEquivalents": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "c45948acdf40986a8231",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.actsAsECallOnly": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticAsECallOnly (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "00bde1cfc1e3a0926d40",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.allInformationUsed": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} String FiveG.Nas.Act FiveG.Nas.uses FiveG.NetworkSelection.selectionFiles)",
+  "digest": "6829605dec963adebc8c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.allTechnologiesForRegistered": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.allTechnologiesSearch (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.thresholdUse (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "6dc90ef1126dc405b35a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.allTechnologiesSearched": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.allTechnologiesSearch (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "4c64661143ab32ee9e11",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.allowableCombinations": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Standing",
+  "digest": "1d992cff599170d1b28e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.allowablePlmns": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Standing",
+  "digest": "456eff597da7bfbae15a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.allowableSnpns": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SnpnStanding",
+  "digest": "411bb2e408fc76d5655c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.alwaysHighQuality": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesAsHighQuality (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "da5e91137e0ed412f47d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.areaAfterCause15": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.laRoaming) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.taRoaming) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.ta5Roaming) (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "d70ce68c55f3b0b5ea8b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.areaAvoidedAfterCause15": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.choosesSamePlmnCell (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "fe03de5a9174a36c8f6b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.areaIsListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.laRoaming) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.taRoaming) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.ta5Roaming) (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "3862a1571a0b94fa55e7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.automaticInstead": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticProcedureInstead (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "1f272391b38d538e13b7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.availableAndAllowable": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "2d56ee885b7c93c2ccb9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.availableIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ],
+   [
+    "23.122",
+    "3.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesAvailable (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "7db6a062fe8abce5f601",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagAtManualHome": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.followsCagRequirement (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "6a4d4e5ce5a3c3ca919f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagDecides": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "50beceb1b48782609544",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagIndications": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesCagAuthorized (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesCagOnly (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "e1d36087d2246778af87",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagIsAuthorized": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.CagValidity",
+  "digest": "60c2ad67c5ad6d448b68",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagNotFound": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesCagNotFound (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "db5620f58ffe17e6e652",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagRestrictionsLifted": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.ignoresCagOnly (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesCagAsAuthorized (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "19658a936a756f878290",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cagsShown": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.CagPresentation",
+  "digest": "e9e1a5a3b486df47f3d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.campsAfterCagNotFound": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.campsOnAuthorizedCagCell (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.campsOnNonCagCell (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.campsOnAcceptableCell (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "6b8127f6be895aea0fe4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.capabilityListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.capabilityDeeds",
+  "digest": "fadb628c5b3afc2a8aa4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.capabilityShouldBeListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.capabilityDeeds",
+  "digest": "008e6da14d0fc310e211",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.cellBelongsToAll": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesCellAsOfPlmn (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesCellAsOfSnpn (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "0a06e29714304125e4e4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.choosesRlosPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.RlosChoice",
+  "digest": "5a13ce475d24d22aeb58",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.codesOfHplmnSelectorUnused": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesHplmnSelectorCodes (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "ac478430cf5bfb639dea",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.compactIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesCompact (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesNoVoice (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "e13934d8483138e7accf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.compactIsLast": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.ranksCompactLowest (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b850eac64e0bb2719fd3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.compactPlmnsIgnored": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "4f7ffb49180ae48b8e5b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.controlReleasesPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.eutranNotAllowed) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.satelliteNgranNotAllowed) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "c5587337413f74b319d9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.counterReleasesN1": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.n1NotAllowed) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b86b7eb2dd66ff3dcaac",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.countriesByMcc": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.CountryPair",
+  "digest": "7c1f8f5174ee3523c935",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgAfterSwitchOn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticCsgMode (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.restoresRegistered (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "e4412cdd3dd16e098b6f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgDuplicatesRestored": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.restoresPlmnMode (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticCsgMode (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.restoresRegistered (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "908ef672666b33b03743",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgEntersManualMode": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.entersSelectionState \"M4 Trying PLMN\") (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "be3dfc85cebb4ad7cb63",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgInRegisteredEnds": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticCsgMode (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "2828c05710ea4d4fc057",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgInformation": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.givesPlmnOfCsg (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.givesCsgLists (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.givesOperatorCsgList (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "fcbd1100222f7759a2de",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgKeepsPlmnMode": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.changesPlmnMode (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a42b7614ab8e4937c54a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.csgsProvided": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.providesCsg (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "c1680c0c64f652f7ffaf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.ctsEnrolled": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.ctsFixedPartSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a4d580eb10257c68b843",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.ctsFirst": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.ctsFixedPartSearch (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "ca84e340d2cbd0401385",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.determinedByTheIndication": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Determination",
+  "digest": "9db9f5ce8cc43f465984",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.determinedByTheLists": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Determination",
+  "digest": "0d1a863f67f28a732c28",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.disasterLeavesUserPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registrationOnOtherPlmn (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "66e464fbeab93ee6b31c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.disasterRoamingOnlyIf": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "01ce63fbe1cf6ef0b29f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.duplicatesStored": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.storesDuplicates (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "56b72a5acffa1da79890",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.eCallCellCriteria": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takenSuitable (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takenAcceptable (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "3d8f279df5261313858f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.eCallInactiveEntered": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.entersECallInactive (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "e2efcab609b84fdf0f08",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.eCallInactiveServices": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.otherThanECall (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.testCall (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "6611b3d3431ba689cd9f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.eCallPhoneCamps": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.suitableCellSearch (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.acceptableCellSearch (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "a07866e4d854813141f8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.emergencyFailuresDeleted": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.deletes FiveG.NetworkSelection.emergencyFailures) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "7af0b2cb8ec94814eda6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.emergencyPassesOver": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.accessesDespite FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.accessesDespite FiveG.NetworkSelection.forbiddenForGprs) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "5edcfc8886e80f47e33b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.emergencyPassesOverCapability": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} (Prod.{0, 0} String (List.{0} FiveG.Nas.Act)) FiveG.Nas.Act (fun (r : Prod.{0, 0} String (List.{0} FiveG.Nas.Act)) => FiveG.NetworkSelection.accessesDespite (Prod.fst.{0, 0} String (List.{0} FiveG.Nas.Act) r)) FiveG.NetworkSelection.emergencyExemptions)",
+  "digest": "f9782a83801ecbafd138",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.emergencyRemovesNothing": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesAfterAccess FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesAfterAccess FiveG.NetworkSelection.forbiddenForGprs) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "e6ab8d052643203140b9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.entriesOfSelectors": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.assumesAllTechnologies (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesEntry (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "ef03c9bc5337b2d48c28",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.equivalentsAreEquivalent": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.treatsAsEquivalent (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "c47f04271162a068242d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.equivalentsDeletedAfterEmergency": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.deletes FiveG.Nas.equivalentPlmns) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "1192658ed878cf92b363",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.equivalentsNotForUser": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.appliesEquivalents (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "9d0857530a784fdc5ad4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.equivalentsReplaced": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.renewsEquivalents (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "e02c1eb40f3d36d7ddb1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.escapePlmn": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesEscapeAsForbidden (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "ae2469283d1b76c0d37f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.eutraReenabledAfterCsg": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.Nas.enablesEutra (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "5e8d7592c9c11209518a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.failedEmergencyExcluded": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.selectsCellForEmergency (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "27cbcbe911f1db4590d8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.failedEmergencyListed": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.emergencyFailures) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "c9700f29dd9dc7945ba5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.fallsBackTo3gpp2": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.goesTo3gpp2 (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "0257761413cefb2fc212",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.featuresNeeded": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "4c574e2e69467c4e1044",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.firstAttempt": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.PeriodicAttempt",
+  "digest": "597da67569cb2161fb12",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.firstPlmnAgain": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.firstPlmnSelection (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.entersLimitedService (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "050a5838ee2a1f5ec474",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.followingAttempts": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.PeriodicAttempt",
+  "digest": "353c3f325f986d32deb5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.followsOrder": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.0"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "5b7a501d74d1c2635b77",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.forbiddenPlmnListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenForGprs) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "a28f09c16a655710762f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.forbiddenPlmnRemoved": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.forbiddenExtension) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "c3b58804829fd1416432",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.ganMayReselect": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.otherPlmnForGan (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b4f27893b04123a6148d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.gprsForbiddenListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenForGprs) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "d75b10c085cc7b055c27",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.gprsForbiddenRemoved": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.forbiddenForGprs) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b042db9620a7505c6035",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.homeInManualMode": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.homeSelectionInManual (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "7b2232277a494bd68b9f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.homeInstead": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.homeRegistrationInstead (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "ebdc65b7fb343e6947d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.homeInsteadOnlyIf": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.homeRegistrationInstead (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "cac8d0ec9af107b23573",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.homeIsNeverForbidden": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenForGprs) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "2476e4bfb378622f9016",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.homeOrVisited": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Standing",
+  "digest": "2936eaeb4db104f484e5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.homesShown": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Presentation",
+  "digest": "1ce0de6c7e07cad37723",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.hplmnMayRestrictCsgs": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "HPLMN"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.configuresCsgDisplay (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "e0138b91f34057427303",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.hplmnSelectorOptimises": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.optimisesWithHplmnSelector (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "6d90fca354b719f275c7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.ignoresDisasterPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registeredSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b78335b5ce9bea18b0b9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.investigationMade": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.performsInvestigation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "7afd0989b45e49065257",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.investigationMandatory": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.supportsInvestigation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "362d74a486233106410a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.investigationMayReuse": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.reusesSelectionInformation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "10632e6eaa5b5ad40c55",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.investigationOnlyThen": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.performsInvestigation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "3faecafb6b833c47278b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.investigationOptional": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.supportsInvestigation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a018698dde8ddc3a8469",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.limitedServiceEntered": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.campsOnAnyNetwork (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.entersLimitedService (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "eaf418c73179db5934e1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listedPlmnsIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} String FiveG.Nas.Act FiveG.NetworkSelection.indicatesDespite FiveG.NetworkSelection.indicatedLists)",
+  "digest": "004041e8e2f490dd47c3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listedTechnologiesOnly": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.otherTechnologiesSearch (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a0a3a046a2a9c5f94752",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsCleaned": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} String FiveG.Nas.Act FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.allDisasterLists)",
+  "digest": "0894bf1a22850bd74666",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsDeleted": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.allDeletions",
+  "digest": "20079ed73173646c989c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsDisregarded": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} String FiveG.Nas.Act FiveG.NetworkSelection.disregards FiveG.NetworkSelection.allDisasterLists)",
+  "digest": "2f95b99949afdf8c50d6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsIgnored": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.3.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} String FiveG.Nas.Act FiveG.NetworkSelection.ignoresList FiveG.NetworkSelection.ignoredLists)",
+  "digest": "fed64403e8d116e761d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsKept": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.eutranNotAllowed) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.satelliteNgranNotAllowed) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.satelliteEutranNotAllowed) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.restrictedTechnologies) (List.nil.{0} FiveG.Nas.Act)))))",
+  "digest": "51228da03b901bf514aa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsRetained": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.allDeletions",
+  "digest": "0beb4a7c541e1b0e294b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.listsShouldBeKept": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.noVoiceInN1) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.noVoiceInSatelliteNgran) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.n1NotAllowed) (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "3253024e3644027ad4fb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.lspListUsed": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.uses FiveG.NetworkSelection.lspListOfUsim) (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.uses FiveG.NetworkSelection.lspListOfMe) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "73cbc893ad84b41001e6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.lspSupportOptional": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.lspSupport (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b7903283e65b71081101",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.manualCsgFollowed": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.2.3"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualCsgSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "f09e9319e0fefe34acd5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.mayIndicateDisasterRoaming": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesDisasterRoaming (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "8d36c3b4e55eb735541c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.mayIndicateLists": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesListOfPlmn (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "fc54ee8da16e5ddeb298",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.mayKeepLooking": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.continuedSearchForRegistered (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "632d6eda0a849e2d774b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.mayUseExtension": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.forbiddenExtension) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "72676afafb37153f388a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.mintSupportOptional": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.mintSupport (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.mintEpsSupport (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "3009d9e0a32ef50c3397",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.modeAfterCsgSwitchOn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.restoresPlmnMode (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "5fc6d04215b9d8b637e6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.modeAtSwitchOn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesPreferredMode (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesPreviousMode (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "ac3b2f8c371d6ad06a6d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.nameOfCagSent": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NAS",
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.sendsCagName (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "0c20bcd813b176e08c58",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.nbIotMayBeListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.capabilityDeeds",
+  "digest": "f69b3776b04b68cf2ab9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.neverBelowMinimum": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SearchTimer",
+  "digest": "35cc121442fbbbedfa3e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noAttemptsIfToldSo": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.periodicDeeds",
+  "digest": "ed51ebf8cbba74484205",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noCapabilityNoCandidate": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "b1a6df1050b4c43b3a02",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noCpbcchSearch": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.cpbcchSearch (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "ee7325982f1a00e9bf93",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noCsgSelectionInEmergency": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualCsgSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "9a69f057c2267b0962d4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noEmergencyInNbS1": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.emergencyCallAttempt (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.rlosAccessAttempt (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "d1725de93d683fcea926",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noFurtherRegistration": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registrationAttempt (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "f7ac92763d6470af63c3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noManualSelectionInEmergency": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "cd1edfbb6966300062ef",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noRegistrationInECallInactive": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.locationRegistration (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "223d4157584cf4cf0050",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noSelectionInformation": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesSelectionInformation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "f3f78069295af1c4cc39",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.noServiceIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesNoService (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.waitsForPlmn (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "bb64000c2b9a5264c37c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.nonLspTimer": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SearchTimer",
+  "digest": "e3a7b8177e49ea1b6f74",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.notAtThisPlace": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "9a89470432412b50dd15",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.oldSelectorUsed": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.uses FiveG.NetworkSelection.plmnSelectorFile) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "c5cfbb0951d415e14192",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.onePlmnOfSharedCell": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.choosesPlmnOfCell (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "3e349da15a905167f86e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.onlyEmergencyInLimitedService": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.otherServiceAttempt (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "2ceb8d4d9e0773f75dcf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.operatorSelectorUsed": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.uses FiveG.NetworkSelection.operatorSelectorOfMe) (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.uses FiveG.NetworkSelection.operatorSelectorOfSim) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "cbe7c6e7f30fa047b7aa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.optionsOfTheLists": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.supportsDisabling FiveG.NetworkSelection.eutraName) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.supportsDisabling FiveG.NetworkSelection.satelliteNgranName) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.supportsDisabling FiveG.NetworkSelection.satelliteEutranName) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.nbIotNotAllowed) (List.nil.{0} FiveG.Nas.Act)))))",
+  "digest": "599a21df81d0a47afdbf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.otherStates": {
+  "sources": [
+   [
+    "23.122",
+    "4.3.3"
+   ],
+   [
+    "23.122",
+    "4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} (Prod.{0, 0} String FiveG.Nas.Act) FiveG.Nas.Act (fun (s : Prod.{0, 0} String FiveG.Nas.Act) => FiveG.NetworkSelection.entersUpdateState FiveG.NetworkSelection.servicesConcerned (Prod.fst.{0, 0} String FiveG.Nas.Act s)) FiveG.NetworkSelection.otherUpdateStates)",
+  "digest": "fa9616d92d94d846fbe9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.periodicAttemptsMade": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.periodicDeeds",
+  "digest": "8fce0e3bfd2f0f083e52",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.periodicAttemptsOnlyThen": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.periodicDeeds",
+  "digest": "a5b6b32209bea1478f6c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.periodicAttemptsWait": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} FiveG.Nas.Act FiveG.Nas.Act FiveG.NetworkSelection.postpones FiveG.NetworkSelection.periodicDeeds)",
+  "digest": "7616cdecc01a4a3ada3a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.placeEntryContent": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.starts FiveG.NetworkSelection.placeTimer) (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.storesPlace (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.storesDistance (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "a8e861e072f66a5fce85",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.placeEntryEnds": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.plmnsAtPlace) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.lspPlmnsAtPlace) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "325a611edfd754846c87",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.placeEntryMayEnd": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.plmnsAtPlace) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.lspPlmnsAtPlace) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "3cd7580abb595001e176",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.placeIsListed": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.plmnsAtPlace) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.addsTo FiveG.NetworkSelection.lspPlmnsAtPlace) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "c0f3cdf74a47f9bb9f27",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.plmnSelectionOnCsg": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.deletesStoredMode (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticCsgMode (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.restoresRegistered (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.proceduresOfSwitchOn (List.nil.{0} FiveG.Nas.Act)))))",
+  "digest": "c176bd0553e24c6f483d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.plmnSelectionProcess": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.performs FiveG.Nas.plmnSelection) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "d7a833af11b25ac424b0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureAfterManualLsp": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticProcedure (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualProcedure (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "996f383bae293a0fe419",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureAfterRefusal": {
+  "sources": [
+   [
+    "23.122",
+    "4.3.3"
+   ],
+   [
+    "23.122",
+    "4.4.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticProcedure (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualProcedure (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "07f176a196db02082888",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureMayContinue": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.userReselectionProcedure (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "73c24e290a924ead4457",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureOfRegistration": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.locationUpdating (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.routingAreaUpdate (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.trackingAreaUpdate (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.mobilityRegistration (List.nil.{0} FiveG.Nas.Act)))))",
+  "digest": "db49ba05d9e0925a306d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureOfUserReselection": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.2.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticProcedure (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualProcedure (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "70f238e4e34533da2b80",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureRepeated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticProcedure (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualProcedure (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "cdc69a502be462a28c7c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.procedureWithoutRegistered": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticProcedure (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.manualProcedure (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "24fba2f5eddc3f66e884",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.refreshActs": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesSteeringInformation (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.periodicSearchNow (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "3d9708cf398758a92fb6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.refreshCleansLists": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.forbiddenPlmns) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.forbiddenForGprs) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.restrictedTechnologies) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.removesFrom FiveG.NetworkSelection.forbiddenExtension) (List.nil.{0} FiveG.Nas.Act)))))",
+  "digest": "c9d499b3aeac516b6804",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.refreshReplaces": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.replacesOperatorEntries (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.replacesCmci (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "56ebe795d09c47bc294e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registeredIsEquivalent": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.storesEquivalentsWithRegistered (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "208b7b2bf7f2b6368677",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registeredPlmnIsOperator": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesAcceptingOperator (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "94538cc48eaead43f19e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registeredPlmnKept": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.choosesOtherPlmnOfCell (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "113ca50b517a8b998b7b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registeredWhen": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesItselfAsRegistered (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "8d6bf866a1020749364a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registersAfterReturn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.locationRegistration (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "d4cbfd1b6dba8fd95bc7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registersForRlos": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registrationForRlos (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "62afcf28bb6671f80e44",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registersOnCsg": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registrationOnCsg (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.selectsPlmnOfCsg (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "ee4f60f85c54184d29f0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registersOnPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.2"
+   ],
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.locationRegistration (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "b8e8a247fc8c3f06bf82",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.registersOnSelected": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registrationOnSelected (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesChosenTechnology (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.usesHighestTechnology (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "4d523904d950b19578cd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.rejectionStates": {
+  "sources": [
+   [
+    "23.122",
+    "4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.entersUpdateState FiveG.NetworkSelection.gprs FiveG.NetworkSelection.idleNoImsi) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.entersUpdateState FiveG.NetworkSelection.nonGprs FiveG.NetworkSelection.idleNoImsi) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.entersUpdateState FiveG.NetworkSelection.gprs FiveG.NetworkSelection.roamingNotAllowedState) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.entersUpdateState FiveG.NetworkSelection.nonGprs FiveG.NetworkSelection.roamingNotAllowedState) (List.nil.{0} FiveG.Nas.Act)))))",
+  "digest": "4c98434dd03b9bc9cfc0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.remainsOnVplmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.remainsOnCurrent (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "63b47b597499c11eb41c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.reselectionAtAnyTime": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.2.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.startsUserReselection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "eccf6bbd9023d8e6b4ae",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.reselectionOrder": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "5b8ba924184f912d4ff3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.reselectsBestCell": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.bestCellReselection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "fcef0c2c519e14f18aa5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.restrictedNoCandidate": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "713ed85bbcd0341eef15",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.restrictionsApplied": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.appliesRestrictions FiveG.NetworkSelection.senderPlmn) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.appliesRestrictions FiveG.NetworkSelection.equivalentsOfSender) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "013dce3d6fb83a1d67bc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.restrictionsForLowerLayers": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.providesRestrictions (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "e9559645b9edf8cba897",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.restrictionsStored": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.storesRestrictions (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.storesInNonVolatile (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "ba6a2a71e13b53bae816",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.returnsAfterInvestigation": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.returnsToRegistered (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesHigherPlmn (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.selectsHigherPlmn (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "dd91a6cb1264ba3eb0d4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.rlosPlmnIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesRlosPlmn (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a7b5ec7ce6a649ce9bbb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.rlosShown": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.RlosPresentation",
+  "digest": "a668aec28d23b813f0dc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.roomInTheLists": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.ListRoom",
+  "digest": "8ca152f09a76b3418bdf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.s101ListKept": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.maintains FiveG.NetworkSelection.forbiddenInS101) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "1421bcb12099889c83c9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.satelliteCarriers": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.CarrierReading",
+  "digest": "0d8bc4509c2ed51e5f5a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.searchAfterCause15": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.sameplmnSearch (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "8c253b7cc706397df654",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.searchTimerRange": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SearchTimer",
+  "digest": "ddab611bfc143d78fe9e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.searchTimerValue": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SearchTimer",
+  "digest": "c4bd112a7661c52cce7d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.searchTimersRunOn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.stops FiveG.NetworkSelection.timerT) (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.stops FiveG.NetworkSelection.timerTsense) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "e23997b2259551d3f8da",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.searchesHigherPriority": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "aecd8c3c565bc063fb1a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.securedPacketHolds": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "HPLMN",
+   "SOR-AF"
+  ],
+  "on": "FiveG.NetworkSelection.SteeringContent",
+  "digest": "f2d92567c7e0906134dc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.selectedPlmnIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ],
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesSelected (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "7f0a7010d8d0a35a662f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.selectionGoesToAs": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NAS",
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.providesSelectedPlmn (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.providesSelectedCag (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesNonCagCell (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "a8e970fa5af0f0dff95e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.selectionStates": {
+  "sources": [
+   [
+    "23.122",
+    "4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.map.{0, 0} (Prod.{0, 0} String FiveG.Nas.Act) FiveG.Nas.Act (fun (s : Prod.{0, 0} String FiveG.Nas.Act) => FiveG.NetworkSelection.entersSelectionState (Prod.fst.{0, 0} String FiveG.Nas.Act s)) (HAppend.hAppend.{0, 0, 0} (List.{0} (Prod.{0, 0} String FiveG.Nas.Act)) (List.{0} (Prod.{0, 0} String FiveG.Nas.Act)) (List.{0} (Prod.{0, 0} String FiveG.Nas.Act)) (instHAppendOfAppend.{0} (List.{0} (Prod.{0, 0} String FiveG.Nas.Act)) (List.instAppend.{0} (Prod.{0, 0} String FiveG.Nas.Act))) FiveG.NetworkSelection.automaticStates FiveG.NetworkSelection.manualStates))",
+  "digest": "4a7d59747b7f961b683a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.selectionWithoutRegistration": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.selectionWithRegistration (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a62e35054ed354bb93bb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.selectsRegisteredPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registeredSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "9ee011cefe7c37a058d7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.senseStops": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.stopsSense (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.repeatsSelection (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "2e0c0f5bbf8981ecff28",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.senseTimerStarted": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.starts FiveG.NetworkSelection.timerTsense) (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "6b07fdbc680d7ff578e5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.senseTimerStopped": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.Nas.stops FiveG.NetworkSelection.timerTsense) (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.senseActions (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.actionsOfT (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "5dee66490b72d19c76bf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.serviceOnlyAfterSelection": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.normalServiceOnVplmn (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "0a4c137c2e81aa371e36",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.servingPlmnIsSelected": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.takesServingAsSelected (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "8a87e1587b43126092a2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.sharedCells": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SharedCell",
+  "digest": "c7f409cc44ce45226336",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.sharedMccs": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.MccReading",
+  "digest": "2cfb12918041abf7cc9d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.shownInOrder": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Presentation",
+  "digest": "aa145efbc2975bb13277",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.shownWithTheirFeatures": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Presentation",
+  "digest": "a16d97afe42790a754c4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.simInformationIndicated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.indicatesSimInformation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a024cf5e25dd8dd35430",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.simInformationMayBeGiven": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "HPLMN"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.providesPlmnInformation (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "5bfec7e46074f86eb66c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.sorAfProvides": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SOR-AF"
+  ],
+  "on": "FiveG.NetworkSelection.SteeringContent",
+  "digest": "152525f93ff848b1202c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.statusAfterNoImsi": {
+  "sources": [
+   [
+    "23.122",
+    "4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.setsStatus FiveG.NetworkSelection.gprs FiveG.NetworkSelection.statusRoaming) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.setsStatus FiveG.NetworkSelection.nonGprs FiveG.NetworkSelection.statusRoaming) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.setsStatus FiveG.NetworkSelection.servicesConcerned FiveG.NetworkSelection.statusRoaming) (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "ec3872c7dad7bd4a2cb0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.statusOfOutcome": {
+  "sources": [
+   [
+    "23.122",
+    "4.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.setsStatus FiveG.NetworkSelection.servicesConcerned FiveG.NetworkSelection.statusUpdated) (List.cons.{0} FiveG.Nas.Act (FiveG.NetworkSelection.setsStatus FiveG.NetworkSelection.servicesConcerned FiveG.NetworkSelection.statusNotUpdated) (List.nil.{0} FiveG.Nas.Act)))",
+  "digest": "45a2521ae6f40cfdbc0c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.staysIfSignalIsBack": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.leavesSelectedPlmn (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "3b6d3bbe695f4fe29897",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.staysInManualCsgMode": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.automaticCsgMode (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "1b7d73106b378facacb7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.staysInManualMode": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.leavesManualMode (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "e188bd1de1658b9f2df8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.staysInTheCountry": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.2"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.SelectionAttempt",
+  "digest": "fe163d0a8c66925723d0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.staysOnUserPlmn": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.registrationOnOtherPlmn (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "a575f9bd689d37161b82",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.steeringInformationHolds": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "HPLMN",
+   "subscribed SNPN"
+  ],
+  "on": "FiveG.NetworkSelection.SteeringContent",
+  "digest": "713950e535f1350b8481",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.steeringNotRepeated": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.6"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "network operator"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.repeatsSteering (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "2217ae6b46cfb5359074",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.steeringSnpnsHold": {
+  "sources": [
+   [
+    "23.122",
+    "1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "HPLMN",
+   "subscribed SNPN"
+  ],
+  "on": "FiveG.NetworkSelection.SteeringSnpns",
+  "digest": "11d66f5c20dd4110de0f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.storedRegisteredDeleted": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.deletesStoredRegistered (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "87a00d3716a4ba6f268e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.suspendIsIdle": {
+  "sources": [
+   [
+    "23.122",
+    "2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.idleTreatment (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "e491f8bb930c6389ed61",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.timerBounds": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ],
+   [
+    "23.122",
+    "4.4.4.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.TimerValue",
+  "digest": "6b8532997dff181a5cc0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.timerNotRestarted": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed FiveG.NetworkSelection.capabilityDeeds",
+  "digest": "75f85c66093811429021",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.tooWeakNoCandidate": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.2.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.3.1.1"
+   ],
+   [
+    "23.122",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "867dace6968a16765331",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.userMaySelectCsg": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "user"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.csgSelection (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "0ebdec7a6338df0338e3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.voicelessPlmnsAvoided": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NetworkSelection.Candidate",
+  "digest": "4321064b5768819084ab",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.wholeLocationArea": {
+  "sources": [
+   [
+    "23.122",
+    "3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.restrictsRoutingArea (List.nil.{0} FiveG.Nas.Act))",
+  "digest": "d7f6349a79b4c14886be",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.NetworkSelection.withoutChoiceOfUser": {
+  "sources": [
+   [
+    "23.122",
+    "4.4.3.1.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "MS",
+   "UE"
+  ],
+  "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.keepsPreviousPlmn (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.campsOnAnyAcceptable (List.cons.{0} FiveG.Nas.Act FiveG.NetworkSelection.entersLimitedService (List.nil.{0} FiveG.Nas.Act))))",
+  "digest": "fd80dfb913b3c26477cf",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -33448,6 +40273,10 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "2"
    ]
   ],
   "strength": "must",
@@ -33455,7 +40284,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.selectsNetworkAutomatically (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.indicatesNetworksToUser (List.nil.{0} FiveG.Nas.Act)))",
-  "digest": "2beb95f53751775f7eed",
+  "digest": "a1cf2f8338beaab8406e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -33608,6 +40437,18 @@
    [
     "38.304",
     "5.1"
+   ],
+   [
+    "23.122",
+    "2"
+   ],
+   [
+    "23.122",
+    "3.1"
+   ],
+   [
+    "23.122",
+    "4.4.1"
    ]
   ],
   "strength": "may",
@@ -33615,7 +40456,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.selectsNetworkAutomatically (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.selectsNetworkManually (List.nil.{0} FiveG.Nas.Act)))",
-  "digest": "f4ec1e3ed86a2891f47f",
+  "digest": "87daaf330c3b32ff13db",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -35786,6 +42627,10 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "2"
    ]
   ],
   "strength": "must",
@@ -35793,7 +42638,7 @@
    "NAS"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.selectsNetwork (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "9ee6cac779a38c8d9e52",
+  "digest": "4b2d6d9ed3472d17c9ea",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -35899,6 +42744,14 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "2"
+   ],
+   [
+    "23.122",
+    "4.4.3.0"
    ]
   ],
   "strength": "must",
@@ -35906,7 +42759,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.registers (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "030d465440922f1ee2e3",
+  "digest": "435ae0d24627984d3721",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -36719,6 +43572,10 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "2"
    ]
   ],
   "strength": "must",
@@ -36726,7 +43583,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.registers (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "974c8fde8df09bf8a7c3",
+  "digest": "0d36275c2462824184f6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -36737,6 +43594,10 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "2"
    ]
   ],
   "strength": "must",
@@ -36744,7 +43605,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.registers (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "6825b43e9a1563983d6d",
+  "digest": "1042b766a810043e1123",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37523,6 +44384,10 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "4.1"
    ]
   ],
   "strength": "must",
@@ -37530,7 +44395,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.takesSelectedAsRegistered (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "5364a530f55265cfcc85",
+  "digest": "ca87d96dd11b895ffa8f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37549,6 +44414,10 @@
    [
     "38.304",
     "4.1"
+   ],
+   [
+    "23.122",
+    "2"
    ]
   ],
   "strength": "must",
@@ -37556,7 +44425,7 @@
    "UE"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.cellSelectionStart (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "4bbc5fb2e5f7902d9b84",
+  "digest": "5cfd527f36efa1c3d1e7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -37705,6 +44574,10 @@
    [
     "38.304",
     "4.2"
+   ],
+   [
+    "23.122",
+    "1.2"
    ]
   ],
   "strength": "must",
@@ -37712,7 +44585,7 @@
    "AS"
   ],
   "on": "FiveG.NrIdle.IdleDeed (List.cons.{0} FiveG.Nas.Act FiveG.NrIdle.snpnSearchOnOtherRat (List.nil.{0} FiveG.Nas.Act))",
-  "digest": "21511f09120c5b344963",
+  "digest": "f6d32ce8ee4ff2e0131f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -52898,12 +59771,12 @@
     "6.3.3.3"
    ]
   ],
-  "strength": "must",
+  "strength": "should",
   "actors": [
    "UP function"
   ],
   "on": "FiveG.Pfcp.SessionAnswer",
-  "digest": "7d91af1c61f5cc5eb6e1",
+  "digest": "ca5d36f515ed1cd90557",
   "proved": true,
   "unobservable": "",
   "watched": true,
