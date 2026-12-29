@@ -85,3 +85,70 @@ The seven forbidden courses that nothing objects to:
 | 7.1.2.3.5, step 7 | does not use a grant though the window is open | to be settled: does the text oblige it? |
 
 So 3 kinds of error at most, for 109 courses, and no rule found wrong.
+
+## Repair after the tests
+
+$10.32, the author told of the kinds of error and not of the tests. Nine rules added, 189 now. Most are of one kind: **doing it without the reason** (deliver, indicate, start or stop a timer, change a variable, drop data). The test had shown it for delivery only.
+Two rules counted NACK ranges badly and were corrected. On the grant left unused, the author found no sentence of 38.322 that obliges a UE to fill it: no rule was added.
+A faster way to read long courses, asked in the same repair, is part of its price. The run went from about 45 minutes to 90 seconds.
+
+The same frozen translation, run again:
+
+| | Before | After |
+|---|---|---|
+| Expected courses that break no obligation | 17 of 18 | 17 of 18 |
+| Forbidden courses that break an obligation | 84 of 91 | 90 of 91 |
+| Pairs of a rule and a test without an answer | 54 | 0 |
+
+The expected course that breaks rules is still 7.1.2.3.12, and the forbidden one not caught is 7.1.2.3.5 step 7, the grant left unused. The "after" column shows that the repair works on the errors we knew. It says nothing of errors that these tests do not reach.
+
+## The threshold is passed: the method changes
+
+Twelve clauses had been accepted by a reader and are cited by a test. In two of them, 4.2.1.3.3 and 5.2.2.2.3, a demand was missing: 17 %, where `docs/plan.md` allows 10 %. Twelve is a small number, but the threshold was set before.
+
+- **Cause.** The text says "if X, do Y". Authors and readers checked that Y is done when X holds, and neither asked whether something objects to Y without X.
+- **Change.** The prompt of the reader now asks it for each action tied to a condition, and `CLAUDE.md` asks it of authors.
+- **Trial.** The rules as they were before the repair, eight clauses, two new Opus readers with the new prompt: both find the demand that the first readers had missed, one in each clause. One also reports the NACK sets left out. $1.25, or $0.16 a clause.
+- **What it does not show.** The question was written with the answer known. Only the tests of the next package can tell whether it finds other omissions.
+
+## Second reading
+
+Three packets, the 22 clauses read before, new Opus readers, the new prompt. **One reader was stopped by the model's safety filter** (category "cryptanalysis") on its first message. As before, its packet was not launched again, reworded, cut differently, or read by the coordinator or by another model. Its 6 clauses (5.2.2.1.1, 5.2.2.2.1 to 5.2.2.2.4, 7.3) lose their first reading, because their rules have changed, and stay `written`. So 48 clauses of 64 have no valid reading.
+
+The two others read 16 clauses:
+
+- all 16 planted errors found;
+- all 62 pairs of a rule and a clause accepted;
+- 19 demands reported missing in 12 clauses, so that **4 clauses are accepted**;
+- $1.86, or $0.12 a clause.
+
+The new question makes a reader far more demanding: the first readers had accepted most of these clauses. Some of the 19 look like demands that a rule already states under another clause, which the reader is not shown. Others look like real gaps. They were not sorted, because the protocol allows one repair: they stay listed in `status/reviews/38.322.json`, and what is refused stays refused.
+
+So the rules pass 90 of the 91 forbidden courses, and only 4 clauses of 64 have the level "accepted". The second number is the one the dashboard shows.
+
+## Cost by phase
+
+| Phase | Price | Share |
+|---|---|---|
+| Writing | $10.88 | 31 % |
+| First reading, 22 clauses | $2.17 | 6 % |
+| Repair after it | $3.88 | 11 % |
+| Translation of 18 tests | $4.22 | 12 % |
+| Repair after the tests, and speed | $10.32 | 30 % |
+| Trial of the new prompt | $1.25 | 4 % |
+| Second reading, 16 clauses | $1.86 | 5 % |
+| **Total** | **$34.58** | |
+
+$0.54 for each of the 64 clauses, against $1.20 in trial 1 and $0.25 to $0.50 wanted. The 48 clauses without a reading would add about $6. The comparison of models ($3.13 for Sonnet) and the coordinator are not counted.
+
+- **Readings are 15 % of the price.** Giving them to Sonnet would save about 7 % at best, on the step where a miss is the hardest to notice. Not worth it.
+- **Writing and repairing are 72 %.** This is where a cheaper model would count, and where its errors would be caught: by Lean, by the readers and by the tests. The 18 frozen tests make it measurable: the same package written by Sonnet with the same vocabulary, against the 84 of 91 of Opus before correction.
+- **The two repairs cost more than the writing.** The author carries its whole transcript through each repair.
+
+## What changes for the next package
+
+1. The question on what a condition excludes, for authors from the first draft and for readers.
+2. A rule cites every clause whose demand it states, so that readers see it under each.
+3. The author answers each demand reported missing: a new rule, a clause added to an existing rule, or the reason why the text does not ask it.
+4. Rules must read long courses in about linear time from the start.
+5. The repairs go to a new author with the list of defects, not to the one who carries the transcript, and the price is compared.

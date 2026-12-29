@@ -211,191 +211,234 @@
  },
  "4.2.1.3.1": {
   "text": "670f3378bc0134b7",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.amChannels": {
-    "digest": "fcaab19562abd54dbc37",
+    "digest": "d5e18e9e827406475792",
     "match": true,
     "observable": true,
-    "why": "An AM entity may be configured on DCCH, DTCH, SCCH or STCH, the same four channels as the text, as a permission."
+    "why": "The clause lets an AM RLC entity be configured on DCCH, DTCH, SCCH and STCH, and the item allows exactly these for an AM entity."
    },
    "FiveG.NrRlc.dataIsOneSduOrSegment": {
-    "digest": "c7f0bc59472c509f58d6",
+    "digest": "5cbe548a4618d20ed2bc",
     "match": true,
     "observable": true,
-    "why": "The data field of a UMD or AMD PDU is exactly one whole RLC SDU or one contiguous non-empty segment of one SDU, as the clause says."
+    "why": "An AMD PDU contains one complete RLC SDU or one segment, which is what the demand on the data field states; clause 4.2.1.2.1 says the same for UMD."
    }
   },
-  "missing": [],
+  "missing": [
+   "An AM RLC entity is not to be configured on a logical channel other than DCCH, DTCH, SCCH and STCH: item 1 only allows these four and no item objects to another one.",
+   "The only control PDU an AM RLC entity delivers is the STATUS PDU: no item objects when it submits a control PDU of another type."
+  ],
   "out": null,
   "failed": 0
  },
  "4.2.1.3.2": {
   "text": "87ce03dcc887aaa4",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.amFitsOpportunity": {
-    "digest": "2f1241ff314983bbfe8e",
+    "digest": "8d2f2f853fd0b9a5c161",
     "match": true,
     "observable": true,
-    "why": "The PDUs an AM entity submits under one opportunity together fit in the total size indicated by the lower layer."
+    "why": "The AMD PDUs of an opportunity have to fit within the total size indicated by the lower layer, which is the demand."
    },
    "FiveG.NrRlc.amdHeaderWithSo": {
-    "digest": "816789e47f13a6746b90",
+    "digest": "55f2d11731666968d245",
     "match": true,
     "observable": true,
-    "why": "A middle or last segment needs the 2 or 3 byte header plus the 16 bit SO, which is the relevant header by 6.2.2.4."
+    "why": "The relevant header of an AMD PDU with a middle or last segment includes a 16 bit SO, so it is 2 bytes longer than the 2 or 3 byte header."
    },
    "FiveG.NrRlc.amdHeaderWithoutSo": {
-    "digest": "b93c76ae4ef5566007b0",
+    "digest": "1b50fb04cb31db649d9f",
     "match": true,
     "observable": true,
-    "why": "A whole SDU or first segment carries a header of 2 bytes (12 bit SN) or 3 bytes (18 bit SN) without SO, by 6.2.2.4."
+    "why": "The relevant header of an AMD PDU with a whole SDU or a first segment has no SO, so it is 2 bytes (12 bit SN) or 3 bytes (18 bit SN)."
+   },
+   "FiveG.NrRlc.keepsSdusToSend": {
+    "digest": "6499fb6502c9dd9106e9",
+    "match": true,
+    "observable": true,
+    "why": "PDUs are generated for each RLC SDU and AM supports retransmission, so an SDU neither acknowledged nor asked to be discarded has to be kept."
    },
    "FiveG.NrRlc.maySegmentAgain": {
-    "digest": "0a242264ff348ab2fab5",
+    "digest": "47b2b7b2f9d64c1bf7fd",
     "match": true,
     "observable": true,
-    "why": "When the retransmitted unit with its header exceeds the room indicated, the AM entity can send a smaller part of it, as a permission."
+    "why": "When the unit to retransmit with its header does not fit, the entity can segment or re-segment it, which is the permission stated."
    },
    "FiveG.NrRlc.resegmentationUnlimited": {
-    "digest": "15dee1e9588807d10f51",
+    "digest": "b8aaadd72063dabe5e91",
     "match": true,
     "observable": true,
-    "why": "An SDU or segment already cut again in earlier retransmissions may be cut once more, which is what an unlimited number of re-segmentations allows."
+    "why": "The number of re-segmentations is not limited, so a unit already cut may be cut again."
    }
   },
-  "missing": [],
+  "missing": [
+   "RLC SDUs are segmented only if needed to fit the indicated size: no item objects when an SDU that would fit whole is segmented at its first transmission.",
+   "Segmenting or re-segmenting at a retransmission is allowed only when the SDU or segment with its header does not fit: no item objects when it is cut although it fits."
+  ],
   "out": null,
   "failed": 0
  },
  "4.2.1.3.3": {
   "text": "322c1d068aa55cb7",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.amDelivers": {
-    "digest": "aaff112e9ca18aaf6236",
+    "digest": "8341acd7593f0a0425bb",
     "match": true,
     "observable": true,
-    "why": "Once all bytes of the SDU are received, the reassembled SDU is delivered in the same step, that is as soon as it is available."
+    "why": "As soon as all bytes of the SDU are received it has to be reassembled and delivered, which is the demand."
    },
    "FiveG.NrRlc.amDiscardsDuplicate": {
-    "digest": "eb5f199b05df840bcc81",
+    "digest": "ff69750acbb147df3bee",
     "match": true,
     "observable": true,
-    "why": "An AMD PDU inside the window whose bytes were all received before must be discarded, which is the duplicate discard of the text."
+    "why": "An AMD PDU inside the window whose bytes were all received before is a duplicate and has to be discarded."
+   },
+   "FiveG.NrRlc.deliversOnlyWhole": {
+    "digest": "189fc9a583b3748b1b77",
+    "match": true,
+    "observable": true,
+    "why": "Only SDUs reassembled from the received PDUs, and not delivered yet, are to be delivered to the upper layer."
    },
    "FiveG.NrRlc.requestsRetransmission": {
-    "digest": "e185b10c0bedd6592163",
+    "digest": "4c7f6961d7f6e98d9dd4",
     "match": true,
     "observable": true,
-    "why": "A STATUS PDU with room for it must name the first SDU detected as missing, which is how loss is reported and retransmission requested."
+    "why": "A lost AMD PDU has to be requested again: the STATUS PDU has to name the first missing SDU when there is room; further losses are left out and listed as missing."
    }
   },
-  "missing": [],
+  "missing": [
+   "Retransmission has to be requested for every AMD PDU detected as lost: no item objects when missing PDUs after the first one are left out of the STATUS PDU although they fit, or when a detected loss is never reported.",
+   "Retransmission is requested for lost AMD PDUs only: no item objects when a STATUS PDU asks again for something already received."
+  ],
   "out": null,
   "failed": 0
  },
  "5.1.1": {
   "text": "1104cd42246dd9c4",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.establishedOnRequest": {
-    "digest": "b56bce059da064d1229d",
+    "digest": "18d959b972fe189da687",
     "match": true,
     "observable": true,
-    "why": "When upper layers request establishment, the UE must have the entity established."
+    "why": "When upper layers request establishment the UE has to establish the entity."
    },
    "FiveG.NrRlc.establishedOnSidelinkPdu": {
-    "digest": "21521580b2563d36f387",
+    "digest": "b4594a03a6d8a90ed597",
     "match": true,
     "observable": true,
-    "why": "On the first UMD PDU of a sidelink groupcast, broadcast or SL-SRB4 pair without an entity, the UE must establish the receiving entity."
+    "why": "On the first UMD PDU of a sidelink groupcast, broadcast or SL-SRB4 pair without an entity, a receiving entity has to be established."
    },
    "FiveG.NrRlc.initialOnRequest": {
-    "digest": "d5eb7642b4297425a063",
+    "digest": "03fb75d9d492c5d4b586",
     "match": true,
     "observable": true,
-    "why": "On an establishment request the state variables must take the initial values of 7.1, and those that 7.1 does not fix at 0 are left free."
+    "why": "On establishment every state variable has to take its initial value of clause 7.1, and the values used are those of that clause."
    },
    "FiveG.NrRlc.sidelinkInitial": {
-    "digest": "5780693ea1483ef71727",
+    "digest": "b075f1ccb7e20c97fa0a",
     "match": true,
     "observable": true,
-    "why": "For sidelink groupcast, broadcast and SL-SRB4 both variables start at the SN of the first received UMD PDU containing an SN, as 7.1 defines."
+    "why": "For sidelink groupcast, broadcast and SL-SRB4, clause 7.1 sets RX_Next_Reassembly and RX_Next_Highest initially to the SN of the first UMD PDU received with an SN."
+   },
+   "FiveG.NrRlc.transfersFromSidelinkPdu": {
+    "digest": "0e8b13e9a4cd56d7d211",
+    "match": true,
+    "observable": true,
+    "why": "After establishment by the first sidelink UMD PDU the UE has to follow clause 5.2, and the item demands its central transfer procedures from that PDU on."
+   },
+   "FiveG.NrRlc.transfersOnceEstablished": {
+    "digest": "cf16819640d078c07002",
+    "match": true,
+    "observable": true,
+    "why": "After establishment on request the UE has to follow clause 5.2, and the item demands its central transfer procedures for TM, UM and AM."
    }
   },
   "missing": [
-   "After establishing an RLC entity on request of upper layers, the UE shall follow the procedures in clause 5.2.",
-   "After establishing a receiving RLC entity on the first sidelink UMD PDU, the UE shall follow the procedures in clause 5.2."
+   "For a receiving UM RLC entity configured for MCCH or MTCH, the initial value of RX_Next_Highest is the SN of the first received UMD PDU containing an SN, with RX_Next_Reassembly before it (clause 7.1): the accepted items leave these two values out.",
+   "An RLC entity is established on request of upper layers, or by a first UMD PDU only for sidelink groupcast, broadcast or SL-SRB4: no item objects when one is established without either."
   ],
   "out": null,
   "failed": 0
  },
  "5.1.2": {
   "text": "3ea06c9f217bd707",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
-   "FiveG.NrRlc.reestablishmentDiscards": {
-    "digest": "2ef06dc5049757a531ce",
+   "FiveG.NrRlc.deliversOnlyWhole": {
+    "digest": "189fc9a583b3748b1b77",
     "match": true,
     "observable": true,
-    "why": "On re-establishment nothing of the SDUs, segments and PDUs may be kept."
+    "why": "An SDU not completed since the re-establishment cannot be delivered, because everything earlier had to be discarded."
+   },
+   "FiveG.NrRlc.reestablishmentDiscards": {
+    "digest": "332ec8dfb229cda24b9b",
+    "match": true,
+    "observable": true,
+    "why": "Re-establishment has to discard all SDUs, segments and PDUs, so nothing is kept."
    },
    "FiveG.NrRlc.reestablishmentResets": {
-    "digest": "83616510ffea5326e6ce",
+    "digest": "849da147e9c745ad29b9",
     "match": true,
     "observable": true,
-    "why": "On re-establishment every state variable must return to its initial value of 7.1."
+    "why": "Re-establishment has to reset all state variables to their initial values, which is the demand for every value seen."
    },
    "FiveG.NrRlc.reestablishmentStopsTimers": {
-    "digest": "aa72a2cfd03c60c16e67",
+    "digest": "bae86b93c2453c32d044",
     "match": true,
     "observable": true,
-    "why": "On re-establishment no timer may be left started, which is what stopping and resetting all timers asks."
+    "why": "Re-establishment has to stop and reset all timers, so none may run after it."
    }
   },
-  "missing": [],
+  "missing": [
+   "For a receiving UM RLC entity configured for MCCH or MTCH, the initial value of RX_Next_Highest is the SN of the first received UMD PDU containing an SN, with RX_Next_Reassembly before it (clause 7.1): the accepted items leave these two values out."
+  ],
   "out": null,
   "failed": 0
  },
  "5.1.3": {
   "text": "17e96dd2ec5656c0",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.releaseDiscards": {
-    "digest": "db212c635229476a24cf",
+    "digest": "2645db6060048b87ebb4",
     "match": true,
     "observable": true,
-    "why": "On release nothing of the SDUs, segments and PDUs may be kept."
+    "why": "Release has to discard all SDUs, segments and PDUs, so nothing is kept."
    },
    "FiveG.NrRlc.releasedOnRequest": {
-    "digest": "109d541fbb05303f1562",
+    "digest": "8dfdcf9619b2ddbe2e7c",
     "match": true,
     "observable": true,
-    "why": "On a release request the entity must no longer exist."
+    "why": "When upper layers request release the UE has to release the entity, so it no longer exists."
    }
   },
-  "missing": [],
+  "missing": [
+   "An RLC entity is released when upper layers request it, only the sidelink groupcast, broadcast and SL-SRB4 receiving entity being left to implementation: no item objects when another entity is released without a request."
+  ],
   "out": null,
   "failed": 0
  },
  "5.3.1": {
   "text": "2945a52a3e925a2f",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.arqOnlyInAm": {
-    "digest": "e93896fa7d5147e8d98d",
+    "digest": "817136df8ae71b76a007",
     "match": true,
     "observable": true,
-    "why": "Error correction through ARQ may be performed only by an AM entity, as the text says."
+    "why": "ARQ procedures are only performed by an AM RLC entity, which is the demand."
    }
   },
   "missing": [],
@@ -404,64 +447,74 @@
  },
  "5.4": {
   "text": "1d57fc75b1d1a621",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.discardsUnsubmitted": {
-    "digest": "206f1264b455d8818869",
+    "digest": "9a1c56160d9663c7bff8",
     "match": true,
     "observable": true,
-    "why": "An SDU of which nothing was submitted must be discarded when upper layers indicate it, for both AM and transmitting UM entities."
+    "why": "An indicated SDU of which nothing was submitted has to be discarded, by the AM transmitting side and by the transmitting UM entity."
+   },
+   "FiveG.NrRlc.keepsSdusToSend": {
+    "digest": "6499fb6502c9dd9106e9",
+    "match": true,
+    "observable": true,
+    "why": "The discard is tied to an indication from the upper layer, so an SDU still to be sent without this indication has to be kept."
    },
    "FiveG.NrRlc.noSnGap": {
-    "digest": "6b45f21760e2d2cdcab6",
+    "digest": "a2a60906d3531b787633",
     "match": true,
     "observable": true,
-    "why": "The SN following a discard must be the last submitted SN plus one modulo 2^snBits, so no gap is introduced."
+    "why": "Discarding an SDU must not leave an SN gap, so each newly sent SN around the discard follows the previous one modulo the SN size."
    }
   },
-  "missing": [],
+  "missing": [
+   "An indicated RLC SDU is discarded only if neither it nor a segment of it was submitted to the lower layers: no item objects when an SDU already submitted, wholly or in part, is discarded on the indication."
+  ],
   "out": null,
   "failed": 0
  },
  "5.6.1": {
   "text": "d960d75bca6886fe",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.discardsInvalid": {
-    "digest": "aecdc0c9506ddbcbb259",
+    "digest": "452db974be3bcfcbfa5f",
     "match": true,
     "observable": true,
-    "why": "A PDU whose header or STATUS fields hold invalid values must be discarded by the receiving entity."
+    "why": "A received RLC PDU with invalid values has to be discarded, which is the demand."
    },
    "FiveG.NrRlc.discardsReservedType": {
-    "digest": "9c195da9206cb5ec103a",
+    "digest": "17c17cfedb16868772b0",
     "match": true,
     "observable": true,
-    "why": "A control PDU with a reserved CPT value must be discarded, as 5.6.1 and 6.2.3.9 say."
+    "why": "A control PDU whose CPT value is reserved contains a reserved value and has to be discarded."
    }
   },
-  "missing": [],
+  "missing": [
+   "The discard is tied to reserved or invalid values: no item objects when a STATUS PDU without any such value is discarded."
+  ],
   "out": null,
   "failed": 0
  },
  "7.2": {
   "text": "168b375d5434f695",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.amWindow": {
-    "digest": "cf1e32a0b006b53a278b",
+    "digest": "575b0503115196263ff9",
     "match": true,
     "observable": true,
     "why": "AM_Window_Size is 2048 for a 12 bit SN and 131072 for an 18 bit SN, on both the transmitting and the receiving side."
    },
    "FiveG.NrRlc.umWindow": {
-    "digest": "d9d938d844b826ca25d5",
+    "digest": "e917f27e2b4e7b7f6393",
     "match": true,
     "observable": true,
-    "why": "UM_Window_Size is 32 for a 6 bit SN and 2048 for a 12 bit SN, used by the receiving UM entity."
+    "why": "UM_Window_Size is 32 for a 6 bit SN and 2048 for a 12 bit SN in the receiving UM entity."
    }
   },
   "missing": [],
@@ -470,48 +523,57 @@
  },
  "7.4": {
   "text": "970e4e57a875e9d0",
-  "reader": "opus-5.6 rlc-2",
+  "reader": "opus-5.6 rlc-b2",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.indicatesMaxRetx": {
-    "digest": "33eb921fff1590e8928b",
+    "digest": "cb1bb780e762147cdc37",
     "match": true,
     "observable": true,
-    "why": "When RETX_COUNT equals maxRetxThreshold the AM entity must indicate it to upper layers, as 5.3.2 says."
+    "why": "When RETX_COUNT equals maxRetxThreshold, max retransmission has to be indicated to upper layers."
+   },
+   "FiveG.NrRlc.indicatesMaxRetxOnlyThen": {
+    "digest": "6c7ed2126c92a641a4bc",
+    "match": true,
+    "observable": true,
+    "why": "The indication of max retransmission is tied to RETX_COUNT reaching maxRetxThreshold, so it may not come while every count is below it."
    },
    "FiveG.NrRlc.pollsAtPollByte": {
-    "digest": "e74ebbac214a8c4b8227",
+    "digest": "ff55a5199d6ee91537dc",
     "match": true,
     "observable": true,
-    "why": "A PDU with new bytes that brings BYTE_WITHOUT_POLL to pollByte or more must carry a poll, as 5.3.3.2 says."
+    "why": "A poll is due once BYTE_WITHOUT_POLL, with the new bytes counted, reaches pollByte."
    },
    "FiveG.NrRlc.pollsAtPollPdu": {
-    "digest": "a671521abd18048998cf",
+    "digest": "95015ca61445ecef9da4",
     "match": true,
     "observable": true,
-    "why": "A PDU with new bytes that brings PDU_WITHOUT_POLL to pollPDU or more must carry a poll, as 5.3.3.2 says."
+    "why": "A poll is due once PDU_WITHOUT_POLL, with this PDU counted, reaches pollPDU."
    },
    "FiveG.NrRlc.stopsRetransmission": {
-    "digest": "b1af96fa4e2f7e9bff2f",
+    "digest": "dd0f29ef045088695083",
     "match": true,
     "observable": true,
-    "why": "With stopReTxDiscardedSDU configured, an SDU already submitted and then discarded must not be considered or sent again, as 5.2.3.1.1 says."
+    "why": "With stopReTxDiscardedSDU configured, a submitted SDU that is asked to be discarded is no longer considered for transmission or retransmission."
    }
   },
-  "missing": [],
+  "missing": [
+   "Transmission and retransmission of a discarded SDU stop only if stopReTxDiscardedSDU is configured: no item objects when they stop for a submitted SDU without this configuration.",
+   "pollPDU and pollByte trigger a poll for every pollPDU PDUs and every pollByte bytes: no item objects to a poll sent before either is reached and without another polling condition of clause 5.3.3."
+  ],
   "out": null,
   "failed": 0
  },
  "5.3.3.1": {
   "text": "a4a1b99e3c96577c",
-  "reader": "opus-5.6 rlc-6",
+  "reader": "opus-5.6 rlc-b3",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.mayPoll": {
-    "digest": "0cc5287dd7be4c769545",
+    "digest": "2938bcb1a13070e10bb7",
     "match": true,
     "observable": true,
-    "why": "The clause says an AM RLC entity can poll its peer, and the item allows an AMD PDU with the P field set to 1."
+    "why": "The clause says an AM RLC entity can poll its peer, which is a permission to send an AMD PDU with the poll set."
    }
   },
   "missing": [],
@@ -520,104 +582,117 @@
  },
  "5.3.3.2": {
   "text": "d26e82856efd2cda",
-  "reader": "opus-5.6 rlc-6",
+  "reader": "opus-5.6 rlc-b3",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.countsBytes": {
-    "digest": "e4cee10a34742934ba9c",
+    "digest": "b374ff51ada01beeec98",
     "match": true,
     "observable": true,
-    "why": "BYTE_WITHOUT_POLL grows by every new Data field byte of a PDU carrying new data, and is 0 if that PDU includes a poll."
+    "why": "BYTE_WITHOUT_POLL grows by the new bytes only, and ends at 0 if the PDU includes a poll."
    },
    "FiveG.NrRlc.countsPdus": {
-    "digest": "6e33a223849d174608c0",
+    "digest": "8e6bbd4e151e8880ac0e",
     "match": true,
     "observable": true,
-    "why": "PDU_WITHOUT_POLL is incremented by one for a PDU carrying new data, and is 0 if that PDU includes a poll."
+    "why": "A PDU with new data adds one to PDU_WITHOUT_POLL, and the counter ends at 0 if that PDU includes a poll."
    },
    "FiveG.NrRlc.pollFieldRequests": {
-    "digest": "376c699446151e91f43b",
+    "digest": "327ea1071690276e4002",
     "match": true,
     "observable": true,
-    "why": "Including a poll means setting P to 1, and 6.2.3.7 makes P say whether a STATUS report is requested, so P must agree with the request the entity states."
+    "why": "Including a poll means setting P to 1, and 6.2.3.7 gives P=1 as requested and P=0 as not requested, so the field must equal the intent."
    },
    "FiveG.NrRlc.pollRecordsSn": {
-    "digest": "1c6af4719605edc0f6ee",
-    "match": false,
+    "digest": "64c41f35b9be2825cf82",
+    "match": true,
     "observable": true,
-    "why": "The rule's wording is right, but the value it demands is not the highest submitted SN once everything sent is acknowledged: TxMemory.report never updates highest, so with SNs 0 to 4 acknowledged (nextAck 5, highest 4) and SN 5 submitted, higher compares 4095 < 0 and keeps 4, and a correct POLL_SN = 5 is judged broken."
+    "why": "On submission of a poll, POLL_SN is set to the highest SN among the AMD PDUs submitted, this one included."
    },
    "FiveG.NrRlc.pollResetsBytes": {
-    "digest": "416337b2063461907068",
+    "digest": "3f28b24e4c956821a5e3",
     "match": true,
     "observable": true,
-    "why": "Including a poll sets BYTE_WITHOUT_POLL to 0, whatever the reason for the poll."
+    "why": "Including a poll obliges the entity to set BYTE_WITHOUT_POLL to 0, whatever was added for the same PDU."
    },
    "FiveG.NrRlc.pollResetsPdus": {
-    "digest": "496a54f28188bde0715e",
+    "digest": "3294001eb67d1ae27c52",
     "match": true,
     "observable": true,
-    "why": "Including a poll sets PDU_WITHOUT_POLL to 0, whatever the reason for the poll."
+    "why": "Including a poll obliges the entity to set PDU_WITHOUT_POLL to 0."
    },
    "FiveG.NrRlc.pollRestartsTimer": {
-    "digest": "9f98ae93013d81fa48cc",
+    "digest": "7dc760fd76b3cea909d5",
     "match": true,
     "observable": true,
-    "why": "On submission of an AMD PDU with a poll while t-PollRetransmit is running, the timer must be restarted, which is a new start; note that the reading takes a bare 'runs' remark on an already running timer as no restart."
+    "why": "Submitting a poll while t-PollRetransmit runs obliges the entity to restart it."
    },
    "FiveG.NrRlc.pollStartsTimer": {
-    "digest": "895daf26d61dde4d329b",
+    "digest": "388506603682724ccf8e",
     "match": true,
     "observable": true,
-    "why": "On submission of an AMD PDU with a poll while t-PollRetransmit is not running, the timer must be started."
+    "why": "Submitting a poll while t-PollRetransmit is not running obliges the entity to start it."
    },
    "FiveG.NrRlc.pollsAtPollByte": {
-    "digest": "e74ebbac214a8c4b8227",
+    "digest": "ff55a5199d6ee91537dc",
     "match": true,
     "observable": true,
-    "why": "For a PDU carrying new data, BYTE_WITHOUT_POLL including its new bytes reaching pollByte obliges a poll."
+    "why": "For a PDU with new data, BYTE_WITHOUT_POLL is first increased by the new bytes and a poll is due once it is >= pollByte."
    },
    "FiveG.NrRlc.pollsAtPollPdu": {
-    "digest": "a671521abd18048998cf",
+    "digest": "95015ca61445ecef9da4",
     "match": true,
     "observable": true,
-    "why": "For a PDU carrying new data, the incremented PDU_WITHOUT_POLL reaching pollPDU obliges a poll."
+    "why": "For a PDU with new data, PDU_WITHOUT_POLL is first increased by one and a poll is due once it is >= pollPDU."
    },
    "FiveG.NrRlc.pollsWhenEmpty": {
-    "digest": "53a9bd2c6c5afbc67367",
+    "digest": "dfbeef6898a43448f1a4",
     "match": true,
     "observable": true,
-    "why": "When both buffers are empty after the submission, with the stated exclusions, a poll is due; note that the reading does not check Entity.hidden, so an entity whose upper layers are unseen would look empty."
+    "why": "When nothing waits in the transmission or retransmission buffer after the PDU, stopped SDUs and those awaiting acknowledgement left out, a poll must be included."
    },
    "FiveG.NrRlc.pollsWhenStalled": {
-    "digest": "890cc95fb4c6962d2ed7",
+    "digest": "3206934443032897ad9c",
     "match": true,
     "observable": true,
-    "why": "When data waits but all of it is outside the transmitting window after the submission, no new RLC SDU can be transmitted and a poll is due."
+    "why": "When every SDU still waiting has an SN outside the transmitting window, no new SDU can be transmitted and a poll must be included."
    },
    "FiveG.NrRlc.pollsWhenTimeMet": {
-    "digest": "4ba922350ac788e4d2d1",
+    "digest": "12ab2ae1d352f0f50b28",
     "match": true,
     "observable": true,
     "why": "Once upper layers indicate that the remaining-time-based polling condition is met, the submitted AMD PDU must include a poll."
+   },
+   "FiveG.NrRlc.timersStartOnOccasion": {
+    "digest": "46e4889ee02357dfee72",
+    "match": true,
+    "observable": true,
+    "why": "The clauses start t-PollRetransmit only on submission of a poll, t-StatusProhibit only on submission of a STATUS PDU, and t-Reassembly and t-RxDiscard only on placing a PDU or on their own expiry."
    }
   },
   "missing": [
-   "Upon submission of an AMD PDU including a poll, POLL_SN shall be set to the highest SN among the AMD PDUs submitted to lower layer (item 9 states it but is not accepted)."
+   "An AMD PDU without a poll that carries no new data (a pure retransmission) must leave PDU_WITHOUT_POLL and BYTE_WITHOUT_POLL unchanged, since only PDUs with not previously transmitted data increment them.",
+   "POLL_SN is set only on submission of an AMD PDU including a poll, so submitting one without a poll must leave it unchanged."
   ],
   "out": null,
   "failed": 0
  },
  "5.3.3.3": {
   "text": "b0cd868f63d2cc2c",
-  "reader": "opus-5.6 rlc-6",
+  "reader": "opus-5.6 rlc-b3",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.stopsPollRetransmit": {
-    "digest": "4db3fa42894e73a65fba",
+    "digest": "ee37c34fee600d4b2ac5",
     "match": true,
     "observable": true,
-    "why": "A STATUS report that acknowledges POLL_SN positively or negatively while t-PollRetransmit runs obliges the entity to stop the timer."
+    "why": "A STATUS report that acknowledges POLL_SN positively or negatively obliges the entity to stop the running t-PollRetransmit."
+   },
+   "FiveG.NrRlc.timersStopOnOccasion": {
+    "digest": "82585ce4552033a89be1",
+    "match": true,
+    "observable": true,
+    "why": "t-PollRetransmit is stopped only by a report on POLL_SN or in the case of the NOTE, the reassembly and discard timers only when a PDU is placed, and no clause stops t-StatusProhibit outside re-establishment or release."
    }
   },
   "missing": [],
@@ -626,64 +701,73 @@
  },
  "5.3.3.4": {
   "text": "52fb46555eeadec1",
-  "reader": "opus-5.6 rlc-6",
+  "reader": "opus-5.6 rlc-b3",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.pollExpiryConsiders": {
-    "digest": "328058910af58a142837",
+    "digest": "35da128e95aa151be23e",
     "match": true,
     "observable": true,
-    "why": "On expiry with empty buffers or a stalled window, either the submitted SDU with the highest SN or any SDU not positively acknowledged must be considered for retransmission, stopped SDUs excluded."
+    "why": "With empty buffers or a stalled window at expiry, the entity must consider the highest submitted SDU or any SDU not positively acknowledged, stopped SDUs excluded."
    },
    "FiveG.NrRlc.pollExpiryPolls": {
-    "digest": "5c105f24f0c39374ea3f",
+    "digest": "1c88d0b34dfbc1346b90",
     "match": true,
     "observable": true,
-    "why": "After expiry of t-PollRetransmit a poll must be included in an AMD PDU, if any, which the item checks on the next one submitted."
+    "why": "On expiry a poll must be included in an AMD PDU if there is one, which is naturally the next one submitted."
    }
   },
-  "missing": [],
+  "missing": [
+   "On expiry, when the buffers are not both empty and a new RLC SDU or segment can be transmitted, the entity must not consider an SDU for retransmission because of the expiry.",
+   "On expiry, an RLC SDU whose retransmissions are stopped must not be considered for retransmission, even beside an allowed one or when no other SDU is left."
+  ],
   "out": null,
   "failed": 0
  },
  "5.5": {
   "text": "de21ae307326bda2",
-  "reader": "opus-5.6 rlc-6",
+  "reader": "opus-5.6 rlc-b3",
   "date": "2026-12-29",
   "rules": {
    "FiveG.NrRlc.thresholdsAscending": {
-    "digest": "1a58fd845f354a650d7a",
+    "digest": "542c5f434d5bfe0f87eb",
     "match": true,
     "observable": true,
-    "why": "Evaluating in ascending order means that every threshold evaluated earlier has a lower index than the current one."
+    "why": "The delay-reporting volume must be evaluated in ascending order of threshold, so each one evaluated before has a lower index."
    },
    "FiveG.NrRlc.volumeCountsStatus": {
-    "digest": "e6ae9ccbfffacaa2fbfa",
+    "digest": "6eda8ccf00f83922dcab",
     "match": true,
     "observable": true,
-    "why": "With a STATUS PDU triggered and t-StatusProhibit not running, its estimated size, necessarily above zero, counts in the buffer status, the delay-critical and the first-threshold volumes."
+    "why": "When a report is due, the size of the STATUS PDU, which is never zero, must be counted for buffer status, delay status and the first threshold."
+   },
+   "FiveG.NrRlc.volumeCountsStatusOnlyThen": {
+    "digest": "dc4551ea31974f8d9af2",
+    "match": true,
+    "observable": true,
+    "why": "The STATUS PDU is counted only if triggered with t-StatusProhibit not running, and among the thresholds only for the first."
    },
    "FiveG.NrRlc.volumeForBufferStatus": {
-    "digest": "a78c8313e884d973258b",
+    "digest": "53b909dc7fa0eeb4a9bc",
     "match": true,
     "observable": true,
-    "why": "The volume for buffer status is the SDUs and segments not yet sent plus what is pending for retransmission."
+    "why": "Buffer status counts exactly the data not yet sent and the data pending for retransmission."
    },
    "FiveG.NrRlc.volumeForDelayStatus": {
-    "digest": "48bbeb996e90cc958fa8",
-    "match": false,
-    "observable": true,
-    "why": "The rule's wording is right, but critical is only set when the SDU arrives from above, whereas PDCP can indicate an SDU as delay-critical after submitting it (38.322 clause 3.1, 38.323 clause 5.15), so a UE that rightly counts such an SDU is judged broken."
-   },
-   "FiveG.NrRlc.volumeForThreshold": {
-    "digest": "e9773a6c70194841f3c7",
+    "digest": "5dd1b75d91c66d0a7111",
     "match": true,
     "observable": true,
-    "why": "The volume of the i:th threshold is the unsent data indicated for i and not already counted for a lower k, plus the pending retransmissions only when i = 1."
+    "why": "Delay status counts the unsent data of delay-critical SDUs and all the data pending for retransmission."
+   },
+   "FiveG.NrRlc.volumeForThreshold": {
+    "digest": "f522c6d8f5f70ed55401",
+    "match": true,
+    "observable": true,
+    "why": "Threshold i counts unsent data of the SDUs indicated for i and not already counted for a lower threshold, and retransmissions only for i=1."
    }
   },
   "missing": [
-   "For MAC single entry delay status reporting, the UE shall consider as delay-critical RLC data volume the delay-critical RLC SDUs and segments not yet included in an RLC data PDU, the RLC data PDUs pending for initial transmission that contain them, and the RLC data PDUs pending for retransmission (item 22 states it but is not accepted)."
+   "The amount counted for the STATUS PDU must be an estimate of the size of the STATUS PDU to be sent in the next transmission opportunity, not just any positive number."
   ],
   "out": null,
   "failed": 0

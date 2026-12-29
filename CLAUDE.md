@@ -6,6 +6,7 @@ Read `README.md`. Then:
 - Write Lean from the specification text only. Do not copy from 5G-Lean or any earlier formalization.
 - Before you write anything about a clause, run `python tools/find.py --clause <ts> <clause>`; before you define a type, `python tools/find.py <name>`. Reuse the Lean object that exists if it says what your clause says. If not, define another and document it as the README says.
 - When a clause ties an action to a condition, ask also what it excludes. If the text leaves no other occasion for the action, write the rule that objects when it is done without one. If another reason stays possible, write no such rule.
+- A rule cites every clause whose demand it states, or part of it: a reader is shown only the rules that cite the clause.
 - Read with `tools/spec.py`, not the raw JSON: it is far shorter. Read a whole procedure or table, and open the clauses it cites.
 - Never edit `specs/`, `status/` or `dashboard/index.html` by hand: use the tools.
 - A review goes to a new agent with exactly the prompt printed by `tools/review.py packet`, nothing added. Never review rules you wrote, never open `.cache/keys/`, never write the answers yourself.

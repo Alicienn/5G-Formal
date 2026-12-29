@@ -1,10 +1,10 @@
 {
  "rules": {
-  "written": 325,
-  "proved": 325,
+  "written": 336,
+  "proved": 336,
   "seen": 35,
   "contradicted": 1,
-  "reader": 179,
+  "reader": 164,
   "confirmed": 35
  },
  "later": {
@@ -11134,8 +11134,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 45,
-   "checked": 19,
+   "written": 60,
+   "checked": 4,
    "confirmed": 0,
    "out": 0,
    "words": 11346,
@@ -11204,6 +11204,10 @@
      "written",
      [
       [
+       "FiveG.NrRlc.deliversOnlyWhole",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.tmDeliversPdu",
        "checked"
       ]
@@ -11230,6 +11234,10 @@
      "written",
      [
       [
+       "FiveG.NrRlc.keepsSdusToSend",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.umFitsOpportunity",
        "checked"
       ],
@@ -11253,6 +11261,14 @@
      "written",
      [
       [
+       "FiveG.NrRlc.deliversOnlyWhole",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.keepsPartlyReceived",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.umDelivers",
        "checked"
       ],
@@ -11269,7 +11285,7 @@
     ],
     [
      "4.2.1.3.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.amChannels",
@@ -11280,11 +11296,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "An AM RLC entity is not to be configured on a logical channel other than DCCH, DTCH, SCCH and STCH: item 1 only allows these four and no item objects to another one.",
+      "The only control PDU an AM RLC entity delivers is the STATUS PDU: no item objects when it submits a control PDU of another type."
+     ]
     ],
     [
      "4.2.1.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.amFitsOpportunity",
@@ -11299,6 +11318,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.keepsSdusToSend",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.maySegmentAgain",
        "checked"
       ],
@@ -11307,11 +11330,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "RLC SDUs are segmented only if needed to fit the indicated size: no item objects when an SDU that would fit whole is segmented at its first transmission.",
+      "Segmenting or re-segmenting at a retransmission is allowed only when the SDU or segment with its header does not fit: no item objects when it is cut although it fits."
+     ]
     ],
     [
      "4.2.1.3.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.amDelivers",
@@ -11322,11 +11348,18 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.deliversOnlyWhole",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.requestsRetransmission",
        "checked"
       ]
      ],
-     []
+     [
+      "Retransmission has to be requested for every AMD PDU detected as lost: no item objects when missing PDUs after the first one are left out of the STATUS PDU although they fit, or when a detected loss is never reported.",
+      "Retransmission is requested for lost AMD PDUs only: no item objects when a STATUS PDU asks again for something already received."
+     ]
     ],
     [
      "4.3.1",
@@ -11334,6 +11367,10 @@
      [
       [
        "FiveG.NrRlc.indicatesDelivered",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.indicatesOnlyDelivered",
        "checked"
       ]
      ],
@@ -11377,17 +11414,29 @@
       [
        "FiveG.NrRlc.sidelinkInitial",
        "checked"
+      ],
+      [
+       "FiveG.NrRlc.transfersFromSidelinkPdu",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.transfersOnceEstablished",
+       "checked"
       ]
      ],
      [
-      "After establishing an RLC entity on request of upper layers, the UE shall follow the procedures in clause 5.2.",
-      "After establishing a receiving RLC entity on the first sidelink UMD PDU, the UE shall follow the procedures in clause 5.2."
+      "For a receiving UM RLC entity configured for MCCH or MTCH, the initial value of RX_Next_Highest is the SN of the first received UMD PDU containing an SN, with RX_Next_Reassembly before it (clause 7.1): the accepted items leave these two values out.",
+      "An RLC entity is established on request of upper layers, or by a first UMD PDU only for sidelink groupcast, broadcast or SL-SRB4: no item objects when one is established without either."
      ]
     ],
     [
      "5.1.2",
-     "checked",
+     "written",
      [
+      [
+       "FiveG.NrRlc.deliversOnlyWhole",
+       "checked"
+      ],
       [
        "FiveG.NrRlc.reestablishmentDiscards",
        "checked"
@@ -11401,11 +11450,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For a receiving UM RLC entity configured for MCCH or MTCH, the initial value of RX_Next_Highest is the SN of the first received UMD PDU containing an SN, with RX_Next_Reassembly before it (clause 7.1): the accepted items leave these two values out."
+     ]
     ],
     [
      "5.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.releaseDiscards",
@@ -11416,7 +11467,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "An RLC entity is released when upper layers request it, only the sidelink groupcast, broadcast and SL-SRB4 receiving entity being left to implementation: no item objects when another entity is released without a request."
+     ]
     ],
     [
      "5.2.1.1.1",
@@ -11442,7 +11495,7 @@
     ],
     [
      "5.2.2.1.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.umIncrementsNext",
@@ -11457,14 +11510,70 @@
     ],
     [
      "5.2.2.2.1",
-     "checked",
+     "written",
      [
+      [
+       "FiveG.NrRlc.keepsPartlyReceived",
+       "checked"
+      ],
       [
        "FiveG.NrRlc.reassemblyWindow",
        "checked"
       ],
       [
+       "FiveG.NrRlc.timersStartOnOccasion",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStopOnOccasion",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umDelivers",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umExpiryDiscards",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umExpirySetsTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umExpiryStarts",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umExpiryUpdates",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.umOneFate",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umPullsNextReassembly",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umSetsTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umStartsReassembly",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umStopsReassembly",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umUpdatesNextHighest",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.umUpdatesNextReassembly",
        "checked"
       ]
      ],
@@ -11472,7 +11581,7 @@
     ],
     [
      "5.2.2.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.umDeliversWithoutSn",
@@ -11491,8 +11600,16 @@
     ],
     [
      "5.2.2.2.3",
-     "checked",
+     "written",
      [
+      [
+       "FiveG.NrRlc.deliversOnlyWhole",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.keepsPartlyReceived",
+       "checked"
+      ],
       [
        "FiveG.NrRlc.umDelivers",
        "checked"
@@ -11530,7 +11647,7 @@
     ],
     [
      "5.2.2.2.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.umExpiryDiscards",
@@ -11580,6 +11697,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.indicatesOnlyDelivered",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.movesNextAck",
        "checked"
       ],
@@ -11603,7 +11724,59 @@
      "written",
      [
       [
+       "FiveG.NrRlc.amDelivers",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amExpirySetsStatusTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amExpiryStartsReassembly",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amExpiryUpdatesHighestStatus",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.amOneFate",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amSetsDiscardTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amSetsStatusTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amStartsReassembly",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amStartsRxDiscard",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amStopsReassembly",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amStopsRxDiscard",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amUpdatesHighestStatus",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amUpdatesNext",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.amUpdatesNextHighest",
        "checked"
       ],
       [
@@ -11612,6 +11785,30 @@
       ],
       [
        "FiveG.NrRlc.rxDiscardDiscards",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.rxDiscardSetsTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.rxDiscardStartsAgain",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.rxDiscardUpdatesHighestStatus",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.rxDiscardUpdatesNext",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStartOnOccasion",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStopOnOccasion",
        "checked"
       ]
      ],
@@ -11682,6 +11879,14 @@
       ],
       [
        "FiveG.NrRlc.amUpdatesNextHighest",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.deliversOnlyWhole",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.keepsPartlyReceived",
        "checked"
       ]
      ],
@@ -11773,6 +11978,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.countKept",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.countStartsAtZero",
        "checked"
       ],
@@ -11782,6 +11991,14 @@
       ],
       [
        "FiveG.NrRlc.indicatesMaxRetx",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.indicatesMaxRetxOnlyThen",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.keepsSdusToSend",
        "checked"
       ],
       [
@@ -11861,10 +12078,15 @@
       [
        "FiveG.NrRlc.pollsWhenTimeMet",
        "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStartOnOccasion",
+       "checked"
       ]
      ],
      [
-      "Upon submission of an AMD PDU including a poll, POLL_SN shall be set to the highest SN among the AMD PDUs submitted to lower layer (item 9 states it but is not accepted)."
+      "An AMD PDU without a poll that carries no new data (a pure retransmission) must leave PDU_WITHOUT_POLL and BYTE_WITHOUT_POLL unchanged, since only PDUs with not previously transmitted data increment them.",
+      "POLL_SN is set only on submission of an AMD PDU including a poll, so submitting one without a poll must leave it unchanged."
      ]
     ],
     [
@@ -11874,13 +12096,17 @@
       [
        "FiveG.NrRlc.stopsPollRetransmit",
        "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStopOnOccasion",
+       "checked"
       ]
      ],
      []
     ],
     [
      "5.3.3.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.pollExpiryConsiders",
@@ -11891,7 +12117,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "On expiry, when the buffers are not both empty and a new RLC SDU or segment can be transmitted, the entity must not consider an SDU for retransmission because of the expiry.",
+      "On expiry, an RLC SDU whose retransmissions are stopped must not be considered for retransmission, even beside an allowed one or when no other SDU is left."
+     ]
     ],
     [
      "5.3.4",
@@ -11964,16 +12193,28 @@
       [
        "FiveG.NrRlc.startsStatusProhibit",
        "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStartOnOccasion",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStopOnOccasion",
+       "checked"
       ]
      ],
      []
     ],
     [
      "5.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.discardsUnsubmitted",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.keepsSdusToSend",
        "checked"
       ],
       [
@@ -11981,7 +12222,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "An indicated RLC SDU is discarded only if neither it nor a segment of it was submitted to the lower layers: no item objects when an SDU already submitted, wholly or in part, is discarded on the indication."
+     ]
     ],
     [
      "5.5",
@@ -11993,6 +12236,10 @@
       ],
       [
        "FiveG.NrRlc.volumeCountsStatus",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.volumeCountsStatusOnlyThen",
        "checked"
       ],
       [
@@ -12009,12 +12256,12 @@
       ]
      ],
      [
-      "For MAC single entry delay status reporting, the UE shall consider as delay-critical RLC data volume the delay-critical RLC SDUs and segments not yet included in an RLC data PDU, the RLC data PDUs pending for initial transmission that contain them, and the RLC data PDUs pending for retransmission (item 22 states it but is not accepted)."
+      "The amount counted for the STATUS PDU must be an estimate of the size of the STATUS PDU to be sent in the next transmission opportunity, not just any positive number."
      ]
     ],
     [
      "5.6.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.discardsInvalid",
@@ -12025,7 +12272,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The discard is tied to reserved or invalid values: no item objects when a STATUS PDU without any such value is discarded."
+     ]
     ],
     [
      "6.1.3",
@@ -12394,6 +12643,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.countKept",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.discardTriggerOnlyIfConfigured",
        "checked"
       ],
@@ -12464,6 +12717,10 @@
       [
        "FiveG.NrRlc.umVariableRange",
        "checked"
+      ],
+      [
+       "FiveG.NrRlc.variablesKept",
+       "checked"
       ]
      ],
      []
@@ -12485,7 +12742,7 @@
     ],
     [
      "7.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.pollExpiryPolls",
@@ -12508,6 +12765,14 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.timersStartOnOccasion",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.timersStopOnOccasion",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.umDetectsLoss",
        "checked"
       ]
@@ -12516,10 +12781,14 @@
     ],
     [
      "7.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.NrRlc.indicatesMaxRetx",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.indicatesMaxRetxOnlyThen",
        "checked"
       ],
       [
@@ -12535,7 +12804,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Transmission and retransmission of a discarded SDU stop only if stopReTxDiscardedSDU is configured: no item objects when they stop for a submitted SDU without this configuration.",
+      "pollPDU and pollByte trigger a poll for every pollPDU PDUs and every pollByte bytes: no item objects to a poll sent before either is reached and without another polling condition of clause 5.3.3."
+     ]
     ]
    ]
   },
