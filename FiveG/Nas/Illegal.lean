@@ -6,9 +6,9 @@ open FiveG.NrRlc (Octets)
 
 /-! ## An invalidity ends -/
 
-/-- The UE considers the USIM as invalid for 5GS services until switching off, the UICC containing the USIM is removed or T3245 expires. -/
+/-- The UE considers the USIM as invalid for 5GS services until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. -/
 abbrev usimInvalidFor5gs : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = usimFor5gs
@@ -19,9 +19,9 @@ abbrev usimInvalidFor5gs : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidFor5gs.watch : Watch usimInvalidFor5gs where read := revalidations
 
-/-- The UE considers the USIM as invalid for non-EPS services until switching off, the UICC containing the USIM is removed or T3245 expires. -/
+/-- The UE considers the USIM as invalid for non-EPS services until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. -/
 abbrev usimInvalidForNonEps : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = usimForNonEps
@@ -32,9 +32,9 @@ abbrev usimInvalidForNonEps : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidForNonEps.watch : Watch usimInvalidForNonEps where read := revalidations
 
-/-- The UE considers the USIM as invalid for the current SNPN until switching off, the UICC containing the USIM is removed or T3245 expires. -/
+/-- The UE considers the USIM as invalid for the current SNPN until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. -/
 abbrev usimInvalidForSnpn : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = usimForSnpn
@@ -45,9 +45,9 @@ abbrev usimInvalidForSnpn : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidForSnpn.watch : Watch usimInvalidForSnpn where read := revalidations
 
-/-- The UE considers the selected entry of the "list of subscriber data" as invalid until it is switched off, the entry is updated or T3245 expires. -/
+/-- The UE considers the selected entry of the "list of subscriber data" as invalid until it is switched off, the entry is updated or T3245 expires. The same after a SERVICE REJECT. -/
 abbrev entryInvalid : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = subscriberEntry
@@ -58,9 +58,9 @@ abbrev entryInvalid : Rule Revalidation where
   broken_ok := by decide +kernel
 def entryInvalid.watch : Watch entryInvalid where read := revalidations
 
-/-- The UE considers the selected entry of the "list of subscriber data" as invalid for 3GPP access until it is switched off, the entry is updated or T3245 expires. -/
+/-- The UE considers the selected entry of the "list of subscriber data" as invalid for 3GPP access until it is switched off, the entry is updated or T3245 expires. The same after a SERVICE REJECT. -/
 abbrev entryInvalidFor3gpp : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = subscriberEntryFor3gpp
@@ -73,9 +73,9 @@ def entryInvalidFor3gpp.watch : Watch entryInvalidFor3gpp where read := revalida
 
 /-! ## #3 (Illegal UE), #6 (Illegal ME) -/
 
-/-- #3 (Illegal UE), #6 (Illegal ME): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI. The same after a SERVICE REJECT. -/
 abbrev illegalStatus : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi]
@@ -84,11 +84,11 @@ abbrev illegalStatus : Rule (Step (refused [3, 6])) where
   broken := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalStatus.watch : Watch illegalStatus where read := ueSteps (refused [3, 6])
+def illegalStatus.watch : Watch illegalStatus where read := fun es => onlyAbout [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in case of PLMN, the UE considers the USIM as invalid for 5GS services. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): in case of PLMN, the UE considers the USIM as invalid for 5GS services. The same after a SERVICE REJECT. -/
 abbrev illegalUsim : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot snpnMode ∧ x.concerns [invalidates usimFor5gs]
@@ -97,11 +97,11 @@ abbrev illegalUsim : Rule (Step (refused [3, 6])) where
   broken := { facts := [(snpnMode, false)], deed := invalidates usimFor5gs, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalUsim.watch : Watch illegalUsim where read := ueSteps (refused [3, 6])
+def illegalUsim.watch : Watch illegalUsim where read := fun es => onlyAbout [invalidates usimFor5gs] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs, it considers the selected entry of the "list of subscriber data" as invalid. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs, it considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. -/
 abbrev illegalEntry : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.isNot registeredForOnboarding ∧ x.isNot supportsCredentialsHolder ∧ x.isNot supportsEquivalentSnpns ∧ x.concerns [invalidates subscriberEntry]
@@ -110,24 +110,24 @@ abbrev illegalEntry : Rule (Step (refused [3, 6])) where
   broken := { facts := [(snpnMode, true), (registeredForOnboarding, false), (supportsCredentialsHolder, false), (supportsEquivalentSnpns, false)], deed := invalidates subscriberEntry, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalEntry.watch : Watch illegalEntry where read := ueSteps (refused [3, 6])
+def illegalEntry.watch : Watch illegalEntry where read := fun es => onlyAbout [invalidates subscriberEntry] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if the UE supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both, it considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if the UE supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both, it considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT, if the UE is not registered for onboarding services in SNPN. -/
 abbrev illegalEntryFor3gpp : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is snpnMode ∧ (x.is supportsCredentialsHolder ∨ x.is supportsEquivalentSnpns) ∧ x.concerns [invalidates subscriberEntryFor3gpp]
+  applies x := x.is snpnMode ∧ (x.is supportsCredentialsHolder ∨ x.is supportsEquivalentSnpns) ∧ (¬ x.is serviceRefused ∨ x.isNot registeredForOnboarding) ∧ x.concerns [invalidates subscriberEntryFor3gpp]
   demands x := x.done = true
   respected := { facts := [(snpnMode, true), (supportsCredentialsHolder, true)], deed := invalidates subscriberEntryFor3gpp, done := true }
   broken := { facts := [(snpnMode, true), (supportsCredentialsHolder, true)], deed := invalidates subscriberEntryFor3gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalEntryFor3gpp.watch : Watch illegalEntryFor3gpp where read := ueSteps (refused [3, 6])
+def illegalEntryFor3gpp.watch : Watch illegalEntryFor3gpp where read := fun es => onlyAbout [invalidates subscriberEntryFor3gpp] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if EAP-AKA' or 5G AKA based primary authentication was performed in the current SNPN, the UE considers the USIM as invalid for the current SNPN. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if EAP-AKA' or 5G AKA based primary authentication was performed in the current SNPN, the UE considers the USIM as invalid for the current SNPN. The same after a SERVICE REJECT. -/
 abbrev illegalUsimInSnpn : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.is akaInSnpn ∧ x.concerns [invalidates usimForSnpn]
@@ -136,11 +136,11 @@ abbrev illegalUsimInSnpn : Rule (Step (refused [3, 6])) where
   broken := { facts := [(snpnMode, true), (akaInSnpn, true)], deed := invalidates usimForSnpn, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalUsimInSnpn.watch : Watch illegalUsimInSnpn where read := ueSteps (refused [3, 6])
+def illegalUsimInSnpn.watch : Watch illegalUsimInSnpn where read := fun es => onlyAbout [invalidates usimForSnpn] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it deletes the list of equivalent PLMNs, if any. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it deletes the list of equivalent PLMNs, if any. The same after a SERVICE REJECT. -/
 abbrev illegalPlmns : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.isNot snpnMode ∧ x.concerns [deletes equivalentPlmns]
@@ -149,11 +149,11 @@ abbrev illegalPlmns : Rule (Step (refused [3, 6])) where
   broken := { facts := [(registeredForOnboarding, false), (snpnMode, false)], deed := deletes equivalentPlmns, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalPlmns.watch : Watch illegalPlmns where read := ueSteps (refused [3, 6])
+def illegalPlmns.watch : Watch illegalPlmns where read := fun es => onlyAbout [deletes equivalentPlmns] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it deletes the list of equivalent SNPNs, if any. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it deletes the list of equivalent SNPNs, if any. The same after a SERVICE REJECT. -/
 abbrev illegalSnpns : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.is snpnMode ∧ x.concerns [deletes equivalentSnpns]
@@ -162,11 +162,11 @@ abbrev illegalSnpns : Rule (Step (refused [3, 6])) where
   broken := { facts := [(registeredForOnboarding, false), (snpnMode, true)], deed := deletes equivalentSnpns, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalSnpns.watch : Watch illegalSnpns where read := ueSteps (refused [3, 6])
+def illegalSnpns.watch : Watch illegalSnpns where read := fun es => onlyAbout [deletes equivalentSnpns] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it enters 5GMM-DEREGISTERED.NO-SUPI. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it enters 5GMM-DEREGISTERED.NO-SUPI. The same after a SERVICE REJECT. -/
 abbrev illegalNoSupi : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.concerns [enters noSupi]
@@ -175,24 +175,24 @@ abbrev illegalNoSupi : Rule (Step (refused [3, 6])) where
   broken := { facts := [(registeredForOnboarding, false)], deed := enters noSupi, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalNoSupi.watch : Watch illegalNoSupi where read := ueSteps (refused [3, 6])
+def illegalNoSupi.watch : Watch illegalNoSupi where read := fun es => onlyAbout [enters noSupi] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): if the request is for 3GPP access only or for both and the UE is in single-registration mode, it handles these EMM parameters, not the last visited registered TAI, as 24.301 says for a DETACH REQUEST with the EMM cause of the same value and "re-attach not required". -/
+/-- #3 (Illegal UE), #6 (Illegal ME): if the request is for 3GPP access only or for both and the UE is in single-registration mode, it handles these EMM parameters, not the last visited registered TAI, as 24.301 says for a DETACH REQUEST with the EMM cause of the same value and "re-attach not required". This is not asked after a SERVICE REJECT. -/
 abbrev illegalEmm : Rule (Step (refused [3, 6])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsTaiList, asDetachRequest eKsi]
+  applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.exceptService [] ∧ x.concerns [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsTaiList, asDetachRequest eKsi]
   demands x := x.done = true
   respected := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := asDetachRequest emmState, done := true }
   broken := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := asDetachRequest emmState, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalEmm.watch : Watch illegalEmm where read := ueSteps (refused [3, 6])
+def illegalEmm.watch : Watch illegalEmm where read := fun es => onlyAbout [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsTaiList, asDetachRequest eKsi] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in this case, the UE considers the USIM as invalid also for non-EPS services. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): in this case, the UE considers the USIM as invalid also for non-EPS services. The same after a SERVICE REJECT. -/
 abbrev illegalNonEps : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [invalidates usimForNonEps]
@@ -201,39 +201,39 @@ abbrev illegalNonEps : Rule (Step (refused [3, 6])) where
   broken := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := invalidates usimForNonEps, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalNonEps.watch : Watch illegalNonEps where read := ueSteps (refused [3, 6])
+def illegalNonEps.watch : Watch illegalNonEps where read := fun es => onlyAbout [invalidates usimForNonEps] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is registered for onboarding services in SNPN, it resets the registration attempt counter, stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection or an SNPN selection for onboarding services. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): if the UE is registered for onboarding services in SNPN, it resets the registration attempt counter, stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection or an SNPN selection for onboarding services. The same after a SERVICE REJECT, but for the registration attempt counter. -/
 abbrev illegalOnboarding : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is registeredForOnboarding ∧ x.concerns [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny]
+  applies x := x.is registeredForOnboarding ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny]
   demands x := x.done = true
   respected := { facts := [(registeredForOnboarding, true)], deed := resets registrationCounter, done := true }
   broken := { facts := [(registeredForOnboarding, true)], deed := resets registrationCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalOnboarding.watch : Watch illegalOnboarding where read := ueSteps (refused [3, 6])
+def illegalOnboarding.watch : Watch illegalOnboarding where read := fun es => onlyAbout [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): if the UE also supports the registration procedure over the other access, it in addition handles the 5GMM parameters and state for this access likewise. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): if the UE also supports the registration procedure over the other access, it in addition handles the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. -/
 abbrev illegalOtherAccess : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is supportsOtherAccess ∧ x.concerns [performs otherAccessLikewise]
+  applies x := x.is supportsOtherAccess ∧ x.checkedIfService ∧ x.concerns [performs otherAccessLikewise]
   demands x := x.done = true
   respected := { facts := [(supportsOtherAccess, true)], deed := performs otherAccessLikewise, done := true }
   broken := { facts := [(supportsOtherAccess, true)], deed := performs otherAccessLikewise, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def illegalOtherAccess.watch : Watch illegalOtherAccess where read := ueSteps (refused [3, 6])
+def illegalOtherAccess.watch : Watch illegalOtherAccess where read := fun es => onlyAbout [performs otherAccessLikewise] (ueSteps (refused [3, 6]) .whole es)
 
 /-! ## #7 (5GS services not allowed) -/
 
-/-- #7 (5GS services not allowed): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI. -/
+/-- #7 (5GS services not allowed): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI. The same after a SERVICE REJECT. -/
 abbrev noServicesStatus : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi]
@@ -242,11 +242,11 @@ abbrev noServicesStatus : Rule (Step (refused [7])) where
   broken := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesStatus.watch : Watch noServicesStatus where read := ueSteps (refused [7])
+def noServicesStatus.watch : Watch noServicesStatus where read := fun es => onlyAbout [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): in case of PLMN, the UE considers the USIM as invalid for 5GS services. -/
+/-- #7 (5GS services not allowed): in case of PLMN, the UE considers the USIM as invalid for 5GS services. The same after a SERVICE REJECT. -/
 abbrev noServicesUsim : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot snpnMode ∧ x.concerns [invalidates usimFor5gs]
@@ -255,11 +255,11 @@ abbrev noServicesUsim : Rule (Step (refused [7])) where
   broken := { facts := [(snpnMode, false)], deed := invalidates usimFor5gs, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesUsim.watch : Watch noServicesUsim where read := ueSteps (refused [7])
+def noServicesUsim.watch : Watch noServicesUsim where read := fun es => onlyAbout [invalidates usimFor5gs] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs, it considers the selected entry of the "list of subscriber data" as invalid. -/
+/-- #7 (5GS services not allowed): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs, it considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. -/
 abbrev noServicesEntry : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.isNot registeredForOnboarding ∧ x.isNot supportsCredentialsHolder ∧ x.isNot supportsEquivalentSnpns ∧ x.concerns [invalidates subscriberEntry]
@@ -268,11 +268,11 @@ abbrev noServicesEntry : Rule (Step (refused [7])) where
   broken := { facts := [(snpnMode, true), (registeredForOnboarding, false), (supportsCredentialsHolder, false), (supportsEquivalentSnpns, false)], deed := invalidates subscriberEntry, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesEntry.watch : Watch noServicesEntry where read := ueSteps (refused [7])
+def noServicesEntry.watch : Watch noServicesEntry where read := fun es => onlyAbout [invalidates subscriberEntry] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both, it considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. -/
+/-- #7 (5GS services not allowed): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both, it considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT. -/
 abbrev noServicesEntryFor3gpp : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.isNot registeredForOnboarding ∧ (x.is supportsCredentialsHolder ∨ x.is supportsEquivalentSnpns) ∧ x.concerns [invalidates subscriberEntryFor3gpp]
@@ -281,11 +281,11 @@ abbrev noServicesEntryFor3gpp : Rule (Step (refused [7])) where
   broken := { facts := [(snpnMode, true), (registeredForOnboarding, false), (supportsCredentialsHolder, true)], deed := invalidates subscriberEntryFor3gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesEntryFor3gpp.watch : Watch noServicesEntryFor3gpp where read := ueSteps (refused [7])
+def noServicesEntryFor3gpp.watch : Watch noServicesEntryFor3gpp where read := fun es => onlyAbout [invalidates subscriberEntryFor3gpp] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): in case of SNPN, if EAP-AKA' or 5G AKA based primary authentication was performed in the current SNPN, the UE considers the USIM as invalid for the current SNPN. -/
+/-- #7 (5GS services not allowed): in case of SNPN, if EAP-AKA' or 5G AKA based primary authentication was performed in the current SNPN, the UE considers the USIM as invalid for the current SNPN. The same after a SERVICE REJECT. -/
 abbrev noServicesUsimInSnpn : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.is akaInSnpn ∧ x.concerns [invalidates usimForSnpn]
@@ -294,11 +294,11 @@ abbrev noServicesUsimInSnpn : Rule (Step (refused [7])) where
   broken := { facts := [(snpnMode, true), (akaInSnpn, true)], deed := invalidates usimForSnpn, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesUsimInSnpn.watch : Watch noServicesUsimInSnpn where read := ueSteps (refused [7])
+def noServicesUsimInSnpn.watch : Watch noServicesUsimInSnpn where read := fun es => onlyAbout [invalidates usimForSnpn] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): if the UE is not registered for onboarding services in SNPN, it enters 5GMM-DEREGISTERED.NO-SUPI. -/
+/-- #7 (5GS services not allowed): if the UE is not registered for onboarding services in SNPN, it enters 5GMM-DEREGISTERED.NO-SUPI. The same after a SERVICE REJECT. -/
 abbrev noServicesNoSupi : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.concerns [enters noSupi]
@@ -307,45 +307,45 @@ abbrev noServicesNoSupi : Rule (Step (refused [7])) where
   broken := { facts := [(registeredForOnboarding, false)], deed := enters noSupi, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesNoSupi.watch : Watch noServicesNoSupi where read := ueSteps (refused [7])
+def noServicesNoSupi.watch : Watch noServicesNoSupi where read := fun es => onlyAbout [enters noSupi] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): if the request is for 3GPP access only or for both and the UE is in single-registration mode, it handles the EMM parameters as 24.301 says for a DETACH REQUEST with the EMM cause of the same value and "re-attach not required". -/
+/-- #7 (5GS services not allowed): if the request is for 3GPP access only or for both and the UE is in single-registration mode, it handles the EMM parameters as 24.301 says for a DETACH REQUEST with the EMM cause of the same value and "re-attach not required". This is not asked after a SERVICE REJECT. -/
 abbrev noServicesEmm : Rule (Step (refused [7])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsLastTai, asDetachRequest epsTaiList, asDetachRequest eKsi]
+  applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.exceptService [] ∧ x.concerns [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsLastTai, asDetachRequest epsTaiList, asDetachRequest eKsi]
   demands x := x.done = true
   respected := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := asDetachRequest emmState, done := true }
   broken := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := asDetachRequest emmState, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesEmm.watch : Watch noServicesEmm where read := ueSteps (refused [7])
+def noServicesEmm.watch : Watch noServicesEmm where read := fun es => onlyAbout [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsLastTai, asDetachRequest epsTaiList, asDetachRequest eKsi] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): if the UE is registered for onboarding services in SNPN, it resets the registration attempt counter, stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection or an SNPN selection for onboarding services. -/
+/-- #7 (5GS services not allowed): if the UE is registered for onboarding services in SNPN, it resets the registration attempt counter, stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection or an SNPN selection for onboarding services. The same after a SERVICE REJECT, but for the registration attempt counter. -/
 abbrev noServicesOnboarding : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is registeredForOnboarding ∧ x.concerns [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny]
+  applies x := x.is registeredForOnboarding ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny]
   demands x := x.done = true
   respected := { facts := [(registeredForOnboarding, true)], deed := resets registrationCounter, done := true }
   broken := { facts := [(registeredForOnboarding, true)], deed := resets registrationCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesOnboarding.watch : Watch noServicesOnboarding where read := ueSteps (refused [7])
+def noServicesOnboarding.watch : Watch noServicesOnboarding where read := fun es => onlyAbout [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): if the UE also supports the registration procedure over the other access, it in addition handles the 5GMM parameters and state for this access likewise. -/
+/-- #7 (5GS services not allowed): if the UE also supports the registration procedure over the other access, it in addition handles the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. -/
 abbrev noServicesOtherAccess : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is supportsOtherAccess ∧ x.concerns [performs otherAccessLikewise]
+  applies x := x.is supportsOtherAccess ∧ x.checkedIfService ∧ x.concerns [performs otherAccessLikewise]
   demands x := x.done = true
   respected := { facts := [(supportsOtherAccess, true)], deed := performs otherAccessLikewise, done := true }
   broken := { facts := [(supportsOtherAccess, true)], deed := performs otherAccessLikewise, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noServicesOtherAccess.watch : Watch noServicesOtherAccess where read := ueSteps (refused [7])
+def noServicesOtherAccess.watch : Watch noServicesOtherAccess where read := fun es => onlyAbout [performs otherAccessLikewise] (ueSteps (refused [7]) .whole es)
 
 end FiveG.Nas

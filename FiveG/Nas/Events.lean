@@ -54,7 +54,8 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 
 ## Extending it
 
-An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning. -/
+An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
+The service request procedure (5.6.1) was added this way: its section, at the end, says how to write it. -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -675,6 +676,416 @@ def marksInactive (x : Access) : Act := { verb := "marks the UE as inactive", ac
 def releasesNonEmergency : Act := { verb := "releases all non-emergency PDU sessions" }
 /-- The AMF provides the UE with a non-3GPP de-registration timer. Say `omits` only if it never did. -/
 def providesNon3gppTimer : Act := { verb := "provides the non-3GPP de-registration timer" }
+
+/-! ## The service request procedure (24.501 5.6.1)
+
+What follows was added for this procedure and changes nothing above. How to write it:
+
+* **The request.** `serviceRequest`, `controlPlaneRequest`, `serviceAccept`, `serviceReject` write the four messages. What a message contains is read from its octets: no deed says it again.
+* **Why the UE requests service** is the cause `isToRequestService`, with one name for each of the cases a) to q) of 5.6.1.1. The name says all the conditions of the case, the 5GMM mode included. A paging is told with `paged`, a NOTIFICATION also as the message that it is. The case counts until the next one.
+  The AMF does not know the case from the message alone: where a rule about the network depends on it, say the case as a fact, `serviceFor caseA`.
+* **The procedure is under way** at the UE from the SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST that it sends, at the network from the one that it receives, until the answer, the expiry of T3517, the loss of the connection, or `aborts serviceProcedure`. Whether it was triggered in 5GMM-IDLE mode is what `connected` said when the message was sent.
+* **The integrity protection** of a message received is a fact, `integrityProtected`, said before the message arrives: it was protected, and successfully checked. `ceases` says that it was not. Unknown until said.
+* **The service request attempt counter** follows the deeds `increments serviceCounter` and `resets serviceCounter`, 5U1 UPDATED the deeds `setsUpdateStatus`.
+* Say `settles` before a timer or an indication that lets a request start that was not allowed before. -/
+
+/-! ### Messages -/
+
+/-- A 5G-S-TMSI as the contents of a 5GS mobile identity IE; the one of `gutiExample`. -/
+def sTmsiExample : Octets := [0xf4, 0, 0x40, 0, 0, 0, 1]
+/-- SERVICE REQUEST. `type`: the service type value (24.501 9.11.3.50): 0 signalling, 1 data, 2 mobile terminated services, 3 emergency services, 4 emergency services fallback, 5 high priority access, 6 elevated signalling. The ngKSI is 0. -/
+def serviceRequest (type : Nat) (ies : Octets := []) (sTmsi : Octets := sTmsiExample) : Message := [0x7e, 0x00, 0x4c, (type * 16).toUInt8] ++ octets 2 sTmsi.length ++ sTmsi ++ ies
+/-- CONTROL PLANE SERVICE REQUEST. `type`: the control plane service type value (24.501 9.11.3.18D): 0 mobile originating request, 1 mobile terminating request, 2 emergency services, 3 emergency services fallback. -/
+def controlPlaneRequest (type : Nat) (ies : Octets := []) : Message := [0x7e, 0x00, 0x4f, type.toUInt8] ++ ies
+def serviceAccept (ies : Octets := []) : Message := [0x7e, 0x00, 0x4e] ++ ies
+def serviceReject (cause : Nat) (ies : Octets := []) : Message := [0x7e, 0x00, 0x4d, cause.toUInt8] ++ ies
+
+/-! ### Causes -/
+
+/-- The UE meets one of the criteria of 5.6.1.1 to invoke the service request procedure, this one, whether or not it is allowed to. -/
+def isToRequestService (case : String) : Act := { verb := "is to request service", name := case }
+/-- a) In 5GMM-IDLE mode over 3GPP access, the UE receives a paging request. -/
+def caseA := "a: paging"
+/-- b) In 5GMM-CONNECTED mode over 3GPP access, it receives a notification with access type non-3GPP access. -/
+def caseB := "b: notification for non-3GPP access"
+/-- c) In 5GMM-IDLE mode over 3GPP access, it has uplink signalling pending, except in case i. d) The same with uplink user data, except in case j. -/
+def caseC := "c: uplink signalling"
+def caseD := "d: uplink user data"
+/-- e) In 5GMM-CONNECTED mode, with RRC inactive indication or not, it has user data pending due to no user-plane resources established for the PDU sessions. -/
+def caseE := "e: user data without user-plane resources"
+/-- f) In 5GMM-IDLE mode over non-3GPP access, with T3346 not active or expired, it receives or has received the indication that the access stratum connection is established. -/
+def caseF := "f: non-3GPP access stratum connection established"
+/-- g) In 5GMM-IDLE mode over 3GPP access and 5GMM-CONNECTED mode over non-3GPP access, it receives a notification with access type 3GPP access. -/
+def caseG := "g: notification for 3GPP access"
+/-- h) Upper layers request emergency services fallback, and the UE performs it. -/
+def caseH := "h: emergency services fallback"
+/-- i) In 5GMM-CONNECTED mode over 3GPP access, a fallback indication or "RRC Connection failure" comes with a pending NAS procedure other than registration, service request and de-registration. j) The same with no such procedure, but uplink user data pending for PDU sessions whose user-plane resources are already established. -/
+def caseI := "i: fallback or RRC failure with a pending NAS procedure"
+def caseJ := "j: fallback or RRC failure with pending uplink user data"
+/-- k) In 5GMM-CONNECTED mode with a NAS signalling connection only, a UE using 5GS services with control plane CIoT 5GS optimization has user data to send via user-plane resources. -/
+def caseK := "k: user data via user-plane resources beside control plane CIoT"
+/-- l), la) In 5GMM-IDLE mode over 3GPP access, the UE has to request resources for V2X communication over PC5; for A2X communication over PC5. -/
+def caseL := "l: V2X communication over PC5"
+def caseLa := "la: A2X communication over PC5"
+/-- m) The network supports the paging restriction, and the MUSIM UE in 5GMM-IDLE mode requests to remove it. -/
+def caseM := "m: removal of the paging restriction"
+/-- n) In 5GMM-IDLE mode over 3GPP access, the UE has to request resources for 5G ProSe direct discovery or communication over PC5, or acts as a 5G ProSe layer-2 UE-to-network relay UE that lower layers trigger. -/
+def caseN := "n: 5G ProSe over PC5 or relay"
+/-- o) The network supports the N1 NAS signalling connection release, and the MUSIM UE in 5GMM-CONNECTED mode, with RRC inactive indication or not, requests it. -/
+def caseO := "o: release of the NAS signalling connection"
+/-- p) The network supports the reject paging request, and the MUSIM UE in 5GMM-IDLE mode rejects the paging. -/
+def caseP := "p: rejection of the paging"
+/-- q) The UE in 5GMM-IDLE mode, requested to reconnect upon a change in the RAN timing synchronization status, receives an indication of such a change. -/
+def caseQ := "q: change in the RAN timing synchronization status"
+def serviceCases : List String := [caseA, caseB, caseC, caseD, caseE, caseF, caseG, caseH, caseI, caseJ, caseK, caseL, caseLa, caseM, caseN, caseO, caseP, caseQ]
+
+/-- A registration procedure for mobility and periodic registration update is triggered in the UE. -/
+def updateTriggered := indication "registration for mobility and periodic registration update triggered"
+/-- The UE has changed to S1 mode; to E-UTRA connected to 5GCN. -/
+def changesToS1 := indication "changed to S1 mode"
+def changesToEutraN1 := indication "changed to E-UTRA connected to 5GCN"
+/-- Lower layers indicate that the SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST could not be transmitted. Say with `inTaiList` whether the current TAI is still in the list. -/
+def serviceNotTransmitted := indication "transmission failure of SERVICE REQUEST"
+/-- Lower layers indicate that the RRC connection has been released. -/
+def rrcReleased := indication "RRC connection released"
+/-- Access for localized services in SNPN is disabled, or the validity information for the selected SNPN is no longer met. -/
+def localizedServicesOver := indication "access for localized services in the current SNPN no longer allowed"
+/-- The UE enters an allowed area or leaves a non-allowed area. -/
+def entersAllowedArea := indication "allowed area entered or non-allowed area left"
+/-- The AMF has delivered to the UE the next downlink data transmission received after the uplink data. -/
+def downlinkDelivered := indication "next downlink data delivered"
+def t3447 := "T3447"
+def t3448 := "T3448"
+def t3517 := "T3517"
+def t3525 := "T3525"
+def t3540 := "T3540"
+def serviceTimers : List String := [t3447, t3448, t3517, t3525, t3540]
+
+/-! ### Facts: the request -/
+
+/-- This is the case of 5.6.1.1 for which the service was last requested. -/
+def serviceFor (case : String) : Act := (fact "requesting service for").of [(serviceCases.idxOf case).toUInt8]
+/-- The 5GS update status is 5U1 UPDATED. True from the start. -/
+def updated := fact "5U1 UPDATED"
+/-- A 5GMM specific procedure is ongoing. -/
+def specificProcedure := fact "in a 5GMM specific procedure"
+/-- The message received was integrity protected, and successfully checked by the NAS. -/
+def integrityProtected := fact "given an integrity protected message"
+/-- The UE uses 5GS services with control plane CIoT 5GS optimization; it supports it. -/
+def usesControlPlane := fact "using 5GS services with control plane CIoT 5GS optimization"
+def supportsControlPlane := fact "supporting control plane CIoT 5GS optimization"
+/-- The UE has indicated support for CIoT optimizations. -/
+def indicatedCiot := fact "one that indicated support for CIoT optimizations"
+def highPriority := fact "configured for high priority access in the selected PLMN or SNPN"
+/-- The network indicates "High priority access UEs are not exempt from service area restrictions". -/
+def highPriorityNotExempt := fact "told that high priority access UEs are not exempt from service area restrictions"
+/-- The UE is in a non-allowed area or is not in an allowed area (5.3.5). -/
+def nonAllowedArea := fact "in a non-allowed area or outside the allowed area"
+def nbN1 := fact "in NB-N1 mode"
+def wbN1 := fact "in WB-N1 mode"
+/-- The UE is asked to transmit user data related to an exceptional event, and is allowed to use exception data reporting. `noExceptionBackOff`: T3346 was not started when the N1 NAS signalling connection was established with "mo-ExceptionData". -/
+def exceptionData := fact "allowed exception data reporting for an exceptional event"
+def noExceptionBackOff := fact "one whose T3346 was not started with mo-ExceptionData"
+/-- The service is requested by upper layers for emergency services, or to initiate an emergency PDU session: the pending UL NAS TRANSPORT, if any, has Request type "initial emergency request" or "existing emergency PDU session". It is not emergency services fallback. -/
+def forEmergency := fact "requesting service for emergency services or an emergency PDU session"
+/-- The emergency services ended less than the implementation-specific time ago. -/
+def recentEmergency := fact "just out of emergency services"
+/-- There is an emergency PDU session over the access that is not the current one; the request is for its handover to the current access. -/
+def emergencyOnOther := fact "in an emergency PDU session over the non-current access"
+def emergencyHandover := fact "to hand the emergency PDU session over to the current access"
+/-- The uplink signalling pending indicates a change of 3GPP PS data off UE status; it is a PDU session management procedure for a PDU session for LADN out of its service area, other than its release or the modification that indicates this change. -/
+def dataOffChange := fact "to indicate a change of 3GPP PS data off UE status"
+def signallingForDistantLadn := fact "to signal for a PDU session for LADN outside the LADN service area"
+/-- The user data to be sent, CIoT user data via the control plane included, is for a PDU session for LADN while the UE is outside the LADN service area. -/
+def dataForDistantLadn := fact "to send user data for a PDU session for LADN outside the LADN service area"
+/-- The UE is registered in a PLMN or SNPN other than the one where T3525 started. The UE in 5GMM-CONNECTED mode receives mobile terminated signalling, or downlink data over the user plane. -/
+def onNewPlmn := fact "registered in a new PLMN or SNPN since T3525 started"
+def reachedWhileConnected := fact "receiving mobile terminated signalling or downlink data in 5GMM-CONNECTED mode"
+/-- Uplink user data is pending, to be sent via user-plane resources over the access of the request. -/
+def uplinkPending := fact "holding uplink user data for user-plane resources"
+/-- The paging request, or the notification, indicates non-3GPP access type. -/
+def pagedForNon3gpp := fact "paged for non-3GPP access"
+/-- Non-3GPP access is available and the UE is in 5GMM-REGISTERED.NORMAL-SERVICE over it. -/
+def normalOverNon3gpp := fact "in normal service over an available non-3GPP access"
+/-- The MUSIM UE; it wants the network to restrict paging; it wants the release of the connection with the removal of the restriction. -/
+def musimUe := fact "a MUSIM UE"
+def wantsPagingRestriction := fact "to request the network to restrict paging"
+/-- The UE needs to indicate the PDU sessions that are active in it. -/
+def needsSessionStatus := fact "to indicate its active PDU sessions"
+/-- Some PDU session is not associated with control plane only indication; some is. -/
+def hasOtherThanControlPlaneOnly := fact "in a PDU session not associated with control plane only indication"
+def hasControlPlaneOnly := fact "in a PDU session associated with control plane only indication"
+/-- With 5GMM-CONNECTED mode over 3GPP access: with RRC inactive indication. -/
+def rrcInactive := fact "in 5GMM-CONNECTED mode with RRC inactive indication"
+/-- Numbers of PDU sessions with user-plane resources: how many are established now, the maximum that the UE supports. -/
+def establishedUserPlanes (n : Nat) : Act := (fact "holding user-plane resources for this many PDU sessions").of [n.toUInt8]
+def maximumUserPlanes (n : Nat) : Act := (fact "supporting user-plane resources for this many PDU sessions").of [n.toUInt8]
+
+/-- The only uplink thing to be sent in a CONTROL PLANE SERVICE REQUEST: CIoT user data, SMS or a location services message, by its Data type value (0, 1, 2). `fitsSmallContainer`: its size is not more than 254 octets and there is no other optional IE to include. -/
+def onlyToSend (dataType : Nat) : Act := (fact "to send only the data of type").of [dataType.toUInt8]
+def ciotUserData := 0
+/-- The small data container holds an SMS.
+Differs: FiveG.Gtpu.echoRequestType, a message type of another protocol that has the same number -/
+def smsData := 1
+/-- The small data container holds a location services message.
+Differs: FiveG.Gtpu.echoResponseType, a message type of another protocol that has the same number -/
+def locationData := 2
+def fitsSmallContainer := fact "to send at most 254 octets and no other optional IE"
+/-- Upper layers provide the routing information; the UE has this value of Downlink data expected (DDX): 1 no further uplink and no further downlink data, 2 only a single downlink data transmission. The AMF keeps it from the request until the connection is released. -/
+def hasRouting := fact "given routing information by upper layers"
+def ddxAvailable (n : Nat) : Act := (fact "one that knows the Downlink data expected").of [n.toUInt8]
+/-- The UE has an optional IE to send in the message. -/
+def hasOptionalIe := fact "to send an optional IE"
+/-- The user data to be sent is transported via the control plane. -/
+def viaControlPlane := fact "to transport user data via the control plane"
+/-- The service is still needed. -/
+def serviceNeeded := fact "still in need of the service"
+
+/-! ### Facts: after the request -/
+
+/-- The registration that is completed is one for mobility and periodic registration update. -/
+def byUpdate := fact "completing a registration for mobility and periodic registration update"
+/-- The UE received a CONFIGURATION UPDATE COMMAND during the service request procedure. -/
+def gotConfigurationUpdate := fact "given a CONFIGURATION UPDATE COMMAND during the service request"
+/-- The UE is in the same selected PLMN where the last service request was attempted; it is camped there on an NR or E-UTRA cell connected to 5GCN. -/
+def samePlmnAsAttempt := fact "in the selected PLMN of the last service request"
+def campedOn5gcn := fact "camped on an NR or E-UTRA cell connected to 5GCN"
+/-- The UE attempts to select an E-UTRA cell connected to EPC or 5GCN as 5.6.1.5 says; it finds a suitable one. -/
+def attemptsEutra := fact "attempting to select an E-UTRA cell connected to EPC or 5GCN"
+def foundEutra := fact "in a suitable E-UTRA cell found after the refusal"
+/-- SERVICE REJECT with #28 came for a request with "elevated signalling"; with "high priority access" when such UEs are not exempt. The UE has not entered an allowed area nor left a non-allowed area since. -/
+def refusedElevated := fact "refused elevated signalling in this area"
+def refusedHighPriority := fact "refused high priority access in this area"
+/-- After losses of the connection, the UE has already retried 5 times to request the removal of its paging restriction. -/
+def noRetryLeft := fact "out of retries to remove its paging restriction"
+/-- The UE maintains the counter that the rule is about. -/
+def maintainsCounters := fact "maintaining the counter"
+def eutraDisabled := fact "one with a disabled E-UTRA capability"
+
+/-! ### Facts: PDU sessions. All of them with `.of (session n)` -/
+
+/-- User data is pending for the PDU session; it is an always-on PDU session; its user-plane resources are established; they were active before the fallback indication or "RRC Connection failure". -/
+def dataPending := fact "a PDU session with uplink user data pending"
+def alwaysOn := fact "an always-on PDU session"
+def userPlaneOn := fact "a PDU session with established user-plane resources"
+def userPlaneBefore := fact "a PDU session with user-plane resources before the fallback"
+/-- It is a PDU session for LADN; the UE is outside the LADN service area. -/
+def ladnSession := fact "a PDU session for LADN"
+def outsideLadn := fact "a PDU session for LADN outside its service area"
+/-- Its S-NSSAI has location validity information, or is served in a part of the network slice only: the UE is outside the NS-AoS; its S-NSSAI is in the partially allowed NSSAI and the current TA is not in the list of TAs for which it is allowed. -/
+def outsideNsAos := fact "a PDU session of an S-NSSAI outside its NS-AoS"
+def outsideSliceTas := fact "a PDU session of a partially allowed S-NSSAI outside its TAs"
+/-- Its S-NSSAI is in the allowed NSSAI for 3GPP access, or in the partially allowed one with the current TAI in the list of TAs. -/
+def sliceAllowed := fact "a PDU session of an S-NSSAI allowed for 3GPP access here"
+/-- The UE allows its user-plane resources to be re-established over 3GPP access. -/
+def allowedOver3gpp := fact "a PDU session that the UE allows over 3GPP access"
+/-- The 3GPP PS data off UE status is "activated" for it; the UE uses it to send uplink IP packets for a 3GPP PS data off exempt service. -/
+def dataOff := fact "a PDU session with 3GPP PS data off activated"
+def dataOffExempt := fact "a PDU session used for a 3GPP PS data off exempt service"
+/-- It is in 5GSM state PDU SESSION ACTIVE PENDING. -/
+def activePending := fact "a PDU session in PDU SESSION ACTIVE PENDING"
+/-- The SMF has indicated pending downlink signalling; pending downlink data. -/
+def downlinkSignalling := fact "a PDU session with pending downlink signalling"
+def downlinkData := fact "a PDU session with pending downlink data"
+/-- The user-plane resources that the UE requested, or allowed, cannot be re-established; have been. -/
+def userPlaneFailed := fact "a PDU session whose user-plane resources cannot be established"
+def userPlaneRestored := fact "a PDU session whose user-plane resources have been re-established"
+/-- Why they cannot. The first four are what the SMF indicated to the AMF. -/
+def failsBecause (why : String) : Act := { verb := "is", name := "a PDU session without user-plane resources because", value := why }
+def outOfLadnArea := "UE out of the LADN service area"
+def onlyPrioritized := "only prioritized services allowed"
+def upfFull := "resource not available in the UPF"
+def nsacUnavailable := "S-NSSAI unavailable due to NSAC"
+def tooManyInNb := "user-plane resources for more than two PDU sessions in NB-N1 mode"
+def outsideAos := "UE outside the NS-AoS"
+def otherFailure := "another cause"
+
+/-! ### Facts: the network -/
+
+/-- The service request cannot be accepted. -/
+def cannotAccept := fact "refused the service request"
+/-- Why the AMF rejects the service request. The names of the reasons of the network for a de-registration serve here too: `cagRestrictions`, `locationNotAllowed`, `utilizationUpdate`, `disasterOver`, `satelliteTaisForbidden`. The first ones are about a request for mobile originated services. -/
+def rejectedBecause (why : String) : Act := { verb := "is", name := "refused the service because", value := why }
+def generalCongestion := "general NAS level mobility management congestion control"
+/-- The same congestion control, for the SNPN selected for localized services in SNPN. -/
+def localizedCongestion := "congestion control for the SNPN selected for localized services"
+/-- Operator determined barring in NB-N1 mode. -/
+def operatorBarring := "operator determined barring in NB-N1 mode"
+/-- T3447 is running in the AMF. -/
+def serviceGap := "service gap control"
+/-- Uplink data came in a CONTROL PLANE SERVICE REQUEST, the AMF does not forward it and activates the congestion control for transport of user data via the control plane. -/
+def controlPlaneCongestion := "congestion control for transport of user data via the control plane"
+def epcRedirection := "core network redirection for CIoT optimizations"
+def areaRestriction := "service area restrictions"
+def protocolError := "protocol error"
+/-- The message has a protocol error. -/
+def malformed := fact "given a message with a protocol error"
+/-- Service area restrictions are applicable for high priority access, based on operator policy. -/
+def restrictsHighPriority := fact "one that restricts the service area for high priority access"
+/-- The congestion control for transport of user data via the control plane is active; the AMF decides to activate it, to deactivate it. -/
+def dataCongestion := fact "under congestion control for transport of user data via the control plane"
+def endsDataCongestion := fact "out of congestion control for transport of user data via the control plane"
+/-- The AMF forwards the uplink data of the CONTROL PLANE SERVICE REQUEST: it decides so, and it can. -/
+def forwardsData := fact "one whose uplink data can be forwarded"
+/-- The AMF needs to initiate PDU session status synchronization. -/
+def needsSynchronization := fact "in need of PDU session status synchronization"
+/-- Downlink signalling or data is pending for the UE. -/
+def downlinkPending := fact "waited for by downlink signalling or data"
+/-- The UE asks for user-plane resources for more PDU sessions than its maximum. -/
+def exceedsMaximum := fact "asking for too many PDU sessions with user-plane resources"
+/-- At least one PDU session of the Allowed PDU session status can have its user-plane resources re-established over 3GPP access. -/
+def someRestorable := fact "in an allowed PDU session that can be re-established over 3GPP access"
+/-- Because of regional subscription or access restrictions, the UE is not allowed to access the TA. Because of CAG restrictions, it is not allowed to access the cell: none of the CAG-IDs of the CAG cell is authorized, or the cell is no CAG cell and the subscription only allows CAG cells. -/
+def taNotAllowed := fact "not allowed to access the TA"
+def cellNotAllowed := fact "not allowed to access the cell due to CAG restrictions"
+/-- The emergency PDU session is associated with 3GPP access. -/
+def emergencyOver3gpp := fact "in an emergency PDU session over 3GPP access"
+/-- The AMF has this for the current TAI or cell of the UE, not yet provided to the UE. -/
+def toBeProvided (item : String) : Act := { verb := "is", name := "to be provided with", value := item }
+def serviceAreaList := "service area list"
+def ladnInformation := "LADN information"
+def locationValidity := "S-NSSAI location validity information"
+/-- The AMF accepts the paging restriction asked for; it rejects it when this ceases. -/
+def restrictionAccepted := fact "granted the paging restriction"
+/-- TAIs received from the satellite NG-RAN are forbidden, by subscription and preferences, for roaming; for regional provision of service. `allTaisForbidden`: all of them are. -/
+def roamingTaisForbidden := fact "in satellite NG-RAN TAIs forbidden for roaming"
+def regionalTaisForbidden := fact "in satellite NG-RAN TAIs forbidden for regional provision of service"
+def allTaisForbidden := fact "in satellite NG-RAN TAIs that are all forbidden"
+/-- The message conveys an EAP-failure message. -/
+def conveysEapFailure := fact "to be given an EAP-failure message"
+/-- The secure exchange of NAS messages is established. -/
+def secureExchange := fact "in secure exchange of NAS messages"
+/-- The AMF had initiated a paging procedure, or the connection was triggered by paging. -/
+def pagingUnderWay := fact "being paged"
+/-- The AMF has no PDU session routing context for the PDU session ID and the UE, or failed to forward the data; the PDU session of the CIoT user data is inactive in the network. -/
+def noRoute := fact "one whose user data found no route"
+def dataForInactiveSession := fact "sending user data for a PDU session inactive in the network"
+/-- The AMF has no SMSF address for the UE or cannot forward to it; it cannot forward to the LMF of the routing information; the UE registered via a satellite NG-RAN cell that is not allowed at the present location; the content is related to PRU without valid subscription information. -/
+def noSmsf := fact "one whose SMS cannot be forwarded to an SMSF"
+def noLmf := fact "one whose location message cannot be forwarded to the LMF"
+def satelliteNotAllowedHere := fact "registered via a satellite NG-RAN cell not allowed at its location"
+def pruWithoutSubscription := fact "sending PRU content without valid PRU subscription information"
+def supportsServiceGap := fact "supporting service gap control"
+
+/-- The facts of the service request procedure that have a value from the start. -/
+def usuallyInService : List (Act × Bool) :=
+  (updated, true) :: ([specificProcedure, usesControlPlane, supportsControlPlane, indicatedCiot, highPriority, highPriorityNotExempt, nonAllowedArea, nbN1, exceptionData, forEmergency, recentEmergency, emergencyOnOther, emergencyHandover,
+    dataOffChange, signallingForDistantLadn, dataForDistantLadn, onNewPlmn, reachedWhileConnected, noRetryLeft, pagedForNon3gpp, musimUe, rrcInactive, viaControlPlane, refusedElevated, refusedHighPriority, eutraDisabled, malformed] : List Act).map (·, false)
+
+/-! ### Deeds -/
+
+def registeredState := "5GMM-REGISTERED"
+def serviceInitiated := "5GMM-SERVICE-REQUEST-INITIATED"
+def registeredLimited := "5GMM-REGISTERED.LIMITED-SERVICE"
+def registeredPlmnSearch := "5GMM-REGISTERED.PLMN-SEARCH"
+def registeredNonAllowed := "5GMM-REGISTERED.NON-ALLOWED-SERVICE"
+/-- The states that exclude each other once more than those of `states` are told apart. -/
+def serviceStates : List String := [registeredLimited, registeredPlmnSearch, registeredNonAllowed]
+def emmRegistered := "EMM-REGISTERED"
+def serviceCounter := "service request attempt counter"
+def increments (counter : String) : Act := { verb := "increments", name := counter }
+/-- The timer starts with a random value from the default range that the text names. -/
+def startsRandom (timer : String) : Act := { verb := "starts with a random value", name := timer }
+/-- The UE sets the counter to its implementation-specific maximum value. -/
+def setsToMaximum (counter : String) : Act := { verb := "sets to the maximum", name := counter }
+def usimCounter := "counter for SIM/USIM considered invalid for GPRS services events"
+def usimCounterNon3gpp := "counter for USIM considered invalid for 5GS services over non-3GPP access events"
+def nonGprsCounter := "counter for SIM/USIM considered invalid for non-GPRS services"
+def entryCounter := "counter for the entry for the current SNPN considered invalid for 3GPP access events"
+def entryCounterNon3gpp := "counter for the entry for the current SNPN considered invalid for non-3GPP access events"
+def plmnCounter := "PLMN-specific attempt counter"
+def plmnCounterNon3gpp := "PLMN-specific attempt counter for non-3GPP access"
+def n1Counter := "PLMN-specific N1 mode attempt counter for 3GPP access"
+def n1CounterNon3gpp := "PLMN-specific N1 mode attempt counter for non-3GPP access"
+def snpnCounter := "SNPN-specific attempt counter for 3GPP access"
+def snpnCounterNon3gpp := "SNPN-specific attempt counter for non-3GPP access"
+/-- The text says "the SNPN-specific attempt counter" only, for #3, #6 and #7. -/
+def snpnCounterAny := "SNPN-specific attempt counter"
+
+/-- The UE handles this EMM parameter as 24.301 says when the service request procedure is rejected with the EMM cause of the same value. -/
+def asServiceReject (parameter : String) : Act := { verb := "handles as for a rejected service request", name := parameter }
+/-- The UE memorizes that it stored the current TAI in this list for a non-integrity protected NAS reject message. -/
+def memorizes (item : String) : Act := { verb := "memorizes for a non-integrity protected reject message", name := item }
+def currentTaiInTaiList := "current TAI in the TAI list"
+/-- With `.of` a TAI of the message: that TAI, if the TAI list has it. -/
+def taiInTaiList := "TAI in the TAI list"
+def mappedContext := "mapped 5G NAS security context"
+def partialContext := "partial native 5G NAS security context"
+/-- The node enters 5GMM-IDLE mode for an access, or stays in it; it stays in 5GMM-CONNECTED mode. -/
+def entersIdle : Act := { verb := "enters 5GMM-IDLE mode" }
+def staysConnected : Act := { verb := "stays in 5GMM-CONNECTED mode" }
+def enablesEutra : Act := { verb := "enables the E-UTRA capability" }
+/-- Tasks of the UE, for `performs`. -/
+def resourceRelease := "local release of the resources allocated for the service request"
+/-- The UE tells upper layers that the service request was not accepted, or not initiated, due to congestion; that it was not initiated because T3525 is started; that the procedure failed; that the network cannot be accessed. -/
+def congestionNotice := "notification to upper layers of the congestion"
+def t3525Notice := "notification to upper layers of the start of T3525"
+def failureNotice := "information of upper layers of the failure"
+/-- One of the two: informing upper layers of the failure, or a local de-registration, if not de-registered already, with an attempt of initial registration for emergency services. -/
+def failureNoticeOrEmergencyRegistration := "information of upper layers of the failure, or local de-registration and initial registration for emergency services"
+def eutraCellSelection := "attempt to select an E-UTRA cell connected to EPC or 5GCN"
+/-- An E-UTRA cell connected to EPC, or another suitable cell of another RAT. -/
+def otherRatSelection := "attempt to select an E-UTRA cell connected to EPC or a suitable cell of another RAT"
+def eutraProcedures := "appropriate EMM or 5GMM procedures in the E-UTRA cell"
+def authenticationRejectHandling := "handling of AUTHENTICATION REJECT of 5.4.1"
+def connectionReleaseWait := "wait for the release of the N1 NAS signalling connection"
+/-- What 5.3.5.2 says for the Uplink data status IE, for the Allowed PDU session status IE; what 5.5.1.3.2 says for the Follow-on request indicator. -/
+def uplinkStatusRestrictions := "restrictions of 5.3.5.2 for the Uplink data status IE"
+def allowedStatusRestrictions := "setting of 5.3.5.2 for the Allowed PDU session status IE"
+def followOnHandling := "handling of 5.5.1.3.2 for the Follow-on request indicator"
+def considersTransport (outcome : String) : Act := { verb := "considers the transport of user data via the control plane as", value := outcome }
+def successful := "successful"
+def unsuccessful := "unsuccessful"
+def t3448Ie := "the T3448 value IE"
+def utilizationIe := "the Access technology utilization control IE"
+
+/-- With `.of (session n)`. The UE determines that the CIoT user data of the PDU session was not successfully sent. The node considers the PDU session to be associated with this access. -/
+def considersUnsent : Act := { verb := "determines that the CIoT user data was not sent" }
+def associates (x : Access) : Act := { verb := "considers the PDU session associated", access := some x }
+/-- With `.of (session n)`, the AMF: requests the SMF to release locally the PDU session, its user plane resources on this access; indicates to it to re-establish the user-plane resources; forwards to it the UE presence in LADN service area, once determined; notifies it that the reactivation of the user-plane resources can, cannot be performed; forwards the 5GSM message via 3GPP access to the UE, after SERVICE ACCEPT is sent; discards it. -/
+def asksSmfRelease : Act := { verb := "requests the SMF to release the PDU session" }
+def asksSmfUserPlaneRelease (x : Access) : Act := { verb := "requests the SMF to release the user plane resources", access := some x }
+def asksSmfUserPlane : Act := { verb := "indicates to the SMF to re-establish the user-plane resources" }
+def forwardsLadnPresence : Act := { verb := "forwards the presence in LADN service area to the SMF" }
+def notifiesSmf (reactivation : String) : Act := { verb := "notifies the SMF of the reactivation", value := reactivation }
+def possible := "can be performed"
+def impossible := "cannot be performed"
+def forwards5gsm : Act := { verb := "forwards the 5GSM message via 3GPP access" }
+def discards5gsm : Act := { verb := "discards the 5GSM message" }
+
+/-- Tasks of the AMF, for `performs`. -/
+def containerProcessing := "processing of the message obtained from the NAS message container"
+def commonInitiation := "initiation of 5GMM common procedures"
+def cagCheck := "check for CAG restrictions"
+def emergencyFallback := "emergency services fallback procedure"
+def connectionRelease := "release of the N1 NAS signalling connection by the network"
+/-- The generic UE configuration update procedure before SERVICE ACCEPT, with this in the CONFIGURATION UPDATE COMMAND. -/
+def updatesConfiguration (item : String) : Act := { verb := "provides by a configuration update before the answer", name := item }
+def pagingRestriction := "paging restriction"
+def restrictionEnforcement := "enforcement of the paging restriction"
+def restrictionStop := "stop of restricting paging"
+def restrictionDiscard := "discard of the received paging restriction"
+/-- The network behaves as if the UE is registered for emergency services. -/
+def emergencyTreatment := "treatment of the UE as registered for emergency services"
+def integrityProtection := "integrity protection of the message sent"
+def controlPlaneBackOff := "stored control plane data back-off time"
+/-- The AMF deciphers this; forwards the uplink data of the CONTROL PLANE SERVICE REQUEST to this node; discards it; sends it back to the UE as 5.4.5.3.1 says. -/
+def deciphers (item : String) : Act := { verb := "deciphers", name := item }
+def smallContainer := "CIoT small data container"
+def nasContainer := "NAS message container"
+def forwardsTo (node : String) : Act := { verb := "forwards the uplink data to", name := node }
+def smf := "SMF"
+def smsf := "SMSF"
+def lmf := "LMF of the routing information"
+def locationApplication := "location services application"
+def discardsData : Act := { verb := "discards the uplink data" }
+def returnsData : Act := { verb := "sends the uplink data back to the UE" }
+/-- The new service request, when another is under way; the 5GMM context, of which the SMF is told; the new REGISTRATION REQUEST. -/
+def newServiceRequest := "new service request"
+def previousServiceRequest := "previous service request"
+def mmContext := "5GMM context, with an indication to the SMF"
+/-- The AMF treats the message as a paging response. -/
+def pagingResponse := "treatment of the message as a paging response"
 
 /-! What is said is read back as it was said. -/
 
