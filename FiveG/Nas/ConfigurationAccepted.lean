@@ -1,4 +1,4 @@
-import FiveG.Nas.Reading
+import FiveG.Nas.CommonReading
 
 /-! What the UE does with a CONFIGURATION UPDATE COMMAND (24.501 5.4.4.3, and 5.4.4.5 for the abnormal cases). The rejected S-NSSAIs are in `UeCompletion`, the update of the "CAG information list" itself in `CagNotAllowed`: they are the same as for a DEREGISTRATION REQUEST. -/
 namespace FiveG.Nas
@@ -6,9 +6,9 @@ open FiveG.NrRlc (Octets)
 
 /-! ## At reception -/
 
-/-- Upon receiving a CONFIGURATION UPDATE COMMAND, a paging indication or a NOTIFICATION, the UE stops T3346 if running. -/
+/-- Upon receiving a CONFIGURATION UPDATE COMMAND, a NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND, a paging indication or a NOTIFICATION, the UE stops T3346 if running. -/
 abbrev stopsT3346WhenReached : Rule (Step endsT3346) where
-  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.6.2.2.1"⟩, ⟨"24.501", "5.6.3.2"⟩]
+  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.6.2.2.1"⟩, ⟨"24.501", "5.6.3.2"⟩, ⟨"24.501", "5.4.7.2.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (runs t3346) ∧ x.concerns [stops t3346]
@@ -17,7 +17,7 @@ abbrev stopsT3346WhenReached : Rule (Step endsT3346) where
   broken := { facts := [(runs t3346, true)], deed := stops t3346, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def stopsT3346WhenReached.watch : Watch stopsT3346WhenReached where read := fun es => onlyAbout [stops t3346] (ueSteps endsT3346 .whole es)
+def stopsT3346WhenReached.watch : Watch stopsT3346WhenReached where read := fun es => onlyAbout [stops t3346] (ueSteps endsT3346 .whole es ++ commonSteps isUe endsT3346 es)
 
 /-- If the message indicates "acknowledgement requested", the UE sends a CONFIGURATION UPDATE COMPLETE. -/
 abbrev completesConfiguration : Rule (Step (gets configurationCommandName)) where

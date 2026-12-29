@@ -277,10 +277,10 @@ abbrev establishmentShouldBeAcceptedInPart : Rule SessionAnswer where
   broken_ok := by decide +kernel
 def establishmentShouldBeAcceptedInPart.watch : Watch establishmentShouldBeAcceptedInPart where read := observe sessionAnswers
 
-/-- When a part of a modification fails, both functions support partial success, and the UP function could accept the request partially, it does. -/
+/-- When a part of a modification fails, both functions support partial success, and the UP function could accept the request partially, it does. 6.3.3.3 gives the cause to send; the acceptance itself is advice of 5.2.9. -/
 abbrev modificationIsAcceptedInPart : Rule SessionAnswer where
   sources := [⟨"29.244", "6.3.3.3"⟩]
-  strength := .must
+  strength := .should
   actors := ["UP function"]
   applies x := x.request = .sessionModificationRequest ∧ x.failed.isSome = true ∧ x.partialAnnounced = some true ∧ x.possible = true ∧ x.unknownRule = false
   demands x := x.cause = 3

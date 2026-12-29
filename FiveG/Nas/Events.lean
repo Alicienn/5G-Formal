@@ -55,7 +55,7 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 ## Extending it
 
 An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
-The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. -/
+The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7). -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -1436,6 +1436,302 @@ def identificationProcedure := "identification procedure"
 def performsNsac : Act := { verb := "performs NSAC for the S-NSSAI" }
 /-- With `.of (session n)`: the AMF notifies the SMF to initiate the network-requested PDU session release procedure. -/
 def notifiesForRelease : Act := { verb := "notifies the SMF to release the PDU session by the network-requested procedure" }
+
+/-! ## Common procedures and faulty messages (24.501 5.4.2, 5.4.3, 5.4.6, 5.4.7, 7)
+
+What follows was added for the security mode control, the identification, the 5GMM status, the network slice-specific authentication and authorization (NSSAA), and for the unknown, unforeseen and erroneous protocol data. It changes nothing above. How to write it:
+
+* **The messages** are those of the next section. What a message contains is read from its octets: no deed says it again. The replayed capabilities, the message that comes back in a NAS message container and the S-NSSAI of an EAP message are compared with what came before.
+* **A common procedure is wanted** with `isToInitiate`; an EAP message that the AMF or the UE has to relay for an S-NSSAI comes with `(isGivenEap ..).of`. It is under way from the request that the network sends until the answer, the fifth expiry of its timer, the loss of the connection, or `aborts`.
+* **The deeds after a message is sent** (its timer, its protection) are written before the next cause, as the message itself.
+* **What an AMF or UE knows of the security contexts** is said by facts before the cause. Those of `usuallyCommon` have a value from the start.
+* **A security mode command that can be accepted** is the fact `canAccept`, said before the message comes: it is the result of the checks of 5.4.2.3.
+* **T3575 runs for each S-NSSAI**: `(starts t3575).of [1]`, `(aborts nssaaProcedure).of [1]`. An S-NSSAI is given without its length.
+* **A 5GSM message** is written with `sessionMessage`, alone or inside `ulTransport` or `dlTransport`. The faults that its octets show (length, message type, identities) need no fact. For the others, say the fault with `hasFault` before the message comes, and take it back with `ceases` after; it is that of the 5GSM message if there is one inside. -/
+
+/-! ### Messages -/
+
+def identityRequest (type : Nat) : Message := otherMessage 0x5b [type.toUInt8]
+/-- `identity`: the contents of the 5GS mobile identity IE; `noIdentity`: the one that says "No identity". -/
+def identityResponse (identity : Octets) : Message := otherMessage 0x5c (octets 2 identity.length ++ identity)
+def noIdentity : Octets := [0]
+def imeisvExample : Octets := [0x35, 0x21, 0x43, 0x65, 0x87, 0x09, 0x21, 0x43, 0xf5]
+def macExample : Octets := [0x06, 1, 2, 3, 4, 5, 6]
+def eui64Example : Octets := [0x07, 1, 2, 3, 4, 5, 6, 7, 8]
+/-- `algorithms`: ciphering in the high four bits, integrity in the low four, 0 is the null algorithm. `ksi`: with its TSC bit, 8 for a mapped context. -/
+def securityCommand (algorithms ksi : Nat) (ies : Octets := []) (capabilities : Octets := [0xe0, 0xe0]) : Message :=
+  otherMessage 0x5d ([algorithms.toUInt8, ksi.toUInt8, capabilities.length.toUInt8] ++ capabilities ++ ies)
+def securityComplete (ies : Octets := []) : Message := otherMessage 0x5e ies
+def securityReject (cause : Nat) : Message := otherMessage 0x5f [cause.toUInt8]
+def mmStatus (cause : Nat) : Message := otherMessage 0x64 [cause.toUInt8]
+/-- An EAP message of RFC 3748: `code` 1 request, 2 response, 3 success, 4 failure. -/
+def eapMessage (code : Nat) (rest : Octets := []) : Octets := [code.toUInt8, 1] ++ octets 2 (4 + rest.length) ++ rest
+/-- NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND, COMPLETE, RESULT. -/
+def nssaaMessage (type : UInt8) (slice eap : Octets) : Message := otherMessage type (slice.length.toUInt8 :: slice ++ octets 2 eap.length ++ eap)
+def nssaaCommand := nssaaMessage 0x50
+def nssaaComplete := nssaaMessage 0x51
+def nssaaResult := nssaaMessage 0x52
+/-- A 5GSM message, by its message type (24.501 9.7): PDU session identity, procedure transaction identity, and all that follows the message type. -/
+def sessionMessage (type : UInt8) (session pti : Nat) (rest : Octets := []) : Message := [0x2e, session.toUInt8, pti.toUInt8, type] ++ rest
+/-- UL NAS TRANSPORT, DL NAS TRANSPORT with this 5GSM message as payload. -/
+def ulTransport (payload : Message) (ies : Octets := []) : Message := otherMessage 0x67 (1 :: octets 2 payload.length ++ payload ++ ies)
+def dlTransport (payload : Message) (ies : Octets := []) : Message := otherMessage 0x68 (1 :: octets 2 payload.length ++ payload ++ ies)
+
+/-! ### Causes -/
+
+def t3510 := "T3510"
+def t3560 := "T3560"
+def t3570 := "T3570"
+/-- T3575 runs for one S-NSSAI, given with `.of`. -/
+def t3575 := "T3575"
+def commonTimers : List String := [t3510, t3560, t3570, t3575]
+
+/-- The network initiates this common procedure over an access. -/
+def isToInitiate (procedure : String) : Act := { verb := "is to initiate", name := procedure }
+def securityModeControl := "security mode control"
+def nssaaProcedure := "network slice-specific authentication and authorization"
+/-- The AMF has one of the reasons of 5.4.2.1 to perform a security mode control. -/
+def hasReasonToSecure (why : String) : Act := { verb := "has a reason for security mode control", name := why }
+def changeOfAlgorithms := "change of the 5G NAS security algorithms of the current 5G NAS security context"
+def changeOfUplinkCount := "change of the uplink NAS COUNT used in the latest SECURITY MODE COMPLETE"
+def provisionOfEps := "provision of the Selected EPS NAS security algorithms to the UE"
+/-- With `.of` the S-NSSAI: the AMF has an EAP-request message (its own or that of the AAA-S), or the EAP-success or EAP-failure message of the AAA-S; the upper layers of the UE provide an EAP-response message. -/
+def isGivenEap (kind : String) : Act := { verb := "is given", name := kind }
+def eapRequest := "EAP-request message"
+def eapResponse := "EAP-response message"
+def eapSuccess := "EAP-success message"
+def eapFailure := "EAP-failure message"
+/-- The UE registers over the other access to the PLMN where it is registered already, and the AMF decides to skip the primary authentication and key agreement. -/
+def skipsAuthentication : Act := { verb := "skips the primary authentication of a UE registered to the same PLMN over the other access" }
+def handoverCompleted := indication "intra AMF handover successfully completed"
+def handoverFailed := indication "failure of the handover procedure"
+def securityAnswerLost := indication "transmission failure of SECURITY MODE COMPLETE or SECURITY MODE REJECT"
+def identityAnswerLost := indication "transmission failure of IDENTITY RESPONSE"
+def nssaaAnswerLost := indication "transmission failure of NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE"
+def arrivesFromS1 := indication "inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode"
+/-- The UE verifies a SOR transparent container or a UE parameters update transparent container that it received. -/
+def verifiesContainer : Act := { verb := "is to verify a SOR or UE parameters update transparent container" }
+
+/-! ### Facts: security -/
+
+/-- For the AMF, what the next SECURITY MODE COMMAND is for; for the UE, what the one that comes is for. -/
+def newFrom5gAka := fact "to take into use the partial native 5G NAS security context created by a successful 5G AKA based primary authentication"
+def newFromEap := fact "to take into use the partial native 5G NAS security context created by a successful EAP based primary authentication"
+def needsMapped := fact "in need of creating a mapped 5G NAS security context"
+def needsNative := fact "in need of taking the native 5G NAS security context into use"
+def bringsNew := fact "to take a new 5G NAS security context into use"
+def forOtherContext := fact "to take into use the new 5G NAS security context that was activated over the other access"
+def changesAlgorithms := fact "to change the 5G security algorithms of the current 5G NAS security context"
+def needsEps := fact "in need of providing the selected EPS NAS security algorithms to the UE"
+def epsProvided := fact "one that has successfully provided the selected EPS NAS security algorithms to the UE"
+def derivesHorizontally := fact "performing horizontal key derivation"
+def hasValidContext := fact "in possession of a valid 5G NAS security context"
+def hasIndicatedContext := fact "in possession of the valid current 5G NAS security context that the UE indicated"
+def currentIsMapped := fact "using a mapped 5G NAS security context as the current one"
+def authenticationFailed := fact "just through a failed primary authentication and key agreement"
+def justAuthenticated := fact "just through a primary authentication and key agreement"
+def contextUsable := fact "able to continue with a valid 5G NAS security context"
+def establishingEmergency := fact "establishing an emergency PDU session"
+def supportsN26 := fact "supporting the N26 interface"
+/-- The UE set the S1 mode bit to "S1 mode supported" in the 5GMM capability IE of its REGISTRATION REQUEST. Read in this message if the AMF receives it with this IE. -/
+def ueS1Mode := fact "serving a UE that indicated S1 mode supported in its 5GMM capability"
+/-- The request of the UE did not pass the integrity check at the AMF; the AMF cannot decipher its NAS message container IE. -/
+def requestFailedCheck := fact "given an initial NAS message that failed the integrity check"
+def containerUndecipherable := fact "given a NAS message container that it cannot decipher"
+/-- The SECURITY MODE COMMAND goes to a 5G-RG that acts on behalf of an AUN3 device; this device supports the 5G key hierarchy. -/
+def servesAun3 := fact "sending to a 5G-RG acting on behalf of an AUN3 device"
+def aun3KeyHierarchy := fact "sending for an AUN3 device that supports the 5G key hierarchy"
+/-- The NAS key set identifier, with its TSC bit, of the native context; of the context of the source system. -/
+def nativeKsiIs (n : Nat) : Act := (fact "aware of the ngKSI of the native context").of [n.toUInt8]
+def sourceKsiIs (n : Nat) : Act := (fact "aware of the ngKSI of the context of the source system").of [n.toUInt8]
+/-- The UE security capability that the UE sent, contents of the IE. Read in the REGISTRATION REQUEST if the AMF receives it with this IE. -/
+def capabilitiesAre (o : Octets) : Act := (fact "aware of the UE security capability").of o
+
+def canAccept := fact "given a security mode command that can be accepted"
+def capabilitiesAltered := fact "given Replayed UE security capabilities that differ from the latest that it sent"
+def matchesNonCurrent := fact "given the ngKSI of a valid non-current native 5G NAS security context that it holds"
+def matchesMapped := fact "given the ngKSI of its current mapped 5G NAS security context"
+def countZero := fact "through the integrity check with an estimated downlink NAS COUNT of 0"
+def actsForFnRg := fact "the W-AGF acting on behalf of the FN-RG"
+def actsForN5gc := fact "the W-AGF acting on behalf of the N5GC device"
+def actsForAun3 := fact "the 5G-RG acting on behalf of the AUN3 device"
+/-- The 5G-RG contains neither an IMEISV nor an IMEI. -/
+def withoutImei := fact "a 5G-RG with neither an IMEISV nor an IMEI"
+def supports3gppAccess := fact "supporting at least one 3GPP access technology"
+def supportsNon3gppNas := fact "supporting NAS over untrusted or trusted non-3GPP access"
+/-- The ongoing mobility or periodic registration was triggered by a request of the upper layers for an emergency services fallback. -/
+def updateForFallback := fact "performing the ongoing registration for an emergency services fallback"
+def hadContext := fact "one that used a 5G NAS security context before the security mode control"
+def networkSupportsN26 := fact "in a network supporting the N26 interface"
+def nowInS1 := fact "changed to S1 mode"
+
+/-! ### Facts: identification, NSSAA, collisions -/
+
+def identityUnavailable := fact "unable to encode the requested identity"
+def hasUsim := fact "in possession of a valid USIM"
+def supportsNssaa := fact "serving a UE that supports network slice-specific authentication and authorization"
+/-- The S-NSSAI of the EAP message is an HPLMN S-NSSAI or an SNPN S-NSSAI. -/
+def homeSlice := fact "authenticating for an HPLMN S-NSSAI or an SNPN S-NSSAI"
+/-- The (re-)authentication of the UE completed successfully; it completed unsuccessfully when this ceases. -/
+def sliceAuthenticated := fact "through a successful authentication for the S-NSSAI"
+/-- The target tracking area of the handover is in the TAI list. A request of the network could not be delivered due to an intra AMF handover. -/
+def targetInTaiList := fact "handing over to a tracking area of the TAI list"
+def undelivered (kind : String) : Act := { verb := "could not deliver, due to an intra AMF handover, the message", name := kind }
+/-- The transmission failure comes with a change in the current TAI. -/
+def taiChanged := fact "in another current TAI than before the transmission failure"
+
+/-- The N1 NAS signalling connection still exists; the UE is in the 5GMM-REGISTERED state, both after a failure. -/
+def connectionExists := fact "in possession of an N1 NAS signalling connection"
+def stillRegistered := fact "in the 5GMM-REGISTERED state after the failure"
+
+/-! ### Facts: faulty messages -/
+
+/-- What is wrong with the message that comes next. -/
+def hasFault (fault : String) : Act := { verb := "is given a message with", name := fault }
+def imperativeError := "an imperative message part error"
+def missingMandatory := "a missing mandatory IE"
+def incorrectMandatory := "a syntactically incorrect mandatory IE"
+def unknownComprehension := "an IE with an unknown IEI encoded as comprehension required"
+def outOfSequenceComprehension := "an out of sequence IE encoded as comprehension required"
+def mandatoryFaults : List String := [imperativeError, missingMandatory, incorrectMandatory, unknownComprehension, outOfSequenceComprehension]
+def missingConditional := "a missing conditional IE"
+def unexpectedConditional := "an unexpected conditional IE"
+def incorrectConditional := "a syntactically incorrect conditional IE"
+/-- The same faults inside a Type 6 IE container information element. -/
+def inContainer (fault : String) : String := fault ++ " in a Type 6 IE container"
+def conditionalFaults : List String := [missingConditional, unexpectedConditional, incorrectConditional]
+def unknownIe := "an IE with an unknown IEI not encoded as comprehension required"
+def outOfSequenceIe := "an out of sequence IE not encoded as comprehension required"
+def incorrectOptional := "a syntactically incorrect optional IE"
+/-- An IE comes several times: its repetition is not specified; it is specified; it is, and its limit is exceeded. -/
+def repeatedIe := "an IE repeated although no repetition is specified"
+def specifiedRepetition := "an IE repeated as specified, within the limit"
+def beyondLimit := "an IE repeated as specified, beyond the limit"
+def semanticFault := "semantically incorrect contents"
+/-- The type is not implemented by the receiver; the message is not compatible with the protocol state. -/
+def notImplemented := "a message type that it has not implemented"
+def wrongState := "a type not compatible with the protocol state"
+/-- The state of the network is one where an unsolicited message with this extended protocol discriminator is not foreseen. -/
+def unsolicited := fact "in a state where an unsolicited message of the protocol is not foreseen"
+def ptiInUse := fact "using the PTI of the message"
+def sessionExists := fact "in possession of the PDU session of the message"
+/-- The PDU session of the message is in the state PDU SESSION INACTIVE in the UE. -/
+def sessionInactive := fact "holding the PDU session of the message as PDU SESSION INACTIVE"
+def repeatsAccepted := fact "given a network retransmission of an already accepted request"
+def repeatsRejected := fact "given a network retransmission of an already rejected request"
+/-- Clauses 5 and 6 specify a reaction to these semantically incorrect contents. -/
+def reactionForeseen := fact "told by the procedures how to react to the semantically incorrect contents"
+/-- The thresholds for errors were reached during this dedicated connection. -/
+def thresholdReached := fact "beyond the thresholds for errors of the connection"
+
+/-- The facts of these procedures that have a value from the start. -/
+def usuallyCommon : List (Act × Bool) :=
+  ([ptiInUse, sessionExists, homeSlice, supportsNssaa, supports3gppAccess].map (·, true)) ++
+  ([newFrom5gAka, newFromEap, needsMapped, bringsNew, authenticationFailed, justAuthenticated, establishingEmergency, capabilitiesAltered, actsForFnRg, actsForN5gc, actsForAun3, withoutImei, updateForFallback, identityUnavailable, servesAun3, requestFailedCheck, containerUndecipherable,
+    unsolicited, sessionInactive, repeatsAccepted, repeatsRejected, reactionForeseen, thresholdReached] ++ mandatoryFaults.map hasFault ++ conditionalFaults.map hasFault ++ conditionalFaults.map (hasFault <| inContainer ·) ++ [semanticFault, notImplemented, wrongState].map hasFault).map (·, false)
+
+/-! ### Deeds: security -/
+
+/-- How a message is protected. -/
+def protects (how : String) : Act := { verb := "protects the message", name := how }
+def withDownlinkCount := "integrity protection with the downlink NAS COUNT that was reset"
+def withKsiKey := "integrity protection with the 5G NAS integrity key based on the KAMF or mapped K'AMF that the ngKSI indicates"
+def withCiphering := "ciphering"
+def withKsiCiphering := "ciphering with the selected algorithm and the 5GS NAS ciphering key based on the KAMF or mapped K'AMF that the ngKSI indicates"
+def withSelected := "integrity protection and ciphering with the selected 5GS algorithms"
+def withFormer := "protection with the 5G NAS security context in use before the security mode control"
+def setsHeader (type : String) : Act := { verb := "sets the security header type", value := type }
+def newContextHeader := "integrity protected with new 5G NAS security context"
+def newCipheredHeader := "integrity protected and ciphered with new 5G NAS security context"
+def headerTypes : List String := ["plain 5GS NAS message, not security protected", "integrity protected", "integrity protected and ciphered", newContextHeader, newCipheredHeader]
+
+def downlinkCount := "downlink NAS COUNT"
+def uplinkCount := "uplink NAS COUNT"
+/-- The UE sets the downlink NAS COUNT of the new context. -/
+def setsDownlinkCount (value : String) : Act := { verb := "sets the downlink NAS COUNT", value := value }
+def toZero := "0"
+def toUsed := "the downlink NAS COUNT used for the successful integrity check"
+def zeroesBothCounts : Act := { verb := "sets the uplink and downlink NAS COUNTs to zero" }
+/-- For the access that is not the current one. -/
+def activatesElsewhere : Act := { verb := "activates the new 5G NAS security context for the non-current access" }
+def zeroesElsewhere : Act := { verb := "sets the uplink and downlink NAS COUNTs of the non-current access to zero" }
+def takesIntoUse (context : String) : Act := { verb := "takes into use", name := context }
+def indicatedContext := "the 5G NAS security context that the command indicates"
+def nonCurrentNative := "the non-current native 5G NAS security context"
+def localContext := "a locally derived 5G NAS security context"
+def currentOverOther := "the current 5G NAS security context of the UE, over the access of the registration"
+/-- For `deletes`; the current context that exists before the local one. -/
+def existingContext := "existing current 5G NAS security context"
+/-- Tasks, for `performs`. -/
+def localKamf := "creation of a locally generated KAMF"
+def horizontalDerivation := "derivation of a new K'AMF from KAMF"
+def mappedGeneration := "generation of the mapped K'AMF"
+def keyRederivation := "derivation of the 5G NAS keys from KAMF with the new 5G algorithm identities"
+def epsSelection := "selection of ciphering and integrity algorithms to be used in the EPS"
+def epsCheck := "check whether the selected EPS NAS security algorithms were successfully provided to the UE"
+def integrityCheck := "integrity check of the SECURITY MODE COMMAND"
+def capabilityCheck := "comparison of the Replayed UE security capabilities with the latest that it sent"
+def ksiCheck := "check whether the ngKSI is that of the current mapped 5G NAS security context"
+def eapSuccessHandling := "handling of the EAP-success message and the ABBA of 5.4.1.2"
+def verificationWithNew := "verification of the container with the valid KAUSF"
+/-- The key that the AMF puts in the AUN3 device security key IE. -/
+def setsAun3Key (key : String) : Act := { verb := "sets the AUN3 device security key", value := key }
+def masterSessionKey := "Master session key"
+def kwagfKey := "KWAGF key"
+def kausf := "KAUSF"
+def kseaf := "KSEAF"
+def sorCounter := "SOR counter"
+def upuCounter := "UE parameter update counter"
+def epsAlgorithms := "Selected EPS NAS security algorithms"
+/-- The UE gives to the Selected EPS NAS security algorithms of its context the NAS security algorithms that the source MME gave it in S1 mode. -/
+def setsEpsFromMme : Act := { verb := "sets the Selected EPS NAS security algorithms of the context to those received from the source MME" }
+def replayedS1 := "the Replayed S1 UE security capabilities IE"
+/-- For `aborts`: the ongoing procedure that triggered the security mode control; any 5GMM procedure that is ongoing. -/
+def triggerProcedure := "ongoing procedure that triggered the security mode control"
+def anyProcedure := "any ongoing 5GMM procedure"
+/-- The UE runs again the ongoing procedure that triggered the common procedure, in the way that it chooses. -/
+def rerunsTrigger : Act := { verb := "runs again the ongoing procedure that triggered the common procedure" }
+/-- For `continues`, `aborts`: the registration under way when a new request comes, and the one of the new request; a procedure that is none of the others. -/
+def newRegistration := "registration of the new REGISTRATION REQUEST"
+def otherProcedure := "other 5GMM procedure"
+
+/-! ### Deeds: identification, status, NSSAA -/
+
+/-- As a response to a 5GMM STATUS, or beside an NSSAA message: any action that the radio interface shows; an action inside the node; any other action of the 5GMM layer. -/
+def actsOverRadio : Act := { verb := "takes a specific action seen from the radio interface" }
+def actsLocally : Act := { verb := "takes a local action" }
+def actsBeside : Act := { verb := "takes another action of the 5GMM layer" }
+def setsInfiniteTimer : Act := { verb := "sets the authenticator retransmission timer to infinite" }
+/-- For `tellsUpper`: what the message gives. The AMF passes the EAP-response and its S-NSSAI to upper layers, or provides them to the AAA-S via the NSSAAF. -/
+def eapAndSlice := "EAP message with its S-NSSAI"
+def providesToServer : Act := { verb := "provides to the AAA-S via the NSSAAF", name := eapAndSlice }
+/-- With `.of` the S-NSSAI: the AMF retains the result of the NSSAA; for `deletes`, it forgets it. -/
+def nssaaOutcome := "authentication result for the UE and the S-NSSAI"
+def retains (item : String) : Act := { verb := "retains", name := item }
+/-- The network initiates a procedure at a later time. -/
+def laterInitiates (procedure : String) : Act := { verb := "initiates again later", name := procedure }
+def completesAsFailure : Act := { verb := "considers as completed as a failure", name := nssaaProcedure }
+
+/-! ### Deeds: faulty messages -/
+
+/-- The network tries to treat the message; reacts in a way of its own; the node performs the reaction that the procedures foresee. -/
+def triesToTreat : Act := { verb := "tries to treat the message" }
+def reactsItsWay : Act := { verb := "reacts in an implementation dependent way" }
+def reactsAsForeseen : Act := { verb := "performs the reaction that the procedures foresee" }
+/-- The node applies the error handling of this clause to the message. -/
+def appliesHandling (clause : String) : Act := { verb := "applies to the message the error handling of clause", name := clause }
+/-- The node treats an IE as not present in the message, or in the Type 6 IE container. -/
+def treatsAsAbsent (fault : String) : Act := { verb := "treats as not present", name := fault }
+/-- What a node ignores in a message, for `ignores`; how it handles an IE that is repeated. -/
+def ieOf (fault : String) : String := "the content of " ++ fault
+def laterRepetitions := "the repetitions of the IE after the first"
+def excessRepetitions := "the repetitions of the IE beyond the limit"
+def handlesOnly (what : String) : Act := { verb := "handles only", name := what }
+def firstOccurrence := "the contents of the IE that appears first"
+def specifiedRepetitions := "the contents of the specified repeated IEs"
+def upToLimit := "the contents of the IEs that appear first, up to the limit"
+/-- The AMF diagnoses more in the EPS NAS message container of a REGISTRATION REQUEST than its presence and its length. -/
+def diagnosesContainer : Act := { verb := "performs a semantical or syntactical diagnosis other than presence and length on the EPS NAS message container" }
 
 /-! What is said is read back as it was said. -/
 
