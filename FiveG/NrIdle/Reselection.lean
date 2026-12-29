@@ -89,7 +89,7 @@ structure Neighbour where
   timer : Nat
 deriving DecidableEq
 
-/-- The UE reselects to a neighbouring cell now, or does not though it has had the time (`taken`). Times are in microseconds. `campedAt`: since when it camps on the serving cell. `servingLowP`, `servingLowQ`: ThreshServing,LowP and ThreshServing,LowQ. `range`: rangeToBestCell. `rivals`: the other neighbouring cells to which it may reselect.
+/-- The UE reselects to a neighbouring cell now (`taken`), or could. Times are in microseconds. `campedAt`: since when it camps on the serving cell. `servingLowP`, `servingLowQ`: ThreshServing,LowP and ThreshServing,LowQ. `range`: rangeToBestCell. `rivals`: the other neighbouring cells to which it may reselect.
 From: 38.304 5.2.4.5, 38.304 5.2.4.6 -/
 structure ReselectionCase where
   now : Nat
@@ -154,7 +154,7 @@ def IdleStep.reselectsTo (s : IdleStep) : Option Nat := match s.camps, s.before.
   | _, _ => none
 def reselectionCases (es : List Event) : List (Nat × ReselectionCase) := observe (fun s => match s.reselectsTo with
   | some c => (s.before.reselections s.time).filter (·.neighbour.cell == c)
-  | none => if s.saying == .settled then (s.before.reselections s.time).map fun x => { x with taken := false } else []) es
+  | none => []) es
 
 /-- A level for the examples: this RSRP and Srxlev, and this Squal. -/
 def levelOf (rsrp srxlev squal : Int) : Level := ⟨rsrp, -1000, srxlev, squal, 1⟩
@@ -174,18 +174,27 @@ abbrev reselectsOnlyWhenMet : Rule ReselectionCase where
   broken_ok := by decide +kernel
 def reselectsOnlyWhenMet.watch : Watch reselectsOnlyWhenMet where read := reselectionCases
 
-/-- When these conditions are met for a cell to which the UE may reselect, and which, for an equal priority, is the one that the ranking designates, the UE performs a reselection. -/
-abbrev reselectsWhenMet : Rule ReselectionCase where
+/-- A reselection that is open to the UE, `case`, and what the UE does: it reselects, to this cell or to another one, or it stays on its serving cell though it has had the time to leave it.
+From: 38.304 5.2.4.5, 38.304 5.2.4.6 -/
+structure ReselectionDue where
+  case : ReselectionCase
+  reselects : Bool := true
+deriving DecidableEq
+def reselectionsDue (es : List Event) : List (Nat × ReselectionDue) := observe (fun s =>
+  if s.reselectsTo.isSome then (s.before.reselections s.time).map (⟨·, true⟩) else if s.saying == .settled then (s.before.reselections s.time).map (⟨·, false⟩) else []) es
+
+/-- When these conditions are met for a cell to which the UE may reselect, and which, for an equal priority, is the one that the ranking designates, the UE does not stay on its serving cell: it reselects. To which cell, when several meet them, is in `reselectsToBestOffer` and `reselectsToHighestRanked`. -/
+abbrev reselectsWhenMet : Rule ReselectionDue where
   sources := [⟨"38.304", "5.2.4.5"⟩, ⟨"38.304", "5.2.4.6"⟩, ⟨"38.304", "5.2.4.7.0"⟩, ⟨"38.304", "4.1"⟩, ⟨"38.304", "5.2.1"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.known = true ∧ x.met = true ∧ (x.equal = false ∨ x.highestRanked = true)
-  demands x := x.taken = true
-  respected := { now := 3000000, campedAt := 0, serving := exampleServing, neighbour := exampleNeighbour 40 }
-  broken := { now := 3000000, campedAt := 0, serving := exampleServing, neighbour := exampleNeighbour 40, taken := false }
+  applies x := x.case.known = true ∧ x.case.met = true ∧ (x.case.equal = false ∨ x.case.highestRanked = true)
+  demands x := x.reselects = true
+  respected := { case := { now := 3000000, campedAt := 0, serving := exampleServing, neighbour := exampleNeighbour 40 } }
+  broken := { case := { now := 3000000, campedAt := 0, serving := exampleServing, neighbour := exampleNeighbour 40 }, reselects := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def reselectsWhenMet.watch : Watch reselectsWhenMet where read := reselectionCases
+def reselectsWhenMet.watch : Watch reselectsWhenMet where read := reselectionsDue
 
 /-- For the same frequency or an equal priority, the UE reselects to the highest ranked cell. If rangeToBestCell is configured: among the cells whose R value is within this range of the highest one, to the one with the most beams above the threshold, and among several such cells to the highest ranked. -/
 abbrev reselectsToHighestRanked : Rule ReselectionCase where

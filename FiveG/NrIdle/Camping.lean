@@ -87,18 +87,18 @@ abbrev searchesBetterCellWhenCamped : Rule (IdleDeed [searchesBetterCell]) where
   broken_ok := by decide +kernel
 def searchesBetterCellWhenCamped.watch : Watch searchesBetterCellWhenCamped where read := occasions [searchesBetterCell]
 
-/-- For normal service, the UE monitors the control channels of the suitable cell on which it camps, so that it can receive system information, registration area information and other AS and NAS information, and, if registered, receive paging and notification messages and initiate the transfer to Connected mode. -/
-abbrev servedOnSuitableCell : Rule (IdleDeed [monitorsControlChannels, receivesSystemInformation, receivesAreaInformation, receivesOtherInformation, receivesPaging, transfersToConnected]) where
+/-- For normal service, the UE monitors the control channels of the suitable cell on which it camps. What this makes possible, such as receiving paging, is a purpose and no demand. -/
+abbrev monitorsSuitableCell : Rule (IdleDeed [monitorsControlChannels]) where
   sources := [⟨"38.304", "5.2.1"⟩, ⟨"38.304", "4.1"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is campedNormally ∧ (¬ (x.deed ∈ [receivesPaging, transfersToConnected]) ∨ x.is (registered .gpp))
+  applies x := x.is campedNormally
   demands x := x.done = true
   respected := { deed := monitorsControlChannels, known := [campedNormally] }
   broken := { deed := monitorsControlChannels, done := false, known := [campedNormally] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def servedOnSuitableCell.watch : Watch servedOnSuitableCell where read := occasions [monitorsControlChannels, receivesSystemInformation, receivesAreaInformation, receivesOtherInformation, receivesPaging, transfersToConnected]
+def monitorsSuitableCell.watch : Watch monitorsSuitableCell where read := occasions [monitorsControlChannels]
 
 /-- When camped normally, the UE monitors the paging channel. When camped normally or on any cell, it monitors Short Messages and relevant System Information, performs the necessary measurements, and executes the cell reselection evaluation process on internal triggers and when the information used for it on the BCCH has been modified; when camped normally, also when the network slices or the NSAG information received from NAS changes. -/
 abbrev tasksWhenCamped : Rule (IdleDeed [monitorsPaging, monitorsShortMessages, monitorsSystemInformation, measuresForReselection, evaluatesReselection]) where
@@ -301,7 +301,7 @@ def campingScenario : List Event :=
 def campingSubject : Subject where
   title := "38.304: selection of a cell, camping and release"
   members := [⟨foundCellIsSelected.watch⟩, ⟨storedSelectionNeedsInformation.watch⟩, ⟨mayCheckWithStoredValues.watch⟩, ⟨ncrStopsForwarding.watch⟩,
-    ⟨nasIsInformedOfChanges.watch⟩, ⟨searchesBetterCellWhenCamped.watch⟩, ⟨servedOnSuitableCell.watch⟩, ⟨tasksWhenCamped.watch⟩,
+    ⟨nasIsInformedOfChanges.watch⟩, ⟨searchesBetterCellWhenCamped.watch⟩, ⟨monitorsSuitableCell.watch⟩, ⟨tasksWhenCamped.watch⟩,
     ⟨anyCellOnlyWhenIdle.watch⟩, ⟨seeksSuitableCellFromAnyCell.watch⟩, ⟨seeksCellForEmergencyCalls.watch⟩, ⟨seeksInAnyCellSelection.watch⟩,
     ⟨cellAfterRelease.watch⟩, ⟨cellAfterReleaseFromAnyCell.watch⟩, ⟨mayCampOnIndicatedRat.watch⟩, ⟨barredCellNotSelected.watch⟩,
     ⟨anotherCellInstead.watch⟩, ⟨otherRatInstead.watch⟩, ⟨sib1OfBarredCell.watch⟩, ⟨noLongerBarredOnceAcquired.watch⟩]
