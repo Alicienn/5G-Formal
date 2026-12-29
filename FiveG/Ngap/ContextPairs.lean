@@ -13,8 +13,8 @@ theorem actionCasesApart {a b : List ActionCase} (d : ActionCase.disjoint a b = 
   simp [h.1.1.1.1, h.1.1.1.2, h.1.1.2, k.1.1.1.1, k.1.1.1.2, k.1.1.2] at this
 
 /-- What a list of cases asks to be used is never to be ignored: another message or path, or it needs the circumstance without which the IE is ignored. -/
-def usedOnlyWhenNotIgnored (a : List UseCase) : Bool := ignoreCases.all fun i => a.all fun c => i.message != c.message || i.path != c.path || i.unless_.any c.when_.contains
-theorem ignoredOrUsed {a : List UseCase} (d : usedOnlyWhenNotIgnored a = true) (x : Use) : (∃ i ∈ ignoreCases, i.covers x = true) → ¬ ∃ c ∈ a, c.covers x = true := by
+def usedOnlyWhenNotIgnored (ignored : List IgnoreCase) (a : List UseCase) : Bool := ignored.all fun i => a.all fun c => i.message != c.message || i.path != c.path || i.unless_.any c.when_.contains
+theorem ignoredOrUsed {ignored : List IgnoreCase} {a : List UseCase} (d : usedOnlyWhenNotIgnored ignored a = true) (x : Use) : (∃ i ∈ ignored, i.covers x = true) → ¬ ∃ c ∈ a, c.covers x = true := by
   rintro ⟨i, hi, h⟩ ⟨c, hc, k⟩
   have := List.all_eq_true.mp (List.all_eq_true.mp d i hi) c hc
   simp only [IgnoreCase.covers, UseCase.covers, Bool.and_eq_true, beq_iff_eq, List.all_eq_true] at h k
@@ -24,7 +24,7 @@ theorem ignoredOrUsed {a : List UseCase} (d : usedOnlyWhenNotIgnored a = true) (
   simp [hn] at h
   exact h.2 (by simpa using held)
 /-- No IE to be ignored is at one of these paths. -/
-theorem ignoredNotAt {p : List (List String)} (d : (ignoreCases.all fun c => !p.contains c.path) = true) (x : Use) (h : ∃ c ∈ ignoreCases, c.covers x = true) : x.path ∉ p := by
+theorem ignoredNotAt {ignored : List IgnoreCase} {p : List (List String)} (d : (ignored.all fun c => !p.contains c.path) = true) (x : Use) (h : ∃ c ∈ ignored, c.covers x = true) : x.path ∉ p := by
   obtain ⟨c, hc, h⟩ := h
   have := List.all_eq_true.mp d c hc
   simp only [IgnoreCase.covers, Bool.and_eq_true, beq_iff_eq] at h

@@ -117,6 +117,13 @@ def mtResponse : String := "MT COMMUNICATION HANDLING RESPONSE"
 def mtFailure : String := "MT COMMUNICATION HANDLING FAILURE"
 def ranPaging : String := "RAN PAGING REQUEST"
 def capabilityInfo : String := "UE RADIO CAPABILITY INFO INDICATION"
+def capabilityCheck : String := "UE RADIO CAPABILITY CHECK REQUEST"
+def traceStart : String := "TRACE START"
+def setupNg : String := "NG SETUP REQUEST"
+def ranUpdate : String := "RAN CONFIGURATION UPDATE"
+def amfUpdate : String := "AMF CONFIGURATION UPDATE"
+def resetNg : String := "NG RESET"
+def resetAcknowledge : String := "NG RESET ACKNOWLEDGE"
 
 /-- The procedures for the UE context that have a response: the request, the message that says that it succeeded, and the one that says that it did not. -/
 def contextProcedures : List (String × String × Option String) := [(contextSetup.request, contextSetup.response, some contextSetupFailed.response), (releaseCommand, releaseComplete, none), (modifyContext, contextModified, some contextNotModified),
@@ -124,6 +131,18 @@ def contextProcedures : List (String × String × Option String) := [(contextSet
 /-- The same for the mobility of the UE. -/
 def mobilityProcedures : List (String × String × Option String) := [(handoverRequired, handoverCommand, some preparationFailure), (handoverRequest, handoverAcknowledge, some handoverFailure),
   (pathSwitchRequest, pathSwitchAcknowledge, some pathSwitchFailure), (handoverCancel, cancelAcknowledge, none)]
+/-- The same for the interface, for warning messages, for the radio capability of the UE, for MBS sessions and for the timing synchronisation status. -/
+def interfaceProcedures : List (String × String × Option String) := [(setupNg, "NG SETUP RESPONSE", some "NG SETUP FAILURE"), (ranUpdate, "RAN CONFIGURATION UPDATE ACKNOWLEDGE", some "RAN CONFIGURATION UPDATE FAILURE"),
+  (amfUpdate, "AMF CONFIGURATION UPDATE ACKNOWLEDGE", some "AMF CONFIGURATION UPDATE FAILURE"), (resetNg, resetAcknowledge, none), ("NG REMOVAL REQUEST", "NG REMOVAL RESPONSE", some "NG REMOVAL FAILURE"),
+  ("WRITE-REPLACE WARNING REQUEST", "WRITE-REPLACE WARNING RESPONSE", none), ("PWS CANCEL REQUEST", "PWS CANCEL RESPONSE", none), (capabilityCheck, "UE RADIO CAPABILITY CHECK RESPONSE", none),
+  ("UE RADIO CAPABILITY ID MAPPING REQUEST", "UE RADIO CAPABILITY ID MAPPING RESPONSE", none), ("BROADCAST SESSION SETUP REQUEST", "BROADCAST SESSION SETUP RESPONSE", some "BROADCAST SESSION SETUP FAILURE"),
+  ("BROADCAST SESSION MODIFICATION REQUEST", "BROADCAST SESSION MODIFICATION RESPONSE", some "BROADCAST SESSION MODIFICATION FAILURE"), ("BROADCAST SESSION RELEASE REQUEST", "BROADCAST SESSION RELEASE RESPONSE", none),
+  ("BROADCAST SESSION TRANSPORT REQUEST", "BROADCAST SESSION TRANSPORT RESPONSE", some "BROADCAST SESSION TRANSPORT FAILURE"), ("DISTRIBUTION SETUP REQUEST", "DISTRIBUTION SETUP RESPONSE", some "DISTRIBUTION SETUP FAILURE"),
+  ("DISTRIBUTION RELEASE REQUEST", "DISTRIBUTION RELEASE RESPONSE", none), ("MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION ACTIVATION RESPONSE", some "MULTICAST SESSION ACTIVATION FAILURE"),
+  ("MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION RESPONSE", none), ("MULTICAST SESSION UPDATE REQUEST", "MULTICAST SESSION UPDATE RESPONSE", some "MULTICAST SESSION UPDATE FAILURE"),
+  ("TIMING SYNCHRONISATION STATUS REQUEST", "TIMING SYNCHRONISATION STATUS RESPONSE", some "TIMING SYNCHRONISATION STATUS FAILURE")]
+/-- All the procedures that have a response. -/
+def answeredProcedures : List (String × String × Option String) := contextProcedures ++ mobilityProcedures ++ interfaceProcedures
 
 /-- The RAN UE NGAP ID and the AMF UE NGAP ID of a message, in the UE NGAP ID pair too. -/
 def Message.identifiers (m : Message) : Option Nat × Option Nat := let l := m.ies ++ partsIn m.ies "UE NGAP ID pair"; (numberIn l "RAN UE NGAP ID", numberIn l "AMF UE NGAP ID")
@@ -257,10 +276,10 @@ def UeView.flowActs (u : UeView) (start : Nat) (what : String) (session : Nat) :
 
 /-! ## What an event changes -/
 
-/-- An act replaces the last one of its kind. For `holds`, the name of the IE counts too; for a NAS message that is not delivered, the message itself; for an NG-U transport bearer, its endpoint. -/
+/-- An act replaces the last one of its kind. For `holds`, the name of the IE counts too; for a NAS message that is not delivered, the message itself; for the warnings broadcast, the area; for an NG-U transport bearer, its endpoint. -/
 def aboutABearer : List String := ["bearer will carry", "sends uplink data", "considers the bearer removed"]
 def remember (n : Nat) (a : Act) (l : List (Nat × Act)) : List (Nat × Act) :=
-  (n, a) :: l.filter fun (_, b) => !(b.what == a.what && b.flow == a.flow && b.detail == a.detail && (a.what != "holds" || b.ies.map (·.name) == a.ies.map (·.name)) && (a.what != "does not deliver NAS" || b.ies.head? == a.ies.head?) && (!aboutABearer.contains a.what || b.numbers.head? == a.numbers.head?))
+  (n, a) :: l.filter fun (_, b) => !(b.what == a.what && b.flow == a.flow && b.detail == a.detail && (a.what != "holds" || b.ies.map (·.name) == a.ies.map (·.name)) && (!["does not deliver NAS", "broadcasts warnings"].contains a.what || b.ies.head? == a.ies.head?) && (!aboutABearer.contains a.what || b.numbers.head? == a.numbers.head?))
 
 /-- The bearers that `Act.hasBearers` writes. -/
 def bearersOf : (fuel : Nat) → List Nat → List (Nat × List Nat)
@@ -421,7 +440,7 @@ def World.released (w : World) (n ue : Nat) (source target : String) (m : Messag
   if u.relocatedTo.any (· != ran) then { free w with ues := w.ues.insert ue { after with oldConnection := none } } else
     let w := w.forget ue; { w with ues := w.ues.insert ue { last := after.last.filter fun (x, _) => [releaseRequest, releaseCommand, releaseComplete, resumeRequest, resumeFailure].contains x } }
 /-- The messages with which a node gives an identifier to the UE: those of the NG-RAN node, and those of the AMF. -/
-def namesUe : List String × List String := ([initialUe, ranRelocation, handoverAcknowledge, pathSwitchRequest], [downlinkNas, contextSetup.request, establishment, handoverRequest, pathSwitchAcknowledge])
+def namesUe : List String × List String := ([initialUe, ranRelocation, handoverAcknowledge, pathSwitchRequest], [downlinkNas, contextSetup.request, establishment, handoverRequest, pathSwitchAcknowledge, traceStart, capabilityCheck])
 def World.step (w : World) (n ue : Nat) : Said → World
   | .message source target m =>
     if m.name == releaseComplete || m.name == resumeFailure then w.released n ue source target m else

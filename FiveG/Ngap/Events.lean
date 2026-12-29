@@ -18,6 +18,8 @@ A course of events is a `List Event`. An event is either a message that passes f
 * `say number time node ue act`: the act happens inside this node, about this UE. `Act` lists what can be said.
 * Numbers increase. The time is in microseconds; nothing is deduced from it.
 * A node is any name that stands for one node. `ue` is a number of your choice, from 1, that stands for one UE, the same at all the nodes. It is not an identifier of NGAP: these are IEs.
+* A message that is about no UE is written in the same way, with a number that no UE has, never 0: it stands for what the message is about. One number for each NG-C interface instance, that is for each pair of an NG-RAN node and an AMF, or an AIOTF: its setup, updates, overload, removal, error indications without a UE and configuration transfers.
+  An NG Reset that a node initiates while the one of the other node is ongoing has a number of its own. One number for each MBS session, or for each area session of it; one for the warning messages of an NG-RAN node; one for each TSCTSF, with its Routing ID. PAGING has the number of the UE that is paged.
 * The SMF is a node too: what it receives is what the AMF transfers to it, and it is said to act after the message that holds it.
 
 ## Messages
@@ -81,6 +83,11 @@ A course of events is a `List Event`. An event is either a message that passes f
 * A PDU session set up by a procedure that is not one of 38.413 8.2, Initial Context Setup or a handover is said with `hasSession`.
 * `holds ie` again: the new content replaces what the node held under this name, for this session and flow. A message with such an IE does the same, as long as no `holds` or `holdsNot` says otherwise.
 * Any other act again, for the same session and flow: the last one holds. `releasesSession`, on the contrary, is counted.
+
+* The messages about no UE, for the number that stands for what they are about. NG SETUP RESPONSE, NG REMOVAL RESPONSE: the configuration data that the two nodes had are erased, and for the first replaced by those of the request and of the response. RAN CONFIGURATION UPDATE ACKNOWLEDGE, AMF CONFIGURATION UPDATE ACKNOWLEDGE: what the update has replaces what the other node had, the rest is unchanged.
+  An OVERLOAD START replaces the one before, and holds until an OVERLOAD STOP or an NG SETUP RESPONSE. `broadcasts` again, for the same area: the last one holds; a warning request does not change it by itself. `removesTnl`, `updatesTnl`, `establishesTnl` again, for the same endpoints: the last one holds.
+  A LOCATION REPORTING CONTROL replaces the one before. PAGING, MULTICAST GROUP PAGING, the transport of NRPPa and RIM, configuration transfers, indications of a status, of a failure or of a restart, trace messages and reports change nothing.
+* TRACE START and UE RADIO CAPABILITY CHECK REQUEST: like any message with both identifiers, they give a connection to a UE without one.
 
 ## Extending
 
@@ -228,7 +235,7 @@ def holdsNot (name : String) (session flow : Option Nat := none) : Act := { what
 
 /-- NG-RAN node, or for a PDU SESSION RESOURCE MODIFY INDICATION the core: it sets up or modifies this PDU session, or this QoS flow, successfully, or not. -/
 def accepts (session : Nat) (b : Bool := true) (flow : Option Nat := none) : Act := { what := "accepts", session := some session, flow, yes := b }
-/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the next message about the UE context or about a handover that has a cause: UE CONTEXT RELEASE REQUEST, UE CONTEXT MODIFICATION FAILURE, HANDOVER REQUIRED, HANDOVER PREPARATION FAILURE, HANDOVER FAILURE or HANDOVER CANCEL; it holds for this message only. -/
+/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the next message about the UE context or about a handover that has a cause: UE CONTEXT RELEASE REQUEST, UE CONTEXT MODIFICATION FAILURE, HANDOVER REQUIRED, HANDOVER PREPARATION FAILURE, HANDOVER FAILURE or HANDOVER CANCEL; or for the next failure message, TRACE FAILURE INDICATION, LOCATION REPORTING FAILURE INDICATION or ERROR INDICATION; it holds for this message only. -/
 def fits (causes : List String) (session flow : Option Nat := none) : Act := { what := "causes that fit", session, flow, ies := causes.map (word "Cause") }
 /-- Resources are available for the requested configuration of the session, or not. -/
 def resources (session : Nat) (b : Bool := true) : Act := { what := "has resources", session := some session, yes := b }
@@ -379,6 +386,7 @@ def capabilityRetrieved (b : Bool := true) : Act := { what := "UE capability ret
 def does (action : String) (ie : String := "") (b : Bool := true) (session flow : Option Nat := none) : Act := { what := "does", session, flow, yes := b, detail := action, ies := if ie == "" then [] else [group ie []] }
 /-- The receiver of this request can do what it asks for the UE, and decides to, or not. INITIAL CONTEXT SETUP REQUEST: it is able to establish the UE context. UE CONTEXT MODIFICATION REQUEST: the update can be performed. UE CONTEXT SUSPEND REQUEST: the AMF decides to suspend.
 UE CONTEXT RESUME REQUEST: the AMF is able to resume at least one PDU session. MT COMMUNICATION HANDLING REQUEST: the AMF is able to activate, or deactivate, the MT communication handling.
+Any request of `answeredProcedures` about no UE: it can accept or do what is asked. BROADCAST SESSION SETUP REQUEST: the NG-RAN node accepts all the MBS QoS flows of the MBS session in at least one of its cells. The AMF, for a BROADCAST SESSION TRANSPORT REQUEST or a DISTRIBUTION SETUP REQUEST: the shared NG-U transport can be set up.
 HANDOVER REQUIRED: the preparation, with the reservation of resources at the target side, is ready, for at least one PDU session. HANDOVER REQUEST: the target admits the handover, with at least one PDU session if there is one to set up. PATH SWITCH REQUEST: the path switch is completed in the 5GC for at least one PDU session. -/
 def succeeds (request : String) (b : Bool := true) : Act := { what := "can do what is asked", detail := request, yes := b }
 /-- AMF: this IE, with this content, is available for the UE: `"Index to RAT/Frequency Selection Priority"`. -/
@@ -422,6 +430,35 @@ def handlesPacket (action : String) (drb count : Nat) (b : Bool := true) : Act :
 def considersMbsActive (mbs : Ie) (b : Bool := true) : Act := { what := "considers the MBS session active", yes := b, ies := [mbs] }
 /-- Target NG-RAN node: it has the information that the functionality of the IE with this NGAP Protocol IE-Id is supported, or is not; `received`: the HANDOVER REQUEST had this IE. -/
 def knowsIeSupport (id : Nat) (supported received : Bool) : Act := { what := "knows the support of an IE", detail := toString id, numbers := [id, supported.toNat, received.toNat] }
+
+/-! ### What is about no UE (38.413 8.7 to 8.18)
+
+An endpoint of a TNL association is an IP address, a number of your choice, the value of the Endpoint IP Address IE, and a port. -/
+
+/-- These numbers in one text, which tells an association from another. -/
+def keyOf (l : List Nat) : String := String.ofList (l.flatMap fun n => '/' :: Nat.toDigits 10 n)
+/-- Because of a configuration update, the node initiates the removal of the TNL association between these endpoints at the NG-RAN node and at the AMF, or does not. -/
+def removesTnl (ran amf : Nat × Nat) (b : Bool := true) : Act := { what := "removes a TNL association", yes := b, detail := keyOf [ran.1, ran.2, amf.1, amf.2], numbers := [ran.1, ran.2, amf.1, amf.2] }
+/-- NG-RAN node: it updates the TNL association between these endpoints, or does not. -/
+def updatesTnl (ran amf : Nat × Nat) (b : Bool := true) : Act := { what := "updates a TNL association", yes := b, detail := keyOf [ran.1, ran.2, amf.1, amf.2], numbers := [ran.1, ran.2, amf.1, amf.2] }
+/-- NG-RAN node: it has established a TNL association towards this AMF TNL Association Address, given with its port or without, or it failed to. -/
+def establishesTnl (address : Nat) (port : Option Nat) (b : Bool := true) : Act := { what := "establishes a TNL association", yes := b, detail := keyOf [address, port.getD 0], numbers := address :: port.toList }
+/-- NG-RAN node: for this AMF TNL Association Address of the AMF TNL Association to Add List, it takes this port for the endpoint. -/
+def takesPort (address port : Nat) : Act := { what := "takes a port", numbers := [address, port] }
+/-- NG-RAN node: a UE establishes its RRC connection over this RAT, `"NR"` or `"E-UTRA"`, for this RRC cause, such as `"mo-data"`, with these requested S-NSSAIs, for this GUAMI if it is known; the node sends the signalling of this UE to the AMF, or not. -/
+def sendsSignalling (rat cause : String) (slices : List Ie := []) (guami : Option Ie := none) (b : Bool := true) : Act := { what := "sends signalling to the AMF", yes := b, detail := rat, ies := word "RRC Establishment Cause" cause :: list "Requested NSSAI" (slices.map ([·])) :: guami.toList }
+/-- AMF: it transfers this IE of the message received towards this destination: the IE of the message that names it, such as a `"Global RAN Node ID"`, an `"NR CGI"` or a `"Target eNB-ID"`, for an MME that serves this eNB; or `group "MB-SMF" []`. -/
+def forwards (ie destination : Ie) : Act := { what := "forwards", detail := ie.name, ies := [ie, destination] }
+/-- NG-RAN node: it sends `"GTP"` or `"SCTP"` traffic to the peer NG-RAN node, whose item of the Xn Extended Transport Layer Addresses IE is `item`: to this endpoint, and within the IP-Sec tunnel terminated at `tunnel`, if there is one. The addresses are numbers. -/
+def sendsXnTraffic (protocol : String) (item : List Ie) (endpoint : Option Nat) (tunnel : Option Nat := none) : Act := { what := "sends Xn traffic", detail := protocol, ies := group "Item" item :: (endpoint.map (num "Endpoint")).toList ++ (tunnel.map (num "Tunnel")).toList }
+/-- NG-RAN node: in this area, the IE that names it in the Warning Area List IE, the warning messages being broadcast are now these, each by its Message Identifier and its Serial Number. Write it before the request too, `[]` for none. A Primary Notification is a warning message as much as a secondary one. -/
+def broadcasts (area : Ie) (warnings : List (Nat × Nat)) : Act := { what := "broadcasts warnings", ies := [area], numbers := warnings.flatMap fun (i, s) => [i, s] }
+/-- NG-RAN node, for the last WRITE-REPLACE WARNING REQUEST: it broadcasts, or does not, in the areas where the warning message was not already being broadcast: `"Primary Notification"`, or `"secondary notification"`, that is the warning message that the Data Coding Scheme and the Warning Message Contents give, scheduled as the Repetition Period and the Number of Broadcasts Requested say; `"indefinitely"`, the warning message until a request to stop it. -/
+def broadcastsPart (part : String) (b : Bool := true) : Act := { what := "broadcasts part of the warning", detail := part, yes := b }
+/-- AMF: the UE radio capability information that it has for this UE Radio Capability ID. Write it before the UE RADIO CAPABILITY ID MAPPING RESPONSE. -/
+def mapsCapability (id capability : Ie) : Act := { what := "maps a UE Radio Capability ID", ies := [id, capability] }
+/-- AMF: it considers that the NG-RAN node had no ongoing broadcast to stop in this area for the warning message of the PWS CANCEL REQUEST, or does not. -/
+def considersNoBroadcast (area : Ie) (b : Bool := true) : Act := { what := "considers no broadcast", yes := b, ies := [area] }
 
 end Act
 
@@ -473,11 +510,31 @@ def facts : List (String × String × String) := [
   ("NG-RAN node", "the UE is an IAB-MT", ""),
   ("AMF", "the S-NSSAI is dedicated to the backhaul of a WAB-MT", "the PDU session given"),
   ("NG-RAN node", "the S-NSSAI is dedicated to the backhaul of a WAB-MT", "the PDU session given"),
-  ("SMF", "the UE has joined MBS sessions", "MBS Session IDs")]
+  ("SMF", "the UE has joined MBS sessions", "MBS Session IDs"),
+  -- paging, interface management, configuration transfer (8.5, 8.7, 8.8); the ones of "any node" are of the node that sends the message
+  ("any node", "a detected error of an incoming message cannot be reported by an appropriate failure message", ""), ("any node", "the error is in a message with UE-associated signalling", ""),
+  ("any node", "the AMF UE NGAP ID or the RAN UE NGAP ID received is not correct", ""), ("any node", "only the 5G-S-TMSI is used to identify the UE", ""), ("any node", "the UE is an NB-IoT UE using Control Plane CIoT 5GS Optimisation", ""),
+  ("any node", "it has lost transaction reference information in a failure", ""), ("any node", "the resources and identifiers on NG are released", ""), ("any node", "the time to wait has elapsed", ""),
+  ("any node", "neither the acknowledgement nor the failure of the update came", ""), ("any node", "the first TNL association has become operational", ""),
+  ("NG-RAN node", "the release of radio resources is completed", ""), ("NG-RAN node", "A-IoT radio resources are allocated", ""),
+  ("AMF", "it identifies none of the PLMNs and SNPNs indicated", ""), ("AMF", "it supports none of the RATs indicated", ""), ("AMF", "it supports IAB", ""), ("AMF", "it supports mobile IAB", ""), ("AMF", "a backup AMF name is available for a GUAMI served", ""),
+  ("AMF", "the AMF is overloaded", ""), ("AMF", "the overload situation has ended", ""),
+  ("NG-RAN node", "an overload action is ongoing", ""), ("NG-RAN node", "an overload control is ongoing", ""), ("NG-RAN node", "no overload action is ongoing for one of the GUAMI values received", ""),
+  ("NG-RAN node", "the ACL functionality is deployed", ""), ("NG-RAN node", "it had requested the SON information", ""), ("NG-RAN node", "it uses one IPsec tunnel for all NG and Xn traffic", ""),
+  -- warnings, NRPPa, trace, location, radio capability (8.9 to 8.14)
+  ("NG-RAN node", "the warning message is already being broadcast", ""), ("NG-RAN node", "the broadcast of the warning message has ended without a request", ""), ("NG-RAN node", "there is an area to report where an ongoing broadcast was stopped", ""),
+  ("NG-RAN node", "ongoing PWS operation has failed for one or more cells", ""), ("NG-RAN node", "PWS information for some or all cells may be reloaded", ""), ("NG-RAN node", "the Emergency Area ID is available", ""),
+  ("AMF", "the Routing ID is unknown for the UE", ""), ("AMF", "the Routing ID is unknown or unreachable", ""),
+  ("NG-RAN node", "it is not able to start or stop the trace session due to an ongoing handover", ""), ("NG-RAN node", "a trace procedure or an ongoing trace has failed due to a handover or to multiple trace activations", ""),
+  ("NG-RAN node", "a location reporting request or an ongoing aerial UE flight information reporting has failed", ""), ("NG-RAN node", "an ongoing aerial UE flight information reporting has failed", ""),
+  ("NG-RAN node", "the location of the UE has changed", ""), ("NG-RAN node", "the PSCell of the UE has changed", ""), ("NG-RAN node", "Dual Connectivity is activated", ""), ("NG-RAN node", "UE Radio Capability information is available in the node", ""),
+  -- MBS sessions (8.17, 8.18)
+  ("NG-RAN node", "it operates an NTN", ""), ("NG-RAN node", "it lacks MBS session resources for the established broadcast session", ""), ("NG-RAN node", "the MBS session resources are active", ""),
+  ("any node", "the multicast session is location dependent", ""), ("NG-RAN node", "unicast shared NG-U transport is used", ""), ("AMF", "the NG-U resource of the MBS session is removed", "")]
 
 /-! ## Purposes
 
-What an IE can be used for, with `uses` and `usesNot`. For each purpose, the names of the IEs that 38.413 8.2, 8.3, 8.4 and 8.6 give it.
+What an IE can be used for, with `uses` and `usesNot`. For each purpose, the names of the IEs that 38.413 8.2 to 8.19 give it.
 An IE that a message gives under another name than the one it replaces is written under the name that it has in this message: `"New GUAMI"`, `"Management Based MDT PLMN Modification List"`.
 Two IEs have one purpose in a PDU SESSION RESOURCE SETUP REQUEST and another in a PDU SESSION RESOURCE MODIFY REQUEST: the Network Instance ("selecting the transport network resource", then "TS 23.501") and the Redundant Common Network Instance
 ("selecting the transport network resource for the redundant transmission", then "redundant transmission"). "TS ..." stands for "as specified in TS ...". -/
@@ -545,7 +602,7 @@ def purposes : List (String × List String) := [
   ("LP-WUS paging subgrouping", ["LP-WUSPS Assistance Information"]),
   ("disabling LP-WUS", ["LP-WUS Disable Indication"]),
   -- NG-RAN node, trace, MDT and QoE
-  ("trace", ["Interfaces to Trace", "Trace Depth"]),
+  ("trace", ["Interfaces to Trace", "Trace Depth", "Trace Collection Entity IP Address"]),
   ("requested MDT session", ["MDT Location Information"]),
   ("propagation of the MDT Configuration", ["Signalling Based MDT PLMN List"]),
   ("MDT Configuration", ["Bluetooth Measurement Configuration", "WLAN Measurement Configuration", "Sensor Measurement Configuration"]),
@@ -621,20 +678,74 @@ def purposes : List (String × List String) := [
   ("PDU session considered as suspended", ["Suspend Indicator"]),
   -- any node, for another specification
   ("TS 23.216", ["SRVCC Operation Possible"]),
-  ("TS 23.247", ["MBS Support Indicator", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List"]),
+  ("TS 23.247", ["MBS Support Indicator", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List", "MBS Service Area", "TAI MBS Support List"]),
   ("TS 23.501", ["Network Instance", "TSC Traffic Characteristics", "PDU Set QoS Parameters", "PDU Session Expected UE Activity Behaviour", "Index to RAT/Frequency Selection Priority", "Extended Connected Time", "Enhanced Coverage Restriction",
     "UE Differentiation Information", "CE-mode-B Restricted", "UE Radio Capability ID", "Target NSSAI Information", "Partially Allowed NSSAI", "User Location Information", "LTE-M Indication", "NPN Access Information", "RedCap Indication", "eRedCap Indication",
-    "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "Time Synchronisation Assistance Information", "S-NSSAI", "Allowed NSSAI", "NB-IoT UE Priority", "UE Radio Capability", "UE Radio Capability for Paging", "CN Assisted RAN Parameters Tuning", "Alternative QoS Parameters Set List"]),
+    "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "Time Synchronisation Assistance Information", "S-NSSAI", "Allowed NSSAI", "NB-IoT UE Priority", "UE Radio Capability", "UE Radio Capability for Paging", "CN Assisted RAN Parameters Tuning", "Alternative QoS Parameters Set List", "NR Paging eDRX Information", "Paging Priority", "Relative AMF Capacity", "TAI NSAG Support List", "UE Radio Capability – E-UTRA Format"]),
   ("TS 23.256", ["A2X PC5 QoS Parameters"]),
   ("TS 23.287", ["PC5 QoS Parameters"]),
   ("TS 23.304", ["5G ProSe PC5 QoS Parameters"]),
-  ("TS 23.502", ["PDU Session Resource List", "User Location Information", "S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information", "CN Packet Delay Budget Downlink", "CN Packet Delay Budget Uplink", "Burst Arrival Time Downlink", "Direct Forwarding Path Availability", "RRC Resume Cause", "PDU Session Resource Failed to Setup List", "QoS Flow Accepted List"]),
+  ("TS 23.502", ["PDU Session Resource List", "User Location Information", "S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information", "CN Packet Delay Budget Downlink", "CN Packet Delay Budget Uplink", "Burst Arrival Time Downlink", "Direct Forwarding Path Availability", "RRC Resume Cause", "PDU Session Resource Failed to Setup List", "QoS Flow Accepted List", "TNL Association Usage", "TNL Address Weight Factor", "RAT Information"]),
   ("TS 23.527", ["User Plane Failure Indication Report"]),
   ("TS 29.585", ["Downlink TL Container"]),
-  ("TS 38.300", ["E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List"]),
+  ("TS 38.300", ["E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List", "MBS Service Area", "Assistance Data for Recommended Cells", "Paging Attempt Information", "Next Paging Area Scope", "SON Information Report", "Inter-system SON Information Report", "Inter-system SON Information Reply", "Inter-system SON Information Request"]),
   ("TS 33.501", ["Security Context", "New Security Context Indicator", "UE Security Capabilities", "Security Indication", "User Plane Security Information", "NAS Security Parameters from NG-RAN"]),
-  ("TS 38.304", ["Further Extended UE Identity Index Value"]),
-  ("TS 38.401", ["IAB Authorized"])]
+  ("TS 38.304", ["Further Extended UE Identity Index Value", "NR Paging eDRX Information", "Paging DRX", "UE Paging List"]),
+  ("TS 38.401", ["IAB Authorized"]),
+  -- paging, interface management, configuration transfer, warnings, location, radio capability, MBS sessions (8.5, 8.7 to 8.18)
+  ("TS 38.304 and TS 36.304", ["Paging DRX"]),
+  ("transfer to the UE", ["Paging Origin", "Paging Cause"]),
+  ("TS 36.304", ["NB-IoT Paging eDRX Information", "E-UTRA Paging eDRX Information", "NB-IoT Paging DRX"]),
+  ("WUS group of the UE", ["WUS Assistance Information"]),
+  ("paging occasion of the UE", ["NB-IoT Paging Time Window", "E-UTRA Paging Time Window", "NR Paging Time Window"]),
+  ("multicast group paging, as specified in TS 23.247", ["MBS Service Area"]),
+  ("AMF selection for the IAB-MT", ["IAB Supported"]),
+  ("AMF selection for the mobile IAB-MT", ["Mobile IAB Supported"]),
+  ("AMF reselection, as specified in TS 23.501", ["Backup AMF Name", "Extended Backup AMF Name"]),
+  ("further AMF selection, as specified in TS 23.501", ["GUAMI Type"]),
+  ("the AMF supports the SNPN", ["Item"]),
+  ("the AMF supports UE onboarding for the SNPN", ["Item"]),
+  ("further network slice selection and AMF selection", ["PLMN Support List"]),
+  ("identification of the AMF", ["AMF Name"]),
+  ("further AMF management and AMF selection, as specified in TS 23.501", ["Served GUAMI List"]),
+  ("establishment of the TNL associations with the AMF", ["AMF TNL Association to Add List"]),
+  ("identification of the signalling traffic to be rejected", ["Overload Action"]),
+  ("reduction of the signalling traffic by this percentage", ["AMF Traffic Load Reduction Indication", "Slice Traffic Load Reduction Indication"]),
+  ("identification of the traffic to which the rejections apply", ["GUAMI List"]),
+  ("identification of the traffic to cease rejecting", ["GUAMI List"]),
+  ("PLMN of the Xn TNL configuration information to be sent", ["Requested TNL Information"]),
+  ("broadcast together with the warning message", ["Warning Area Coordinates"]),
+  ("tracking of the presence of the UE in the area of interest, as specified in TS 23.502", ["Area of Interest List"]),
+  ("report of the flight information of the Aerial UE, as specified in TS 23.502", ["Aerial UE Flight Information Reporting Control List"]),
+  ("value of the IMS Voice Support Indicator", ["UE Radio Capability"]),
+  ("cells and frequencies within the MBS service area, as specified in TS 23.247", ["MBS Session FSA ID List"]),
+  ("whether MBS session resource sharing is possible, as specified in TS 38.300", ["Associated Session ID"]),
+  ("configuration of the MBS session resources", ["Supported UE Type List"]),
+  ("update of the related NG-U resources", ["MBS Session TNL Information 5GC"]),
+  ("specific paging schemes", ["UE Radio Capability for Paging"]),
+  ("TS 36.300", ["Paging Assistance Data for CE Capable UE"]),
+  ("determining the cells where paging is performed", ["NPN Paging Assistance Information"]),
+  ("human readable name of the AMF", ["Extended AMF Name", "AMF Name"]),
+  ("what the IE is for", ["Warning Security Information"]), ("ACL functionality configuration", ["Xn Extended Transport Layer Addresses", "IP-Sec Transport Layer Address"]),
+  ("initiation of the Xn TNL establishment", ["Xn TNL Configuration Info"]),
+  ("RIM functionality, as specified in TS 38.300", ["RIM Information Transfer"]),
+  ("paging", ["NB-IoT Default Paging DRX"]),
+  ("the NG-RAN node supports the S-NSSAIs for the tracking area and the SNPN", ["Item"]),
+  ("location of the UEs served by the NG-RAN node, as specified in TS 23.501", ["Additional ULI"]),
+  ("the NG-RAN node supports the WAB-gNB functionality", ["Additional ULI"]),
+  ("registration area management of the UE", ["Supported TA List"]),
+  ("association of the TNLA with the NG-C interface instance", ["Global RAN Node ID"]),
+  ("identification of the target gNB, as specified in TS 38.300", ["NR CGI"]),
+  ("anonymization of MDT data, as specified in TS 32.422", ["Privacy Indicator"]),
+  ("the UE is a 2Rx XR UE", ["XR Device with 2Rx"]),
+  ("identification of the target NG-RAN node", ["Global RAN Node ID"]),
+  ("human readable name of the NG-RAN node", ["RAN Node Name", "Extended RAN Node Name"]),
+  ("verification of the identity of the gNB, as specified in TS 33.545", ["Global RAN Node ID"]),
+  ("optimisation of the NG-C signalling towards the NG-RAN node", ["Configured TAC Indication"]),
+  ("the NG-RAN node only supports A-IoT radio", ["A-IoT Support"]),
+  ("the NG-RAN node supports both A-IoT radio and NR Uu radio", ["A-IoT Support"]),
+  ("downlink termination point for the shared NG-U transport", ["Shared NG-U Unicast TNL Information"]),
+  ("identification of the UE", ["5G-S-TMSI"])]
 
 /-! ## What a node can support
 
@@ -660,11 +771,16 @@ def supportable : List (String × List String) := [
     "Additional Redundant NG-U UP TNL Information", "MBS Session Setup Request List", "Source Transport Layer Address", "Source Node Transport Layer Address", "Alternative QoS Parameters Set List", "CN Packet Delay Budget Downlink", "CN Packet Delay Budget Uplink",
     "Burst Arrival Time Downlink", "UE History Information from UE", "Source Node ID", "Candidate Relay UE Information List", "Source SN to Target SN QMC Information", "MBS Active Session Information Source to Target List", "No PDU Session Indication", "Target RAN Node ID",
     "UE History Information", "Direct Forwarding Path Availability", "IAB-MT without PDU session", "Cell CAG Information", "NGAP IE Support Information Request List", "Source AMF GUAMI", "PDU Set based Handling Indicator", "ECN Marking or Congestion Information Reporting Status",
-    "notification of parameters not accepted"]),
-  ("AMF", ["No PDU Session Indication", "IAB-MT without PDU session", "Notify Source NG-RAN Node", "RRC Resume Cause", "GW Context Release Indication", "Information on Recommended Cells and RAN Nodes for Paging", "Paging Assistance Data for CE Capable UE", "User Location Information", "Suspend Request Indication", "AMF Set ID", "Partially Allowed NSSAI", "CE-mode-B Support Indicator", "LTE-M Indication", "EDT Session", "NPN Access Information", "RedCap Indication", "eRedCap Indication"]),
+    "notification of parameters not accepted",
+    -- 38.413 8.5, 8.7 to 8.18
+    "Paging Cause", "NB-IoT Paging eDRX Information", "WUS Assistance Information", "UE Paging List", "IAB Supported", "Mobile IAB Supported", "Backup AMF Name", "Extended Backup AMF Name", "Onboarding Support", "AMF TNL Association to Add List", "TNL Association Usage", "TNL Address Weight Factor", "GUAMI List", "Requested TNL Information", "Aerial UE Flight Information Reporting Control List", "Associated Session ID", "Supported UE Type List", "Timer Approach for GUAMI Removal", "Additional Cancelled Location Reporting Reference ID List", "MBS Service Area"]),
+  ("AMF", ["No PDU Session Indication", "IAB-MT without PDU session", "Notify Source NG-RAN Node", "RRC Resume Cause", "GW Context Release Indication", "Information on Recommended Cells and RAN Nodes for Paging", "Paging Assistance Data for CE Capable UE", "User Location Information", "Suspend Request Indication", "AMF Set ID", "Partially Allowed NSSAI", "CE-mode-B Support Indicator", "LTE-M Indication", "EDT Session", "NPN Access Information", "RedCap Indication", "eRedCap Indication",
+    -- 38.413 8.5, 8.7 to 8.18
+    "TAI NSAG Support List", "Additional ULI", "NR CGI", "UE Radio Capability for Paging", "UE Radio Capability – E-UTRA Format", "XR Device with 2Rx", "A-IoT Support"]),
   ("SMF", ["ECN Marking or Congestion Information Reporting Status", "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "MBS Support Indicator", "User Plane Failure Indication Report",
     "User Plane Error Indicator", "Additional NG-U UP TNL Information", "Additional Redundant NG-U UP TNL Information", "Additional DL QoS Flow per TNL Information", "Redundant DL QoS Flow per TNL Information",
-    "Additional Redundant DL QoS Flow per TNL Information", "Suspend Indicator", "DL NG-U TNL Information Reused", "Redundant DL NG-U TNL Information Reused", "MBS Session Setup Request List"])]
+    "Additional Redundant DL QoS Flow per TNL Information", "Suspend Indicator", "DL NG-U TNL Information Reused", "Redundant DL NG-U TNL Information Reused", "MBS Session Setup Request List"]),
+  ("MB-SMF", ["TAI MBS Support List"])]
 
 /-! ## Actions
 
@@ -675,6 +791,8 @@ def actions : List (String × String × List String) := [
   ("NG-RAN node", "behaves as defined in the PDU Session Resource Setup procedure", ["PDU Session Resource Setup Request List", "PDU Session Resource Setup List"]),
   ("NG-RAN node", "stores an initial value for the Next Hop Chaining Count", []),
   ("NG-RAN node", "initiates the requested trace function", ["Trace Activation"]),
+  -- TRACE START
+  ("NG-RAN node", "initiates the requested trace session", []),
   ("NG-RAN node", "initiates the requested trace session and MDT session", ["MDT Activation"]),
   ("NG-RAN node", "initiates the requested MDT session", ["MDT Activation"]),
   ("NG-RAN node", "considers the MDT configuration as only applicable for the MN", ["MN Only MDT Collection"]),
@@ -736,6 +854,80 @@ def actions : List (String × String × List String) := [
   ("AMF", "ignores the PDU Session Resource List", ["PDU Session Resource List"]),
   ("AMF", "behaves as specified in TS 23.501 for a UE without PDU session", ["PDU Session Resource List", "PDU Session Resource to be Switched in Downlink List"]),
   ("AMF", "ignores the PDU Session Resource Admitted List", ["PDU Session Resource Admitted List"])]
+
+/-- The same for the messages of 38.413 8.5 and 8.7 to 8.19. -/
+def interfaceActions : List (String × String × List String) := [
+  ("NG-RAN node", "pages the UE in cells of the tracking areas listed", ["TAI List for Paging"]),
+  ("NG-RAN node", "generates one page for each cell of the tracking areas listed", ["TAI List for Paging"]),
+  ("NG-RAN node", "performs multicast group paging of the MBS session", []),
+  ("NG-RAN node", "performs multicast group paging in all paging occasions within at least one default paging cycle", []),
+  ("NG-RAN node", "clears the AMF overload state information", []),
+  ("NG-RAN node", "considers that the GUAMIs indicated will be unavailable", ["Unavailable GUAMI List"]),
+  ("NG-RAN node", "performs AMF reselection as defined in TS 23.501", ["Unavailable GUAMI List"]),
+  ("NG-RAN node", "acts as specified in TS 23.501 for the presence or the absence of the Timer Approach for GUAMI Removal IE", ["Unavailable GUAMI List"]),
+  ("NG-RAN node", "assumes that the AMF is overloaded", []),
+  ("NG-RAN node", "replaces the ongoing overload action with the new one", []),
+  ("NG-RAN node", "replaces the applicable ongoing actions according to TS 38.300", ["GUAMI List"]),
+  ("NG-RAN node", "replaces the contents of the previous overload information", []),
+  ("NG-RAN node", "assumes that the overload situation at the AMF has ended", []),
+  ("NG-RAN node", "resumes normal operation for the applicable traffic towards the AMF", []),
+  ("NG-RAN node", "proceeds according to TS 38.300", ["GUAMI List"]),
+  ("NG-RAN node", "ignores the GUAMI values for which no overload action is ongoing", ["GUAMI List"]),
+  ("NG-RAN node", "initiates removal of the TNL association towards the AMF", []),
+  ("NG-RAN node", "ignores the message", ["Reporting System"]),
+  ("NG-RAN node", "routes the traffic to the peer NG-RAN node through its IPsec tunnel", ["Xn TNL Configuration Info"]),
+  ("NG-RAN node", "prioritises its resources to process the warning message", []),
+  ("NG-RAN node", "stops the trace session for the trace reference", ["NG-RAN Trace ID"]),
+  ("NG-RAN node", "performs the requested location reporting control action", ["Location Reporting Request Type"]),
+  ("NG-RAN node", "proceeds with the location reporting", ["Area of Interest List"]),
+  ("NG-RAN node", "stops reporting UE presence for all the Location Reporting Reference IDs received", ["Additional Cancelled Location Reporting Reference ID List"]),
+  ("NG-RAN node", "releases the UE TNLA binding for the UE", []),
+  ("NG-RAN node", "keeps the NG-U for the UE", []),
+  ("NG-RAN node", "keeps the UE context information", []),
+  ("NG-RAN node", "behaves according to TS 23.502", []),
+  ("NG-RAN node", "checks whether the UE radio capabilities are compatible with the network configuration for IMS voice", []),
+  ("NG-RAN node", "updates the MBS service area as needed", ["MBS Service Area"]),
+  ("NG-RAN node", "updates the intended service area information as specified in TS 38.300", ["MBS Service Area"]),
+  ("NG-RAN node", "updates the MBS session resources and area as requested", ["MBS Session Modification Request Transfer"]),
+  ("NG-RAN node", "stops broadcasting", []),
+  ("NG-RAN node", "releases all MBS session resources of the broadcast session", []),
+  ("NG-RAN node", "activates the MBS session resources requested before", []),
+  ("NG-RAN node", "deactivates the MBS session resources requested before", []),
+  ("NG-RAN node", "sets up or modifies the MBS QoS profile", ["MBS QoS Flows To Be Setup or Modified List"]),
+  ("NG-RAN node", "releases the MBS QoS flows indicated", ["MBS QoS Flow To Release List"]),
+  ("NG-RAN node", "starts the RAN TSS reporting for the TSCTSF that the Routing ID indicates", ["RAN TSS Request Type"]),
+  ("NG-RAN node", "stops the RAN TSS reporting for the TSCTSF that the Routing ID indicates", ["RAN TSS Request Type"]),
+  ("NG-RAN node", "considers the procedure as failed", []),
+  ("NG-RAN node, AMF, AIOTF", "releases the resources on NG and Uu of the UE associations indicated", []),
+  ("NG-RAN node, AMF, AIOTF", "removes the UE contexts indicated, with their NGAP IDs", []),
+  ("NG-RAN node, AMF, AIOTF", "releases the resources on NG of the UE associations indicated", []),
+  ("NG-RAN node, AMF, AIOTF", "removes the NGAP IDs of the UE associations indicated", []),
+  ("NG-RAN node, AMF, AIOTF", "releases all allocated NG resources", []),
+  ("NG-RAN node, AMF, AIOTF", "aborts any other ongoing procedure related to the UE associations indicated", []),
+  ("NG-RAN node, AMF, AIOTF", "releases all the related A-IoT radio resources", []),
+  ("NG-RAN node, AMF, AIOTF", "identifies the UE associations to be reset by the identifiers given", ["UE-associated Logical NG-connection List"]),
+  ("NG-RAN node, AMF, AIOTF", "ignores the items without an identifier", ["UE-associated Logical NG-connection List"]),
+  ("AMF", "ignores the message", ["Routing ID"]),
+  ("AMF", "takes appropriate action based on the failure reason", ["Cause"]),
+  ("AMF", "takes appropriate action according to TS 23.501", ["Aerial UE Flight Information Ongoing Reporting Failed"]),
+  ("AMF", "acts as defined in TS 23.527", []),
+  ("AMF", "acts as defined in TS 23.041", []),
+  ("AMF", "considers that the broadcast is unsuccessful in all the cells of the NG-RAN node", []),
+  ("AMF", "considers that the NG-RAN node had no ongoing broadcast to stop for the message", []),
+  ("AMF", "realises that the NG-RAN node lacks adequate MBS session resources", []),
+  ("AMF", "initiates the release of the MBS session resources", []),
+  ("MB-SMF", "considers that IP multicast is used for the shared NG-U transport", []),
+  ("MB-SMF", "releases the shared NG-U transport as specified in TS 23.247", ["Shared NG-U Unicast TNL Information"]),
+  ("NG-RAN node", "takes the reception time of the message into account to determine when to page the UE", ["NB-IoT Paging eDRX Information", "E-UTRA Paging eDRX Information"]),
+  ("AMF", "buffers the Secondary RAT Data Usage Report Transfer for each PDU session", ["Handover Flag"]),
+  ("NG-RAN node", "removes all resources associated with the interface", []),
+  ("AMF", "removes all resources associated with the NG-RAN node", []),
+  ("NG-RAN node", "transfers back the requested information by the Uplink RAN Configuration Transfer procedure", ["SON Information Request"]),
+  ("NG-RAN node", "responds with a LOCATION REPORT", []),
+  ("NG-RAN node", "provides new NG-U transport layer information to replace the failed one", ["MBS NG-U Failure Indication"]),
+  ("NG-RAN node", "switches the data delivery to another 5GC", ["MBS NG-U Failure Indication"]),
+  ("NG-RAN node", "provides new NG-U transport layer information via the Distribution Setup procedure", ["MBS User Plane Failure Indication"]),
+  ("NG-RAN node", "releases the failed NG-U transport via the Distribution Release procedure", ["MBS User Plane Failure Indication"])]
 
 /-! ## Events as lines of a capture
 
@@ -833,7 +1025,7 @@ def Act.ofOctets (what : String) (l : List UInt8) : Option Act := do
 def sends (number time : Nat) (source target : String) (ue : Nat) (m : Message) : Event := .packet ⟨number, time, "ngap-ies", source, target, putNat ue ++ m.octets, none⟩
 /-- The act happens in the node. -/
 def say (number time : Nat) (node : String) (ue : Nat) (a : Act) : Event := .inside number time node a.what (putNat ue ++ a.octets)
-/-- What this node is: `"NG-RAN node"` (a gNB, or any access node that is no ng-eNB), `"ng-eNB"` (which is an NG-RAN node too), `"AMF"` or `"SMF"`. -/
+/-- What this node is: `"NG-RAN node"` (a gNB, or any access node that is no ng-eNB), `"ng-eNB"` (which is an NG-RAN node too), `"AMF"`, `"SMF"`, `"MB-SMF"`, or `"AIOTF"`, for an A-IoT function with which an NG-RAN node communicates directly. -/
 def nodeIs (number : Nat) (node kind : String) : Event := say number number node 0 { what := "is", detail := kind }
 /-- This node supports what 38.413 asks "if supported" about the IE with this name, or does not. `"IMS voice"` and `"NAS Node Selection Function"` are such names too. -/
 def nodeSupports (number : Nat) (node ie : String) (b : Bool := true) : Event := say number number node 0 { what := "supports", detail := ie, yes := b }

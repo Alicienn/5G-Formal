@@ -36,12 +36,24 @@ structure IdentifiersIn where
   identifiers : List String
 deriving DecidableEq
 
-/-- Retrieve UE Information and UE Information Transfer use non UE-associated signalling: their messages name no connection. -/
+/-- The messages of the interface, of configuration transfer, of warnings, of NRPPa and RIM transport, of MBS sessions and of the timing synchronisation status that are about no UE. An ERROR INDICATION is about a UE or not: see `errorIndicationIdentifies`. -/
+def nonUeMessages : List String := ["MULTICAST GROUP PAGING", "NG SETUP REQUEST", "NG SETUP RESPONSE", "NG SETUP FAILURE", "RAN CONFIGURATION UPDATE", "RAN CONFIGURATION UPDATE ACKNOWLEDGE", "RAN CONFIGURATION UPDATE FAILURE", "AMF CONFIGURATION UPDATE",
+  "AMF CONFIGURATION UPDATE ACKNOWLEDGE", "AMF CONFIGURATION UPDATE FAILURE", "AMF STATUS INDICATION", "NG RESET", "NG RESET ACKNOWLEDGE", "OVERLOAD START", "OVERLOAD STOP", "NG REMOVAL REQUEST", "NG REMOVAL RESPONSE",
+  "NG REMOVAL FAILURE", "UPLINK RAN CONFIGURATION TRANSFER", "DOWNLINK RAN CONFIGURATION TRANSFER", "WRITE-REPLACE WARNING REQUEST", "WRITE-REPLACE WARNING RESPONSE", "PWS CANCEL REQUEST", "PWS CANCEL RESPONSE",
+  "PWS RESTART INDICATION", "PWS FAILURE INDICATION", "DOWNLINK NON UE ASSOCIATED NRPPA TRANSPORT", "UPLINK NON UE ASSOCIATED NRPPA TRANSPORT", "UE RADIO CAPABILITY ID MAPPING REQUEST", "UE RADIO CAPABILITY ID MAPPING RESPONSE",
+  "UPLINK RIM INFORMATION TRANSFER", "DOWNLINK RIM INFORMATION TRANSFER", "BROADCAST SESSION SETUP REQUEST", "BROADCAST SESSION SETUP RESPONSE", "BROADCAST SESSION SETUP FAILURE", "BROADCAST SESSION MODIFICATION REQUEST",
+  "BROADCAST SESSION MODIFICATION RESPONSE", "BROADCAST SESSION MODIFICATION FAILURE", "BROADCAST SESSION RELEASE REQUEST", "BROADCAST SESSION RELEASE RESPONSE", "BROADCAST SESSION RELEASE REQUIRED",
+  "BROADCAST SESSION TRANSPORT REQUEST", "BROADCAST SESSION TRANSPORT RESPONSE", "BROADCAST SESSION TRANSPORT FAILURE", "DISTRIBUTION SETUP REQUEST", "DISTRIBUTION SETUP RESPONSE", "DISTRIBUTION SETUP FAILURE",
+  "DISTRIBUTION RELEASE REQUEST", "DISTRIBUTION RELEASE RESPONSE", "MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION ACTIVATION RESPONSE", "MULTICAST SESSION ACTIVATION FAILURE", "MULTICAST SESSION DEACTIVATION REQUEST",
+  "MULTICAST SESSION DEACTIVATION RESPONSE", "MULTICAST SESSION UPDATE REQUEST", "MULTICAST SESSION UPDATE RESPONSE", "MULTICAST SESSION UPDATE FAILURE", "TIMING SYNCHRONISATION STATUS REQUEST",
+  "TIMING SYNCHRONISATION STATUS RESPONSE", "TIMING SYNCHRONISATION STATUS FAILURE", "TIMING SYNCHRONISATION STATUS REPORT"]
+
+/-- Retrieve UE Information, UE Information Transfer and the procedures of `nonUeMessages` use non UE-associated signalling: their messages name no connection. -/
 abbrev usesNonUeAssociatedSignalling : Rule IdentifiersIn where
-  sources := [⟨"38.413", "8.3.9.1"⟩, ⟨"38.413", "8.3.10.1"⟩]
+  sources := [⟨"38.413", "8.3.9.1"⟩, ⟨"38.413", "8.3.10.1"⟩, ⟨"38.413", "8.5.2.1"⟩, ⟨"38.413", "8.7.1.1"⟩, ⟨"38.413", "8.7.2.1"⟩, ⟨"38.413", "8.7.3.1"⟩, ⟨"38.413", "8.7.4.1"⟩, ⟨"38.413", "8.7.6.1"⟩, ⟨"38.413", "8.7.7.1"⟩, ⟨"38.413", "8.7.8.1"⟩, ⟨"38.413", "8.7.9.1"⟩, ⟨"38.413", "8.8.1.1"⟩, ⟨"38.413", "8.8.2.1"⟩, ⟨"38.413", "8.9.1.1"⟩, ⟨"38.413", "8.9.2.1"⟩, ⟨"38.413", "8.9.3.1"⟩, ⟨"38.413", "8.9.4.1"⟩, ⟨"38.413", "8.10.1"⟩, ⟨"38.413", "8.14.3.1"⟩, ⟨"38.413", "8.16.1.1"⟩, ⟨"38.413", "8.16.2.1"⟩, ⟨"38.413", "8.17.1.1"⟩, ⟨"38.413", "8.17.2.1"⟩, ⟨"38.413", "8.17.3.1"⟩, ⟨"38.413", "8.17.4.1"⟩, ⟨"38.413", "8.17.5.1"⟩, ⟨"38.413", "8.18.1.1"⟩, ⟨"38.413", "8.18.2.1"⟩, ⟨"38.413", "8.18.3.1"⟩, ⟨"38.413", "8.18.4.1"⟩, ⟨"38.413", "8.18.5.1"⟩, ⟨"38.413", "8.19.1.1"⟩, ⟨"38.413", "8.19.2.1"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
-  applies x := x.message ∈ [retrieveInformation, informationTransfer]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
+  applies x := x.message ∈ [retrieveInformation, informationTransfer] ∨ x.message ∈ nonUeMessages
   demands x := x.identifiers = []
   respected := ⟨retrieveInformation, []⟩
   broken := ⟨informationTransfer, ["AMF UE NGAP ID"]⟩
@@ -73,19 +85,26 @@ abbrev releaseNamesTheConnection : Rule ReleaseNames where
 def releaseNamesTheConnection.watch : Watch releaseNamesTheConnection where
   read := observe fun m => match m.sending releaseCommand with | some s => [⟨s.message.identifiers, m.was.connectionBetween s.source s.target⟩] | none => []
 
-/-- A message about the UE context, and whether what the procedure is for was the case when it was sent: for a UE CONTEXT RELEASE REQUEST, the UE has a UE-associated logical NG-connection; for an RRC INACTIVE TRANSITION REPORT, it has entered or left RRC_INACTIVE state; for a UE CONTEXT RESUME REQUEST, its context is suspended; for an MT COMMUNICATION HANDLING REQUEST, it is in RRC_INACTIVE state; for a RAN PAGING REQUEST, the 5GC has downlink data or signalling for it.
-From: 38.413 8.3.2.2, 38.413 8.3.5.1, 38.413 8.3.12.1, 38.413 8.3.13.1, 38.413 8.3.14.1 -/
+/-- A message about the UE context, and whether what the procedure is for was the case when it was sent: for a UE CONTEXT RELEASE REQUEST, the UE has a UE-associated logical NG-connection; for an RRC INACTIVE TRANSITION REPORT, it has entered or left RRC_INACTIVE state; for a UE CONTEXT RESUME REQUEST, its context is suspended; for an MT COMMUNICATION HANDLING REQUEST, it is in RRC_INACTIVE state; for a RAN PAGING REQUEST, the 5GC has downlink data or signalling for it; for the others, see `occasionsNeeded`.
+From: 38.413 8.3.2.2, 38.413 8.3.5.1, 38.413 8.3.12.1, 38.413 8.3.13.1, 38.413 8.3.14.1, 38.413 8.7.5.1, 38.413 8.7.7.1, 38.413 8.11.2.1, 38.413 8.12.2.1 -/
 structure SentWhen where
   message : String
   occasion : Bool
 deriving DecidableEq
 
-/-- Each of these messages is sent when its procedure is for this. -/
+/-- What has to be so in the node that sends each of these messages, one of `facts`. -/
+def occasionsNeeded : List (String × String) := [("ERROR INDICATION", "a detected error of an incoming message cannot be reported by an appropriate failure message"),
+  ("TRACE FAILURE INDICATION", "a trace procedure or an ongoing trace has failed due to a handover or to multiple trace activations"),
+  ("LOCATION REPORTING FAILURE INDICATION", "a location reporting request or an ongoing aerial UE flight information reporting has failed"), ("PWS FAILURE INDICATION", "ongoing PWS operation has failed for one or more cells"),
+  ("PWS RESTART INDICATION", "PWS information for some or all cells may be reloaded"), ("OVERLOAD START", "the AMF is overloaded"), ("OVERLOAD STOP", "the overload situation has ended"),
+  ("BROADCAST SESSION RELEASE REQUIRED", "it lacks MBS session resources for the established broadcast session")]
+
+/-- Each of these messages is sent when its procedure is for this. An error is indicated only if it cannot be reported by an appropriate failure message. -/
 abbrev sentOnItsOccasion : Rule SentWhen where
-  sources := [⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.5.1"⟩, ⟨"38.413", "8.3.12.1"⟩, ⟨"38.413", "8.3.13.1"⟩, ⟨"38.413", "8.3.14.1"⟩]
+  sources := [⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.5.1"⟩, ⟨"38.413", "8.3.12.1"⟩, ⟨"38.413", "8.3.13.1"⟩, ⟨"38.413", "8.3.14.1"⟩, ⟨"38.413", "8.7.5.1"⟩, ⟨"38.413", "8.7.5.2"⟩, ⟨"38.413", "8.7.7.1"⟩, ⟨"38.413", "8.7.8.1"⟩, ⟨"38.413", "8.9.3.1"⟩, ⟨"38.413", "8.9.4.1"⟩, ⟨"38.413", "8.11.2.1"⟩, ⟨"38.413", "8.12.2.1"⟩, ⟨"38.413", "8.12.2.2"⟩, ⟨"38.413", "8.17.4.1"⟩, ⟨"38.413", "8.17.4.2"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
-  applies x := x.message ∈ [releaseRequest, inactiveReport, resumeRequest, mtRequest, ranPaging]
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
+  applies x := x.message ∈ [releaseRequest, inactiveReport, resumeRequest, mtRequest, ranPaging] ∨ x.message ∈ occasionsNeeded.map (·.1)
   demands x := x.occasion = true
   respected := ⟨ranPaging, true⟩
   broken := ⟨mtRequest, false⟩
@@ -100,7 +119,7 @@ def sentOnItsOccasion.watch : Watch sentOnItsOccasion where
         else if s.message.name == inactiveReport then if u.atOnce && u.reports == 0 then none else if u.reports > 0 || u.transition.isSome then some (u.transition.any fun (a, b) => a == "Inactive" || b == "Inactive") else none
         else if s.message.name == resumeRequest then if u.sentAt suspendResponse == 0 && u.sentAt resumeResponse == 0 then none else some suspended
         else if s.message.name == mtRequest then u.rrc.map (· == "Inactive")
-        else if s.message.name == ranPaging then (u.act "has downlink signalling").map (·.2.yes) else none
+        else if s.message.name == ranPaging then (u.act "has downlink signalling").map (·.2.yes) else (occasionsNeeded.lookup s.message.name).bind fun f => (u.act "is so" none none f).map (·.2.yes)
       (known.map fun b => ⟨s.message.name, b⟩).toList
 
 /-! ## What an INITIAL CONTEXT SETUP REQUEST has, and its answer -/
@@ -131,8 +150,8 @@ def setupHasWhatIsDue.watch : Watch setupHasWhatIsDue where
       [⟨(m.was.act "has available" none none rfsp).bind (·.2.ies.head?), get i rfsp, has i setup.list, has i "UE Aggregate Maximum Bit Rate"⟩]
     | none => []
 
-/-- An MDT Configuration IE for an NG-RAN node, in an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST, and which of its two IEs are in it.
-From: 38.413 8.3.1.2, 38.413 8.4.2.2 -/
+/-- An MDT Configuration IE for an NG-RAN node, in an INITIAL CONTEXT SETUP REQUEST, a HANDOVER REQUEST or a TRACE START, and which of its two IEs are in it.
+From: 38.413 8.3.1.2, 38.413 8.4.2.2, 38.413 8.11.1.2 -/
 structure MdtForNode where
   ngEnb : Bool
   forNr : Bool
@@ -141,7 +160,7 @@ deriving DecidableEq
 
 /-- For a gNB at least the MDT Configuration-NR IE is present, for an ng-eNB at least the MDT Configuration-EUTRA IE. -/
 abbrev mdtConfigurationFitsNode : Rule MdtForNode where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.11.1.2"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := True
@@ -151,7 +170,7 @@ abbrev mdtConfigurationFitsNode : Rule MdtForNode where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mdtConfigurationFitsNode.watch : Watch mdtConfigurationFitsNode where
-  read := observe fun m => [contextSetup.request, handoverRequest].flatMap fun x => match m.sending x with
+  read := observe fun m => [contextSetup.request, handoverRequest, traceStart].flatMap fun x => match m.sending x with
     | some s => ((get (partsIn s.message.ies "Trace Activation") "MDT Configuration").map fun c => ⟨(m.node s.target).kind == "ng-eNB", has c.parts "MDT Configuration-NR", has c.parts "MDT Configuration-EUTRA"⟩).toList
     | none => []
 
@@ -212,28 +231,30 @@ def noCommonAlgorithmFails.watch : Watch noCommonAlgorithmFails where
 
 /-! ## Which message answers a request -/
 
-/-- The answer to a request about the UE context or its mobility. `able`: the receiver can do what is asked, and decides to: see `Act.succeeds`.
-From: 38.413 8.4.1.2, 38.413 8.4.1.3, 38.413 8.4.2.2, 38.413 8.4.2.3, 38.413 8.4.4.2, 38.413 8.4.4.3, 38.413 8.3.1.2, 38.413 8.3.1.3, 38.413 8.3.4.2, 38.413 8.3.4.3, 38.413 8.3.11.2, 38.413 8.3.11.3, 38.413 8.3.12.2, 38.413 8.3.12.3, 38.413 8.3.13.2, 38.413 8.3.13.3 -/
+/-- The answer to a request about the UE context or its mobility, or to one about no UE. `able`: the receiver can do what is asked, and decides to: see `Act.succeeds`.
+From: 38.413 8.4.1.2, 38.413 8.4.1.3, 38.413 8.4.2.2, 38.413 8.4.2.3, 38.413 8.4.4.2, 38.413 8.4.4.3, 38.413 8.3.1.2, 38.413 8.3.1.3, 38.413 8.3.4.2, 38.413 8.3.4.3, 38.413 8.3.11.2, 38.413 8.3.11.3, 38.413 8.3.12.2, 38.413 8.3.12.3, 38.413 8.3.13.2, 38.413 8.3.13.3, 38.413 8.7.2.3, 38.413 8.7.3.3, 38.413 8.7.9.3, 38.413 8.17.2.3, 38.413 8.17.5.3, 38.413 8.18.1.3, 38.413 8.18.3.3, 38.413 8.18.5.3, 38.413 8.19.1.3, 38.413 8.17.1.3 -/
 structure ContextAnswer where
   request : String
   able : Bool
   answer : String
 deriving DecidableEq
 
-/-- The receiver answers with the RESPONSE if it can do what is asked, and with the FAILURE if it cannot, or for a suspension decides not to. For a HANDOVER REQUIRED, a HANDOVER REQUEST and a PATH SWITCH REQUEST these are the HANDOVER COMMAND or the HANDOVER PREPARATION FAILURE, the HANDOVER REQUEST ACKNOWLEDGE or the HANDOVER FAILURE, and the PATH SWITCH REQUEST ACKNOWLEDGE or the PATH SWITCH REQUEST FAILURE. -/
+/-- The receiver answers with the RESPONSE if it can do what is asked, and with the FAILURE if it cannot, or for a suspension decides not to. For a HANDOVER REQUIRED, a HANDOVER REQUEST and a PATH SWITCH REQUEST these are the HANDOVER COMMAND or the HANDOVER PREPARATION FAILURE, the HANDOVER REQUEST ACKNOWLEDGE or the HANDOVER FAILURE, and the PATH SWITCH REQUEST ACKNOWLEDGE or the PATH SWITCH REQUEST FAILURE. The same for the update of a configuration, the removal of the interface, the shared NG-U transport of an MBS session, the activation or update of one, and the report of the timing synchronisation status: see `answeredProcedures`. For a broadcast session, the NG-RAN node answers with the response if it accepts all the MBS QoS flows in at least one of its cells, and with the failure if it accepts them in none. The setup of the interface is in `answersNgSetup`. -/
 abbrev answersWithTheOutcome : Rule ContextAnswer where
   sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩,
-    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩]
+    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.3"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩]
   strength := .must
-  actors := ["AMF", "NG-RAN node"]
-  applies x := x.request ∈ [contextSetup.request, modifyContext, suspendRequest, resumeRequest, mtRequest, handoverRequired, handoverRequest, pathSwitchRequest]
-  demands x := x.answer ∈ ((contextProcedures ++ mobilityProcedures).filter (·.1 == x.request)).map fun (_, ok, failed) => if x.able = true then ok else failed.getD ""
+  actors := ["AMF", "AIOTF", "NG-RAN node"]
+  applies x := x.request ∈ [contextSetup.request, modifyContext, suspendRequest, resumeRequest, mtRequest, handoverRequired, handoverRequest, pathSwitchRequest, "BROADCAST SESSION SETUP REQUEST",
+    "RAN CONFIGURATION UPDATE", "AMF CONFIGURATION UPDATE", "NG REMOVAL REQUEST", "BROADCAST SESSION MODIFICATION REQUEST", "BROADCAST SESSION TRANSPORT REQUEST", "DISTRIBUTION SETUP REQUEST",
+    "MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION UPDATE REQUEST", "TIMING SYNCHRONISATION STATUS REQUEST"]
+  demands x := x.answer ∈ (answeredProcedures.filter (·.1 == x.request)).map fun (_, ok, failed) => if x.able = true then ok else failed.getD ""
   respected := ⟨modifyContext, true, contextModified⟩
   broken := ⟨resumeRequest, false, resumeResponse⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def answersWithTheOutcome.watch : Watch answersWithTheOutcome where
-  read := observe fun m => (contextProcedures ++ mobilityProcedures).flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).bind fun _ => (m.was.waiting request (ok :: failed.toList)).bind fun q =>
+  read := observe fun m => answeredProcedures.flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).bind fun _ => (m.was.waiting request (ok :: failed.toList)).bind fun q =>
     (m.was.says q.number "can do what is asked" none none request).map fun b => ⟨request, b, r⟩
 
 /-! ## Release -/
@@ -445,8 +466,8 @@ def reportsTheCurrentState.watch : Watch reportsTheCurrentState where
 
 /-! ## The radio capabilities of the UE -/
 
-/-- A message that sets up the UE context without the UE Radio Capability IE or without the UE Radio Capability ID IE, once the NG-RAN node has had the time that it needs. `capability`, `identifier`: which of the two it has. `supported`: the node supports to ask the UE. `retrieved`: it got the information from the UE. `sent`: it has sent it to the AMF in a UE RADIO CAPABILITY INFO INDICATION since.
-From: 38.413 8.3.1.2, 38.413 8.3.6.2 -/
+/-- A message that sets up the UE context, or a UE RADIO CAPABILITY CHECK REQUEST, without the UE Radio Capability IE or without the UE Radio Capability ID IE, once the NG-RAN node has had the time that it needs. `capability`, `identifier`: which of the two it has; for the check, `capability` also if the node has the capability already. `supported`: the node supports to ask the UE. `retrieved`: it got the information from the UE. `sent`: it has sent it to the AMF in a UE RADIO CAPABILITY INFO INDICATION since.
+From: 38.413 8.3.1.2, 38.413 8.3.6.2, 38.413 8.14.2.2 -/
 structure CapabilityMissing where
   message : String
   capability : Bool
@@ -458,10 +479,10 @@ deriving DecidableEq
 
 /-- With neither of the two, the NG-RAN node sends to the AMF the UE Radio Capability information that it requested from the UE. -/
 abbrev sendsMissingCapability : Rule CapabilityMissing where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.6.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.14.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.message ∈ [contextSetup.request, establishment] ∧ x.capability = false ∧ x.identifier = false ∧ x.supported = true ∧ x.retrieved = true
+  applies x := x.message ∈ [contextSetup.request, establishment, capabilityCheck] ∧ x.capability = false ∧ x.identifier = false ∧ x.supported = true ∧ x.retrieved = true
   demands x := x.sent = true
   respected := ⟨establishment, false, false, true, true, true⟩
   broken := ⟨contextSetup.request, false, false, true, true, false⟩
@@ -469,8 +490,8 @@ abbrev sendsMissingCapability : Rule CapabilityMissing where
   broken_ok := by decide +kernel
 def sendsMissingCapability.watch : Watch sendsMissingCapability where
   read := observe fun m => match m.telling "settled" with
-    | some (n, _) => each [contextSetup.request, establishment] fun x => ((m.was.sent x).filter (·.target == n)).map fun s => let c := "UE Radio Capability"
-        ⟨x, has s.message.ies c, has s.message.ies "UE Radio Capability ID", m.supports n c, m.was.says s.number "UE capability retrieved" == some true, (m.was.sent capabilityInfo).any fun i => s.number < i.number && has i.message.ies c⟩
+    | some (n, _) => each [contextSetup.request, establishment, capabilityCheck] fun x => ((m.was.sent x).filter (·.target == n)).map fun s => let c := "UE Radio Capability"
+        ⟨x, has s.message.ies c || (x == capabilityCheck && m.was.saysSo "UE Radio Capability information is available in the node"), has s.message.ies "UE Radio Capability ID", m.supports n c, m.was.says s.number "UE capability retrieved" == some true, (m.was.sent capabilityInfo).any fun i => s.number < i.number && has i.message.ies c⟩
     | none => []
 
 /-- The UE Radio Capability for Paging IE of an INITIAL CONTEXT SETUP REQUEST, in the message itself or in its Core Network Assistance Information for RRC INACTIVE IE, once the NG-RAN node has had the time that it needs. `ofUe`: the RATs that the UE supports, according to the UE Radio Capability IE; `received`: those whose radio capability for paging the message has; `supported`: the node supports the IE; `sent`: those in the UE RADIO CAPABILITY INFO INDICATION sent since.
