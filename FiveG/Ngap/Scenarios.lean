@@ -134,6 +134,11 @@ def notifyScenario : List Event := inOrder (
 
 /-! ## NAS messages -/
 
+/-- What every INITIAL CONTEXT SETUP REQUEST has. The UE supports the algorithms NIA1, NIA2, NEA2, EIA2 and EEA2. -/
+def capabilities : Ie := group "UE Security Capabilities" [raw "NR Encryption Algorithms" [64, 0], raw "NR Integrity Protection Algorithms" [192, 0], raw "E-UTRA Encryption Algorithms" [64, 0], raw "E-UTRA Integrity Protection Algorithms" [64, 0]]
+def allowedSlices : Ie := list "Allowed NSSAI" [[slice1]]
+def leastContext : List Ie := [num "GUAMI" 3, allowedSlices, capabilities, num "Security Key" 1]
+
 def firstMessage : List Ie := [num "RAN UE NGAP ID" 5, raw "NAS-PDU" [126, 0], location, word "RRC Establishment Cause" "mo-Signalling", num "5G-S-TMSI" 77, num "GUAMI" 3, word "UE Context Request" "requested", word "IAB Node Indication" "true"]
 def reroutedParts : List Ie := [num "AMF Set ID" 9, list "Allowed NSSAI" [[slice1]], list "Partially Allowed NSSAI" [[slice2]]]
 
@@ -146,7 +151,7 @@ def nasScenario : List Event := inOrder (
   [toRan downlinkNas [raw "NAS-PDU" [1], word "Old AMF" "AMF0", word "Extended Old AMF" "AMF0", num "UE Aggregate Maximum Bit Rate" 9, num "Target NSSAI Information" 1, word "End Indication" "no further data", word "Enhanced Coverage Restriction" "restricted", word "CE-mode-B Restricted" "restricted", word "UE Capability Info Request" "requested"]] ++
   ran [.establishesConnection, .passesNas [1], .unrestricted, .cagAllowed false, .usesNot "Old AMF" "AMF from which the connection was redirected", .uses (word "Extended Old AMF" "AMF0") "AMF from which the connection was redirected", .holds (num "UE Aggregate Maximum Bit Rate" 9), .holdsNot "CE-mode-B Restricted",
     .uses (num "Target NSSAI Information" 1) "TS 23.501", .capabilityRetrieved] ++
-  [toRan "INITIAL CONTEXT SETUP REQUEST" [], toAmf "UE RADIO CAPABILITY INFO INDICATION" []] ++ ran [.nasFromUe [126, 7]] ++ [toAmf uplinkNas [raw "NAS-PDU" [126, 7], location, group "W-AGF Identity Information" [group "WAgfInfo" []]]] ++
+  [toRan contextSetup.request leastContext, toAmf "UE RADIO CAPABILITY INFO INDICATION" []] ++ ran [.nasFromUe [126, 7]] ++ [toAmf uplinkNas [raw "NAS-PDU" [126, 7], location, group "W-AGF Identity Information" [group "WAgfInfo" []]]] ++
   [toRan downlinkNas [raw "NAS-PDU" [2]]] ++ ran [.undelivered [2] ["Xn handover triggered"]] ++ [toAmf nonDelivery [raw "NAS-PDU" [2], word "Cause" "Xn handover triggered"]] ++ ran [.settled] ++ amf [.settled] ++
   [fun n => say n n "gNB" 2 (.nasFromUe [126, 1]), fun n => say n n "AMF1" 2 (.expects "5G-S-TMSI"), msg "gNB" "AMF1" initialUe [num "RAN UE NGAP ID" 6, raw "NAS-PDU" [126, 1], location, word "RRC Establishment Cause" "mo-Signalling", list "Partially Allowed NSSAI" [[slice1]], list "Allowed NSSAI" [[slice1]]] [] 2,
     fun n => say n n "AMF1" 2 (.considersFailed initialUe)])
