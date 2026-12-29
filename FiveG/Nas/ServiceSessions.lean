@@ -1,59 +1,59 @@
 import FiveG.Nas.Reading
 
-/-! The PDU sessions in the network during the service request procedure (24.501 5.6.1.4). -/
+/-! The PDU sessions in the network during the service request procedure (24.501 5.6.1.4), and after a NOTIFICATION RESPONSE (5.6.3.3). -/
 namespace FiveG.Nas
 
-/-- If the PDU session status IE of the request indicates a PDU session of the access of the message as inactive while it is not in the AMF, the AMF performs a local release of it and requests the SMF to do the same. This is for a single access PDU session, and for an MA PDU session with user plane resources on this access only and no PDN connection as a user-plane resource. -/
-abbrev requestReleasesSessions : Rule (Step getsServiceRequest .session) where
-  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
+/-- If the PDU session status IE of the request indicates a PDU session of the access of the message as inactive while it is not in the AMF, the AMF performs a local release of it and requests the SMF to do the same. This is for a single access PDU session, and for an MA PDU session with user plane resources on this access only and no PDN connection as a user-plane resource. The same for the PDU sessions associated with 3GPP access after a NOTIFICATION RESPONSE, which does not set apart the MA PDU sessions with a PDN connection. -/
+abbrev requestReleasesSessions : Rule (Step getsSessionStatus .session) where
+  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩, ⟨"24.501", "5.6.3.3"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.here ∧ x.is requestInactive ∧ (x.isNot maSession ∨ x.notElsewhere ∧ x.isNot pdnLeg) ∧ x.concerns [releases, asksSmfRelease]
+  applies x := x.here ∧ x.is requestInactive ∧ (x.isNot maSession ∨ x.notElsewhere ∧ (x.isNot pdnLeg ∨ x.is byResponse)) ∧ x.concerns [releases, asksSmfRelease]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (sessionOn .gpp, true), (requestInactive, true), (maSession, false)], deed := releases, done := true }
   broken := { facts := [(over .gpp, true), (sessionOn .gpp, true), (requestInactive, true), (maSession, false)], deed := releases, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def requestReleasesSessions.watch : Watch requestReleasesSessions where read := fun es => onlyAbout [releases, asksSmfRelease] (networkSteps getsServiceRequest .session es)
+def requestReleasesSessions.watch : Watch requestReleasesSessions where read := fun es => onlyAbout [releases, asksSmfRelease] (networkSteps getsSessionStatus .session es)
 
-/-- For an MA PDU session with user plane resources on both accesses, or on this access only but with a PDN connection as a user-plane resource, the AMF then performs a local release of the user plane resources on the access of the message, and requests the SMF to do the same. -/
-abbrev requestFreesUserPlane : Rule (Step getsServiceRequest .session) where
-  sources := [⟨"24.501", "5.6.1.4.1"⟩]
+/-- For an MA PDU session with user plane resources on both accesses, or on this access only but with a PDN connection as a user-plane resource, the AMF then performs a local release of the user plane resources on the access of the message, and requests the SMF to do the same. After a NOTIFICATION RESPONSE, this is on 3GPP access, and only for user plane resources on both accesses. -/
+abbrev requestFreesUserPlane : Rule (Step getsSessionStatus .session) where
+  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.3.3"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.here ∧ x.is requestInactive ∧ x.is maSession ∧ (x.elsewhere ∨ x.is pdnLeg) ∧ (∃ a ∈ Access.all, x.is (over a) ∧ x.deed.access = some a) ∧ x.concerns [releasesUserPlane .gpp, releasesUserPlane .non, asksSmfUserPlaneRelease .gpp, asksSmfUserPlaneRelease .non]
+  applies x := x.here ∧ x.is requestInactive ∧ x.is maSession ∧ (x.elsewhere ∨ x.is pdnLeg ∧ ¬ x.is byResponse) ∧ (∃ a ∈ Access.all, x.is (over a) ∧ x.deed.access = some a) ∧ x.concerns [releasesUserPlane .gpp, releasesUserPlane .non, asksSmfUserPlaneRelease .gpp, asksSmfUserPlaneRelease .non]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (sessionOn .gpp, true), (sessionOn .non, true), (requestInactive, true), (maSession, true)], deed := releasesUserPlane .gpp, done := true }
   broken := { facts := [(over .gpp, true), (sessionOn .gpp, true), (sessionOn .non, true), (requestInactive, true), (maSession, true)], deed := releasesUserPlane .gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def requestFreesUserPlane.watch : Watch requestFreesUserPlane where read := fun es => onlyAbout [releasesUserPlane .gpp, releasesUserPlane .non, asksSmfUserPlaneRelease .gpp, asksSmfUserPlaneRelease .non] (networkSteps getsServiceRequest .session es)
+def requestFreesUserPlane.watch : Watch requestFreesUserPlane where read := fun es => onlyAbout [releasesUserPlane .gpp, releasesUserPlane .non, asksSmfUserPlaneRelease .gpp, asksSmfUserPlaneRelease .non] (networkSteps getsSessionStatus .session es)
 
 /-- The AMF does not release for this reason a PDU session that is not indicated as inactive, or that is not on the access of the message; nor, as a whole, an MA PDU session with user plane resources on both accesses or a PDN connection as a user-plane resource. Left out: a UE that the network has to restrict to emergency services, or refuses. -/
-abbrev requestKeepsSessions : Rule (Step getsServiceRequest .session) where
-  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
+abbrev requestKeepsSessions : Rule (Step getsSessionStatus .session) where
+  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩, ⟨"24.501", "5.6.3.3"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is (serviceCarries 0x50) ∧ ¬ x.is cannotAccept ∧ ¬ x.is taNotAllowed ∧ ¬ x.is cellNotAllowed ∧ (x.isNot requestInactive ∨ x.notHere ∧ x.elsewhere ∨ x.is maSession ∧ (x.elsewhere ∨ x.is pdnLeg) ∧ x.isNot asksControlPlane) ∧ x.concerns [releases, asksSmfRelease]
+  applies x := x.is (serviceCarries 0x50) ∧ ¬ x.is cannotAccept ∧ ¬ x.is taNotAllowed ∧ ¬ x.is cellNotAllowed ∧ (x.isNot requestInactive ∨ x.notHere ∧ x.elsewhere ∨ x.is maSession ∧ (x.elsewhere ∨ x.is pdnLeg ∧ ¬ x.is byResponse) ∧ x.isNot asksControlPlane) ∧ x.concerns [releases, asksSmfRelease]
   demands x := x.done = false
   respected := { facts := [(serviceCarries 0x50, true), (requestInactive, false)], deed := releases, done := false }
   broken := { facts := [(serviceCarries 0x50, true), (requestInactive, false)], deed := releases, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def requestKeepsSessions.watch : Watch requestKeepsSessions where read := fun es => onlyAbout [releases, asksSmfRelease] (networkSteps getsServiceRequest .session es)
+def requestKeepsSessions.watch : Watch requestKeepsSessions where read := fun es => onlyAbout [releases, asksSmfRelease] (networkSteps getsSessionStatus .session es)
 
-/-- If a PDU session released this way is associated with multicast MBS sessions, the SMF considers the UE as removed from them. For an MA PDU session with user plane resources on both accesses, this is so if the message is sent over 3GPP access. -/
-abbrev smfRemovesFromMulticast : Rule (Step getsServiceRequest .session) where
-  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
+/-- If a PDU session released this way is associated with multicast MBS sessions, the SMF considers the UE as removed from them. For an MA PDU session with user plane resources on both accesses, this is so if the message is sent over 3GPP access, or is a NOTIFICATION RESPONSE, whose status is about 3GPP access. -/
+abbrev smfRemovesFromMulticast : Rule (Step getsSessionStatus .session) where
+  sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩, ⟨"24.501", "5.6.3.3"⟩]
   strength := .must
   actors := ["SMF", "network"]
-  applies x := x.here ∧ x.is requestInactive ∧ x.is inMulticast ∧ (x.isNot maSession ∨ x.notElsewhere ∧ x.isNot pdnLeg ∨ x.elsewhere ∧ x.is (over .gpp)) ∧ x.concerns [leavesMulticast]
+  applies x := x.here ∧ x.is requestInactive ∧ x.is inMulticast ∧ (x.isNot maSession ∨ x.notElsewhere ∧ (x.isNot pdnLeg ∨ x.is byResponse) ∨ x.elsewhere ∧ x.is (over .gpp)) ∧ x.concerns [leavesMulticast]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (sessionOn .gpp, true), (requestInactive, true), (inMulticast, true), (maSession, false)], deed := leavesMulticast, done := true }
   broken := { facts := [(over .gpp, true), (sessionOn .gpp, true), (requestInactive, true), (inMulticast, true), (maSession, false)], deed := leavesMulticast, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def smfRemovesFromMulticast.watch : Watch smfRemovesFromMulticast where read := fun es => onlyAbout [leavesMulticast] (networkSteps getsServiceRequest .session es)
+def smfRemovesFromMulticast.watch : Watch smfRemovesFromMulticast where read := fun es => onlyAbout [leavesMulticast] (networkSteps getsSessionStatus .session es)
 
 /-- If the PDU session status IE was included in the request, or the AMF needs to initiate PDU session status synchronization, the AMF includes a PDU session status IE in SERVICE ACCEPT, or in SERVICE REJECT. -/
 abbrev answerGivesStatus : Rule (Step answersService) where

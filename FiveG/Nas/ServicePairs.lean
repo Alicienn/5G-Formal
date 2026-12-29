@@ -614,11 +614,7 @@ theorem discardsSignalling_or_networkMovesSession : Apart discardsSignalling net
 theorem discardsSignalling_or_reactivationImpossible : Apart discardsSignalling reactivationImpossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem discardsSignalling_or_reactivationNotPossible : Apart discardsSignalling reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem discardsSignalling_or_reactivationPossible : Apart discardsSignalling reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem discardsSignalling_or_requestFreesUserPlane : Apart discardsSignalling requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem discardsSignalling_or_requestKeepsSessions : Apart discardsSignalling requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem discardsSignalling_or_requestReleasesSessions : Apart discardsSignalling requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem discardsSignalling_or_restoresUserPlanes : Apart discardsSignalling restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem discardsSignalling_or_smfRemovesFromMulticast : Apart discardsSignalling smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem discardsSignalling_or_tellsLadnPresence : Apart discardsSignalling tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem discardsSignalling_or_tooManyUserPlanes : Apart discardsSignalling tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem discardsUnprotected_or_rejectLeavesEmm : Apart discardsUnprotected rejectLeavesEmm := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
@@ -634,11 +630,7 @@ theorem dropsOtherSessions_or_networkMovesSession : Apart dropsOtherSessions net
 theorem dropsOtherSessions_or_reactivationImpossible : Apart dropsOtherSessions reactivationImpossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
 theorem dropsOtherSessions_or_reactivationNotPossible : Apart dropsOtherSessions reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
 theorem dropsOtherSessions_or_reactivationPossible : Apart dropsOtherSessions reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem dropsOtherSessions_or_requestFreesUserPlane : Apart dropsOtherSessions requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem dropsOtherSessions_or_requestKeepsSessions : Apart dropsOtherSessions requestKeepsSessions := ⟨fun x h k => by simp_all⟩
-def dropsOtherSessions_with_requestReleasesSessions : Agree dropsOtherSessions requestReleasesSessions := ⟨{ facts := [(asksControlPlane, false), (hasEmergency, true), (emergencySession, false), (taNotAllowed, true), (over .gpp, true), (sessionOn .gpp, true), (requestInactive, true), (maSession, false)], deed := asksSmfRelease, done := true }, by decide +kernel⟩
 theorem dropsOtherSessions_or_restoresUserPlanes : Apart dropsOtherSessions restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem dropsOtherSessions_or_smfRemovesFromMulticast : Apart dropsOtherSessions smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
 theorem dropsOtherSessions_or_tellsLadnPresence : Apart dropsOtherSessions tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem dropsOtherSessions_or_tooManyUserPlanes : Apart dropsOtherSessions tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem emergencyBarredNotice_or_emergencyFailureNotice : Apart emergencyBarredNotice emergencyFailureNotice := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2.2⟩
@@ -789,11 +781,7 @@ theorem forwardsSignalling_or_networkMovesSession : Apart forwardsSignalling net
 theorem forwardsSignalling_or_reactivationImpossible : Apart forwardsSignalling reactivationImpossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem forwardsSignalling_or_reactivationNotPossible : Apart forwardsSignalling reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem forwardsSignalling_or_reactivationPossible : Apart forwardsSignalling reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem forwardsSignalling_or_requestFreesUserPlane : Apart forwardsSignalling requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem forwardsSignalling_or_requestKeepsSessions : Apart forwardsSignalling requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem forwardsSignalling_or_requestReleasesSessions : Apart forwardsSignalling requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem forwardsSignalling_or_restoresUserPlanes : Apart forwardsSignalling restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem forwardsSignalling_or_smfRemovesFromMulticast : Apart forwardsSignalling smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem forwardsSignalling_or_tellsLadnPresence : Apart forwardsSignalling tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem forwardsSignalling_or_tooManyUserPlanes : Apart forwardsSignalling tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem forwardsUplinkData_or_goesOnDespiteService : Apart forwardsUplinkData goesOnDespiteService := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (forwardsUplinkData.deeds h) k.2⟩
@@ -1136,22 +1124,14 @@ theorem keepsEmergencySession_or_networkMovesSession : Apart keepsEmergencySessi
 theorem keepsEmergencySession_or_reactivationImpossible : Apart keepsEmergencySession reactivationImpossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem keepsEmergencySession_or_reactivationNotPossible : Apart keepsEmergencySession reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem keepsEmergencySession_or_reactivationPossible : Apart keepsEmergencySession reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem keepsEmergencySession_or_requestFreesUserPlane : Apart keepsEmergencySession requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem keepsEmergencySession_or_requestKeepsSessions : Apart keepsEmergencySession requestKeepsSessions := ⟨fun x h k => by simp_all⟩
-theorem keepsEmergencySession_or_requestReleasesSessions : Apart keepsEmergencySession requestReleasesSessions := ⟨fun x h k => by simp_all <;> grind⟩
 theorem keepsEmergencySession_or_restoresUserPlanes : Apart keepsEmergencySession restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem keepsEmergencySession_or_smfRemovesFromMulticast : Apart keepsEmergencySession smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem keepsEmergencySession_or_tellsLadnPresence : Apart keepsEmergencySession tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem keepsEmergencySession_or_tooManyUserPlanes : Apart keepsEmergencySession tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem keepsNon3gppSessions_or_networkMovesSession : Apart keepsNon3gppSessions networkMovesSession := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2⟩
 theorem keepsNon3gppSessions_or_reactivationImpossible : Apart keepsNon3gppSessions reactivationImpossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem keepsNon3gppSessions_or_reactivationNotPossible : Apart keepsNon3gppSessions reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem keepsNon3gppSessions_or_reactivationPossible : Apart keepsNon3gppSessions reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem keepsNon3gppSessions_or_requestFreesUserPlane : Apart keepsNon3gppSessions requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem keepsNon3gppSessions_or_requestKeepsSessions : Apart keepsNon3gppSessions requestKeepsSessions := ⟨fun x h k => by simp_all⟩
-theorem keepsNon3gppSessions_or_requestReleasesSessions : Apart keepsNon3gppSessions requestReleasesSessions := ⟨fun x h k => by simp_all <;> grind⟩
 theorem keepsNon3gppSessions_or_restoresUserPlanes : Apart keepsNon3gppSessions restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem keepsNon3gppSessions_or_smfRemovesFromMulticast : Apart keepsNon3gppSessions smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2.2⟩
 theorem keepsNon3gppSessions_or_tellsLadnPresence : Apart keepsNon3gppSessions tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2⟩
 theorem keepsNon3gppSessions_or_tooManyUserPlanes : Apart keepsNon3gppSessions tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2.2 k.2.2.2⟩
 theorem leavesDisasterRoaming_or_switchOffDuringService : Apart leavesDisasterRoaming switchOffDuringService := ⟨fun x h k => by have r := h.1.symm.trans k.1; revert r; decide⟩
@@ -1438,11 +1418,7 @@ theorem networkLosesLowerLayer_or_networkLosesUe : Apart networkLosesLowerLayer 
 theorem networkMovesSession_or_reactivationImpossible : Apart networkMovesSession reactivationImpossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem networkMovesSession_or_reactivationNotPossible : Apart networkMovesSession reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem networkMovesSession_or_reactivationPossible : Apart networkMovesSession reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
-theorem networkMovesSession_or_requestFreesUserPlane : Apart networkMovesSession requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
-theorem networkMovesSession_or_requestKeepsSessions : Apart networkMovesSession requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
-theorem networkMovesSession_or_requestReleasesSessions : Apart networkMovesSession requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem networkMovesSession_or_restoresUserPlanes : Apart networkMovesSession restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
-theorem networkMovesSession_or_smfRemovesFromMulticast : Apart networkMovesSession smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem networkMovesSession_or_tellsLadnPresence : Apart networkMovesSession tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem networkMovesSession_or_tooManyUserPlanes : Apart networkMovesSession tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem networkRejects_or_newRequestReplaces : Apart networkRejects newRequestReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k.2.2⟩
@@ -1652,26 +1628,14 @@ theorem providesFirst_or_treatsAsEmergency : Apart providesFirst treatsAsEmergen
 theorem providesFirst_or_triggersFallback : Apart providesFirst triggersFallback := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (providesFirst.deeds h) k.2.2⟩
 theorem reactivationImpossible_or_reactivationNotPossible : Apart reactivationImpossible reactivationNotPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem reactivationImpossible_or_reactivationPossible : Apart reactivationImpossible reactivationPossible := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationImpossible_or_requestFreesUserPlane : Apart reactivationImpossible requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationImpossible_or_requestKeepsSessions : Apart reactivationImpossible requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationImpossible_or_requestReleasesSessions : Apart reactivationImpossible requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem reactivationImpossible_or_restoresUserPlanes : Apart reactivationImpossible restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem reactivationImpossible_or_smfRemovesFromMulticast : Apart reactivationImpossible smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem reactivationImpossible_or_tellsLadnPresence : Apart reactivationImpossible tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem reactivationImpossible_or_tooManyUserPlanes : Apart reactivationImpossible tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem reactivationNotPossible_or_reactivationPossible : Apart reactivationNotPossible reactivationPossible := ⟨fun x h k => by simp_all <;> grind⟩
-theorem reactivationNotPossible_or_requestFreesUserPlane : Apart reactivationNotPossible requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationNotPossible_or_requestKeepsSessions : Apart reactivationNotPossible requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationNotPossible_or_requestReleasesSessions : Apart reactivationNotPossible requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem reactivationNotPossible_or_restoresUserPlanes : Apart reactivationNotPossible restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem reactivationNotPossible_or_smfRemovesFromMulticast : Apart reactivationNotPossible smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem reactivationNotPossible_or_tellsLadnPresence : Apart reactivationNotPossible tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem reactivationNotPossible_or_tooManyUserPlanes : Apart reactivationNotPossible tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem reactivationPossible_or_requestFreesUserPlane : Apart reactivationPossible requestFreesUserPlane := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationPossible_or_requestKeepsSessions : Apart reactivationPossible requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem reactivationPossible_or_requestReleasesSessions : Apart reactivationPossible requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem reactivationPossible_or_restoresUserPlanes : Apart reactivationPossible restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem reactivationPossible_or_smfRemovesFromMulticast : Apart reactivationPossible smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
 theorem reactivationPossible_or_tellsLadnPresence : Apart reactivationPossible tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem reactivationPossible_or_tooManyUserPlanes : Apart reactivationPossible tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem refusesPagingRestriction_or_rejectsInArea : Apart refusesPagingRestriction rejectsInArea := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
@@ -1715,22 +1679,6 @@ theorem releasesAfterLastData_or_treatsAsEmergency : Apart releasesAfterLastData
 theorem releasesAfterLastData_or_triggersFallback : Apart releasesAfterLastData triggersFallback := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem releasesAfterService_or_shouldGiveCagList : Apart releasesAfterService shouldGiveCagList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 (shouldGiveCagList.deeds k)⟩
 theorem releasesAfterService_or_waitsForConfiguration : Apart releasesAfterService waitsForConfiguration := ⟨fun x h k => by simp_all⟩
-theorem requestFreesUserPlane_or_requestKeepsSessions : Apart requestFreesUserPlane requestKeepsSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem requestFreesUserPlane_or_requestReleasesSessions : Apart requestFreesUserPlane requestReleasesSessions := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem requestFreesUserPlane_or_restoresUserPlanes : Apart requestFreesUserPlane restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem requestFreesUserPlane_or_smfRemovesFromMulticast : Apart requestFreesUserPlane smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem requestFreesUserPlane_or_tellsLadnPresence : Apart requestFreesUserPlane tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem requestFreesUserPlane_or_tooManyUserPlanes : Apart requestFreesUserPlane tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem requestKeepsSessions_or_requestReleasesSessions : Apart requestKeepsSessions requestReleasesSessions := ⟨fun x h k => by simp_all <;> grind⟩
-theorem requestKeepsSessions_or_restoresUserPlanes : Apart requestKeepsSessions restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem requestKeepsSessions_or_smfRemovesFromMulticast : Apart requestKeepsSessions smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem requestKeepsSessions_or_tellsLadnPresence : Apart requestKeepsSessions tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem requestKeepsSessions_or_tooManyUserPlanes : Apart requestKeepsSessions tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem requestReleasesSessions_or_restoresUserPlanes : Apart requestReleasesSessions restoresUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
-theorem requestReleasesSessions_or_smfRemovesFromMulticast : Apart requestReleasesSessions smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
-theorem requestReleasesSessions_or_tellsLadnPresence : Apart requestReleasesSessions tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
-theorem requestReleasesSessions_or_tooManyUserPlanes : Apart requestReleasesSessions tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
-theorem restoresUserPlanes_or_smfRemovesFromMulticast : Apart restoresUserPlanes smfRemovesFromMulticast := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
 theorem restoresUserPlanes_or_tellsLadnPresence : Apart restoresUserPlanes tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem restoresUserPlanes_or_tooManyUserPlanes : Apart restoresUserPlanes tooManyUserPlanes := ⟨fun x h k => by simp_all <;> grind⟩
 theorem restrictsInNonAllowedArea_or_startsProcedure : Apart restrictsInNonAllowedArea startsProcedure := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k⟩
@@ -1830,8 +1778,6 @@ theorem smallContainerNoRouting_or_smallContainerUsed : Apart smallContainerNoRo
 theorem smallContainerRouting_or_smallContainerType : Apart smallContainerRouting smallContainerType := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 (smallContainerType.deeds k)⟩
 theorem smallContainerRouting_or_smallContainerUsed : Apart smallContainerRouting smallContainerUsed := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem smallContainerType_or_smallContainerUsed : Apart smallContainerType smallContainerUsed := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) (smallContainerType.deeds h) k.2.2⟩
-theorem smfRemovesFromMulticast_or_tellsLadnPresence : Apart smfRemovesFromMulticast tellsLadnPresence := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem smfRemovesFromMulticast_or_tooManyUserPlanes : Apart smfRemovesFromMulticast tooManyUserPlanes := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem statusOfActiveSessions_or_statusOfOtherSessions : Apart statusOfActiveSessions statusOfOtherSessions := ⟨fun x h k => by simp_all <;> grind⟩
 theorem storesPagingRestriction_or_treatsAsEmergency : Apart storesPagingRestriction treatsAsEmergency := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
 theorem storesPagingRestriction_or_triggersFallback : Apart storesPagingRestriction triggersFallback := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩

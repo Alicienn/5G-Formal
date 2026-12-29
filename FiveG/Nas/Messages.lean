@@ -1,11 +1,11 @@
 import FiveG.Nas.Reading
 
-/-! How the four de-registration messages are written (24.501 8.2.12.1, 8.2.13.1, 8.2.14.1, 8.2.15.1). -/
+/-! How the messages of these procedures are written (24.501 8.2.12.1 to 8.2.20.1, 8.2.23.1, 8.2.24.1). -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets)
 
 /-- An IE of a table: its IEI, the least and the greatest length of its contents.
-From: 24.501 8.2.12.1, 24.501 8.2.14.1 -/
+From: 24.501 8.2.12.1, 24.501 8.2.14.1, 24.501 8.2.19.1 -/
 abbrev TableRow := Nat × Nat × Nat
 /-- Each optional IE is one of the table, and its contents have a length that the table allows; 65535 stands for no greatest length. -/
 abbrev Message.keepsTo (m : Message) (table : List TableRow) : Prop := ∀ ie ∈ m.ies, ∃ row ∈ table, row.1 = ie.1 ∧ row.2.1 ≤ ie.2.length ∧ ie.2.length ≤ row.2.2
@@ -256,5 +256,135 @@ abbrev serviceRejectOptional : Rule WrittenMessage where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def serviceRejectOptional.watch : Watch serviceRejectOptional where read := writtenMessages
+
+/-- The CONFIGURATION UPDATE COMMAND of table 8.2.19.1.1 (message type 0x54) is sent by the AMF to the UE. -/
+abbrev configurationCommandDirection : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.19.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x54
+  demands x := x.byUe = false
+  respected := ⟨false, configurationCommand (configurationIndication true false)⟩
+  broken := ⟨true, configurationCommand⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def configurationCommandDirection.watch : Watch configurationCommandDirection where read := writtenMessages
+
+/-- The CONFIGURATION UPDATE COMMAND has the mandatory part of its table: extended protocol discriminator, security header type and spare half octet (0), message type. -/
+abbrev configurationCommandMandatory : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.19.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x54
+  demands x := octetAt x.octets 0 = 0x7e ∧ octetAt x.octets 1 / 16 = 0
+  respected := ⟨false, configurationCommand⟩
+  broken := ⟨false, [0x7e, 0x10, 0x54]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def configurationCommandMandatory.watch : Watch configurationCommandMandatory where read := writtenMessages
+
+/-- The optional IEs of the CONFIGURATION UPDATE COMMAND are those of its table, with their lengths. -/
+abbrev configurationCommandOptional : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.19.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x54
+  demands x := Message.keepsTo x.octets [(0xd0, 1, 1), (0x77, 11, 11), (0x54, 7, 112), (0x15, 2, 72), (0x27, 4, 112), (0x43, 1, 65535), (0x45, 1, 65535), (0x46, 1, 1), (0x47, 7, 7), (0x49, 1, 1), (0x79, 0, 1712), (0xb0, 1, 1), (0x90, 1, 1), (0x31, 2, 144), (0x11, 2, 40), (0x76, 0, 8320), (0xf0, 1, 1), (0x6c, 1, 1), (0x75, 0, 65535), (0x67, 1, 65535), (0xa0, 1, 1), (0x44, 1, 1), (0x1b, 1, 1), (0xc0, 1, 1), (0x68, 3, 88), (0x72, 1, 65535), (0x70, 4, 4096), (0x14, 2, 2), (0x2c, 2, 2), (0x13, 0, 65535), (0x71, 0, 65535), (0x1f, 1, 1), (0x73, 6, 3140), (0xe0, 1, 1), (0x4b, 1, 1), (0x78, 0, 1784), (0x4c, 0, 144), (0x7b, 14, 38608), (0x5b, 21, 255), (0x4f, 1, 1), (0x74, 0, 805), (0x7a, 0, 805), (0x5c, 1, 255), (0x61, 3, 208), (0x63, 0, 3), (0x64, 0, 1), (0x80, 1, 1)]
+  respected := ⟨false, configurationCommand (configurationIndication true false ++ tlv 0x1b [0x11])⟩
+  broken := ⟨false, configurationCommand (tlv 0x1b [0x11, 0])⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def configurationCommandOptional.watch : Watch configurationCommandOptional where read := writtenMessages
+
+/-- The CONFIGURATION UPDATE COMPLETE of table 8.2.20.1.1 (message type 0x55) is sent by the UE to the AMF. -/
+abbrev configurationCompleteDirection : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.20.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x55
+  demands x := x.byUe = true
+  respected := ⟨true, configurationComplete⟩
+  broken := ⟨false, configurationComplete⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def configurationCompleteDirection.watch : Watch configurationCompleteDirection where read := writtenMessages
+
+/-- The CONFIGURATION UPDATE COMPLETE is made of extended protocol discriminator, security header type and spare half octet (0), message type, and nothing else. -/
+abbrev configurationCompleteContent : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.20.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x55
+  demands x := octetAt x.octets 0 = 0x7e ∧ octetAt x.octets 1 / 16 = 0 ∧ x.octets.length = 3
+  respected := ⟨true, configurationComplete⟩
+  broken := ⟨true, [0x7e, 0x00, 0x55, 0x00]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def configurationCompleteContent.watch : Watch configurationCompleteContent where read := writtenMessages
+
+/-- The NOTIFICATION of table 8.2.23.1.1 (message type 0x65) is sent by the AMF to the UE. -/
+abbrev notificationDirection : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.23.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x65
+  demands x := x.byUe = false
+  respected := ⟨false, notification .gpp⟩
+  broken := ⟨true, notification .gpp⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def notificationDirection.watch : Watch notificationDirection where read := writtenMessages
+
+/-- The NOTIFICATION is made of extended protocol discriminator, security header type and spare half octet (0), message type, an access type (1 for 3GPP access, 2 for non-3GPP access) and a spare half octet (0), and nothing else. -/
+abbrev notificationContent : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.23.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x65
+  demands x := octetAt x.octets 0 = 0x7e ∧ octetAt x.octets 1 / 16 = 0 ∧ x.octets.length = 4 ∧ octetAt x.octets 3 ∈ [1, 2]
+  respected := ⟨false, notification .gpp⟩
+  broken := ⟨false, [0x7e, 0x00, 0x65]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def notificationContent.watch : Watch notificationContent where read := writtenMessages
+
+/-- The NOTIFICATION RESPONSE of the table of 8.2.24.1 (message type 0x66) is sent by the UE to the AMF. -/
+abbrev notificationResponseDirection : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.24.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x66
+  demands x := x.byUe = true
+  respected := ⟨true, notificationResponse⟩
+  broken := ⟨false, notificationResponse⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def notificationResponseDirection.watch : Watch notificationResponseDirection where read := writtenMessages
+
+/-- The NOTIFICATION RESPONSE has the mandatory part of its table: extended protocol discriminator, security header type and spare half octet (0), message type. -/
+abbrev notificationResponseMandatory : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.24.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x66
+  demands x := octetAt x.octets 0 = 0x7e ∧ octetAt x.octets 1 / 16 = 0
+  respected := ⟨true, notificationResponse⟩
+  broken := ⟨true, [0x7e, 0x10, 0x66]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def notificationResponseMandatory.watch : Watch notificationResponseMandatory where read := writtenMessages
+
+/-- The only optional IE of the NOTIFICATION RESPONSE is PDU session status (0x50, 4 to 34 octets). -/
+abbrev notificationResponseOptional : Rule WrittenMessage where
+  sources := [⟨"24.501", "8.2.24.1"⟩]
+  strength := .must
+  actors := ["UE", "AMF"]
+  applies x := Message.type x.octets = some 0x66
+  demands x := Message.keepsTo x.octets [(0x50, 2, 32)]
+  respected := ⟨true, notificationResponse (tlv 0x50 [0x20, 0x00])⟩
+  broken := ⟨true, notificationResponse (tlv 0x50 [0x20])⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def notificationResponseOptional.watch : Watch notificationResponseOptional where read := writtenMessages
 
 end FiveG.Nas

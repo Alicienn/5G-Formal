@@ -648,7 +648,7 @@ def disasterRoamingLeftOver3gpp_with_indicatesWantedAccess : Agree disasterRoami
 def disasterRoamingLeftOver3gpp_with_leavesBothInSamePlmn : Agree disasterRoamingLeftOver3gpp leavesBothInSamePlmn := ⟨{ facts := [(registeredForDisasterRoaming, true), (samePlmnOnBoth, false)], reason := registeredElsewhere }, by decide +kernel⟩
 def disasterRoamingLeftOver3gpp_with_leavesWhereRegistered : Agree disasterRoamingLeftOver3gpp leavesWhereRegistered := ⟨{ facts := [(registeredForDisasterRoaming, true), (registered .gpp, true)], reason := registeredElsewhere }, by decide +kernel⟩
 theorem disasterRoamingLeftOver3gpp_or_mayTellUnavailability : Apart disasterRoamingLeftOver3gpp mayTellUnavailability := ⟨fun x h k => by simp_all [unavailability, registeredElsewhere]⟩
-theorem disasterRoamingLeftOver3gpp_or_tellsUnavailability : Apart disasterRoamingLeftOver3gpp tellsUnavailability := ⟨fun x h k => by simp_all [switchOff, unavailability, registeredElsewhere]⟩
+theorem disasterRoamingLeftOver3gpp_or_tellsUnavailability : Apart disasterRoamingLeftOver3gpp tellsUnavailability := ⟨fun x h k => by simp_all [unavailability, registeredElsewhere]⟩
 theorem disasterRoamingLeftOver3gpp_or_unavailabilityOver3gpp : Apart disasterRoamingLeftOver3gpp unavailabilityOver3gpp := ⟨fun x h k => by simp_all [unavailability, registeredElsewhere]⟩
 theorem doesNotAbortBeforeFifth_or_doesNotRepeatAtFifth : Apart doesNotAbortBeforeFifth doesNotRepeatAtFifth := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2⟩
 theorem doesNotAbortBeforeFifth_or_fifthExpiryAborts : Apart doesNotAbortBeforeFifth fifthExpiryAborts := ⟨fun x h k => by grind⟩
@@ -1355,9 +1355,6 @@ theorem needNotReregister_or_treatsRequestOtherwise : Apart needNotReregister tr
 theorem needNotReregister_or_ueAccepts : Apart needNotReregister ueAccepts := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k⟩
 theorem needNotReregister_or_ueDeregistered : Apart needNotReregister ueDeregistered := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k⟩
 theorem needNotReregister_or_waitsForRelease : Apart needNotReregister waitsForRelease := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2⟩
-theorem networkAbortsAtFifth_or_networkDoesNotAbortYet : Apart networkAbortsAtFifth networkDoesNotAbortYet := ⟨fun x h k => by grind⟩
-theorem networkAbortsAtFifth_or_networkRepeats : Apart networkAbortsAtFifth networkRepeats := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem networkAbortsAtFifth_or_networkStopsRepeating : Apart networkAbortsAtFifth networkStopsRepeating := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem networkAcceptContent_or_networkRequestDirection : Apart networkAcceptContent networkRequestDirection := ⟨fun x h k => by simp_all⟩
 theorem networkAcceptContent_or_networkRequestMandatory : Apart networkAcceptContent networkRequestMandatory := ⟨fun x h k => by simp_all⟩
 theorem networkAcceptContent_or_networkRequestOptional : Apart networkAcceptContent networkRequestOptional := ⟨fun x h k => by simp_all⟩
@@ -1388,8 +1385,6 @@ def networkBothInSamePlmn_with_updatesUtilization : Agree networkBothInSamePlmn 
 def networkBothInSamePlmn_with_updatesUtilizationBySatellite : Agree networkBothInSamePlmn updatesUtilizationBySatellite := ⟨{ facts := [(samePlmnOnBoth, true), (supportsUtilizationControl, true), (satelliteAccess, true)], reason := utilizationUpdate, accesses := [.gpp, .non], cause := some 15, ies := [(0x63, [0, 32])] }, by decide +kernel⟩
 def networkBothInSamePlmn_with_utilizationRestricts : Agree networkBothInSamePlmn utilizationRestricts := ⟨{ facts := [(samePlmnOnBoth, true)], accesses := [.gpp, .non], ies := [(0x63, [0, 8])] }, by decide +kernel⟩
 theorem networkDeregisteredAtAccept_or_stopsT3522 : Apart networkDeregisteredAtAccept stopsT3522 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k⟩
-theorem networkDoesNotAbortYet_or_networkRepeats : Apart networkDoesNotAbortYet networkRepeats := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
-theorem networkDoesNotAbortYet_or_networkStopsRepeating : Apart networkDoesNotAbortYet networkStopsRepeating := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2.2⟩
 theorem networkEntersInitiated_or_startsT3522 : Apart networkEntersInitiated startsT3522 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h k⟩
 def networkIndicatesWantedAccess_with_networkWhereRegistered : Agree networkIndicatesWantedAccess networkWhereRegistered := ⟨{ facts := [(wanted .gpp, true), (wanted .non, false), (registered .gpp, true)] }, by decide +kernel⟩
 def networkIndicatesWantedAccess_with_onlyGiveExtendedCagList : Agree networkIndicatesWantedAccess onlyGiveExtendedCagList := ⟨{ facts := [(wanted .gpp, true), (wanted .non, false), (supportsExtendedCagList, true)], ies := [(0x71, [])] }, by decide +kernel⟩
@@ -1403,7 +1398,6 @@ def networkIndicatesWantedAccess_with_roamingTaisViaSatellite : Agree networkInd
 def networkIndicatesWantedAccess_with_updatesUtilization : Agree networkIndicatesWantedAccess updatesUtilization := ⟨{ facts := [(wanted .gpp, true), (wanted .non, false), (supportsUtilizationControl, true)], reason := utilizationUpdate, cause := some 15, ies := [(0x63, [0, 8])] }, by decide +kernel⟩
 def networkIndicatesWantedAccess_with_updatesUtilizationBySatellite : Agree networkIndicatesWantedAccess updatesUtilizationBySatellite := ⟨{ facts := [(wanted .gpp, true), (wanted .non, false), (supportsUtilizationControl, true), (satelliteAccess, true)], reason := utilizationUpdate, cause := some 15, ies := [(0x63, [0, 32])] }, by decide +kernel⟩
 def networkIndicatesWantedAccess_with_utilizationRestricts : Agree networkIndicatesWantedAccess utilizationRestricts := ⟨{ facts := [(wanted .gpp, true), (wanted .non, false)], ies := [(0x63, [0, 8])] }, by decide +kernel⟩
-theorem networkRepeats_or_networkStopsRepeating : Apart networkRepeats networkStopsRepeating := ⟨fun x h k => by grind⟩
 theorem networkRequestDirection_or_ueAcceptContent : Apart networkRequestDirection ueAcceptContent := ⟨fun x h k => by simp_all⟩
 theorem networkRequestDirection_or_ueAcceptDirection : Apart networkRequestDirection ueAcceptDirection := ⟨fun x h k => by simp_all⟩
 theorem networkRequestDirection_or_ueRequestDirection : Apart networkRequestDirection ueRequestDirection := ⟨fun x h k => by simp_all⟩
@@ -1488,9 +1482,6 @@ theorem noCagAddsEntry_or_noCagForgetsCell : Apart noCagAddsEntry noCagForgetsCe
 theorem noCagAddsEntry_or_noCagNonCag : Apart noCagAddsEntry noCagNonCag := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagAddsEntry_or_noCagNonCagPlmn : Apart noCagAddsEntry noCagNonCagPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagAddsEntry_or_noCagOnlyReplaces : Apart noCagAddsEntry noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
-theorem noCagAddsEntry_or_noCagRemovesEntry : Apart noCagAddsEntry noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagAddsEntry_or_noCagReplaces : Apart noCagAddsEntry noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagAddsEntry_or_noCagReplacesEntry : Apart noCagAddsEntry noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagAddsEntry_or_noCagStatus : Apart noCagAddsEntry noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem noCagAddsEntry_or_noCagStoresIndication : Apart noCagAddsEntry noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCell_or_noCagCellPlmn : Apart noCagCell noCagCellPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2.2.2⟩
@@ -1500,9 +1491,6 @@ theorem noCagCell_or_noCagForgetsCell : Apart noCagCell noCagForgetsCell := ⟨f
 theorem noCagCell_or_noCagNonCag : Apart noCagCell noCagNonCag := ⟨fun x h k => by grind⟩
 theorem noCagCell_or_noCagNonCagPlmn : Apart noCagCell noCagNonCagPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCell_or_noCagOnlyReplaces : Apart noCagCell noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem noCagCell_or_noCagRemovesEntry : Apart noCagCell noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagCell_or_noCagReplaces : Apart noCagCell noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagCell_or_noCagReplacesEntry : Apart noCagCell noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCell_or_noCagStatus : Apart noCagCell noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem noCagCell_or_noCagStoresIndication : Apart noCagCell noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCellPlmn_or_noCagCreatesList : Apart noCagCellPlmn noCagCreatesList := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2.2⟩
@@ -1511,9 +1499,6 @@ theorem noCagCellPlmn_or_noCagForgetsCell : Apart noCagCellPlmn noCagForgetsCell
 theorem noCagCellPlmn_or_noCagNonCag : Apart noCagCellPlmn noCagNonCag := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCellPlmn_or_noCagNonCagPlmn : Apart noCagCellPlmn noCagNonCagPlmn := ⟨fun x h k => by grind⟩
 theorem noCagCellPlmn_or_noCagOnlyReplaces : Apart noCagCellPlmn noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2⟩
-theorem noCagCellPlmn_or_noCagRemovesEntry : Apart noCagCellPlmn noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagCellPlmn_or_noCagReplaces : Apart noCagCellPlmn noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagCellPlmn_or_noCagReplacesEntry : Apart noCagCellPlmn noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCellPlmn_or_noCagStatus : Apart noCagCellPlmn noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2⟩
 theorem noCagCellPlmn_or_noCagStoresIndication : Apart noCagCellPlmn noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCreatesList_or_noCagEps : Apart noCagCreatesList noCagEps := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
@@ -1521,55 +1506,28 @@ theorem noCagCreatesList_or_noCagForgetsCell : Apart noCagCreatesList noCagForge
 theorem noCagCreatesList_or_noCagNonCag : Apart noCagCreatesList noCagNonCag := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCreatesList_or_noCagNonCagPlmn : Apart noCagCreatesList noCagNonCagPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCreatesList_or_noCagOnlyReplaces : Apart noCagCreatesList noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
-theorem noCagCreatesList_or_noCagRemovesEntry : Apart noCagCreatesList noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagCreatesList_or_noCagReplaces : Apart noCagCreatesList noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagCreatesList_or_noCagReplacesEntry : Apart noCagCreatesList noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagCreatesList_or_noCagStatus : Apart noCagCreatesList noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem noCagCreatesList_or_noCagStoresIndication : Apart noCagCreatesList noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagEps_or_noCagForgetsCell : Apart noCagEps noCagForgetsCell := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2.2⟩
 theorem noCagEps_or_noCagNonCag : Apart noCagEps noCagNonCag := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagEps_or_noCagNonCagPlmn : Apart noCagEps noCagNonCagPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagEps_or_noCagOnlyReplaces : Apart noCagEps noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem noCagEps_or_noCagRemovesEntry : Apart noCagEps noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagEps_or_noCagReplaces : Apart noCagEps noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2⟩
-theorem noCagEps_or_noCagReplacesEntry : Apart noCagEps noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagEps_or_noCagStatus : Apart noCagEps noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
 theorem noCagEps_or_noCagStoresIndication : Apart noCagEps noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagForgetsCell_or_noCagNonCag : Apart noCagForgetsCell noCagNonCag := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagForgetsCell_or_noCagNonCagPlmn : Apart noCagForgetsCell noCagNonCagPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagForgetsCell_or_noCagOnlyReplaces : Apart noCagForgetsCell noCagOnlyReplaces := ⟨fun x h k => by grind⟩
-theorem noCagForgetsCell_or_noCagRemovesEntry : Apart noCagForgetsCell noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagForgetsCell_or_noCagReplaces : Apart noCagForgetsCell noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagForgetsCell_or_noCagReplacesEntry : Apart noCagForgetsCell noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagForgetsCell_or_noCagStatus : Apart noCagForgetsCell noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2⟩
 theorem noCagForgetsCell_or_noCagStoresIndication : Apart noCagForgetsCell noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagNonCag_or_noCagNonCagPlmn : Apart noCagNonCag noCagNonCagPlmn := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagNonCag_or_noCagOnlyReplaces : Apart noCagNonCag noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem noCagNonCag_or_noCagRemovesEntry : Apart noCagNonCag noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagNonCag_or_noCagReplaces : Apart noCagNonCag noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagNonCag_or_noCagReplacesEntry : Apart noCagNonCag noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagNonCag_or_noCagStatus : Apart noCagNonCag noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem noCagNonCag_or_noCagStoresIndication : Apart noCagNonCag noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagNonCagPlmn_or_noCagOnlyReplaces : Apart noCagNonCagPlmn noCagOnlyReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem noCagNonCagPlmn_or_noCagRemovesEntry : Apart noCagNonCagPlmn noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagNonCagPlmn_or_noCagReplaces : Apart noCagNonCagPlmn noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagNonCagPlmn_or_noCagReplacesEntry : Apart noCagNonCagPlmn noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagNonCagPlmn_or_noCagStatus : Apart noCagNonCagPlmn noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
 theorem noCagNonCagPlmn_or_noCagStoresIndication : Apart noCagNonCagPlmn noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagOnlyReplaces_or_noCagRemovesEntry : Apart noCagOnlyReplaces noCagRemovesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
-theorem noCagOnlyReplaces_or_noCagReplaces : Apart noCagOnlyReplaces noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2⟩
-theorem noCagOnlyReplaces_or_noCagReplacesEntry : Apart noCagOnlyReplaces noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
 theorem noCagOnlyReplaces_or_noCagStatus : Apart noCagOnlyReplaces noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2⟩
 theorem noCagOnlyReplaces_or_noCagStoresIndication : Apart noCagOnlyReplaces noCagStoresIndication := ⟨fun x h k => by grind⟩
-theorem noCagRemovesEntry_or_noCagReplaces : Apart noCagRemovesEntry noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2⟩
-theorem noCagRemovesEntry_or_noCagReplacesEntry : Apart noCagRemovesEntry noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagRemovesEntry_or_noCagStatus : Apart noCagRemovesEntry noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem noCagRemovesEntry_or_noCagStoresIndication : Apart noCagRemovesEntry noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagReplaces_or_noCagReplacesEntry : Apart noCagReplaces noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagReplaces_or_noCagStatus : Apart noCagReplaces noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
-theorem noCagReplaces_or_noCagStoresIndication : Apart noCagReplaces noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagReplacesEntry_or_noCagStatus : Apart noCagReplacesEntry noCagStatus := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2⟩
-theorem noCagReplacesEntry_or_noCagStoresIndication : Apart noCagReplacesEntry noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2⟩
 theorem noCagStatus_or_noCagStoresIndication : Apart noCagStatus noCagStoresIndication := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
 theorem noCellEmm_or_noCellForgetsArea : Apart noCellEmm noCellForgetsArea := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2⟩
 theorem noCellEmm_or_noCellForgetsIds : Apart noCellEmm noCellForgetsIds := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2 k.2.2.2⟩
