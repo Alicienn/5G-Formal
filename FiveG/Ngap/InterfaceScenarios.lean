@@ -15,7 +15,7 @@ def tnlAs (name : String) (address : Nat) (port : List Nat := []) : Ie := group 
 def ranNode (n : Nat) : Ie := num "Global RAN Node ID" n
 def snpn : Ie := group "NPN Support" [group "SNPN" [num "NID" 7]]
 def trackingAreas (tac : Nat) : Ie := list "Supported TA List" [[num "TAC" tac, list "Broadcast PLMN List" [[num "PLMN Identity" 20895, num "TAI Slice Support List" 1, snpn, num "TAI NSAG Support List" 1]], word "Configured TAC Indication" "true", word "RAT Information" "nb-IoT"]]
-def ranSetup : List Ie := [ranNode 1, word "RAN Node Name" "A", trackingAreas 5, word "Default Paging DRX" "v128", word "UE Retention Information" "ues-retained", word "NB-IoT Default Paging DRX" "rf256", word "Extended RAN Node Name" "Node A", num "Additional ULI" 4]
+def ranSetup : List Ie := [ranNode 1, word "RAN Node Name" "A", trackingAreas 5, word "Default Paging DRX" "128", word "UE Retention Information" "ues-retained", word "NB-IoT Default Paging DRX" "256", word "Extended RAN Node Name" "Node A", num "Additional ULI" 4]
 def plmnItem (slices : Nat) : List Ie := [num "PLMN Identity" 20895, num "Slice Support List" slices, snpn, word "Onboarding Support" "true"]
 def servedGuamis (backup : String) : Ie := list "Served GUAMI List" [[num "GUAMI" 3, word "Backup AMF Name" backup, word "GUAMI Type" "native"]]
 def amfSetup : List Ie := [word "AMF Name" "AMF1", servedGuamis "AMF2", num "Relative AMF Capacity" 100, list "PLMN Support List" [plmnItem 1], word "UE Retention Information" "ues-retained", word "IAB Supported" "true"]
@@ -32,20 +32,20 @@ def interfaceScenario : List Event := inOrder (
   [fun n => nodeIs n "gNB2" "NG-RAN node", fun n => nodeIs n "AIOTF1" "AIOTF", fun n => nodeSupports n "AIOTF1" "A-IoT Support"] ++
   inNode "gNB" 100 [.isSo "the first TNL association has become operational"] ++ [toAmfOn 100 setupNg ranSetup] ++
   inNode "AMF1" 100 [.succeeds setupNg, .isSo "it supports IAB", .isSo "a backup AMF name is available for a GUAMI served", .usesNot "RAN Node Name" "human readable name of the NG-RAN node", .uses (word "Extended RAN Node Name" "Node A") "human readable name of the NG-RAN node",
-    .uses (word "NB-IoT Default Paging DRX" "rf256") "paging", .holds (num "Additional ULI" 4), .uses (num "Additional ULI" 4) "the NG-RAN node supports the WAB-gNB functionality", .uses (word "Configured TAC Indication" "true") "optimisation of the NG-C signalling towards the NG-RAN node"] ++
+    .uses (word "NB-IoT Default Paging DRX" "256") "paging", .holds (num "Additional ULI" 4), .uses (num "Additional ULI" 4) "the NG-RAN node supports the WAB-gNB functionality", .uses (word "Configured TAC Indication" "true") "optimisation of the NG-C signalling towards the NG-RAN node"] ++
   [toRanOn 100 ngSetUp amfSetup] ++
   inNode "gNB" 100 [.holds (list "PLMN Support List" [plmnItem 1]), .does forgetsContexts "" false, .holds (word "IAB Supported" "true"), .uses (word "IAB Supported" "true") "AMF selection for the IAB-MT", .holds (word "GUAMI Type" "native"), .does "clears the AMF overload state information"] ++
   inNode "AMF1" 100 [.holds (trackingAreas 5), .does forgetsContexts "" false] ++
   -- the gNB updates its configuration
   [toAmfOn 100 ranUpdate ranChange] ++ inNode "AMF1" 100 [.holds (trackingAreas 6), .uses (trackingAreas 6) "registration area management of the UE", .uses (ranNode 1) "association of the TNLA with the NG-C interface instance", .holds (word "Extended RAN Node Name" "Node B"), .removesTnl (11, 5000) (20, 38412), .succeeds ranUpdate] ++
-  [toRanOn 100 "RAN CONFIGURATION UPDATE ACKNOWLEDGE" []] ++ inNode "AMF1" 100 [.holds (word "Default Paging DRX" "v128"), .does forgetsContexts "" false] ++
+  [toRanOn 100 "RAN CONFIGURATION UPDATE ACKNOWLEDGE" []] ++ inNode "AMF1" 100 [.holds (word "Default Paging DRX" "128"), .does forgetsContexts "" false] ++
   -- the AMF updates its own
   [toRanOn 100 amfUpdate amfChange] ++
   inNode "gNB" 100 [.holds (word "AMF Name" "AMF1b"), .uses (word "AMF Name" "AMF1b") "identification of the AMF", .uses (word "AMF Name" "AMF1b") "human readable name of the AMF", .holds (servedGuamis "AMF3"), .holds (list "PLMN Support List" [plmnItem 2]), .takesPort 21 38412, .establishesTnl 21 none,
     .establishesTnl 22 (some 5000) false, .removesTnl (12, 5000) (20, 38412), .updatesTnl (12, 5000) (23, 38412), .succeeds amfUpdate] ++
   [toAmfOn 100 "AMF CONFIGURATION UPDATE ACKNOWLEDGE" [list "AMF TNL Association Setup List" [[tnlAs "AMF TNL Association Address" 21]], list "AMF TNL Association Failed to Setup List" [[tnlAs "TNL Association Address" 22 [5000], word "Cause" "unspecified"]]]] ++
   -- a reset, for a connection that is known, one that is not, and two empty items
-  inNode "AMF1" 100 [.isSo lostReferences] ++ [toRanOn 100 resetNg [word "Cause" "OM intervention", group "Part of NG interface" [connections [ids, [], [num "RAN UE NGAP ID" 99], []]]]] ++ inNode "AMF1" 100 [.settled] ++
+  inNode "AMF1" 100 [.isSo lostReferences] ++ [toRanOn 100 resetNg [word "Cause" "O&M intervention", group "Part of NG interface" [connections [ids, [], [num "RAN UE NGAP ID" 99], []]]]] ++ inNode "AMF1" 100 [.settled] ++
   inNode "gNB" 100 [.does "removes the UE contexts indicated, with their NGAP IDs", .does "identifies the UE associations to be reset by the identifiers given" "UE-associated Logical NG-connection List", .does "ignores the items without an identifier" "UE-associated Logical NG-connection List",
     .isSo "the resources and identifiers on NG are released", .isSo "the release of radio resources is completed" false] ++ [toAmfOn 100 resetAcknowledge [connections [ids, [], [num "RAN UE NGAP ID" 99]]]] ++ inNode "gNB" 100 [.holds (list "PLMN Support List" [plmnItem 2])] ++
   -- an error, about an NB-IoT UE of which only the 5G-S-TMSI is known
@@ -63,11 +63,11 @@ def interfaceScenario : List Event := inOrder (
   [toAmfOn 101 setupNg ranSetup] ++ inNode "AMF1" 101 [.succeeds setupNg false, .fits ["Not enough user plane processing resources"]] ++ [toRanOn 101 "NG SETUP FAILURE" [word "Cause" "Not enough user plane processing resources", word "Time to Wait" "10s"]] ++
   inNode "gNB" 101 [.isSo "the time to wait has elapsed"] ++ [toAmfOn 101 setupNg ranSetup] ++ inNode "AMF1" 101 [.isSo "it identifies none of the PLMNs and SNPNs indicated", .fits ["Unknown PLMN or SNPN"]] ++ [toRanOn 101 "NG SETUP FAILURE" [word "Cause" "Unknown PLMN or SNPN"]] ++
   -- 102: no answer; 103: no agreement on the UE contexts
-  [toAmfOn 102 ranUpdate [word "Default Paging DRX" "v64"]] ++ inNode "gNB" 102 [.isSo "neither the acknowledgement nor the failure of the update came"] ++ [toAmfOn 102 ranUpdate [word "Default Paging DRX" "v64"]] ++ inNode "AMF1" 102 [.succeeds ranUpdate false, .fits ["unspecified"]] ++
-  [toRanOn 102 "RAN CONFIGURATION UPDATE FAILURE" [word "Cause" "unspecified"], toAmfOn 103 setupNg [ranNode 1, trackingAreas 5, word "Default Paging DRX" "v128"]] ++ inNode "AMF1" 103 [.succeeds setupNg] ++
+  [toAmfOn 102 ranUpdate [word "Default Paging DRX" "64"]] ++ inNode "gNB" 102 [.isSo "neither the acknowledgement nor the failure of the update came"] ++ [toAmfOn 102 ranUpdate [word "Default Paging DRX" "64"]] ++ inNode "AMF1" 102 [.succeeds ranUpdate false, .fits ["unspecified"]] ++
+  [toRanOn 102 "RAN CONFIGURATION UPDATE FAILURE" [word "Cause" "unspecified"], toAmfOn 103 setupNg [ranNode 1, trackingAreas 5, word "Default Paging DRX" "128"]] ++ inNode "AMF1" 103 [.succeeds setupNg] ++
   [toRanOn 103 ngSetUp [word "AMF Name" "AMF1", list "Served GUAMI List" [[num "GUAMI" 3]], num "Relative AMF Capacity" 100, list "PLMN Support List" [plmnItem 1]]] ++ inNode "gNB" 103 [.does forgetsContexts] ++
   -- 120: a node that only supports A-IoT, and the AIOTF
-  [msg "gNB2" "AIOTF1" setupNg [ranNode 2, trackingAreas 5, word "Default Paging DRX" "v128", word "A-IoT Support" "A-IoT only"] [] 120] ++
+  [msg "gNB2" "AIOTF1" setupNg [ranNode 2, trackingAreas 5, word "Default Paging DRX" "128", word "A-IoT Support" "A-IoT only"] [] 120] ++
   inNode "AIOTF1" 120 [.uses (word "A-IoT Support" "A-IoT only") "the NG-RAN node only supports A-IoT radio", .usesNot "RAT Information" "TS 23.502", .succeeds setupNg] ++
   [msg "AIOTF1" "gNB2" ngSetUp (amfSetup ++ [num "AIOTF Identifier" 1, word "AIOTF Name" "AIOTF1"]) [] 120] ++ inNode "gNB2" 120 [.usesNot "GUAMI Type" "further AMF selection, as specified in TS 23.501"])
 
@@ -95,9 +95,9 @@ def transferScenario : List Event := inOrder (
 
 /-! ## Paging, warnings, trace, location and radio capability -/
 
-def pagingIes : List Ie := [group "UE Paging Identity" [num "5G-S-TMSI" 77], word "Paging DRX" "v128", list "TAI List for Paging" [[num "TAI" 5]], word "Paging Priority" "PRIOLEVEL1", word "Paging Origin" "non-3GPP", word "NB-IoT Paging DRX" "rf256",
+def pagingIes : List Ie := [group "UE Paging Identity" [num "5G-S-TMSI" 77], word "Paging DRX" "128", list "TAI List for Paging" [[num "TAI" 5]], word "Paging Priority" "PRIOLEVEL1", word "Paging Origin" "non-3GPP", word "NB-IoT Paging DRX" "256",
   group "NB-IoT Paging eDRX Information" [word "NB-IoT Paging eDRX Cycle" "hf2"], word "LP-WUS Disable Indication" "true"]
-def warned (serial : Nat) (area : Nat) (others : List Ie) : List Ie := [num "Message Identifier" 4370, num "Serial Number" serial, group "Warning Area List" [list "TAI List for Warning" [[num "TAI" area]]], num "Repetition Period" 10] ++ others
+def warned (serial : Nat) (area : Nat) (others : List Ie) : List Ie := [num "Message Identifier" 4370, num "Serial Number" serial, group "Warning Area List" [group "TAIs for Warning" [list "TAI List for Warning" [[num "TAI" area]]]], num "Repetition Period" 10] ++ others
 def warningText : List Ie := [num "Data Coding Scheme" 1, raw "Warning Message Contents" [1]]
 def concurrentToo : Ie := word "Concurrent Warning Message Indicator" "true"
 def requestType (event : String) (others : List Ie := []) : Ie := group "Location Reporting Request Type" ([word "Event Type" event, word "Report Area" "cell"] ++ others)
@@ -107,7 +107,7 @@ def locationWithPscell : Ie := group "User Location Information" [group "NR user
 /-- The UE 1 is paged, traced, located and asked for its radio capability; its secondary RAT usage is reported. The number 300 is that of the warning messages of the gNB, 310 that of the radio capability mapping. -/
 def serviceScenario : List Event := inOrder (
   theNodes ["NB-IoT Paging eDRX Information", "LP-WUS Disable Indication", "UE Radio Capability ID", "User Location Information"] ["XR Device with 2Rx"] [] ++
-  [msg "AMF1" "gNB" paging_ pagingIes] ++ ran [.usesNot "Paging DRX" "TS 38.304 and TS 36.304", .uses (word "NB-IoT Paging DRX" "rf256") "TS 36.304", .uses (word "Paging Priority" "PRIOLEVEL1") "TS 23.501", .holds (word "LP-WUS Disable Indication" "true"),
+  [msg "AMF1" "gNB" paging_ pagingIes] ++ ran [.usesNot "Paging DRX" "TS 38.304 and TS 36.304", .uses (word "NB-IoT Paging DRX" "256") "TS 36.304", .uses (word "Paging Priority" "PRIOLEVEL1") "TS 23.501", .holds (word "LP-WUS Disable Indication" "true"),
     .does "pages the UE in cells of the tracking areas listed" "TAI List for Paging", .does "takes the reception time of the message into account to determine when to page the UE" "NB-IoT Paging eDRX Information"] ++
   -- warnings
   inNode "gNB" 300 [.broadcasts (num "TAI" 5) [], .broadcasts (num "TAI" 6) []] ++ [toRanOn 300 "WRITE-REPLACE WARNING REQUEST" (warned 1 5 ([num "Number of Broadcasts Requested" 0, word "Warning Type" "earthquake", raw "Warning Security Information" [1]] ++ warningText))] ++
@@ -115,9 +115,9 @@ def serviceScenario : List Event := inOrder (
   [toAmfOn 300 "WRITE-REPLACE WARNING RESPONSE" [num "Message Identifier" 4370, num "Serial Number" 1, group "Broadcast Completed Area List" []]] ++
   [toRanOn 300 "WRITE-REPLACE WARNING REQUEST" (warned 2 5 ([num "Number of Broadcasts Requested" 0, concurrentToo] ++ warningText))] ++ inNode "gNB" 300 [.broadcasts (num "TAI" 5) [(4370, 1), (4370, 2)], .broadcastsPart "indefinitely", .broadcastsPart "secondary notification"] ++
   [toAmfOn 300 "WRITE-REPLACE WARNING RESPONSE" [num "Message Identifier" 4370, num "Serial Number" 2]] ++ inNode "AMF1" 300 [.does "considers that the broadcast is unsuccessful in all the cells of the NG-RAN node"] ++
-  inNode "gNB" 300 [.settled] ++ [toRanOn 300 "PWS CANCEL REQUEST" [num "Message Identifier" 4370, num "Serial Number" 1, group "Warning Area List" [list "TAI List for Warning" [[num "TAI" 5], [num "TAI" 6]]]]] ++
+  inNode "gNB" 300 [.settled] ++ [toRanOn 300 "PWS CANCEL REQUEST" [num "Message Identifier" 4370, num "Serial Number" 1, group "Warning Area List" [group "TAIs for Warning" [list "TAI List for Warning" [[num "TAI" 5], [num "TAI" 6]]]]]] ++
   inNode "gNB" 300 [.broadcasts (num "TAI" 5) [(4370, 2)], .broadcasts (num "TAI" 6) [], .isSo "there is an area to report where an ongoing broadcast was stopped"] ++
-  [toAmfOn 300 "PWS CANCEL RESPONSE" [num "Message Identifier" 4370, num "Serial Number" 1, group cancelledList [list "TAI Cancelled NR" [[num "TAI" 5, list "Cancelled Cell in TAI List" [[num "NR CGI" 1, num "Number of Broadcasts" 3]]]]]]] ++
+  [toAmfOn 300 "PWS CANCEL RESPONSE" [num "Message Identifier" 4370, num "Serial Number" 1, group cancelledList [group "TAI Cancelled NR" [list "TAI Cancelled" [[num "TAI" 5, list "Cancelled Cell in TAI List" [[num "NR CGI" 1, num "Number of Broadcasts" 3]]]]]]]] ++
   inNode "AMF1" 300 [.considersNoBroadcast (num "TAI" 6)] ++ inNode "gNB" 300 [.isSo "PWS information for some or all cells may be reloaded", .isSo "the Emergency Area ID is available"] ++
   [toAmfOn 300 "PWS RESTART INDICATION" [group "NR" [list "NR Cell List for Restart" [[num "NR CGI" 1]]], ranNode 1, list "TAI List for Restart" [[num "TAI" 5]], list "Emergency Area ID List for Restart" [[num "Emergency Area ID" 1]]]] ++
   inNode "AMF1" 300 [.does "acts as defined in TS 23.527"] ++

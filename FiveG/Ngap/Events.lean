@@ -38,6 +38,8 @@ A course of events is a `List Event`. An event is either a message that passes f
   or `num "AMF UE NGAP ID" 70`, and the 5GC Action of an MT COMMUNICATION HANDLING REQUEST, `group "HLCom Activate" [...]` or `group "HLCom Deactivate" [...]`.
 * A bitmap of algorithms in the UE Security Capabilities IE is `raw`: two octets, the first bit of the text is the most significant one of the first.
 * What you do not know, or do not care about, of the content of an IE: write its name with any value, always the same. An IE that is not written is absent from the message.
+* A BIT STRING whose bits are to be judged is written with `bits`, or with `raw` if it is made of whole octets. An INTEGER below 0 is written with `below`.
+* An element of 38.413 9.3.1 is judged against its table wherever it is in a message, as soon as it has a value of the kind that the table gives, or at least one of its parts: then write all of them. `num "Global RAN Node ID" 1`, a number for something that has parts, only stands for it and is not judged.
 * `Message.criticality` is optional: the criticality that the message gives to some of its IEs, by name, `"Message Type"` included.
 
 `sessionSetup`, `tnlFlows` and `causes` write frequent parts.
@@ -55,6 +57,8 @@ A course of events is a `List Event`. An event is either a message that passes f
 * First `nodeIs` and `nodeSupports`, then what exists already: `connection`, `hasSession`.
 * What a node does because of a message is written after the message. What a message reports, such as `accepts` or `fits`, is written before that message, and after the request that it answers.
 * What a node does with an IE (`uses`, `holds`) is about the last message received that has this IE for this PDU session and this QoS flow. If it depends on the success of the request, write it after the response.
+* What the content of a message means (`means`, `amount`, `servesCells`, `visited`) is said before the message is sent, by the node that sends it; `understands` is said after it is received, by the node that receives it.
+* What a node finds wrong in a message (`detects`, `mayAnswer`) is said after the message; then come its reactions, and `settled`.
 * What the node was before a message matters for `does`, and is written before it: `dualConnectivity`, `pscellKnown`, `rrcState`, `allows`, `securityNeeded`. `does` itself is written after the message, or the act, that calls for it.
 
 ## What an event does to what exists already
@@ -82,6 +86,8 @@ A course of events is a `List Event`. An event is either a message that passes f
 * HANDOVER REQUIRED, HANDOVER COMMAND, HANDOVER PREPARATION FAILURE, HANDOVER CANCEL, HANDOVER SUCCESS and the status transfers change nothing.
 * A PDU session set up by a procedure that is not one of 38.413 8.2, Initial Context Setup or a handover is said with `hasSession`.
 * `holds ie` again: the new content replaces what the node held under this name, for this session and flow. A message with such an IE does the same, as long as no `holds` or `holdsNot` says otherwise.
+* `means`, `understands` again for the same IE and the same fact, `amount`, `visited` again for the same IE: the last one holds, for all the messages that follow.
+* `detects` counts for the message that it is about, the last one that the node received, and several add to each other. A new message to the node starts afresh, for `detects`, `mayAnswer` and `reacts`.
 * Any other act again, for the same session and flow: the last one holds. `releasesSession`, on the contrary, is counted.
 
 * The messages about no UE, for the number that stands for what they are about. NG SETUP RESPONSE, NG REMOVAL RESPONSE: the configuration data that the two nodes had are erased, and for the first replaced by those of the request and of the response. RAN CONFIGURATION UPDATE ACKNOWLEDGE, AMF CONFIGURATION UPDATE ACKNOWLEDGE: what the update has replaces what the other node had, the rest is unchanged.
@@ -173,6 +179,10 @@ deriving DecidableEq
 def num (name : String) (n : Nat) : Ie := .mk name (.number n) []
 def word (name w : String) : Ie := .mk name (.word w) []
 def raw (name : String) (o : List UInt8) : Ie := .mk name (.octets o) []
+/-- A BIT STRING whose bits matter, the first one first, as a word of 0 and 1: `bits "Measurements to Activate" "10000000"`. -/
+def bits (name zerosAndOnes : String) : Ie := word name zerosAndOnes
+/-- An INTEGER below 0: `below "Altitude" 420` is -420. -/
+def below (name : String) (n : Nat) : Ie := word name ("-" ++ toString n)
 def group (name : String) (parts : List Ie) : Ie := .mk name .none_ parts
 def list (name : String) (items : List (List Ie)) : Ie := .mk name .none_ (items.map (.mk "Item" .none_))
 
@@ -460,11 +470,46 @@ def mapsCapability (id capability : Ie) : Act := { what := "maps a UE Radio Capa
 /-- AMF: it considers that the NG-RAN node had no ongoing broadcast to stop in this area for the warning message of the PWS CANCEL REQUEST, or does not. -/
 def considersNoBroadcast (area : Ie) (b : Bool := true) : Act := { what := "considers no broadcast", yes := b, ies := [area] }
 
+/-! ### What a message means (9.3.1) -/
+
+/-- The node that sends the next message with this IE: the fact, one of those of `meanings` for this IE in `ElementMeanings.lean`, is so, or is not. For an element as a whole, `ie` is the title of its clause. Without this, what the message says is not compared with anything. -/
+def means (ie fact : String) (b : Bool := true) (session flow : Option Nat := none) : Act := { what := "means", session, flow, yes := b, detail := ie ++ ": " ++ fact }
+/-- The node that received the last message with this IE: it takes the message to say that the fact is so, or that it is not. The same facts. -/
+def understands (ie fact : String) (b : Bool := true) (session flow : Option Nat := none) : Act := { what := "understands", session, flow, yes := b, detail := ie ++ ": " ++ fact, ies := [group ie []] }
+/-- The node that sends the next message with this IE: the true amount of what the IE gives, in the smallest unit that `amounts` has for it, in `Meanings.lean`; `positive := false`: below 0. -/
+def amount (ie : String) (n : Nat) (positive : Bool := true) (session flow : Option Nat := none) : Act := { what := "amount", session, flow, yes := positive, detail := ie, numbers := [n] }
+/-- Any node: for a node ID IE such as `bits "gNB ID" ...`, the node that has this ID serves the cells with these cell identities, each one `bits "NR Cell Identity" ...` or `bits "E-UTRA Cell Identity" ...`. -/
+def servesCells (id : Ie) (cells : List Ie) : Act := { what := "serves cells", ies := id :: cells }
+/-- NG-RAN node, before it sends a list of cells or of nodes: for each item, in the order of the list, whether the UE visited it, and the rank of this visit, 1 for the most recent one. For an item that was not visited: the rank of the visited one that it is associated with. -/
+def visited (list : String) (items : List (Bool × Nat)) : Act := { what := "visited", detail := list, numbers := items.flatMap fun (v, n) => [v.toNat, n] }
+/-- The node treats the value `a` of this IE as of a higher priority than the value `b`, or does not. -/
+def prefers (ie : String) (a b : Nat) (higher : Bool := true) : Act := { what := "prefers", detail := ie, numbers := [a, b], yes := higher }
+/-- The node reads something out of the content of this IE, or keeps to its value as a whole. -/
+def interprets (ie : String) (b : Bool := true) : Act := { what := "interprets the content", detail := ie, yes := b }
+/-- AMF: the UE Security Capabilities IE that says exactly what it received from the UE in NAS signalling. -/
+def nasCapabilities (ie : Ie) : Act := { what := "NAS security capabilities", ies := [ie] }
+/-- NG-RAN node: it considers the value received in this IE as a logical error, or does not. -/
+def considersError (ie : String) (b : Bool := true) : Act := { what := "considers a logical error", detail := ie, yes := b }
+
+/-! ### Errors in a message (10) -/
+
+/-- The node finds this error, one of `findings`, in the last message that it received. `id`: the IE ID of the IE that it is about, 0 if none. `criticality`: the one received for what is not comprehended, an IE or the Procedure Code; the one specified for an IE that is missing. Several errors: one act for each. -/
+def detects (finding : String) (id : Nat := 0) (criticality : IeCriticality := .reject) : Act :=
+  { what := "detects", detail := finding ++ ": " ++ toString id, ies := [num finding id], numbers := [match criticality with | .reject => 0 | .ignore => 1 | .notify => 2] }
+/-- The node treats such an error as of this class: `"Transfer Syntax Error"`, `"Abstract Syntax Error"` or `"Logical Error"`. -/
+def treatsAs (finding class_ : String) : Act := { what := "treats as an error", detail := finding, ies := [word finding class_] }
+/-- For the last message received, the node has what it needs for this answer: a value for every IE that the failure or the response message with this name requires, or, with `"ERROR INDICATION"`, what determines the receiver of a message that it would return. As long as it is not said, it has. -/
+def mayAnswer (answer : String) (b : Bool := true) : Act := { what := "has what it needs to answer", detail := answer, yes := b }
+/-- What the node does because of the errors in the last message, one of `reactions`: it does it, or does not. -/
+def reacts (reaction : String) (b : Bool := true) : Act := { what := "reacts", detail := reaction, yes := b }
+/-- The last message received has an erroneous AP ID: `unknown`, a local AP ID that the node does not know; `inconsistent`, a remote AP ID that is not the one stored for the connection. `stage`: the message is the `"first returned"` one for the UE-associated logical connection, the `"last"` one, or `"other"`. -/
+def apIdError (stage : String) (unknown inconsistent : Bool) : Act := { what := "erroneous AP ID", detail := stage, numbers := [unknown.toNat, inconsistent.toNat] }
+
 end Act
 
 /-! ## Facts
 
-What can be said with `isSo`: the kind of the node, the fact, and what its numbers are. -/
+The facts of `means` and `understands` are in `ElementMeanings.lean`. What can be said with `isSo`: the kind of the node, the fact, and what its numbers are. -/
 def facts : List (String × String × String) := [
   -- source NG-RAN node
   ("NG-RAN node", "direct data forwarding is applied", ""),
@@ -530,7 +575,35 @@ def facts : List (String × String × String) := [
   ("NG-RAN node", "the location of the UE has changed", ""), ("NG-RAN node", "the PSCell of the UE has changed", ""), ("NG-RAN node", "Dual Connectivity is activated", ""), ("NG-RAN node", "UE Radio Capability information is available in the node", ""),
   -- MBS sessions (8.17, 8.18)
   ("NG-RAN node", "it operates an NTN", ""), ("NG-RAN node", "it lacks MBS session resources for the established broadcast session", ""), ("NG-RAN node", "the MBS session resources are active", ""),
-  ("any node", "the multicast session is location dependent", ""), ("NG-RAN node", "unicast shared NG-U transport is used", ""), ("AMF", "the NG-U resource of the MBS session is removed", "")]
+  ("any node", "the multicast session is location dependent", ""), ("NG-RAN node", "unicast shared NG-U transport is used", ""), ("AMF", "the NG-U resource of the MBS session is removed", ""),
+  -- the presence of the IEs of elements (9.3.1), said by the node that sends the message
+  ("any node", "the RNC identity is larger than 4095", ""), ("NG-RAN node", "the handover is an inter-system handover to 5G", ""), ("NG-RAN node", "the handover is in an NTN", ""), ("NG-RAN node", "the MBS Service Area is available in the source NG-RAN node", ""),
+  ("any node", "the QoE measurement is configured for the first time", ""), ("any node", "the message is for an NG-based handover", ""), ("any node", "the QoE measurement is signalling-based", ""),
+  ("NG-RAN node", "SCG resources are configured for the UE", ""), ("NG-RAN node", "the RAN feedback is reactive", "a QoS flow, given as `flow`"),
+  ("any node", "the sidelink QoS flows are GBR QoS flows", ""), ("any node", "the sidelink QoS flows are for groupcast", ""),
+  -- the settings of values (9.3.1)
+  ("NG-RAN node", "the number of broadcasts is not known or not available", ""), ("NG-RAN node", "the counter of broadcasts has overflowed", ""), ("NG-RAN node", "it cannot fulfil even the alternative QoS parameters set with the lowest priority", "a QoS flow, given as `flow`"),
+  ("NG-RAN node", "the UE falls back from a re-establishment to an RRC connection establishment", ""), ("NG-RAN node", "the UE resumes with a cause that maps to no other value", "")]
+
+/-! ## Errors
+
+The findings of `detects` and `treatsAs`: what is wrong in a message received (38.413 10), with the class of the error. An IE stands for an IE group too. -/
+def findings : List (String × String) := [
+  ("message that cannot be decoded", "Transfer Syntax Error"), ("value outside the range of the ASN.1 definition", "Transfer Syntax Error"), ("list size outside the constraint of the ASN.1 definition", "Transfer Syntax Error"),
+  ("mandatory element missing in an ASN.1 SEQUENCE", "Transfer Syntax Error"), ("wrong order of elements in an ASN.1 SEQUENCE", "Transfer Syntax Error"),
+  -- not comprehended; "Procedure Code not comprehended" is also the finding for a procedure that is not supported
+  ("Procedure Code not comprehended", "Abstract Syntax Error"), ("Type of Message not decodable", "Abstract Syntax Error"),
+  ("unknown IE ID", "Abstract Syntax Error"), ("logical range violated", "Abstract Syntax Error"), ("IE for a functionality that is not supported", "Abstract Syntax Error"),
+  -- missing, according to the version of the specification that the receiver uses
+  ("mandatory IE missing", "Abstract Syntax Error"), ("conditional IE missing though its condition is met", "Abstract Syntax Error"),
+  -- falsely constructed
+  ("IE in wrong order", "Abstract Syntax Error"), ("too many occurrences of an IE", "Abstract Syntax Error"), ("conditional IE present though its condition is not met", "Abstract Syntax Error"),
+  ("content not valid", "Logical Error"), ("procedure not compatible with the state of the receiver", "Logical Error")]
+/-- The reactions of `reacts`. A message that a node sends is not among them: it is written as a message. -/
+def reactions : List String := ["executes functional requests of the message", "terminates the procedure", "continues with the procedure", "considers the procedure as unsuccessfully terminated", "initiates local error handling",
+  "uses the content of the IEs in error", "reads the remaining message", "ignores the procedure", "follows another clause for the logical error", "judges the order with an IE that its version does not specify",
+  -- each of the two nodes says it for itself, after the message with the erroneous AP ID or after the ERROR INDICATION
+  "locally releases the connections with the erroneous AP IDs"]
 
 /-! ## Purposes
 
