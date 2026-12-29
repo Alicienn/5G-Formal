@@ -40,3 +40,24 @@ Not expressed, by its own account: at most half of the SN space in flight and th
 The tool was too kind: a clause of which the reader had refused a rule still counted as accepted when nothing was missing. Corrected in `tools/status.py`, with a test. Four clauses of this reading were concerned, and none before.
 
 Order of what follows, decided before the tests are run: the tests come before any repair. So they judge the rules that the readers accepted, unchanged, and one repair takes the defects of both.
+
+## The 28 official tests, before any repair
+
+Translated for $5.22 ($0.19 a test) by an agent that saw the vocabulary and no rule; not stopped by the safety filter. Frozen in a commit, then run once against the 399 rules as they were read (SHA-256 `61e6c2a0…`). The run takes 45 seconds, and every pair of a rule and a test has an answer.
+
+| | Package 2 | Package 1, before repair |
+|---|---|---|
+| Expected courses that break no obligation | 24 of 28 | 17 of 18 |
+| Tests that put at work a rule of a clause they cite | 26 of 28 | 18 of 18 |
+| Forbidden courses that break an obligation | **111 of 113** | 84 of 91 |
+
+**The four expected courses refused** have two causes:
+
+- 7.1.3.5.5, `toPrimary`: an error of ours. RRC can activate duplication in a reconfiguration (38.331, `duplicationState`); our state only follows the MAC. No reader had finished the clauses concerned, 5.2.1 and 5.11.1.
+- 7.1.3.6.4, 7.1.3.6.6 and 7.1.3.6.7, `udcSaysReset`: the text can be read in two ways. We ask for FR = 1 after any reset of the UDC buffer, as the table of B.2.2.2 can be read. The tests expect FR = 0 after the reset of a re-establishment; so they read "reset procedure" in B.1 as that of 5.14.7, started by a checksum error only. A rule must not oblige more than the text surely does.
+
+**The two forbidden courses that nothing objects to**, 7.1.3.6.8 and 7.1.3.6.9, are one fault: the UE sends the first packet uncompressed. A note of B.1 allows this when the data rate is too high, and the course does not tell the rate. No rule is missing.
+
+The two tests without a cited rule at work cite nothing that our rules name: 7.1.3.2.6 only cites clauses of LTE, and 7.1.3.5.7 cites 5.12 as a whole, where our rules cite its subclauses.
+
+**The threshold.** Four clauses accepted by a reader are cited by a test (5.4.1, 5.4.2, 6.3.5, B.2.1), and six more are under a clause cited as a whole (5.12.2, 5.12.3, 5.12.5, 5.12.6.2, B.2.2.2, B.2.2.3). The tests find something in one, B.2.2.2, and it is the ambiguity above. That is 1 of 10 at most, not more than one in ten: the method stays. Ten clauses are few, and this does not show that the new question made the difference with package 1.
