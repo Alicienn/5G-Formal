@@ -77,7 +77,7 @@ The 8 refused rules are repaired, and the 20 missing demands sorted. No type or 
 
 ### Reading of the repairs, 2026-12-29
 
-Opus 5.5, new session, the 7 clauses that a repair touched or that had no reading: **$2.11**. All 7 planted errors caught, 4.3.1 of 29.281 included, which now has a valid reading. 69 of 71 pairs accepted, 6 demands said missing.
+Opus 5.5, new session, the 7 clauses that a repair touched or that had no reading: **$2.11**. All 7 planted errors caught, 4.3.1 of 29.281 included, which now has a valid reading. 65 of 67 pairs accepted, 6 demands said missing.
 
 - `framePadding` refused, rightly: it allowed at most 3 octets after the known fields, and forbade so the future extension of a later version. An earlier reader had accepted it in three other clauses. It is now two rules, one for the length of every frame, one for the padding of a frame that announces nothing unknown.
 - `usesMbsNumber` refused again: its names still let the reader take the sequence number for the PDCP COUNT. Renamed.
