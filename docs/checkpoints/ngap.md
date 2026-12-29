@@ -17,3 +17,19 @@ Prompt of the author:
 ---
 
 # Results
+
+## Writing
+
+Done on 2026-12-29 by one agent, not stopped by the safety filter: 116 rules (99 must, 4 should, 13 may) for 8.2, 8.6, 9.2.1 and 9.2.5, in 4 subjects, all proved, no open pair.
+
+**$11.19: $0.39 a clause, $0.76 a thousand words** (14,800 words), the start of the vocabulary included. The first slice of NAS cost $0.74 a thousand words.
+
+By the author's own account, which does not count as a reading:
+
+- the message tables agree with all 159 rows of the tables of 9.2.1 and 9.2.5;
+- **no capture of the repository carries NGAP**, so no real traffic has met these rules, and a trace would first have to be converted;
+- whether a cause is the appropriate one cannot be judged from the message: the writer of a course says which causes fit;
+- names of information elements in 8.2.3.2 that match no table are accepted under the closest name, and the choices are in the comments;
+- an information element that the table of a message does not list is not objected to.
+
+No independent reading yet: every clause stays `written`.
