@@ -35,3 +35,29 @@ The author reports, among others:
 - Changing one act at a time in its scenarios breaks 345 of the 436 rules; the other 91 are held by their own broken example.
 
 No independent reading yet: every clause stays `written`.
+
+# Second slice: service request
+
+Protocol, written on 2026-12-29 before any rule: 24.501 5.6.1 and its messages, 8.2.16 to 8.2.18, 22 clauses and 27,373 words. One Opus 5.6 agent, under the conditions of the first slice. New: it must reuse the vocabulary and the rules of the first slice, and state once what several cases ask alike. At the price of the first slice it would cost about $20; what it costs less is what reuse is worth.
+
+> You write Lean rules for 5G-Formal. Work only in the folder WORKSPACE, a copy of the repository; read its CLAUDE.md, README.md and docs/plan.md first. Formalize completely, in TS 24.501, clause 5.6.1 with all its subclauses (service request) and clauses 8.2.16 to 8.2.18 with their subclauses (its messages). The goal is rules that say exactly what the text says, so that an independent reader comparing them with each clause accepts each one and finds no demand missing, neither what must be done nor what a condition excludes. When the text only refers to another clause, state that the other procedure is started or applied, and leave its content to that clause. When several cases of the text ask for the same thing, state it once over the list of cases, not once for each. `FiveG/Nas/` holds the de-registration procedure, with the vocabulary of events that all of NAS shares, `FiveG/Nas/Events.lean`: reuse its types, its readings and its general rules, and extend the vocabulary only by additions, documented there. Where a rejection cause asks for the same as in de-registration, extend the rule that exists to this clause instead of writing it again. Choose the grouping and the files yourself. Put the rules in subjects, give each rule a watch, and settle open pairs. The vocabulary says what each event does to a state that exists already. A watch must read a course of 30,000 events in a few seconds. Finish when `python tools/verify.py` passes. Do not run the review, do not look outside the folder, do not commit, do not open conformance tests or specifications that the plan reserves. Answer with the list of clauses with the number of rules of each, and anything in the text that is ambiguous, contradictory or that you could not express.
+
+## Writing of the second slice
+
+Done on 2026-12-29 by one agent, not stopped by the safety filter: 392 rules cite 5.6.1 and 8.2.16 to 8.2.18, of which 274 are new and 118 are rules of de-registration extended to them. 38 new subjects, all proved, no open pair. The transcript opens no conformance test.
+
+**$20.03: $0.91 a clause, $0.73 a thousand words**, for $20 expected at the price of the first slice. So reuse made fewer rules but did not make the words cheaper: reading the text and settling the pairs cost the same.
+
+**The vocabulary grew, and the fingerprint of all 436 rules of the first slice changed with it.** A reading of them made before would have been lost. Within a package whose vocabulary still grows, a full reading waits for its last slice; until then a sample shows whether the way of writing is right.
+
+At import, two constants got a line that says why they equal a constant of GTP-U; no rule was changed.
+
+By the author's own account, which does not count as a reading:
+
+- about thirty places where the text conflicts with itself or can be read in two ways; they go to `problems/problems.json` once someone else has checked them;
+- when the connection is released, a watch cannot tell which of the two requests, SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST, applied;
+- the five retries of 5.6.1.7 l) are a recorded fact, not counted from the events;
+- no rule sets a priority between two reasons of rejection that hold at once, because the text gives none;
+- the slowest watch takes 4.1 s on 30,000 events.
+
+No independent reading yet: every clause stays `written`.
