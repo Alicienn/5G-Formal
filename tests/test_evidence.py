@@ -153,7 +153,7 @@ class Reading(unittest.TestCase):
     def tearDown(self): review.DIR, review.KEYS, status.STATUS = self.keep; review.bites = self.bites; self.t.cleanup()
     def answer(self, accept_trap=False, missing=(), **more):
         pid = review.packet("29.244", "7.2.2.1", ev=self.ev); k = status.load(review.KEYS / f"{pid}.json")
-        status.save(review.DIR / f"{pid}.answers.json", {"items": {n: {"match": r is not None or accept_trap, "observable": True, "why": "w"} for n, (r, _) in k["items"].items()}, "missing": list(missing), **more}); return pid
+        status.save(review.DIR / f"{pid}.answers.json", {"items": {n: {"match": r is not None or accept_trap, "observable": True, "why": "w"} for n, (r, _, _) in k["items"].items()}, "missing": {c: list(missing) for c in k["clauses"]}, **more}); return pid
     def saved(self): return status.load(status.STATUS / "reviews/29.244.json")["7.2.2.1"]
     def test_planted_error(self):
         for _ in range(30): bad = review.visible(review.plant(self.own)); self.assertNotEqual(bad, review.visible(self.own)); self.assertNotIn("≠", bad)
@@ -166,7 +166,7 @@ class Reading(unittest.TestCase):
                 with self.subTest(b): self.assertEqual(self.bites(own, own.replace(a, b)), works)
         finally: verify.library = keep
     def test_packet_does_not_name_the_trap(self):
-        text = (review.DIR / f"{review.packet('29.244', '7.2.2.1', ev=self.ev)}.md").read_text(encoding="utf-8"); self.assertEqual(text.count("abbrev r "), 2); self.assertNotIn("planted", text); self.assertNotIn("by decide", text.split("# Item A")[1])
+        text = (review.DIR / f"{review.packet('29.244', '7.2.2.1', ev=self.ev)}.md").read_text(encoding="utf-8"); self.assertEqual(text.count("abbrev r "), 2); self.assertNotIn("planted", text); self.assertNotIn("by decide", text.split("# Item 1")[1])
     def test_accepted_once(self):
         pid = self.answer(); self.assertIn("1 of 1", review.submit(pid, "x")); self.assertTrue(self.saved()["rules"]["T.r"]["match"])
         with self.assertRaisesRegex(verify.Fail, "already"): review.submit(pid, "x")
@@ -174,6 +174,13 @@ class Reading(unittest.TestCase):
         with self.assertRaisesRegex(verify.Fail, "planted error"): review.submit(self.answer(accept_trap=True), "x")
         self.assertEqual((self.saved()["rules"], self.saved()["failed"], status.clause(self.saved(), self.saved()["text"], self.ev)[0]), ({}, 1, 1))
         review.submit(self.answer(missing=["m"]), "y"); self.assertEqual((self.saved()["failed"], self.saved()["missing"]), (1, ["m"]))
+    def test_several_clauses(self):
+        ev = {**self.ev, "T.q": {**self.ev["T.r"], "sources": [["29.244", "7.2.2.2"]], "own": self.own.replace("r : Rule", "q : Rule").replace("r.watch", "q.watch")}}
+        pid = review.packet("29.244", ["7.2.2.1", "7.2.2.2"], ev=ev); k = status.load(review.KEYS / f"{pid}.json"); self.assertEqual([sum(x[2] == c for x in k["items"].values()) for c in k["clauses"]], [2, 2])
+        careless = lambda r, c: r is not None or c == "7.2.2.2"          # one clause read badly does not spoil the other
+        status.save(review.DIR / f"{pid}.answers.json", {"items": {n: {"match": careless(r, c), "observable": True, "why": "w"} for n, (r, _, c) in k["items"].items()}, "missing": {"7.2.2.1": [], "7.2.2.2": []}})
+        with self.assertRaisesRegex(verify.Fail, "7.2.2.2: the reader accepted the planted error"): review.submit(pid, "x")
+        d = status.load(status.STATUS / "reviews/29.244.json"); self.assertTrue(d["7.2.2.1"]["rules"]["T.r"]["match"]); self.assertEqual((d["7.2.2.2"]["rules"], d["7.2.2.2"]["failed"]), ({}, 1))
     def test_incomplete_answer(self):
         with self.assertRaisesRegex(verify.Fail, "incomplete"): review.submit(self.answer(items={}), "x")
     def test_out(self):
