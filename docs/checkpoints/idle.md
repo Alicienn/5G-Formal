@@ -73,3 +73,7 @@ Done on 2026-12-29 by one agent, not stopped by the safety filter: 77 new rules 
 
 - **A finished slice kept its readings while the next one was written**: the author only added to the vocabulary, and two readings lapsed, those of `nasIsInformedOfChanges` and `mayChooseLrSignal`, whose rules now cover clauses of this slice too. The repairs of the first slice, made at the same time, met this work in one place only.
 - Now every clause of 38.304 that asks for something has its rules. What is left before the checkpoint: 23.122, and the reading of 28 clauses: those of this slice, and those of the first one whose rules were repaired, added or widened.
+
+## Reading of the 28 clauses
+
+Protocol, written on 2026-12-29 before the reading: every clause of 38.304 whose rules are not all accepted, in 2 packets, by one new Opus 5.5 session, with one planted error in each clause. Expected at $0.12 a clause: $3 to $4.
