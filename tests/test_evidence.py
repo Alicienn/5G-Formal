@@ -160,6 +160,11 @@ class Reading(unittest.TestCase):
         for _ in range(30): bad = review.visible(review.plant(self.own)); self.assertNotEqual(bad, review.visible(self.own)); self.assertNotIn("≠", bad)
         self.assertNotIn("respected", bad); self.assertIn("watch", bad)
         self.assertIn("¬ (m.ok)", review.plant("abbrev r : Rule Msg where\n  applies _ := P\n  demands m := m.ok\n"))
+    def test_new_warnings_are_refused(self):
+        w = lambda f, n: "".join(f"warning: {f}:{i}:4: This simp argument is unused:\n  x\n" for i in range(1, n + 1)); f, n = next(iter(verify.OLD_WARNINGS.items()))
+        verify.warned("Build completed successfully\n" + w(f, n) + "warning: FiveG/New.lean:3:4: declaration uses `sorry`\n")
+        with self.assertRaisesRegex(verify.Fail, f"{n + 1} Lean warnings, {n} allowed"): verify.warned(w(f, n + 1))
+        with self.assertRaisesRegex(verify.Fail, "FiveG/New.lean: 1 Lean warnings, 0 allowed. The first: line 1, This simp"): verify.warned(w("FiveG/New.lean", 1))
     def test_error_goes_in_the_demand(self):
         rule = "abbrev r : Rule Msg where\n  applies m := m.side = false ∧ m.size = 3\n  demands m := m.sent = [m.pdu]\n"
         for _ in range(30): bad = review.plant(rule); self.assertIn("applies m := m.side = false ∧ m.size = 3", bad); self.assertIn("m.sent ≠ [m.pdu]", bad)

@@ -56,6 +56,19 @@ def run(root, *args, timeout=1800):
     return r.stdout
 
 
+# Lean warnings of files written before 2026-12-29, when they began to be refused. Never add a file or raise a number.
+OLD_WARNINGS = {"FiveG/NrPdcp/Pairs.lean": 537, "FiveG/Sdap/Pairs.lean": 92, "FiveG/Nas/Pairs.lean": 1}
+
+
+def warned(out):
+    """Refuse the Lean warnings that a successful build prints and nobody would see. Lake prints them again when nothing has to be rebuilt.
+    `sorry` is left out: it makes a rule that is not proved, which the evidence says."""
+    found = {}
+    for f, l, w in re.findall(r"^warning: (FiveG[^:\n]*\.lean):(\d+):\d+: (.*)", out.replace("\\", "/"), re.M):
+        if "sorry" not in w: found.setdefault(f, []).append(f"line {l}, {w}")
+    if new := [f"{f}: {len(w)} Lean warnings, {OLD_WARNINGS.get(f, 0)} allowed. The first: {w[0]}" for f, w in sorted(found.items()) if len(w) > OLD_WARNINGS.get(f, 0)]: raise Fail("\n".join(new))
+
+
 def lint(root):
     for p in library(root):
         raw = p.read_text(encoding="utf-8")
@@ -162,7 +175,7 @@ def catalogue(root, rows, clauses=None):
 def evidence(root=ROOT, clauses=None, objs=None, coh=None):
     """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing. `objs` receives the catalogue."""
     objs = {} if objs is None else objs; extra = []
-    lint(root); run(root, "lake", "build"); mods = [module(root, p) for p in library(root)]; caps = captures(root)
+    lint(root); warned(run(root, "lake", "build")); mods = [module(root, p) for p in library(root)]; caps = captures(root)
     if not mods:
         if coh is not None: import coherence; coh.update(coherence.EMPTY)
         return {}
