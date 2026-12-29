@@ -57,18 +57,44 @@ abbrev ssbsOtherwise : Rule (IdleDeed [measuresAllSsbs, usesOrdinarySsbList]) wh
   broken_ok := by decide +kernel
 def ssbsOtherwise.watch : Watch ssbsOtherwise where read := occasions [measuresAllSsbs, usesOrdinarySsbList]
 
-/-- The UE determines its mobility state if TCRmax, NCR_H, NCR_M, TCRmaxHyst and cellEquivalentSize are broadcast for the serving cell. -/
+/-- The UE determines its mobility state if TCRmax, NCR_H, NCR_M, TCRmaxHyst and cellEquivalentSize are broadcast for the serving cell, and only then. -/
 abbrev mobilityIsDetermined : Rule (IdleDeed [determinesMobility]) where
   sources := [⟨"38.304", "5.2.4.3.0"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is mobilityParametersBroadcast
-  demands x := x.done = true
+  applies _ := True
+  demands x := x.done = true ↔ x.is mobilityParametersBroadcast
   respected := { deed := determinesMobility, known := [mobilityParametersBroadcast] }
-  broken := { deed := determinesMobility, done := false, known := [mobilityParametersBroadcast] }
+  broken := { deed := determinesMobility }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mobilityIsDetermined.watch : Watch mobilityIsDetermined where read := occasions [determinesMobility]
+
+/-- absThreshSS-BlocksConsolidation and nrofSS-BlocksToAverage are read from the serving cell: those of SIB2 for the serving frequency, those of SIB4 for the corresponding inter-frequency. -/
+abbrev beamParametersOfTheFrequency : Rule (IdleDeed [beamParametersFromSib2, beamParametersFromSib4]) where
+  sources := [⟨"38.304", "5.2.4.7.0"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.done = true ∧ (x.is aboutIntraFrequency ∨ x.is aboutInterFrequency)
+  demands x := if x.deed = beamParametersFromSib2 then x.is aboutIntraFrequency else x.is aboutInterFrequency
+  respected := { deed := beamParametersFromSib2, known := [aboutIntraFrequency] }
+  broken := { deed := beamParametersFromSib2, known := [aboutInterFrequency] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def beamParametersOfTheFrequency.watch : Watch beamParametersOfTheFrequency where read := occasions [beamParametersFromSib2, beamParametersFromSib4]
+
+/-- To support manual CAG selection, the UE reports the available CAG-IDs with their PLMNs when NAS requests it. What the report says of each is in `manualSelectionReport`. -/
+abbrev reportsCagsOnRequest : Rule (IdleDeed [reportsAvailableCags]) where
+  sources := [⟨"38.304", "5.1.1.2"⟩, ⟨"38.304", "4.1"⟩]
+  strength := .must
+  actors := ["AS"]
+  applies x := x.is cagsRequested ∧ x.is cagsFound
+  demands x := x.done = true
+  respected := { deed := reportsAvailableCags, known := [cagsRequested, cagsFound] }
+  broken := { deed := reportsAvailableCags, done := false, known := [cagsRequested, cagsFound] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def reportsCagsOnRequest.watch : Watch reportsCagsOnRequest where read := occasions [reportsAvailableCags]
 
 /-- If the UE supports LR measurements based on LP-SS and on SSB, and thresholds are configured for both, it may choose either for the criteria of relaxation and offloading. -/
 abbrev mayChooseLrSignal : Rule (IdleDeed [usesLpSs, usesSsbOnLr]) where
@@ -109,7 +135,7 @@ abbrev usesLrWhenRelaxed : Rule (IdleDeed [lowMobilityOnMr, lowMobilityOnLr]) wh
   broken_ok := by decide +kernel
 def usesLrWhenRelaxed.watch : Watch usesLrWhenRelaxed where read := occasions [lowMobilityOnMr, lowMobilityOnLr]
 
-/-- One UE for each rule above, in the same order: an occasion for the rule, and what the UE makes of it. -/
+/-- One UE for each rule above: an occasion for the rule, and what the UE makes of it. -/
 def measurementOptionsScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, supportsTimeBasedMeasurement), (.fact, tServicePresent), (.deed, measuresBeforeTService)] ++
   story 5 "ue 2" [(.fact, isUe), (.fact, supportsRelaxedMeasurement), (.fact, relaxedMeasurementPresent), (.deed, relaxesAs5249)] ++
@@ -118,12 +144,15 @@ def measurementOptionsScenario : List Event :=
   story 19 "ue 5" [(.fact, isUe), (.fact, mobilityParametersBroadcast), (.deed, determinesMobility)] ++
   story 22 "ue 6" [(.fact, isUe), (.fact, bothTypesConfigured), (.deed, usesLpSs)] ++
   story 25 "ue 7" [(.fact, isUe), (.deed, lowMobilityOnMr)] ++
-  story 27 "ue 8" [(.fact, isUe), (.fact, relaxationEntryFulfilled), (.fact, lrAvailable), (.deed, lowMobilityOnLr)]
+  story 27 "ue 8" [(.fact, isUe), (.fact, relaxationEntryFulfilled), (.fact, lrAvailable), (.deed, lowMobilityOnLr)] ++
+  story 31 "ue 9" [(.fact, isUe), (.fact, aboutInterFrequency), (.deed, beamParametersFromSib4)] ++
+  story 34 "ue 10" [(.fact, isUe), (.fact, cagsFound), (.cause, cagsRequested), (.deed, reportsAvailableCags)]
 
 def measurementOptionsSubject : Subject where
   title := "38.304: options and duties in measurements"
   members := [⟨measuresBeforeEndOfService.watch⟩, ⟨mayRelaxOrOffload.watch⟩, ⟨mayPrioritizeListedSsbs.watch⟩, ⟨ssbsOtherwise.watch⟩,
-    ⟨mobilityIsDetermined.watch⟩, ⟨mayChooseLrSignal.watch⟩, ⟨mayChooseMrOrLr.watch⟩, ⟨usesLrWhenRelaxed.watch⟩]
+    ⟨mobilityIsDetermined.watch⟩, ⟨mayChooseLrSignal.watch⟩, ⟨mayChooseMrOrLr.watch⟩, ⟨usesLrWhenRelaxed.watch⟩, ⟨beamParametersOfTheFrequency.watch⟩,
+    ⟨reportsCagsOnRequest.watch⟩]
   scenario := measurementOptionsScenario
   together := Or.inr (by decide +kernel)
 

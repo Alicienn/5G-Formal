@@ -7,18 +7,18 @@ open FiveG.Nas
 
 /-! ## Where priorities come from -/
 
-/-- Absolute priorities may be provided to the UE in system information, in the RRCRelease message, or by inheriting them from another RAT. -/
-abbrev prioritiesMayBeGiven : Rule (IdleDeed [priorityFromSystemInformation, priorityFromRelease, priorityFromOtherRat]) where
+/-- The network may provide absolute priorities to the UE in system information or in the RRCRelease message. The third way, inheriting them from another RAT, is in `inheritsFromOtherRat`. -/
+abbrev prioritiesMayBeGiven : Rule (IdleDeed [givesPrioritiesInSystemInformation, givesPrioritiesInRelease]) where
   sources := [⟨"38.304", "5.2.4.1"⟩]
   strength := .may
-  actors := ["UE"]
-  applies x := (x.deed ∈ [priorityFromSystemInformation, priorityFromRelease]) ∨ ((x.deed = priorityFromOtherRat) ∧ x.is ratReselected)
+  actors := ["NG-RAN node"]
+  applies _ := True
   demands x := x.done = true
-  respected := { deed := priorityFromSystemInformation }
-  broken := { deed := priorityFromSystemInformation, done := false }
+  respected := { deed := givesPrioritiesInSystemInformation }
+  broken := { deed := givesPrioritiesInRelease, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def prioritiesMayBeGiven.watch : Watch prioritiesMayBeGiven where read := occasions [priorityFromSystemInformation, priorityFromRelease, priorityFromOtherRat]
+def prioritiesMayBeGiven.watch : Watch prioritiesMayBeGiven where read := occasions [givesPrioritiesInSystemInformation, givesPrioritiesInRelease]
 
 /-- System information may list a frequency without a priority. -/
 abbrev frequencyWithoutPriority : Rule (IdleDeed [listsWithoutPriority]) where
@@ -230,15 +230,15 @@ abbrev mobileIabIsIdentified : Rule (IdleDeed [identifiesMobileIab]) where
   broken_ok := by decide +kernel
 def mobileIabIsIdentified.watch : Watch mobileIabIsIdentified where read := occasions [identifiesMobileIab]
 
-/-- The UE may narrow its search for mobile-IAB cells by mobileIAB-CellList, if it is broadcast in SIB4. -/
+/-- A UE on a vehicle with a mobile-IAB cell may narrow its search for mobile-IAB cells by mobileIAB-CellList, if it is broadcast in SIB4. -/
 abbrev mayNarrowToMobileIab : Rule (IdleDeed [narrowsToMobileIabList]) where
   sources := [⟨"38.304", "5.2.4.1"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := x.is mobileIabListBroadcast
+  applies x := x.is vehicleUe ∧ x.is mobileIabListBroadcast
   demands x := x.done = true
-  respected := { deed := narrowsToMobileIabList, known := [mobileIabListBroadcast] }
-  broken := { deed := narrowsToMobileIabList, done := false, known := [mobileIabListBroadcast] }
+  respected := { deed := narrowsToMobileIabList, known := [vehicleUe, mobileIabListBroadcast] }
+  broken := { deed := narrowsToMobileIabList, done := false, known := [vehicleUe, mobileIabListBroadcast] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayNarrowToMobileIab.watch : Watch mayNarrowToMobileIab where read := occasions [narrowsToMobileIabList]
@@ -353,7 +353,7 @@ def criteriaCheckedAgain.watch : Watch criteriaCheckedAgain where read := occasi
 
 /-- One UE for each rule above, in the same order: an occasion for the rule, and what the UE makes of it. -/
 def prioritiesScenario : List Event :=
-  story 1 "ue 1" [(.fact, isUe), (.deed, priorityFromSystemInformation)] ++
+  story 1 "ue 1" [(.fact, isUe), (.deed, givesPrioritiesInSystemInformation)] ++
   story 3 "ue 2" [(.fact, isUe), (.deed, listsWithoutPriority)] ++
   story 5 "ue 3" [(.fact, isUe), (.fact, dedicatedGiven), (.omission, priorityFromSystemInformation)] ++
   story 8 "ue 4" [(.fact, isUe), (.fact, supportsSliceReselection), (.fact, slicesReceived), (.fact, campedNormally), (.deed, slicePriorities)] ++
@@ -370,7 +370,7 @@ def prioritiesScenario : List Event :=
   story 49 "ue 15" [(.fact, isUe), (.fact, aerialUe), (.fact, uavPrioritized), (.deed, considersFrequency highest)] ++
   story 53 "ue 16" [(.fact, isUe), (.fact, sharedSpectrum), (.fact, bestNotCandidate), (.fact, secondAlsoUnsuitable), (.deed, considersFrequency lowest)] ++
   story 58 "ue 17" [(.fact, isUe), (.fact, mobileIabInSib1), (.deed, identifiesMobileIab)] ++
-  story 61 "ue 18" [(.fact, isUe), (.fact, mobileIabListBroadcast), (.deed, narrowsToMobileIabList)] ++
+  story 90 "ue 18" [(.fact, isUe), (.fact, vehicleUe), (.fact, mobileIabListBroadcast), (.deed, narrowsToMobileIabList)] ++
   story 64 "ue 19" [(.fact, isUe), (.fact, excludeListed), (.omission, considersCandidate)] ++
   story 67 "ue 20" [(.fact, isUe), (.cause, bestCellFound), (.deed, checksAccessRestriction)] ++
   story 70 "ue 21" [(.fact, isUe), (.cause, bestCellChanges), (.deed, removesBestCellLimitation)] ++

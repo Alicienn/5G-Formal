@@ -120,7 +120,7 @@ abbrev cellStatusFollowsFields : Rule StatusTaken where
 def cellStatusFollowsFields.watch : Watch cellStatusFollowsFields where
   read := observe fun s => if s.judged? "treats the cell as" then ((s.before.cell (Gtpu.unpack s.act.about)).map fun c => (⟨s.act.value, s.saying == .deed, s.before.status c⟩ : StatusTaken)).toList else []
 
-/-- The UE takes a cell as reserved, or as not reserved. `operatorUse`: cellReservedForOperatorUse is "reserved" for a PLMN or SNPN of the cell. `otherUse`, `futureUse`: the field is "true".
+/-- The UE takes a cell as reserved, or as not reserved. `operatorUse`: cellReservedForOperatorUse is "reserved" for the registered or the selected PLMN or SNPN: the field is one for each network of the cell, and 5.3.1 asks for that of these two. `otherUse`, `futureUse`: the field is "true".
 From: 38.304 4.5, 38.304 5.3.1 -/
 structure ReservedTaken where
   operatorUse : Bool := false
@@ -129,7 +129,7 @@ structure ReservedTaken where
   taken : Bool := true
 deriving DecidableEq
 
-/-- A cell is reserved if, and only if, the system information indicates it. -/
+/-- A cell is reserved if, and only if, the system information indicates it; for operator use, for the registered or the selected PLMN or SNPN of the UE. -/
 abbrev reservedAsIndicated : Rule ReservedTaken where
   sources := [⟨"38.304", "4.5"⟩]
   strength := .must
@@ -142,7 +142,7 @@ abbrev reservedAsIndicated : Rule ReservedTaken where
   broken_ok := by decide +kernel
 def reservedAsIndicated.watch : Watch reservedAsIndicated where
   read := observe fun s => if s.judged? "takes the cell as" && s.act.name == reserved then ((s.before.cell (Gtpu.unpack s.act.about)).map fun c =>
-    (⟨c.networks.any (·.reserved), c.parameters.lookup "cellReservedForOtherUse" == some 1, c.parameters.lookup "cellReservedForFutureUse" == some 1, s.saying == .deed⟩ : ReservedTaken)).toList else []
+    (⟨(s.before.inLists c).any fun x => x.networks.any fun n => n.reserved && (x.lists.selected == some n.network || x.lists.registered == some n.network), c.parameters.lookup "cellReservedForOtherUse" == some 1, c.parameters.lookup "cellReservedForFutureUse" == some 1, s.saying == .deed⟩ : ReservedTaken)).toList else []
 
 /-! ## What a barred cell excludes -/
 
