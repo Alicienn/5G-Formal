@@ -1,4 +1,4 @@
-"""Build dashboard/index.html from status/ only: no specification text, no network, no model call.
+"""Build dashboard/index.html from status/ and problems/ only: no specification text, no network, no model call.
 
     python tools/dashboard.py [--check]
     python tools/dashboard.py --public FILE --commit SHA --date DATE     the page for GitHub Pages, which anyone can open:
@@ -12,7 +12,7 @@ from status import ROOT, STATUS, load
 def page(public=False, made=""):
     ix = load(STATUS / "index.json"); co = load(STATUS / "coherence.json", {"subjects": {}, "loose": []}); url = {s["ts"]: s["url"] for s in load(ROOT / "specs/sources.json")}
     work = lambda r: [[*w[:3], [f"{len(w[3])} demands"] if public and w[3] else w[3]] for w in r.get("work", [])]
-    data = {"made": made, "rules": ix["rules"], "later": ix["later"], "loose": len(co["loose"]), "subjects": [[s["title"], len(s["rules"]), s["level"], len(s["open"]), [c[:2] for c in s["conflicts"]]] for s in co["subjects"].values()], "detail": {r["ts"]: {"out": r.get("why", ""), "clauses": work(r)} for r in ix["specs"] if "work" in r or "why" in r},
+    data = {"made": made, "problems": load(ROOT / "problems/problems.json", []), "rules": ix["rules"], "later": ix["later"], "loose": len(co["loose"]), "subjects": [[s["title"], len(s["rules"]), s["level"], len(s["open"]), [c[:2] for c in s["conflicts"]]] for s in co["subjects"].values()], "detail": {r["ts"]: {"out": r.get("why", ""), "clauses": work(r)} for r in ix["specs"] if "work" in r or "why" in r},
             "specs": [[r["ts"], r["title"], r["version"], r["area"], r["status"], r["confirmed"], r["checked"], r["written"], r["todo"], r["out"], r["words"], r["tables"], r["figures"], url[r["ts"]]] for r in ix["specs"]]}
     return (ROOT / "dashboard/template.html").read_text(encoding="utf-8").replace("/*DATA*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 

@@ -18,6 +18,7 @@ Without it you can read and build the library and check the statuses; reading a 
 | `specs/sources.json` | address, size and SHA-256 of every original |
 | `FiveG/` | the Lean library |
 | `captures/` | real traffic, the rules are held against it |
+| `problems/problems.json` | the problems found in the text of the specifications |
 | `status/index.json` | the status of the 684 specifications, computed |
 | `status/evidence.json` | what the programs found about each rule |
 | `status/objects.json` | the catalogue of Lean objects |
@@ -127,6 +128,17 @@ What this does not guarantee:
 - The reader is a model or a person, and can be wrong. The planted error shows that they read, not that they are right.
 - Nothing proves that the reader is not the author, or that a review file was not edited by hand. Git history shows who changed what.
 - A capture shows what one piece of software does. It can contradict a rule; it cannot prove that the rule says what 3GPP meant.
+
+## Problems in the text
+
+`problems/problems.json` lists the places where a specification, or a conformance test, contradicts itself, can be read in two ways, says nothing or cites wrongly. The page shows it with filters.
+
+```
+python tools/problems.py list 38.322     a short list to read
+python tools/problems.py check           the form, the clauses, the rules and the words quoted
+```
+
+`confirmed` means that one other agent read the clauses and agrees. It is not the opinion of 3GPP, and a later version may have settled the point.
 
 ## Captures
 

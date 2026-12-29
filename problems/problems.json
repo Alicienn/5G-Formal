@@ -1,0 +1,3915 @@
+[
+ {
+  "id": "23.040/1",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.040 3.3.2",
+   "29.338 5.3.3.9"
+  ],
+  "problem": "Table 1a says some reasons for absence can be combined, while the S6c diagnostic AVP is a single Unsigned32 with no stated way to carry a combination.",
+  "quotes": [
+   [
+    "23.040 3.3.2",
+    "can be combined with all 'GPRS' reasons and vice-versa"
+   ]
+  ],
+  "reading": "The rule accepts one value from 0 to 13 in the AVP.",
+  "rules": [
+   "FiveG.S6c.diagnosticIsDefined"
+  ],
+  "found_by": "author, 29.338",
+  "check": "rejected",
+  "why": "29.338 carries one diagnostic per serving node in separate AVPs (5.3.3.9 for the MME, 5.3.3.10 for the MSC, 5.3.3.11 for the SGSN), so no single AVP ever has to hold a combination of reasons."
+ },
+ {
+  "id": "24.501/1",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.1",
+   "24.501 5.5.1.2.4",
+   "24.501 5.5.1.3.4"
+  ],
+  "problem": "The general clause on de-registration says the AMF shall provide a non-3GPP de-registration timer but not when or in which message.",
+  "quotes": [
+   [
+    "24.501 5.5.2.1",
+    "The AMF shall provide the UE with a non-3GPP de-registration timer."
+   ]
+  ],
+  "reading": "A rule requires the AMF to provide the timer at some point.",
+  "rules": [
+   "FiveG.Nas.providesTimer"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.5.1.2.4 and 5.5.1.3.4 say when: the AMF includes the Non-3GPP de-registration timer value IE in REGISTRATION ACCEPT when the request came over non-3GPP access, and the UE uses that value."
+ },
+ {
+  "id": "24.501/2",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.2.1",
+   "24.501 10.2"
+  ],
+  "problem": "When a UE without a valid 5G-GUTI de-registers because its USIM was removed and T3519 is not running, neither SUCI case applies, so the identity to send seemed unspecified.",
+  "quotes": [
+   [
+    "24.501 5.5.2.2.1",
+    "the UE shall populate the 5GS mobile identity IE with its PEI"
+   ]
+  ],
+  "reading": "Rules choose GUTI, fresh SUCI, stored SUCI or PEI by these conditions.",
+  "rules": [
+   "FiveG.Nas.identifiesByPei",
+   "FiveG.Nas.generatesFreshSuci",
+   "FiveG.Nas.noFreshSuciOtherwise"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "Without T3519 there is no stored SUCI (table 10.2: T3519 runs from sending a fresh SUCI and its stop deletes the stored SUCI) and case a) forbids a fresh one, so the UE has no valid SUCI and the PEI paragraph of 5.5.2.2.1 applies."
+ },
+ {
+  "id": "24.501/3",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.2.2.1",
+   "24.501 10.2"
+  ],
+  "problem": "With T3519 running and no valid SUCI, both the stored-SUCI case and the PEI fallback would seem to apply.",
+  "quotes": [
+   [
+    "24.501 5.5.2.2.1",
+    "if timer T3519 is running, send a DEREGISTRATION REQUEST message with the stored SUCI"
+   ]
+  ],
+  "reading": "Rules send the stored SUCI while T3519 runs and the PEI otherwise.",
+  "rules": [
+   "FiveG.Nas.identifiesByStoredSuci",
+   "FiveG.Nas.identifiesByPei"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "Table 10.2 ties T3519 to a stored SUCI: it starts when a fresh SUCI is sent and on stop or expiry the stored SUCI is deleted, so a running T3519 always comes with a stored SUCI and the two cases cannot meet."
+ },
+ {
+  "id": "24.501/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.2.1",
+   "24.501 5.1.3.2.1.2.5",
+   "24.501 5.1.3.1"
+  ],
+  "problem": "After the sentence on T3521, which excludes switch-off, the UE enters DEREGISTERED-INITIATED in a separate sentence; it seemed unclear whether this also holds at switch-off and for which access.",
+  "quotes": [
+   [
+    "24.501 5.5.2.2.1",
+    "The UE shall enter the state 5GMM-DEREGISTERED-INITIATED."
+   ]
+  ],
+  "reading": "A rule makes the UE enter DEREGISTERED-INITIATED when it is not switching off.",
+  "rules": [
+   "FiveG.Nas.entersDeregisteredInitiated"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.1.3.2.1.2.5 defines the state as waiting for a response from the network, which a switch-off never gets, and 5.1.3.1 says states are kept per access type, so the state is for the access(es) being de-registered."
+ },
+ {
+  "id": "24.501/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.2.7",
+   "24.501 5.5.2.2.2"
+  ],
+  "problem": "In cases a) to d) the AMF answers a UE's de-registration with its own DEREGISTRATION REQUEST carrying a cause, but nothing says this replaces the DEREGISTRATION ACCEPT that 5.5.2.2.2 requires for every request not due to switch-off. The AMF may send both, or only its own request.",
+  "quotes": [
+   [
+    "24.501 5.5.2.2.7",
+    "the network shall initiate the de-registration procedure"
+   ],
+   [
+    "24.501 5.5.2.2.2",
+    "the AMF shall send a DEREGISTRATION ACCEPT message to the UE"
+   ]
+  ],
+  "reading": "The rules require both the ACCEPT and the AMF's own request.",
+  "rules": [
+   "FiveG.Nas.acceptsDeregistration",
+   "FiveG.Nas.answersTemporarilyNotAuthorized",
+   "FiveG.Nas.answersPermanentlyNotAuthorized",
+   "FiveG.Nas.answersCagNotAuthorized",
+   "FiveG.Nas.answersCagCellsOnly"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.5.2.2.7 a) to d) only add the network-initiated procedure and say nothing of the ACCEPT, while 5.5.2.2.2 demands it without exception, so whether the AMF also accepts is open."
+ },
+ {
+  "id": "24.501/6",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.2.2.6"
+  ],
+  "problem": "Items f) and g) of the abnormal cases are garbled: f) opens with \"If that\", and item 1) of both lists the exceptions (USIM removal, switch-off, Tsor-cm) without the commas and \"or\" that make them a list of exclusions.",
+  "quotes": [
+   [
+    "24.501 5.5.2.2.6",
+    "If that the current TAI is not in the stored TAI list"
+   ],
+   [
+    "24.501 5.5.2.2.6",
+    "other than removal of the USIM the UE is to be switched off"
+   ]
+  ],
+  "reading": "Rules abort and re-register, or de-register locally, by the cause of the de-registration.",
+  "rules": [
+   "FiveG.Nas.taiChangeAborts",
+   "FiveG.Nas.taiChangeLeavesLocally",
+   "FiveG.Nas.failureElsewhereAborts",
+   "FiveG.Nas.failureElsewhereLeavesLocally"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The words in f) and g) are as reported; item 2) of each list names the same three cases positively, so the intended split can still be read."
+ },
+ {
+  "id": "24.501/7",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.2.6",
+   "24.501 5.5.2.2.3",
+   "24.501 5.5.2.2.4"
+  ],
+  "problem": "The UE's end state is given only for normal de-registration and for disabling 5GS services. A de-registration of type switch-off is also used for USIM removal, where the UE stays on, and no state is given after a lower layer failure or after completion in that case.",
+  "quotes": [
+   [
+    "24.501 5.5.2.2.6",
+    "\"normal de-registration\" was requested for reasons other than disabling of 5GS services"
+   ]
+  ],
+  "reading": "Rules give NULL or DEREGISTERED after a connection loss, and nothing for switch-off.",
+  "rules": [
+   "FiveG.Nas.connectionLossEntersDeregistered",
+   "FiveG.Nas.connectionLossEntersNull"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.5.2.2.6 a) 1) and 2) and the state paragraphs of 5.5.2.2.3 and 5.5.2.2.4 all exclude switch-off, and 5.5.2.1 makes USIM removal use switch-off, so a UE that stays on has no stated main state."
+ },
+ {
+  "id": "24.501/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.1"
+  ],
+  "problem": "The per-S-NSSAI back-off timer for slice admission control was read as optional for the network.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.1",
+    "the network may include a back-off timer value for each S-NSSAI"
+   ]
+  ],
+  "reading": "A rule lets the network include the back-off timer.",
+  "rules": [
+   "FiveG.Nas.mayGiveBackOff"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.5.2.3.1 says \"may include\", a plain permission, and 5.5.2.3.2 says exactly how the UE starts T3526 with or without a received value."
+ },
+ {
+  "id": "24.501/9",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.1",
+   "24.301 9.9.3.3A"
+  ],
+  "problem": "When the AMF marks as restricted the access technology of the NG-RAN cell carrying the request, it seemed unclear which bit a satellite NG-RAN cell maps to.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.1",
+    "the access technology of the NG-RAN cell on which the DEREGISTRATION REQUEST message is sent"
+   ]
+  ],
+  "reading": "Rules set the satellite NG-RAN bit for a satellite cell and the NG-RAN bit otherwise.",
+  "rules": [
+   "FiveG.Nas.updatesUtilization",
+   "FiveG.Nas.updatesUtilizationBySatellite"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The IE coding in 24.301 9.9.3.3A, to which 24.501 9.11.3.110 points, has separate NG-RAN and Sat-NG-RAN bits, so a satellite cell's access technology is satellite NG-RAN."
+ },
+ {
+  "id": "24.501/10",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "For cause #62 the UE is told to enter DEREGISTERED.NORMAL-SERVICE or PLMN-SEARCH, but later in the same cause, when every default S-NSSAI is rejected and one of them for the registration area, it must enter LIMITED-SERVICE. Nothing says which wins.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "enter state 5GMM-DEREGISTERED.NORMAL-SERVICE or 5GMM-DEREGISTERED.PLMN-SEARCH"
+   ]
+  ],
+  "reading": "The general state rule exempts the registration-area case instead of reporting a clash.",
+  "rules": [
+   "FiveG.Nas.noSlicesState",
+   "FiveG.Nas.noSlicesArea"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In #62 of 5.5.2.3.2 the first paragraph allows only NORMAL-SERVICE or PLMN-SEARCH, and items 2) i) and ii) require LIMITED-SERVICE, with no word making one an exception to the other."
+ },
+ {
+  "id": "24.501/11",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.2.3.2",
+   "24.501 4.6.2.2"
+  ],
+  "problem": "The UE stores the rejected NSSAI received in the DEREGISTRATION REQUEST, then deletes the rejected NSSAI when it sends the ACCEPT; this seemed to undo the storage.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "Upon sending a DEREGISTRATION ACCEPT message, the UE shall delete the rejected NSSAI"
+   ]
+  ],
+  "reading": "Rules store each kind of rejected NSSAI and delete it on sending the ACCEPT.",
+  "rules": [
+   "FiveG.Nas.deletesRejectedNssai",
+   "FiveG.Nas.storesRejectedForArea"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The deletion is \"as specified in clause 4.6.2.2\", which on de-registration deletes only the rejected NSSAI for the current registration area of that access, and that removal is one of the end conditions the storing sentence itself lists."
+ },
+ {
+  "id": "24.501/12",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "For #62, when every default S-NSSAI is rejected and one of them for the registration area, the text gives the state and the cell search only for a UE in SNPN mode or for a UE that did not get the Forbidden TAI(s) for roaming IE. A PLMN UE that got the IE has no stated state or cell search.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "is not included in the DEREGISTRATION REQUEST message, the UE shall store the TAI(s) belonging"
+   ]
+  ],
+  "reading": "Rules cover only the two cases the text names.",
+  "rules": [
+   "FiveG.Nas.noSlicesArea",
+   "FiveG.Nas.noSlicesAreaTais"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Items 2) i) and ii) of #62 cover a non-SNPN UE without the IE and a UE in SNPN mode; the satellite paragraph stores the received TAIs but gives no state, so the third case is silent."
+ },
+ {
+  "id": "24.501/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "Under causes #3, #6 and #7, the sentence starting \"Additionally\" makes the USIM invalid for the current SNPN, and it is unclear which of the preceding SNPN conditions it inherits. Also only #7 excludes a UE registered for onboarding from the credentials-holder case, while #3 and #6 do not.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "Additionally, if EAP based primary authentication and key agreement procedure using EAP-AKA'"
+   ]
+  ],
+  "reading": "Rules make the USIM invalid for the SNPN whenever such authentication was performed.",
+  "rules": [
+   "FiveG.Nas.illegalUsimInSnpn",
+   "FiveG.Nas.illegalEntryFor3gpp",
+   "FiveG.Nas.noServicesUsimInSnpn",
+   "FiveG.Nas.noServicesEntryFor3gpp"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In #3/#6 the credentials-holder sentence has no onboarding condition while the same sentence in #7 has \"is not registered for onboarding\", and the \"Additionally\" sentence after it can attach to either SNPN sentence or to both."
+ },
+ {
+  "id": "24.501/14",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "For #12 and #13, the \"Otherwise\" branch, meant for a UE in SNPN mode, also catches a UE outside SNPN mode that received the Forbidden TAI(s) IE. For that UE it speaks of the current SNPN, which it does not have, so whether it stores the current TAI is unclear.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "Otherwise, the UE shall store the current TAI in the list of"
+   ]
+  ],
+  "reading": "Rules apply the Otherwise branch to a UE in SNPN mode only.",
+  "rules": [
+   "FiveG.Nas.noAreaStoresTai",
+   "FiveG.Nas.noAreaStoresTaiOfSnpn",
+   "FiveG.Nas.noRoamingStoresTai",
+   "FiveG.Nas.noRoamingStoresTaiOfSnpn"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The condition before \"Otherwise\" in #12 and #13 is a conjunction of not in SNPN mode and IE absent, so its negation includes a PLMN UE with the IE, for which an SNPN list cannot apply."
+ },
+ {
+  "id": "24.501/15",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "In cause #36 for a UE in SNPN mode, the sentence on where to store the SNPN identity is garbled, with repeated phrases, so it is unclear which list and which entry receive it. The clause also cites 5.3.19a.1 for 5.3.19A.1.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "the selected PLMN subscription or the selected PLMN subscription or in the"
+   ],
+   [
+    "24.501 5.5.2.3.2",
+    "proceed as described in clause 5.3.19a.1"
+   ]
+  ],
+  "reading": "Rules store in the temporarily forbidden lists as the later sentences of #36 and the parallel text of #74 suggest.",
+  "rules": [
+   "FiveG.Nas.noIabList",
+   "FiveG.Nas.noIabListLocalized",
+   "FiveG.Nas.noIabListOnboarding",
+   "FiveG.Nas.noIabListPlain"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Item 2) i) of #36 repeats \"for 3GPP access\" and \"the selected PLMN subscription\" and mixes the localized and onboarding lists in one clause; it does not parse as one instruction."
+ },
+ {
+  "id": "24.501/16",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "For #76 from a CAG cell, the state to enter is given under \"In addition\" after the \"Otherwise\" branch, so it is unclear whether a UE that received a new CAG information list also applies items i) to iii). Items i) and iii) also overlap when there is no entry for the PLMN, although both lead to LIMITED-SERVICE.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "In the case the \"allowed CAG list\" for the current PLMN only contains a range"
+   ]
+  ],
+  "reading": "Rules apply the state items after both branches.",
+  "rules": [
+   "FiveG.Nas.noCagCell",
+   "FiveG.Nas.noCagCellPlmn",
+   "FiveG.Nas.noCagReplaces",
+   "FiveG.Nas.noCagForgetsCell"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In #76 item 1), \"In addition\" sits inside the paragraph of \"Otherwise\", and the branch with a received list has no state of its own, so the two readings give a UE with or without a stated state."
+ },
+ {
+  "id": "24.501/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "For #72 it seemed unclear which parameters are per access, and the move to PLMN-SEARCH is optional.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "As an implementation option, if the UE is not currently registered over 3GPP access"
+   ]
+  ],
+  "reading": "Rules handle the non-3GPP parameters and allow the PLMN search.",
+  "rules": [
+   "FiveG.Nas.noNon3gppStatus",
+   "FiveG.Nas.noNon3gppSearch"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "NOTE 4 in #72 says states, parameters and registration status are managed per access type, the deletions are said \"for non-3GPP access\", and the PLMN search is plainly an implementation option."
+ },
+ {
+  "id": "24.501/18",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "Cause #74 is only for a UE in SNPN mode on an SNPN cell, and only a cell not belonging to an SNPN makes it abnormal. A UE outside SNPN mode that gets #74 on a cell that also belongs to an SNPN falls in neither case.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "5GMM cause #74 received from a cell not belonging to an SNPN is considered"
+   ]
+  ],
+  "reading": "Rules treat #74 only for a UE in SNPN mode.",
+  "rules": [
+   "FiveG.Nas.snpnForNowStatus",
+   "FiveG.Nas.snpnForNowList"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "#74 in 5.5.2.3.2 gives two conditions for applicability and one for abnormality, and 5.5.2.3.4 b) sends there only the cases \"considered as abnormal\", so the remaining case has no behaviour."
+ },
+ {
+  "id": "24.501/19",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "When re-registration is required for both accesses and a Tsor-cm timer has stopped, the UE seeks a higher priority PLMN on 3GPP access, but nothing is said about registering again over non-3GPP access.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "otherwise initiate an initial registration over both 3GPP access and non-3GPP access"
+   ]
+  ],
+  "reading": "Rules require the higher priority search, or the initial registration over both.",
+  "rules": [
+   "FiveG.Nas.seeksHigherPriority",
+   "FiveG.Nas.reregisters"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In the third paragraph of 5.5.2.3.2 the Tsor-cm branch mentions 3GPP access only and the non-3GPP registration sits in the \"otherwise\" branch, so in the Tsor-cm case non-3GPP access is not covered."
+ },
+ {
+  "id": "24.501/20",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "It seemed unstated when MA PDU sessions with user plane on both accesses are re-established after a network de-registration of both accesses.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "For any previously established MA PDU sessions the UE should also re-establish"
+   ]
+  ],
+  "reading": "A rule recommends re-establishing them.",
+  "rules": [
+   "FiveG.Nas.reestablishesMaOfBoth"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The paragraph for both accesses with re-registration required says the UE should re-establish the MA PDU session and its previous user plane resources, after the registration it starts, as for the other sessions."
+ },
+ {
+  "id": "24.501/21",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2",
+   "24.501 4.7.3"
+  ],
+  "problem": "The paragraphs for de-registration over non-3GPP access do not say that the UE leaves multicast MBS sessions, unlike those for 3GPP access.",
+  "quotes": [
+   [
+    "24.501 4.7.3",
+    "MBS does not apply for non-3GPP access"
+   ]
+  ],
+  "reading": "Rules make the UE leave multicast sessions only where the text says so.",
+  "rules": [
+   "FiveG.Nas.ueAskedLeavesMulticast"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "4.7.3 d) says MBS does not apply to non-3GPP access, so a PDU session over non-3GPP access has no multicast MBS session to leave."
+ },
+ {
+  "id": "24.501/22",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "With re-registration required, the UE stops the 5GSM back-off timers not related to congestion (and ESM ones in single-registration mode) only for de-registration over 3GPP access. The paragraph for both accesses lists only T3346, T3396, T3584 and T3585, though it includes 3GPP access.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "The UE shall stop the timer(s) T3346, T3396, T3584 and T3585, if it is running."
+   ]
+  ],
+  "reading": "Rules stop the 5GSM and ESM back-off timers for 3GPP access only.",
+  "rules": [
+   "FiveG.Nas.stops5gsmBackOff",
+   "FiveG.Nas.stopsEsmBackOff",
+   "FiveG.Nas.stopsBackOffTimers"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The first paragraph of 5.5.2.3.2 stops the 5GSM and ESM back-off timers, the third (both accesses) does not, so the same timers keep running or not depending on whether non-3GPP access is de-registered too."
+ },
+ {
+  "id": "24.501/23",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "For a rejected S-NSSAI with the maximum number of UEs reached and a deactivated back-off timer, nothing says how T3526 is started.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "received along with the S-NSSAI that is neither zero nor deactivated"
+   ]
+  ],
+  "reading": "No rule starts T3526 for a deactivated value.",
+  "rules": [
+   "FiveG.Nas.startsT3526AsReceived",
+   "FiveG.Nas.startsT3526WithOwnValue",
+   "FiveG.Nas.noT3526Otherwise"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "With a deactivated value the S-NSSAI is still added to the rejected NSSAI (only zero prevents it) and stays there until switch-off, USIM removal or removal per 4.6.2.2; not starting T3526 is the intended effect of deactivation."
+ },
+ {
+  "id": "24.501/24",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.2.3.4"
+  ],
+  "problem": "In abnormal case b), a UE supporting S1 mode \"shall\" enter ATTEMPTING-REGISTRATION, but the next paragraph lets a UE in single-registration mode, which supports S1 mode, enter DEREGISTERED to select E-UTRAN or enter PLMN-SEARCH instead.",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.4",
+    "otherwise the UE shall enter the state 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION"
+   ]
+  ],
+  "reading": "Rules allow E-UTRAN or PLMN selection and limit the state, without forcing either.",
+  "rules": [
+   "FiveG.Nas.abnormalAttempts",
+   "FiveG.Nas.abnormalAttemptsOrSearches",
+   "FiveG.Nas.abnormalSelectsEutran",
+   "FiveG.Nas.abnormalSelectsPlmn",
+   "FiveG.Nas.abnormalSingleState"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.5.2.3.4 b) gives ATTEMPTING-REGISTRATION to every UE but one not supporting S1 mode, then for single-registration mode lists two other states, with nothing saying which applies."
+ },
+ {
+  "id": "24.501/25",
+  "kind": "gap",
+  "clauses": [
+   "24.501 8.2.14.1",
+   "24.501 7.6.1"
+  ],
+  "problem": "A NOTE says AMFs of versions 17.7.0 and 17.8.0 may send the Forbidden TAI(s) IEs with IEIs 3B and 3C, without saying what the UE does with them.",
+  "quotes": [
+   [
+    "24.501 8.2.14.1",
+    "with IEI of value \"3B\" for this message"
+   ]
+  ],
+  "reading": "Rules on optional IEs tolerate IEIs 3B and 3C.",
+  "rules": [
+   "FiveG.Nas.networkRequestOptional"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "7.6.1 says the UE ignores IEs with an unknown IEI not encoded as comprehension required, which covers 3B and 3C; the NOTE only explains where such IEs come from."
+ },
+ {
+  "id": "24.501/26",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.2.3.2"
+  ],
+  "problem": "Two typing slips in the cause list: #7 doubles \"and\", and #15 says \"as defined in as specified in\".",
+  "quotes": [
+   [
+    "24.501 5.5.2.3.2",
+    "non-3GPP access and and the UE is operating in single-registration mode"
+   ],
+   [
+    "24.501 5.5.2.3.2",
+    "as defined in as specified in clause 4.2A.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.560/1",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.560 5.12.2.3.2"
+  ],
+  "problem": "An authorized source client whose request then fails falls in both branches: the error branch (\"a failure occurs\") and the 204 branch (\"is authorized\"). Which answer it gets is not said.",
+  "quotes": [
+   [
+    "24.560 5.12.2.3.2",
+    "is not authorized or a failure occurs during HTTP request processing"
+   ],
+   [
+    "24.560 5.12.2.3.2",
+    "is authorized, the AIMLE client shall respond with an HTTP \"204 No Content\""
+   ]
+  ],
+  "reading": "The rules treat a processing failure as an exception to the 204 answer.",
+  "rules": [
+   "FiveG.Aiml.answersError",
+   "FiveG.Aiml.answersNoContent"
+  ],
+  "found_by": "author, 24.560",
+  "check": "confirmed",
+  "why": "The two numbered cases of 5.12.2.3.2 are written as alternatives but overlap for an authorized source with a processing failure, and no sentence orders them."
+ },
+ {
+  "id": "24.560/2",
+  "kind": "contradiction",
+  "clauses": [
+   "24.560 5.12.2.3.2",
+   "29.122 5.2.10"
+  ],
+  "problem": "The receiving client shall answer 204 to an authorized source and an error to an unauthorized one, yet may instead answer 307 or 308 to redirect. Whether redirection may replace the 204, the error, or both is not said.",
+  "quotes": [
+   [
+    "24.560 5.12.2.3.2",
+    "the AIMLE client may respond with an HTTP \"307 Temporary Redirect\" status code"
+   ]
+  ],
+  "reading": "The rules let redirection override both the error and the 204 answer.",
+  "rules": [
+   "FiveG.Aiml.mayRedirect",
+   "FiveG.Aiml.answersNoContent",
+   "FiveG.Aiml.answersError",
+   "FiveG.Aiml.redirectGivesLocation"
+  ],
+  "found_by": "author, 24.560",
+  "check": "confirmed",
+  "why": "The redirection paragraph of 5.12.2.3.2 stands after two unconditional \"shall respond\" cases with no exception stated, so literally a redirect breaks one of them."
+ },
+ {
+  "id": "24.560/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.560 5.12.2.3.2",
+   "24.560 6.11.7.1"
+  ],
+  "problem": "The receiving client answers an \"appropriate error status code\", which the clause does not define.",
+  "quotes": [
+   [
+    "24.560 5.12.2.3.2",
+    "respond with an appropriate error status code"
+   ]
+  ],
+  "reading": "The rule asks for a code from 400 to 599, with ProblemDetails for the codes of table 5.2.6-1 of 29.122.",
+  "rules": [
+   "FiveG.Aiml.answersError"
+  ],
+  "found_by": "author, 24.560",
+  "check": "rejected",
+  "why": "The same sentence points to 6.11.7, and 6.11.7.1 makes the errors and status codes of 29.122 clause 5.2.6 and its table 5.2.6-1 apply to this API."
+ },
+ {
+  "id": "24.560/4",
+  "kind": "gap",
+  "clauses": [
+   "24.560 5.12.2.3.2",
+   "24.560 6.11.6.2.4"
+  ],
+  "problem": "The list of what the request body contains omits requestorId, which the data type makes mandatory.",
+  "quotes": [
+   [
+    "24.560 6.11.6.2.4",
+    "The identifier of the VAL UE i.e. the source AIMLE client."
+   ]
+  ],
+  "reading": "transferRequestBody demands requestorId with the other mandatory attributes.",
+  "rules": [
+   "FiveG.Aiml.transferRequestBody"
+  ],
+  "found_by": "author, 24.560",
+  "check": "rejected",
+  "why": "5.12.2.3.2 says the body is the AimleClientDirectTransferReq of 6.11.6.2.4, where requestorId is mandatory and described; the numbered list only adds what the other attributes must contain."
+ },
+ {
+  "id": "24.560/5",
+  "kind": "reference",
+  "clauses": [
+   "24.560 5.12.2.3.2",
+   "24.560 6.11.1"
+  ],
+  "problem": "The request URI is written with a placeholder <apiVersion> instead of a version.",
+  "quotes": [
+   [
+    "24.560 5.12.2.3.2",
+    "{apiRoot}/aimlec-task-transfer/<apiVersion>/request-direct"
+   ]
+  ],
+  "reading": "The rule requires v1 in the path.",
+  "rules": [
+   "FiveG.Aiml.transferRequestLine"
+  ],
+  "found_by": "author, 24.560",
+  "check": "rejected",
+  "why": "6.11.1 defines the placeholder for this API: the <apiVersion> shall be \"v1\"."
+ },
+ {
+  "id": "24.560/6",
+  "kind": "contradiction",
+  "clauses": [
+   "24.560 6.3.6.3.4",
+   "24.560 6.8.6.2.7",
+   "24.560 A.4"
+  ],
+  "problem": "The table of AimlModelType lists four values, while the OpenAPI definition also accepts any other string.",
+  "quotes": [
+   [
+    "24.560 6.3.6.3.4",
+    "It shall comply with the provisions defined in table 6.3.6.3.4-1."
+   ]
+  ],
+  "reading": "modelTypeValue requires one of the four values of the table.",
+  "rules": [
+   "FiveG.Aiml.modelTypeValue"
+  ],
+  "found_by": "author, 24.560",
+  "check": "rejected",
+  "why": "The YAML uses the usual extensible enumeration of 3GPP APIs (anyOf the listed values or a string) so that later versions can add values; for this version the table fixes the values, so the two agree."
+ },
+ {
+  "id": "24.560/7",
+  "kind": "wording",
+  "clauses": [
+   "24.560 6.3.6.1"
+  ],
+  "problem": "The table of data types of the AIMLE client registration API still holds a drafting note instead of a description for LocationConfig.",
+  "quotes": [
+   [
+    "24.560 6.3.6.1",
+    "To be checked if needed."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.560/8",
+  "kind": "wording",
+  "clauses": [
+   "24.560 5.12.2.3.2"
+  ],
+  "problem": "The third item of the list of the request body is numbered \"3\" instead of \"3)\".",
+  "quotes": [
+   [
+    "24.560 5.12.2.3.2",
+    "3 may contain the requested time for the AI/ML task transfer"
+   ]
+  ],
+  "reading": "The rule reads the item as a permission.",
+  "rules": [
+   "FiveG.Aiml.mayGiveTransferTime"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "26.238/1",
+  "kind": "wording",
+  "clauses": [
+   "26.238 7.4.2.2"
+  ],
+  "problem": "The request of a full session modification is described in the indicative (\"sends\", \"is set to\"), and one bullet has no verb at all, so the strength of these requirements is not written.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "the FLUS source sends an HTTP PUT request as follows"
+   ]
+  ],
+  "reading": "The rules make the request format a must.",
+  "rules": [
+   "FiveG.Flus.putOnSession",
+   "FiveG.Flus.hostIsSink",
+   "FiveG.Flus.contentTypeJson",
+   "FiveG.Flus.contentLengthOfBody"
+  ],
+  "found_by": "author, 26.238",
+  "check": "rejected",
+  "why": "The paragraph describes the only way to perform this procedure and offers no alternative; unusual drafting, but no reader can build a different behaviour from it."
+ },
+ {
+  "id": "26.238/2",
+  "kind": "contradiction",
+  "clauses": [
+   "26.238 7.4.2.2",
+   "26.238 7.1.1.0"
+  ],
+  "problem": "The path of the PUT request carries version v1.0, while the general clause on resources fixes the API version to v1.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "is set to \"/flus/v1.0/sessions/{session-res-id}\""
+   ],
+   [
+    "26.238 7.1.1.0",
+    "The {apiVersion} shall be \"v1\"."
+   ]
+  ],
+  "reading": "The rule follows 7.4.2.2 and expects v1.0.",
+  "rules": [
+   "FiveG.Flus.putOnSession"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "7.1.1.0 says every request URI from the Control Source shall use apiVersion \"v1\", and 7.4.2.2 writes v1.0 in both its example and its bullet."
+ },
+ {
+  "id": "26.238/3",
+  "kind": "contradiction",
+  "clauses": [
+   "26.238 7.4.2.2",
+   "26.238 5.3.6"
+  ],
+  "problem": "The 200 answer to a full modification shall include the session identifier, but the table of session properties forbids the id in update responses and says it is only in a body in the creation response. Where the identifier goes is not said.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "The Control Sink shall also include the session resource identifier"
+   ],
+   [
+    "26.238 5.3.6",
+    "\"id\" is only provided within an HTTP body during the Create FLUS session response"
+   ]
+  ],
+  "reading": "The rule accepts the identifier anywhere in the body of the 200 answer.",
+  "rules": [
+   "FiveG.Flus.okNamesSession",
+   "FiveG.Flus.answersSuccess"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "In table 5.3.6-1 the id row is blank (forbidden) in the U/O column and its description limits it to the create response, which cannot both hold with the 200 content of 7.4.2.2 and table 7.4.2.2-1."
+ },
+ {
+  "id": "26.238/4",
+  "kind": "contradiction",
+  "clauses": [
+   "26.238 7.4.2.2",
+   "26.238 5.3.6"
+  ],
+  "problem": "A PUT shall carry the complete representation of the session, yet the table of properties forbids the id in update requests and says absent properties are left unchanged, which is partial-update behaviour. What \"complete\" requires is unclear.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "shall contain the updated complete representation of the session resource"
+   ],
+   [
+    "26.238 5.3.6",
+    "the property, if present in the FLUS sink, will not be updated"
+   ]
+  ],
+  "reading": "The rule checks that the body is a JSON object describing the session.",
+  "rules": [
+   "FiveG.Flus.bodyIsWholeSession"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "5.3.6 makes properties optional in update requests and forbids id there, so a complete representation in the sense of 7.4.2.2 cannot be sent as the table allows."
+ },
+ {
+  "id": "26.238/5",
+  "kind": "wording",
+  "clauses": [
+   "26.238 7.4.2.2"
+  ],
+  "problem": "\"If such a sink exists\" should read \"if such a session exists\": the check just before is on the session.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "If such a sink exists, Control Sink may update the session properties"
+   ]
+  ],
+  "reading": "The rules read it as the session.",
+  "rules": [
+   "FiveG.Flus.checksSession",
+   "FiveG.Flus.mayUpdate"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "The preceding sentence checks whether such a session exists at the sink; the sink is the node doing the check, so \"sink\" is a slip."
+ },
+ {
+  "id": "26.238/6",
+  "kind": "reference",
+  "clauses": [
+   "26.238 7.4.2.2"
+  ],
+  "problem": "The clause on full modification by PUT introduces and titles its table of answers as being for PATCH.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "depending on whether the PATCH request is successful or unsuccessful"
+   ]
+  ],
+  "reading": "The rules apply the table to the PUT request.",
+  "rules": [
+   "FiveG.Flus.okNamesSession",
+   "FiveG.Flus.noContentIsEmpty",
+   "FiveG.Flus.forbiddenMaySayWhy",
+   "FiveG.Flus.notFoundIsEmpty"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "Both the sentence before table 7.4.2.2-1 and the table title say PATCH in a clause that only defines a PUT request."
+ },
+ {
+  "id": "26.238/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "26.238 7.4.2.2"
+  ],
+  "problem": "A session that is not found also cannot be updated, so read literally both the 403 and the 404 duties apply to it.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "If the session cannot be updated, the Control Sink shall send a 403 message."
+   ],
+   [
+    "26.238 7.4.2.2",
+    "If the session is not found, the Control Sink shall send a 404 message."
+   ]
+  ],
+  "reading": "The rules apply 403 only to a session that exists.",
+  "rules": [
+   "FiveG.Flus.answersForbidden",
+   "FiveG.Flus.answersNotFound"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "The two conditions overlap and the text gives no order between them; the intended reading (404 first) can be guessed but is not written."
+ },
+ {
+  "id": "26.238/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "26.238 7.4.2.2"
+  ],
+  "problem": "The sink shall send 403 whenever the session cannot be updated, while a note lets it use other RFC 7231 codes. For a refusal that another code fits better (a malformed body, for instance), it is unclear whether 403 is still required.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "the Control Sink can also send appropriate response codes described in IETF RFC 7231"
+   ]
+  ],
+  "reading": "The rules treat the note as an exception to the 200, 403 and 404 duties.",
+  "rules": [
+   "FiveG.Flus.mayAnswerOther",
+   "FiveG.Flus.answersForbidden",
+   "FiveG.Flus.answersNotFound"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "\"Cannot be updated\" covers every refusal, so the 403 duty and the note's other codes cover the same cases without a stated precedence."
+ },
+ {
+  "id": "26.238/9",
+  "kind": "gap",
+  "clauses": [
+   "26.238 7.4.2.2"
+  ],
+  "problem": "The sink \"may\" update an existing session, but nothing says what it answers when it chooses not to.",
+  "quotes": [
+   [
+    "26.238 7.4.2.2",
+    "Control Sink may update the session properties based on the values from the incoming request"
+   ]
+  ],
+  "reading": "No rule judges the answer in that case.",
+  "rules": [
+   "FiveG.Flus.mayUpdate"
+  ],
+  "found_by": "author, 26.238",
+  "check": "confirmed",
+  "why": "The answers are given only for a successful update, a session that cannot be updated and a session not found; a session left unchanged by choice is none of these."
+ },
+ {
+  "id": "29.281/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.281 4.6",
+   "29.281 5.2.1"
+  ],
+  "problem": "4.6 says extension headers for new functions shall have bits 8 and 7 of the type set to 00 or 01, yet the table of types defines several newer headers (0x81 to 0x86, such as the PDU Session Container) with bits 10, comprehension required by the endpoint.",
+  "quotes": [
+   [
+    "29.281 4.6",
+    "bits 8 and 7 of the Extension Header Type shall be set to 0, 0"
+   ]
+  ],
+  "reading": "A rule requires 00 or 01 for new headers; the defined types 0x81 to 0x86 are accepted.",
+  "rules": [
+   "FiveG.Gtpu.newHeadersNeedNoComprehension"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "Figure 5.2.1-3 lists RAN Container, Xw and NR RAN Containers, PDU Session Container and PDU Set Information Container (0x81 to 0x86) with bits 8 and 7 equal to 1 and 0, against the shall of 4.6."
+ },
+ {
+  "id": "29.281/2",
+  "kind": "contradiction",
+  "clauses": [
+   "29.281 5.1",
+   "29.281 4.3.1"
+  ],
+  "problem": "5.1 requires the relaying entity in indirect forwarding for inter-RAT handover to keep the S flag set, while 4.3.1 lets a node forwarding buffered packets with PDCP extension headers in handovers drop the sequence number.",
+  "quotes": [
+   [
+    "29.281 5.1",
+    "the relaying entity shall set S flag to '1' and forward the G-PDU"
+   ],
+   [
+    "29.281 4.3.1",
+    "the source of the T-PDU may be considered different and may not relay"
+   ]
+  ],
+  "reading": "The permission of 4.3.1 excludes the indirect inter-RAT case.",
+  "rules": [
+   "FiveG.Gtpu.indirectForwardingKeepsFlag",
+   "FiveG.Gtpu.mayLeaveOutTheNumber",
+   "FiveG.Gtpu.relaysTheNumber"
+  ],
+  "found_by": "author, 29.281",
+  "check": "rejected",
+  "why": "The two sentences bind different nodes: 4.3.1 lets the source of a forwarded buffered packet start a new numbering, while 5.1 binds the intermediate node relaying an already numbered G-PDU, which 4.3.1 itself also requires to relay the number."
+ },
+ {
+  "id": "29.281/3",
+  "kind": "contradiction",
+  "clauses": [
+   "29.281 5.2.1",
+   "29.281 7.2.1",
+   "29.281 7.3.1"
+  ],
+  "problem": "An Echo Request or a G-PDU without context that carries an unknown comprehension-required extension header must be discarded with a Supported Extension Headers Notification. But 7.2.1 requires every Echo Request to be answered by an Echo Response, and 7.3.1 requires an Error Indication for a G-PDU without context.",
+  "quotes": [
+   [
+    "29.281 5.2.1",
+    "send a Supported Extension Headers Notification to the originator of the GTP-PDU, discard"
+   ],
+   [
+    "29.281 7.2.1",
+    "it shall reply with an Echo Response"
+   ]
+  ],
+  "reading": "The notification is due and the Echo Response or Error Indication is allowed.",
+  "rules": [
+   "FiveG.Gtpu.unknownHeaderIsNotified",
+   "FiveG.Gtpu.unknownHeaderIsDiscarded",
+   "FiveG.Gtpu.echoIsAnswered",
+   "FiveG.Gtpu.errorIsIndicated"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "5.2.1 discards the whole message, while 7.2.1 says the peer shall reply to an Echo Request \"at any time\"; neither clause gives precedence, and for the G-PDU it is unclear whether one or both messages go back."
+ },
+ {
+  "id": "29.281/4",
+  "kind": "gap",
+  "clauses": [
+   "29.281 5.2.1"
+  ],
+  "problem": "For an unknown extension header marked comprehension required, behaviour is given only when the message is a request or a G-PDU. Nothing is said when it arrives in a response or in a message such as End Marker, Error Indication or Tunnel Status.",
+  "quotes": [
+   [
+    "29.281 5.2.1",
+    "If the message with the unknown extension header was a request or a G-PDU"
+   ]
+  ],
+  "reading": "No rule judges such a header in other messages.",
+  "rules": [
+   "FiveG.Gtpu.unknownHeaderIsNotified",
+   "FiveG.Gtpu.notificationOnlyThen"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "The comprehension-required paragraph of 5.2.1 has a single item, for requests and G-PDUs, and no other clause covers responses or the other messages."
+ },
+ {
+  "id": "29.281/5",
+  "kind": "wording",
+  "clauses": [
+   "29.281 5.1",
+   "29.281 4.3.1"
+  ],
+  "problem": "The list of nodes that should set the S flag to 0 in G-PDUs is shorter in 5.1 (PGW, SGW, ePDG, eNodeB, TWAN) than in 4.3.1, which adds MME, gNB, N3IWF and UPF.",
+  "quotes": [
+   [
+    "29.281 5.1",
+    "the PGW, SGW, ePDG, eNodeB and TWAN should set the flag to '0'"
+   ]
+  ],
+  "reading": "A rule applies the recommendation to the nodes of 4.3.1.",
+  "rules": [
+   "FiveG.Gtpu.shouldNotNumber"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "Both lists are read in 5.1 and 4.3.1; they do not conflict, since 4.3.1 is wider and both are \"should\", but the list in 5.1 is out of date."
+ },
+ {
+  "id": "29.281/6",
+  "kind": "reference",
+  "clauses": [
+   "29.281 7.2.1",
+   "29.281 7.2.2",
+   "29.281 7.3.1",
+   "29.281 8.8"
+  ],
+  "problem": "The message tables for Echo Request, Echo Response and Error Indication give clause 8.7 (Tunnel Status Information) as the reference for the Recovery Time Stamp, which is defined in 8.8.",
+  "quotes": [],
+  "reading": "Rules use the Recovery Time Stamp of 8.8.",
+  "rules": [
+   "FiveG.Gtpu.mayTellStartTime"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "Tables 7.2.1-1, 7.2.2-1 and 7.3.1-1 give 8.7 for Recovery Time Stamp, while table 8.1-1 gives type 231 and clause 8.8 for it."
+ },
+ {
+  "id": "29.281/7",
+  "kind": "reference",
+  "clauses": [
+   "29.281 7.3.3"
+  ],
+  "problem": "The text of the Tunnel Status clause says its information elements are in table 7.3.2.1-1, which is the End Marker table; its own table is 7.3.3-1.",
+  "quotes": [
+   [
+    "29.281 7.3.3",
+    "Table 7.3.2.1-1 specifies the information element included in the Tunnel Status message."
+   ]
+  ],
+  "reading": "Rules use table 7.3.3-1.",
+  "rules": [
+   "FiveG.Gtpu.mandatoryElementsPresent",
+   "FiveG.Gtpu.noOtherElements"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "7.3.3 cites table 7.3.2.1-1, and that table in 7.3.2.1 is titled End Marker and holds only Private Extension, while table 7.3.3-1 holds the Tunnel Status IEs."
+ },
+ {
+  "id": "29.281/8",
+  "kind": "reference",
+  "clauses": [
+   "29.281 5.2.2.8",
+   "29.281 2"
+  ],
+  "problem": "The PDU Set Information Container clause cites 38.415 as reference [30], but [30] is 38.425; 38.415 is [31].",
+  "quotes": [
+   [
+    "29.281 5.2.2.8",
+    "3GPP TS 38.415 [30]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "Clause 2 lists [30] as TS 38.425 (NR user plane protocol) and [31] as TS 38.415."
+ },
+ {
+  "id": "29.281/9",
+  "kind": "wording",
+  "clauses": [
+   "29.281 4.4.1"
+  ],
+  "problem": "The sentence on UDP support merges two clauses into one ungrammatical sentence with two \"shall\".",
+  "quotes": [
+   [
+    "29.281 4.4.1",
+    "Protocol (UDP) as defined by IETF RFC 768 [9] shall be used"
+   ]
+  ],
+  "reading": "A rule requires UDP support.",
+  "rules": [
+   "FiveG.Gtpu.supportsIpv4AndUdp"
+  ],
+  "found_by": "author, 29.281",
+  "check": "confirmed",
+  "why": "The sentence in 4.4.1 reads as reported; the meaning, support and use of UDP, is clear from the first paragraph."
+ },
+ {
+  "id": "29.281/10",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.281 7.3.2.3"
+  ],
+  "problem": "End markers on 5GS-EPS forwarding tunnels carry the QFI of a flow mapped to \"the same E-RAB\", which seemed undefined if several E-RABs share a tunnel.",
+  "quotes": [
+   [
+    "29.281 7.3.2.3",
+    "one of the QoS flows mapped to the same E-RAB"
+   ]
+  ],
+  "reading": "A rule requires the QFI of any flow mapped to the tunnel's E-RAB.",
+  "rules": [
+   "FiveG.Gtpu.forwardingMarkerHasQfi"
+  ],
+  "found_by": "author, 29.281",
+  "check": "rejected",
+  "why": "The sentence in 7.3.2.3 is about data forwarding tunnels between 5GS and EPS, which are set up per E-RAB, so \"the same E-RAB\" is the tunnel's own and the case of several E-RABs does not arise."
+ },
+ {
+  "id": "29.338/1",
+  "kind": "gap",
+  "clauses": [
+   "29.338 5.3.3.9",
+   "23.040 3.3.2"
+  ],
+  "problem": "The MME absent-user diagnostic takes its values from table 1a of 23.040, but that table only names reasons via the MSC, the SGSN, the HLR/HSS or the IP-SM-GW. Which values an MME gives is not said.",
+  "quotes": [
+   [
+    "29.338 5.3.3.9",
+    "the diagnostic explaining the absence of the user given by the MME"
+   ]
+  ],
+  "reading": "The rules accept all fourteen values.",
+  "rules": [
+   "FiveG.S6c.diagnosticIsDefined",
+   "FiveG.S6c.diagnosticIsFromMme"
+  ],
+  "found_by": "author, 29.338",
+  "check": "confirmed",
+  "why": "Table 1a of 23.040 3.3.2 has no MME-specific reason, and neither 29.338 nor 23.040 maps the MME's view of an absent user onto those values."
+ },
+ {
+  "id": "29.536/1",
+  "kind": "gap",
+  "clauses": [
+   "29.536 6.1.6.2.13",
+   "29.536 5.2.2.5.2"
+  ],
+  "problem": "The update is said to change the maximum number of UEs and/or of PDU sessions, but both numbers are optional, so a request with neither is allowed and its meaning is not given.",
+  "quotes": [
+   [
+    "29.536 6.1.6.2.13",
+    "the maximum number of registered UEs number and/or the maximum number of PDU sessions"
+   ]
+  ],
+  "reading": "No rule forbids an update with neither number.",
+  "rules": [
+   "FiveG.Nsac.mayGiveMaxUes",
+   "FiveG.Nsac.mayGiveMaxPdus"
+  ],
+  "found_by": "author, 29.536",
+  "check": "confirmed",
+  "why": "Table 6.1.6.2.13-1 marks maxUesNumber and maxPdusNumber both O, and no clause requires at least one or says how the NSACF treats an update with none."
+ },
+ {
+  "id": "29.536/2",
+  "kind": "contradiction",
+  "clauses": [
+   "29.536 5.2.2.5.2",
+   "29.536 6.1.6.2.13"
+  ],
+  "problem": "The procedure says the request contains the S-NSSAIs (plural) to update, while the data type holds exactly one S-NSSAI.",
+  "quotes": [
+   [
+    "29.536 5.2.2.5.2",
+    "the S-NSSAIs subject to NSAC for which an updated number"
+   ]
+  ],
+  "reading": "The rule requires exactly one snssai.",
+  "rules": [
+   "FiveG.Nsac.snssaiPresent"
+  ],
+  "found_by": "author, 29.536",
+  "check": "confirmed",
+  "why": "ACUpdateData in table 6.1.6.2.13-1 has snssai with cardinality 1, while both lists of 5.2.2.5.2 speak of several S-NSSAIs in one request."
+ },
+ {
+  "id": "36.322/1",
+  "kind": "ambiguity",
+  "clauses": [
+   "36.322 4.2.1",
+   "36.322 4.2.1.1.3"
+  ],
+  "problem": "Clause 4.2.1 calls its description a model that does not restrict implementations, yet its subclause on the receiving TM entity uses \"shall\".",
+  "quotes": [
+   [
+    "36.322 4.2.1",
+    "is a model and does not specify or restrict implementations"
+   ]
+  ],
+  "reading": "tmDelivers is a must.",
+  "rules": [
+   "FiveG.Rlc.tmDelivers"
+  ],
+  "found_by": "author, 36.322",
+  "check": "rejected",
+  "why": "The model sentence frees the internal structure of an implementation; delivering received TMD PDUs to upper layer is external behaviour, and the explicit shall makes it binding. Unusual but clear."
+ },
+ {
+  "id": "36.423/1",
+  "kind": "ambiguity",
+  "clauses": [
+   "36.423 8.7.9.2",
+   "37.340 10.7.1"
+  ],
+  "problem": "On any SGNB RELEASE REQUEST the en-gNB shall stop providing user data, even when the UE context is kept because the SN stays in service after an inter-MN handover. When user data resumes is not said.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "the en-gNB shall stop providing user data to the UE"
+   ],
+   [
+    "36.423 8.7.9.2",
+    "only initiate the release of the resources related to the UE-associated signalling connection"
+   ]
+  ],
+  "reading": "The rules demand both the stop of user data and the release limited to signalling.",
+  "rules": [
+   "FiveG.X2ap.releaseStopsUserData",
+   "FiveG.X2ap.releaseKeepsContext"
+  ],
+  "found_by": "author, 36.423",
+  "check": "confirmed",
+  "why": "In 37.340 10.7.1 the SN keeps the UE context and data forwarding may be omitted for SN-terminated bearers kept in the SN, while 8.7.9.2 stops user data unconditionally and nothing says it restarts."
+ },
+ {
+  "id": "36.423/2",
+  "kind": "ambiguity",
+  "clauses": [
+   "36.423 8.7.9.2",
+   "37.340 10.5.1"
+  ],
+  "problem": "For a UE with a triggered Conditional PSCell Change, the en-gNB shall consider the change executed and act as in 37.340, without a clause. It is also unclear whether a candidate SN whose preparation is being cancelled is covered.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "has been executed, and act as specified in TS 37.340 [32]."
+   ],
+   [
+    "36.423 8.7.9.2",
+    "concerns UE for which a CPC has been triggered"
+   ]
+  ],
+  "reading": "The rules use 37.340 10.5.1: stop user data and forward where an address is given.",
+  "rules": [
+   "FiveG.X2ap.releaseAfterCpc"
+  ],
+  "found_by": "author, 36.423",
+  "check": "confirmed",
+  "why": "37.340 has several CPC flows and 8.7.9.2 names none of them, so the actions required of the en-gNB depend on which one the reader picks."
+ },
+ {
+  "id": "36.423/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "36.423 8.7.9.2",
+   "36.423 8.7.9.3",
+   "36.423 8.7.9.4"
+  ],
+  "problem": "The en-gNB stops user data upon reception of the request, which literally also covers a request it then rejects or one for an unknown context.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "Upon reception of the SGNB RELEASE REQUEST message the en-gNB shall stop providing user data"
+   ]
+  ],
+  "reading": "The rule applies to every received request.",
+  "rules": [
+   "FiveG.X2ap.releaseStopsUserData"
+  ],
+  "found_by": "author, 36.423",
+  "check": "rejected",
+  "why": "The sentence sits in 8.7.9.2 Successful Operation, so it concerns a request the en-gNB confirms, and 8.7.9.4 makes the en-gNB ignore a request for a context that does not exist."
+ },
+ {
+  "id": "36.423/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "36.423 8.7.9.2"
+  ],
+  "problem": "The duty to include PDCP SN and HFN status with UE Context Kept does not say it depends on the en-gNB confirming the release.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "include the uplink/downlink PDCP SN and HFN status for the listed E-RABs"
+   ]
+  ],
+  "reading": "No confirmation condition is added.",
+  "rules": [
+   "FiveG.X2ap.releaseSendsStatus"
+  ],
+  "found_by": "author, 36.423",
+  "check": "rejected",
+  "why": "The sentence is part of 8.7.9.2 Successful Operation, whose subject is a release the en-gNB confirms; 8.7.9.3 covers the rejected case."
+ },
+ {
+  "id": "36.423/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "36.423 8.7.9.2"
+  ],
+  "problem": "\"Only initiate the release of\" the signalling resources could be read as a limit on what is released or as a duty to start that release.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "the en-gNB shall, if supported, only initiate the release of the resources"
+   ]
+  ],
+  "reading": "The rule reads it as releasing that connection and nothing else, for confirmed requests.",
+  "rules": [
+   "FiveG.X2ap.releaseKeepsContext"
+  ],
+  "found_by": "author, 36.423",
+  "check": "rejected",
+  "why": "Both readings lead to the same behaviour: the en-gNB releases the UE-associated signalling resources and keeps the rest of the UE context."
+ },
+ {
+  "id": "36.423/6",
+  "kind": "wording",
+  "clauses": [
+   "36.423 8.7.9.2",
+   "36.423 9.1.4.12"
+  ],
+  "problem": "The procedure says \"if the RLC Mode IE is included\" for an E-RAB, but the acknowledge message makes RLC Mode mandatory in every item.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "If the RLC Mode IE is included for an E-RAB within the E-RABs Admitted"
+   ]
+  ],
+  "reading": "The rule demands RLC Mode in each item.",
+  "rules": [
+   "FiveG.X2ap.releaseRlcMode"
+  ],
+  "found_by": "author, 36.423",
+  "check": "confirmed",
+  "why": "In 9.1.4.12 the RLC Mode row of the E-RABs Admitted To Be Released Item is M, so the condition of 8.7.9.2 is always true and only suggests an optionality that does not exist."
+ },
+ {
+  "id": "36.423/7",
+  "kind": "wording",
+  "clauses": [
+   "36.423 8.7.9.2"
+  ],
+  "problem": "The sentence on including the SgNB UE X2AP ID does not name the message.",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "The SgNB UE X2AP ID IE shall be included if it has been obtained"
+   ]
+  ],
+  "reading": "The rule reads it as the SGNB RELEASE REQUEST.",
+  "rules": [
+   "FiveG.X2ap.releaseIncludesObtainedId"
+  ],
+  "found_by": "author, 36.423",
+  "check": "rejected",
+  "why": "It follows the sentence on sending the SGNB RELEASE REQUEST, and a later sentence of 8.7.9.2 speaks of the MeNB not including this IE in the SGNB RELEASE REQUEST message."
+ },
+ {
+  "id": "36.423/8",
+  "kind": "wording",
+  "clauses": [
+   "36.423 8.7.9.2"
+  ],
+  "problem": "The inclusion of the forwarding tunnel endpoints is written in the indicative (\"the MeNB includes\").",
+  "quotes": [
+   [
+    "36.423 8.7.9.2",
+    "the MeNB includes the UL Forwarding GTP Tunnel Endpoint/ DL Forwarding GTP Tunnel Endpoint IE"
+   ]
+  ],
+  "reading": "The rule makes it a must.",
+  "rules": [
+   "FiveG.X2ap.releaseGivesForwardingEndpoint"
+  ],
+  "found_by": "author, 36.423",
+  "check": "rejected",
+  "why": "Including the IE is how the MeNB requests forwarding for that E-RAB; the sentence describes the means of a request, and no other way to request forwarding exists."
+ },
+ {
+  "id": "36.423/9",
+  "kind": "contradiction",
+  "clauses": [
+   "36.423 9.2.108",
+   "36.423 9.3.1"
+  ],
+  "problem": "The table of EN-DC Resource Configuration gives closed enumerations, while the ASN.1 allows later values for the three flags.",
+  "quotes": [
+   [
+    "36.423 9.2.108",
+    "ENUMERATED (present, not present)"
+   ]
+  ],
+  "reading": "The rules follow the ASN.1.",
+  "rules": [],
+  "found_by": "author, 36.423",
+  "check": "rejected",
+  "why": "9.3.1 says the ASN.1 takes precedence over the tabular format in case of contradiction, so the extensible enumeration applies."
+ },
+ {
+  "id": "36.423/10",
+  "kind": "wording",
+  "clauses": [
+   "36.423 9.1.4.12"
+  ],
+  "problem": "The description of SGNB RELEASE REQUEST ACKNOWLEDGE has a typing slip (\"confirme\").",
+  "quotes": [
+   [
+    "36.423 9.1.4.12",
+    "to confirme the request to release en-gNB resources"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "36.423/11",
+  "kind": "wording",
+  "clauses": [
+   "36.423 8.7.9.4"
+  ],
+  "problem": "The abnormal conditions of the SgNB release have typing slips (\"relase\", \"refer\" for \"refers\").",
+  "quotes": [
+   [
+    "36.423 8.7.9.4",
+    "before it has to relase the EN-DC connection"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "37.324/1",
+  "kind": "gap",
+  "clauses": [
+   "37.324 5.2.1"
+  ],
+  "problem": "UE behaviour is left undefined when an uplink SDU has neither a mapping rule nor a default DRB.",
+  "quotes": [
+   [
+    "37.324 5.2.1",
+    "UE behaviour is not defined if there is neither a default DRB nor"
+   ]
+  ],
+  "reading": "Not judged.",
+  "rules": [
+   "FiveG.Sdap.unruledGoesToDefaultDrb"
+  ],
+  "found_by": "author, 37.324",
+  "check": "rejected",
+  "why": "NOTE 1 of 5.2.1 states openly that the case is left undefined; this is a deliberate choice, not a silence."
+ },
+ {
+  "id": "37.324/2",
+  "kind": "contradiction",
+  "clauses": [
+   "37.324 5.3.1",
+   "37.324 5.3.2",
+   "37.324 5.5.1",
+   "37.324 6.1.2"
+  ],
+  "problem": "When a flow without a stored rule gets a rule (configured or reflected) that maps it to the default DRB, the UE must still send an end-marker on the default DRB, although the flow stays on it. The end-marker is defined as saying the UE stops mapping the flow to that DRB, so it would tell the network something false.",
+  "quotes": [
+   [
+    "37.324 5.3.1",
+    "map the end-marker control PDU to the default DRB;"
+   ],
+   [
+    "37.324 6.1.2",
+    "to indicate that it stops the mapping of the SDAP SDU"
+   ]
+  ],
+  "reading": "The rules demand the end-marker on the default bearer, as the letter says.",
+  "rules": [
+   "FiveG.Sdap.markerUplinkRuleOnDefault",
+   "FiveG.Sdap.markerReflectionOnDefault",
+   "FiveG.Sdap.markerSidelinkRuleOnDefault"
+  ],
+  "found_by": "author, 37.324",
+  "check": "confirmed",
+  "why": "The first bullet of 5.3.1, 5.3.2 and 5.5.1 does not depend on the DRB of the new rule, while 6.1.2 gives the end-marker the meaning that mapping to that DRB stops; both cannot hold when the new rule points to the default DRB."
+ },
+ {
+  "id": "37.324/3",
+  "kind": "gap",
+  "clauses": [
+   "37.324 5.5.1",
+   "38.331 SL-SDAP-Config"
+  ],
+  "problem": "An end-marker is sent on the default SL-DRB, but nothing seems to require an SDAP header there, so it could go on a bearer whose format has no D/C bit.",
+  "quotes": [
+   [
+    "38.331 SL-SDAP-Config",
+    "This field is set to present if the field sl-DefaultRB is set to true."
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Sdap.markerSidelinkRuleOnDefault"
+  ],
+  "found_by": "author, 37.324",
+  "check": "rejected",
+  "why": "The field description of sl-SDAP-Header in 38.331 requires a header on the default sidelink DRB, so the end-marker always has a D/C bit there."
+ },
+ {
+  "id": "37.324/4",
+  "kind": "wording",
+  "clauses": [
+   "37.324 5.2.2",
+   "37.324 4.2.2"
+  ],
+  "problem": "In downlink reception, the MRB case is not followed by 'else', so a PDU from an MRB also falls into the next if/else and is retrieved a second time by the letter. Both paths give the same SDU, since an MRB has no SDAP header.",
+  "quotes": [
+   [
+    "37.324 5.2.2",
+    "if this SDAP data PDU is received from an MRB:"
+   ]
+  ],
+  "reading": "A PDU from an MRB is delivered once, without header.",
+  "rules": [
+   "FiveG.Sdap.deliversFromMrb",
+   "FiveG.Sdap.deliversPlain"
+  ],
+  "found_by": "author, 37.324",
+  "check": "confirmed",
+  "why": "5.2.2 lacks an else between the MRB case and the header test, and 4.2.2 says there is no SDAP header for MRB, so the double path misleads nobody."
+ },
+ {
+  "id": "37.324/5",
+  "kind": "gap",
+  "clauses": [
+   "37.324 4.2.2"
+  ],
+  "problem": "Uplink reception in the network and the network's choice of DRB for downlink are described only by the general statements of 4.2.2.",
+  "quotes": [
+   [
+    "37.324 4.2.2",
+    "it retrieves the corresponding SDAP SDU and delivers it to upper layers"
+   ]
+  ],
+  "reading": "Downlink mapping to a particular DRB is not judged.",
+  "rules": [
+   "FiveG.Sdap.deliversFromUplink"
+  ],
+  "found_by": "author, 37.324",
+  "check": "rejected",
+  "why": "4.2.2 states the receiving side for both peers, and which DRB carries a downlink flow is the network's own decision, which 37.324 neither needs nor claims to constrain."
+ },
+ {
+  "id": "37.324/6",
+  "kind": "gap",
+  "clauses": [
+   "37.324 6.2.2.2",
+   "37.324 6.1.2"
+  ],
+  "problem": "A downlink SDAP PDU has no D/C bit, so nothing the network sends can be recognized as an end-marker.",
+  "quotes": [
+   [
+    "37.324 6.1.2",
+    "End-Marker control PDU is used by the SDAP entity at UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Sdap.deliversOnlyData",
+   "FiveG.Sdap.dcTellsData"
+  ],
+  "found_by": "author, 37.324",
+  "check": "rejected",
+  "why": "Only the UE sends an end-marker (6.1.2, 5.3.1, 5.3.2), so the downlink format needs no D/C bit and nothing from the network is meant to be one."
+ },
+ {
+  "id": "37.324/7",
+  "kind": "gap",
+  "clauses": [
+   "37.324 5.2.2",
+   "37.324 6.1.1"
+  ],
+  "problem": "Nothing says what a receiver does with an SDAP PDU too short to hold the header configured for its DRB, such as an empty PDU.",
+  "quotes": [],
+  "reading": "Not judged.",
+  "rules": [
+   "FiveG.Sdap.deliversFromDownlink"
+  ],
+  "found_by": "author, 37.324",
+  "check": "confirmed",
+  "why": "5.2.2 always retrieves the SDU with the configured format and 6.1.1 only allows a PDU of header alone, data alone or both; no clause handles a PDU shorter than its header."
+ },
+ {
+  "id": "37.483/1",
+  "kind": "wording",
+  "clauses": [
+   "37.483 9.2.1.22"
+  ],
+  "problem": "The RESOURCE STATUS UPDATE message defines two range bounds, for PLMNs and slice items, that no row of the message uses.",
+  "quotes": [
+   [
+    "37.483 9.2.1.22",
+    "Maximum no. of Supported PLMN Ids. Value is 12."
+   ]
+  ],
+  "reading": "No rule for the bounds.",
+  "rules": [],
+  "found_by": "author, 37.483",
+  "check": "confirmed",
+  "why": "The message table has no list IE at all; maxnoofSPLMNs and maxnoofSliceItems are left over from another message."
+ },
+ {
+  "id": "37.483/2",
+  "kind": "wording",
+  "clauses": [
+   "37.483 9.2.1.23",
+   "37.483 8.2.11.2"
+  ],
+  "problem": "DATA COLLECTION REQUEST is said to be sent to initiate reporting, but it also carries the request to stop it.",
+  "quotes": [
+   [
+    "37.483 9.2.1.23",
+    "to initiate the requested information reporting according to the parameters given in the message"
+   ]
+  ],
+  "reading": "collectionStartsReporting excludes stop requests.",
+  "rules": [
+   "FiveG.E1ap.collectionStartsReporting"
+  ],
+  "found_by": "author, 37.483",
+  "check": "confirmed",
+  "why": "The Registration Request IE of the same table has the value stop, and 8.2.11.2 uses the message to stop reporting."
+ },
+ {
+  "id": "37.483/3",
+  "kind": "gap",
+  "clauses": [
+   "37.483 9.2.1.23",
+   "37.483 9.1",
+   "38.413 9.1.1"
+  ],
+  "problem": "The conditions of the two conditional IEs only say when they shall be present, not that they are absent otherwise.",
+  "quotes": [
+   [
+    "38.413 9.1.1",
+    "Otherwise the IE shall not be included."
+   ]
+  ],
+  "reading": "The rules forbid the IEs outside their condition.",
+  "rules": [
+   "FiveG.E1ap.collectionCuUpIdOnlyToStop",
+   "FiveG.E1ap.collectionCharacteristicsOnlyToStart"
+  ],
+  "found_by": "author, 37.483",
+  "check": "rejected",
+  "why": "37.483 9.1 takes the meaning of the Presence column from 38.413, whose table 9.1.1-1 says a conditional IE is included only if its condition holds."
+ },
+ {
+  "id": "37.483/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "37.483 8.2.11.2",
+   "37.483 9.2.1.23"
+  ],
+  "problem": "The UE Performance Collection Configuration shall be included when \"UE performance metrics\" are requested, but the request has no way to ask for them other than the three bits of the bitmap, which are not called UE metrics.",
+  "quotes": [
+   [
+    "37.483 8.2.11.2",
+    "one or more of the UE performance metrics are requested"
+   ]
+  ],
+  "reading": "The rules keep the IE optional and do not add this duty.",
+  "rules": [
+   "FiveG.E1ap.collectionMayConfigureUePerformance",
+   "FiveG.E1ap.collectionBitmap"
+  ],
+  "found_by": "author, 37.483",
+  "check": "confirmed",
+  "why": "The three bits of Report Characteristics carry the same names as the IEs of UE Performance (9.3.1.149), but nothing says whether setting them counts as requesting UE performance metrics."
+ },
+ {
+  "id": "37.483/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "37.483 8.2.11.2",
+   "37.483 9.2.1.23"
+  ],
+  "problem": "The CU-UP shall report only once unless the Reporting Periodicity IE requests otherwise, but that IE only holds a period, so it is unclear whether its presence alone means periodic reporting.",
+  "quotes": [
+   [
+    "37.483 8.2.11.2",
+    "shall report only once, unless otherwise requested within the Reporting Periodicity"
+   ]
+  ],
+  "reading": "collectionReportsPeriodically is a permission.",
+  "rules": [
+   "FiveG.E1ap.collectionReportsPeriodically",
+   "FiveG.E1ap.collectionMayGivePeriodicity"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.322/1",
+  "kind": "contradiction",
+  "clauses": [
+   "38.322 5.2.3.1.1",
+   "38.322 7.1"
+  ],
+  "problem": "In AM, TX_Next is incremented for each SDU received from upper layer by 5.2.3.1.1, but updated when an AMD PDU with the SDU or its last segment is constructed by 7.1.",
+  "quotes": [
+   [
+    "38.322 5.2.3.1.1",
+    "increment TX_Next by one."
+   ],
+   [
+    "38.322 7.1",
+    "is updated whenever the AM RLC entity constructs an AMD PDU with SN = TX_Next"
+   ]
+  ],
+  "reading": "The rules follow 5.2.3.1.1.",
+  "rules": [
+   "FiveG.NrRlc.amIncrementsNext",
+   "FiveG.NrRlc.amConstructsWithNext"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "The two clauses give different moments for the same update, which differ whenever SDUs wait in the buffer, and 7.1 declares its state variables normative."
+ },
+ {
+  "id": "38.322/2",
+  "kind": "gap",
+  "clauses": [
+   "38.322 5.4",
+   "38.322 5.2.3.1.1"
+  ],
+  "problem": "SNs are given to SDUs on arrival, so discarding a waiting SDU leaves an SN gap unless later SDUs are renumbered, which the text never describes.",
+  "quotes": [
+   [
+    "38.322 5.4",
+    "shall not introduce an RLC SN gap when discarding an RLC SDU"
+   ]
+  ],
+  "reading": "noSnGap judges only the SNs actually submitted.",
+  "rules": [
+   "FiveG.NrRlc.noSnGap",
+   "FiveG.NrRlc.discardsUnsubmitted"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "5.2.3.1.1 associates SN = TX_Next with each SDU when it is received, and 5.4 allows discarding an unsubmitted SDU without a gap, but no clause says how SNs are reassigned."
+ },
+ {
+  "id": "38.322/3",
+  "kind": "contradiction",
+  "clauses": [
+   "38.322 7.1",
+   "38.322 5.3.3.2"
+  ],
+  "problem": "PDU_WITHOUT_POLL and BYTE_WITHOUT_POLL count all AMD PDUs and bytes sent since the last poll in 7.1, but only PDUs and bytes of new data in 5.3.3.2.",
+  "quotes": [
+   [
+    "38.322 7.1",
+    "counts the number of AMD PDUs sent since the most recent poll bit"
+   ],
+   [
+    "38.322 5.3.3.2",
+    "contains either a not previously transmitted RLC SDU or an RLC SDU segment"
+   ]
+  ],
+  "reading": "The rules follow 5.3.3.2.",
+  "rules": [
+   "FiveG.NrRlc.countsPdus",
+   "FiveG.NrRlc.countsBytes"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "With retransmissions between polls the two definitions give different counts, and so different poll times."
+ },
+ {
+  "id": "38.322/4",
+  "kind": "contradiction",
+  "clauses": [
+   "38.322 4.4",
+   "38.322 5.6.1"
+  ],
+  "problem": "The list of functions gives protocol error detection to AM only, while 5.6.1 makes every RLC entity discard PDUs with reserved or invalid values.",
+  "quotes": [
+   [
+    "38.322 4.4",
+    "Protocol error detection (only for AM data transfer)."
+   ],
+   [
+    "38.322 5.6.1",
+    "When an RLC entity receives an RLC PDU that contains reserved or invalid values"
+   ]
+  ],
+  "reading": "Both are formalized as written.",
+  "rules": [
+   "FiveG.NrRlc.functionsOnlyInAm",
+   "FiveG.NrRlc.discardsInvalid"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "5.6.1 is not limited to AM entities, and a UMD PDU can carry invalid values (an SO in a segment, for instance), so the two clauses disagree for UM."
+ },
+ {
+  "id": "38.322/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.3.2"
+  ],
+  "problem": "RETX_COUNT is set to zero when an SDU \"or segment\" is considered for retransmission for the first time. A first NACK of a second segment of the same SDU could reset the counter of the SDU.",
+  "quotes": [
+   [
+    "38.322 5.3.2",
+    "RLC SDU segment is considered for retransmission for the first time"
+   ]
+  ],
+  "reading": "The rules read \"first time\" per SDU.",
+  "rules": [
+   "FiveG.NrRlc.countStartsAtZero",
+   "FiveG.NrRlc.countIncrements"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "The counter is per SDU (7.1) but the condition is per SDU or segment, and the two readings give different counts and different max-retransmission times."
+ },
+ {
+  "id": "38.322/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.3.3.2",
+   "38.322 5.3.3.4"
+  ],
+  "problem": "\"No new RLC SDU can be transmitted\" is literally true when nothing new is waiting, which would make every retransmission carry a poll; the example (window stalling) suggests data waiting outside the window.",
+  "quotes": [
+   [
+    "38.322 5.3.3.2",
+    "if no new RLC SDU can be transmitted after the transmission of the AMD PDU"
+   ]
+  ],
+  "reading": "The rules read it as data waiting with all of it outside the window.",
+  "rules": [
+   "FiveG.NrRlc.pollsWhenStalled",
+   "FiveG.NrRlc.pollExpiryConsiders"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "When the transmission buffer is empty but the retransmission buffer is not, the empty-buffer condition does not apply while the literal stalling condition does, so the readings differ in behaviour."
+ },
+ {
+  "id": "38.322/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.2.3.1.1"
+  ],
+  "problem": "The AM transmitter shall prioritize control PDUs over AMD PDUs and retransmissions over new data; what breaks this priority is not spelled out.",
+  "quotes": [
+   [
+    "38.322 5.2.3.1.1",
+    "shall prioritize transmission of RLC control PDUs over AMD PDUs"
+   ]
+  ],
+  "reading": "The rules object when a due STATUS PDU or a fitting retransmission is passed over in an opportunity.",
+  "rules": [
+   "FiveG.NrRlc.controlBeforeData",
+   "FiveG.NrRlc.repeatedBeforeNew"
+  ],
+  "found_by": "author, 38.322",
+  "check": "rejected",
+  "why": "The report gives no second reading: the two sentences order control PDUs, then retransmissions, then new data within what lower layers offer."
+ },
+ {
+  "id": "38.322/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.3.4"
+  ],
+  "problem": "In a STATUS PDU, consecutive wholly missing SDUs match both the case \"one NACK_SN per SDU\" and the case \"NACK_SN with NACK range\", and the range \"if required\" carries SOstart and SOend without saying when.",
+  "quotes": [
+   [
+    "38.322 5.3.4",
+    "for a continuous sequence of RLC SDUs that have not been received yet"
+   ],
+   [
+    "38.322 5.3.4",
+    "include in the STATUS PDU, if required, a pair of SOstart and SOend."
+   ]
+  ],
+  "reading": "The rules require a NACK range for a run of 2 to 255 missing SDUs and SOstart/SOend for a partly received SDU at an end of the run.",
+  "rules": [
+   "FiveG.NrRlc.reportsUnreceived",
+   "FiveG.NrRlc.reportsRunsByRange",
+   "FiveG.NrRlc.reportsPartlyReceived"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "The cases of 5.3.4 overlap with no order between them, and \"if required\" is not defined there or in 6.2.3."
+ },
+ {
+  "id": "38.322/9",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.6.1",
+   "38.322 6.2.3.9"
+  ],
+  "problem": "PDUs with \"reserved or invalid values\" are discarded, but only the reserved CPT values are listed; invalid values and truncated PDUs are not defined.",
+  "quotes": [
+   [
+    "38.322 5.6.1",
+    "contains reserved or invalid values"
+   ]
+  ],
+  "reading": "The rules take as invalid: a CPT other than 000, cut-short fields, an SO of 0 in a later segment, a NACK range of 0 and SOend before SOstart.",
+  "rules": [
+   "FiveG.NrRlc.discardsInvalid",
+   "FiveG.NrRlc.discardsReservedType"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "Only table 6.2.3.9-1 (CPT) and 6.2.3.8 (R field) name reserved values; no clause lists invalid ones, so two receivers can discard different PDUs."
+ },
+ {
+  "id": "38.322/10",
+  "kind": "gap",
+  "clauses": [
+   "38.322 6.2.3.10",
+   "38.322 5.2.3.1.1"
+  ],
+  "problem": "Nothing says what the transmitter does with a STATUS PDU whose ACK_SN lies outside TX_Next_Ack to TX_Next.",
+  "quotes": [
+   [
+    "38.322 5.2.3.1.1",
+    "whose SN falls within the range TX_Next_Ack <= SN <= TX_Next"
+   ]
+  ],
+  "reading": "The rules take such an ACK_SN as acknowledging nothing.",
+  "rules": [
+   "FiveG.NrRlc.movesNextAck",
+   "FiveG.NrRlc.indicatesDelivered"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "6.2.3.10 interprets every ACK_SN as acknowledging all SDUs below it, and 5.6.1 does not say such a value is invalid."
+ },
+ {
+  "id": "38.322/11",
+  "kind": "gap",
+  "clauses": [
+   "38.322 5.2.2.2.3"
+  ],
+  "problem": "In UM, a PDU that completes its SDU does not update RX_Next_Highest, even if its SN were outside the reassembly window.",
+  "quotes": [
+   [
+    "38.322 5.2.2.2.3",
+    "else if x falls outside of the reassembly window:"
+   ]
+  ],
+  "reading": "The rules follow the text.",
+  "rules": [
+   "FiveG.NrRlc.umUpdatesNextHighest"
+  ],
+  "found_by": "author, 38.322",
+  "check": "rejected",
+  "why": "An SN carries at least two segments, and the first one placed with SN outside the window already set RX_Next_Highest to x + 1, so a completing PDU always has its SN inside the window."
+ },
+ {
+  "id": "38.322/12",
+  "kind": "gap",
+  "clauses": [
+   "38.322 5.2.2.2.3",
+   "38.322 5.2.2.2.2"
+  ],
+  "problem": "In UM, an SDU reassembled out of order keeps an SN at or above RX_Next_Reassembly, and nothing removes its segments or rejects a late duplicate segment, which could complete it a second time.",
+  "quotes": [
+   [
+    "38.322 5.2.2.2.3",
+    "reassemble the RLC SDU from all byte segments with SN = x"
+   ]
+  ],
+  "reading": "The rules take the buffer as emptied by reassembly and forbid a second delivery.",
+  "rules": [
+   "FiveG.NrRlc.deliversOnlyWhole",
+   "FiveG.NrRlc.umDelivers"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "5.2.2.2.2 discards only SNs below RX_Next_Reassembly, and UM has no duplicate detection (4.4), so a duplicate segment of such an SN is placed and finds all byte segments received."
+ },
+ {
+  "id": "38.322/13",
+  "kind": "gap",
+  "clauses": [
+   "38.322 7.1",
+   "38.322 5.1.1",
+   "38.322 5.1.2"
+  ],
+  "problem": "Establishment and re-establishment set all state variables to initial values, but none is given for RX_Next_Status_Trigger, RX_Next_Discard_Trigger and RX_Timer_Trigger.",
+  "quotes": [
+   [
+    "38.322 7.1",
+    "holds the value of the SN following the SN which triggered t-Reassembly"
+   ]
+  ],
+  "reading": "No initial value is judged for these three.",
+  "rules": [
+   "FiveG.NrRlc.initialOnRequest",
+   "FiveG.NrRlc.reestablishmentResets"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "Every other variable of 7.1 states \"It is initially set to\", these three do not; harmless in practice, since each is set when its timer starts."
+ },
+ {
+  "id": "38.322/14",
+  "kind": "gap",
+  "clauses": [
+   "38.322 5.5",
+   "38.322 5.2.3.1.1"
+  ],
+  "problem": "The data volume does not say whether SDUs whose retransmission is stopped by stopReTxDiscardedSDU still count.",
+  "quotes": [
+   [
+    "38.322 5.5",
+    "RLC data PDUs that are pending for retransmission (RLC AM)."
+   ]
+  ],
+  "reading": "The rules leave them out.",
+  "rules": [
+   "FiveG.NrRlc.volumeForBufferStatus"
+  ],
+  "found_by": "author, 38.322",
+  "check": "rejected",
+  "why": "5.2.3.1.1 says such SDUs are no longer considered for retransmission, so they are not pending for retransmission, and unsubmitted ones are discarded by 5.4."
+ },
+ {
+  "id": "38.322/15",
+  "kind": "wording",
+  "clauses": [
+   "38.322 5.3.4"
+  ],
+  "problem": "Notes 2 and 3 of the STATUS reporting clause contain a \"shall\" on the order of updates and triggering, although notes are not normative.",
+  "quotes": [
+   [
+    "38.322 5.3.4",
+    "but the STATUS report shall be triggered after RX_Highest_Status is updated"
+   ]
+  ],
+  "reading": "The order is checked only through the variables and the content of the STATUS PDU.",
+  "rules": [
+   "FiveG.NrRlc.reassemblyExpiryReports",
+   "FiveG.NrRlc.rxDiscardExpiryReports"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "A requirement written in a note leaves its force in doubt; the same order follows from the normative steps of 5.2.3.2.4 and 5.2.3.2.5 anyway."
+ },
+ {
+  "id": "38.322/16",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 7.1"
+  ],
+  "problem": "For MCCH and MTCH, the initial RX_Next_Reassembly is left to the UE.",
+  "quotes": [
+   [
+    "38.322 7.1",
+    "it is up to UE implementation to set the initial value of RX_Next_Reassembly"
+   ]
+  ],
+  "reading": "The rule only bounds it below RX_Next_Highest.",
+  "rules": [
+   "FiveG.NrRlc.broadcastInitialReassembly"
+  ],
+  "found_by": "author, 38.322",
+  "check": "rejected",
+  "why": "This is a stated freedom with a stated bound (a value before RX_Next_Highest), not an unclear text."
+ },
+ {
+  "id": "38.322/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.2.3.1.1"
+  ],
+  "problem": "A later STATUS PDU repeats positive acknowledgements for SDUs above TX_Next_Ack; the text does not say whether successful delivery is indicated to upper layers again.",
+  "quotes": [
+   [
+    "38.322 5.2.3.1.1",
+    "send an indication to the upper layers of successful delivery of the RLC SDU"
+   ]
+  ],
+  "reading": "indicatesOnlyDelivered allows the indication for every acknowledged SDU.",
+  "rules": [
+   "FiveG.NrRlc.indicatesDelivered",
+   "FiveG.NrRlc.indicatesOnlyDelivered"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "The indication is tied to receiving a positive acknowledgement, which happens again for the same SDU with each STATUS PDU while a lower SN is missing."
+ },
+ {
+  "id": "38.322/18",
+  "kind": "gap",
+  "clauses": [
+   "38.322 5.3.3.4"
+  ],
+  "problem": "On t-PollRetransmit expiry, the first choice (the SDU with the highest SN submitted) does not exclude an SDU already positively acknowledged, unlike the second choice.",
+  "quotes": [
+   [
+    "38.322 5.3.3.4",
+    "the RLC SDU with the highest SN among the RLC SDUs submitted to lower layer"
+   ]
+  ],
+  "reading": "The rules accept either choice as written.",
+  "rules": [
+   "FiveG.NrRlc.pollExpiryConsiders"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "The exclusion of 5.3.3.4 covers only SDUs whose retransmission is stopped; an acknowledged highest SDU can occur when a later poll rides on a retransmission, and resending it is pointless."
+ },
+ {
+  "id": "38.322/19",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.3.2"
+  ],
+  "problem": "Max retransmission is indicated when RETX_COUNT equals the threshold, which stays true when the SDU is considered again without incrementing; whether to indicate again is not said.",
+  "quotes": [
+   [
+    "38.322 5.3.2",
+    "indicate to upper layers that max retransmission has been reached."
+   ]
+  ],
+  "reading": "The rules allow the indication whenever the condition holds.",
+  "rules": [
+   "FiveG.NrRlc.indicatesMaxRetx",
+   "FiveG.NrRlc.indicatesMaxRetxOnlyThen"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "The check follows every consideration for retransmission, including those that leave RETX_COUNT unchanged; retransmitting beyond the threshold is left to upper layers (38.331), which is not a gap of 38.322."
+ },
+ {
+  "id": "38.322/20",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.3.3.2",
+   "38.322 5.3.3.4"
+  ],
+  "problem": "After a remaining-time indication or a t-PollRetransmit expiry, the poll goes in \"an\" or \"the\" AMD PDU without saying which one, or for how long the indication holds.",
+  "quotes": [
+   [
+    "38.322 5.3.3.4",
+    "include a poll in an AMD PDU, if any, as described in clause 5.3.3.2."
+   ]
+  ],
+  "reading": "The rules accept a poll in the next AMD PDU submitted.",
+  "rules": [
+   "FiveG.NrRlc.pollsWhenTimeMet",
+   "FiveG.NrRlc.pollExpiryPolls"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "5.3.3.2 applies its conditions to each AMD PDU submitted, and the remaining-time condition never ends, so read literally every later PDU carries a poll."
+ },
+ {
+  "id": "38.322/21",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 5.3.4",
+   "38.322 6.2.3.10"
+  ],
+  "problem": "When a STATUS PDU is cut off by its size inside a partly received SDU, the SDU is partly indicated as missing, and ACK_SN could skip it, which would acknowledge its unreported missing bytes.",
+  "quotes": [
+   [
+    "38.322 5.3.4",
+    "the next not received RLC SDU which is not indicated as missing"
+   ]
+  ],
+  "reading": "The rules set ACK_SN to the SDU where reporting stopped.",
+  "rules": [
+   "FiveG.NrRlc.ackIsNextNotReceived",
+   "FiveG.NrRlc.reportsAllThatFits"
+  ],
+  "found_by": "author, 38.322",
+  "check": "confirmed",
+  "why": "6.2.3.10 lets the transmitter take everything below ACK_SN as received except what is NACKed, so whether a partly reported SDU counts as indicated as missing changes what is acknowledged."
+ },
+ {
+  "id": "38.322/22",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.322 4.2.1.1.1"
+  ],
+  "problem": "The logical channels a TM entity can be configured with are listed, without saying whether the list is exclusive.",
+  "quotes": [
+   [
+    "38.322 4.2.1.1.1",
+    "can be configured to submit/receive RLC PDUs through the following logical channels"
+   ]
+  ],
+  "reading": "The rule reads the list as exclusive.",
+  "rules": [
+   "FiveG.NrRlc.tmChannels"
+  ],
+  "found_by": "author, 38.322",
+  "check": "rejected",
+  "why": "A list of the channels through which an entity can be configured names those it may use; no other channel is provided for TM in 4.2.1 or in 38.331."
+ },
+ {
+  "id": "38.323/1",
+  "kind": "wording",
+  "clauses": [
+   "38.323 7.2",
+   "38.323 7.1",
+   "38.323 5.2.1"
+  ],
+  "problem": "The exponents in the formulas for Window_Size and the initial RX_DELIV look flattened, so Window_Size could be read as 2^n - 1 instead of 2^(n-1).",
+  "quotes": [
+   [
+    "38.323 7.2",
+    "This constant indicates the size of the reordering window."
+   ]
+  ],
+  "reading": "Window_Size is taken as 2^(n-1) and the initial SN part of RX_DELIV as x - 2^(n-2).",
+  "rules": [
+   "FiveG.NrPdcp.hfnAfter",
+   "FiveG.NrPdcp.hfnBefore",
+   "FiveG.NrPdcp.hfnSame"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "The flat form is an artifact of our converted copy, which keeps the square brackets of the formulas but drops their superscript formatting; read as an exponent, 2^(n-1) agrees with NOTE 1 of 5.2.1 on half the SN space."
+ },
+ {
+  "id": "38.323/2",
+  "kind": "wording",
+  "clauses": [
+   "38.323 7.1"
+  ],
+  "problem": "The list of exceptions to the initial value 0 of RX_NEXT and RX_DELIV leaves out sidelink SRB4 for discovery, yet the very next sentence gives SRB4 an initial value taken from the first PDU received.",
+  "quotes": [
+   [
+    "38.323 7.1",
+    "The initial value is 0, except for sidelink broadcast and groupcast"
+   ],
+   [
+    "38.323 7.1",
+    "or sidelink SRB4 for NR sidelink discovery"
+   ]
+  ],
+  "reading": "SL-SRB4 is treated as an exception, with the first-PDU initial values.",
+  "rules": [
+   "FiveG.NrPdcp.rxNextFromZero",
+   "FiveG.NrPdcp.rxNextFromFirstPdu",
+   "FiveG.NrPdcp.rxDelivFromZero",
+   "FiveG.NrPdcp.rxDelivFromFirstPdu"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "The exception lists of RX_NEXT and RX_DELIV in 7.1 omit SRB4 while the following sentence and NOTE 1 treat it like groupcast; the specific sentence settles it, so the slip misleads nobody."
+ },
+ {
+  "id": "38.323/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.1.1",
+   "38.323 7.1"
+  ],
+  "problem": "A NOTE says the receiving entities of sidelink SRB0 and SRB1 are established as for groupcast and broadcast. It is unclear whether this concerns only when the entity is created (at the first PDU) or also the groupcast initial values of RX_NEXT and RX_DELIV, which 7.1 does not list for these bearers.",
+  "quotes": [
+   [
+    "38.323 5.1.1",
+    "is established same as NR sidelink groupcast and broadcast"
+   ]
+  ],
+  "reading": "The rules start the SL-SRB0 and SL-SRB1 receivers with RX_NEXT and RX_DELIV at 0.",
+  "rules": [
+   "FiveG.NrPdcp.establishes",
+   "FiveG.NrPdcp.rxNextFromZero",
+   "FiveG.NrPdcp.rxDelivFromZero"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "The NOTE of 5.1.1 can mean establishment at the first PDU only or also the groupcast initial values, and 7.1 lists neither bearer among its exceptions; the two readings give different reordering windows for the first PDUs."
+ },
+ {
+  "id": "38.323/4",
+  "kind": "gap",
+  "clauses": [
+   "38.323 7.1",
+   "38.331 PDCP-Config"
+  ],
+  "problem": "For a multicast MRB whose COUNT is synchronized, RX_DELIV is excluded from the initial value 0 and takes initialRX-DELIV if provided; nothing is said if it is not provided.",
+  "quotes": [
+   [
+    "38.323 7.1",
+    "the initial value of RX_DELIV is set, if provided, by initialRX-DELIV"
+   ]
+  ],
+  "reading": "rxDelivAsConfigured applies only when initialRX-DELIV is given.",
+  "rules": [
+   "FiveG.NrPdcp.rxDelivAsConfigured"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "Condition MRB-Initialization of PDCP-Config in 38.331 makes initialRX-DELIV mandatory present at multicast MRB setup and at resume with multicast reception, so a multicast MRB is never set up without it."
+ },
+ {
+  "id": "38.323/5",
+  "kind": "wording",
+  "clauses": [
+   "38.323 7.1"
+  ],
+  "problem": "For a multicast MRB whose COUNT is synchronized, RX_DELIV starts at initialRX-DELIV but RX_NEXT still starts at 0, so the entity begins with RX_NEXT below RX_DELIV. Since 5.2.2.1 discards PDUs below RX_DELIV and raises RX_NEXT at the first one kept, this has no visible effect.",
+  "quotes": [
+   [
+    "38.323 7.1",
+    "For multicast MRBs, the initial value of RX_DELIV is set, if provided"
+   ]
+  ],
+  "reading": "RX_NEXT starts at 0 and RX_DELIV at initialRX-DELIV.",
+  "rules": [
+   "FiveG.NrPdcp.rxNextFromZero",
+   "FiveG.NrPdcp.rxDelivAsConfigured"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "7.1 excepts only unsynchronized multicast MRBs from RX_NEXT = 0 but gives RX_DELIV the configured value for every multicast MRB; I found no step of 5.2.2.1, 5.2.2.2 or 5.4.1 whose outcome changes, so it is an inconsistency of state rather than of behaviour."
+ },
+ {
+  "id": "38.323/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 7.1",
+   "38.331 PDCP-Config"
+  ],
+  "problem": "For a multicast MRB whose COUNT is not synchronized, 7.1 gives the SN part of the initial RX_DELIV from the first PDU received, and in the next sentence sets RX_DELIV to initialRX-DELIV for every multicast MRB. 38.331 makes initialRX-DELIV mandatory at multicast MRB setup, so both rules apply and nothing says which wins.",
+  "quotes": [
+   [
+    "38.323 7.1",
+    "For multicast MRBs whose PDCP COUNT is not synchronized as indicated by upper layer"
+   ],
+   [
+    "38.331 PDCP-Config",
+    "This field is mandatory present in case of multicast MRB setup"
+   ]
+  ],
+  "reading": "rxDelivAsConfigured applies to every multicast MRB with initialRX-DELIV; how it stands beside rxDelivFromFirstPdu in this case was not examined.",
+  "rules": [
+   "FiveG.NrPdcp.rxDelivAsConfigured",
+   "FiveG.NrPdcp.rxDelivFromFirstPdu"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.323/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.2.2.1"
+  ],
+  "problem": "With outOfOrderDelivery, a received SDU is both delivered at once and stored; when RX_DELIV is reached later, the text delivers all stored SDUs with consecutive COUNTs, so by the letter an SDU is delivered a second time.",
+  "quotes": [
+   [
+    "38.323 5.2.2.1",
+    "deliver the resulting PDCP SDU to upper layers after performing header decompression using EHC"
+   ],
+   [
+    "38.323 5.2.2.1",
+    "store the resulting PDCP SDU in the reception buffer"
+   ]
+  ],
+  "reading": "The rules deliver each SDU once.",
+  "rules": [
+   "FiveG.NrPdcp.deliversAtOnce",
+   "FiveG.NrPdcp.deliversInOrder"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "5.2.2.1 stores every SDU kept and, at RCVD_COUNT = RX_DELIV, delivers all stored consecutive SDUs without excluding those already delivered out of order; only 'if not decompressed before' is excluded, not 'if not delivered before'."
+ },
+ {
+  "id": "38.323/8",
+  "kind": "gap",
+  "clauses": [
+   "38.323 5.2.2.1",
+   "38.323 7.2",
+   "38.523-1 7.1.3.5.4.3.2"
+  ],
+  "problem": "When HFN(RX_DELIV) is 0 and the received SN is at least SN(RX_DELIV) + Window_Size, the text sets RCVD_HFN to HFN(RX_DELIV) - 1, a negative HFN. Nothing says whether this wraps around modulo the HFN size, which would give a very large COUNT that is stored, or means a PDU to discard; test 7.1.3.5.4 step 1 expects a discard.",
+  "quotes": [
+   [
+    "38.323 5.2.2.1",
+    "RCVD_HFN = HFN(RX_DELIV) – 1."
+   ]
+  ],
+  "reading": "hfnBefore states the relation in natural numbers, which no COUNT satisfies when HFN(RX_DELIV) is 0; the test course was written as a discard.",
+  "rules": [
+   "FiveG.NrPdcp.hfnBefore",
+   "FiveG.NrPdcp.discardsOldOrKnown"
+  ],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "5.2.2.1 subtracts 1 from HFN(RX_DELIV) with no modulo, and 7.1 says state variables are non-negative; in test 7.1.3.5.4 RX_DELIV is 0 and SN X equals Window_Size (Note 1 and Note 6), so the case arises at the very first PDU."
+ },
+ {
+  "id": "38.323/9",
+  "kind": "gap",
+  "clauses": [
+   "38.323 5.1.2"
+  ],
+  "problem": "When a UM MRB is re-established while t-Reordering runs and initialRX-DELIV is not configured, all stored SDUs are delivered but RX_NEXT and RX_DELIV are not reset, so RX_DELIV stays below SDUs already delivered.",
+  "quotes": [
+   [
+    "38.323 5.1.2",
+    "set RX_NEXT and RX_DELIV to the initial value if initialRX-DELIV is configured"
+   ]
+  ],
+  "reading": "The variables keep their values after the re-establishment.",
+  "rules": [
+   "FiveG.NrPdcp.reestablishDelivers",
+   "FiveG.NrPdcp.reestablishKeepsReceive"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "Without initialRX-DELIV the variables keep their values and the general procedure takes over: 5.2.2.1 discards PDUs received before, and the next t-Reordering of 5.2.2.1 and 5.2.2.2 moves RX_DELIV past the gap, so nothing is left unsaid."
+ },
+ {
+  "id": "38.323/10",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.4.1",
+   "38.323 5.16.2",
+   "38.323 6.3.10"
+  ],
+  "problem": "After an SN gap report, RX_NEXT can move past SDUs that are only considered discarded, never received. The status report's bitmap then runs to the 'last out-of-sequence' SDU, which may not exist, and the text does not say whether an SDU considered discarded counts as received (bit 1) or missing (bit 0).",
+  "quotes": [
+   [
+    "38.323 5.4.1",
+    "up to and including the last out-of-sequence PDCP SDUs"
+   ],
+   [
+    "38.323 5.16.2",
+    "update RX_NEXT to the largest COUNT value associated with the discarded PDCP SDU"
+   ]
+  ],
+  "reading": "The rules set the bit of an SDU considered discarded to 0 and do not judge the bitmap length in that case.",
+  "rules": [
+   "FiveG.NrPdcp.bitmapReachesLastReceived",
+   "FiveG.NrPdcp.bitmapSaysMissing",
+   "FiveG.NrPdcp.bitmapSaysReceived"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "5.16.2 sets RX_NEXT from discarded COUNTs alone, while 5.4.1 and table 6.3.10-1 speak only of received and missing SDUs; neither says where an SDU considered discarded belongs."
+ },
+ {
+  "id": "38.323/11",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.4.1"
+  ],
+  "problem": "PDUs may arrive between the moment a status report is triggered and the moment it is submitted; it is not said which state the report shows.",
+  "quotes": [
+   [
+    "38.323 5.4.1",
+    "If a PDCP status report is triggered, the receiving PDCP entity shall:"
+   ]
+  ],
+  "reading": "Not judged.",
+  "rules": [
+   "FiveG.NrPdcp.statusIsSubmitted",
+   "FiveG.NrPdcp.fmcIsRxDeliv"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "In 5.4.1 compiling the report is one of the actions taken when it is triggered, so the report shows the state at the trigger; the text leaves no second moment open."
+ },
+ {
+  "id": "38.323/12",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.1.2",
+   "38.323 5.13"
+  ],
+  "problem": "At re-establishment of a non-suspended AM DRB and at uplink data switching, all SDUs from the first one not confirmed by lower layers are sent again, including later ones that were already confirmed.",
+  "quotes": [
+   [
+    "38.323 5.1.2",
+    "perform retransmission or transmission of all the PDCP SDUs already associated with PDCP SNs"
+   ]
+  ],
+  "reading": "From the reports, the rules follow the letter and send every SDU from the first unconfirmed one.",
+  "rules": [
+   "FiveG.NrPdcp.reestablishmentSendsAgain",
+   "FiveG.NrPdcp.switchingSendsAgain"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "The words of 5.1.2 and 5.13 are clear: every SDU from the first unconfirmed one is sent again; this is unusual but not ambiguous, and 5.3 lets a status report discard SDUs whose delivery it confirms."
+ },
+ {
+  "id": "38.323/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.11.1",
+   "38.321 5.10"
+  ],
+  "problem": "When activation of duplication is indicated for a whole DRB that has three or four RLC entities, the text activates duplication 'for the DRB' without saying which secondary RLC entities then transmit.",
+  "quotes": [
+   [
+    "38.323 5.11.1",
+    "activate the PDCP duplication for the DRB;"
+   ]
+  ],
+  "reading": "Which secondary entities become active after a DRB-level activation is not judged.",
+  "rules": [
+   "FiveG.NrPdcp.drbActivated",
+   "FiveG.NrPdcp.linksActivated"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "38.321 5.10 lets the Duplication Activation/Deactivation MAC CE act on a configured DRB without restricting it to two RLC entities, and 5.11.1 then activates the DRB without naming entities, while 5.2.1 sends only to entities activated for duplication."
+ },
+ {
+  "id": "38.323/14",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 5.2.1",
+   "38.323 5.6"
+  ],
+  "problem": "For a DAPS bearer after uplink data switching, a Control PDU 'associated with source cell' goes to the source RLC entity, but which Control PDUs are associated with the source cell is not defined.",
+  "quotes": [
+   [
+    "38.323 5.2.1",
+    "if the PDCP Control PDU is associated with source cell:"
+   ]
+  ],
+  "reading": "Only interspersed ROHC feedback for the source cell is taken as associated with it.",
+  "rules": [
+   "FiveG.NrPdcp.dapsSourceControl",
+   "FiveG.NrPdcp.dapsTargetControl",
+   "FiveG.NrPdcp.feedbackVolumeToSource"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "5.6 names the one such PDU, the interspersed ROHC feedback associated with the source cell, and 5.7.2 keeps a separate decompressor for the source cell, so the phrase has one reading."
+ },
+ {
+  "id": "38.323/15",
+  "kind": "gap",
+  "clauses": [
+   "38.323 5.6"
+  ],
+  "problem": "For multi-path with the N3C as indirect path, no MAC entity is named to receive the PDCP data volume of that path.",
+  "quotes": [
+   [
+    "38.323 5.6",
+    "indicate the PDCP data volume to the MAC entity associated with the SRAP entity;"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.NrPdcp.volumeToBothPaths",
+   "FiveG.NrPdcp.volumeZeroBesidePaths"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "The N3C is a non-3GPP connection with no MAC entity of 38.321 (4.2.1 puts its structure out of scope), so there is nothing to name; 5.6 gives the volume to the Uu MAC entities, which is all a BSR needs."
+ },
+ {
+  "id": "38.323/16",
+  "kind": "gap",
+  "clauses": [
+   "38.323 5.15",
+   "38.323 5.6"
+  ],
+  "problem": "The volume for delay status reporting is split among MAC entities only for entities with several RLC entities; unlike the buffer status volume of 5.6, nothing is said for DAPS bearers or for multi-path bearers with an SRAP entity or the N3C.",
+  "quotes": [
+   [
+    "38.323 5.15",
+    "If the transmitting PDCP entity is associated with at least two RLC entities"
+   ],
+   [
+    "38.323 5.6",
+    "or with one or more RLC entities and either an SRAP entity or the N3C"
+   ]
+  ],
+  "reading": "The rules cover only entities with several RLC entities.",
+  "rules": [
+   "FiveG.NrPdcp.delayVolumeToPrimaryAlone",
+   "FiveG.NrPdcp.delayVolumeToBoth"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "5.6 has branches for DAPS bearers and for an SRAP entity or the N3C, while 5.15 has neither, so for such a bearer configured with delay status reporting nothing says which MAC entity gets the delay volume."
+ },
+ {
+  "id": "38.323/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 3.1",
+   "38.323 5.15"
+  ],
+  "problem": "A non-delay-reporting SDU is one transmitted 'prior to any of' the delay-reporting SDUs of a threshold, which can mean before all of them or before at least one of them.",
+  "quotes": [
+   [
+    "38.323 3.1",
+    "will be transmitted prior to any of the delay-reporting PDCP SDUs"
+   ]
+  ],
+  "reading": "Read as before at least one of them.",
+  "rules": [],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "The definition in 3.1 admits both readings and they select different SDUs for the volume of 5.15 when dsr-ReportNonDelayCriticalData is configured."
+ },
+ {
+  "id": "38.323/18",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 4.2.1",
+   "38.331 PDCP-Config"
+  ],
+  "problem": "4.2.1 lists RLC entities for split bearers and for RBs with duplication, and separately for MRBs; whether an MRB can also be split or duplicated is unclear.",
+  "quotes": [
+   [
+    "38.323 4.2.1",
+    "For RBs configured with PDCP duplication"
+   ]
+  ],
+  "reading": "The MRB items of the list apply to MRBs.",
+  "rules": [
+   "FiveG.NrPdcp.amMrbLinks",
+   "FiveG.NrPdcp.umMrbLinks",
+   "FiveG.NrPdcp.splitBearerLinks",
+   "FiveG.NrPdcp.duplicationLinks"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "In 38.331 PDCP-Config, moreThanOneRLC (primary path, split threshold) excludes multicast MRBs and the duplication fields are for DRBs and SRBs, so an MRB is never split or duplicated and only the MRB items apply."
+ },
+ {
+  "id": "38.323/19",
+  "kind": "gap",
+  "clauses": [
+   "38.323 5.8",
+   "38.323 5.9",
+   "33.536 5.3.3.1.5.2"
+  ],
+  "problem": "The DIRECTION input of ciphering and integrity for sidelink DRBs is deferred to 33.536, which seems to speak only of direct link signalling.",
+  "quotes": [
+   [
+    "33.536 5.3.3.1.5.2",
+    "for direct link signalling transmitted by the UE that sent the Direct Security Mode Command"
+   ]
+  ],
+  "reading": "sidelinkDirection gives DIRECTION 0 to sidelink DRBs.",
+  "rules": [
+   "FiveG.NrPdcp.sidelinkDirection"
+  ],
+  "found_by": "author, 38.323",
+  "check": "rejected",
+  "why": "33.536 5.3.3.1.5.2 sets DIRECTION to 1 for that signalling and 0 otherwise, which covers sidelink DRBs, and 5.3.3.1.5.3 sets ciphering the same way."
+ },
+ {
+  "id": "38.323/20",
+  "kind": "wording",
+  "clauses": [
+   "38.323 5.9",
+   "38.323 6.3.4"
+  ],
+  "problem": "5.9 says integrity protection is always applied to Data PDUs of SRBs, and applied to sidelink SRB1 to SRB3, yet the same clause applies it only once upper layers activate it, and 6.3.4 foresees an SRB without integrity, with a MAC-I of zeros.",
+  "quotes": [
+   [
+    "38.323 5.9",
+    "The integrity protection is always applied to PDCP Data PDUs of SRBs."
+   ],
+   [
+    "38.323 6.3.4",
+    "If integrity protection is not configured, the MAC-I field is still present"
+   ]
+  ],
+  "reading": "Integrity is demanded only when it is active.",
+  "rules": [
+   "FiveG.NrPdcp.integrityApplied",
+   "FiveG.NrPdcp.notAppliedWhenInactive",
+   "FiveG.NrPdcp.srbAlwaysHasMac",
+   "FiveG.NrPdcp.macPaddedWithZeros"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "The third paragraph of 5.9 applies integrity only after activation by upper layers, and 6.3.4 makes the sidelink SRB MAC-I present only when configured, so 'always' is a slip that the text corrects at once."
+ },
+ {
+  "id": "38.323/21",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 B.1",
+   "38.323 5.14.7",
+   "38.323 5.1.2",
+   "38.523-1 7.1.3.6.7.3.2"
+  ],
+  "problem": "FR must be 1 in the first compressed packet after the 'reset procedure', which may mean only the buffer reset after a checksum error or also the reset of the buffer at PDCP re-establishment. Tests 7.1.3.6.4, .6 and .7 expect FR = 0 after a re-establishment, which only the narrow reading allows.",
+  "quotes": [
+   [
+    "38.323 B.1",
+    "If reset procedure is triggered, after performing the reset"
+   ]
+  ],
+  "reading": "udcSaysReset obliges FR = 1 only after the reset procedure of 5.14.7; the first packet after a re-establishment is not judged.",
+  "rules": [
+   "FiveG.NrPdcp.udcSaysReset",
+   "FiveG.NrPdcp.udcSaysNoReset"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "5.14.7 is titled UDC buffer reset procedure, but 5.1.2 also resets the buffer to zeros, and B.2.2.2 says FR = 1 marks the first packet after any buffer reset; the tests expect FR = 0 with checksum 1111 right after such a reset."
+ },
+ {
+  "id": "38.323/22",
+  "kind": "gap",
+  "clauses": [
+   "38.323 B.1",
+   "38.323 B.2.2.2"
+  ],
+  "problem": "FR and Checksum are used only when FU is 1; nothing says what the sender writes in them when FU is 0.",
+  "quotes": [
+   [
+    "38.323 B.1",
+    "are used only if FU field is set to 1"
+   ]
+  ],
+  "reading": "Nothing is demanded of these fields when FU is 0.",
+  "rules": [
+   "FiveG.NrPdcp.frOnlyWhenCompressed",
+   "FiveG.NrPdcp.udcUncompressedPacket"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "B.1 and B.2.2.2 say when the fields are used but not their value otherwise, unlike the R bits elsewhere; receivers ignore them, so only a test that checks the octet is affected."
+ },
+ {
+  "id": "38.323/23",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 B.1",
+   "38.323 5.14.2"
+  ],
+  "problem": "A NOTE allows the UE not to compress SDUs when the data rate is too high, which suggests compression is otherwise due; but the normative text describes uncompressed UDC packets (FU = 0) without any condition.",
+  "quotes": [
+   [
+    "38.323 B.1",
+    "UE is allowed not to compress the PDCP SDUs if the UL data rate"
+   ],
+   [
+    "38.323 5.14.2",
+    "the UE shall apply UDC compression function"
+   ]
+  ],
+  "reading": "No rule forbids leaving an SDU uncompressed when the rate is not too high.",
+  "rules": [
+   "FiveG.NrPdcp.mayNotCompress",
+   "FiveG.NrPdcp.udcCompresses",
+   "FiveG.NrPdcp.udcUncompressedPacket"
+  ],
+  "found_by": "author, 38.323",
+  "check": "confirmed",
+  "why": "5.14.3 and B.1 let a UDC packet carry the original SDU with FU = 0 under no stated condition, while the NOTE of B.1 grants that freedom only at high data rates; the two readings differ on whether a UE may skip compression at will."
+ },
+ {
+  "id": "38.413/1",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.6.4.1",
+   "38.413 9.2.5.4"
+  ],
+  "problem": "The NAS Non Delivery Indication procedure covers any NAS message received over the UE-associated connection, while its message covers only NAS PDUs from DOWNLINK NAS TRANSPORT and PDU SESSION RESOURCE SETUP REQUEST.",
+  "quotes": [
+   [
+    "38.413 8.6.4.1",
+    "a NAS message that has been received over a UE-associated logical NG-connection"
+   ],
+   [
+    "38.413 9.2.5.4",
+    "previously received within a DOWNLINK NAS TRANSPORT message"
+   ]
+  ],
+  "reading": "The rules follow 9.2.5.4 for what may be reported.",
+  "rules": [
+   "FiveG.Ngap.reportsNonDelivery",
+   "FiveG.Ngap.reportsOnlyReceivedNas"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "NAS PDUs also arrive in other messages (for instance PDU SESSION RESOURCE MODIFY REQUEST), which 8.6.4.1 covers and 9.2.5.4 excludes."
+ },
+ {
+  "id": "38.413/2",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 8.2.1.2",
+   "38.413 8.6.4.1"
+  ],
+  "problem": "The NG-RAN node shall pass the NAS-PDU of a setup request to the UE, while the non-delivery procedure lets it decide not to deliver a NAS message.",
+  "quotes": [
+   [
+    "38.413 8.2.1.2",
+    "If the NAS-PDU IE is included in the PDU SESSION RESOURCE SETUP REQUEST message"
+   ]
+  ],
+  "reading": "The rules keep both.",
+  "rules": [
+   "FiveG.Ngap.passesNasOfRequest",
+   "FiveG.Ngap.passesNasOfSession",
+   "FiveG.Ngap.reportsNonDelivery"
+  ],
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "8.6.4.1 and 9.2.5.4 explicitly provide the exception for NAS PDUs received in PDU SESSION RESOURCE SETUP REQUEST, reported with a cause such as a handover."
+ },
+ {
+  "id": "38.413/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.2.3.2"
+  ],
+  "problem": "\"The associated DRB ... may not change\" can mean that the DRB is allowed to stay the same or that it must not change.",
+  "quotes": [
+   [
+    "38.413 8.2.3.2",
+    "The associated DRB for the QoS flow accepted to modify may not change."
+   ]
+  ],
+  "reading": "The rule reads it as a permission to keep the DRB.",
+  "rules": [
+   "FiveG.Ngap.modifiedFlowMayKeepItsDrb"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "\"May not\" has both senses in English, and the preceding sentence lets the node establish, modify or release DRBs, so neither reading is excluded."
+ },
+ {
+  "id": "38.413/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.2.3.4",
+   "38.413 8.2.3.2",
+   "38.413 8.2.1.4",
+   "38.413 8.2.1.2"
+  ],
+  "problem": "A delay-critical flow without a Maximum Data Burst Volume shall fail, while the successful operation uses the descriptor's value when only the alternative QoS sets lack it. The abnormal condition does not say where the IE is missing.",
+  "quotes": [
+   [
+    "38.413 8.2.3.4",
+    "but the Maximum Data Burst Volume IE is not present"
+   ],
+   [
+    "38.413 8.2.3.2",
+    "shall use the Maximum Data Burst Volume IE included in the Dynamic 5QI Descriptor IE"
+   ]
+  ],
+  "reading": "The rule fails the flow only when the descriptor lacks it.",
+  "rules": [
+   "FiveG.Ngap.wrongFlowFails"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "Read literally, 8.2.3.4 (and 8.2.1.4) also fails a flow whose alternative sets lack the IE, the very case 8.2.3.2 (and 8.2.1.2) handles."
+ },
+ {
+  "id": "38.413/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.2.3.2"
+  ],
+  "problem": "Redundant transmission stops when the Redundant QoS Flow Indicator is \"false\" for all QoS flows, without saying whether all flows of the session or of the request are meant.",
+  "quotes": [
+   [
+    "38.413 8.2.3.2",
+    "set to \"false\" for all QoS flows"
+   ]
+  ],
+  "reading": "The rule takes all flows of the session.",
+  "rules": [
+   "FiveG.Ngap.stopsRedundantTransmission"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "The request may modify only some flows of a session, and the two readings differ when the others keep redundant transmission."
+ },
+ {
+  "id": "38.413/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.2.4.2"
+  ],
+  "problem": "\"The SMF normally initiate\" a release or modification has no normative strength and a grammar slip.",
+  "quotes": [
+   [
+    "38.413 8.2.4.2",
+    "the SMF normally initiate the appropriate release or modify procedure"
+   ]
+  ],
+  "reading": "The rule is a should.",
+  "rules": [
+   "FiveG.Ngap.smfNormallyReacts"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "\"Normally\" is neither shall, should nor may, so whether an SMF that never reacts conforms is not decided by the text."
+ },
+ {
+  "id": "38.413/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.2.1.2"
+  ],
+  "problem": "For \"preferred\" protection, \"if supported\" may limit only the protection or also the notification of its result.",
+  "quotes": [
+   [
+    "38.413 8.2.1.2",
+    "should, if supported, perform user plane integrity protection or ciphering"
+   ]
+  ],
+  "reading": "\"If supported\" applies to performing the protection, not to notifying.",
+  "rules": [
+   "FiveG.Ngap.performsPreferredProtection",
+   "FiveG.Ngap.notifiesPreferredProtection"
+  ],
+  "found_by": "author, 38.413",
+  "check": "rejected",
+  "why": "The notification is a separate coordinated clause with its own \"shall\", so \"if supported\" attaches to \"should perform\" only."
+ },
+ {
+  "id": "38.413/8",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.2.5.2"
+  ],
+  "problem": "The NG-RAN node reports User Location Information in PDU SESSION RESOURCE MODIFY INDICATION, but nothing says what the AMF does with it.",
+  "quotes": [
+   [
+    "38.413 8.2.5.2",
+    "report in the PDU SESSION RESOURCE MODIFY INDICATION message location information of the UE"
+   ]
+  ],
+  "reading": "No rule for the AMF on this IE.",
+  "rules": [
+   "FiveG.Ngap.reportsUserLocation"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.2.2.2 and 8.2.4.2 tell the AMF to handle User Location Information as in 23.501; 8.2.5.2 has no such sentence."
+ },
+ {
+  "id": "38.413/9",
+  "kind": "gap",
+  "clauses": [
+   "38.413 8.2.2.2",
+   "38.413 8.2.3.2"
+  ],
+  "problem": "Nothing says that the AMF passes the PDU Session Resource Release Response Transfer to the SMF, although the SMF is given duties on its content.",
+  "quotes": [
+   [
+    "38.413 8.2.2.2",
+    "is included in the PDU Session Resource Release Response Transfer IE, the SMF shall"
+   ]
+  ],
+  "reading": "amfTransfersToSmf does not cover the release response.",
+  "rules": [
+   "FiveG.Ngap.amfTransfersToSmf"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.2.3.2, 8.2.4.2 and 8.2.5.2 each say the AMF transfers the transfer IE transparently to the SMF; 8.2.2.2 does not, yet relies on the SMF receiving it."
+ },
+ {
+  "id": "38.413/10",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.2.3.2",
+   "38.413 9.3.4.4"
+  ],
+  "problem": "On a user plane failure the clause names an \"Additional DL NG-U UP TNL Information\" IE that the Modify Response Transfer does not have; its table calls it Additional NG-U UP TNL Information.",
+  "quotes": [
+   [
+    "38.413 8.2.3.2",
+    "or the Additional DL NG-U UP TNL Information IE"
+   ]
+  ],
+  "reading": "The rules accept Additional NG-U UP TNL Information.",
+  "rules": [
+   "FiveG.Ngap.reactsToTunnelFailure"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "Table 9.3.4.4 lists \"Additional NG-U UP TNL Information\" and no IE of the name used in 8.2.3.2."
+ },
+ {
+  "id": "38.413/11",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.2.1.2",
+   "38.413 9.3.4.2"
+  ],
+  "problem": "The setup clause names \"QoS Flow per TNL Information\" and \"Redundant QoS Flow per TNL Information\" IEs, while the Setup Response Transfer calls them DL QoS Flow per TNL Information and Redundant DL QoS Flow per TNL Information.",
+  "quotes": [
+   [
+    "38.413 8.2.1.2",
+    "shall include the Redundant QoS Flow per TNL Information IE"
+   ],
+   [
+    "38.413 8.2.1.2",
+    "have been successfully established, in the QoS Flow per TNL Information IE."
+   ]
+  ],
+  "reading": "The rules use the names of the table.",
+  "rules": [],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "Table 9.3.4.2 has only the DL forms of these names; 8.2.1.2 itself uses the DL forms elsewhere."
+ },
+ {
+  "id": "38.413/12",
+  "kind": "reference",
+  "clauses": [
+   "38.413 8.2.5.2"
+  ],
+  "problem": "The modify indication clause names a \"PDU SESSION MODIFY RESOURCE CONFIRM\" message; the message is PDU SESSION RESOURCE MODIFY CONFIRM.",
+  "quotes": [
+   [
+    "38.413 8.2.5.2",
+    "in the PDU SESSION MODIFY RESOURCE CONFIRM message"
+   ]
+  ],
+  "reading": "The rules use the right name.",
+  "rules": [
+   "FiveG.Ngap.reportsEachResult"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "No message of that name exists; the same clause uses PDU SESSION RESOURCE MODIFY CONFIRM in its other sentences."
+ },
+ {
+  "id": "38.413/13",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.2.3.2"
+  ],
+  "problem": "\"User Plan Failure Indication Report\" is a typing slip for User Plane.",
+  "quotes": [
+   [
+    "38.413 8.2.3.2",
+    "if the User Plan Failure Indication Report IE is included"
+   ]
+  ],
+  "reading": "Both spellings are accepted.",
+  "rules": [],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "The same clause spells the IE User Plane Failure Indication Report a few paragraphs earlier."
+ },
+ {
+  "id": "38.413/14",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.4.5",
+   "38.413 9.4.5"
+  ],
+  "problem": "The Notification Cause enumeration in the table spells \"fullfilled\", where the ASN.1 has fulfilled.",
+  "quotes": [
+   [
+    "38.413 9.3.4.5",
+    "ENUMERATED (fullfilled, not fulfilled"
+   ]
+  ],
+  "reading": "Both spellings are accepted.",
+  "rules": [],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "The ASN.1 of 9.4.5 defines NotificationCause with the value fulfilled."
+ },
+ {
+  "id": "38.413/15",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 8.6.1.3",
+   "38.413 8.6.1.2"
+  ],
+  "problem": "The AMF fails the procedure if the 5G-S-TMSI is missing \"whereas expected\", but when it is expected is never said.",
+  "quotes": [
+   [
+    "38.413 8.6.1.3",
+    "is not received by the AMF in the INITIAL UE MESSAGE message whereas expected"
+   ]
+  ],
+  "reading": "The writer of a course says whether it was expected.",
+  "rules": [
+   "FiveG.Ngap.missingTmsiFails"
+  ],
+  "found_by": "author, 38.413",
+  "check": "confirmed",
+  "why": "8.6.1.2 ties its inclusion to the NG-RAN node having received it on the radio, which the AMF cannot see, and no clause tells the AMF when to expect it."
+ },
+ {
+  "id": "38.415/1",
+  "kind": "gap",
+  "clauses": [
+   "38.415 5.5.2.1",
+   "38.415 5.5.3.6",
+   "38.415 5.5.3.29"
+  ],
+  "problem": "In the DL PDU Session Information frame, the burst indicators BSSI and TTNBI share an optional octet with the PPI, and only PPP announces that octet. Nothing says how to send burst size or time to next burst without a PPI.",
+  "quotes": [
+   [
+    "38.415 5.5.3.6",
+    "This parameter indicates the presence of the Paging Policy Indicator (PPI)."
+   ]
+  ],
+  "reading": "Rules require announced fields to be present.",
+  "rules": [
+   "FiveG.Gtpu.announcedFieldsPresent"
+  ],
+  "found_by": "author, 38.415",
+  "check": "confirmed",
+  "why": "Figure 5.5.2.1-1 gives the octet holding PPI, BSSI and TTNBI as \"0 or 1\" with no presence rule except PPP, and BSSI and TTNBI cannot announce the octet they are in."
+ },
+ {
+  "id": "38.415/2",
+  "kind": "gap",
+  "clauses": [
+   "38.415 6.5.3.11"
+  ],
+  "problem": "The PDU sequence number within a PDU Set is one octet, starts at 0 and is incremented for each PDU, but nothing says what happens to a PDU Set of more than 256 PDUs.",
+  "quotes": [
+   [
+    "38.415 6.5.3.11",
+    "incremented monotonically for every PDU in the PDU set"
+   ]
+  ],
+  "reading": "A rule numbers the PDUs of a set.",
+  "rules": [
+   "FiveG.Gtpu.pduNumberInSet"
+  ],
+  "found_by": "author, 38.415",
+  "check": "confirmed",
+  "why": "6.5.3.11 gives the range 0 to 255 and a monotonic increase, and no clause limits the number of PDUs in a set or allows wrap-around."
+ },
+ {
+  "id": "38.415/3",
+  "kind": "contradiction",
+  "clauses": [
+   "38.415 5.5.1",
+   "38.415 5.5.3.2"
+  ],
+  "problem": "5.5.1 says spare bits should be set to 0, while 5.5.3.2 says the spare field is set to 0 by the sender, so whether a sender may set them to 1 is unclear.",
+  "quotes": [
+   [
+    "38.415 5.5.1",
+    "Spare bits should be set to \"0\" by the sender"
+   ],
+   [
+    "38.415 5.5.3.2",
+    "The spare field is set to \"0\" by the sender"
+   ]
+  ],
+  "reading": "The rule is a recommendation.",
+  "rules": [
+   "FiveG.Gtpu.frameSpareIsZero"
+  ],
+  "found_by": "author, 38.415",
+  "check": "confirmed",
+  "why": "The two sentences in 5.5.1 and 5.5.3.2 state different strengths for the same sender duty; the receiver side agrees in both."
+ },
+ {
+  "id": "38.415/4",
+  "kind": "wording",
+  "clauses": [
+   "38.415 A.1.1"
+  ],
+  "problem": "Annex A is informative and called an example, yet A.1.1 says the extension octets of the New IE Flags \"shall\" follow and \"shall\" be present.",
+  "quotes": [
+   [
+    "38.415 A.1.1",
+    "Extension octets of the New IE Flags IE shall follow directly after the first octet"
+   ]
+  ],
+  "reading": "Rules take A.1.1 as requirements on the New IE Flags.",
+  "rules": [
+   "FiveG.Gtpu.newFlagsOnlyIfNeeded",
+   "FiveG.Gtpu.announcedFieldsPresent"
+  ],
+  "found_by": "author, 38.415",
+  "check": "confirmed",
+  "why": "The table of contents marks Annex A as informative, A.1 is titled an example, and A.1.1 still uses shall; 5.5.1 points to A.1 for the Future Extension field."
+ },
+ {
+  "id": "38.523-1/1",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.3.12.3.2",
+   "38.331 5.3.5.18.6",
+   "38.322 5.1.2"
+  ],
+  "problem": "After the second LTM cell switch, with a different ltm-NoResetID, RLC is re-established, yet steps 33 to 38 continue with SN 1 and ACK_SN 2 instead of starting again from SN 0.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.3.12.3.2",
+    "with ltm-NoResetID not equal to the value of ltm-ServingCellNoResetID for NR Cell 1"
+   ],
+   [
+    "38.523-1 7.1.2.3.12.3.2",
+    "UE transmits a STATUS PDU (ACK_SN=2) on NR Cell 1."
+   ]
+  ],
+  "reading": "Correct rules object to the expected course from about step 33.",
+  "rules": [
+   "FiveG.NrRlc.reestablishmentResets"
+  ],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "38.331 5.3.5.18.6 re-establishes RLC when ltm-NoResetID differs from the stored value, 38.322 5.1.2 resets the state variables, and the test does reset SNs after the first switch (steps 15 to 19) but not after this one."
+ },
+ {
+  "id": "38.523-1/2",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.3.12.3.2",
+   "38.331 5.3.5.18.6"
+  ],
+  "problem": "SDU#1, sent at step 2, is never acknowledged; after the first switch with reset, PDCP data recovery should send it again, but step 16 fails a UE that returns any SDU.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.3.12.3.2",
+    "Check: For 1 second, does the UE return RLC SDU on NR Cell 2?"
+   ],
+   [
+    "38.331 5.3.5.18.6",
+    "trigger the PDCP entity of this DRB to perform data recovery"
+   ]
+  ],
+  "reading": "For RLC alone the expected course is still right.",
+  "rules": [],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "With ltm-NoResetID absent, 38.331 5.3.5.18.6 re-establishes RLC and triggers PDCP data recovery, which retransmits PDCP PDUs not acknowledged by RLC, so SDU#1 is due on NR Cell 2."
+ },
+ {
+  "id": "38.523-1/3",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.3.12.3.2",
+   "38.322 5.2.3.2.3",
+   "38.322 5.3.4"
+  ],
+  "problem": "Before each switch a lone last segment starts t-Reassembly in the UE, whose expiry triggers a STATUS PDU that the test never mentions.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.3.12.3.2",
+    "SS transmits AMD PDU#3 (SN=1) on NR Cell 1."
+   ]
+  ],
+  "reading": "The translated course writes these STATUS PDUs.",
+  "rules": [
+   "FiveG.NrRlc.reassemblyExpiryReports"
+  ],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "AMD PDU#3 carries the last segment of SN 1 with its first bytes missing, so 5.2.3.2.3 starts t-Reassembly and its expiry triggers a STATUS report (5.3.4) long before the switch."
+ },
+ {
+  "id": "38.523-1/4",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.2.5a.3.2",
+   "38.322 5.2.2.2.3"
+  ],
+  "problem": "Step 2 waits for t-Reassembly to expire after a lone first segment of the next expected SN, but no timer starts in that case, so step 4 also passes in a UE that wrongly uses t-Reassembly.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.2.5a.3.2",
+    "Wait for t-Reassembly to ensure that t-Reassembly for the UMD PDU#1 expires."
+   ]
+  ],
+  "reading": "Correct rules start no timer at step 1.",
+  "rules": [
+   "FiveG.NrRlc.umStartsReassembly"
+  ],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "After a first segment of SN 0, RX_Next_Highest = RX_Next_Reassembly + 1 with no missing byte before the last byte received, so neither start condition of 5.2.2.2.3 holds."
+ },
+ {
+  "id": "38.523-1/5",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.2.5.3.2"
+  ],
+  "problem": "Steps 3A and 3B send SN=w, but w is not defined anywhere in the test.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.2.5.3.2",
+    "containing first segment of RLC SDU#5, SN=w"
+   ]
+  ],
+  "reading": "The translation reads w as UM_Window_Size, 32.",
+  "rules": [],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "Neither the procedure, its notes, the pre-test conditions nor the test purpose define w."
+ },
+ {
+  "id": "38.523-1/6",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.2.5.3.2",
+   "38.322 5.2.2.2.2"
+  ],
+  "problem": "At step 5 the late last segment of SN 0 is placed by 38.322, moving the window and restarting t-Reassembly, rather than being discarded.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.2.5.3.2",
+    "the SS transmits UMD PDU#2 last segment of RLC SDU#1, SN=0."
+   ]
+  ],
+  "reading": "The verdict is kept.",
+  "rules": [
+   "FiveG.NrRlc.umDiscardsOutside"
+  ],
+  "found_by": "translator of tests, 38.322",
+  "check": "rejected",
+  "why": "Steps 5 and 6 only check that SDU#1 is not delivered, which holds because its first segment was discarded outside the window at step 3A; the test never says the late segment itself is discarded."
+ },
+ {
+  "id": "38.523-1/7",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.3.5.2",
+   "38.322 5.2.3.1.1"
+  ],
+  "problem": "The test checks the transmitting window but does not cite 5.2.3.1.1, where that window is defined.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.3.5.2",
+    "TS 38.322, clauses 5.2.3.2.1, 5.2.3.2.2, 5.2.3.2.3 and 7.2."
+   ]
+  ],
+  "reading": "The translation keeps the test's citations.",
+  "rules": [
+   "FiveG.NrRlc.transmittingWindow",
+   "FiveG.NrRlc.amInsideWindow"
+  ],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "Test purposes 1 and 2 concern TX_Next_Ack <= SN < TX_Next_Ack + AM_Window_Size, the transmitting window of 5.2.3.1.1, which the list of references omits."
+ },
+ {
+  "id": "38.523-1/8",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.3.9.3.2"
+  ],
+  "problem": "Steps 11 to 12 describe NR AMD PDUs with LTE terms (LSF, header extension) that do not exist in 38.322.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.3.9.3.2",
+    "SO=0 and LSF=0. No header extension part is provided."
+   ]
+  ],
+  "reading": "The translation reads them as SI 01 and SI 10.",
+  "rules": [],
+  "found_by": "translator of tests, 38.322",
+  "check": "confirmed",
+  "why": "The NR AMD PDU of 38.322 6.2.2.4 has an SI field and no LSF or header extension; these fields come from the LTE AMD PDU segment of 36.322."
+ },
+ {
+  "id": "38.523-1/9",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.3.9.3.2"
+  ],
+  "problem": "Steps 1 to 5 appear twice in the procedure table.",
+  "quotes": [],
+  "reading": "The translation writes them once.",
+  "rules": [],
+  "found_by": "translator of tests, 38.322",
+  "check": "rejected",
+  "why": "Our extraction repeats cells merged downwards, so a step row two lines high in the Word table shows twice; the steps carry the same numbers and content, which points to the extraction, not the test."
+ },
+ {
+  "id": "38.523-1/10",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.2.2.5.1",
+   "38.322 5.2.2.2.3"
+  ],
+  "problem": "Test purpose 1 ties the discard of PDUs outside the reassembly window to receiving an SN inside the window, while 38.322 discards them when the received SN falls outside it.",
+  "quotes": [
+   [
+    "38.523-1 7.1.2.2.5.1",
+    "'(RX_Next_Highest – UM_Window_Size) <= SN < RX_Next_Highest"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.523-1/11",
+  "kind": "reference",
+  "clauses": [
+   "38.523-1 7.1.3.1.1.2"
+  ],
+  "problem": "The conformance requirements of test 7.1.3.1.1 quote the 12-bit PDCP Data PDU format under TS 38.322 (RLC) instead of TS 38.323.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.1.1.2",
+    "[TS 38.322, clause 6.2.2.2]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "The quoted text is the PDCP Data PDU with 12 bits SN of 38.323 6.2.2.2, and the test's own reference line lists 38.323 clauses 5.2.1, 5.2.2.1 and 6.2.2.2."
+ },
+ {
+  "id": "38.523-1/12",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.2.1.3.2",
+   "38.523-1 7.1.3.0"
+  ],
+  "problem": "In test 7.1.3.2.1 for NGEN-DC, step 2a4 makes the UE report an SCG failure, which suspends SCG transmission, and nothing resumes it; step 3a then loops back on 'DRB', which by the default of 7.1.3.0 is the SN-terminated SCG bearer.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.2.1.3.2",
+    "Check: Does the UE send SCGFailureInformationNR with failureType"
+   ]
+  ],
+  "reading": "The translator wrote the DRB of step 3a1 as the MCG DRB.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "Steps 2a1-2a4 and 3a1-3a2 both run for NGEN-DC with pc_srb3, and the table of 7.1.3.0 makes the DRB under test an SN-terminated SCG bearer unless stated, which an SCG failure leaves suspended."
+ },
+ {
+  "id": "38.523-1/13",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.2.6.3.3"
+  ],
+  "problem": "Test 7.1.3.2.6 gives keyToUse secondary to one RadioBearerConfig holding both the MCG DRB and the SCG DRB.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.2.6.3.3",
+    "RadioBearerConfig-MCG-SCG-DRB-NR-PDCP"
+   ]
+  ],
+  "reading": "The courses keep the secondary key for both DRBs.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "rejected",
+  "why": "38.331 allows an MCG DRB whose PDCP uses the secondary key (an SN-terminated MCG bearer), so the configuration is valid, though it changes the bearer's termination without saying so."
+ },
+ {
+  "id": "38.523-1/14",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.4.1.3.2"
+  ],
+  "problem": "Test 7.1.3.4.1 does not say whether the SS acknowledges the uplink PDUs 2 to 4 resent at step 15. If it does not, the handover with re-establishment of step 23 makes the UE send them again before PDUs 6 and 7, which steps 30 and 31 do not foresee.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.4.1.3.2",
+    "Check: Does the UE send the PDCP Data PDU #m via RLC-AM RB"
+   ]
+  ],
+  "reading": "The courses assume the PDUs are acknowledged.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "Step 15 carries Note 8 but not Note 1 (the SS acknowledges), unlike steps 3 and 17, and 38.323 5.1.2 resends from the first unconfirmed SDU at the re-establishment of step 23."
+ },
+ {
+  "id": "38.523-1/15",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.4.1.3.3"
+  ],
+  "problem": "Test 7.1.3.4.1 does not give t-Reordering, though it must not expire between steps 20 and 29 for step 21 to pass.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.4.1.3.3",
+    "Derivation Path: TS 38.508-1 [4], Table: 4.6.3-99"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "rejected",
+  "why": "The PDCP-Config of the test derives from 38.508-1 Table 4.6.3-99 and does not override t-Reordering, so a default value is given; our copy of 38.508-1 is empty, so whether it is long enough was not checked."
+ },
+ {
+  "id": "38.523-1/16",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.5.1.3.2",
+   "38.323 5.2.1",
+   "38.323 5.3"
+  ],
+  "problem": "Test 7.1.3.5.1 (and .1a, .14) leaves the SN after a discard to the UE, while 38.323 5.2.1 numbers SDUs from TX_NEXT.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.5.1.3.2",
+    "it is up to the UE implementation which SN to be used"
+   ]
+  ],
+  "reading": "The courses use the SNs of 5.2.1 and no rule demands them.",
+  "rules": [
+   "FiveG.NrPdcp.associatesTxNext"
+  ],
+  "found_by": "translator of tests, 38.323",
+  "check": "rejected",
+  "why": "38.323 5.2.1 does not fix when an SDU is associated with TX_NEXT and 5.3 NOTE 2 leaves SN gaps after a discard to the UE, so not checking the SN is consistent with the specification."
+ },
+ {
+  "id": "38.523-1/17",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.5.5.3.1"
+  ],
+  "problem": "Test 7.1.3.5.5 activates duplication with a MAC CE at step 2 without saying how the preamble configures duplication for the split DRB.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.5.5.3.1",
+    "Generic procedure parameter DC bearer (MCG and split)"
+   ]
+  ],
+  "reading": "Duplication is taken as configured but inactive.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "rejected",
+  "why": "The preamble takes its bearer configuration from the generic procedure of 38.508-1, which our copy lacks, so it is not shown that the test leaves duplication unconfigured."
+ },
+ {
+  "id": "38.523-1/18",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.5.6.1.3.3",
+   "38.331 PDCP-Config"
+  ],
+  "problem": "In test 7.1.3.5.6.1, the configuration of step 1 sets duplicationState to true for both secondary RLC entities, so duplication is active on all three from the start, before the activation MAC CE of step 3A on which the test relies.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.5.6.1.3.3",
+    "duplicationState-r16[1]"
+   ],
+   [
+    "38.331 PDCP-Config",
+    "If set to true, the PDCP duplication state is activated for the associated RLC entity."
+   ]
+  ],
+  "reading": "The expected course sends three copies at step 2.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "38.331 reads duplicationState per secondary RLC entity in order of logical channel ID, and entries [1] and [2] are true while [3] is ignored for two secondaries; step 3 checks only the primary, so the test passes but no longer tests activation."
+ },
+ {
+  "id": "38.523-1/19",
+  "kind": "wording",
+  "clauses": [
+   "38.523-1 7.1.3.5.7.3.2"
+  ],
+  "problem": "In test 7.1.3.5.7, step 6 describes a PDCP Data PDU but names the message 'PDCP Control PDU #0'.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.5.7.3.2",
+    "SS transmits PDCP Data PDU containing EHC compressed ethernet packet with Context ID A"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "The procedure column of step 6 speaks of a Data PDU with a compressed packet and the message column of a Control PDU, while step 8 is the real Control PDU #1."
+ },
+ {
+  "id": "38.523-1/20",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.5.7.3.3",
+   "38.331 PDCP-Config"
+  ],
+  "problem": "Test 7.1.3.5.7 sets drb-ContinueEHC-DL and drb-ContinueEHC-UL in the reconfiguration that sets up EHC, though 38.331 allows these flags only at resume or reconfiguration with sync, and no re-establishment follows.",
+  "quotes": [
+   [
+    "38.331 PDCP-Config",
+    "configured only in case of resuming an RRC connection or reconfiguration with sync"
+   ]
+  ],
+  "reading": "The flags are kept; they change nothing since no re-establishment occurs.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "The PDCP-Config of the test sets both flags to true at step 1, an RRCReconfiguration that configures EHC, while the 38.331 field descriptions restrict them to resume or reconfiguration with sync."
+ },
+ {
+  "id": "38.523-1/21",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.5.12"
+  ],
+  "problem": "Test 7.1.3.5.12 checks the reception of SN gap reports without configuring sn-GapReport.",
+  "quotes": [
+   [
+    "38.331 PDCP-Config",
+    "is configured to send a PDCP SN gap report in the uplink"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "rejected",
+  "why": "sn-GapReport only configures sending (38.331, 38.323 5.16.1); reception in 38.323 5.16.2 has no condition, so the test needs no such field."
+ },
+ {
+  "id": "38.523-1/22",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.5.13.3.2",
+   "38.523-1 7.1.3.5.13.1"
+  ],
+  "problem": "In test 7.1.3.5.13, purpose 2 applies a new t-Reordering at the next LTM cell switch, but step 9, which configures the value for the candidate cell, says the UE restarts t-Reordering at once.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.5.13.3.2",
+    "with t-Reordering set to ms160 for NR Cell 2"
+   ],
+   [
+    "38.523-1 7.1.3.5.13.1",
+    "into account at the next LTM cell switch"
+   ]
+  ],
+  "reading": "The courses follow step 9.",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "Step 9 configures t-Reordering for candidate NR Cell 2 and restarts the timer, while the purpose takes the new value into account only at the next LTM cell switch; the two times differ."
+ },
+ {
+  "id": "38.523-1/23",
+  "kind": "wording",
+  "clauses": [
+   "38.523-1 7.1.3.5.14A.1"
+  ],
+  "problem": "The title of test 7.1.3.5.14A.1 mentions a Master Key, but no key changes in the test.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.5.14A.1",
+    "LTM cell switch / PCell / Master Key / PDCP persists"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "rejected",
+  "why": "The title names the case of 38.331 quoted in its conformance requirements, an LTM switch on the MCG for bearers using the master key, where PDCP is kept; it claims no key change."
+ },
+ {
+  "id": "38.523-1/24",
+  "kind": "wording",
+  "clauses": [
+   "38.523-1 7.1.3.6.7.3.2"
+  ],
+  "problem": "In test 7.1.3.6.7, step 15 says CHECK but has no test purpose or verdict, and speaks of PDU#4 with SN 3 and data from PDU #3.",
+  "quotes": [
+   [
+    "38.523-1 7.1.3.6.7.3.2",
+    "CHECK: Does UE send the PDCP Data PDU#4 via RLC-AM RB on NR Cell 2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "Step 15 answers step 14, which sends PDU#3 with SN 3, yet names PDU#4, and its TP and verdict columns are empty although it is a CHECK."
+ },
+ {
+  "id": "38.523-1/25",
+  "kind": "test",
+  "clauses": [
+   "38.523-1 7.1.3.6.7.3.3",
+   "38.331 PDCP-Config"
+  ],
+  "problem": "Test 7.1.3.6.7 uses drb-ContinueUDC in the reconfiguration that follows an RRC re-establishment, whereas 38.331 allows it only at resume or reconfiguration with sync.",
+  "quotes": [
+   [
+    "38.331 PDCP-Config",
+    "The field is set to drb-ContinueUDC only in case of resuming an RRC connection"
+   ]
+  ],
+  "reading": "The courses keep the UDC buffer as drb-ContinueUDC says.",
+  "rules": [
+   "FiveG.NrPdcp.reestablishContinuesUdc"
+  ],
+  "found_by": "translator of tests, 38.323",
+  "check": "confirmed",
+  "why": "The PDCP-Config of 7.1.3.6.7 sets drb-ContinueUDC for the RRCReconfiguration of step 15a5, after the RRCReestablishment of step 15a3, which is not a case the 38.331 field description allows."
+ },
+ {
+  "id": "38.523-1/26",
+  "kind": "wording",
+  "clauses": [
+   "38.523-1 7.1.4.1.1",
+   "38.523-1 7.1.4.1.3.1"
+  ],
+  "problem": "Purpose 5 of test 7.1.4.1 speaks of a new mapping different from the existing one, but the flow QFI 4 has no mapping rule before the reconfiguration. The expected end-marker on the default DRB still follows 37.324 5.3.1.",
+  "quotes": [
+   [
+    "38.523-1 7.1.4.1.1",
+    "different from the existing mapping"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 37.324",
+  "check": "confirmed",
+  "why": "The preamble maps only QFI 1, 2, 5 and 6, so QFI 4 used the default DRB j; the end-marker expected on DRB j is the first bullet of 37.324 5.3.1, not a remapping."
+ },
+ {
+  "id": "38.523-1/27",
+  "kind": "wording",
+  "clauses": [
+   "38.523-1 7.1.4.2.1",
+   "38.523-1 7.1.4.2.3.3"
+  ],
+  "problem": "Purpose 1 of test 7.1.4.2 says SDAP is configured without header, yet the default DRB has an uplink header and the purpose itself expects a PDU with header on it.",
+  "quotes": [
+   [
+    "38.523-1 7.1.4.2.1",
+    "UE SDAP entity transmits the SDAP PDU with header on default DRB"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "translator of tests, 37.324",
+  "check": "confirmed",
+  "why": "The specific message contents give the default DRB sdap-HeaderUL present, as 38.331 requires, so 'without header' holds only for the other DRB and for the downlink."
+ }
+]

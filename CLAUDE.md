@@ -13,6 +13,7 @@ Read `README.md`. Then:
 - A review goes to a new agent with exactly the prompt printed by `tools/review.py packet`, nothing added. Never review rules you wrote, never open `.cache/keys/`, never write the answers yourself.
 - Put every rule in a subject, and settle its open pairs (`python tools/coherence.py`). Never weaken a rule only to close a pair: read the text again. If it really contradicts itself, prove the `Clash`.
 - A rule contradicted by a capture is a finding: read the clause again and report it. Do not bend the rule or its `watch` to make it pass.
+- A place where the text contradicts itself, can be read in two ways, says nothing or cites wrongly goes in `problems/problems.json` (`python tools/problems.py --help`), as `reported`. Someone else confirms or rejects it. A finding that is only in a report or a comment is lost.
 - Work follows `plan/packages.json`, in order (`python tools/plan.py show`); `docs/plan.md` says how a package ends. A clause of a later package may be written early when a rule needs it.
 - Never open a conformance test or a specification `reserved` in the plan while writing or reviewing rules: they check the rules afterwards. Only the agent who translates tests at a checkpoint reads them.
 - Everything in the repository is in English.

@@ -12,6 +12,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tests/test_tools.py
       - run: python tests/test_plan.py
+      - run: python tests/test_problems.py
       - uses: leanprover/lean-action@v1
       - run: python tests/test_evidence.py
       - run: python tests/test_find.py
@@ -19,6 +20,7 @@ jobs:
       - run: python tools/checkpoint.py check
       - run: python tools/verify.py --check
       - run: python tools/status.py check
+      - run: python tools/problems.py check
       - run: python tools/dashboard.py --check
       - run: python tools/dashboard.py --public _site/index.html --commit ${{ github.sha }} --date "$(git log -1 --format=%cs)"
       - if: github.ref == 'refs/heads/main'
