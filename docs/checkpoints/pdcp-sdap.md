@@ -26,3 +26,17 @@ Done on 2026-12-29 by one agent: 341 rules for 38.323 and 58 for 37.324, in 23 s
 The author says that every rule is at work in at least one of its scenarios, and that it found no demand missing. This is its own reading: it does not count.
 
 Not expressed, by its own account: at most half of the SN space in flight and the minimizing of SN gaps (38.323 5.2.1, notes), the choices left to the UE, the content of a DEFLATE stream and of the UDC dictionary (5.14).
+
+## First reading
+
+129 clauses that carry rules, 13 packets, one new Opus 5.6 reader each, with the question on what a condition excludes.
+
+- **Seven readers of 13 were stopped by the model's safety filter** (category "cryptanalysis") on their first message. As the protocol says, they were not launched again, nor their packets reworded, cut differently, or read by another model or by the coordinator. Their 73 clauses have no reading and stay `written`: 38.323 4.2 to 4.4, 5.1.1, 5.1.3 to 5.1.5, 5.2, 5.3, 5.6, 5.11, 5.14 to 5.17, 6.1, 6.2, 6.3.14 to 6.3.16 and 7, and 37.324 5.3 to 5.5 and 6. The packet on ciphering and integrity was read to the end.
+- 5.7.1 was not given to a reader: the examples of its two rules refuse no planted error. To be repaired.
+- The six other readers took 55 clauses. **54 of 55 planted errors found.** The one accepted, in 37.324 4.3.1, had changed the kind of bearer in the condition of `deliversPlain`, and what came out is true of the other kind. The failure is counted, and the reading of this clause thrown away. It is a fault of the way errors are planted: Lean shows that the rule has changed, not that it has become false.
+- On the 54 clauses left: 315 pairs of a rule and a clause accepted of 325, 44 demands missing, and **24 clauses accepted**. The ten refusals: one wrong rule (`resubmitsBeforeNew`, refused for two clauses, calls a breach the first transmission of an SDU that 5.1.2 orders), rules that leave out a condition of the text (`rohcDecompresses`, `rohcNewFlow`, `ehcNewFlow`, `targetStaysInIr`, `mayNotCompress`), and rules cited for a clause that does not ask for them (`storesUplinkRule`, `storesSidelinkRule`, `defaultHasUplinkHeader`).
+- $5.80, $0.11 a clause read.
+
+The tool was too kind: a clause of which the reader had refused a rule still counted as accepted when nothing was missing. Corrected in `tools/status.py`, with a test. Four clauses of this reading were concerned, and none before.
+
+Order of what follows, decided before the tests are run: the tests come before any repair. So they judge the rules that the readers accepted, unchanged, and one repair takes the defects of both.
