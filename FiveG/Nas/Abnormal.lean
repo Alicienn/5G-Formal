@@ -428,7 +428,7 @@ def ignoresCommonWhileSwitchingOff.watch : Watch ignoresCommonWhileSwitchingOff 
 
 /-- Otherwise, if the UE receives a CONFIGURATION UPDATE COMMAND before the de-registration is completed, it ignores it and proceeds with the de-registration. -/
 abbrev ignoresConfigurationUpdate : Rule (Step getsCommon) where
-  sources := [⟨"24.501", "5.5.2.2.6"⟩]
+  sources := [⟨"24.501", "5.5.2.2.6"⟩, ⟨"24.501", "5.4.4.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is underWay ∧ x.isNot asksSwitchOff ∧ x.is isConfigurationUpdate ∧ x.concerns [ignores theMessage, continues ueDeregistration]

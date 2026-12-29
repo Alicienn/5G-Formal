@@ -11,7 +11,7 @@ def octetAt (o : Octets) (i : Nat) : Nat := (o.getD i 0).toNat
 /-- The message type of a 5GMM message (24.501 9.7). `none`: it is not one, or it is cut before its type. -/
 def Message.type (m : Message) : Option Nat := match m with | 0x7e :: _ :: t :: _ => some t.toNat | _ => none
 
-/-- The optional IEs, each with its IEI and its contents without length. IEI 0x80 and above: one octet, format TV; 0x58 and 0x12: two octets, format TV; 0x70 to 0x7f: TLV-E; the others: TLV. An IE that is cut has 256 instead of its IEI. `fuel` is any number not below the number of octets. -/
+/-- The optional IEs, each with its IEI and its contents without length. IEI 0x80 and above: one octet, format TV; 0x58, 0x12 and 0x46: two octets, format TV; 0x47: eight octets, format TV; 0x70 to 0x7f: TLV-E; the others: TLV. An IE that is cut has 256 instead of its IEI. `fuel` is any number not below the number of octets. -/
 def optionalIes : Nat → Octets → List (Nat × Octets)
   | 0, _ => []
   | _, [] => []
@@ -19,7 +19,8 @@ def optionalIes : Nat → Octets → List (Nat × Octets)
     let take (header length : Nat) : List (Nat × Octets) :=
       if r.length < header + length then [(256, i :: r)] else (i.toNat, (r.drop header).take length) :: optionalIes fuel (r.drop (header + length))
     if i ≥ 0x80 then ((i.toNat / 16) * 16, [i % 16]) :: optionalIes fuel r
-    else if i = 0x58 || i = 0x12 then take 0 1
+    else if i = 0x58 || i = 0x12 || i = 0x46 then take 0 1
+    else if i = 0x47 then take 0 7
     else if i ≥ 0x70 then if r.length < 2 then [(256, i :: r)] else take 2 (octetAt r 0 * 256 + octetAt r 1)
     else if r.length < 1 then [(256, i :: r)] else take 1 (octetAt r 0)
 
@@ -35,7 +36,9 @@ def Message.identity (m : Message) : Octets := (m.drop 6).take (octetAt m 4 * 25
 def Message.ies (m : Message) : List (Nat × Octets) :=
   let r := match m.type with
     | some 0x47 | some 0x4d | some 0x4f => m.drop 4
-    | some 0x4e => m.drop 3
+    | some 0x4e | some 0x54 | some 0x55 | some 0x66 => m.drop 3
+    | some 0x65 => []
+    | some 0x42 => m.drop (4 + octetAt m 3)
     | _ => (m.drop 6).drop (octetAt m 4 * 256 + octetAt m 5)
   optionalIes r.length r
 def Message.ie (m : Message) (iei : Nat) : Option Octets := m.ies.lookup iei
@@ -78,9 +81,9 @@ def partialRejected : Nat → Octets → List RejectedSlice
     l ++ partialRejected fuel r
 /-- The rejected S-NSSAIs of the Extended rejected NSSAI IE. The first eight count. -/
 def Message.extendedRejected (m : Message) : List RejectedSlice := match m.ie 0x68 with | some o => (partialRejected o.length o).take 8 | none => []
-/-- The rejected S-NSSAIs of a DEREGISTRATION REQUEST, in either IE. The first eight count. -/
+/-- The rejected S-NSSAIs of a DEREGISTRATION REQUEST or a CONFIGURATION UPDATE COMMAND, in either IE. The first eight count. -/
 def Message.rejected (m : Message) : List RejectedSlice :=
-  (match m.ie 0x6d with | some o => (rejectedFrom none 8 o).1 | none => []) ++ m.extendedRejected
+  (match m.ie (if m.type = some 0x54 then 0x11 else 0x6d) with | some o => (rejectedFrom none 8 o).1 | none => []) ++ m.extendedRejected
 
 def tacAfter (tac : Octets) (n : Nat) : Octets := FiveG.NrRlc.octets 3 (octetAt tac 0 * 65536 + octetAt tac 1 * 256 + octetAt tac 2 + n)
 /-- The TAIs of a 5GS tracking area identity list (24.501 9.11.3.9). -/
@@ -120,6 +123,119 @@ def Message.hasRouting (m : Message) : Bool := match m.ie 0x6f with | some o => 
 def Message.dataSession (m : Message) : Option Nat := if m.dataType != some 0 then none else match m.ie 0x6f with | some o => some (octetAt o 0 % 8) | none => (m.ie 0x12).map (octetAt · 0)
 /-- Downlink data expected, in the CIoT small data container or the Release assistance indication (24.301 9.9.4.25). -/
 def Message.ddx (m : Message) : Nat := match m.ie 0x6f, m.ie 0xf0 with | some o, _ => octetAt o 0 / 8 % 4 | none, some o => octetAt o 0 % 4 | none, none => 0
+
+/-! ### The messages of the generic UE configuration update, and the notification
+
+What a CONFIGURATION UPDATE COMMAND says, by names: the values of its elements, and what several of them say together. -/
+
+def isPresent (iei : Nat) (o : Option Octets) (p : Octets → Bool) : Bool := iei != 256 && o.any p
+def bitOf (o : Octets) (n : Nat) : Bool := octetAt o 0 / 2 ^ (n - 1) % 2 == 1
+def acknowledgementRequested := "acknowledgement requested"
+def registrationRequested := "registration requested"
+def noReleaseRequired := "release of N1 NAS signalling connection not required"
+/-- "registration requested", with "release of N1 NAS signalling connection not required"; with the Allowed NSSAI IE, the Partially allowed NSSAI IE, the Configured NSSAI IE, the NSSRG information IE; with no other parameter. -/
+def registrationWithoutRelease := "registration requested without release"
+def registrationWithAllowed := "registration requested with an allowed NSSAI"
+def registrationWithPartial := "registration requested with a partially allowed NSSAI"
+def registrationWithConfigured := "registration requested with a configured NSSAI"
+def registrationWithNssrg := "registration requested with NSSRG information"
+def registrationAlone := "registration requested alone"
+/-- There is a parameter that is not NITZ information; one of the parameters of 5.4.4.2 a), or "registration requested"; nothing but the Configuration update indication IE. -/
+def beyondNitz := "a parameter other than NITZ information"
+def somethingToDo := "a parameter or a registration"
+def noOtherElement := "no other information element"
+def sliceSubscriptionChanged := "network slicing subscription changed"
+def deletionRequested := "network-assigned UE radio capability IDs deletion requested"
+def smsAvailable := "SMS over NAS available"
+def smsNotAvailable := "SMS over NAS not available"
+def emergencyRegistered := "registered for emergency services"
+/-- The MPS indicator (1) or MCS indicator (2) bit of the Priority indicator IE; the same, or "registration requested". -/
+def indicatorValid (n : Nat) : String := if n = 1 then "MPS indicator valid" else "MCS indicator valid"
+def indicatorNotValid (n : Nat) : String := if n = 1 then "MPS indicator not valid" else "MCS indicator not valid"
+def orRegistration (s : String) : String := s ++ " or registration requested"
+/-- The SLAR field, the C2AR field, the UAS field in the Service-level-AA container: 1 successful, 2 not successful or revoked. -/
+def slarSuccess := "service level authorization successful"
+def slarFailure := "service level authorization not successful or revoked"
+def c2Success := "C2 authorization successful"
+def c2Failure := "C2 authorization not successful or revoked"
+def reconnectionRequested := "reconnection requested"
+def mbsrRefused := "not authorized to operate as MBSR but allowed to operate as a UE"
+def mbsrAuthorized := "authorized to operate as MBSR"
+/-- An IE with contents, or with contents of length zero. -/
+def withContents (item : String) : String := item ++ " with contents"
+def withoutContents (item : String) : String := item ++ " with length zero"
+/-- The T3447 value is neither zero nor deactivated; it is one of them. -/
+def t3447Usable := "T3447 value to use"
+def t3447Off := "T3447 value zero or deactivated"
+/-- Each rejected S-NSSAI of the Extended rejected NSSAI IE has a mapped one. No more than four NSAG entries have a TAI list. -/
+def allMapped := "mapped S-NSSAIs for the rejected ones"
+def fewNsagAreas := "at most four NSAG entries with a TAI list"
+
+/-- Deeds read in the message: the S-NSSAIs of the allowed NSSAI, and the pending ones, share an NSSRG value; each S-NSSAI of the configured NSSAI has all the NSSRG values of the default S-NSSAIs, or these are all the subscribed ones and the UDM lets them be given. -/
+def sharesNssrg := "S-NSSAIs of the allowed NSSAI and pending ones with a common NSSRG value"
+def fitsNssrg := "configured NSSAI that fits the NSSRG values"
+
+/-- The IEs of table 8.2.19.1.1, by IEI: first those of the list a) of 5.4.4.2, then RAN timing synchronization, Additional configuration indication and Configuration update indication. NITZ information is in five of them. -/
+def nitzIeis : List Nat := [0x43, 0x45, 0x46, 0x47, 0x49]
+def parameterIeis : List Nat := [0x77, 0x54, 0x15, 0x27] ++ nitzIeis ++ [0x79, 0xb0, 0x90, 0x31, 0x11, 0x76, 0xf0, 0x6c, 0x75, 0x67, 0xa0, 0x44, 0x1b, 0x68, 0x72, 0x70, 0x14, 0x2c, 0x13, 0x71, 0x1f, 0x73, 0xe0, 0x78, 0x4c, 0x7b, 0x5b, 0x4f, 0x74, 0x7a, 0x5c, 0x61, 0x63, 0x64, 0x80]
+def commandIeis : List Nat := parameterIeis ++ [0x4b, 0xc0, 0xd0]
+/-- The IEs that can have contents of length zero, with the names of what they give. -/
+def erasableIes : List (Nat × String) := [(0x76, accessCategories), (0x79, ladnInformation), (0x78, extendedLadn), (0x4c, alternativeNssai), (0x63, utilizationInformation), (0x64, lpWuspsInformation)]
+
+/-- How many entries of an NSAG information have a TAI list: something after the identifier, the S-NSSAIs and the priority. -/
+def nsagAreas : Nat → Octets → Nat
+  | 0, _ => 0
+  | _, [] => 0
+  | fuel + 1, h :: r => (if h.toNat > 3 + octetAt r 1 then 1 else 0) + nsagAreas fuel (r.drop h.toNat)
+
+def Message.commandSays (m : Message) : List (String × Bool) :=
+  let ies := m.ies; let kinds := ies.map (·.1); let has (i : Nat) := kinds.contains i; let at_ (i : Nat) (p : Octets → Bool) := (ies.lookup i).any p
+  let registration := at_ 0xd0 (bitOf · 2); let noRelease := at_ 0xc0 (bitOf · 1)
+  let aa := match ies.lookup 0x72 with | some o => optionalIes o.length o | none => []; let inAa (i : Nat) (p : Octets → Bool) := (aa.lookup i).any p
+  let identity (n : Nat) := at_ 0xe0 (bitOf · n); let priority := has 0xe0; let t3447 := (ies.lookup 0x6c).map (octetAt · 0)
+  let rejected := match ies.lookup 0x68 with | some o => partialRejected o.length o | none => []
+  [(acknowledgementRequested, at_ 0xd0 (bitOf · 1)), (registrationRequested, registration), (noReleaseRequired, noRelease), (registrationWithoutRelease, registration && noRelease), (registrationWithAllowed, registration && has 0x15), (registrationWithPartial, registration && has 0x74),
+    (registrationWithConfigured, registration && has 0x31), (registrationWithNssrg, registration && has 0x70), (registrationAlone, registration && kinds.all (· == 0xd0)), (beyondNitz, kinds.any fun i => i != 0xd0 && !nitzIeis.contains i), (somethingToDo, registration || kinds.any parameterIeis.contains),
+    (noOtherElement, kinds.all (· == 0xd0)), (sliceSubscriptionChanged, at_ 0x90 (bitOf · 1)), (deletionRequested, at_ 0xa0 (octetAt · 0 % 8 == 1)), (smsAvailable, at_ 0xf0 (bitOf · 1)), (smsNotAvailable, at_ 0xf0 (!bitOf · 1)), (emergencyRegistered, at_ 0x44 (bitOf · 6)),
+    (slarSuccess, inAa 0x30 (octetAt · 0 % 4 == 1)), (slarFailure, inAa 0x30 (octetAt · 0 % 4 == 2)), (c2Success, inAa 0x30 (octetAt · 0 / 4 % 4 == 1)), (c2Failure, inAa 0x30 (octetAt · 0 / 4 % 4 == 2)), (uasEnabled, inAa 0x50 (bitOf · 1)),
+    (reconnectionRequested, at_ 0x4b (bitOf · 1)), (mbsrRefused, at_ 0x5c (octetAt · 0 % 4 == 1)), (mbsrAuthorized, at_ 0x5c (octetAt · 0 % 4 == 2)), (t3447Usable, t3447.any fun v => !timerIsZero v && !timerIsDeactivated v), (t3447Off, t3447.any fun v => timerIsZero v || timerIsDeactivated v),
+    (wusDisabledStatus, at_ 0x80 (bitOf · 1)), (wusEnabledStatus, at_ 0x80 (!bitOf · 1)), (allMapped, rejected.all (·.mapped)), (fewNsagAreas, (ies.lookup 0x73).all fun o => nsagAreas o.length o ≤ 4)]
+  ++ [1, 2].flatMap (fun n => [(indicatorValid n, priority && identity n), (indicatorNotValid n, priority && !identity n), (orRegistration (indicatorValid n), registration || priority && identity n), (orRegistration (indicatorNotValid n), registration || priority && !identity n)])
+  ++ erasableIes.flatMap fun (i, s) => [(withContents s, at_ i (· != [])), (withoutContents s, at_ i (· == []))]
+
+/-- The S-NSSAIs of an NSSAI, each with its length before it, without the mapped ones. -/
+def nssaiFrom : Nat → Octets → List Octets
+  | 0, _ => []
+  | _, [] => []
+  | fuel + 1, h :: r => (r.take h.toNat).take (if h.toNat ≤ 2 then 1 else 4) :: nssaiFrom fuel (r.drop h.toNat)
+/-- The same in a partial NSSAI, where a TAI list with its length follows each; in an alternative NSSAI, where the alternative one follows each: `second` takes what follows. -/
+def pairedNssaiFrom (second : Bool) : Nat → Octets → List Octets
+  | 0, _ => []
+  | _, [] => []
+  | fuel + 1, h :: r =>
+    let r' := r.drop h.toNat; let k := octetAt r' 0; let own (n : Nat) (o : Octets) := (o.take n).take (if n ≤ 2 then 1 else 4)
+    (if second then own k (r'.drop 1) else own h.toNat r) :: pairedNssaiFrom second fuel (r'.drop (1 + k))
+/-- Those of an on-demand NSSAI: after each length the S-NSSAI, SST with SD or not, and the value of the timer or not, of one or three octets (24.501 9.11.3.108). -/
+def onDemandFrom : Nat → Octets → List Octets
+  | 0, _ => []
+  | _, [] => []
+  | fuel + 1, h :: r => (let o := r.take h.toNat; if o.length ≤ 2 then o.take 1 else o.take 4) :: onDemandFrom fuel (r.drop h.toNat)
+/-- The S-NSSAIs that an IE of a CONFIGURATION UPDATE COMMAND lists: Allowed NSSAI, Configured NSSAI, Partially allowed NSSAI, Partially rejected NSSAI; the replaced ones, the alternative ones of Alternative NSSAI. -/
+def Message.slicesIn (m : Message) (iei : Nat) : List Octets := match m.ie iei with
+  | some o => if iei == 0x15 || iei == 0x31 then nssaiFrom o.length o else pairedNssaiFrom false o.length o
+  | none => []
+/-- The CONFIGURATION UPDATE COMMAND deletes this S-NSSAI from the on-demand NSSAI: it gives another one without it, or a new configured NSSAI and no on-demand NSSAI. -/
+def Message.dropsOnDemand (m : Message) (s : Octets) : Bool := match m.ie 0x61 with
+  | some o => !(onDemandFrom o.length o).contains s
+  | none => (m.ie 0x31).isSome
+def Message.alternatives (m : Message) : List Octets := match m.ie 0x4c with | some o => pairedNssaiFrom true o.length o | none => []
+/-- The value of a parameter of the Service-level-AA container. -/
+def Message.serviceLevel (m : Message) (type : Nat) : Option Octets := (m.ie 0x72).bind fun o => (optionalIes o.length o).lookup type
+/-- The contents of the 5G-GUTI IE. -/
+def Message.newGuti (m : Message) : Option Octets := if m.type = some 0x54 then m.ie 0x77 else none
+/-- The temporary identity of a SERVICE REQUEST or REGISTRATION REQUEST is that of this 5G-GUTI; it is a temporary identity. -/
+def Message.isFrom (m : Message) (guti : Octets) : Bool := let i := m.identity; i == guti || (octetAt i 0 % 8 == 4 && i.drop 1 == guti.drop 5)
+def Message.fromTemporary (m : Message) : Bool := (m.type == some 0x4c || m.type == some 0x41) && (octetAt m.identity 0 % 8 == 4 || octetAt m.identity 0 % 8 == 2)
 
 /-! ## What is known of a node -/
 
@@ -215,6 +331,20 @@ def dataForIt : Act := { verb := "PDU session of the CIoT user data" }
 def answerInactive : Act := { verb := "PDU session inactive in the answer" }
 def answerFailed : Act := { verb := "PDU session not re-established in the answer" }
 
+/-- About the CONFIGURATION UPDATE COMMAND in question: the one just received or sent or, at the network, the one whose completion or failure is the cause; at the UE, the one that asked for a registration. `carries iei`: it has this IE. `commandSays`: it says this. It is also a deed of the node that sends it. -/
+def commandSays (what : String) : Act := { verb := "says in the CONFIGURATION UPDATE COMMAND", value := what }
+def factsOfCommand (m : Message) : Facts := let ies := m.ies.map (·.1); commandIeis.map (fun i => (carries i, ies.contains i)) ++ m.commandSays.map fun (s, b) => (commandSays s, b)
+/-- The configuration update of the network is under way: sent, and not completed. `stillBoth`: it failed with a new 5G-GUTI, and the old one is not yet considered as invalid. `unanswered`: a NOTIFICATION sent over this access waits for its answer. -/
+def updateUnderWay : Act := { verb := "generic UE configuration update under way" }
+/-- The UE has received a CONFIGURATION UPDATE COMMAND with "acknowledgement requested", and not yet sent the CONFIGURATION UPDATE COMPLETE. -/
+def completeOwed : Act := { verb := "CONFIGURATION UPDATE COMPLETE owed" }
+/-- After a failed update with a new 5G-GUTI: the CONFIGURATION UPDATE COMMAND also had a new TAI list. -/
+def newAreaGiven : Act := { verb := "new TAI list given with the new 5G-GUTI" }
+def stillBoth : Act := { verb := "old and new 5G-GUTI both valid" }
+def unanswered (x : Access) : Act := { verb := "notification unanswered", access := some x }
+/-- The MPS indicator (1) or MCS indicator (2) that the UE received for all NG-RAN, `.over .gpp`, or for non-3GPP access, `.over .non`, is valid: it said so, and nothing has ended it since. False: it was ended. -/
+def givenIdentity (n : Nat) : Act := { verb := "access identity given by an indicator", value := toString n }
+
 /-- The optional IEs of the four messages that rules ask about. -/
 def serviceIeis : List Nat := [0x40, 0x50, 0x25, 0x71, 0x29, 0x28, 0x6f, 0x80, 0x7b, 0x12, 0x24]
 def answerIeis : List Nat := [0x50, 0x26, 0x72, 0x78, 0x6b, 0x34, 0x1d, 0x1e, 0x5f, 0x75, 0x2c, 0x71, 0x3a, 0x63]
@@ -243,9 +373,11 @@ def factsOfRequest (m : Message) : Facts := if m.type = some 0x47 then factsOfNe
 /-- What the reader of a course of events remembers of a node. `own`: the DEREGISTRATION REQUEST of its own procedure while it is under way; `peer`: the one of the other side, not yet accepted. `reason`: why the node de-registers. `expiries`: of T3521 or T3522 since its request.
 `accepted`: the last service request that was accepted, and whether T3540 was started since. `service`: the SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST under way; `idle`: it was sent in 5GMM-IDLE mode; `case`: the case of 5.6.1.1 of the last wish for service; `wants`: this wish is not yet answered; `attempts`: the service request attempt counter.
 `due`: the accesses for which a re-registration is due; `released`: the connection was released since. `again`: a de-registration aborted because of the TAI is to be initiated again. `suci`: the SUCI stored. `uas`: UAS services were refused. `former`: what was known of the PDU sessions when a re-registration was asked.
+`command`: at the network, the CONFIGURATION UPDATE COMMAND under way; `commandExpiries`: of T3555 since; `commandLost`: a lower layer failure came since; `unsure`: the one that failed while old and new 5G-GUTI are both valid. `notice`: the access of the NOTIFICATION that waits for its answer; `noticeExpiries`: of T3565 since.
+At the UE, `asked`: the CONFIGURATION UPDATE COMMAND with "registration requested", until the registration; `owed`: its CONFIGURATION UPDATE COMPLETE is not yet sent; `askedReleased`: the N1 NAS signalling connection was released since. `reached`: the paging or the NOTIFICATION that came while a procedure was ongoing.
 From: none, it is the memory of the reader of a course of events -/
 structure Knowledge where
-  facts : Facts := usually ++ usuallyInService ++ (timers ++ serviceTimers).map fun t => (runs t, false)
+  facts : Facts := usually ++ usuallyInService ++ usuallyReached ++ (timers ++ serviceTimers ++ reachTimers).map fun t => (runs t, false)
   own : Option Message := none
   peer : Option Message := none
   reason : String := ""
@@ -262,6 +394,16 @@ structure Knowledge where
   case : String := ""
   wants : Bool := false
   attempts : Nat := 0
+  command : Option Message := none
+  commandExpiries : Nat := 0
+  commandLost : Bool := false
+  unsure : Option Message := none
+  notice : Option Access := none
+  noticeExpiries : Nat := 0
+  asked : Option Message := none
+  owed : Bool := false
+  askedReleased : Bool := false
+  reached : String := ""
 
 def Knowledge.is (k : Knowledge) (a : Act) : Bool := k.facts.lookup a == some true
 
@@ -280,7 +422,7 @@ def Knowledge.all (k : Knowledge) : Facts :=
   (match k.own with
     | some m => [(underWay, true), (ownSwitchOff, m.type != some 0x47 && m.switchOff)] ++ Access.all.map (fun x => (ownFor x, m.accesses.contains x)) ++ (match m.cause with | some n => [(ownCauseIs n, true)] | none => []) ++ factsOfRequest m
     | none => [(underWay, false)])
-  ++ [(peerUnderWay, k.peer.isSome), (connectionReleased, k.released), (deregistrationDue, k.again), (uasRefused, k.uas), (hasEmergency, k.facts.some emergencySession), (hasAlwaysOn, k.facts.some alwaysOn), (hasMulticast, k.facts.some inMulticast), (lastAttempt, k.attempts ≥ 4), (attemptsUsedUp, k.attempts ≥ 5)] ++ Access.all.map (fun x => (reregistrationDue x, k.due.contains x)) ++ k.ofService ++ k.facts
+  ++ [(peerUnderWay, k.peer.isSome), (connectionReleased, k.released), (deregistrationDue, k.again), (uasRefused, k.uas), (hasEmergency, k.facts.some emergencySession), (hasAlwaysOn, k.facts.some alwaysOn), (hasMulticast, k.facts.some inMulticast), (lastAttempt, k.attempts ≥ 4), (attemptsUsedUp, k.attempts ≥ 5), (completeOwed, k.owed), (newAreaGiven, k.unsure.any fun m => (m.ie 0x54).isSome), (updateUnderWay, k.command.isSome), (stillBoth, k.unsure.isSome)] ++ Access.all.map (fun x => (reregistrationDue x, k.due.contains x)) ++ Access.all.map (fun x => (unanswered x, k.notice == some x)) ++ k.ofService ++ k.facts
 
 def Knowledge.leave (k : Knowledge) (l : List Access) : Knowledge := { k with facts := l.foldl (fun f x => (f.put (registered x) false).put (registering x) false) k.facts }
 
@@ -323,9 +465,83 @@ def Knowledge.serviceAfterDeed (k : Knowledge) (a : Act) : Knowledge :=
     if Message.isServiceRequest a.about then { k with service := some a.about, idle := (k.facts.lookup (connected (a.access.getD .gpp))).map (!·) } else if Message.isServiceAnswer a.about then { k.noService with accepted := if Message.type a.about == some 0x4e then k.service.map (·, false) else none } else k
   | _ => k
 
+/-- The UE has to ignore a CONFIGURATION UPDATE COMMAND: its service request asks for the release of the NAS signalling connection (5.4.4.5 e). While its own de-registration is under way, 5.5.2.2.6 says so too, and 5.4.4.5 c) when it is for the same access. -/
+def Knowledge.ignoresCommand (k : Knowledge) : Bool := k.own.isSome || k.service.any fun m => m.type == some 0x4c && (Message.entire m).requestType == 1
+/-- The UE is over 3GPP access in this state: not in the others. Nothing of the kind is known if it is none of them. -/
+def Facts.moveTo (f : Facts) (state : String) : Facts :=
+  let l := [registeredNormal, registeredNonAllowed, attemptingUpdate, registeredLimited, registeredPlmnSearch, noCellAvailable, updateNeeded]
+  (if l.contains state then l.map fun s => (inSubstate s, s == state) else []) ++ f.filter (·.1.name != (inSubstate "").name)
+/-- Facts with a name of which one only can be true: this one takes the place of the others. -/
+def Facts.replace (f : Facts) (a : Act) : Facts := (a, true) :: f.filter (·.1.name != a.name)
+/-- What the indicators for access identities 1 and 2 of a REGISTRATION ACCEPT or a CONFIGURATION UPDATE COMMAND received over this access change (5.4.4.3): for this access, and for the other one if the UE is registered to the same PLMN or SNPN over both. -/
+def Knowledge.indicators (k : Knowledge) (x : Option Access) (m : Message) : Knowledge := match m.ie 0xe0 with
+  | none => k
+  | some o =>
+    let l := Access.all.filter fun y => x == some y || k.is samePlmnOnBoth
+    { k with facts := l.foldl (fun f y => [1, 2].foldl (fun f n => if bitOf o n then f.put ((givenIdentity n).over y) true else if f.lookup ((givenIdentity n).over y) == some true then f.put ((givenIdentity n).over y) false else f) f) k.facts }
+/-- What the UE knows once it has followed a CONFIGURATION UPDATE COMMAND. -/
+def Knowledge.configured (k : Knowledge) (x : Option Access) (m : Message) : Knowledge :=
+  let has (i : Nat) := (m.ie i).isSome; let registration := (m.ie 0xd0).any (bitOf · 2)
+  let k := k.indicators x m
+  let k := match m.newGuti with | some g => { k with suci := none, facts := ((k.facts.replace (gutiIs g)).put hasValidGuti true).filter (·.1.name != (storedSuciIs []).name) } | none => k
+  let f := if has 0x15 then k.facts.put hasAllowedNssai true else k.facts
+  let f := if has 0x31 then f.put hasConfiguredNssai true else f
+  let f := if (m.ie 0x44).any (bitOf · 6) then f.put registeredForEmergency true else f
+  let f := if k.service.isSome then f.put gotConfigurationUpdate true else f
+  { k with facts := f, asked := if registration then some m else k.asked, owed := k.owed || (m.ie 0xd0).any (bitOf · 1), askedReleased := if registration then false else k.askedReleased }
+/-- What a cause changes for the generic UE configuration update, the paging and the notification. -/
+def Knowledge.reachAfterCause (k : Knowledge) (a : Act) : Knowledge :=
+  match a.verb with
+  | "receives" =>
+    let answered : Knowledge := if k.notice.isSome then { k with notice := none, noticeExpiries := 0 } else k
+    let overtaken (k : Knowledge) : Knowledge := if k.command.isSome then { k with command := none, commandExpiries := 0, commandLost := false } else k
+    let settled (k : Knowledge) : Knowledge := match k.unsure.bind Message.newGuti with | some g => if Message.isFrom a.about g then { k with unsure := none } else k | none => k
+    match Message.type a.about with
+    | some 0x54 => if k.ignoresCommand then k else k.configured a.access a.about
+    | some 0x42 => k.indicators a.access a.about
+    | some 0x55 => overtaken k
+    | some 0x45 | some 0x41 => settled (overtaken answered)
+    | some 0x4c => let k := settled answered; if (Message.entire a.about).requestType == 1 then overtaken k else k
+    | some 0x4f | some 0x66 => answered
+    | some 0x65 => if a.access == some .non && octetAt a.about 3 % 4 == 1 && (k.service.isSome || k.is specificProcedure) then { k with reached := theNotification } else k
+    | _ => k
+  | "expires" =>
+    if a.name == t3555 && k.command.isSome then
+      if k.commandExpiries ≥ 4 then { k with command := none, commandExpiries := 0, commandLost := false, unsure := if (k.command.bind Message.newGuti).isSome then k.command else k.unsure } else { k with commandExpiries := k.commandExpiries + 1 }
+    else if a.name == t3565 && k.notice.isSome then if k.noticeExpiries ≥ 4 then { k with notice := none, noticeExpiries := 0 } else { k with noticeExpiries := k.noticeExpiries + 1 }
+    else k
+  | "is told" =>
+    if a == lowerLayerFailure then
+      if (k.command.bind Message.newGuti).isSome then { k with unsure := k.command, command := none, commandExpiries := 0, askedReleased := true } else { k with commandLost := k.command.isSome, askedReleased := true }
+    else if a == n1Released then { k with askedReleased := true, facts := if k.facts.lookup gotConfigurationUpdate == some true then k.facts.put gotConfigurationUpdate false else k.facts }
+    else if a == resumeRequested then if k.notice.isSome then { k with notice := none, noticeExpiries := 0 } else k
+    else if a == connectionEstablished || a == accessBarred then { k with reached := "" }
+    else if a == emergencySessionReleased then { k with facts := k.facts.filter (·.1.name != emergencySession.name) }
+    else if a == selectsOtherPlmn then { k with facts := k.facts.map fun (b, v) => (b, v && b.verb != (givenIdentity 1).verb) }
+    else if a.name == (isPagedFor .gpp).name then
+      let k := { k with facts := k.facts.put pagedForNon3gpp (a.access == some .non) }
+      if a.access == some .gpp && (k.service.isSome || k.is specificProcedure) then { k with reached := thePaging } else k
+    else k
+  | _ => k
+def Knowledge.reachAfterDeed (k : Knowledge) (a : Act) : Knowledge :=
+  match a.verb with
+  | "enters the state" => if a.access == some .non then k else { k with facts := k.facts.moveTo a.value }
+  | "sends" => match Message.type a.about with
+    | some 0x54 => { k with command := some a.about, commandExpiries := if k.command == some a.about then k.commandExpiries else 0, commandLost := k.command == some a.about && k.commandLost, unsure := none }
+    | some 0x65 => { k with notice := a.access, noticeExpiries := if k.notice == a.access then k.noticeExpiries else 0 }
+    | some 0x55 => { k with owed := false }
+    | some 0x41 => { k with asked := none, owed := false }
+    | _ => k
+  | "aborts" => if a.name == configurationUpdate then { k with command := none, commandExpiries := 0, commandLost := false } else k
+  | "requests the start of paging" => { k with facts := k.facts.put pagingUnderWay true }
+  | "stops" => if a.name == t3513 then { k with facts := k.facts.put pagingUnderWay false } else k
+  | "considers itself registered for emergency services" => { k with facts := k.facts.put registeredForEmergency true }
+  | "considers the old one as invalid" => if a.name == guti5g then { k with unsure := none } else k
+  | _ => k
+
 /-- What a cause changes in what is known, once the node has done what 24.501 prescribes. -/
 def Knowledge.afterCause (k : Knowledge) (a : Act) : Knowledge :=
-  let k := k.serviceAfterCause a
+  let k := (k.reachAfterCause a).serviceAfterCause a
   match a.verb with
   | "is to de-register" => { k with reason := a.name }
   | "expires" =>
@@ -358,7 +574,7 @@ def Knowledge.afterCause (k : Knowledge) (a : Act) : Knowledge :=
 
 /-- What a deed changes in what is known. -/
 def Knowledge.afterDeed (k : Knowledge) (a : Act) : Knowledge :=
-  let k := k.serviceAfterDeed a
+  let k := (k.reachAfterDeed a).serviceAfterDeed a
   match a.verb with
   | "starts" | "starts with the received value" | "starts with its own value" | "starts with a random value" => { k with facts := k.facts.put ((runs a.name).of a.about) true }
   | "stops" => { k with facts := k.facts.put ((runs a.name).of a.about) false }
@@ -380,7 +596,7 @@ def Knowledge.afterDeed (k : Knowledge) (a : Act) : Knowledge :=
 def Knowledge.hear (k : Knowledge) (s : Saying) (a : Act) : Knowledge := match s with
   | .cause => k.afterCause a
   | .deed => k.afterDeed a
-  | .fact => { k with facts := k.facts.put a true, suci := if a.name == (storedSuciIs []).name then some a.about else k.suci }
+  | .fact => { k with facts := if a.name == (inSubstate "").name then k.facts.moveTo a.value else k.facts.put a true, suci := if a.name == (storedSuciIs []).name then some a.about else k.suci }
   | .noFact => { k with facts := k.facts.put a false }
   | _ => k
 
@@ -408,6 +624,8 @@ def sendsAgain (kind : String) : Act := { verb := "sends again the message", nam
 def withCause (a : Act) (n : Nat) : Act := { a with about := [n.toUInt8] }
 def initial (a : Act) : Act := { a with value := "initial registration" }
 def mobility (a : Act) : Act := { a with value := "mobility registration updating" }
+/-- A REGISTRATION REQUEST for "mobility registration updating" or "periodic registration updating". -/
+def updating (a : Act) : Act := { a with value := "mobility or periodic registration updating" }
 
 /-- Cause: the node gets this kind of message. -/
 def gets (kind : String) : Act := { verb := "gets the message", name := kind }
@@ -530,6 +748,15 @@ def contentOf (k : Knowledge) (o : Message) : List (Act × Bool) :=
     let ies := o.ies.map (·.1); let restricted := (o.ie 0x63).map (octetAt · 1)
     answerIeis.map (fun i => (includes i, ies.contains i)) ++ (match k.service.bind (·.entire.dataSession), o.ie 0x50 with | some n, some _ => [(saysDataSessionActive, o.marks 0x50 [n.toUInt8])] | _, _ => []) ++ if o.type == some 0x4d then rejectCauses.map (fun n => (givesCause n, o.cause == some n)) ++ [(restrictsNgRan false, restricted.any (· / 8 % 2 == 1)), (restrictsNgRan true, restricted.any (· / 32 % 2 == 1))]
       else [1, 2].map (fun n => (decidesRestriction n, (o.ie 0x34).any (octetAt · 0 % 4 == n)))
+  else if o.type == some 0x66 then [(includes 0x50, (o.ie 0x50).isSome)]
+  else if o.type == some 0x54 then
+    let ies := o.ies.map (·.1); let values (s : Octets) : List String := k.facts.filterMap fun (b, v) => if v && b.name == (nssrgValue 0).name && b.about == s then some b.value else none
+    let those (f : Act) : List Octets := k.facts.filterMap fun (b, v) => if v && b.name == f.name then some b.about else none
+    let shared (l : List Octets) : Bool := match l with | s :: r => (values s).any fun v => r.all fun t => (values t).contains v | [] => true
+    commandIeis.map (fun i => (includes i, ies.contains i)) ++ o.commandSays.map (fun (s, b) => (commandSays s, b))
+      ++ if k.is subscribedNssrg then
+          (if ies.contains 0x15 then [(commandSays sharesNssrg, shared (o.slicesIn 0x15 ++ those pendingSlice))] else [])
+          ++ (let l := o.slicesIn 0x31; if l == [] then [] else [(commandSays fitsNssrg, (l.all fun s => ((those defaultSlice).flatMap values).all (values s).contains) || (k.is allSubscribedAllowed && (those subscribedSlice).all l.contains))]) else []
   else []
 /-- What it contains about one PDU session. -/
 def contentAbout (session : Octets) (o : Message) : List (Act × Bool) :=
@@ -539,6 +766,7 @@ def contentAbout (session : Octets) (o : Message) : List (Act × Bool) :=
   else if o.isServiceAnswer then
     let pairs := match o.ie 0x72 with | some c => errorPairs c | none => []
     status o ++ if o.type == some 0x4e then (saysFailed, o.marks 0x26 session) :: errorCauses.map (fun n => (setsErrorCause n, pairs.contains (octetAt session 0, n))) else []
+  else if o.type == some 0x66 then status o
   else []
 /-- What the request and the answer of the procedure say of one PDU session. -/
 def requestAbout (session : Octets) (o : Message) : Facts := let m := o.entire
@@ -644,6 +872,143 @@ def causeFacts (c : Act) (k : Knowledge) (a : Act) : Option Facts :=
     else if c == getsCommon && commonTypes.contains t then some ([(isConfigurationUpdate, t == 0x54), (isServiceLevelAa, t == 0x68 && octetAt m 3 % 16 == 9)] ++ way) else none
   | none => none
 
+/-! ### Causes and deeds of the generic UE configuration update, the paging and the notification -/
+
+def configurationCommandName := "CONFIGURATION UPDATE COMMAND"
+def notificationResponseName := "NOTIFICATION RESPONSE"
+/-- `gets configurationCommandName`: the UE gets a CONFIGURATION UPDATE COMMAND that it does not have to ignore: neither its own de-registration is under way nor its service request for the release of the NAS signalling connection. For those, see `getsCommon`.
+Cause: the AMF is to update the configuration of the UE, for the item that the fact `forItem` gives. -/
+def toUpdate : Act := { verb := "is to update the UE configuration for some item" }
+def forItem (item : String) : Act := { verb := "is", name := "to be updated with", value := item }
+/-- Deeds: a CONFIGURATION UPDATE COMMAND with this IE, or with one of these IEs, comes now or before the next `settles`; one that says this. -/
+def comesToGive (ieis : List Nat) : Act := { verb := "comes to give in a CONFIGURATION UPDATE COMMAND", about := ieis.map (·.toUInt8) }
+def comesToSay (what : String) : Act := { verb := "comes to say in a CONFIGURATION UPDATE COMMAND", value := what }
+/-- About one S-NSSAI, for an item that is about it: a CONFIGURATION UPDATE COMMAND comes that has it there: in `allowedNssai`, `configuredNssai`; in `forArea`, the Rejected NSSAI IE with cause 1; in `forNssaa`, one of the two IEs of rejected S-NSSAIs with cause 2; or in what follows. -/
+def comesToList (where_ : String) : Act := { verb := "comes to list the S-NSSAI in a CONFIGURATION UPDATE COMMAND", value := where_ }
+/-- In the allowed NSSAI, over the access given with `.over`, or in the partially allowed NSSAI over 3GPP access; the same over any access. -/
+def inEither := "allowed or partially allowed NSSAI"
+def asAlternative := "alternative S-NSSAI"
+/-- In the Extended rejected NSSAI IE for the maximum number of UEs (cause 3); the same, with a back-off timer value. -/
+def inRejected3 := "extended rejected NSSAI for the maximum number of UEs"
+def withTimer := "extended rejected NSSAI for the maximum number of UEs, with a back-off timer value"
+/-- The message has the allowed NSSAI, the allowed or the partially allowed NSSAI, the alternative NSSAI, and this S-NSSAI is not in it. -/
+def outOfAllowed := "out of the allowed NSSAI given"
+def outOfEither := "out of the allowed and partially allowed NSSAI given"
+def outOfAlternative := "out of the alternative NSSAI given"
+
+/-- Cause: T3346 is to be stopped: the UE gets a CONFIGURATION UPDATE COMMAND that it does not ignore, a paging, or a NOTIFICATION. -/
+def endsT3346 : Act := { verb := "gets what stops T3346" }
+/-- Cause, about one S-NSSAI: the UE gets a DEREGISTRATION REQUEST or a CONFIGURATION UPDATE COMMAND that rejects it. -/
+def getsRejection : Act := { verb := "gets a message that rejects S-NSSAIs" }
+/-- Cause: the UE gets a message that can update its "CAG information list": `refused [76]`, or a CONFIGURATION UPDATE COMMAND, as the fact `isConfigurationUpdate` says. -/
+def getsCagList : Act := { verb := "gets a message that can update the CAG information list" }
+/-- Cause: the registration that a CONFIGURATION UPDATE COMMAND asked for has no longer to wait: the N1 NAS signalling connection is released, and there is no emergency PDU session, or no longer. The facts of the command are known. -/
+def readyToRegister : Act := { verb := "has no longer to wait for the registration requested" }
+/-- Cause: the UE is paged, or notified, and has to answer: no 5GMM specific procedure nor service request is ongoing over 3GPP access for a paging or a NOTIFICATION for 3GPP access, or it is, but lower layers now bar its access attempt. `byTmgi`: the paging identity is a TMGI. -/
+def isPaged : Act := { verb := "is paged" }
+def isNotified : Act := { verb := "is notified" }
+def byTmgi : Act := { verb := "paging identity is a TMGI" }
+/-- Cause: the paging, or the NOTIFICATION over non-3GPP access, is for 3GPP access and comes while such a procedure is ongoing; the signalling connection is then established. `byPaging`: it is a paging, not a NOTIFICATION. -/
+def reachedMeanwhile : Act := { verb := "is reached while a procedure is ongoing" }
+def establishedMeanwhile : Act := { verb := "gets its connection after being reached meanwhile" }
+def byPaging : Act := { verb := "reached by paging" }
+/-- Any cause, with what is known once it has come: what the node does as long as something is so. -/
+def standing : Act := { verb := "whatever happens, from then on" }
+/-- Cause, at the network: it gets a PDU session status, in a SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST, or in a NOTIFICATION RESPONSE, `byResponse`. `over x`: the access that this status is about, which for a NOTIFICATION RESPONSE is 3GPP access. -/
+def getsSessionStatus : Act := { verb := "gets a message that can give the PDU session status" }
+def byResponse : Act := { verb := "status in a NOTIFICATION RESPONSE" }
+/-- Deed: SERVICE REQUEST, CONTROL PLANE SERVICE REQUEST or REGISTRATION REQUEST for mobility or periodic updating comes, now or before the next `settles`. -/
+def answersReach : Act := { verb := "answers by a service request or a registration" }
+
+/-- Causes at the network. The new configuration is taken: CONFIGURATION UPDATE COMPLETE comes, `byCompletion`; or the UE, after a failure, answers with the new 5G-GUTI. The facts of the command are known. -/
+def configurationTaken : Act := { verb := "learns that the UE has the new configuration" }
+def byCompletion : Act := { verb := "learned by CONFIGURATION UPDATE COMPLETE" }
+/-- After a failure, the UE answers with the old 5G-GUTI. -/
+def answersWithOld : Act := { verb := "gets an answer with the old 5G-GUTI" }
+/-- After a failure with a new 5G-GUTI, the UE is to be paged; `noAnswer`: T3513 has expired without a response to the paging. -/
+def reachesUnsure : Act := { verb := "is to page after a failed configuration update" }
+def noAnswer : Act := { verb := "paging without response" }
+/-- The update fails: a lower layer failure before CONFIGURATION UPDATE COMPLETE, or the fifth expiry of T3555, `byFifthExpiry`. -/
+def configurationFails : Act := { verb := "sees the configuration update fail" }
+def byFifthExpiry : Act := { verb := "failure by the fifth expiry of T3555" }
+/-- While the update is under way, the network gets a DEREGISTRATION REQUEST, a REGISTRATION REQUEST or a SERVICE REQUEST: `cameBy` its message type. -/
+def getsWhileUpdating : Act := { verb := "gets a request during the configuration update" }
+def cameBy (type : Nat) : Act := { verb := "request of message type", about := [type.toUInt8] }
+/-- What ends the wait for the answer to a NOTIFICATION, `cameBy` its message type; 0 for `resumeRequested`. -/
+def answersNotice : Act := { verb := "gets an answer to the NOTIFICATION" }
+/-- A timer that guards a message sent expires while its procedure is under way: T3522, T3555 or T3565, as `guards` says. `failedBefore`: a lower layer failure came since the message was sent. -/
+def guardExpires : Act := { verb := "timer guarding a message expires" }
+def guards (timer : String) : Act := { verb := "guarding timer", name := timer }
+def failedBefore : Act := { verb := "lower layer failure before the expiry" }
+/-- Deed: the network aborts the procedure or sends the message again, one of the two. -/
+def abortsOrRepeats : Act := { verb := "aborts the configuration update or sends the command again" }
+/-- Something is pending for the UE: `pendingIs`. The network gets a response to its paging, `byResume` when lower layers tell it so. -/
+def toReach : Act := { verb := "is to reach the UE for something" }
+def pendingIs (kind : String) : Act := { verb := "is", name := "waited for by", value := kind }
+def forNon3gppAccess : Act := { verb := "pending for non-3GPP access" }
+def pagingAnswered : Act := { verb := "gets a response to paging" }
+def byResume : Act := { verb := "response by an NGAP request" }
+/-- About one S-NSSAI: the CONFIGURATION UPDATE COMMAND takes it out of the on-demand NSSAI. -/
+def noLongerOnDemand : Act := { verb := "S-NSSAI deleted from the on-demand NSSAI" }
+
+def isUpdate (t : Option Nat) : Bool := t == some 0x54
+/-- The facts that these causes add; `none` when `c` is not one of them, or does not happen. -/
+def reachCause (c : Act) (k : Knowledge) (a : Act) : Option Facts :=
+  let m := a.about; let way := Access.all.map fun x => (over x, a.access == some x)
+  let t := if a.verb == "receives" then Message.type m else none
+  let ongoing := k.service.isSome || k.is specificProcedure
+  let paging := a.name == (isPagedFor .gpp).name && a.verb == (isPagedFor .gpp).verb
+  let noticed (x : Access) : (Act × Bool) := (notifiedFor x, octetAt m 3 % 4 == (if x == .gpp then 1 else 2))
+  let meanwhile := ongoing && ((paging && a.access == some .gpp) || (t == some 0x65 && a.access == some .non && octetAt m 3 % 4 == 1))
+  if c == gets configurationCommandName then if isUpdate t && !k.ignoresCommand then some (way ++ factsOfCommand m) else none
+  else if c == gets notificationResponseName then if t == some 0x66 then some way else none
+  else if c == endsT3346 then if (isUpdate t && !k.ignoresCommand) || t == some 0x65 || paging || a == isPagedByTmgi then some way else none
+  else if c == getsRejection then if (isUpdate t && !k.ignoresCommand) || (t == some 0x47 && !k.own.any (·.switchOff)) then some ((isConfigurationUpdate, isUpdate t) :: way) else none
+  else if c == readyToRegister then match k.asked with
+    | some o => if (a == n1Released && !k.facts.some emergencySession) || (a == emergencySessionReleased && k.askedReleased) then some (factsOfCommand o) else none
+    | none => none
+  else if c == isPaged then
+    if (paging && !meanwhile) || a == isPagedByTmgi then some [(pagedForNon3gpp, a.access == some .non), (byTmgi, a == isPagedByTmgi)]
+    else if a == accessBarred && k.reached == thePaging then some [(pagedForNon3gpp, false), (byTmgi, false), (servicePending, false), (specificProcedure, false)] else none
+  else if c == isNotified then
+    if t == some 0x65 && !meanwhile then some (way ++ Access.all.map noticed)
+    else if a == accessBarred && k.reached == theNotification then some [(over .gpp, false), (over .non, true), (notifiedFor .gpp, true), (notifiedFor .non, false)] else none
+  else if c == reachedMeanwhile then if meanwhile then some [(byPaging, paging)] else none
+  else if c == establishedMeanwhile then if a == connectionEstablished && k.reached != "" then some [(byPaging, k.reached == thePaging)] else none
+  else if c == toUpdate then if a.verb == (isToUpdate "").verb && (a.about == [] || [uavIdGiven, payloadGiven, payloadTypeGiven].contains a.name) then some (updateItems.map fun i => (forItem i, i == a.name)) else none
+  else if c == configurationTaken then
+    if t == some 0x55 then k.command.map fun o => (byCompletion, true) :: factsOfCommand o
+    else if t == some 0x4c || t == some 0x41 then k.unsure.bind fun o => if o.newGuti.any (Message.isFrom m) then some ((byCompletion, false) :: factsOfCommand o) else none
+    else none
+  else if c == answersWithOld then
+    if t == some 0x4c || t == some 0x41 then k.unsure.bind fun o => if Message.fromTemporary m && !o.newGuti.any (Message.isFrom m) then some (factsOfCommand o) else none else none
+  else if c == reachesUnsure then
+    if a.verb == (isToReach "").verb || a == expires t3513 then k.unsure.map fun o => (noAnswer, a == expires t3513) :: factsOfCommand o else none
+  else if c == configurationFails then
+    if a == lowerLayerFailure || (a == expires t3555 && k.commandExpiries ≥ 4) then k.command.map fun o => (byFifthExpiry, a != lowerLayerFailure) :: factsOfCommand o else none
+  else if c == getsWhileUpdating then
+    if k.command.isSome && [some 0x45, some 0x41, some 0x4c].contains t then some ([0x45, 0x41, 0x4c].map (fun n => (cameBy n, t == some n)) ++ if t == some 0x4c then factsOfService k.facts m else []) else none
+  else if c == answersNotice then
+    if k.notice.isSome && (a == resumeRequested || [some 0x45, some 0x41, some 0x4c, some 0x4f, some 0x66].contains t) then some ([0x45, 0x41, 0x4c, 0x4f, 0x66, 0].map fun n => (cameBy n, t.getD 0 == n)) else none
+  else if c == guardExpires then
+    if a.verb != (expires "").verb then none else
+    let l : List (String × Bool × Nat × Bool) := [(t3522, k.own.isSome, k.expiries, false), (t3555, k.command.isSome, k.commandExpiries, k.commandLost), (t3565, k.notice.isSome, k.noticeExpiries, false)]
+    match l.find? (·.1 == a.name) with
+    | some (_, true, n, lost) => some ([(fifthExpiry, decide (n ≥ 4)), (failedBefore, lost)] ++ l.map fun x => (guards x.1, x.1 == a.name))
+    | _ => none
+  else if c == toReach then if a.verb == (isToReach "").verb then some ((forNon3gppAccess, a.access == some .non) :: pendingKinds.map fun p => (pendingIs p, p == a.name)) else none
+  else if c == pagingAnswered then
+    if k.is pagingUnderWay && (a == resumeRequested || [some 0x41, some 0x4c, some 0x4f].contains t) then some ((byResume, a == resumeRequested) :: [2, 3].map fun n => (registrationType n, t == some 0x41 && octetAt m 3 % 8 == n)) else none
+  else none
+
+/-- The facts that the cause of a moment adds, if this cause is `c`. -/
+def factsOfCause (c : Act) (k : Knowledge) (a : Act) : Option Facts :=
+  if c == standing then some (k.hear .cause a).all else
+  if c == getsSessionStatus then
+    if a.verb == "receives" && Message.type a.about == some 0x66 then some [(over .gpp, true), (over .non, false), (byResponse, true), (serviceCarries 0x50, (Message.ie a.about 0x50).isSome), (asksControlPlane, false)] else (causeFacts getsServiceRequest k a).map ((byResponse, false) :: ·) else
+  if c == getsCagList then if a.verb == "receives" && isUpdate (Message.type a.about) then (reachCause (gets configurationCommandName) k a).map ((isConfigurationUpdate, true) :: ·) else (causeFacts (refused [76]) k a).map ((isConfigurationUpdate, false) :: ·)
+  else (reachCause c k a).orElse fun _ => causeFacts c k a
+
 /-- What a message sent is, as deeds. -/
 def kindsSent (k : Knowledge) (x : Option Access) (m : Message) : List Act :=
   let one (n : String) := if k.own == some m then [sendsKind n, sendsAgain n] else [sendsKind n]
@@ -654,9 +1019,13 @@ def kindsSent (k : Knowledge) (x : Option Access) (m : Message) : List Act :=
   | some 0x48 => [sendsKind ueAcceptName]
   | some 0x41 =>
     let any := sendsKind registrationRequestName; let r := match octetAt m 3 % 8 with | 1 => initial any | 2 => mobility any | _ => any
-    any :: (if r == any then [] else [r]) ++ match x with | some x => [r.over x] | none => []
+    any :: (if r == any then [] else [r]) ++ (match x with | some x => [r.over x] | none => []) ++ if octetAt m 3 % 8 == 2 || octetAt m 3 % 8 == 3 then updating any :: (match x with | some x => [(updating any).over x] | none => []) else []
   | some 0x4c | some 0x4f => let l := [sendsKind anyServiceRequest, sendsKind (if Message.type m == some 0x4c then serviceRequestName else controlPlaneRequestName)]; l ++ match x with | some x => l.map (·.over x) | none => []
   | some 0x4e => [sendsKind serviceAcceptName]
+  | some 0x54 => let n := sendsKind configurationCommandName; (if k.command == some m then [n, sendsAgain configurationCommandName] else [n]) ++ match x with | some x => [n.over x] | none => []
+  | some 0x55 => [sendsKind configurationCompleteName]
+  | some 0x65 => let n := sendsKind notificationName; (if k.notice.isSome && k.notice == x then [n, sendsAgain notificationName] else [n]) ++ match x with | some x => [n.over x] | none => []
+  | some 0x66 => let n := sendsKind notificationResponseName; n :: match x with | some x => [n.over x] | none => []
   | some 0x4d => sendsKind serviceRejectName :: match Message.cause m with | some n => [withCause (sendsKind serviceRejectName) n] | none => []
   | _ => []
 
@@ -669,6 +1038,7 @@ def expected : List Act :=
   let r := sendsKind registrationRequestName
   [sendsKind ueRequestName, sendsKind networkRequestName, sendsKind networkAcceptName, sendsKind ueAcceptName, r, initial r, mobility r] ++ Access.all.map (initial r).over ++ Access.all.map (sendsKind networkRequestName).over ++ [15, 74, 75, 76].map (withCause (sendsKind networkRequestName))
     ++ [anyServiceRequest, serviceRequestName, controlPlaneRequestName, serviceAcceptName, serviceRejectName].map sendsKind ++ Access.all.map (sendsKind anyServiceRequest).over ++ [withCause (sendsKind serviceRejectName) 28]
+    ++ updating r :: Access.all.map (updating r).over ++ [configurationCommandName, configurationCompleteName, notificationName, notificationResponseName].map sendsKind ++ Access.all.map (sendsKind notificationName).over ++ Access.all.map (sendsKind notificationResponseName).over
 
 /-- One of several values that exclude each other: these are the others. The states of 24.501 5.1.3, the update statuses. -/
 def rivals (verb : String) : List String :=
@@ -705,6 +1075,16 @@ abbrev Step.notDueTo {c : Act} {p : Part} (x : Step c p) (l : List String) : Pro
 abbrev Step.concerns {c : Act} {p : Part} (x : Step c p) (l : List Act) : Prop :=
   x.deed ∈ l ∨ ∃ a ∈ Access.all, x.deed.access = some a ∧ x.is (requestFor a) ∧ { x.deed with access := none } ∈ l
 
+/-- One case of a rule that states several: what has to be so, what has to be known not to be so, and the deeds that the case is about.
+From: none, it is how a rule over a list of cases is written -/
+abbrev StepCase := List Act × List Act × List Act
+/-- The situation is one of these cases, and the deed is one of its deeds. -/
+abbrev Step.inCase {c : Act} {p : Part} (x : Step c p) (cases : List StepCase) : Prop := ∃ r ∈ cases, (∀ a ∈ r.1, x.is a) ∧ (∀ a ∈ r.2.1, x.isNot a) ∧ x.concerns r.2.2
+theorem Step.inCase.deeds {c : Act} {p : Part} {x : Step c p} {cases : List StepCase} (h : x.inCase cases) : x.concerns (cases.flatMap (·.2.2)) := by
+  obtain ⟨r, m, _, _, h⟩ := h
+  rcases h with h | ⟨a, i, j, k, h⟩
+  · exact .inl (List.mem_flatMap.mpr ⟨r, m, h⟩)
+  · exact .inr ⟨a, i, j, k, List.mem_flatMap.mpr ⟨r, m, h⟩⟩
 /-- The case of 5.6.1.1 is one of these. -/
 abbrev Step.isFor {c : Act} {p : Part} (x : Step c p) (l : List String) : Prop := ∃ d ∈ l, x.is (serviceFor d)
 /-- A SERVICE REJECT does not ask for these deeds, while the DEREGISTRATION REQUEST with the same 5GMM cause does. `[]` stands for all deeds: the rule is about the DEREGISTRATION REQUEST only. -/
@@ -819,8 +1199,8 @@ structure Revalidation where
   since : List Act
 deriving DecidableEq
 
-/-- The UE attempts to use an S-NSSAI that a DEREGISTRATION REQUEST rejected. `why`: the cause value of the rejection. `sameAccess`: over the access through which the request came. `since`: what happened in between. The PLMN or SNPN is the same.
-From: 24.501 5.5.2.3.2 -/
+/-- The UE attempts to use an S-NSSAI that a DEREGISTRATION REQUEST or a CONFIGURATION UPDATE COMMAND rejected. `why`: the cause value of the rejection. `sameAccess`: over the access through which the request came. `since`: what happened in between. The PLMN or SNPN is the same.
+From: 24.501 5.5.2.3.2, 24.501 5.4.4.3 -/
 structure RejectedSliceUse where
   why : Nat
   sameAccess : Bool
@@ -847,7 +1227,7 @@ def byNode (es : List Event) : Std.TreeMap String (List Said) :=
 /-- What is said of each node of this side: `isUe` or `isNetwork`. -/
 def nodesOf (side : Act) (es : List Event) : List (List Said) := (byNode es).toList.filterMap fun (_, l) => if l.any fun (_, _, s, a) => s == .fact && a == side then some l else none
 
-/-- A cause with all that the node does before the next one. `before`, `after`: what is known before and after the cause. `ahead`: the kinds of messages that it sends before the next `settles`; `closed`: this `settles` comes, and before it no message of the other side and no indication that could change what is due.
+/-- A cause with all that the node does before the next one. `before`, `after`: what is known before and after the cause. `ahead`: the kinds of messages that it sends before the next `settles`, and as they are the CONFIGURATION UPDATE COMMANDs; `closed`: this `settles` comes, and before it no message of the other side and no indication that could change what is due.
 From: none, it says how a course of events is cut into pieces
 Differs: FiveG.NrPdcp.Moment, a moment of a PDCP entity -/
 structure Moment where
@@ -866,7 +1246,7 @@ def withAhead (l : List Said) : List (Said × List Act × Bool) :=
     match s with
     | .settled => (done, [], true)
     | .cause => (done, sent, closed && a.verb != "receives" && a.verb != "is told")
-    | .deed => if a.verb == "sends" then (done, (kindsSent {} a.access a.about).foldl (fun l b => if b ∈ l then l else b :: l) sent, closed) else (done, sent, closed)
+    | .deed => if a.verb == "sends" then (done, (kindsSent {} a.access a.about ++ if Message.type a.about == some 0x54 then [a] else []).foldl (fun l b => if b ∈ l then l else b :: l) sent, closed) else (done, sent, closed)
     | _ => (done, sent, closed)).1
 
 /-- The cause of what a node does before any cause is recorded, as at the start of a capture. -/
@@ -885,6 +1265,31 @@ def momentsFrom (k : Knowledge) (now : Option Moment) : List (Said × List Act �
 
 def momentsOf (l : List Said) : List Moment := momentsFrom {} none (withAhead l)
 
+/-- The CONFIGURATION UPDATE COMMANDs that come, now or before the next `settles`. -/
+def Moment.commands (m : Moment) : List (Access × Message) := (m.ahead.filter (·.verb == "sends")).map fun (a : Act) => (a.access.getD .gpp, a.about)
+/-- What they give and say, when the AMF is to update something: omitted only if this `settles` comes. The answers to a paging or a NOTIFICATION, and to an expiry of T3555, as a whole. -/
+def Moment.toCome (m : Moment) : List (Nat × Act × Bool) :=
+  let tell (a : Act) (b : Bool) : List (Nat × Act × Bool) := if b || m.closed then [(m.number, a, b)] else []
+  if m.cause.verb == (isToUpdate "").verb then
+    let given := m.commands.map fun (_, o) => (o.ies.map (·.1), o.commandSays); let one (l : List Nat) := tell (comesToGive l) (given.any fun (g : List Nat × List (String × Bool)) => l.any g.1.contains)
+    commandIeis.flatMap (fun (i : Nat) => one [i]) ++ one [0x75, 0x71] ++ (Message.commandSays (configurationCommand)).flatMap (fun (s, _) => tell (comesToSay s) (given.any fun (g : List Nat × List (String × Bool)) => g.2.lookup s == some true))
+      ++ match [(uavIdGiven, 0x10), (payloadGiven, 0x70), (payloadTypeGiven, 0x40)].lookup m.cause.name with
+        | some t => tell (comesToSay m.cause.name) (m.commands.any fun (_, o) => o.serviceLevel t == some m.cause.about)
+        | none => []
+  else if m.cause.name == (isPagedFor .gpp).name || m.cause == isPagedByTmgi || m.cause == accessBarred || (m.cause.verb == "receives" && Message.type m.cause.about == some 0x65) then
+    tell answersReach (m.ahead.any fun a => a == sendsKind anyServiceRequest || a == updating (sendsKind registrationRequestName))
+  else if m.cause == expires t3555 then tell abortsOrRepeats (m.ahead.contains (sendsKind configurationCommandName) || m.deeds.any fun (_, b, a) => b && a == aborts configurationUpdate)
+  else []
+/-- The same about one S-NSSAI, with which the cause is concerned. -/
+def Moment.toList (m : Moment) (s : Octets) : List (Nat × Act × Bool) :=
+  let l := m.commands; let has (o : Message) (i : Nat) : Bool := (o.ie i).isSome; let allowed (o : Message) : Bool := (o.slicesIn 0x15).contains s; let partly (o : Message) : Bool := (o.slicesIn 0x74).contains s
+  let rejected (o : Message) (iei why : Nat) (timed : Bool) : Bool := has o iei && o.rejected.any fun r => r.slice == s && r.why == why && (!timed || r.backOff.isSome)
+  let tell (w : String) (x : Option Access) (p : Access → Message → Bool) : List (Nat × Act × Bool) := let b := l.any fun (y, o) => p y o; if b || m.closed then [(m.number, { comesToList w with access := x }, b)] else []
+  tell allowedNssai none (fun _ => allowed) ++ tell inEither none (fun _ o => allowed o || partly o) ++ Access.all.flatMap (fun x => tell inEither (some x) fun y o => (y == x && allowed o) || (y == .gpp && partly o))
+    ++ tell configuredNssai none (fun _ o => (o.slicesIn 0x31).contains s) ++ tell asAlternative none (fun _ o => o.alternatives.contains s) ++ tell forNssaa none (fun _ o => rejected o 0x11 2 false || rejected o 0x68 2 false) ++ tell inRejected3 none (fun _ o => rejected o 0x68 3 false)
+    ++ tell withTimer none (fun _ o => rejected o 0x68 3 true) ++ tell forArea none (fun _ o => rejected o 0x11 1 false) ++ tell outOfAllowed none (fun _ o => has o 0x15 && !allowed o) ++ tell outOfEither none (fun _ o => (has o 0x15 || has o 0x74) && !allowed o && !partly o)
+    ++ tell outOfAlternative none (fun _ o => has o 0x4c && !(o.slicesIn 0x4c).contains s && !o.alternatives.contains s)
+
 /-- The deeds of a moment that are about the node as a whole, done or omitted. -/
 def Moment.whole (m : Moment) : List (Nat × Act × Bool) :=
   let own := m.deeds.flatMap fun (n, b, a) =>
@@ -900,7 +1305,7 @@ def Moment.whole (m : Moment) : List (Nat × Act × Bool) :=
   let others := own.flatMap fun (n, a, b) => if !b then [] else
     ((rivals a.verb).filter fun v => !(a.value == deregistered && isSubstate v) && !(a.value == registeredState && v ∈ serviceStates) && !chosen.contains { a with value := v }).map fun v => (n, { a with value := v }, false)
   let later (a : Act) : Act := { a with verb := (comesToSend "").verb }
-  own ++ others ++ m.ahead.map (fun a => (m.number, later a, true)) ++ if m.closed then (expected.filter (· ∉ m.ahead)).map (fun a => (m.number, later a, false)) else []
+  own ++ others ++ m.toCome ++ (m.ahead.filter (·.verb != "sends")).map (fun a => (m.number, later a, true)) ++ if m.closed then (expected.filter (· ∉ m.ahead)).map (fun a => (m.number, later a, false)) else []
 
 /-- Whether sending this message, for this case of 5.6.1.1, is the cause `c`. -/
 def isServiceSending (c : Act) (case : String) (m : Message) : Bool :=
@@ -908,12 +1313,13 @@ def isServiceSending (c : Act) (case : String) (m : Message) : Bool :=
   m.isServiceRequest && (c.verb == (sendsEither []).verb || c.verb == (if m.type == some 0x4c then sendsService [] else sendsControlPlane []).verb) && (c.about == [] || c.about.contains (serviceCases.idxOf case).toUInt8)
 /-- What is known when `c` happens, if it happens in this moment: as its cause, or as a deed. -/
 def Moment.known (m : Moment) (c : Act) : List Facts :=
-  (match causeFacts c m.before m.cause with | some f => [f ++ m.before.all] | none => []) ++
+  (match factsOfCause c m.before m.cause with | some f => [f ++ m.before.all] | none => []) ++
   -- if it did `c` several times, the last one counts
   (m.deeds.findSome? fun (_, b, a) =>
     if !b then none else if a.verb == "sends" then
       if (c == ueCompletes && Message.type a.about == some 0x45 && Message.switchOff a.about) || c ∈ kindsSent m.after a.access a.about || isServiceSending c m.after.case a.about then
         some ((if Message.type a.about = some 0x45 || Message.type a.about = some 0x47 then factsOfRequest a.about else if Message.isServiceAnswer a.about then factsOfAnswer a.access a.about
+          else if Message.type a.about == some 0x54 then factsOfCommand a.about else if Message.type a.about == some 0x65 then Access.all.map fun x => (notifiedFor x, octetAt a.about 3 % 4 == (if x == .gpp then 1 else 2))
           else if Message.isServiceRequest a.about then factsOfService m.after.facts a.about ++ (match m.after.facts.lookup (connected (a.access.getD .gpp)) with | some b => [(fromIdle, !b)] | none => []) else []) ++ Access.all.map (fun x => (over x, a.access == some x)) ++ m.after.all) else none
     else if a == c || (c == barrierGone && (a == stops t3346 || a == stops t3447)) || (c == movesToDeregistered && a.verb == (enters "").verb && (a.value == deregistered || isSubstate a.value)) then some m.after.all else none).toList
 
@@ -924,15 +1330,19 @@ def Moment.things (m : Moment) (p : Part) : List (Octets × Facts) := match p wi
     let sent (kind : Message → Bool) : Option Message := m.deeds.findSome? fun (_, b, a) => if b && a.verb == "sends" && kind a.about then some a.about else none
     let received (kind : Message → Bool) : Option Message := if m.cause.verb == "receives" && kind m.cause.about then some m.cause.about else none
     let request := ((received Message.isServiceRequest).orElse fun _ => sent Message.isServiceRequest).orElse fun _ => m.before.service.orElse fun _ => m.after.service
+    let told := (sent (·.type == some 0x66)).isSome
     let answer := (received Message.isServiceAnswer).orElse fun _ => sent Message.isServiceAnswer
     let f := if m.cause.name == (registrationSucceeds .gpp).name then m.before.former else m.before.facts
-    ((f.filterMap fun (a, b) => if b && a.verb == "is" && a.name == (sessionOn .gpp).name then some a.about else none).eraseDups).map fun i =>
-      (i, (match request with | some o => requestAbout i o | none => []) ++ (match answer with | some o => answerAbout i o | none => []) ++ f.filterMap fun (a, b) => if a.about == i then some ({ a with about := [] }, b) else none)
+    ((f.filterMap fun (a, b) => if (b || told) && a.verb == "is" && a.name == (sessionOn .gpp).name then some a.about else none).eraseDups).map fun i =>
+      (i, (match received (·.type == some 0x66) with | some o => [(requestInactive, (o.ie 0x50).isSome && !o.marks 0x50 i)] | none => []) ++ (match request with | some o => requestAbout i o | none => []) ++ (match answer with | some o => answerAbout i o | none => []) ++ f.filterMap fun (a, b) => if a.about == i then some ({ a with about := [] }, b) else none)
   | .slice =>
-    if m.cause.verb == "receives" then (Message.rejected m.cause.about).map fun s =>
+    if m.cause.verb == "receives" then ((Message.rejected m.cause.about).map fun s =>
       (s.slice, [(rejectedWhy s.why, true), (backOffGiven, s.backOff.isSome), (backOffZero, s.backOff.any timerIsZero), (backOffDeactivated, s.backOff.any timerIsDeactivated)]
-        ++ m.before.facts.filterMap fun (a, b) => if a.about == s.slice then some ({ a with about := [] }, b) else none)
-    else if m.cause.about == [] then [] else [(m.cause.about, [])]
+        ++ m.before.facts.filterMap fun (a, b) => if a.about == s.slice then some ({ a with about := [] }, b) else none))
+      ++ if !isUpdate (Message.type m.cause.about) then [] else m.before.facts.filterMap fun (a, b) => if b && a == (runs sliceTimer).of a.about then some (a.about, [(runs sliceTimer, true), (noLongerOnDemand, Message.dropsOnDemand m.cause.about a.about)]) else none
+    else if m.cause.about == [] then [] else if m.cause.verb == (isToUpdate "").verb then
+      [(m.cause.about, Access.all.map (fun x => (over x, m.cause.access == some x)) ++ m.before.facts.filterMap fun (a, b) => if a.about == m.cause.about then some ({ a with about := [] }, b) else none)]
+    else [(m.cause.about, [])]
   | .trackingArea =>
     if m.cause.verb != "receives" then [] else
     let a := Message.tais m.cause.about 0x1d; let b := Message.tais m.cause.about 0x1e
@@ -946,10 +1356,11 @@ def Moment.why (m : Moment) : String := if m.cause.verb == toDeregister.verb the
 /-- The deeds after `c`, one situation for each, with the number of the event. -/
 def Moment.steps (c : Act) (p : Part) (m : Moment) : List (Nat × Step c p) :=
   -- a cause about one S-NSSAI, such as the expiry of its T3526
-  let known := if p == .slice && m.cause.verb != "receives" then if { m.cause with about := [] } == c then [m.before.all] else [] else m.known c
+  let known := if p == .slice && m.cause.verb != "receives" then (if { m.cause with about := [], access := none } == c then [m.before.all] else if c == toUpdate && m.cause.verb == (isToUpdate "").verb then [(updateItems ++ sliceItems).map (fun i => (forItem i, i == m.cause.name)) ++ m.before.all] else []) else m.known c
   if known.isEmpty then [] else match p with
   | .whole => let deeds := m.whole; known.flatMap fun f => deeds.map fun (n, d, b) => (n, ⟨f, m.why, d, b⟩)
   | _ => (m.things p).flatMap fun (i, own) => known.flatMap fun f =>
+      (if p == .slice && m.cause.verb == (isToUpdate "").verb then (m.toList i).map fun (n, d, b) => (n, ⟨own ++ f, m.why, d, b⟩) else if p == .slice && m.cause == (expires localSliceTimer).of i && !m.commands.isEmpty then [(m.number, ⟨own ++ f, m.why, comesToSend configurationCommandName, true⟩)] else []) ++
       m.deeds.flatMap fun (n, b, d) =>
         if d.verb == "sends" then if b && p == .session then (contentAbout i d.about).map fun (d, v) => (n, ⟨own ++ f, m.why, d, v⟩) else []
         else if d.about == i then [(n, ⟨own ++ f, m.why, { d with about := [] }, b⟩)] else []
@@ -994,7 +1405,7 @@ def revalidationsFrom (last : List (Act × Nat)) (held : List (String × Nat)) :
     else revalidationsFrom last held r
 def revalidations (es : List Event) : List (Nat × Revalidation) := (nodesOf isUe es).flatMap (revalidationsFrom [] [])
 
-/-- An S-NSSAI rejected by a DEREGISTRATION REQUEST. `at_`: the number of the event; `gone`: it was taken out of the rejected NSSAI, or its T3526 expired.
+/-- An S-NSSAI rejected by a DEREGISTRATION REQUEST or a CONFIGURATION UPDATE COMMAND. `at_`: the number of the event; `gone`: it was taken out of the rejected NSSAI, or its T3526 expired.
 From: none, it is the memory of the reader of a course of events -/
 structure RejectionKept where
   slice : Octets
@@ -1007,7 +1418,7 @@ def rejectedUsesFrom (last : List (Act × Nat)) (kept : List RejectionKept) (off
   | (n, _, s, a) :: r =>
     if s == .cause && a ∈ endings then rejectedUsesFrom ((a, n) :: last.filter (·.1 != a)) kept false r
     else if s == .cause && a == changesPlmn then rejectedUsesFrom last [] off r
-    else if s == .cause && a.verb == "receives" && Message.type a.about == some 0x47 && !off then
+    else if s == .cause && a.verb == "receives" && (Message.type a.about == some 0x47 || Message.type a.about == some 0x54) && !off then
       let new := (Message.rejected a.about).filterMap fun x => if x.why == 3 && x.backOff.any timerIsZero then none else some (⟨x.slice, x.why, a.access, n, false⟩ : RejectionKept)
       rejectedUsesFrom last (new ++ kept.filter fun k => !new.any fun x => x.slice == k.slice && x.why == k.why) off r
     else if (s == .deed && a.verb == (removesRejected "").verb) || (s == .cause && a.verb == "expires" && a.name == t3526) then rejectedUsesFrom last (kept.map fun k => if k.slice == a.about then { k with gone := true } else k) off r
@@ -1017,15 +1428,74 @@ def rejectedUsesFrom (last : List (Act × Nat)) (kept : List RejectionKept) (off
     else rejectedUsesFrom last kept off r
 def rejectedUses (es : List Event) : List (Nat × RejectedSliceUse) := (nodesOf isUe es).flatMap (rejectedUsesFrom [] [] false)
 
-/-- A message of the de-registration or of the service request procedure as it is written. `byUe`: a UE sends it, or else the network.
-From: 24.501 8.2.12.1, 24.501 8.2.13.1, 24.501 8.2.14.1, 24.501 8.2.15.1, 24.501 8.2.16.1, 24.501 8.2.17.1, 24.501 8.2.18.1 -/
+/-- A message of the de-registration, of the service request, of the generic UE configuration update or of the notification procedure as it is written. `byUe`: a UE sends it, or else the network.
+From: 24.501 8.2.12.1, 24.501 8.2.13.1, 24.501 8.2.14.1, 24.501 8.2.15.1, 24.501 8.2.16.1, 24.501 8.2.17.1, 24.501 8.2.18.1, 24.501 8.2.19.1, 24.501 8.2.20.1, 24.501 8.2.23.1, 24.501 8.2.24.1 -/
 structure WrittenMessage where
   byUe : Bool
   octets : Octets
 deriving DecidableEq
 def writtenMessages (es : List Event) : List (Nat × WrittenMessage) :=
   let of (side : Act) (b : Bool) := (nodesOf side es).flatMap fun l => l.filterMap fun (n, _, s, a) =>
-    if s == .deed && a.verb == "sends" && [0x45, 0x46, 0x47, 0x48, 0x4c, 0x4d, 0x4e].contains ((Message.type a.about).getD 0) then some (n, (⟨b, a.about⟩ : WrittenMessage)) else none
+    if s == .deed && a.verb == "sends" && [0x45, 0x46, 0x47, 0x48, 0x4c, 0x4d, 0x4e, 0x54, 0x55, 0x65, 0x66].contains ((Message.type a.about).getD 0) then some (n, (⟨b, a.about⟩ : WrittenMessage)) else none
   of isUe true ++ of isNetwork false
+
+/-! ### Situations of the generic UE configuration update that span several causes -/
+
+/-- The N1 NAS signalling connection of a UE that answered a paging is released, or suspended. `resumed`: the answer was a resumption, not a service request. `assigned`: a new 5G-GUTI was given by the generic UE configuration update procedure since.
+From: 24.501 5.4.4.1 -/
+structure PagedConnection where
+  resumed : Bool
+  assigned : Bool
+deriving DecidableEq
+/-- `accepted`: a service request answers the paging, and waits for its SERVICE ACCEPT. `now`: the paged connection. -/
+def pagedFrom (k : Knowledge) (accepted : Bool) (now : Option PagedConnection) : List Said → List (Nat × PagedConnection)
+  | [] => []
+  | (n, _, s, a) :: r =>
+    let next := k.hear s a
+    if s == .cause && a.verb == "receives" && Message.isServiceRequest a.about then pagedFrom next (k.is pagingUnderWay) now r
+    else if s == .cause && a == resumeRequested then pagedFrom next false (if k.is pagingUnderWay then some ⟨true, false⟩ else now) r
+    else if s == .deed && a.verb == "sends" && Message.type a.about == some 0x4e then pagedFrom next false (if accepted then some ⟨false, false⟩ else now) r
+    else if s == .deed && a.verb == "sends" && (Message.newGuti a.about).isSome then pagedFrom next accepted (now.map fun p => { p with assigned := true }) r
+    else if (s == .cause && (a == n1Released || a == rrcSuspended)) || (s == .deed && a == performs connectionRelease) then (match now with | some p => [(n, p)] | none => []) ++ pagedFrom next false none r
+    else if s == .cause && a == lowerLayerFailure then pagedFrom next false none r
+    else pagedFrom next accepted now r
+def pagedConnections (es : List Event) : List (Nat × PagedConnection) := (nodesOf isNetwork es).flatMap (pagedFrom {} false none)
+
+/-- A UE sends a REGISTRATION REQUEST for mobility or periodic updating after a CONFIGURATION UPDATE COMMAND with "registration requested". `facts`: what this command says, and what is known. `completed`: the CONFIGURATION UPDATE COMPLETE was sent before, or not asked for. `released`: the N1 NAS signalling connection was released in between.
+From: 24.501 5.4.4.3 -/
+structure AskedRegistration where
+  facts : Facts
+  completed : Bool
+  released : Bool
+abbrev AskedRegistration.is (x : AskedRegistration) (a : Act) : Prop := x.facts.lookup a = some true
+abbrev AskedRegistration.isNot (x : AskedRegistration) (a : Act) : Prop := x.facts.lookup a = some false
+def askedFrom (k : Knowledge) : List Said → List (Nat × AskedRegistration)
+  | [] => []
+  | (n, _, s, a) :: r => (match s == .deed && a.verb == "sends" && Message.type a.about == some 0x41 && (octetAt a.about 3 % 8 == 2 || octetAt a.about 3 % 8 == 3), k.asked with
+      | true, some m => [(n, ⟨factsOfCommand m ++ k.all, !k.owed, k.askedReleased⟩)]
+      | _, _ => []) ++ askedFrom (k.hear s a) r
+def askedRegistrations (es : List Event) : List (Nat × AskedRegistration) := (nodesOf isUe es).flatMap (askedFrom {})
+
+/-- A CONFIGURATION UPDATE COMMAND gives, in its allowed NSSAI, an S-NSSAI subject to NSAC. `eac`: EAC mode is activated for it. `before`, `after`: the AMF performed NSAC for it before this message, since the beginning; after it, until the next `settles`.
+From: 24.501 5.4.4.2 -/
+structure Admission where
+  eac : Bool
+  before : Bool
+  after : Bool
+deriving DecidableEq
+/-- `done`: the S-NSSAIs for which NSAC was performed. `open_`: those given, that wait for `settles`. -/
+def admissionsFrom (f : Facts) (done : List Octets) (open_ : List (Nat × Octets × Admission)) : List Said → List (Nat × Admission)
+  | [] => []
+  | (n, _, s, a) :: r =>
+    match s with
+    | .fact | .noFact => admissionsFrom (if a.name == eacMode.name || a.name == subjectToNsac.name then f.put a (s == .fact) else f) done open_ r
+    | .settled => (open_.reverse.map fun (x : Nat × Octets × Admission) => (x.1, x.2.2)) ++ admissionsFrom f done [] r
+    | .deed =>
+      if a.verb == performsNsac.verb then admissionsFrom f (a.about :: done) (open_.map fun (n, i, x) => (n, i, if i == a.about then { x with after := true } else x)) r
+      else if a.verb == "sends" && Message.type a.about == some 0x54 then
+        admissionsFrom f done (((Message.slicesIn a.about 0x15).filterMap fun i => if f.lookup (subjectToNsac.of i) == some true then (f.lookup (eacMode.of i)).map fun b => (n, i, (⟨b, done.contains i, false⟩ : Admission)) else none).reverse ++ open_) r
+      else admissionsFrom f done open_ r
+    | _ => admissionsFrom f done open_ r
+def admissions (es : List Event) : List (Nat × Admission) := (nodesOf isNetwork es).flatMap (admissionsFrom [] [] [])
 
 end FiveG.Nas

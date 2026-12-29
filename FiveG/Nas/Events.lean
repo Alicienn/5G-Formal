@@ -55,7 +55,7 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 ## Extending it
 
 An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
-The service request procedure (5.6.1) was added this way: its section, at the end, says how to write it. -/
+The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -1086,6 +1086,356 @@ def previousServiceRequest := "previous service request"
 def mmContext := "5GMM context, with an indication to the SMF"
 /-- The AMF treats the message as a paging response. -/
 def pagingResponse := "treatment of the message as a paging response"
+
+/-! ## Generic UE configuration update, paging and notification (24.501 5.4.4, 5.6.2, 5.6.3)
+
+What follows was added for these procedures and changes nothing above. How to write it:
+
+* **The messages.** `configurationCommand`, `configurationComplete`, `notification`, `notificationResponse`. What they contain is read from their octets: no deed says it again. `configurationIndication` writes the Configuration update indication IE.
+* **Why the AMF updates the configuration** is the cause `isToUpdate`, with one of the items below: the AMF has something to give to the UE, or to ask from it, by this procedure. The CONFIGURATION UPDATE COMMAND comes after it, at once or later: say `settles` once it is sent, before the answer of the UE. Several causes may wait for the same command, and several commands may answer them.
+  Some items name what they are about with `.of`: the S-NSSAI for the slice items, the octets themselves for `uavIdGiven`, `payloadGiven` and `payloadTypeGiven`. `nssaaSucceeded` also says with `.over` the access of the requested S-NSSAI.
+* **The update is under way** at the network from the CONFIGURATION UPDATE COMMAND that it sends until the CONFIGURATION UPDATE COMPLETE, the fifth expiry of T3555, `aborts configurationUpdate`, or a message of the UE that overtakes it. At the UE a CONFIGURATION UPDATE COMMAND changes at once what is known of it: 5G-GUTI, SUCI, emergency registration, unless the UE has to ignore it.
+* **Paging.** The UE receives it as the cause `isPagedFor`, with the access type that the paging indicates; a paging with a TMGI is `isPagedByTmgi`. The case a) of 5.6.1.1 that follows from it is still `isToRequestService caseA`. The network pages with the deed `pages`, because of the cause `isToReach`: something is pending for the UE.
+* **A NOTIFICATION** waits for its answer at the network from the moment when it is sent until SERVICE REQUEST, CONTROL PLANE SERVICE REQUEST, REGISTRATION REQUEST, NOTIFICATION RESPONSE, DEREGISTRATION REQUEST, `resumeRequested` or the fifth expiry of T3565. -/
+
+/-! ### Messages -/
+
+/-- CONFIGURATION UPDATE COMMAND, with its optional IEs one after the other. -/
+def configurationCommand (ies : Octets := []) : Message := [0x7e, 0x00, 0x54] ++ ies
+/-- Its Configuration update indication IE: "acknowledgement requested", "registration requested". -/
+def configurationIndication (acknowledgement registration : Bool) : Octets := [(0xd0 + (if acknowledgement then 1 else 0) + if registration then 2 else 0 : Nat).toUInt8]
+def configurationComplete : Message := [0x7e, 0x00, 0x55]
+/-- NOTIFICATION with this access type. -/
+def notification (x : Access) : Message := [0x7e, 0x00, 0x65, (accessBits [x]).toUInt8]
+def notificationResponse (ies : Octets := []) : Message := [0x7e, 0x00, 0x66] ++ ies
+/-- REGISTRATION ACCEPT with this 5GS registration result. -/
+def registrationAccept (result : UInt8) (ies : Octets := []) : Message := [0x7e, 0x00, 0x42, 1, result] ++ ies
+
+/-! ### Timers and indications -/
+
+def t3513 := "T3513"
+def t3555 := "T3555"
+def t3565 := "T3565"
+def reachTimers : List String := [t3513, t3555, t3565]
+/-- The slice deregistration inactivity timer of an S-NSSAI: add `.of`. -/
+def sliceTimer := "slice deregistration inactivity timer"
+/-- The local timer of the AMF for an S-NSSAI rejected because the maximum number of UEs was reached: add `.of`. -/
+def localSliceTimer := "local timer of the AMF for a rejected S-NSSAI"
+/-- Lower layers indicate that the CONFIGURATION UPDATE COMPLETE could not be transmitted. Say with `inTaiList` whether the current TAI is still in the list. -/
+def completeNotTransmitted := indication "transmission failure of CONFIGURATION UPDATE COMPLETE"
+/-- The network is told by lower layers that they received the NGAP UE context resume request or path switch request. -/
+def resumeRequested := indication "NGAP UE context resume request or path switch request received"
+/-- Lower layers of the UE confirm that the signalling connection is established. -/
+def connectionEstablished := indication "signalling connection established"
+/-- The emergency PDU session of the UE is released. -/
+def emergencySessionReleased := indication "emergency PDU session released"
+/-- The UE selects a PLMN or an SNPN that is not equivalent to the registered one. -/
+def selectsOtherPlmn := indication "non-equivalent PLMN or SNPN selected"
+/-- A paging with this access type reaches the UE; one with a TMGI as paging identity. -/
+def isPagedFor (x : Access) : Act := (indication "paging").over x
+def isPagedByTmgi := indication "paging with a TMGI"
+
+/-! ### What the AMF has to update -/
+
+/-- The AMF uses, or needs to use, the generic UE configuration update procedure for this item. -/
+def isToUpdate (item : String) : Act := { verb := "is to update the UE configuration", name := item }
+/-- Parameters. The names serve for what is considered as valid, stored or deleted too. `guti5g`, `taiList`, `serviceAreaList`, `ladnInformation`, `locationValidity`, `waitRange` above belong here. -/
+def truncatedTmsi := "truncated 5G-S-TMSI configuration"
+def nitzInformation := "NITZ information"
+def extendedLadn := "extended LADN information"
+def allowedNssai := "allowed NSSAI"
+def configuredNssai := "configured NSSAI"
+def rejectedNssaiItem := "rejected NSSAI"
+def nssrgInformation := "NSSRG information"
+def timeValidity := "S-NSSAI time validity information"
+def partiallyAllowed := "partially allowed NSSAI"
+def partiallyRejected := "partially rejected NSSAI"
+def onDemandNssai := "on-demand NSSAI"
+def nsagInformation := "NSAG information"
+def alternativeNssai := "alternative NSSAI"
+def pendingNssai := "pending NSSAI"
+def cagInformation := "CAG information list"
+def radioCapabilityId := "UE radio capability ID"
+def t3447Value := "T3447 value"
+def peipsInformation := "PEIPS assistance information"
+def utilizationInformation := "access technology utilization control information"
+def lpWuspsInformation := "LP-WUSPS assistance information"
+def lpWusStatus := "LP-WUS status"
+def disasterPlmns := "list of PLMN(s) to be used in disaster condition"
+def roamingWaitRange := "disaster roaming wait range"
+def coverageOffset := "discontinuous coverage maximum time offset"
+def accessCategories := "operator-defined access category definitions"
+def smsIndication := "SMS indication"
+def registrationResult := "5GS registration result"
+def mpsIndicator := "MPS indicator"
+def mcsIndicator := "MCS indicator"
+/-- The UE is to delete the network-assigned UE radio capability IDs. -/
+def radioCapabilityRemoval := "deletion of the network-assigned UE radio capability IDs"
+/-- The user's network slicing subscription has changed in the UDM. -/
+def sliceSubscription := "network slicing subscription"
+/-- The UE does not support network slice usage control, the slice deregistration inactivity timer has expired, and the AMF removes the on-demand S-NSSAI from the allowed NSSAI. -/
+def onDemandRemoved := "allowed NSSAI without an on-demand S-NSSAI whose timer expired"
+/-- The information is to be removed from the UE. All the replaced S-NSSAIs are available again. -/
+def utilizationRemoval := "removal of the access technology utilization control information"
+def lpWuspsRemoval := "removal of the LP-WUSPS assistance information"
+def allReplacedAvailable := "availability of all the replaced S-NSSAIs"
+/-- The UE is to be told that it is registered for emergency services: also because it is registered for disaster roaming services and has an emergency PDU session (4.24). -/
+def emergencyIndication := "registration for emergency services"
+/-- What asks for a registration procedure: re-negotiation of parameters; an AMF relocation, because of the allowed NSSAI, the supported S-NSSAIs re-configured in the AMF, the partially allowed or the configured NSSAI; new NSSRG information that leaves no value common to all the S-NSSAIs of the allowed NSSAI;
+changes to the allowed NSSAI only, that require a registration, when the AMF is unable to determine an allowed NSSAI; a change in the restriction on enhanced coverage or CE mode B; the end of the disaster condition for a UE in 5GMM-CONNECTED mode registered for disaster roaming services; a redirection to EPC; a change of the SMSF. -/
+def renegotiation := "parameter re-negotiation"
+def allowedRelocation := "allowed NSSAI that requires an AMF relocation"
+def reconfiguredRelocation := "re-configuration of supported S-NSSAIs that requires an AMF relocation"
+def partialRelocation := "partially allowed NSSAI that requires an AMF relocation"
+def configuredRelocation := "configured NSSAI that requires an AMF relocation"
+def nssrgWithoutCommonValue := "NSSRG information that requires a new requested NSSAI"
+def undeterminedAllowed := "changes to the allowed NSSAI only, without an allowed NSSAI determined"
+def enhancedCoverage := "restriction on the use of enhanced coverage or CE mode B"
+def redirectionToEpc := "redirection to EPC"
+def smsfChange := "change of the SMSF"
+/-- UUAA-MM has succeeded; has failed; is revoked. With `.of`: the CAA-level UAV ID, the payload, the payload type that the UAS-NF provides. The C2 authorization of a payload of type "C2 authorization payload" was successful, or was not or is revoked. UAS services become enabled. -/
+def uuaaSucceeded := "successful UUAA-MM"
+def uuaaFailed := "failed UUAA-MM"
+def uuaaRevoked := "UUAA revocation notification"
+def uavIdGiven := "service-level device ID"
+def payloadGiven := "service-level-AA payload"
+def payloadTypeGiven := "service-level-AA payload type"
+def c2Authorized := "successful C2 authorization"
+def c2Refused := "unsuccessful or revoked C2 authorization"
+def uasEnabled := "UAS services enabled"
+/-- The use of access identity 1, of access identity 2, is valid; is no longer valid. -/
+def identityIsValid (n : Nat) : String := if n = 1 then "access identity 1 valid" else "access identity 2 valid"
+def identityIsNotValid (n : Nat) : String := if n = 1 then "access identity 1 no longer valid" else "access identity 2 no longer valid"
+/-- The operator policy on the exemption of UEs from service area restrictions; the RAN timing synchronization status. `mbsrNoLonger` and `mbsrNow`, above, serve here too. -/
+def exemptionPolicy := "operator policy on UE exemption for service area restrictions"
+def ranTiming := "RAN timing synchronization"
+/-- The AMF, which only has the extended LADN information, decides to provide it as LADN information to a UE that does not support LADN per DNN and S-NSSAI. -/
+def ladnFromExtended := "LADN information made from the extended LADN information"
+/-- With `.of` the S-NSSAI. Its NSSAA is completed as a success, over the access of the requested S-NSSAI given with `.over`; as a failure; its authorization is revoked while it is in the allowed NSSAI. The maximum number of UEs is reached for this S-NSSAI of the allowed NSSAI.
+This alternative S-NSSAI is to replace another one. This replaced S-NSSAI is available again; is not supported because the UE moved out of its NS-AoS, while the alternative one is available. -/
+def nssaaSucceeded := "successful NSSAA"
+def nssaaFailed := "failed NSSAA"
+def nssaaRevoked := "revoked NSSAA"
+def maximumReached := "maximum number of UEs reached"
+def newAlternative := "alternative S-NSSAI for a replaced one"
+def replacedAvailable := "replaced S-NSSAI available again"
+def replacedOutsideAos := "replaced S-NSSAI outside its NS-AoS"
+def sliceItems : List String := [nssaaSucceeded, nssaaFailed, nssaaRevoked, maximumReached, newAlternative, replacedAvailable, replacedOutsideAos]
+def updateItems : List String := [guti5g, taiList, truncatedTmsi, serviceAreaList, nitzInformation, ladnInformation, extendedLadn, allowedNssai, configuredNssai, rejectedNssaiItem, nssrgInformation, locationValidity, timeValidity, partiallyAllowed, partiallyRejected, onDemandNssai, nsagInformation,
+  alternativeNssai, cagInformation, radioCapabilityId, t3447Value, peipsInformation, utilizationInformation, lpWuspsInformation, sliceSubscription, onDemandRemoved, utilizationRemoval, lpWuspsRemoval, allReplacedAvailable, emergencyIndication, renegotiation, allowedRelocation,
+  reconfiguredRelocation, partialRelocation, configuredRelocation, nssrgWithoutCommonValue, undeterminedAllowed, enhancedCoverage, disasterOver, redirectionToEpc, smsfChange, uuaaSucceeded, uuaaFailed, uuaaRevoked, uavIdGiven, payloadGiven, payloadTypeGiven, c2Authorized, c2Refused, uasEnabled,
+  identityIsValid 1, identityIsNotValid 1, identityIsValid 2, identityIsNotValid 2, exemptionPolicy, ranTiming, ladnFromExtended, radioCapabilityRemoval, mbsrNoLonger, mbsrNow]
+
+/-! ### Facts: what the UE supports, as it has indicated it to the network -/
+
+def supportsNssrg := fact "supporting NSSRG"
+def supportsTimeValidity := fact "supporting S-NSSAI time validity information"
+def supportsLocationValidity := fact "supporting S-NSSAI location validity information"
+def supportsPartialSlice := fact "supporting partial network slice"
+def supportsUsageControl := fact "supporting network slice usage control"
+def supportsReplacement := fact "supporting network slice replacement"
+def supportsLadnPerSlice := fact "supporting LADN per DNN and S-NSSAI"
+def supportsNsag := fact "supporting NSAG"
+def supportsRacs := fact "supporting RACS"
+def supportsMintEps := fact "supporting MINT-EPS"
+def supportsDiscontinuousCoverage := fact "supporting discontinuous coverage"
+def supportsPeips := fact "supporting PEIPS assistance information"
+def supportsLpWusps := fact "supporting LP-WUSPS assistance information"
+def supportsLpWusDisabling := fact "supporting LP-WUS disabling"
+def supportsMpsUpdate := fact "supporting MPS indicator update via the UE configuration update procedure"
+def supportsMcsUpdate := fact "supporting MCS indicator update via the UE configuration update procedure"
+def supportsRanTiming := fact "supporting reconnection due to RAN timing synchronization status change"
+def supportsHpaep := fact "supporting HPAEP"
+/-- The MUSIM UE supports the paging indication for voice services; the network has indicated "paging indication for voice services supported" to it. -/
+def supportsVoiceIndication := fact "supporting the paging indication for voice services"
+def voiceIndicationOffered := fact "told that the paging indication for voice services is supported"
+/-- The UE operates as an MBSR; it is registered for UAS services. -/
+def operatesAsMbsr := fact "operating as an MBSR"
+def registeredForUas := fact "registered for UAS services"
+
+/-! ### Facts: what the AMF knows and decides -/
+
+/-- The network supports and accepts the use of the PEIPS, of the LP-WUSPS assistance information for the UE. -/
+def acceptsPeips := fact "granted the PEIPS assistance information"
+def acceptsLpWusps := fact "granted the LP-WUSPS assistance information"
+/-- LP-WUS is disabled for the UE; it is enabled when this ceases. -/
+def lpWusDisabled := fact "one with LP-WUS disabled"
+/-- Changes to the allowed NSSAI require the UE to initiate a registration procedure, but the AMF is unable to determine an allowed NSSAI. -/
+def allowedUnknown := fact "in need of a registration without an allowed NSSAI determined"
+/-- The subscription information includes the NSSRG information. With `.of` an S-NSSAI: `nssrgValue v`: this is one of its NSSRG values; `defaultSlice`: it is a default S-NSSAI; `subscribedSlice`: it is subscribed; `pendingSlice`: it is in the pending NSSAI. `allSubscribedAllowed`: the UDM indicated that all subscribed S-NSSAIs can be given. -/
+def subscribedNssrg := fact "one whose subscription includes NSSRG information"
+def nssrgValue (v : Nat) : Act := { verb := "is", name := "one whose S-NSSAI has the NSSRG value", value := toString v }
+def defaultSlice := fact "subscribed to the default S-NSSAI"
+def subscribedSlice := fact "subscribed to the S-NSSAI"
+def pendingSlice := fact "waiting for the pending S-NSSAI"
+def allSubscribedAllowed := fact "one to which the UDM lets all subscribed S-NSSAIs be given"
+/-- With `.of` an S-NSSAI: it is subject to NSAC; EAC mode is activated for it, deactivated when this ceases. The alternative S-NSSAI is already in the current allowed or partially allowed NSSAI, in the current configured NSSAI. -/
+def subjectToNsac := fact "concerned by NSAC for the S-NSSAI"
+def eacMode := fact "concerned by EAC mode for the S-NSSAI"
+def alreadyAllowed := fact "in possession of the S-NSSAI in its allowed or partially allowed NSSAI"
+def alreadyConfigured := fact "in possession of the S-NSSAI in its configured NSSAI"
+/-- The UE is subscribed to the LADN DNN for a single S-NSSAI only; the AMF has LADN information, extended LADN information. -/
+def singleSliceLadn := fact "subscribed to the LADN DNN for a single S-NSSAI"
+def amfHasLadn := fact "one for which the AMF has LADN information"
+def amfHasExtendedLadn := fact "one for which the AMF has extended LADN information"
+/-- The update removed CAG-IDs authorized for the serving PLMN or an equivalent one; it set for one of them the indication that the UE is only allowed to access 5GS via CAG cells, which was not set before. -/
+def cagIdsRemoved := fact "deprived of authorized CAG-IDs by the update"
+def cagOnlyNow := fact "newly only allowed to access 5GS via CAG cells"
+/-- The AMF asked the SMF for the release of the non-emergency PDU sessions over 3GPP access because of the updated "CAG information list". -/
+def otherSessionsReleased := fact "left with its emergency PDU session because of the updated CAG information list"
+/-- The service request that led to the connection was triggered by 5GSM downlink signalling pending; this signalling has been transported. -/
+def forSessionSignalling := fact "reached for 5GSM downlink signalling"
+def signallingTransported := fact "given the 5GSM downlink signalling"
+/-- Before the update, the UE had another PEIPS assistance information, LP-WUSPS assistance information, access technology utilization control information, LP-WUS status. -/
+def hadOther (item : String) : Act := { verb := "is", name := "previously assigned a different", value := item }
+/-- The response of the UE to paging comes from a tracking area within the old and the new TAI list. -/
+def inBothTaiLists := fact "in a tracking area of the old and of the new TAI list"
+/-- No user-plane resources of PDU sessions need to be re-established. -/
+def noUserPlaneNeeded := fact "in no need of user-plane resources"
+
+/-! ### Facts: what the UE has -/
+
+/-- The registration area contains TAIs of different PLMNs, which are equivalent PLMNs. The UE has this item stored: an NSSAI. -/
+def areaOfSeveralPlmns := fact "in a registration area with TAIs of several equivalent PLMNs"
+def hasStored (item : String) : Act := { verb := "is", name := "in possession of the stored", value := item }
+/-- The UE is not in N1 mode. -/
+def outsideN1 := fact "in another mode than N1 mode"
+/-- The UE has the access identity 1 or 2 from its USIM or its configuration too, whatever the network indicates (24.501 4.5.2, 4.5.2A). -/
+def identityOfItsOwn (n : Nat) : Act := { verb := "is", name := "configured by itself for the access identity", value := toString n }
+/-- The substate of 5GMM-REGISTERED over 3GPP access. -/
+def inSubstate (state : String) : Act := { verb := "is", name := "over 3GPP access in the state", value := state }
+def registeredNormal := "5GMM-REGISTERED.NORMAL-SERVICE"
+def attemptingUpdate := "5GMM-REGISTERED.ATTEMPTING-REGISTRATION-UPDATE"
+def noCellAvailable := "5GMM-REGISTERED.NO-CELL-AVAILABLE"
+def updateNeeded := "5GMM-REGISTERED.UPDATE-NEEDED"
+/-- The 5GMM-IDLE mode over 3GPP access is with suspend indication. -/
+def suspended := fact "in 5GMM-IDLE mode with suspend indication"
+/-- The UE is in MICO mode; the unavailability period is activated, or about to be. -/
+def micoMode := fact "in MICO mode"
+def unavailabilityActive := fact "in an activated unavailability period"
+def unavailabilityNear := fact "about to activate the unavailability period"
+/-- The MUSIM UE is not able to answer the NOTIFICATION by a service request or a registration; it decides not to accept the paging; the network supports the rejection of paging. -/
+def unableToAnswer := fact "not able to answer the notification as asked"
+def declinesPaging := fact "one that decides not to accept the paging"
+def pagingRejectionSupported := fact "told that the reject paging request is supported"
+/-- The UE has joined the multicast MBS session of the TMGI of the paging. -/
+def joinedTmgi := fact "in the multicast MBS session of the TMGI"
+/-- A local release was performed in the UE for its single access PDU sessions associated with 3GPP access, or for the user plane resources on 3GPP access of its MA PDU sessions. -/
+def releasedOver3gpp := fact "one that locally released PDU sessions or user plane resources over 3GPP access"
+
+/-! ### Facts: PDU sessions. All of them with `.of (session n)` -/
+
+/-- It is associated with an S-NSSAI that is not in the new allowed NSSAI. It is the PDU session for OAM access of the MBSR. -/
+def sliceNoLongerAllowed := fact "in a PDU session of an S-NSSAI that is not in the new allowed NSSAI"
+def oamSession := fact "in the PDU session for OAM access"
+
+/-! ### Paging and notification: what is pending -/
+
+/-- This is pending for the UE. Add `.over .non` when it is associated with non-3GPP access. -/
+def isToReach (kind : String) : Act := { verb := "is to reach the UE", name := kind }
+def pendingData := "user data"
+def pendingVoice := "user data related to voice service"
+def pendingMm := "5GMM signalling"
+def pendingSm := "5GSM signalling"
+def pendingVoiceSm := "5GSM signalling of the PDU session of voice service"
+def pendingSms := "mobile terminating SMS"
+def pendingKinds : List String := [pendingData, pendingVoice, pendingMm, pendingSm, pendingVoiceSm, pendingSms]
+/-- The type of the paging restriction stored in the AMF (24.501 9.11.3.77): 1 all paging, 2 except voice service, 3 except specified PDU sessions, 4 except both; 0: none is stored. True for 0 from the start. `sessionNotRestricted`: what is pending is for a PDU session for which paging is not restricted. -/
+def restrictionIs (type : Nat) : Act := { verb := "is", name := "under the paging restriction of type", value := toString type }
+def sessionNotRestricted := fact "waited for in a PDU session whose paging is not restricted"
+/-- The UE uses eDRX; its paging time window is open now; its eDRX cycle is longer than 5.12 seconds in an E-UTRA cell, 10.24 seconds in an NR cell, connected to 5GCN. -/
+def usesEdrx := fact "using eDRX"
+def windowOpen := fact "within its paging time window"
+def longCycle := fact "in an eDRX cycle beyond the limit of its cell"
+/-- All the PDU sessions over 3GPP access are associated with control plane only indication; the S-NSSAIs of the PDU sessions are not in the allowed nor in the partially allowed NSSAI for 3GPP access. -/
+def onlyControlPlaneSessions := fact "one whose PDU sessions over 3GPP access are all control plane only"
+def slicesNotFor3gpp := fact "one whose PDU sessions have S-NSSAIs not allowed for 3GPP access"
+/-- The downlink signalling or data is associated with priority user-plane resources, or is an MT SMS with priority for MPS for messaging; the local policy allows paging priority. The paging under way was sent with paging priority. -/
+def hasPriority := fact "waited for by something with priority"
+def priorityAllowed := fact "one for which paging priority is allowed by local policy"
+def pagedWithPriority := fact "being paged with priority"
+/-- The security mode control or authentication procedure performed during the registration has completed successfully. -/
+def securityCompleted := fact "successfully through security mode control or authentication"
+
+/-- The facts of these procedures that have a value from the start. -/
+def usuallyReached : List (Act × Bool) :=
+  (restrictionIs 0, true) :: ([suspended, micoMode, unavailabilityActive, unavailabilityNear, outsideN1, declinesPaging, unableToAnswer, usesEdrx, onlyControlPlaneSessions, slicesNotFor3gpp, hasPriority, subscribedNssrg, allowedUnknown, otherSessionsReleased, registeredForUas, operatesAsMbsr, releasedOver3gpp, areaOfSeveralPlmns, identityOfItsOwn 1, identityOfItsOwn 2] : List Act).map (·, false)
+
+/-! ### Deeds of both sides -/
+
+/-- The node considers what it has received or given for this item as valid, what was there before as invalid, as still valid. -/
+def considersNewValid (item : String) : Act := { verb := "considers the new one as valid", name := item }
+def considersOldInvalid (item : String) : Act := { verb := "considers the old one as invalid", name := item }
+def considersOldValid (item : String) : Act := { verb := "considers the old one as valid", name := item }
+/-- The node manages this parameter independently for each access type; commonly for both. -/
+def manages (item way : String) : Act := { verb := "manages", name := item, value := way }
+def perAccess := "per access type"
+def forBoth := "commonly for both access types"
+def configurationUpdate := "generic UE configuration update"
+def notificationProcedure := "notification"
+/-- The node uses the T3447 value the next time that the timer is started. -/
+def usesNext (timer : String) : Act := { verb := "uses the new value at the next start", name := timer }
+
+/-! ### Deeds of the UE -/
+
+/-- The UE uses this information, the one received or the one that it has. -/
+def uses (item : String) : Act := { verb := "uses", name := item }
+/-- Its network-assigned UE radio capability IDs, for `deletes`: those associated with the RPLMN or RSNPN, for the selected entry of the "list of subscriber data" or the selected PLMN subscription where 5.4.4.3 says so. -/
+def assignedRadioIds := "network-assigned UE radio capability IDs"
+/-- The UE stores the item in the one of each PLMN of the registration area. -/
+def storesForEach (item : String) : Act := { verb := "stores for each PLMN of the registration area", name := item }
+/-- The slicing information and the NSSAI inclusion mode of every PLMN and SNPN but the current one; the TAIs of the list for roaming that were added for S-NSSAIs rejected for the registration area. -/
+def otherSlicing := "network slicing information and NSSAI inclusion mode of the other PLMNs and SNPNs"
+def sliceTais := "tracking areas in 5GS forbidden tracking areas for roaming added for rejected S-NSSAIs"
+/-- The UE indicates this to its lower layers; passes it to its upper layers. -/
+def tellsLower (what : String) : Act := { verb := "indicates to lower layers", name := what }
+def tellsUpper (what : String) : Act := { verb := "passes to upper layers", name := what }
+def gutiFor3gpp := "5G-GUTI, for 3GPP access"
+def wusEnabledStatus := "LP-WUS enabled"
+def wusDisabledStatus := "LP-WUS disabled"
+def mbsrStatus := "status of the MBSR authorization"
+def serviceLevelContainer := "service-level-AA container"
+def serviceLevelResponse := "service-level-AA response"
+def serviceLevelStatus := "service-level-AA service status indication"
+/-- The UE considers SMS over NAS as not allowed by the network; itself as registered for emergency services. -/
+def considersNoSms : Act := { verb := "considers SMS over NAS as not allowed" }
+def considersEmergency : Act := { verb := "considers itself registered for emergency services" }
+/-- The UE acts as a UE with access identity 1 configured for MPS, 2 configured for MCS: in all NG-RAN, `.over .gpp`, or in non-3GPP access, `.over .non`, of the registered PLMN or SNPN and its equivalent ones. -/
+def actsWithIdentity (n : Nat) : Act := { verb := "acts as a UE with the access identity", value := toString n }
+/-- Tasks of the UE, for `performs`: 5.3.1.4, 5.5.1.3.2 and 5.6.1.1 for the RAN timing synchronization; 5.3.1.5 after a paging or a NOTIFICATION in 5GMM-IDLE mode with suspend indication. -/
+def ranTimingHandling := "handling of the RAN timing synchronization status change"
+def resumeHandling := "handling of 5.3.1.5"
+def specificProcedureName := "5GMM specific procedure"
+def thePaging := "the paging"
+def theNotification := "the NOTIFICATION"
+def cagListContent := "the content of the CAG information list IE"
+
+/-! ### Deeds of the network -/
+
+/-- The AMF requests the lower layer to start paging. `.over .gpp` or `.over .non` says in which access, if it matters. -/
+def pages : Act := { verb := "requests the start of paging" }
+/-- What it says or asks with it: an indication for the lower layer; the identities and the TAI list that it uses. -/
+def pagesWith (what : String) : Act := { verb := "pages with", name := what }
+def forNon3gpp := "association with non-3GPP access"
+def edrxParameters := "eDRX cycle length and paging time window length"
+def voiceIndication := "Voice Service Indication"
+def pagingPriority := "paging priority"
+def allowedCag := "allowed CAG list and CAG-only indication"
+/-- The start comes T time ahead of the beginning of the next paging time window. -/
+def aheadOfWindow := "start ahead of the next paging time window"
+/-- After an update that may not have reached the UE: the 5G-S-TMSI of the old 5G-GUTI, with the old paging subgroup IDs and LP-WUS status if any; the new ones; the area of the old, of the new TAI list. -/
+def oldIdentity := "old 5G-S-TMSI"
+def newIdentity := "new 5G-S-TMSI"
+def oldArea := "area of the old TAI list"
+def newArea := "area of the new TAI list"
+/-- The AMF notifies the SMF that the UE is unreachable; that it was reachable but did not accept to re-establish the user-plane resources. -/
+def unreachableNotice := "notification to the SMF that the UE is unreachable"
+def notAcceptedNotice := "notification to the SMF that the UE did not accept the user-plane resources"
+/-- The AMF starts the identification procedure; performs NSAC for the S-NSSAI given with `.of`. -/
+def identificationProcedure := "identification procedure"
+def performsNsac : Act := { verb := "performs NSAC for the S-NSSAI" }
+/-- With `.of (session n)`: the AMF notifies the SMF to initiate the network-requested PDU session release procedure. -/
+def notifiesForRelease : Act := { verb := "notifies the SMF to release the PDU session by the network-requested procedure" }
 
 /-! What is said is read back as it was said. -/
 

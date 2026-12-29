@@ -34,57 +34,65 @@ def networkDeregisteredAtAccept.watch : Watch networkDeregisteredAtAccept where 
 
 /-! ## T3522 expires, or lower layers fail -/
 
-/-- On each of the first four expiries of T3522, the network retransmits the DEREGISTRATION REQUEST and starts T3522. -/
-abbrev networkRepeats : Rule (Step (expires t3522)) where
-  sources := [⟨"24.501", "5.5.2.3.5"⟩]
+/-- The timers of the network that guard a message, this message, and the procedure: network-initiated de-registration, generic UE configuration update, notification. -/
+def guardedMessages : List (String × String × String) := [(t3522, networkRequestName, networkDeregistration), (t3555, configurationCommandName, configurationUpdate), (t3565, notificationName, notificationProcedure)]
+/-- At an expiry: the message comes again and the timer starts; the procedure is aborted; what ends with it, which for the de-registration is also the change of state; what is not done any more. -/
+def guardedRepeats : List StepCase := guardedMessages.map fun (t, m, _) => ([guards t], [], [comesToSend m, sendsAgain m, starts t])
+def guardedAborts : List StepCase := guardedMessages.map fun (t, _, p) => ([guards t], [], [aborts p])
+def guardedEnds : List StepCase := ([guards t3522], [], [enters deregistered]) :: guardedAborts
+def guardedStops : List StepCase := guardedMessages.map fun (t, m, _) => ([guards t], [], [sendsAgain m, starts t])
+
+/-- On each of the first four expiries of T3522, T3555 or T3565, the network retransmits the DEREGISTRATION REQUEST, the CONFIGURATION UPDATE COMMAND or the NOTIFICATION, and starts the timer again. Left out: a CONFIGURATION UPDATE COMMAND after a lower layer failure, for which see `abortsOrSendsAgain`. -/
+abbrev networkRepeats : Rule (Step guardExpires) where
+  sources := [⟨"24.501", "5.5.2.3.5"⟩, ⟨"24.501", "5.4.4.6"⟩, ⟨"24.501", "5.6.3.4"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is underWay ∧ x.isNot fifthExpiry ∧ x.concerns [comesToSend networkRequestName, sendsAgain networkRequestName, starts t3522]
+  applies x := x.isNot fifthExpiry ∧ ¬ x.is failedBefore ∧ x.inCase guardedRepeats
   demands x := x.done = true
-  respected := { facts := [(underWay, true), (fifthExpiry, false)], deed := comesToSend networkRequestName, done := true }
-  broken := { facts := [(underWay, true), (fifthExpiry, false)], deed := comesToSend networkRequestName, done := false }
+  respected := { facts := [(guards t3522, true), (fifthExpiry, false)], deed := comesToSend networkRequestName, done := true }
+  broken := { facts := [(guards t3522, true), (fifthExpiry, false)], deed := comesToSend networkRequestName, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def networkRepeats.watch : Watch networkRepeats where read := networkSteps (expires t3522)
+def networkRepeats.watch : Watch networkRepeats where read := fun es => onlyAbout (guardedRepeats.flatMap (·.2.2)) (networkSteps guardExpires .whole es)
 
-/-- The procedure is aborted on the fifth expiry of T3522, not on the first four. -/
-abbrev networkDoesNotAbortYet : Rule (Step (expires t3522)) where
-  sources := [⟨"24.501", "5.5.2.3.5"⟩]
+/-- The network-initiated de-registration, generic UE configuration update or notification procedure is aborted on the fifth expiry of its timer, not on the first four. -/
+abbrev networkDoesNotAbortYet : Rule (Step guardExpires) where
+  sources := [⟨"24.501", "5.5.2.3.5"⟩, ⟨"24.501", "5.4.4.6"⟩, ⟨"24.501", "5.6.3.4"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is underWay ∧ x.isNot fifthExpiry ∧ x.concerns [aborts networkDeregistration]
+  applies x := x.isNot fifthExpiry ∧ ¬ x.is failedBefore ∧ x.inCase guardedAborts
   demands x := x.done = false
-  respected := { facts := [(underWay, true), (fifthExpiry, false)], deed := aborts networkDeregistration, done := false }
-  broken := { facts := [(underWay, true), (fifthExpiry, false)], deed := aborts networkDeregistration, done := true }
+  respected := { facts := [(guards t3522, true), (fifthExpiry, false)], deed := aborts networkDeregistration, done := false }
+  broken := { facts := [(guards t3522, true), (fifthExpiry, false)], deed := aborts networkDeregistration, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def networkDoesNotAbortYet.watch : Watch networkDoesNotAbortYet where read := networkSteps (expires t3522)
+def networkDoesNotAbortYet.watch : Watch networkDoesNotAbortYet where read := fun es => onlyAbout (guardedAborts.flatMap (·.2.2)) (networkSteps guardExpires .whole es)
 
-/-- On the fifth expiry of T3522, the procedure is aborted and the network changes to 5GMM-DEREGISTERED for each access that the procedure is intended for. -/
-abbrev networkAbortsAtFifth : Rule (Step (expires t3522)) where
-  sources := [⟨"24.501", "5.5.2.3.5"⟩]
+/-- On the fifth expiry of T3522, T3555 or T3565, the procedure is aborted. For the de-registration, the network changes to 5GMM-DEREGISTERED for each access that the procedure is intended for. -/
+abbrev networkAbortsAtFifth : Rule (Step guardExpires) where
+  sources := [⟨"24.501", "5.5.2.3.5"⟩, ⟨"24.501", "5.4.4.6"⟩, ⟨"24.501", "5.6.3.4"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is underWay ∧ x.is fifthExpiry ∧ x.concerns [aborts networkDeregistration, enters deregistered]
+  applies x := x.is fifthExpiry ∧ x.inCase guardedEnds
   demands x := x.done = true
-  respected := { facts := [(underWay, true), (fifthExpiry, true)], deed := aborts networkDeregistration, done := true }
-  broken := { facts := [(underWay, true), (fifthExpiry, true)], deed := aborts networkDeregistration, done := false }
+  respected := { facts := [(guards t3522, true), (fifthExpiry, true)], deed := aborts networkDeregistration, done := true }
+  broken := { facts := [(guards t3522, true), (fifthExpiry, true)], deed := aborts networkDeregistration, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def networkAbortsAtFifth.watch : Watch networkAbortsAtFifth where read := networkSteps (expires t3522)
+def networkAbortsAtFifth.watch : Watch networkAbortsAtFifth where read := fun es => onlyAbout (guardedEnds.flatMap (·.2.2)) (networkSteps guardExpires .whole es)
 
-/-- On the fifth expiry of T3522, the DEREGISTRATION REQUEST is not retransmitted and T3522 is not started. -/
-abbrev networkStopsRepeating : Rule (Step (expires t3522)) where
-  sources := [⟨"24.501", "5.5.2.3.5"⟩]
+/-- On the fifth expiry of T3522, T3555 or T3565, the message is not retransmitted and the timer is not started. -/
+abbrev networkStopsRepeating : Rule (Step guardExpires) where
+  sources := [⟨"24.501", "5.5.2.3.5"⟩, ⟨"24.501", "5.4.4.6"⟩, ⟨"24.501", "5.6.3.4"⟩]
   strength := .must
   actors := ["AMF", "network"]
-  applies x := x.is underWay ∧ x.is fifthExpiry ∧ x.concerns [sendsAgain networkRequestName, starts t3522]
+  applies x := x.is fifthExpiry ∧ x.inCase guardedStops
   demands x := x.done = false
-  respected := { facts := [(underWay, true), (fifthExpiry, true)], deed := sendsAgain networkRequestName, done := false }
-  broken := { facts := [(underWay, true), (fifthExpiry, true)], deed := sendsAgain networkRequestName, done := true }
+  respected := { facts := [(guards t3522, true), (fifthExpiry, true)], deed := sendsAgain networkRequestName, done := false }
+  broken := { facts := [(guards t3522, true), (fifthExpiry, true)], deed := sendsAgain networkRequestName, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def networkStopsRepeating.watch : Watch networkStopsRepeating where read := networkSteps (expires t3522)
+def networkStopsRepeating.watch : Watch networkStopsRepeating where read := fun es => onlyAbout (guardedStops.flatMap (·.2.2)) (networkSteps guardExpires .whole es)
 
 /-- Lower layer failure: the procedure is aborted and the network changes to 5GMM-DEREGISTERED for each access that the procedure is intended for. -/
 abbrev networkLosesLowerLayer : Rule (Step lowerLayerFailure) where

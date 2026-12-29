@@ -735,11 +735,22 @@
     "FiveG.Nas.restartsAfterWait",
     "FiveG.Nas.suspendedStopsT3521"
    ],
-   "level": "no conflict",
+   "level": "conflict",
    "captures": [],
-   "pairs": 152,
+   "pairs": 167,
    "open": [],
-   "conflicts": []
+   "conflicts": [
+    [
+     "FiveG.Nas.doesNotIgnoreUpdate",
+     "FiveG.Nas.ignoresCommonWhileSwitchingOff",
+     "FiveG.Nas.doesNotIgnoreUpdate_against_ignoresCommonWhileSwitchingOff"
+    ],
+    [
+     "FiveG.Nas.doesNotIgnoreUpdate",
+     "FiveG.Nas.ignoresConfigurationUpdate",
+     "FiveG.Nas.doesNotIgnoreUpdate_against_ignoresConfigurationUpdate"
+    ]
+   ]
   },
   "FiveG.Nas.completionSubject": {
    "title": "NAS: a de-registration that the UE started is completed",
@@ -765,6 +776,260 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 94,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationCagSubject": {
+   "title": "NAS: configuration update, the CAG cell of the UE",
+   "rules": [
+    "FiveG.Nas.leavesCellForCag",
+    "FiveG.Nas.staysInCellForCag",
+    "FiveG.Nas.releasesForEmergencyOnly",
+    "FiveG.Nas.leavesEmergencySession",
+    "FiveG.Nas.noCagReplaces",
+    "FiveG.Nas.noCagReplacesEntry",
+    "FiveG.Nas.noCagRemovesEntry"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 41,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationCollidesSubject": {
+   "title": "NAS: configuration update, access identities and abnormal cases in the UE",
+   "rules": [
+    "FiveG.Nas.actsWithIdentityGiven",
+    "FiveG.Nas.actsWithIdentityNoLonger",
+    "FiveG.Nas.abortsUpdateOutsideArea",
+    "FiveG.Nas.proceedsWithUpdate",
+    "FiveG.Nas.doesNotIgnoreUpdate",
+    "FiveG.Nas.ignoresUpdateForRelease",
+    "FiveG.Nas.ignoresConfigurationUpdate"
+   ],
+   "level": "conflict",
+   "captures": [],
+   "pairs": 23,
+   "open": [],
+   "conflicts": [
+    [
+     "FiveG.Nas.doesNotIgnoreUpdate",
+     "FiveG.Nas.ignoresCommonWhileSwitchingOff",
+     "FiveG.Nas.doesNotIgnoreUpdate_against_ignoresCommonWhileSwitchingOff"
+    ],
+    [
+     "FiveG.Nas.doesNotIgnoreUpdate",
+     "FiveG.Nas.ignoresConfigurationUpdate",
+     "FiveG.Nas.doesNotIgnoreUpdate_against_ignoresConfigurationUpdate"
+    ]
+   ]
+  },
+  "FiveG.Nas.configurationCompletedSubject": {
+   "title": "NAS: configuration update, the completion in the network",
+   "rules": [
+    "FiveG.Nas.stopsT3555",
+    "FiveG.Nas.takesNewConfiguration",
+    "FiveG.Nas.networkUsesT3447",
+    "FiveG.Nas.endsSessionsOfSlices",
+    "FiveG.Nas.releasesAfterUpdate",
+    "FiveG.Nas.keepsEmergencyConnection"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationItemsSubject": {
+   "title": "NAS: configuration update, what the network gives",
+   "rules": [
+    "FiveG.Nas.tellsStatus",
+    "FiveG.Nas.mayFreeForCag",
+    "FiveG.Nas.neverFreesEmergency",
+    "FiveG.Nas.mayFreeOamSession"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationKeptSubject": {
+   "title": "NAS: configuration update, what the UE keeps, and is told",
+   "rules": [
+    "FiveG.Nas.completesOnlyIfAsked",
+    "FiveG.Nas.considersOldStillValid",
+    "FiveG.Nas.keepsWithoutIe",
+    "FiveG.Nas.tellsUpperLayers",
+    "FiveG.Nas.mayRegisterForSms",
+    "FiveG.Nas.ignoresCagInSnpn",
+    "FiveG.Nas.storesRejectedForPlmn",
+    "FiveG.Nas.storesRejectedForMaximum",
+    "FiveG.Nas.startsT3526AsReceived"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 120,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationOvertakenSubject": {
+   "title": "NAS: configuration update, collisions in the network",
+   "rules": [
+    "FiveG.Nas.updateIsOvertaken",
+    "FiveG.Nas.updateGoesOnBeside",
+    "FiveG.Nas.updateIsNotAborted"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationRegistersSubject": {
+   "title": "NAS: configuration update, the registration requested",
+   "rules": [
+    "FiveG.Nas.registersAfterRelease",
+    "FiveG.Nas.registersOverExisting",
+    "FiveG.Nas.registersOnceCompleted",
+    "FiveG.Nas.registersOnceReleased",
+    "FiveG.Nas.registersWithoutRelease"
+   ],
+   "level": "conflict",
+   "captures": [],
+   "pairs": 22,
+   "open": [],
+   "conflicts": [
+    [
+     "FiveG.Nas.registersOnceReleased",
+     "FiveG.Nas.registersWithoutRelease",
+     "FiveG.Nas.released_against_existing"
+    ]
+   ]
+  },
+  "FiveG.Nas.configurationRepeatedSubject": {
+   "title": "NAS: configuration update, failures in the network",
+   "rules": [
+    "FiveG.Nas.abortsAfterFailure",
+    "FiveG.Nas.abortsOrSendsAgain",
+    "FiveG.Nas.networkRepeats",
+    "FiveG.Nas.networkDoesNotAbortYet",
+    "FiveG.Nas.networkAbortsAtFifth",
+    "FiveG.Nas.networkStopsRepeating"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 21,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationReplacedSubject": {
+   "title": "NAS: configuration update, what the UE replaces",
+   "rules": [
+    "FiveG.Nas.mayStoreDisasterPlmns",
+    "FiveG.Nas.stopsSliceTimer",
+    "FiveG.Nas.usesAssistance",
+    "FiveG.Nas.stopsUsingLpWusps",
+    "FiveG.Nas.followsStatus"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 70,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationRequestsSubject": {
+   "title": "NAS: configuration update, the registration that the network requests",
+   "rules": [
+    "FiveG.Nas.requestsRegistrationWith",
+    "FiveG.Nas.fitsItsContent",
+    "FiveG.Nas.noAllowedIfUnknown",
+    "FiveG.Nas.givesUpdate",
+    "FiveG.Nas.requestsRegistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 35,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationSlicesSubject": {
+   "title": "NAS: configuration update, the S-NSSAIs",
+   "rules": [
+    "FiveG.Nas.listsSlices",
+    "FiveG.Nas.mayTimeRejection",
+    "FiveG.Nas.shouldRejectInArea",
+    "FiveG.Nas.shouldNotAllow",
+    "FiveG.Nas.mayStartSliceTimer",
+    "FiveG.Nas.mayRestoreSlice",
+    "FiveG.Nas.admitsBeforeOrAfter",
+    "FiveG.Nas.spreadsBackOff"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationStartedSubject": {
+   "title": "NAS: configuration update, how the network starts it",
+   "rules": [
+    "FiveG.Nas.startsConfigurationUpdate",
+    "FiveG.Nas.updatesWhenConnected",
+    "FiveG.Nas.mayReachToUpdate",
+    "FiveG.Nas.mayGiveGutiAfterSignalling",
+    "FiveG.Nas.givesGutiAfterPaging",
+    "FiveG.Nas.onlyOver3gpp",
+    "FiveG.Nas.managesParameters",
+    "FiveG.Nas.commandHasContent",
+    "FiveG.Nas.asksForAcknowledgement",
+    "FiveG.Nas.startsT3555IfAcknowledged",
+    "FiveG.Nas.leavesOut",
+    "FiveG.Nas.mayGive",
+    "FiveG.Nas.configurationCommandDirection",
+    "FiveG.Nas.configurationCommandMandatory",
+    "FiveG.Nas.configurationCommandOptional"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 141,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationTakenSubject": {
+   "title": "NAS: configuration update, what becomes valid in the UE",
+   "rules": [
+    "FiveG.Nas.stopsT3346WhenReached",
+    "FiveG.Nas.completesConfiguration",
+    "FiveG.Nas.considersReceivedValid",
+    "FiveG.Nas.storesReceived",
+    "FiveG.Nas.deletesOutdated",
+    "FiveG.Nas.storesForEachPlmn",
+    "FiveG.Nas.adaptsTimers",
+    "FiveG.Nas.tellsLowerLayers",
+    "FiveG.Nas.configurationCompleteDirection",
+    "FiveG.Nas.configurationCompleteContent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 167,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.configurationUnsureSubject": {
+   "title": "NAS: configuration update, the new 5G-GUTI after a failure",
+   "rules": [
+    "FiveG.Nas.keepsBothValid",
+    "FiveG.Nas.mayPageAsBefore",
+    "FiveG.Nas.shouldPageInNewArea",
+    "FiveG.Nas.mayPageAsNow",
+    "FiveG.Nas.pagesInNewArea",
+    "FiveG.Nas.mayUpdateAgain",
+    "FiveG.Nas.updatesAgain"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -846,7 +1111,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 135,
+   "pairs": 235,
    "open": [],
    "conflicts": []
   },
@@ -907,7 +1172,78 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 877,
+   "pairs": 878,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.networkIsAnsweredSubject": {
+   "title": "NAS: notification, the NOTIFICATION RESPONSE in the network",
+   "rules": [
+    "FiveG.Nas.notifiesOverNon3gpp",
+    "FiveG.Nas.requestReleasesSessions",
+    "FiveG.Nas.requestFreesUserPlane",
+    "FiveG.Nas.requestKeepsSessions",
+    "FiveG.Nas.smfRemovesFromMulticast"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.networkNotifiesSubject": {
+   "title": "NAS: notification, the network",
+   "rules": [
+    "FiveG.Nas.notifiesOver3gpp",
+    "FiveG.Nas.notifiesAboutOther",
+    "FiveG.Nas.startsT3565",
+    "FiveG.Nas.endsNotification",
+    "FiveG.Nas.shouldTellSmf",
+    "FiveG.Nas.shouldTellUnreachable",
+    "FiveG.Nas.mayGiveUp",
+    "FiveG.Nas.notificationDirection",
+    "FiveG.Nas.notificationContent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 78,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.networkPagesSubject": {
+   "title": "NAS: paging, the network",
+   "rules": [
+    "FiveG.Nas.pagesIdleUe",
+    "FiveG.Nas.pagesAheadOfWindow",
+    "FiveG.Nas.mayPageForSms",
+    "FiveG.Nas.pagesOver3gppOnly",
+    "FiveG.Nas.startsT3513",
+    "FiveG.Nas.indicatesWithPaging",
+    "FiveG.Nas.indicatesNon3gppOnlyThen",
+    "FiveG.Nas.asksEdrxParameters",
+    "FiveG.Nas.shouldIndicateVoice",
+    "FiveG.Nas.mayPageWithCagList",
+    "FiveG.Nas.noCagListInEmergency",
+    "FiveG.Nas.mayPageAgain",
+    "FiveG.Nas.stopsT3513",
+    "FiveG.Nas.keepsT3513",
+    "FiveG.Nas.noVoiceNotification"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 57,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.networkReachesNotSubject": {
+   "title": "NAS: paging and notification, what the network does not do",
+   "rules": [
+    "FiveG.Nas.shouldRespectRestriction",
+    "FiveG.Nas.doesNotReachInVain"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 19,
    "open": [],
    "conflicts": []
   },
@@ -967,7 +1303,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 196,
+   "pairs": 208,
    "open": [],
    "conflicts": []
   },
@@ -993,7 +1329,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 118,
+   "pairs": 85,
    "open": [],
    "conflicts": []
   },
@@ -1258,7 +1594,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 75,
+   "pairs": 51,
    "open": [],
    "conflicts": []
   },
@@ -1379,7 +1715,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 176,
+   "pairs": 164,
    "open": [],
    "conflicts": []
   },
@@ -1451,7 +1787,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 126,
+   "pairs": 216,
    "open": [],
    "conflicts": []
   },
@@ -1498,7 +1834,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 362,
+   "pairs": 363,
    "open": [],
    "conflicts": []
   },
@@ -1555,7 +1891,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 100,
+   "pairs": 52,
    "open": [],
    "conflicts": []
   },
@@ -1575,7 +1911,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 162,
+   "pairs": 150,
    "open": [],
    "conflicts": []
   },
@@ -1615,7 +1951,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 88,
+   "pairs": 57,
    "open": [],
    "conflicts": []
   },
@@ -2036,6 +2372,45 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 224,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ueIsNotifiedSubject": {
+   "title": "NAS: notification, the UE",
+   "rules": [
+    "FiveG.Nas.answersNotificationByService",
+    "FiveG.Nas.resumesWhenNotified",
+    "FiveG.Nas.respondsWhenUnable",
+    "FiveG.Nas.answersOnlySo",
+    "FiveG.Nas.givesStatusInResponse",
+    "FiveG.Nas.mayGiveStatus",
+    "FiveG.Nas.tellsSessionsOf3gpp",
+    "FiveG.Nas.stopsT3346WhenReached",
+    "FiveG.Nas.notificationResponseDirection",
+    "FiveG.Nas.notificationResponseMandatory",
+    "FiveG.Nas.notificationResponseOptional"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 88,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ueIsPagedSubject": {
+   "title": "NAS: paging, the UE",
+   "rules": [
+    "FiveG.Nas.answersPaging",
+    "FiveG.Nas.resumesWhenPaged",
+    "FiveG.Nas.answersByServiceIfNormal",
+    "FiveG.Nas.doesNotAnswerPaging",
+    "FiveG.Nas.musimMayNotAnswer",
+    "FiveG.Nas.musimMayReject",
+    "FiveG.Nas.proceedsWhenReached",
+    "FiveG.Nas.ignoresOnceConnected"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
    "open": [],
    "conflicts": []
   },
@@ -4116,7 +4491,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 7932,
+ "pairs": 8493,
  "skipped": [
   [
    "AIMLE client",
@@ -4337,5 +4712,5 @@
   ]
  ],
  "open": 0,
- "conflicts": 0
+ "conflicts": 3
 }

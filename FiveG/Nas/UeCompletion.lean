@@ -271,8 +271,8 @@ def reestablishesMaOfBoth.watch : Watch reestablishesMaOfBoth where read := fun 
 /-! ## Rejected S-NSSAIs -/
 
 /-- An S-NSSAI rejected with "S-NSSAI not available in the current PLMN or SNPN" (0) is stored in the rejected NSSAI for the current PLMN or SNPN, as 4.6.2.2 says. -/
-abbrev storesRejectedForPlmn : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev storesRejectedForPlmn : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 0) ∧ x.concerns [storesRejected forPlmn]
@@ -281,11 +281,11 @@ abbrev storesRejectedForPlmn : Rule (Step (gets networkRequestName) .slice) wher
   broken := { facts := [(rejectedWhy 0, true)], deed := storesRejected forPlmn, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def storesRejectedForPlmn.watch : Watch storesRejectedForPlmn where read := fun es => onlyAbout [storesRejected forPlmn] (ueSteps (gets networkRequestName) .slice es)
+def storesRejectedForPlmn.watch : Watch storesRejectedForPlmn where read := fun es => onlyAbout [storesRejected forPlmn] (ueSteps getsRejection .slice es)
 
 /-- An S-NSSAI rejected with "S-NSSAI not available in the current registration area" (1) is stored in the rejected NSSAI for the current registration area, as 4.6.2.2 says. -/
-abbrev storesRejectedForArea : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev storesRejectedForArea : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 1) ∧ x.concerns [storesRejected forArea]
@@ -294,11 +294,11 @@ abbrev storesRejectedForArea : Rule (Step (gets networkRequestName) .slice) wher
   broken := { facts := [(rejectedWhy 1, true)], deed := storesRejected forArea, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def storesRejectedForArea.watch : Watch storesRejectedForArea where read := fun es => onlyAbout [storesRejected forArea] (ueSteps (gets networkRequestName) .slice es)
+def storesRejectedForArea.watch : Watch storesRejectedForArea where read := fun es => onlyAbout [storesRejected forArea] (ueSteps getsRejection .slice es)
 
 /-- An S-NSSAI rejected with "S-NSSAI not available due to the failed or revoked NSSAA" (2) is stored in the rejected NSSAI for the failed or revoked NSSAA, as 4.6.2.2 says. -/
-abbrev storesRejectedForNssaa : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev storesRejectedForNssaa : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 2) ∧ x.concerns [storesRejected forNssaa]
@@ -307,11 +307,11 @@ abbrev storesRejectedForNssaa : Rule (Step (gets networkRequestName) .slice) whe
   broken := { facts := [(rejectedWhy 2, true)], deed := storesRejected forNssaa, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def storesRejectedForNssaa.watch : Watch storesRejectedForNssaa where read := fun es => onlyAbout [storesRejected forNssaa] (ueSteps (gets networkRequestName) .slice es)
+def storesRejectedForNssaa.watch : Watch storesRejectedForNssaa where read := fun es => onlyAbout [storesRejected forNssaa] (ueSteps getsRejection .slice es)
 
 /-- An S-NSSAI rejected with "S-NSSAI not available due to maximum number of UEs reached" (3) is stored in the rejected NSSAI for the maximum number of UEs reached, as 4.6.2.2 says unless its back-off timer value is zero. -/
-abbrev storesRejectedForMaximum : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev storesRejectedForMaximum : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 3) ∧ x.isNot backOffZero ∧ x.concerns [storesRejected forMaximum]
@@ -320,11 +320,11 @@ abbrev storesRejectedForMaximum : Rule (Step (gets networkRequestName) .slice) w
   broken := { facts := [(rejectedWhy 3, true), (backOffZero, false)], deed := storesRejected forMaximum, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def storesRejectedForMaximum.watch : Watch storesRejectedForMaximum where read := fun es => onlyAbout [storesRejected forMaximum] (ueSteps (gets networkRequestName) .slice es)
+def storesRejectedForMaximum.watch : Watch storesRejectedForMaximum where read := fun es => onlyAbout [storesRejected forMaximum] (ueSteps getsRejection .slice es)
 
 /-- An S-NSSAI rejected with "maximum number of UEs reached" (3) and a back-off timer value of zero is not added to the rejected NSSAI for the maximum number of UEs reached. -/
-abbrev zeroBackOffNotRejected : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev zeroBackOffNotRejected : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 3) ∧ x.is backOffZero ∧ x.concerns [storesRejected forMaximum]
@@ -333,11 +333,11 @@ abbrev zeroBackOffNotRejected : Rule (Step (gets networkRequestName) .slice) whe
   broken := { facts := [(rejectedWhy 3, true), (backOffZero, true)], deed := storesRejected forMaximum, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def zeroBackOffNotRejected.watch : Watch zeroBackOffNotRejected where read := fun es => onlyAbout [storesRejected forMaximum] (ueSteps (gets networkRequestName) .slice es)
+def zeroBackOffNotRejected.watch : Watch zeroBackOffNotRejected where read := fun es => onlyAbout [storesRejected forMaximum] (ueSteps getsRejection .slice es)
 
 /-- For each S-NSSAI rejected with "maximum number of UEs reached" (3), the UE stops the T3526 associated with it, if running. -/
-abbrev stopsT3526 : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev stopsT3526 : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 3) ∧ x.is (runs t3526) ∧ x.concerns [stops t3526]
@@ -346,11 +346,11 @@ abbrev stopsT3526 : Rule (Step (gets networkRequestName) .slice) where
   broken := { facts := [(rejectedWhy 3, true), (runs t3526, true)], deed := stops t3526, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def stopsT3526.watch : Watch stopsT3526 where read := fun es => onlyAbout [stops t3526] (ueSteps (gets networkRequestName) .slice es)
+def stopsT3526.watch : Watch stopsT3526 where read := fun es => onlyAbout [stops t3526] (ueSteps getsRejection .slice es)
 
 /-- For each S-NSSAI rejected with "maximum number of UEs reached" (3) and a back-off timer value that is neither zero nor deactivated, the UE starts T3526 with this value. -/
-abbrev startsT3526AsReceived : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev startsT3526AsReceived : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 3) ∧ x.is backOffGiven ∧ x.isNot backOffZero ∧ x.isNot backOffDeactivated ∧ x.concerns [startsAsReceived t3526]
@@ -359,11 +359,11 @@ abbrev startsT3526AsReceived : Rule (Step (gets networkRequestName) .slice) wher
   broken := { facts := [(rejectedWhy 3, true), (backOffGiven, true), (backOffZero, false), (backOffDeactivated, false)], deed := startsAsReceived t3526, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def startsT3526AsReceived.watch : Watch startsT3526AsReceived where read := fun es => onlyAbout [startsAsReceived t3526] (ueSteps (gets networkRequestName) .slice es)
+def startsT3526AsReceived.watch : Watch startsT3526AsReceived where read := fun es => onlyAbout [startsAsReceived t3526] (ueSteps getsRejection .slice es)
 
 /-- For each S-NSSAI rejected with "maximum number of UEs reached" (3) without a back-off timer value, the UE starts T3526 with an implementation specific value. -/
-abbrev startsT3526WithOwnValue : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev startsT3526WithOwnValue : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 3) ∧ x.isNot backOffGiven ∧ x.concerns [startsOwnValue t3526]
@@ -372,11 +372,11 @@ abbrev startsT3526WithOwnValue : Rule (Step (gets networkRequestName) .slice) wh
   broken := { facts := [(rejectedWhy 3, true), (backOffGiven, false)], deed := startsOwnValue t3526, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def startsT3526WithOwnValue.watch : Watch startsT3526WithOwnValue where read := fun es => onlyAbout [startsOwnValue t3526] (ueSteps (gets networkRequestName) .slice es)
+def startsT3526WithOwnValue.watch : Watch startsT3526WithOwnValue where read := fun es => onlyAbout [startsOwnValue t3526] (ueSteps getsRejection .slice es)
 
 /-- If the back-off timer value received is zero or deactivated, T3526 is not started. -/
-abbrev noT3526Otherwise : Rule (Step (gets networkRequestName) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+abbrev noT3526Otherwise : Rule (Step getsRejection .slice) where
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (rejectedWhy 3) ∧ x.is backOffGiven ∧ (x.is backOffZero ∨ x.is backOffDeactivated) ∧ x.concerns [starts t3526, startsAsReceived t3526, startsOwnValue t3526]
@@ -385,11 +385,11 @@ abbrev noT3526Otherwise : Rule (Step (gets networkRequestName) .slice) where
   broken := { facts := [(rejectedWhy 3, true), (backOffGiven, true), (backOffZero, true)], deed := starts t3526, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noT3526Otherwise.watch : Watch noT3526Otherwise where read := fun es => onlyAbout [starts t3526, startsAsReceived t3526, startsOwnValue t3526] (ueSteps (gets networkRequestName) .slice es)
+def noT3526Otherwise.watch : Watch noT3526Otherwise where read := fun es => onlyAbout [starts t3526, startsAsReceived t3526, startsOwnValue t3526] (ueSteps getsRejection .slice es)
 
 /-- When the T3526 associated with an S-NSSAI expires, the UE removes it from the rejected NSSAI for the maximum number of UEs reached. -/
 abbrev removesAfterT3526 : Rule (Step (expires t3526) .slice) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [removesRejected forMaximum]
@@ -402,7 +402,7 @@ def removesAfterT3526.watch : Watch removesAfterT3526 where read := fun es => on
 
 /-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available in the current PLMN or SNPN" (0) in the current PLMN or SNPN, over any access, until the UE is switched off, the UICC containing the USIM is removed, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForPlmn : Rule RejectedSliceUse where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.why = 0
@@ -415,7 +415,7 @@ def doesNotUseRejectedForPlmn.watch : Watch doesNotUseRejectedForPlmn where read
 
 /-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available in the current registration area" (1) in the current registration area, over the current access, until the UE is switched off, the UICC containing the USIM is removed, the UE moves out of the current registration area, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForArea : Rule RejectedSliceUse where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.why = 1 ∧ x.sameAccess = true
@@ -428,7 +428,7 @@ def doesNotUseRejectedForArea.watch : Watch doesNotUseRejectedForArea where read
 
 /-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available due to the failed or revoked NSSAA" (2) in the current PLMN or SNPN, over any access, until the UE is switched off, the UICC containing the USIM is removed, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForNssaa : Rule RejectedSliceUse where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.why = 2
@@ -441,7 +441,7 @@ def doesNotUseRejectedForNssaa.watch : Watch doesNotUseRejectedForNssaa where re
 
 /-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available due to maximum number of UEs reached" (3) in the current PLMN or SNPN, over the current access, until the UE is switched off, the UICC containing the USIM is removed, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForMaximum : Rule RejectedSliceUse where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.why = 3 ∧ x.sameAccess = true
