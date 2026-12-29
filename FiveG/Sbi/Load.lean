@@ -32,7 +32,7 @@ def scopesOf (x : ControlInfoSent) : List String := match x.sender with
 
 /-- The scope of load or overload control information is NF-Instance, NF-Set, NF-Service-Instance or NF-Service-Set for an NF, or Callback-Uri in the overload control information of an NF service consumer; SCP-FQDN for an SCP; SEPP-FQDN for a SEPP. -/
 abbrev controlScopeFitsTheSender : Rule ControlInfoSent where
-  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "5.2.3.2.10"⟩]
+  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "5.2.3.2.10"⟩, ⟨"29.500", "6.3.3.4.4.2.1"⟩, ⟨"29.500", "6.3.3.4.4.3"⟩, ⟨"29.500", "6.3.3.4.4.4"⟩, ⟨"29.500", "6.4.3.4.5.2.1"⟩, ⟨"29.500", "6.4.3.4.5.3"⟩, ⟨"29.500", "6.4.3.4.5.4"⟩, ⟨"29.500", "6.4.3.4.5.5"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.sender ≠ .httpProxy
@@ -71,7 +71,7 @@ def sliceIsAnObject.watch : Watch sliceIsAnObject where read := inMessages contr
 
 /-- An SMF may limit its load or overload control information to S-NSSAIs and DNNs. -/
 abbrev smfMayControlBySlice : Rule ControlInfoSent where
-  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "5.2.3.2.10"⟩]
+  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "5.2.3.2.10"⟩, ⟨"29.500", "6.3.3.4.4.2.2"⟩, ⟨"29.500", "6.4.3.4.5.2.2"⟩]
   strength := .may
   actors := ["NF service producer"]
   applies x := x.sender = .nf ∧ x.nfType = "SMF" ∧ x.asProducer = true
@@ -97,7 +97,7 @@ def capacityMayBeGiven.watch : Watch capacityMayBeGiven where read := inMessages
 
 /-- Overload control information may have Extend-Registration-Timer. -/
 abbrev registrationTimersMayBeExtended : Rule ControlInfoSent where
-  sources := [⟨"29.500", "5.2.3.2.9"⟩]
+  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "6.4.3.4.6"⟩]
   strength := .may
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.overload = true
@@ -127,7 +127,7 @@ def overloadApplied (s : SbiStep) (a : SbiAct) : List OverloadApplied := match a
 
 /-- Overload control information is invalid once its Period-of-Validity has passed since it was received: it is not applied after that. -/
 abbrev overloadInfoExpires : Rule OverloadApplied where
-  sources := [⟨"29.500", "5.2.3.2.9"⟩]
+  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "6.4.3.4.4"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.enforces = true
@@ -159,7 +159,7 @@ structure InstanceAssumed where
 deriving DecidableEq
 /-- If load or overload control information of a service instance has no NF-Inst, the receiver assumes the last known NF instance ID of the sender, if available. -/
 abbrev lastKnownInstanceIsAssumed : Rule InstanceAssumed where
-  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "5.2.3.2.10"⟩]
+  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "5.2.3.2.10"⟩, ⟨"29.500", "6.3.3.4.4.2.1"⟩, ⟨"29.500", "6.4.3.4.5.2.1"⟩, ⟨"29.500", "6.4.3.4.5.3"⟩]
   strength := .should
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.last ≠ ""

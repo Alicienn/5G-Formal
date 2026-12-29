@@ -4499,6 +4499,367 @@
   "why": "Both SEPPs compare the header with one set, the networks of the sending SEPP, which the receiving SEPP knows as its N32 peer; Table 5.2.7.4-1 defines ORIGINATING_NETWORK_ID_MISMATCH the same way, so the note has one reading."
  },
  {
+  "id": "29.500/27",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 6.4.3.1",
+   "29.500 6.4.3.2"
+  ],
+  "problem": "An SCP or a SEPP that is overloaded may send overload control information by one clause, and shall send it by the next.",
+  "quotes": [
+   [
+    "29.500 6.4.3.1",
+    "An SCP/SEPP experiencing an overload may additionally piggyback OCI"
+   ],
+   [
+    "29.500 6.4.3.2",
+    "When an NF Service Producer/Consumer/SCP/SEPP detects overload conditions, it shall send OCI"
+   ]
+  ],
+  "reading": "An SCP or a SEPP that supports the feature sends the information when it detects an overload; one header in any message is also allowed.",
+  "rules": [
+   "FiveG.Sbi.controlInfoIsSent",
+   "FiveG.Sbi.othersMayGiveOne"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/28",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 6.2.2"
+  ],
+  "problem": "An intermediate NF shall include all the 3gpp-Sbi-Consumer-Info headers that it received, and later in the clause it should forward the header.",
+  "quotes": [
+   [
+    "29.500 6.2.2",
+    "The intermediate NF shall include all received"
+   ],
+   [
+    "29.500 6.2.2",
+    "the Intermediate NF should then forward"
+   ]
+  ],
+  "reading": "The stronger sentence holds: all the headers received are included.",
+  "rules": [
+   "FiveG.Sbi.consumerInfoIsPassedOn"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/29",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 6.7.3"
+  ],
+  "problem": "A request with an invalid access token shall be rejected with 401, but a token that is invalid because its claims do not match gets a ProblemDetails in a 403 response, for which no sentence asks.",
+  "quotes": [
+   [
+    "29.500 6.7.3",
+    "API request with an invalid OAuth2.0 access token, it shall return the HTTP"
+   ],
+   [
+    "29.500 6.7.3",
+    "an invalid OAuth2.0 access token due to claims mismatch"
+   ]
+  ],
+  "reading": "The demand of 401 does not apply to a token whose claims do not match; the details in a 403 are allowed.",
+  "rules": [
+   "FiveG.Sbi.refusalWithoutValidToken",
+   "FiveG.Sbi.mismatchedClaimsMayBeNamed"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/30",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 6.3.3.4.4.2.1",
+   "29.500 6.4.3.4.5.5",
+   "29.500 6.4.3.4.5.2.1"
+  ],
+  "problem": "The scope of overload information of an NF or an SCP has one and only one of the parameters of its table; for a SEPP, and for all load information, the text only says one of them.",
+  "quotes": [
+   [
+    "29.500 6.3.3.4.4.2.1",
+    "shall include one of the parameters defined in Table"
+   ],
+   [
+    "29.500 6.4.3.4.5.2.1",
+    "shall include one and only one of the parameters"
+   ]
+  ],
+  "reading": "Only the clauses that say so forbid a second parameter.",
+  "rules": [
+   "FiveG.Sbi.overloadInfoHasOneScope",
+   "FiveG.Sbi.controlScopeFitsTheSender"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/31",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 6.13.2.2"
+  ],
+  "problem": "In an error response the server may include the identifier received or should not include the header if the request had none: one sentence joins a permission and a recommendation by \"or\", as if they were alternatives.",
+  "quotes": [
+   [
+    "29.500 6.13.2.2",
+    "or should not include the 3gpp-Sbi-Correlation-Info header if the header was not included"
+   ]
+  ],
+  "reading": "With the header in the request, the response may have it; without it, an error response should not.",
+  "rules": [
+   "FiveG.Sbi.responseMayNameTheSameUe",
+   "FiveG.Sbi.errorDoesNotNameTheUe"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/32",
+  "kind": "gap",
+  "clauses": [
+   "29.500 6.4.3.4.3",
+   "29.500 6.3.3.3"
+  ],
+  "problem": "A variation of 1 or 2 units of the load is too small to be told and one of 5 units or more is large enough; nothing is said of 3 and 4 units.",
+  "quotes": [
+   [
+    "29.500 6.3.3.3",
+    "A larger variation in the Load Metric, e.g. 5 or more units"
+   ]
+  ],
+  "reading": "No rule judges a variation of 3 or 4 units of the load.",
+  "rules": [
+   "FiveG.Sbi.smallVariationsAreNotTold",
+   "FiveG.Sbi.largerVariationsMayBeTold"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/33",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.3.3.4.4.2.2"
+  ],
+  "problem": "The table of the scopes is called 6.3.3.4.2.2.1-1, which does not exist; it is Table 6.3.3.4.4.2.1-1.",
+  "quotes": [
+   [
+    "29.500 6.3.3.4.4.2.2",
+    "see Table 6.3.3.4.2.2.1-1"
+   ]
+  ],
+  "reading": "The scopes of Table 6.3.3.4.4.2.1-1 are used.",
+  "rules": [
+   "FiveG.Sbi.sliceComesWithDnnAndNf"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/34",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.4.3.4.1"
+  ],
+  "problem": "The complete list of the parameters is said to be in 6.4.3.4.2, which defines only the timestamp; the list is in 5.2.3.2.9.",
+  "quotes": [
+   [
+    "29.500 6.4.3.4.1",
+    "see clause 6.4.3.4.2 for the complete list of parameters"
+   ]
+  ],
+  "reading": "The parameters are those of 5.2.3.2.9.",
+  "rules": [
+   "FiveG.Sbi.controlInfoIsComplete"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/35",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.8.1",
+   "29.500 6.8.2",
+   "29.500 6.8.5",
+   "29.500 6.8.6"
+  ],
+  "problem": "The header 3gpp-Sbi-Message-Priority is said to be defined in 5.2.3.2.1, which is the general table; its clause is 5.2.3.2.2.",
+  "quotes": [
+   [
+    "29.500 6.8.1",
+    "custom HTTP header defined in clause 5.2.3.2.1"
+   ]
+  ],
+  "reading": "The header is that of 5.2.3.2.2.",
+  "rules": [
+   "FiveG.Sbi.requestHasItsPriority"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/36",
+  "kind": "reference",
+  "clauses": [
+   "29.500 6.6.2",
+   "29.500 6.8.4"
+  ],
+  "problem": "TS 23.501 is cited with the number [5], which is that of TS 29.501; elsewhere in the document it is [3].",
+  "quotes": [
+   [
+    "29.500 6.6.2",
+    "see Figure 7.1.2-3 of TS 23.501 [5]"
+   ],
+   [
+    "29.500 6.8.4",
+    "see TS 23.501 [5] clause 5.16.5"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/37",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.4.3.5.2"
+  ],
+  "problem": "The text names a parameter olcScope that is not defined anywhere: the scope of the overload information is meant.",
+  "quotes": [
+   [
+    "29.500 6.4.3.5.2",
+    "if the olcScope is at the NF instance level"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/38",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.4.3.4.5.5"
+  ],
+  "problem": "The table of the scopes of overload information of a SEPP has a column titled LCI scope.",
+  "quotes": [
+   [
+    "29.500 6.4.3.4.5.5",
+    "LCI scope (i.e. LCI applies to)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/39",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.7.1"
+  ],
+  "problem": "The SEPP is called Security Protection Edge Proxy; its name is Security Edge Protection Proxy, as in 6.1.3.",
+  "quotes": [
+   [
+    "29.500 6.7.1",
+    "Security Protection Edge Proxy (SEPP)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/40",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.7.5.1",
+   "29.500 6.7.5.2"
+  ],
+  "problem": "The causes TOKEN_CCA_MISMATCH and TOKEN_SOURCE_NF_CCA_MISMATCH are each written once with a blank before the closing quote, which a literal reading would put in the value.",
+  "quotes": [
+   [
+    "29.500 6.7.5.1",
+    "with the cause attribute set to \"TOKEN_CCA_MISMATCH \""
+   ]
+  ],
+  "reading": "The value has no blank, as in Table 5.2.7.2-1.",
+  "rules": [
+   "FiveG.Sbi.failureIsTold"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/41",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.3.3.4.4.2.2"
+  ],
+  "problem": "Two notes of this clause on load control speak of overload information and of the overloaded SMF, copied from the clause on overload control.",
+  "quotes": [
+   [
+    "29.500 6.3.3.4.4.2.2",
+    "is exactly the same as S-NSSAI/DNN level overload information of that SMF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/42",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 6.4.2.1",
+   "29.500 5.2.7.2"
+  ],
+  "problem": "A producer that received 503 or 429 from another producer answers with the cause INBOUND_SERVER_ERROR, while the table of the causes defines it for 5xx errors of the other producer only.",
+  "quotes": [
+   [
+    "29.500 6.4.2.1",
+    "due to receiving a 503 or 429 status code from another NF Service Producer"
+   ]
+  ],
+  "reading": "After a 429 too the answer is 502 with INBOUND_SERVER_ERROR.",
+  "rules": [
+   "FiveG.Sbi.upstreamOverloadIsA502"
+  ],
+  "found_by": "formalizer, 29.500 6",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.536/1",
   "kind": "gap",
   "clauses": [

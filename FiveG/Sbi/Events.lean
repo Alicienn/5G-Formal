@@ -43,7 +43,7 @@ A consumer is the client of a service request and the server of a notification o
 * `allocatesGroup`: the group identifier is taken, for ever.
 * `limitsRetries`: replaces the limit of this node.
 * `settled`: whatever was due at this node is no longer waited for. Nothing else changes.
-* No other act changes anything.
+* No other act changes anything: a decision (`chooses`), what a node `supports`, what it applies, reduces or gives a priority to say only what happens then, and nothing of it is remembered. A circumstance holds for the act or the message with which it is written, and for no other.
 
 ## What is not written
 
@@ -86,6 +86,503 @@ structure SbiNode where
   judged : Bool := true
 deriving DecidableEq
 
+/-! ## Circumstances -/
+
+/-- A circumstance that a node knows when it takes a decision or sends a message.
+From: 29.500 6.1, 29.500 6.2, 29.500 6.3, 29.500 6.4, 29.500 6.5, 29.500 6.6, 29.500 6.7, 29.500 6.8, 29.500 6.9, 29.500 6.11, 29.500 6.13 -/
+inductive SbiCondition where
+  /-- The node is a network function of the control plane. -/
+  | controlPlaneFunction
+  /-- It is about what a service contains and depends on. -/
+  | aspectSelfContained
+  /-- It is about an action on one service. -/
+  | aspectActedUpon
+  /-- It is about the management of one service, for example to scale or heal it. -/
+  | aspectManaged
+  /-- The request had an NF Service Advertisement URI. -/
+  | advertisedUriReceived
+  /-- The policy of the operator allows it. -/
+  | operatorPolicyAllows
+  /-- The consumer expects that the producer may later consume services that it provides itself. -/
+  | expectsPeerToConsume
+  /-- Both ends are in the same PLMN. -/
+  | insidePlmn
+  /-- The security of the network is provided by other means than TLS. -/
+  | protectedByOtherMeans
+  /-- A cache of the node satisfies the request. -/
+  | satisfiedByCache
+  /-- A proxy is applicable for the target URI. -/
+  | proxyApplicable
+  /-- The request is a server-wide OPTIONS request. -/
+  | serverWideOptions
+  /-- TLS protects what passes between the SEPP and the NFs of its PLMN. -/
+  | tlsWithNfs
+  /-- Telescopic FQDNs and the 3gpp-Sbi-Target-apiRoot header are used at the same time in the PLMN of the SEPP. -/
+  | bothMethodsInUse
+  /-- The URI is in a response from the remote PLMN whose request had 3gpp-Sbi-Target-apiRoot. -/
+  | inResponseToTargetApiRoot
+  /-- The URI is in a request from the remote PLMN, and the policy of the SEPP for this target URI is to use 3gpp-Sbi-Target-apiRoot. -/
+  | policyPrefersTargetApiRoot
+  /-- TLS wildcard certificates and telescopic FQDNs are used between the SEPP and the NFs of its PLMN. -/
+  | telescopicFqdnInUse
+  /-- The 3gpp-Sbi-Target-apiRoot header is used between the SEPP and the NFs of its PLMN. -/
+  | targetApiRootInUse
+  /-- The name is the FQDN of the target NF service. -/
+  | isFqdnOfTargetService
+  /-- The name is the authority of a callback URI. -/
+  | isAuthorityOfCallbackUri
+  /-- The name is the authority of a link relation URI. -/
+  | isAuthorityOfLinkRelation
+  /-- The resource is in the HPLMN, the SEPP in the VPLMN. -/
+  | hplmnResourceAtVplmnSepp
+  /-- The resource is in the VPLMN, the SEPP in the HPLMN. -/
+  | vplmnResourceAtHplmnSepp
+  /-- The request URI has a telescopic FQDN. -/
+  | requestHasTelescopicFqdn
+  /-- The request has 3gpp-Sbi-Target-apiRoot. -/
+  | requestHasTargetApiRoot
+  /-- TLS security is negotiated between the SEPPs. -/
+  | tlsBetweenSepps
+  /-- PRINS security is negotiated between the SEPPs. -/
+  | prinsBetweenSepps
+  /-- Both SEPPs indicated the support of 3gpp-Sbi-Target-apiRoot when they negotiated. -/
+  | bothSeppsSupportTargetApiRoot
+  /-- The configuration of the node says that it communicates indirectly, through an SCP; false: it says that it communicates directly. -/
+  | configuredForIndirect
+  /-- The node uses a service of another network function. -/
+  | usesOtherFunction
+  /-- The node offers services. -/
+  | offersServices
+  /-- An NF service is being defined. -/
+  | definesService
+  /-- The request creates a resource that is associated to the NF service consumer or represents it. -/
+  | createsConsumerResource
+  /-- The GET request is for resources associated to the NF service consumer. -/
+  | readsConsumerResource
+  /-- The request invokes the custom operation, or the notification, by which an API without resources negotiates features. -/
+  | negotiatesFeatures
+  /-- The API definition supports the attribute with the supported features in the response to this GET request. -/
+  | apiReturnsFeatures
+  /-- The request asks the NRF for an OAuth 2.0 access token. -/
+  | accessTokenRequest
+  /-- The producer rejects the request because it has no access token. -/
+  | refusedForMissingToken
+  /-- The producer rejects the request because its access token is invalid, for example expired or malformed. -/
+  | refusedForInvalidToken
+  /-- The producer rejects the request because its access token does not have the scopes required. -/
+  | refusedForMissingScope
+  /-- The access token is invalid because claims are missing. -/
+  | tokenClaimsMissing
+  /-- The access token is invalid because claims do not match. -/
+  | tokenClaimsMismatch
+  /-- The access token of the request has not been used before. -/
+  | usesNewToken
+  /-- A client credentials assertion is used to authenticate the consumer. -/
+  | assertionUsed
+  /-- The node, a DCCF or an NWDAF containing MTLF, requests data or a model for a source NF whose client credentials assertion it received. -/
+  | sourceMustBeAuthorized
+  /-- The priority of the response has to be different from that of the request. -/
+  | responseNeedsOtherPriority
+  /-- Circumstances are exceptional, for example a roaming partner has set the priority. -/
+  | exceptionalCircumstances
+  /-- Specific content encodings, such as gzip, are supported in requests for the target resource. -/
+  | encodingsSupportedInRequests
+  /-- The consumer supports content encodings, such as gzip, in the response. -/
+  | encodingsSupportedInResponses
+  /-- The request has a content encoding that the producer does not support. -/
+  | encodingNotSupported
+  /-- The node uses the detection of late requests with this peer. -/
+  | usesLateDetection
+  /-- The node supports 3gpp-Sbi-Correlation-Info, and the policy of the operator has it used. -/
+  | correlationIsConfigured
+  /-- The producer undergoes an overload and has to reject requests. -/
+  | rejectsForOverload
+  /-- The producer is overloaded, or close to it, and mitigates this. -/
+  | mitigatesOverload
+  /-- Consumers send excessive traffic, which may lead to an overload or increase it. -/
+  | clientSendsTooMuch
+  /-- The node decides to send requests to another server, or HTTP/2 end point, SCP or SEPP, that is less loaded. -/
+  | sendsToLessLoaded
+  /-- The node knows the load of this other one. -/
+  | loadOfAlternativeKnown
+  /-- The producer cannot fulfil the request because it received 503 or 429 from another producer. -/
+  | upstreamIsOverloaded
+  /-- The node is a V-SMF or an I-SMF between the AMF and the H-SMF or SMF. -/
+  | betweenAmfAndSmf
+  /-- The consumer subscribes to notifications of the producer. -/
+  | subscribesToNotifications
+  /-- The producer delivers notifications to the consumer. -/
+  | deliversNotifications
+  /-- The producer receives a subscription. -/
+  | receivesSubscription
+  /-- The consumer receives notifications. -/
+  | receivesNotifications
+  /-- Nothing passes between the two, or only on another service or API, before the notification. -/
+  | standaloneNotification
+  /-- The message goes by direct communication. -/
+  | directCommunication
+  /-- The authority of the callback URI contains an FQDN. -/
+  | callbackAuthorityIsFqdn
+  /-- The subscription is made through an intermediate NF. -/
+  | viaIntermediateNf
+  /-- The node received 3gpp-Sbi-Consumer-Info. -/
+  | consumerInfoReceived
+  /-- The target NF sends the notification directly to the consumer that is behind the intermediate NF. -/
+  | notifiesConsumerDirectly
+  /-- The 3gpp-Sbi-Consumer-Info received has callback roots for use inside a PLMN and between PLMNs. -/
+  | callbackRootsReceived
+  /-- The node is the intermediate NF. -/
+  | isIntermediateNf
+  /-- The node is the target AMF of an inter-AMF mobility, and received the information from the source AMF. -/
+  | isTargetAmf
+  /-- The callback URI received is the one for use between PLMNs. -/
+  | callbackIsInterPlmn
+  /-- The target NF is in the HPLMN; false: it is in the VPLMN. -/
+  | targetInHplmn
+  /-- The intermediate NF expects notifications for itself from the target NF. -/
+  | expectsNotificationsFromTarget
+  /-- The UE moves from this AMF to a target AMF. -/
+  | interAmfMobility
+  /-- The API specifies something else. -/
+  | apiSaysOtherwise
+  /-- It is about load control with the 3gpp-Sbi-Lci header (LC-H). -/
+  | loadControl
+  /-- It is about overload control with the 3gpp-Sbi-Oci header (OLC-H). -/
+  | overloadControl
+  /-- The node supports LC-H, or OLC-H, the one that it is about. -/
+  | supportsFeature
+  /-- The conditions to generate load control information are met, or the overload threshold of the node is reached. -/
+  | sendingConditionsMet
+  /-- The peer supports the feature. -/
+  | peerSupportsFeature
+  /-- The NRF gave the load or the capacity of the candidates. -/
+  | nrfGaveLoadOrCapacity
+  /-- The load is that of candidate NF service producers, from the NRF or from themselves. -/
+  | aboutCandidateProducers
+  /-- The load is that of the SCPs or SEPPs that can be the next hop. -/
+  | aboutNextHops
+  /-- The message goes to the next hop NF or SCP in the same PLMN. -/
+  | toSamePlmnNextHop
+  /-- The message goes to the peer SEPP. -/
+  | toPeerSepp
+  /-- There is new or updated control information. -/
+  | infoIsNewOrChanged
+  /-- The receiver does not have the present value. -/
+  | notYetConveyed
+  /-- It is time to convey it again. -/
+  | periodElapsed
+  /-- The period of validity at the receiver has to restart. -/
+  | validityToRestart
+  /-- The node received information with different scopes, in one message or several. -/
+  | severalScopesReceived
+  /-- These scopes overlap, such as that of an instance and that of its set, or that of an SMF and that of an S-NSSAI and DNN. -/
+  | overlappingScopes
+  /-- An SMF applies load or overload control by S-NSSAI and DNN. -/
+  | controlBySlice
+  /-- The message has overload information for S-NSSAIs and DNNs. -/
+  | sliceInfoSent
+  /-- Overload information is also applicable to the whole SMF instance, service instance or set. -/
+  | wholeLevelIsOverloaded
+  /-- The node has stored information for this scope. -/
+  | storedForSameScope
+  /-- The node has stored information for an S-NSSAI and DNN of the SMF that is the scope. -/
+  | storedForSliceOfScope
+  /-- The Timestamp of the information received is more recent than that of the stored one; false: it is the same or older. -/
+  | moreRecent
+  /-- The sender changes something in the overload control information. -/
+  | modifiesInfo
+  /-- The sender wants to extend the period of validity. -/
+  | extendsValidity
+  /-- The Overload-Reduction-Metric received is 0. -/
+  | reductionIsZero
+  /-- The message received from a peer known as overloaded has no 3gpp-Sbi-Oci. -/
+  | messageWithoutInfo
+  /-- The node selects an SMF service instance for an S-NSSAI and DNN. -/
+  | selectsSmfForSlice
+  /-- Overload information is available for this S-NSSAI and DNN. -/
+  | sliceInfoAvailable
+  /-- The producer that it selected supports LC-H. -/
+  | selectedProducerSupportsLcH
+  /-- An NF service consumer asked for the reduction, as consumer. -/
+  | instructedByConsumer
+  /-- The node enforces overload control. -/
+  | enforcesOverloadControl
+  /-- Overload control rests on the status codes of responses. -/
+  | byStatusCodes
+  /-- Overload control rests on overload control information. -/
+  | byOverloadInfo
+  /-- It does so by rejecting or throttling a part of the requests itself. -/
+  | byRejecting
+  /-- It does so by sending a part of the requests to an alternative. -/
+  | byDiverting
+  /-- Requests can go to an alternative that is not overloaded. -/
+  | diversionPossible
+  /-- The request is for a priority user or service, such as MPS. -/
+  | priorityUser
+  /-- The request is for an emergency service. -/
+  | emergencyService
+  /-- The requirements of the region or the policy of the operator give this protection. -/
+  | regulationOrPolicyProtectsIt
+  /-- The reduction can be reached without throttling priority requests. -/
+  | otherRequestsSuffice
+  /-- The node received an overload reduction that is not null and still valid. -/
+  | overloadReported
+  /-- The other entity belongs to the scope that is overloaded. -/
+  | toSameScope
+  /-- The node throttled the request instead of sending it. -/
+  | requestThrottled
+  /-- The message is a response. -/
+  | messageIsResponse
+  /-- The overload information received has Extend-Registration-Timer with the value true, and the node, such as an I-CSCF or an S-CSCF, handles it. -/
+  | timerExtensionAccepted
+  /-- The Period-of-Validity of this information is running. -/
+  | withinPeriodOfValidity
+  /-- The node is overloaded and asks its peers for a reduction. -/
+  | sentOverloadInfo
+  /-- The node registers with the NRF by NFRegister, or updates its registration by NFUpdate. -/
+  | registersAtNrf
+  /-- The NRF answers the NFDiscover request of a consumer. -/
+  | answersDiscovery
+  /-- The producer found supports the feature. -/
+  | producerSupportsFeature
+  /-- The NRF has the capacity or the load of the producer found. -/
+  | hasLoadOrCapacity
+  /-- The node exchanges messages with a peer over a connection. -/
+  | hasConnectionToPeer
+  /-- The node stores its contexts outside of itself, as unstructured data in the UDSF or, for a UDM, a PCF or an NEF, as its own structured data in the UDR. -/
+  | contextsStoredOutside
+  /-- The instances are interchangeable because they share the same context data. -/
+  | instancesShareContexts
+  /-- The AMF gave the name of the AMF service to which the notifications go. -/
+  | serviceNamedForNotifications
+  /-- The peer is an AMF. -/
+  | peerIsAmf
+  /-- The peer belongs to an NF set, an NF service set or an AMF set. -/
+  | peerBelongsToSet
+  /-- The peer is an AMF that has a backup AMF. -/
+  | peerHasBackupAmf
+  /-- 3gpp-Sbi-Nrf-Uri-Callback was received with the subscription. -/
+  | callbackNrfUriReceived
+  /-- The node reselects or replaces an NF service consumer; false: an NF service producer. -/
+  | consumerHasChanged
+  /-- The node sends the notifications to another AMF of the set or to the backup AMF. -/
+  | sendsToOtherAmf
+  /-- The AMF sent an AMFStatusChange notification. -/
+  | statusChangeNotified
+  /-- An error or a 3xx redirection was received, from the old peer or from a new one selected. -/
+  | errorReceived
+  /-- The link failed, for example the peer does not respond. -/
+  | linkFailed
+  /-- The NRF notified that the peer has deregistered. -/
+  | deregistrationNotified
+  /-- A request had an updated binding whose entity at the binding level is another one. -/
+  | bindingLevelEntityChanged
+  /-- Another instance has taken the contexts of the node over. -/
+  | hasBeenReplaced
+  /-- The node is aware that the peer has changed. -/
+  | awareOfPeerChange
+  /-- The new peer is known. -/
+  | newPeerKnown
+  /-- The peer chosen is an AMF of the AMF set, or the backup AMF received earlier. -/
+  | chosenWithinSetOrBackup
+  /-- Binding information is available. -/
+  | bindingInfoAvailable
+  /-- The node supports the binding mechanism. -/
+  | supportsBinding
+  /-- The notification comes from a default notification subscription. -/
+  | defaultNotification
+  /-- The node replaces the authority of the notification URI. -/
+  | replacesAuthority
+  /-- The port number and the callback URI prefix of the new consumer are available. -/
+  | newPortAndPrefixAvailable
+  /-- The node has made the new URI. -/
+  | uriReplaced
+  /-- The node is one of the instances of the set. -/
+  | memberOfSet
+  /-- A notification arrives whose URI was made for this node from that of another instance. -/
+  | notificationForPeer
+  /-- An update arrives for a resource whose URI was made for this node from that of another instance. -/
+  | resourceUpdateForPeer
+  /-- An update of a resource of the service arrives. -/
+  | updateOfResource
+  /-- A notification of the service arrives. -/
+  | notificationOfService
+  /-- The node is the new instance that has taken the contexts over. -/
+  | tookContextsOver
+  /-- The UE moved to this AMF from an AMF of another AMF set. -/
+  | comesFromOtherAmfSet
+  /-- The node supports the handling of notifications whose URI was rewritten for it. -/
+  | handlesRewrittenUri
+  /-- The subscription is explicit; false: it is implicit. -/
+  | explicitSubscription
+  /-- The node answers a request to establish a service. -/
+  | establishesService
+  /-- The message is a service request. -/
+  | sendsServiceRequest
+  /-- The message is the response to a notification. -/
+  | sendsNotificationResponse
+  /-- The message is a notification or callback request. -/
+  | sendsNotificationRequest
+  /-- 3gpp-Sbi-Binding-Indication-Notify-Restricted was received and restricts this callback URI. -/
+  | notificationBindingRestricted
+  /-- A service request arrives that is related to the resource. -/
+  | requestForResource
+  /-- The SCP detects that the target of the request is not available. -/
+  | targetUnavailable
+  /-- The request has a Routing Binding Indication or 3gpp-Sbi-Discovery headers. -/
+  | selectionInfoProvided
+  /-- The change of the API is not backward compatible. -/
+  | nonBackwardCompatibleChange
+  /-- The change of the API introduces a new mandatory feature. -/
+  | newMandatoryFeature
+  /-- The API defines resources; false: it has only custom operations without resources, or notifications without subscription. -/
+  | apiDefinesResources
+  /-- The resource is associated to the NF service consumer or represents it. -/
+  | representsConsumer
+  /-- Feature negotiation is desired for the API. -/
+  | negotiationDesired
+  /-- The node answers a GET request. -/
+  | answersGet
+  /-- The feature to which the element, the value or the procedure relates is supported. -/
+  | featureSupported
+  /-- The attribute, the enumerated value or the procedure is marked as related to a feature. -/
+  | relatesToFeature
+  /-- It is about a subordinate resource of the one for which the features were negotiated. -/
+  | subordinateResource
+  /-- It is about a custom operation related to one of these resources. -/
+  | customOperationOfResource
+  /-- It is about a notification for which one of these resources is the subscription. -/
+  | notificationOfSubscription
+  /-- The API has no resource, and it is about a later custom operation or notification. -/
+  | laterOperationOfTheApi
+  /-- The consumer registered in the NRF the features that it supports for the default notification subscription. -/
+  | consumerFeaturesInNrf
+  /-- The API requires the features in the notification. -/
+  | apiAsksForFeaturesInNotification
+  /-- The message has an attribute or a value that the node does not know. -/
+  | unknownElementReceived
+  /-- A new negotiation has given another result. -/
+  | newNegotiationResult
+  /-- The node registers the features that it supports as a producer. -/
+  | registersService
+  /-- The node registers the features that it supports as a consumer, in a default notification subscription of its profile. -/
+  | registersDefaultSubscription
+  /-- A specification defines an information element of the 5GC APIs. -/
+  | definesInformationElement
+  /-- The OpenAPI file of the first release that has the API is frozen. -/
+  | apiIsFrozen
+  /-- A new version of the API adds a query parameter, or new functionality that needs one. -/
+  | addsQueryParameter
+  /-- A new version of the API adds several query parameters. -/
+  | addsSeveralQueryParameters
+  /-- The consumer wants to use a query parameter that was added in a new version of the API. -/
+  | wantsNewQueryParameter
+  /-- The support of the parameter can be determined by feature negotiation. -/
+  | supportCanBeKnown
+  /-- The GET request had such a parameter, and the consumer did not know whether the producer supports it. -/
+  | usedParameterOfUnknownSupport
+  /-- The response has the SupportedFeatures attribute. -/
+  | featuresReturned
+  /-- Ignoring the parameter causes a backward compatibility problem with producers of an earlier version. -/
+  | parameterBreaksOldProducers
+  /-- The consumer knows that the producer supports the parameter. -/
+  | supportKnown
+  /-- The service operation has request and response semantics. -/
+  | requestResponseOperation
+  /-- The service operation is a subscribe or an unsubscribe operation. -/
+  | subscribeOrUnsubscribe
+  /-- The service operation is a notify operation. -/
+  | notifyOperation
+  /-- The local configuration provides for it. -/
+  | localConfigurationAllows
+  /-- An access token is requested for an NF service. -/
+  | tokenRequested
+  /-- The request received has an OAuth 2.0 access token. -/
+  | tokenReceived
+  /-- The operation on the resource requires a specific authorization. -/
+  | operationNeedsOwnScope
+  /-- Additional scopes might be required for the service operation. -/
+  | moreScopesMightBeNeeded
+  /-- The message goes across PLMNs between SEPPs. -/
+  | messageBetweenSepps
+  /-- The capability negotiation and the parameters exchanged between the SEPPs lead to JOSE protection. -/
+  | joseNegotiated
+  /-- The request goes by indirect communication. -/
+  | indirectCommunication
+  /-- The request received has a client credentials assertion. -/
+  | assertionReceived
+  /-- The DCCF has a subscription at the producer for the data that the source NF asks for. -/
+  | subscriptionAlreadyExists
+  /-- This subscription already satisfies the requirements of the new source NF. -/
+  | subscriptionFitsSource
+  /-- The producer accepted the PATCH or PUT request that the DCCF sent for the source NF. -/
+  | requestAccepted
+  /-- The consumer received 401 or 403 with a WWW-Authenticate header whose scheme is Bearer. -/
+  | refusedWithBearerChallenge
+  /-- The node sets or evaluates the priority of messages. -/
+  | usesMessagePriority
+  /-- A HEADERS or PRIORITY frame received has stream priority information. -/
+  | streamPriorityReceived
+  /-- The priorities of the messages of an HTTP/2 administrative domain are being defined. -/
+  | definesPriorities
+  /-- It is about the Multimedia Priority Service or the Mission Critical Service. -/
+  | mpsOrMcx
+  /-- An RRC establishment cause associated with a priority service was received. -/
+  | priorityEstablishmentCause
+  /-- The UE has a priority subscription in the UDM or UDR. -/
+  | prioritySubscription
+  /-- The application that sends the message knows its own priority, such as an ARP, 5QI or MPS priority level. -/
+  | ownPriorityKnown
+  /-- The client sends requests. -/
+  | sendsRequests
+  /-- The client also uses the stream priority of HTTP/2. -/
+  | usesStreamPriority
+  /-- The client received a response. -/
+  | responseReceived
+  /-- The server received a request. -/
+  | requestReceived
+  /-- The node decides which messages to throttle because of overload. -/
+  | throttlesForOverload
+  /-- The node is the HTTP server. -/
+  | actsAsServer
+  /-- The message that it relays is a request. -/
+  | relaysRequest
+  /-- The message that it relays is a response. -/
+  | relaysResponse
+  /-- The node marks its messages with a DSCP. -/
+  | marksWithDscp
+  /-- The node wants to know which communication options, such as content encodings, the peer supports. -/
+  | wantsToKnowEncodings
+  /-- The node received Accept-Encoding from the peer. -/
+  | acceptEncodingReceived
+  /-- The subscription request had 3gpp-Sbi-Notif-Accepted-Encoding. -/
+  | notifEncodingReceived
+  /-- The node uses the detection of late requests with this peer. -/
+  | detectsLateRequests
+  /-- The request received has 3gpp-Sbi-Sender-Timestamp and 3gpp-Sbi-Max-Rsp-Time. -/
+  | timesReceived
+  /-- The node is still processing the request, for example it has just received the response of an upstream NF service. -/
+  | processingContinues
+  /-- The request is known to have timed out at the client. -/
+  | timedOutAtClient
+  /-- The node rejected or dropped the request because it had timed out. -/
+  | refusedForTimeout
+  /-- It had created resources at an upstream entity for the request. -/
+  | upstreamResourcesCreated
+  /-- The node supports 3gpp-Sbi-Correlation-Info. -/
+  | supportsCorrelation
+  /-- The request that creates the subscription has a UE identifier in 3gpp-Sbi-Correlation-Info. -/
+  | ueIdentifierReceived
+  /-- The node chooses the UE identifier to include. -/
+  | choosesUeIdentifier
+  /-- The request received has 3gpp-Sbi-Correlation-Info. -/
+  | correlationInfoReceived
+  /-- To select or reselect the target of this request, the SCP sends an NF discovery request to the NRF. -/
+  | initiatesDiscovery
+  /-- The SCP has reselected an alternative NF and sends it the request. -/
+  | sendsToAlternative
+deriving DecidableEq
+
 /-! ## Messages and what their sender knows -/
 
 /-- How a request goes to its target: directly, through an SCP while the sender discovers the target itself, or through an SCP that discovers it.
@@ -109,12 +606,19 @@ deriving DecidableEq
   `"time of generation"`: the best approximation of it that the sender has, written as in 3gpp-Sbi-Sender-Timestamp. `"purpose between PLMNs"`: a value of N32Purpose. `"service of the request"`: the NF service name of the producer; `"scope of the resource"`: the scope that the API defines for this resource and operation.
   `"issue of the assertion"`, `"expiration of the assertion"`, `"audience of the assertion"`: those of the client credentials assertion, the times in seconds as in a JWT. The same with `"source assertion"` for the assertion of the source NF, and `"represented NF instance"` for its NF instance ID.
   `"retransmission"`, `"redirected to an alternative NF"`: `"true"` or `"false"`, for the request.
+  `"path and query of the target URI"`; `"host of the target"`: the FQDN or the IP address of the target NF service, or the host in the callback URI or link relation URI that is the target. `"apiRoot of the next hop"`: of the SCP or SEPP to which the request goes. `"callback URI"`: that to which a notification is to be sent.
+  `"API version of the consumer"`, `"API version of the intermediate NF"`: a major version that it supports of the API of the target NF, such as `"2"`. `"received Consumer-Info"`: an element of the 3gpp-Sbi-Consumer-Info headers that the intermediate NF received.
+  `"supported features of the consumer"`, `"supported features of the producer"`: a value of the type SupportedFeatures, for the API. `"private enterprise code"`: that of the vendor whose data the body has.
+  `"API URI of the service"`: the URI of the service to which the access failed. `"required scope"`: the scopes necessary to access the resource, as the scope attribute has them.
+  `"content encoding supported in requests"`: one for each encoding. `"SUPI"`, `"UE identifier"`: those of the UE to which the message is related, as 3gpp-Sbi-Correlation-Info writes them; the second one is one that the sender knows. `"stored UE identifier"`: that stored with the subscription.
+  `"own service instance"`: the NF service instance ID of the sender; `"FQDN of the destination"`: that of the destination NF. `"status of the upstream response"`: the status code that the producer received from another producer, such as `"503"`. `"milliseconds of the original request"`: the value of 3gpp-Sbi-Max-Rsp-Time in the request because of which this one is sent to an upstream service.
 * `networkFromConfiguration`: the sender could not determine the source network uniquely, and took a configured value.
 * `retryOf exchange`: this request repeats that one. `toAlternative`: it goes to another server than that one did. `firstServerOverloaded other`: the server of that one is overloaded; `other`: there is an alternative server.
 * `updatesSeveral`: the Binding Indication replaces one that was given for several contexts. `exclusive`: the target resource was given with a Binding Indication that has `no-redundancy`. `receiverKnowsNoRedundancy b`: the receiver is known to support this parameter, or not. `updatedBinding`: the message is the occasion to tell a changed Binding Indication.
 * `excludes level id`: the sender knows an NF, or a part of it, that the SCP shall not select: `"nfservinst"`, `"nfserviceset"`, `"nfinst"` or `"nfset"`, and its identifier.
 * `tlsWithTargetHeader`: between SEPPs, TLS is used with the 3gpp-Sbi-Target-apiRoot header.
 * `fromCache`: a proxy returns this response from its cache. `createdElsewhere`: the resource is created in another NF service producer than the one addressed. `redirectsTo kind`: the response sends the client to another SCP or SEPP. `selected`: the SCP selected or reselected the server for this request. `selectionInTargetNetwork`: NF selection at the target PLMN is possible.
+* `holds condition b`: this circumstance holds, or it does not. What is not written is not known. `pseudoHeaders fields`: the pseudo-header fields of the HEADERS frame of the request, with their names such as `":path"`, and the field `"host"` if the request has a Host header beside them. `advertises uri`: the request gives this NF Service Advertisement URI.
 * `overloaded`: the sender is overloaded. `intermediate`: the sender subscribes on behalf of another NF. `sameContextAs exchange`: the request is for the same resource or context as that one.
 From: 29.500 5.2.2.2, 29.500 5.2.3.2.1, 29.500 5.2.3.3.1, 29.500 5.2.8 -/
 inductive SbiFact where
@@ -145,6 +649,9 @@ inductive SbiFact where
   | overloaded
   | intermediate
   | sameContextAs (exchange : Nat)
+  | holds (condition : SbiCondition) (b : Bool)
+  | pseudoHeaders (fields : List (String × String))
+  | advertises (uri : String)
 deriving DecidableEq
 
 /-- A message between two nodes next to each other. `exchange`, `relays`, `facts`: see "Writing a course of events".
@@ -227,6 +734,415 @@ inductive SbiDeed where
   | reconcilesState
 deriving DecidableEq
 
+/-- What a node does, or decides, that its messages alone do not show. "A specification" is the subject of those that are about the definition of an API.
+From: 29.500 4.1, 29.500 6.1, 29.500 6.2, 29.500 6.3, 29.500 6.4, 29.500 6.5, 29.500 6.6, 29.500 6.7, 29.500 6.8, 29.500 6.9, 29.500 6.11, 29.500 6.13 -/
+inductive SbiChoice where
+  /-- It interacts with the other functions as the service based architecture says, by offering and consuming services. -/
+  | interactsThroughServices
+  /-- It keeps this service independent of its other services in this respect. -/
+  | keepsServiceIndependent
+  /-- It stores the NF Service Advertisement URI and discovers with it the services of the consumer. -/
+  | usesAdvertisedUri
+  /-- It uses TLS on the connection. -/
+  | usesTls
+  /-- It connects to an authority server of the target resource, or to a proxy. -/
+  | connectsToServerOrProxy
+  /-- A proxy connects inbound with the :authority pseudo-header. -/
+  | connectsByAuthority
+  /-- A proxy also uses other headers or the content to connect inbound. -/
+  | connectsByOtherHeadersOrContent
+  /-- It uses telescopic FQDNs and 3gpp-Sbi-Target-apiRoot at the same time. -/
+  | usesBothTlsMethods
+  /-- It replaces the FQDN of the other PLMN by a telescopic FQDN. -/
+  | formsTelescopicFqdn
+  /-- It routes the request as 29.500 6.10.2 says for indirect communication, the SEPP having the role of the SCP. -/
+  | appliesIndirectRouting
+  /-- It ignores 3gpp-Sbi-Target-apiRoot and routes the request with the telescopic FQDN. -/
+  | routesByTelescopicFqdnOnly
+  /-- It forwards the messages as they are, without reformatting, on a TLS connection to the other SEPP that is already established. -/
+  | forwardsAsIsOnEstablishedTls
+  /-- It forwards the messages to the other SEPP with HTTPS. -/
+  | usesHttpsToPeerSepp
+  /-- A network function offers several NF services, as it has several functionalities. -/
+  | offersSeveralServices
+  /-- A service has more than one NF service operation. -/
+  | hasSeveralOperations
+  /-- It communicates with the other one through an SCP. -/
+  | communicatesIndirectly
+  /-- It is the HTTP client, on a TCP connection for this direction only. -/
+  | hasOwnConnectionAsClient
+  /-- It is the HTTP server, on the connection of the other direction. -/
+  | actsAsHttpServer
+  /-- It gives a callback URI, with the endpoint and the correlation ID of the notifications. -/
+  | givesCallbackUri
+  /-- A specification describes the notification as 29.501 5.3.7 says. -/
+  | specifiesItAsStandalone
+  /-- It resolves the FQDN with DNS to set the TCP connection up. -/
+  | resolvesWithDns
+  /-- It gives a default callback URI, for use between PLMNs or inside one. -/
+  | givesDefaultCallbackUri
+  /-- It writes the body of the notification with the features and the encodings that 3gpp-Sbi-Consumer-Info gives for the consumer. -/
+  | bodyFollowsConsumerInfo
+  /-- It finds out in which PLMN the other side is, the target NF or the consumer, and adapts the root of the callback URI to it. -/
+  | adaptsCallbackRootToThePlmn
+  /-- It replaces the root of the callback URI by the one for use inside the PLMN. -/
+  | changesCallbackRoot
+  /-- The source AMF gives the information of 3gpp-Sbi-Consumer-Info to the target AMF. -/
+  | forwardsConsumerInfoToTargetAmf
+  /-- It considers the subscription as no longer valid and terminates it. -/
+  | terminatesSubscription
+  /-- It keeps on sending notification requests to this consumer. -/
+  | keepsSendingNotifications
+  /-- It uses the load or the capacity to select an NF instance. -/
+  | selectsByLoadOrCapacity
+  /-- It includes 3gpp-Sbi-Lci, or 3gpp-Sbi-Oci, the one that it is about, in a message to its peer. -/
+  | includesControlHeader
+  /-- It leaves the header out because the peer does not support the feature. -/
+  | leavesInfoOutForLackOfSupport
+  /-- It sends an additional message only to convey the information, instead of using one that it sends anyway. -/
+  | sendsMessageOnlyForInfo
+  /-- It ignores the header received. -/
+  | ignoresControlHeader
+  /-- It balances the load among the candidates by the load information that has the most recent timestamp for each scope. -/
+  | balancesByMostRecentLoad
+  /-- A SEPP tells its own load or overload. -/
+  | advertisesOwnControlInfo
+  /-- A SEPP puts its own header in the outer N32-f message, not within its content. -/
+  | putsInfoInOuterN32Message
+  /-- It conveys the information with a delay that lets it serve its purpose. -/
+  | conveysChangeInTime
+  /-- It conveys its overload control information to this receiver. -/
+  | conveysOverloadInfo
+  /-- It handles each piece of information independently of the others, and keeps the one of a wider scope when it stores one of a narrower scope. -/
+  | handlesEachInfoAlone
+  /-- For a target, it applies the information with the finer scope. -/
+  | appliesFinerScope
+  /-- It includes all the information applicable to the SMF instance, service instance or set, even if only a part of it changed. -/
+  | includesFullSet
+  /-- It gives overload information for the whole SMF instance, service instance or set. -/
+  | sendsInfoForWholeLevel
+  /-- It uses the Timestamp to put the information received in its order, and to see whether it changed. -/
+  | ordersByTimestamp
+  /-- It replaces the stored information by that received; not doing it, it discards that received and goes on with the stored one. -/
+  | overwritesStoredInfo
+  /-- It gives a new Timestamp to its overload control information. -/
+  | updatesOverloadTimestamp
+  /-- It takes the sender as overloaded. -/
+  | considersPeerOverloaded
+  /-- It takes the overload of the peer as ended because of this message. -/
+  | considersOverloadEnded
+  /-- It restarts the timer of the period of validity for this scope. -/
+  | restartsValidityTimer
+  /-- The Load-Metric that it gives is the present use, as a percentage of all the resources configured for the S-NSSAIs and DNNs indicated. -/
+  | measuresLoadAgainstSliceResources
+  /-- It applies the overload information of the S-NSSAI and DNN. -/
+  | appliesSliceOverloadInfo
+  /-- It subscribes at the NRF to notifications of the changes in the load of this producer. -/
+  | subscribesToLoadAtNrf
+  /-- It reduces also the requests to the services that the same NF produces. -/
+  | reducesRequestsToItsServices
+  /-- It goes on giving preferential treatment to these requests. -/
+  | prefersPriorityUsers
+  /-- It performs overload control. -/
+  | performsOverloadControl
+  /-- It reduces the requests that it sends to the overloaded peer. -/
+  | abatesTraffic
+  /-- It diverts the traffic rather than throttle it. -/
+  | divertsRatherThanThrottles
+  /-- It chooses the requests to abate by the priority determined for each message. -/
+  | abatesByMessagePriority
+  /-- It throttles this request. -/
+  | throttlesPriorityRequest
+  /-- It monitors the rejected and timed-out traffic in comparison with the accepted one. -/
+  | monitorsRejectedTraffic
+  /-- It adapts the traffic so that the rate between accepted and rejected requests improves with time, until all are accepted once the overload is over. -/
+  | improvesAcceptedRate
+  /-- It takes care of detecting infinite redirection loops. -/
+  | detectsRedirectionLoops
+  /-- It redirects its requests to this other entity. -/
+  | redirectsToThisEntity
+  /-- It fails the request and treats it as if the destination had rejected it. -/
+  | treatsAsRejectedByDestination
+  /-- It applies message throttling to the message. -/
+  | throttlesMessage
+  /-- It uses the Loss algorithm. -/
+  | usesLossAlgorithm
+  /-- It asks for the reduction by giving the percentage as Overload-Reduction-Metric in 3gpp-Sbi-Oci. -/
+  | asksByReductionPercentage
+  /-- It extends the registration timers of the UEs that try to get access to the IMS network. -/
+  | extendsRegistrationTimers
+  /-- It indicates to the NRF that it supports the feature. -/
+  | indicatesSupportToNrf
+  /-- The NRF indicates to the consumer that the producer supports the feature. -/
+  | indicatesSupportToConsumer
+  /-- The NRF gives in its response the capacity or the load of the NF instance or NF service instance. -/
+  | givesLoadOrCapacity
+  /-- It uses the congestion control of TCP between the two TCP endpoints, or the flow control and the limit of concurrent streams of HTTP/2 for a connection. -/
+  | usesTransportCongestionControl
+  /-- It keeps no state of its own. -/
+  | becomesStateless
+  /-- It stores its own structured data in the UDR. -/
+  | storesOwnDataInUdr
+  /-- Several stateless instances of it are in one set of NF instances. -/
+  | deploysInstancesInASet
+  /-- It groups the instances of a service in an NF Service Set. -/
+  | groupsInstancesInServiceSet
+  /-- A group consists of several sets. -/
+  | groupsSeveralSets
+  /-- It gives its GUAMI, or information about a backup AMF, in addition to the callback URI. -/
+  | givesGuamiOrBackupAmf
+  /-- It gives the name of the AMF service to which the notifications go. -/
+  | namesServiceForNotifications
+  /-- The service that it names is one that it produces and has registered in the NRF, or a custom service registered in the NRF for these notifications. -/
+  | namesServiceOfTheNrf
+  /-- It gives the API URIs of the NRF in 3gpp-Sbi-Nrf-Uri-Callback. -/
+  | givesCallbackNrfUri
+  /-- It uses the Nnrf_NFDiscovery service to find the others of the set, or the backup AMF. -/
+  | discoversOthersOfTheSet
+  /-- It reselects with the NRF discovery URI of 3gpp-Sbi-Nrf-Uri-Callback. -/
+  | discoversWithCallbackNrfUri
+  /-- It looks for the same AMF service at the AMFs of the set or at the backup AMF, and sends to the endpoint address and with the callback URI prefix of this service. -/
+  | usesEndpointOfSameService
+  /-- It sends to an endpoint address registered in the NF profile of the AMF. -/
+  | usesEndpointOfNfProfile
+  /-- It subscribes to GUAMI changes with AMFStatusChange of the Namf_Communication service. -/
+  | subscribesToAmfStatus
+  /-- It becomes aware that the peer has changed. -/
+  | noticesPeerChange
+  /-- It answers with a 3xx redirection to the instance that replaces it. -/
+  | redirectsToNewPeer
+  /-- It selects a new peer. -/
+  | selectsNewPeer
+  /-- It bases the reselection on the binding information. -/
+  | reselectsByBinding
+  /-- It reselects as 23.527 6.5.3 says for a producer, and 6.6.3 for a consumer. -/
+  | reselectsWithoutBinding
+  /-- It uses the default notification URI of the default notification subscription of the reselected consumer. -/
+  | usesDefaultNotificationUri
+  /-- It replaces the authority and the callback URI prefix, if any, of the notification URI by those of the new consumer. -/
+  | rewritesCallbackUri
+  /-- It reuses the port number and the callback URI prefix of the old notification URI. -/
+  | reusesOldPortAndPrefix
+  /-- It replaces the apiRoot of the resource URIs by that of the new producer. -/
+  | replacesApiRoot
+  /-- It uses the new URI in all subsequent communication. -/
+  | keepsUsingNewUri
+  /-- It handles the message, or answers with a 3xx redirection to a new instance or with another HTTP error. -/
+  | handlesRedirectsOrRejects
+  /-- It accepts the message from any instance of the set. -/
+  | acceptsFromAnyOfTheSet
+  /-- It updates the peers with its new callback URI. -/
+  | givesNewCallbackUri
+  /-- It updates the existing subscription, or creates a new one, depending on the API. -/
+  | updatesOrReplacesSubscription
+  /-- It gives the new URI in a service update request. -/
+  | updatesByServiceRequest
+  /-- It gives a binding indication. -/
+  | givesBindingIndication
+  /-- It includes an updated binding indication in the message. -/
+  | givesUpdatedBinding
+  /-- It gives information about a backup AMF in a suitable resource. -/
+  | givesBackupAmf
+  /-- It generates a new resource URI and returns it to the consumer, for example in a 3xx redirection. -/
+  | returnsNewResourceUri
+  /-- An SCP reselects the target with the Routing Binding Indication or the 3gpp-Sbi-Discovery headers of the request. -/
+  | reselectsByProvidedInfo
+  /-- A specification gives the API a new major version in its URI. -/
+  | upgradesApiVersion
+  /-- The features are negotiated with the supported feature mechanism, separately for this API. -/
+  | negotiatesPerApi
+  /-- A specification gives the resource an attribute of the SupportedFeatures type. -/
+  | hasFeaturesAttribute
+  /-- A specification puts an attribute of the SupportedFeatures type in the request and the response of a suitable custom operation or notification. -/
+  | hasFeaturesInRequestAndResponse
+  /-- A specification puts this attribute in the outermost data structure. -/
+  | putsFeaturesInOutermostStructure
+  /-- It leaves out of the response the attributes and enumerated values that are relevant only to the feature. -/
+  | omitsWhatNeedsTheFeature
+  /-- It sends the attribute or value, or applies the procedure. -/
+  | usesElementOfFeature
+  /-- A specification makes the attribute mandatory in a data structure. -/
+  | mandatesElementOfFeature
+  /-- It applies the features negotiated for the resource, or for the API. -/
+  | appliesNegotiatedFeatures
+  /-- It takes as supported the features that it supports among those that the consumer registered in the NRF. -/
+  | takesCommonFeaturesWithNrf
+  /-- It gives in the notification the features that both the consumer and itself support. -/
+  | givesFeaturesInNotification
+  /-- It ignores the unknown attribute or value. -/
+  | ignoresUnknownElement
+  /-- It uses a feature that is not among those negotiated. -/
+  | usesFeatureNotNegotiated
+  /-- It registers in the NRF all the features that it supports in this role. -/
+  | registersAllFeatures
+  /-- The definition lets vendors add their own data. -/
+  | isExtensibleByVendors
+  /-- A specification defines a new query parameter. -/
+  | definesNewQueryParameter
+  /-- A specification defines a feature for the new query parameters. -/
+  | definesFeatureForParameters
+  /-- A specification defines one feature for all these parameters. -/
+  | definesSingleFeature
+  /-- It determines by feature negotiation whether the producer supports the parameter before it uses it. -/
+  | checksSupportFirst
+  /-- It is ready for a successful response that does not match all the query parameters, and acts accordingly. -/
+  | isReadyForUnfilteredResult
+  /-- It takes from the features returned which query parameters the producer does not support. -/
+  | derivesUnsupportedParameters
+  /-- A specification makes sure that the new parameter causes no backward compatibility problem with producers of an earlier version. -/
+  | checksBackwardCompatibility
+  /-- It uses the query parameter. -/
+  | usesParameterAnyway
+  /-- It uses an OAuth 2.0 access token for the operation. -/
+  | usesOAuth
+  /-- As the authorization server, it gives Bearer access tokens to the consumers. -/
+  | issuesBearerTokens
+  /-- Before it gives access to the resource, it validates the token, its expiry and its scope. -/
+  | validatesTokenBeforeAccess
+  /-- It requires only the service name as scope. -/
+  | requiresServiceNameOnly
+  /-- It requires the service name and the scope of the operation, the resource and the service, both. -/
+  | requiresServiceNameAndOperationScope
+  /-- It finds the additional scopes in the authorization information that the producer registered in the NRF. -/
+  | findsScopesInProducerProfile
+  /-- It accepts or rejects the request by its local configuration. -/
+  | decidesByLocalConfiguration
+  /-- It follows the application layer security procedures of 33.501 13.2. -/
+  | followsApplicationLayerSecurity
+  /-- It protects the messages with JOSE as 33.501 13.2.4 says. -/
+  | protectsWithJose
+  /-- The consumer is authenticated with a client credentials assertion, as 33.501 13.3.8 says. -/
+  | authenticatesWithAssertion
+  /-- It verifies the client credentials assertion as 33.501 13.3.8.3 says. -/
+  | verifiesAssertion
+  /-- It proceeds as Figure X.2-1 of 33.501 says. -/
+  | followsDccfProcedure
+  /-- Its request to the producer targets the existing subscription. -/
+  | targetsExistingSubscription
+  /-- Its request modifies the subscription to satisfy the requirements of the new source NF. -/
+  | modifiesSubscriptionForSource
+  /-- Its request extends the expiry time of the subscription, sets an attribute to its current value with PATCH, or gives the same subscription information with PUT. -/
+  | extendsExpiryOrRepeats
+  /-- It considers the source NF as authorized to access the data. -/
+  | considersSourceAuthorized
+  /-- It repeats the same request with a new OAuth 2.0 access token. -/
+  | repeatsWithNewToken
+  /-- It uses stream priority as the mechanism for the priority of messages. -/
+  | usesStreamPriorityMechanism
+  /-- It uses the value of 3gpp-Sbi-Message-Priority. -/
+  | usesHeaderForPriority
+  /-- It processes the frame and its headers, without rejecting them, as if they had no stream priority information. -/
+  | processesAsWithoutStreamPriority
+  /-- They are defined in a consistent and coordinated way, with the default priority in mind. -/
+  | definesThemConsistently
+  /-- Messages of higher priority are a small part of all messages in normal conditions. -/
+  | keepsHighPrioritiesRare
+  /-- The same priority values are defined in the same order on all service based interfaces. -/
+  | usesSameValuesOnAllSbis
+  /-- Services of lower priority are blocked for it. -/
+  | blocksLowerPriorities
+  /-- It selects a priority value appropriate for the priority service, in requests and responses. -/
+  | selectsValueOfPriorityService
+  /-- It ranks these messages by their own priority. -/
+  | ranksByOwnPriority
+  /-- It prioritises the requests by the priority level that they require. -/
+  | prioritisesRequests
+  /-- It maps the value of the header to a Weight and includes it in the HEADERS of the request. -/
+  | mapsValueToWeight
+  /-- It determines by the priority level of the response the order in which it is handled and the resources used for it. -/
+  | handlesResponseByPriority
+  /-- It determines with 3gpp-Sbi-Message-Priority the order in which the request is handled and the resources used for it. -/
+  | handlesRequestByPriority
+  /-- It decides by 3gpp-Sbi-Message-Priority what it throttles. -/
+  | throttlesByMessagePriority
+  /-- It decides by stream priority information what it throttles. -/
+  | throttlesByStreamPriority
+  /-- It sets the stream priority in a HEADERS or a PRIORITY frame. -/
+  | setsStreamPriority
+  /-- It selects the route of the message by its priority. -/
+  | selectsRouteByPriority
+  /-- It orders the messages that it relays by their priority. -/
+  | ordersRelayedMessages
+  /-- It places messages into traffic classes and marks them with a DSCP. -/
+  | marksMessages
+  /-- It has one connection to the peer for each DSCP value. -/
+  | hasConnectionPerDscp
+  /-- All messages that it sends on one connection have the same traffic class and DSCP. -/
+  | keepsOneDscpOnConnection
+  /-- It considers 3gpp-Sbi-Message-Priority to choose the connection for the message. -/
+  | choosesConnectionByPriority
+  /-- It sends an OPTIONS request for the target resource to find it out. -/
+  | sendsOptions
+  /-- It takes the content encodings that the peer supports from Accept-Encoding. -/
+  | learnsFromAcceptEncoding
+  /-- It takes the content encodings that the consumer supports in notification requests from 3gpp-Sbi-Notif-Accepted-Encoding. -/
+  | learnsFromNotifEncoding
+  /-- Its clock is synchronized with NTP. -/
+  | isNtpSynchronized
+  /-- It uses the detection of late requests with this peer. -/
+  | appliesLateDetection
+  /-- It checks that the request has not already timed out at the client that originated it. -/
+  | checksTimeout
+  /-- It checks this again during the processing. -/
+  | checksTimeoutAgain
+  /-- It rejects the request, or drops it. -/
+  | rejectsOrDrops
+  /-- It initiates the release of these resources. -/
+  | releasesUpstreamResources
+  /-- It stores the UE identifier with the subscription. -/
+  | storesUeIdentifier
+  /-- It chooses one that complies with the requirements of the interface and with the security requirements. -/
+  | followsSecurityForIdentifier
+  /-- The operator does not allow some UE identifiers in the header for certain messages. -/
+  | forbidsIdentifier
+  /-- It includes in this request 3gpp-Sbi-Correlation-Info unmodified as it was received. -/
+  | copiesCorrelationInfo
+deriving DecidableEq
+
+/-- A request, or an NF to select, to which a node may apply load or overload control information. Empty texts and lists: not known, or none.
+* `notification`: it is a notification or callback request; then `uri` is its URI, and `boundTo` all that the Binding Indication of the subscription binds it to, `boundService` the service. Otherwise `boundTo` is all that the target belongs to: its NF instance, NF set, service instance and NF service set. Each is an identifier.
+* `boundInstance`: the NF instance of the target.
+* `relay`: the FQDN of the SCP or SEPP to which it is sent, or that is a candidate for it.
+* `slice`, `dnn`: the S-NSSAI, as JSON, and the DNN that it is for.
+From: 29.500 6.3.3.4.4, 29.500 6.4.3.4.5 -/
+structure SbiTraffic where
+  notification : Bool := false
+  uri : String := ""
+  boundTo : List String := []
+  boundInstance : String := ""
+  boundService : String := ""
+  relay : String := ""
+  slice : String := ""
+  dnn : String := ""
+deriving DecidableEq
+
+/-- A sort of messages, when priorities are given to messages.
+From: 29.500 6.8.4 -/
+inductive SbiMessageClass where
+  /-- A message of the Multimedia Priority Service or of the Mission Critical Service. -/
+  | priorityService
+  /-- A message of an emergency call. -/
+  | emergencyCall
+  /-- A message of none of these services. -/
+  | restOfMessages
+  /-- A request or response that comes later than the other in the series that completes a procedure. -/
+  | laterInProcedure
+  /-- A request or response that comes earlier than the other in the same series. -/
+  | earlierInProcedure
+  /-- A request that updates or ends a session. -/
+  | updatesOrEndsSession
+  /-- A request that establishes a new session. -/
+  | establishesSession
+  /-- A request that results in deregistering the user if it fails. -/
+  | failureDeregistersUser
+  /-- A request of a user who is not registered. -/
+  | ofNonRegisteredUser
+  /-- A request or response of a mandatory procedure. -/
+  | mandatoryProcedure
+  /-- A request or response of an optional procedure or of a delay tolerant service. -/
+  | optionalOrDelayTolerant
+deriving DecidableEq
+
 /-- An NF, or a part of it, by its identifiers. An empty text: not known.
 From: 29.500 5.2.3.2.5 -/
 structure SbiTarget where
@@ -291,6 +1207,63 @@ inductive SbiCapability where
   | sendsNewOptional
 deriving DecidableEq
 
+/-- Something that a node, or an API, can support.
+From: 29.500 4.3.1, 29.500 5.1, 29.500 6.1.4.3.1, 29.500 6.4, 29.500 6.7.4.2, 29.500 6.8.1 -/
+inductive SbiFeature where
+  /-- NF service registration and deregistration at the NRF. -/
+  | serviceRegistration
+  /-- NF service discovery. -/
+  | serviceDiscovery
+  /-- NF service authorization. -/
+  | serviceAuthorization
+  /-- Communication between consumers and producers, direct or through an SCP. -/
+  | interServiceCommunication
+  /-- TLS. -/
+  | tls
+  /-- JSON, as the serialization of the application layer. -/
+  | json
+  /-- At a SEPP, a TLS wildcard certificate for its domain name and the generation of telescopic FQDNs. -/
+  | telescopicFqdns
+  /-- At a SEPP, the forwarding to the other PLMN of requests from the NFs of its PLMN with the 3gpp-Sbi-Target-apiRoot header. -/
+  | targetApiRootTowardsOtherPlmn
+  /-- The Subscribe-Notify service operations. -/
+  | subscribeNotify
+  /-- Overload control based on HTTP status codes, for each NF service or API. -/
+  | statusCodeOverloadControl
+  /-- Versions of services in the request URI. -/
+  | uriVersioning
+  /-- The OAuth 2.0 authorization framework with the "Client Credentials" grant type. -/
+  | clientCredentialsGrant
+  /-- The Capability Negotiation Request and Response across N32. -/
+  | n32CapabilityNegotiation
+  /-- The Parameter Exchange Request and Response across N32. -/
+  | n32ParameterExchange
+  /-- The forwarding of messages protected with JOSE over N32. -/
+  | n32JoseForwarding
+  /-- The 3gpp-Sbi-Message-Priority header. -/
+  | messagePriorityHeader
+  /-- The stream priority of HTTP/2. -/
+  | streamPriority
+  /-- Load control with the 3gpp-Sbi-Lci header (LC-H). -/
+  | loadControlHeader
+  /-- Overload control with the 3gpp-Sbi-Oci header (OLC-H). -/
+  | overloadControlHeader
+  /-- At an SMF, load control by S-NSSAI and DNN. -/
+  | loadControlBySlice
+  /-- At an SMF, overload control by S-NSSAI and DNN. -/
+  | overloadControlBySlice
+  /-- Gzip coding of the content of requests. -/
+  | gzipInRequests
+  /-- Gzip coding of the content of responses. -/
+  | gzipInResponses
+  /-- The detection and handling of requests that arrive late. -/
+  | lateRequestDetection
+  /-- The correlation of messages with a UE identifier. -/
+  | ueCorrelation
+  /-- The correlation of messages with information on the NF peers. -/
+  | peerCorrelation
+deriving DecidableEq
+
 /-- Where a text is written as a part of a URI. `component`: a path segment or the value of a query parameter. `arrayInQuery`: the value of a query parameter that is an array of strings. `jsonAttribute`: a component of a URI in a JSON attribute. `headerParameter`: a component of a URI or of an absolute path in a header. `formBody`: a name or a value in a body of type `application/x-www-form-urlencoded`.
 From: 29.500 5.2.10.2, 29.500 5.2.10.3 -/
 inductive UriPlace where
@@ -314,6 +1287,9 @@ deriving DecidableEq
 * Retries: `notProcessed exchange`: its request was not processed: the stream is above the last one of a GOAWAY frame, or was reset with REFUSED_STREAM. `limitsRetries most`: the greatest number of times that it sends a request again; `none`: it has no limit. `serversOverloaded disabled`: all the possible servers are overloaded; `disabled`: its retries are disabled.
 * URIs: `writes place meant written`: it writes these texts, one except for an array, as this part of a URI. `readsUri written understood`: it takes this part of a URI received to mean this text.
 * `ranks first second`: of two messages with these priorities, it takes the first one as having the higher priority. `can capability b`. `defines ruleName headerName`: a specification defines a custom header, with this name for its ABNF rule.
+* Decisions: `chooses exchange choice circumstances b`: it does this, or it does not, in these `circumstances`; each is written with whether it holds, and one that is not written is not known. `exchange` is the message that gives the occasion, `0` if there is none. `supports feature b`.
+* Load and overload control: `metricChanges overload units advertised`: its load metric, or its overload reduction metric, has changed by so many units since it last told it, and it tells the new value, or not. `appliesControlInfoTo exchange overload traffic b`: it applies the load or overload control information of this message to this traffic, or not; the message has only one element of this information. `reducesRequests metric expected sent`: over some time and for the scope of overload control information with this reduction metric, it would have sent `expected` requests to the overloaded peer, and sent it `sent`.
+* Priorities: `takesPriority exchange ofResponse priority`: it treats the request, or the response, of this exchange with this priority. `assignsPriorities first p second q ranked`: it gives the priority `p` to messages of the first class and `q` to those of the second one; `ranked`: messages of priority services and emergency calls are ranked by their own priority.
 From: none, it gathers in one place what 29.500 says can happen to a node -/
 inductive SbiAct where
   | configured (node : SbiNode)
@@ -349,6 +1325,13 @@ inductive SbiAct where
   | ranks (first second : Nat)
   | can (capability : SbiCapability) (b : Bool)
   | defines (ruleName headerName : String)
+  | chooses (exchange : Nat) (choice : SbiChoice) (circumstances : List (SbiCondition × Bool)) (b : Bool)
+  | supports (feature : SbiFeature) (b : Bool)
+  | metricChanges (overload : Bool) (units : Nat) (advertised : Bool)
+  | appliesControlInfoTo (exchange : Nat) (overload : Bool) (traffic : SbiTraffic) (b : Bool)
+  | reducesRequests (metric expected sent : Nat)
+  | takesPriority (exchange : Nat) (ofResponse : Bool) (priority : Nat)
+  | assignsPriorities (first : SbiMessageClass) (p : Nat) (second : SbiMessageClass) (q : Nat) (ranked : Bool)
 deriving DecidableEq
 
 /-! ## As lines of a capture
@@ -375,6 +1358,60 @@ def SbiDeed.all : List SbiDeed := [.discardsUnknown, .processesRest, .stopsWithE
   .correctsAndResends, .goesToErrorHandling, .enforcesOverload, .ignoresTimerExtension, .evaluatesPurpose, .verifiesNetwork, .recognizesDuplicate, .answersFromState, .forgetsKey, .selectsAlternative, .usesRequestInfo, .reconcilesState]
 instance : Packs SbiDeed := packsIn SbiDeed.all .discardsUnknown
 
+def SbiCondition.all : List SbiCondition := [.controlPlaneFunction, .aspectSelfContained, .aspectActedUpon, .aspectManaged, .advertisedUriReceived, .operatorPolicyAllows, .expectsPeerToConsume, .insidePlmn, .protectedByOtherMeans, .satisfiedByCache, .proxyApplicable,
+  .serverWideOptions, .tlsWithNfs, .bothMethodsInUse, .inResponseToTargetApiRoot, .policyPrefersTargetApiRoot, .telescopicFqdnInUse, .targetApiRootInUse, .isFqdnOfTargetService, .isAuthorityOfCallbackUri, .isAuthorityOfLinkRelation,
+  .hplmnResourceAtVplmnSepp, .vplmnResourceAtHplmnSepp, .requestHasTelescopicFqdn, .requestHasTargetApiRoot, .tlsBetweenSepps, .prinsBetweenSepps, .bothSeppsSupportTargetApiRoot, .configuredForIndirect, .usesOtherFunction,
+  .offersServices, .definesService, .createsConsumerResource, .readsConsumerResource, .negotiatesFeatures, .apiReturnsFeatures, .accessTokenRequest, .refusedForMissingToken, .refusedForInvalidToken, .refusedForMissingScope,
+  .tokenClaimsMissing, .tokenClaimsMismatch, .usesNewToken, .assertionUsed, .sourceMustBeAuthorized, .responseNeedsOtherPriority, .exceptionalCircumstances, .encodingsSupportedInRequests, .encodingsSupportedInResponses,
+  .encodingNotSupported, .usesLateDetection, .correlationIsConfigured, .rejectsForOverload, .mitigatesOverload, .clientSendsTooMuch, .sendsToLessLoaded, .loadOfAlternativeKnown, .upstreamIsOverloaded, .betweenAmfAndSmf,
+  .subscribesToNotifications, .deliversNotifications, .receivesSubscription, .receivesNotifications, .standaloneNotification, .directCommunication, .callbackAuthorityIsFqdn, .viaIntermediateNf, .consumerInfoReceived,
+  .notifiesConsumerDirectly, .callbackRootsReceived, .isIntermediateNf, .isTargetAmf, .callbackIsInterPlmn, .targetInHplmn, .expectsNotificationsFromTarget, .interAmfMobility, .apiSaysOtherwise, .loadControl, .overloadControl,
+  .supportsFeature, .sendingConditionsMet, .peerSupportsFeature, .nrfGaveLoadOrCapacity, .aboutCandidateProducers, .aboutNextHops, .toSamePlmnNextHop, .toPeerSepp, .infoIsNewOrChanged, .notYetConveyed, .periodElapsed,
+  .validityToRestart, .severalScopesReceived, .overlappingScopes, .controlBySlice, .sliceInfoSent, .wholeLevelIsOverloaded, .storedForSameScope, .storedForSliceOfScope, .moreRecent, .modifiesInfo, .extendsValidity, .reductionIsZero,
+  .messageWithoutInfo, .selectsSmfForSlice, .sliceInfoAvailable, .selectedProducerSupportsLcH, .instructedByConsumer, .enforcesOverloadControl, .byStatusCodes, .byOverloadInfo, .byRejecting, .byDiverting, .diversionPossible,
+  .priorityUser, .emergencyService, .regulationOrPolicyProtectsIt, .otherRequestsSuffice, .overloadReported, .toSameScope, .requestThrottled, .messageIsResponse, .timerExtensionAccepted, .withinPeriodOfValidity, .sentOverloadInfo,
+  .registersAtNrf, .answersDiscovery, .producerSupportsFeature, .hasLoadOrCapacity, .hasConnectionToPeer, .contextsStoredOutside, .instancesShareContexts, .serviceNamedForNotifications, .peerIsAmf, .peerBelongsToSet,
+  .peerHasBackupAmf, .callbackNrfUriReceived, .consumerHasChanged, .sendsToOtherAmf, .statusChangeNotified, .errorReceived, .linkFailed, .deregistrationNotified, .bindingLevelEntityChanged, .hasBeenReplaced, .awareOfPeerChange,
+  .newPeerKnown, .chosenWithinSetOrBackup, .bindingInfoAvailable, .supportsBinding, .defaultNotification, .replacesAuthority, .newPortAndPrefixAvailable, .uriReplaced, .memberOfSet, .notificationForPeer, .resourceUpdateForPeer,
+  .updateOfResource, .notificationOfService, .tookContextsOver, .comesFromOtherAmfSet, .handlesRewrittenUri, .explicitSubscription, .establishesService, .sendsServiceRequest, .sendsNotificationResponse, .sendsNotificationRequest,
+  .notificationBindingRestricted, .requestForResource, .targetUnavailable, .selectionInfoProvided, .nonBackwardCompatibleChange, .newMandatoryFeature, .apiDefinesResources, .representsConsumer, .negotiationDesired, .answersGet,
+  .featureSupported, .relatesToFeature, .subordinateResource, .customOperationOfResource, .notificationOfSubscription, .laterOperationOfTheApi, .consumerFeaturesInNrf, .apiAsksForFeaturesInNotification, .unknownElementReceived,
+  .newNegotiationResult, .registersService, .registersDefaultSubscription, .definesInformationElement, .apiIsFrozen, .addsQueryParameter, .addsSeveralQueryParameters, .wantsNewQueryParameter, .supportCanBeKnown,
+  .usedParameterOfUnknownSupport, .featuresReturned, .parameterBreaksOldProducers, .supportKnown, .requestResponseOperation, .subscribeOrUnsubscribe, .notifyOperation, .localConfigurationAllows, .tokenRequested, .tokenReceived,
+  .operationNeedsOwnScope, .moreScopesMightBeNeeded, .messageBetweenSepps, .joseNegotiated, .indirectCommunication, .assertionReceived, .subscriptionAlreadyExists, .subscriptionFitsSource, .requestAccepted,
+  .refusedWithBearerChallenge, .usesMessagePriority, .streamPriorityReceived, .definesPriorities, .mpsOrMcx, .priorityEstablishmentCause, .prioritySubscription, .ownPriorityKnown, .sendsRequests, .usesStreamPriority,
+  .responseReceived, .requestReceived, .throttlesForOverload, .actsAsServer, .relaysRequest, .relaysResponse, .marksWithDscp, .wantsToKnowEncodings, .acceptEncodingReceived, .notifEncodingReceived, .detectsLateRequests,
+  .timesReceived, .processingContinues, .timedOutAtClient, .refusedForTimeout, .upstreamResourcesCreated, .supportsCorrelation, .ueIdentifierReceived, .choosesUeIdentifier, .correlationInfoReceived, .initiatesDiscovery,
+  .sendsToAlternative]
+instance : Packs SbiCondition := ⟨fun c => pack (placeIn SbiCondition.all c), fun o => (SbiCondition.all[FiveG.Gtpu.valueOf o]?).getD .controlPlaneFunction⟩
+def SbiChoice.all : List SbiChoice := [.interactsThroughServices, .keepsServiceIndependent, .usesAdvertisedUri, .usesTls, .connectsToServerOrProxy, .connectsByAuthority, .connectsByOtherHeadersOrContent, .usesBothTlsMethods, .formsTelescopicFqdn,
+  .appliesIndirectRouting, .routesByTelescopicFqdnOnly, .forwardsAsIsOnEstablishedTls, .usesHttpsToPeerSepp, .offersSeveralServices, .hasSeveralOperations, .communicatesIndirectly, .hasOwnConnectionAsClient, .actsAsHttpServer,
+  .givesCallbackUri, .specifiesItAsStandalone, .resolvesWithDns, .givesDefaultCallbackUri, .bodyFollowsConsumerInfo, .adaptsCallbackRootToThePlmn, .changesCallbackRoot, .forwardsConsumerInfoToTargetAmf, .terminatesSubscription,
+  .keepsSendingNotifications, .selectsByLoadOrCapacity, .includesControlHeader, .leavesInfoOutForLackOfSupport, .sendsMessageOnlyForInfo, .ignoresControlHeader, .balancesByMostRecentLoad, .advertisesOwnControlInfo,
+  .putsInfoInOuterN32Message, .conveysChangeInTime, .conveysOverloadInfo, .handlesEachInfoAlone, .appliesFinerScope, .includesFullSet, .sendsInfoForWholeLevel, .ordersByTimestamp, .overwritesStoredInfo, .updatesOverloadTimestamp,
+  .considersPeerOverloaded, .considersOverloadEnded, .restartsValidityTimer, .measuresLoadAgainstSliceResources, .appliesSliceOverloadInfo, .subscribesToLoadAtNrf, .reducesRequestsToItsServices, .prefersPriorityUsers,
+  .performsOverloadControl, .abatesTraffic, .divertsRatherThanThrottles, .abatesByMessagePriority, .throttlesPriorityRequest, .monitorsRejectedTraffic, .improvesAcceptedRate, .detectsRedirectionLoops, .redirectsToThisEntity,
+  .treatsAsRejectedByDestination, .throttlesMessage, .usesLossAlgorithm, .asksByReductionPercentage, .extendsRegistrationTimers, .indicatesSupportToNrf, .indicatesSupportToConsumer, .givesLoadOrCapacity,
+  .usesTransportCongestionControl, .becomesStateless, .storesOwnDataInUdr, .deploysInstancesInASet, .groupsInstancesInServiceSet, .groupsSeveralSets, .givesGuamiOrBackupAmf, .namesServiceForNotifications, .namesServiceOfTheNrf,
+  .givesCallbackNrfUri, .discoversOthersOfTheSet, .discoversWithCallbackNrfUri, .usesEndpointOfSameService, .usesEndpointOfNfProfile, .subscribesToAmfStatus, .noticesPeerChange, .redirectsToNewPeer, .selectsNewPeer,
+  .reselectsByBinding, .reselectsWithoutBinding, .usesDefaultNotificationUri, .rewritesCallbackUri, .reusesOldPortAndPrefix, .replacesApiRoot, .keepsUsingNewUri, .handlesRedirectsOrRejects, .acceptsFromAnyOfTheSet,
+  .givesNewCallbackUri, .updatesOrReplacesSubscription, .updatesByServiceRequest, .givesBindingIndication, .givesUpdatedBinding, .givesBackupAmf, .returnsNewResourceUri, .reselectsByProvidedInfo, .upgradesApiVersion,
+  .negotiatesPerApi, .hasFeaturesAttribute, .hasFeaturesInRequestAndResponse, .putsFeaturesInOutermostStructure, .omitsWhatNeedsTheFeature, .usesElementOfFeature, .mandatesElementOfFeature, .appliesNegotiatedFeatures,
+  .takesCommonFeaturesWithNrf, .givesFeaturesInNotification, .ignoresUnknownElement, .usesFeatureNotNegotiated, .registersAllFeatures, .isExtensibleByVendors, .definesNewQueryParameter, .definesFeatureForParameters,
+  .definesSingleFeature, .checksSupportFirst, .isReadyForUnfilteredResult, .derivesUnsupportedParameters, .checksBackwardCompatibility, .usesParameterAnyway, .usesOAuth, .issuesBearerTokens, .validatesTokenBeforeAccess,
+  .requiresServiceNameOnly, .requiresServiceNameAndOperationScope, .findsScopesInProducerProfile, .decidesByLocalConfiguration, .followsApplicationLayerSecurity, .protectsWithJose, .authenticatesWithAssertion, .verifiesAssertion,
+  .followsDccfProcedure, .targetsExistingSubscription, .modifiesSubscriptionForSource, .extendsExpiryOrRepeats, .considersSourceAuthorized, .repeatsWithNewToken, .usesStreamPriorityMechanism, .usesHeaderForPriority,
+  .processesAsWithoutStreamPriority, .definesThemConsistently, .keepsHighPrioritiesRare, .usesSameValuesOnAllSbis, .blocksLowerPriorities, .selectsValueOfPriorityService, .ranksByOwnPriority, .prioritisesRequests,
+  .mapsValueToWeight, .handlesResponseByPriority, .handlesRequestByPriority, .throttlesByMessagePriority, .throttlesByStreamPriority, .setsStreamPriority, .selectsRouteByPriority, .ordersRelayedMessages, .marksMessages,
+  .hasConnectionPerDscp, .keepsOneDscpOnConnection, .choosesConnectionByPriority, .sendsOptions, .learnsFromAcceptEncoding, .learnsFromNotifEncoding, .isNtpSynchronized, .appliesLateDetection, .checksTimeout, .checksTimeoutAgain,
+  .rejectsOrDrops, .releasesUpstreamResources, .storesUeIdentifier, .followsSecurityForIdentifier, .forbidsIdentifier, .copiesCorrelationInfo]
+instance : Packs SbiChoice := packsIn SbiChoice.all .interactsThroughServices
+def SbiFeature.all : List SbiFeature := [.serviceRegistration, .serviceDiscovery, .serviceAuthorization, .interServiceCommunication, .tls, .json, .telescopicFqdns, .targetApiRootTowardsOtherPlmn, .subscribeNotify, .statusCodeOverloadControl, .uriVersioning,
+  .clientCredentialsGrant, .n32CapabilityNegotiation, .n32ParameterExchange, .n32JoseForwarding, .messagePriorityHeader, .streamPriority, .loadControlHeader, .overloadControlHeader, .loadControlBySlice, .overloadControlBySlice,
+  .gzipInRequests, .gzipInResponses, .lateRequestDetection, .ueCorrelation, .peerCorrelation]
+instance : Packs SbiFeature := packsIn SbiFeature.all .serviceRegistration
+def SbiMessageClass.all : List SbiMessageClass := [.priorityService, .emergencyCall, .restOfMessages, .laterInProcedure, .earlierInProcedure, .updatesOrEndsSession, .establishesSession, .failureDeregistersUser, .ofNonRegisteredUser, .mandatoryProcedure, .optionalOrDelayTolerant]
+instance : Packs SbiMessageClass := packsIn SbiMessageClass.all .priorityService
 instance : Packs SbiNode where
   pack n := join [pack n.kind, pack n.nfType, pack n.instanceId, pack n.fqdn, pack n.network, pack n.represents, pack n.detectsDuplicates, pack n.judged]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
@@ -384,6 +1421,9 @@ instance : Packs SbiTarget where
 instance : Packs SbiSelection where
   pack s := join [pack s.chosen, pack s.reselected, pack s.used, pack s.readsSelectionInfo]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+instance : Packs SbiTraffic where
+  pack t := join [pack t.notification, pack t.uri, pack t.boundTo, pack t.boundInstance, pack t.boundService, pack t.relay, pack t.slice, pack t.dnn]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7⟩
 instance : Packs SbiContext where
   pack c := join [pack c.uri, pack c.servedBy, pack c.guami, pack c.group]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
@@ -426,6 +1466,9 @@ instance : Packs SbiFact where
     | .overloaded => join [form 24]
     | .intermediate => join [form 25]
     | .sameContextAs e => join [form 26, pack e]
+    | .holds c b => join [form 27, pack c, pack b]
+    | .pseudoHeaders f => join [form 28, pack f]
+    | .advertises u => join [form 29, pack u]
   unpack o := let l := partsOf o; match formOf l with
     | 0 => .communication (part l 1)
     | 1 => .selectionAtScp
@@ -453,7 +1496,10 @@ instance : Packs SbiFact where
     | 23 => .selectionInTargetNetwork
     | 24 => .overloaded
     | 25 => .intermediate
-    | _ => .sameContextAs (part l 1)
+    | 26 => .sameContextAs (part l 1)
+    | 27 => .holds (part l 1) (part l 2)
+    | 28 => .pseudoHeaders (part l 1)
+    | _ => .advertises (part l 1)
 
 instance : Packs SbiFinding where
   pack
@@ -572,6 +1618,13 @@ def SbiAct.words : SbiAct → String
   | .ranks .. => "SBI ranks"
   | .can .. => "SBI can"
   | .defines .. => "SBI defines header"
+  | .chooses .. => "SBI chooses"
+  | .supports .. => "SBI supports"
+  | .metricChanges .. => "SBI metric changes"
+  | .appliesControlInfoTo .. => "SBI applies control information"
+  | .reducesRequests .. => "SBI reduces requests"
+  | .takesPriority .. => "SBI takes priority"
+  | .assignsPriorities .. => "SBI assigns priorities"
 
 def SbiAct.data : SbiAct → Octets
   | .configured n => pack n
@@ -595,6 +1648,13 @@ def SbiAct.data : SbiAct → Octets
   | .writes p m w => join [pack p, pack m, pack w]
   | .readsUri a b | .defines a b => join [pack a, pack b]
   | .can c b => join [pack c, pack b]
+  | .chooses e c g b => join [pack e, pack c, pack g, pack b]
+  | .supports f b => join [pack f, pack b]
+  | .metricChanges o n b => join [pack o, pack n, pack b]
+  | .appliesControlInfoTo e o t b => join [pack e, pack o, pack t, pack b]
+  | .reducesRequests m a b => join [pack m, pack a, pack b]
+  | .takesPriority e r p => join [pack e, pack r, pack p]
+  | .assignsPriorities a p b q r => join [pack a, pack p, pack b, pack q, pack r]
 
 /-- An act with these words and this payload. `none`: they are not of this vocabulary. -/
 def SbiAct.ofWords (words : String) (o : Octets) : Option SbiAct :=
@@ -633,6 +1693,13 @@ def SbiAct.ofWords (words : String) (o : Octets) : Option SbiAct :=
   | "SBI ranks" => let l := l (); some (.ranks (part l 0) (part l 1))
   | "SBI can" => let l := l (); some (.can (part l 0) (part l 1))
   | "SBI defines header" => let l := l (); some (.defines (part l 0) (part l 1))
+  | "SBI chooses" => let l := l (); some (.chooses (part l 0) (part l 1) (part l 2) (part l 3))
+  | "SBI supports" => let l := l (); some (.supports (part l 0) (part l 1))
+  | "SBI metric changes" => let l := l (); some (.metricChanges (part l 0) (part l 1) (part l 2))
+  | "SBI applies control information" => let l := l (); some (.appliesControlInfoTo (part l 0) (part l 1) (part l 2) (part l 3))
+  | "SBI reduces requests" => let l := l (); some (.reducesRequests (part l 0) (part l 1) (part l 2))
+  | "SBI takes priority" => let l := l (); some (.takesPriority (part l 0) (part l 1) (part l 2))
+  | "SBI assigns priorities" => let l := l (); some (.assignsPriorities (part l 0) (part l 1) (part l 2) (part l 3) (part l 4))
   | _ => none
 
 instance : Said SbiAct := ⟨SbiAct.words, SbiAct.data, SbiAct.ofWords⟩
@@ -647,10 +1714,13 @@ def answers (number time : Nat) (server client : String) (exchange : Nat) (r : H
 example : ∀ a ∈ ([.configured { kind := .sepp, nfType := "SEPP", instanceId := "i", fqdn := "f", network := "123-45", represents := ["a", "b"], detectsDuplicates := true, judged := false }, .settled, .connects 1 "a:80" "2", .streamsExhausted 1, .goesAway 1 2, .closes 1 3,
     .sendsPing 1, .receivesPing 2, .acknowledgesPing 3, .connectionFails 1 true, .pushDisabled 1, .pushes 1, .understands 1 "é" ["a", ""], .treatsAs 1 400 true, .selects 1 ⟨⟨"a", "b", "c", "d"⟩, true, ["e"], false⟩, .rebinds 1 ⟨"a", ⟨"b", "", "", ""⟩, "c", "d"⟩ true,
     .reselects 1 "a" ["b"] true, .callbackPrefix 1 true, .identifiesPeer 1 "a", .availableAgain "a", .allocatesGroup "a", .assumesInstance 1 "a" "b", .requestsToken 1 "a", .notProcessed 1, .limitsRetries (some 3), .limitsRetries none, .serversOverloaded true,
-    .writes .formBody ["a", "b"] "c", .readsUri "a" "b", .ranks 0 5, .defines "a" "b"] : List SbiAct), SbiAct.ofWords a.words a.data = some a := by decide +kernel
+    .writes .formBody ["a", "b"] "c", .readsUri "a" "b", .ranks 0 5, .defines "a" "b", .supports .peerCorrelation true, .metricChanges true 300 false, .reducesRequests 20 100 80, .takesPriority 1 true 24,
+    .appliesControlInfoTo 1 true { notification := true, uri := "a", boundTo := ["b", "c"], boundInstance := "d", boundService := "e", relay := "f", slice := "g", dnn := "h" } true, .assignsPriorities .priorityService 1 .optionalOrDelayTolerant 2 true] : List SbiAct), SbiAct.ofWords a.words a.data = some a := by decide +kernel
+example : ∀ c ∈ SbiChoice.all, SbiAct.ofWords "SBI chooses" (SbiAct.chooses 7 c [(.controlPlaneFunction, true), (.sendsToAlternative, false)] true).data = some (.chooses 7 c [(.controlPlaneFunction, true), (.sendsToAlternative, false)] true) := by decide +kernel
+example : ∀ c ∈ SbiCondition.all, (unpack (pack (SbiFact.holds c true)) : SbiFact) = .holds c true := by decide +kernel
 example : ∀ d ∈ SbiDeed.all, SbiAct.ofWords "SBI does" (SbiAct.does 7 d true).data = some (.does 7 d true) := by decide +kernel
 example : ∀ f ∈ ([.communication .delegated, .selectionAtScp, .callback "a" 2, .eventNotification, .createsSubscription, .givesCallback "a", .forSubscription 1, .factor "a" "b", .known "a" "b", .networkFromConfiguration, .retryOf 1, .toAlternative, .firstServerOverloaded true,
-    .updatesSeveral, .exclusive, .receiverKnowsNoRedundancy true, .updatedBinding, .excludes "a" "b", .tlsWithTargetHeader, .fromCache, .createdElsewhere, .redirectsTo .sepp, .selected, .selectionInTargetNetwork, .overloaded, .intermediate, .sameContextAs 3] : List SbiFact), (unpack (pack f) : SbiFact) = f := by decide +kernel
+    .updatesSeveral, .exclusive, .receiverKnowsNoRedundancy true, .updatedBinding, .excludes "a" "b", .tlsWithTargetHeader, .fromCache, .createdElsewhere, .redirectsTo .sepp, .selected, .selectionInTargetNetwork, .overloaded, .intermediate, .sameContextAs 3, .pseudoHeaders [(":path", "/a"), ("b", "")], .advertises "a"] : List SbiFact), (unpack (pack f) : SbiFact) = f := by decide +kernel
 example : ∀ f ∈ ([.methodUnknownToApi, .noSuchResource, .methodNotForResource ["a"], .notCompliant, .unknownElements, .unsupportedFormat, .unsupportedPatch ["a"], .bothPatchDocuments "a", .patchHasUnknown true, .tooLarge, .alreadyExists "a", .loop, .excessiveTraffic, .unsupportedQuery ["a"] true,
     .failure "a" ["b"], .noCodeApplies true, .duplicate, .wrongFixedPath] : List SbiFinding), (unpack (pack f) : SbiFinding) = f := by decide +kernel
 example : ∀ c ∈ ([.processesHeader "a" true, .cacheDirective "a", .processesStatus ⟨414, "GET", true, true, true, true⟩, .processesDetails ⟨1, "a", false, false, false, false⟩, .generatesStatus ⟨1, "a", false, false, false, false⟩, .forwardsStatus 5, .handlesErrors true, .serverPush,

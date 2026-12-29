@@ -160,7 +160,7 @@ def full401 : SbiSent :=
 
 /-- A message has each standard header that the text requires for it (`requiredStandardHeaders`). -/
 abbrev requiredStandardHeadersAreThere : Rule SbiSent where
-  sources := [⟨"29.500", "5.2.2.2"⟩]
+  sources := [⟨"29.500", "5.2.2.2"⟩, ⟨"29.500", "6.7.3"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := called requiredStandardHeaders x = true
@@ -199,7 +199,7 @@ def recommendedStandardHeadersAreThere.watch : Watch recommendedStandardHeadersA
 
 /-- A message has each custom header that the text recommends for it (`recommendedCustomHeaders`). -/
 abbrev recommendedCustomHeadersAreThere : Rule SbiSent where
-  sources := [⟨"29.500", "5.2.3.2.1"⟩]
+  sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "6.13.3.1"⟩, ⟨"29.500", "6.13.3.2"⟩]
   strength := .should
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := called recommendedCustomHeaders x = true
@@ -347,7 +347,7 @@ def networkIdIsNotInsertedTwice.watch : Watch networkIdIsNotInsertedTwice where 
 
 /-- A relay may update the destination in 3gpp-Sbi-NF-Peer-Info if the receiver of the message is selected or reselected, and the SCPs and SEPPs that this header names as source or destination. -/
 abbrev relaysMayUpdatePeers : Rule RelayedMessage where
-  sources := [⟨"29.500", "5.2.3.2.1"⟩]
+  sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "6.13.3.2"⟩]
   strength := .may
   actors := ["SCP", "SEPP"]
   applies x := (headerIn x.received "3gpp-sbi-nf-peer-info").isSome = true ∧ x.sent.hasHeader "3gpp-sbi-nf-peer-info" = true

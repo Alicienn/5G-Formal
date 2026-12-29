@@ -356,7 +356,7 @@ def nonCompliantRequestIsRejected.watch : Watch nonCompliantRequestIsRejected wh
 def RequestOutcome.failures (x : RequestOutcome) : List String := x.found.filterMap fun | .failure c _ => if (causeRow x.node c).isSome then some c else none | _ => none
 /-- A response to a request that fails because of an error of Table 5.2.7.2-1, or for an SCP or a SEPP of Table 5.2.7.4-1, has the attribute "cause" with this error in its content, and the status code of the error. An error in the URI before its first variable part is not concerned. If it finds several faults, the answer is the one for any of them. -/
 abbrev failureIsTold : Rule RequestOutcome where
-  sources := [⟨"29.500", "5.2.7.2"⟩, ⟨"29.500", "5.2.7.4"⟩]
+  sources := [⟨"29.500", "5.2.7.2"⟩, ⟨"29.500", "5.2.7.4"⟩, ⟨"29.500", "6.7.5.1"⟩, ⟨"29.500", "6.7.5.2"⟩, ⟨"29.500", "6.7.5.3"⟩, ⟨"29.500", "6.11.2.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.answer.isSome = true ∧ x.failures ≠ [] ∧ .wrongFixedPath ∉ x.found
@@ -473,7 +473,7 @@ def isSafe (method : String) : Bool := ["GET", "HEAD", "OPTIONS", "TRACE"].conta
 def RequestOutcome.unsupportedQuery (x : RequestOutcome) : List String := x.found.flatMap fun | .unsupportedQuery l false => l | _ => []
 /-- Unless the API says otherwise, an NF service producer that receives unsupported query parameters rejects the request, if its method is not safe, with 400 and a ProblemDetails with the cause INVALID_QUERY_PARAM, invalidParams with the unsupported query parameters, and supportedFeatures with the features that it supports, if any. If the method is safe, it does the same, or ignores these parameters and answers on the basis of the rest. If the request has other faults, the answer may be the one for any of them. -/
 abbrev unsupportedQueryIsHandled : Rule RequestOutcome where
-  sources := [⟨"29.500", "5.2.9"⟩]
+  sources := [⟨"29.500", "5.2.9"⟩, ⟨"29.500", "6.6.2"⟩]
   strength := .must
   actors := ["NF service producer"]
   applies x := x.node = .nf ∧ x.answer.isSome = true ∧ x.unsupportedQuery ≠ []

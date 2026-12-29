@@ -49,7 +49,7 @@ def assertionHasItsClaims.watch : Watch assertionHasItsClaims where read := inMe
 
 /-- sub is the NF instance ID of the NF service consumer, or of the source NF in 3gpp-Sbi-Source-NF-Client-Credentials. iat is the time at which the token was issued, exp the time at which it expires. aud contains the NF type of the NF service producer, "NRF", or both, those to which the claims apply. -/
 abbrev assertionTellsTheTruth : Rule AssertionSent where
-  sources := [⟨"29.500", "5.2.3.2.11"⟩, ⟨"29.500", "5.2.3.2.22"⟩]
+  sources := [⟨"29.500", "5.2.3.2.11"⟩, ⟨"29.500", "5.2.3.2.22"⟩, ⟨"29.500", "6.7.5.1"⟩, ⟨"29.500", "6.7.5.2"⟩, ⟨"29.500", "6.7.5.3"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := x.subject ≠ [] ∨ x.issued ≠ [] ∨ x.expires ≠ [] ∨ x.audience ≠ []
@@ -457,7 +457,7 @@ def retransmissionIsSaid.watch : Watch retransmissionIsSaid where read := inMess
 
 /-- redirect is "true" to indicate that the request has been redirected to an alternative NF. -/
 abbrev redirectionIsSaid : Rule RequestInfoSent where
-  sources := [⟨"29.500", "5.2.3.3.12"⟩]
+  sources := [⟨"29.500", "5.2.3.3.12"⟩, ⟨"29.500", "6.4.3.5.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP"]
   applies x := x.gives "redirect" = true ∨ x.redirected = some true
@@ -515,7 +515,7 @@ structure HeaderUsed where
 deriving DecidableEq
 /-- The receiving NF may use 3gpp-Sbi-Request-Info, for example to determine whether it accepts the request. -/
 abbrev requestInfoMayBeUsed : Rule HeaderUsed where
-  sources := [⟨"29.500", "5.2.3.3.12"⟩]
+  sources := [⟨"29.500", "5.2.3.3.12"⟩, ⟨"29.500", "6.4.3.5.1"⟩]
   strength := .may
   actors := ["NF service consumer", "NF service producer"]
   applies _ := True
