@@ -51,6 +51,7 @@ class Levels(unittest.TestCase):
     def test_clause(self):
         c = lambda rev, text="t", rules={"r": self.ev}: status.clause(rev, text, rules)[0]
         self.assertEqual([c(self.rev), c(None), c(self.rev, "changed"), c(self.rev | {"missing": ["m"]}), c(self.rev, rules={"r": self.ev | {"digest": "e"}}), c(self.rev, rules={"r": self.ev, "s": self.ev}), c(self.rev, rules={})], [3, 1, 1, 1, 1, 1, 0])
+        self.assertEqual(c(self.rev | {"rules": {"r": self.ans | {"match": False}}}), 1)  # a refused rule: nothing missing is not enough
         out = self.rev | {"rules": {}, "out": "why"}; self.assertEqual([c(out, rules={}), c(out, "changed", {}), c(out)], [None, 0, 1])
     def test_clauses_to_cover(self):
         c = lambda b, i="5", t="x": status.to_cover({"id": i, "title": t, "blocks": [b]}); p = lambda s, t="para": {"t": t, "text": s}; tab = lambda *r: {"t": "table", "rows": list(r)}

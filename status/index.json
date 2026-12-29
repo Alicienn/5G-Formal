@@ -4,7 +4,7 @@
   "proved": 735,
   "seen": 35,
   "contradicted": 1,
-  "reader": 164,
+  "reader": 266,
   "confirmed": 35
  },
  "later": {
@@ -10034,8 +10034,8 @@
    "status": "in progress",
    "clauses": 33,
    "todo": 0,
-   "written": 33,
-   "checked": 0,
+   "written": 28,
+   "checked": 5,
    "confirmed": 0,
    "out": 0,
    "words": 3978,
@@ -10075,7 +10075,7 @@
     ],
     [
      "4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.mayShareBearer",
@@ -10169,7 +10169,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Several SDAP entities may be defined for a UE.",
+      "Reflective QoS flow to DRB mapping is performed only if the DL SDAP header is configured: no item objects when a PDU from a DRB without DL header changes a stored rule.",
+      "The transmitting side constructs the data PDU that corresponds to the SDU: no item says this for a DL PDU with SDAP header (one header octet, then the SDU)."
+     ]
     ],
     [
      "4.3.1",
@@ -10243,11 +10247,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The PC5 QoS flow ID is marked in unicast sidelink packets only: no item objects to an SDAP header with PQFI in groupcast or broadcast."
+     ]
     ],
     [
      "5.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.establishesSdap",
@@ -10262,7 +10268,7 @@
     ],
     [
      "5.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.keepsSdapOtherwise",
@@ -10339,11 +10345,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Reflective mapping is performed only for a PDU from a DRB configured with the SDAP header: no item objects when a PDU from a DRB without it changes a stored rule or triggers an end marker.",
+      "RQI handling is performed only for a PDU from a DRB configured with the SDAP header: no item objects when NAS is informed without such a PDU with RQI set to 1."
+     ]
     ],
     [
      "5.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.plainPdu",
@@ -10370,7 +10379,7 @@
     ],
     [
      "5.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.deliversFromSidelink",
@@ -13699,8 +13708,8 @@
    "status": "in progress",
    "clauses": 96,
    "todo": 0,
-   "written": 96,
-   "checked": 0,
+   "written": 77,
+   "checked": 19,
    "confirmed": 0,
    "out": 0,
    "words": 18842,
@@ -14139,7 +14148,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For AM DRBs not suspended, an SDU that is not submitted as previously compressed (drb-ContinueUDC not configured, or SDU never compressed) shall go through uplink data compression (clause 5.14.4) before integrity protection and ciphering.",
+      "Integrity protection and ciphering of the SDUs sent again shall use the COUNT value associated with the SDU: the items check the algorithm, the key and the SN, not the COUNT given to the security functions.",
+      "For AM DRBs not suspended, SDUs associated with a SN but never submitted shall also be transmitted in ascending order of COUNT among those due: the order item covers only SDUs already submitted once.",
+      "The procedures of clause 5.2, hence the transmission of new SDUs, come only after the retransmissions and transmissions of this clause (the only item on this, 23, is rejected).",
+      "For UM DRBs and suspended AM DRBs, the SDUs concerned shall be considered as received from upper layers, hence associated anew with COUNT values from TX_NEXT.",
+      "For SRBs, the receiving PDCP entity shall discard all stored PDCP SDUs and PDCP PDUs: the items only cover the transmitting side and the absence of delivery at that moment."
+     ]
     ],
     [
      "5.1.3",
@@ -14609,7 +14625,7 @@
     ],
     [
      "5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.amDrbTriggersStatus",
@@ -14664,7 +14680,7 @@
     ],
     [
      "5.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.deliveredIsNotSentAgain",
@@ -14718,7 +14734,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The procedures of clause 5.2.1, hence the transmission of new SDUs, come only after the retransmissions of the recovery (the only item on this, 76, is rejected)."
+     ]
     ],
     [
      "5.6",
@@ -14843,7 +14861,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For a DAPS bearer, the compressor used is that of the source cell before uplink data switching and that of the target cell after it (the items only tie the compressor to the cell the PDU goes to, never to the switching)."
+     ]
     ],
     [
      "5.7.3",
@@ -14882,7 +14902,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No CID value above MAX_CID is used on a ROHC channel (the items only bound the number of contexts).",
+      "Feedback received on a ROHC channel refers to the ROHC channel in the opposite direction of the same PDCP entity (the items only say that the feedback is delivered, not to which channel it refers)."
+     ]
     ],
     [
      "5.7.4",
@@ -14913,7 +14936,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A ROHC compressed packet is associated with the same PDCP SN and COUNT value as its PDCP SDU.",
+      "ROHC is not applied to the SDAP header of a data SDU (the items only exclude SDAP Control PDUs, and removing ROHC from the whole SDU is not the same)."
+     ]
     ],
     [
      "5.7.5",
@@ -14936,7 +14962,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "ROHC decompression is not applied to the SDAP header of a data SDU (the items only exclude SDAP Control PDUs, and removing ROHC from the whole SDU is not the same)."
+     ]
     ],
     [
      "5.7.6.1",
@@ -14951,11 +14979,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "An interspersed ROHC feedback PDU is submitted only when the ROHC protocol has generated that feedback (no item objects to one submitted without it)."
+     ]
     ],
     [
      "5.7.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlNotCiphered",
@@ -15045,7 +15075,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The DIRECTION input for sidelink DRBs of a PC5 unicast link shall be set as specified in TS 33.536; the accepted item on sidelink direction covers sidelink SRBs only.",
+      "Sidelink ciphering is only for a PC5 unicast link, so it is not applied to sidelink DRBs for groupcast and broadcast; no item objects if it is."
+     ]
     ],
     [
      "5.9",
@@ -15120,11 +15153,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The DIRECTION input for sidelink DRBs of a PC5 unicast link shall be set as specified in TS 33.536; the accepted item on sidelink direction covers sidelink SRBs only.",
+      "Integrity protection of sidelink DRBs is only for unicast, so it is not applied to sidelink DRBs for groupcast and broadcast; no item objects if it is.",
+      "Among the sidelink SRBs integrity protection is applied to SRB1, SRB2 and SRB3, so not to sidelink SRB0; no item objects if it is."
+     ]
     ],
     [
      "5.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.discardsInvalidValues",
@@ -15205,7 +15242,7 @@
     ],
     [
      "5.12.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.ehcOnlyForData",
@@ -15224,7 +15261,7 @@
     ],
     [
      "5.12.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.ehcCidWithinMax",
@@ -15270,11 +15307,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "An EHC compressed packet is associated with the same PDCP SN and COUNT value as its PDCP SDU.",
+      "EHC feedback is not associated with a PDCP SDU nor with a PDCP SN."
+     ]
     ],
     [
      "5.12.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.ehcDecompresses",
@@ -15316,11 +15356,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The control PDU for EHC feedback is submitted without associating a PDCP SN.",
+      "EHC feedback is submitted only when the EHC protocol has generated it: no item objects to a feedback PDU that was never generated."
+     ]
     ],
     [
      "5.12.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlNotCiphered",
@@ -15354,7 +15397,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "In an EHC compressed header packet that also has a ROHC header, the ROHC header is located after the EHC header: the accepted items place it only for full header packets.",
+      "The EHC decompressed non-IP Ethernet packet is delivered to upper layers: the items on restored packets do not look at entities where ROHC is configured."
+     ]
     ],
     [
      "5.13",
@@ -15393,7 +15439,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Integrity protection and ciphering of the SDUs sent to the target cell shall use the COUNT value associated with the SDU: the items check the algorithm, the key and the SN, not the COUNT given to the security functions.",
+      "For AM DRBs, SDUs associated with a SN but never submitted shall also be transmitted in ascending order of COUNT among those due: the order items cover only SDUs already submitted once, or UM DRBs."
+     ]
     ],
     [
      "5.14.1",
@@ -16050,7 +16099,7 @@
     ],
     [
      "6.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.considersDiscarded",
@@ -16073,7 +16122,7 @@
     ],
     [
      "6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.longDrbFormat",
@@ -16147,7 +16196,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Only user plane data may be compressed: no accepted item objects when an SDU of an SRB is compressed with ROHC, EHC or UDC while such compression is configured for it."
+     ]
     ],
     [
      "6.3.4",
@@ -16178,11 +16229,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The MAC-I field of a transmitted PDU carries the code calculated as in 5.9; the accepted items check its presence, its padding and the verdict of the receiver, but none objects when the sender writes another value."
+     ]
     ],
     [
      "6.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.hfnAfter",
@@ -16232,11 +16285,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The receiver shall also ignore the reserved bits of PDCP Control PDUs and of the UDC header: item 25 only judges the header of Data PDUs."
+     ]
     ],
     [
      "6.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.dcSaysData",
@@ -16278,11 +16333,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "EHC feedback must be sent with PDU type 010 and UDC feedback with 011: no accepted item ties the feedback generated to the type sent, as item 50 does for ROHC feedback."
+     ]
     ],
     [
      "6.3.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.fmcIsRxDeliv",
@@ -16324,7 +16381,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The bit of an SDU considered discarded after a gap report must not be 1, since the SDU was not correctly received: item 46 leaves this case out and no other item objects."
+     ]
     ],
     [
      "6.3.11",
@@ -16343,7 +16402,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The field contains one ROHC packet with only feedback: no accepted item objects when a ROHC feedback PDU carries something the ROHC protocol did not generate as interspersed feedback."
+     ]
     ],
     [
      "6.3.12",
@@ -16397,7 +16458,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For an SLRB that needs protection, the field carries the KNRP-sess ID of TS 33.536: no accepted item checks the value sent, or objects when 0 or another value is sent there."
+     ]
     ],
     [
      "6.3.14",
@@ -16706,7 +16769,7 @@
     ],
     [
      "A.2.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedHeaderPacket",
@@ -16725,7 +16788,7 @@
     ],
     [
      "A.2.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.ehcFeedbackForContext",
@@ -16740,7 +16803,7 @@
     ],
     [
      "A.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedHeaderPacket",
@@ -16774,7 +16837,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The CID length configured by upper layers is 7 or 15 bits (no item objects to another value)."
+     ]
     ],
     [
      "B.1",
@@ -16801,11 +16866,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "With FU 1 the data block is the DEFLATE compression of the PDCP SDU: the accepted item looks only at the type of its first block.",
+      "The FR and Checksum fields are used only if FU is 1: no item speaks of them when FU is 0."
+     ]
     ],
     [
      "B.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.udcReservedBitsZero",
@@ -16827,11 +16895,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "FU 1 means that the packet is compressed by the UDC protocol: no item demands that the block decompresses to the SDU."
+     ]
     ],
     [
      "B.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.udcSaysNoReset",
@@ -16846,7 +16916,7 @@
     ],
     [
      "B.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.udcChecksumIsRight",

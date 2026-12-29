@@ -17,7 +17,7 @@ A rule is
     checked    + Lean proves a situation that respects it and one that breaks it, on the standard axioms
     confirmed  + a reader who caught the planted error accepted this exact text for this exact clause,
                and a real capture shows it without any contradiction, or it states why none can and the reader agrees
-A clause has the level of its weakest rule once a reader found nothing missing for exactly these rules; before that it is only `written`.
+A clause has the level of its weakest rule once a reader accepted exactly these rules and found nothing missing; before that it is only `written`.
 It is out when a reader agreed there is nothing to formalize. Any change of the text, of a rule or of what it rests on makes the review lapse.
 A specification is `confirmed` or `checked` when all its clauses are, `in progress` once one has a rule, else `not started`.
 `later`: its area waits, by decision of the owner; it is not counted in the totals of the page.
@@ -95,7 +95,7 @@ def answers(review, text, rules):
     """The reader's answers that still hold, and whether the clause was found complete with exactly these rules."""
     if not review or review["text"] != text: return {}, False
     good = {r: a for r, a in review["rules"].items() if r in rules and a["digest"] == rules[r]["digest"]}
-    return good, not review["missing"] and set(good) == set(rules) == set(review["rules"])
+    return good, not review["missing"] and set(good) == set(rules) == set(review["rules"]) and all(a["match"] for a in good.values())
 
 
 def clause(review, text, rules):
