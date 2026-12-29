@@ -83,12 +83,7 @@ theorem passesNasOfRequest_or_passesNasOfSession : Apart passesNasOfRequest pass
 theorem passesNasOfRequest_or_withholdsNasOfFailedSession : Apart passesNasOfRequest withholdsNasOfFailedSession := ⟨fun x h k => by simp_all⟩
 theorem passesNasOfSession_or_withholdsNasOfFailedSession : Apart passesNasOfSession withholdsNasOfFailedSession := ⟨fun x h k => by simp_all⟩
 theorem smfConfirmsUplinkAddress_or_smfMayConfirmFurtherAddresses : Apart smfConfirmsUplinkAddress smfMayConfirmFurtherAddresses := ⟨fun x h k => by simp_all⟩
-theorem containersHoldTheirContent_or_enumeratedValues : Apart containersHoldTheirContent enumeratedValues := ⟨fun x h k => by
-  obtain ⟨r, hr, h⟩ := h
-  obtain ⟨e, he, k⟩ := k
-  have := List.all_eq_true.mp (List.all_eq_true.mp (show (containerRows.all fun r => enumeratedIes.all fun e => r.message != e.1) = true by decide +kernel) r hr) e he
-  simp [ContainerRow.found] at h this
-  exact this (h.1.symm.trans k.1.symm)⟩
+def containersHoldTheirContent_with_enumeratedValues : Agree containersHoldTheirContent enumeratedValues := ⟨{ name := handoverRequest, ies := [list handover.list [sessionItem 5 handover.transfer [group setup.transfer []]], word "No PDU Session Indication" "true"] }, by decide +kernel⟩
 def acceptedFlowHasADrb_with_releasedFlowLeavesItsDrb : Agree acceptedFlowHasADrb releasedFlowLeavesItsDrb := ⟨⟨modify.request, true, false, true, some 1, some 2, [1, 2]⟩, by decide +kernel⟩
 def initialWithCriticality : Message := { simpleInitial with criticality := [("UE Context Request", .ignore)] }
 def criticalityAsAssigned_with_enumeratedValues : Agree criticalityAsAssigned enumeratedValues := ⟨initialWithCriticality, by decide +kernel, by decide +kernel, by decide +kernel⟩

@@ -274,7 +274,7 @@ def notificationLists : List (String × String × List String) := [("released", 
   ("fulfilled", "QoS Flow Notify List", ["fulfilled", "fullfilled"]), ("update not accepted", "QoS Flow Feedback List", [])]
 
 abbrev notifiesInTheRightList : Rule FlowNotified where
-  sources := [⟨"38.413", "8.2.4.1"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "9.2.1.7"⟩]
+  sources := [⟨"38.413", "8.2.4.1"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.1.7"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ l ∈ notificationLists, l.1 = x.event

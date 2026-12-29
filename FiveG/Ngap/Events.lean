@@ -74,7 +74,11 @@ A course of events is a `List Event`. An event is either a message that passes f
 * PDU SESSION RESOURCE SETUP RESPONSE: the sessions of its Setup Response List exist from then on, those of the Failed to Setup List are as before the request. PDU SESSION RESOURCE RELEASE RESPONSE: the sessions of its list are gone, with all that was said about them.
   PDU SESSION RESOURCE MODIFY RESPONSE: the QoS flows added are added, and those to be released are gone, for the sessions of its Modify Response List. PDU SESSION RESOURCE NOTIFY: the flows and sessions released are gone.
   PDU SESSION RESOURCE MODIFY CONFIRM: the QoS flows confirmed are on the NG-U transport bearers that the indication gave.
-* A PDU session set up by a procedure that is not one of 38.413 8.2 nor Initial Context Setup (handover...) is said with `hasSession`.
+* HANDOVER REQUEST: the target NG-RAN node, which is not the source NG-RAN node, gets a second connection for the UE; its RAN UE NGAP ID is that of the HANDOVER REQUEST ACKNOWLEDGE. The source keeps its own, and the PDU sessions are as before. HANDOVER FAILURE, or the UE CONTEXT RELEASE COMPLETE of the target: the second connection is gone.
+  HANDOVER NOTIFY: the connection with the target is from then on that of the UE, with the PDU sessions of the PDU Session Resource Admitted List IE and no other; the source has the old one, until its UE CONTEXT RELEASE COMPLETE.
+* PATH SWITCH REQUEST: the node that sends it has a second connection for the UE, with its RAN UE NGAP ID. PATH SWITCH REQUEST ACKNOWLEDGE: this connection is from then on that of the UE, with the PDU sessions of its Switched List on the NG-U transport bearers that the request gave; those of the Released List, and those that failed to be set up, are gone. PATH SWITCH REQUEST FAILURE: the PDU sessions of its Released List are gone.
+* HANDOVER REQUIRED, HANDOVER COMMAND, HANDOVER PREPARATION FAILURE, HANDOVER CANCEL, HANDOVER SUCCESS and the status transfers change nothing.
+* A PDU session set up by a procedure that is not one of 38.413 8.2, Initial Context Setup or a handover is said with `hasSession`.
 * `holds ie` again: the new content replaces what the node held under this name, for this session and flow. A message with such an IE does the same, as long as no `holds` or `holdsNot` says otherwise.
 * Any other act again, for the same session and flow: the last one holds. `releasesSession`, on the contrary, is counted.
 
@@ -224,7 +228,7 @@ def holdsNot (name : String) (session flow : Option Nat := none) : Act := { what
 
 /-- NG-RAN node, or for a PDU SESSION RESOURCE MODIFY INDICATION the core: it sets up or modifies this PDU session, or this QoS flow, successfully, or not. -/
 def accepts (session : Nat) (b : Bool := true) (flow : Option Nat := none) : Act := { what := "accepts", session := some session, flow, yes := b }
-/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the UE CONTEXT RELEASE REQUEST or the UE CONTEXT MODIFICATION FAILURE to come. -/
+/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the next message about the UE context or about a handover that has a cause: UE CONTEXT RELEASE REQUEST, UE CONTEXT MODIFICATION FAILURE, HANDOVER REQUIRED, HANDOVER PREPARATION FAILURE, HANDOVER FAILURE or HANDOVER CANCEL; it holds for this message only. -/
 def fits (causes : List String) (session flow : Option Nat := none) : Act := { what := "causes that fit", session, flow, ies := causes.map (word "Cause") }
 /-- Resources are available for the requested configuration of the session, or not. -/
 def resources (session : Nat) (b : Bool := true) : Act := { what := "has resources", session := some session, yes := b }
@@ -364,8 +368,8 @@ def considersFailed (message : String) (b : Bool := true) : Act := { what := "co
 def unrestricted (b : Bool := true) : Act := { what := "considers the UE unrestricted", yes := b }
 /-- NG-RAN node: it considers that roaming or access to CAG cells is allowed for the UE, or not. -/
 def cagAllowed (b : Bool := true) : Act := { what := "considers CAG cells allowed", yes := b }
-/-- NG-RAN node: the UE is a mobile IAB-MT. -/
-def isMobileIabMt : Act := { what := "is a mobile IAB-MT" }
+/-- NG-RAN node, or AMF: the UE is a mobile IAB-MT, or not. -/
+def isMobileIabMt (b : Bool := true) : Act := { what := "is a mobile IAB-MT", yes := b }
 /-- NG-RAN node: UE capability related information was successfully retrieved from the UE, or not. -/
 def capabilityRetrieved (b : Bool := true) : Act := { what := "UE capability retrieved", yes := b }
 
@@ -374,7 +378,8 @@ def capabilityRetrieved (b : Bool := true) : Act := { what := "UE capability ret
 /-- The node does this, one of `actions`, or does not. `ie`: the IE that calls for it, by its name, if the list `actions` gives one. -/
 def does (action : String) (ie : String := "") (b : Bool := true) (session flow : Option Nat := none) : Act := { what := "does", session, flow, yes := b, detail := action, ies := if ie == "" then [] else [group ie []] }
 /-- The receiver of this request can do what it asks for the UE, and decides to, or not. INITIAL CONTEXT SETUP REQUEST: it is able to establish the UE context. UE CONTEXT MODIFICATION REQUEST: the update can be performed. UE CONTEXT SUSPEND REQUEST: the AMF decides to suspend.
-UE CONTEXT RESUME REQUEST: the AMF is able to resume at least one PDU session. MT COMMUNICATION HANDLING REQUEST: the AMF is able to activate, or deactivate, the MT communication handling. -/
+UE CONTEXT RESUME REQUEST: the AMF is able to resume at least one PDU session. MT COMMUNICATION HANDLING REQUEST: the AMF is able to activate, or deactivate, the MT communication handling.
+HANDOVER REQUIRED: the preparation, with the reservation of resources at the target side, is ready, for at least one PDU session. HANDOVER REQUEST: the target admits the handover, with at least one PDU session if there is one to set up. PATH SWITCH REQUEST: the path switch is completed in the 5GC for at least one PDU session. -/
 def succeeds (request : String) (b : Bool := true) : Act := { what := "can do what is asked", detail := request, yes := b }
 /-- AMF: this IE, with this content, is available for the UE: `"Index to RAT/Frequency Selection Priority"`. -/
 def available (ie : Ie) : Act := { what := "has available", detail := ie.name, ies := [ie] }
@@ -407,11 +412,72 @@ def mtHandling (session : Nat) (active : Bool := true) : Act := { what := "MT co
 /-- AMF or SMF: the 5GC is prepared to receive user data of the PDU session, or not. -/
 def preparedForData (session : Nat) (b : Bool := true) : Act := { what := "is prepared for user data", session := some session, yes := b }
 
+/-! ### The mobility of the UE (38.413 8.4) -/
+
+/-- This is so for the node, one of `facts`, or not. `numbers`: what it is about, such as DRB IDs, if the list `facts` says so. Of the target NG-RAN node, or about it: written after the HANDOVER REQUEST. Of the source NG-RAN node: written after the HANDOVER REQUIRED, but what it proposes, or requests, in this message is written before it, after the one of an earlier handover. Of the NG-RAN node that asks for a path switch: before the PATH SWITCH REQUEST. The MBS sessions that the UE has joined: before the HANDOVER REQUEST. What the UE, or its S-NSSAI, is: at any time. -/
+def isSo (fact : String) (b : Bool := true) (numbers : List Nat := []) (session flow : Option Nat := none) : Act := { what := "is so", session, flow, yes := b, detail := fact, numbers }
+/-- NG-RAN node, for the DRB with this DRB ID: what it does with one packet, whose COUNT is `count`: `"delivers the uplink packet"`, `"transmits the forwarded downlink SDU"`, `"discards the forwarded downlink SDU"`, whose transmission it has not attempted. Or does not. -/
+def handlesPacket (action : String) (drb count : Nat) (b : Bool := true) : Act := { what := "handles a packet", yes := b, detail := action, numbers := [drb, count] }
+/-- Target NG-RAN node: it considers this MBS session, by its MBS Session ID, that the UE has joined, as active, or as inactive. -/
+def considersMbsActive (mbs : Ie) (b : Bool := true) : Act := { what := "considers the MBS session active", yes := b, ies := [mbs] }
+/-- Target NG-RAN node: it has the information that the functionality of the IE with this NGAP Protocol IE-Id is supported, or is not; `received`: the HANDOVER REQUEST had this IE. -/
+def knowsIeSupport (id : Nat) (supported received : Bool) : Act := { what := "knows the support of an IE", detail := toString id, numbers := [id, supported.toNat, received.toNat] }
+
 end Act
+
+/-! ## Facts
+
+What can be said with `isSo`: the kind of the node, the fact, and what its numbers are. -/
+def facts : List (String × String × String) := [
+  -- source NG-RAN node
+  ("NG-RAN node", "direct data forwarding is applied", ""),
+  ("NG-RAN node", "it proposes forwarding of downlink data", "a QoS flow, given as `flow`"),
+  ("NG-RAN node", "it proposes forwarding of uplink data", "a QoS flow, given as `flow`"),
+  ("NG-RAN node", "it proposes forwarding of downlink data for DRBs", "DRB IDs, of the PDU session given"),
+  ("NG-RAN node", "only the uplink or the downlink of the QoS flow is mapped to the DRB", "a QoS flow, given as `flow`"),
+  ("NG-RAN node", "it requests a DAPS handover for DRBs", "DRB IDs, of the PDU session given"),
+  ("NG-RAN node", "it has stopped assigning PDCP-SNs to downlink SDUs", ""),
+  ("NG-RAN node", "the transmitter and receiver status is frozen", ""),
+  ("NG-RAN node", "PDCP-SN and HFN status preservation applies to DRBs", "DRB IDs"),
+  ("NG-RAN node", "it has accepted the uplink forwarding requested for DRBs", "DRB IDs"),
+  ("NG-RAN node", "DRBs are served by the source and the target simultaneously", "DRB IDs"),
+  ("NG-RAN node", "DAPS handover applies to DRBs", "DRB IDs"),
+  ("NG-RAN node", "the handover preparation has a time-based trigger condition", ""),
+  ("NG-RAN node", "the expected HANDOVER CANCEL ACKNOWLEDGE is missing", ""),
+  -- target NG-RAN node
+  ("NG-RAN node", "the ACL functionality is deployed and a direct forwarding path is available", ""),
+  ("NG-RAN node", "a direct forwarding path is available", ""),
+  ("NG-RAN node", "the appropriate address space applies", ""),
+  ("NG-RAN node", "it uses redundant transmission", "the PDU session given"),
+  ("NG-RAN node", "the MBS session resources are applicable", ""),
+  ("NG-RAN node", "it accepts data forwarding", "a QoS flow, given as `flow`; for the downlink, unless it is said as the next one"),
+  ("NG-RAN node", "it accepts uplink data forwarding", "a QoS flow, given as `flow`"),
+  ("NG-RAN node", "it accepts data forwarding for DRBs", "DRB IDs, of the PDU session given"),
+  ("NG-RAN node", "it requests forwarding of uplink data for DRBs", "DRB IDs, of the PDU session given"),
+  ("NG-RAN node", "it accepts downlink data forwarding for E-RABs", "E-RAB IDs, of the PDU session given"),
+  ("NG-RAN node", "it allocates resources for data forwarding of the MBS session", "the MBS Session ID"),
+  ("NG-RAN node", "the target cell is a CAG cell", ""),
+  ("NG-RAN node", "the serving PLMN can be determined without the Mobility Restriction List", ""),
+  ("NG-RAN node", "the target cell supports the serving PLMN", ""),
+  ("NG-RAN node", "the Allowed PNI-NPN List allows access to the target cell", ""),
+  ("NG-RAN node", "the serving PLMN and NID allow access to the target cell", ""),
+  ("NG-RAN node", "the UE is identified in the target cell and the handover is completed", ""),
+  ("NG-RAN node", "it uses Full Configuration for the handover", ""),
+  ("NG-RAN node", "it continues the PDU session management procedure of the AMF", ""),
+  ("NG-RAN node", "it continues with the handover procedure", ""),
+  -- NG-RAN node, path switch
+  ("NG-RAN node", "it has accepted QoS flows", "QoS Flow Identifiers, of the PDU session given"),
+  ("NG-RAN node", "it failed to set up PDU sessions", "PDU Session IDs"),
+  -- AMF, SMF
+  ("AMF", "the UE is an IAB-MT", ""),
+  ("NG-RAN node", "the UE is an IAB-MT", ""),
+  ("AMF", "the S-NSSAI is dedicated to the backhaul of a WAB-MT", "the PDU session given"),
+  ("NG-RAN node", "the S-NSSAI is dedicated to the backhaul of a WAB-MT", "the PDU session given"),
+  ("SMF", "the UE has joined MBS sessions", "MBS Session IDs")]
 
 /-! ## Purposes
 
-What an IE can be used for, with `uses` and `usesNot`. For each purpose, the names of the IEs that 38.413 8.2, 8.3 and 8.6 give it.
+What an IE can be used for, with `uses` and `usesNot`. For each purpose, the names of the IEs that 38.413 8.2, 8.3, 8.4 and 8.6 give it.
 An IE that a message gives under another name than the one it replaces is written under the name that it has in this message: `"New GUAMI"`, `"Management Based MDT PLMN Modification List"`.
 Two IEs have one purpose in a PDU SESSION RESOURCE SETUP REQUEST and another in a PDU SESSION RESOURCE MODIFY REQUEST: the Network Instance ("selecting the transport network resource", then "TS 23.501") and the Redundant Common Network Instance
 ("selecting the transport network resource for the redundant transmission", then "redundant transmission"). "TS ..." stands for "as specified in TS ...". -/
@@ -419,7 +485,7 @@ def purposes : List (String × List String) := [
   -- NG-RAN node, PDU sessions
   ("selecting the transport network resource", ["Network Instance", "Common Network Instance"]),
   ("selecting the transport network resource for the redundant transmission", ["Redundant Common Network Instance"]),
-  ("uplink termination point of the user plane data", ["UL NG-U UP TNL Information"]),
+  ("uplink termination point of the user plane data", ["UL NG-U UP TNL Information", "Additional NG-U UP TNL Information", "Additional Redundant NG-U UP TNL Information"]),
   ("uplink termination point of the user plane data for the redundant transmission", ["Redundant UL NG-U UP TNL Information"]),
   ("traffic policing for Non-GBR QoS flows", ["PDU Session Aggregate Maximum Bit Rate"]),
   ("limit of the integrity protected traffic", ["Maximum Integrity Protected Data Rate Downlink", "Maximum Integrity Protected Data Rate Uplink"]),
@@ -486,13 +552,41 @@ def purposes : List (String × List String) := [
   ("MDT area scope in PNI-NPN areas", ["PNI-NPN Area Scope of MDT", "PNI-NPN Based MDT"]),
   ("MDT area scope", ["Network Slice Area Scope of MDT"]),
   ("selection of the UE for management based MDT", ["Management Based MDT PLMN List", "Management Based MDT PLMN Modification List"]),
-  ("QoE management", ["QMC Configuration Information"]),
+  ("QoE management", ["QMC Configuration Information", "Source SN to Target SN QMC Information"]),
   ("reporting of application layer measurement when overloaded", ["Assistance Information for QoE Measurement"]),
   ("deactivation of QMC configurations", ["QMC Deactivation"]),
   ("no further NAS PDUs", ["End Indication"]),
   ("partially allowed network slices", ["Partially Allowed NSSAI"]),
   ("characteristics of the UE", ["Masked IMEISV"]),
   ("no UE served by the mobile IAB node", ["Mobile IAB Authorized"]),
+  -- NG-RAN node, mobility (8.4)
+  ("ACL functionality for direct data forwarding", ["Source Transport Layer Address", "Source Node Transport Layer Address"]),
+  ("towards the UE, as specified in TS 33.501", ["NASC"]),
+  ("handover for an IAB node", ["IAB Authorized"]),
+  ("handover for a mobile IAB-node", ["Mobile IAB Authorized"]),
+  ("mobile IAB-MT without PDU sessions", ["No PDU Session Indication"]),
+  ("routing of the HANDOVER REQUEST", ["Target RAN Node ID"]),
+  ("services for which the UE is authorized", ["NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized"]),
+  ("future handover preparations", ["UE History Information from UE"]),
+  ("whether a direct forwarding path is available", ["Source Node ID"]),
+  ("path switch to an indirect path", ["Candidate Relay UE Information List"]),
+  ("MBS area session from which the UE is handed over", ["MBS Area Session ID"]),
+  ("setup of the MBS session resources", ["MBS Service Area"]),
+  ("internal forwarding", ["SgNB UE X2AP ID"]),
+  ("identifying an existing UE", ["UE Context Reference at Source"]),
+  ("allocation of resources for the incoming handover", ["Time Based Handover Information"]),
+  ("DAPS handover for the DRB", ["DAPS Request Information"]),
+  ("forwarding of downlink data accepted for the DRB", ["DL Forwarding UP TNL Information"]),
+  ("forwarding of downlink data accepted for the E-RABs", ["Data Forwarding Response E-RAB List"]),
+  ("forwarding of uplink data accepted for the QoS flows", ["UL Forwarding UP TNL Information"]),
+  ("forwarding of uplink data requested for the DRB", ["UL Forwarding UP TNL Information"]),
+  ("QoS flows that failed to be handed over", ["QoS Flow Failed to Setup List"]),
+  ("forwarding of the associated QoS flows", ["Additional DL Forwarding UP TNL Information"]),
+  ("data forwarding of the MRB", ["DL Forwarding UP TNL Information"]),
+  ("when to stop data forwarding", ["MRB Progress Information"]),
+  ("first downlink packet without a PDCP-SN", ["DL COUNT Value"]),
+  ("COUNT of the first downlink SDU forwarded", ["FIRST DL COUNT Value"]),
+  ("Status Report to the UE", ["Receive Status of UL PDCP SDUs"]),
   ("identification of the logical connection", ["AMF UE NGAP ID", "RAN UE NGAP ID"]),
   -- AMF
   ("rerouted message", ["AMF Set ID"]),
@@ -506,6 +600,8 @@ def purposes : List (String × List String) := [
   ("actions for the RRC state", ["RRC State"]),
   ("authentication of the request", ["UL CP Security Information"]),
   ("immediate transition to RRC IDLE with Suspend", ["Suspend Request Indication"]),
+  ("UE previously served by an E-UTRA cell", ["RedCap Indication", "eRedCap Indication"]),
+  ("target cell and serving PLMN of the UE", ["NPN Access Information"]),
   ("MT communication handling", ["NR Paging Long eDRX Information for RRC INACTIVE"]),
   -- SMF
   ("whether ECN marking or congestion information reporting is active", ["ECN Marking or Congestion Information Reporting Status"]),
@@ -514,21 +610,29 @@ def purposes : List (String × List String) := [
   ("DL transport layer address of the associated QoS flows", ["DL QoS Flow per TNL Information", "Additional DL QoS Flow per TNL Information"]),
   ("DL transport layer address of the associated QoS flows for the redundant transmission", ["Redundant DL QoS Flow per TNL Information", "Additional Redundant DL QoS Flow per TNL Information"]),
   ("security status of the PDU session", ["Security Result"]),
+  ("currently fulfilled QoS parameters set", ["Current QoS Parameters Set Index"]),
+  ("downlink termination point of the associated QoS flows", ["Additional DL NG-U UP TNL Information", "Additional DL QoS Flow per TNL Information"]),
+  ("downlink termination point of the associated QoS flows for the redundant transmission", ["Additional Redundant DL QoS Flow per TNL Information"]),
+  ("forwarding tunnel of the associated QoS flows", ["Additional DL Forwarding UP TNL Information"]),
+  ("termination points of the uplink forwarding tunnels", ["Additional UL Forwarding UP TNL Information"]),
+  ("DL TNL information reused", ["DL NG-U TNL Information Reused"]),
+  ("DL transport layer address for the redundant transmission", ["Redundant DL NG-U TNL Information Reused"]),
   ("release due to a GTP-U Error Indication", ["User Plane Error Indicator"]),
   ("PDU session considered as suspended", ["Suspend Indicator"]),
   -- any node, for another specification
   ("TS 23.216", ["SRVCC Operation Possible"]),
-  ("TS 23.247", ["MBS Support Indicator"]),
+  ("TS 23.247", ["MBS Support Indicator", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List"]),
   ("TS 23.501", ["Network Instance", "TSC Traffic Characteristics", "PDU Set QoS Parameters", "PDU Session Expected UE Activity Behaviour", "Index to RAT/Frequency Selection Priority", "Extended Connected Time", "Enhanced Coverage Restriction",
     "UE Differentiation Information", "CE-mode-B Restricted", "UE Radio Capability ID", "Target NSSAI Information", "Partially Allowed NSSAI", "User Location Information", "LTE-M Indication", "NPN Access Information", "RedCap Indication", "eRedCap Indication",
-    "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "Time Synchronisation Assistance Information", "S-NSSAI", "Allowed NSSAI", "NB-IoT UE Priority", "UE Radio Capability", "UE Radio Capability for Paging", "CN Assisted RAN Parameters Tuning"]),
+    "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "Time Synchronisation Assistance Information", "S-NSSAI", "Allowed NSSAI", "NB-IoT UE Priority", "UE Radio Capability", "UE Radio Capability for Paging", "CN Assisted RAN Parameters Tuning", "Alternative QoS Parameters Set List"]),
   ("TS 23.256", ["A2X PC5 QoS Parameters"]),
   ("TS 23.287", ["PC5 QoS Parameters"]),
   ("TS 23.304", ["5G ProSe PC5 QoS Parameters"]),
-  ("TS 23.502", ["PDU Session Resource List", "User Location Information", "S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information"]),
+  ("TS 23.502", ["PDU Session Resource List", "User Location Information", "S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information", "CN Packet Delay Budget Downlink", "CN Packet Delay Budget Uplink", "Burst Arrival Time Downlink", "Direct Forwarding Path Availability", "RRC Resume Cause", "PDU Session Resource Failed to Setup List", "QoS Flow Accepted List"]),
   ("TS 23.527", ["User Plane Failure Indication Report"]),
   ("TS 29.585", ["Downlink TL Container"]),
-  ("TS 38.300", ["E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information"]),
+  ("TS 38.300", ["E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List"]),
+  ("TS 33.501", ["Security Context", "New Security Context Indicator", "UE Security Capabilities", "Security Indication", "User Plane Security Information", "NAS Security Parameters from NG-RAN"]),
   ("TS 38.304", ["Further Extended UE Identity Index Value"]),
   ("TS 38.401", ["IAB Authorized"])]
 
@@ -551,19 +655,24 @@ def supportable : List (String × List String) := [
     "UE Specific DRX", "MICO Mode Indication", "Expected UE Behaviour", "E-UTRA Paging eDRX Information", "Extended UE Identity Index Value", "UE Radio Capability for Paging", "MICO All PLMN", "NR Paging eDRX Information", "Paging Cause Indication for Voice Service",
     "PEIPS Assistance Information", "Hashed UE Identity Index Value", "CN MT Communication Handling", "LP-WUSPS Assistance Information", "Further Extended UE Identity Index Value", "LP-WUS Disable Indication", "RRC Inactive Transition Report Request",
     "Emergency Fallback Indicator", "Redirection for Voice EPS Fallback", "UE User Plane CIoT Support Indicator", "Time Synchronisation Assistance Information", "Aerial UE Subscription Information", "AMF UE NGAP ID 2", "UE Radio Capability", "NB-IoT UE Priority",
-    "Paging Policy Differentiation", "DL Signalling"]),
-  ("AMF", ["GW Context Release Indication", "Information on Recommended Cells and RAN Nodes for Paging", "Paging Assistance Data for CE Capable UE", "User Location Information", "Suspend Request Indication", "AMF Set ID", "Partially Allowed NSSAI", "CE-mode-B Support Indicator", "LTE-M Indication", "EDT Session", "NPN Access Information", "RedCap Indication", "eRedCap Indication"]),
+    "Paging Policy Differentiation", "DL Signalling",
+    -- 38.413 8.4
+    "Additional Redundant NG-U UP TNL Information", "MBS Session Setup Request List", "Source Transport Layer Address", "Source Node Transport Layer Address", "Alternative QoS Parameters Set List", "CN Packet Delay Budget Downlink", "CN Packet Delay Budget Uplink",
+    "Burst Arrival Time Downlink", "UE History Information from UE", "Source Node ID", "Candidate Relay UE Information List", "Source SN to Target SN QMC Information", "MBS Active Session Information Source to Target List", "No PDU Session Indication", "Target RAN Node ID",
+    "UE History Information", "Direct Forwarding Path Availability", "IAB-MT without PDU session", "Cell CAG Information", "NGAP IE Support Information Request List", "Source AMF GUAMI", "PDU Set based Handling Indicator", "ECN Marking or Congestion Information Reporting Status",
+    "notification of parameters not accepted"]),
+  ("AMF", ["No PDU Session Indication", "IAB-MT without PDU session", "Notify Source NG-RAN Node", "RRC Resume Cause", "GW Context Release Indication", "Information on Recommended Cells and RAN Nodes for Paging", "Paging Assistance Data for CE Capable UE", "User Location Information", "Suspend Request Indication", "AMF Set ID", "Partially Allowed NSSAI", "CE-mode-B Support Indicator", "LTE-M Indication", "EDT Session", "NPN Access Information", "RedCap Indication", "eRedCap Indication"]),
   ("SMF", ["ECN Marking or Congestion Information Reporting Status", "Global RAN Node ID of Secondary NG-RAN Node", "PDU Set based Handling Indicator", "MBS Support Indicator", "User Plane Failure Indication Report",
     "User Plane Error Indicator", "Additional NG-U UP TNL Information", "Additional Redundant NG-U UP TNL Information", "Additional DL QoS Flow per TNL Information", "Redundant DL QoS Flow per TNL Information",
-    "Additional Redundant DL QoS Flow per TNL Information", "Suspend Indicator"])]
+    "Additional Redundant DL QoS Flow per TNL Information", "Suspend Indicator", "DL NG-U TNL Information Reused", "Redundant DL NG-U TNL Information Reused", "MBS Session Setup Request List"])]
 
 /-! ## Actions
 
 What a node does because of a message, or of another act, with `does`: the kind of the node, the action, and the names of the IEs to give as `ie`; no name: no IE. -/
 def actions : List (String × String × List String) := [
   -- INITIAL CONTEXT SETUP REQUEST. The names with NR or EUTRA are written without: "MDT Activation"
-  ("NG-RAN node", "attempts to execute the requested PDU session configuration", ["PDU Session Resource Setup Request List"]),
-  ("NG-RAN node", "behaves as defined in the PDU Session Resource Setup procedure", ["PDU Session Resource Setup Request List"]),
+  ("NG-RAN node", "attempts to execute the requested PDU session configuration", ["PDU Session Resource Setup Request List", "PDU Session Resource Setup List"]),
+  ("NG-RAN node", "behaves as defined in the PDU Session Resource Setup procedure", ["PDU Session Resource Setup Request List", "PDU Session Resource Setup List"]),
   ("NG-RAN node", "stores an initial value for the Next Hop Chaining Count", []),
   ("NG-RAN node", "initiates the requested trace function", ["Trace Activation"]),
   ("NG-RAN node", "initiates the requested trace session and MDT session", ["MDT Activation"]),
@@ -599,7 +708,34 @@ def actions : List (String × String × List String) := [
   ("NG-RAN node", "fails the RRC re-establishment", []),
   ("NG-RAN node", "locally releases the allocated NG resources", []),
   ("AMF", "locally releases the allocated NG resources", []),
-  ("NG-RAN node", "performs RAN Paging for the UE", [])]
+  ("NG-RAN node", "performs RAN Paging for the UE", []),
+  -- handover: the source NG-RAN node
+  ("NG-RAN node", "starts the timer TNGRELOCprep", []),
+  ("NG-RAN node", "stops the timer TNGRELOCprep", []),
+  ("NG-RAN node", "starts the timer TNGRELOCOverall", []),
+  ("NG-RAN node", "initiates data forwarding for the QoS flows", ["QoS Flow to be Forwarded List", "Data Forwarding Response DRB List"]),
+  ("NG-RAN node", "initiates data forwarding of the PDU session split in different tunnels", ["Additional DL Forwarding UP TNL Information"]),
+  ("NG-RAN node", "initiates data forwarding of the PDU session split in different tunnels, with the information received", ["Additional UL Forwarding UP TNL Information"]),
+  ("NG-RAN node", "considers it as a logical error and acts as described in clause 10.4", ["PDU Session Resource Handover List"]),
+  ("NG-RAN node", "considers the Handover Cancellation procedure as successfully terminated", []),
+  ("NG-RAN node", "ignores the message", []),
+  -- the target NG-RAN node
+  ("NG-RAN node", "collects the mandatory information of the UE history for as long as the UE stays in one of its cells", ["UE History Information"]),
+  ("NG-RAN node", "collects the optional information of the UE history for as long as the UE stays in one of its cells", ["UE History Information"]),
+  ("NG-RAN node", "stores the information collected for future handover preparations", ["UE History Information"]),
+  ("NG-RAN node", "assigns the information for direct data forwarding from the appropriate address space", ["Direct Forwarding Path Availability"]),
+  ("NG-RAN node", "ignores the PDU Session Resource Setup List and takes no action to set up PDU sessions", ["No PDU Session Indication"]),
+  ("NG-RAN node", "acts as defined in TS 38.401", ["S-NSSAI"]),
+  -- path switch
+  ("NG-RAN node", "releases the QoS flows of the PDU sessions listed", ["PDU Session Resource Released List"]),
+  ("NG-RAN node", "regards the PDU sessions listed as released", ["PDU Session Resource Released List"]),
+  ("NG-RAN node", "ignores the PDU Session Resource Switched List", ["PDU Session Resource Switched List"]),
+  ("NG-RAN node", "continues to use the old values received from the source NG-RAN node", ["PDU Session Resource Switched List"]),
+  ("AMF", "deactivates the MT communication handling", []),
+  ("AMF", "considers that the UE has no PDU session", ["PDU Session Resource List", "PDU Session Resource to be Switched in Downlink List"]),
+  ("AMF", "ignores the PDU Session Resource List", ["PDU Session Resource List"]),
+  ("AMF", "behaves as specified in TS 23.501 for a UE without PDU session", ["PDU Session Resource List", "PDU Session Resource to be Switched in Downlink List"]),
+  ("AMF", "ignores the PDU Session Resource Admitted List", ["PDU Session Resource Admitted List"])]
 
 /-! ## Events as lines of a capture
 

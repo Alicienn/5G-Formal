@@ -1,6 +1,6 @@
 import FiveG.Ngap.Context
 
-/-! The messages about the UE context (38.413 8.3): when each one is sent, which one answers, and what has to be in it. -/
+/-! The messages about the UE context (38.413 8.3), and what those about its mobility (8.4) share with them: when each one is sent, which one answers, and what has to be in it. -/
 namespace FiveG.Ngap
 
 /-! ## The connection and the kind of the node -/
@@ -97,7 +97,7 @@ def sentOnItsOccasion.watch : Watch sentOnItsOccasion where
     | some s =>
       let u := m.was; let suspended := ((u.sent resumeResponse).filter fun r => has r.message.ies "Suspend Response Indication").isSome || u.sentAt resumeResponse < u.sentAt suspendResponse
       let known : Option Bool := if s.message.name == releaseRequest then some (u.connectionBetween s.source s.target).isSome
-        else if s.message.name == inactiveReport then if u.reports > 0 || u.transition.isSome then some (u.transition.any fun (a, b) => a == "Inactive" || b == "Inactive") else none
+        else if s.message.name == inactiveReport then if u.atOnce && u.reports == 0 then none else if u.reports > 0 || u.transition.isSome then some (u.transition.any fun (a, b) => a == "Inactive" || b == "Inactive") else none
         else if s.message.name == resumeRequest then if u.sentAt suspendResponse == 0 && u.sentAt resumeResponse == 0 then none else some suspended
         else if s.message.name == mtRequest then u.rrc.map (· == "Inactive")
         else if s.message.name == ranPaging then (u.act "has downlink signalling").map (·.2.yes) else none
@@ -131,8 +131,8 @@ def setupHasWhatIsDue.watch : Watch setupHasWhatIsDue where
       [⟨(m.was.act "has available" none none rfsp).bind (·.2.ies.head?), get i rfsp, has i setup.list, has i "UE Aggregate Maximum Bit Rate"⟩]
     | none => []
 
-/-- An MDT Configuration IE for an NG-RAN node, and which of its two IEs are in it.
-From: 38.413 8.3.1.2 -/
+/-- An MDT Configuration IE for an NG-RAN node, in an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST, and which of its two IEs are in it.
+From: 38.413 8.3.1.2, 38.413 8.4.2.2 -/
 structure MdtForNode where
   ngEnb : Bool
   forNr : Bool
@@ -141,7 +141,7 @@ deriving DecidableEq
 
 /-- For a gNB at least the MDT Configuration-NR IE is present, for an ng-eNB at least the MDT Configuration-EUTRA IE. -/
 abbrev mdtConfigurationFitsNode : Rule MdtForNode where
-  sources := [⟨"38.413", "8.3.1.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := True
@@ -151,7 +151,7 @@ abbrev mdtConfigurationFitsNode : Rule MdtForNode where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mdtConfigurationFitsNode.watch : Watch mdtConfigurationFitsNode where
-  read := observe fun m => match m.sending contextSetup.request with
+  read := observe fun m => [contextSetup.request, handoverRequest].flatMap fun x => match m.sending x with
     | some s => ((get (partsIn s.message.ies "Trace Activation") "MDT Configuration").map fun c => ⟨(m.node s.target).kind == "ng-eNB", has c.parts "MDT Configuration-NR", has c.parts "MDT Configuration-EUTRA"⟩).toList
     | none => []
 
@@ -177,9 +177,10 @@ def coreIsPreparedForData.watch : Watch coreIsPreparedForData where
     | some (q, _) => each (q.message.sessionsIn setup.list).eraseDups fun s => (m.was.says q.number "is prepared for user data" (some s)).map fun b => ⟨b⟩
     | none => []
 
-/-- The algorithms of one kind, `"ciphering"` or `"integrity protection"`, that a UE supports according to the UE Security Capabilities IE of an INITIAL CONTEXT SETUP REQUEST, those that the NG-RAN node allows, and the message with which it answers.
-From: 38.413 8.3.1.4 -/
+/-- The algorithms of one kind, `"ciphering"` or `"integrity protection"`, that a UE supports according to the UE Security Capabilities IE of an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST, those that the NG-RAN node allows, and the message with which it answers.
+From: 38.413 8.3.1.4, 38.413 8.4.2.4 -/
 structure AlgorithmsMet where
+  request : String
   kind : String
   supported : List String
   allowed : List String
@@ -193,45 +194,46 @@ def algorithmsIn (name : String) (o : List UInt8) : List String := [(1, 128), (2
 def supportedAlgorithms (m : Message) (kind : String) : List String := let c := partsIn m.ies "UE Security Capabilities"
   (if kind == "ciphering" then [("NR Encryption Algorithms", "NEA"), ("E-UTRA Encryption Algorithms", "EEA")] else [("NR Integrity Protection Algorithms", "NIA"), ("E-UTRA Integrity Protection Algorithms", "EIA")]).flatMap fun (ie, name) => algorithmsIn name ((octetsIn c ie).getD [])
 
-/-- If neither the supported algorithms nor the null ones, which every UE supports, match an allowed one, the NG-RAN node rejects the procedure with the INITIAL CONTEXT SETUP FAILURE. -/
+/-- If neither the supported algorithms nor the null ones, which every UE supports, match an allowed one, the NG-RAN node rejects the procedure with the INITIAL CONTEXT SETUP FAILURE, or the HANDOVER FAILURE. -/
 abbrev noCommonAlgorithmFails : Rule AlgorithmsMet where
-  sources := [⟨"38.413", "8.3.1.4"⟩]
+  sources := [⟨"38.413", "8.3.1.4"⟩, ⟨"38.413", "8.4.2.4"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := ∀ a ∈ x.allowed, a ∉ x.supported ∧ a ∉ nullAlgorithms x.kind
-  demands x := x.answer = contextSetupFailed.response
-  respected := ⟨"ciphering", ["NEA1"], ["NEA2"], contextSetupFailed.response⟩
-  broken := ⟨"integrity protection", [], ["NIA1", "NIA2"], contextSetup.response⟩
+  applies x := x.request ∈ ["INITIAL CONTEXT SETUP REQUEST", "HANDOVER REQUEST"] ∧ ∀ a ∈ x.allowed, a ∉ x.supported ∧ a ∉ nullAlgorithms x.kind
+  demands x := x.answer = if x.request = "HANDOVER REQUEST" then "HANDOVER FAILURE" else "INITIAL CONTEXT SETUP FAILURE"
+  respected := ⟨contextSetup.request, "ciphering", ["NEA1"], ["NEA2"], contextSetupFailed.response⟩
+  broken := ⟨contextSetup.request, "integrity protection", [], ["NIA1", "NIA2"], contextSetup.response⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noCommonAlgorithmFails.watch : Watch noCommonAlgorithmFails where
-  read := observe fun m => [contextSetup.response, contextSetupFailed.response].flatMap fun r => match m.sending r, m.was.waiting contextSetup.request contextSetup.answers with
-    | some _, some q => each ["ciphering", "integrity protection"] fun kind => (m.was.act "allows algorithms" none none kind).map fun (_, a) => ⟨kind, supportedAlgorithms q.message kind, a.ies.filterMap (·.word?), r⟩
+  read := observe fun m => [contextSetup, handover].flatMap fun p => p.answers.flatMap fun r => match m.sending r, m.was.pending p with
+    | some _, some q => each ["ciphering", "integrity protection"] fun kind => ((m.was.act "allows algorithms" none none kind).filter fun (k, _) => p == contextSetup || q.number < k).map fun (_, a) => ⟨p.request, kind, supportedAlgorithms q.message kind, a.ies.filterMap (·.word?), r⟩
     | _, _ => []
 
 /-! ## Which message answers a request -/
 
-/-- The answer to a request about the UE context. `able`: the receiver can do what is asked, and decides to: see `Act.succeeds`.
-From: 38.413 8.3.1.2, 38.413 8.3.1.3, 38.413 8.3.4.2, 38.413 8.3.4.3, 38.413 8.3.11.2, 38.413 8.3.11.3, 38.413 8.3.12.2, 38.413 8.3.12.3, 38.413 8.3.13.2, 38.413 8.3.13.3 -/
+/-- The answer to a request about the UE context or its mobility. `able`: the receiver can do what is asked, and decides to: see `Act.succeeds`.
+From: 38.413 8.4.1.2, 38.413 8.4.1.3, 38.413 8.4.2.2, 38.413 8.4.2.3, 38.413 8.4.4.2, 38.413 8.4.4.3, 38.413 8.3.1.2, 38.413 8.3.1.3, 38.413 8.3.4.2, 38.413 8.3.4.3, 38.413 8.3.11.2, 38.413 8.3.11.3, 38.413 8.3.12.2, 38.413 8.3.12.3, 38.413 8.3.13.2, 38.413 8.3.13.3 -/
 structure ContextAnswer where
   request : String
   able : Bool
   answer : String
 deriving DecidableEq
 
-/-- The receiver answers with the RESPONSE if it can do what is asked, and with the FAILURE if it cannot, or for a suspension decides not to. -/
+/-- The receiver answers with the RESPONSE if it can do what is asked, and with the FAILURE if it cannot, or for a suspension decides not to. For a HANDOVER REQUIRED, a HANDOVER REQUEST and a PATH SWITCH REQUEST these are the HANDOVER COMMAND or the HANDOVER PREPARATION FAILURE, the HANDOVER REQUEST ACKNOWLEDGE or the HANDOVER FAILURE, and the PATH SWITCH REQUEST ACKNOWLEDGE or the PATH SWITCH REQUEST FAILURE. -/
 abbrev answersWithTheOutcome : Rule ContextAnswer where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩,
+    ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
-  applies x := x.request ∈ [contextSetup.request, modifyContext, suspendRequest, resumeRequest, mtRequest]
-  demands x := x.answer ∈ (contextProcedures.filter (·.1 == x.request)).map fun (_, ok, failed) => if x.able = true then ok else failed.getD ""
+  applies x := x.request ∈ [contextSetup.request, modifyContext, suspendRequest, resumeRequest, mtRequest, handoverRequired, handoverRequest, pathSwitchRequest]
+  demands x := x.answer ∈ ((contextProcedures ++ mobilityProcedures).filter (·.1 == x.request)).map fun (_, ok, failed) => if x.able = true then ok else failed.getD ""
   respected := ⟨modifyContext, true, contextModified⟩
   broken := ⟨resumeRequest, false, resumeResponse⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def answersWithTheOutcome.watch : Watch answersWithTheOutcome where
-  read := observe fun m => contextProcedures.flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).bind fun _ => (m.was.waiting request (ok :: failed.toList)).bind fun q =>
+  read := observe fun m => (contextProcedures ++ mobilityProcedures).flatMap fun (request, ok, failed) => each (ok :: failed.toList) fun r => (m.sending r).bind fun _ => (m.was.waiting request (ok :: failed.toList)).bind fun q =>
     (m.was.says q.number "can do what is asked" none none request).map fun b => ⟨request, b, r⟩
 
 /-! ## Release -/
@@ -310,9 +312,10 @@ def servesReturnedUe.watch : Watch servesReturnedUe where
 
 /-! ## The RRC state -/
 
-/-- The UE has gone from one RRC state to another. `request`: the last RRC Inactive Transition Report Request that the NG-RAN node received; `supported`: it supports this IE; `inactive`: the UE was in RRC_INACTIVE state when the request came; `reports`: how many reports it has sent since. `reported`: the RRC State of the RRC INACTIVE TRANSITION REPORT sent for this change.
-From: 38.413 8.3.1.2, 38.413 8.3.4.2, 38.413 8.3.5.1, 38.413 8.3.5.2 -/
+/-- The UE has gone from one RRC state to another. `atOnce`: the request came with a PATH SWITCH REQUEST ACKNOWLEDGE, which asks for one report at once, before this one. `request`: the last RRC Inactive Transition Report Request that the NG-RAN node received; `supported`: it supports this IE; `inactive`: the UE was in RRC_INACTIVE state when the request came; `reports`: how many reports it has sent since. `reported`: the RRC State of the RRC INACTIVE TRANSITION REPORT sent for this change.
+From: 38.413 8.3.1.2, 38.413 8.3.4.2, 38.413 8.3.5.1, 38.413 8.3.5.2, 38.413 8.4.2.2, 38.413 8.4.4.2 -/
 structure StateChange where
+  atOnce : Bool
   request : String
   supported : Bool
   inactive : Bool
@@ -322,51 +325,77 @@ structure StateChange where
   reported : Option String
 deriving DecidableEq
 
-/-- With "Subsequent state transition report", the NG-RAN node reports each time that the UE enters or leaves RRC_INACTIVE state; with "Single RRC connected state report", if the UE is in RRC_INACTIVE state, once, when it goes to RRC_CONNECTED. The report gives the RRC state of the UE; the RRC State IE has no value for a UE that is in RRC_IDLE. -/
+/-- With "Subsequent state transition report", the NG-RAN node reports each time that the UE enters or leaves RRC_INACTIVE state; with "Single RRC connected state report", if the UE is in RRC_INACTIVE state, once, when it goes to RRC_CONNECTED, beyond the report that a PATH SWITCH REQUEST ACKNOWLEDGE asks for at once. The report gives the RRC state of the UE; the RRC State IE has no value for a UE that is in RRC_IDLE. -/
 abbrev reportsRrcTransitions : Rule StateChange where
-  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.1"⟩, ⟨"38.413", "8.3.5.2"⟩]
+  sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.1"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.supported = true ∧ ((x.request = "Subsequent state transition report" ∧ x.old ≠ x.new ∧ (x.old = "Inactive" ∨ x.new = "Inactive")) ∨ (x.request = "Single RRC connected state report" ∧ x.inactive = true ∧ x.reports = 0 ∧ x.old = "Inactive" ∧ x.new = "Connected"))
+  applies x := x.supported = true ∧ ((x.request = "Subsequent state transition report" ∧ x.old ≠ x.new ∧ (x.old = "Inactive" ∨ x.new = "Inactive")) ∨ (x.request = "Single RRC connected state report" ∧ x.inactive = true ∧ x.reports < (if x.atOnce = true then 2 else 1) ∧ x.old = "Inactive" ∧ x.new = "Connected"))
   demands x := x.reported ≠ none ∧ (x.new ≠ "Idle" → x.reported = some x.new)
-  respected := ⟨"Subsequent state transition report", true, false, 2, "Connected", "Inactive", some "Inactive"⟩
-  broken := ⟨"Single RRC connected state report", true, true, 0, "Inactive", "Connected", none⟩
+  respected := ⟨false, "Subsequent state transition report", true, false, 2, "Connected", "Inactive", some "Inactive"⟩
+  broken := ⟨false, "Single RRC connected state report", true, true, 0, "Inactive", "Connected", none⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reportsRrcTransitions.watch : Watch reportsRrcTransitions where
   read := observe fun m => let of (n : String) (r : Option String) : List StateChange := let request := "RRC Inactive Transition Report Request"
-      match m.was.transition, wordIn m.was.kept request with | some (a, b), some q => [⟨q, m.supports n request, m.was.inactiveThen, m.was.reports, a, b, r⟩] | _, _ => []
+      match m.was.transition, wordIn m.was.kept request with | some (a, b), some q => [⟨m.was.atOnce, q, m.supports n request, m.was.inactiveThen, m.was.reports, a, b, r⟩] | _, _ => []
     match m.sending inactiveReport, m.telling "settled" with
     | some s, _ => of s.source (wordIn s.message.ies "RRC State")
     | _, some (n, _) => if (m.node n).isRan then of n none else []
     | _, _ => []
 
 /-- Whether the NG-RAN node sends one more RRC INACTIVE TRANSITION REPORT: when it does, or once it has had the time that it needs. The other fields are those of `StateChange`.
-From: 38.413 8.3.4.2 -/
+From: 38.413 8.3.4.2, 38.413 8.4.4.2 -/
 structure FurtherReport where
+  atOnce : Bool
+  inactive : Bool
   request : String
   supported : Bool
   reports : Nat
   sent : Bool
 deriving DecidableEq
 
-/-- After "Cancel report" the NG-RAN node stops reporting; for "Single RRC connected state report" it sends one report and no other. -/
+/-- After "Cancel report" the NG-RAN node stops reporting; for "Single RRC connected state report" it sends one report and no other; if a PATH SWITCH REQUEST ACKNOWLEDGE asked for it while the UE was in RRC_INACTIVE state, one at once and one more. -/
 abbrev stopsReporting : Rule FurtherReport where
-  sources := [⟨"38.413", "8.3.4.2"⟩]
+  sources := [⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := x.supported = true ∧ (x.request = "Cancel report" ∨ (x.request = "Single RRC connected state report" ∧ x.reports > 0))
+  applies x := x.supported = true ∧ (x.request = "Cancel report" ∨ (x.request = "Single RRC connected state report" ∧ (if x.atOnce = true ∧ x.inactive = true then 1 else 0) < x.reports))
   demands x := x.sent = false
-  respected := ⟨"Cancel report", true, 0, false⟩
-  broken := ⟨"Single RRC connected state report", true, 1, true⟩
+  respected := ⟨false, false, "Cancel report", true, 0, false⟩
+  broken := ⟨false, false, "Single RRC connected state report", true, 1, true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def stopsReporting.watch : Watch stopsReporting where
-  read := observe fun m => let of (n : String) (b : Bool) : List FurtherReport := let request := "RRC Inactive Transition Report Request"; ((wordIn m.was.kept request).map fun q => ⟨q, m.supports n request, m.was.reports, b⟩).toList
+  read := observe fun m => let of (n : String) (b : Bool) : List FurtherReport := let request := "RRC Inactive Transition Report Request"; ((wordIn m.was.kept request).map fun q => ⟨m.was.atOnce, m.was.inactiveThen, q, m.supports n request, m.was.reports, b⟩).toList
     match m.sending inactiveReport, m.telling "settled" with
     | some s, _ => of s.source true
     | _, some (n, _) => if (m.node n).isRan then of n false else []
     | _, _ => []
+
+/-- A PATH SWITCH REQUEST ACKNOWLEDGE had the RRC Inactive Transition Report Request IE, and the NG-RAN node has had the time that it needs. `request`: its value. `reported`: the node has sent an RRC INACTIVE TRANSITION REPORT since.
+From: 38.413 8.4.4.2 -/
+structure ReportAtOnce where
+  request : String
+  supported : Bool
+  reported : Bool
+deriving DecidableEq
+
+/-- With both "Single RRC connected state report" and "Subsequent state transition report", the NG-RAN node sends one report of the RRC state of the UE, without waiting for a transition, whether the UE is in RRC_CONNECTED or in RRC_INACTIVE state. -/
+abbrev reportsStateAfterPathSwitch : Rule ReportAtOnce where
+  sources := [⟨"38.413", "8.4.4.2"⟩]
+  strength := .must
+  actors := ["NG-RAN node"]
+  applies x := x.supported = true ∧ x.request ∈ ["Single RRC connected state report", "Subsequent state transition report"]
+  demands x := x.reported = true
+  respected := ⟨"Single RRC connected state report", true, true⟩
+  broken := ⟨"Subsequent state transition report", true, false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def reportsStateAfterPathSwitch.watch : Watch reportsStateAfterPathSwitch where
+  read := observe fun m => match m.telling "settled" with
+    | some (n, _) => let request := "RRC Inactive Transition Report Request"; if !(m.node n).isRan || !m.was.atOnce then [] else ((wordIn m.was.kept request).map fun q => ⟨q, m.supports n request, m.was.reports > 0⟩).toList
+    | none => []
 
 /-- What a UE CONTEXT MODIFICATION RESPONSE reports, when the request had the RRC Inactive Transition Report Request IE. `supported`: the NG-RAN node supports this IE.
 From: 38.413 8.3.4.2 -/
@@ -402,7 +431,7 @@ deriving DecidableEq
 
 /-- The RRC State IE is the current RRC state of the UE, if this is one of its values. -/
 abbrev reportsTheCurrentState : Rule StateReported where
-  sources := [⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.10"⟩, ⟨"38.413", "9.3.1.92"⟩]
+  sources := [⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.10"⟩, ⟨"38.413", "9.3.1.92"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.message ∈ [contextModified, inactiveReport] ∧ x.actual ∈ ["Inactive", "Connected"]
@@ -523,11 +552,11 @@ abbrev releasesTheOldConnection : Rule OldConnection where
 def releasesTheOldConnection.watch : Watch releasesTheOldConnection where
   read := observe fun m => match m.telling "settled", m.was.sent ranRelocation, m.was.act "authenticates the UE" with
     | some (n, _), some q, some (_, a) => let released := (m.was.sent releaseCommand).any fun s => s.target != q.source && q.number < s.number
-      if n == q.target && (released || m.was.oldConnection.isSome) then [⟨a.yes, released⟩] else []
+      if n == q.target && m.was.relocatedTo.all (· == q.source) && (released || m.was.oldConnection.isSome) then [⟨a.yes, released⟩] else []
     | _, _, _ => []
 
 /-- Another procedure that a node may start. `procedure`: its first message. `occasion`: it is the case for it. INITIAL CONTEXT SETUP REQUEST: a signalling only connection, whose INITIAL UE MESSAGE had no UE Context Request IE. MT COMMUNICATION HANDLING REQUEST: the NG-RAN node supports and has stored the CN MT Communication Handling IE. AMF CP RELOCATION INDICATION: the AMF has authenticated the UE after a RAN CP RELOCATION INDICATION and has not yet released its connection in the old node. NAS NON DELIVERY INDICATION: the node has received an AMF CP RELOCATION INDICATION, and NAS PDUs before it.
-From: 38.413 8.3.1.1, 38.413 8.3.1.2, 38.413 8.3.4.2, 38.413 8.3.7.2, 38.413 8.3.8.2 -/
+From: 38.413 8.3.1.1, 38.413 8.3.1.2, 38.413 8.3.4.2, 38.413 8.3.7.2, 38.413 8.3.8.2, 38.413 8.4.2.2, 38.413 8.4.4.2 -/
 structure ProcedureStarted where
   procedure : String
   occasion : Bool
@@ -536,7 +565,7 @@ deriving DecidableEq
 
 /-- In each of these cases the node may initiate the procedure. -/
 abbrev mayStartProcedure : Rule ProcedureStarted where
-  sources := [⟨"38.413", "8.3.1.1"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.7.2"⟩, ⟨"38.413", "8.3.8.2"⟩]
+  sources := [⟨"38.413", "8.3.1.1"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.7.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .may
   actors := ["AMF", "NG-RAN node"]
   applies x := x.procedure ∈ [contextSetup.request, mtRequest, amfRelocation, nonDelivery] ∧ x.occasion = true
@@ -550,7 +579,7 @@ def mayStartProcedure.watch : Watch mayStartProcedure where
     | none => []
     | some s => let u := m.was; let name := s.message.name; let ie := "CN MT Communication Handling"
       if name == contextSetup.request then [⟨name, (u.sent initialUe).any (fun i => !has i.message.ies "UE Context Request") && !has s.message.ies setup.list, true⟩]
-      else if name == mtRequest then [⟨name, m.supports s.source ie && [contextSetup.request, modifyContext].any fun x => (u.sent x).any fun r => has (partsIn r.message.ies "Core Network Assistance Information for RRC INACTIVE") ie, true⟩]
+      else if name == mtRequest then [⟨name, m.supports s.source ie && [contextSetup.request, modifyContext, handoverRequest, pathSwitchAcknowledge].any fun x => (u.sent x).any fun r => r.target == s.source && has (partsIn r.message.ies "Core Network Assistance Information for RRC INACTIVE") ie, true⟩]
       else if name == amfRelocation then [⟨name, (u.act "authenticates the UE").any (·.2.yes) && u.oldConnection.isSome && u.relocatedTo.any (· != s.target) && u.sentAt releaseCommand < u.sentAt ranRelocation + 1, true⟩]
       else if name == nonDelivery then [⟨name, (u.sent amfRelocation).any (·.target == s.source) && !u.down.isEmpty, true⟩] else []
 

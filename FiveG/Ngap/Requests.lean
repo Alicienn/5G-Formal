@@ -561,8 +561,8 @@ def rejectsImpossibleProtection.watch : Watch rejectsImpossibleProtection where
           some ⟨kind, (m.node r.source).kind == "ng-eNB", (setup.refused r.message s).isSome && (setup.answered r.message s).isNone, wordIn ((setup.refused r.message s).getD []) "Cause"⟩ else none
     | none => []
 
-/-- What the setup response transfer says of a protection. `performed`: what the node does.
-From: 38.413 8.2.1.2, 38.413 9.3.1.59 -/
+/-- What the setup response transfer, or the Handover Request Acknowledge Transfer, says of a protection. `performed`: what the node does.
+From: 38.413 8.2.1.2, 38.413 8.4.2.2, 38.413 9.3.1.59 -/
 structure ProtectionReport where
   kind : String
   indication : String
@@ -570,9 +570,9 @@ structure ProtectionReport where
   result : Option String
 deriving DecidableEq
 
-/-- "preferred": the response says whether the protection is performed. -/
+/-- "preferred": the response says whether the protection is performed; this is the security result of the PDU session. -/
 abbrev notifiesPreferredProtection : Rule ProtectionReport where
-  sources := [⟨"38.413", "8.2.1.2"⟩]
+  sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := x.indication = "preferred"
@@ -582,9 +582,9 @@ abbrev notifiesPreferredProtection : Rule ProtectionReport where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def notifiesPreferredProtection.watch : Watch notifiesPreferredProtection where
-  read := observe fun m => match m.answer setup with
-    | some (q, r) => (r.message.sessionsIn setup.okList).flatMap fun s => each protections fun (kind, ie, result) => (wordIn (partsIn (setup.asked q.message s) "Security Indication") ie).bind fun w =>
-        (m.was.since q.number "protects" (some s) none kind).map fun a => ⟨kind, w, a.yes, wordIn (partsIn ((setup.answered r.message s).getD []) "Security Result") result⟩
+  read := observe fun m => [setup, handover].flatMap fun p => match m.answer p with
+    | some (q, r) => (r.message.sessionsIn p.okList).flatMap fun s => each protections fun (kind, ie, result) => (wordIn (partsIn (p.asked q.message s) "Security Indication") ie).bind fun w =>
+        (m.was.since q.number "protects" (some s) none kind).map fun a => ⟨kind, w, a.yes, wordIn (partsIn ((p.answered r.message s).getD []) "Security Result") result⟩
     | none => []
 
 /-- An ng-eNB that received a Security Indication IE in a setup request, and whether it behaves as TS 33.501 specifies.
