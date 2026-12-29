@@ -1447,6 +1447,802 @@
   "why": ""
  },
  {
+  "id": "24.501/64",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.4.1"
+  ],
+  "problem": "In the list of parameters sent over 3GPP access only, item n) is missing and item m) ends with a full stop although the list goes on with o), p) and q).",
+  "quotes": [
+   [
+    "24.501 5.4.4.1",
+    "RAN timing synchronization."
+   ]
+  ],
+  "reading": "The rules take every item of the list, o) to q) included, as sent over 3GPP access only.",
+  "rules": [
+   "FiveG.Nas.managesParameters"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The list in 5.4.4.1 runs a) to m), then o), p), q), and m) is closed by a full stop."
+ },
+ {
+  "id": "24.501/65",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.4.4.1"
+  ],
+  "problem": "The lists of parameters managed per access and managed in common do not match. The alternative NSSAI is per access only when the UE is registered to different PLMNs or SNPNs over the two accesses, and is in neither list when it is registered to the same one; the disaster condition parameters are common when the network is the same, and in neither list when it differs.",
+  "quotes": [
+   [
+    "24.501 5.4.4.1",
+    "the following parameters are managed commonly and sent over 3GPP access or non-3GPP access"
+   ]
+  ],
+  "reading": "The rules follow the two lists as written and say nothing of the parameters missing from one of them.",
+  "rules": [
+   "FiveG.Nas.managesParameters"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In 5.4.4.1 the alternative NSSAI appears only under item c) of the per-access list, and the list of PLMNs for disaster condition and the two wait ranges only in the common list, so each has one of the two situations unaddressed."
+ },
+ {
+  "id": "24.501/66",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.4.4.2",
+   "24.501 5.4.4.1"
+  ],
+  "problem": "The AMF must put in the CONFIGURATION UPDATE COMMAND at least one parameter of a closed list, or request a registration. The RAN timing synchronization IE, which 5.4.4.1 supports without registration and which the AMF may send to ask for a reconnection, is not in that list, so a command carrying only this IE seems not allowed.",
+  "quotes": [
+   [
+    "24.501 5.4.4.2",
+    "The AMF shall in the CONFIGURATION UPDATE COMMAND message either:"
+   ]
+  ],
+  "reading": "commandHasContent leaves out messages with the RAN timing synchronization IE.",
+  "rules": [
+   "FiveG.Nas.commandHasContent"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "List a) of 5.4.4.2 has no RAN timing synchronization, while 5.4.4.1 lists it among parameters needing no registration and 5.4.4.2 lets the AMF include it; the Additional configuration indication, also missing, only ever comes with registration requested, so its absence does no harm."
+ },
+ {
+  "id": "24.501/67",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.4.2",
+   "24.501 5.4.4.3"
+  ],
+  "problem": "Acknowledgement must be requested for all parameters except when only NITZ information is included. For a command that carries no parameter at all and only asks for a registration, it is not said whether acknowledgement is required, although the UE's later steps wait for the completion of the procedure.",
+  "quotes": [
+   [
+    "24.501 5.4.4.2",
+    "Acknowledgement shall be requested for all parameters except when only NITZ information is included."
+   ]
+  ],
+  "reading": "asksForAcknowledgement requires acknowledgement when the message has a parameter other than NITZ information, and nothing otherwise.",
+  "rules": [
+   "FiveG.Nas.asksForAcknowledgement"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.4.4.2 ties the acknowledgement to parameters, and case a) of 5.4.4.3 provides for a command with registration requested and no other information element, for which neither the rule nor its exception speaks."
+ },
+ {
+  "id": "24.501/68",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.4.2",
+   "24.501 8.2.19.35"
+  ],
+  "problem": "The paragraph on access identities opens with the need to tell the UE whether access identity 1 is valid, yet its item 2) sets the MCS indicator, which is about access identity 2. It is unclear when item 2) applies, and which item the AMF follows for a UE that supports both updates. Items 1)a) and 2)a) say the AMF informs or indicates, without shall.",
+  "quotes": [
+   [
+    "24.501 5.4.4.2",
+    "the AMF needs to inform the UE that the use of access identity 1"
+   ],
+   [
+    "24.501 5.4.4.2",
+    "if the UE supports MCS indicator update via the UE configuration update procedure, the AMF:"
+   ]
+  ],
+  "reading": "tellsStatus reads the paragraph as covering access identity 1 for the MPS indicator and access identity 2 for the MCS indicator, with registration requested as the alternative.",
+  "rules": [
+   "FiveG.Nas.tellsStatus",
+   "FiveG.Nas.requestsRegistration"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The condition of the paragraph in 5.4.4.2 names only access identity 1, while item 2) speaks of \"Access identity 2 valid\", and the verbs of 1)a) and 2)a) are plain indicative."
+ },
+ {
+  "id": "24.501/69",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.4.2",
+   "24.501 5.5.1.2.4",
+   "24.501 5.5.1.3.4",
+   "23.501 5.15.12.1"
+  ],
+  "problem": "For a UE that does not support NSSRG, the configured NSSAI must include one or more S-NSSAIs each sharing all the NSSRG values of the default S-NSSAIs. Read literally, this only asks for at least one such S-NSSAI and lets the others have any NSSRG; 23.501 shows that every S-NSSAI sent must share them.",
+  "quotes": [
+   [
+    "24.501 5.4.4.2",
+    "the configured NSSAI shall include one or more S-NSSAIs each of which is associated"
+   ]
+  ],
+  "reading": "fitsItsContent requires every S-NSSAI of the configured NSSAI to have all the NSSRG values of the default ones.",
+  "rules": [
+   "FiveG.Nas.fitsItsContent"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The same words are in 5.4.4.2, 5.5.1.2.4 and 5.5.1.3.4; only 23.501 5.15.12.1 says the HPLMN sends only S-NSSAIs sharing all the NSSRGs of the default ones, so the 24.501 sentence allows two readings."
+ },
+ {
+  "id": "24.501/70",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.4.4.3"
+  ],
+  "problem": "When registration is requested, case a) covers a command with a new partially allowed NSSAI: the UE registers after the release of the connection. Cases b), c) and d) exclude a new allowed NSSAI, configured NSSAI, NSSRG information and subscription change, but not a new partially allowed NSSAI, and ask for the registration over the existing connection. A command with, say, a MICO indication and a new partially allowed NSSAI falls under both.",
+  "quotes": [
+   [
+    "24.501 5.4.4.3",
+    "a new allowed NSSAI, a new partially allowed NSSAI, a new configured NSSAI"
+   ],
+   [
+    "24.501 5.4.4.3",
+    "a MICO indication is included without a new allowed NSSAI, a new configured NSSAI"
+   ]
+  ],
+  "reading": "registersOnceReleased and registersWithoutRelease both apply to such a command, and the clash is proved.",
+  "rules": [
+   "FiveG.Nas.registersOnceReleased",
+   "FiveG.Nas.registersWithoutRelease"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Case a) of the registration-requested list of 5.4.4.3 names the partially allowed NSSAI, while the exclusion lists of b), c) 2) and d) 2) leave it out."
+ },
+ {
+  "id": "24.501/71",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.4.4.4",
+   "24.501 5.4.4.3"
+  ],
+  "problem": "When registration is requested, the UE waits for the release of the N1 NAS signalling connection before registering if the command had a new partially allowed NSSAI or new NSSRG information. The AMF is told to release the connection only for an allowed NSSAI, a configured NSSAI, a subscription change or no other parameter, so for those two the UE may wait for a release that nothing requires.",
+  "quotes": [
+   [
+    "24.501 5.4.4.4",
+    "an allowed NSSAI, a configured NSSAI or both;"
+   ]
+  ],
+  "reading": "releasesAfterUpdate releases only in the cases of 5.4.4.4, while registersOnceReleased also waits for a partially allowed NSSAI or NSSRG information.",
+  "rules": [
+   "FiveG.Nas.releasesAfterUpdate",
+   "FiveG.Nas.registersOnceReleased"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/72",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.4.3"
+  ],
+  "problem": "Case b) of the registration-requested list asks for a periodic registration procedure for mobility and registration update, swapping the words of the usual name, the registration procedure for mobility and periodic registration update.",
+  "quotes": [
+   [
+    "24.501 5.4.4.3",
+    "start a periodic registration procedure for mobility and registration update"
+   ]
+  ],
+  "reading": "The rules take it as the registration procedure for mobility and periodic registration update.",
+  "rules": [
+   "FiveG.Nas.registersOverExisting"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Case b) in 5.4.4.3 has the swapped name, while cases a), c) and d) and 5.5.1.3 use the usual one."
+ },
+ {
+  "id": "24.501/73",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.4.3"
+  ],
+  "problem": "Several requirements on the UE are written in the plain present without shall: it considers new NITZ information as valid, passes the service-level-AA container to the upper layer, and its NAS layer informs the lower layers of the MBSR authorization.",
+  "quotes": [
+   [
+    "24.501 5.4.4.3",
+    "the UE considers the new NITZ information as valid"
+   ],
+   [
+    "24.501 5.4.4.3",
+    "the UE passes it to the upper layer."
+   ]
+  ],
+  "reading": "The rules take these sentences as requirements.",
+  "rules": [
+   "FiveG.Nas.considersReceivedValid",
+   "FiveG.Nas.tellsUpperLayers",
+   "FiveG.Nas.tellsLowerLayers"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The three sentences of 5.4.4.3 lack shall, while their neighbours, such as the second half of the NITZ sentence, use it."
+ },
+ {
+  "id": "24.501/74",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.4.3"
+  ],
+  "problem": "The UE gives the 5G-GUTI to the lower layer of 3GPP access when the command comes over non-3GPP access and it is registered to the same PLMN over both accesses, whether or not the command carried a new 5G-GUTI.",
+  "quotes": [
+   [
+    "24.501 5.4.4.3",
+    "The UE shall provide the 5G-GUTI to the lower layer of 3GPP access"
+   ]
+  ],
+  "reading": "tellsLowerLayers provides the 5G-GUTI on every such command.",
+  "rules": [
+   "FiveG.Nas.tellsLowerLayers"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The sentence in 5.4.4.3 follows the one saying the old 5G-GUTI stays valid when no new one is received, so it gives the valid 5G-GUTI in both cases; that is redundant at worst, not two behaviours."
+ },
+ {
+  "id": "24.501/75",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.4.3"
+  ],
+  "problem": "Two typing slips in the validity of the MPS and MCS indicators: \"non-equivalentSNPN\" lacks a space, twice.",
+  "quotes": [
+   [
+    "24.501 5.4.4.3",
+    "selects a non-equivalentSNPN"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/76",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.4.4.5",
+   "24.501 5.5.2.2.6"
+  ],
+  "problem": "When the UE has sent a DEREGISTRATION REQUEST for one access and then receives a CONFIGURATION UPDATE COMMAND over the other access, the configuration update clause has it go on with both procedures, while the de-registration clause has it ignore the command, with or without switch off.",
+  "quotes": [
+   [
+    "24.501 5.4.4.5",
+    "Otherwise, the UE shall proceed with both the procedures."
+   ],
+   [
+    "24.501 5.5.2.2.6",
+    "the UE shall ignore the CONFIGURATION UPDATE COMMAND message and proceed with the de-registration procedure"
+   ]
+  ],
+  "reading": "doesNotIgnoreUpdate clashes with ignoresConfigurationUpdate and with ignoresCommonWhileSwitchingOff; both clashes are proved.",
+  "rules": [
+   "FiveG.Nas.doesNotIgnoreUpdate",
+   "FiveG.Nas.ignoresConfigurationUpdate",
+   "FiveG.Nas.ignoresCommonWhileSwitchingOff"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.4.4.5 c) distinguishes the access of the command, while 5.5.2.2.6 e) ignores any CONFIGURATION UPDATE COMMAND for a de-registration without switch off, and any common procedure message with switch off, whatever the access."
+ },
+ {
+  "id": "24.501/77",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.4.5"
+  ],
+  "problem": "Case c) misspells the message as DEREGISTRATION REQEUST.",
+  "quotes": [
+   [
+    "24.501 5.4.4.5",
+    "DEREGISTRATION REQEUST message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/78",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.4.4.5",
+   "24.501 5.4.4.6",
+   "24.501 5.6.1.2.2"
+  ],
+  "problem": "The collision cases between the configuration update and the service request, on both sides, name only the SERVICE REQUEST message. A UE using control plane CIoT optimization sends a CONTROL PLANE SERVICE REQUEST, which can also ask for the release of the NAS signalling connection, and nothing says whether the command is then ignored or aborted.",
+  "quotes": [
+   [
+    "24.501 5.4.4.5",
+    "If the SERVICE REQUEST message includes UE request type IE with Request type value"
+   ]
+  ],
+  "reading": "ignoresUpdateForRelease, updateGoesOnBeside and updateIsOvertaken are written for the SERVICE REQUEST only.",
+  "rules": [
+   "FiveG.Nas.ignoresUpdateForRelease",
+   "FiveG.Nas.updateGoesOnBeside",
+   "FiveG.Nas.updateIsOvertaken"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.4.4.5 e) and 5.4.4.6 e) name only SERVICE REQUEST, while 5.6.1.2.2 has the CONTROL PLANE SERVICE REQUEST carry the UE request type \"NAS signalling connection release\" for case o)."
+ },
+ {
+  "id": "24.501/79",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.4.4.5",
+   "24.501 5.4.4.2"
+  ],
+  "problem": "A UE in SNPN access operation mode must ignore the CAG information list IE of a command, but nothing is said of the Extended CAG information list IE, which the AMF may use instead.",
+  "quotes": [
+   [
+    "24.501 5.4.4.5",
+    "the UE shall ignore the content of CAG information list IE"
+   ]
+  ],
+  "reading": "ignoresCagInSnpn covers the CAG information list IE only.",
+  "rules": [
+   "FiveG.Nas.ignoresCagInSnpn"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.4.4.5 f) names only the CAG information list IE, while 5.4.4.2 lets the AMF send the list in either IE."
+ },
+ {
+  "id": "24.501/80",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.4.6"
+  ],
+  "problem": "After a lower layer failure, when the UE answers paging, the AMF may send the command again, yet it shall send it again if the answer comes from a tracking area within the old and new TAI list.",
+  "quotes": [
+   [
+    "24.501 5.4.4.6",
+    "the response is received from a tracking area within the old and new TAI list"
+   ]
+  ],
+  "reading": "mayUpdateAgain allows the new command and updatesAgain requires it for an answer from the old and new TAI list.",
+  "rules": [
+   "FiveG.Nas.mayUpdateAgain",
+   "FiveG.Nas.updatesAgain"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "In 5.4.4.6 b) 1) i) the shall covers the narrower case of an answer from a tracking area in both lists and the may the other answers, so both can be followed at once."
+ },
+ {
+  "id": "24.501/81",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.4.6"
+  ],
+  "problem": "After a lower layer failure on a command with an allowed or rejected NSSAI or assistance information but no 5G-GUTI, the network chooses between aborting and retransmitting.",
+  "quotes": [
+   [
+    "24.501 5.4.4.6",
+    "the network shall either abort the procedure or retransmit the CONFIGURATION UPDATE COMMAND message"
+   ]
+  ],
+  "reading": "abortsOrSendsAgain lets the network do either.",
+  "rules": [
+   "FiveG.Nas.abortsOrSendsAgain"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.4.4.6 b) 2) ii) gives the choice explicitly and bounds the retransmissions to four, so the text is clear."
+ },
+ {
+  "id": "24.501/82",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.2.1"
+  ],
+  "problem": "For a UE using eDRX, when data or signalling is pending outside the paging time window, the network pages ahead of the next window only if the eDRX cycle exceeds 5.12 s in E-UTRA or 10.24 s in NR. Nothing is said for shorter cycles.",
+  "quotes": [
+   [
+    "24.501 5.6.2.1",
+    "the network initiates the paging procedure at T time ahead of the beginning"
+   ]
+  ],
+  "reading": "pagesAheadOfWindow covers the long cycles only.",
+  "rules": [
+   "FiveG.Nas.pagesAheadOfWindow"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.2.1 is the only place in 24.501 that speaks of the paging time window, and it has no sentence for a shorter cycle."
+ },
+ {
+  "id": "24.501/83",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.2.2.1"
+  ],
+  "problem": "The network shall not page to re-establish over 3GPP access sessions of non-3GPP access if the S-NSSAIs associated with PDU sessions are not in the allowed NSSAI. It is not said which PDU sessions are meant, nor whether one S-NSSAI outside the allowed NSSAI is enough or all must be.",
+  "quotes": [
+   [
+    "24.501 5.6.2.2.1",
+    "S-NSSAI(s) associated with PDU session(s) are not in the UE's allowed NSSAI"
+   ]
+  ],
+  "reading": "doesNotReachInVain takes one reading of the sentence.",
+  "rules": [
+   "FiveG.Nas.doesNotReachInVain"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The sentence in 5.6.2.2.1 uses plurals in parentheses without a quantifier, and neither 5.6.2.1 nor 5.6.1.1 settles it."
+ },
+ {
+  "id": "24.501/84",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.6.2.2.1",
+   "24.501 5.6.1.1",
+   "24.501 5.6.3.1"
+  ],
+  "problem": "The network shall page a UE in 5GMM-IDLE mode over 3GPP access when signalling or data is pending, with no exception. For a UE also in 5GMM-CONNECTED mode over non-3GPP access, a note in the service request clause lets the AMF use the notification procedure instead, which the paging requirement does not allow.",
+  "quotes": [
+   [
+    "24.501 5.6.2.2.1",
+    "The network shall initiate the paging procedure for 5GS services when NAS signalling messages"
+   ],
+   [
+    "24.501 5.6.1.1",
+    "the AMF can trigger either the notification procedure or the paging procedure based on implementation"
+   ]
+  ],
+  "reading": "pagesIdleUe leaves out the UE in 5GMM-CONNECTED mode over non-3GPP access, which notifiesOverNon3gpp handles.",
+  "rules": [
+   "FiveG.Nas.pagesIdleUe",
+   "FiveG.Nas.notifiesOverNon3gpp"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.2.2.1 says shall page for any UE idle over 3GPP access, while 5.6.3.1 b) describes the notification for that case and NOTE 3 of 5.6.1.1 lets the AMF choose; only an informative note grants the choice."
+ },
+ {
+  "id": "24.501/85",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.2.2.1",
+   "24.501 5.5.1.3.2",
+   "24.501 5.6.1.1"
+  ],
+  "problem": "Of the ways a UE without control plane CIoT optimization answers paging, only the first is given a condition. Registration is tied to 5GMM-REGISTERED.ATTEMPTING-REGISTRATION-UPDATE by the registration clause, but the service request over non-3GPP access has no condition here and no matching case among the triggers of the service request.",
+  "quotes": [
+   [
+    "24.501 5.6.2.2.1",
+    "initiate a service request procedure over non-3GPP access to respond to the paging"
+   ]
+  ],
+  "reading": "answersPaging lets the UE answer by a service request or a registration; answersByServiceIfNormal limits the service request over 3GPP access.",
+  "rules": [
+   "FiveG.Nas.answersPaging",
+   "FiveG.Nas.answersByServiceIfNormal"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Items a) 2) and a) 3) of 5.6.2.2.1 carry no condition; 5.5.1.3.2 d) supplies one for a) 3), but no case of 5.6.1.1 answers a paging over non-3GPP access."
+ },
+ {
+  "id": "24.501/86",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.2.2.1"
+  ],
+  "problem": "If the paging identity is a TMGI matching a joined multicast MBS session the UE responds; otherwise it shall not respond. Read literally, the otherwise also covers every paging that does not use a TMGI, which would forbid the usual responses.",
+  "quotes": [
+   [
+    "24.501 5.6.2.2.1",
+    "Otherwise, the UE shall not respond to the paging."
+   ]
+  ],
+  "reading": "doesNotAnswerPaging reads the otherwise as about a TMGI only.",
+  "rules": [
+   "FiveG.Nas.doesNotAnswerPaging",
+   "FiveG.Nas.answersPaging"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The sentence of 5.6.2.2.1 joins both conditions in one if, so its otherwise covers a paging by 5G-S-TMSI too; only the earlier shall to respond shows the intent."
+ },
+ {
+  "id": "24.501/87",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.2.2.1"
+  ],
+  "problem": "SMS is in none of the classes of the paging restriction.",
+  "quotes": [
+   [
+    "24.501 5.6.2.2.1",
+    "the pending downlink signalling for the UE is 5GMM signalling"
+   ]
+  ],
+  "reading": "shouldRespectRestriction treats a mobile terminating SMS as 5GMM signalling.",
+  "rules": [
+   "FiveG.Nas.shouldRespectRestriction",
+   "FiveG.Nas.mayPageForSms"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "An SMS over NAS goes in a DL NAS TRANSPORT message, a 5GMM message, so it is downlink 5GMM signalling, which the lists of 5.6.2.2.1 treat for each restriction type."
+ },
+ {
+  "id": "24.501/88",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.2.2.3",
+   "24.501 5.6.3.5"
+  ],
+  "problem": "\"service requestprocedure\" lacks a space, in the paging and in the notification abnormal cases.",
+  "quotes": [
+   [
+    "24.501 5.6.2.2.3",
+    "service requestprocedure"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/89",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.3.1"
+  ],
+  "problem": "The sentence on control plane only PDU sessions ends with a doubled full stop.",
+  "quotes": [
+   [
+    "24.501 5.6.3.1",
+    "associated with control plane only indication. ."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The text of 5.6.3.1 has \". .\" at the end of that sentence."
+ },
+ {
+  "id": "24.501/90",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.3.2"
+  ],
+  "problem": "In the UE's answer to a notification, item a) 1) names 5GMM-REGISTERED.NON-ALLOWED-SERVICE twice, and NOTE 2 writes \"NB-NI mode\" for NB-N1 mode.",
+  "quotes": [
+   [
+    "24.501 5.6.3.2",
+    "For a UE in NB-NI mode"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Item a) 1) of 5.6.3.2 repeats NON-ALLOWED-SERVICE with and without \"over 3GPP access\", and NOTE 2 has NB-NI."
+ },
+ {
+  "id": "24.501/91",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.6.3.2"
+  ],
+  "problem": "Under \"except for voice service and specified PDU session(s)\", the comma before \"or the network has not indicated\" allows two groupings: voice data with either support missing, or else voice data the UE cannot be told about on one side and any data at all whenever the network has not indicated support on the other.",
+  "quotes": [
+   [
+    "24.501 5.6.3.2",
+    "does not support the paging indication for voice services, or the network has not indicated"
+   ]
+  ],
+  "reading": "shouldRespectRestriction reads it as voice data with either missing support, as in item b).",
+  "rules": [
+   "FiveG.Nas.shouldRespectRestriction"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Item d) 1) of 5.6.3.2 has the comma that item b) of the same list lacks, and the two groupings send the NOTIFICATION in different cases."
+ },
+ {
+  "id": "24.501/92",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.6.3.3"
+  ],
+  "problem": "Upon a SERVICE REQUEST after a notification, the AMF proceeds with the service request procedure as specified in 5.6.3.1, which is the general clause of the notification; 5.6.1 is meant.",
+  "quotes": [
+   [
+    "24.501 5.6.3.3",
+    "proceed service request procedure as specified in clauses 5.6.3.1"
+   ]
+  ],
+  "reading": "endsNotification follows the service request procedure of 5.6.1.",
+  "rules": [
+   "FiveG.Nas.endsNotification"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.3.1 only describes when the notification is used; the service request procedure is 5.6.1."
+ },
+ {
+  "id": "24.501/93",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.6.3.3",
+   "24.501 5.6.1.4.1"
+  ],
+  "problem": "When a NOTIFICATION RESPONSE shows an MA PDU session without user plane on 3GPP access, the AMF releases the whole MA PDU session if it had user plane only on 3GPP access. The service request clause spares MA PDU sessions with a PDN connection as user-plane resource, releasing only the user plane of the access; the notification clause has no such exception.",
+  "quotes": [
+   [
+    "24.501 5.6.3.3",
+    "for MA PDU sessions having user plane resources established only on the 3GPP access"
+   ]
+  ],
+  "reading": "requestReleasesSessions has the exception for the service request; the notification follows 5.6.3.3 as written.",
+  "rules": [
+   "FiveG.Nas.requestReleasesSessions"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.1.4.1 splits MA PDU sessions by whether a PDN connection is established as a user-plane resource, while 5.6.3.3 b) 1) releases them all without that split."
+ },
+ {
+  "id": "24.501/94",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.6.3.4",
+   "24.501 5.6.3.3"
+  ],
+  "problem": "The collision between notification and de-registration speaks of a DEREGISTRATION REQUEST received before a SERVICE REQUEST or REGISTRATION REQUEST, leaving out the CONTROL PLANE SERVICE REQUEST, which also ends the notification.",
+  "quotes": [
+   [
+    "24.501 5.6.3.4",
+    "before it receives a SERVICE REQUEST message or REGISTRATION REQUEST message"
+   ]
+  ],
+  "reading": "endsNotification stops T3565 on any of these messages.",
+  "rules": [
+   "FiveG.Nas.endsNotification"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.6.3.3 lists the CONTROL PLANE SERVICE REQUEST among the answers that stop T3565 and 5.6.3.4 b) omits it; since T3565 is already stopped by then, nobody is misled."
+ },
+ {
+  "id": "24.501/95",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 8.2.19.33",
+   "24.501 5.4.4.2",
+   "24.501 5.3.25"
+  ],
+  "problem": "The message clause adds conditions on emergency services for the Updated PEIPS assistance information IE that the procedure does not state.",
+  "quotes": [
+   [
+    "24.501 8.2.19.33",
+    "the UE does not have an active emergency PDU session"
+   ]
+  ],
+  "reading": "givesUpdate includes PEIPS assistance information when the UE supports and the network accepts its use.",
+  "rules": [
+   "FiveG.Nas.givesUpdate"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "5.3.25 already forbids PEIPS assistance information to a UE registering for emergency or with an active emergency PDU session, so the network does not accept its use then and 5.4.4.2 and 8.2.19.33 agree."
+ },
+ {
+  "id": "24.501/96",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.19.33"
+  ],
+  "problem": "The clause of the Updated PEIPS assistance information IE writes \"PEIPIS\" for PEIPS.",
+  "quotes": [
+   [
+    "24.501 8.2.19.33",
+    "PEIPIS assistance information"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/97",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.19.35",
+   "24.501 5.4.4.2"
+  ],
+  "problem": "The message clause says the network shall include the Priority indicator IE when it needs to tell the UE whether access identity 1 is valid. The procedure lets the AMF indicate registration requested instead, and requires that for a UE that does not support the update of the MPS indicator.",
+  "quotes": [
+   [
+    "24.501 8.2.19.35",
+    "The network shall include this IE when it needs to inform the UE"
+   ]
+  ],
+  "reading": "tellsStatus follows the procedure: the indicator or registration requested.",
+  "rules": [
+   "FiveG.Nas.tellsStatus",
+   "FiveG.Nas.requestsRegistration"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Item 1) b) and item 3) of the access identity paragraph of 5.4.4.2 use registration requested without the Priority indicator IE, which 8.2.19.35 does not allow; 8.2.19.35 also ignores access identity 2."
+ },
+ {
+  "id": "24.501/98",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.19.46"
+  ],
+  "problem": "The clause of the Access technology utilization control IE says it is included, without shall or may.",
+  "quotes": [
+   [
+    "24.501 8.2.19.46",
+    "This IE is included to indicate the restricted access technology(s)."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "The requirement is in 5.4.4.2, which says the AMF shall include the IE to update or remove the information; 8.2.19.46 only describes its purpose, as many clauses of 8.2 do."
+ },
+ {
+  "id": "24.501/99",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.24.1"
+  ],
+  "problem": "The table of the NOTIFICATION RESPONSE message is numbered 8.2.2341.1 in its caption, while the text refers to table 8.2.24.1.1.",
+  "quotes": [
+   [
+    "24.501 8.2.24.1",
+    "See table 8.2.24.1.1."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The caption under 8.2.24.1 reads 8.2.2341.1."
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [
