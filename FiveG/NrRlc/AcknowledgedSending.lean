@@ -224,11 +224,14 @@ def Beat.submittedAmd (b : Beat) : Option SubmittedAmd := match b.dataPdu? with
     some { snBits := c.sendBits, sn := sn, nextAck := t.nextAck, poll := pollField p == 1, requests := b.notes.findSome? fun | .requestsReport x => some x | _ => none,
            new := match b.carried with | some x => newOctets t x | none => 0
            pduCount := t.pduWithoutPoll, byteCount := t.byteWithoutPoll, pduAfter := t'.pduWithoutPoll, byteAfter := t'.byteWithoutPoll, pollPdu := c.pollPdu, pollByte := c.pollByte,
-           waiting := (t'.waiting c).map (·.sn), repeating := (t'.repeating c).map (·.sn), timeMet := t.timeMet, highest := higher (2 ^ c.sendBits) t.nextAck t.highest sn, pollSn := t'.pollSn,
+           waiting := (t'.waiting c).map (·.sn), repeating := (t'.repeating c).map (·.sn), timeMet := t.timeMet, highest := higher (2 ^ c.sendBits) t.highest sn, pollSn := t'.pollSn,
            timer := (b.timer .pollRetransmit t.running).getD ⟨t.running, false, false⟩ }
   | none => none
 def Beat.submittedAmdSaying (q : Quantity) (b : Beat) : Option SubmittedAmd := if (b.said q).isSome then b.submittedAmd else none
-def Beat.submittedAmdTimed (b : Beat) : Option SubmittedAmd := if (b.timer .pollRetransmit true).isSome then b.submittedAmd else none
+/-- For a timer that already ran, `runs` alone does not tell whether it was restarted. -/
+def Beat.submittedAmdTimed (b : Beat) : Option SubmittedAmd := if (b.timer .pollRetransmit true).isSome && !(b.before.tx.running && b.onlyRuns .pollRetransmit) then b.submittedAmd else none
+/-- Only when it is known what the entity has to send. -/
+def Beat.submittedAmdKnown (b : Beat) : Option SubmittedAmd := if b.before.blind then none else b.submittedAmd
 
 /-- No new RLC SDU can be transmitted, although some wait: all of these are outside the transmitting window. -/
 def SubmittedAmd.stalled (x : SubmittedAmd) : Bool := !x.waiting.isEmpty && x.waiting.all fun sn => !inside (2 ^ x.snBits) x.nextAck (amWindowSize x.snBits) sn
@@ -323,7 +326,7 @@ abbrev pollsWhenEmpty : Rule SubmittedAmd where
   broken := { sn := 5, poll := false, new := 3, pduAfter := 1, byteAfter := 3, highest := 5 }
   respected_ok := by decide
   broken_ok := by decide
-def pollsWhenEmpty.watch : Watch pollsWhenEmpty where read := look (one Beat.submittedAmd)
+def pollsWhenEmpty.watch : Watch pollsWhenEmpty where read := look (one Beat.submittedAmdKnown)
 
 /-- Or if no new RLC SDU can be transmitted after it, because those that wait are outside the transmitting window. -/
 abbrev pollsWhenStalled : Rule SubmittedAmd where
@@ -336,7 +339,7 @@ abbrev pollsWhenStalled : Rule SubmittedAmd where
   broken := { sn := 2047, poll := false, new := 3, pduAfter := 1, byteAfter := 3, waiting := [2048, 2049], highest := 2047 }
   respected_ok := by decide
   broken_ok := by decide
-def pollsWhenStalled.watch : Watch pollsWhenStalled where read := look (one Beat.submittedAmd)
+def pollsWhenStalled.watch : Watch pollsWhenStalled where read := look (one Beat.submittedAmdKnown)
 
 /-- Or if upper layers have indicated that the condition for remaining-time-based RLC polling is met for an RLC SDU. -/
 abbrev pollsWhenTimeMet : Rule SubmittedAmd where
@@ -530,7 +533,7 @@ def consideredLater (id : Nat) (b : Beat) (r : List Beat) : Option Bool :=
   match b.notes.findSome? fun | .considers i .. => if i = id then some true else none | .considersNot i => if i = id then some false else none | _ => none with
   | some x => some x
   | none =>
-    let still := (sameLife r).takeWhile fun x => x.before.tx.sdus.any fun o => o.id == id && !o.acked
+    let still := (sameLife r).takeWhile fun x => x.before.tx.sdus.any fun o => o.id == id && !o.acked && !o.stopped x.before.config
     if still.any fun x => (x.carried.any (·.id == id)) && (x.submittedData.any fun d => !d.isNew) then some true else
     let rec passed : List Beat → Bool
       | [] => false
@@ -539,7 +542,7 @@ def consideredLater (id : Nat) (b : Beat) (r : List Beat) : Option Bool :=
         | _ => false) || passed r
     if passed still then some false else none
 
-/-- An RLC SDU of which a STATUS PDU reports something lost, not yet positively acknowledged. `highest`: the highest SN of the AMD PDUs submitted. `stopConfigured`: stopReTxDiscardedSDU is configured. `discardAsked`: upper layers have indicated to discard the SDU.
+/-- An RLC SDU of which a STATUS PDU reports something lost, not yet positively acknowledged. `highest`: the highest SN of the AMD PDUs submitted, `none` if there is none from TX_Next_Ack on. `stopConfigured`: stopReTxDiscardedSDU is configured. `discardAsked`: upper layers have indicated to discard the SDU.
 `considered`: the entity considers for retransmission what is reported lost.
 From: 38.322 5.3.2 -/
 structure NackedSdu where
@@ -556,7 +559,7 @@ def nackedSdus (b : Beat) (r : List Beat) : List NackedSdu := match b.statusRead
   | some s =>
     let c := b.before.config; let t := b.before.tx
     (t.sdus.filter fun o => !o.acked && !(lostOctets (2 ^ c.sendBits) s.nacks o).isEmpty).filterMap fun o =>
-      (consideredLater o.id b r).map fun x => ⟨c.sendBits, o.sn, t.nextAck, t.highest, c.stopReTxDiscardedSdu, o.discardAsked, x⟩
+      (consideredLater o.id b r).map fun x => ⟨c.sendBits, o.sn, t.nextAck, highestFrom (2 ^ c.sendBits) t.nextAck t.highest, c.stopReTxDiscardedSdu, o.discardAsked, x⟩
   | none => []
 
 /-- The RLC SDU or segment for which a negative acknowledgement was received is considered for retransmission, if TX_Next_Ack <= SN <= the highest SN submitted, and if stopReTxDiscardedSDU is not configured or no discard was indicated for the SDU. -/
@@ -715,7 +718,7 @@ def pollExpiry (b : Beat) (r : List Beat) : List PollExpiry :=
   let shown := t.sdus.filterMap fun o => (consideredLater o.id b life).map fun x => (o.sn, x)
   [{ snBits := c.sendBits, nextAck := t.nextAck, waiting := (t.waiting c).map (·.sn), repeating := (t.repeating c).map (·.sn)
      highestSubmitted := (live.filter (!·.sent.isEmpty)).getLast?.map (·.sn), notAcked := (live.filter (!·.acked)).map (·.sn),
-     considered := if shown.isEmpty then none else some ((shown.filter (·.2)).map (·.1)), nextPoll := ((sameLife r).filterMap Beat.submittedAmd).head?.map (·.poll) }]
+     considered := if shown.all (!·.2) && t.sdus.any (fun o => !o.acked && !o.stopped c && !shown.any (·.1 == o.sn)) || shown.isEmpty then none else some ((shown.filter (·.2)).map (·.1)), nextPoll := ((sameLife r).filterMap Beat.submittedAmd).head?.map (·.poll) }]
 
 /-- If the transmission buffer and the retransmission buffer are empty, or if no new RLC SDU or segment can be transmitted because those that wait are outside the transmitting window,
 the entity considers for retransmission the RLC SDU with the highest SN among those submitted, or any RLC SDU not positively acknowledged. SDUs of which the retransmission is stopped (5.2.3.1.1) are left out everywhere. -/
@@ -795,7 +798,7 @@ abbrev stopsRetransmission : Rule DiscardedSdu where
   broken_ok := by decide
 def stopsRetransmission.watch : Watch stopsRetransmission where read := look discardedSdus
 
-/-- After an AM entity has discarded an RLC SDU not submitted: the highest SN submitted before, or the one before TX_Next_Ack when there is none, and the SN of the next RLC SDU submitted for the first time.
+/-- After an AM entity has discarded an RLC SDU not submitted, two RLC SDUs submitted for the first time one after the other. `last`: the SN of the first of them; at the start, the highest SN submitted before the discard, or the one before TX_Next_Ack when there is none.
 From: 38.322 5.4 -/
 structure SnsAroundDiscard where
   snBits : Nat
@@ -807,10 +810,10 @@ def snsAroundDiscard (b : Beat) (r : List Beat) : List SnsAroundDiscard := match
   | .discardAsked id =>
     let c := b.before.config; let t := b.before.tx; let m := 2 ^ c.sendBits
     if c.kind ≠ .am ∨ (t.sdus.any fun o => o.id == id && o.sent.isEmpty) = false then [] else
-    let first := (sameLife r).findSome? fun x => match x.dataPdu?, x.carried with
+    let firsts := (sameLife r).filterMap fun x => match x.dataPdu?, x.carried with
       | some p, some q => if x.before.tx.sdus.any fun o => o.id == q.id && o.sent.isEmpty then some (snOf x.before p) else none
       | _, _ => none
-    (first.map fun sn => ⟨c.sendBits, t.highest.getD ((t.nextAck + m - 1) % m), sn⟩).toList
+    ((t.highest.getD ((t.nextAck + m - 1) % m) :: firsts).zip firsts).map fun (a, b) => ⟨c.sendBits, a, b⟩
   | _ => []
 
 /-- Discarding an RLC SDU introduces no gap in the SNs of an AM entity: the next RLC SDU has the SN after the last one. -/

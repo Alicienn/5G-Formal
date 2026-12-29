@@ -153,13 +153,15 @@ def Beat.placedUmd (b : Beat) : Option PlacedUmd := match b.act with
 
 /-- Only when the course says a variable, the timer, or what is kept. -/
 def Beat.placedUmdSaying (q : Quantity) (b : Beat) : Option PlacedUmd := if (b.said q).isSome then b.placedUmd else none
-def Beat.placedUmdTimed (b : Beat) : Option PlacedUmd := if (b.timer .reassembly true).isSome then b.placedUmd else none
+/-- When the course only says that the timer runs, although it has to run now anyway, nothing tells whether it was stopped before. -/
+def Beat.placedUmdTimed (b : Beat) : Option PlacedUmd :=
+  if (b.timer .reassembly true).isNone then none else b.placedUmd.filter fun x => !(x.timer.was && b.onlyRuns .reassembly && umStarts x.snBits x.after_ x.buffer)
 def Beat.placedUmdKept (b : Beat) : Option PlacedUmd := if b.notes.any fun | .keepsSegments .. => true | _ => false then b.placedUmd else none
 def Beat.placedUmdSeen (b : Beat) : Option PlacedUmd := if b.before.hidden = false ∨ b.delivered ≠ [] then b.placedUmd else none
 
 /-- If all byte segments with SN = x are received, the entity reassembles the RLC SDU from them, without the headers, and delivers it to upper layers. -/
 abbrev umDelivers : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "4.2.1.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "4.2.1.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = true
@@ -174,7 +176,7 @@ def umDelivers.watch : Watch umDelivers where read := look (one Beat.placedUmdSe
 
 /-- Then, if x = RX_Next_Reassembly, this variable goes to the first SN after it that has not been reassembled and delivered. -/
 abbrev umUpdatesNextReassembly : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = true ∧ x.sn = x.before.nextReassembly
@@ -189,7 +191,7 @@ def umUpdatesNextReassembly.watch : Watch umUpdatesNextReassembly where read := 
 
 /-- Otherwise, if x falls outside of the reassembly window, RX_Next_Highest becomes x + 1. -/
 abbrev umUpdatesNextHighest : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = false ∧ x.before.window x.snBits x.sn = false
@@ -218,7 +220,7 @@ def umDiscardsOutside.watch : Watch umDiscardsOutside where read := look (one Be
 
 /-- And, if RX_Next_Reassembly falls outside of this window, it goes to the first SN, from (RX_Next_Highest - UM_Window_Size) on, that has not been reassembled and delivered. -/
 abbrev umPullsNextReassembly : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = false ∧ x.before.window x.snBits x.sn = false ∧ x.after_.window x.snBits x.before.nextReassembly = false
@@ -234,7 +236,7 @@ def umPullsNextReassembly.watch : Watch umPullsNextReassembly where read := look
 or if RX_Timer_Trigger falls outside of the reassembly window and is not equal to RX_Next_Highest;
 or if RX_Next_Highest = RX_Next_Reassembly + 1 and no byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments. -/
 abbrev umStopsReassembly : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := x.timer.was = true ∧
@@ -254,7 +256,7 @@ def umStopsReassembly.watch : Watch umStopsReassembly where read := look (one Be
 /-- Then, if it does not run, or no longer, it is started if RX_Next_Highest > RX_Next_Reassembly + 1; or if RX_Next_Highest = RX_Next_Reassembly + 1
 and at least one byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments. -/
 abbrev umStartsReassembly : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := (x.timer.was = false ∨ x.timer.stopped = true) ∧
@@ -272,7 +274,7 @@ def umStartsReassembly.watch : Watch umStartsReassembly where read := look (one 
 
 /-- When it is started so, RX_Timer_Trigger becomes RX_Next_Highest. -/
 abbrev umSetsTrigger : Rule PlacedUmd where
-  sources := [⟨"38.322", "5.2.2.2.3"⟩]
+  sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := (x.timer.was = false ∨ x.timer.stopped = true) ∧ waitsFor (2 ^ x.snBits) (x.after_.base x.snBits) x.after_.nextReassembly x.after_.nextHighest x.buffer = true
@@ -313,7 +315,7 @@ def Beat.umExpiryDetecting (b : Beat) : Option UmReassemblyExpiry := if b.notes.
 
 /-- RX_Next_Reassembly goes to the first SN, from RX_Timer_Trigger on, that has not been reassembled. -/
 abbrev umExpiryUpdates : Rule UmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.2.2.4"⟩]
+  sources := [⟨"38.322", "5.2.2.2.4"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies _ := True
@@ -326,7 +328,7 @@ def umExpiryUpdates.watch : Watch umExpiryUpdates where read := look (one (·.um
 
 /-- All segments with an SN below the updated RX_Next_Reassembly are discarded. -/
 abbrev umExpiryDiscards : Rule UmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.2.2.4"⟩]
+  sources := [⟨"38.322", "5.2.2.2.4"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies _ := True
@@ -340,7 +342,7 @@ def umExpiryDiscards.watch : Watch umExpiryDiscards where read := look (one Beat
 /-- If RX_Next_Highest > RX_Next_Reassembly + 1, or if RX_Next_Highest = RX_Next_Reassembly + 1 and at least one byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments,
 t-Reassembly is started. -/
 abbrev umExpiryStarts : Rule UmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.2.2.4"⟩]
+  sources := [⟨"38.322", "5.2.2.2.4"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x :=
@@ -356,7 +358,7 @@ def umExpiryStarts.watch : Watch umExpiryStarts where read := look (one Beat.umE
 
 /-- And RX_Timer_Trigger becomes RX_Next_Highest. -/
 abbrev umExpirySetsTrigger : Rule UmReassemblyExpiry where
-  sources := [⟨"38.322", "5.2.2.2.4"⟩]
+  sources := [⟨"38.322", "5.2.2.2.4"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := waitsFor (2 ^ x.snBits) (x.after_.base x.snBits) x.after_.nextReassembly x.after_.nextHighest x.buffer = true

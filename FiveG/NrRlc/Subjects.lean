@@ -4,6 +4,7 @@ import FiveG.NrRlc.Unacknowledged
 import FiveG.NrRlc.AcknowledgedSending
 import FiveG.NrRlc.AcknowledgedReceiving
 import FiveG.NrRlc.Reporting
+import FiveG.NrRlc.Establishment
 
 /-! The subjects of NR RLC (38.322), each with a course of events where all its rules are at work. -/
 namespace FiveG.NrRlc
@@ -93,7 +94,7 @@ def amSending : Subject where
   scenario := amSendingScenario
   together := Or.inr (by decide +kernel)
 
-/-- Polls for each reason that 38.322 gives: the counters, empty buffers, a stalled window, a short time left, an expiry of t-PollRetransmit. The second entity is seen from when it has sent 2047 RLC SDUs, none of them acknowledged. -/
+/-- Polls for each reason that 38.322 gives: the counters, empty buffers, a stalled window, a short time left, an expiry of t-PollRetransmit. The second entity is seen from when it has sent 2047 RLC SDUs, none of them acknowledged; of the third, only the PDUs are seen. -/
 def amPollingScenario : List Event :=
   course 1 "UE DRB1" [.configured { kind := .am, channel := .dtch, pollPdu := some 3, pollByte := some 6 }, .sduFromAbove 1 [1, 2, 3], .sduFromAbove 2 [4], .sduFromAbove 3 [5, 6], .sduFromAbove 4 [7],
     .opportunity 40, .submits (amdPdu 12 false .whole 0 0 [1, 2, 3]), .requestsReport false, .has .pduWithoutPoll 1, .has .byteWithoutPoll 3,
@@ -102,8 +103,10 @@ def amPollingScenario : List Event :=
     .submits (amdPdu 12 true .whole 3 0 [7]), .has .pollSn 3, .starts .pollRetransmit,
     .expires .pollRetransmit, .considers 4 0 1, .opportunity 3, .submits (amdPdu 12 true .whole 3 0 [7]), .has .pollSn 3, .starts .pollRetransmit,
     .receives (statusPdu 12 4 []), .indicatesDelivery 1, .indicatesDelivery 2, .indicatesDelivery 3, .indicatesDelivery 4, .stops .pollRetransmit,
-    .sduFromAbove 5 [8], .sduFromAbove 6 [9], .pollingTimeMet 5, .opportunity 3, .submits (amdPdu 12 true .whole 4 0 [8])]
+    .sduFromAbove 5 [8], .sduFromAbove 6 [9], .pollingTimeMet 5, .opportunity 3, .submits (amdPdu 12 true .whole 4 0 [8]), .has .pollSn 4, .runs .pollRetransmit true]
   ++ course 101 "UE DRB2" [.configured { kind := .am, channel := .dtch }, .has .txNext 2047, .sduFromAbove 1 [1], .sduFromAbove 2 [2], .opportunity 40, .submits (amdPdu 12 true .whole 2047 0 [1])]
+  ++ course 121 "UE DRB3" [.configured { kind := .am, channel := .dtch }, .upperLayersUnseen, .opportunity 40, .submits (amdPdu 12 false .whole 0 0 [1]), .submits (amdPdu 12 true .whole 1 0 [2]), .has .pollSn 1,
+    .receives (statusPdu 12 2 []), .has .txNextAck 2, .stops .pollRetransmit, .opportunity 40, .submits (amdPdu 12 true .whole 2 0 [3]), .has .pollSn 2, .starts .pollRetransmit]
 def amPolling : Subject where
   title := "NR RLC: polling in acknowledged mode"
   members := [⟨mayPoll.watch⟩, ⟨countsPdus.watch⟩, ⟨countsBytes.watch⟩, ⟨pollsAtPollPdu.watch⟩, ⟨pollsAtPollByte.watch⟩, ⟨pollsWhenEmpty.watch⟩,
@@ -179,11 +182,12 @@ def invalidPdus : Subject where
 def entityHandlingScenario : List Event :=
   course 1 "UE SRB1" [.configured { kind := .am, channel := .dcch }, .maintains [.txNextAck, .txNext, .pollSn, .pduWithoutPoll, .byteWithoutPoll, .rxNext, .rxNextStatusTrigger, .rxHighestStatus, .rxNextHighest],
     .establishmentAsked, .exists_ true, .initially .txNext 0, .initially .rxNextHighest 0, .sduFromAbove 1 [1, 2], .has .txNext 1,
+    .opportunity 10, .submits (amdPdu 12 true .whole 0 0 [1, 2]), .receives (amdPdu 12 false .whole 0 0 [3]), .delivers [3], .receives (statusPdu 12 1 []), .indicatesDelivery 1,
     .reestablishmentAsked, .keepsInAll 0, .runs .reassembly false, .runs .pollRetransmit false, .initially .txNext 0, .initially .rxNext 0, .releaseAsked, .exists_ false, .keepsInAll 0]
 
 def entityHandling : Subject where
   title := "NR RLC: establishment, re-establishment and release of an entity"
-  members := [⟨establishedOnRequest.watch⟩, ⟨initialOnRequest.watch⟩, ⟨reestablishmentDiscards.watch⟩, ⟨reestablishmentStopsTimers.watch⟩,
+  members := [⟨establishedOnRequest.watch⟩, ⟨transfersOnceEstablished.watch⟩, ⟨initialOnRequest.watch⟩, ⟨reestablishmentDiscards.watch⟩, ⟨reestablishmentStopsTimers.watch⟩,
     ⟨reestablishmentResets.watch⟩, ⟨releaseDiscards.watch⟩, ⟨releasedOnRequest.watch⟩, ⟨amSnLength.watch⟩, ⟨amChannels.watch⟩, ⟨maintainsVariables.watch⟩,
     ⟨discardTriggerOnlyIfConfigured.watch⟩, ⟨amVariableRange.watch⟩]
   scenario := entityHandlingScenario
@@ -191,13 +195,13 @@ def entityHandling : Subject where
 
 /-- The first UMD PDU of a sidelink pair of Layer 2 IDs establishes an entity; one of MTCH gives its variables their first values. -/
 def firstPdusScenario : List Event :=
-  course 1 "UE SL-SRB4" [.configured { kind := .umReceiving, channel := .stch, cast := .slSrb4, sendBits := 6, receiveBits := 6 }, .receives (umdPdu 6 .firstSegment 9 0 [1]), .exists_ true,
+  course 1 "UE SL-SRB4" [.configured { kind := .umReceiving, channel := .stch, cast := .slSrb4, sendBits := 6, receiveBits := 6 }, .receives (umdPdu 6 .firstSegment 9 0 [1]), .exists_ true, .places,
     .initially .rxNextReassembly 9, .initially .rxNextHighest 9]
   ++ course 21 "UE MTCH" [.configured { kind := .umReceiving, channel := .mtch, receiveBits := 6 }, .receives (umdPdu 6 .firstSegment 9 0 [1]), .initially .rxNextReassembly 7, .initially .rxNextHighest 9]
 
 def firstPdus : Subject where
   title := "NR RLC: a receiving UM entity that starts with the first PDU received"
-  members := [⟨establishedOnSidelinkPdu.watch⟩, ⟨sidelinkInitial.watch⟩, ⟨broadcastInitialHighest.watch⟩, ⟨broadcastInitialReassembly.watch⟩,
+  members := [⟨establishedOnSidelinkPdu.watch⟩, ⟨transfersFromSidelinkPdu.watch⟩, ⟨sidelinkInitial.watch⟩, ⟨broadcastInitialHighest.watch⟩, ⟨broadcastInitialReassembly.watch⟩,
     ⟨sidelinkSnLength.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩]
   scenario := firstPdusScenario
   together := Or.inr (by decide +kernel)
@@ -205,8 +209,9 @@ def firstPdus : Subject where
 /-- An SDU to send again, a delay-critical one and another to send, a STATUS PDU due. -/
 def rlcDataVolumeScenario : List Event :=
   course 1 "UE DRB1" [.configured { kind := .am, channel := .dtch }, .sduFromAbove 1 [1, 2], .opportunity 4, .submits (amdPdu 12 true .whole 0 0 [1, 2]), .receives (statusPdu 12 1 [{ sn := 0 }]), .considers 1 0 2,
-    .sduFromAbove 2 [3, 4] true, .reportingThresholdMet 2 1, .sduFromAbove 3 [5, 6], .reportingThresholdMet 3 2, .receives (amdPdu 12 true .whole 0 0 [9]), .delivers [9], .triggersReport true,
-    .counts .bufferStatus [2, 3] [1] 3, .counts .delayStatus [2] [1] 3, .counts (.delayStatusThreshold 1) [2] [1] 3, .counts (.delayStatusThreshold 2) [3] [] 0]
+    .sduFromAbove 2 [3, 4], .becomesCritical 2, .reportingThresholdMet 2 1, .sduFromAbove 3 [5, 6], .reportingThresholdMet 3 2, .receives (amdPdu 12 true .whole 0 0 [9]), .delivers [9], .triggersReport true,
+    .counts .bufferStatus [2, 3] [1] 3, .counts .delayStatus [2] [1] 3, .counts (.delayStatusThreshold 1) [2] [1] 3, .counts (.delayStatusThreshold 2) [3] [] 0,
+    .counts (.delayStatusThreshold 1) [2] [1] 3, .counts (.delayStatusThreshold 2) [3] [] 0]
 
 def rlcDataVolume : Subject where
   title := "NR RLC: data volume for buffer and delay status reporting"

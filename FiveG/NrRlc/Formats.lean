@@ -22,6 +22,9 @@ def Beat.submittedData (b : Beat) : Option SubmittedData := b.dataPdu?.map fun p
   { kind := c.kind, snBits := c.sendBits, maxDataField := c.maxDataField, pdu := p, carried := x, isNew := x.any fun y => newOctets t y != 0,
     overtaken := match x with | some y => ((t.waiting c).filter fun o => (t.sdus.takeWhile (·.id != y.id)).contains o).map (·.id) | none => [] }
 
+/-- Only when the SDUs of the entity are known. -/
+def Beat.submittedDataKnown (b : Beat) : Option SubmittedData := if b.before.blind then none else b.submittedData
+
 /-- What the PDU holds of the SDU: all, or its first, last or another segment. -/
 def SubmittedData.holds (x : SubmittedData) : Option SegmentKind := x.carried.map fun p =>
   if p.isWhole then .whole else if p.first = 0 then .firstSegment else if p.isLast then .lastSegment else .middleSegment
@@ -191,7 +194,7 @@ abbrev dataIsOneSduOrSegment : Rule SubmittedData where
   broken := { kind := .am, pdu := [0xa0, 5, 0, 1, 9, 8], carried := some ⟨1, 5, [7, 8, 9], 1, 2⟩ }
   respected_ok := by decide
   broken_ok := by decide
-def dataIsOneSduOrSegment.watch : Watch dataIsOneSduOrSegment where read := look (one Beat.submittedData)
+def dataIsOneSduOrSegment.watch : Watch dataIsOneSduOrSegment where read := look (one Beat.submittedDataKnown)
 
 /-- The Data field is not larger than the maximum size of a PDCP PDU. -/
 abbrev dataFieldSize : Rule SubmittedData where

@@ -32,10 +32,12 @@ What is written after `submits`, before the next `submits` or the next cause, is
 ## What is not written
 
 * **What the entity gives out is complete**: PDUs to the lower layer, SDUs and indications to upper layers. If it is not written, it did not happen.
-  When nobody can see what goes to the upper layers, say `upperLayersUnseen` after `configured`: nothing is then concluded from their silence.
+  When nobody can see what passes between the entity and the upper layers, say `upperLayersUnseen` after `configured`: nothing is then concluded from their silence.
+  If the RLC SDUs that the entity has to send are not seen either, write no `sduFromAbove` at all: its buffers are then unknown, not empty. If you write one, write them all, and what upper layers ask about them.
 * **What stays inside is optional**: variables, timers, buffers, decisions. What is not written is unknown: no rule is judged on it, and the rest of the course is read as if the entity had done what 38.322 prescribes.
   What is written is taken as it is, right or wrong.
 * When one act about a timer is written after a cause (`starts`, `stops`, `runs`), it says all that happened to this timer because of this cause. A timer that is stopped and started again needs both.
+  Only `runs t true`, for a timer that already ran, leaves open whether it was restarted: say `starts`, or `stops` and `starts`, if it was.
 -/
 namespace FiveG.NrRlc
 
@@ -179,9 +181,10 @@ deriving DecidableEq
 Causes, from outside or from a timer:
 * `configured`: RRC gives it this configuration. `upperLayersUnseen`: see "What is not written".
 * `establishmentAsked`, `reestablishmentAsked`, `releaseAsked`: upper layers ask for it.
-* `sduFromAbove id sdu critical`: upper layers give an RLC SDU. `id` is a number of your choice, different for each SDU of the entity: the other acts name the SDU by it. `critical`: it is delay-critical.
+* `sduFromAbove id sdu critical`: upper layers give an RLC SDU. `id` is a number of your choice, different for each SDU of the entity: the other acts name the SDU by it. `critical`: it is delay-critical already.
 * `discardAsked id`: upper layers indicate to discard this SDU.
 * `retransmissionTimeMet id`, `pollingTimeMet id`: upper layers indicate that the condition for remaining-time-based RLC retransmission, or polling, is met for this SDU.
+* `becomesCritical id`: upper layers give a delay-critical indication for this SDU after they gave the SDU itself.
 * `reportingThresholdMet id i`: upper layers give a DSR data indication for this SDU, associated with the i:th DSR-ReportingThreshold, i from 1.
 * `retxCountResetAsked id`: upper layers indicate to reset the RETX_COUNT of this SDU.
 * `opportunity size`: the lower layer notifies a transmission opportunity, with the total size in octets of the RLC PDUs to be transmitted.
@@ -208,7 +211,7 @@ Inside:
 * `considers id first length`: it considers these octets of this SDU for retransmission. `considersNot id`: nothing of this SDU is considered for retransmission.
 * `triggersReport b`: what just happened has, or has not, triggered a STATUS report.
 * `detectsLoss sns`: it finds that something of the SDUs with these SNs was lost. The list is complete.
-* `takesAsInside w sn b`: it takes this SN as inside, or outside, this window. `usesWindowSize w n`: the size it gives to a window.
+* `takesAsInside w sn b`: it takes this SN as inside, or outside, this window. If the window moves because of the same event, write it before or after the `has` that gives the variable, as it happened. `usesWindowSize w n`: the size it gives to a window.
 * `performs f`: it performs this function.
 * `counts purpose fresh again status`: what it counts as RLC data volume for this purpose: `fresh`, the SDUs of which it counts octets not submitted yet, in PDUs or not;
   `again`, the SDUs of which it counts PDUs pending for retransmission; `status`, the size of a coming STATUS PDU, 0 when none is counted.
@@ -225,6 +228,7 @@ inductive Act where
   | discardAsked (id : Nat)
   | retransmissionTimeMet (id : Nat)
   | pollingTimeMet (id : Nat)
+  | becomesCritical (id : Nat)
   | reportingThresholdMet (id i : Nat)
   | retxCountResetAsked (id : Nat)
   | opportunity (size : Nat)
@@ -267,7 +271,7 @@ deriving DecidableEq
 /-- The acts that come from outside the entity, or from a timer. All the others are what the entity does, and belong to the last cause. -/
 def Act.isCause : Act → Bool
   | .configured _ | .upperLayersUnseen | .establishmentAsked | .reestablishmentAsked | .releaseAsked | .sduFromAbove .. | .discardAsked _ | .retransmissionTimeMet _
-  | .pollingTimeMet _ | .reportingThresholdMet .. | .retxCountResetAsked _ | .opportunity _ | .receives _ | .expires _ => true
+  | .pollingTimeMet _ | .becomesCritical _ | .reportingThresholdMet .. | .retxCountResetAsked _ | .opportunity _ | .receives _ | .expires _ => true
   | _ => false
 
 /-! ## Acts as lines of a capture
@@ -317,6 +321,7 @@ def Act.words : Act → String
   | .discardAsked _ => "is asked: discard"
   | .retransmissionTimeMet _ => "is told: retransmission time"
   | .pollingTimeMet _ => "is told: polling time"
+  | .becomesCritical _ => "is told: delay-critical"
   | .reportingThresholdMet .. => "is told: DSR threshold"
   | .retxCountResetAsked _ => "is asked: reset RETX_COUNT"
   | .opportunity _ => "opportunity"
@@ -358,7 +363,7 @@ def Act.words : Act → String
 def Act.data : Act → Octets
   | .configured c => c.data
   | .sduFromAbove id sdu critical => numbers [id, truth critical] ++ sdu
-  | .discardAsked n | .retransmissionTimeMet n | .pollingTimeMet n | .retxCountResetAsked n | .opportunity n | .indicatesDelivery n | .throughLogicalChannel n
+  | .discardAsked n | .retransmissionTimeMet n | .pollingTimeMet n | .becomesCritical n | .retxCountResetAsked n | .opportunity n | .indicatesDelivery n | .throughLogicalChannel n
   | .throughRlcChannel n | .keepsInAll n | .considersNot n => four n
   | .reportingThresholdMet a b | .dropsOctets a b | .retxCount a b => numbers [a, b]
   | .receives o | .submits o | .delivers o => o
@@ -415,6 +420,7 @@ def Act.ofWords (words : String) (o : Octets) : Option Act :=
   | "is asked: discard" => some (.discardAsked (n 0))
   | "is told: retransmission time" => some (.retransmissionTimeMet (n 0))
   | "is told: polling time" => some (.pollingTimeMet (n 0))
+  | "is told: delay-critical" => some (.becomesCritical (n 0))
   | "is told: DSR threshold" => some (.reportingThresholdMet (n 0) (n 1))
   | "is asked: reset RETX_COUNT" => some (.retxCountResetAsked (n 0))
   | "opportunity" => some (.opportunity (n 0))
@@ -502,7 +508,7 @@ def statusPdu (snBits ack : Nat) (nacks : List NackSet) : Octets :=
 /-! What is said is read back as it was said. -/
 
 example : ∀ a ∈ ([.configured { kind := .umReceiving, channel := .stch, cast := .slSrb4, sendBits := 6, receiveBits := 6, pollPdu := some 4, tRxDiscard := true }, .upperLayersUnseen,
-    .establishmentAsked, .reestablishmentAsked, .releaseAsked, .sduFromAbove 70000 [1, 2, 3] true, .discardAsked 3, .retransmissionTimeMet 3, .pollingTimeMet 3, .reportingThresholdMet 3 2,
+    .establishmentAsked, .reestablishmentAsked, .releaseAsked, .sduFromAbove 70000 [1, 2, 3] true, .discardAsked 3, .retransmissionTimeMet 3, .pollingTimeMet 3, .becomesCritical 3, .reportingThresholdMet 3 2,
     .retxCountResetAsked 3, .opportunity 300, .receives [1, 2], .expires .rxDiscard, .submits [8], .delivers [], .indicatesDelivery 4] : List Act),
     Act.of "e" (say 5 0 "e" a) = some (5, a) := by decide +kernel
 example : ∀ a ∈ ([.indicatesMaxRetransmission, .carries 1 2 3,

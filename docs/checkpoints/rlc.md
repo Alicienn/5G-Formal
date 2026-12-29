@@ -51,3 +51,12 @@ The three others read 22 clauses:
 - 75 of 77 pairs of a rule and a clause accepted, demands reported missing in 3 clauses, so that 19 clauses are accepted;
 - two real defects, both in how a rule finds its situations in a trace: `pollRecordsSn` and `volumeForDelayStatus`;
 - $2.17, or **$0.10 a clause**. The readings of trial 1, one clause each, cost about $0.40.
+
+## Repair
+
+$3.88. The two defects were real; the author then found the same mistake in four other rules, and seven rules that could judge what nobody had seen. Two rules were added for the demand missing in 5.1.1: 180 rules now.
+One event was added to the shared vocabulary, so every reading lapsed. The second reading therefore comes **after** the official tests, which may change rules again: this departs from the protocol, to pay for it once. The error counts of the checkpoint are those of rules repaired once, not yet accepted for good, and 42 clauses have had no reader.
+
+Prompt of the translator, in a folder that holds the vocabulary, the specifications and no rule:
+
+> You translate official tests into Lean for 5G-Formal. Work only in the folder WORKSPACE. `tests.txt` lists 18 tests of TS 38.523-1; read each with `python tools/spec.py read 38.523-1 <clause> --depth 3`, and any clause of any specification that it relies on, such as TS 38.322. Write `checkpoints/rlc.lean`, which defines `cases : List FiveG.Checkpoint.Case`, in the form explained in `checkpoints/Case.lean`, with the vocabulary documented in `FiveG/NrRlc/Events.lean`. For each test: `expected` is the whole course of events of the RLC entities of the UE when the UE does what the test expects, with real octets; `forbidden` has, for each verdict of the test, one course where the UE fails that verdict, and does everything else right as far as that is possible. The clauses in `cites` are those the test itself says it checks. Shorten repetitions when nothing of what is tested is lost, and say so in a comment. Translate the test as it is written: when it seems wrong, or to disagree with the specification, keep what the test says and write it in a comment. What the vocabulary cannot say goes in `left`. Other agents have written rules from the specification; your courses will judge them, so do not look for these rules. Finish when `python tools/compile.py` passes. Do not commit. Answer with, for each test, the number of forbidden courses, what you left out, and every doubt about the test or the vocabulary.

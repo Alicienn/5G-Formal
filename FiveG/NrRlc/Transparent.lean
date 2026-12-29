@@ -12,7 +12,7 @@ structure SubmittedTmd where
 deriving DecidableEq
 
 def Beat.submittedTmd (b : Beat) : Option SubmittedTmd :=
-  if b.before.config.kind = .tmTransmitting then b.dataPdu?.map fun p => ⟨(b.before.tx.waiting b.before.config).map (·.sdu), p⟩ else none
+  if b.before.config.kind = .tmTransmitting ∧ b.before.blind = false then b.dataPdu?.map fun p => ⟨(b.before.tx.waiting b.before.config).map (·.sdu), p⟩ else none
 
 /-- `x` is a part of `s`, but not all of it. -/
 def properPart (x s : Octets) : Bool := !x.isEmpty && decide (x.length < s.length) && (List.range (s.length - x.length + 1)).any fun i => (s.drop i).take x.length == x

@@ -109,5 +109,6 @@ theorem umdFirstSegmentHeader_or_umdLaterSegmentHeader : Apart umdFirstSegmentHe
 theorem volumeForBufferStatus_or_volumeForDelayStatus : Apart volumeForBufferStatus volumeForDelayStatus := ⟨fun x h k => by simp_all⟩
 theorem volumeForBufferStatus_or_volumeForThreshold : Apart volumeForBufferStatus volumeForThreshold := ⟨fun x h k => by simp_all⟩
 theorem volumeForDelayStatus_or_volumeForThreshold : Apart volumeForDelayStatus volumeForThreshold := ⟨fun x h k => by simp_all⟩
+theorem transfersOnceEstablished_or_transfersFromSidelinkPdu : Apart transfersOnceEstablished transfersFromSidelinkPdu := ⟨fun x h k => by simp_all⟩
 
 end FiveG.NrRlc

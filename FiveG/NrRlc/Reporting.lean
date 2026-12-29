@@ -473,7 +473,7 @@ structure CountedSdu where
 deriving DecidableEq
 
 /-- What a UE considers as RLC data volume of an entity, for one purpose. `sdus`: the SDUs of the entity. `reportDue`: a STATUS PDU has been triggered and t-StatusProhibit does not run.
-`fresh`, `again`: the SDUs of which it counts octets not submitted yet, and those of which it counts PDUs pending for retransmission. `status`: the size of the STATUS PDU that it counts, 0 for none. `evaluated`: the thresholds for which it has just calculated a volume.
+`fresh`, `again`: the SDUs of which it counts octets not submitted yet, and those of which it counts PDUs pending for retransmission. `status`: the size of the STATUS PDU that it counts, 0 for none. `evaluated`: the thresholds for which it has already calculated a volume in the same evaluation.
 From: 38.322 5.5 -/
 structure DataVolume where
   purpose : VolumePurpose
@@ -485,15 +485,21 @@ structure DataVolume where
   evaluated : List Nat := []
 deriving DecidableEq
 
+/-- An evaluation ends with a count for another purpose, or when a threshold comes again: this one belongs to the next evaluation. -/
 def volumesIn (sdus : List CountedSdu) (due : Bool) : List Nat → List Act → List DataVolume
   | _, [] => []
-  | done, .counts p fresh again status :: r => ⟨p, sdus, due, fresh, again, status, done⟩ :: volumesIn sdus due (match p with | .delayStatusThreshold i => i :: done | _ => done) r
+  | done, .counts p fresh again status :: r =>
+    let done := match p with | .delayStatusThreshold i => if done.contains i then [] else done | _ => []
+    ⟨p, sdus, due, fresh, again, status, done⟩ :: volumesIn sdus due (match p with | .delayStatusThreshold i => i :: done | _ => []) r
   | done, _ :: r => volumesIn sdus due done r
 
 /-- SDUs of which the transmission and retransmission are stopped (5.2.3.1.1) are left out: 5.5 does not speak of them. -/
 def Beat.dataVolumes (b : Beat) : List DataVolume :=
   let c := b.before.config; let e := b.after
   volumesIn ((e.tx.sdus.filter fun o => !o.stopped c && !o.acked).map fun o => ⟨o.id, o.unsent, !o.again.isEmpty, o.critical, o.thresholds⟩) (e.am.pending && !e.am.prohibit) [] b.notes
+
+/-- Only when it is known what the entity has to send. -/
+def Beat.knownVolumes (b : Beat) : List DataVolume := if b.after.blind then [] else b.dataVolumes
 
 /-- The two lists have the same members. -/
 def sameMembers (l k : List Nat) : Bool := l.all k.contains && k.all l.contains
@@ -512,7 +518,7 @@ abbrev volumeForBufferStatus : Rule DataVolume where
   broken := { purpose := .bufferStatus, sdus := [⟨1, false, true, false, []⟩, ⟨2, true, false, true, [1]⟩, ⟨3, true, false, false, [2]⟩, ⟨4, false, false, true, []⟩], reportDue := true, fresh := [2, 3], again := [], status := 3 }
   respected_ok := by decide
   broken_ok := by decide
-def volumeForBufferStatus.watch : Watch volumeForBufferStatus where read := look fun b _ => b.dataVolumes
+def volumeForBufferStatus.watch : Watch volumeForBufferStatus where read := look fun b _ => b.knownVolumes
 
 /-- For MAC single entry delay status reporting, the delay-critical RLC data volume is the same with delay-critical RLC SDUs only, except that all RLC data PDUs pending for retransmission count. -/
 abbrev volumeForDelayStatus : Rule DataVolume where
@@ -525,7 +531,7 @@ abbrev volumeForDelayStatus : Rule DataVolume where
   broken := { purpose := .delayStatus, sdus := [⟨1, false, true, false, []⟩, ⟨2, true, false, true, [1]⟩, ⟨3, true, false, false, [2]⟩, ⟨4, false, false, true, []⟩], reportDue := true, fresh := [2, 3], again := [1], status := 3 }
   respected_ok := by decide
   broken_ok := by decide
-def volumeForDelayStatus.watch : Watch volumeForDelayStatus where read := look fun b _ => b.dataVolumes
+def volumeForDelayStatus.watch : Watch volumeForDelayStatus where read := look fun b _ => b.knownVolumes
 
 /-- For MAC multiple entry delay status reporting, the volume associated with the i:th DSR-ReportingThreshold is that of the RLC SDUs with a DSR data indication associated with it and not already considered for a k:th one with k < i; and, if i = 1, the RLC data PDUs pending for retransmission. -/
 abbrev volumeForThreshold : Rule DataVolume where
@@ -538,7 +544,7 @@ abbrev volumeForThreshold : Rule DataVolume where
   broken := { purpose := (.delayStatusThreshold 2), sdus := [⟨1, false, true, false, []⟩, ⟨2, true, false, true, [1]⟩, ⟨3, true, false, false, [2]⟩, ⟨4, false, false, true, []⟩], reportDue := true, fresh := [3], again := [1], status := 0, evaluated := [1] }
   respected_ok := by decide
   broken_ok := by decide
-def volumeForThreshold.watch : Watch volumeForThreshold where read := look fun b _ => b.dataVolumes
+def volumeForThreshold.watch : Watch volumeForThreshold where read := look fun b _ => b.knownVolumes
 
 /-- The volumes are evaluated in ascending order of DSR-ReportingThreshold. -/
 abbrev thresholdsAscending : Rule DataVolume where

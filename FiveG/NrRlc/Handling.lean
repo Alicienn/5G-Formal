@@ -37,7 +37,7 @@ def Beat.handlingCause (b : Beat) : Option HandlingCause := match b.act with
   | .establishmentAsked => some .establishmentAsked
   | .reestablishmentAsked => some .reestablishmentAsked
   | .releaseAsked => some .releaseAsked
-  | .receives _ => if b.before.config.kind = .umReceiving ∧ b.before.config.cast ≠ .usual ∧ b.before.exists_ = false then some .firstSidelinkPdu else none
+  | .receives p => if b.before.config.kind = .umReceiving ∧ b.before.config.cast ≠ .usual ∧ b.before.exists_ = false ∧ invalidValues b.before.config p = false then some .firstSidelinkPdu else none
   | _ => none
 
 /-- How many PDUs, submitted later, carry an SDU given before the entity was handled and not given again since. -/
@@ -586,11 +586,27 @@ structure WindowJudgement where
   isInside : Bool
 deriving DecidableEq
 
-def Beat.windowJudgements (b : Beat) : List WindowJudgement := b.notes.filterMap fun
-  | .takesAsInside w sn x => some (match w with
-    | .reassembly => ⟨w, b.before.config.receiveBits, b.after.um.vars.nextHighest, sn, x⟩
-    | .transmitting => ⟨w, b.before.config.sendBits, b.after.tx.nextAck, sn, x⟩
-    | .receiving => ⟨w, b.before.config.receiveBits, b.after.am.vars.next, sn, x⟩)
+/-- The variable that a window follows, and its value. -/
+def Entity.edge (e : Entity) : RlcWindow → Quantity × Nat
+  | .reassembly => (.rxNextHighest, e.um.vars.nextHighest)
+  | .transmitting => (.txNextAck, e.tx.nextAck)
+  | .receiving => (.rxNext, e.am.vars.next)
+
+/-- The SN is in the window whose variable has this value. -/
+def windowHolds (w : RlcWindow) (bits edge sn : Nat) : Bool := match w with
+  | .reassembly => UmVariables.window { nextHighest := edge } bits sn
+  | _ => inside (2 ^ bits) edge (amWindowSize bits) sn
+
+/-- When the event moves the window, the entity may look at it before or after. The course tells when, by the place of the new value of the variable among what it says.
+When it does not, there is a situation only if the answer is the same before and after. -/
+def Beat.windowJudgements (b : Beat) : List WindowJudgement := b.notes.zipIdx.filterMap fun
+  | (.takesAsInside w sn x, i) =>
+    let bits := if w = .transmitting then b.before.config.sendBits else b.before.config.receiveBits
+    let (q, old) := b.before.edge w; let new := (b.after.edge w).2
+    let gives : Act → Bool := fun | .has p _ | .initially p _ => p == q | _ => false
+    if old = new ∨ (b.notes.take i).any gives then some ⟨w, bits, new, sn, x⟩
+    else if (b.notes.drop i).any gives then some ⟨w, bits, old, sn, x⟩
+    else if windowHolds w bits old sn = windowHolds w bits new sn then some ⟨w, bits, new, sn, x⟩ else none
   | _ => none
 
 /-- A SN is inside the reassembly window if (RX_Next_Highest - UM_Window_Size) <= SN < RX_Next_Highest, outside otherwise. The lower edge is the modulus base: it is taken from all the values, modulo 2 to the SN length, before they are compared. -/

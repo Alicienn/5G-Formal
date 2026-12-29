@@ -212,6 +212,7 @@ def OutgoingSdu.consider (o : OutgoingSdu) (l : List (Nat × Nat)) : OutgoingSdu
 
 /-- What an entity that sends holds. `highest`: the highest SN of the AMD PDUs submitted. `running`: t-PollRetransmit runs. `wanted`: a poll must be in the next AMD PDU because t-PollRetransmit has expired;
 `timeMet`: because upper layers said that the condition for remaining-time-based polling is met. `former`: the SDUs that it had when it was last re-established or released.
+`blindAcked`: only when its SDUs are not known, the SNs from TX_Next_Ack on that were positively acknowledged.
 From: 38.322 5.2.2.1, 38.322 5.2.3.1, 38.322 5.3.3 -/
 structure TxMemory where
   next : Nat := 0
@@ -225,6 +226,7 @@ structure TxMemory where
   timeMet : Bool := false
   sdus : List OutgoingSdu := []
   former : List Octets := []
+  blindAcked : List Nat := []
 deriving DecidableEq
 
 def TxMemory.change (t : TxMemory) (id : Nat) (f : OutgoingSdu → OutgoingSdu) : TxMemory := { t with sdus := t.sdus.map fun o => if o.id = id then f o else o }
@@ -266,9 +268,14 @@ def newOctets (t : TxMemory) (p : CarriedOctets) : Nat := match t.sdus.find? (·
   | some o => ((List.range p.length).filter fun k => !inRanges o.sent (p.first + k)).length
   | none => 0
 
-def higher (m base : Nat) (old : Option Nat) (sn : Nat) : Nat := match old with
-  | some h => if after m base h < after m base sn then sn else h
+/-- The higher of two SNs submitted. All the SNs submitted at some time fit in half of the numbers, so the later one is at most half of them ahead.
+TX_Next_Ack is no base for this: it goes past the highest SN submitted once all is acknowledged. -/
+def higher (m : Nat) (old : Option Nat) (sn : Nat) : Nat := match old with
+  | some h => if 0 < after m h sn ∧ after m h sn ≤ m / 2 then sn else h
   | none => sn
+
+/-- The highest SN submitted, if it is not below TX_Next_Ack. -/
+def highestFrom (m nextAck : Nat) (highest : Option Nat) : Option Nat := highest.filter fun h => after m nextAck h < m / 2
 
 /-- An UMD or TMD PDU was submitted (38.322 5.2.2.1.1). -/
 def TxMemory.submitUm (t : TxMemory) (bits : Nat) (p : CarriedOctets) : TxMemory :=
@@ -283,7 +290,7 @@ def TxMemory.submitAm (t : TxMemory) (bits sn : Nat) (p : Option CarriedOctets) 
     | some p => t.change p.id fun o =>
       let o := if new = 0 && o.again.isEmpty then o.consider o.sent else o
       { o with sent := o.sent ++ [(p.first, p.first + p.length)], again := withoutRange o.again p.first (p.first + p.length) }
-  let high := higher (2 ^ bits) t.nextAck t.highest sn
+  let high := higher (2 ^ bits) t.highest sn
   if poll then { t with highest := some high, pollSn := high, pduWithoutPoll := 0, byteWithoutPoll := 0, running := true, wanted := false, timeMet := false }
   else { t with highest := some high, pduWithoutPoll := if new = 0 then t.pduWithoutPoll else t.pduWithoutPoll + 1, byteWithoutPoll := t.byteWithoutPoll + new }
 
@@ -297,7 +304,7 @@ def acknowledges (m nextAck next ack : Nat) (nacks : List NackSet) (sn : Nat) : 
   decide (after m nextAck ack ≤ after m nextAck next ∧ after m nextAck sn < after m nextAck ack) && !nacks.any (·.names m sn)
 
 /-- Whether an SDU with this SN is one that a negative acknowledgement can have retransmitted: TX_Next_Ack <= SN <= the highest SN submitted (38.322 5.3.2). -/
-def wasSubmitted (m nextAck : Nat) (highest : Option Nat) (sn : Nat) : Bool := match highest with
+def wasSubmitted (m nextAck : Nat) (highest : Option Nat) (sn : Nat) : Bool := match highestFrom m nextAck highest with
   | some h => decide (after m nextAck sn ≤ after m nextAck h)
   | none => false
 
@@ -311,9 +318,16 @@ def TxMemory.report (t : TxMemory) (c : EntityConfig) (ack : Nat) (nacks : List 
   let about := acknowledges m t.nextAck t.next ack nacks t.pollSn || nacks.any (·.names m t.pollSn)
   { t with sdus := sdus, running := t.running && !about, nextAck := match sdus.find? (!·.acked) with | some o => o.sn | none => t.next }
 
+/-- The same when the SDUs are not known: TX_Next_Ack goes to the first SN that no STATUS PDU has positively acknowledged. -/
+def TxMemory.reportBlind (t : TxMemory) (c : EntityConfig) (ack : Nat) (nacks : List NackSet) : TxMemory :=
+  let m := 2 ^ c.sendBits; let r := t.report c ack nacks
+  let now := ((List.range (after m t.nextAck ack)).map fun i => (t.nextAck + i) % m).filter (acknowledges m t.nextAck t.next ack nacks)
+  let all := (t.blindAcked ++ now).eraseDups; let low := firstNot m all.contains all.length t.nextAck
+  { r with nextAck := low, blindAcked := all.filter fun sn => after m low sn < m / 2 }
+
 /-! ## An entity -/
 
-/-- An RLC entity. `exists_`: it is established. `hidden`: nobody sees what goes to the upper layers. `room`: what is left of the transmission opportunity being used, in octets, if there is one.
+/-- An RLC entity. `exists_`: it is established. `hidden`: nobody sees what passes between it and the upper layers. `room`: what is left of the transmission opportunity being used, in octets, if there is one.
 From: 38.322 4.2.1 -/
 structure Entity where
   config : EntityConfig := { kind := .am, channel := .other }
@@ -324,6 +338,9 @@ structure Entity where
   um : UmMemory := {}
   am : AmMemory := {}
 deriving DecidableEq
+
+/-- Nothing is known of what it has to send: the upper layers are unseen, and the course gives no SDU. -/
+def Entity.blind (e : Entity) : Bool := e.hidden && e.tx.sdus.isEmpty && e.tx.former.isEmpty
 
 /-- The variables of a receiving UM entity that start from the first SN received (38.322 7.1). -/
 def EntityConfig.startsFromFirstSn (c : EntityConfig) : Bool := c.cast != .usual || c.channel == .mcch || c.channel == .mtch
@@ -382,11 +399,11 @@ def Entity.data (e : Entity) (pdu : Octets) (notes : List Act) : Entity :=
 /-- A PDU was received. -/
 def Entity.receive (e : Entity) (pdu : Octets) (notes : List Act) : Entity :=
   if e.config.kind = .tmTransmitting ∨ e.config.kind = .umTransmitting ∨ e.config.kind = .tmReceiving then e else
-  let e := if e.config.kind = .umReceiving && e.config.cast != .usual && !e.exists_ then e.reset true else e
+  let e := if e.config.kind = .umReceiving && e.config.cast != .usual && !e.exists_ && !invalidValues e.config pdu then e.reset true else e
   if !e.exists_ || reservedType e.config.kind pdu || invalidValues e.config pdu then e else
   if e.config.kind = .am ∧ dcField pdu = 0 then
     match readStatus e.config.sendBits pdu with
-    | some s => { e with tx := e.tx.report e.config s.ack s.nacks }
+    | some s => { e with tx := if e.blind then e.tx.reportBlind e.config s.ack s.nacks else e.tx.report e.config s.ack s.nacks }
     | none => e
   else e.data pdu notes
 
@@ -427,6 +444,7 @@ def Entity.effect (e : Entity) (a : Act) (notes : List Act) : Entity :=
   | .discardAsked id => { e with tx := e.tx.drop c id }
   | .retransmissionTimeMet id => { e with tx := e.tx.change id fun o => if o.sent.isEmpty || o.acked || o.stopped c then o else o.consider o.sent }
   | .pollingTimeMet _ => { e with tx := { e.tx with timeMet := true } }
+  | .becomesCritical id => { e with tx := e.tx.change id fun o => { o with critical := true } }
   | .reportingThresholdMet id i => { e with tx := e.tx.change id fun o => { o with thresholds := o.thresholds ++ [i] } }
   | .retxCountResetAsked id => { e with tx := e.tx.change id fun o => { o with count := some 0 } }
   | .opportunity size => { e with room := some size }
@@ -437,7 +455,9 @@ def Entity.effect (e : Entity) (a : Act) (notes : List Act) : Entity :=
   | .expires .rxDiscard => { e with am := e.am.expireDiscard c.receiveBits }
   | .submits pdu =>
     if e.isStatus pdu notes then { e with am := { e.am with pending := false, waited := false, prohibit := true } } else
-    if c.kind = .am then { e with tx := e.tx.submitAm bits (snOf e pdu) (e.carried pdu notes) (pollField pdu == 1) } else
+    if c.kind = .am then
+      let t := e.tx.submitAm bits (snOf e pdu) (e.carried pdu notes) (pollField pdu == 1)
+      { e with tx := if e.blind then { t with next := (t.highest.getD 0 + 1) % 2 ^ bits } else t } else
     match e.carried pdu notes with
     | some p => { e with tx := e.tx.submitUm bits p }
     | none => e
@@ -542,6 +562,9 @@ def Beat.timer (b : Beat) (t : RlcTimer) (was : Bool) : Option TimerStory :=
   if own.isEmpty then none else
   let runs := own.foldl (fun r a => match a with | .starts _ => true | .stops _ => false | .runs _ x => x | _ => r) was
   some ⟨was, own.contains (.stops t) || (was && !runs), own.contains (.starts t) || (!was && runs)⟩
+
+/-- All that the course says of the timer is that it runs. If it ran before, it may have been restarted or not. -/
+def Beat.onlyRuns (b : Beat) (t : RlcTimer) : Bool := b.notes.contains (.runs t true) && !b.notes.any fun a => a == .starts t || a == .stops t || a == .runs t false
 
 /-- What is left in a reception buffer after the beat: what the entity keeps, or is said to keep. -/
 def Beat.left (b : Beat) (old new : List ReceivedSegment) : List ReceivedSegment := old.filter fun s => new.contains s || b.notes.contains (.keepsSegments s.sn true)
