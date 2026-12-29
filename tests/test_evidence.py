@@ -160,6 +160,9 @@ class Reading(unittest.TestCase):
         for _ in range(30): bad = review.visible(review.plant(self.own)); self.assertNotEqual(bad, review.visible(self.own)); self.assertNotIn("≠", bad)
         self.assertNotIn("respected", bad); self.assertIn("watch", bad)
         self.assertIn("¬ (m.ok)", review.plant("abbrev r : Rule Msg where\n  applies _ := P\n  demands m := m.ok\n"))
+    def test_error_goes_in_the_demand(self):
+        rule = "abbrev r : Rule Msg where\n  applies m := m.side = false ∧ m.size = 3\n  demands m := m.sent = [m.pdu]\n"
+        for _ in range(30): bad = review.plant(rule); self.assertIn("applies m := m.side = false ∧ m.size = 3", bad); self.assertIn("m.sent ≠ [m.pdu]", bad)
     def test_error_that_changes_nothing_is_not_planted(self):
         own = verify.strip(GOOD); own = own[own.index("abbrev lengthMultiple"):own.index("def lengthMultiple.watch")].strip(); keep, verify.library = verify.library, lambda root: [ROOT / "tests/fixtures/Trial.lean"]
         try:

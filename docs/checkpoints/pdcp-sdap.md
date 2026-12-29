@@ -80,27 +80,42 @@ The same frozen translations, run again:
 
 This shows that the repair works on known errors, not that the rules are complete. Some new rules judge only when the course says what happened (the calculated MAC-I, the ROHC CID, the session ID, the content of a UDC block): a course that does not say it breaks nothing.
 
-## Second reading: none
+## Second reading, first attempt: none
 
 The six packets that had been read to the end the first time (56 clauses, with 5.7.1) went to six new Opus 5.6 readers, same groups, same prompt. **All six were stopped by the model's safety filter** (category "cryptanalysis") on their first message. None was launched again, nor its packet reworded, cut differently, or read by another model or by the coordinator.
 
 The repair had changed the state that the rules share, so all the first readings have lapsed. **No clause of this package has a valid independent reading: 129 of 129 stay `written`.** The rules are proved, free of conflicts, and hold against the 28 official tests; nobody independent has compared them, as they are now, with the text.
 
+## Second reading, by Opus 5.5
+
+This departs from the protocol above, which kept blocked clauses from any other model: the owner of the project then chose another model for the blocked readings, one of the options the notice of the filter gives. Opus 5.5 readers took all thirteen packets, 129 clauses. **None was stopped.** Differences with the earlier readings: each reader was a new session, not a subagent, opened with a short neutral note (use only the files named, write only the answers); one session read one packet, and four sessions read three packets each, one after the other, to pay for fewer starts.
+
+| | Clauses | Planted errors caught | Rules accepted (rule and clause) | Demands said missing | Clauses fully accepted |
+|---|---|---|---|---|---|
+| 38.323 | 96 | 93 | 640 of 645 | 22 | 74 |
+| 37.324 | 33 | 30 | 116 of 116 | 2 | 28 |
+
+- **The six accepted planted errors** (38.323: 5.6, 5.7.2, 5.14.6; 37.324: 4.2.2, 5.2.2, 6.2.2.1) all changed when a rule applies, never what it demands. The changed rule can then still be true: a PDU without a header is delivered whole for a multicast bearer too. They are counted as failures, and these six clauses are still to be read. The program now puts the error in the demand.
+- **Five refusals.** Four are rules whose only source is a note (`rohcNewFlow`, `targetStaysInIr`, `ehcNewFlow`, `rxDelivIsPositive`). The fifth, `bufferFilledWithZeros`, is said to forget the standard dictionary.
+- **24 demands said missing**, fewer once repetitions are set aside: five are the same one, the reserved bits of a control PDU. They have not been sorted yet, so some may be wrong.
+
+The 28 official tests all pass on these same rules, so what the readers report is not something those tests showed.
+
 ## Cost by phase
 
 | Phase | Price | Share |
 |---|---|---|
-| Writing | $17.92 | 47 % |
-| First reading (6 of 13 readers finished) | $5.80 | 15 % |
-| Translation of the tests | $5.22 | 14 % |
-| Repair | $9.07 | 24 % |
-| Second reading (blocked) | $0 | 0 % |
-| **Total** | **$38.01, $0.29 a clause** | |
+| Writing | $17.92 | 34 % |
+| First reading (6 of 13 readers finished) | $5.80 | 11 % |
+| Translation of the tests | $5.22 | 10 % |
+| Repair | $9.07 | 17 % |
+| Second reading (Opus 5.5, 129 clauses) | $15.22 | 29 % |
+| **Total** | **$53.23, $0.41 a clause** | |
 
-Package 1: $34.58, $0.54 a clause. The price a clause is lower partly because fewer than half of the clauses were read. The time of the coordinator is in neither. Writing and repair are 71 %.
+Package 1: $34.58, $0.54 a clause. The time of the coordinator is in neither. Writing and repair are 51 %. Opening a session cost $0.67 of the $1.49 of the first packet; reading three packets in a session shares it.
 
 ## What package 2 says about the method
 
 - One repair, after both the reading and the tests, instead of two: cheaper, and it answered both lists.
 - Stating what a condition excludes, asked of the author from the start: 111 of 113 forbidden courses caught before any repair, against 84 of 91. The tests and the protocol differ, so this is a sign, not a measure.
-- **The independent reading no longer works.** Over the two packages 21 Opus readers of 32 were stopped: 8 of 13 for RLC, 13 of 19 here. Until this is settled, a new package would add rules that nobody independent has read. Package 3 is not started: how to go on is the owner's decision.
+- **The independent reading no longer works with Opus 5.6.** Over the two packages 21 Opus readers of 32 were stopped: 8 of 13 for RLC, 13 of 19 here. With Opus 5.5 none of the five sessions was stopped, on the same clauses.

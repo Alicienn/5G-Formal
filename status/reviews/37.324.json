@@ -1,44 +1,32 @@
 {
  "3.1": {
   "text": "721a767034342bcb",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.oneBearerPerFlow": {
-    "digest": "935ef12e7facee1d99f7",
+    "digest": "aab60b33172a2f5ea65b",
     "match": true,
     "observable": true,
-    "why": "A rule that determines on which DRB or SL-DRB a flow is carried cannot name two bearers for one flow; 3.1 supports this only through the definition, 4.2.1 says it outright."
+    "why": "At the UE a QoS flow (or PC5 flow for transmission) is mapped onto only one DRB/SL-DRB at a time, so configured rules give one bearer per flow."
    },
    "FiveG.Sdap.ruledGoesToItsDrb": {
-    "digest": "086d4c9c4fada72cc7a7",
+    "digest": "550fb10b59947852a981",
     "match": true,
     "observable": true,
-    "why": "A mapping rule determines on which DRB the packets of the flow are carried, so an SDU of a flow with a stored rule goes to that DRB."
+    "why": "An UL SDU of a flow with a stored rule is mapped to the DRB of that rule."
    },
    "FiveG.Sdap.ruledGoesToItsSlDrb": {
-    "digest": "0f72bdc62862d2e34a8c",
+    "digest": "cb291c739e80e8a6b3a5",
     "match": true,
     "observable": true,
-    "why": "A PC5 mapping rule determines on which SL-DRB the packets of the flow are carried."
+    "why": "The SL mapping rule decides on which SL-DRB a PC5 flow's packets are carried, so an SDU with a stored rule goes only to that SL-DRB (5.2.3)."
    },
    "FiveG.Sdap.storesReflectedRule": {
-    "digest": "195dad1c843272133d95",
+    "digest": "f44fcf88b990d0bcb782",
     "match": true,
     "observable": true,
-    "why": "Reflective mapping is defined as applying in the UL the mapping seen in the DL, which is what storing the reflected bearer does."
-   },
-   "FiveG.Sdap.storesSidelinkRule": {
-    "digest": "465122c5e5c061f62878",
-    "match": false,
-    "observable": true,
-    "why": "The definition says what a PC5 mapping rule determines, not that the entity stores a rule when RRC configures it; that demand is in 5.5.1."
-   },
-   "FiveG.Sdap.storesUplinkRule": {
-    "digest": "181326f62e835ff9b101",
-    "match": false,
-    "observable": true,
-    "why": "The definition says what a mapping rule determines, not that the entity stores a rule when RRC configures it; that demand is in 5.3.1."
+    "why": "On a DL PDU with RDI=1 the UE stores the DL QoS flow to DRB mapping as the UL rule (5.3.2), as the reflective mapping definition says."
    }
   },
   "missing": [],
@@ -47,44 +35,44 @@
  },
  "4.2.1": {
   "text": "0bd817415cfd088c",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.mayShareBearer": {
-    "digest": "ead89558f0b65cab15a8",
+    "digest": "b04620888ebc2c0d315b",
     "match": true,
     "observable": true,
-    "why": "The clause allows several flows on one DRB, MRB or SL-DRB, and the item allows two different flows to share a bearer."
+    "why": "One or more QoS flows may be mapped onto one DRB: a permission, rightly a may."
    },
    "FiveG.Sdap.mbsUsesMrbs": {
-    "digest": "c6d95eae9f0f4360a108",
+    "digest": "4dbc1fd42885bb943097",
     "match": true,
     "observable": true,
-    "why": "MBS QoS flows are mapped to MRBs, so the bearers of an MBS session are MRBs."
+    "why": "An MBS session's SDAP entity maps MBS QoS flows to MRBs."
    },
    "FiveG.Sdap.oneBearerPerFlow": {
-    "digest": "935ef12e7facee1d99f7",
+    "digest": "aab60b33172a2f5ea65b",
     "match": true,
     "observable": true,
-    "why": "One flow is mapped onto only one DRB in the UL, or one SL-DRB for transmission, at a time; MBS, where this is not said, is excluded."
+    "why": "Same as item 2: one DRB (or SL-DRB) per flow at a time at the UE."
    },
    "FiveG.Sdap.othersUseNoMrb": {
-    "digest": "77c71d95b5f5fecf2784",
+    "digest": "6823a625ba456f7ed594",
     "match": true,
     "observable": true,
-    "why": "QoS flows go to DRBs and PC5 QoS flows to SL-DRBs; MRBs are only for MBS QoS flows."
+    "why": "MRBs serve MBS QoS flows only; PDU-session and sidelink entities map onto DRBs/SL-DRBs."
    },
    "FiveG.Sdap.ruledGoesToItsDrb": {
-    "digest": "086d4c9c4fada72cc7a7",
+    "digest": "550fb10b59947852a981",
     "match": true,
     "observable": true,
-    "why": "The sublayer maps QoS flows to DRBs, one DRB at a time in the UL, so the stored rule decides the DRB."
+    "why": "Same as item 4."
    },
    "FiveG.Sdap.ruledGoesToItsSlDrb": {
-    "digest": "0f72bdc62862d2e34a8c",
+    "digest": "cb291c739e80e8a6b3a5",
     "match": true,
     "observable": true,
-    "why": "The sublayer maps PC5 QoS flows to SL-DRBs, one at a time for transmission, so the stored rule decides the SL-DRB."
+    "why": "Same as item 1."
    }
   },
   "missing": [],
@@ -193,111 +181,140 @@
    "The transmitting side constructs the data PDU that corresponds to the SDU: no item says this for a DL PDU with SDAP header (one header octet, then the SDU)."
   ],
   "out": null,
-  "failed": 0
+  "failed": 1
  },
  "4.3.1": {
-  "text": "",
-  "reader": "",
+  "text": "84efa6e36c037bec",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
-  "rules": {},
+  "rules": {
+   "FiveG.Sdap.deliversFromDownlink": {
+    "digest": "e0c239a92001f72324b7",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 29."
+   },
+   "FiveG.Sdap.deliversFromUplink": {
+    "digest": "520c176fed34cd63a175",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 15."
+   },
+   "FiveG.Sdap.deliversPlain": {
+    "digest": "3adb113eab33f85a41ae",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 28."
+   },
+   "FiveG.Sdap.submitsEachSdu": {
+    "digest": "8e2a9a09a74b6e876298",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 32."
+   }
+  },
   "missing": [],
   "out": null,
   "failed": 1
  },
  "4.4": {
   "text": "5a1c87ec0e8de50e",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.deliversFromDownlink": {
-    "digest": "f32170db927b13bda5b8",
+    "digest": "e0c239a92001f72324b7",
     "match": true,
     "observable": true,
-    "why": "Transfer of user plane data delivers the SDU behind the one octet DL header."
+    "why": "Same as item 29."
    },
    "FiveG.Sdap.deliversFromUplink": {
-    "digest": "fbc16a949b62847a97b0",
+    "digest": "520c176fed34cd63a175",
     "match": true,
     "observable": true,
-    "why": "Transfer of user plane data delivers the SDU behind the one octet UL header."
+    "why": "Same as item 15."
    },
    "FiveG.Sdap.deliversPlain": {
-    "digest": "a9e247fed8433bc4634d",
+    "digest": "3adb113eab33f85a41ae",
     "match": true,
     "observable": true,
-    "why": "Transfer of user plane data delivers a PDU without header whole."
+    "why": "Same as item 28."
    },
    "FiveG.Sdap.mbsUsesMrbs": {
-    "digest": "c6d95eae9f0f4360a108",
+    "digest": "4dbc1fd42885bb943097",
     "match": true,
     "observable": true,
-    "why": "The clause maps MBS QoS flows to MRBs."
+    "why": "Same as item 8."
    },
    "FiveG.Sdap.othersUseNoMrb": {
-    "digest": "77c71d95b5f5fecf2784",
+    "digest": "6823a625ba456f7ed594",
     "match": true,
     "observable": true,
-    "why": "The clause maps QoS flows to DRBs and PC5 QoS flows to SL-DRBs, and only MBS QoS flows to MRBs."
+    "why": "Same as item 7."
+   },
+   "FiveG.Sdap.plainPdu": {
+    "digest": "15a5780a36d83c9d3400",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 33."
    },
    "FiveG.Sdap.pqfiIsTheFlow": {
-    "digest": "7108a914bb6b551f2c69",
+    "digest": "5675db069a6851a9e85b",
     "match": true,
     "observable": true,
-    "why": "The PQFI is the low six bits of the SL header octet and marks the PC5 QoS flow."
+    "why": "PQFI is the 6 bits after D/C and R in the SL header and carries the PC5 QoS flow ID."
    },
    "FiveG.Sdap.qfiIsTheFlow": {
-    "digest": "46d1aac3afc32bb5ae0a",
+    "digest": "450d48130541614dedcc",
     "match": true,
     "observable": true,
-    "why": "The QFI is the low six bits of the header octet in UL and DL and marks the QoS flow."
+    "why": "QFI is the 6-bit field after the first two bits of UL and DL headers and marks the QoS flow ID."
    },
    "FiveG.Sdap.ruledGoesToItsDrb": {
-    "digest": "086d4c9c4fada72cc7a7",
+    "digest": "550fb10b59947852a981",
     "match": true,
     "observable": true,
-    "why": "Mapping between a QoS flow and a DRB in the UL follows the stored rule."
+    "why": "Same as item 4."
    },
    "FiveG.Sdap.ruledGoesToItsSlDrb": {
-    "digest": "0f72bdc62862d2e34a8c",
+    "digest": "cb291c739e80e8a6b3a5",
     "match": true,
     "observable": true,
-    "why": "Mapping between a PC5 QoS flow and an SL-DRB follows the stored rule."
+    "why": "Same as item 1."
    },
    "FiveG.Sdap.storesReflectedRule": {
-    "digest": "195dad1c843272133d95",
+    "digest": "f44fcf88b990d0bcb782",
     "match": true,
     "observable": true,
-    "why": "Reflective mapping for the UL stores the mapping of the DL PDU that asks for it."
+    "why": "Same as item 5."
    },
    "FiveG.Sdap.submitsEachSdu": {
-    "digest": "0865e6dcf04c9c7bf0f6",
+    "digest": "8e2a9a09a74b6e876298",
     "match": true,
     "observable": true,
-    "why": "Transfer of user plane data submits each SDU once."
+    "why": "Same as item 32."
    }
   },
-  "missing": [
-   "The PC5 QoS flow ID is marked in unicast sidelink packets only: no item objects to an SDAP header with PQFI in groupcast or broadcast."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.1.1": {
   "text": "eb35884a3580d9a6",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.establishesSdap": {
-    "digest": "f0b0f37fb883ce6009f6",
+    "digest": "af499a015acd0ece7659",
     "match": true,
     "observable": true,
-    "why": "When RRC requests the establishment, the UE establishes the entity, on Uu as in sidelink."
+    "why": "When RRC requests establishment, the UE establishes the entity."
    },
    "FiveG.Sdap.establishesSdapOnlyThen": {
-    "digest": "4a6ab800d7512f08b00c",
+    "digest": "e7dccae5ffd2cbdf53d4",
     "match": true,
     "observable": true,
-    "why": "Establishment is tied to the request of RRC, so an absent entity stays absent without it."
+    "why": "The UE establishes an SDAP entity when RRC requests it, which excludes one appearing without a request."
    }
   },
   "missing": [],
@@ -306,20 +323,20 @@
  },
  "5.1.2": {
   "text": "831d9b0f43f1c567",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.keepsSdapOtherwise": {
-    "digest": "7f9741dccf9403e2324b",
+    "digest": "37882905333cd35274ee",
     "match": true,
     "observable": true,
-    "why": "Release is tied to the request of RRC, so an existing entity stays without it."
+    "why": "Release is tied to an RRC request, so an existing entity stays without one."
    },
    "FiveG.Sdap.releasesSdap": {
-    "digest": "9c25bf8c2b52a29f4971",
+    "digest": "32ad47343ff68c7f46d9",
     "match": true,
     "observable": true,
-    "why": "When RRC requests the release, the existing entity is released."
+    "why": "When RRC requests release, the UE releases the entity."
    }
   },
   "missing": [],
@@ -328,44 +345,38 @@
  },
  "5.2.1": {
   "text": "24fc7421860c41b1",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
-   "FiveG.Sdap.defaultHasUplinkHeader": {
-    "digest": "d7aacfc3d18a467b9513",
-    "match": false,
-    "observable": true,
-    "why": "Only NOTE 2 says this, as a reminder of TS 38.331, and a note asks for nothing."
-   },
    "FiveG.Sdap.plainPdu": {
-    "digest": "84cd4c1c4497c4376dab",
+    "digest": "15a5780a36d83c9d3400",
     "match": true,
     "observable": true,
-    "why": "Without the header configured the PDU follows 6.2.2.1: the SDU alone."
+    "why": "Same as item 33."
    },
    "FiveG.Sdap.ruledGoesToItsDrb": {
-    "digest": "086d4c9c4fada72cc7a7",
+    "digest": "550fb10b59947852a981",
     "match": true,
     "observable": true,
-    "why": "With a stored rule the SDU is mapped to the DRB of that rule."
+    "why": "Same as item 4."
    },
    "FiveG.Sdap.submitsEachSdu": {
-    "digest": "0865e6dcf04c9c7bf0f6",
+    "digest": "8e2a9a09a74b6e876298",
     "match": true,
     "observable": true,
-    "why": "The constructed PDU is submitted once for each SDU, except in the case NOTE 1 leaves undefined."
+    "why": "Same as item 32."
    },
    "FiveG.Sdap.unruledGoesToDefaultDrb": {
-    "digest": "2ee69f6857dfdbff903d",
+    "digest": "6c6d18e68be0de6652db",
     "match": true,
     "observable": true,
-    "why": "Without a stored rule the SDU is mapped to the default DRB; the absence of a default DRB is excluded as in NOTE 1."
+    "why": "An UL SDU with no stored rule is mapped to the default DRB."
    },
    "FiveG.Sdap.uplinkPdu": {
-    "digest": "f983abc2861a537b8b79",
+    "digest": "182fd07c7273be1fe20f",
     "match": true,
     "observable": true,
-    "why": "With the header configured the PDU follows 6.2.2.3: one header octet, then the SDU."
+    "why": "Same as item 26."
    }
   },
   "missing": [],
@@ -425,42 +436,42 @@
    "RQI handling is performed only for a PDU from a DRB configured with the SDAP header: no item objects when NAS is informed without such a PDU with RQI set to 1."
   ],
   "out": null,
-  "failed": 0
+  "failed": 1
  },
  "5.2.3": {
   "text": "8160b289c94942d6",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.plainPdu": {
-    "digest": "84cd4c1c4497c4376dab",
+    "digest": "15a5780a36d83c9d3400",
     "match": true,
     "observable": true,
-    "why": "Without the header configured the PDU follows 6.2.2.1: the SDU alone."
+    "why": "Same as item 33."
    },
    "FiveG.Sdap.ruledGoesToItsSlDrb": {
-    "digest": "0f72bdc62862d2e34a8c",
+    "digest": "cb291c739e80e8a6b3a5",
     "match": true,
     "observable": true,
-    "why": "With a stored rule the SDU is mapped to the SL-DRB of that rule."
+    "why": "Same as item 1."
    },
    "FiveG.Sdap.sidelinkPdu": {
-    "digest": "02f20779f6e852b47aba",
+    "digest": "cba90ad032eeb781a001",
     "match": true,
     "observable": true,
-    "why": "With the header configured the PDU follows 6.2.2.4: one header octet, then the SDU."
+    "why": "Same as item 17."
    },
    "FiveG.Sdap.submitsEachSdu": {
-    "digest": "0865e6dcf04c9c7bf0f6",
+    "digest": "8e2a9a09a74b6e876298",
     "match": true,
     "observable": true,
-    "why": "The constructed SL PDU is submitted once for each SDU."
+    "why": "Same as item 32."
    },
    "FiveG.Sdap.unruledGoesToDefaultSlDrb": {
-    "digest": "56ed39444423220b8bf2",
+    "digest": "a4e4db023abee499acbd",
     "match": true,
     "observable": true,
-    "why": "Without a stored rule the SDU is mapped to the default SL-DRB."
+    "why": "An SL SDU with no stored rule is mapped to the default SL-DRB."
    }
   },
   "missing": [],
@@ -469,20 +480,687 @@
  },
  "5.2.4": {
   "text": "39b18e0447002d55",
-  "reader": "Opus 5.6, package 2 reader a3292964",
+  "reader": "Opus 5.5, package 2 reader f5e4d84c",
   "date": "2026-12-29",
   "rules": {
    "FiveG.Sdap.deliversFromSidelink": {
-    "digest": "6f8c7ef22f5c7be8854d",
+    "digest": "d4d02231aa9e8e7d28b8",
     "match": true,
     "observable": true,
-    "why": "With the header configured the SDU is retrieved as in 6.2.2.4, behind one octet, and delivered."
+    "why": "Same as item 20."
    },
    "FiveG.Sdap.deliversPlainSidelink": {
-    "digest": "0d6552fa48391901dae0",
+    "digest": "f7e1050debea0f404e5e",
     "match": true,
     "observable": true,
-    "why": "Without the header configured the SL PDU is read as in 6.2.2.1 and delivered whole."
+    "why": "Same as item 16."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.1": {
+  "text": "8905f55bdea4b6de",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.markerOnlyThen": {
+    "digest": "6bade957ad56c59fc816",
+    "match": true,
+    "observable": true,
+    "why": "End-markers are sent only in the cases 5.3.1, 5.3.2 and 5.5.1 list, so none is sent when no case holds."
+   },
+   "FiveG.Sdap.markerUplinkRuleOnDefault": {
+    "digest": "883be5237c527f448784",
+    "match": true,
+    "observable": true,
+    "why": "5.3.1: with no stored rule and a default DRB, an established entity sends one end-marker for the flow, on the default DRB."
+   },
+   "FiveG.Sdap.markerUplinkRuleOnOldBearer": {
+    "digest": "9f8c845ce1b648c0647b",
+    "match": true,
+    "observable": true,
+    "why": "5.3.1: if the stored rule differs and its DRB has an UL SDAP header, the end-marker for the flow goes on the stored DRB."
+   },
+   "FiveG.Sdap.removesUplinkRule": {
+    "digest": "d8346499bf7df7639e65",
+    "match": true,
+    "observable": true,
+    "why": "5.3.1: when RRC releases an UL QoS flow to DRB mapping rule, the SDAP entity removes it."
+   },
+   "FiveG.Sdap.rulesStayOtherwise": {
+    "digest": "ffd82ee79f8dd598200e",
+    "match": true,
+    "observable": true,
+    "why": "Mapping rules change only through the configurations, releases and reflective mappings that 5.3.1 to 5.5.2 describe, so on other events they stay as they were."
+   },
+   "FiveG.Sdap.storesUplinkRule": {
+    "digest": "7cd49d12ec59f9b02c50",
+    "match": true,
+    "observable": true,
+    "why": "5.3.1: the configured UL QoS flow to DRB mapping rule is stored."
+   }
+  },
+  "missing": [
+   "The end-marker on the default DRB is due only if the SDAP entity was already established; no item objects to one sent when the rule comes with the entity's first configuration, since the marker items read nothing before the entity exists."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.2": {
+  "text": "42ae6af82f90ec05",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.markerOnlyThen": {
+    "digest": "6bade957ad56c59fc816",
+    "match": true,
+    "observable": true,
+    "why": "End-markers are sent only in the cases 5.3.1, 5.3.2 and 5.5.1 list, so none is sent when no case holds."
+   },
+   "FiveG.Sdap.markerReflectionOnDefault": {
+    "digest": "7ab241998bfaf88bb5da",
+    "match": true,
+    "observable": true,
+    "why": "5.3.2: a DL PDU with RDI = 1 for a flow with no stored rule and a default DRB makes one end-marker for that flow, on the default DRB."
+   },
+   "FiveG.Sdap.markerReflectionOnOldBearer": {
+    "digest": "b8863d44b1a92f8b6f59",
+    "match": true,
+    "observable": true,
+    "why": "5.3.2: if the stored rule differs from the DL PDU's mapping and its DRB has an UL SDAP header, the end-marker goes on the stored DRB."
+   },
+   "FiveG.Sdap.rdiZeroChangesNoRule": {
+    "digest": "b8767ba2b263e3f7548d",
+    "match": true,
+    "observable": true,
+    "why": "Table 6.3.7-1: RDI = 0 means no action on the mapping rules."
+   },
+   "FiveG.Sdap.rulesStayOtherwise": {
+    "digest": "ffd82ee79f8dd598200e",
+    "match": true,
+    "observable": true,
+    "why": "Mapping rules change only through the configurations, releases and reflective mappings that 5.3.1 to 5.5.2 describe, so on other events they stay as they were."
+   },
+   "FiveG.Sdap.storesReflectedRule": {
+    "digest": "f44fcf88b990d0bcb782",
+    "match": true,
+    "observable": true,
+    "why": "5.3.2 and 6.3.7: with RDI = 1 the DL PDU's flow-to-DRB mapping is stored as the UL rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3": {
+  "text": "e521cd3058429c9f",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.drbReleaseRemovesRules": {
+    "digest": "4e4c96f2c83cca486670",
+    "match": true,
+    "observable": true,
+    "why": "5.3.3: when a DRB is released, the mappings to it are removed."
+   },
+   "FiveG.Sdap.rulesStayOtherwise": {
+    "digest": "ffd82ee79f8dd598200e",
+    "match": true,
+    "observable": true,
+    "why": "Mapping rules change only through the configurations, releases and reflective mappings that 5.3.1 to 5.5.2 describe, so on other events they stay as they were."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4": {
+  "text": "b7897bef17813f08",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.informsNasOfRqi": {
+    "digest": "9d18ed718cabde2cfb38",
+    "match": true,
+    "observable": true,
+    "why": "5.4: for a DL data PDU with RQI = 1, NAS is informed of the RQI and QFI."
+   },
+   "FiveG.Sdap.informsNasOfThatFlow": {
+    "digest": "627d313adda8b68f79da",
+    "match": true,
+    "observable": true,
+    "why": "5.4 informs NAS of the QFI of that PDU, so any RQI indication names that flow."
+   },
+   "FiveG.Sdap.informsNasOnlyThen": {
+    "digest": "842b678d912be4d03fa4",
+    "match": true,
+    "observable": true,
+    "why": "NAS is informed of RQI only for a DL PDU with RQI = 1 (5.4, 6.3.6: 0 means no action)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1": {
+  "text": "53b5d21a245cbede",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.markerOnlyThen": {
+    "digest": "6bade957ad56c59fc816",
+    "match": true,
+    "observable": true,
+    "why": "End-markers are sent only in the cases 5.3.1, 5.3.2 and 5.5.1 list, so none is sent when no case holds."
+   },
+   "FiveG.Sdap.markerSidelinkRuleOnDefault": {
+    "digest": "e3328b9d78786ee3fb58",
+    "match": true,
+    "observable": true,
+    "why": "5.5.1: for unicast, with no stored rule and a default SL-DRB, one end-marker for the PC5 flow goes on the default SL-DRB."
+   },
+   "FiveG.Sdap.markerSidelinkRuleOnOldBearer": {
+    "digest": "99ab1a5620bd01c82c3c",
+    "match": true,
+    "observable": true,
+    "why": "5.5.1: if the stored rule differs and its SL-DRB has an SL SDAP header, the end-marker goes on the stored SL-DRB."
+   },
+   "FiveG.Sdap.removesSidelinkRule": {
+    "digest": "99aa860afc0b7e0a4387",
+    "match": true,
+    "observable": true,
+    "why": "5.5.1: a released PC5 QoS flow to SL-DRB rule is removed."
+   },
+   "FiveG.Sdap.rulesStayOtherwise": {
+    "digest": "ffd82ee79f8dd598200e",
+    "match": true,
+    "observable": true,
+    "why": "Mapping rules change only through the configurations, releases and reflective mappings that 5.3.1 to 5.5.2 describe, so on other events they stay as they were."
+   },
+   "FiveG.Sdap.storesSidelinkRule": {
+    "digest": "47d9b163dc863c08a67f",
+    "match": true,
+    "observable": true,
+    "why": "5.5.1: the configured PC5 QoS flow to SL-DRB rule is stored."
+   }
+  },
+  "missing": [
+   "The same holds for sidelink unicast: no item objects to an end-marker on the default SL-DRB sent when the rule comes with the entity's first configuration."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.2": {
+  "text": "60327df819321883",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.rulesStayOtherwise": {
+    "digest": "ffd82ee79f8dd598200e",
+    "match": true,
+    "observable": true,
+    "why": "Mapping rules change only through the configurations, releases and reflective mappings that 5.3.1 to 5.5.2 describe, so on other events they stay as they were."
+   },
+   "FiveG.Sdap.slDrbReleaseRemovesRules": {
+    "digest": "85f899a950b7570fe32b",
+    "match": true,
+    "observable": true,
+    "why": "5.5.2: when an SL-DRB is released, the PC5 QoS flow mappings to it are removed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.1": {
+  "text": "b7dace8f874d7f78",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.dataOnlyForSdus": {
+    "digest": "b46ab3663693d5d6df83",
+    "match": true,
+    "observable": true,
+    "why": "Data PDUs carry SDAP SDUs from upper layers, so outside the processing of an SDU the entity submits only control PDUs."
+   },
+   "FiveG.Sdap.submitsEachSdu": {
+    "digest": "8e2a9a09a74b6e876298",
+    "match": true,
+    "observable": true,
+    "why": "Each SDU that can be mapped (by a stored rule or the default DRB) goes to one DRB, submitted once."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1.2": {
+  "text": "c3369189e1aae438",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.deliversOnlyData": {
+    "digest": "99ed2486bf0d28697859",
+    "match": true,
+    "observable": true,
+    "why": "Control PDUs (D/C = 0) carry no SDU, so nothing is delivered to upper layers from them."
+   },
+   "FiveG.Sdap.markerOnlyThen": {
+    "digest": "6bade957ad56c59fc816",
+    "match": true,
+    "observable": true,
+    "why": "End-markers are sent only in the cases 5.3.1, 5.3.2 and 5.5.1 list, so none is sent when no case holds."
+   },
+   "FiveG.Sdap.markerReflectionOnDefault": {
+    "digest": "7ab241998bfaf88bb5da",
+    "match": true,
+    "observable": true,
+    "why": "5.3.2: a DL PDU with RDI = 1 for a flow with no stored rule and a default DRB makes one end-marker for that flow, on the default DRB."
+   },
+   "FiveG.Sdap.markerReflectionOnOldBearer": {
+    "digest": "b8863d44b1a92f8b6f59",
+    "match": true,
+    "observable": true,
+    "why": "5.3.2: if the stored rule differs from the DL PDU's mapping and its DRB has an UL SDAP header, the end-marker goes on the stored DRB."
+   },
+   "FiveG.Sdap.markerSidelinkRuleOnDefault": {
+    "digest": "e3328b9d78786ee3fb58",
+    "match": true,
+    "observable": true,
+    "why": "5.5.1: for unicast, with no stored rule and a default SL-DRB, one end-marker for the PC5 flow goes on the default SL-DRB."
+   },
+   "FiveG.Sdap.markerSidelinkRuleOnOldBearer": {
+    "digest": "99ab1a5620bd01c82c3c",
+    "match": true,
+    "observable": true,
+    "why": "5.5.1: if the stored rule differs and its SL-DRB has an SL SDAP header, the end-marker goes on the stored SL-DRB."
+   },
+   "FiveG.Sdap.markerUplinkRuleOnDefault": {
+    "digest": "883be5237c527f448784",
+    "match": true,
+    "observable": true,
+    "why": "5.3.1: with no stored rule and a default DRB, an established entity sends one end-marker for the flow, on the default DRB."
+   },
+   "FiveG.Sdap.markerUplinkRuleOnOldBearer": {
+    "digest": "9f8c845ce1b648c0647b",
+    "match": true,
+    "observable": true,
+    "why": "5.3.1: if the stored rule differs and its DRB has an UL SDAP header, the end-marker for the flow goes on the stored DRB."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.1": {
+  "text": "7022f77d55b1fdb9",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.deliversPlainSidelink": {
+    "digest": "f7e1050debea0f404e5e",
+    "match": true,
+    "observable": true,
+    "why": "For a sidelink PDU without header, the data field is the SDU and is delivered as received."
+   },
+   "FiveG.Sdap.downlinkPdu": {
+    "digest": "30f61a26961a23909ebd",
+    "match": true,
+    "observable": true,
+    "why": "The DL data PDU with header has a 1-octet header followed by the SDU (6.2.2.2)."
+   },
+   "FiveG.Sdap.noHeaderInGroupcast": {
+    "digest": "d39ce5019d12d5a6aa36",
+    "match": true,
+    "observable": true,
+    "why": "6.2.1: groupcast and broadcast sidelink support only data PDUs without an SDAP header."
+   },
+   "FiveG.Sdap.plainPdu": {
+    "digest": "15a5780a36d83c9d3400",
+    "match": true,
+    "observable": true,
+    "why": "6.2.2.1: a PDU without header consists only of the data field, the SDU."
+   },
+   "FiveG.Sdap.sidelinkPdu": {
+    "digest": "cba90ad032eeb781a001",
+    "match": true,
+    "observable": true,
+    "why": "The SL data PDU with header for unicast has a 1-octet header followed by the SDU (6.2.2.4)."
+   },
+   "FiveG.Sdap.uplinkPdu": {
+    "digest": "182fd07c7273be1fe20f",
+    "match": true,
+    "observable": true,
+    "why": "The UL data PDU with header has a 1-octet header followed by the SDU (6.2.2.3, 6.3.2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.1": {
+  "text": "",
+  "reader": "",
+  "date": "2026-12-29",
+  "rules": {},
+  "missing": [],
+  "out": null,
+  "failed": 1
+ },
+ "6.2.2.2": {
+  "text": "9825261b31517748",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.deliversFromDownlink": {
+    "digest": "e0c239a92001f72324b7",
+    "match": true,
+    "observable": true,
+    "why": "The DL SDU follows the 1-octet DL header, so the receiver delivers the PDU minus its first octet."
+   },
+   "FiveG.Sdap.downlinkPdu": {
+    "digest": "30f61a26961a23909ebd",
+    "match": true,
+    "observable": true,
+    "why": "The DL data PDU with header has a 1-octet header followed by the SDU (6.2.2.2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.3": {
+  "text": "fba5e8fc7a7c250c",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.deliversFromUplink": {
+    "digest": "520c176fed34cd63a175",
+    "match": true,
+    "observable": true,
+    "why": "The UL SDU follows the 1-octet UL header."
+   },
+   "FiveG.Sdap.uplinkPdu": {
+    "digest": "182fd07c7273be1fe20f",
+    "match": true,
+    "observable": true,
+    "why": "The UL data PDU with header has a 1-octet header followed by the SDU (6.2.2.3, 6.3.2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2.4": {
+  "text": "71c0df9b0a513db4",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.deliversFromSidelink": {
+    "digest": "d4d02231aa9e8e7d28b8",
+    "match": true,
+    "observable": true,
+    "why": "The SL SDU follows the 1-octet SL header."
+   },
+   "FiveG.Sdap.sidelinkPdu": {
+    "digest": "cba90ad032eeb781a001",
+    "match": true,
+    "observable": true,
+    "why": "The SL data PDU with header for unicast has a 1-octet header followed by the SDU (6.2.2.4)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3": {
+  "text": "6d4d3dded432a4a4",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.markerIsOneOctet": {
+    "digest": "94c593a6f5f8d7314106",
+    "match": true,
+    "observable": true,
+    "why": "The End-Marker control PDU is one octet with D/C = 0 (6.2.3, 6.3.3)."
+   },
+   "FiveG.Sdap.markerReservedBitIsZero": {
+    "digest": "c7152b98483cd2628d9d",
+    "match": true,
+    "observable": true,
+    "why": "The R bit of the End-Marker is set to 0 (6.3.5)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.1": {
+  "text": "c28dbabad4e0dc10",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.pqfiIsTheFlow": {
+    "digest": "5675db069a6851a9e85b",
+    "match": true,
+    "observable": true,
+    "why": "The PQFI in bits 3-8 of the SL header is the PC5 QoS flow's ID (6.3.8)."
+   },
+   "FiveG.Sdap.qfiIsTheFlow": {
+    "digest": "450d48130541614dedcc",
+    "match": true,
+    "observable": true,
+    "why": "The QFI in the last 6 bits of the UL or DL header is the QoS flow's ID (6.3.4)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.2": {
+  "text": "3d570584c44f05b6",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.deliversFromDownlink": {
+    "digest": "e0c239a92001f72324b7",
+    "match": true,
+    "observable": true,
+    "why": "The DL SDU follows the 1-octet DL header, so the receiver delivers the PDU minus its first octet."
+   },
+   "FiveG.Sdap.deliversFromSidelink": {
+    "digest": "d4d02231aa9e8e7d28b8",
+    "match": true,
+    "observable": true,
+    "why": "The SL SDU follows the 1-octet SL header."
+   },
+   "FiveG.Sdap.deliversFromUplink": {
+    "digest": "520c176fed34cd63a175",
+    "match": true,
+    "observable": true,
+    "why": "The UL SDU follows the 1-octet UL header."
+   },
+   "FiveG.Sdap.deliversPlain": {
+    "digest": "3adb113eab33f85a41ae",
+    "match": true,
+    "observable": true,
+    "why": "A Uu PDU without header is the SDU itself, delivered as received."
+   },
+   "FiveG.Sdap.deliversPlainSidelink": {
+    "digest": "f7e1050debea0f404e5e",
+    "match": true,
+    "observable": true,
+    "why": "For a sidelink PDU without header, the data field is the SDU and is delivered as received."
+   },
+   "FiveG.Sdap.downlinkPdu": {
+    "digest": "30f61a26961a23909ebd",
+    "match": true,
+    "observable": true,
+    "why": "The DL data PDU with header has a 1-octet header followed by the SDU (6.2.2.2)."
+   },
+   "FiveG.Sdap.plainPdu": {
+    "digest": "15a5780a36d83c9d3400",
+    "match": true,
+    "observable": true,
+    "why": "6.2.2.1: a PDU without header consists only of the data field, the SDU."
+   },
+   "FiveG.Sdap.sidelinkPdu": {
+    "digest": "cba90ad032eeb781a001",
+    "match": true,
+    "observable": true,
+    "why": "The SL data PDU with header for unicast has a 1-octet header followed by the SDU (6.2.2.4)."
+   },
+   "FiveG.Sdap.uplinkPdu": {
+    "digest": "182fd07c7273be1fe20f",
+    "match": true,
+    "observable": true,
+    "why": "The UL data PDU with header has a 1-octet header followed by the SDU (6.2.2.3, 6.3.2)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.3": {
+  "text": "db935363af32a640",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.dcTellsData": {
+    "digest": "121fee9d6e79c0629bf1",
+    "match": true,
+    "observable": true,
+    "why": "Table 6.3.3-1: D/C = 1 for data PDUs, which have a D/C field in the UL and SL formats."
+   },
+   "FiveG.Sdap.deliversOnlyData": {
+    "digest": "99ed2486bf0d28697859",
+    "match": true,
+    "observable": true,
+    "why": "Control PDUs (D/C = 0) carry no SDU, so nothing is delivered to upper layers from them."
+   },
+   "FiveG.Sdap.markerIsOneOctet": {
+    "digest": "94c593a6f5f8d7314106",
+    "match": true,
+    "observable": true,
+    "why": "The End-Marker control PDU is one octet with D/C = 0 (6.2.3, 6.3.3)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.4": {
+  "text": "faeb1ffcb78a2139",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.markerIsOneOctet": {
+    "digest": "94c593a6f5f8d7314106",
+    "match": true,
+    "observable": true,
+    "why": "The End-Marker control PDU is one octet with D/C = 0 (6.2.3, 6.3.3)."
+   },
+   "FiveG.Sdap.qfiIsTheFlow": {
+    "digest": "450d48130541614dedcc",
+    "match": true,
+    "observable": true,
+    "why": "The QFI in the last 6 bits of the UL or DL header is the QoS flow's ID (6.3.4)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.5": {
+  "text": "7584be9d689fa5fd",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.ignoresReservedBit": {
+    "digest": "3d54a411fe9e845d2502",
+    "match": true,
+    "observable": true,
+    "why": "6.3.5: reserved bits are ignored, so a data PDU with R = 1 is still delivered."
+   },
+   "FiveG.Sdap.markerReservedBitIsZero": {
+    "digest": "c7152b98483cd2628d9d",
+    "match": true,
+    "observable": true,
+    "why": "The R bit of the End-Marker is set to 0 (6.3.5)."
+   },
+   "FiveG.Sdap.reservedBitIsZero": {
+    "digest": "c73b768c49f7a5af30ba",
+    "match": true,
+    "observable": true,
+    "why": "6.3.5: the R bit of the UL and SL headers is set to 0."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.6": {
+  "text": "4c9411c32e0c7bcd",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.informsNasOfRqi": {
+    "digest": "9d18ed718cabde2cfb38",
+    "match": true,
+    "observable": true,
+    "why": "5.4: for a DL data PDU with RQI = 1, NAS is informed of the RQI and QFI."
+   },
+   "FiveG.Sdap.informsNasOnlyThen": {
+    "digest": "842b678d912be4d03fa4",
+    "match": true,
+    "observable": true,
+    "why": "NAS is informed of RQI only for a DL PDU with RQI = 1 (5.4, 6.3.6: 0 means no action)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.7": {
+  "text": "26e8e6486cfd6422",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.rdiZeroChangesNoRule": {
+    "digest": "b8767ba2b263e3f7548d",
+    "match": true,
+    "observable": true,
+    "why": "Table 6.3.7-1: RDI = 0 means no action on the mapping rules."
+   },
+   "FiveG.Sdap.storesReflectedRule": {
+    "digest": "f44fcf88b990d0bcb782",
+    "match": true,
+    "observable": true,
+    "why": "5.3.2 and 6.3.7: with RDI = 1 the DL PDU's flow-to-DRB mapping is stored as the UL rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.8": {
+  "text": "87f92b6f76a787cd",
+  "reader": "Opus 5.5, package 2 reader 834ced3d",
+  "date": "2026-12-29",
+  "rules": {
+   "FiveG.Sdap.markerIsOneOctet": {
+    "digest": "94c593a6f5f8d7314106",
+    "match": true,
+    "observable": true,
+    "why": "The End-Marker control PDU is one octet with D/C = 0 (6.2.3, 6.3.3)."
+   },
+   "FiveG.Sdap.pqfiIsTheFlow": {
+    "digest": "5675db069a6851a9e85b",
+    "match": true,
+    "observable": true,
+    "why": "The PQFI in bits 3-8 of the SL header is the PC5 QoS flow's ID (6.3.8)."
    }
   },
   "missing": [],
