@@ -33,7 +33,7 @@ def releaseSubject : Subject where
 def controlSubject : Subject where
   title := "PFCP nodes: load control and overload control"
   members := [⟨mandatoryElementsPresent.watch⟩, ⟨conditionalElementsPresent.watch⟩, ⟨optionalElementsPresent.watch⟩, ⟨noElementOutsideItsCondition.watch⟩, ⟨noElementWhereNotApplicable.watch⟩, ⟨elementsSayWhatTheTableWants.watch⟩,
-    ⟨featuresAreOptional.watch⟩, ⟨controlParametersSupported.watch⟩, ⟨lossSupported.watch⟩, ⟨setupByCpSupported.watch⟩, ⟨setupByUpMayBeSupported.watch⟩, ⟨controlsAreIndependent.watch⟩,
+    ⟨featuresAreOptional.watch⟩, ⟨controlParametersSupported.watch⟩, ⟨lossSupported.watch⟩, ⟨mandatoryCapabilitiesSupported.watch⟩, ⟨setupByUpMayBeSupported.watch⟩, ⟨controlsAreIndependent.watch⟩,
     ⟨mayTellItsLoad.watch⟩, ⟨oneInstanceOfEach.watch⟩, ⟨controlAddsNoSignalling.watch⟩, ⟨controlAddsNoLoad.watch⟩, ⟨overloadCalculationIsLight.watch⟩, ⟨numberFollowsTheContent.watch⟩,
     ⟨timeMayBeTheNumber.watch⟩, ⟨metricIsAPercentage.watch⟩, ⟨metricIsTheCurrentValue.watch⟩, ⟨reductionTellsOverload.watch⟩, ⟨overloadMayBeOfTheNode.watch⟩, ⟨scopeIsIndicated.watch⟩,
     ⟨uncriticalParameterMayBeSent.watch⟩, ⟨criticalParameterNeedsSupport.watch⟩, ⟨smallVariationsAreKept.watch⟩, ⟨largerVariationsAreEnough.watch⟩, ⟨newInformationArrivesInTime.watch⟩, ⟨waysOfInclusion.watch⟩,
@@ -55,7 +55,7 @@ def pfdSubject : Subject where
   title := "PFCP nodes: Packet Flow Descriptions"
   members := [⟨mandatoryElementsPresent.watch⟩, ⟨conditionalElementsPresent.watch⟩, ⟨recommendedElementsPresent.watch⟩, ⟨optionalElementsPresent.watch⟩, ⟨noElementOutsideItsCondition.watch⟩, ⟨noElementWhereNotApplicable.watch⟩,
     ⟨severalElementsAllowed.watch⟩, ⟨elementsSayWhatTheTableWants.watch⟩, ⟨requestsAreAnswered.watch⟩, ⟨messagesGoTheirWay.watch⟩, ⟨eachPurposeHasItsProcedure.watch⟩, ⟨causeTellsTheOutcome.watch⟩,
-    ⟨successMeansDone.watch⟩, ⟨partialSuccessHasItsClause.watch⟩, ⟨requestHasTheFullSet.watch⟩, ⟨pfdManagementIsAnnounced.watch⟩, ⟨pfdsAreReplaced.watch⟩, ⟨failedPfdsAreRefused.watch⟩,
+    ⟨successMeansDone.watch⟩, ⟨partialSuccessHasItsClause.watch⟩, ⟨requestHasTheFullSet.watch⟩, ⟨supportIsAnnounced.watch⟩, ⟨pfdsAreReplaced.watch⟩, ⟨failedPfdsAreRefused.watch⟩,
     ⟨refusedPfdsAreDiscarded.watch⟩, ⟨pfdsShouldBeAcceptedInPart.watch⟩, ⟨pfdsApplyToAllSessions.watch⟩, ⟨lostApplicationIsReported.watch⟩]
   scenario := pfdScenario
   together := Or.inr (by decide +kernel)

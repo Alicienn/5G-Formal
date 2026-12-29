@@ -15,7 +15,7 @@ deriving DecidableEq
 
 /-- HTTP/2 is used on the service based interfaces. -/
 abbrev http2IsUsed : Rule ConnectionMade where
-  sources := [⟨"29.500", "5.2.1"⟩]
+  sources := [⟨"29.500", "5.2.1"⟩, ⟨"29.500", "5.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies _ := True
@@ -508,7 +508,7 @@ structure PrioritiesRanked where
 deriving DecidableEq
 /-- A message with 3gpp-Sbi-Message-Priority 0 has the highest priority. -/
 abbrev zeroIsTheHighestPriority : Rule PrioritiesRanked where
-  sources := [⟨"29.500", "5.2.3.2.2"⟩]
+  sources := [⟨"29.500", "5.2.3.2.2"⟩, ⟨"29.500", "6.8.4"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP"]
   applies x := x.higher ≠ x.lower ∧ (x.higher = 0 ∨ x.lower = 0)

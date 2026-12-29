@@ -166,12 +166,12 @@ abbrev responseComesBeforeTheReports : Rule FinalUsage where
   broken_ok := by decide +kernel
 def responseComesBeforeTheReports.watch : Watch responseComesBeforeTheReports where read := observe finalUsages
 
-/-- It sends PFCP Session Report Requests for the non-zero usage reports: at least one for each PFCP session affected. -/
+/-- After PARPS, set by either function, the UP function sends PFCP Session Report Requests for the non-zero usage reports: at least one for each PFCP session affected. -/
 abbrev finalUsageIsReported : Rule FinalUsage where
-  sources := [⟨"29.244", "6.2.7.2.2"⟩]
+  sources := [⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "5.18.1"⟩]
   strength := .must
   actors := ["UP function"]
-  applies x := x.preparedBy = .cp ∧ x.settled = true
+  applies x := x.settled = true
   demands x := x.unreported = []
   respected := { preparedBy := .cp, usageSent := true, settled := true }
   broken := { preparedBy := .cp, unreported := [1], settled := true }
@@ -181,7 +181,7 @@ def finalUsageIsReported.watch : Watch finalUsageIsReported where read := observ
 
 /-- Once all these reports have been sent, the UP function sends an Association Update Request with the URSS flag at 1. -/
 abbrev endOfReportsIsTold : Rule FinalUsage where
-  sources := [⟨"29.244", "6.2.7.3.1"⟩]
+  sources := [⟨"29.244", "6.2.7.3.1"⟩, ⟨"29.244", "5.18.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.settled = true ∧ x.unreported = []
@@ -194,7 +194,7 @@ def endOfReportsIsTold.watch : Watch endOfReportsIsTold where read := observe fi
 
 /-- It does not send it before. -/
 abbrev endOfReportsIsNotToldBefore : Rule FinalUsage where
-  sources := [⟨"29.244", "6.2.7.3.1"⟩]
+  sources := [⟨"29.244", "6.2.7.3.1"⟩, ⟨"29.244", "5.18.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.usageSentNow = true
@@ -242,7 +242,7 @@ def cpReleasesOnRequest.watch : Watch cpReleasesOnRequest where read := observe 
 
 /-- When the UP function has set the URSS flag, the CP function sends a successful Association Update Response and then immediately the Association Release Request. -/
 abbrev endOfReportsBringsTheRelease : Rule ReleaseReaction where
-  sources := [⟨"29.244", "6.2.7.3.2"⟩]
+  sources := [⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "5.18.1"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := x.usageSent = true
