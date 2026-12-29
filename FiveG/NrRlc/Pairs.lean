@@ -110,5 +110,16 @@ theorem volumeForBufferStatus_or_volumeForDelayStatus : Apart volumeForBufferSta
 theorem volumeForBufferStatus_or_volumeForThreshold : Apart volumeForBufferStatus volumeForThreshold := ⟨fun x h k => by simp_all⟩
 theorem volumeForDelayStatus_or_volumeForThreshold : Apart volumeForDelayStatus volumeForThreshold := ⟨fun x h k => by simp_all⟩
 theorem transfersOnceEstablished_or_transfersFromSidelinkPdu : Apart transfersOnceEstablished transfersFromSidelinkPdu := ⟨fun x h k => by simp_all⟩
+def timersStartOnOccasion_with_timersStopOnOccasion : Agree timersStartOnOccasion timersStopOnOccasion := ⟨⟨.reassembly, true, true, [.pduPlaced]⟩, by decide, by decide⟩
+theorem volumeCountsStatus_or_volumeCountsStatusOnlyThen : Apart volumeCountsStatus volumeCountsStatusOnlyThen := ⟨fun x h k => by simp_all⟩
+def volumeCountsStatusOnlyThen_with_volumeForDelayStatus : Agree volumeCountsStatusOnlyThen volumeForDelayStatus := ⟨{ purpose := .delayStatus, sdus := [⟨1, true, false, true, []⟩], reportDue := false, fresh := [1], again := [], status := 0 }, by decide, by decide⟩
+/-- An SN far ahead moves the window while t-Reassembly does not run: it is started. -/
+def jumpWhileStopped : PlacedUmd := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 38⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5], keeps := [⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨false, false, true⟩ }
+def umDiscardsOutside_with_umSetsTrigger : Agree umDiscardsOutside umSetsTrigger := ⟨jumpWhileStopped, by decide, by decide⟩
+def umDiscardsOutside_with_umStartsReassembly : Agree umDiscardsOutside umStartsReassembly := ⟨jumpWhileStopped, by decide, by decide⟩
+def umPullsNextReassembly_with_umSetsTrigger : Agree umPullsNextReassembly umSetsTrigger := ⟨jumpWhileStopped, by decide, by decide⟩
+def umPullsNextReassembly_with_umStartsReassembly : Agree umPullsNextReassembly umStartsReassembly := ⟨jumpWhileStopped, by decide, by decide⟩
+def umSetsTrigger_with_umUpdatesNextHighest : Agree umSetsTrigger umUpdatesNextHighest := ⟨jumpWhileStopped, by decide, by decide⟩
+def umStartsReassembly_with_umUpdatesNextHighest : Agree umStartsReassembly umUpdatesNextHighest := ⟨jumpWhileStopped, by decide, by decide⟩
 
 end FiveG.NrRlc

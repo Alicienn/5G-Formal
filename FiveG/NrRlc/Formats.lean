@@ -4,7 +4,7 @@ import FiveG.NrRlc.Entity
 namespace FiveG.NrRlc
 
 /-- A TMD, UMD or AMD PDU submitted to the lower layer. `carried`: the octets of an SDU that it stands for; `none` when it holds nothing of an SDU of the entity.
-`isNew`: something of these octets was never submitted before. `overtaken`: the SDUs that arrived before this one and of which something was still never submitted.
+`isNew`: something of these octets was never submitted before. `overtaken`: the first of the SDUs that arrived before this one and of which something was still never submitted, `[]` if there is none.
 From: 38.322 6.1.2
 Also: RLC data PDU -/
 structure SubmittedData where
@@ -20,7 +20,7 @@ deriving DecidableEq
 def Beat.submittedData (b : Beat) : Option SubmittedData := b.dataPdu?.map fun p =>
   let c := b.before.config; let t := b.before.tx; let x := b.carried
   { kind := c.kind, snBits := c.sendBits, maxDataField := c.maxDataField, pdu := p, carried := x, isNew := x.any fun y => newOctets t y != 0,
-    overtaken := match x with | some y => ((t.waiting c).filter fun o => (t.sdus.takeWhile (·.id != y.id)).contains o).map (·.id) | none => [] }
+    overtaken := match x.bind (t.sdus.place ·.id), t.sdus.waiting c with | some p, some q => if q < p then ((t.sdus.at_ q).map (·.id)).toList else [] | _, _ => [] }
 
 /-- Only when the SDUs of the entity are known. -/
 def Beat.submittedDataKnown (b : Beat) : Option SubmittedData := if b.before.blind then none else b.submittedData

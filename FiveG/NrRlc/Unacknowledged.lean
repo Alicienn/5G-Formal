@@ -125,8 +125,8 @@ def umPlacesOther.watch : Watch umPlacesOther where read := look (one Beat.recei
 
 /-! ## A UMD PDU placed in the reception buffer (5.2.2.2.3) -/
 
-/-- A UMD PDU with SN = `sn` was placed in the reception buffer. `before`, `after_`: the variables before and after. `buffer`: the segments not reassembled yet, those of this PDU included; `keeps`: the ones left afterwards.
-`reassembledSns`: the SNs of the window whose SDU was reassembled and delivered before. `delivered`: the SDUs delivered now. `timer`: t-Reassembly.
+/-- A UMD PDU with SN = `sn` was placed in the reception buffer. `before`, `after_`: the variables before and after. `buffer`: the segments not reassembled yet, those of this PDU included; `keeps`: the ones left afterwards, when the course says it.
+`reassembledSns`: the SNs whose SDU was reassembled and delivered before: all those of the window, and some that have left it. `delivered`: the SDUs delivered now. `timer`: t-Reassembly.
 From: 38.322 5.2.2.2.3 -/
 structure PlacedUmd where
   snBits : Nat
@@ -140,6 +140,8 @@ structure PlacedUmd where
   timer : TimerStory
 deriving DecidableEq
 
+def Beat.saysKept (b : Beat) : Bool := b.notes.any fun | .keepsSegments .. => true | _ => false
+
 def Beat.placedUmd (b : Beat) : Option PlacedUmd := match b.act with
   | .receives p =>
     let c := b.before.config
@@ -147,7 +149,8 @@ def Beat.placedUmd (b : Beat) : Option PlacedUmd := match b.act with
     let h := umdHeader c.receiveBits p; let u := b.before.um.start c h.sn; let t := (b.timer .reassembly u.running).getD ⟨u.running, false, false⟩
     match h.sn with
     | some x => if fateSaid b.notes (umFate c.receiveBits u.vars (some x)) = .placed then
-        some ⟨c.receiveBits, x, u.vars, b.after.um.vars, u.buffer ++ [h.segment p], u.delivered, b.left (u.buffer ++ [h.segment p]) b.after.um.buffer, b.delivered, t⟩ else none
+        let l := h.segment p :: u.buffer
+        some ⟨c.receiveBits, x, u.vars, b.after.um.vars, l, u.delivered, if b.saysKept then b.left l b.after.um.buffer else [], b.delivered, t⟩ else none
     | none => none
   | _ => none
 
@@ -156,7 +159,7 @@ def Beat.placedUmdSaying (q : Quantity) (b : Beat) : Option PlacedUmd := if (b.s
 /-- When the course only says that the timer runs, although it has to run now anyway, nothing tells whether it was stopped before. -/
 def Beat.placedUmdTimed (b : Beat) : Option PlacedUmd :=
   if (b.timer .reassembly true).isNone then none else b.placedUmd.filter fun x => !(x.timer.was && b.onlyRuns .reassembly && umStarts x.snBits x.after_ x.buffer)
-def Beat.placedUmdKept (b : Beat) : Option PlacedUmd := if b.notes.any fun | .keepsSegments .. => true | _ => false then b.placedUmd else none
+def Beat.placedUmdKept (b : Beat) : Option PlacedUmd := if b.saysKept then b.placedUmd else none
 def Beat.placedUmdSeen (b : Beat) : Option PlacedUmd := if b.before.hidden = false ∨ b.delivered ≠ [] then b.placedUmd else none
 
 /-- If all byte segments with SN = x are received, the entity reassembles the RLC SDU from them, without the headers, and delivers it to upper layers. -/
@@ -167,9 +170,9 @@ abbrev umDelivers : Rule PlacedUmd where
   applies x := allReceived x.buffer x.sn = true
   demands x := reassembled x.buffer x.sn ∈ x.delivered
   respected := { snBits := 6, sn := 4, before := ⟨4, 7, 7⟩, after_ := ⟨6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
-                 keeps := [⟨6, 1, [8], true⟩], delivered := [[1, 2, 3]], timer := ⟨true, true, true⟩ }
+                 keeps := [⟨6, 1, [8], true⟩], delivered := [[1, 2, 3]], timer := ⟨true, false, false⟩ }
   broken := { snBits := 6, sn := 4, before := ⟨4, 7, 7⟩, after_ := ⟨6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
-                 delivered := [[1, 2]], timer := ⟨true, true, true⟩ }
+                 delivered := [[1, 2]], timer := ⟨true, false, false⟩ }
   respected_ok := by decide
   broken_ok := by decide
 def umDelivers.watch : Watch umDelivers where read := look (one Beat.placedUmdSeen)
@@ -182,9 +185,9 @@ abbrev umUpdatesNextReassembly : Rule PlacedUmd where
   applies x := allReceived x.buffer x.sn = true ∧ x.sn = x.before.nextReassembly
   demands x := x.after_.nextReassembly = firstNot (2 ^ x.snBits) (x.reassembledSns.contains ·) x.reassembledSns.length ((x.before.nextReassembly + 1) % 2 ^ x.snBits)
   respected := { snBits := 6, sn := 4, before := ⟨4, 7, 7⟩, after_ := ⟨6, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
-                 keeps := [⟨6, 1, [8], true⟩], delivered := [[1, 2, 3]], timer := ⟨true, true, true⟩ }
+                 keeps := [⟨6, 1, [8], true⟩], delivered := [[1, 2, 3]], timer := ⟨true, false, false⟩ }
   broken := { snBits := 6, sn := 4, before := ⟨4, 7, 7⟩, after_ := ⟨5, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
-                 delivered := [[1, 2, 3]], timer := ⟨true, true, true⟩ }
+                 delivered := [[1, 2, 3]], timer := ⟨true, false, false⟩ }
   respected_ok := by decide
   broken_ok := by decide
 def umUpdatesNextReassembly.watch : Watch umUpdatesNextReassembly where read := look (one (·.placedUmdSaying .rxNextReassembly))
@@ -196,8 +199,8 @@ abbrev umUpdatesNextHighest : Rule PlacedUmd where
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = false ∧ x.before.window x.snBits x.sn = false
   demands x := x.after_.nextHighest = (x.sn + 1) % 2 ^ x.snBits
-  respected := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 38⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5],
-                 keeps := [⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨true, true, true⟩ }
+  respected := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5],
+                 keeps := [⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨true, false, false⟩ }
   broken := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨4, 7, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5], timer := ⟨true, false, false⟩ }
   respected_ok := by decide
   broken_ok := by decide
@@ -210,10 +213,10 @@ abbrev umDiscardsOutside : Rule PlacedUmd where
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = false ∧ x.before.window x.snBits x.sn = false
   demands x := ∀ s ∈ x.keeps, x.after_.window x.snBits s.sn = true
-  respected := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 38⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5],
-                 keeps := [⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨true, true, true⟩ }
-  broken := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 38⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5],
-                 keeps := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨true, true, true⟩ }
+  respected := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5],
+                 keeps := [⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨true, false, false⟩ }
+  broken := { snBits := 6, sn := 37, before := ⟨4, 7, 7⟩, after_ := ⟨6, 38, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], reassembledSns := [5],
+                 keeps := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨37, 0, [9], false⟩], timer := ⟨true, false, false⟩ }
   respected_ok := by decide
   broken_ok := by decide
 def umDiscardsOutside.watch : Watch umDiscardsOutside where read := look (one Beat.placedUmdKept)
@@ -225,26 +228,26 @@ abbrev umPullsNextReassembly : Rule PlacedUmd where
   actors := ["receiving UM RLC entity"]
   applies x := allReceived x.buffer x.sn = false ∧ x.before.window x.snBits x.sn = false ∧ x.after_.window x.snBits x.before.nextReassembly = false
   demands x := x.after_.nextReassembly = firstNot (2 ^ x.snBits) (x.reassembledSns.contains ·) x.reassembledSns.length (x.after_.base x.snBits)
-  respected := { snBits := 6, sn := 36, before := ⟨4, 7, 7⟩, after_ := ⟨6, 37, 37⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨36, 0, [9], false⟩], reassembledSns := [5],
-                 keeps := [⟨6, 1, [8], true⟩, ⟨36, 0, [9], false⟩], timer := ⟨true, true, true⟩ }
-  broken := { snBits := 6, sn := 36, before := ⟨4, 7, 7⟩, after_ := ⟨5, 37, 37⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨36, 0, [9], false⟩], reassembledSns := [5], timer := ⟨true, true, true⟩ }
+  respected := { snBits := 6, sn := 36, before := ⟨4, 7, 7⟩, after_ := ⟨6, 37, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨36, 0, [9], false⟩], reassembledSns := [5],
+                 keeps := [⟨6, 1, [8], true⟩, ⟨36, 0, [9], false⟩], timer := ⟨true, false, false⟩ }
+  broken := { snBits := 6, sn := 36, before := ⟨4, 7, 7⟩, after_ := ⟨5, 37, 7⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨6, 1, [8], true⟩, ⟨36, 0, [9], false⟩], reassembledSns := [5], timer := ⟨true, false, false⟩ }
   respected_ok := by decide
   broken_ok := by decide
 def umPullsNextReassembly.watch : Watch umPullsNextReassembly where read := look (one (·.placedUmdSaying .rxNextReassembly))
 
 /-- With the variables up to date, t-Reassembly, if it runs, is stopped and reset if RX_Timer_Trigger <= RX_Next_Reassembly;
 or if RX_Timer_Trigger falls outside of the reassembly window and is not equal to RX_Next_Highest;
-or if RX_Next_Highest = RX_Next_Reassembly + 1 and no byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments. -/
+or if RX_Next_Highest = RX_Next_Reassembly + 1 and no byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments. Otherwise it goes on. -/
 abbrev umStopsReassembly : Rule PlacedUmd where
   sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
-  applies x := x.timer.was = true ∧
+  applies x := x.timer.was = true
+  demands x := x.timer.stopped = true ↔
     let m := 2 ^ x.snBits; let v := x.after_
     (after m (v.base x.snBits) x.before.timerTrigger ≤ after m (v.base x.snBits) v.nextReassembly ∨
       (v.window x.snBits x.before.timerTrigger = false ∧ x.before.timerTrigger ≠ v.nextHighest) ∨
       (v.nextHighest = (v.nextReassembly + 1) % m ∧ missingBefore x.buffer v.nextReassembly = false))
-  demands x := x.timer.stopped = true
   respected := { snBits := 6, sn := 4, before := ⟨4, 8, 5⟩, after_ := ⟨6, 8, 8⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨7, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
                  keeps := [⟨7, 1, [8], true⟩], delivered := [[1, 2, 3]], timer := ⟨true, true, true⟩ }
   broken := { snBits := 6, sn := 4, before := ⟨4, 8, 5⟩, after_ := ⟨6, 8, 5⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨7, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
@@ -254,16 +257,16 @@ abbrev umStopsReassembly : Rule PlacedUmd where
 def umStopsReassembly.watch : Watch umStopsReassembly where read := look (one Beat.placedUmdTimed)
 
 /-- Then, if it does not run, or no longer, it is started if RX_Next_Highest > RX_Next_Reassembly + 1; or if RX_Next_Highest = RX_Next_Reassembly + 1
-and at least one byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments. -/
+and at least one byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments. Otherwise it is not started. -/
 abbrev umStartsReassembly : Rule PlacedUmd where
   sources := [⟨"38.322", "5.2.2.2.3"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
-  applies x := (x.timer.was = false ∨ x.timer.stopped = true) ∧
+  applies x := x.timer.was = false ∨ x.timer.stopped = true
+  demands x := x.timer.started = true ↔
     let m := 2 ^ x.snBits; let v := x.after_
     (after m (v.base x.snBits) v.nextHighest > after m (v.base x.snBits) ((v.nextReassembly + 1) % m) ∨
       (v.nextHighest = (v.nextReassembly + 1) % m ∧ missingBefore x.buffer v.nextReassembly = true))
-  demands x := x.timer.started = true
   respected := { snBits := 6, sn := 4, before := ⟨4, 8, 5⟩, after_ := ⟨6, 8, 8⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨7, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
                  keeps := [⟨7, 1, [8], true⟩], delivered := [[1, 2, 3]], timer := ⟨true, true, true⟩ }
   broken := { snBits := 6, sn := 4, before := ⟨4, 8, 5⟩, after_ := ⟨6, 8, 5⟩, buffer := [⟨4, 0, [1, 2], false⟩, ⟨7, 1, [8], true⟩, ⟨4, 2, [3], true⟩], reassembledSns := [5],
@@ -289,7 +292,7 @@ def umSetsTrigger.watch : Watch umSetsTrigger where read := look (one fun b => i
 
 /-! ## Expiry of t-Reassembly (5.2.2.2.4) -/
 
-/-- t-Reassembly expires in a receiving UM RLC entity. `before`, `after_`: the variables. `buffer`, `keeps`: the segments not reassembled, before and after. `reassembledSns`: the SNs of the window whose SDU was reassembled.
+/-- t-Reassembly expires in a receiving UM RLC entity. `before`, `after_`: the variables. `buffer`, `keeps`: the segments not reassembled, before and, when the course says it, after. `reassembledSns`: the SNs whose SDU was reassembled: all those of the window, and some that have left it.
 `detected`: the SNs of which the entity finds that something was lost. `started`: t-Reassembly is started again.
 From: 38.322 5.2.2.2.4 -/
 structure UmReassemblyExpiry where
@@ -306,11 +309,11 @@ deriving DecidableEq
 def Beat.umExpiry (b : Beat) : Option UmReassemblyExpiry :=
   let u := b.before.um
   if b.act = .expires .reassembly ∧ b.before.config.kind = .umReceiving then
-    some ⟨b.before.config.receiveBits, u.vars, b.after.um.vars, u.buffer, u.delivered, b.left u.buffer b.after.um.buffer, (b.notes.findSome? fun | .detectsLoss l => some l | _ => none).getD [], ((b.timer .reassembly false).map (·.started)).getD false⟩
+    some ⟨b.before.config.receiveBits, u.vars, b.after.um.vars, u.buffer, u.delivered, if b.saysKept then b.left u.buffer b.after.um.buffer else [], (b.notes.findSome? fun | .detectsLoss l => some l | _ => none).getD [], ((b.timer .reassembly false).map (·.started)).getD false⟩
   else none
 def Beat.umExpirySaying (q : Quantity) (b : Beat) : Option UmReassemblyExpiry := if (b.said q).isSome then b.umExpiry else none
 def Beat.umExpiryTimed (b : Beat) : Option UmReassemblyExpiry := if (b.timer .reassembly false).isSome then b.umExpiry else none
-def Beat.umExpiryKept (b : Beat) : Option UmReassemblyExpiry := if b.notes.any fun | .keepsSegments .. => true | _ => false then b.umExpiry else none
+def Beat.umExpiryKept (b : Beat) : Option UmReassemblyExpiry := if b.saysKept then b.umExpiry else none
 def Beat.umExpiryDetecting (b : Beat) : Option UmReassemblyExpiry := if b.notes.any fun | .detectsLoss _ => true | _ => false then b.umExpiry else none
 
 /-- RX_Next_Reassembly goes to the first SN, from RX_Timer_Trigger on, that has not been reassembled. -/
@@ -340,16 +343,16 @@ abbrev umExpiryDiscards : Rule UmReassemblyExpiry where
 def umExpiryDiscards.watch : Watch umExpiryDiscards where read := look (one Beat.umExpiryKept)
 
 /-- If RX_Next_Highest > RX_Next_Reassembly + 1, or if RX_Next_Highest = RX_Next_Reassembly + 1 and at least one byte segment of the SDU of RX_Next_Reassembly is missing before the last byte of all its received segments,
-t-Reassembly is started. -/
+t-Reassembly is started. Otherwise it is not. -/
 abbrev umExpiryStarts : Rule UmReassemblyExpiry where
   sources := [⟨"38.322", "5.2.2.2.4"⟩, ⟨"38.322", "5.2.2.2.1"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
-  applies x :=
+  applies _ := True
+  demands x := x.started = true ↔
     let m := 2 ^ x.snBits; let v := x.after_
-    after m (v.base x.snBits) v.nextHighest > after m (v.base x.snBits) ((v.nextReassembly + 1) % m) ∨
-      (v.nextHighest = (v.nextReassembly + 1) % m ∧ missingBefore x.buffer v.nextReassembly = true)
-  demands x := x.started = true
+    (after m (v.base x.snBits) v.nextHighest > after m (v.base x.snBits) ((v.nextReassembly + 1) % m) ∨
+      (v.nextHighest = (v.nextReassembly + 1) % m ∧ missingBefore x.buffer v.nextReassembly = true))
   respected := ⟨6, ⟨4, 9, 6⟩, ⟨7, 9, 9⟩, [⟨4, 0, [1], false⟩, ⟨8, 0, [1], false⟩], [6], [⟨8, 0, [1], false⟩], [4, 5], true⟩
   broken := ⟨6, ⟨4, 9, 6⟩, ⟨7, 9, 6⟩, [⟨4, 0, [1], false⟩, ⟨8, 0, [1], false⟩], [6], [⟨8, 0, [1], false⟩], [4, 5], false⟩
   respected_ok := by decide
@@ -369,13 +372,13 @@ abbrev umExpirySetsTrigger : Rule UmReassemblyExpiry where
   broken_ok := by decide
 def umExpirySetsTrigger.watch : Watch umExpirySetsTrigger where read := look (one (·.umExpirySaying .rxTimerTrigger))
 
-/-- The entity detects the loss of RLC SDU segments at lower layers. t-Reassembly serves this: when it expires, something was lost of each SDU with an SN below RX_Timer_Trigger that still waits for reassembly. -/
+/-- The entity detects the loss of RLC SDU segments at lower layers. t-Reassembly serves this: when it expires, something was lost of each SDU with an SN below RX_Timer_Trigger that still waits for reassembly; and nothing was lost of an SDU already reassembled. -/
 abbrev umDetectsLoss : Rule UmReassemblyExpiry where
   sources := [⟨"38.322", "4.2.1.2.3"⟩, ⟨"38.322", "7.3"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
-  applies x := ∃ s ∈ x.buffer, after (2 ^ x.snBits) (x.before.base x.snBits) s.sn < after (2 ^ x.snBits) (x.before.base x.snBits) x.before.timerTrigger
-  demands x := ∀ s ∈ x.buffer, after (2 ^ x.snBits) (x.before.base x.snBits) s.sn < after (2 ^ x.snBits) (x.before.base x.snBits) x.before.timerTrigger → s.sn ∈ x.detected
+  applies x := x.detected ≠ [] ∨ ∃ s ∈ x.buffer, after (2 ^ x.snBits) (x.before.base x.snBits) s.sn < after (2 ^ x.snBits) (x.before.base x.snBits) x.before.timerTrigger
+  demands x := (∀ sn ∈ x.detected, sn ∉ x.reassembledSns) ∧ ∀ s ∈ x.buffer, after (2 ^ x.snBits) (x.before.base x.snBits) s.sn < after (2 ^ x.snBits) (x.before.base x.snBits) x.before.timerTrigger → s.sn ∈ x.detected
   respected := ⟨6, ⟨4, 9, 6⟩, ⟨7, 9, 9⟩, [⟨4, 0, [1], false⟩, ⟨8, 0, [1], false⟩], [6], [⟨8, 0, [1], false⟩], [4, 5], true⟩
   broken := ⟨6, ⟨4, 9, 6⟩, ⟨7, 9, 9⟩, [⟨4, 0, [1], false⟩, ⟨8, 0, [1], false⟩], [6], [⟨8, 0, [1], false⟩], [], true⟩
   respected_ok := by decide

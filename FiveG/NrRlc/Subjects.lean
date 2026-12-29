@@ -5,6 +5,7 @@ import FiveG.NrRlc.AcknowledgedSending
 import FiveG.NrRlc.AcknowledgedReceiving
 import FiveG.NrRlc.Reporting
 import FiveG.NrRlc.Establishment
+import FiveG.NrRlc.Limits
 
 /-! The subjects of NR RLC (38.322), each with a course of events where all its rules are at work. -/
 namespace FiveG.NrRlc
@@ -17,7 +18,7 @@ def tmTransferScenario : List Event :=
 
 def tmTransfer : Subject where
   title := "NR RLC: transfer in transparent mode"
-  members := [⟨tmNotSegmented.watch⟩, ⟨tmWithoutHeader.watch⟩, ⟨tmUnmodified.watch⟩, ⟨tmOneSdu.watch⟩, ⟨tmDeliversPdu.watch⟩, ⟨tmDeliversUnmodified.watch⟩,
+  members := [⟨tmNotSegmented.watch⟩, ⟨tmWithoutHeader.watch⟩, ⟨tmUnmodified.watch⟩, ⟨tmOneSdu.watch⟩, ⟨tmDeliversPdu.watch⟩, ⟨tmDeliversUnmodified.watch⟩, ⟨deliversOnlyWhole.watch⟩,
     ⟨tmChannels.watch⟩, ⟨dataFieldSize.watch⟩, ⟨dataInArrivalOrder.watch⟩, ⟨submitsOnlyWhenNotified.watch⟩, ⟨constructsWithoutWaiting.watch⟩, ⟨oneRlcChannel.watch⟩]
   scenario := tmTransferScenario
   together := Or.inr (by decide +kernel)
@@ -25,7 +26,7 @@ def tmTransfer : Subject where
 /-- One RLC SDU is sent whole, one in three segments, one is discarded before. -/
 def umSendingScenario : List Event :=
   course 1 "UE DRB1" [.configured { kind := .umTransmitting, channel := .dtch, sendBits := 6 }, .maintains [.txNext], .initially .txNext 0,
-    .sduFromAbove 1 [1, 2, 3], .throughRlcChannel 1, .constructs 1 [0, 1, 2, 3], .sduFromAbove 2 [4, 5, 6, 7, 8, 9], .throughRlcChannel 1, .sduFromAbove 3 [10], .discardAsked 3, .keepsSdu 3 false,
+    .sduFromAbove 1 [1, 2, 3], .throughRlcChannel 1, .constructs 1 [0, 1, 2, 3], .sduFromAbove 2 [4, 5, 6, 7, 8, 9], .throughRlcChannel 1, .sduFromAbove 3 [10], .keepsSdu 1 true, .discardAsked 3, .keepsSdu 3 false,
     .opportunity 9, .submits (umdPdu 6 .whole 0 0 [1, 2, 3]), .throughLogicalChannel 4, .submits (umdPdu 6 .firstSegment 0 0 [4, 5]), .throughLogicalChannel 4, .has .txNext 0,
     .opportunity 5, .submits (umdPdu 6 .middleSegment 0 2 [6]), .has .txNext 0, .opportunity 20, .submits (umdPdu 6 .lastSegment 0 3 [7, 8, 9]), .throughLogicalChannel 4, .has .txNext 1]
 
@@ -35,7 +36,7 @@ def umSending : Subject where
     ⟨dataReservedZero.watch⟩, ⟨dataIsOneSduOrSegment.watch⟩, ⟨dataFieldSize.watch⟩, ⟨dataInArrivalOrder.watch⟩, ⟨umdSnIsNext.watch⟩, ⟨umIncrementsNext.watch⟩,
     ⟨umFitsOpportunity.watch⟩, ⟨maySegment.watch⟩, ⟨discardsUnsubmitted.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩, ⟨umVariableRange.watch⟩,
     ⟨maintainsVariables.watch⟩, ⟨functionsNotInTm.watch⟩, ⟨submitsOnlyWhenNotified.watch⟩, ⟨constructsWithoutWaiting.watch⟩, ⟨oneRlcChannel.watch⟩,
-    ⟨oneLogicalChannel.watch⟩]
+    ⟨oneLogicalChannel.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsSdusToSend.watch⟩]
   scenario := umSendingScenario
   together := Or.inr (by decide +kernel)
 
@@ -46,7 +47,7 @@ def umReceivingSideScenario : List Event :=
     .receives (umdPdu 6 .firstSegment 0 0 [4, 5]), .places, .has .rxNextHighest 1, .takesAsInside .reassembly 0 true, .takesAsInside .reassembly 1 false,
     .receives (umdPdu 6 .lastSegment 2 1 [9]), .places, .has .rxNextHighest 3, .starts .reassembly, .has .rxTimerTrigger 3,
     .receives (umdPdu 6 .lastSegment 0 2 [6]), .places, .delivers [4, 5, 6], .has .rxNextReassembly 1, .runs .reassembly true,
-    .receives (umdPdu 6 .firstSegment 1 0 [7]), .places, .receives (umdPdu 6 .lastSegment 1 1 [8]), .delivers [7, 8], .has .rxNextReassembly 2,
+    .receives (umdPdu 6 .firstSegment 1 0 [7]), .places, .has .rxNextHighest 3, .receives (umdPdu 6 .lastSegment 1 1 [8]), .delivers [7, 8], .has .rxNextReassembly 2,
     .receives (umdPdu 6 .firstSegment 2 0 [3]), .delivers [3, 9], .has .rxNextReassembly 3, .stops .reassembly,
     .receives (umdPdu 6 .lastSegment 1 1 [8]), .discards,
     .receives (umdPdu 6 .lastSegment 5 1 [1]), .places, .has .rxNextHighest 6, .starts .reassembly, .has .rxTimerTrigger 6,
@@ -60,7 +61,8 @@ def umReceivingSide : Subject where
     ⟨umUpdatesNextHighest.watch⟩, ⟨umDiscardsOutside.watch⟩, ⟨umPullsNextReassembly.watch⟩, ⟨umStopsReassembly.watch⟩, ⟨umStartsReassembly.watch⟩,
     ⟨umSetsTrigger.watch⟩, ⟨umExpiryUpdates.watch⟩, ⟨umExpiryDiscards.watch⟩, ⟨umExpiryStarts.watch⟩, ⟨umExpirySetsTrigger.watch⟩, ⟨umDetectsLoss.watch⟩,
     ⟨umDiscardsUnassemblable.watch⟩, ⟨rxNextReassemblyEarliest.watch⟩, ⟨umNextHighestFollowsHighest.watch⟩, ⟨reassemblyWindow.watch⟩, ⟨umWindow.watch⟩,
-    ⟨reassemblyNotStartedTwice.watch⟩, ⟨timersOfEntities.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩, ⟨umVariableRange.watch⟩, ⟨maintainsVariables.watch⟩]
+    ⟨reassemblyNotStartedTwice.watch⟩, ⟨timersOfEntities.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩, ⟨umVariableRange.watch⟩, ⟨maintainsVariables.watch⟩,
+    ⟨deliversOnlyWhole.watch⟩, ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsPartlyReceived.watch⟩]
   scenario := umReceivingSideScenario
   together := Or.inr (by decide +kernel)
 
@@ -73,7 +75,7 @@ def amSendingScenario : List Event :=
     .submits (amdPdu 12 false .firstSegment 1 0 [4, 5, 6]), .throughLogicalChannel 4,
     .opportunity 20, .submits (amdPdu 12 false .lastSegment 1 3 [7]), .submits (amdPdu 12 true .whole 2 0 [8, 9]),
     .receives (statusPdu 12 3 [{ sn := 1, so := some (0, 2) }]), .indicatesDelivery 1, .indicatesDelivery 3, .has .txNextAck 1, .considers 2 0 3, .retxCount 2 0,
-    .opportunity 4, .submits (amdPdu 12 false .firstSegment 1 0 [4, 5]), .performs .resegmentation, .opportunity 5, .submits (amdPdu 12 true .middleSegment 1 2 [6]),
+    .opportunity 4, .submits (amdPdu 12 false .firstSegment 1 0 [4, 5]), .performs .resegmentation, .has .txNextAck 1, .retxCount 2 0, .keepsSdu 2 true, .opportunity 5, .submits (amdPdu 12 true .middleSegment 1 2 [6]),
     .receives (statusPdu 12 3 [{ sn := 1, so := some (0, 1) }]), .considers 2 0 2, .retxCount 2 1,
     .opportunity 3, .submits (amdPdu 12 false .firstSegment 1 0 [4]), .opportunity 5, .submits (amdPdu 12 true .middleSegment 1 1 [5]),
     .receives (statusPdu 12 3 [{ sn := 1 }]), .considers 2 0 4, .retxCount 2 2, .indicatesMaxRetransmission, .retxCountResetAsked 2, .retxCount 2 0,
@@ -90,7 +92,8 @@ def amSending : Subject where
     ⟨considersNacked.watch⟩, ⟨considersWhenTimeMet.watch⟩, ⟨countStartsAtZero.watch⟩, ⟨countIncrements.watch⟩, ⟨indicatesMaxRetx.watch⟩, ⟨resetsCount.watch⟩,
     ⟨discardsUnsubmitted.watch⟩, ⟨stopsRetransmission.watch⟩, ⟨noSnGap.watch⟩, ⟨transmittingWindow.watch⟩, ⟨amWindow.watch⟩, ⟨amVariableRange.watch⟩,
     ⟨arqOnlyInAm.watch⟩, ⟨functionsNotInTm.watch⟩, ⟨functionsOnlyInAm.watch⟩, ⟨submitsOnlyWhenNotified.watch⟩, ⟨constructsWithoutWaiting.watch⟩,
-    ⟨oneRlcChannel.watch⟩, ⟨oneLogicalChannel.watch⟩, ⟨controlWithData.watch⟩, ⟨amSnLength.watch⟩, ⟨amChannels.watch⟩]
+    ⟨oneRlcChannel.watch⟩, ⟨oneLogicalChannel.watch⟩, ⟨controlWithData.watch⟩, ⟨amSnLength.watch⟩, ⟨amChannels.watch⟩,
+    ⟨indicatesMaxRetxOnlyThen.watch⟩, ⟨countKept.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsSdusToSend.watch⟩]
   scenario := amSendingScenario
   together := Or.inr (by decide +kernel)
 
@@ -111,7 +114,8 @@ def amPolling : Subject where
   title := "NR RLC: polling in acknowledged mode"
   members := [⟨mayPoll.watch⟩, ⟨countsPdus.watch⟩, ⟨countsBytes.watch⟩, ⟨pollsAtPollPdu.watch⟩, ⟨pollsAtPollByte.watch⟩, ⟨pollsWhenEmpty.watch⟩,
     ⟨pollsWhenStalled.watch⟩, ⟨pollsWhenTimeMet.watch⟩, ⟨pollFieldRequests.watch⟩, ⟨pollResetsPdus.watch⟩, ⟨pollResetsBytes.watch⟩, ⟨pollRecordsSn.watch⟩,
-    ⟨pollStartsTimer.watch⟩, ⟨pollRestartsTimer.watch⟩, ⟨stopsPollRetransmit.watch⟩, ⟨pollExpiryConsiders.watch⟩, ⟨pollExpiryPolls.watch⟩, ⟨timersOfEntities.watch⟩]
+    ⟨pollStartsTimer.watch⟩, ⟨pollRestartsTimer.watch⟩, ⟨stopsPollRetransmit.watch⟩, ⟨pollExpiryConsiders.watch⟩, ⟨pollExpiryPolls.watch⟩, ⟨timersOfEntities.watch⟩,
+    ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩]
   scenario := amPollingScenario
   together := Or.inr (by decide +kernel)
 
@@ -124,7 +128,7 @@ def amReceivingSideScenario : List Event :=
     .receives (amdPdu 12 false .lastSegment 0 1 [2, 3]), .places, .dropsOctets 1 1, .delivers [1, 2, 3], .has .rxHighestStatus 1, .has .rxNext 1, .runs .reassembly true, .runs .rxDiscard true,
     .receives (amdPdu 12 false .whole 1 0 [7]), .delivers [7], .has .rxHighestStatus 2, .has .rxNext 2,
     .receives (amdPdu 12 false .firstSegment 2 0 [8]), .delivers [8, 9], .has .rxHighestStatus 3, .has .rxNext 3, .stops .reassembly, .stops .rxDiscard,
-    .receives (amdPdu 12 false .whole 1 0 [7]), .discards,
+    .receives (amdPdu 12 false .whole 1 0 [7]), .discards, .has .rxNext 3,
     .receives (amdPdu 12 false .whole 4 0 [5]), .delivers [5], .has .rxNextHighest 5, .starts .reassembly, .has .rxNextStatusTrigger 5, .starts .rxDiscard, .has .rxNextDiscardTrigger 5,
     .receives (amdPdu 12 false .whole 4 0 [5]), .discards,
     .receives (amdPdu 12 false .lastSegment 6 1 [6]), .places, .has .rxNextHighest 7,
@@ -139,7 +143,8 @@ def amReceivingSide : Subject where
     ⟨amExpiryStartsReassembly.watch⟩, ⟨amExpirySetsStatusTrigger.watch⟩, ⟨rxDiscardDiscards.watch⟩, ⟨rxDiscardUpdatesNext.watch⟩,
     ⟨rxDiscardUpdatesHighestStatus.watch⟩, ⟨rxDiscardStartsAgain.watch⟩, ⟨rxDiscardSetsTrigger.watch⟩, ⟨rxNextNotReceived.watch⟩, ⟨rxNextHighestFollowsHighest.watch⟩,
     ⟨receivingWindow.watch⟩, ⟨amWindow.watch⟩, ⟨reassemblyNotStartedTwice.watch⟩, ⟨rxDiscardNotStartedTwice.watch⟩, ⟨timersOfEntities.watch⟩,
-    ⟨functionsOnlyInAm.watch⟩, ⟨amVariableRange.watch⟩, ⟨maintainsVariables.watch⟩]
+    ⟨functionsOnlyInAm.watch⟩, ⟨amVariableRange.watch⟩, ⟨maintainsVariables.watch⟩,
+    ⟨deliversOnlyWhole.watch⟩, ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsPartlyReceived.watch⟩]
   scenario := amReceivingSideScenario
   together := Or.inr (by decide +kernel)
 
@@ -215,7 +220,7 @@ def rlcDataVolumeScenario : List Event :=
 
 def rlcDataVolume : Subject where
   title := "NR RLC: data volume for buffer and delay status reporting"
-  members := [⟨volumeForBufferStatus.watch⟩, ⟨volumeForDelayStatus.watch⟩, ⟨volumeForThreshold.watch⟩, ⟨thresholdsAscending.watch⟩, ⟨volumeCountsStatus.watch⟩]
+  members := [⟨volumeForBufferStatus.watch⟩, ⟨volumeForDelayStatus.watch⟩, ⟨volumeForThreshold.watch⟩, ⟨thresholdsAscending.watch⟩, ⟨volumeCountsStatus.watch⟩, ⟨volumeCountsStatusOnlyThen.watch⟩]
   scenario := rlcDataVolumeScenario
   together := Or.inr (by decide +kernel)
 
