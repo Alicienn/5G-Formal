@@ -111,7 +111,8 @@ def judge(root, mods, rules, caps):
     """{rule: {capture: [how many packets respect it, which packets break it]}}"""
     if not rules or not caps: return {}
     out = {r: {} for r in rules}
-    for line in lean_run(root, mods, "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in rules), [p for p, _ in caps.values()]):
+    parts = [rules[i:i + 100] for i in range(0, len(rules), 100)]                      # Lean cannot compile one block of several hundred lines
+    for line in (l for part in parts for l in lean_run(root, mods, "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in part), [p for p, _ in caps.values()])):
         r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
         src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
         seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
