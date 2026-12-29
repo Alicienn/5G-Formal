@@ -18,3 +18,11 @@ Prompt of the author:
 ---
 
 # Results
+
+## Writing
+
+Done on 2026-12-29 by one agent: 341 rules for 38.323 and 58 for 37.324, in 23 subjects, all proved, no open pair. $17.92, $0.14 a counted clause (package 1: $10.88, $0.17).
+
+The author says that every rule is at work in at least one of its scenarios, and that it found no demand missing. This is its own reading: it does not count.
+
+Not expressed, by its own account: at most half of the SN space in flight and the minimizing of SN gaps (38.323 5.2.1, notes), the choices left to the UE, the content of a DEFLATE stream and of the UDC dictionary (5.14).
