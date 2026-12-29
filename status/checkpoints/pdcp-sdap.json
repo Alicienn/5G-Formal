@@ -1,0 +1,1419 @@
+{
+ "translation": "61e6c2a031573846757a08bdadd83e1bd7b1e0768e0331f9c6b83e8360be0a4d",
+ "library": "fdc48947a628f79c",
+ "cases": {
+  "7.1.3.1.1": {
+   "cites": [
+    "38.323 5.2.1",
+    "38.323 5.2.2.1",
+    "38.323 6.2.2.2"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.carriesGivenSdu",
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.shortDrbFormat",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.toTheOnlyOne"
+   ],
+   "forbidden": [
+    [
+     "Step 2: the SN of the 256th PDU is not incremented, 254 again",
+     [
+      "FiveG.NrPdcp.newPduHasNextSn"
+     ]
+    ],
+    [
+     "Step 4: after SN 4095, the next PDU has SN 1 and not 0",
+     [
+      "FiveG.NrPdcp.newPduHasNextSn"
+     ]
+    ],
+    [
+     "Step 6: after the wrap, the SN is not incremented, 0 again",
+     [
+      "FiveG.NrPdcp.newPduHasNextSn"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.2.1": {
+   "cites": [
+    "38.323 5.9",
+    "38.323 5.2.2.1",
+    "33.501 5.6.2",
+    "33.501 D.3.1",
+    "38.331 5.7.3.1",
+    "38.331 5.7.3.2",
+    "38.331 5.7.3.3"
+   ],
+   "left": [
+    "That the MAC-I is the one that 128-NIA1 (SNOW 3G) gives: an algorithm is a number, and the MAC-I are made up.",
+    "The failure type srb3-IntegrityFailure, and all that the RRC messages say."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.failureDiscards",
+    "FiveG.NrPdcp.failureIsIndicated",
+    "FiveG.NrPdcp.hfnSame",
+    "FiveG.NrPdcp.integrityApplied",
+    "FiveG.NrPdcp.protectsHeaderAndData",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.usesConfiguredAlgorithm",
+    "FiveG.NrPdcp.usesCount",
+    "FiveG.NrPdcp.uuBearerInput",
+    "FiveG.NrPdcp.uuDirection",
+    "FiveG.NrPdcp.uuIntegrityKeys",
+    "FiveG.NrPdcp.verificationComparesMac"
+   ],
+   "forbidden": [
+    [
+     "Steps 1a2 and 1b2: the answer on SRB1 is not integrity protected, and its MAC-I is 0",
+     [
+      "FiveG.NrPdcp.integrityApplied"
+     ]
+    ],
+    [
+     "Step 2a2: the MAC-I of the answer on SRB3 is computed with the KRRCint of SRB1, from the master key",
+     [
+      "FiveG.NrPdcp.usesConfiguredAlgorithm"
+     ]
+    ],
+    [
+     "Step 2a4: PDCP does not indicate the integrity verification failure on SRB3, so the failure is not reported on SRB1",
+     [
+      "FiveG.NrPdcp.failureIsIndicated"
+     ]
+    ],
+    [
+     "Step 3a2: the PDU looped back on the DRB is not integrity protected, and has no MAC-I",
+     [
+      "FiveG.NrPdcp.carriesGivenSdu",
+      "FiveG.NrPdcp.integrityApplied",
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.2.6": {
+   "cites": [
+    "33.401 7.3.3",
+    "33.401 7.3.4",
+    "36.300 14.1",
+    "36.331 5.3.1.2"
+   ],
+   "left": [
+    "That the MAC-I is the one that the algorithm gives: an algorithm is a number, and the MAC-I are made up."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [],
+   "forbidden": [
+    [
+     "Step 2: the PDU looped back on the MCG DRB is not integrity protected, and has no MAC-I",
+     [
+      "FiveG.NrPdcp.carriesGivenSdu",
+      "FiveG.NrPdcp.integrityApplied",
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ],
+    [
+     "Step 4: the MAC-I of the PDU looped back on the SCG DRB is computed with the BEARER of the MCG DRB, 0 and not 1",
+     [
+      "FiveG.NrPdcp.uuBearerInput"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.3.1": {
+   "cites": [
+    "38.323 5.8",
+    "33.501 5.6.1",
+    "33.501 D.2.1.1",
+    "36.331 6.3.2"
+   ],
+   "left": [
+    "That the ciphered octets are those that 128-NEA1 (SNOW 3G) gives: PDUs are written before ciphering, and an algorithm is a number."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.cipheringApplied",
+    "FiveG.NrPdcp.ciphersData",
+    "FiveG.NrPdcp.usesConfiguredAlgorithm",
+    "FiveG.NrPdcp.usesCount",
+    "FiveG.NrPdcp.uuBearerInput",
+    "FiveG.NrPdcp.uuCipheringKeys",
+    "FiveG.NrPdcp.uuDirection"
+   ],
+   "forbidden": [
+    [
+     "Steps 1a2 and 1b2: the answer on SRB1 is not ciphered",
+     [
+      "FiveG.NrPdcp.cipheringApplied"
+     ]
+    ],
+    [
+     "Step 2a2: the PDU looped back on the SCG DRB is ciphered with DIRECTION 1, the one of the downlink",
+     [
+      "FiveG.NrPdcp.uuDirection"
+     ]
+    ],
+    [
+     "Step 4: the PDU looped back on the MCG DRB is not ciphered",
+     [
+      "FiveG.NrPdcp.cipheringApplied"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.4.1": {
+   "cites": [
+    "38.323 5.1.2",
+    "38.323 5.2.2.1",
+    "38.323 5.3",
+    "38.323 5.4.1",
+    "38.323 5.4.2",
+    "38.323 7.1",
+    "38.331 5.3.5.3",
+    "38.331 5.3.5.5.1",
+    "38.331 5.3.5.5.2"
+   ],
+   "left": [
+    "The cell on which each PDU passes."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.amDrbTriggersStatus",
+    "FiveG.NrPdcp.bitmapOnlyWhenMissing",
+    "FiveG.NrPdcp.bitmapReachesLastReceived",
+    "FiveG.NrPdcp.bitmapSaysMissing",
+    "FiveG.NrPdcp.bitmapSaysReceived",
+    "FiveG.NrPdcp.confirmedIsNotSentAgain",
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversNothingEarly",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.discardsOldOrKnown",
+    "FiveG.NrPdcp.fmcIsRxDeliv",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.otherwiseKeepsStored",
+    "FiveG.NrPdcp.reestablishmentSendsAgain",
+    "FiveG.NrPdcp.resubmitsBeforeNew",
+    "FiveG.NrPdcp.resubmitsInOrder",
+    "FiveG.NrPdcp.resubmitsOnlyWhatIsDue",
+    "FiveG.NrPdcp.resubmittedKeepsCount",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.statusComesFirst",
+    "FiveG.NrPdcp.statusIsSubmitted",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.waitingGoInOrder"
+   ],
+   "forbidden": [
+    [
+     "Step 11: no PDCP status report after the handover",
+     [
+      "FiveG.NrPdcp.statusComesFirst",
+      "FiveG.NrPdcp.statusIsSubmitted"
+     ]
+    ],
+    [
+     "Step 15: PDU#3, not acknowledged, is not retransmitted; cut there, because it would be due again at the second handover",
+     [
+      "FiveG.NrPdcp.reestablishmentSendsAgain",
+      "FiveG.NrPdcp.resubmitsInOrder"
+     ]
+    ],
+    [
+     "Step 21: SDU#7 is delivered though SDU#6 is missing; cut there",
+     [
+      "FiveG.NrPdcp.deliversNothingEarly"
+     ]
+    ],
+    [
+     "Step 28B: SDU#5, already received, is delivered a second time; cut there",
+     [
+      "FiveG.NrPdcp.discardsOldOrKnown"
+     ]
+    ],
+    [
+     "Step 30: SDU#7 is delivered before SDU#6, and takes the SN 6",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 31: SDU#7, received before the second handover, is not delivered after SDU#6",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.4.2": {
+   "cites": [
+    "38.323 5.1.2"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.otherwiseKeepsStored",
+    "FiveG.NrPdcp.reestablishResetsReceive",
+    "FiveG.NrPdcp.reestablishResetsTxNext",
+    "FiveG.NrPdcp.resubmitsBeforeNew",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.waitingGoInOrder"
+   ],
+   "forbidden": [
+    [
+     "Step 7, first test purpose: PDU#2 has SN 2 and not 0, TX_NEXT was not reset",
+     [
+      "FiveG.NrPdcp.newPduHasNextSn"
+     ]
+    ],
+    [
+     "Step 7, second test purpose: RX_DELIV was not reset, and PDU#2, with SN 0, is discarded as already received",
+     [
+      "FiveG.NrPdcp.storesTheOthers"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.4.3": {
+   "cites": [
+    "38.331 5.3.5.5.2",
+    "38.323 4.2.2",
+    "38.323 5.4.1",
+    "38.323 5.8",
+    "38.323 5.9",
+    "38.323 5.13"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.amDrbTriggersStatus",
+    "FiveG.NrPdcp.bitmapOnlyWhenMissing",
+    "FiveG.NrPdcp.dapsSource",
+    "FiveG.NrPdcp.dapsTarget",
+    "FiveG.NrPdcp.fmcIsRxDeliv",
+    "FiveG.NrPdcp.mayUseEhc",
+    "FiveG.NrPdcp.mayUseRohc",
+    "FiveG.NrPdcp.mayUseUdc",
+    "FiveG.NrPdcp.resubmitsInOrder",
+    "FiveG.NrPdcp.resubmitsOnlyWhatIsDue",
+    "FiveG.NrPdcp.resubmittedKeepsCount",
+    "FiveG.NrPdcp.statusComesFirst",
+    "FiveG.NrPdcp.statusIsSubmitted",
+    "FiveG.NrPdcp.switchingSendsAgain",
+    "FiveG.NrPdcp.waitingGoInOrder"
+   ],
+   "forbidden": [
+    [
+     "Step 3: before the uplink data switching, the PDU goes to the target cell and not to the source cell",
+     [
+      "FiveG.NrPdcp.dapsSource"
+     ]
+    ],
+    [
+     "Step 6: after the uplink data switching, the PDU that the source cell did not acknowledge is not retransmitted to the target cell",
+     [
+      "FiveG.NrPdcp.switchingSendsAgain"
+     ]
+    ],
+    [
+     "Step 7: no PDCP status report when the uplink data switching is requested",
+     [
+      "FiveG.NrPdcp.statusComesFirst",
+      "FiveG.NrPdcp.statusIsSubmitted"
+     ]
+    ],
+    [
+     "Step 10: no PDCP status report when the source cell is released",
+     [
+      "FiveG.NrPdcp.statusIsSubmitted"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.1": {
+   "cites": [
+    "38.323 5.3"
+   ],
+   "left": [
+    "The value of the discard timer, 500 ms: the course only says when it expires."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.discardedIsNotSent",
+    "FiveG.NrPdcp.discardsExpired"
+   ],
+   "forbidden": [
+    [
+     "Step 7: the first PDU is PDU#3, of 78 octets, though the discard timer of its SDU expired",
+     [
+      "FiveG.NrPdcp.discardedIsNotSent",
+      "FiveG.NrPdcp.discardsExpired"
+     ]
+    ],
+    [
+     "Step 8: PDU#5 is not sent, though the discard timer of its SDU did not expire",
+     [
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.12": {
+   "cites": [
+    "38.323 5.2.2.1",
+    "38.323 5.2.2.2",
+    "38.323 5.16.2",
+    "38.323 6.1.2",
+    "38.323 6.2.3.5",
+    "38.323 6.3.8",
+    "38.323 6.3.15",
+    "38.323 6.3.16"
+   ],
+   "left": [
+    "The measured times T1 to T6: the course only says whether t-Reordering expires before or after."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversNothingEarly",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.discardsOldOrKnown",
+    "FiveG.NrPdcp.expiryDelivers",
+    "FiveG.NrPdcp.expiryUpdatesRxDeliv",
+    "FiveG.NrPdcp.gapDelivers",
+    "FiveG.NrPdcp.gapDeliversOnlyThen",
+    "FiveG.NrPdcp.gapUpdatesRxDeliv",
+    "FiveG.NrPdcp.gapUpdatesRxNext",
+    "FiveG.NrPdcp.receiveVariablesKept",
+    "FiveG.NrPdcp.startsReordering",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.updatesRxDeliv"
+   ],
+   "forbidden": [
+    [
+     "Step 6, check 2: SDU#2 is delivered when the gap report comes, before t-Reordering expires, though SDU#1 is missing",
+     [
+      "FiveG.NrPdcp.gapDeliversOnlyThen"
+     ]
+    ],
+    [
+     "Step 6, check 1: SDU#2 is not delivered when t-Reordering expires",
+     [
+      "FiveG.NrPdcp.expiryDelivers"
+     ]
+    ],
+    [
+     "Step 8: SDU#5 is not delivered, as if SDU#3 and SDU#4, discarded, were still missing",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 12: SDU#7 is not delivered when the gap report comes, only when t-Reordering expires",
+     [
+      "FiveG.NrPdcp.expiryDelivers",
+      "FiveG.NrPdcp.gapDelivers"
+     ]
+    ],
+    [
+     "Step 14: SDU#8, which was said to be discarded, is delivered",
+     [
+      "FiveG.NrPdcp.discardsOldOrKnown"
+     ]
+    ],
+    [
+     "Step 18: SDU#9 is not delivered when it comes, before t-Reordering expires",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 20: SDU#10, which was said to be discarded, is delivered",
+     [
+      "FiveG.NrPdcp.discardsOldOrKnown"
+     ]
+    ],
+    [
+     "Step 24, RX_NEXT: the gap report does not update RX_NEXT, so t-Reordering does not start, and SDU#11 is delivered",
+     [
+      "FiveG.NrPdcp.gapUpdatesRxNext"
+     ]
+    ],
+    [
+     "Step 24, RX_DELIV: SDU#11 is delivered though t-Reordering expired before",
+     [
+      "FiveG.NrPdcp.discardsOldOrKnown"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.13": {
+   "cites": [
+    "38.331 5.3.5.18.6",
+    "38.323 5.2.2.1",
+    "38.323 5.2.2.2",
+    "38.323 5.2.2.3",
+    "38.323 7.1",
+    "38.323 7.3"
+   ],
+   "left": [
+    "Step 13: the PRACH preamble on NR Cell 2.",
+    "That the timer runs with the new value, 160 ms, and the 750 ms of note 1: the course only says that the timer starts again, and when it expires."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.deliversNothingEarly",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.expiryDelivers",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.reconfiguredRestarts",
+    "FiveG.NrPdcp.startsReordering",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.timerLeftAlone"
+   ],
+   "forbidden": [
+    [
+     "Step 19: SDU#1 is lost with the cell switch, and is not delivered when t-Reordering expires",
+     [
+      "FiveG.NrPdcp.expiryDelivers"
+     ]
+    ],
+    [
+     "Step 20: SDU#2 is lost with the cell switch, and is not delivered when t-Reordering expires",
+     [
+      "FiveG.NrPdcp.expiryDelivers"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.14": {
+   "cites": [
+    "38.331 5.3.5.18.6",
+    "38.321 5.18.35",
+    "38.323 5.3",
+    "38.323 7.1",
+    "38.323 7.2",
+    "38.323 7.3"
+   ],
+   "left": [
+    "Step 16: the RRCReconfigurationComplete on NR Cell 3.",
+    "The cell switch, and the cell on which each PDU passes: PDCP is told nothing.",
+    "The value of the discard timer, 1500 ms."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.discardedIsNotSent",
+    "FiveG.NrPdcp.discardsExpired",
+    "FiveG.NrPdcp.newPduHasNextSn"
+   ],
+   "forbidden": [
+    [
+     "Step 14: the first PDU on NR Cell 3 is PDU#3, of 78 octets, though the discard timer of its SDU expired",
+     [
+      "FiveG.NrPdcp.discardedIsNotSent",
+      "FiveG.NrPdcp.discardsExpired"
+     ]
+    ],
+    [
+     "Step 15: PDU#5 is not sent, though the discard timer of its SDU did not expire",
+     [
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.14A.1": {
+   "cites": [
+    "38.331 5.3.5.18.6",
+    "38.323 5.2.2.1",
+    "38.323 5.2.2.2",
+    "38.323 5.2.2.3"
+   ],
+   "left": [
+    "The cell on which each PDU passes."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversNothingEarly",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.receiveVariablesKept",
+    "FiveG.NrPdcp.startsReordering",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.timerLeftAlone"
+   ],
+   "forbidden": [
+    [
+     "Step 15: SDU#0 is not delivered, but SDU#1 and SDU#2 are",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 16: SDU#1, received before the cell switch, is not delivered",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 17: SDU#2, received before the cell switch, is not delivered",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.15": {
+   "cites": [
+    "38.331 5.3.5.18.6",
+    "38.323 5.2.2.1",
+    "38.323 5.2.2.2",
+    "38.323 5.2.2.3"
+   ],
+   "left": [
+    "The cell on which each PDU passes."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversNothingEarly",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.receiveVariablesKept",
+    "FiveG.NrPdcp.startsReordering",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.timerLeftAlone"
+   ],
+   "forbidden": [
+    [
+     "Step 15: SDU#0 is not delivered, but SDU#1 and SDU#2 are",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 16: SDU#1, received before the cell switch, is not delivered",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 17: SDU#2, received before the cell switch, is not delivered",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.1a": {
+   "cites": [
+    "38.323 5.3",
+    "38.323 7.1",
+    "38.323 6.3.5",
+    "38.323 7.3",
+    "38.331 6.3.2"
+   ],
+   "left": [
+    "The values of discardTimer and discardTimerExt2, and that the second holds: the course only says when the discard timer expires."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.discardedIsNotSent",
+    "FiveG.NrPdcp.discardsExpired",
+    "FiveG.NrPdcp.newPduHasNextSn"
+   ],
+   "forbidden": [
+    [
+     "Step 4: the SDU is discarded after 500 ms, when its discard timer has not expired",
+     [
+      "FiveG.NrPdcp.keepsOtherSdus"
+     ]
+    ],
+    [
+     "Step 10: the first PDU has 62 octets, though the discard timer of its SDU expired",
+     [
+      "FiveG.NrPdcp.discardedIsNotSent",
+      "FiveG.NrPdcp.discardsExpired"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.2": {
+   "cites": [
+    "38.323 5.2.1"
+   ],
+   "left": [
+    "The value of the discard timer, 500 ms."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.carriesGivenSdu",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.splits",
+    "FiveG.NrPdcp.toPrimary"
+   ],
+   "forbidden": [
+    [
+     "Step 2: below the threshold, the PDU is not sent on the primary RLC entity, nor on the other",
+     [
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ],
+    [
+     "Table 2, step 1, with step 2: below the threshold, the PDU is sent on the secondary RLC entity too",
+     [
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Step 2D: the primary path has changed, and the PDU is not sent",
+     [
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ],
+    [
+     "Table 2, step 1, with step 2D: below the threshold, the PDU is sent on the secondary RLC entity too",
+     [
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Steps 4a1 and 4b1: above the threshold, the PDU is sent on neither RLC entity",
+     [
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ],
+    [
+     "Steps 4a2 and 4b2: above the threshold, the PDU is sent on both RLC entities",
+     [
+      "FiveG.NrPdcp.splits"
+     ]
+    ],
+    [
+     "Steps 8a1 and 8b1: with a threshold of 0, the PDU is sent on neither RLC entity",
+     [
+      "FiveG.NrPdcp.sendsEverySdu"
+     ]
+    ],
+    [
+     "Steps 8a2 and 8b2: with a threshold of 0, the PDU is sent on both RLC entities",
+     [
+      "FiveG.NrPdcp.splits"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.3": {
+   "cites": [
+    "38.323 5.2.1",
+    "38.323 5.4.1",
+    "38.323 5.5",
+    "38.331 5.3.5.4.3"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.amDrbTriggersStatus",
+    "FiveG.NrPdcp.bitmapOnlyWhenMissing",
+    "FiveG.NrPdcp.carriesGivenSdu",
+    "FiveG.NrPdcp.fmcIsRxDeliv",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.recoverySendsAgain",
+    "FiveG.NrPdcp.recoverySendsSamePdu",
+    "FiveG.NrPdcp.resubmitsBeforeNew",
+    "FiveG.NrPdcp.resubmitsInOrder",
+    "FiveG.NrPdcp.resubmitsOnlyWhatIsDue",
+    "FiveG.NrPdcp.resubmittedKeepsCount",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.statusComesFirst",
+    "FiveG.NrPdcp.statusIsSubmitted",
+    "FiveG.NrPdcp.toTheOnlyOne"
+   ],
+   "forbidden": [
+    [
+     "Step 9, k = 1: PDU#1, not acknowledged, is not retransmitted",
+     [
+      "FiveG.NrPdcp.recoverySendsAgain",
+      "FiveG.NrPdcp.resubmitsInOrder"
+     ]
+    ],
+    [
+     "Step 9, k = 0 to 2: the PDUs are not retransmitted in ascending order of COUNT",
+     [
+      "FiveG.NrPdcp.resubmitsInOrder"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.4": {
+   "cites": [
+    "38.323 5.2.2.1",
+    "38.323 5.2.2.2",
+    "38.323 5.2.2.3"
+   ],
+   "left": [
+    "The measured times T1 to T4 and the values of t-Reordering, 300 then 750 ms: the course only says when the timer starts and expires."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.deliversInOrder",
+    "FiveG.NrPdcp.deliversNothingEarly",
+    "FiveG.NrPdcp.deliversOnlyWithReason",
+    "FiveG.NrPdcp.discardsOldOrKnown",
+    "FiveG.NrPdcp.expiryDelivers",
+    "FiveG.NrPdcp.reconfiguredRestarts",
+    "FiveG.NrPdcp.startsReordering",
+    "FiveG.NrPdcp.startsReorderingOnlyThen",
+    "FiveG.NrPdcp.stopsReordering",
+    "FiveG.NrPdcp.storesTheOthers"
+   ],
+   "forbidden": [
+    [
+     "Step 2: the SDU whose COUNT is out of the window is delivered",
+     [
+      "FiveG.NrPdcp.discardsOldOrKnown"
+     ]
+    ],
+    [
+     "Step 7: SDU#0 is not delivered, but SDU#1 and SDU#2 are",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 8: SDU#1, stored, is not delivered after SDU#0",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 9: SDU#2, stored, is not delivered after SDU#1",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 14: SDU#3 is not delivered, but SDU#4 is",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 15: SDU#4, stored, is not delivered after SDU#3",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 16, check 2: SDU#7 is delivered with SDU#4, before t-Reordering expires",
+     [
+      "FiveG.NrPdcp.deliversInOrder"
+     ]
+    ],
+    [
+     "Step 16, check 1: SDU#7 is not delivered when t-Reordering expires",
+     [
+      "FiveG.NrPdcp.expiryDelivers"
+     ]
+    ],
+    [
+     "Step 21, check 2: SDU#9 is delivered when t-Reordering is reconfigured, before it expires",
+     [
+      "FiveG.NrPdcp.deliversOnlyWithReason"
+     ]
+    ],
+    [
+     "Step 21, check 1: SDU#9 is not delivered when t-Reordering expires",
+     [
+      "FiveG.NrPdcp.expiryDelivers"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.5": {
+   "cites": [
+    "38.321 5.10",
+    "38.321 6.1.3.10",
+    "38.323 5.2.1",
+    "38.323 5.11.1",
+    "38.323 5.11.2",
+    "38.331 5.3.5.6.4"
+   ],
+   "left": [
+    "That the secondary RLC entity really discards the PDU, and the grants that it does not have from step 9 to step 12."
+   ],
+   "not computed": [],
+   "breaks": {
+    "FiveG.NrPdcp.toPrimary": [
+     20,
+     26
+    ]
+   },
+   "at work": [
+    "FiveG.NrPdcp.carriesGivenSdu",
+    "FiveG.NrPdcp.confirmedDiscardsDuplicates",
+    "FiveG.NrPdcp.duplicates",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.toPrimary"
+   ],
+   "forbidden": [
+    [
+     "Step 4: duplication is active, and the PDU is not sent on the primary RLC entity",
+     [
+      "FiveG.NrPdcp.duplicates",
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Step 4A: duplication is activated by the MAC CE, and the PDU is not sent on the secondary RLC entity",
+     [
+      "FiveG.NrPdcp.duplicates",
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Step 7: duplication is deactivated, and the PDU is not sent on the primary RLC entity",
+     [
+      "FiveG.NrPdcp.sendsEverySdu",
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Step 8C: duplication is active, and the PDU is not sent on the primary RLC entity",
+     [
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Step 8D: duplication is activated by RRC, and the PDU is not sent on the secondary RLC entity",
+     [
+      "FiveG.NrPdcp.toPrimary"
+     ]
+    ],
+    [
+     "Step 13, secondary: the delivery is confirmed by the primary RLC entity, and the discard is not indicated to the secondary one",
+     [
+      "FiveG.NrPdcp.confirmedDiscardsDuplicates"
+     ]
+    ],
+    [
+     "Step 13, primary: the PDU is submitted a second time to the primary RLC entity, after the confirmation",
+     [
+      "FiveG.NrPdcp.resubmitsOnlyWhatIsDue"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.6": {
+   "cites": [
+    "38.321 5.10",
+    "38.321 6.1.3.11",
+    "38.321 6.1.3.32",
+    "38.323 5.2.1",
+    "38.323 5.11.1",
+    "38.323 5.11.2",
+    "38.331 5.3.5.6.4"
+   ],
+   "left": [
+    "That the RLC entities really discard the PDU, and the grants that they do not have from step 15 to step 18."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.carriesGivenSdu",
+    "FiveG.NrPdcp.confirmedDiscardsDuplicates",
+    "FiveG.NrPdcp.duplicates",
+    "FiveG.NrPdcp.newPduHasNextSn",
+    "FiveG.NrPdcp.sendsEverySdu"
+   ],
+   "forbidden": [
+    [
+     "Step 3: the PDU is not sent on the primary RLC entity",
+     [
+      "FiveG.NrPdcp.duplicates"
+     ]
+    ],
+    [
+     "Step 3D: duplication is active for all, and the PDU is not sent on the primary RLC entity",
+     [
+      "FiveG.NrPdcp.duplicates"
+     ]
+    ],
+    [
+     "Step 4: duplication is active for all, and the PDU is not sent on the RLC entity of NR Cell 3",
+     [
+      "FiveG.NrPdcp.duplicates"
+     ]
+    ],
+    [
+     "Step 4A: duplication is active for all, and the PDU is not sent on the RLC entity of NR Cell 6",
+     [
+      "FiveG.NrPdcp.duplicates"
+     ]
+    ],
+    [
+     "Step 7: the PDU is sent on the RLC entity of NR Cell 6, deactivated",
+     [
+      "FiveG.NrPdcp.duplicates"
+     ]
+    ],
+    [
+     "Step 19: the PDU is submitted a second time to the primary RLC entity, after the confirmation",
+     [
+      "FiveG.NrPdcp.duplicates",
+      "FiveG.NrPdcp.resubmitsOnlyWhatIsDue"
+     ]
+    ],
+    [
+     "Step 20: the delivery is confirmed by the primary RLC entity, and the discard is not indicated to the RLC entity of NR Cell 3",
+     [
+      "FiveG.NrPdcp.confirmedDiscardsDuplicates"
+     ]
+    ],
+    [
+     "Step 21: the PDU is submitted to the RLC entity of NR Cell 6, still deactivated",
+     [
+      "FiveG.NrPdcp.duplicates"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.5.7": {
+   "cites": [
+    "38.323 5.12"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [],
+   "forbidden": [
+    [
+     "Step 4: the EHC feedback for the CID A is not sent",
+     [
+      "FiveG.NrPdcp.ehcFeedbackSubmitted",
+      "FiveG.NrPdcp.fullHeaderAnswered"
+     ]
+    ],
+    [
+     "Step 5: the first packet with the CID B has no full header",
+     [
+      "FiveG.NrPdcp.fullHeaderUntilFeedback"
+     ]
+    ],
+    [
+     "Step 7: no feedback came for the CID B, and the packet has no full header",
+     [
+      "FiveG.NrPdcp.fullHeaderUntilFeedback"
+     ]
+    ],
+    [
+     "Step 10: the feedback came for the CID B, and the packet still has a full header",
+     [
+      "FiveG.NrPdcp.compressedAfterFeedback"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.6.1": {
+   "cites": [
+    "38.323 5.14.2",
+    "38.323 B.1",
+    "38.323 B.2.1",
+    "38.323 B.2.2"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.mayNotCompress",
+    "FiveG.NrPdcp.mayUseUdc",
+    "FiveG.NrPdcp.udcChecksumIsRight",
+    "FiveG.NrPdcp.udcReservedBitsZero",
+    "FiveG.NrPdcp.udcStaticHuffman"
+   ],
+   "forbidden": [
+    [
+     "Step 3, checksum: the first checksum is 0000 and not 1111",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ],
+    [
+     "Step 3, FU: the first packet is not compressed, FU = 0",
+     [
+      "FiveG.NrPdcp.bufferIsFifo"
+     ]
+    ],
+    [
+     "Step 5: the checksum of PDU#1 is not the one of the compression buffer",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ],
+    [
+     "Step 7: the checksum of PDU#2 is not the one of the compression buffer",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ],
+    [
+     "Step 9: the checksum of PDU#3 is not the one of the compression buffer",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ],
+    [
+     "Step 11: the checksum of PDU#4 is not the one of the compression buffer",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.6.4": {
+   "cites": [
+    "38.323 5.1.2",
+    "38.331 5.3.5.6.5"
+   ],
+   "left": [
+    "The cell on which each PDU passes."
+   ],
+   "not computed": [],
+   "breaks": {
+    "FiveG.NrPdcp.udcSaysReset": [
+     23
+    ]
+   },
+   "at work": [
+    "FiveG.NrPdcp.confirmedIsNotSentAgain",
+    "FiveG.NrPdcp.otherwiseKeepsStored",
+    "FiveG.NrPdcp.reestablishContinuesUdc",
+    "FiveG.NrPdcp.reestablishResetsUdc",
+    "FiveG.NrPdcp.reestablishmentSendsAgain",
+    "FiveG.NrPdcp.resubmitsBeforeNew",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.waitingGoInOrder"
+   ],
+   "forbidden": [
+    [
+     "Step 10: handover without drb-ContinueUDC, and the compression buffer is not reset: the checksum is not 1111",
+     [
+      "FiveG.NrPdcp.bufferIsFifo",
+      "FiveG.NrPdcp.reestablishResetsUdc"
+     ]
+    ],
+    [
+     "Step 13a5: handover with drb-ContinueUDC, and the compression buffer is reset: the checksum is 1111",
+     [
+      "FiveG.NrPdcp.bufferIsFifo",
+      "FiveG.NrPdcp.reestablishContinuesUdc"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.6.6": {
+   "cites": [
+    "38.323 5.1.2",
+    "38.331 5.3.5.6.5",
+    "38.331 5.3.8.3",
+    "38.331 5.3.13.3"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {
+    "FiveG.NrPdcp.udcSaysReset": [
+     24
+    ]
+   },
+   "at work": [
+    "FiveG.NrPdcp.confirmedIsNotSentAgain",
+    "FiveG.NrPdcp.otherwiseKeepsStored",
+    "FiveG.NrPdcp.reestablishContinuesUdc",
+    "FiveG.NrPdcp.reestablishResetsUdc",
+    "FiveG.NrPdcp.resubmitsBeforeNew",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.waitingGoInOrder"
+   ],
+   "forbidden": [
+    [
+     "Step 12: resumption without drb-ContinueUDC, and the compression buffer is not reset: the checksum is not 1111",
+     [
+      "FiveG.NrPdcp.bufferIsFifo",
+      "FiveG.NrPdcp.reestablishResetsUdc"
+     ]
+    ],
+    [
+     "Step 15a7: resumption with drb-ContinueUDC, and the compression buffer is reset: the checksum is 1111",
+     [
+      "FiveG.NrPdcp.bufferIsFifo",
+      "FiveG.NrPdcp.reestablishContinuesUdc"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.6.7": {
+   "cites": [
+    "38.323 5.1.2",
+    "38.331 5.3.5.6.5",
+    "38.331 5.3.7.2",
+    "38.331 5.3.5.3"
+   ],
+   "left": [
+    "The cell on which each PDU passes."
+   ],
+   "not computed": [],
+   "breaks": {
+    "FiveG.NrPdcp.udcSaysReset": [
+     23
+    ]
+   },
+   "at work": [
+    "FiveG.NrPdcp.confirmedIsNotSentAgain",
+    "FiveG.NrPdcp.otherwiseKeepsStored",
+    "FiveG.NrPdcp.reestablishContinuesUdc",
+    "FiveG.NrPdcp.reestablishResetsUdc",
+    "FiveG.NrPdcp.reestablishmentSendsAgain",
+    "FiveG.NrPdcp.resubmitsBeforeNew",
+    "FiveG.NrPdcp.sendsEverySdu",
+    "FiveG.NrPdcp.storesTheOthers",
+    "FiveG.NrPdcp.waitingGoInOrder"
+   ],
+   "forbidden": [
+    [
+     "Step 13: re-establishment without drb-ContinueUDC, and the compression buffer is not reset: the checksum is not 1111",
+     [
+      "FiveG.NrPdcp.bufferIsFifo",
+      "FiveG.NrPdcp.reestablishResetsUdc"
+     ]
+    ],
+    [
+     "Step 15a8: re-establishment with drb-ContinueUDC, and the compression buffer is reset: the checksum is 1111",
+     [
+      "FiveG.NrPdcp.bufferIsFifo",
+      "FiveG.NrPdcp.reestablishContinuesUdc"
+     ]
+    ]
+   ]
+  },
+  "7.1.3.6.8": {
+   "cites": [
+    "38.323 5.14.2",
+    "38.331 5.3.5.3",
+    "38.331 5.3.5.5.1",
+    "38.331 5.3.5.5.7",
+    "38.331 5.3.5.6.4",
+    "38.331 5.3.5.6.5"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.mayUseUdc"
+   ],
+   "forbidden": [
+    [
+     "Step 4, checksum: the first checksum is 0000 and not 1111",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ],
+    [
+     "Step 4, FU: the packet is not compressed, FU = 0",
+     []
+    ]
+   ]
+  },
+  "7.1.3.6.9": {
+   "cites": [
+    "38.323 5.14.2",
+    "38.331 5.3.5.3",
+    "38.331 5.3.5.5.1",
+    "38.331 5.3.5.5.7",
+    "38.331 5.3.5.6.4",
+    "38.331 5.3.5.6.5",
+    "36.331 5.3.5.3",
+    "36.331 5.3.10.3e",
+    "36.331 5.3.10.10"
+   ],
+   "left": [],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.NrPdcp.mayUseUdc"
+   ],
+   "forbidden": [
+    [
+     "Step 4, checksum: the first checksum is 0000 and not 1111",
+     [
+      "FiveG.NrPdcp.udcChecksumIsRight"
+     ]
+    ],
+    [
+     "Step 4, FU: the packet is not compressed, FU = 0",
+     []
+    ]
+   ]
+  },
+  "7.1.4.1": {
+   "cites": [
+    "37.324 5.2.1",
+    "37.324 5.2.2",
+    "37.324 5.3.1",
+    "37.324 5.3.2",
+    "37.324 6.2.2.1",
+    "37.324 6.2.2.2",
+    "37.324 6.2.2.3",
+    "37.324 6.2.3",
+    "37.324 6.3.4",
+    "24.501 6.2.5.1.3"
+   ],
+   "left": [
+    "That NAS finds the QFI of the uplink SDU from the QoS rules (24.501 6.2.5.1.3): the QFI is given with the SDU.",
+    "The PDU SESSION MODIFICATION COMPLETE of table 4."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.Sdap.defaultHasUplinkHeader",
+    "FiveG.Sdap.deliversFromDownlink",
+    "FiveG.Sdap.markerIsOneOctet",
+    "FiveG.Sdap.markerReflectionOnOldBearer",
+    "FiveG.Sdap.markerReservedBitIsZero",
+    "FiveG.Sdap.markerUplinkRuleOnDefault",
+    "FiveG.Sdap.qfiIsTheFlow",
+    "FiveG.Sdap.ruledGoesToItsDrb",
+    "FiveG.Sdap.submitsEachSdu",
+    "FiveG.Sdap.uplinkPdu"
+   ],
+   "forbidden": [
+    [
+     "Step 2, downlink: the SDU received with a header is not delivered, and does not come back",
+     [
+      "FiveG.Sdap.deliversFromDownlink"
+     ]
+    ],
+    [
+     "Step 2, uplink: the SDU of the QFI 2 goes on the default DRB j, and not on DRB k as its mapping rule says",
+     [
+      "FiveG.Sdap.ruledGoesToItsDrb"
+     ]
+    ],
+    [
+     "Table 2, step 1: no end marker for the QFI 5 on DRB j when reflective mapping moves it to DRB k",
+     [
+      "FiveG.Sdap.markerReflectionOnOldBearer"
+     ]
+    ],
+    [
+     "Step 4: after the RDI, the SDU of the QFI 5 still goes on DRB j",
+     [
+      "FiveG.Sdap.ruledGoesToItsDrb"
+     ]
+    ],
+    [
+     "Table 3, step 1: no end marker for the QFI 4 on DRB j when RRC maps it to DRB k",
+     [
+      "FiveG.Sdap.markerUplinkRuleOnDefault"
+     ]
+    ],
+    [
+     "Step 8: after the configuration by RRC, the SDU of the QFI 4 goes on DRB j",
+     [
+      "FiveG.Sdap.ruledGoesToItsDrb"
+     ]
+    ]
+   ]
+  },
+  "7.1.4.2": {
+   "cites": [
+    "37.324 5.2.1",
+    "37.324 5.2.2",
+    "37.324 5.3.1",
+    "37.324 6.2.2.1",
+    "37.324 6.2.3",
+    "24.501 6.2.5.1.3"
+   ],
+   "left": [
+    "That NAS finds the QFI of the uplink SDU from the QoS rules (24.501 6.2.5.1.3): the QFI is given with the SDU."
+   ],
+   "not computed": [],
+   "breaks": {},
+   "at work": [
+    "FiveG.Sdap.defaultHasUplinkHeader",
+    "FiveG.Sdap.deliversPlain",
+    "FiveG.Sdap.markerIsOneOctet",
+    "FiveG.Sdap.markerReservedBitIsZero",
+    "FiveG.Sdap.markerUplinkRuleOnDefault",
+    "FiveG.Sdap.plainPdu",
+    "FiveG.Sdap.ruledGoesToItsDrb",
+    "FiveG.Sdap.submitsEachSdu",
+    "FiveG.Sdap.unruledGoesToDefaultDrb",
+    "FiveG.Sdap.uplinkPdu"
+   ],
+   "forbidden": [
+    [
+     "Step 2: without a mapping rule, the SDU of the QFI 2 goes back on DRB k, where it came from, and not on the default DRB j",
+     [
+      "FiveG.Sdap.unruledGoesToDefaultDrb"
+     ]
+    ],
+    [
+     "Step 4: the SDU of the QFI 5 goes on DRB j without its SDAP header",
+     [
+      "FiveG.Sdap.dcTellsData",
+      "FiveG.Sdap.qfiIsTheFlow",
+      "FiveG.Sdap.reservedBitIsZero",
+      "FiveG.Sdap.uplinkPdu"
+     ]
+    ],
+    [
+     "Table 2, step 1: no end marker for the QFI 2 on DRB j when RRC maps it to DRB k",
+     [
+      "FiveG.Sdap.markerUplinkRuleOnDefault"
+     ]
+    ],
+    [
+     "Step 8: after the configuration by RRC, the SDU of the QFI 2 still goes on DRB j",
+     [
+      "FiveG.Sdap.ruledGoesToItsDrb"
+     ]
+    ],
+    [
+     "Step 10: the SDU of the QFI 5, which still has no rule, goes on DRB k",
+     [
+      "FiveG.Sdap.unruledGoesToDefaultDrb"
+     ]
+    ]
+   ]
+  }
+ }
+}
