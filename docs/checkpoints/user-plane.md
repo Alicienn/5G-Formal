@@ -17,3 +17,21 @@ Prompt of the author:
 ---
 
 # Results
+
+## Writing
+
+Done on 2026-12-29 by one agent, not stopped by the safety filter: 231 rules for the 72 clauses, in 10 subjects, all proved, no open pair.
+
+**$16.71: $0.23 a clause, $1.51 a thousand words** (11,000 words). By words this is twice the price of the first slices of NAS and NGAP ($0.74 and $0.76): this slice is the smallest, and pays for a vocabulary of its own. The names shared with NAS and NGAP and two unused arguments were put right when the work was brought together, without a change to any rule.
+
+**The protocol above was wrong about the captures**: the two that the repository holds carry PFCP only, no GTP-U. No real traffic has met these rules, which only met scenarios of their author.
+
+By the author's own account, which does not count as a reading:
+
+- every rule was seen broken at least once, when the scenarios were changed one event or one bit at a time;
+- places where the text is at odds with itself: 29.281 4.6 and table 5.2.1-3 on the first bits of the new extension header types; 5.1 and 4.3.1 on the sequence numbers of indirect forwarding between radio technologies; what is due for an extension header that is required and not known, in a G-PDU without context or an Echo Request; 38.415 has no way to announce burst information alone, and does not say what follows 255 in the PDU sequence number of a set;
+- wrong references in 29.281: 8.7 for 8.8, a table in 7.3.3, and [30] in 5.2.2.8;
+- readings chosen: a sequence number is not used again within 65,535 requests of a path; every Tunnel Status is forwarded; "same E-RAB" is any flow mapped to it; the example of annex A.1.1 is stated as rules because it says "shall";
+- not expressed: the direction of a frame between two UPFs, the use of N-PDU numbers (only described), the content of TS 29.060 (not in the repository).
+
+No independent reading yet: every clause stays `written`.
