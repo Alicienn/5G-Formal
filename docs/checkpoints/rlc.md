@@ -16,3 +16,21 @@ Prompt of the author:
 > You write Lean rules for 5G-Formal. Work only in the folder WORKSPACE, a copy of the repository; read its CLAUDE.md, README.md and docs/plan.md first. Formalize completely TS 38.322 (NR RLC): the clauses that `python tools/plan.py show rlc` counts, and also every other clause from 4.2 to 7.4 that says something an RLC entity could respect or break, the formats and fields of clause 6 included. The goal is rules that say exactly what the text says, so that an independent reader comparing them with each clause accepts each one and finds no demand missing. Choose the types, the grouping and the files yourself. Put the rules in subjects, give each rule a watch, and settle open pairs. All watches must read one common vocabulary of events (PDUs, and what happens inside an entity), defined and documented in one file, `FiveG/NrRlc/Events.lean`, that someone who never sees the rules can use to write down any course of events of an RLC entity. Finish when `python tools/verify.py` passes. Do not run the review, do not look outside the folder, do not commit, do not open conformance tests. Answer with the list of clauses with the number of rules of each, and anything in the text that is ambiguous, contradictory or that you could not express.
 
 ---
+
+# Results
+
+## Sonnet 5.6 as a reader
+
+18 readings launched, 14 finished. **Four were stopped by the model's safety filter** (category "cryptanalysis"), on four different clauses, each read to the end by the other reader. They were not launched again. The same 18 packets had all been finished by Opus.
+
+On the 14 packets that both have read:
+
+| | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|
+| Planted errors found | 33 of 33 | 30 of 33 |
+| Unchanged rules refused | 0 of 79 | 5 of 79 |
+| Price | $5.64 | $3.13 |
+
+- One error escaped both Sonnet readers (`sFlagUnlessNodeRelated`, in 29.244 7.2.2.4.1), so a second reading does not make up for it. The other is a wrong actor in 29.338 5.3.3.9; Opus also missed it once in trial 1, in a packet that is not in this table.
+- The five refusals are not all mistakes. One is right: the watch of `nodeHeaderFields` skips a message whose elements fit from octet 9 and from octet 17, such as a heartbeat that carries only its time stamp, so the rule is blind to common traffic. Opus had not reported it. Four turn on how far a note of 26.238 7.4.2.2 relaxes the clause.
+- Decision, by the marks set before: **Sonnet does not take over readings.** It misses 9 % of the errors where 5 % was allowed, and refuses 6 % of the rules where 2 % was allowed, or 5 % without the refusal that was right.
