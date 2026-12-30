@@ -10889,6 +10889,61 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Ngap.associationsSubject": {
+   "title": "NGAP: SCTP associations and streams",
+   "rules": [
+    "FiveG.Ngap.supportsSctp",
+    "FiveG.Ngap.supportsSeveralEndpoints",
+    "FiveG.Ngap.ppidAsAssigned",
+    "FiveG.Ngap.ranEstablishesAssociation",
+    "FiveG.Ngap.destinationPortAsAssigned",
+    "FiveG.Ngap.mayUseDynamicPort",
+    "FiveG.Ngap.mayAskForAssociations",
+    "FiveG.Ngap.mayRestrictAssociation",
+    "FiveG.Ngap.selectsAssociationAsSpecified",
+    "FiveG.Ngap.mayCarryAnySignalling",
+    "FiveG.Ngap.updatesFirstOnNewAssociation",
+    "FiveG.Ngap.bindsByGlobalRanNodeId",
+    "FiveG.Ngap.reservesOnePairForNonUe",
+    "FiveG.Ngap.reservesPairForUes",
+    "FiveG.Ngap.reservesSeveralPairsForUes",
+    "FiveG.Ngap.streamCarriesOnlyItsSignalling",
+    "FiveG.Ngap.usesOneStreamForAUe",
+    "FiveG.Ngap.keepsTheStreamOfAUe",
+    "FiveG.Ngap.mayUseMultiHoming",
+    "FiveG.Ngap.maySendInitAgain",
+    "FiveG.Ngap.handlesInitAsRfc4960",
+    "FiveG.Ngap.congestionMayReduceSignalling"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.codeSubject": {
+   "title": "NGAP: the ASN.1 of the messages and their encoding",
+   "rules": [
+    "FiveG.Ngap.encodesInAlignedPer",
+    "FiveG.Ngap.sendsKnownProcedure",
+    "FiveG.Ngap.givesTheCodeOfTheMessage",
+    "FiveG.Ngap.ordersIesAsTheirSet",
+    "FiveG.Ngap.givesIesByTheirPresence",
+    "FiveG.Ngap.takesIesFromTheirSet",
+    "FiveG.Ngap.givesValuesOfTheirTypes",
+    "FiveG.Ngap.givesTheIdOfEachIe",
+    "FiveG.Ngap.sendsTheValueItself",
+    "FiveG.Ngap.oneKindOfElementInAList",
+    "FiveG.Ngap.wrongConstructionIsAbstractSyntaxError",
+    "FiveG.Ngap.mayUsePrivateMessages",
+    "FiveG.Ngap.basicFunctionsAreNotPrivate"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Ngap.codingSubject": {
    "title": "NGAP: codings and limits of the elements of the transport and NAS layers, and of the transfers",
    "rules": [
@@ -11068,6 +11123,26 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 102,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.interfacePointsSubject": {
+   "title": "NGAP: the NG interface, layer 1, data link layer and IP",
+   "rules": [
+    "FiveG.Ngap.connectedThroughNg",
+    "FiveG.Ngap.mayHaveSeveralInterfaces",
+    "FiveG.Ngap.accessPointFulfilsAlone",
+    "FiveG.Ngap.interfaceSelectedByItsFunction",
+    "FiveG.Ngap.preventsNoLayer1Technique",
+    "FiveG.Ngap.preventsNoDataLinkProtocol",
+    "FiveG.Ngap.foreseesManagementFunctions",
+    "FiveG.Ngap.supportsAnIpVersion",
+    "FiveG.Ngap.supportsDiffserv",
+    "FiveG.Ngap.deliversPointToPoint"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -11380,6 +11455,20 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Ngap.oneAssociationSubject": {
+   "title": "NGAP: a single SCTP association",
+   "rules": [
+    "FiveG.Ngap.supportsSctp",
+    "FiveG.Ngap.ranEstablishesAssociation",
+    "FiveG.Ngap.destinationPortAsAssigned",
+    "FiveG.Ngap.asksOnlyWhereSeveral"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Ngap.pathSwitchSubject": {
    "title": "NGAP: path switch",
    "rules": [
@@ -11634,6 +11723,58 @@
     "FiveG.Ngap.answersWithTheOutcome",
     "FiveG.Ngap.mbSmfUsesIes",
     "FiveG.Ngap.omitsWhatIsNotIndicated"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.unlistedMessageSubject": {
+   "title": "NGAP for non-3GPP access: a message that is not for it",
+   "rules": [
+    "FiveG.Ngap.handlesUnlistedMessage"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.untrustedAccessSubject": {
+   "title": "NGAP for non-3GPP access: an N3IWF",
+   "rules": [
+    "FiveG.Ngap.usesProceduresOfItsAccess",
+    "FiveG.Ngap.behavesAsRanNode",
+    "FiveG.Ngap.readsUuAsY2",
+    "FiveG.Ngap.ignoresIesOfOtherAccess",
+    "FiveG.Ngap.keepsIesOfItsAccess",
+    "FiveG.Ngap.takesOverFromOldAmf",
+    "FiveG.Ngap.readsIesForItsAccess",
+    "FiveG.Ngap.givesNodeIdOfItsAccess",
+    "FiveG.Ngap.givesLocationOfItsAccess",
+    "FiveG.Ngap.givesKeyOfItsAccess",
+    "FiveG.Ngap.identifiesUeWithinTheNode"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.wirelineAccessSubject": {
+   "title": "NGAP for non-3GPP access: a W-AGF",
+   "rules": [
+    "FiveG.Ngap.usesProceduresOfItsAccess",
+    "FiveG.Ngap.behavesAsRanNode",
+    "FiveG.Ngap.readsUuAsY2",
+    "FiveG.Ngap.ignoresIesOfOtherAccess",
+    "FiveG.Ngap.storesRgCharacteristics",
+    "FiveG.Ngap.readsIesForItsAccess",
+    "FiveG.Ngap.givesNodeIdOfItsAccess",
+    "FiveG.Ngap.givesLocationOfItsAccess",
+    "FiveG.Ngap.givesKeyOfItsAccess",
+    "FiveG.Ngap.identifiesUeWithinTheNode"
    ],
    "level": "no conflict",
    "captures": [],
@@ -17454,7 +17595,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 29572,
+ "pairs": 29588,
  "skipped": [
   [
    "5G-RG",
@@ -17483,6 +17624,13 @@
    9,
    "FiveG.Nas.gutiInRegistrationRequest",
    "FiveG.Nas.macPeiIncluded"
+  ],
+  [
+   "5GC, NG-RAN",
+   "AMF, NG-RAN node",
+   2,
+   "FiveG.Ngap.supportsDiffserv",
+   "FiveG.Ngap.supportsSctp"
   ],
   [
    "AIMLE client",

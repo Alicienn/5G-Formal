@@ -374,7 +374,7 @@
   "type": true,
   "file": "FiveG/Aper.lean",
   "line": 63,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.Criticality": {
   "doc": "What the receiver does with an element it does not understand.",
@@ -464,7 +464,7 @@
   "type": true,
   "file": "FiveG/Aper.lean",
   "line": 17,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.Pdu": {
   "doc": "A message of E1AP, X2AP or S1AP before its elements are read. `code` and `outcome` are the Message Type.",
@@ -507,7 +507,7 @@
   "type": true,
   "file": "FiveG/Aper.lean",
   "line": 69,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.Step": {
   "doc": "One line of a capture. `to` is empty for what happens inside a node.",
@@ -543,7 +543,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 79,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.around": {
   "doc": "Every step with those before it, the nearest first, and those after it.",
@@ -561,7 +561,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 76,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.container": {
   "doc": "",
@@ -633,7 +633,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 81,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.hasCriticality": {
   "doc": "The element, if it is there, has this criticality.",
@@ -678,7 +678,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 80,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.noted": {
   "doc": "What the notes of a node say under this name.",
@@ -696,7 +696,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 82,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.ofOctets": {
   "doc": "",
@@ -705,7 +705,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 73,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.oneOrTwoOctets": {
   "doc": "`INTEGER (lo..hi)`, for the sizes of range that need one or two octets, on a boundary (`two` says which).",
@@ -777,7 +777,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 110,
-  "rules": 66
+  "rules": 73
  },
  "FiveG.Aper.toNat": {
   "doc": "",
@@ -786,7 +786,7 @@
   "type": false,
   "file": "FiveG/Aper.lean",
   "line": 74,
-  "rules": 66
+  "rules": 75
  },
  "FiveG.Aper.upToFourOctets": {
   "doc": "`INTEGER (lo..hi)` for a range of more than 65536 values, which needs up to `most` octets, 3 or 4.",
@@ -129313,14 +129313,69 @@
   "line": 1550,
   "rules": 1
  },
+ "FiveG.Ngap.AccessChoice": {
+  "doc": "The alternatives of a CHOICE that a message of a node of non-3GPP access has.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 282,
+  "rules": 2
+ },
+ "FiveG.Ngap.AccessKey": {
+  "doc": "The key that the Security Key IE is taken to hold, between the AMF and a node of non-3GPP access.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 328,
+  "rules": 1
+ },
+ "FiveG.Ngap.AccessMeaning": {
+  "doc": "What an IE means between the AMF and a node of non-3GPP access: the message, the IE, the kinds of access, and the meaning, in the words that `Act.means` and `Act.understands` use.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 222,
+  "rules": 1
+ },
+ "FiveG.Ngap.AccessMessage": {
+  "doc": "A message between the AMF and a node of non-3GPP access of this kind.",
+  "from": [
+   "29.413 5.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 24,
+  "rules": 1
+ },
+ "FiveG.Ngap.AccessPoint": {
+  "doc": "Whether an NG access point, taken alone, fulfils the requirements of a specification of the NG interface.",
+  "from": [
+   "38.410 4.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 56,
+  "rules": 1
+ },
  "FiveG.Ngap.Act": {
   "doc": "Something that happens in a node, about a PDU session, a QoS flow of it, both or none. `what`: which act it is. `yes`: it happens, or it does not. The rest are its details. Never write one directly: use the functions `Act....` below.",
   "from": [],
   "also": [],
   "type": true,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 199,
-  "rules": 277
+  "line": 205,
+  "rules": 336
  },
  "FiveG.Ngap.Act.accepts": {
   "doc": "NG-RAN node, or for a PDU SESSION RESOURCE MODIFY INDICATION the core: it sets up or modifies this PDU session, or this QoS flow, successfully, or not.",
@@ -129328,7 +129383,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 254,
+  "line": 260,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.actsAsRanNode": {
+  "doc": "The node behaves, in this procedure, as 38.413 clause 8 with the changes of 29.413 5.3 says of an NG-RAN node, or does not.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 542,
   "rules": 0
  },
  "FiveG.Ngap.Act.actsInCore": {
@@ -129337,7 +129401,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 363,
+  "line": 369,
   "rules": 0
  },
  "FiveG.Ngap.Act.admits": {
@@ -129346,7 +129410,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 435,
+  "line": 441,
   "rules": 0
  },
  "FiveG.Ngap.Act.afterRefusal": {
@@ -129355,7 +129419,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 323,
+  "line": 329,
   "rules": 0
  },
  "FiveG.Ngap.Act.allocated": {
@@ -129364,7 +129428,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 264,
+  "line": 270,
   "rules": 0
  },
  "FiveG.Ngap.Act.allocatesBearer": {
@@ -129373,7 +129437,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 305,
+  "line": 311,
   "rules": 0
  },
  "FiveG.Ngap.Act.allows": {
@@ -129382,7 +129446,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 413,
+  "line": 419,
   "rules": 0
  },
  "FiveG.Ngap.Act.amount": {
@@ -129391,7 +129455,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 488,
+  "line": 494,
   "rules": 0
  },
  "FiveG.Ngap.Act.answersEndpoint": {
@@ -129400,7 +129464,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 509,
+  "line": 515,
   "rules": 0
  },
  "FiveG.Ngap.Act.answersFailure": {
@@ -129409,7 +129473,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 321,
+  "line": 327,
   "rules": 0
  },
  "FiveG.Ngap.Act.apIdError": {
@@ -129418,7 +129482,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 523,
+  "line": 529,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.asksAssociations": {
+  "doc": "AMF, or AIOTF: it asks the NG-RAN node to add, or to remove, SCTP associations.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 573,
   "rules": 0
  },
  "FiveG.Ngap.Act.asksRelease": {
@@ -129427,7 +129500,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 356,
+  "line": 362,
   "rules": 0
  },
  "FiveG.Ngap.Act.asksSetup": {
@@ -129436,7 +129509,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 354,
+  "line": 360,
   "rules": 0
  },
  "FiveG.Ngap.Act.authenticates": {
@@ -129445,7 +129518,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 433,
+  "line": 439,
   "rules": 0
  },
  "FiveG.Ngap.Act.available": {
@@ -129454,7 +129527,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 411,
+  "line": 417,
   "rules": 0
  },
  "FiveG.Ngap.Act.becomes": {
@@ -129463,7 +129536,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 368,
+  "line": 374,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.bindsAssociation": {
+  "doc": "AMF: it associates this SCTP association with the interface instance of the NG-RAN node that has this Global RAN Node ID.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 587,
   "rules": 0
  },
  "FiveG.Ngap.Act.broadcasts": {
@@ -129472,7 +129554,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 473,
+  "line": 479,
   "rules": 0
  },
  "FiveG.Ngap.Act.broadcastsPart": {
@@ -129481,7 +129563,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 475,
+  "line": 481,
   "rules": 0
  },
  "FiveG.Ngap.Act.cagAllowed": {
@@ -129490,7 +129572,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 394,
+  "line": 400,
   "rules": 0
  },
  "FiveG.Ngap.Act.canFulfil": {
@@ -129499,7 +129581,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 287,
+  "line": 293,
   "rules": 0
  },
  "FiveG.Ngap.Act.canProtect": {
@@ -129508,7 +129590,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 330,
+  "line": 336,
   "rules": 0
  },
  "FiveG.Ngap.Act.capabilityRetrieved": {
@@ -129517,7 +129599,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 398,
+  "line": 404,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.carriedOn": {
+  "doc": "The next message goes on this SCTP association and this pair of streams, with a Payload Protocol Identifier whose four octets, as sent, are these. `protocol`: what SCTP carries, `\"NGAP\"`, or `\"DTLS\"` when NGAP is protected by DTLS over SCTP.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 579,
   "rules": 0
  },
  "FiveG.Ngap.Act.carriesBits": {
@@ -129526,7 +129617,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 236,
+  "line": 242,
   "rules": 0
  },
  "FiveG.Ngap.Act.carriesNumber": {
@@ -129535,7 +129626,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 238,
+  "line": 244,
   "rules": 0
  },
  "FiveG.Ngap.Act.changes": {
@@ -129544,7 +129635,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 285,
+  "line": 291,
   "rules": 0
  },
  "FiveG.Ngap.Act.compresses": {
@@ -129553,7 +129644,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 328,
+  "line": 334,
   "rules": 0
  },
  "FiveG.Ngap.Act.configurationIs": {
@@ -129562,7 +129653,25 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 272,
+  "line": 278,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.congestionMakes": {
+  "doc": "The congestion control of SCTP makes the protocols above do this, or does not: `\"reduce the signalling traffic at the source\"`, `\"prioritise certain messages\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 591,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.connectedThrough": {
+  "doc": "The node is connected to the 5GC through this interface: `\"NG\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 551,
   "rules": 0
  },
  "FiveG.Ngap.Act.connection": {
@@ -129571,7 +129680,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 217,
+  "line": 223,
   "rules": 0
  },
  "FiveG.Ngap.Act.connectionBreaks": {
@@ -129580,7 +129689,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 232,
+  "line": 238,
   "rules": 0
  },
  "FiveG.Ngap.Act.considersError": {
@@ -129589,7 +129698,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 500,
+  "line": 506,
   "rules": 0
  },
  "FiveG.Ngap.Act.considersFailed": {
@@ -129598,7 +129707,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 390,
+  "line": 396,
   "rules": 0
  },
  "FiveG.Ngap.Act.considersMbsActive": {
@@ -129607,7 +129716,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 448,
+  "line": 454,
   "rules": 0
  },
  "FiveG.Ngap.Act.considersNoBroadcast": {
@@ -129616,7 +129725,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 479,
+  "line": 485,
   "rules": 0
  },
  "FiveG.Ngap.Act.considersRemoved": {
@@ -129625,7 +129734,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 313,
+  "line": 319,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.constructsList": {
+  "doc": "The node that sends the next message puts in this list, an IE container list, elements of these kinds.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 596,
   "rules": 0
  },
  "FiveG.Ngap.Act.delivers": {
@@ -129634,7 +129752,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 234,
+  "line": 240,
   "rules": 0
  },
  "FiveG.Ngap.Act.detects": {
@@ -129643,7 +129761,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 514,
+  "line": 520,
   "rules": 0
  },
  "FiveG.Ngap.Act.does": {
@@ -129652,7 +129770,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 403,
+  "line": 409,
   "rules": 0
  },
  "FiveG.Ngap.Act.downlinkPending": {
@@ -129661,7 +129779,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 431,
+  "line": 437,
   "rules": 0
  },
  "FiveG.Ngap.Act.drbs": {
@@ -129670,7 +129788,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 277,
+  "line": 283,
   "rules": 0
  },
  "FiveG.Ngap.Act.dualConnectivity": {
@@ -129679,7 +129797,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 419,
+  "line": 425,
   "rules": 0
  },
  "FiveG.Ngap.Act.endpoint": {
@@ -129688,7 +129806,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 307,
+  "line": 313,
   "rules": 0
  },
  "FiveG.Ngap.Act.establishesConnection": {
@@ -129697,7 +129815,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 221,
+  "line": 227,
   "rules": 0
  },
  "FiveG.Ngap.Act.establishesTnl": {
@@ -129706,7 +129824,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 463,
+  "line": 469,
   "rules": 0
  },
  "FiveG.Ngap.Act.executes": {
@@ -129715,7 +129833,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 262,
+  "line": 268,
   "rules": 0
  },
  "FiveG.Ngap.Act.exemptArp": {
@@ -129724,7 +129842,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 423,
+  "line": 429,
   "rules": 0
  },
  "FiveG.Ngap.Act.expects": {
@@ -129733,7 +129851,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 388,
+  "line": 394,
   "rules": 0
  },
  "FiveG.Ngap.Act.fallsBack": {
@@ -129742,7 +129860,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 341,
+  "line": 347,
   "rules": 0
  },
  "FiveG.Ngap.Act.fits": {
@@ -129751,7 +129869,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 256,
+  "line": 262,
   "rules": 0
  },
  "FiveG.Ngap.Act.flowOnDrb": {
@@ -129760,7 +129878,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 279,
+  "line": 285,
   "rules": 0
  },
  "FiveG.Ngap.Act.follows": {
@@ -129769,7 +129887,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 334,
+  "line": 340,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.foresees": {
+  "doc": "This function towards the management plane is foreseen, or not: `\"performance monitoring\"`, `\"alarm status reporting\"`, `\"synchronisation source management\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 563,
   "rules": 0
  },
  "FiveG.Ngap.Act.forwards": {
@@ -129778,7 +129905,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 469,
+  "line": 475,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.freesStream": {
+  "doc": "Why the streams of this UE may change from now on: `\"association failed\"`, `\"association removed\"`, or `\"TNL binding updated\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 585,
   "rules": 0
  },
  "FiveG.Ngap.Act.fromRadio": {
@@ -129787,7 +129923,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 375,
+  "line": 381,
   "rules": 0
  },
  "FiveG.Ngap.Act.fulfils": {
@@ -129796,7 +129932,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 289,
+  "line": 295,
   "rules": 0
  },
  "FiveG.Ngap.Act.hadSent": {
@@ -129805,7 +129941,25 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 219,
+  "line": 225,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.handlesErrorBy": {
+  "doc": "The node handles an error of this kind in the last message as this clause of 38.413 says: `\"10.3.6\"`. The error is one that `detects` can give, or `\"several kinds of elements in a list\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 598,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.handlesInit": {
+  "doc": "The other endpoint handles this INIT as subclause 5.2 of IETF RFC 4960 defines, or in another way.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 571,
   "rules": 0
  },
  "FiveG.Ngap.Act.handlesPacket": {
@@ -129814,7 +129968,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 446,
+  "line": 452,
   "rules": 0
  },
  "FiveG.Ngap.Act.hasBearers": {
@@ -129823,7 +129977,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 227,
+  "line": 233,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.hasInterfaces": {
+  "doc": "The node has so many of these towards the 5GC: `\"NG access points\"`, for the NG-RAN; `\"NG-C interfaces\"`, `\"NG-U interfaces\"`, for one NG-RAN node.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 553,
   "rules": 0
  },
  "FiveG.Ngap.Act.hasNoSession": {
@@ -129832,7 +129995,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 229,
+  "line": 235,
   "rules": 0
  },
  "FiveG.Ngap.Act.hasSession": {
@@ -129841,7 +130004,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 225,
+  "line": 231,
   "rules": 0
  },
  "FiveG.Ngap.Act.hasTmsi": {
@@ -129850,7 +130013,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 507,
+  "line": 513,
   "rules": 0
  },
  "FiveG.Ngap.Act.holds": {
@@ -129859,7 +130022,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 247,
+  "line": 253,
   "rules": 0
  },
  "FiveG.Ngap.Act.holdsNot": {
@@ -129868,7 +130031,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 249,
+  "line": 255,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.ignoresIe": {
+  "doc": "The node ignores the IE at the end of this path, in the last message that it received, or does not ignore it. The path goes from the top of the message, through lists and transfers, to the IE: `[\"PDU Session Resource Setup Request List\", …, \"Notification Control\"]` may leave out what is between, as long as the last names are those of `ignoredIes` in `NonThreeGpp.lean`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 536,
   "rules": 0
  },
  "FiveG.Ngap.Act.inPreemption": {
@@ -129877,7 +130049,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 298,
+  "line": 304,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.interfaceSelected": {
+  "doc": "For the UE, one of the interfaces of this kind, `\"NG-C\"` or `\"NG-U\"`, is selected by this function or this part of the system: `\"NAS Node Selection function\"`, `\"5GC\"`. `signalledBy`: who then tells the NG-RAN node, if anyone does.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 557,
   "rules": 0
  },
  "FiveG.Ngap.Act.interprets": {
@@ -129886,7 +130067,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 496,
+  "line": 502,
   "rules": 0
  },
  "FiveG.Ngap.Act.interrupts": {
@@ -129895,7 +130076,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 345,
+  "line": 351,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.ipTransmission": {
+  "doc": "The IP packets with the next message go to one IP address, or to several at once.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 565,
   "rules": 0
  },
  "FiveG.Ngap.Act.isGbr": {
@@ -129904,7 +130094,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 283,
+  "line": 289,
   "rules": 0
  },
  "FiveG.Ngap.Act.isImsVoice": {
@@ -129913,7 +130103,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 339,
+  "line": 345,
   "rules": 0
  },
  "FiveG.Ngap.Act.isMbs": {
@@ -129922,7 +130112,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 281,
+  "line": 287,
   "rules": 0
  },
  "FiveG.Ngap.Act.isMobileIabMt": {
@@ -129931,7 +130121,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 396,
+  "line": 402,
   "rules": 0
  },
  "FiveG.Ngap.Act.isNotTrue": {
@@ -129940,7 +130130,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 387,
+  "line": 393,
   "rules": 0
  },
  "FiveG.Ngap.Act.isSo": {
@@ -129949,7 +130139,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 444,
+  "line": 450,
   "rules": 0
  },
  "FiveG.Ngap.Act.isTrue_": {
@@ -129958,7 +130148,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 385,
+  "line": 391,
   "rules": 0
  },
  "FiveG.Ngap.Act.keyOf": {
@@ -129967,7 +130157,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 457,
+  "line": 463,
   "rules": 1
  },
  "FiveG.Ngap.Act.knowsIeSupport": {
@@ -129976,7 +130166,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 450,
+  "line": 456,
   "rules": 0
  },
  "FiveG.Ngap.Act.leaves": {
@@ -129985,7 +130175,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 223,
+  "line": 229,
   "rules": 0
  },
  "FiveG.Ngap.Act.mapsCapability": {
@@ -129994,7 +130184,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 477,
+  "line": 483,
   "rules": 0
  },
  "FiveG.Ngap.Act.mayAnswer": {
@@ -130003,7 +130193,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 519,
+  "line": 525,
   "rules": 0
  },
  "FiveG.Ngap.Act.means": {
@@ -130012,7 +130202,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 484,
+  "line": 490,
   "rules": 0
  },
  "FiveG.Ngap.Act.mtHandling": {
@@ -130021,7 +130211,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 437,
+  "line": 443,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.multiHomed": {
+  "doc": "Two endpoints get redundancy from SCTP multi-homing: one or both have several IP addresses.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 589,
   "rules": 0
  },
  "FiveG.Ngap.Act.nasCapabilities": {
@@ -130030,7 +130229,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 498,
+  "line": 504,
   "rules": 0
  },
  "FiveG.Ngap.Act.nasFromUe": {
@@ -130039,7 +130238,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 373,
+  "line": 379,
   "rules": 0
  },
  "FiveG.Ngap.Act.needsHandover": {
@@ -130048,7 +130247,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 343,
+  "line": 349,
   "rules": 0
  },
  "FiveG.Ngap.Act.needsModification": {
@@ -130057,7 +130256,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 260,
+  "line": 266,
   "rules": 0
  },
  "FiveG.Ngap.Act.needsPreemption": {
@@ -130066,7 +130265,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 294,
+  "line": 300,
   "rules": 0
  },
  "FiveG.Ngap.Act.octets": {
@@ -130075,7 +130274,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1056,
+  "line": 1133,
   "rules": 0
  },
  "FiveG.Ngap.Act.ofOctets": {
@@ -130084,8 +130283,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1112,
-  "rules": 277
+  "line": 1189,
+  "rules": 336
  },
  "FiveG.Ngap.Act.pagingRats": {
   "doc": "NG-RAN node: the RATs for which the UE has radio capabilities for paging, according to the UE Radio Capability IE: `\"NR\"`, `\"E-UTRA\"`, `\"NB-IoT\"`.",
@@ -130093,7 +130292,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 425,
+  "line": 431,
   "rules": 0
  },
  "FiveG.Ngap.Act.passesNas": {
@@ -130102,7 +130301,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 377,
+  "line": 383,
   "rules": 0
  },
  "FiveG.Ngap.Act.passesNoNas": {
@@ -130111,7 +130310,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 379,
+  "line": 385,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.pointFulfils": {
+  "doc": "This access point of the node fulfils by itself the requirements of this specification of the 38.41x series, or does not.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 555,
   "rules": 0
  },
  "FiveG.Ngap.Act.preempts": {
@@ -130120,7 +130328,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 300,
+  "line": 306,
   "rules": 0
  },
  "FiveG.Ngap.Act.prefers": {
@@ -130129,7 +130337,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 494,
+  "line": 500,
   "rules": 0
  },
  "FiveG.Ngap.Act.preparedFor": {
@@ -130138,7 +130346,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 270,
+  "line": 276,
   "rules": 0
  },
  "FiveG.Ngap.Act.preparedForData": {
@@ -130147,7 +130355,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 439,
+  "line": 445,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.preventsTechnique": {
+  "doc": "On this layer, `\"layer 1\"` or `\"data link layer\"`, the node prevents the use of this suitable technique or protocol, or does not.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 561,
   "rules": 0
  },
  "FiveG.Ngap.Act.proceeds": {
@@ -130156,7 +130373,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 349,
+  "line": 355,
   "rules": 0
  },
  "FiveG.Ngap.Act.protects": {
@@ -130165,7 +130382,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 332,
+  "line": 338,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.providesFeature": {
+  "doc": "Who runs or makes the node provides a feature, with private messages or without. `kind`: `\"special feature of an operator or a vendor\"`, `\"research of a vendor\"`, or `\"basic functionality\"`, what a full specification needs for equipment of several vendors to work together. `standardised`: 3GPP specifies the feature.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 600,
   "rules": 0
  },
  "FiveG.Ngap.Act.pscellKnown": {
@@ -130174,7 +130400,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 421,
+  "line": 427,
   "rules": 0
  },
  "FiveG.Ngap.Act.reacts": {
@@ -130183,7 +130409,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 521,
+  "line": 527,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.readsUuAs": {
+  "doc": "The node reads what 38.413 clause 8 says of the Uu reference point as said of this one, such as `\"Y2\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 540,
   "rules": 0
  },
  "FiveG.Ngap.Act.redundancyBy": {
@@ -130192,7 +130427,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 319,
+  "line": 325,
   "rules": 0
  },
  "FiveG.Ngap.Act.redundant": {
@@ -130201,7 +130436,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 317,
+  "line": 323,
   "rules": 0
  },
  "FiveG.Ngap.Act.releasesFlow": {
@@ -130210,7 +130445,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 268,
+  "line": 274,
   "rules": 0
  },
  "FiveG.Ngap.Act.releasesSession": {
@@ -130219,7 +130454,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 266,
+  "line": 272,
   "rules": 0
  },
  "FiveG.Ngap.Act.removesTnl": {
@@ -130228,7 +130463,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 459,
+  "line": 465,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.reservesStreams": {
+  "doc": "Between the two nodes, these pairs of streams, each with its SCTP association, are reserved: for procedures with non UE-associated signalling, and for those with UE-associated signalling.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 581,
   "rules": 0
  },
  "FiveG.Ngap.Act.resources": {
@@ -130237,7 +130481,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 258,
+  "line": 264,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.restrictsAssociation": {
+  "doc": "AMF: it asks the NG-RAN node to use this SCTP association for these types of NG-C signalling only, such as `\"UE-associated\"`. No type: no restriction.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 575,
   "rules": 0
  },
  "FiveG.Ngap.Act.rrcState": {
@@ -130246,7 +130499,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 417,
+  "line": 423,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.securityKeyIs": {
+  "doc": "The key that the node, or the AMF, takes the Security Key IE of the last or of the next message to hold, by its name in TS 33.501: `\"KN3IWF\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 544,
   "rules": 0
  },
  "FiveG.Ngap.Act.securityNeeded": {
@@ -130255,7 +130517,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 415,
+  "line": 421,
   "rules": 0
  },
  "FiveG.Ngap.Act.selected": {
@@ -130264,7 +130526,25 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 383,
+  "line": 389,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.selectsAssociation": {
+  "doc": "The node selects the SCTP association for its signalling as TS 23.501 and TS 23.502 specify, or in another way.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 577,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.sendsInitAgain": {
+  "doc": "The endpoint sends an INIT for this SCTP association, which is established.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 569,
   "rules": 0
  },
  "FiveG.Ngap.Act.sendsSignalling": {
@@ -130273,7 +130553,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 467,
+  "line": 473,
   "rules": 0
  },
  "FiveG.Ngap.Act.sendsUplinkTo": {
@@ -130282,7 +130562,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 309,
+  "line": 315,
   "rules": 0
  },
  "FiveG.Ngap.Act.sendsXnTraffic": {
@@ -130291,7 +130571,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 471,
+  "line": 477,
   "rules": 0
  },
  "FiveG.Ngap.Act.servesCells": {
@@ -130300,7 +130580,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 490,
+  "line": 496,
   "rules": 0
  },
  "FiveG.Ngap.Act.settled": {
@@ -130309,7 +130589,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 230,
+  "line": 236,
   "rules": 0
  },
  "FiveG.Ngap.Act.smfIs": {
@@ -130318,7 +130598,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 357,
+  "line": 363,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.startsAssociation": {
+  "doc": "The node sends the INIT that sets up this SCTP association with the peer, to this destination port. `requested`: the AMF had asked for this further association. `additional`: the interface is already set up and the association serves an endpoint that the NG-RAN node adds.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 567,
   "rules": 0
  },
  "FiveG.Ngap.Act.succeeds": {
@@ -130327,7 +130616,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 405,
+  "line": 411,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.supportsTransport": {
+  "doc": "The node supports this for the transport of NG, or does not; one of `transportOptions` in `Transport.lean`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 559,
   "rules": 0
  },
  "FiveG.Ngap.Act.takesBack": {
@@ -130336,7 +130634,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 315,
+  "line": 321,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.takesOver": {
+  "doc": "N3IWF, after a UE CONTEXT MODIFICATION REQUEST that is the first message from a new AMF for this UE: it does this, or does not. `part`: `\"identifies the old AMF and the UE\"`, `\"releases the connection to the old AMF\"` or `\"creates a connection to the new AMF\"`. `by_`: for the first, the name of the IE that it used.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 538,
   "rules": 0
  },
  "FiveG.Ngap.Act.takesPort": {
@@ -130345,7 +130652,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 465,
+  "line": 471,
   "rules": 0
  },
  "FiveG.Ngap.Act.timer": {
@@ -130354,7 +130661,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 427,
+  "line": 433,
   "rules": 0
  },
  "FiveG.Ngap.Act.transfers": {
@@ -130363,7 +130670,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 359,
+  "line": 365,
   "rules": 0
  },
  "FiveG.Ngap.Act.transfersNot": {
@@ -130372,7 +130679,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 361,
+  "line": 367,
   "rules": 0
  },
  "FiveG.Ngap.Act.treatsAs": {
@@ -130381,7 +130688,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 517,
+  "line": 523,
   "rules": 0
  },
  "FiveG.Ngap.Act.triggersHandover": {
@@ -130390,7 +130697,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 347,
+  "line": 353,
   "rules": 0
  },
  "FiveG.Ngap.Act.triggersPreemption": {
@@ -130399,7 +130706,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 296,
+  "line": 302,
   "rules": 0
  },
  "FiveG.Ngap.Act.ueReturns": {
@@ -130408,7 +130715,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 429,
+  "line": 435,
   "rules": 0
  },
  "FiveG.Ngap.Act.undelivered": {
@@ -130417,7 +130724,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 381,
+  "line": 387,
   "rules": 0
  },
  "FiveG.Ngap.Act.understands": {
@@ -130426,7 +130733,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 486,
+  "line": 492,
   "rules": 0
  },
  "FiveG.Ngap.Act.unrestricted": {
@@ -130435,7 +130742,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 392,
+  "line": 398,
   "rules": 0
  },
  "FiveG.Ngap.Act.updatesTnl": {
@@ -130444,7 +130751,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 461,
+  "line": 467,
   "rules": 0
  },
  "FiveG.Ngap.Act.uses": {
@@ -130453,7 +130760,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 243,
+  "line": 249,
   "rules": 0
  },
  "FiveG.Ngap.Act.usesNot": {
@@ -130462,7 +130769,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 245,
+  "line": 251,
+  "rules": 0
+ },
+ "FiveG.Ngap.Act.usesStreams": {
+  "doc": "NG-RAN node: for the signalling of this UE, it uses these streams, each with its SCTP association.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 583,
   "rules": 0
  },
  "FiveG.Ngap.Act.visited": {
@@ -130471,7 +130787,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 492,
+  "line": 498,
   "rules": 0
  },
  "FiveG.Ngap.Act.willCarry": {
@@ -130480,8 +130796,17 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 311,
+  "line": 317,
   "rules": 0
+ },
+ "FiveG.Ngap.Act.word?": {
+  "doc": "The word of an act under this name.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 9,
+  "rules": 4
  },
  "FiveG.Ngap.ActionCase": {
   "doc": "One case of a sentence \"upon this message [with this IE, set to one of these values], the node shall do this\", when all this is true.",
@@ -130616,6 +130941,17 @@
   "line": 54,
   "rules": 1
  },
+ "FiveG.Ngap.AmfTakeover": {
+  "doc": "What an N3IWF does when the first message of a new AMF for a UE is a UE CONTEXT MODIFICATION REQUEST. `by_`: the IE by which it identified the old AMF and the UE.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 192,
+  "rules": 1
+ },
  "FiveG.Ngap.AmountSent": {
   "doc": "A node sends the amount `amount`, in the smallest unit of the scale of the IE, as `value`.",
   "from": [
@@ -130671,6 +131007,72 @@
   "line": 166,
   "rules": 1
  },
+ "FiveG.Ngap.AssociationBinding": {
+  "doc": "An SCTP association that the AMF associates with an NG-C interface instance: the Global RAN Node ID of the RAN CONFIGURATION UPDATE that came on it, and that of the node whose interface instance the AMF took.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 520,
+  "rules": 1
+ },
+ "FiveG.Ngap.AssociationIdentifier": {
+  "doc": "A RAN UE NGAP ID in a message of a node of non-3GPP access, the UE of the message, and the UE to which the node has given this identifier, if it has.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 353,
+  "rules": 1
+ },
+ "FiveG.Ngap.AssociationRequest": {
+  "doc": "Whether an AMF supports several SCTP associations with an NG-RAN node, and whether it asks this node to add or to remove some.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 341,
+  "rules": 2
+ },
+ "FiveG.Ngap.AssociationRestriction": {
+  "doc": "The types of NG-C signalling to which the AMF asks an NG-RAN node to restrict the use of an SCTP association; none: it gives no restriction.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 381,
+  "rules": 1
+ },
+ "FiveG.Ngap.AssociationSelection": {
+  "doc": "Whether a node selects the SCTP association for its signalling as TS 23.501 and TS 23.502 specify.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 401,
+  "rules": 1
+ },
+ "FiveG.Ngap.AssociationStart": {
+  "doc": "An SCTP association that is set up between an NG-RAN node and an AMF or an AIOTF. `byRan`: the NG-RAN node sent the INIT. `port`: the destination port. `requested`: the AMF had asked for it, as a further association.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 288,
+  "rules": 3
+ },
  "FiveG.Ngap.BearerAfterChange": {
   "doc": "An NG-U transport bearer of a PDU session after a change of its QoS flows by this message. `bearers`: how many the session had. `flowsLeft`: the QoS flows that the bearer still has. `removed`: the node considers that it is removed. `available`: it considers its NG-U UP TNL information available again.",
   "from": [
@@ -130691,7 +131093,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 194,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.BearerIndicated": {
   "doc": "An NG-U transport bearer of a PDU session with several, in a modification indication. `flows`: the QoS flows that it is to have. `indicated`: those that the DL QoS Flow per TNL Information IE or the Additional DL QoS Flow per TNL Information IE gives for its endpoint, `none` if neither has it.",
@@ -130797,6 +131199,42 @@
   "line": 486,
   "rules": 1
  },
+ "FiveG.Ngap.CarriedMessage": {
+  "doc": "A message with the SCTP association and the pair of streams that carry it. `restriction`: the types of signalling to which the AMF asked to restrict this association, if it did. `reserved`: the reservation that holds. `firstOnAdditional`: it is the first one on an additional association of an interface that is already set up; then, whether the AMF had asked for this association.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 435,
+  "rules": 3
+ },
+ "FiveG.Ngap.CarriedSoFar": {
+  "doc": "What is kept to find them: the additional associations on which no message was carried yet, and whether the AMF had asked for them; the last restriction of each association; and the last reservation for each interface.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 445,
+  "rules": 3
+ },
+ "FiveG.Ngap.CarriedSoFar.learn": {
+  "doc": "What an act about an interface adds.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 454,
+  "rules": 3
+ },
+ "FiveG.Ngap.CarriedSoFar.reservedOn": {
+  "doc": "The reservation of the interface to which an association belongs: the one that names it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 452,
+  "rules": 3
+ },
  "FiveG.Ngap.CellOfList": {
   "doc": "An item of a list of cells to which the UE may go: whether the UE visited the cell, and whether the item says how long it stayed there.",
   "from": [
@@ -130877,6 +131315,17 @@
   "line": 253,
   "rules": 1
  },
+ "FiveG.Ngap.CongestionEffect": {
+  "doc": "What the congestion control of SCTP makes the higher layer protocols do.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 714,
+  "rules": 1
+ },
  "FiveG.Ngap.ConnectionEstablishment": {
   "doc": "A DOWNLINK NAS TRANSPORT, an INITIAL CONTEXT SETUP REQUEST, a TRACE START or a UE RADIO CAPABILITY CHECK REQUEST, for a UE without a UE-associated logical NG-connection, with the AMF UE NGAP ID IE or not, and whether the NG-RAN node establishes the connection by receiving it.",
   "from": [
@@ -130909,6 +131358,17 @@
   "type": false,
   "file": "FiveG/Ngap/Mobility.lean",
   "line": 86,
+  "rules": 1
+ },
+ "FiveG.Ngap.ContainerList": {
+  "doc": "An IE container list of a message, and the kinds of the elements in it.",
+  "from": [
+   "38.413 9.4.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 271,
   "rules": 1
  },
  "FiveG.Ngap.ContainerRow": {
@@ -131001,6 +131461,17 @@
   "type": true,
   "file": "FiveG/Ngap/InterfaceMessages.lean",
   "line": 338,
+  "rules": 1
+ },
+ "FiveG.Ngap.CoreConnection": {
+  "doc": "The kind of a node of the NG-RAN, and the interface through which it is connected to the 5GC.",
+  "from": [
+   "38.410 4.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 14,
   "rules": 1
  },
  "FiveG.Ngap.CoreReaction": {
@@ -131499,6 +131970,17 @@
   "line": 199,
   "rules": 2
  },
+ "FiveG.Ngap.FeatureProvided": {
+  "doc": "A feature that an operator or a vendor provides: of which kind, whether it uses private messages, and whether 3GPP standardised it.",
+  "from": [
+   "38.413 9.4.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 318,
+  "rules": 2
+ },
  "FiveG.Ngap.FirstMessage": {
   "doc": "The first message on the interface after the first TNL association has become operational.",
   "from": [
@@ -131508,6 +131990,17 @@
   "type": true,
   "file": "FiveG/Ngap/InterfaceMessages.lean",
   "line": 112,
+  "rules": 1
+ },
+ "FiveG.Ngap.FirstOnAssociation": {
+  "doc": "The first message on an additional SCTP association of an interface that is already set up. `askedByAmf`: the AMF had asked for this association; otherwise the NG-RAN node adds it because it wants to.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 499,
   "rules": 1
  },
  "FiveG.Ngap.FixedValue": {
@@ -131735,6 +132228,18 @@
   "line": 32,
   "rules": 1
  },
+ "FiveG.Ngap.IdsOnTheWire": {
+  "doc": "A message by its title: the IEs at its top, by the names that the table of the message gives, and the identifiers in the container that is sent.",
+  "from": [
+   "38.413 9.4.4",
+   "38.413 9.4.7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 211,
+  "rules": 1
+ },
  "FiveG.Ngap.Ie": {
   "doc": "An information element of NGAP, by the name that the tables of 38.413 give it, with its value or the elements in it.",
   "from": [
@@ -131746,8 +132251,8 @@
   ],
   "type": true,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 116,
-  "rules": 277
+  "line": 122,
+  "rules": 336
  },
  "FiveG.Ngap.Ie.allNamed": {
   "doc": "The IEs with this name in an IE, itself included.",
@@ -131773,8 +132278,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 123,
-  "rules": 277
+  "line": 129,
+  "rules": 329
  },
  "FiveG.Ngap.Ie.number?": {
   "doc": "",
@@ -131783,7 +132288,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 10,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.Ie.octets": {
   "doc": "",
@@ -131791,7 +132296,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1046,
+  "line": 1123,
   "rules": 0
  },
  "FiveG.Ngap.Ie.octets?": {
@@ -131801,7 +132306,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 12,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.Ie.parts": {
   "doc": "",
@@ -131809,8 +132314,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 125,
-  "rules": 277
+  "line": 131,
+  "rules": 327
  },
  "FiveG.Ngap.Ie.placed": {
   "doc": "The elements in an IE, itself included. `inside`: the element that it is in, and its place there; `outer`: the names of all the IEs that it is in, the nearest one first.",
@@ -131827,8 +132332,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 128,
-  "rules": 277
+  "line": 134,
+  "rules": 327
  },
  "FiveG.Ngap.Ie.sameAll": {
   "doc": "",
@@ -131836,8 +132341,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 130,
-  "rules": 277
+  "line": 136,
+  "rules": 336
  },
  "FiveG.Ngap.Ie.validTunnel": {
   "doc": "An UP Transport Layer Information with both a GTP-TEID and an Endpoint IP Address: written as a number, it has both; otherwise its parts say it.",
@@ -131854,8 +132359,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 124,
-  "rules": 277
+  "line": 130,
+  "rules": 328
  },
  "FiveG.Ngap.Ie.within": {
   "doc": "The first IE with this name, anywhere in these.",
@@ -131873,7 +132378,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 11,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.IeCriticality": {
   "doc": "What a receiver does with an IE that it does not comprehend: reject, ignore, or ignore and notify the sender.",
@@ -131884,8 +132389,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 161,
-  "rules": 277
+  "line": 167,
+  "rules": 336
  },
  "FiveG.Ngap.IeCriticality.code": {
   "doc": "",
@@ -131893,8 +132398,48 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1053,
+  "line": 1130,
   "rules": 0
+ },
+ "FiveG.Ngap.IeIgnored": {
+  "doc": "An IE of a message that the AMF or a node of non-3GPP access received, by its path in the message, and whether the receiver ignored it.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 123,
+  "rules": 2
+ },
+ "FiveG.Ngap.IeIgnored.cases": {
+  "doc": "The part of the list that speaks of this IE of this message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 131,
+  "rules": 2
+ },
+ "FiveG.Ngap.IeMeaningTaken": {
+  "doc": "What the sender or the receiver of a message takes an IE of it to mean. `overloadAction`: the IE includes an Overload Action.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 247,
+  "rules": 1
+ },
+ "FiveG.Ngap.IeMeaningTaken.speaksOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 257,
+  "rules": 1
  },
  "FiveG.Ngap.IeOnOccasion": {
   "doc": "An occasion on which an IE belongs in a message, or may be in it or not. `supported`: the node supports what the text asks \"if supported\".",
@@ -131911,6 +132456,27 @@
   "file": "FiveG/Ngap/Mobility.lean",
   "line": 183,
   "rules": 3
+ },
+ "FiveG.Ngap.IeOnTheWire": {
+  "doc": "An IE at the top of a message, with the octets of its value.",
+  "from": [
+   "38.413 9.4.4",
+   "38.413 9.4.8"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 170,
+  "rules": 1
+ },
+ "FiveG.Ngap.IeOnTheWire.type": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 177,
+  "rules": 1
  },
  "FiveG.Ngap.IeRow": {
   "doc": "A row of the table of a message. `path`: the IE, or the list and then the IE in each of its items; a CHOICE by its name, and then what is in one of its alternatives by the alternative and the IE. A list in an item, or in an alternative, is entered in the same way. `mandatory`: M, or a list with range 1. `criticality`: the Assigned Criticality, `none` when it is \"-\". `isList`: a list, with the number of items that `mostItems` gives, or 1 to 256.",
@@ -131967,8 +132533,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 107,
-  "rules": 277
+  "line": 113,
+  "rules": 336
  },
  "FiveG.Ngap.IeValue.bits?": {
   "doc": "The bits of a BIT STRING, the first one first, if the value gives them: a word of 0 and 1, or whole octets.",
@@ -132031,6 +132597,17 @@
   "file": "FiveG/Ngap/ElementCases.lean",
   "line": 63,
   "rules": 1
+ },
+ "FiveG.Ngap.IgnoredIes": {
+  "doc": "IEs that their receiver ignores: the messages; the IEs, each alone or after the IE that includes it; and the kinds of access for which these are not to be ignored.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 93,
+  "rules": 2
  },
  "FiveG.Ngap.ImpossibleHandover": {
   "doc": "The target NG-RAN node answers a HANDOVER REQUEST that, for this reason, it cannot accept.",
@@ -132113,6 +132690,50 @@
   "line": 488,
   "rules": 1
  },
+ "FiveG.Ngap.InitAgain": {
+  "doc": "Whether an SCTP endpoint sends an INIT for an association that is established.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 673,
+  "rules": 1
+ },
+ "FiveG.Ngap.InitHandled": {
+  "doc": "How the other endpoint handles an INIT that it receives for an established association: as subclause 5.2 of IETF RFC 4960 defines, or not.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 694,
+  "rules": 1
+ },
+ "FiveG.Ngap.InterfaceSelection": {
+  "doc": "How one of several interfaces of a kind is selected for a UE: by which function or part of the system, and who then signals it to the NG-RAN node.",
+  "from": [
+   "38.410 4.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 79,
+  "rules": 1
+ },
+ "FiveG.Ngap.InterfacesHeld": {
+  "doc": "How many interfaces, or access points, of one kind the NG-RAN, or one of its nodes, has towards the 5GC.",
+  "from": [
+   "38.410 4.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 35,
+  "rules": 1
+ },
  "FiveG.Ngap.InterruptedProcedure": {
   "doc": "A procedure that the node interrupted for a handover, once the node has had the time that it needs.",
   "from": [
@@ -132123,6 +132744,28 @@
   "type": true,
   "file": "FiveG/Ngap/Requests.lean",
   "line": 862,
+  "rules": 1
+ },
+ "FiveG.Ngap.IpDelivery": {
+  "doc": "How the IP layer delivers an NGAP message: to one address, or to several at once.",
+  "from": [
+   "38.412 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 212,
+  "rules": 1
+ },
+ "FiveG.Ngap.IpVersions": {
+  "doc": "Which versions of IP a node supports.",
+  "from": [
+   "38.412 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 173,
   "rules": 1
  },
  "FiveG.Ngap.ListDue": {
@@ -132151,6 +132794,29 @@
   "type": true,
   "file": "FiveG/Ngap/Results.lean",
   "line": 414,
+  "rules": 1
+ },
+ "FiveG.Ngap.LowerLayer": {
+  "doc": "A suitable technique of layer 1, or a suitable protocol of the data link layer, and whether a node prevents its use.",
+  "from": [
+   "38.411 5",
+   "38.412 5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 103,
+  "rules": 2
+ },
+ "FiveG.Ngap.ManagementFunction": {
+  "doc": "A function of operation and maintenance, and whether the interface towards the management plane foresees it.",
+  "from": [
+   "38.411 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 139,
   "rules": 1
  },
  "FiveG.Ngap.MbsSessionKnown": {
@@ -132234,8 +132900,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 170,
-  "rules": 277
+  "line": 176,
+  "rules": 336
  },
  "FiveG.Ngap.Message.failedToResume": {
   "doc": "The PDU session, or the QoS flow of it, is in a list of those that failed to resume in this message.",
@@ -132253,7 +132919,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 148,
-  "rules": 1
+  "rules": 4
  },
  "FiveG.Ngap.Message.noIdentity": {
   "doc": "No PDU session is meant by this list: its only identity is 0, \"No PDU session identity assigned\" in TS 24.007.",
@@ -132270,7 +132936,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1054,
+  "line": 1131,
   "rules": 0
  },
  "FiveG.Ngap.Message.ofOctets": {
@@ -132279,8 +132945,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1107,
-  "rules": 277
+  "line": 1184,
+  "rules": 336
  },
  "FiveG.Ngap.Message.placed": {
   "doc": "The elements of a message.",
@@ -132298,7 +132964,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 153,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.Message.sessionsIn": {
   "doc": "The PDU Session IDs of a list of PDU sessions, as they come.",
@@ -132307,7 +132973,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 151,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.Message.transferOf": {
   "doc": "The content of the transfer of a PDU session.",
@@ -132316,7 +132982,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 154,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.MessageDue": {
   "doc": "A message that a node has to send because of what happened, and whether it did when it had the time to.",
@@ -132394,7 +133060,25 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 424,
-  "rules": 277
+  "rules": 327
+ },
+ "FiveG.Ngap.Moment.accessAt": {
+  "doc": "The kind of access of one of the two nodes of a message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 42,
+  "rules": 5
+ },
+ "FiveG.Ngap.Moment.accessOf": {
+  "doc": "Which one this node is, if it is one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 10,
+  "rules": 13
  },
  "FiveG.Ngap.Moment.answer": {
   "doc": "A response, with the request that it answers.",
@@ -132412,7 +133096,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 485,
-  "rules": 42
+  "rules": 51
  },
  "FiveG.Ngap.Moment.broadcastAfter": {
   "doc": "For what is told of the warnings broadcast in an area: the last request, the area, what was broadcast before the request, if it was told, and what is now.",
@@ -132457,7 +133141,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 482,
-  "rules": 1
+  "rules": 2
  },
  "FiveG.Ngap.Moment.latest": {
   "doc": "The last request of these procedures that this node received about this PDU session.",
@@ -132502,7 +133186,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 488,
-  "rules": 101
+  "rules": 148
  },
  "FiveG.Ngap.Moment.occasions": {
   "doc": "",
@@ -132538,7 +133222,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 483,
-  "rules": 134
+  "rules": 143
  },
  "FiveG.Ngap.Moment.supportOf": {
   "doc": "What was said about a support, if anything.",
@@ -132556,7 +133240,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 489,
-  "rules": 81
+  "rules": 94
  },
  "FiveG.Ngap.Moment.telling": {
   "doc": "The node and the act, if it is one of this kind.",
@@ -132565,7 +133249,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 486,
-  "rules": 155
+  "rules": 201
  },
  "FiveG.Ngap.Moment.telling?": {
   "doc": "An act about a PDU session, with the last request for it.",
@@ -132576,6 +133260,15 @@
   "line": 11,
   "rules": 25
  },
+ "FiveG.Ngap.Moment.told": {
+  "doc": "Acts of one kind in a moment: the node, the act, and the kind of the node.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 7,
+  "rules": 45
+ },
  "FiveG.Ngap.Moment.was": {
   "doc": "",
   "from": [],
@@ -132583,7 +133276,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 481,
-  "rules": 244
+  "rules": 263
  },
  "FiveG.Ngap.MtHandled": {
   "doc": "A PDU session that an MT COMMUNICATION HANDLING REQUEST lists. `action`: the 5GC Action. `able`: the AMF is not known as unable to do it. `active`: the MT communication handling is active for the PDU session afterwards.",
@@ -132594,6 +133287,17 @@
   "type": true,
   "file": "FiveG/Ngap/ContextMessages.lean",
   "line": 636,
+  "rules": 1
+ },
+ "FiveG.Ngap.MultiHoming": {
+  "doc": "Whether two endpoints get redundancy by SCTP multi-homing.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 653,
   "rules": 1
  },
  "FiveG.Ngap.NasForUe": {
@@ -132685,7 +133389,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 186,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.NodeView.isRan": {
   "doc": "",
@@ -132694,7 +133398,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 246,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.NodeView.side": {
   "doc": "An ng-eNB is an NG-RAN node.",
@@ -132907,6 +133611,28 @@
   "type": true,
   "file": "FiveG/Ngap/Meanings.lean",
   "line": 402,
+  "rules": 1
+ },
+ "FiveG.Ngap.PayloadProtocol": {
+  "doc": "What SCTP carries, and the four octets of the Payload Protocol Identifier, in the order in which they are sent.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 265,
+  "rules": 1
+ },
+ "FiveG.Ngap.PduHead": {
+  "doc": "The first values of a PDU: the Procedure Code, which of the messages of the procedure it is, and the criticality.",
+  "from": [
+   "38.413 9.4.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 68,
   "rules": 1
  },
  "FiveG.Ngap.Placed": {
@@ -133150,6 +133876,17 @@
   "line": 144,
   "rules": 1
  },
+ "FiveG.Ngap.RanBehaviour": {
+  "doc": "Whether a node of non-3GPP access behaves, in a procedure, as an NG-RAN node.",
+  "from": [
+   "29.413 5.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 49,
+  "rules": 1
+ },
  "FiveG.Ngap.RanStatusSent": {
   "doc": "An UPLINK RAN STATUS TRANSFER, and the source NG-RAN node when it sends it.",
   "from": [
@@ -133160,6 +133897,17 @@
   "file": "FiveG/Ngap/MobilityCourse.lean",
   "line": 266,
   "rules": 1
+ },
+ "FiveG.Ngap.RawIe": {
+  "doc": "An IE as it is in a container, before its value is read.",
+  "from": [
+   "38.413 9.4.8"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 176,
+  "rules": 7
  },
  "FiveG.Ngap.RedundancyIndicators": {
   "doc": "The Redundant QoS Flow Indicators that a modification request gives to the QoS flows of a PDU session (`none`: a flow without one), and what the node then does.",
@@ -133489,6 +134237,17 @@
   "line": 310,
   "rules": 1
  },
+ "FiveG.Ngap.RgCharacteristics": {
+  "doc": "The RG Level Wireline Access Characteristics of a message to a W-AGF, and what this node has stored of it in the UE context.",
+  "from": [
+   "29.413 5.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 167,
+  "rules": 1
+ },
  "FiveG.Ngap.RowOfElement": {
   "doc": "A row of the table of an element. `place`: the names of the rows it is in, CHOICEs left out, since they are not written in a message. `copies`: how many items it has, for a list.",
   "from": [
@@ -133537,7 +134296,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 417,
-  "rules": 277
+  "rules": 336
  },
  "FiveG.Ngap.Said.of": {
   "doc": "What an event says, with its number and its UE.",
@@ -133546,7 +134305,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 466,
-  "rules": 277
+  "rules": 336
  },
  "FiveG.Ngap.Scale": {
   "doc": "How an IE of an element gives an amount: `per` smallest units for each step of its value. `over`: above this many smallest units, the value is the one given with it. For a word such as \"hf16\" or \"s5\", the value is the number in it; \"half\" and \"quarter\" are parts of a step.",
@@ -133660,7 +134419,16 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 176,
-  "rules": 277
+  "rules": 327
+ },
+ "FiveG.Ngap.SentMessage.isUeAssociated": {
+  "doc": "The message is about the connection of a UE: it names it with a UE NGAP ID.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 474,
+  "rules": 2
  },
  "FiveG.Ngap.SentWhen": {
   "doc": "A message about the UE context, and whether what the procedure is for was the case when it was sent: for a UE CONTEXT RELEASE REQUEST, the UE has a UE-associated logical NG-connection; for an RRC INACTIVE TRANSITION REPORT, it has entered or left RRC_INACTIVE state; for a UE CONTEXT RESUME REQUEST, its context is suspended; for an MT COMMUNICATION HANDLING REQUEST, it is in RRC_INACTIVE state; for a RAN PAGING REQUEST, the 5GC has downlink data or signalling for it; for the others, see `occasionsNeeded`.",
@@ -133690,7 +134458,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 40,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.SessionProcedure.answered": {
   "doc": "",
@@ -133699,7 +134467,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 158,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.SessionProcedure.answers": {
   "doc": "The messages that answer the request.",
@@ -133717,7 +134485,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 156,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.SessionProcedure.askedFlow": {
   "doc": "",
@@ -133823,7 +134591,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 202,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.SessionsAsked": {
   "doc": "The PDU sessions that the AMF has to have set up, or released, and those that its message lists for it.",
@@ -133871,6 +134639,17 @@
   "type": true,
   "file": "FiveG/Ngap/ElementConditions.lean",
   "line": 229,
+  "rules": 1
+ },
+ "FiveG.Ngap.SignallingCarried": {
+  "doc": "A message on an SCTP association without a restriction, and whether it is about a UE.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 477,
   "rules": 1
  },
  "FiveG.Ngap.SourceInformed": {
@@ -133966,6 +134745,28 @@
   "line": 81,
   "rules": 10
  },
+ "FiveG.Ngap.StreamReservation": {
+  "doc": "What is reserved between two nodes: pairs of streams, each with its SCTP association, for non UE-associated and for UE-associated signalling. `Act.reservesStreams` writes it. `withAiotf`: one of the two nodes is an AIOTF, which has no UE-associated signalling.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 423,
+  "rules": 6
+ },
+ "FiveG.Ngap.StreamUse": {
+  "doc": "A message on a pair of streams that is reserved: for `\"non-UE\"` or for `\"UE\"` signalling; and whether the message is about a UE.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 590,
+  "rules": 1
+ },
  "FiveG.Ngap.SupportAnswer": {
   "doc": "An NGAP Protocol IE-Id in the NGAP IE Support Information Request List IE of the source container of a HANDOVER REQUEST, and what the answer says of it. `able`: the target NG-RAN node supports to answer such a request. `functionality`: it has information that the functionality of this IE is supported, or that it is not, on the interface instance of the request. `received`: this IE was in the HANDOVER REQUEST. `support`, `presence`: the NGAP Protocol IE Support Information IE and the NGAP Protocol IE Presence Information IE for it, in the container of the answer.",
   "from": [
@@ -134012,6 +134813,18 @@
   "line": 230,
   "rules": 1
  },
+ "FiveG.Ngap.TitleOnTheWire": {
+  "doc": "A message by its title in 38.413 9.2, with the Procedure Code and the kind of message of the PDU that is sent for it.",
+  "from": [
+   "38.413 9.4.4",
+   "38.413 9.4.7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 90,
+  "rules": 1
+ },
  "FiveG.Ngap.TnlAssociation": {
   "doc": "What the NG-RAN node, or the AMF, does with a TNL association that an item of a configuration update can mean. An endpoint is an IP address and a port. `ran`, `amf`: the endpoints of the association; `ranAsked`, `amfAsked`: those of the item, whose port, or which as a whole, can be missing.",
   "from": [
@@ -134054,6 +134867,18 @@
   "line": 437,
   "rules": 1
  },
+ "FiveG.Ngap.TransportOption": {
+  "doc": "Whether a node supports an option for the transport of NG.",
+  "from": [
+   "38.412 6",
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 165,
+  "rules": 4
+ },
  "FiveG.Ngap.TransportService": {
   "doc": "What the signalling transport of a node did for NGAP: `service` \"notifies a break\", when the signalling connection broke, whether NGAP was told; \"delivers in sequence\", whether it delivered the messages of a peer in the order in which they were sent.",
   "from": [
@@ -134077,6 +134902,17 @@
   "line": 324,
   "rules": 1
  },
+ "FiveG.Ngap.UeStreams": {
+  "doc": "What an NG-RAN node uses for the signalling of one UE: the pairs of streams, each with its SCTP association, before and now. `freed`: since the last change, the association failed or was removed, or the TNL binding was updated.",
+  "from": [
+   "38.412 7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 614,
+  "rules": 2
+ },
  "FiveG.Ngap.UeView": {
   "doc": "What is known of a UE. `last`: the last message of each name. `kept`: what the NG-RAN node has stored of what later messages depend on. `ambrSent`: its UE Aggregate Maximum Bit Rate was sent. `nas`: the NAS messages from the UE that are not sent yet; `nasCount`: how many came. `told`: the last act of each kind; what is said of a NAS message that is not delivered goes once it is reported. `down`: the NAS messages that the core sent for it in a DOWNLINK NAS TRANSPORT or a PDU SESSION RESOURCE SETUP REQUEST. `relocatedTo`: the node that sent a RAN CP RELOCATION INDICATION for it; `connection` is then with this node, and `oldConnection` is the one with the node before. `transition`: the last change of its RRC state, before and after, as long as it is not reported; one before the AMF asks for reports does not count. `reports`: how many RRC INACTIVE TRANSITION REPORTs came since the AMF last asked for them, or cancelled them; `inactiveThen`: the UE was in RRC_INACTIVE state at that time; `atOnce`: it asked with a PATH SWITCH REQUEST ACKNOWLEDGE, which also wants a report at once. `prepared`: a second NG-RAN node that has a UE-associated logical NG-connection for the UE, or is being given one, with its RAN UE NGAP ID once it is known and the AMF UE NGAP ID: the target of a handover until its HANDOVER NOTIFY, or the node that asks for a path switch until it is acknowledged. `keptNext`: what the target of the handover has stored of the HANDOVER REQUEST, as `kept`.",
   "from": [],
@@ -134084,7 +134920,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 213,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.act": {
   "doc": "The last act of this kind, about this session and flow.",
@@ -134093,7 +134929,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 265,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.arps": {
   "doc": "The Allocation and Retention Priority of a QoS flow in the last requests that had it, the oldest first.",
@@ -134147,7 +134983,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 369,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.connectionBetween": {
   "doc": "The connection that a message between these two nodes is about.",
@@ -134156,7 +134992,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 262,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.errorsSince": {
   "doc": "The errors said of a message that came with this number.",
@@ -134275,6 +135111,15 @@
   "line": 12,
   "rules": 6
  },
+ "FiveG.Ngap.UeView.optionSaid": {
+  "doc": "What was said of an option for the interface, if anything.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 347,
+  "rules": 2
+ },
  "FiveG.Ngap.UeView.outcome": {
   "doc": "Whether a session, or a flow, succeeded: what the node says of it after the request, or what the response says.",
   "from": [],
@@ -134300,7 +135145,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 383,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.preparedAt": {
   "doc": "This node is the one of `prepared`.",
@@ -134309,7 +135154,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 258,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.receive": {
   "doc": "What a message changes for the UE.",
@@ -134318,7 +135163,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 391,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.releasedAfter": {
   "doc": "The release command that the node sent after this message, for the same session.",
@@ -134345,7 +135190,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 272,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.saidOf": {
   "doc": "What the node said last of a fact, for the QoS flow, then for the PDU session, then for the UE.",
@@ -134363,7 +135208,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 270,
-  "rules": 93
+  "rules": 94
  },
  "FiveG.Ngap.UeView.saysSo": {
   "doc": "This was last said to be so.",
@@ -134381,7 +135226,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 249,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.sentAt": {
   "doc": "",
@@ -134390,7 +135235,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 250,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.session": {
   "doc": "",
@@ -134399,7 +135244,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 247,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.sessionsAfter": {
   "doc": "What a message changes for the PDU sessions of the UE.",
@@ -134408,7 +135253,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 314,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.setSession": {
   "doc": "",
@@ -134417,7 +135262,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 248,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.since": {
   "doc": "The same, if it was said after this event.",
@@ -134426,7 +135271,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 268,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.speaksOf": {
   "doc": "Something of this kind was said about the UE.",
@@ -134444,7 +135289,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 289,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.UeView.waiting": {
   "doc": "The request with this name, if none of these answers came after it.",
@@ -134477,6 +135322,17 @@
   "type": true,
   "file": "FiveG/Ngap/Nas.lean",
   "line": 336,
+  "rules": 1
+ },
+ "FiveG.Ngap.UnlistedMessage": {
+  "doc": "What a node does with a message that is not listed for this access: whether it carries out what the message asks for, and, if it sends an ERROR INDICATION then, the Procedure Code that this one reports, if any.",
+  "from": [
+   "29.413 5.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 382,
   "rules": 1
  },
  "FiveG.Ngap.UplinkAddressConfirmed": {
@@ -134554,6 +135410,46 @@
   "file": "FiveG/Ngap/Requests.lean",
   "line": 480,
   "rules": 3
+ },
+ "FiveG.Ngap.UuReading": {
+  "doc": "The reference point that a node of non-3GPP access reads where 38.413 clause 8 says Uu.",
+  "from": [
+   "29.413 5.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 70,
+  "rules": 1
+ },
+ "FiveG.Ngap.ValueOnTheWire": {
+  "doc": "An IE at the top of a message that is one number, one word or octets: its value as the table of the IE writes it, and what the octets sent hold.",
+  "from": [
+   "38.413 9.4.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 235,
+  "rules": 1
+ },
+ "FiveG.Ngap.ValueOnTheWire.comparable": {
+  "doc": "The two are of one kind, and can be compared.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 241,
+  "rules": 1
+ },
+ "FiveG.Ngap.ValueOnTheWire.same": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 245,
+  "rules": 1
  },
  "FiveG.Ngap.VisitItem": {
   "doc": "An item of a list of cells or nodes: whether the UE visited it, and the rank of the visit, 1 for the most recent one; for an item not visited, the rank of the visited one that it is associated with.",
@@ -134657,6 +135553,149 @@
   "line": 20,
   "rules": 2
  },
+ "FiveG.Ngap.WireContainer": {
+  "doc": "A container of IEs or of extensions, anywhere in a message: the object set that it is for, and the identifiers and the criticalities of what it holds, as they come. `single`: it is a container of one element, which chooses one of its set.",
+  "from": [
+   "38.413 9.4.8"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 114,
+  "rules": 3
+ },
+ "FiveG.Ngap.WireContainer.count": {
+  "doc": "How many times an identifier is in a container.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 142,
+  "rules": 1
+ },
+ "FiveG.Ngap.WireContainer.places": {
+  "doc": "Where each identifier stands in the object set, those that it does not have left out.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 124,
+  "rules": 1
+ },
+ "FiveG.Ngap.WireFinding": {
+  "doc": "What the octets of a message, or of an IE, hold: a value that is not made of others, a container of IEs with their identifiers and criticalities in the order in which they come (`set`: the object set they are taken from), a container of a single IE, as the further alternatives of a choice have, an IE whose octets are no value of its type, or something that this version does not know.",
+  "from": [
+   "38.413 9.4.5",
+   "38.413 9.4.8"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 92,
+  "rules": 6
+ },
+ "FiveG.Ngap.WirePdu": {
+  "doc": "An NGAP PDU before its message is read: which of the messages of a procedure it is, the Procedure Code, the criticality, and the bits of the message.",
+  "from": [
+   "38.413 9.4.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 263,
+  "rules": 9
+ },
+ "FiveG.Ngap.WirePdu.findings": {
+  "doc": "What is found in the message of a PDU, if its procedure is known and the message can be read.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 22,
+  "rules": 4
+ },
+ "FiveG.Ngap.WirePdu.ies": {
+  "doc": "The IEs at the top of the message, with the bits of each: every message but a private one is a sequence with an extension mark and one container.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 24,
+  "rules": 3
+ },
+ "FiveG.Ngap.WirePdu.procedure": {
+  "doc": "The elementary procedure of a PDU, and the title and the type of its message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 19,
+  "rules": 6
+ },
+ "FiveG.Ngap.WirePdu.title": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 21,
+  "rules": 6
+ },
+ "FiveG.Ngap.WirePresence": {
+  "doc": "How often an element of an object set is there: `mandatory` is once, the two others at most once.",
+  "from": [
+   "38.413 9.4.6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 37,
+  "rules": 7
+ },
+ "FiveG.Ngap.WireProcedure": {
+  "doc": "An elementary procedure: its code, the criticality of the procedure, and its messages, each by its title in 38.413 9.2 and by the type that the ASN.1 gives it. Without a successful outcome, it is a procedure without response.",
+  "from": [
+   "38.413 9.4.3",
+   "38.413 9.4.7"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 54,
+  "rules": 10
+ },
+ "FiveG.Ngap.WireProcedure.message": {
+  "doc": "The message of the procedure for this outcome: its title, and its type.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 64,
+  "rules": 8
+ },
+ "FiveG.Ngap.WireRow": {
+  "doc": "An element of an object set: the number of its identifier, the name of this identifier without `id-`, the criticality and the presence that the set assigns to it, and its type. The elements of a set are in the order of the text.",
+  "from": [
+   "38.413 9.4.4",
+   "38.413 9.4.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 45,
+  "rules": 7
+ },
+ "FiveG.Ngap.WireType": {
+  "doc": "A type of the ASN.1 of NGAP. Sizes and values: the least one, the most, whether there is an extension mark, and what this version has after the mark. `int`: an INTEGER, by the ranges it allows. `intUpTo`: an INTEGER whose most is one of `bounds`. `words`: an ENUMERATED. `bits`, `octets`, `text`: strings of bits, octets or characters, `anyOctets` and `anyText` without a size. `utf8`: a UTF8String, whose size in characters does not show in the encoding. `none_`: NULL. `ref`: another type, by its name. `inOctets`: an OCTET STRING that holds a value of this type. `sequence`: its components, each with whether it is optional, and whether it has an extension mark. `choice`: its alternatives. `listOf`: a SEQUENCE OF, whose most is one of `bounds`. `ies`, `extension`, `single`, `private_`: a container of IEs, of extensions, of one IE, or of private IEs, over the object set with this name.",
+  "from": [
+   "38.413 9.4.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 11,
+  "rules": 7
+ },
  "FiveG.Ngap.World": {
   "doc": "All that is known.",
   "from": [],
@@ -134664,7 +135703,7 @@
   "type": true,
   "file": "FiveG/Ngap/State.lean",
   "line": 236,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.World.forget": {
   "doc": "The UE is gone: nothing is left of it, and its identifiers are free.",
@@ -134673,7 +135712,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 434,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.World.node": {
   "doc": "",
@@ -134682,7 +135721,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 242,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.World.released": {
   "doc": "The UE has left the node with this message, but it can still be said what a node does with it: the messages that led to it are kept.",
@@ -134691,7 +135730,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 436,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.World.setNode": {
   "doc": "",
@@ -134700,7 +135739,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 244,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.World.step": {
   "doc": "",
@@ -134709,7 +135748,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 445,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.World.ue": {
   "doc": "",
@@ -134718,7 +135757,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 243,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.Written": {
   "doc": "What a sender can write of an IE, to which the text gives a meaning: one of its words, a number, a bit that is 1 or 0 (the first is 1), no bit that is 1, the IE with any content, its absence, or the whole element.",
@@ -134730,6 +135769,17 @@
   "file": "FiveG/Ngap/ElementMeanings.lean",
   "line": 7,
   "rules": 3
+ },
+ "FiveG.Ngap.WrongConstruction": {
+  "doc": "How the receiver handles an error of construction: the class in which it puts it, if it was said, and the clause that it follows, if it was said.",
+  "from": [
+   "38.413 9.4.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 294,
+  "rules": 1
  },
  "FiveG.Ngap.XnRequest": {
   "doc": "The answer of an NG-RAN node to a SON Information Request for the \"Xn TNL Configuration Info\", with the Requested TNL Information IE, whose PLMN is `asked`. `target`, `source`: the PLMN of the Selected TAI of the Target RAN Node ID SON IE, and of the Source RAN Node ID IE. `supported`: the node supports the Requested TNL Information IE. `gives`: an UPLINK RAN CONFIGURATION TRANSFER with the Xn TNL configuration information came.",
@@ -134770,7 +135820,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 280,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.absent": {
   "doc": "",
@@ -134779,6 +135829,42 @@
   "type": false,
   "file": "FiveG/Ngap/ElementMeanings.lean",
   "line": 31,
+  "rules": 1
+ },
+ "FiveG.Ngap.accessKinds": {
+  "doc": "The nodes of non-3GPP access that speak NGAP.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 8,
+  "rules": 13
+ },
+ "FiveG.Ngap.accessMeanings": {
+  "doc": "For trusted WLAN access, the text gives the Selected PLMN Identity and the Selected NID no meaning of their own.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 231,
+  "rules": 1
+ },
+ "FiveG.Ngap.accessMessages": {
+  "doc": "The messages that every node of non-3GPP access exchanges with the AMF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 15,
+  "rules": 2
+ },
+ "FiveG.Ngap.accessNodeIds": {
+  "doc": "All those that this IE can have.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 292,
   "rules": 1
  },
  "FiveG.Ngap.acknowledged": {
@@ -134814,7 +135900,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 884,
+  "line": 961,
   "rules": 0
  },
  "FiveG.Ngap.addList": {
@@ -135136,6 +136222,15 @@
   "line": 10,
   "rules": 3
  },
+ "FiveG.Ngap.alternativesIn": {
+  "doc": "The alternatives with these names that an IE at the top of a message has, directly or one level below.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 305,
+  "rules": 2
+ },
  "FiveG.Ngap.ambr": {
   "doc": "",
   "from": [],
@@ -135287,7 +136382,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 124,
-  "rules": 24
+  "rules": 26
  },
  "FiveG.Ngap.amfUseCases": {
   "doc": "",
@@ -135324,6 +136419,15 @@
   "file": "FiveG/Ngap/State.lean",
   "line": 145,
   "rules": 11
+ },
+ "FiveG.Ngap.anyInteger": {
+  "doc": "An INTEGER without a constraint: its length, and its octets in two's complement.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 141,
+  "rules": 6
  },
  "FiveG.Ngap.anywhere": {
   "doc": "An IE with this name is somewhere inside, at most `depth` levels down.",
@@ -135370,6 +136474,15 @@
   "line": 27,
   "rules": 6
  },
+ "FiveG.Ngap.ascends": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 126,
+  "rules": 1
+ },
  "FiveG.Ngap.asksFor": {
   "doc": "The area is in the Warning Area List IE, or there is none.",
   "from": [],
@@ -135397,6 +136510,24 @@
   "line": 11,
   "rules": 2
  },
+ "FiveG.Ngap.assignedPort": {
+  "doc": "The SCTP destination port of the registry of IANA for NG-C.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 310,
+  "rules": 2
+ },
+ "FiveG.Ngap.assignedPpid": {
+  "doc": "The Payload Protocol Identifiers of the registry of IANA for SCTP: for NGAP, and for NGAP over DTLS over SCTP.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 260,
+  "rules": 1
+ },
  "FiveG.Ngap.assistance": {
   "doc": "",
   "from": [],
@@ -135414,6 +136545,24 @@
   "file": "FiveG/Ngap/ContextScenarios.lean",
   "line": 15,
   "rules": 0
+ },
+ "FiveG.Ngap.associationRequests": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 349,
+  "rules": 2
+ },
+ "FiveG.Ngap.associationsStarted": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 295,
+  "rules": 3
  },
  "FiveG.Ngap.atTarget": {
   "doc": "",
@@ -135442,6 +136591,15 @@
   "line": 111,
   "rules": 0
  },
+ "FiveG.Ngap.bare": {
+  "doc": "A name without capitals, spaces and hyphens.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 202,
+  "rules": 2
+ },
  "FiveG.Ngap.bearerProposals": {
   "doc": "The proposals, with the IE of the response transfer where the flows are indicated, and whether this is asked only \"if supported\".",
   "from": [],
@@ -135458,7 +136616,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 166,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.bearersIn": {
   "doc": "The NG-U transport bearers that a transfer gives, those for the redundant transmission left out.",
@@ -135467,7 +136625,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 163,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.bearersOf": {
   "doc": "The bearers that `Act.hasBearers` writes.",
@@ -135476,7 +136634,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 285,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.bearersSwitched": {
   "doc": "Those that a Path Switch Request Transfer gives: the QoS flows accepted are on the first one, but for those that it associates with another.",
@@ -135485,7 +136643,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 169,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.below": {
   "doc": "An INTEGER below 0: `below \"Altitude\" 420` is -420.",
@@ -135493,8 +136651,26 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 184,
+  "line": 190,
   "rules": 0
+ },
+ "FiveG.Ngap.between": {
+  "doc": "A number from `least` to `most`: on as few bits as its range needs, on one or two octets, or on a length and octets.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 111,
+  "rules": 7
+ },
+ "FiveG.Ngap.bigEndian": {
+  "doc": "Four octets, the most significant first.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 262,
+  "rules": 1
  },
  "FiveG.Ngap.bits": {
   "doc": "A BIT STRING whose bits matter, the first one first, as a word of 0 and 1: `bits \"Measurements to Activate\" \"10000000\"`.",
@@ -135502,8 +136678,17 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 182,
+  "line": 188,
   "rules": 0
+ },
+ "FiveG.Ngap.bitsFor": {
+  "doc": "How many bits a number below or equal to `n` takes.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 106,
+  "rules": 7
  },
  "FiveG.Ngap.bitsOf": {
   "doc": "What is in the alternatives for a PDCP-SN of 12 bits, or of 18 bits, for the uplink and for the downlink.",
@@ -135531,6 +136716,26 @@
   "file": "FiveG/Ngap/ElementMeanings.lean",
   "line": 36,
   "rules": 1
+ },
+ "FiveG.Ngap.bound": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 88,
+  "rules": 7
+ },
+ "FiveG.Ngap.bounds": {
+  "doc": "The greatest numbers that the ASN.1 gives by a name: how many items a list has, how many IEs a container.",
+  "from": [
+   "38.413 9.4.7"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 70,
+  "rules": 7
  },
  "FiveG.Ngap.broadcastChange": {
   "doc": "",
@@ -135701,7 +136906,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 120,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.capabilityInfo": {
   "doc": "",
@@ -135721,6 +136926,15 @@
   "line": 23,
   "rules": 1
  },
+ "FiveG.Ngap.carriageScenario": {
+  "doc": "The gNB and its interface 100 with AMF1: first one association, then a second one that AMF1 asks for, on a dynamic port, and a third one that the gNB adds. The UE 1 moves to the second one when the first one is removed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 27,
+  "rules": 0
+ },
  "FiveG.Ngap.carriedIdentifiers": {
   "doc": "The messages that establish the connection of a node for the UE, or that refuse it, with the identifier that exists already: the AMF UE NGAP ID of the HANDOVER REQUEST that they answer, the one that the UE has at its AMF, or the RAN UE NGAP ID of the PATH SWITCH REQUEST.",
   "from": [],
@@ -135729,6 +136943,24 @@
   "file": "FiveG/Ngap/Messages.lean",
   "line": 495,
   "rules": 1
+ },
+ "FiveG.Ngap.carriedIn": {
+  "doc": "The messages for which `Act.carriedOn` was said.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 461,
+  "rules": 6
+ },
+ "FiveG.Ngap.carriedMessages": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 471,
+  "rules": 3
  },
  "FiveG.Ngap.causeGroups": {
   "doc": "",
@@ -135745,7 +136977,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 194,
+  "line": 200,
   "rules": 0
  },
  "FiveG.Ngap.cellTrafficTraceTable": {
@@ -135775,6 +137007,15 @@
   "line": 20,
   "rules": 0
  },
+ "FiveG.Ngap.check": {
+  "doc": "The reader goes on only if this holds.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 108,
+  "rules": 9
+ },
  "FiveG.Ngap.choiceOf": {
   "doc": "",
   "from": [],
@@ -135791,7 +137032,7 @@
   "type": false,
   "file": "FiveG/Ngap/Tables.lean",
   "line": 37,
-  "rules": 52
+  "rules": 54
  },
  "FiveG.Ngap.clausesOf": {
   "doc": "",
@@ -135810,6 +137051,15 @@
   "file": "FiveG/Ngap/Elements.lean",
   "line": 110,
   "rules": 4
+ },
+ "FiveG.Ngap.codeScenario": {
+  "doc": "Three messages as they are sent; a reset whose list has one kind of item; a message that is badly constructed; and three features of a vendor.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 19,
+  "rules": 0
  },
  "FiveG.Ngap.codingScenario": {
   "doc": "The UE 1 connects to gNB; the AMF gives it a timer of the periodic registration update and a logged MDT configuration, then hands it over to gNB2 with a split PDU session.",
@@ -135982,6 +137232,15 @@
   "line": 344,
   "rules": 1
  },
+ "FiveG.Ngap.containersIn": {
+  "doc": "The containers of a message, its own first.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 121,
+  "rules": 3
+ },
  "FiveG.Ngap.contains_": {
   "doc": "This IE is somewhere inside, at most `depth` levels down.",
   "from": [],
@@ -136052,7 +137311,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 101,
-  "rules": 13
+  "rules": 17
  },
  "FiveG.Ngap.contextNotModified": {
   "doc": "",
@@ -136061,7 +137320,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 102,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.contextProcedures": {
   "doc": "The procedures for the UE context that have a response: the request, the message that says that it succeeded, and the one that says that it did not.",
@@ -136142,7 +137401,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 63,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.contextSetupFailed": {
   "doc": "The same when it is unsuccessful: every PDU session failed.",
@@ -136151,7 +137410,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 65,
-  "rules": 46
+  "rules": 48
  },
  "FiveG.Ngap.contextSetupFailureTable": {
   "doc": "",
@@ -136306,6 +137565,15 @@
   "line": 48,
   "rules": 0
  },
+ "FiveG.Ngap.counted": {
+  "doc": "A length without a bound, and what it counts: `r n` reads `n` of them. From 16384 on they come in pieces, each after a length of its own. `fuel`: how many pieces at most.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 120,
+  "rules": 9
+ },
  "FiveG.Ngap.criticalityWord": {
   "doc": "",
   "from": [],
@@ -136384,7 +137652,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1038,
+  "line": 1115,
   "rules": 0
  },
  "FiveG.Ngap.digitsOf": {
@@ -136538,7 +137806,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 93,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.downlinkNasTable": {
   "doc": "",
@@ -136557,6 +137825,15 @@
   "file": "FiveG/Ngap/InterfaceTables.lean",
   "line": 108,
   "rules": 6
+ },
+ "FiveG.Ngap.downlinkOctets": {
+  "doc": "A DOWNLINK NAS TRANSPORT with the NAS message 010203, and with the UE Aggregate Maximum Bit Rate if it is asked for.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 12,
+  "rules": 0
  },
  "FiveG.Ngap.downlinkRanConfigurationTransferTable": {
   "doc": "",
@@ -136638,6 +137915,15 @@
   "file": "FiveG/Ngap/State.lean",
   "line": 496,
   "rules": 74
+ },
+ "FiveG.Ngap.eachPdu": {
+  "doc": "What a rule reads in each PDU on the wire.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 41,
+  "rules": 9
  },
  "FiveG.Ngap.earlyContainer": {
   "doc": "",
@@ -136871,7 +138157,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 104,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.everyElement": {
   "doc": "The elements of 38.413 9.3.1 to 9.3.6: those of the radio network layer, and those of this file.",
@@ -136900,13 +138186,22 @@
   "line": 116,
   "rules": 2
  },
+ "FiveG.Ngap.exceptionsAgree": {
+  "doc": "Two entries of the list of ignored IEs have the same exceptions, or no message in common, or no IE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageSubjects.lean",
+  "line": 62,
+  "rules": 0
+ },
  "FiveG.Ngap.facts": {
   "doc": "",
   "from": [],
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 531,
+  "line": 608,
   "rules": 0
  },
  "FiveG.Ngap.failedHandover": {
@@ -136954,13 +138249,31 @@
   "line": 229,
   "rules": 4
  },
+ "FiveG.Ngap.featuresProvided": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 325,
+  "rules": 2
+ },
+ "FiveG.Ngap.findIn": {
+  "doc": "What is found in the IEs of a container: the container, and what each IE holds.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 189,
+  "rules": 6
+ },
  "FiveG.Ngap.findings": {
   "doc": "",
   "from": [],
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 613,
+  "line": 690,
   "rules": 10
  },
  "FiveG.Ngap.firstMessage": {
@@ -137087,7 +138400,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 24,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.flowsOfList": {
   "doc": "The flows of a list of QoS Flow per TNL Information.",
@@ -137114,7 +138427,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 29,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.follow.mine": {
   "doc": "",
@@ -137123,7 +138436,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 35,
-  "rules": 55
+  "rules": 57
  },
  "FiveG.Ngap.followsOn": {
   "doc": "",
@@ -137258,7 +138571,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 14,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.getCounted": {
   "doc": "",
@@ -137266,8 +138579,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1093,
-  "rules": 277
+  "line": 1170,
+  "rules": 336
  },
  "FiveG.Ngap.getCriticalities": {
   "doc": "",
@@ -137275,8 +138588,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1097,
-  "rules": 277
+  "line": 1174,
+  "rules": 336
  },
  "FiveG.Ngap.getIes": {
   "doc": "`count` IEs, one after the other. `fuel` bounds their depth and their number together.",
@@ -137284,8 +138597,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1077,
-  "rules": 277
+  "line": 1154,
+  "rules": 336
  },
  "FiveG.Ngap.getNat": {
   "doc": "",
@@ -137293,8 +138606,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1063,
-  "rules": 277
+  "line": 1140,
+  "rules": 336
  },
  "FiveG.Ngap.getNats": {
   "doc": "",
@@ -137302,8 +138615,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1094,
-  "rules": 277
+  "line": 1171,
+  "rules": 336
  },
  "FiveG.Ngap.getOctets": {
   "doc": "",
@@ -137311,8 +138624,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1069,
-  "rules": 277
+  "line": 1146,
+  "rules": 336
  },
  "FiveG.Ngap.getOption": {
   "doc": "",
@@ -137320,8 +138633,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1102,
-  "rules": 277
+  "line": 1179,
+  "rules": 336
  },
  "FiveG.Ngap.getText": {
   "doc": "",
@@ -137329,8 +138642,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1070,
-  "rules": 277
+  "line": 1147,
+  "rules": 336
  },
  "FiveG.Ngap.getValue": {
   "doc": "",
@@ -137338,8 +138651,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1071,
-  "rules": 277
+  "line": 1148,
+  "rules": 336
  },
  "FiveG.Ngap.given": {
   "doc": "",
@@ -137365,7 +138678,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 186,
+  "line": 192,
   "rules": 41
  },
  "FiveG.Ngap.groupOf": {
@@ -137402,7 +138715,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 67,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.handoverAcknowledge": {
   "doc": "",
@@ -137411,7 +138724,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 79,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.handoverCancel": {
   "doc": "",
@@ -137465,7 +138778,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 80,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.handoverFailureTable": {
   "doc": "",
@@ -137483,7 +138796,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 81,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.handoverNotifyTable": {
   "doc": "",
@@ -137528,7 +138841,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 78,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.handoverRequestAcknowledgeTable": {
   "doc": "",
@@ -137600,7 +138913,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 16,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.headerCompressions": {
   "doc": "",
@@ -137656,6 +138969,15 @@
   "line": 204,
   "rules": 1
  },
+ "FiveG.Ngap.iesIgnored": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 145,
+  "rules": 7
+ },
  "FiveG.Ngap.iesNotIndicated": {
   "doc": "An occasion on which the procedure text does not ask for an optional IE of a response, though it asks for it on another, and the IE.",
   "from": [],
@@ -137691,6 +139013,15 @@
   "file": "FiveG/Ngap/ElementConditions.lean",
   "line": 165,
   "rules": 1
+ },
+ "FiveG.Ngap.ignoredIes": {
+  "doc": "What 5.3 lists, the same message by message: the IEs that several messages have are written once. A program wrote this list from the text, which calls the Core Network Assistance Information for RRC INACTIVE by the first words of its name in one place.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 101,
+  "rules": 2
  },
  "FiveG.Ngap.ignoredWithMore": {
   "doc": "An unknown procedure that is ignored and reported.",
@@ -137996,7 +139327,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 103,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.inactiveTransitionReportTable": {
   "doc": "",
@@ -138023,7 +139354,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 59,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.indicationRows": {
   "doc": "The IEs whose Semantics description says what they indicate: the selected PLMN and NID for the non-3GPP access, an IAB node, the FN-RG authenticated by the access network, a UE that is a mobile IAB-node, the S-NSSAIs permitted, or partially permitted, by the network, those requested by the UE, the AMF UE NGAP ID assigned by the AMF, the source AMF, and the QoS information of a wireline access subscription; the GUAMIs configured to be unavailable at the AMF; the TAs that the NG-RAN node supports, with their S-NSSAIs, and the S-NSSAIs that the AMF supports for each PLMN or SNPN; the support of IAB, and of mobile IAB; the NG-RAN Trace ID of the Trace Activation IE; the request to which a location report refers; a 2Rx XR UE; whether the radio capability of the UE is compatible with the network configuration for IMS voice; the radio capability mapped to the UE Radio Capability ID of the request; a report due to a handover; the TSCTSF.",
@@ -138052,6 +139383,15 @@
   "line": 108,
   "rules": 6
  },
+ "FiveG.Ngap.initialOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 52,
+  "rules": 0
+ },
  "FiveG.Ngap.initialUe": {
   "doc": "",
   "from": [],
@@ -138059,7 +139399,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 92,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.initialUeTable": {
   "doc": "",
@@ -138103,7 +139443,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 954,
+  "line": 1031,
   "rules": 0
  },
  "FiveG.Ngap.interfaceProcedures": {
@@ -138223,6 +139563,33 @@
   "line": 439,
   "rules": 3
  },
+ "FiveG.Ngap.isAt": {
+  "doc": "The IE at the end of a path is this one: it has this name, and is in the one before it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 121,
+  "rules": 2
+ },
+ "FiveG.Ngap.isDynamicPort": {
+  "doc": "The dynamic ports of IETF RFC 6335.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 312,
+  "rules": 2
+ },
+ "FiveG.Ngap.isForAccess": {
+  "doc": "The message is one of those listed for this access.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 21,
+  "rules": 2
+ },
  "FiveG.Ngap.isGbrFlow": {
   "doc": "",
   "from": [],
@@ -138232,6 +139599,15 @@
   "line": 15,
   "rules": 5
  },
+ "FiveG.Ngap.isNgapPdu": {
+  "doc": "The octets are an NGAP PDU, and the message in it can be read down to the IEs of its container. A procedure that the tables do not know is left to `sendsKnownProcedure`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 46,
+  "rules": 1
+ },
  "FiveG.Ngap.isSelection": {
   "doc": "The items of `l`, in this order, some of them left out, are those of the first list.",
   "from": [],
@@ -138239,6 +139615,15 @@
   "type": false,
   "file": "FiveG/Ngap/InterfaceMessages.lean",
   "line": 254,
+  "rules": 1
+ },
+ "FiveG.Ngap.isValueOf": {
+  "doc": "The octets are a value of this type, and so are those of every IE and every extension inside.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 178,
   "rules": 1
  },
  "FiveG.Ngap.itemWith": {
@@ -138257,7 +139642,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 21,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.keptFrom": {
   "doc": "What the NG-RAN node keeps of these messages, because later ones depend on it.",
@@ -138266,7 +139651,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 366,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.keptIes": {
   "doc": "",
@@ -138275,7 +139660,16 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 368,
-  "rules": 277
+  "rules": 327
+ },
+ "FiveG.Ngap.keyOfAccess": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 334,
+  "rules": 1
  },
  "FiveG.Ngap.kindOfError": {
   "doc": "",
@@ -138337,7 +139731,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 187,
+  "line": 193,
   "rules": 9
  },
  "FiveG.Ngap.listLengths": {
@@ -138403,6 +139797,15 @@
   "line": 190,
   "rules": 1
  },
+ "FiveG.Ngap.locationOf": {
+  "doc": "The alternatives of the User Location Information IE for each access.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 311,
+  "rules": 1
+ },
  "FiveG.Ngap.locationReportTable": {
   "doc": "",
   "from": [],
@@ -138438,6 +139841,15 @@
   "file": "FiveG/Ngap/InterfaceScenarios.lean",
   "line": 105,
   "rules": 0
+ },
+ "FiveG.Ngap.locations": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 314,
+  "rules": 1
  },
  "FiveG.Ngap.loggedMdt": {
   "doc": "",
@@ -138592,6 +140004,15 @@
   "line": 14,
   "rules": 0
  },
+ "FiveG.Ngap.meaningOf": {
+  "doc": "An act about the meaning of an IE: the first meaning of the list for this message, this IE and this access.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 50,
+  "rules": 0
+ },
  "FiveG.Ngap.meanings": {
   "doc": "What each element, each IE of it and each of its values means.",
   "from": [],
@@ -138664,6 +140085,15 @@
   "line": 883,
   "rules": 1
  },
+ "FiveG.Ngap.meaningsIn": {
+  "doc": "The situation of an act about a message, for each meaning of the list that the act names.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 270,
+  "rules": 1
+ },
  "FiveG.Ngap.meaningsOf": {
   "doc": "",
   "from": [],
@@ -138715,7 +140145,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1137,
+  "line": 1218,
   "rules": 0
  },
  "FiveG.Ngap.misspeltActions": {
@@ -138724,7 +140154,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1149,
+  "line": 1230,
   "rules": 0
  },
  "FiveG.Ngap.misspeltSupport": {
@@ -138733,7 +140163,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1143,
+  "line": 1224,
   "rules": 0
  },
  "FiveG.Ngap.mobilityActions": {
@@ -138824,7 +140254,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 57,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.modifyAsked": {
   "doc": "",
@@ -138851,7 +140281,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 100,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.modifyIndicationTable": {
   "doc": "",
@@ -138914,7 +140344,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 471,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.moreOtherNames": {
   "doc": "The IEs of the messages of 38.413 9.2 that have the type of an element of 9.3.2 to 9.3.6 under a name of their own: the name of the row, and the element.",
@@ -138931,8 +140361,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1092,
-  "rules": 277
+  "line": 1169,
+  "rules": 336
  },
  "FiveG.Ngap.mostItems": {
   "doc": "The most items that a list of these messages can have, by its name: the range bounds.",
@@ -139123,6 +140553,15 @@
   "line": 24,
   "rules": 6
  },
+ "FiveG.Ngap.n3iwfScenario": {
+  "doc": "The N3IWF sets up its interface; the UE 1 comes by it, gets a context, and passes to AMF2, which is a new AMF for the N3IWF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 58,
+  "rules": 0
+ },
  "FiveG.Ngap.named": {
   "doc": "",
   "from": [],
@@ -139157,7 +140596,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 443,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.nasForUe": {
   "doc": "",
@@ -139267,6 +140706,15 @@
   "line": 56,
   "rules": 6
  },
+ "FiveG.Ngap.ngSeries": {
+  "doc": "The specifications of the NG interface.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 62,
+  "rules": 1
+ },
  "FiveG.Ngap.ngSetUp": {
   "doc": "",
   "from": [],
@@ -139330,6 +140778,15 @@
   "line": 75,
   "rules": 1
  },
+ "FiveG.Ngap.nodeAccess": {
+  "doc": "This access network node is one of non-3GPP access (29.413), of this kind: `\"N3IWF\"`, for untrusted access, `\"TNGF\"`, for trusted access, `\"TWIF\"`, for trusted WLAN access, or `\"W-AGF\"`, for wireline access. For 38.413 it is an `\"NG-RAN node\"`: say this with `nodeIs`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 1211,
+  "rules": 0
+ },
  "FiveG.Ngap.nodeActions": {
   "doc": "",
   "from": [],
@@ -139337,6 +140794,15 @@
   "type": false,
   "file": "FiveG/Ngap/InterfaceActions.lean",
   "line": 11,
+  "rules": 1
+ },
+ "FiveG.Ngap.nodeIdOf": {
+  "doc": "The alternative of the Global RAN Node ID IE for each access.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 290,
   "rules": 1
  },
  "FiveG.Ngap.nodeIds": {
@@ -139363,7 +140829,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1132,
+  "line": 1209,
   "rules": 0
  },
  "FiveG.Ngap.nodeIs": {
@@ -139372,7 +140838,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1128,
+  "line": 1205,
   "rules": 0
  },
  "FiveG.Ngap.nodePermittedCases": {
@@ -139399,7 +140865,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1130,
+  "line": 1207,
   "rules": 0
  },
  "FiveG.Ngap.nodeUseCases": {
@@ -139418,7 +140884,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 95,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.nonDeliveryTable": {
   "doc": "",
@@ -139481,7 +140947,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 312,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.notToAccess": {
   "doc": "",
@@ -139517,7 +140983,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 61,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.notifyScenario": {
   "doc": "The PDU session 5 gets a second bearer, while a modification that adds the QoS flow 4 is ongoing; the QoS flow 2 is released, 4 is not fulfilled anymore, 1 kept its old parameters in a path switch; then the second bearer is given up. The PDU session 6 is released by the node.",
@@ -139561,8 +141027,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 179,
-  "rules": 40
+  "line": 185,
+  "rules": 41
  },
  "FiveG.Ngap.number": {
   "doc": "",
@@ -139580,7 +141046,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 17,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.numbersNamed": {
   "doc": "The numbers of the IEs with this name, at most `depth` levels down.",
@@ -139598,7 +141064,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 477,
-  "rules": 277
+  "rules": 324
  },
  "FiveG.Ngap.occasionsNeeded": {
   "doc": "What has to be so in the node that sends each of these messages, one of `facts`.",
@@ -139616,7 +141082,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 19,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.octetsOfAll": {
   "doc": "",
@@ -139624,8 +141090,17 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1048,
+  "line": 1125,
   "rules": 0
+ },
+ "FiveG.Ngap.octetsOfBits": {
+  "doc": "The octets with these bits.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 284,
+  "rules": 1
  },
  "FiveG.Ngap.ofNid": {
   "doc": "",
@@ -139654,6 +141129,24 @@
   "line": 77,
   "rules": 0
  },
+ "FiveG.Ngap.onTheWire": {
+  "doc": "The same message as it is on the wire: the octets of the NGAP PDU, in the encoding of 38.413 9.5, a packet of protocol `ngap`. The `sends` with the IEs of this message, if there is one, comes right after.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Events.lean",
+  "line": 1213,
+  "rules": 0
+ },
+ "FiveG.Ngap.onWire": {
+  "doc": "The messages of a course that were written with `onTheWire`, each with the same message as `sends` says it, if this comes right after.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 31,
+  "rules": 9
+ },
  "FiveG.Ngap.one": {
   "doc": "",
   "from": [],
@@ -139662,6 +141155,15 @@
   "file": "FiveG/Ngap/ElementTables.lean",
   "line": 60,
   "rules": 21
+ },
+ "FiveG.Ngap.oneAssociationScenario": {
+  "doc": "AMF1 supports one association with the gNB, and no more: it asks for no other.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 42,
+  "rules": 0
  },
  "FiveG.Ngap.oneSession": {
   "doc": "One PDU session with one QoS flow.",
@@ -139681,6 +141183,15 @@
   "line": 481,
   "rules": 1
  },
+ "FiveG.Ngap.openOctets": {
+  "doc": "Octets after their length: an open type, or an OCTET STRING of any size.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 133,
+  "rules": 9
+ },
  "FiveG.Ngap.opt": {
   "doc": "",
   "from": [],
@@ -139689,6 +141200,24 @@
   "file": "FiveG/Ngap/ElementTables.lean",
   "line": 58,
   "rules": 22
+ },
+ "FiveG.Ngap.optionsSaid": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 171,
+  "rules": 4
+ },
+ "FiveG.Ngap.otherIeNames": {
+  "doc": "The IEs whose name in a table of 38.413 9.2 is not the name of their identifier, but for capitals, spaces and hyphens: the name in the table, and those of the identifiers, of which a message has one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireMessages.lean",
+  "line": 97,
+  "rules": 2
  },
  "FiveG.Ngap.otherNames": {
   "doc": "The IEs of 38.413 9.2 and 9.3.2 to 9.3.6 that have the type of an element of 9.3.1 under a name of their own: the name of the row, and the element.",
@@ -139707,6 +141236,15 @@
   "file": "FiveG/Ngap/Scenarios.lean",
   "line": 38,
   "rules": 0
+ },
+ "FiveG.Ngap.otherSpellings": {
+  "doc": "The words that a table spells otherwise than the ASN.1, but for capitals, spaces and hyphens, for the causes and for the ENUMERATED IEs of a message: the word in the table, and the one in the ASN.1.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireMessages.lean",
+  "line": 123,
+  "rules": 1
  },
  "FiveG.Ngap.overDrbTunnel": {
   "doc": "",
@@ -139743,6 +141281,15 @@
   "file": "FiveG/Ngap/InterfaceMessages.lean",
   "line": 540,
   "rules": 1
+ },
+ "FiveG.Ngap.overloadOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 56,
+  "rules": 0
  },
  "FiveG.Ngap.overloadStartTable": {
   "doc": "",
@@ -139834,6 +141381,15 @@
   "line": 18,
   "rules": 2
  },
+ "FiveG.Ngap.pairsOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 430,
+  "rules": 8
+ },
  "FiveG.Ngap.partsIn": {
   "doc": "",
   "from": [],
@@ -139841,7 +141397,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 20,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.passages": {
   "doc": "",
@@ -139877,7 +141433,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 73,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.pathSwitchAcknowledge": {
   "doc": "",
@@ -139886,7 +141442,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 83,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.pathSwitchAcknowledgeTable": {
   "doc": "",
@@ -139904,7 +141460,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 84,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.pathSwitchFailureTable": {
   "doc": "",
@@ -139922,7 +141478,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 82,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.pathSwitchRequestTable": {
   "doc": "",
@@ -140149,6 +141705,24 @@
   "line": 264,
   "rules": 1
  },
+ "FiveG.Ngap.procedureCriticality": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 381,
+  "rules": 1
+ },
+ "FiveG.Ngap.procedureOf": {
+  "doc": "The elementary procedure to which a message belongs, by the title of the message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 379,
+  "rules": 2
+ },
  "FiveG.Ngap.proposesForwarding": {
   "doc": "",
   "from": [],
@@ -140191,7 +141765,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 636,
+  "line": 713,
   "rules": 0
  },
  "FiveG.Ngap.putNat": {
@@ -140200,7 +141774,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1041,
+  "line": 1118,
   "rules": 0
  },
  "FiveG.Ngap.putOctets": {
@@ -140209,7 +141783,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1043,
+  "line": 1120,
   "rules": 0
  },
  "FiveG.Ngap.putText": {
@@ -140218,7 +141792,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1042,
+  "line": 1119,
   "rules": 0
  },
  "FiveG.Ngap.pwsCancelRequestTable": {
@@ -140390,7 +141964,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 106,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.ranRemovals": {
   "doc": "",
@@ -140417,7 +141991,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 123,
-  "rules": 25
+  "rules": 31
  },
  "FiveG.Ngap.raw": {
   "doc": "",
@@ -140425,8 +141999,26 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 181,
-  "rules": 35
+  "line": 187,
+  "rules": 36
+ },
+ "FiveG.Ngap.rawIe": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 182,
+  "rules": 7
+ },
+ "FiveG.Ngap.rawIes": {
+  "doc": "A container: how many IEs it has, from `least` to `most`, and these IEs.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 186,
+  "rules": 7
  },
  "FiveG.Ngap.reactions": {
   "doc": "The reactions of `reacts`. A message that a node sends is not among them: it is written as a message.",
@@ -140434,8 +142026,62 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 624,
+  "line": 701,
   "rules": 0
+ },
+ "FiveG.Ngap.readAdditions": {
+  "doc": "What a later version adds to a sequence.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 169,
+  "rules": 6
+ },
+ "FiveG.Ngap.readAs": {
+  "doc": "What a value of this type holds, in these bits: nothing if they are no whole value of it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 17,
+  "rules": 6
+ },
+ "FiveG.Ngap.readComponents": {
+  "doc": "The components of a sequence, read one after the other: `there` says for each optional one whether it is there.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 163,
+  "rules": 6
+ },
+ "FiveG.Ngap.readPdu": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 272,
+  "rules": 9
+ },
+ "FiveG.Ngap.readValue": {
+  "doc": "What the octets of a value of this type hold. `types` and `sets`: the tables. `fuel`: how deep the types go. The reading fails when these octets are no such value; the value of an IE that is wrong is a finding and does not stop it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 195,
+  "rules": 6
+ },
+ "FiveG.Ngap.readWhole": {
+  "doc": "The octets are one whole value: nothing follows but the bits that fill the last octet, all 0.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 151,
+  "rules": 9
  },
  "FiveG.Ngap.readerReports": {
   "doc": "",
@@ -140543,7 +142189,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 55,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.releaseActions": {
   "doc": "",
@@ -140570,7 +142216,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 98,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.releaseCommandTable": {
   "doc": "",
@@ -140588,7 +142234,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 99,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.releaseOf": {
   "doc": "",
@@ -140606,7 +142252,16 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 97,
-  "rules": 277
+  "rules": 327
+ },
+ "FiveG.Ngap.releaseRequestOctets": {
+  "doc": "A UE CONTEXT RELEASE REQUEST of the same UE, because it is inactive.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 14,
+  "rules": 0
  },
  "FiveG.Ngap.releaseResponseTable": {
   "doc": "",
@@ -140633,7 +142288,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 282,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.repeated": {
   "doc": "",
@@ -140741,7 +142396,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 96,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.rerouteTable": {
   "doc": "",
@@ -140761,6 +142416,24 @@
   "line": 143,
   "rules": 0
  },
+ "FiveG.Ngap.reservationOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 433,
+  "rules": 6
+ },
+ "FiveG.Ngap.reservationsSaid": {
+  "doc": "The peer is known from the association that the NG-RAN node set up for this interface.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 546,
+  "rules": 3
+ },
  "FiveG.Ngap.reservedLocationBits": {
   "doc": "What stands for the bits of the MDT Location Information that have no meaning yet.",
   "from": [],
@@ -140777,7 +142450,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 126,
-  "rules": 17
+  "rules": 19
  },
  "FiveG.Ngap.resetActions": {
   "doc": "",
@@ -140804,7 +142477,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 125,
-  "rules": 18
+  "rules": 20
  },
  "FiveG.Ngap.restrictions": {
   "doc": "",
@@ -140822,7 +142495,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 114,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.resumeLists": {
   "doc": "The lists of the PDU sessions resumed in a request and in a response, with their transfers.",
@@ -140840,7 +142513,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 112,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.resumeResponse": {
   "doc": "",
@@ -140886,6 +142559,24 @@
   "file": "FiveG/Ngap/InterfaceScenarios.lean",
   "line": 82,
   "rules": 0
+ },
+ "FiveG.Ngap.rowCalled": {
+  "doc": "The IE of an object set that has this name, or another name of the same IE, in the table of the message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 204,
+  "rules": 2
+ },
+ "FiveG.Ngap.rowNamed": {
+  "doc": "The same, where a CHOICE that a message writes by its alternative is found by the name of the CHOICE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 208,
+  "rules": 2
  },
  "FiveG.Ngap.rows": {
   "doc": "",
@@ -140947,7 +142638,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1126,
+  "line": 1203,
   "rules": 0
  },
  "FiveG.Ngap.scale": {
@@ -141019,7 +142710,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1124,
+  "line": 1201,
   "rules": 0
  },
  "FiveG.Ngap.sentByBoth": {
@@ -141073,7 +142764,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 189,
+  "line": 195,
   "rules": 5
  },
  "FiveG.Ngap.sessionMessages": {
@@ -141121,6 +142812,24 @@
   "line": 26,
   "rules": 6
  },
+ "FiveG.Ngap.setOfMessage": {
+  "doc": "The object set of a message, by its type.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 26,
+  "rules": 9
+ },
+ "FiveG.Ngap.setOfTitle": {
+  "doc": "The object set of a message, by its title.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 218,
+  "rules": 1
+ },
  "FiveG.Ngap.setRequest": {
   "doc": "",
   "from": [],
@@ -141146,7 +142855,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 53,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.setupItem": {
   "doc": "",
@@ -141164,7 +142873,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 122,
-  "rules": 24
+  "rules": 29
  },
  "FiveG.Ngap.setupRequestTable": {
   "doc": "",
@@ -141208,8 +142917,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1062,
-  "rules": 277
+  "line": 1139,
+  "rules": 336
  },
  "FiveG.Ngap.sidelinkQos": {
   "doc": "The elements with the QoS parameters of sidelink flows: the element, its list of flows, the bit rates and the range of a flow, and the aggregate bit rate.",
@@ -141274,6 +142983,15 @@
   "line": 59,
   "rules": 0
  },
+ "FiveG.Ngap.sizedWithin": {
+  "doc": "A size with a constraint, and what it counts.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 136,
+  "rules": 6
+ },
  "FiveG.Ngap.slice1": {
   "doc": "",
   "from": [],
@@ -141291,6 +143009,15 @@
   "file": "FiveG/Ngap/Messages.lean",
   "line": 202,
   "rules": 2
+ },
+ "FiveG.Ngap.smallNumber": {
+  "doc": "The index of a value or of a component after an extension mark.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 147,
+  "rules": 6
  },
  "FiveG.Ngap.smf": {
   "doc": "",
@@ -141472,6 +143199,15 @@
   "line": 49,
   "rules": 0
  },
+ "FiveG.Ngap.statusOctets": {
+  "doc": "An AMF STATUS INDICATION whose only item has an extension: the GUAMI Type, 442.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 16,
+  "rules": 0
+ },
  "FiveG.Ngap.statusOf": {
   "doc": "The DRBs of a status transfer, each with what is in its status for the uplink and for the downlink.",
   "from": [],
@@ -141541,7 +143277,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 1134,
+  "line": 1215,
   "rules": 0
  },
  "FiveG.Ngap.subsequent": {
@@ -141568,7 +143304,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 849,
+  "line": 926,
   "rules": 1
  },
  "FiveG.Ngap.supportedAlgorithms": {
@@ -141634,6 +143370,15 @@
   "line": 76,
   "rules": 0
  },
+ "FiveG.Ngap.takeoverParts": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 199,
+  "rules": 1
+ },
  "FiveG.Ngap.targetContainer": {
   "doc": "",
   "from": [],
@@ -141661,6 +143406,15 @@
   "line": 235,
   "rules": 1
  },
+ "FiveG.Ngap.techniques": {
+  "doc": "What a node was said to prevent, or not.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 122,
+  "rules": 2
+ },
  "FiveG.Ngap.tenths": {
   "doc": "",
   "from": [],
@@ -141669,6 +143423,15 @@
   "file": "FiveG/Ngap/Meanings.lean",
   "line": 163,
   "rules": 1
+ },
+ "FiveG.Ngap.theAccessNodes": {
+  "doc": "The four nodes of non-3GPP access.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 48,
+  "rules": 0
  },
  "FiveG.Ngap.theNodes": {
   "doc": "An NG-RAN node, an AMF and an SMF, with what they support.",
@@ -141757,7 +143520,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 191,
+  "line": 197,
   "rules": 0
  },
  "FiveG.Ngap.tnlOf": {
@@ -141767,7 +143530,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 161,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.toAiotfOn": {
   "doc": "",
@@ -141904,6 +143667,15 @@
   "line": 117,
   "rules": 6
  },
+ "FiveG.Ngap.traceMessages": {
+  "doc": "Those that only an N3IWF exchanges with the AMF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/NonThreeGpp.lean",
+  "line": 19,
+  "rules": 2
+ },
  "FiveG.Ngap.traceStart": {
   "doc": "",
   "from": [],
@@ -141911,7 +143683,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 121,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.traceStartTable": {
   "doc": "",
@@ -142048,6 +143820,15 @@
   "line": 56,
   "rules": 1
  },
+ "FiveG.Ngap.transportOptions": {
+  "doc": "What a node can support for the transport of NG: the names for `Act.supportsTransport`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 162,
+  "rules": 0
+ },
  "FiveG.Ngap.transportTables": {
   "doc": "The tables of 38.413 9.3.2: the transport network layer.",
   "from": [],
@@ -142137,6 +143918,15 @@
   "file": "FiveG/Ngap/Handling.lean",
   "line": 456,
   "rules": 1
+ },
+ "FiveG.Ngap.ueStreams": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Transport.lean",
+  "line": 621,
+  "rules": 2
  },
  "FiveG.Ngap.ueTnlaBindingReleaseRequestTable": {
   "doc": "",
@@ -142228,6 +144018,15 @@
   "line": 51,
   "rules": 0
  },
+ "FiveG.Ngap.unlistedScenario": {
+  "doc": "Messages that are not for this access come to the N3IWF: one to reject, one to ignore.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 69,
+  "rules": 0
+ },
  "FiveG.Ngap.unusedValues": {
   "doc": "The values of 9.3.1 to 9.3.6.",
   "from": [],
@@ -142280,7 +144079,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 94,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.uplinkNasTable": {
   "doc": "",
@@ -142408,6 +144207,15 @@
   "line": 297,
   "rules": 1
  },
+ "FiveG.Ngap.wagfScenario": {
+  "doc": "The W-AGF: the UE 1 is an FN-RG behind it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 75,
+  "rules": 0
+ },
  "FiveG.Ngap.warned": {
   "doc": "",
   "from": [],
@@ -142461,6 +144269,466 @@
   "file": "FiveG/Ngap/ElementMeanings.lean",
   "line": 29,
   "rules": 3
+ },
+ "FiveG.Ngap.wireCriticality": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 156,
+  "rules": 9
+ },
+ "FiveG.Ngap.wireDepth": {
+  "doc": "How deep the types of NGAP may go one into the other: more than any message needs.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 15,
+  "rules": 6
+ },
+ "FiveG.Ngap.wirePdu": {
+  "doc": "The PDU that these octets are.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/Wire.lean",
+  "line": 281,
+  "rules": 9
+ },
+ "FiveG.Ngap.wireProcedures": {
+  "doc": "The elementary procedures, in the order of their codes. The type of a message holds one container of IEs, over the object set of the message.",
+  "from": [
+   "38.413 9.4.3",
+   "38.413 9.4.7"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireMessages.lean",
+  "line": 6,
+  "rules": 10
+ },
+ "FiveG.Ngap.wireSet": {
+  "doc": "The elements of the object set with this name, in the order of the text. None for a set that has no element yet.",
+  "from": [
+   "38.413 9.4.4",
+   "38.413 9.4.5"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 1136,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsA": {
+  "doc": "The object sets whose name begins with A.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 6,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsB": {
+  "doc": "The object sets whose name begins with B.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 53,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsC": {
+  "doc": "The object sets whose name begins with C.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 93,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsD": {
+  "doc": "The object sets whose name begins with D.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 150,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsE": {
+  "doc": "The object sets whose name begins with E.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 217,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsF": {
+  "doc": "The object sets whose name begins with F.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 225,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsG": {
+  "doc": "The object sets whose name begins with G.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 234,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsH": {
+  "doc": "The object sets whose name begins with H.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 241,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsI": {
+  "doc": "The object sets whose name begins with I.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 358,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsL": {
+  "doc": "The object sets whose name begins with L.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 475,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsM": {
+  "doc": "The object sets whose name begins with M.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 495,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsN": {
+  "doc": "The object sets whose name begins with N.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 555,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsO": {
+  "doc": "The object sets whose name begins with O.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 592,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsP": {
+  "doc": "The object sets whose name begins with P.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 599,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsQ": {
+  "doc": "The object sets whose name begins with Q.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 822,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsR": {
+  "doc": "The object sets whose name begins with R.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 852,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsS": {
+  "doc": "The object sets whose name begins with S.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 890,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsT": {
+  "doc": "The object sets whose name begins with T.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 914,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsU": {
+  "doc": "The object sets whose name begins with U.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 944,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsW": {
+  "doc": "The object sets whose name begins with W.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 1115,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireSetsX": {
+  "doc": "The object sets whose name begins with X.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireSets.lean",
+  "line": 1132,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireType": {
+  "doc": "The type with this name.",
+  "from": [
+   "38.413 9.4.4",
+   "38.413 9.4.5",
+   "38.413 9.4.6"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1343,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesA": {
+  "doc": "The types whose name begins with A.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 6,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesB": {
+  "doc": "The types whose name begins with B.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 120,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesC": {
+  "doc": "The types whose name begins with C.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 151,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesD": {
+  "doc": "The types whose name begins with D.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 247,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesE": {
+  "doc": "The types whose name begins with E.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 299,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesF": {
+  "doc": "The types whose name begins with F.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 381,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesG": {
+  "doc": "The types whose name begins with G.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 412,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesH": {
+  "doc": "The types whose name begins with H.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 437,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesI": {
+  "doc": "The types whose name begins with I.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 465,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesL": {
+  "doc": "The types whose name begins with L.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 513,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesM": {
+  "doc": "The types whose name begins with M.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 545,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesN": {
+  "doc": "The types whose name begins with N.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 670,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesO": {
+  "doc": "The types whose name begins with O.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 761,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesP": {
+  "doc": "The types whose name begins with P.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 770,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesQ": {
+  "doc": "The types whose name begins with Q.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 945,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesR": {
+  "doc": "The types whose name begins with R.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 993,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesS": {
+  "doc": "The types whose name begins with S.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1065,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesT": {
+  "doc": "The types whose name begins with T.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1138,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesU": {
+  "doc": "The types whose name begins with U.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1222,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesV": {
+  "doc": "The types whose name begins with V.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1313,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesW": {
+  "doc": "The types whose name begins with W.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1318,
+  "rules": 7
+ },
+ "FiveG.Ngap.wireTypesX": {
+  "doc": "The types whose name begins with X.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireTypes.lean",
+  "line": 1334,
+  "rules": 7
+ },
+ "FiveG.Ngap.wired": {
+  "doc": "A message on the wire, then the same with its names.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/CarriageScenarios.lean",
+  "line": 10,
+  "rules": 0
  },
  "FiveG.Ngap.withAnswer": {
   "doc": "",
@@ -142523,7 +144791,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 311,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.withoutCriticality": {
   "doc": "The names of the table of a message that never have a criticality: \"–\" in every row with that name.",
@@ -142549,7 +144817,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Ngap/Events.lean",
-  "line": 180,
+  "line": 186,
   "rules": 49
  },
  "FiveG.Ngap.wordIn": {
@@ -142559,7 +144827,7 @@
   "type": false,
   "file": "FiveG/Ngap/State.lean",
   "line": 18,
-  "rules": 277
+  "rules": 327
  },
  "FiveG.Ngap.writeReplaceWarningRequestTable": {
   "doc": "",
@@ -142587,6 +144855,15 @@
   "file": "FiveG/Ngap/Tables.lean",
   "line": 40,
   "rules": 3
+ },
+ "FiveG.Ngap.wrongConstructions": {
+  "doc": "The ways in which a message is not constructed as 9.4.1 asks of its sender, in the words of `Act.detects`; the last one is of `Act.handlesErrorBy` only.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ngap/WireRules.lean",
+  "line": 292,
+  "rules": 1
  },
  "FiveG.Ngap.xnItem": {
   "doc": "",

@@ -10835,6 +10835,82 @@
   "why": "Table 1a of 23.040 3.3.2 has no MME-specific reason, and neither 29.338 nor 23.040 maps the MME's view of an absent user onto those values."
  },
  {
+  "id": "29.413/1",
+  "kind": "reference",
+  "clauses": [
+   "29.413 5.3",
+   "38.413 9.2.2.7"
+  ],
+  "problem": "For the UE CONTEXT MODIFICATION REQUEST, the list of ignored IEs names a \"Core Network Assistance Information IE\", which this message does not have: it has the Core Network Assistance Information for RRC INACTIVE, as 5.3 calls it for the INITIAL CONTEXT SETUP REQUEST.",
+  "quotes": [
+   [
+    "29.413 5.3",
+    "Core Network Assistance Information IE"
+   ],
+   [
+    "29.413 5.3",
+    "Core Network Assistance Information for RRC INACTIVE IE"
+   ]
+  ],
+  "reading": "The Core Network Assistance Information for RRC INACTIVE is ignored in both messages.",
+  "rules": [
+   "FiveG.Ngap.ignoresIesOfOtherAccess"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.413/2",
+  "kind": "wording",
+  "clauses": [
+   "29.413 5.3"
+  ],
+  "problem": "For the INITIAL UE MESSAGE, the Selected PLMN Identity is described twice: once for untrusted access, and once for wireline and trusted access.",
+  "quotes": [
+   [
+    "29.413 5.3",
+    "provides the selected PLMN ID for untrusted non-3GPP access"
+   ],
+   [
+    "29.413 5.3",
+    "contains the PLMN Identity for wireline access"
+   ]
+  ],
+  "reading": "One meaning for each kind of access.",
+  "rules": [
+   "FiveG.Ngap.readsIesForItsAccess"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.413/3",
+  "kind": "gap",
+  "clauses": [
+   "29.413 5.3"
+  ],
+  "problem": "The Selected PLMN Identity and the Selected NID of the INITIAL UE MESSAGE are explained for untrusted, trusted and wireline access, but not for trusted WLAN access, which the same clause names apart elsewhere.",
+  "quotes": [
+   [
+    "29.413 5.3",
+    "or for trusted non-3GPP access as specified in TS 23.502"
+   ],
+   [
+    "29.413 5.3",
+    "for the trusted WLAN access"
+   ]
+  ],
+  "reading": "Nothing is asked of a TWIF about the meaning of these two IEs.",
+  "rules": [
+   "FiveG.Ngap.readsIesForItsAccess"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.500/1",
   "kind": "contradiction",
   "clauses": [
@@ -16249,6 +16325,80 @@
   "why": ""
  },
  {
+  "id": "38.412/1",
+  "kind": "reference",
+  "clauses": [
+   "38.412 2",
+   "38.412 7"
+  ],
+  "problem": "The reference number [11] is given twice, to the IANA registry of service names and port numbers and to TS 23.369, and clause 7 uses it for both.",
+  "quotes": [
+   [
+    "38.412 7",
+    "used by NGAP is assigned by IANA in [11]"
+   ],
+   [
+    "38.412 7",
+    "an AIOTF, as specified in TS 23.369 [11]"
+   ]
+  ],
+  "reading": "The registry for the port, TS 23.369 for the AIOTF.",
+  "rules": [
+   "FiveG.Ngap.destinationPortAsAssigned",
+   "FiveG.Ngap.streamCarriesOnlyItsSignalling"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.412/2",
+  "kind": "reference",
+  "clauses": [
+   "38.412 2",
+   "38.412 7"
+  ],
+  "problem": "The TNL binding update is cited as TS 23.502 with the number [3], which is TS 23.501; TS 23.502 is [4] in the same clause.",
+  "quotes": [
+   [
+    "38.412 7",
+    "TNL binding update is performed as described in TS 23.502 [3]"
+   ],
+   [
+    "38.412 7",
+    "specified in TS 23.501 [3] and TS 23.502 [4]"
+   ]
+  ],
+  "reading": "TS 23.502 is meant.",
+  "rules": [
+   "FiveG.Ngap.keepsTheStreamOfAUe"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.412/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.412 7"
+  ],
+  "problem": "A single pair of stream identifiers is reserved over at least one association for non UE-associated signalling: with several associations, it is not said whether one pair is reserved on each of them, whether it has the same identifiers on all, or whether one association alone has it.",
+  "quotes": [
+   [
+    "38.412 7",
+    "A single pair of stream identifiers shall be reserved over at least one SCTP association"
+   ]
+  ],
+  "reading": "At least one association has such a pair, and none has two; the identifiers may differ.",
+  "rules": [
+   "FiveG.Ngap.reservesOnePairForNonUe"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.413/1",
   "kind": "contradiction",
   "clauses": [
@@ -18809,6 +18959,160 @@
   "found_by": "author, 38.413",
   "check": "confirmed",
   "why": "9.2.19.1 has the A-IoT Correlation Identifier at message level and again as the first IE of the Inventory Request Transfer of 9.3.6.1, and 9.2.19.5 and 9.3.6.5 do the same with the RAN A-IoT Device NGAP ID; 8.20 asks only that the message-level values be copied from the request, and no clause says the two copies are equal or which prevails."
+ },
+ {
+  "id": "38.413/111",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 9.4.1",
+   "38.413 10.3.5",
+   "38.413 10.3.6"
+  ],
+  "problem": "9.4.1 sends every message that is not built by its rules to 10.3.6, and one of its rules is that a mandatory IE is there exactly once. A missing mandatory IE is then handled by 10.3.6, which does not speak of missing IEs, while 10.3.5 handles them by their criticality.",
+  "quotes": [
+   [
+    "38.413 9.4.1",
+    "the message shall be handled as defined for Abstract Syntax Error in clause 10.3.6"
+   ],
+   [
+    "38.413 10.3.5",
+    "The receiving node shall treat the missing IE/IE group according to the criticality information"
+   ]
+  ],
+  "reading": "The rule on 9.4.1 states it as written; the rules on 10.3.5 state what is done with a missing IE.",
+  "rules": [
+   "FiveG.Ngap.wrongConstructionIsAbstractSyntaxError"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/112",
+  "kind": "reference",
+  "clauses": [
+   "38.413 9.4.4",
+   "38.413 9.4.5",
+   "38.413 9.3.1.22"
+  ],
+  "problem": "In the ASN.1 of the HANDOVER COMMAND, the comment on the NAS Security Parameters from NG-RAN names two values of the Handover Type, \"5GStoEPPS\" and \"5GStoUTRAN\", that exist neither in the enumeration of 9.4.5 (fivegs-to-eps, fivegs-to-utran) nor in the table of 9.3.1.22 (5GStoEPS, 5GStoUTRA).",
+  "quotes": [
+   [
+    "38.413 9.4.4",
+    "IE is set to the value “5GStoEPPS” or “5GStoUTRAN”"
+   ]
+  ],
+  "reading": "The values of the enumeration for a handover from 5GS to EPS or to UTRA.",
+  "rules": [],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/113",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.3.1.68",
+   "38.413 9.4.5"
+  ],
+  "problem": "The table of the UE Radio Capability for Paging has no criticality column, while the ASN.1 carries its part for NB-IoT as an extension with an assigned criticality, ignore. The code alone says it.",
+  "quotes": [
+   [
+    "38.413 9.3.1.68",
+    "UE Radio Capability for Paging of NB-IoT"
+   ],
+   [
+    "38.413 9.4.5",
+    "ID id-UERadioCapabilityForPagingOfNB-IoT CRITICALITY ignore"
+   ]
+  ],
+  "reading": "The criticality of the ASN.1.",
+  "rules": [
+   "FiveG.Ngap.takesIesFromTheirSet"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/114",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.4.5",
+   "38.413 9.4.4",
+   "38.413 9.4.7"
+  ],
+  "problem": "Several definitions of the ASN.1 are used nowhere: the types PeriodicityList and QoSFlowList, the identifiers id-SliceSupportList (97) and id-MBS-QoSFlowsToBeSetupList (296), and the bound maxnoofMBSAreaSessionIDs (256).",
+  "quotes": [
+   [
+    "38.413 9.4.5",
+    "QoSFlowList ::= SEQUENCE (SIZE(1..maxnoofQosFlows)) OF QosFlowIdentifier"
+   ],
+   [
+    "38.413 9.4.7",
+    "id-SliceSupportList ProtocolIE-ID ::= 97"
+   ]
+  ],
+  "reading": "No message can contain them: the two identifiers are in no object set.",
+  "rules": [
+   "FiveG.Ngap.takesIesFromTheirSet"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/115",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.4.5",
+   "38.413 9.3.1.2"
+  ],
+  "problem": "Two values of the causes are spelled otherwise in the ASN.1 than in the table: \"unkown-qos-flow-ID\" for the unknown QoS Flow ID, and \"change-of-serve-cell\" for the change of serving cell.",
+  "quotes": [
+   [
+    "38.413 9.4.5",
+    "unkown-qos-flow-ID"
+   ],
+   [
+    "38.413 9.4.5",
+    "change-of-serve-cell"
+   ]
+  ],
+  "reading": "The same values: the encoding has only their place in the enumeration.",
+  "rules": [
+   "FiveG.Ngap.sendsTheValueItself"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/116",
+  "kind": "wording",
+  "clauses": [
+   "38.413 9.4.1",
+   "38.413 9.4.4",
+   "38.413 9.4.8"
+  ],
+  "problem": "9.4.1 says that an IE with a multiplicity is written as an IE container list and a definition of its elements, each with its own identifier. 9.4.8 defines such a list, ProtocolIE-ContainerList, and 9.4.4 imports it, but no message uses it: every list is a SEQUENCE OF items without identifiers, whose items can only be of one kind.",
+  "quotes": [
+   [
+    "38.413 9.4.1",
+    "The first part defines an IE container list where the list elements reside"
+   ],
+   [
+    "38.413 9.4.8",
+    "ProtocolIE-ContainerList {INTEGER : lowerBound, INTEGER : upperBound"
+   ]
+  ],
+  "reading": "The demand for one kind of elements is stated for every IE that is a list.",
+  "rules": [
+   "FiveG.Ngap.oneKindOfElementInAList"
+  ],
+  "found_by": "author, NGAP code and transport",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "38.415/1",
