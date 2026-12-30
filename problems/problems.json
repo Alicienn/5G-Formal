@@ -8302,7 +8302,7 @@
   "clauses": [
    "29.244 7.5.9.1"
   ],
-  "problem": "NOTE 1 of the Session Report Response ends a sentence with 'over S11/S4 and.', a dangling conjunction before the full stop.",
+  "problem": "NOTE 1 of the PFCP Session Report Response ends a sentence with a dangling 'and' before the full stop, so part of the sentence is missing.",
   "quotes": [
    [
     "29.244 7.5.9.1",
@@ -8312,8 +8312,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "NOTE 1 under Table 7.5.9.1-1 does end with 'over S11/S4 and.' followed by the reference to clause 5.9.3 of TS 23.214, so a conjunction is left without its second member."
  },
  {
   "id": "29.244/118",
@@ -8321,7 +8321,7 @@
   "clauses": [
    "29.244 8.1.2"
   ],
-  "problem": "Table 8.1.2-1 cites several clauses or tables wrongly: Timer, PDR ID and F-SEID point to \"Clause 8.2 35/36/37\" without the dot; type 188 to a clause numbered as a table (7.5.2.2-4); RAT Type to \"Table 8.2.186\"; Predefined Rules Name to \"Clause 8.205\"; MoQ Information to a table of clause 7.3.5.1.",
+  "problem": "Table 8.1.2-1 points several types to wrong places: Timer, PDR ID and F-SEID to 'Clause 8.2 35/36/37' without the dot, type 188 to a clause numbered as a table, RAT Type to a table instead of clause 8.2.186, Predefined Rules Name to a non-existent 'Clause 8.205', and MoQ Information to Table 7.3.5.1-6 instead of Table 7.5.3.1-6. The same slips were also reported as 29.244/137.",
   "quotes": [
    [
     "29.244 8.1.2",
@@ -8336,9 +8336,9 @@
   "rules": [
    "FiveG.Pfcp.lengthFollowsTheTypeTable"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Table 8.1.2-1 has 'Clause 8.2 35/36/37' for types 55 to 57, 'Clause 7.5.2.2-4' for type 188 (Table 7.5.2.2-4 is the right target), 'Table 8.2.186' for type 275, 'Clause 8.205' for type 299, and 'Table 7.3.5.1-6' for type 386 although 29.244 has no clause 7.3.5 and the MoQ Information table is Table 7.5.3.1-6."
  },
  {
   "id": "29.244/119",
@@ -8347,7 +8347,7 @@
    "29.244 8.1.2",
    "29.244 8.2.25"
   ],
-  "problem": "Table 8.1.2-1 gives the UP Function Features 1 fixed octet, but its figure starts with a Supported-Features field of two octets; Header Enrichment also has 1 fixed octet while its figure has a type octet, two lengths and two values; type 183 is a grouped element yet has a number of fixed octets.",
+  "problem": "The 'Number of Fixed Octets' column of Table 8.1.2-1 is defined as the minimum fixed length of the IE, but it gives 1 for UP Function Features, whose figure starts with a 2-octet field, and 1 for Header Enrichment, whose figure has at least three fixed octets. The grouped IEs 183 and 378 also carry a number of fixed octets where other grouped IEs have 'Not Applicable'.",
   "quotes": [
    [
     "29.244 8.1.2",
@@ -8359,9 +8359,9 @@
    "FiveG.Pfcp.lengthFollowsTheTypeTable",
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.1.2 says the 4th column is the minimum length of fixed octets, yet type 43 shows 1 while Figure 8.2.25-1 starts with a 2-octet Supported-Features, type 98 shows 1 while Figure 8.2.67-1 has at least three fixed octets (header type and two length octets), and the grouped types 183 and 378 carry 1 where every other grouped IE has 'Not Applicable'."
  },
  {
   "id": "29.244/120",
@@ -8369,7 +8369,7 @@
   "clauses": [
    "29.244 8.1.2"
   ],
-  "problem": "Type 381 is listed with the name \"Can be used\" and no format: it is unclear whether it is free for allocation or reserved.",
+  "problem": "IE type 381 is listed under the name 'Can be used' with no reference, which looks like an editor's placeholder; the table does not say whether the value is spare or reserved.",
   "quotes": [
    [
     "29.244 8.1.2",
@@ -8378,9 +8378,9 @@
   ],
   "reading": "The rules treat 381 as a type without a figure.",
   "rules": [],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Row 381 of Table 8.1.2-1 reads only 'Can be used' with empty reference and fixed-octet cells, unlike the 'Spare' (273) and 'Reserved' (0, 116) rows, so it is an editorial leftover whose status (spare or reserved, which 7.6.8 handles differently) is not stated."
  },
  {
   "id": "29.244/121",
@@ -8400,11 +8400,12 @@
   "reading": "The rules ask the Cause only in the responses whose tables list it.",
   "rules": [
    "FiveG.Pfcp.mandatoryElementsPresent",
-   "FiveG.Pfcp.causeTellsTheOutcome"
+   "FiveG.Pfcp.causeTellsTheOutcome",
+   "FiveG.Pfcp.unsupportedVersionIsAnswered"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.1 says the Cause value shall be included in a response message, while Table 7.4.2.2-1 of the Heartbeat Response lists only Recovery Time Stamp and 7.4.4.7 says the Version Not Supported Response shall only contain the PFCP header."
  },
  {
   "id": "29.244/122",
@@ -8412,7 +8413,7 @@
   "clauses": [
    "29.244 8.2.20"
   ],
-  "problem": "The figure of the Redirect Information has no condition for its Other Redirect Server Address fields and its Redirect Port, which the text then asks only for some address types; with the type Port, the address is to be absent while its length field is shown as always there.",
+  "problem": "The Redirect Information figure shows the address length, the other-address length and the port with no presence condition, while the text makes the other address and the port depend on the address type. For type 'Port' the address is to be absent but the text does not say whether its 2-octet length field is still sent, and for single-address types it does not say whether an empty other-address length is sent, so a receiver cannot be sure where the port starts.",
   "quotes": [
    [
     "29.244 8.2.20",
@@ -8424,9 +8425,9 @@
    "FiveG.Pfcp.elementsFollowTheirFigure",
    "FiveG.Pfcp.valuesAreAsTheTextWants"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Figure 8.2.20-1 draws the Redirect Server Address Length, the Other Redirect Server Address Length and the Redirect Port with no condition; the text only says for type Port that the address 'shall not be present' and says nothing on whether its length field, or the other-address length for single-address types, is present, so the position of the port and of extension octets is not fixed."
  },
  {
   "id": "29.244/123",
@@ -8434,7 +8435,7 @@
   "clauses": [
    "29.244 8.2.20"
   ],
-  "problem": "The text names a \"Redirect Address Server Address\" and a \"Redirection Address Type\", which are the Redirect Server Address and the Redirect Address Type of the figure.",
+  "problem": "The text of the Redirect Information uses names that differ from its figure and table: 'Redirect Address Server Address', 'Redirection Address Type', and 'IPv4 and IPv6 address' for the value 'IPv4 and IPv6 addresses'.",
   "quotes": [
    [
     "29.244 8.2.20",
@@ -8443,9 +8444,9 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.20 uses 'Redirect Address Server Address' twice and 'Redirection Address Type' once, for the figure's Redirect Server Address and Redirect Address Type, and writes 'IPv4 and IPv6 address' for the table value 'IPv4 and IPv6 addresses'."
  },
  {
   "id": "29.244/124",
@@ -8453,7 +8454,7 @@
   "clauses": [
    "29.244 8.2.62"
   ],
-  "problem": "S/D is said to apply to the UE IP Address in the PDI and in the Create and Update Traffic Endpoint, then to be 0 and ignored in any element other than the PDI; and the IPv6 Prefix Delegation Bits have no octet number in the figure.",
+  "problem": "The S/D flag of the UE IP Address is said to apply in the PDI and in the Create and Update Traffic Endpoint IEs, and then to be set to 0 and ignored in any IE other than the PDI. Whether S/D carries a meaning in a Traffic Endpoint IE is therefore unclear.",
   "quotes": [
    [
     "29.244 8.2.62",
@@ -8465,9 +8466,9 @@
    "FiveG.Pfcp.receiversReadElementsAsTold",
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "The S/D bullet of 8.2.62 says the bit is applicable to the UE IP Address in the PDI, Create Traffic Endpoint and Update Traffic Endpoint IEs, then that it shall be 0 and ignored in IEs other than PDI, which excludes the two Traffic Endpoint IEs it has just named. The second point of the report does not hold: the IPv6 Prefix Delegation Bits are in octet 'r', defined in the text like octets m, p and s."
  },
  {
   "id": "29.244/125",
@@ -8486,9 +8487,9 @@
   "rules": [
    "FiveG.Pfcp.valuesAreAsTheTextWants"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "rejected",
+  "why": "Right after 'Either the V4 or the V6 bit shall be set', 8.2.70 says the octets 'm to (m+3)' 'and/or' 'p to (p+15)' contain the addresses if present, so both may be set and the rule means at least one."
  },
  {
   "id": "29.244/126",
@@ -8496,7 +8497,7 @@
   "clauses": [
    "29.244 8.2.22"
   ],
-  "problem": "The Offending IE is to \"contain a mandatory IE type\" when the faulty element may be conditional: it means the type of the element that is faulty or missing.",
+  "problem": "The Offending IE is to contain 'a mandatory IE type' even when the faulty or missing IE is a conditional one; the intent, the type of the faulty or missing IE, has to be guessed from a broken sentence.",
   "quotes": [
    [
     "29.244 8.2.22",
@@ -8507,9 +8508,9 @@
   "rules": [
    "FiveG.Pfcp.missingElementIsNamed"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.22 says the offending IE 'shall contain a mandatory IE type' when a 'conditional or mandatory IE is faulty or missing'; the faulty IE may be conditional, so the sentence means the type of the faulty or missing IE, and its grammar is broken."
  },
  {
   "id": "29.244/127",
@@ -8517,7 +8518,7 @@
   "clauses": [
    "29.244 8.2.43"
   ],
-  "problem": "The uniqueness of the Node-ID and of the CSID of an FQ-CSID is stated with \"needs to ensure\", which is not a word of 3GPP requirements.",
+  "problem": "The uniqueness of the Node-ID and of the CSID of an FQ-CSID is stated with 'needs to ensure' instead of a normative verb, so it is unclear whether it is a requirement on the creating node.",
   "quotes": [
    [
     "29.244 8.2.43",
@@ -8526,9 +8527,9 @@
   ],
   "reading": "No rule takes it as an obligation.",
   "rules": [],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.43 says the node that creates the FQ-CSID 'needs to ensure' the Node-ID is globally unique and the CSID unique within the node; this is not 'shall', so the force of the requirement is left unstated."
  },
  {
   "id": "29.244/128",
@@ -8536,7 +8537,7 @@
   "clauses": [
    "29.244 8.2.68"
   ],
-  "problem": "The definition of CIAM names an \"APSOC\" flag, which is the ASPOC flag of the same octet; the definition of ASPOC has a doubled article.",
+  "problem": "The CIAM definition names an 'APSOC' flag, meaning the ASPOC flag of the same octet, and has an unbalanced quotation mark; the ASPOC definition has a doubled article and a broken sentence.",
   "quotes": [
    [
     "29.244 8.2.68",
@@ -8545,12 +8546,11 @@
   ],
   "reading": "The rules read APSOC as ASPOC.",
   "rules": [
-   "FiveG.Pfcp.receiversReadElementsAsTold",
    "FiveG.Pfcp.inactiveFlagIsIgnoredWithoutCiam"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "The CIAM bullet of 8.2.68 names an 'APSOC' flag and later 'ASPOC\" flag' with an unbalanced quote; the ASPOC bullet reads 'this indicate that UP Function the the URR'."
  },
  {
   "id": "29.244/129",
@@ -8558,7 +8558,7 @@
   "clauses": [
    "29.244 8.2.26"
   ],
-  "problem": "NOCP, BDPN and DFRT may only be set with another flag, but EDRT is only said to be allowed with FORW: it is unclear whether EDRT without FORW is forbidden.",
+  "problem": "For NOCP, BDPN and DFRT the Apply Action says the flag 'may only be set' with another flag, but for EDRT it only says it 'may be set' with FORW. Whether EDRT together with DROP or BUFF is forbidden is not said.",
   "quotes": [
    [
     "29.244 8.2.26",
@@ -8569,9 +8569,9 @@
   "rules": [
    "FiveG.Pfcp.valuesMayBeSo"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.26 writes 'may only be set if' for NOCP, BDPN and DFRT but 'may be set if the FORW flag is set' for EDRT; 5.2.3.1 and 5.24.2.4 describe EDRT together with FORW but never forbid EDRT with another action, so whether EDRT without FORW is allowed is open."
  },
  {
   "id": "29.244/130",
@@ -8591,9 +8591,9 @@
   "rules": [
    "FiveG.Pfcp.elementsMayBeHandledSo"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "rejected",
+  "why": "NOTE 2, 4 and 5 of Table 8.2.56-1 and NOTE 3, 5 and 6 of Table 8.2.64-1 describe where a value is typically used ('may apply e.g.'), and the values are generic encapsulations; nothing in them suggests other uses are excluded, so the text is clear."
  },
  {
   "id": "29.244/131",
@@ -8601,7 +8601,7 @@
   "clauses": [
    "29.244 8.2.62"
   ],
-  "problem": "IPv6D and IP6PL are said to be \"only applicable\" in some elements and with some flags: this can forbid setting them elsewhere, or only say that they mean nothing there.",
+  "problem": "The IPv6D and IP6PL flags of the UE IP Address are 'only applicable' in some IEs and flag combinations, but the text does not say whether they must be 0 elsewhere or are simply meaningless. Since each flag, when set, makes an extra octet present, the two readings parse the IE differently.",
   "quotes": [
    [
     "29.244 8.2.62",
@@ -8612,9 +8612,9 @@
   "rules": [
    "FiveG.Pfcp.valuesAreAsTheTextWants"
   ],
-  "found_by": "author, 29.244 clause 8",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "In 8.2.62, IPv6D is 'only applicable' in the PDI, Create and Update Traffic Endpoint IEs when V6 or CHV6 is set, and IP6PL 'only applicable' when V6 or CHV6 is set and IPv6D is 0, but unlike S/D no sentence says the bit is set to 0 or ignored elsewhere, while each bit, when 1, makes an octet present; so a receiver cannot tell whether octet r or s is there when the bit is set outside its case."
  },
  {
   "id": "29.244/132",
@@ -8633,17 +8633,17 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Figure 8.2.98-1 gives octets 5 to 8 to the Ethernet Filter ID value and starts the extension octets at 10, leaving octet 9 undefined."
  },
  {
   "id": "29.244/133",
-  "kind": "contradiction",
+  "kind": "reference",
   "clauses": [
    "29.244 8.2.101"
   ],
-  "problem": "The GPSI bullet speaks of an MSISDN received in the SUPI, while the GPSI field is the one that can hold an MSISDN; the PEI and SUPI bullets name their own field.",
+  "problem": "In the User ID IE, the GPSI bullet speaks of an MSISDN 'received by the SMF in the SUPI', while an MSISDN reaches the SMF as a GPSI; the field named is the wrong one.",
   "quotes": [
    [
     "29.244 8.2.101",
@@ -8654,9 +8654,9 @@
   "rules": [
    "FiveG.Pfcp.cpFunctionWritesElements"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "In 8.2.101, the GPSI bullet says the MSISDN 'if received by the SMF in the SUPI' goes to the MSISDN field, while the bullet is about the GPSI field, a GPSI is where an MSISDN is carried, and the PEI bullet names its own field ('in the PEI'); the SUPI is a wrong field name here."
  },
  {
   "id": "29.244/134",
@@ -8673,9 +8673,9 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Figure 8.2.112-1 of the Event Quota names its field 'Subsequent Event Quota', while the text below calls it the Event Quota field."
  },
  {
   "id": "29.244/135",
@@ -8697,9 +8697,9 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "The figure of 8.2.119 is captioned 'Figure 8.2.199-1' while the text refers to Figure 8.2.119-1, and the figure of 8.2.168 is captioned 'Figure 8.2.19-1' while the text refers to Figure 8.2.168-1."
  },
  {
   "id": "29.244/136",
@@ -8709,7 +8709,7 @@
    "29.244 8.2.223",
    "29.244 8.1.2"
   ],
-  "problem": "Table 8.1.2 sends the types 325, 326, 327 and 329 to clauses 8.2.220, 8.2.221, 8.2.222 and 8.2.224, but their titles are written as plain text, so these clauses are found inside 8.2.219 and 8.2.223; the text of 8.2.220 also calls the element N6 Jitter Threshold while its title and the table say Traffic Parameter Threshold.",
+  "problem": "The clauses 8.2.220 to 8.2.222 and 8.2.224, cited by Table 8.1.2-1, are written as plain paragraphs inside 8.2.219 and 8.2.223 rather than as clause headings, so they are missing from the clause structure. The text of 8.2.220 also calls the IE 'N6 Jitter Threshold' while its title and the table name it Traffic Parameter Threshold.",
   "quotes": [
    [
     "29.244 8.2.219",
@@ -8720,9 +8720,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Under 8.2.219, the headings '8.2.220 Traffic Parameter Threshold' to '8.2.222' are body paragraphs, not clause headings (likewise 8.2.224 under 8.2.223), and the text of 8.2.220 calls the IE 'N6 Jitter Threshold IE' while its heading, its figure and type 325 in Table 8.1.2-1 say Traffic Parameter Threshold."
  },
  {
   "id": "29.244/137",
@@ -8740,8 +8740,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "Repeats 29.244/118, which covers the same table; that entry is confirmed."
  },
  {
   "id": "29.244/138",
@@ -8761,9 +8761,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Figures 8.2.145-1 and 8.2.152-1 have a single flag octet 5 and then the extension octets from 7, so octet 6 is undefined in both."
  },
  {
   "id": "29.244/139",
@@ -8771,7 +8771,7 @@
   "clauses": [
    "29.244 8.2.158"
   ],
-  "problem": "The figure gives the IPv6 address for non-3GPP access four octets, s to (s+3), while an IPv6 address has sixteen.",
+  "problem": "The Link-Specific Multipath IP Address figure gives the IPv6 address for non-3GPP access four octets, while the text and the nature of an IPv6 address require sixteen.",
   "quotes": [
    [
     "29.244 8.2.158",
@@ -8782,9 +8782,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Figure 8.2.158-1 gives the Link-Specific Multipath IPv6 Address for non-3GPP access octets 's to (s+3)', while the text below speaks of 's to (s+15)' and an IPv6 address has 16 octets."
  },
  {
   "id": "29.244/140",
@@ -8792,7 +8792,7 @@
   "clauses": [
    "29.244 8.2.156"
   ],
-  "problem": "The figure draws the Number of QFI in octet 6 with no condition, while the text makes the QFI list depend on PQPM; whether octet 6 is there when PQPM is 0 is not said.",
+  "problem": "The PMF Control Information figure draws the Number of QFI in octet 6 with no condition, while the text only requires the QFI list when PQPM is set. Whether octet 6 is present when PQPM is 0 is not said, and a receiver needs it to find later octets.",
   "quotes": [
    [
     "29.244 8.2.156",
@@ -8803,9 +8803,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "In 8.2.156 the PQPM bullet says a QFI list 'shall be present' when PQPM is 1, but neither the figure, which draws octet 6 'Number of QFI' without condition, nor the text says whether octet 6 is present, with value 0, when PQPM is 0; the position of extension octets depends on it."
  },
  {
   "id": "29.244/141",
@@ -8824,9 +8824,9 @@
   "rules": [
    "FiveG.Pfcp.valuesAreAsTheTextWants"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "rejected",
+  "why": "8.2.188 ties the value length to 4 for IPv4 and 16 for IPv6, and no extension octets are specified for the LNS Address, so the IE length alone tells the address family today; the clash arises only if a later version adds octets."
  },
  {
   "id": "29.244/142",
@@ -8845,9 +8845,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.183 says the octets 'shall be present if Bis 1 and/or Bit 2 in octet 5 is present', where 'Bis' stands for Bit and 'present' for set to 1, as the flag bullets above it make clear."
  },
  {
   "id": "29.244/143",
@@ -8855,7 +8855,7 @@
   "clauses": [
    "29.244 8.2.200"
   ],
-  "problem": "The figure of the Source/Destination IP Address Replacement gives octets 5 to 6 to one row of eight flags.",
+  "problem": "The IP Address and Port Number Replacement figure gives octets 5 to 6 to a single row of eight flags, which the text places in octet 5 alone.",
   "quotes": [
    [
     "29.244 8.2.200",
@@ -8866,9 +8866,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Figure 8.2.200-1 numbers the flag row '5 to 6' while it holds one octet of eight bits, and the text says the flags are coded within Octet 5."
  },
  {
   "id": "29.244/144",
@@ -8876,7 +8876,7 @@
   "clauses": [
    "29.244 8.2.209"
   ],
-  "problem": "The Local Ingress Tunnel allows only one of V4 and V6, while the address fields are described as present for either and both.",
+  "problem": "The Local Ingress Tunnel allows only one of V4 and V6, while the next sentence speaks of the IPv4 'and/or' IPv6 address fields being present.",
   "quotes": [
    [
     "29.244 8.2.209",
@@ -8887,9 +8887,9 @@
   "rules": [
    "FiveG.Pfcp.valuesAreAsTheTextWants"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.209 says 'Only one of the V4 and V6 flags shall be set', then that octets 'm to (m+3)' 'and/or' 'p to (p+15)' contain the addresses, which allows both addresses at once."
  },
  {
   "id": "29.244/145",
@@ -8908,9 +8908,9 @@
   "rules": [
    "FiveG.Pfcp.elementsFollowTheirFigure"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "rejected",
+  "why": "Figure 8.2.214-1 puts the DSCP values in octets 6 to (5+x) and no extension octets are specified for this IE, so every octet after octet 5 is a DSCP value and x is given by the length; the clash arises only if a later version adds octets."
  },
  {
   "id": "29.244/146",
@@ -8927,9 +8927,9 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "The first paragraph of 8.2.218 ends with 'It shall contain' and nothing follows before the figure."
  },
  {
   "id": "29.244/147",
@@ -8952,9 +8952,9 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.225 cites 'Figure 8.2.a-1', 8.2.227 'Table 8.2.e-1', 8.2.236 'Figure 8.2.336-1', 8.2.237 'Figure 8.2.337-1', 8.2.267 'Figure 8.2.268-1', 8.2.268 'Figure 8.2.269-1' and 8.2.277 'Figure 8.2.77-1', while the figures and tables there are numbered after their own clause."
  },
  {
   "id": "29.244/148",
@@ -8972,9 +8972,9 @@
   ],
   "reading": "No meaning is given to 0, and no rule judges it.",
   "rules": [],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "rejected",
+  "why": "Value 0 of the RTP Header Extension Type and of the Payload Format is outside the values defined in Tables 8.2.234-1 and 8.2.237-1, and 7.6.8 says what a receiver does with a value not in the defined range (the optional IE is discarded) or semantically invalid (error handling), so the case is covered."
  },
  {
   "id": "29.244/149",
@@ -8994,9 +8994,9 @@
    "FiveG.Pfcp.cpFunctionWritesElements",
    "FiveG.Pfcp.elementsMayBeHandledSo"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "In 8.2.241, PSSAI and NPDSI each say 'This bit may be set to \"1\" for the RTP Header Extension for PDU Set Marking', and nothing says whether setting them for the other extension types of Table 8.2.234-1 is forbidden or merely meaningless."
  },
  {
   "id": "29.244/150",
@@ -9016,9 +9016,9 @@
   "rules": [
    "FiveG.Pfcp.valuesAreAsTheTextWants"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "8.2.248 says 'Either the V4 flag or the V6 flag shall be set' and then 'p to (p+3)' 'or' 'q to (q+15)', with no 'and/or' to settle whether both may be set; 8.2.278 says 'Either Bit 1 or Bit 2 shall be set' for TRUE and FALSE without saying that both together are forbidden."
  },
  {
   "id": "29.244/151",
@@ -9037,9 +9037,9 @@
   "rules": [
    "FiveG.Pfcp.upFunctionActsOnElements"
   ],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
-  "check": "reported",
-  "why": ""
+  "found_by": "author, 29.244",
+  "check": "confirmed",
+  "why": "Each bullet of 8.2.130 says what the UPF does for a packet from the named source and then 'Otherwise the UPF shall perform a copy'; read as 'a packet from elsewhere', the bullets contradict each other when two flags are set (a packet from N19 is copied under PRIUEAI and not copied under PRIN19I), and no other clause cites these flags."
  },
  {
   "id": "29.244/152",
@@ -9056,7 +9056,160 @@
   ],
   "reading": "",
   "rules": [],
-  "found_by": "author, 29.244 8.2.76 to 8.2.282",
+  "found_by": "author, 29.244",
+  "check": "rejected",
+  "why": "7.6.8 says the use of spare values can be silently discarded and processing continued ignoring them, which answers what a receiver does with BTIT values 2 and 3."
+ },
+ {
+  "id": "29.244/153",
+  "kind": "reference",
+  "clauses": [
+   "29.244 8.2.234",
+   "29.244 2"
+  ],
+  "problem": "The RTP Header Extension Type table cites TS 26.522 as reference [79] in one row and as [59] in the next two, but [59] in clause 2 is TS 24.193 (ATSSS stage 3). The first row also lacks its closing parenthesis.",
+  "quotes": [
+   [
+    "29.244 8.2.234",
+    "see clause 4.5 of TS 26.522 [59]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/154",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.156"
+  ],
+  "problem": "In the PMF Control Information figure, the last QFI value is given the octet range '7-(7+p-1)', the range of the whole list, instead of the single octet (7+p-1).",
+  "quotes": [
+   [
+    "29.244 8.2.156",
+    "7-(7+p-1)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/155",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.62"
+  ],
+  "problem": "The UE IP Address text has typing slips: 'sshall' in the V4 bullet and a doubled 'to' in the IPv6 Prefix Length paragraph.",
+  "quotes": [
+   [
+    "29.244 8.2.62",
+    "the CHV4 bit sshall not be set"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/156",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.209"
+  ],
+  "problem": "The CH bullet of the Local Ingress Tunnel writes 'IP4' for IPv4 and 'fuction' for function, and the last sentence has a stray 'it'.",
+  "quotes": [
+   [
+    "29.244 8.2.209",
+    "with either an IP4 or an IPv6 address"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/157",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.26"
+  ],
+  "problem": "The Apply Action text writes 'seto to' for 'set to' in the spare bits of octet 6.",
+  "quotes": [
+   [
+    "29.244 8.2.26",
+    "for future use and seto to"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/158",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.43"
+  ],
+  "problem": "The FQ-CSID text speaks of 'Node-Address Type' values being reserved, while the field is named FQ-CSID Node-ID Type in the figure and in the list of values just above.",
+  "quotes": [
+   [
+    "29.244 8.2.43",
+    "Other values of Node-Address Type are reserved."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/159",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.168"
+  ],
+  "problem": "The Reporting Frequency text has typing slips: 'typeof' and 'periodicly'.",
+  "quotes": [
+   [
+    "29.244 8.2.168",
+    "It indicates the typeof requested QoS Monitoring reports."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/160",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.241"
+  ],
+  "problem": "The figure of the RTP Header Extension Additional Information is captioned 'RTP Extension Header Additional Information', inverting the IE name, and the NPDSI bullet counts the number of PDUs in a PDU Set 'in bytes'.",
+  "quotes": [
+   [
+    "29.244 8.2.241",
+    "RTP Extension Header Additional Information"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },

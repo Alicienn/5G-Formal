@@ -1391,5 +1391,1592 @@
   ],
   "out": null,
   "failed": 0
+ },
+ "4.4.1": {
+  "text": "7e30bb5f1774edf9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.noProtectionOf5gsmAlone": {
+    "digest": "af7fae8b14b6e2059ebc",
+    "match": true,
+    "observable": true,
+    "why": "5GSM messages are protected only through the 5GMM message that carries them, with one sequence number and one MAC, so separate protection of the 5GSM message is excluded."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.1.1": {
+  "text": "fde2c32e6f072d2a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfDropsPreviousCurrent": {
+    "digest": "8732bb1b3f29d2c7501c",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b): the AMF deletes the previously current context when a partial native context is taken into use by security mode control."
+   },
+   "FiveG.Nas.attachUsesEpsContext": {
+    "digest": "7ba9712c6f8a883b8b45",
+    "match": true,
+    "observable": true,
+    "why": "A dual-registration UE performing an EPS attach takes an EPS security context into use and follows 24.301, while still maintaining its 5G NAS context."
+   },
+   "FiveG.Nas.authenticationDropsNonCurrent": {
+    "digest": "ee092a329731faef9d95",
+    "match": true,
+    "observable": true,
+    "why": "Bullet a): after a successful (re-)authentication creating a partial native context, UE and AMF delete the non-current context."
+   },
+   "FiveG.Nas.connectedS1DropsMapped": {
+    "digest": "b460e4897237886c75a4",
+    "match": true,
+    "observable": true,
+    "why": "Bullet h) 1) ii): after a connected-mode change to S1 mode the UE deletes the mapped context and makes a non-current full native context current."
+   },
+   "FiveG.Nas.deletesKsiForInvalidKausf": {
+    "digest": "13064845483f142ec1eb",
+    "match": true,
+    "observable": true,
+    "why": "In the initial registration procedure the UE deletes the ngKSI when KAUSF is invalid."
+   },
+   "FiveG.Nas.deletesKsiFully": {
+    "digest": "b5da5eaf8167cf91725b",
+    "match": true,
+    "observable": true,
+    "why": "Deleting an ngKSI means setting it to no key is available and considering the associated KAMF/K'AMF and NAS keys invalid."
+   },
+   "FiveG.Nas.deregistrationRestoresNative": {
+    "digest": "580ae730bd59b347aee1",
+    "match": true,
+    "observable": true,
+    "why": "Bullet g): on moving to 5GMM-DEREGISTERED a current mapped context yields to an existing non-current full native one, and mapped and partial contexts are deleted."
+   },
+   "FiveG.Nas.idleN1RestoresNative": {
+    "digest": "1744cbf137a66ff239a3",
+    "match": true,
+    "observable": true,
+    "why": "Bullet i): after an idle change from S1 mode in single-registration mode with N26, the UE makes the non-current full native context current and deletes any mapped context."
+   },
+   "FiveG.Nas.idleS1DropsMapped": {
+    "digest": "decd0f385a6c959c7bb9",
+    "match": true,
+    "observable": true,
+    "why": "Bullet h) 1) i): after the TAU or attach following an idle change to S1 mode the UE deletes the mapped context and restores the non-current full native context."
+   },
+   "FiveG.Nas.mappedKeepsNative": {
+    "digest": "4c9150bc36ceae20deca",
+    "match": true,
+    "observable": true,
+    "why": "Bullet d): with a previously current native context, it becomes non-current and any partial native context is deleted when a mapped or null context is taken into use from S1 mode."
+   },
+   "FiveG.Nas.mappedSparesNative": {
+    "digest": "243bcc6a8d8de6482dff",
+    "match": true,
+    "observable": true,
+    "why": "Bullet d): the previously current native context must not be deleted, and without one the partial native context must not be deleted either."
+   },
+   "FiveG.Nas.nativeReplacesMapped": {
+    "digest": "4d1696dffbdd35c1f1d5",
+    "match": true,
+    "observable": true,
+    "why": "Bullet f): taking a non-current full native context into use by security mode control makes UE and AMF delete the previously current mapped context."
+   },
+   "FiveG.Nas.newMappedReplacesMapped": {
+    "digest": "7ccbb7c9a19f0eb5f035",
+    "match": true,
+    "observable": true,
+    "why": "Bullet e): deriving a new mapped context at a change from S1 mode makes UE and AMF delete the existing current mapped context."
+   },
+   "FiveG.Nas.nullContextEndsWithEmergency": {
+    "digest": "dcc4a821ae8d92b268f8",
+    "match": true,
+    "observable": true,
+    "why": "Bullet c): the UE deletes the null-algorithm emergency context when deregistered from emergency services."
+   },
+   "FiveG.Nas.nullContextNotStored": {
+    "digest": "c67d1fea5402c81444da",
+    "match": true,
+    "observable": true,
+    "why": "Bullet c): the UE shall not update the USIM or non-volatile memory with the null-algorithm emergency context, so it must not store it when entering 5GMM-DEREGISTERED."
+   },
+   "FiveG.Nas.nullContextReplacesCurrent": {
+    "digest": "59a81561084839bc498e",
+    "match": true,
+    "observable": true,
+    "why": "Bullet c): a null-algorithm context created at an emergency initial registration or an update with an emergency PDU session makes UE and AMF delete the previous current context."
+   },
+   "FiveG.Nas.partialReplacesCurrent": {
+    "digest": "6b1c7073ac9490f15619",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b): a UE without multiple records deletes the previously current context when a partial native context is taken into use by security mode control."
+   },
+   "FiveG.Nas.recordsTakeNewContext": {
+    "digest": "bfb6fc48fed7698cff30",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b) 1), 1a) and 2): a UE with multiple records replaces the first record or shifts the old context to the second record as the PLMN, access and 5G-GUTI association require."
+   },
+   "FiveG.Nas.registrationUses5gContext": {
+    "digest": "6a80e5ef58efdf9a8ec0",
+    "match": true,
+    "observable": true,
+    "why": "A dual-registration UE performing an initial registration takes a 5G NAS security context into use and keeps its EPS context."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.1.2": {
+  "text": "3c16e6d84481fe37",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.marksStoredInvalid": {
+    "digest": "ea84df222cbf04f15e98",
+    "match": true,
+    "observable": true,
+    "why": "Both paragraphs: a single-access UE, or a dual-access UE deregistered on the same PLMN over both accesses, marks the stored context (record 1 of each access) invalid at initial registration or on leaving 5GMM-DEREGISTERED."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.1.3": {
+  "text": "e52e9de1832b9bb6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.nullContextNotStored": {
+    "digest": "c67d1fea5402c81444da",
+    "match": true,
+    "observable": true,
+    "why": "Bullet c) of 4.4.2.1.1: the null-algorithm emergency context must not be written to the USIM or non-volatile memory, which bounds the storage of 4.4.2.1.3."
+   },
+   "FiveG.Nas.storesBothOnlyTogether": {
+    "digest": "5a6d35c89feb4bc3c2e5",
+    "match": true,
+    "observable": true,
+    "why": "A UE registered on the same PLMN over both accesses stores both contexts as valid only when it enters 5GMM-DEREGISTERED over both, so not when only one access changes."
+   },
+   "FiveG.Nas.storesOnlyWhenDeregistered": {
+    "digest": "b2bff6fca2ba4a4184da",
+    "match": true,
+    "observable": true,
+    "why": "Storing the native context as valid happens only when entering 5GMM-DEREGISTERED or aborting, so the UE must not store it when it leaves 5GMM-DEREGISTERED."
+   },
+   "FiveG.Nas.storesWhenDeregistered": {
+    "digest": "dfdf0ef6f698b4770da0",
+    "match": true,
+    "observable": true,
+    "why": "On entering 5GMM-DEREGISTERED (or aborting) the UE stores the current native context(s) as valid, except the null emergency context excluded by 4.4.2.1.1 c)."
+   }
+  },
+  "missing": [
+   "No item objects when the UE stores the current native 5G NAS security context as valid at times other than entering 5GMM-DEREGISTERED or aborting the initial registration, beyond the moment it leaves 5GMM-DEREGISTERED (for example while in 5GMM-REGISTERED)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.2": {
+  "text": "2bd5fdc8c9eca339",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.activatesForNon3gpp": {
+    "digest": "12e9df47dc076ff066aa",
+    "match": true,
+    "observable": true,
+    "why": "Bullets a) 1) and b) 1) of 4.4.2.2 and a) of 4.4.2.3: with the UE idle on non-3GPP access, the new context is activated there at the REGISTRATION ACCEPT, and a native one there becomes non-current."
+   },
+   "FiveG.Nas.amfMapsFromEps": {
+    "digest": "5312bbabc8eff7dd9f00",
+    "match": true,
+    "observable": true,
+    "why": "Outside the emergency case without EPS context, the AMF constructs the mapped context, selects algorithms, derives keys, sets the ngKSI from the eKSI and fills MAC, algorithms, NCC and ngKSI in the container."
+   },
+   "FiveG.Nas.amfNullForEmergency": {
+    "digest": "559db3c63000c7c18efe",
+    "match": true,
+    "observable": true,
+    "why": "With an emergency PDN connection and no EPS context the AMF puts 5G-IA0/5G-EA0 in the container, creates a local K'AMF and sets ngKSI 000 typed mapped."
+   },
+   "FiveG.Nas.commandsOtherAccess": {
+    "digest": "bf3fdc07f22a32f480fe",
+    "match": true,
+    "observable": true,
+    "why": "Bullets a) 2), b) 2) of 4.4.2.2 and b) of 4.4.2.3: with the UE connected on non-3GPP access, the AMF sends a SECURITY MODE COMMAND with the same ngKSI over the right access (and KAMF derivation not required after handover)."
+   },
+   "FiveG.Nas.failedChangeDropsMapped": {
+    "digest": "77209e488c832532f162",
+    "match": true,
+    "observable": true,
+    "why": "If the connected-mode change from S1 mode fails, AMF and UE delete the new mapped context."
+   },
+   "FiveG.Nas.mayReactivateNative": {
+    "digest": "77406b27f2e7f39a36d5",
+    "match": true,
+    "observable": true,
+    "why": "Bullet a) 1): the non-current native context of the non-3GPP access may be re-activated later by the AMF with security mode control."
+   },
+   "FiveG.Nas.ueMapsFromEps": {
+    "digest": "598628475e3a3eb633ae",
+    "match": true,
+    "observable": true,
+    "why": "Outside the emergency null-algorithm case, the UE derives the mapped K'AMF and NAS keys, ties the received ngKSI and verifies the NAS MAC."
+   },
+   "FiveG.Nas.ueNullForEmergency": {
+    "digest": "abf189787c0f6a30ea72",
+    "match": true,
+    "observable": true,
+    "why": "With an emergency PDN connection and null algorithms in the container the UE creates a local K'AMF and takes the received KSI value."
+   },
+   "FiveG.Nas.ueRejectsBadMapping": {
+    "digest": "146568218c098f10ca69",
+    "match": true,
+    "observable": true,
+    "why": "If the NAS MAC of the S1 mode to N1 mode container fails, the UE discards its content and tells the lower layers it is invalid."
+   }
+  },
+  "missing": [
+   "No item objects when the AMF or the UE activates the new mapped context for a non-3GPP access in 5GMM-IDLE mode before the AMF sends or the UE receives the REGISTRATION ACCEPT message."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.3": {
+  "text": "d9d35f7b0a8b7b1b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.activatesForNon3gpp": {
+    "digest": "12e9df47dc076ff066aa",
+    "match": true,
+    "observable": true,
+    "why": "Bullet a): with the UE idle on non-3GPP access, the new context is activated there after the REGISTRATION ACCEPT is sent or received."
+   },
+   "FiveG.Nas.commandsOtherAccess": {
+    "digest": "bf3fdc07f22a32f480fe",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b): with the UE connected on non-3GPP access, the AMF sends a SECURITY MODE COMMAND there with the same ngKSI and KAMF derivation not required."
+   },
+   "FiveG.Nas.keepsConnectedNon3gppCounts": {
+    "digest": "b6e3c2745e178a5602ed",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b): without a new KAMF the NAS COUNTs of the non-3GPP access are not changed."
+   },
+   "FiveG.Nas.keepsNon3gppCounts": {
+    "digest": "2229251600f2b7958fcb",
+    "match": true,
+    "observable": true,
+    "why": "Bullet a): without a new KAMF the non-3GPP NAS COUNTs are not changed."
+   },
+   "FiveG.Nas.newKamfZeroesCounts": {
+    "digest": "92bcfe2916ea12b863a3",
+    "match": true,
+    "observable": true,
+    "why": "With a new KAMF the target AMF sets both NAS COUNTs of the new context to zero."
+   },
+   "FiveG.Nas.targetFillsContainer": {
+    "digest": "c9d2ae35945dbb867a1e",
+    "match": true,
+    "observable": true,
+    "why": "The target AMF puts the 8 LSBs of the downlink count, the new-KAMF indication, the current ngKSI, the MAC and the algorithms in the container, then increments the downlink count."
+   },
+   "FiveG.Nas.targetMayDerive": {
+    "digest": "81f0d41ca936bc324de1",
+    "match": true,
+    "observable": true,
+    "why": "The target AMF may derive a new 5G NAS security context during an N1 mode to N1 mode handover."
+   },
+   "FiveG.Nas.ueDerivesAtHandover": {
+    "digest": "3512be75a4fa07a13934",
+    "match": true,
+    "observable": true,
+    "why": "With a valid container the UE derives the new context, and sets both NAS COUNTs to zero when a new KAMF is indicated."
+   },
+   "FiveG.Nas.ueRejectsBadHandover": {
+    "digest": "12a62fb2036414b4b45a",
+    "match": true,
+    "observable": true,
+    "why": "Without a valid NAS COUNT or with a failed NAS MAC, the UE discards the Intra N1 mode container, keeps the current context and informs the lower layers."
+   },
+   "FiveG.Nas.zeroesConnectedNon3gpp": {
+    "digest": "08ed56509c032661e5d4",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b): with a new KAMF, AMF and UE set the non-3GPP NAS COUNTs to zero."
+   },
+   "FiveG.Nas.zeroesNon3gppCounts": {
+    "digest": "244ab658234811e57364",
+    "match": true,
+    "observable": true,
+    "why": "Bullet a): with a new KAMF indicated, AMF and UE also set the non-3GPP NAS COUNTs to zero."
+   }
+  },
+  "missing": [
+   "No item objects when the AMF or the UE activates the new 5G NAS security context for a non-3GPP access in 5GMM-IDLE mode before the AMF sends or the UE receives the REGISTRATION ACCEPT message."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.4": {
+  "text": "a911787738b11fe1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfMapsToEps": {
+    "digest": "d72910d3e9167dc20d2b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF prepares the mapped EPS context, derives K'ASME, puts the sequence number in the container, increments the downlink count, selects EPS algorithms, copies counts and sets the eKSI."
+   },
+   "FiveG.Nas.failedChangeDropsEps": {
+    "digest": "12d95b68277f318d63dc",
+    "match": true,
+    "observable": true,
+    "why": "If the connected-mode change to S1 mode fails, AMF and UE delete the new mapped EPS context."
+   },
+   "FiveG.Nas.ueMapsToEps": {
+    "digest": "9f4b23dd54bd696a7ceb",
+    "match": true,
+    "observable": true,
+    "why": "With a valid count the UE derives K'ASME from the received sequence number, copies the NAS COUNTs, sets the eKSI and derives the EPS NAS keys."
+   },
+   "FiveG.Nas.ueRejectsBadEpsCount": {
+    "digest": "d53a0275b9b2252d96fb",
+    "match": true,
+    "observable": true,
+    "why": "Without a valid NAS COUNT the UE discards the N1 mode to S1 mode container and informs the lower layers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.5": {
+  "text": "121b7c841a05a40a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfAnswersUnprotected": {
+    "digest": "e9d103c4e5842393dc65",
+    "match": true,
+    "observable": true,
+    "why": "For an unprotected REGISTRATION REQUEST after an idle change, the AMF maps or authenticates with N26 and non-null EPS algorithms, and otherwise authenticates."
+   },
+   "FiveG.Nas.amfChecksInitial": {
+    "digest": "44c431f3c07e9b3438e4",
+    "match": true,
+    "observable": true,
+    "why": "The AMF checks that the ngKSI of a protected initial message belongs to an available context and verifies its MAC."
+   },
+   "FiveG.Nas.amfCiphersAll": {
+    "digest": "eebfa6a0e3efe6d72b6f",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established the AMF sends every message except the SECURITY MODE COMMAND ciphered with the current context."
+   },
+   "FiveG.Nas.amfMayResecure": {
+    "digest": "a6d9462c2c2cf9ef16ec",
+    "match": true,
+    "observable": true,
+    "why": "After successful verification of a protected initial message the AMF may reply protected and ciphered or initiate security mode control."
+   },
+   "FiveG.Nas.amfProtectsAll": {
+    "digest": "609b9ee3cf0e9d976f78",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established the AMF integrity protects every message with the current context (the command uses the new one)."
+   },
+   "FiveG.Nas.amfResecuresFromS1": {
+    "digest": "4a18c0b91c7900a802ff",
+    "match": true,
+    "observable": true,
+    "why": "After successful ngKSI and MAC verification the AMF deletes the source MME's EPS context and replies protected or starts security mode control."
+   },
+   "FiveG.Nas.exchangeEnds": {
+    "digest": "3332dfc4cd7bc964feaf",
+    "match": true,
+    "observable": true,
+    "why": "The secure exchange ends after a connected change to S1 mode or when the NAS signalling connection is released."
+   },
+   "FiveG.Nas.exchangeOutlivesHandover": {
+    "digest": "269c5e8c4f38f08e29cc",
+    "match": true,
+    "observable": true,
+    "why": "The secure exchange of NAS messages shall be continued after an N1 mode to N1 mode handover."
+   },
+   "FiveG.Nas.freshContextByCommand": {
+    "digest": "ac244729a3204717701a",
+    "match": true,
+    "observable": true,
+    "why": "The freshly created context is taken into use by initiating a security mode control procedure."
+   },
+   "FiveG.Nas.idleRequestWithNative": {
+    "digest": "d21f358528623cc13e7f",
+    "match": true,
+    "observable": true,
+    "why": "At an idle change from S1 mode in single-registration mode the UE protects the REGISTRATION REQUEST with a valid native context and its ngKSI, or sends it unprotected without one."
+   },
+   "FiveG.Nas.initialWithCurrent": {
+    "digest": "527b246c85cadebb316a",
+    "match": true,
+    "observable": true,
+    "why": "An idle UE with a valid current context protects the initial NAS message with it, protects it further per 4.4.6 and includes its ngKSI."
+   },
+   "FiveG.Nas.multipleRegistrations": {
+    "digest": "a36bb284c8863f9b3cca",
+    "match": true,
+    "observable": true,
+    "why": "For multiple registrations AMF and UE follow 33.501 clause 6.3.2."
+   },
+   "FiveG.Nas.nativeMeansCommand": {
+    "digest": "a1437b8ee7991801de13",
+    "match": true,
+    "observable": true,
+    "why": "If the AMF decides to take the native context into use after the change from S1 mode, the security mode control procedure is performed."
+   },
+   "FiveG.Nas.requestWithMapped": {
+    "digest": "6ba634f7728856ecfea1",
+    "match": true,
+    "observable": true,
+    "why": "The REGISTRATION REQUEST after the connected change from S1 mode is integrity protected with the mapped context and handled per 4.4.6 and 5.5.1.3.2."
+   },
+   "FiveG.Nas.ueCiphersAll": {
+    "digest": "326c2849990d7e49e636",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established the UE ciphers every message not explicitly allowed unciphered."
+   },
+   "FiveG.Nas.ueProtectsAll": {
+    "digest": "bfcebcd5245c63331c36",
+    "match": true,
+    "observable": true,
+    "why": "Once a context is in use or secure exchange is established, the UE integrity protects its messages with the current context."
+   }
+  },
+  "missing": [
+   "No item objects when the AMF deletes the source MME's EPS security context or re-establishes the secure exchange with a protected reply although the ngKSI check or MAC verification of the initial NAS message failed."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.6": {
+  "text": "85a1b7204cb54b97",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.currentUntilCommand": {
+    "digest": "fb7d43bbeb9d7773c8f4",
+    "match": true,
+    "observable": true,
+    "why": "Until the security mode command, both sides keep protecting with the current context."
+   },
+   "FiveG.Nas.doesNotCipherCommand": {
+    "digest": "d246652bffa7a5d1b879",
+    "match": true,
+    "observable": true,
+    "why": "The SECURITY MODE COMMAND is sent unciphered."
+   },
+   "FiveG.Nas.protectsCommand": {
+    "digest": "2400a7e67fe4d282044c",
+    "match": true,
+    "observable": true,
+    "why": "The SECURITY MODE COMMAND is integrity protected with the new (or modified) context indicated by the ngKSI, header integrity protected with new context."
+   },
+   "FiveG.Nas.protectsComplete": {
+    "digest": "ccd8c46a55e514c42756",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.2.3, the UE sends the SECURITY MODE COMPLETE integrity protected and ciphered with the new (or modified) context and the matching header type."
+   },
+   "FiveG.Nas.reauthenticationProtected": {
+    "digest": "0a855722461e47f76b24",
+    "match": true,
+    "observable": true,
+    "why": "Messages of an AMF-initiated re-authentication are integrity protected and ciphered with the current context, if any."
+   },
+   "FiveG.Nas.replaysCapabilities": {
+    "digest": "03adf512b696122af3c4",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.2.2, the SECURITY MODE COMMAND carries the replayed UE security capabilities, the selected algorithms and the ngKSI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.1": {
+  "text": "61be6d6299b9755d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfMapsToEps": {
+    "digest": "d72910d3e9167dc20d2b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF increments the downlink count after creating the N1 mode to S1 mode container, with the rest of the mapped EPS preparation."
+   },
+   "FiveG.Nas.amfStoredCounts": {
+    "digest": "d634d1aee1780459cf89",
+    "match": true,
+    "observable": true,
+    "why": "The AMF stores the uplink count as the largest successfully checked one and the downlink count as the next to use."
+   },
+   "FiveG.Nas.countOf32Bits": {
+    "digest": "2a6594acc6c329d29aca",
+    "match": true,
+    "observable": true,
+    "why": "A NAS COUNT fed to the algorithms is padded to 32 bits with 8 zeros."
+   },
+   "FiveG.Nas.countsAfterS1Container": {
+    "digest": "6afbbd1e41b5a0d3bff5",
+    "match": true,
+    "observable": true,
+    "why": "The AMF increments the downlink count after creating the S1 mode to N1 mode container."
+   },
+   "FiveG.Nas.countsEachSent": {
+    "digest": "4ab355c5b258a73e5907",
+    "match": true,
+    "observable": true,
+    "why": "After each protected message the sender increments the sequence number, and the overflow counter on wrap, except for initial messages after an RRC failure."
+   },
+   "FiveG.Nas.estimatesFromSequence": {
+    "digest": "1dda5d6fc9a7d64edf3d",
+    "match": true,
+    "observable": true,
+    "why": "Outside a detected replay, the receiver takes the received sequence number and an estimated overflow counter to form the NAS COUNT for deciphering and verification."
+   },
+   "FiveG.Nas.estimatesHigherOtherwise": {
+    "digest": "1d9b34c4c58b86f84465",
+    "match": true,
+    "observable": true,
+    "why": "Unless the receiver can guarantee the message is new, it estimates the overflow counter so the count is higher than the stored one."
+   },
+   "FiveG.Nas.mappedCountsZero": {
+    "digest": "5bc27e80e5c5fdc27a46",
+    "match": true,
+    "observable": true,
+    "why": "A mapped context derived at a connected change from S1 mode has both NAS COUNTs set to zero by AMF and UE."
+   },
+   "FiveG.Nas.mayEstimateLower": {
+    "digest": "8ab391c31382d16ad46c",
+    "match": true,
+    "observable": true,
+    "why": "If the receiver can guarantee the message was not accepted before, it may estimate the count lower than the stored one."
+   },
+   "FiveG.Nas.newKamfZeroesCounts": {
+    "digest": "92bcfe2916ea12b863a3",
+    "match": true,
+    "observable": true,
+    "why": "With a new KAMF the AMF sets both NAS COUNTs to zero."
+   },
+   "FiveG.Nas.noCountAfterRrcFailure": {
+    "digest": "5176ca619bb8e3dbd140",
+    "match": true,
+    "observable": true,
+    "why": "After an RRC establishment failure the initial NAS message does not increase the NAS COUNT."
+   },
+   "FiveG.Nas.replayAsIn": {
+    "digest": "de4b8437d1ececc3290f",
+    "match": true,
+    "observable": true,
+    "why": "A message found to be a replay is handled as 4.4.3.2 says."
+   },
+   "FiveG.Nas.sendsSequenceNumber": {
+    "digest": "a898bd43128f473529ae",
+    "match": true,
+    "observable": true,
+    "why": "The sender includes the sequence number and uses its stored NAS COUNT as input to integrity protection and ciphering."
+   },
+   "FiveG.Nas.targetFillsContainer": {
+    "digest": "c9d2ae35945dbb867a1e",
+    "match": true,
+    "observable": true,
+    "why": "Bullets a) and b): the AMF signals the 8 LSBs of the downlink count in the Intra N1 mode container and then increments the downlink count."
+   },
+   "FiveG.Nas.twoCountsPerAccess": {
+    "digest": "8349a259b7a33263db1c",
+    "match": true,
+    "observable": true,
+    "why": "Each context has an uplink and a downlink NAS COUNT per access, made of a sequence number and an overflow counter."
+   },
+   "FiveG.Nas.ueDerivesAtHandover": {
+    "digest": "3512be75a4fa07a13934",
+    "match": true,
+    "observable": true,
+    "why": "Bullet b): the UE also sets both NAS COUNTs to zero when a new KAMF is derived."
+   },
+   "FiveG.Nas.ueStoredCounts": {
+    "digest": "25c4203214972c3a3094",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores the uplink count as the next value to use and the downlink count as the largest successfully checked one."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.2": {
+  "text": "006231457c4dd22b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.acceptsCountOnce": {
+    "digest": "38dba180839d265ff029",
+    "match": true,
+    "observable": true,
+    "why": "A NAS COUNT value is accepted at most once and only with a correct integrity check, except with 5G-IA0."
+   },
+   "FiveG.Nas.ueRejectsBadEpsCount": {
+    "digest": "d53a0275b9b2252d96fb",
+    "match": true,
+    "observable": true,
+    "why": "A N1 mode to S1 mode container without a valid NAS COUNT is discarded and reported invalid."
+   },
+   "FiveG.Nas.ueRejectsBadHandover": {
+    "digest": "12a62fb2036414b4b45a",
+    "match": true,
+    "observable": true,
+    "why": "A container without a valid NAS COUNT is discarded and reported invalid."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.3": {
+  "text": "c4ca4a1c564bedf9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.estimatesFromSequence": {
+    "digest": "1dda5d6fc9a7d64edf3d",
+    "match": true,
+    "observable": true,
+    "why": "The receiver forms the NAS COUNT from the received sequence number and an estimated overflow counter."
+   },
+   "FiveG.Nas.integrityCoversContainerAtHandover": {
+    "digest": "39d6df5712457cd635b2",
+    "match": true,
+    "observable": true,
+    "why": "For the Intra N1 mode container the integrity protection covers the value part from octet 7."
+   },
+   "FiveG.Nas.integrityCoversContainerFromS1": {
+    "digest": "d1f29b12ddff76ca840a",
+    "match": true,
+    "observable": true,
+    "why": "For the S1 mode to N1 mode container the integrity protection covers the value part from octet 7."
+   },
+   "FiveG.Nas.integrityCoversMessage": {
+    "digest": "b09b6669c54014bc25a2",
+    "match": true,
+    "observable": true,
+    "why": "For a SECURITY PROTECTED 5GS NAS MESSAGE the MAC covers octets 7 to n."
+   },
+   "FiveG.Nas.sendsSequenceNumber": {
+    "digest": "a898bd43128f473529ae",
+    "match": true,
+    "observable": true,
+    "why": "The sender uses its stored NAS COUNT as input to integrity protection and ciphering."
+   },
+   "FiveG.Nas.ueRejectsBadHandover": {
+    "digest": "12a62fb2036414b4b45a",
+    "match": true,
+    "observable": true,
+    "why": "A container whose NAS MAC fails is discarded, the current context kept and the lower layers informed."
+   },
+   "FiveG.Nas.ueRejectsBadMapping": {
+    "digest": "146568218c098f10ca69",
+    "match": true,
+    "observable": true,
+    "why": "A S1 mode to N1 mode container whose NAS MAC fails is discarded and reported invalid."
+   },
+   "FiveG.Nas.updatesAfterCheck": {
+    "digest": "0ebbacbab20141695387",
+    "match": false,
+    "observable": true,
+    "why": "The stored NAS COUNT is updated only after successful integrity validation, but this item demands the update for any integrity protected message, including one that fails the check."
+   }
+  },
+  "missing": [
+   "The receiver updates its stored NAS COUNT with the estimated NAS COUNT only after successful integrity validation (item 103 leaves out the success condition and is rejected)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.4": {
+  "text": "c01c727870ae8e72",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.estimatesFromSequence": {
+    "digest": "1dda5d6fc9a7d64edf3d",
+    "match": true,
+    "observable": true,
+    "why": "The receiver forms the NAS COUNT for deciphering from the received sequence number and an estimated overflow counter."
+   },
+   "FiveG.Nas.keyStreamOfInitial": {
+    "digest": "31cfcf443a52abd59e57",
+    "match": true,
+    "observable": true,
+    "why": "For initial message protection the key stream length is that of the NAS message container value, or of the CIoT small data container value."
+   },
+   "FiveG.Nas.keyStreamOfOthers": {
+    "digest": "80d5b0fda363b551d78b",
+    "match": true,
+    "observable": true,
+    "why": "For a ciphered non-initial message the key stream length is that of the plain NAS message from octet 8."
+   },
+   "FiveG.Nas.sendsSequenceNumber": {
+    "digest": "a898bd43128f473529ae",
+    "match": true,
+    "observable": true,
+    "why": "The sender uses its stored NAS COUNT as input to the ciphering algorithm."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.5": {
+  "text": "7c220261c134edde",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.activatesOrAuthenticatesNearWrap": {
+    "digest": "f57adeff53d52903d6f9",
+    "match": true,
+    "observable": true,
+    "why": "With a non-current native context of low counts, the AMF activates it or starts a new primary authentication."
+   },
+   "FiveG.Nas.amfCalmWithNullIntegrity": {
+    "digest": "1ce1ef6a2997afb65452",
+    "match": true,
+    "observable": true,
+    "why": "With 5G-IA0 the AMF neither initiates primary authentication nor releases the connection at wrap around."
+   },
+   "FiveG.Nas.authenticatesNearWrap": {
+    "digest": "a536275abb829457af86",
+    "match": true,
+    "observable": true,
+    "why": "Without a non-current native context of low counts, the AMF initiates a new primary authentication."
+   },
+   "FiveG.Nas.deletesKsiAtWrap": {
+    "digest": "a1eeb1068b4d60a865e4",
+    "match": true,
+    "observable": true,
+    "why": "Without 5G-IA0, the UE deletes the ngKSI of the current context before its next uplink message."
+   },
+   "FiveG.Nas.doesNotSendAtWrap": {
+    "digest": "5719d8d810d163227442",
+    "match": true,
+    "observable": true,
+    "why": "Without 5G-IA0, at wrap around the node releases the connection instead of sending its message."
+   },
+   "FiveG.Nas.releasesAtWrap": {
+    "digest": "cf42e6018beb57f76d9d",
+    "match": true,
+    "observable": true,
+    "why": "Without 5G-IA0, at wrap around without a new KAMF the node in need of sending releases the NAS signalling connection."
+   },
+   "FiveG.Nas.ueCalmWithNullIntegrity": {
+    "digest": "1cc47815301ef1318ed2",
+    "match": true,
+    "observable": true,
+    "why": "With 5G-IA0 the UE shall not perform a local release at wrap around."
+   },
+   "FiveG.Nas.wrapsWithNullIntegrity": {
+    "digest": "97c6135992bc4fcd808f",
+    "match": true,
+    "observable": true,
+    "why": "With 5G-IA0, UE and AMF allow the wrap around and keep the current context."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.4.1": {
+  "text": "98b2d7c910f11d80",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfProtectsAll": {
+    "digest": "609b9ee3cf0e9d976f78",
+    "match": true,
+    "observable": true,
+    "why": "For the network, integrity protection is mandatory once secure exchange is established."
+   },
+   "FiveG.Nas.ciphersBeforeMac": {
+    "digest": "205a69be59dd753f62e8",
+    "match": true,
+    "observable": true,
+    "why": "A message sent ciphered is ciphered first and the MAC computed over it and the sequence number; otherwise the MAC is over the plain message."
+   },
+   "FiveG.Nas.headerWhateverAlgorithm": {
+    "digest": "e17294f7f30583b2d26a",
+    "match": true,
+    "observable": true,
+    "why": "Header types follow the same rules whether 5G-IA0 or 5G-EA0 is used."
+   },
+   "FiveG.Nas.noProtectionOf5gsmAlone": {
+    "digest": "af7fae8b14b6e2059ebc",
+    "match": true,
+    "observable": true,
+    "why": "A piggybacked 5GSM message has no own sequence number or MAC, so it is not protected apart from its 5GMM message."
+   },
+   "FiveG.Nas.nullCountsAsProtection": {
+    "digest": "1240c64056a47b4001c4",
+    "match": true,
+    "observable": true,
+    "why": "With 5G-IA0 (5G-EA0) a message whose header indicates integrity protection (ciphering) is regarded as such."
+   },
+   "FiveG.Nas.nullIntegrityOnlyFor": {
+    "digest": "be85e6f2f3fbe4367e88",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must not select 5G-IA0 outside the four allowed cases."
+   },
+   "FiveG.Nas.ueProtectsAll": {
+    "digest": "bfcebcd5245c63331c36",
+    "match": true,
+    "observable": true,
+    "why": "For the UE, integrity protection is mandatory once a valid context exists and has been taken into use."
+   }
+  },
+  "missing": [
+   "No item objects when the UE uses a current 5G NAS security context with 5G-IA0 outside the four allowed cases; item 129 covers only the AMF's selection."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.4.2": {
+  "text": "6a899caa9a67e625",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.discardsFailedOnceSecure": {
+    "digest": "60283f9689a22b28b375",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established, messages failing the integrity check or received unprotected are discarded."
+   },
+   "FiveG.Nas.failedCommandAsIn": {
+    "digest": "262da4a9fc85759fbaa5",
+    "match": true,
+    "observable": true,
+    "why": "A SECURITY MODE COMMAND failing the integrity check is handled as 5.4.2.5 says."
+   },
+   "FiveG.Nas.noProtectionOf5gsmAlone": {
+    "digest": "af7fae8b14b6e2059ebc",
+    "match": true,
+    "observable": true,
+    "why": "Integrity protection is never applied directly to 5GSM messages."
+   },
+   "FiveG.Nas.onlyCheckedOnceSecure": {
+    "digest": "f393af94cb0d2e88bad6",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established, unprotected messages must not be processed."
+   },
+   "FiveG.Nas.ueWaitsForSecurity": {
+    "digest": "85e3295ea5b8d3b3635b",
+    "match": true,
+    "observable": true,
+    "why": "Before secure exchange, the UE processes or forwards only the listed messages."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.4.3": {
+  "text": "7b540fa3fd9c9186",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfProcessesDespiteMac": {
+    "digest": "421e0dee3488a2c23d63",
+    "match": true,
+    "observable": true,
+    "why": "With a current context but before secure exchange, the AMF processes the listed messages even if the MAC fails."
+   },
+   "FiveG.Nas.amfWaitsForSecurity": {
+    "digest": "45fb6b65cc9a05b43277",
+    "match": true,
+    "observable": true,
+    "why": "Before secure exchange, the AMF processes or forwards only the listed messages."
+   },
+   "FiveG.Nas.asksForRetransmission": {
+    "digest": "c9d3f6a0f693bb0c1d1a",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.2.2, the SECURITY MODE COMMAND carries RINMR when the registration, deregistration or emergency service request failed the check (or could not be deciphered), and the horizontal derivation parameter when deriving horizontally."
+   },
+   "FiveG.Nas.authenticatesFailedRegistration": {
+    "digest": "c98bd2b5c45e04021b19",
+    "match": true,
+    "observable": true,
+    "why": "A failed non-emergency initial registration makes the AMF authenticate first and initiate security mode control."
+   },
+   "FiveG.Nas.authenticatesFailedUpdate": {
+    "digest": "84ab7444f9d360bcae84",
+    "match": true,
+    "observable": true,
+    "why": "A failed mobility update without a verified EPS container and with only non-emergency sessions makes the AMF trigger primary authentication."
+   },
+   "FiveG.Nas.discardsFailedOnceSecure": {
+    "digest": "60283f9689a22b28b375",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established, the AMF discards messages failing the check or received unprotected."
+   },
+   "FiveG.Nas.emergencyRegistrationAsIn": {
+    "digest": "49ea09fbf7746ee5776e",
+    "match": true,
+    "observable": true,
+    "why": "Failed emergency registrations and updates with an emergency PDU session are handled per the referenced clauses."
+   },
+   "FiveG.Nas.keepsContextsAfterFailedAuthentication": {
+    "digest": "0d095782b4fe5eb8610c",
+    "match": true,
+    "observable": true,
+    "why": "If the authentication after a failed registration request is not successful, the AMF keeps the 5GMM and security contexts unchanged."
+   },
+   "FiveG.Nas.keepsOnlyEmergencySession": {
+    "digest": "c097bd2205bf5be23cba",
+    "match": true,
+    "observable": true,
+    "why": "After the service request completes, the network locally releases all non-emergency PDU sessions."
+   },
+   "FiveG.Nas.mayIgnoreDeregistration": {
+    "digest": "056117007d40e9ee39c3",
+    "match": true,
+    "observable": true,
+    "why": "A failed switch-off deregistration, or one the AMF does not authenticate, may be ignored with the UE kept registered."
+   },
+   "FiveG.Nas.mayMapFailedUpdate": {
+    "digest": "a0dfe7440bf02b970df1",
+    "match": true,
+    "observable": true,
+    "why": "After a failed mobility update with an EPS container verified by the MME, the AMF may create a mapped context and start security mode control."
+   },
+   "FiveG.Nas.maySkipAuthenticationForEmergency": {
+    "digest": "6aea82e8ced36004a34f",
+    "match": true,
+    "observable": true,
+    "why": "For a UE with an emergency PDU session the AMF may skip authentication and go to security mode control."
+   },
+   "FiveG.Nas.noProtectionOf5gsmAlone": {
+    "digest": "af7fae8b14b6e2059ebc",
+    "match": true,
+    "observable": true,
+    "why": "Integrity protection is never applied directly to 5GSM messages."
+   },
+   "FiveG.Nas.onlyCheckedOnceSecure": {
+    "digest": "f393af94cb0d2e88bad6",
+    "match": true,
+    "observable": true,
+    "why": "Once secure exchange is established, unprotected messages must not be processed."
+   },
+   "FiveG.Nas.rejectsFailedService": {
+    "digest": "55f00ab776cacdc4b32b",
+    "match": true,
+    "observable": true,
+    "why": "A failed service request with only non-emergency sessions is rejected with cause #9 and contexts kept."
+   },
+   "FiveG.Nas.securesFailedUpdate": {
+    "digest": "cb22b073e9840dd05493",
+    "match": true,
+    "observable": true,
+    "why": "After a failed mobility update without an emergency PDU session, the AMF also initiates security mode control."
+   },
+   "FiveG.Nas.shouldAuthenticateDeregistration": {
+    "digest": "3de0e8679d9bcac684e7",
+    "match": true,
+    "observable": true,
+    "why": "A failed non-switch-off deregistration request should be authenticated first when the AMF can."
+   },
+   "FiveG.Nas.spareEmergencySession": {
+    "digest": "a2df488b4f555d575064",
+    "match": true,
+    "observable": true,
+    "why": "After the service request completes, the emergency PDU session shall not be released."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.5": {
+  "text": "433ad8e263d01cf9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfCiphersAll": {
+    "digest": "eebfa6a0e3efe6d72b6f",
+    "match": true,
+    "observable": true,
+    "why": "From the secure exchange on, the AMF sends all messages except the SECURITY MODE COMMAND ciphered."
+   },
+   "FiveG.Nas.ciphersPlainPart": {
+    "digest": "fccfdaf924e1100ab0fa",
+    "match": true,
+    "observable": true,
+    "why": "A non-initial message to be ciphered has octet 8 onward ciphered with the current algorithm."
+   },
+   "FiveG.Nas.discardsUnciphered": {
+    "digest": "b9c5775d37926c04860d",
+    "match": true,
+    "observable": true,
+    "why": "Once encryption has started, the receiver discards unciphered messages that should have been ciphered."
+   },
+   "FiveG.Nas.doesNotCipherCommand": {
+    "digest": "d246652bffa7a5d1b879",
+    "match": true,
+    "observable": true,
+    "why": "Except for the SECURITY MODE COMMAND the AMF ciphers, so the command itself is sent unciphered."
+   },
+   "FiveG.Nas.headerWhateverAlgorithm": {
+    "digest": "e17294f7f30583b2d26a",
+    "match": true,
+    "observable": true,
+    "why": "Header types follow the same rules whatever ciphering algorithm is indicated."
+   },
+   "FiveG.Nas.initialAsIn446": {
+    "digest": "9149071f71ba99d2f82d",
+    "match": true,
+    "observable": true,
+    "why": "On a new N1 NAS signalling connection the UE protects the initial message as 4.4.6 says."
+   },
+   "FiveG.Nas.noProtectionOf5gsmAlone": {
+    "digest": "af7fae8b14b6e2059ebc",
+    "match": true,
+    "observable": true,
+    "why": "Ciphering is never applied directly to 5GSM messages."
+   },
+   "FiveG.Nas.nullCipheringWhenOff": {
+    "digest": "e65cebb971f0017ebcfd",
+    "match": true,
+    "observable": true,
+    "why": "When configured without ciphering, the AMF indicates 5G-EA0 for all UEs."
+   },
+   "FiveG.Nas.nullCountsAsProtection": {
+    "digest": "1240c64056a47b4001c4",
+    "match": true,
+    "observable": true,
+    "why": "With 5G-EA0, messages whose header indicates ciphering are regarded as ciphered."
+   },
+   "FiveG.Nas.startsCipheringWithExchange": {
+    "digest": "12e91614cea3514baf7a",
+    "match": true,
+    "observable": true,
+    "why": "UE and AMF start ciphering and deciphering when the secure exchange is established."
+   },
+   "FiveG.Nas.ueCiphersAll": {
+    "digest": "326c2849990d7e49e636",
+    "match": true,
+    "observable": true,
+    "why": "From the secure exchange on, the UE sends all messages ciphered unless explicitly defined otherwise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.6": {
+  "text": "24341ed97c4b1abe",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.amfOpensContainer": {
+    "digest": "06b80cdd2972b931e2aa",
+    "match": true,
+    "observable": true,
+    "why": "The AMF deciphers the NAS message container (or CIoT small data container) and takes the inner message as the initial message for registration, deregistration and service requests."
+   },
+   "FiveG.Nas.cleartextWithoutContext": {
+    "digest": "2c23322781794ee2e025",
+    "match": true,
+    "observable": true,
+    "why": "Without a valid context the REGISTRATION REQUEST has cleartext IEs only, as does an initial message after selecting another PLMN with 5G-EA0."
+   },
+   "FiveG.Nas.containerCarriesNonCleartext": {
+    "digest": "fd4a0e00477046b973b2",
+    "match": true,
+    "observable": true,
+    "why": "With a valid context and non-cleartext IEs to send, the UE puts the message or IEs in the container, ciphers its value and sends it with the cleartext IEs."
+   },
+   "FiveG.Nas.headerWithContainer": {
+    "digest": "7e0e0a4cc71e344dc27f",
+    "match": true,
+    "observable": true,
+    "why": "An initial message with a NAS message container IE has the security header type integrity protected."
+   },
+   "FiveG.Nas.noContainerWithoutNeed": {
+    "digest": "76d7d85e80798cfe168f",
+    "match": true,
+    "observable": true,
+    "why": "With a valid context and no non-cleartext IEs, the initial message is sent without the containers."
+   },
+   "FiveG.Nas.nullCipheringNewPlmnDeletes": {
+    "digest": "b56d2856035c3ed4d77c",
+    "match": true,
+    "observable": true,
+    "why": "With 5G-EA0, selecting a non-registered, non-equivalent PLMN without the other access kept on it makes the UE delete the context."
+   },
+   "FiveG.Nas.returnsRequest": {
+    "digest": "520d9e6d4def1e1ff82d",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.2.3, the SECURITY MODE COMPLETE carries the entire initial message when RINMR is set or when the registration was sent without a valid context."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.7": {
+  "text": "dde7fe9dafe2af57",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.homeProtectsContainers": {
+    "digest": "4ba2f73eb990e99b44c2",
+    "match": true,
+    "observable": true,
+    "why": "SOR and UPU containers provided to the UE are integrity protected by the HPLMN or subscribed SNPN."
+   },
+   "FiveG.Nas.ueMacsContainers": {
+    "digest": "2d15544f0140e8cfb973",
+    "match": true,
+    "observable": true,
+    "why": "The UE generates the SoR-MAC-IUE or UPU-MAC-IUE of the SOR or UPU containers it provides."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.1": {
+  "text": "a90e2d3246ac6ede",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.checksAccess": {
+    "digest": "fb4acee66fb4a708e7cd",
+    "match": true,
+    "observable": true,
+    "why": "Access control checks are performed in idle mode and for connected-mode events 1) to 9), not for IAB, relay or NCR-MT, excepted attempts, or event 9) with stored operator definitions."
+   },
+   "FiveG.Nas.mapsAttempt": {
+    "digest": "48479b370148e3942d33",
+    "match": true,
+    "observable": true,
+    "why": "The NAS follows 4.5.2 or 4.5.2A, with 4.5.3, depending on SNPN access operation mode."
+   },
+   "FiveG.Nas.proceedsUnchecked": {
+    "digest": "f82cf4a44f7513ebd787",
+    "match": true,
+    "observable": true,
+    "why": "Attempts proceeding without access control checks get the RRC cause of 4.5.6 and the initial NAS message procedure is started."
+   },
+   "FiveG.Nas.skipsCheck": {
+    "digest": "14cab0aa3b4fa94a39b9",
+    "match": true,
+    "observable": true,
+    "why": "IAB-node, relay and NCR-MT UEs, excepted attempts and event 9) with stored operator definitions skip the access control checks."
+   }
+  },
+  "missing": [
+   "The UE provides the applicable access identities to the lower layers for access attempts that the lower layers identify in 5GMM-CONNECTED mode with RRC inactive indication.",
+   "No item objects when the UE performs access control checks in 5GMM-CONNECTED mode for an event outside the listed ones (for example a 5GMM specific procedure such as a registration after handover)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.2": {
+  "text": "0ef266b962b88e1f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.categoryByTable": {
+    "digest": "df6935788d5736ca4b5a",
+    "match": true,
+    "observable": true,
+    "why": "The UE associates the attempt with the category of the lowest matching rule of table 4.5.2.2."
+   },
+   "FiveG.Nas.categoryForCause": {
+    "digest": "5f1383ca1ca87d4465ef",
+    "match": true,
+    "observable": true,
+    "why": "The RRC cause uses the determined category, the standardized one of an operator definition (or 7), or the second category for category 1."
+   },
+   "FiveG.Nas.identityApplies": {
+    "digest": "90e49e0e7b711adc2bad",
+    "match": true,
+    "observable": true,
+    "why": "The access identities apply as table 4.5.2.1 (and 4.5.2A.1 in SNPN mode) and its rules say, with identity 0 when none applies."
+   },
+   "FiveG.Nas.identityDoesNotApply": {
+    "digest": "b45ab6e8da4182bac0c1",
+    "match": true,
+    "observable": true,
+    "why": "An access identity whose conditions do not hold must not be considered applicable."
+   },
+   "FiveG.Nas.lowPriorityIgnored": {
+    "digest": "747587134d289b79df80",
+    "match": true,
+    "observable": true,
+    "why": "A UE configured for NAS signalling low priority in S1 mode ignores it in N1 mode."
+   },
+   "FiveG.Nas.mapsAttempt": {
+    "digest": "48479b370148e3942d33",
+    "match": true,
+    "observable": true,
+    "why": "The NAS follows 4.5.2 for UEs not in SNPN access operation mode."
+   },
+   "FiveG.Nas.secondCategory": {
+    "digest": "1220eb9456484364fc6d",
+    "match": true,
+    "observable": true,
+    "why": "With category 1 the UE determines a second category from 3 to 7 by the lowest matching rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.2A": {
+  "text": "b29e5448b5a9e9b1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.categoryByTable": {
+    "digest": "df6935788d5736ca4b5a",
+    "match": true,
+    "observable": true,
+    "why": "The category is taken from the lowest matching rule of the mapping table."
+   },
+   "FiveG.Nas.categoryForCause": {
+    "digest": "5f1383ca1ca87d4465ef",
+    "match": true,
+    "observable": true,
+    "why": "The RRC cause uses the determined category or the second category for category 1."
+   },
+   "FiveG.Nas.identityApplies": {
+    "digest": "90e49e0e7b711adc2bad",
+    "match": true,
+    "observable": true,
+    "why": "In SNPN mode access identities apply as table 4.5.2A.1 and its rules say."
+   },
+   "FiveG.Nas.identityDoesNotApply": {
+    "digest": "b45ab6e8da4182bac0c1",
+    "match": true,
+    "observable": true,
+    "why": "In SNPN mode, identities whose conditions of table 4.5.2A.1 do not hold, and identity 3, are not applicable."
+   },
+   "FiveG.Nas.mapsAttempt": {
+    "digest": "48479b370148e3942d33",
+    "match": true,
+    "observable": true,
+    "why": "The NAS follows 4.5.2A for UEs in SNPN access operation mode."
+   },
+   "FiveG.Nas.secondCategory": {
+    "digest": "1220eb9456484364fc6d",
+    "match": true,
+    "observable": true,
+    "why": "In SNPN mode a category 1 attempt also gets a second category from 3 to 7."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.3": {
+  "text": "b50dba3e63883044",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.categoryByTable": {
+    "digest": "df6935788d5736ca4b5a",
+    "match": true,
+    "observable": true,
+    "why": "The category is taken from table 4.5.2.2, with operator categories of rule 3."
+   },
+   "FiveG.Nas.categoryForCause": {
+    "digest": "5f1383ca1ca87d4465ef",
+    "match": true,
+    "observable": true,
+    "why": "Without a known standardized category in the operator definition, the UE uses category 7 for the RRC cause."
+   },
+   "FiveG.Nas.checksAccess": {
+    "digest": "fb4acee66fb4a708e7cd",
+    "match": true,
+    "observable": true,
+    "why": "With stored operator definitions, connected-mode checks are done only for events 1) to 8)."
+   },
+   "FiveG.Nas.deletesOutdated": {
+    "digest": "7e00f95ca3e06627f8ca",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.4.3, the listed IEs of the CONFIGURATION UPDATE COMMAND make the UE delete the corresponding stored information."
+   },
+   "FiveG.Nas.keepsDefinitionsWhenOff": {
+    "digest": "bbc495904e767accf2e8",
+    "match": true,
+    "observable": true,
+    "why": "When switched off, the UE keeps the operator-defined access category definitions."
+   },
+   "FiveG.Nas.keepsWithoutIe": {
+    "digest": "bcea186f0ac8522aa485",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.4.3, without the Operator-defined access category definitions IE (or the utilization IE) the UE must not delete the stored information."
+   },
+   "FiveG.Nas.shouldKeepOldDefinitions": {
+    "digest": "4971d763ba2d9ee49dd6",
+    "match": true,
+    "observable": true,
+    "why": "On selecting a non-equivalent PLMN or SNPN the UE should keep the previous operator-defined definitions."
+   },
+   "FiveG.Nas.skipsCheck": {
+    "digest": "14cab0aa3b4fa94a39b9",
+    "match": true,
+    "observable": true,
+    "why": "IAB, relay and NCR-MT UEs, excepted attempts and event 9) with stored operator definitions skip the checks."
+   },
+   "FiveG.Nas.standardizedForSpecific": {
+    "digest": "46e43827e30c2e4554bf",
+    "match": true,
+    "observable": true,
+    "why": "An idle-to-connected transition for a 5GMM specific procedure skips the operator-defined definitions."
+   },
+   "FiveG.Nas.stopsOldDefinitions": {
+    "digest": "1f2f8342f4bccbbe4914",
+    "match": true,
+    "observable": true,
+    "why": "On selecting a non-equivalent PLMN or SNPN the UE stops using the operator-defined definitions of the previous one."
+   },
+   "FiveG.Nas.storesReceived": {
+    "digest": "8b3b3b9075305945f68f",
+    "match": true,
+    "observable": true,
+    "why": "With 5.4.4.3, the listed IEs of the CONFIGURATION UPDATE COMMAND make the UE store the received information."
+   }
+  },
+  "missing": [
+   "The UE handles operator-defined access category definitions received at registration as clauses 5.5.1.2.4 and 5.5.1.3.4 say; the accepted items cover only the CONFIGURATION UPDATE COMMAND of clause 5.4.4.3."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.4.1": {
+  "text": "24a80e6f528e5437",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.alleviationMayRetry": {
+    "digest": "6650c1a2ffc8e4a43c64",
+    "match": true,
+    "observable": true,
+    "why": "After alleviation, the NAS may initiate the initial NAS message (idle) or the transport or service request (connected) if still needed."
+   },
+   "FiveG.Nas.alleviationTold": {
+    "digest": "59ab6e3a9e2d5ab17adc",
+    "match": true,
+    "observable": true,
+    "why": "In the otherwise cases (and emergency), the NAS notifies the upper layers when barring is alleviated."
+   },
+   "FiveG.Nas.allowedGoesOn": {
+    "digest": "35deb98fa65d47519932",
+    "match": true,
+    "observable": true,
+    "why": "If allowed, the NAS starts the initial NAS message in idle mode, and in connected mode notifies, transports, requests service or allows the packet per event."
+   },
+   "FiveG.Nas.barredHolds": {
+    "digest": "ac389c3c2e53706a86d2",
+    "match": true,
+    "observable": true,
+    "why": "When barred, the NAS does not start the initial message, transport or service request, and the packet is not allowed."
+   },
+   "FiveG.Nas.barredMayMove": {
+    "digest": "59c265f8cabbcaf3b29d",
+    "match": true,
+    "observable": true,
+    "why": "When barred, a voice-centric single-registration UE may select E-UTRA, and a dual-registration UE may proceed in S1 mode, for IMS."
+   },
+   "FiveG.Nas.barredTold": {
+    "digest": "cecfca2821b4e1e6be8e",
+    "match": true,
+    "observable": true,
+    "why": "When barred, in the otherwise cases (and for emergency), the NAS notifies the upper layers that the attempt is barred."
+   },
+   "FiveG.Nas.givesForBarring": {
+    "digest": "f8a56dc383ff22c1094c",
+    "match": true,
+    "observable": true,
+    "why": "The NAS provides the access identities and category to the lower layers for access control checking in idle and for events 1) to 8) in connected mode."
+   },
+   "FiveG.Nas.indicatesPending": {
+    "digest": "736a22b1c7c51452ccb4",
+    "match": true,
+    "observable": true,
+    "why": "The UE indicates every PDU session with pending uplink data in the REGISTRATION REQUEST, SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST."
+   },
+   "FiveG.Nas.mapsAttempt": {
+    "digest": "48479b370148e3942d33",
+    "match": true,
+    "observable": true,
+    "why": "The NAS categorizes per 4.5.2 or 4.5.2A with 4.5.3."
+   },
+   "FiveG.Nas.mayGiveRrcCause": {
+    "digest": "8b78327f06e33cbd106f",
+    "match": true,
+    "observable": true,
+    "why": "The NAS can provide the RRC establishment cause to the lower layers with the request."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.4.2": {
+  "text": "3064b9c32822a13b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.alleviationMayRetry": {
+    "digest": "6650c1a2ffc8e4a43c64",
+    "match": true,
+    "observable": true,
+    "why": "After alleviation the NAS may initiate the transport or service request if still needed."
+   },
+   "FiveG.Nas.alleviationTold": {
+    "digest": "59ab6e3a9e2d5ab17adc",
+    "match": true,
+    "observable": true,
+    "why": "Upon alleviation, the NAS notifies the upper layers, or considers the barring alleviated for a suspended data packet."
+   },
+   "FiveG.Nas.allowedGoesOn": {
+    "digest": "35deb98fa65d47519932",
+    "match": true,
+    "observable": true,
+    "why": "If allowed in connected mode, the NAS notifies the upper layers or initiates the transport, service request or packet per event."
+   },
+   "FiveG.Nas.barredHolds": {
+    "digest": "ac389c3c2e53706a86d2",
+    "match": true,
+    "observable": true,
+    "why": "When barred in connected mode the NAS does not start the transport or service request and the packet is not allowed."
+   },
+   "FiveG.Nas.barredMayMove": {
+    "digest": "59c265f8cabbcaf3b29d",
+    "match": true,
+    "observable": true,
+    "why": "When barred in connected mode, a dual-registration UE may proceed in S1 mode for IMS."
+   },
+   "FiveG.Nas.barredTold": {
+    "digest": "cecfca2821b4e1e6be8e",
+    "match": true,
+    "observable": true,
+    "why": "When barred in connected mode, outside dual-registration, the NAS notifies the upper layers for IMS events."
+   },
+   "FiveG.Nas.givesForBarring": {
+    "digest": "f8a56dc383ff22c1094c",
+    "match": true,
+    "observable": true,
+    "why": "In connected mode the NAS provides identities and category for events 1) to 8)."
+   },
+   "FiveG.Nas.indicatesPending": {
+    "digest": "736a22b1c7c51452ccb4",
+    "match": true,
+    "observable": true,
+    "why": "Pending uplink data PDU sessions are indicated in the Uplink data status IE regardless of the barring category."
+   },
+   "FiveG.Nas.mapsAttempt": {
+    "digest": "48479b370148e3942d33",
+    "match": true,
+    "observable": true,
+    "why": "The NAS categorizes per 4.5.2 or 4.5.2A with 4.5.3."
+   },
+   "FiveG.Nas.mayGiveRrcCause": {
+    "digest": "8b78327f06e33cbd106f",
+    "match": true,
+    "observable": true,
+    "why": "The NAS can provide the RRC establishment cause to the lower layers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.5": {
+  "text": "f0e19f1079590fa3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.broadBarringMayMove": {
+    "digest": "5f72b53e57c205034c82",
+    "match": true,
+    "observable": true,
+    "why": "When barring applies to all categories but 0 (and 2), with voice/video, SMSoIP or IMS registration ongoing, the UE may select E-UTRA or proceed in S1 mode."
+   },
+   "FiveG.Nas.mapsDuringService": {
+    "digest": "7ead64073eb0115ef91c",
+    "match": true,
+    "observable": true,
+    "why": "While a service is ongoing, related attempts and recovery are mapped to the service's category in the stated order of precedence."
+   },
+   "FiveG.Nas.proceedsUnchecked": {
+    "digest": "f82cf4a44f7513ebd787",
+    "match": true,
+    "observable": true,
+    "why": "Excepted attempts (recovery, fallback, ongoing services that passed control) get the RRC cause of 4.5.6 and the initial message procedure is started."
+   },
+   "FiveG.Nas.skipsCheck": {
+    "digest": "14cab0aa3b4fa94a39b9",
+    "match": true,
+    "observable": true,
+    "why": "Excepted attempts skip the access control checks."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.5.6": {
+  "text": "c8d2fc74792cef38",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.categoryForCause": {
+    "digest": "5f1383ca1ca87d4465ef",
+    "match": true,
+    "observable": true,
+    "why": "For an operator-defined category the RRC cause uses the standardized category of its definition."
+   },
+   "FiveG.Nas.causeByTable": {
+    "digest": "5972186b1ea32737d8a1",
+    "match": true,
+    "observable": true,
+    "why": "The RRC establishment cause follows tables 4.5.6.1 and 4.5.6.2 by access identities, category and the lowest rule."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

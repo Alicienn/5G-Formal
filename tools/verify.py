@@ -116,6 +116,7 @@ def load (f : String) : IO (List Event) := do
     | [n, t, p, s, d, h, c] => some <| if p == "inside" then .inside n.toNat! t.toNat! s d (bytes h.toList) else
         .packet ⟨n.toNat!, t.toNat!, p, s, d, bytes h.toList, if c == "-" then none else some (bytes c.toList)⟩
     | _ => none
+-- the parts --
 def main (files : List String) : IO Unit := do
   for f in files do
     let ps ← load f
@@ -123,17 +124,20 @@ def main (files : List String) : IO Unit := do
 """
 
 
-def lean_run(root, mods, body, args):
+def lean_run(root, mods, body, args, parts=""):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
-        f = Path(t) / "Run.lean"; f.write_text("".join(f"import {m}\n" for m in mods) + RUNNER + body, encoding="utf-8"); return run(root, "lake", "env", "lean", "--run", f, *args).splitlines()
+        f = Path(t) / "Run.lean"; f.write_text("".join(f"import {m}\n" for m in mods) + RUNNER.replace("-- the parts --", parts) + body, encoding="utf-8"); return run(root, "lake", "env", "lean", "--run", f, *args).splitlines()
 
 
 def judge(root, mods, rules, caps):
     """{rule: {capture: [how many packets respect it, which packets break it]}}"""
     if not rules or not caps: return {}
     out = {r: {} for r in rules}
-    parts = [rules[i:i + 100] for i in range(0, len(rules), 100)]                      # Lean cannot compile one block of several hundred lines
-    for line in sum(side_by_side(lambda part: lean_run(root, mods, "".join(f'    show_ "{r}" ({r}.watch.judge ps)\n' for r in part), [p for p, _ in caps.values()]), parts), []):
+    parts = [rules[i:i + 500] for i in range(0, len(rules), 500)]
+    table = lambda part: "\n".join(f"@[noinline] def part{i} (ps : List Event) := {r}.watch.judge ps" for i, r in enumerate(part)) + \
+        "\ndef table : List (String × (List Event → List (Nat × Bool))) := [" + ", ".join(f'("{r}", part{i})' for i, r in enumerate(part)) + "]"
+    # one block that names a hundred watches is too deep for Lean's compiler: a table and a loop are not
+    for line in sum(side_by_side(lambda part: lean_run(root, mods, "    for (r, g) in table do show_ r (g ps)\n", [p for p, _ in caps.values()], table(part)), parts), []):
         r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
         src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
         seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
