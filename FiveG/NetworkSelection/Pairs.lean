@@ -103,19 +103,22 @@ theorem apart_by_strength (p q : CapabilityList → Bool) (e : ∀ a ∈ capabil
   have no := e a ha b hb pa qb deed (List.contains_iff_mem.mp (CapabilityList.deed_of_asksFor da))
   exact absurd ((CapabilityList.deed_of_asksFor db).symm.trans no) (by decide)
 /-- No timer starts when it already runs. -/
-theorem apart_when_running (p : CapabilityList → Bool) {known : List Act} {deed : Act} (runs : known.contains timerAlreadyRuns = true) (h : capabilityLists.any (fun r => p r && r.asksFor known deed) = true)
-    (k : capabilityLists.any (fun r => deed == starts r.timer && known.contains r.disabled) = true) : False := by
+theorem apart_when_running (p q : CapabilityList → Bool) {known : List Act} {deed : Act} (runs : known.contains timerAlreadyRuns = true) (h : capabilityLists.any (fun r => p r && r.asksFor known deed) = true)
+    (k : capabilityLists.any (fun r => q r && deed == starts r.timer && known.contains r.disabled) = true) : False := by
   simp only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at h k
-  obtain ⟨a, ha, _, da⟩ := h; obtain ⟨b, hb, e, _⟩ := k
+  obtain ⟨a, ha, _, da⟩ := h; obtain ⟨b, hb, ⟨_, e⟩, _⟩ := k
   simp only [CapabilityList.asksFor, runs, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, Bool.not_true, Bool.false_eq_true, and_false, or_false] at da
   have all : ∀ a ∈ capabilityLists, ∀ b ∈ capabilityLists, addsTo a.list ≠ starts b.timer := by decide +kernel
   exact all a ha b hb (da.2.symm.trans e)
 theorem capabilityListed_never_capabilityShouldBeListed : Apart capabilityListed capabilityShouldBeListed := ⟨fun _ h k => apart_by_strength _ _ (by decide +kernel) h k⟩
 theorem capabilityListed_never_nbIotMayBeListed : Apart capabilityListed nbIotMayBeListed := ⟨fun _ h k => apart_by_strength _ _ (by decide +kernel) h k⟩
 theorem capabilityShouldBeListed_never_nbIotMayBeListed : Apart capabilityShouldBeListed nbIotMayBeListed := ⟨fun _ h k => apart_by_strength _ _ (by decide +kernel) h k⟩
-theorem capabilityListed_never_timerNotRestarted : Apart capabilityListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ k.1 h k.2⟩
-theorem capabilityShouldBeListed_never_timerNotRestarted : Apart capabilityShouldBeListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ k.1 h k.2⟩
-theorem nbIotMayBeListed_never_timerNotRestarted : Apart nbIotMayBeListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ k.1 h k.2⟩
+theorem capabilityListed_never_timerNotRestarted : Apart capabilityListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ _ k.1 h k.2⟩
+theorem capabilityShouldBeListed_never_timerNotRestarted : Apart capabilityShouldBeListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ _ k.1 h k.2⟩
+theorem nbIotMayBeListed_never_timerNotRestarted : Apart nbIotMayBeListed timerNotRestarted := ⟨fun _ h k => apart_when_running _ _ k.1 h k.2⟩
+theorem capabilityListed_never_timerShouldNotBeRestarted : Apart capabilityListed timerShouldNotBeRestarted := ⟨fun _ h k => apart_when_running _ (fun r => r.should && r.startsOnlyIdle) k.1 h k.2⟩
+theorem capabilityShouldBeListed_never_timerShouldNotBeRestarted : Apart capabilityShouldBeListed timerShouldNotBeRestarted := ⟨fun _ h k => apart_when_running _ (fun r => r.should && r.startsOnlyIdle) k.1 h k.2⟩
+theorem nbIotMayBeListed_never_timerShouldNotBeRestarted : Apart nbIotMayBeListed timerShouldNotBeRestarted := ⟨fun _ h k => apart_when_running _ (fun r => r.should && r.startsOnlyIdle) k.1 h k.2⟩
 theorem listsDeleted_never_listsRetained : Apart listsDeleted listsRetained := ⟨fun _ h k => absurd (h.symm.trans k.2) (by decide)⟩
 theorem csgInRegisteredEnds_never_staysInManualCsgMode : Apart csgInRegisteredEnds staysInManualCsgMode := ⟨fun _ h k => k.2.1 h.1⟩
 theorem manualCsgFollowed_never_noCsgSelectionInEmergency : Apart manualCsgFollowed noCsgSelectionInEmergency := ⟨fun _ h k => h.2 k⟩
@@ -162,7 +165,7 @@ def registersAfterEmergency_with_registersAfterWait : Agree registersAfterEmerge
 def pagingByState_with_regionalAreaPaging : Agree pagingByState regionalAreaPaging := ⟨{ deed := pagingAnswer, known := [inTaskState updatedState, regionalArea] }, by decide +kernel⟩
 def pagingOptional_with_regionalAreaPaging : Agree pagingOptional regionalAreaPaging := ⟨{ deed := pagingAnswer, known := [inTaskState idlePlmnNotAllowed, regionalArea, pagedWithImsi] }, by decide +kernel⟩
 def selectionWhenListShrinks_with_selectionWhenValidityMet : Agree selectionWhenListShrinks selectionWhenValidityMet := ⟨{ deed := performs snpnSelection, known := [snpnMode, supportsLocalizedServices, localizedServicesEnabled, inLimitedService, noSnpnAvailable, listLeftInEmergency, emergencySessionReleased, localizedValidityMet] }, by decide +kernel⟩
-theorem noLrInLimitedService_never_requestWhenNeeded : Apart noLrInLimitedService requestWhenNeeded := ⟨fun _ h k => k.2.2.2 h.1⟩
+theorem noLrInLimitedService_never_requestWhenNeeded : Apart noLrInLimitedService requestWhenNeeded := ⟨fun _ h k => k.2.2.2.2 h.1⟩
 theorem serviceIndicated_never_serviceIndicationLags : Apart serviceIndicated serviceIndicationLags := ⟨fun _ h k => h.2.1 k.2.1⟩
 theorem serviceIndicated_never_serviceIndicationLate : Apart serviceIndicated serviceIndicationLate := ⟨fun _ h k => h.2.2 k.2⟩
 theorem serviceIndicationLags_never_serviceIndicationLate : Apart serviceIndicationLags serviceIndicationLate := ⟨fun _ h k => h.2.2 k.2⟩
@@ -188,5 +191,29 @@ theorem entryHoldsNothingElse_never_entryHoldsWhatItMust : Apart entryHoldsNothi
   rcases k with k | ⟨n, _⟩
   · rw [k] at e; exact absurd e.2 (by decide +kernel)
   · exact n e.1⟩
+
+/-- A timer of a list where the text says shall is never one of a list where it says should. -/
+theorem timerNotRestarted_never_timerShouldNotBeRestarted : Apart timerNotRestarted timerShouldNotBeRestarted := ⟨fun x h k => by
+  have h2 := h.2; have k2 := k.2
+  simp only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at h2 k2
+  obtain ⟨a, ha, ⟨sa, ea⟩, _⟩ := h2
+  obtain ⟨b, hb, ⟨⟨sb, _⟩, eb⟩, _⟩ := k2
+  have all : ∀ a ∈ capabilityLists, ∀ b ∈ capabilityLists, a.shall = true → b.should = true → starts a.timer ≠ starts b.timer := by decide +kernel
+  exact all a ha b hb sa sb (ea.symm.trans eb)⟩
+theorem localizedTriedAgain_never_noLocalizedReattemptInEmergency : Apart localizedTriedAgain noLocalizedReattemptInEmergency := ⟨fun _ h k => k.elim h.2.2.2.2.1 h.2.2.2.2.2⟩
+theorem localizedSelection_never_noLocalizedSelectionBeforeRelease : Apart localizedSelection noLocalizedSelectionBeforeRelease :=
+  ⟨fun _ h k => h.2.2.elim (fun a => k.2.2.2.1.elim a.2.1 a.2.2) (fun b => k.2.2.2.2 b.2)⟩
+theorem detachesAtDeactivation_never_noDetachUnlessUpdated : Apart detachesAtDeactivation noDetachUnlessUpdated := ⟨fun _ h k => k.2 h.2.2⟩
+/-- A timer that already runs is loaded again only on another occasion, which `periodicNotRestarted` leaves out. -/
+theorem periodicNotRestarted_never_periodicTimerStarts : Apart periodicNotRestarted periodicTimerStarts := ⟨fun x h k => by
+  obtain ⟨_, runs, other⟩ := h
+  simp only [otherLoadOccasion, Bool.or_eq_false_iff, Bool.and_eq_false_iff] at other
+  obtain ⟨⟨⟨a, b⟩, c⟩, d⟩ := other
+  rcases k with ⟨nr, _⟩ | ⟨e1, e2⟩ | e | ⟨i, _⟩ | ⟨s, _⟩
+  · exact nr runs
+  · exact a.elim (fun a => absurd (a.symm.trans e1) (by decide)) (fun a => absurd (a.symm.trans e2) (by decide))
+  · exact absurd (b.symm.trans e) (by decide)
+  · exact absurd (c.symm.trans i) (by decide)
+  · exact absurd (d.symm.trans s) (by decide)⟩
 
 end FiveG.NetworkSelection

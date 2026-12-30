@@ -48,7 +48,7 @@ The sections "Added" at the end of this file serve clauses 3.2 to 3.11, 4.5 to 4
 
 ## CSG lists, sidelink and steering of roaming
 
-The last two sections "Added" serve clauses 3.1A to 3.1D and annex C, and each begins with its own conventions. In short: none of their acts changes what is remembered, except as every fact and cause does; what an AMF, a UDM or an SOR-AF does for a phone is written on the node of this phone; `inFlow "C.3"` says which flow of annex C goes on; and `setsSteeringTimer` and `givesCmciRules` are complete in themselves.
+The sections "Added" on CSG lists and on steering of roaming serve clauses 3.1A to 3.1D and annex C, and each begins with its own conventions; the last one holds what later readings asked for. In short: none of their acts changes what is remembered, except as every fact and cause does; what an AMF, a UDM or an SOR-AF does for a phone is written on the node of this phone; `inFlow "C.3"` says which flow of annex C goes on; and `setsSteeringTimer` and `givesCmciRules` are complete in themselves.
 
 ## What is not written
 
@@ -2146,5 +2146,23 @@ instance : Packs SteeringTimer where
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8⟩
 /-- Deed: the phone decides on the timer Tsor-cm of a PDU session or service that is exempt from nothing, in automatic network selection mode. Write it for each of them. -/
 def setsSteeringTimer (t : SteeringTimer) : Act := { verb := "decides on a Tsor-cm timer", about := pack t }
+
+/-! ## Added: what the readings of 2026-12-30 asked for (4.4.3.1.0, 4.5.1, 4.9.3.1.1, A, C.2, C.5)
+
+None of these acts changes what is remembered, except as every fact and cause does. -/
+
+/-- 4.5.1: the phone needs a location registration; say it after `switchedOn`, which forgets the facts. It is the fact that matches `noLrNeeded`. -/
+def needsLr := fact "in need of a location registration"
+/-- 4.4.3.1.0: the phone has stopped applying signal level enhanced network selection by requirement v of 4.4.3.1.1; `senseApplicable` may still hold. -/
+def senseStopped := fact "one that has stopped applying signal level enhanced network selection by requirement v"
+/-- 4.4.3.1.0: the phone selects the registered or an equivalent PLMN on an access technology whose received signal is under the threshold of the USIM for it. -/
+def weakTechnologySelection := performs "selection of the registered or an equivalent PLMN over an access technology received below its signal threshold"
+/-- Annex A: the network belongs to PCS1900 for North America, broadcasts a two-digit MNC, and the transition period goes on. Deed of this network: the SIMs that it issues hold 0 as third MNC digit. -/
+def naShortMncBroadcast := fact "of a network of PCS1900 for North America that broadcasts a 2-digit MNC during the transition period"
+def storesZeroSuffix := performs "storage of 0 as third MNC digit in the SIMs that the network issues"
+/-- 4.9.3.1.1: one run of SNPN selection that the removal of an SNPN from a list of forbidden SNPNs brings about. `performs snpnSelection` stays the process as a whole. -/
+def selectsAfterListChange := performs "SNPN selection brought about by the removal of an SNPN from a list of forbidden SNPNs"
+/-- C.2 and C.5, step 3b: the UDM keeps, for this phone, one parameter of its request to the SOR-AF, `networkIdentity` or `accessType`. Written on the node of the phone, as the other deeds of the networks. -/
+def keepsInUdm (item : String) : Act := { verb := "keeps in the UDM, from the request to the SOR-AF,", name := item }
 
 end FiveG.NetworkSelection

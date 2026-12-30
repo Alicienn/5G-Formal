@@ -160,7 +160,7 @@ def overviewSubject : Subject where
 
 /-- The phone performs the PLMN selection process unless it operates in SNPN access operation mode over 3GPP access; then it does not. -/
 abbrev plmnSelectionProcess : Rule (IdleDeed [performs plmnSelection]) where
-  sources := [⟨"23.122", "4.4.1"⟩, ⟨"23.122", "4.9.1"⟩]
+  sources := [⟨"23.122", "4.4.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies _ := True
@@ -229,9 +229,9 @@ def usesFor (known : List Act) (procedure : Act) : Bool :=
   else if procedure = routingAreaUpdate then ((known.contains attachedGprsOnly || known.contains attachedBoth) && known.contains networkModeI) || (known.contains attachedBoth && known.contains networkModeII)
   else if procedure = trackingAreaUpdate then known.contains attachedEutran else known.contains (registered .gpp)
 
-/-- Location registration is performed by location updating for a phone attached to non-GPRS services only; by routing area update only, for one attached to GPRS services, or to both, in network operation mode I; by both, independently, for one attached to both in network operation mode II; by tracking area update when attached via the E-UTRAN; by the registration procedure for mobility and periodic registration update when registered via the NG-RAN. -/
+/-- Location registration is performed by location updating for a phone attached to non-GPRS services only; by routing area update only, for one attached to GPRS services, or to both, in network operation mode I; by both, independently, for one attached to both in network operation mode II, so that a phone in MS operation mode A or B makes combined or separate requests as the network operation mode of the system information says; by tracking area update when attached via the E-UTRAN; by the registration procedure for mobility and periodic registration update when registered via the NG-RAN. -/
 abbrev procedureOfRegistration : Rule (IdleDeed [locationUpdating, routingAreaUpdate, trackingAreaUpdate, mobilityRegistration]) where
-  sources := [⟨"23.122", "1.2"⟩]
+  sources := [⟨"23.122", "1.2"⟩, ⟨"23.122", "4.5.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is attachedNonGprsOnly ∨ (x.is attachedGprsOnly ∧ x.is networkModeI) ∨ (x.is attachedBoth ∧ (x.is networkModeI ∨ x.is networkModeII)) ∨ x.is attachedEutran ∨ x.is (registered .gpp)

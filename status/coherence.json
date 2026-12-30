@@ -2910,7 +2910,8 @@
     "FiveG.NetworkSelection.compactIsLast",
     "FiveG.NetworkSelection.hplmnSelectorOptimises",
     "FiveG.NetworkSelection.reselectionAtAnyTime",
-    "FiveG.NetworkSelection.equivalentsNotForUser"
+    "FiveG.NetworkSelection.equivalentsNotForUser",
+    "FiveG.NetworkSelection.userReselectionFollowed"
    ],
    "level": "no conflict",
    "captures": [],
@@ -2988,13 +2989,14 @@
     "FiveG.NetworkSelection.capabilityShouldBeListed",
     "FiveG.NetworkSelection.nbIotMayBeListed",
     "FiveG.NetworkSelection.timerNotRestarted",
+    "FiveG.NetworkSelection.timerShouldNotBeRestarted",
     "FiveG.NetworkSelection.listsKept",
     "FiveG.NetworkSelection.listsShouldBeKept",
     "FiveG.NetworkSelection.optionsOfTheLists"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 6,
+   "pairs": 10,
    "open": [],
    "conflicts": []
   },
@@ -3130,6 +3132,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NetworkSelection.emergencyHoldsSubject": {
+   "title": "23.122: SNPN selection held back by an emergency",
+   "rules": [
+    "FiveG.NetworkSelection.noSelectionBeforeRelease",
+    "FiveG.NetworkSelection.noLocalizedReattemptInEmergency"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NetworkSelection.forbiddenListsSecondSubject": {
    "title": "23.122: PLMNs not allowed at the present location",
    "rules": [
@@ -3186,7 +3200,8 @@
     "FiveG.NetworkSelection.homeMatchingSteps",
     "FiveG.NetworkSelection.digitsOfMnc",
     "FiveG.NetworkSelection.newCodeOfExisting",
-    "FiveG.NetworkSelection.noZeroForNewOperators"
+    "FiveG.NetworkSelection.noZeroForNewOperators",
+    "FiveG.NetworkSelection.zeroSuffixStored"
    ],
    "level": "no conflict",
    "captures": [],
@@ -3253,11 +3268,25 @@
    "rules": [
     "FiveG.NetworkSelection.localizedSelection",
     "FiveG.NetworkSelection.sessionsReleasedInEmergency",
-    "FiveG.NetworkSelection.noSimStateReached"
+    "FiveG.NetworkSelection.noSimStateReached",
+    "FiveG.NetworkSelection.noLocalizedSelectionBeforeRelease"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.lrExclusionsSubject": {
+   "title": "23.122: what the location registration process excludes",
+   "rules": [
+    "FiveG.NetworkSelection.noUpdateWhenAttachDue",
+    "FiveG.NetworkSelection.noImsiAttachElsewhere",
+    "FiveG.NetworkSelection.noDetachUnlessUpdated"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -3285,7 +3314,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -3510,11 +3539,12 @@
     "FiveG.NetworkSelection.periodicTimersImplemented",
     "FiveG.NetworkSelection.periodicTimerStarts",
     "FiveG.NetworkSelection.periodicRequests",
-    "FiveG.NetworkSelection.localDetachInstead"
+    "FiveG.NetworkSelection.localDetachInstead",
+    "FiveG.NetworkSelection.periodicNotRestarted"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -3732,7 +3762,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 3,
+   "pairs": 4,
    "open": [],
    "conflicts": []
   },
@@ -3851,7 +3881,8 @@
     "FiveG.NetworkSelection.steeringFormed",
     "FiveG.NetworkSelection.udmAnswersWithSteering",
     "FiveG.NetworkSelection.changesSubscribed",
-    "FiveG.NetworkSelection.emergencyMayBeSteered"
+    "FiveG.NetworkSelection.emergencyMayBeSteered",
+    "FiveG.NetworkSelection.udmKeepsWhereRegistering"
    ],
    "level": "no conflict",
    "captures": [],
@@ -3960,7 +3991,8 @@
     "FiveG.NetworkSelection.homeInsteadOnlyIf",
     "FiveG.NetworkSelection.automaticInstead",
     "FiveG.NetworkSelection.actsAsECallOnly",
-    "FiveG.NetworkSelection.noCpbcchSearch"
+    "FiveG.NetworkSelection.noCpbcchSearch",
+    "FiveG.NetworkSelection.noWeakRegisteredTechnology"
    ],
    "level": "no conflict",
    "captures": [],
@@ -9368,7 +9400,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 10985,
+ "pairs": 10993,
  "skipped": [
   [
    "AIMLE client",

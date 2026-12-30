@@ -71,10 +71,10 @@ abbrev hplmnSelectorOptimises : Rule (IdleDeed [optimisesWithHplmnSelector]) whe
   broken_ok := by decide +kernel
 def hplmnSelectorOptimises.watch : Watch hplmnSelectorOptimises where read := occasions [optimisesWithHplmnSelector]
 
-/-- At any time the user may request the phone to initiate reselection and registration onto an available PLMN. The same holds for an available SNPN. -/
+/-- The user may ask at any time; when the user asks, the phone initiates reselection and registration onto an available PLMN, by the procedure of its mode. The same holds for an available SNPN. -/
 abbrev reselectionAtAnyTime : Rule (IdleDeed [startsUserReselection]) where
   sources := [⟨"23.122", "4.4.3.2.0"⟩, ⟨"23.122", "4.9.3.2.0"⟩]
-  strength := .may
+  strength := .must
   actors := ["MS", "UE"]
   applies x := x.is reselectionAsked
   demands x := x.done = true
@@ -83,6 +83,19 @@ abbrev reselectionAtAnyTime : Rule (IdleDeed [startsUserReselection]) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def reselectionAtAnyTime.watch : Watch reselectionAtAnyTime where read := occasions [startsUserReselection]
+
+/-- When the user of a phone in automatic network selection mode asks for reselection, the phone follows the user reselection procedure of 4.4.3.2.1. -/
+abbrev userReselectionFollowed : Rule (IdleDeed [begins userReselection]) where
+  sources := [⟨"23.122", "4.4.3.2.0"⟩, ⟨"23.122", "4.4.3.2.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is reselectionAsked ∧ x.is automaticMode ∧ ¬ x.is snpnMode
+  demands x := x.done = true
+  respected := { deed := begins userReselection, known := [reselectionAsked, automaticMode] }
+  broken := { deed := begins userReselection, done := false, known := [reselectionAsked, automaticMode] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def userReselectionFollowed.watch : Watch userReselectionFollowed where read := occasions [begins userReselection]
 
 /-- The list of equivalent PLMNs is not applied to the user reselection in automatic mode. Nor is the list of equivalent SNPNs in automatic SNPN selection mode. -/
 abbrev equivalentsNotForUser : Rule (IdleDeed [appliesEquivalents]) where
@@ -104,12 +117,13 @@ def automaticScenario : List Event :=
   story 11 "ue 4" [(.fact, isUe), (.fact, packetOnlyPhone), (.fact, supportsCompact), (.fact, inHomeStep), (.deed, ranksCompactLowest)] ++
   story 16 "ue 5" [(.fact, isUe), (.fact, inHomeStep), (.deed, optimisesWithHplmnSelector)] ++
   story 19 "ue 6" [(.fact, isUe), (.cause, reselectionAsked), (.deed, startsUserReselection)] ++
-  story 22 "ue 7" [(.fact, isUe), (.fact, inUserReselection), (.fact, automaticMode), (.omission, appliesEquivalents)]
+  story 22 "ue 7" [(.fact, isUe), (.fact, inUserReselection), (.fact, automaticMode), (.omission, appliesEquivalents)] ++
+  story 26 "ue 8" [(.fact, isUe), (.fact, automaticMode), (.cause, reselectionAsked), (.deed, begins userReselection)]
 
 def automaticSubject : Subject where
   title := "23.122: search in automatic mode"
   members := [⟨listedTechnologiesOnly.watch⟩, ⟨oldSelectorUsed.watch⟩, ⟨allTechnologiesSearched.watch⟩, ⟨compactIsLast.watch⟩,
-    ⟨hplmnSelectorOptimises.watch⟩, ⟨reselectionAtAnyTime.watch⟩, ⟨equivalentsNotForUser.watch⟩]
+    ⟨hplmnSelectorOptimises.watch⟩, ⟨reselectionAtAnyTime.watch⟩, ⟨equivalentsNotForUser.watch⟩, ⟨userReselectionFollowed.watch⟩]
   scenario := automaticScenario
   together := Or.inr (by decide +kernel)
 

@@ -12,12 +12,12 @@ def returnOccasion (known : List Act) : Bool := known.contains switchedOn || kno
 def ignoresOldDisasterPlmn (known : List Act) : Bool :=
   known.contains switchedOn && known.contains registeredForbidden && known.contains registeredWasForDisaster && (known.contains (registered .non) || !known.contains registeredOffersDisaster || known.contains allowablePlmnAvailable)
 
-/-- At switch-on, at recovery from lack of coverage, or when the phone stops operating in SNPN access operation mode, it selects the registered PLMN or an equivalent PLMN if it is available, unless it uses one of the alternative options of 4.4.3.1.0. With signal level enhanced network selection applicable, its signal must be equal to or greater than the threshold of the access technology. In the same way, at switch-on, at recovery from lack of coverage, or when it starts operating in SNPN access operation mode, it selects the registered SNPN or an equivalent SNPN if it is available. -/
+/-- At switch-on, at recovery from lack of coverage, or when the phone stops operating in SNPN access operation mode, it selects the registered PLMN or an equivalent PLMN if it is available, unless it uses one of the alternative options of 4.4.3.1.0. With signal level enhanced network selection applicable, and not stopped by requirement v of 4.4.3.1.1, its signal must be equal to or greater than the threshold of the access technology. In the same way, at switch-on, at recovery from lack of coverage, or when it starts operating in SNPN access operation mode, it selects the registered SNPN or an equivalent SNPN if it is available. -/
 abbrev selectsRegisteredPlmn : Rule (IdleDeed [registeredSelection]) where
   sources := [⟨"23.122", "4.4.3.1.0"⟩, ⟨"23.122", "4.9.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := returnOccasion x.known = true ∧ x.is registeredAvailable ∧ ¬ x.is usesAlternative ∧ (x.is senseApplicable → x.is registeredStrongEnough) ∧ ignoresOldDisasterPlmn x.known = false
+  applies x := returnOccasion x.known = true ∧ x.is registeredAvailable ∧ ¬ x.is usesAlternative ∧ (x.is senseApplicable ∧ ¬ x.is senseStopped → x.is registeredStrongEnough) ∧ ignoresOldDisasterPlmn x.known = false
   demands x := x.done = true
   respected := { deed := registeredSelection, known := [switchedOn, registeredAvailable] }
   broken := { deed := registeredSelection, done := false, known := [switchedOn, registeredAvailable] }
@@ -43,13 +43,26 @@ abbrev allTechnologiesForRegistered : Rule (IdleDeed [allTechnologiesSearch, thr
   sources := [⟨"23.122", "4.4.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := returnOccasion x.known = true ∧ ¬ x.is senseApplicable
+  applies x := returnOccasion x.known = true ∧ (¬ x.is senseApplicable ∨ x.is senseStopped)
   demands x := x.done = decide (x.deed = allTechnologiesSearch)
   respected := { deed := allTechnologiesSearch, known := [switchedOn] }
   broken := { deed := allTechnologiesSearch, done := false, known := [switchedOn] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def allTechnologiesForRegistered.watch : Watch allTechnologiesForRegistered where read := occasions [allTechnologiesSearch, thresholdUse]
+
+/-- While signal level enhanced network selection applies and has not been stopped by requirement v of 4.4.3.1.1, the phone selects the registered or equivalent PLMN only over an access technology whose received signal is at or above the threshold of the USIM, never over one below it. -/
+abbrev noWeakRegisteredTechnology : Rule (IdleDeed [weakTechnologySelection]) where
+  sources := [⟨"23.122", "4.4.3.1.0"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := returnOccasion x.known = true ∧ x.is senseApplicable ∧ ¬ x.is senseStopped
+  demands x := x.done = false
+  respected := { deed := weakTechnologySelection, done := false, known := [switchedOn, senseApplicable] }
+  broken := { deed := weakTechnologySelection, known := [switchedOn, senseApplicable] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noWeakRegisteredTechnology.watch : Watch noWeakRegisteredTechnology where read := occasions [weakTechnologySelection]
 
 /-- As an alternative in automatic mode, the phone may register to an EHPLMN of which it finds coverage or, if the EHPLMN list is not present or is empty, to the available HPLMN, and not return to the registered or equivalent PLMN. In automatic SNPN selection mode, it may register to a subscribed SNPN, for the selected entry of the "list of subscriber data", of which it finds coverage, and not return to the registered or equivalent SNPN. -/
 abbrev homeInstead : Rule (IdleDeed [homeRegistrationInstead]) where
@@ -90,12 +103,12 @@ abbrev automaticInstead : Rule (IdleDeed [automaticProcedureInstead]) where
   broken_ok := by decide +kernel
 def automaticInstead.watch : Watch automaticInstead where read := occasions [automaticProcedureInstead]
 
-/-- A phone that supports eCall and normal call and that uses this alternative for an eCall proceeds as 4.4.3.1.1 says for a phone in eCall only mode. -/
+/-- As an alternative in automatic mode, a phone that supports eCall and normal call, asked by upper layers to start an eCall, may proceed as 4.4.3.1.1 says for a phone in eCall only mode. -/
 abbrev actsAsECallOnly : Rule (IdleDeed [automaticAsECallOnly]) where
   sources := [⟨"23.122", "4.4.3.1.0"⟩]
-  strength := .must
+  strength := .may
   actors := ["MS", "UE"]
-  applies x := x.is usesAlternative ∧ x.is automaticMode ∧ x.is supportsECallAndNormal ∧ x.is eCallAsked
+  applies x := x.is automaticMode ∧ x.is supportsECallAndNormal ∧ x.is eCallAsked
   demands x := x.done = true
   respected := { deed := automaticAsECallOnly, known := [usesAlternative, automaticMode, supportsECallAndNormal, eCallAsked] }
   broken := { deed := automaticAsECallOnly, done := false, known := [usesAlternative, automaticMode, supportsECallAndNormal, eCallAsked] }
@@ -124,12 +137,13 @@ def switchOnScenario : List Event :=
   story 18 "ue 5" [(.fact, isUe), (.cause, switchedOn), (.fact, automaticMode), (.fact, homeAvailable), (.deed, homeRegistrationInstead)] ++
   story 23 "ue 6" [(.fact, isUe), (.cause, switchedOn), (.fact, automaticMode), (.fact, registeredAbortedBySor), (.deed, automaticProcedureInstead)] ++
   story 28 "ue 7" [(.fact, isUe), (.fact, usesAlternative), (.fact, automaticMode), (.fact, supportsECallAndNormal), (.fact, eCallAsked), (.deed, automaticAsECallOnly)] ++
-  story 34 "ue 8" [(.fact, isUe), (.fact, inAGb), (.fact, voiceCapable), (.omission, cpbcchSearch)]
+  story 34 "ue 8" [(.fact, isUe), (.fact, inAGb), (.fact, voiceCapable), (.omission, cpbcchSearch)] ++
+  story 38 "ue 9" [(.fact, isUe), (.cause, switchedOn), (.fact, senseApplicable), (.omission, weakTechnologySelection)]
 
 def switchOnSubject : Subject where
   title := "23.122: return to the registered PLMN"
   members := [⟨selectsRegisteredPlmn.watch⟩, ⟨ignoresDisasterPlmn.watch⟩, ⟨allTechnologiesForRegistered.watch⟩, ⟨homeInstead.watch⟩,
-    ⟨homeInsteadOnlyIf.watch⟩, ⟨automaticInstead.watch⟩, ⟨actsAsECallOnly.watch⟩, ⟨noCpbcchSearch.watch⟩]
+    ⟨homeInsteadOnlyIf.watch⟩, ⟨automaticInstead.watch⟩, ⟨actsAsECallOnly.watch⟩, ⟨noCpbcchSearch.watch⟩, ⟨noWeakRegisteredTechnology.watch⟩]
   scenario := switchOnScenario
   together := Or.inr (by decide +kernel)
 

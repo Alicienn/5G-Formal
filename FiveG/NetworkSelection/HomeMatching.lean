@@ -63,15 +63,29 @@ abbrev noZeroForNewOperators : Rule (IdleDeed [usesThirdDigitZero]) where
   broken_ok := by decide +kernel
 def noZeroForNewOperators.watch : Watch noZeroForNewOperators where read := occasions [usesThirdDigitZero]
 
+/-- In PCS1900 for North America, while the transition period lasts, a network that broadcasts a 2-digit MNC has 0 stored as the third MNC digit of its SIMs: the 0 suffix rule, on which the matching of a phone that supports PCS1900 for North America relies. -/
+abbrev zeroSuffixStored : Rule (IdleDeed [storesZeroSuffix]) where
+  sources := [⟨"23.122", "A"⟩]
+  strength := .must
+  actors := ["network operator"]
+  applies x := x.is naShortMncBroadcast
+  demands x := x.done = true
+  respected := { deed := storesZeroSuffix, known := [naShortMncBroadcast] }
+  broken := { deed := storesZeroSuffix, done := false, known := [naShortMncBroadcast] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def zeroSuffixStored.watch : Watch zeroSuffixStored where read := occasions [storesZeroSuffix]
+
 def homeMatchingScenario : List Event :=
   story 1 "network 1" [(.fact, isUe), (.fact, usesTwoDigitCode), (.deed, usesCodeWithZero)] ++
   story 4 "network 2" [(.fact, isUe), (.fact, newOperatorSameDigits), (.omission, usesThirdDigitZero)] ++
   story 7 "ue 3" [(.deed, decidesHome { imsi := ⟨208, 0, 1, none⟩, broadcast := ⟨208, 0, 1, none⟩, found := true })] ++
-  story 8 "network 4" [(.deed, broadcastsMnc { mcc := 208, digits := 2, filler := true, sims := [2] })]
+  story 8 "network 4" [(.deed, broadcastsMnc { mcc := 208, digits := 2, filler := true, sims := [2] })] ++
+  story 9 "network 5" [(.fact, isUe), (.fact, naShortMncBroadcast), (.deed, storesZeroSuffix)]
 
 def homeMatchingSubject : Subject where
   title := "23.122: matching of the home PLMN"
-  members := [⟨homeMatchingSteps.watch⟩, ⟨digitsOfMnc.watch⟩, ⟨newCodeOfExisting.watch⟩, ⟨noZeroForNewOperators.watch⟩]
+  members := [⟨homeMatchingSteps.watch⟩, ⟨digitsOfMnc.watch⟩, ⟨newCodeOfExisting.watch⟩, ⟨noZeroForNewOperators.watch⟩, ⟨zeroSuffixStored.watch⟩]
   scenario := homeMatchingScenario
   together := Or.inr (by decide +kernel)
 

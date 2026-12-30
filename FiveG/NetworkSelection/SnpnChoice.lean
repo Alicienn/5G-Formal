@@ -146,20 +146,25 @@ abbrev snpnsShownInOrder : Rule SnpnPresentation where
   broken_ok := by decide +kernel
 def snpnsShownInOrder.watch : Watch snpnsShownInOrder where read := carried "indicates to the user the SNPNs"
 
-/-- For the registration on the SNPN that the user selected, the entry of the "list of subscriber data", or the PLMN subscription, that is considered as selected is one because of which the SNPN stands in its step of this order: the one whose list for localized services includes the SNPN or a GIN that it broadcasts, with the validity information met or not as the step says; the entry of the SNPN; the one whose user controlled or credentials holder controlled list includes the SNPN, or whose list of GINs includes one that it broadcasts. For the other SNPNs, the selection is implementation specific. -/
+/-- The subscription stands for the SNPN in the step where the SNPN is shown; when this step is one of the user controlled list, the credentials holder controlled list or the list of GINs, any of these three steps will do, as NOTE 1 leaves the choice to the phone when the SNPN is in several of these lists. -/
+def placedLikeShown (v : SnpnView) (s : SnpnSubscription) (o : SnpnOffer) : Bool :=
+  let mine := (v.shownFor s o).map (·.step)
+  if (v.shownStep o).any ([6, 7, 8].contains ·) then mine.any ([6, 7, 8].contains ·) else mine == v.shownStep o
+
+/-- For the registration on the SNPN that the user selected, the entry of the "list of subscriber data", or the PLMN subscription, that is considered as selected is one because of which the SNPN stands in its step of this order: the one whose list for localized services includes the SNPN or a GIN that it broadcasts, with the validity information met or not as the step says; the entry of the SNPN. When the SNPN is shown because of a user controlled or credentials holder controlled list, or of a list of GINs, it is one whose list of one of these three kinds includes the SNPN, or a GIN that it broadcasts: if several do, which one is implementation specific. For the other SNPNs, the selection is implementation specific. -/
 abbrev subscriptionOfSelected : Rule SnpnCredentials where
   sources := [⟨"23.122", "4.9.3.1.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := ((x.view.offer x.chosen).bind x.view.shownStep).any (· ≤ 8) = true
-  demands x := (x.view.offer x.chosen).any (fun o => (x.view.shownFor x.used o).map (·.step) == x.view.shownStep o) = true ∧ x.used ∈ x.view.subscriptions
+  demands x := (x.view.offer x.chosen).any (placedLikeShown x.view x.used) = true ∧ x.used ∈ x.view.subscriptions
   respected := { view := { exampleSnpns with others := [{ subscribed := some snpn3 }] }, chosen := snpn3, used := { subscribed := some snpn3 } }
   broken := { view := { exampleSnpns with others := [{ subscribed := some snpn3 }] }, chosen := snpn3, used := exampleSubscription }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def subscriptionOfSelected.watch : Watch subscriptionOfSelected where read := carried "considers as selected for the SNPN the subscription"
 
-/-- For automatic SNPN selection and for user reselection in automatic mode, the phone selects one entry of the "list of subscriber data", or the PLMN subscription, if there is at least one entry in the list, or if it has a USIM with a PLMN subscription and the ME is provisioned with the SNPN selection parameters associated with it. Which one is implementation specific. -/
+/-- For automatic SNPN selection and for user reselection in automatic mode, the phone selects one entry of the "list of subscriber data", or the PLMN subscription, if the list has at least one entry, or if its USIM holds a PLMN subscription for which SNPN selection parameters are provisioned in the ME. Which one is implementation specific. -/
 abbrev subscriptionSelected : Rule (IdleDeed [selectsSubscription]) where
   sources := [⟨"23.122", "4.9.3.1.1"⟩, ⟨"23.122", "4.9.3.2.1"⟩]
   strength := .must

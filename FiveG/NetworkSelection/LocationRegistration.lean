@@ -35,15 +35,15 @@ abbrev updatedWithoutRequest : Rule (IdleDeed [entersUpdateState servicesConcern
   broken_ok := by decide +kernel
 def updatedWithoutRequest.watch : Watch updatedWithoutRequest where read := occasions [entersUpdateState servicesConcerned updatedState]
 
-/-- With a SIM present and a location registration needed, a phone capable of services requiring registration makes a location registration request. -/
+/-- When a phone capable of services requiring registration is switched on with a SIM present and a location registration is needed, it makes a location registration request. In limited service state, 3.5 decides instead which requests may be made, so this is not judged there. -/
 abbrev requestWhenNeeded : Rule (IdleDeed [makesLrRequest]) where
-  sources := [⟨"23.122", "4.5.1"⟩]
+  sources := [⟨"23.122", "4.5.1"⟩, ⟨"23.122", "3.5"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is lrNeeded ∧ ¬ x.is noSim ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is inLimitedService
+  applies x := x.is switchedOn ∧ x.is needsLr ∧ ¬ x.is noSim ∧ ¬ x.is onlyServicesWithoutRegistration ∧ ¬ x.is inLimitedService
   demands x := x.done = true
-  respected := { deed := makesLrRequest, known := [lrNeeded] }
-  broken := { deed := makesLrRequest, done := false, known := [lrNeeded] }
+  respected := { deed := makesLrRequest, known := [switchedOn, needsLr] }
+  broken := { deed := makesLrRequest, done := false, known := [switchedOn, needsLr] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def requestWhenNeeded.watch : Watch requestWhenNeeded where read := occasions [makesLrRequest]
@@ -236,7 +236,7 @@ abbrev disasterRequests : Rule (IdleDeed [requestsLr disasterRegistrationUpdatin
   broken_ok := by decide +kernel
 def disasterRequests.watch : Watch disasterRequests where read := occasions [requestsLr disasterRegistrationUpdating, requestsLr disasterAttach]
 
-/-- A GPRS MS that is IMSI attached for GPRS and non-GPRS services and capable of their simultaneous operation performs a routing area update in connected mode when it has entered a new routing area which is not part of a location area in a list of forbidden location areas. -/
+/-- A GPRS MS that is IMSI attached for GPRS and non-GPRS services and capable of their simultaneous operation updates its routing area in connected mode when it has entered a new one, unless the location area around it is in a list of forbidden location areas. -/
 abbrev updateInConnectedMode : Rule (IdleDeed [routingAreaUpdate]) where
   sources := [⟨"23.122", "4.5.2"⟩]
   strength := .must
@@ -264,8 +264,8 @@ def anotherAreaSought.watch : Watch anotherAreaSought where read := occasions [l
 
 def lrRequestsScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.cause, switchedOn), (.fact, noLrNeeded), (.deed, entersUpdateState servicesConcerned updatedState)] ++
-  story 5 "ue 2" [(.fact, isUe), (.cause, lrNeeded), (.deed, makesLrRequest)] ++
-  story 8 "ue 3" [(.fact, isUe), (.cause, idleAgain), (.deed, selectsStateAfterConnection)] ++
+  story 5 "ue 2" [(.fact, isUe), (.cause, switchedOn), (.fact, needsLr), (.deed, makesLrRequest)] ++
+  story 9 "ue 3" [(.fact, isUe), (.cause, idleAgain), (.deed, selectsStateAfterConnection)] ++
   story 11 "ue 4" [(.fact, isUe), (.fact, idleNow), (.fact, atLeastOneNotUpdated), (.cause, cellChanged), (.deed, requestsLr normalUpdating)] ++
   story 16 "ue 5" [(.fact, isUe), (.fact, attachedForPs), (.fact, inS1), (.cause, newPlmnEntered), (.deed, areaUpdate)] ++
   story 21 "ue 6" [(.fact, isUe), (.fact, attachedForRlos), (.cause, newPlmnEntered), (.deed, trackingAreaUpdate)] ++
@@ -290,6 +290,58 @@ def lrRequestsSubject : Subject where
     ⟨gprsProceduresIndependent.watch⟩, ⟨updatingAfterCombined.watch⟩, ⟨updatingAfterGprsRefusal.watch⟩, ⟨disasterRequests.watch⟩,
     ⟨updateInConnectedMode.watch⟩, ⟨anotherAreaSought.watch⟩]
   scenario := lrRequestsScenario
+  together := Or.inr (by decide +kernel)
+
+/-! ## What the location registration process excludes -/
+
+/-- A phone attached for PS services that enters a new PLMN, configured to attach with IMSI at a change of PLMN, does not perform a routing area or tracking area update when the new PLMN is neither the registered PLMN nor an equivalent one: condition c) fails, and the attach with IMSI is due instead. One attached for access to RLOS follows its own requirement. -/
+abbrev noUpdateWhenAttachDue : Rule (IdleDeed [areaUpdate]) where
+  sources := [⟨"23.122", "4.5.2"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is newPlmnEntered ∧ x.is attachedForPs ∧ ¬ x.is attachedForRlos ∧ x.is attachWithImsiConfigured ∧ ¬ x.is newIsRegistered ∧ ¬ x.is newIsEquivalent
+  demands x := x.done = false
+  respected := { deed := areaUpdate, done := false, known := [attachedForPs, attachWithImsiConfigured, newPlmnEntered] }
+  broken := { deed := areaUpdate, known := [attachedForPs, attachWithImsiConfigured, newPlmnEntered] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noUpdateWhenAttachDue.watch : Watch noUpdateWhenAttachDue where read := occasions [areaUpdate]
+
+/-- A phone activated, or back in the active state, in another registration area than the one where it was deactivated makes no request indicating IMSI attach: normal location updating is due instead. -/
+abbrev noImsiAttachElsewhere : Rule (IdleDeed [requestsLr imsiAttach]) where
+  sources := [⟨"23.122", "4.5.2"⟩, ⟨"23.122", "4.5.4"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is activated ∧ x.is activatedElsewhere
+  demands x := x.done = false
+  respected := { deed := requestsLr imsiAttach, done := false, known := [attachDetachApplies, activatedElsewhere, activated] }
+  broken := { deed := requestsLr imsiAttach, known := [attachDetachApplies, activatedElsewhere, activated] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noImsiAttachElsewhere.watch : Watch noImsiAttachElsewhere where read := occasions [requestsLr imsiAttach]
+
+/-- At power down or removal of the SIM, the phone sends no IMSI detach message if its update status is not UPDATED. -/
+abbrev noDetachUnlessUpdated : Rule (IdleDeed [imsiDetach]) where
+  sources := [⟨"23.122", "4.5.4"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is deactivated ∧ ¬ x.is (hasStatus nonGprs statusUpdated)
+  demands x := x.done = false
+  respected := { deed := imsiDetach, done := false, known := [attachDetachApplies, deactivated] }
+  broken := { deed := imsiDetach, known := [attachDetachApplies, deactivated] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noDetachUnlessUpdated.watch : Watch noDetachUnlessUpdated where read := occasions [imsiDetach]
+
+def lrExclusionsScenario : List Event :=
+  story 1 "ue 1" [(.fact, isUe), (.fact, attachedForPs), (.fact, attachWithImsiConfigured), (.cause, newPlmnEntered), (.omission, areaUpdate)] ++
+  story 6 "ue 2" [(.fact, isUe), (.fact, attachDetachApplies), (.fact, activatedElsewhere), (.cause, activated), (.omission, requestsLr imsiAttach)] ++
+  story 11 "ue 3" [(.fact, isUe), (.fact, attachDetachApplies), (.cause, deactivated), (.omission, imsiDetach)]
+
+def lrExclusionsSubject : Subject where
+  title := "23.122: what the location registration process excludes"
+  members := [⟨noUpdateWhenAttachDue.watch⟩, ⟨noImsiAttachElsewhere.watch⟩, ⟨noDetachUnlessUpdated.watch⟩]
+  scenario := lrExclusionsScenario
   together := Or.inr (by decide +kernel)
 
 /-! ## Periodic location registration -/
@@ -350,6 +402,23 @@ abbrev periodicTimerStarts : Rule (IdleDeed (periodicTimers.map fun t => loadsAn
   broken_ok := by decide +kernel
 def periodicTimerStarts.watch : Watch periodicTimerStarts where read := occasions (periodicTimers.map fun t => loadsAndStarts t.1)
 
+/-- Another occasion on which a periodic timer is loaded again: its expiry, a change of its time-out value, the return to idle mode or to Standby state. -/
+def otherLoadOccasion (known : List Act) (deed : Act) : Bool :=
+  (known.contains timeoutChanged && known.contains timeoutConcerned) || periodicTimers.any (fun t => deed.name == t.1 && known.contains (expires t.1)) || known.contains idleAgain || known.contains returnsToStandby
+
+/-- At switch on, or when the system information indicates that periodic location registration shall be applied, a periodic timer that already runs is not loaded and started again, unless another occasion of 4.5.3 asks for it. -/
+abbrev periodicNotRestarted : Rule (IdleDeed (periodicTimers.map fun t => loadsAndStarts t.1)) where
+  sources := [⟨"23.122", "4.5.3"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := (x.is switchedOn ∨ x.is periodicIndicated) ∧ x.is timerAlreadyRuns ∧ otherLoadOccasion x.known x.deed = false
+  demands x := x.done = false
+  respected := { deed := loadsAndStarts periodicLuTimer, done := false, known := [timerAlreadyRuns, periodicIndicated] }
+  broken := { deed := loadsAndStarts periodicLuTimer, known := [timerAlreadyRuns, periodicIndicated] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def periodicNotRestarted.watch : Watch periodicNotRestarted where read := occasions (periodicTimers.map fun t => loadsAndStarts t.1)
+
 /-- At the expiry of a periodic timer, the phone makes the periodic request that corresponds to it if the update status of its services is UPDATED, unless it is attached for emergency bearer services or registered for emergency services. The timers for location updating, tracking area update and registration update trigger none during connected mode, that for routing area update none during Ready state, and that for location updating none after a successful combined routing area update until the phone starts using the location updating procedure. -/
 abbrev periodicRequests : Rule (IdleDeed (periodicTimers.map fun t => requestsLr t.2.1)) where
   sources := [⟨"23.122", "4.5.2"⟩, ⟨"23.122", "4.5.3"⟩, ⟨"23.122", "5"⟩]
@@ -381,12 +450,13 @@ def periodicLrScenario : List Event :=
   story 4 "ue 2" [(.fact, isUe), (.cause, periodicIndicated), (.deed, loadsAndStarts periodicLuTimer)] ++
   story 7 "ue 3" [(.fact, isUe), (.fact, hasStatus nonGprs statusUpdated), (.cause, expires periodicLuTimer), (.deed, requestsLr periodicLocationUpdating)] ++
   story 11 "ue 4" [(.fact, isUe), (.fact, registeredForEmergency), (.cause, expires periodicRegTimer), (.deed, detachesLocally)] ++
-  story 15 "ue 5" [(.deed, loadsPeriodic { occasion := atExpiry, timeout := 3600, loaded := 3600 })]
+  story 15 "ue 5" [(.deed, loadsPeriodic { occasion := atExpiry, timeout := 3600, loaded := 3600 })] ++
+  story 16 "ue 6" [(.fact, isUe), (.fact, timerAlreadyRuns), (.cause, periodicIndicated), (.omission, loadsAndStarts periodicLuTimer)]
 
 def periodicLrSubject : Subject where
   title := "23.122: periodic location registration"
   members := [⟨periodicValue.watch⟩, ⟨periodicRange.watch⟩, ⟨periodicTimersImplemented.watch⟩, ⟨periodicTimerStarts.watch⟩,
-    ⟨periodicRequests.watch⟩, ⟨localDetachInstead.watch⟩]
+    ⟨periodicRequests.watch⟩, ⟨localDetachInstead.watch⟩, ⟨periodicNotRestarted.watch⟩]
   scenario := periodicLrScenario
   together := Or.inr (by decide +kernel)
 

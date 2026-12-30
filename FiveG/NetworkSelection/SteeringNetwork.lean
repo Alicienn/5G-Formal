@@ -100,6 +100,19 @@ abbrev sorAfRequestContent : Rule (IdleDeed [sorAfRequestHas networkIdentity, so
   broken_ok := by decide +kernel
 def sorAfRequestContent.watch : Watch sorAfRequestContent where read := occasions [sorAfRequestHas networkIdentity, sorAfRequestHas supiOfPhone, sorAfRequestHas accessType]
 
+/-- When it asks the SOR-AF, the UDM keeps the identity of the PLMN or SNPN where the phone registers and the access type that it gives in the request. -/
+abbrev udmKeepsWhereRegistering : Rule (IdleDeed [keepsInUdm networkIdentity, keepsInUdm accessType]) where
+  sources := [⟨"23.122", "C.2"⟩, ⟨"23.122", "C.5"⟩]
+  strength := .must
+  actors := ["UDM"]
+  applies x := flowIn x.known registrationFlows = true ∧ x.is udmIsToSteer ∧ x.is sorAfPolicy
+  demands x := x.done = true
+  respected := { deed := keepsInUdm networkIdentity, known := [inFlow "C.5", udmIsToSteer, sorAfPolicy] }
+  broken := { deed := keepsInUdm networkIdentity, done := false, known := [inFlow "C.5", udmIsToSteer, sorAfPolicy] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udmKeepsWhereRegistering.watch : Watch udmKeepsWhereRegistering where read := occasions [keepsInUdm networkIdentity, keepsInUdm accessType]
+
 /-- What the UDM has obtained can be sent to the phone: in a VPLMN, the list of preferred PLMN/access technology combinations or a secured packet; in an SNPN, the SOR-SNPN-SI; and not too late. -/
 def steeringObtained (known : List Act) : Bool :=
   !known.contains sorAfLate && (if known.contains (inFlow "C.5") then known.contains (udmObtained sorSnpnSi) else known.contains (udmObtained preferredList) || known.contains (udmObtained securedPacket))
@@ -167,13 +180,14 @@ def steeringRegistrationSubjectScenario : List Event :=
   story 33 "ue 8" [(.fact, isUe), (.fact, inFlow "C.2"), (.fact, udmIsToSteer), (.fact, udmObtained preferredList), (.deed, formsFromObtained)] ++
   story 38 "ue 9" [(.fact, isUe), (.fact, inFlow "C.2"), (.fact, udmIsToSteer), (.deed, answersWithSteering)] ++
   story 42 "ue 10" [(.fact, isUe), (.fact, inFlow "C.2"), (.deed, subscribesToChanges)] ++
-  story 45 "ue 11" [(.fact, isUe), (.fact, inFlow "C.5"), (.fact, emergencyAuthenticated), (.fact, homePolicyAllows), (.deed, appliesSteeringFlow)]
+  story 45 "ue 11" [(.fact, isUe), (.fact, inFlow "C.5"), (.fact, emergencyAuthenticated), (.fact, homePolicyAllows), (.deed, appliesSteeringFlow)] ++
+  story 50 "ue 12" [(.fact, isUe), (.fact, inFlow "C.5"), (.fact, udmIsToSteer), (.fact, sorAfPolicy), (.deed, keepsInUdm accessType)]
 
 def steeringRegistrationSubject : Subject where
   title := "23.122: steering during a registration, the networks"
   members := [⟨registrationTypeGiven.watch⟩, ⟨supportsResetAtRegistration.watch⟩, ⟨amfAsksForSteering.watch⟩, ⟨steeredWhenMarked.watch⟩,
     ⟨maySteerOtherwise.watch⟩, ⟨steeringObtainedFrom.watch⟩, ⟨sorAfRequestContent.watch⟩, ⟨steeringFormed.watch⟩,
-    ⟨udmAnswersWithSteering.watch⟩, ⟨changesSubscribed.watch⟩, ⟨emergencyMayBeSteered.watch⟩]
+    ⟨udmAnswersWithSteering.watch⟩, ⟨changesSubscribed.watch⟩, ⟨emergencyMayBeSteered.watch⟩, ⟨udmKeepsWhereRegistering.watch⟩]
   scenario := steeringRegistrationSubjectScenario
   together := Or.inr (by decide +kernel)
 
@@ -271,12 +285,12 @@ abbrev udmObtainsWhatIsSupported : Rule (IdleDeed [udmObtains sorCmci, udmObtain
   broken_ok := by decide +kernel
 def udmObtainsWhatIsSupported.watch : Watch udmObtainsWhatIsSupported where read := occasions [udmObtains sorCmci, udmObtains storeCmciIndicator, udmObtains sorSnpnSiLs]
 
-/-- If the SOR-CMCI is provided, the UDM may indicate to the phone to store it in the ME. -/
+/-- When the policy for the SOR-AF invocation is absent and the UDM has obtained the SOR-CMCI from the UDR, it may indicate to the phone to store it in the ME. With the SOR-AF, this indicator comes from the SOR-AF, and this permission does not apply. -/
 abbrev udmMayAskToStore : Rule (IdleDeed [asksToStoreCmci]) where
   sources := [⟨"23.122", "C.2"⟩, ⟨"23.122", "C.5"⟩]
   strength := .may
   actors := ["UDM"]
-  applies x := flowIn x.known registrationFlows = true ∧ x.is (udmObtained sorCmci)
+  applies x := flowIn x.known registrationFlows = true ∧ ¬ x.is sorAfPolicy ∧ x.is (udmObtained sorCmci)
   demands x := x.done = true
   respected := { deed := asksToStoreCmci, known := [inFlow "C.2", udmObtained sorCmci] }
   broken := { deed := asksToStoreCmci, done := false, known := [inFlow "C.2", udmObtained sorCmci] }
