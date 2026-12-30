@@ -106,7 +106,7 @@ def elementPermittedParts : List PresenceCase := [
   ⟨flowQos, ["Non-dynamic 5QI", "Non Dynamic 5QI Descriptor"], "CN Packet Delay Budget Downlink", .gbr, .whenever⟩, ⟨flowQos, ["Non-dynamic 5QI", "Non Dynamic 5QI Descriptor"], "CN Packet Delay Budget Uplink", .gbr, .whenever⟩,
   ⟨"CN Assisted RAN Parameters Tuning", [], "Expected UE Behaviour", .not (.around "Core Network Assistance Information for RRC INACTIVE"), .whenever⟩,
   ⟨"Redundant PDU Session Information", [], "PDU Session Pair ID", .inMessages pairRequests, .whenever⟩,
-  ⟨flowQos, alternativeSets, "Maximum Data Burst Volume", .within (dynamic ++ ["Delay Critical"]), .whenever⟩]
+  ⟨flowQos, alternativeSets, "Maximum Data Burst Volume", .valueAt (dynamic ++ ["Delay Critical"]) ["delay critical"], .whenever⟩]
 
 /-- The cases of 9.3.1 to 9.3.6. -/
 def permittedParts : List PresenceCase := elementPermittedParts ++ transferPermittedParts
@@ -136,7 +136,7 @@ def sidelinkQos : List (String × String × String × String × String) := [("PC
   ("5G ProSe PC5 QoS Parameters", "5G ProSe PC5 QoS Flow List", "5G ProSe PC5 Flow Bit Rates", "Range", "5G ProSe PC5 Link Aggregate Bit Rates"),
   ("A2X PC5 QoS Parameters", "A2X PC5 QoS Flow List", "A2X PC5 Flow Bit Rates", "A2X Range", "A2X PC5 Link Aggregate Bit Rates"),
   ("RSPP Transport QoS Parameters", "RSPP Transport QoS Flow List", "RSPP Transport Bit Rates", "Range", "RSPP Transport Link Aggregate Bit Rates")]
-def notCritical : Given := .not (.within (dynamic ++ ["Delay Critical"]))
+def notCritical : Given := .not (.valueAt (dynamic ++ ["Delay Critical"]) ["delay critical"])
 
 def elementIgnoredCases : List IgnoredCase := [
   -- 9.3.1.12, 9.3.1.18, 9.3.1.28, 9.3.1.82, 9.3.1.83

@@ -373,9 +373,9 @@ abbrev collectionStopNeedsCuUpId : Rule DataCollectionRequest where
   broken_ok := by decide
 def collectionStopNeedsCuUpId.watch : Watch collectionStopNeedsCuUpId where read := messages dataCollectionRequest
 
-/-- The letter C of the same row: when the condition is not satisfied the element is not included. -/
+/-- The letter C of the same row: when the condition is not satisfied the element is not included. E1AP takes the meaning of its Presence column from NGAP (37.483 9.1). -/
 abbrev collectionCuUpIdOnlyToStop : Rule DataCollectionRequest where
-  sources := [⟨"37.483", "9.2.1.23"⟩, ⟨"38.413", "9.1.1"⟩]
+  sources := [⟨"37.483", "9.2.1.23"⟩, ⟨"37.483", "9.1"⟩]
   strength := .must
   actors := ["gNB-CU-CP"]
   applies m := content m.registration ≠ some .stop
@@ -399,9 +399,9 @@ abbrev collectionStartNeedsCharacteristics : Rule DataCollectionRequest where
   broken_ok := by decide
 def collectionStartNeedsCharacteristics.watch : Watch collectionStartNeedsCharacteristics where read := messages dataCollectionRequest
 
-/-- The letter C of the same row: when the condition is not satisfied the element is not included. -/
+/-- The letter C of the same row: when the condition is not satisfied the element is not included. E1AP takes the meaning of its Presence column from NGAP (37.483 9.1). -/
 abbrev collectionCharacteristicsOnlyToStart : Rule DataCollectionRequest where
-  sources := [⟨"37.483", "9.2.1.23"⟩, ⟨"38.413", "9.1.1"⟩]
+  sources := [⟨"37.483", "9.2.1.23"⟩, ⟨"37.483", "9.1"⟩]
   strength := .must
   actors := ["gNB-CU-CP"]
   applies m := content m.registration ≠ some .start

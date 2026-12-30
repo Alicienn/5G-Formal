@@ -80,9 +80,11 @@ structure ContainerEncoding where
   encoded : String
 deriving DecidableEq
 
-/-- An intra-system handover, and one to LTE. -/
+/-- An intra-system handover, one to LTE and one to UTRA, both ways: the container is encoded as the target system defines it. -/
 def containerEncodings : List ContainerEncoding := [⟨"HANDOVER REQUIRED", "Intra5GS", "Source to Target Transparent Container", "Source NG-RAN Node to Target NG-RAN Node Transparent Container"⟩,
-  ⟨"HANDOVER REQUIRED", "5GStoEPS", "Source to Target Transparent Container", "Source eNB to Target eNB Transparent Container"⟩, ⟨"HANDOVER COMMAND", "5GStoEPS", "Target to Source Transparent Container", "Target eNB to Source eNB Transparent Container"⟩]
+  ⟨"HANDOVER REQUIRED", "5GStoEPS", "Source to Target Transparent Container", "Source eNB to Target eNB Transparent Container"⟩, ⟨"HANDOVER COMMAND", "5GStoEPS", "Target to Source Transparent Container", "Target eNB to Source eNB Transparent Container"⟩,
+  ⟨"HANDOVER REQUIRED", "5GStoUTRA", "Source to Target Transparent Container", "Source RNC to Target RNC Transparent Container"⟩, ⟨"HANDOVER COMMAND", "Intra5GS", "Target to Source Transparent Container", "Target NG-RAN Node to Source NG-RAN Node Transparent Container"⟩,
+  ⟨"HANDOVER COMMAND", "5GStoUTRA", "Target to Source Transparent Container", "Target RNC to Source RNC Transparent Container"⟩]
 def ContainerEncoding.same (c x : ContainerEncoding) : Bool := c.message == x.message && c.type == x.type && c.container == x.container
 
 /-- The information in the container is encoded according to the definition for this kind of handover. -/

@@ -10885,7 +10885,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 58,
+   "pairs": 61,
    "open": [],
    "conflicts": []
   },
@@ -10921,6 +10921,21 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Ngap.cancelSubject": {
+   "title": "NGAP: what a source NG-RAN node does not do after cancelling a handover, and an indication for mobile IAB-MTs only",
+   "rules": [
+    "FiveG.Ngap.ignoresCommandAfterCancel",
+    "FiveG.Ngap.ignoresCommandIesAfterCancel",
+    "FiveG.Ngap.keepsCagAfterCancel",
+    "FiveG.Ngap.ignoresNoSessionIndicationOtherwise",
+    "FiveG.Ngap.cagListOfThisRelease"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 41,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Ngap.codeSubject": {
    "title": "NGAP: the ASN.1 of the messages and their encoding",
    "rules": [
@@ -10941,6 +10956,21 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.codingLimitSubject": {
+   "title": "NGAP: a deactivated timer, the NR ARFCN, the burst arrival time window, and IEs that a condition keeps out",
+   "rules": [
+    "FiveG.Ngap.deactivatedTimerIs111",
+    "FiveG.Ngap.arfcnIsPointA",
+    "FiveG.Ngap.windowStartIsNegative",
+    "FiveG.Ngap.omitsWhatItsConditionExcludes",
+    "FiveG.Ngap.omitsDelayBudgetWithoutBurst"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
    "open": [],
    "conflicts": []
   },
@@ -11006,7 +11036,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 116,
+   "pairs": 134,
    "open": [],
    "conflicts": []
   },
@@ -11039,7 +11069,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 8,
+   "pairs": 13,
    "open": [],
    "conflicts": []
   },
@@ -11122,7 +11152,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 102,
+   "pairs": 114,
    "open": [],
    "conflicts": []
   },
@@ -11198,7 +11228,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 148,
+   "pairs": 163,
    "open": [],
    "conflicts": []
   },
@@ -11240,7 +11270,21 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 97,
+   "pairs": 105,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.limitSubject": {
+   "title": "NGAP: sizes in the tables of messages, the parts of the NG-RAN Trace ID, and a warning asked for again",
+   "rules": [
+    "FiveG.Ngap.keepsTheSizes",
+    "FiveG.Ngap.traceIdLaidOut",
+    "FiveG.Ngap.givesTheWarningAsReceived",
+    "FiveG.Ngap.listsTheOngoingBroadcast"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -11271,7 +11315,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 60,
+   "pairs": 66,
    "open": [],
    "conflicts": []
   },
@@ -11312,7 +11356,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 94,
+   "pairs": 103,
    "open": [],
    "conflicts": []
   },
@@ -11371,7 +11415,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 83,
+   "pairs": 92,
    "open": [],
    "conflicts": []
   },
@@ -11413,7 +11457,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 72,
+   "pairs": 80,
    "open": [],
    "conflicts": []
   },
@@ -11513,7 +11557,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 97,
+   "pairs": 107,
    "open": [],
    "conflicts": []
   },
@@ -11573,7 +11617,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 76,
+   "pairs": 83,
    "open": [],
    "conflicts": []
   },
@@ -11616,7 +11660,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 106,
+   "pairs": 117,
    "open": [],
    "conflicts": []
   },
@@ -11689,7 +11733,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 105,
+   "pairs": 119,
    "open": [],
    "conflicts": []
   },
@@ -11711,7 +11755,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 69,
+   "pairs": 77,
    "open": [],
    "conflicts": []
   },
@@ -17595,7 +17639,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 29588,
+ "pairs": 29636,
  "skipped": [
   [
    "5G-RG",
@@ -17649,7 +17693,7 @@
   [
    "AIOTF, AMF",
    "NG-RAN node",
-   24,
+   29,
    "FiveG.Ngap.actsOnContextRequest",
    "FiveG.Ngap.amfActsOnInterfaceMessage"
   ],
@@ -17705,16 +17749,23 @@
   [
    "AMF",
    "MB-SMF",
-   7,
+   8,
    "FiveG.Ngap.amfActsAsDefined",
    "FiveG.Ngap.mbSmfActs"
   ],
   [
    "AMF",
    "NG-RAN node",
-   78,
+   93,
    "FiveG.Ngap.actsOnContextRequest",
    "FiveG.Ngap.amfActsAsDefined"
+  ],
+  [
+   "AMF",
+   "NG-RAN node, SMF",
+   1,
+   "FiveG.Ngap.mayIncludeOrOmit",
+   "FiveG.Ngap.omitsWhatItsConditionExcludes"
   ],
   [
    "AMF",
@@ -17852,7 +17903,7 @@
   [
    "MB-SMF",
    "NG-RAN node",
-   14,
+   17,
    "FiveG.Ngap.actsOnContextRequest",
    "FiveG.Ngap.mbSmfActs"
   ],
@@ -17971,7 +18022,7 @@
   [
    "NG-RAN node",
    "SMF",
-   30,
+   36,
    "FiveG.Ngap.commonNetworkInstancePrevails",
    "FiveG.Ngap.smfMayUseIes"
   ],

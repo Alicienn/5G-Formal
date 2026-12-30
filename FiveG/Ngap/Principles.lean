@@ -7,7 +7,7 @@ namespace FiveG.Ngap
 /-! ## 4.1: the optional IEs of a response -/
 
 /-- The optional IEs at the top of a response message, other than the Criticality Diagnostics IE, that no procedure text of clause 8 speaks of for this message: the text never says that they are included. Found by a script over the tables of 9.2 and the text of clause 8; every other optional IE of a response is named by the text of its procedure. -/
-def neverIndicated : List (String × List String) := [("HANDOVER FAILURE", ["Target to Source Failure Transparent Container"]), ("BROADCAST SESSION SETUP RESPONSE", ["MBS Session Setup Response Transfer"]),
+def neverIndicated : List (String × List String) := [("BROADCAST SESSION SETUP RESPONSE", ["MBS Session Setup Response Transfer"]),
   ("BROADCAST SESSION SETUP FAILURE", ["MBS Session Setup Failure Transfer"]), ("BROADCAST SESSION MODIFICATION RESPONSE", ["MBS Session Modification Response Transfer"]),
   ("BROADCAST SESSION MODIFICATION FAILURE", ["MBS Session Modification Failure Transfer"]), ("DISTRIBUTION SETUP FAILURE", ["MBS Area Session ID"]), ("MULTICAST SESSION UPDATE FAILURE", ["MBS Area Session ID"])]
 
@@ -18,8 +18,8 @@ abbrev includesOnlyIndicatedIes : Rule Message where
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ e ∈ neverIndicated, e.1 = x.name
   demands x := ∀ e ∈ neverIndicated, e.1 = x.name → ∀ n ∈ e.2, has x.ies n = false
-  respected := { name := "HANDOVER FAILURE", ies := [num "AMF UE NGAP ID" 70, word "Cause" "Unspecified"] }
-  broken := { name := "HANDOVER FAILURE", ies := [num "AMF UE NGAP ID" 70, word "Cause" "Unspecified", raw "Target to Source Failure Transparent Container" [1]] }
+  respected := { name := "DISTRIBUTION SETUP FAILURE", ies := [num "MBS Session ID" 1, group "MBS Distribution Setup Unsuccessful Transfer" [word "Cause" "Unspecified"], word "Cause" "Unspecified"] }
+  broken := { name := "DISTRIBUTION SETUP FAILURE", ies := [num "MBS Session ID" 1, num "MBS Area Session ID" 2, group "MBS Distribution Setup Unsuccessful Transfer" [word "Cause" "Unspecified"], word "Cause" "Unspecified"] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def includesOnlyIndicatedIes.watch : Watch includesOnlyIndicatedIes where read := observe messageSent
@@ -159,7 +159,7 @@ def sameCriticalityForRepetitions.watch : Watch sameCriticalityForRepetitions wh
 
 /-! ## A course where the principles are at work -/
 
-/-- The number 140 is the interface of the gNB with AMF1: a setup where the gNB says the number of its gNB ID, a warning whose Message Identifier comes from TS 23.041, a reset, and a break of the signalling connection. The UE 141 has a handover that fails. -/
+/-- The number 140 is the interface of the gNB with AMF1: a setup where the gNB says the number of its gNB ID, a warning whose Message Identifier comes from TS 23.041, a reset, and a break of the signalling connection. The UE 141 has a handover that fails, and the MBS session 142 a distribution that fails. -/
 def principlesScenario : List Event := inOrder (
   [fun n => nodeIs n "gNB" "NG-RAN node", fun n => nodeIs n "AMF1" "AMF"] ++
   inNode "gNB" 140 [.carriesNumber ["Global RAN Node ID", "Global gNB ID", "gNB ID"] 5] ++
@@ -170,7 +170,8 @@ def principlesScenario : List Event := inOrder (
     msg "AMF1" "gNB" "NG RESET" [word "Cause" "O&M intervention", group "Part of NG interface" [list "UE-associated Logical NG-connection List" [[num "AMF UE NGAP ID" 70], [num "AMF UE NGAP ID" 71]]]]
       [("Message Type", .reject), ("UE-associated Logical NG-connection Item", .reject), ("UE-associated Logical NG-connection Item", .reject)] 140] ++
   inNode "gNB" 140 [.delivers "AMF1", .connectionBreaks "AMF1"] ++
-  [msg "gNB" "AMF1" "HANDOVER FAILURE" [num "AMF UE NGAP ID" 70, word "Cause" "Unspecified"] [("Message Type", .reject), ("AMF UE NGAP ID", .ignore)] 141])
+  [msg "gNB" "AMF1" "HANDOVER FAILURE" [num "AMF UE NGAP ID" 70, word "Cause" "Unspecified"] [("Message Type", .reject), ("AMF UE NGAP ID", .ignore)] 141,
+    msg "AMF1" "gNB" "DISTRIBUTION SETUP FAILURE" [num "MBS Session ID" 1, group "MBS Distribution Setup Unsuccessful Transfer" [word "Cause" "Unspecified"], word "Cause" "Unspecified"] [("Message Type", .reject)] 142])
 
 def principlesSubject : Subject where
   title := "NGAP: principles of the procedures, the transport and the tables"

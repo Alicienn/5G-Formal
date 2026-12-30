@@ -540,7 +540,7 @@ def mobilityUseCases : List UseCase :=
   useAll [h] ["Masked IMEISV"] "characteristics of the UE" [.supported] ++ useAll [h] ["UE Aggregate Maximum Bit Rate"] "all Non-GBR QoS flows" [] ++ useAll [h] ["UE Slice Maximum Bit Rate List"] "each S-NSSAI" [.supported] ++
   useAll [h] ["Mobility Restriction List"] "target of a mobility action" [] ++ useAll [h] ["Mobility Restriction List"] "selection of an SCG" [] ++ useAll [h] ["Mobility Restriction List"] "assignment of RNAs" [] ++
   useAll [h] ["NASC"] "towards the UE, as specified in TS 33.501" [] ++ useAll [h] ["IAB Authorized"] "handover for an IAB node" [.supported] ++ useAll [h] ["Mobile IAB Authorized"] "handover for a mobile IAB-node" [.supported] ++
-  useAll [h] ["No PDU Session Indication"] "mobile IAB-MT without PDU sessions" [.supported] ++ useAll [h] ["Management Based MDT PLMN List"] "selection of the UE for management based MDT" [.supported] ++ useAll [h] ["Target RAN Node ID"] "routing of the HANDOVER REQUEST" [.supported] ++
+  useAll [h] ["No PDU Session Indication"] "mobile IAB-MT without PDU sessions" [.supported, .mobileIabMt] ++ useAll [h] ["Management Based MDT PLMN List"] "selection of the UE for management based MDT" [.supported] ++ useAll [h] ["Target RAN Node ID"] "routing of the HANDOVER REQUEST" [.supported] ++
   -- written in 8.3.6.2, which names the HANDOVER REQUEST (38.413/16)
   useAll [h] ["Ranging and Sidelink Positioning Service Information"] "Ranging and Sidelink Positioning service" [.supported, .authorized] ++
   useAll [h] ["NR V2X Services Authorized", "LTE V2X Services Authorized", "NR A2X Services Authorized", "LTE A2X Services Authorized", "5G ProSe Authorized"] "services for which the UE is authorized" [.supported, .someAuthorized] ++
