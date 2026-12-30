@@ -423,7 +423,7 @@ def indicatesCeOutcomeCases : List StepCase :=
 
 /-- To a UE supporting restriction on use of enhanced coverage, the AMF indicates in the REGISTRATION ACCEPT, in WB-N1 mode, whether CE mode B, both CE modes or neither is restricted, and in NB-N1 mode whether enhanced coverage is restricted. -/
 abbrev indicatesCeOutcome : Rule (Step fillsMessage) where
-  sources := [⟨"24.501", "5.3.18"⟩]
+  sources := [⟨"24.501", "5.3.18"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase indicatesCeOutcomeCases

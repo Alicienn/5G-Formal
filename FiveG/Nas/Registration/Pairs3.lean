@@ -1,0 +1,143 @@
+import FiveG.Nas.ConfigurationPairs
+import FiveG.Nas.Registration.Accepted
+import FiveG.Nas.Registration.Applying
+import FiveG.Nas.Registration.Failing
+import FiveG.Nas.Registration.Refused
+import FiveG.Nas.Registration.Refusing
+
+/-! Pairs of rules of the initial registration (24.501 5.5.1.1, 5.5.1.2) about the same cause: those that never meet, and a situation where two meet and both are respected, part 4. -/
+namespace FiveG.Nas
+
+theorem mayChooseUnavailability_or_takesTechnologyControl : Apart mayChooseUnavailability takesTechnologyControl := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayChooseUnavailability_or_readsUasAnswer : Apart mayChooseUnavailability readsUasAnswer := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesTechnologyControl_or_readsUasAnswer : Apart takesTechnologyControl readsUasAnswer := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem storesSlicesGiven_or_takesWithConfigured : Apart storesSlicesGiven takesWithConfigured := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem storesSlicesGiven_or_takesSubscriptionNews : Apart storesSlicesGiven takesSubscriptionNews := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem storesSlicesGiven_or_dropsAllowedForNssaa : Apart storesSlicesGiven dropsAllowedForNssaa := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesWithConfigured_or_takesSubscriptionNews : Apart takesWithConfigured takesSubscriptionNews := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesWithConfigured_or_dropsAllowedForNssaa : Apart takesWithConfigured dropsAllowedForNssaa := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesSubscriptionNews_or_dropsAllowedForNssaa : Apart takesSubscriptionNews dropsAllowedForNssaa := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem settlesCategories_or_keepsCategories : Apart settlesCategories keepsCategories := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRegistrationMode_or_mayWorkDual : Apart choosesRegistrationMode mayWorkDual := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRegistrationMode_or_tellsUpperLayersAtAccept : Apart choosesRegistrationMode tellsUpperLayersAtAccept := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRegistrationMode_or_noPathSwitching : Apart choosesRegistrationMode noPathSwitching := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayWorkDual_or_tellsUpperLayersAtAccept : Apart mayWorkDual tellsUpperLayersAtAccept := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayWorkDual_or_noPathSwitching : Apart mayWorkDual noPathSwitching := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem tellsUpperLayersAtAccept_or_noPathSwitching : Apart tellsUpperLayersAtAccept noPathSwitching := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem releasesForSteering_or_takesSteering : Apart releasesForSteering takesSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem releasesForSteering_or_mayReleaseForSteering : Apart releasesForSteering mayReleaseForSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem releasesForSteering_or_keepsConnectionAfterSor : Apart releasesForSteering keepsConnectionAfterSor := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem releasesForSteering_or_appliesSteering : Apart releasesForSteering appliesSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem releasesForSteering_or_discardsBadSteering : Apart releasesForSteering discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesSteering_or_mayReleaseForSteering : Apart takesSteering mayReleaseForSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesSteering_or_keepsConnectionAfterSor : Apart takesSteering keepsConnectionAfterSor := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+def takesSteering_with_appliesSteering : Agree takesSteering appliesSteering := ⟨{ facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := followsSteering, done := true }, by decide +kernel⟩
+theorem takesSteering_or_discardsBadSteering : Apart takesSteering discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayReleaseForSteering_or_keepsConnectionAfterSor : Apart mayReleaseForSteering keepsConnectionAfterSor := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayReleaseForSteering_or_appliesSteering : Apart mayReleaseForSteering appliesSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayReleaseForSteering_or_discardsBadSteering : Apart mayReleaseForSteering discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem keepsConnectionAfterSor_or_appliesSteering : Apart keepsConnectionAfterSor appliesSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem keepsConnectionAfterSor_or_discardsBadSteering : Apart keepsConnectionAfterSor discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem appliesSteering_or_discardsBadSteering : Apart appliesSteering discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_choosesRejectCause : Apart rejectsInitialRequest choosesRejectCause := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_mayRejectLocalized : Apart rejectsInitialRequest mayRejectLocalized := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_noBackOffWithOtherCause : Apart rejectsInitialRequest noBackOffWithOtherCause := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_rejectsForServices : Apart rejectsInitialRequest rejectsForServices := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_rejectsForUtilization : Apart rejectsInitialRequest rejectsForUtilization := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_mayRejectForGateway : Apart rejectsInitialRequest mayRejectForGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_rejectsWithoutCag : Apart rejectsInitialRequest rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_noCagCauseWithoutCag : Apart rejectsInitialRequest noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsInitialRequest_or_rejectsBadRequest : Apart rejectsInitialRequest rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_mayRejectLocalized : Apart choosesRejectCause mayRejectLocalized := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_noBackOffWithOtherCause : Apart choosesRejectCause noBackOffWithOtherCause := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_rejectsForServices : Apart choosesRejectCause rejectsForServices := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_rejectsForUtilization : Apart choosesRejectCause rejectsForUtilization := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_mayRejectForGateway : Apart choosesRejectCause mayRejectForGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_rejectsWithoutCag : Apart choosesRejectCause rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_noCagCauseWithoutCag : Apart choosesRejectCause noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem choosesRejectCause_or_rejectsBadRequest : Apart choosesRejectCause rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_noBackOffWithOtherCause : Apart mayRejectLocalized noBackOffWithOtherCause := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_rejectsForServices : Apart mayRejectLocalized rejectsForServices := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_rejectsForUtilization : Apart mayRejectLocalized rejectsForUtilization := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_mayRejectForGateway : Apart mayRejectLocalized mayRejectForGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_rejectsWithoutCag : Apart mayRejectLocalized rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_noCagCauseWithoutCag : Apart mayRejectLocalized noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectLocalized_or_rejectsBadRequest : Apart mayRejectLocalized rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noBackOffWithOtherCause_or_rejectsForServices : Apart noBackOffWithOtherCause rejectsForServices := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noBackOffWithOtherCause_or_rejectsForUtilization : Apart noBackOffWithOtherCause rejectsForUtilization := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noBackOffWithOtherCause_or_mayRejectForGateway : Apart noBackOffWithOtherCause mayRejectForGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noBackOffWithOtherCause_or_rejectsWithoutCag : Apart noBackOffWithOtherCause rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noBackOffWithOtherCause_or_noCagCauseWithoutCag : Apart noBackOffWithOtherCause noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noBackOffWithOtherCause_or_rejectsBadRequest : Apart noBackOffWithOtherCause rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForServices_or_rejectsForUtilization : Apart rejectsForServices rejectsForUtilization := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForServices_or_mayRejectForGateway : Apart rejectsForServices mayRejectForGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForServices_or_rejectsWithoutCag : Apart rejectsForServices rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForServices_or_noCagCauseWithoutCag : Apart rejectsForServices noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForServices_or_rejectsBadRequest : Apart rejectsForServices rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForUtilization_or_mayRejectForGateway : Apart rejectsForUtilization mayRejectForGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForUtilization_or_rejectsWithoutCag : Apart rejectsForUtilization rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForUtilization_or_noCagCauseWithoutCag : Apart rejectsForUtilization noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsForUtilization_or_rejectsBadRequest : Apart rejectsForUtilization rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectForGateway_or_rejectsWithoutCag : Apart mayRejectForGateway rejectsWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectForGateway_or_noCagCauseWithoutCag : Apart mayRejectForGateway noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayRejectForGateway_or_rejectsBadRequest : Apart mayRejectForGateway rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsWithoutCag_or_noCagCauseWithoutCag : Apart rejectsWithoutCag noCagCauseWithoutCag := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem rejectsWithoutCag_or_rejectsBadRequest : Apart rejectsWithoutCag rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noCagCauseWithoutCag_or_rejectsBadRequest : Apart noCagCauseWithoutCag rejectsBadRequest := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem shouldGiveCagInReject_or_noExtendedCagUnsupported : Apart shouldGiveCagInReject noExtendedCagUnsupported := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem shouldGiveCagInReject_or_givesForbiddenTaisInReject : Apart shouldGiveCagInReject givesForbiddenTaisInReject := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noExtendedCagUnsupported_or_givesForbiddenTaisInReject : Apart noExtendedCagUnsupported givesForbiddenTaisInReject := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem fillsRejectedNssai_or_fillsExtendedRejected : Apart fillsRejectedNssai fillsExtendedRejected := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem fillsRejectedNssai_or_mayGiveBackOffPerSlice : Apart fillsRejectedNssai mayGiveBackOffPerSlice := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem fillsExtendedRejected_or_mayGiveBackOffPerSlice : Apart fillsExtendedRejected mayGiveBackOffPerSlice := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem endsOnLayerFailure_or_noAcceptAfterFailure : Apart endsOnLayerFailure noAcceptAfterFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem handlesT3550Expiry_or_stopsAtFifthExpiry : Apart handlesT3550Expiry stopsAtFifthExpiry := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem handlesRequestAfterAccept_or_countsNoRetransmission : Apart handlesRequestAfterAccept countsNoRetransmission := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayCheckRegisteredUe_or_handlesRegisteredUe : Apart mayCheckRegisteredUe handlesRegisteredUe := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayCheckRegisteredUe_or_keepsContextOfOther : Apart mayCheckRegisteredUe keepsContextOfOther := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem handlesRegisteredUe_or_keepsContextOfOther : Apart handlesRegisteredUe keepsContextOfOther := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem discardsUnprotectedReject_or_treatsRejectAsAbnormal : Apart discardsUnprotectedReject treatsRejectAsAbnormal := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem treatsCongestionAsAbnormal_or_takesT3346FromReject : Apart treatsCongestionAsAbnormal takesT3346FromReject := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noCellLimits_or_refusedLeavesTai : Apart noCellLimits refusedLeavesTai := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noCellLimits_or_noCellSearches : Apart noCellLimits noCellSearches := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noCellLimits_or_noCellKeepsSatellite : Apart noCellLimits noCellKeepsSatellite := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem refusedLeavesTai_or_noCellSearches : Apart refusedLeavesTai noCellSearches := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem refusedLeavesTai_or_noCellKeepsSatellite : Apart refusedLeavesTai noCellKeepsSatellite := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noCellSearches_or_noCellKeepsSatellite : Apart noCellSearches noCellKeepsSatellite := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem refusedByCongestion_or_congestionMaySearch : Apart refusedByCongestion congestionMaySearch := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noSlicesAborts_or_noSlicesInArea : Apart noSlicesAborts noSlicesInArea := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noSlicesAborts_or_refusedSlicesSelection : Apart noSlicesAborts refusedSlicesSelection := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noSlicesInArea_or_refusedSlicesSelection : Apart noSlicesInArea refusedSlicesSelection := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem refusedNon3gppStatus_or_noNon3gppKeepsIds : Apart refusedNon3gppStatus noNon3gppKeepsIds := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem refusedNon3gppStatus_or_noNon3gppMaySearch : Apart refusedNon3gppStatus noNon3gppMaySearch := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noNon3gppKeepsIds_or_noNon3gppMaySearch : Apart noNon3gppKeepsIds noNon3gppMaySearch := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem servicesAbort_or_mayUseGivenGateway : Apart servicesAbort mayUseGivenGateway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem takesPeiRefused_or_tellsEmergencyRefused : Apart takesPeiRefused tellsEmergencyRefused := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem triesPickedNetwork_or_notTwiceForEmergency : Apart triesPickedNetwork notTwiceForEmergency := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem notInT3346_or_waitsInCellForT3346 : Apart notInT3346 waitsInCellForT3346 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem notInT3447_or_waitsInCellForT3447 : Apart notInT3447 waitsInCellForT3447 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem notWhenBarred_or_waitsInCellWhenBarred : Apart notWhenBarred waitsInCellWhenBarred := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsFailure_or_countsNoFurther : Apart countsFailure countsNoFurther := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsFailure_or_triesAgainSoon : Apart countsFailure triesAgainSoon := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsFailure_or_givesUpForNow : Apart countsFailure givesUpForNow := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsFailure_or_keepsForOtherAccess : Apart countsFailure keepsForOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsFailure_or_turnsToEpc : Apart countsFailure turnsToEpc := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsFailure_or_mayDisableForFailure : Apart countsFailure mayDisableForFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsNoFurther_or_triesAgainSoon : Apart countsNoFurther triesAgainSoon := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsNoFurther_or_givesUpForNow : Apart countsNoFurther givesUpForNow := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsNoFurther_or_keepsForOtherAccess : Apart countsNoFurther keepsForOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsNoFurther_or_turnsToEpc : Apart countsNoFurther turnsToEpc := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countsNoFurther_or_mayDisableForFailure : Apart countsNoFurther mayDisableForFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem triesAgainSoon_or_givesUpForNow : Apart triesAgainSoon givesUpForNow := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem triesAgainSoon_or_keepsForOtherAccess : Apart triesAgainSoon keepsForOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem triesAgainSoon_or_turnsToEpc : Apart triesAgainSoon turnsToEpc := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem triesAgainSoon_or_mayDisableForFailure : Apart triesAgainSoon mayDisableForFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem givesUpForNow_or_keepsForOtherAccess : Apart givesUpForNow keepsForOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem givesUpForNow_or_turnsToEpc : Apart givesUpForNow turnsToEpc := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem givesUpForNow_or_mayDisableForFailure : Apart givesUpForNow mayDisableForFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem keepsForOtherAccess_or_turnsToEpc : Apart keepsForOtherAccess turnsToEpc := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem keepsForOtherAccess_or_mayDisableForFailure : Apart keepsForOtherAccess mayDisableForFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem turnsToEpc_or_mayDisableForFailure : Apart turnsToEpc mayDisableForFailure := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem leavesDuringInitial_or_mayLeaveLocally : Apart leavesDuringInitial mayLeaveLocally := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+
+end FiveG.Nas

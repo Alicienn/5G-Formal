@@ -141,3 +141,5 @@ Protocol, written on 2026-12-30 before any rule: 24.501 4.6 to 4.30, about 37,00
 # Registration: 5.5.1
 
 Protocol, written on 2026-12-30 before any rule: 24.501 5.5.1.1 and 5.5.1.2, the initial registration, about 45,000 words in 10 clauses with text, then 5.5.1.3, the registration for mobility and periodic update, about 59,300 words, by someone who starts from the rules of the first, since the texts repeat each other. One agent of **Opus 5.6** for the first: the user asked for this model again for authors, now that a flagged message switches to Opus 5.5 by itself. Expected: $22 to $32.
+
+5.5.1.1 and 5.5.1.2 done on 2026-12-30 for **$19.43** against $22 to $32 expected, $0.43 a thousand words, by an agent of Opus 5.6: 303 new rules in 11 files, about 175 older ones that now cite these clauses, whose readings lapse. No forbidden source was opened. 28 problems of the text, 24.501/203 to 230, not checked yet. A watch that reads a REGISTRATION REJECT takes 13 seconds on a course with 5,000 of them: to look at if a capture has as many.

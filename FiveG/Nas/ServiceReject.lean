@@ -1,3 +1,4 @@
+import FiveG.Nas.Registration.Rejection
 import FiveG.Nas.Reading
 
 /-! What a UE does upon SERVICE REJECT (24.501 5.6.1.5), where the rules of the DEREGISTRATION REQUEST with the same 5GMM cause do not say it already. -/
@@ -94,9 +95,9 @@ abbrev rejectLeavesEmm : Rule (Step (gets serviceRejectName)) where
   broken_ok := by decide +kernel
 def rejectLeavesEmm.watch : Watch rejectLeavesEmm where read := fun es => onlyAbout [asServiceReject emmState, asServiceReject epsStatus, asServiceReject guti4g, asServiceReject epsLastTai, asServiceReject epsTaiList, asServiceReject eKsi, setsEpsStatus epsRoamingNotAllowed, entersEmm emmDeregistered, entersEmm emmRegistered] (ueSteps (gets serviceRejectName) .whole es)
 
-/-- #3, #6, #7: if the message has been successfully integrity checked and the UE is not registered for onboarding services in SNPN, it sets the counters of the invalid USIM for GPRS services and for 5GS services over non-3GPP access, in case of PLMN, or those of the invalid entry for 3GPP access and for non-3GPP access, in case of SNPN, to its implementation-specific maximum value, if it maintains them. -/
+/-- #3, #6, #7: if the message has been successfully integrity checked and the UE is not registered for onboarding services in SNPN, it sets the counters of the invalid USIM for GPRS services and for 5GS services over non-3GPP access, in case of PLMN, or those of the invalid entry for 3GPP access and for non-3GPP access, in case of SNPN, to its implementation-specific maximum value, if it maintains them. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev invalidCounters : Rule (Step (rejectedService [3, 6, 7])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ x.is maintainsCounters ∧ x.isNot registeredForOnboarding ∧ (x.isNot snpnMode ∧ x.deed ∈ [setsToMaximum usimCounter, setsToMaximum usimCounterNon3gpp] ∨ x.is snpnMode ∧ x.deed ∈ [setsToMaximum entryCounter, setsToMaximum entryCounterNon3gpp])
@@ -105,11 +106,11 @@ abbrev invalidCounters : Rule (Step (rejectedService [3, 6, 7])) where
   broken := { facts := [(integrityProtected, true), (maintainsCounters, true), (registeredForOnboarding, false), (snpnMode, false)], deed := setsToMaximum usimCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def invalidCounters.watch : Watch invalidCounters where read := fun es => onlyAbout ([usimCounter, usimCounterNon3gpp, entryCounter, entryCounterNon3gpp].map setsToMaximum) (ueSteps (rejectedService [3, 6, 7]) .whole es)
+def invalidCounters.watch : Watch invalidCounters where read := fun es => onlyAbout ([usimCounter, usimCounterNon3gpp, entryCounter, entryCounterNon3gpp].map setsToMaximum) (ueSteps (rejectedService [3, 6, 7]) .whole es ++ rejectedAs (rejectedService [3, 6, 7]) [3, 6, 7] es)
 
-/-- #3, #6: if the message was received via 3GPP access, the UE is operating in single-registration mode, the message has been successfully integrity checked, and the UE maintains a counter for "SIM/USIM considered invalid for non-GPRS services", it sets this counter to its maximum value. -/
+/-- #3, #6: if the message was received via 3GPP access, the UE is operating in single-registration mode, the message has been successfully integrity checked, and the UE maintains a counter for "SIM/USIM considered invalid for non-GPRS services", it sets this counter to its maximum value. The same after a REGISTRATION REJECT. -/
 abbrev nonEpsCounter : Rule (Step (rejectedService [3, 6])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is singleRegistration ∧ x.is (over .gpp) ∧ x.is integrityProtected ∧ x.is maintainsCounters ∧ x.concerns [setsToMaximum nonGprsCounter]
@@ -118,11 +119,11 @@ abbrev nonEpsCounter : Rule (Step (rejectedService [3, 6])) where
   broken := { facts := [(singleRegistration, true), (over .gpp, true), (integrityProtected, true), (maintainsCounters, true)], deed := setsToMaximum nonGprsCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def nonEpsCounter.watch : Watch nonEpsCounter where read := fun es => onlyAbout [setsToMaximum nonGprsCounter] (ueSteps (rejectedService [3, 6]) .whole es)
+def nonEpsCounter.watch : Watch nonEpsCounter where read := fun es => onlyAbout [setsToMaximum nonGprsCounter] (ueSteps (rejectedService [3, 6]) .whole es ++ rejectedAs (rejectedService [3, 6]) [3, 6] es)
 
-/-- #3, #6, #7: if the UE is registered for onboarding services in SNPN and the message has been successfully integrity checked, it sets the SNPN-specific attempt counter to its maximum value. -/
+/-- #3, #6, #7: if the UE is registered for onboarding services in SNPN and the message has been successfully integrity checked, it sets the SNPN-specific attempt counter to its maximum value. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev onboardingCounter : Rule (Step (rejectedService [3, 6, 7])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is registeredForOnboarding ∧ x.is integrityProtected ∧ x.concerns [setsToMaximum snpnCounterAny]
@@ -131,11 +132,11 @@ abbrev onboardingCounter : Rule (Step (rejectedService [3, 6, 7])) where
   broken := { facts := [(registeredForOnboarding, true), (integrityProtected, true)], deed := setsToMaximum snpnCounterAny, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def onboardingCounter.watch : Watch onboardingCounter where read := fun es => onlyAbout [setsToMaximum snpnCounterAny] (ueSteps (rejectedService [3, 6, 7]) .whole es)
+def onboardingCounter.watch : Watch onboardingCounter where read := fun es => onlyAbout [setsToMaximum snpnCounterAny] (ueSteps (rejectedService [3, 6, 7]) .whole es ++ rejectedAs (rejectedService [3, 6, 7]) [3, 6, 7] es)
 
-/-- #11 and #73: if the message has been successfully integrity checked, the UE sets the PLMN-specific attempt counter and the PLMN-specific attempt counter for non-3GPP access to their maximum value for that PLMN; for #11, if it maintains them. -/
+/-- #11 and #73: if the message has been successfully integrity checked, the UE sets the PLMN-specific attempt counter and the PLMN-specific attempt counter for non-3GPP access to their maximum value for that PLMN; for #11, if it maintains them. The same after a REGISTRATION REJECT. -/
 abbrev plmnCounters : Rule (Step (rejectedService [11, 73])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ (¬ x.is (causeIs 11) ∨ x.is maintainsCounters) ∧ x.concerns [setsToMaximum plmnCounter, setsToMaximum plmnCounterNon3gpp]
@@ -144,11 +145,11 @@ abbrev plmnCounters : Rule (Step (rejectedService [11, 73])) where
   broken := { facts := [(integrityProtected, true), (causeIs 73, true)], deed := setsToMaximum plmnCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def plmnCounters.watch : Watch plmnCounters where read := fun es => onlyAbout [setsToMaximum plmnCounter, setsToMaximum plmnCounterNon3gpp] (ueSteps (rejectedService [11, 73]) .whole es)
+def plmnCounters.watch : Watch plmnCounters where read := fun es => onlyAbout [setsToMaximum plmnCounter, setsToMaximum plmnCounterNon3gpp] (ueSteps (rejectedService [11, 73]) .whole es ++ rejectedAs (rejectedService [11, 73]) [11, 73] es)
 
-/-- #27: if the message has been successfully integrity checked, the UE sets the PLMN-specific N1 mode attempt counters for 3GPP access and for non-3GPP access for that PLMN, or the SNPN-specific attempt counters for 3GPP access and for non-3GPP access for the current SNPN, to its maximum value. -/
+/-- #27: if the message has been successfully integrity checked, the UE sets the PLMN-specific N1 mode attempt counters for 3GPP access and for non-3GPP access for that PLMN, or the SNPN-specific attempt counters for 3GPP access and for non-3GPP access for the current SNPN, to its maximum value. The same after a REGISTRATION REJECT. -/
 abbrev n1Counters : Rule (Step (rejectedService [27])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ (x.isNot snpnMode ∧ x.deed ∈ [setsToMaximum n1Counter, setsToMaximum n1CounterNon3gpp] ∨ x.is snpnMode ∧ x.deed ∈ [setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp])
@@ -157,11 +158,11 @@ abbrev n1Counters : Rule (Step (rejectedService [27])) where
   broken := { facts := [(integrityProtected, true), (snpnMode, false)], deed := setsToMaximum n1Counter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def n1Counters.watch : Watch n1Counters where read := fun es => onlyAbout ([n1Counter, n1CounterNon3gpp, snpnCounter, snpnCounterNon3gpp].map setsToMaximum) (ueSteps (rejectedService [27]) .whole es)
+def n1Counters.watch : Watch n1Counters where read := fun es => onlyAbout ([n1Counter, n1CounterNon3gpp, snpnCounter, snpnCounterNon3gpp].map setsToMaximum) (ueSteps (rejectedService [27]) .whole es ++ rejectedAs (rejectedService [27]) [27] es)
 
-/-- #72: if the message has been successfully integrity checked, the UE sets the PLMN-specific N1 mode attempt counter for non-3GPP access for that PLMN, or the SNPN-specific attempt counter for non-3GPP access for that SNPN, to its maximum value. -/
+/-- #72: if the message has been successfully integrity checked, the UE sets the PLMN-specific N1 mode attempt counter for non-3GPP access for that PLMN, or the SNPN-specific attempt counter for non-3GPP access for that SNPN, to its maximum value. The same after a REGISTRATION REJECT. -/
 abbrev n1CounterNon3gppOnly : Rule (Step (rejectedService [72])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ (x.isNot snpnMode ∧ x.deed = setsToMaximum n1CounterNon3gpp ∨ x.is snpnMode ∧ x.deed = setsToMaximum snpnCounterNon3gpp)
@@ -170,11 +171,11 @@ abbrev n1CounterNon3gppOnly : Rule (Step (rejectedService [72])) where
   broken := { facts := [(integrityProtected, true), (snpnMode, false)], deed := setsToMaximum n1CounterNon3gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def n1CounterNon3gppOnly.watch : Watch n1CounterNon3gppOnly where read := fun es => onlyAbout ([n1CounterNon3gpp, snpnCounterNon3gpp].map setsToMaximum) (ueSteps (rejectedService [72]) .whole es)
+def n1CounterNon3gppOnly.watch : Watch n1CounterNon3gppOnly where read := fun es => onlyAbout ([n1CounterNon3gpp, snpnCounterNon3gpp].map setsToMaximum) (ueSteps (rejectedService [72]) .whole es ++ rejectedAs (rejectedService [72]) [72] es)
 
-/-- #36: if the message has been successfully integrity checked, the UE sets the PLMN-specific attempt counter for 3GPP access for that PLMN, if it maintains it, or the SNPN-specific attempt counter for 3GPP access for the current SNPN, to its maximum value. -/
+/-- #36: if the message has been successfully integrity checked, the UE sets the PLMN-specific attempt counter for 3GPP access for that PLMN, if it maintains it, or the SNPN-specific attempt counter for 3GPP access for the current SNPN, to its maximum value. The same after a REGISTRATION REJECT. -/
 abbrev iabCounter : Rule (Step (rejectedService [36])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ (x.isNot snpnMode ∧ x.is maintainsCounters ∧ x.deed = setsToMaximum plmnCounter ∨ x.is snpnMode ∧ x.deed = setsToMaximum snpnCounter)
@@ -183,11 +184,11 @@ abbrev iabCounter : Rule (Step (rejectedService [36])) where
   broken := { facts := [(integrityProtected, true), (snpnMode, false), (maintainsCounters, true)], deed := setsToMaximum plmnCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def iabCounter.watch : Watch iabCounter where read := fun es => onlyAbout ([plmnCounter, snpnCounter].map setsToMaximum) (ueSteps (rejectedService [36]) .whole es)
+def iabCounter.watch : Watch iabCounter where read := fun es => onlyAbout ([plmnCounter, snpnCounter].map setsToMaximum) (ueSteps (rejectedService [36]) .whole es ++ rejectedAs (rejectedService [36]) [36] es)
 
-/-- #74 and #75: if the message has been successfully integrity checked, the UE sets the SNPN-specific attempt counters for 3GPP access and for non-3GPP access for the current SNPN to its maximum value. -/
+/-- #74 and #75: if the message has been successfully integrity checked, the UE sets the SNPN-specific attempt counters for 3GPP access and for non-3GPP access for the current SNPN to its maximum value. The same after a REGISTRATION REJECT. -/
 abbrev snpnCounters : Rule (Step (rejectedService [74, 75])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ x.concerns [setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp]
@@ -196,11 +197,11 @@ abbrev snpnCounters : Rule (Step (rejectedService [74, 75])) where
   broken := { facts := [(integrityProtected, true)], deed := setsToMaximum snpnCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def snpnCounters.watch : Watch snpnCounters where read := fun es => onlyAbout [setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp] (ueSteps (rejectedService [74, 75]) .whole es)
+def snpnCounters.watch : Watch snpnCounters where read := fun es => onlyAbout [setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp] (ueSteps (rejectedService [74, 75]) .whole es ++ rejectedAs (rejectedService [74, 75]) [74, 75] es)
 
-/-- If the message has not been successfully integrity checked, the UE sets none of these counters to its maximum value. -/
+/-- If the message has not been successfully integrity checked, the UE sets none of these counters to its maximum value. The same after a REGISTRATION REJECT. -/
 abbrev noCounterUnprotected : Rule (Step (rejectedService [3, 6, 7, 11, 27, 36, 72, 73, 74, 75])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot integrityProtected ∧ x.concerns [setsToMaximum usimCounter, setsToMaximum usimCounterNon3gpp, setsToMaximum nonGprsCounter, setsToMaximum entryCounter, setsToMaximum entryCounterNon3gpp, setsToMaximum plmnCounter, setsToMaximum plmnCounterNon3gpp, setsToMaximum n1Counter, setsToMaximum n1CounterNon3gpp, setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp, setsToMaximum snpnCounterAny]
@@ -209,7 +210,7 @@ abbrev noCounterUnprotected : Rule (Step (rejectedService [3, 6, 7, 11, 27, 36, 
   broken := { facts := [(integrityProtected, false)], deed := setsToMaximum usimCounter, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noCounterUnprotected.watch : Watch noCounterUnprotected where read := fun es => onlyAbout [setsToMaximum usimCounter, setsToMaximum usimCounterNon3gpp, setsToMaximum nonGprsCounter, setsToMaximum entryCounter, setsToMaximum entryCounterNon3gpp, setsToMaximum plmnCounter, setsToMaximum plmnCounterNon3gpp, setsToMaximum n1Counter, setsToMaximum n1CounterNon3gpp, setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp, setsToMaximum snpnCounterAny] (ueSteps (rejectedService [3, 6, 7, 11, 27, 36, 72, 73, 74, 75]) .whole es)
+def noCounterUnprotected.watch : Watch noCounterUnprotected where read := fun es => onlyAbout [setsToMaximum usimCounter, setsToMaximum usimCounterNon3gpp, setsToMaximum nonGprsCounter, setsToMaximum entryCounter, setsToMaximum entryCounterNon3gpp, setsToMaximum plmnCounter, setsToMaximum plmnCounterNon3gpp, setsToMaximum n1Counter, setsToMaximum n1CounterNon3gpp, setsToMaximum snpnCounter, setsToMaximum snpnCounterNon3gpp, setsToMaximum snpnCounterAny] (ueSteps (rejectedService [3, 6, 7, 11, 27, 36, 72, 73, 74, 75]) .whole es ++ rejectedAs (rejectedService [3, 6, 7, 11, 27, 36, 72, 73, 74, 75]) [3, 6, 7, 11, 27, 36, 72, 73, 74, 75] es)
 
 /-- #9 (UE identity cannot be derived by the network): the UE sets the 5GS update status to 5U2 NOT UPDATED, stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, and enters the state 5GMM-DEREGISTERED. -/
 abbrev unknownStatus : Rule (Step (rejectedService [9])) where
@@ -276,9 +277,9 @@ abbrev redirectedStatus : Rule (Step (rejectedService [31])) where
   broken_ok := by decide +kernel
 def redirectedStatus.watch : Watch redirectedStatus where read := fun es => onlyAbout [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, enters registeredLimited, enablesEutra, disablesN1 .gpp] (ueSteps (rejectedService [31]) .whole es)
 
-/-- #73 (Serving network not authorized): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED, stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list, ngKSI and the list of equivalent PLMNs, and stores the PLMN identity in the forbidden PLMN list. -/
+/-- #73 (Serving network not authorized): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED, stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list, ngKSI and the list of equivalent PLMNs, and stores the PLMN identity in the forbidden PLMN list. The same after a REGISTRATION REJECT. -/
 abbrev unauthorizedStatus : Rule (Step (rejectedService [73])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, deletes equivalentPlmns, stores plmnForbidden]
@@ -287,11 +288,11 @@ abbrev unauthorizedStatus : Rule (Step (rejectedService [73])) where
   broken := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def unauthorizedStatus.watch : Watch unauthorizedStatus where read := fun es => onlyAbout [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, deletes equivalentPlmns, stores plmnForbidden] (ueSteps (rejectedService [73]) .whole es)
+def unauthorizedStatus.watch : Watch unauthorizedStatus where read := fun es => onlyAbout [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, deletes equivalentPlmns, stores plmnForbidden] (ueSteps (rejectedService [73]) .whole es ++ rejectedAs (rejectedService [73]) [73] es)
 
-/-- #73: for 3GPP access, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH in order to perform a PLMN selection. -/
+/-- #73: for 3GPP access, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH in order to perform a PLMN selection. The same after a REGISTRATION REJECT. -/
 abbrev unauthorizedSearch : Rule (Step (rejectedService [73])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.concerns [enters plmnSearch, performs plmnSelection]
@@ -300,11 +301,11 @@ abbrev unauthorizedSearch : Rule (Step (rejectedService [73])) where
   broken := { facts := [(over .gpp, true)], deed := enters plmnSearch, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def unauthorizedSearch.watch : Watch unauthorizedSearch where read := fun es => onlyAbout [enters plmnSearch, performs plmnSelection] (ueSteps (rejectedService [73]) .whole es)
+def unauthorizedSearch.watch : Watch unauthorizedSearch where read := fun es => onlyAbout [enters plmnSearch, performs plmnSelection] (ueSteps (rejectedService [73]) .whole es ++ rejectedAs (rejectedService [73]) [73] es)
 
-/-- #73: for non-3GPP access, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE in order to perform network selection. -/
+/-- #73: for non-3GPP access, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE in order to perform network selection. The same after a REGISTRATION REJECT. -/
 abbrev unauthorizedSearchNon3gpp : Rule (Step (rejectedService [73])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .non) ∧ x.concerns [enters limitedService, performs networkSelection]
@@ -313,11 +314,11 @@ abbrev unauthorizedSearchNon3gpp : Rule (Step (rejectedService [73])) where
   broken := { facts := [(over .non, true)], deed := enters limitedService, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def unauthorizedSearchNon3gpp.watch : Watch unauthorizedSearchNon3gpp where read := fun es => onlyAbout [enters limitedService, performs networkSelection] (ueSteps (rejectedService [73]) .whole es)
+def unauthorizedSearchNon3gpp.watch : Watch unauthorizedSearchNon3gpp where read := fun es => onlyAbout [enters limitedService, performs networkSelection] (ueSteps (rejectedService [73]) .whole es ++ rejectedAs (rejectedService [73]) [73] es)
 
-/-- #73: a UE operating in single-registration mode that received the message via 3GPP access sets the EPS update status to EU3 ROAMING NOT ALLOWED, enters the state EMM-DEREGISTERED and deletes any 4G-GUTI, last visited registered TAI, TAI list and eKSI. -/
+/-- #73: a UE operating in single-registration mode that received the message via 3GPP access sets the EPS update status to EU3 ROAMING NOT ALLOWED, enters the state EMM-DEREGISTERED and deletes any 4G-GUTI, last visited registered TAI, TAI list and eKSI. The same after a REGISTRATION REJECT. -/
 abbrev unauthorizedEps : Rule (Step (rejectedService [73])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is singleRegistration ∧ x.is (over .gpp) ∧ x.concerns [setsEpsStatus epsRoamingNotAllowed, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi]
@@ -326,7 +327,7 @@ abbrev unauthorizedEps : Rule (Step (rejectedService [73])) where
   broken := { facts := [(singleRegistration, true), (over .gpp, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def unauthorizedEps.watch : Watch unauthorizedEps where read := fun es => onlyAbout [setsEpsStatus epsRoamingNotAllowed, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi] (ueSteps (rejectedService [73]) .whole es)
+def unauthorizedEps.watch : Watch unauthorizedEps where read := fun es => onlyAbout [setsEpsStatus epsRoamingNotAllowed, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi] (ueSteps (rejectedService [73]) .whole es ++ rejectedAs (rejectedService [73]) [73] es)
 
 /-- #13 (Roaming not allowed in this tracking area): for 3GPP access, the UE enters the state 5GMM-REGISTERED.PLMN-SEARCH; for non-3GPP access, 5GMM-REGISTERED.LIMITED-SERVICE. -/
 abbrev rejectedRoamingState : Rule (Step (rejectedService [13])) where
@@ -380,22 +381,22 @@ abbrev rejectRemovesTai : Rule (Step (rejectedService [13, 15])) where
   broken_ok := by decide +kernel
 def rejectRemovesTai.watch : Watch rejectRemovesTai where read := fun es => onlyAbout [deletes currentTaiInTaiList] (ueSteps (rejectedService [13, 15]) .whole es)
 
-/-- #12, #13 and #15: if SERVICE REJECT is not integrity protected, the UE memorizes, for non-integrity protected NAS reject message, that it added the current TAI to the list of "5GS forbidden tracking areas for regional provision of service" (#12) or "for roaming" (#13, #15); in SNPN access operation mode, in that of the current SNPN and the selected entry or PLMN subscription. -/
+/-- #12, #13 and #15: if SERVICE REJECT is not integrity protected, the UE memorizes, for non-integrity protected NAS reject message, that it added the current TAI to the list of "5GS forbidden tracking areas for regional provision of service" (#12) or "for roaming" (#13, #15); in SNPN access operation mode, in that of the current SNPN and the selected entry or PLMN subscription. The same after a REGISTRATION REJECT, if the message did not bring the list of forbidden TAIs that concerns this cause. -/
 abbrev memorizesTai : Rule (Step (rejectedService [12, 13, 15])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.isNot integrityProtected ∧ (x.isNot snpnMode ∧ (x.is (causeIs 12) ∧ x.deed = memorizes currentTaiRegional ∨ (x.is (causeIs 13) ∨ x.is (causeIs 15) ∧ x.isNot (carries 0x1d)) ∧ x.deed = memorizes currentTaiRoaming) ∨ x.is snpnMode ∧ (x.is (causeIs 12) ∧ x.deed = memorizes currentTaiRegionalSnpn ∨ (x.is (causeIs 13) ∨ x.is (causeIs 15)) ∧ x.deed = memorizes currentTaiRoamingSnpn))
+  applies x := x.isNot integrityProtected ∧ (x.isNot snpnMode ∧ (x.is (causeIs 12) ∧ (¬ x.is registrationRefused ∨ x.isNot (carries 0x1e)) ∧ x.deed = memorizes currentTaiRegional ∨ (x.is (causeIs 13) ∧ (¬ x.is registrationRefused ∨ x.isNot (carries 0x1d)) ∨ x.is (causeIs 15) ∧ x.isNot (carries 0x1d)) ∧ x.deed = memorizes currentTaiRoaming) ∨ x.is snpnMode ∧ (x.is (causeIs 12) ∧ x.deed = memorizes currentTaiRegionalSnpn ∨ (x.is (causeIs 13) ∨ x.is (causeIs 15)) ∧ x.deed = memorizes currentTaiRoamingSnpn))
   demands x := x.done = true
   respected := { facts := [(integrityProtected, false), (snpnMode, false), (causeIs 12, true)], deed := memorizes currentTaiRegional, done := true }
   broken := { facts := [(integrityProtected, false), (snpnMode, false), (causeIs 12, true)], deed := memorizes currentTaiRegional, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def memorizesTai.watch : Watch memorizesTai where read := fun es => onlyAbout ([currentTaiRegional, currentTaiRoaming, currentTaiRegionalSnpn, currentTaiRoamingSnpn].map memorizes) (ueSteps (rejectedService [12, 13, 15]) .whole es)
+def memorizesTai.watch : Watch memorizesTai where read := fun es => onlyAbout ([currentTaiRegional, currentTaiRoaming, currentTaiRegionalSnpn, currentTaiRoamingSnpn].map memorizes) (ueSteps (rejectedService [12, 13, 15]) .whole es ++ rejectedAs (rejectedService [12, 13, 15]) [12, 13, 15] es)
 
-/-- #12, #13 and #15: if SERVICE REJECT is integrity protected, the UE memorizes nothing of this kind. -/
+/-- #12, #13 and #15: if SERVICE REJECT is integrity protected, the UE memorizes nothing of this kind. The same after a REGISTRATION REJECT. -/
 abbrev memorizesNoProtected : Rule (Step (rejectedService [12, 13, 15])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ x.concerns [memorizes currentTaiRegional, memorizes currentTaiRoaming, memorizes currentTaiRegionalSnpn, memorizes currentTaiRoamingSnpn]
@@ -404,11 +405,11 @@ abbrev memorizesNoProtected : Rule (Step (rejectedService [12, 13, 15])) where
   broken := { facts := [(integrityProtected, true)], deed := memorizes currentTaiRegional, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def memorizesNoProtected.watch : Watch memorizesNoProtected where read := fun es => onlyAbout [memorizes currentTaiRegional, memorizes currentTaiRoaming, memorizes currentTaiRegionalSnpn, memorizes currentTaiRoamingSnpn] (ueSteps (rejectedService [12, 13, 15]) .whole es)
+def memorizesNoProtected.watch : Watch memorizesNoProtected where read := fun es => onlyAbout [memorizes currentTaiRegional, memorizes currentTaiRoaming, memorizes currentTaiRegionalSnpn, memorizes currentTaiRoamingSnpn] (ueSteps (rejectedService [12, 13, 15]) .whole es ++ rejectedAs (rejectedService [12, 13, 15]) [12, 13, 15] es)
 
-/-- #15: if SERVICE REJECT has the Access technology utilization control IE and is not successfully integrity checked, the UE ignores this IE. -/
+/-- #15: if SERVICE REJECT has the Access technology utilization control IE and is not successfully integrity checked, the UE ignores this IE. The same after a REGISTRATION REJECT. -/
 abbrev ignoresUtilization : Rule (Step (rejectedService [15])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (carries 0x63) ∧ x.isNot integrityProtected ∧ x.concerns [ignores utilizationIe]
@@ -417,11 +418,11 @@ abbrev ignoresUtilization : Rule (Step (rejectedService [15])) where
   broken := { facts := [(carries 0x63, true), (integrityProtected, false)], deed := ignores utilizationIe, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def ignoresUtilization.watch : Watch ignoresUtilization where read := fun es => onlyAbout [ignores utilizationIe] (ueSteps (rejectedService [15]) .whole es)
+def ignoresUtilization.watch : Watch ignoresUtilization where read := fun es => onlyAbout [ignores utilizationIe] (ueSteps (rejectedService [15]) .whole es ++ rejectedAs (rejectedService [15]) [15] es)
 
-/-- #15: it then does not store the access technology utilization control information. -/
+/-- #15: it then does not store the access technology utilization control information. The same after a REGISTRATION REJECT. -/
 abbrev storesNoUnprotectedUtilization : Rule (Step (rejectedService [15])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (carries 0x63) ∧ x.isNot integrityProtected ∧ x.concerns [stores utilizationWithPlmn]
@@ -430,7 +431,7 @@ abbrev storesNoUnprotectedUtilization : Rule (Step (rejectedService [15])) where
   broken := { facts := [(carries 0x63, true), (integrityProtected, false)], deed := stores utilizationWithPlmn, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def storesNoUnprotectedUtilization.watch : Watch storesNoUnprotectedUtilization where read := fun es => onlyAbout [stores utilizationWithPlmn] (ueSteps (rejectedService [15]) .whole es)
+def storesNoUnprotectedUtilization.watch : Watch storesNoUnprotectedUtilization where read := fun es => onlyAbout [stores utilizationWithPlmn] (ueSteps (rejectedService [15]) .whole es ++ rejectedAs (rejectedService [15]) [15] es)
 
 /-- #28 (Restricted service area): if the service type of the SERVICE REQUEST was not "elevated signalling" and SERVICE REJECT is received over 3GPP access, the UE enters the state 5GMM-REGISTERED.NON-ALLOWED-SERVICE, waits for the release of the N1 NAS signalling connection and performs the registration procedure for mobility and periodic registration update. Left out: this last step after "high priority access", which has its own rules. -/
 abbrev restrictedArea : Rule (Step (rejectedService [28])) where
@@ -458,9 +459,9 @@ abbrev congestionAborts : Rule (Step (rejectedService [22])) where
   broken_ok := by decide +kernel
 def congestionAborts.watch : Watch congestionAborts where read := fun es => onlyAbout [aborts serviceProcedure, enters registeredState] (ueSteps (rejectedService [22]) .whole es)
 
-/-- #22: if SERVICE REJECT is integrity protected, the UE starts T3346 with the value provided in the T3346 value IE. -/
+/-- #22: if SERVICE REJECT is integrity protected, the UE starts T3346 with the value provided in the T3346 value IE. The same after a REGISTRATION REJECT. -/
 abbrev congestionStartsReceived : Rule (Step (rejectedService [22])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is integrityProtected ∧ x.concerns [startsAsReceived t3346]
@@ -469,11 +470,11 @@ abbrev congestionStartsReceived : Rule (Step (rejectedService [22])) where
   broken := { facts := [(integrityProtected, true)], deed := startsAsReceived t3346, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def congestionStartsReceived.watch : Watch congestionStartsReceived where read := fun es => onlyAbout [startsAsReceived t3346] (ueSteps (rejectedService [22]) .whole es)
+def congestionStartsReceived.watch : Watch congestionStartsReceived where read := fun es => onlyAbout [startsAsReceived t3346] (ueSteps (rejectedService [22]) .whole es ++ rejectedAs (rejectedService [22]) [22] es)
 
-/-- #22: if SERVICE REJECT is not integrity protected, the UE starts T3346 with a random value from the default range of 24.008; so also T3448, with that of 24.301, if it uses 5GS services with control plane CIoT 5GS optimization and the T3448 value is neither zero nor deactivated. -/
+/-- #22: if SERVICE REJECT is not integrity protected, the UE starts T3346 with a random value from the default range of 24.008; so also T3448, with that of 24.301, if it uses 5GS services with control plane CIoT 5GS optimization and the T3448 value is neither zero nor deactivated. The same after a REGISTRATION REJECT, for T3346. -/
 abbrev congestionStartsRandom : Rule (Step (rejectedService [22])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot integrityProtected ∧ (x.otherThan (startsRandom t3448) ∨ x.is usesControlPlane ∧ x.is t3448Usable) ∧ x.concerns [startsRandom t3346, startsRandom t3448]
@@ -482,11 +483,11 @@ abbrev congestionStartsRandom : Rule (Step (rejectedService [22])) where
   broken := { facts := [(integrityProtected, false)], deed := startsRandom t3346, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def congestionStartsRandom.watch : Watch congestionStartsRandom where read := fun es => onlyAbout [startsRandom t3346, startsRandom t3448] (ueSteps (rejectedService [22]) .whole es)
+def congestionStartsRandom.watch : Watch congestionStartsRandom where read := fun es => onlyAbout [startsRandom t3346, startsRandom t3448] (ueSteps (rejectedService [22]) .whole es ++ rejectedAs (rejectedService [22]) [22] es)
 
-/-- #22: if SERVICE REJECT is not integrity protected, the UE does not start T3346 or T3448 with the value provided. -/
+/-- #22: if SERVICE REJECT is not integrity protected, the UE does not start T3346 or T3448 with the value provided. The same after a REGISTRATION REJECT, for T3346. -/
 abbrev noUnprotectedValue : Rule (Step (rejectedService [22])) where
-  sources := [⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot integrityProtected ∧ x.concerns [startsAsReceived t3346, startsAsReceived t3448]
@@ -495,7 +496,7 @@ abbrev noUnprotectedValue : Rule (Step (rejectedService [22])) where
   broken := { facts := [(integrityProtected, false)], deed := startsAsReceived t3346, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def noUnprotectedValue.watch : Watch noUnprotectedValue where read := fun es => onlyAbout [startsAsReceived t3346, startsAsReceived t3448] (ueSteps (rejectedService [22]) .whole es)
+def noUnprotectedValue.watch : Watch noUnprotectedValue where read := fun es => onlyAbout [startsAsReceived t3346, startsAsReceived t3448] (ueSteps (rejectedService [22]) .whole es ++ rejectedAs (rejectedService [22]) [22] es)
 
 /-- #22: unless the request was for initiating an emergency PDU session, the UE stays in the current serving cell and applies the normal cell reselection process. -/
 abbrev congestionStays : Rule (Step (rejectedService [22])) where

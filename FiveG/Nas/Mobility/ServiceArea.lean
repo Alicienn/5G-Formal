@@ -56,7 +56,7 @@ def allAllowedWithoutListCases : List StepCase :=
 
 /-- Without Service area list IE in the REGISTRATION ACCEPT, the UE treats all tracking areas of the registered PLMN and its equivalents in the registration area, or of the registered SNPN, as allowed area, and deletes its stored list of allowed or non-allowed tracking areas. -/
 abbrev allAllowedWithoutList : Rule (Step getsRegistrationAccept) where
-  sources := [⟨"24.501", "5.3.5.2"⟩]
+  sources := [⟨"24.501", "5.3.5.2"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase allAllowedWithoutListCases
