@@ -4,71 +4,71 @@ import FiveG.Nas.Mobility.Vocabulary
 namespace FiveG.Nas
 
 def maintainsPlmnCountersCases : List StepCase :=
-  [([], [snpnMode], [keepsPlmnCounters, keepsCountersStored]),
-   ([supportsNon3gppAccess], [snpnMode], [keepsNon3gppCounters]),
-   ([supportsMint], [snpnMode], [keepsDisasterCounters]),
-   ([supportsNonEps], [], [keepsNonGprsCounter])]
+  [([], [usesT3245, snpnMode], [keepsPlmnCounters, keepsCountersStored]),
+   ([supportsNon3gppAccess], [usesT3245, snpnMode], [keepsNon3gppCounters]),
+   ([supportsMint], [usesT3245, snpnMode], [keepsDisasterCounters]),
+   ([supportsNonEps], [usesT3245], [keepsNonGprsCounter])]
 
-/-- The UE maintains the PLMN-specific attempt counters and N1 mode attempt counters for 3GPP access and the counter of SIM/USIM invalid for GPRS services events; with non-3GPP access, those for non-3GPP access and the counter of USIM invalid over non-3GPP access events; with MINT, attempt counters for the UE determined PLMN with disaster condition; with non-EPS services, the counter of SIM/USIM invalid for non-GPRS services events; all in non-volatile memory, with maxima of 10 or less. -/
+/-- A UE not configured to use T3245 (5.3.20.1) maintains the PLMN-specific attempt counters and N1 mode attempt counters for 3GPP access and the counter of SIM/USIM invalid for GPRS services events; with non-3GPP access, those for non-3GPP access and the counter of USIM invalid over non-3GPP access events; with MINT, attempt counters for the UE determined PLMN with disaster condition; with non-EPS services, the counter of SIM/USIM invalid for non-GPRS services events; all in non-volatile memory, with maxima of 10 or less. -/
 abbrev maintainsPlmnCounters : Rule (Step counterMoment) where
-  sources := [⟨"24.501", "5.3.20.2"⟩]
+  sources := [⟨"24.501", "5.3.20.1"⟩, ⟨"24.501", "5.3.20.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase maintainsPlmnCountersCases
   demands x := x.done = true
-  respected := { facts := [(snpnMode, false)], deed := keepsPlmnCounters, done := true }
-  broken := { facts := [(snpnMode, false)], deed := keepsPlmnCounters, done := false }
+  respected := { facts := [(usesT3245, false), (snpnMode, false)], deed := keepsPlmnCounters, done := true }
+  broken := { facts := [(usesT3245, false), (snpnMode, false)], deed := keepsPlmnCounters, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
   unobservable := "counters show only through later choices"
 def maintainsPlmnCounters.watch : Watch maintainsPlmnCounters where read := fun es => onlyAbout (maintainsPlmnCountersCases.flatMap (·.2.2)) (ueSteps counterMoment .whole es)
 
 def maintainsSnpnEntryCountersCases : List StepCase :=
-  [([snpnMode], [], [keepsSnpnCounters, keepsCountersStored]),
-   ([snpnMode, supportsSnpnOverNon3gpp], [], [keepsSnpnNon3gppCounters])]
+  [([snpnMode], [usesT3245], [keepsSnpnCounters, keepsCountersStored]),
+   ([snpnMode, supportsSnpnOverNon3gpp], [usesT3245], [keepsSnpnNon3gppCounters])]
 
-/-- In SNPN access operation mode, the UE maintains per entry of the list of subscriber data an SNPN-specific attempt counter and a counter of entry invalid events for 3GPP access, and with access to SNPN over non-3GPP access the same for non-3GPP access, in non-volatile memory with maxima of 10 or less. -/
+/-- In SNPN access operation mode, a UE not configured to use T3245 (5.3.20.1) maintains per entry of the list of subscriber data an SNPN-specific attempt counter and a counter of entry invalid events for 3GPP access, and with access to SNPN over non-3GPP access the same for non-3GPP access, in non-volatile memory with maxima of 10 or less. -/
 abbrev maintainsSnpnEntryCounters : Rule (Step counterMoment) where
-  sources := [⟨"24.501", "5.3.20.3"⟩]
+  sources := [⟨"24.501", "5.3.20.1"⟩, ⟨"24.501", "5.3.20.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase maintainsSnpnEntryCountersCases
   demands x := x.done = true
-  respected := { facts := [(snpnMode, true)], deed := keepsSnpnCounters, done := true }
-  broken := { facts := [(snpnMode, true)], deed := keepsSnpnCounters, done := false }
+  respected := { facts := [(snpnMode, true), (usesT3245, false)], deed := keepsSnpnCounters, done := true }
+  broken := { facts := [(snpnMode, true), (usesT3245, false)], deed := keepsSnpnCounters, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
   unobservable := "counters show only through later choices"
 def maintainsSnpnEntryCounters.watch : Watch maintainsSnpnEntryCounters where read := fun es => onlyAbout (maintainsSnpnEntryCountersCases.flatMap (·.2.2)) (ueSteps counterMoment .whole es)
 
 def erasesCountersWhenUiccRemovedCases : List StepCase :=
-  [([], [], [erasesCounters])]
+  [([], [usesT3245], [erasesCounters])]
 
-/-- The UE erases the attempt counters and resets the event counters when the UICC is removed, and in SNPN access operation mode also when the selected entry of the list of subscriber data is updated. -/
+/-- A UE not configured to use T3245 erases the attempt counters and resets the event counters when the UICC is removed, and in SNPN access operation mode also when the selected entry of the list of subscriber data is updated. -/
 abbrev erasesCountersWhenUiccRemoved : Rule (Step countersErased) where
   sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase erasesCountersWhenUiccRemovedCases
   demands x := x.done = true
-  respected := { facts := [], deed := erasesCounters, done := true }
-  broken := { facts := [], deed := erasesCounters, done := false }
+  respected := { facts := [(usesT3245, false)], deed := erasesCounters, done := true }
+  broken := { facts := [(usesT3245, false)], deed := erasesCounters, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def erasesCountersWhenUiccRemoved.watch : Watch erasesCountersWhenUiccRemoved where read := fun es => onlyAbout (erasesCountersWhenUiccRemovedCases.flatMap (·.2.2)) (ueSteps countersErased .whole es)
 
 def countersSurviveMicoCases : List StepCase :=
-  [([], [], [changesCounters])]
+  [([], [usesT3245], [changesCounters])]
 
-/-- Activating or deactivating MICO mode or power saving mode does not change the counters. -/
+/-- For a UE not configured to use T3245, activating or deactivating MICO mode or power saving mode does not change the counters. -/
 abbrev countersSurviveMico : Rule (Step micoOrPsmToggled) where
   sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase countersSurviveMicoCases
   demands x := x.done = false
-  respected := { facts := [], deed := changesCounters, done := false }
-  broken := { facts := [], deed := changesCounters, done := true }
+  respected := { facts := [(usesT3245, false)], deed := changesCounters, done := false }
+  broken := { facts := [(usesT3245, false)], deed := changesCounters, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def countersSurviveMico.watch : Watch countersSurviveMico where read := fun es => onlyAbout (countersSurviveMicoCases.flatMap (·.2.2)) (ueSteps micoOrPsmToggled .whole es)
@@ -131,17 +131,17 @@ abbrev unprotectedForbidsTaOtherAccess : Rule (Step getsUnprotectedReject) where
 def unprotectedForbidsTaOtherAccess.watch : Watch unprotectedForbidsTaOtherAccess where read := fun es => onlyAbout (unprotectedForbidsTaOtherAccessCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
 
 def mayTryOtherAccessPointNon3gppCases : List StepCase :=
-  [([notProtected, cause367, registeredOtherAccess], [usesT3245, snpnMode, via3gpp], [mayRegisterOtherAccess])]
+  [([notProtected, cause367, registeredOtherAccess, otherAccessPointAvailable], [usesT3245, snpnMode, via3gpp], [attemptsOtherAccessPoint])]
 
-/-- In a PLMN, registered over the other access, it may then attempt registration over another access point of non-3GPP access. -/
+/-- In a PLMN, rejected over non-3GPP access while registered over the other access, it may then try to register through another access point of non-3GPP access, when one is available; this case offers no attempt over the other access. -/
 abbrev mayTryOtherAccessPointNon3gpp : Rule (Step getsUnprotectedReject) where
   sources := [⟨"24.501", "5.3.20.2"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayTryOtherAccessPointNon3gppCases
   demands x := x.done = true
-  respected := { facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := mayRegisterOtherAccess, done := true }
-  broken := { facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := mayRegisterOtherAccess, done := false }
+  respected := { facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (otherAccessPointAvailable, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := attemptsOtherAccessPoint, done := true }
+  broken := { facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (otherAccessPointAvailable, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := attemptsOtherAccessPoint, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayTryOtherAccessPointNon3gpp.watch : Watch mayTryOtherAccessPointNon3gpp where read := fun es => onlyAbout (mayTryOtherAccessPointNon3gppCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
@@ -189,20 +189,21 @@ abbrev unprotectedInvalidatesNon3gpp : Rule (Step getsUnprotectedReject) where
 def unprotectedInvalidatesNon3gpp.watch : Watch unprotectedInvalidatesNon3gpp where read := fun es => onlyAbout (unprotectedInvalidatesNon3gppCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
 
 def mayTryOtherAccessAfterInvalidCases : List StepCase :=
-  [([notProtected, cause367, via3gpp, gprsInvalidBelow, otherAccessUsable], [usesT3245, snpnMode, registeredOtherAccess], [mayRegisterOtherAccess]),
-   ([notProtected, cause367, non3gppInvalidBelow], [usesT3245, snpnMode, via3gpp, registeredOtherAccess], [mayRegisterOtherAccess]),
-   ([notProtected, snpnMode, cause367, via3gpp, entryInvalid3gppBelow, otherAccessUsable], [usesT3245, registeredOtherAccess, onboardingNow], [mayRegisterOtherAccess]),
-   ([notProtected, snpnMode, cause367, entryInvalidNon3gppBelow, otherAccessUsable], [usesT3245, via3gpp, registeredOtherAccess, onboardingNow], [mayRegisterOtherAccess])]
+  [([notProtected, cause367, via3gpp, gprsInvalidBelow, otherAccessUsable], [usesT3245, snpnMode, registeredOtherAccess], [attemptsOverNon3gpp]),
+   ([notProtected, cause367, non3gppInvalidBelow, otherAccessPointAvailable], [usesT3245, snpnMode, via3gpp, registeredOtherAccess], [attemptsOtherAccessPoint]),
+   ([notProtected, cause367, non3gppInvalidBelow, otherAccessUsable], [usesT3245, snpnMode, via3gpp, registeredOtherAccess], [attemptsOver3gpp]),
+   ([notProtected, snpnMode, cause367, via3gpp, entryInvalid3gppBelow, otherAccessUsable], [usesT3245, registeredOtherAccess, onboardingNow], [attemptsOverNon3gpp]),
+   ([notProtected, snpnMode, cause367, entryInvalidNon3gppBelow, otherAccessUsable], [usesT3245, via3gpp, registeredOtherAccess, onboardingNow], [attemptsOver3gpp])]
 
-/-- As an implementation option, it may then attempt registration over the other access, or in a PLMN over another access point of non-3GPP access, if the USIM or selected entry is not invalid there. -/
+/-- As an implementation option, it may then try to register: rejected over 3GPP access, over non-3GPP access when that access can be used and the USIM or selected entry is valid there; rejected over non-3GPP access, over 3GPP access on the same conditions, or, in a PLMN only, through another access point of non-3GPP access when one is available. -/
 abbrev mayTryOtherAccessAfterInvalid : Rule (Step getsUnprotectedReject) where
   sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayTryOtherAccessAfterInvalidCases
   demands x := x.done = true
-  respected := { facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := mayRegisterOtherAccess, done := true }
-  broken := { facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := mayRegisterOtherAccess, done := false }
+  respected := { facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := attemptsOverNon3gpp, done := true }
+  broken := { facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := attemptsOverNon3gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayTryOtherAccessAfterInvalid.watch : Watch mayTryOtherAccessAfterInvalid where read := fun es => onlyAbout (mayTryOtherAccessAfterInvalidCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
@@ -252,18 +253,20 @@ abbrev unprotectedAs551ForOthers : Rule (Step getsUnprotectedReject) where
 def unprotectedAs551ForOthers.watch : Watch unprotectedAs551ForOthers where read := fun es => onlyAbout (unprotectedAs551ForOthersCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
 
 def mayTryOtherAccessForAreaCases : List StepCase :=
-  [([notProtected, cause121315, otherAccessUsable], [usesT3245, snpnMode], [mayRegisterOtherAccess]),
-   ([notProtected, snpnMode, cause121315, otherAccessUsable], [usesT3245], [mayRegisterOtherAccess])]
+  [([notProtected, cause121315, via3gpp, otherAccessUsable], [usesT3245, snpnMode], [attemptsOverNon3gpp]),
+   ([notProtected, cause121315, otherAccessUsable], [usesT3245, snpnMode, via3gpp], [attemptsOver3gpp]),
+   ([notProtected, snpnMode, cause121315, via3gpp, otherAccessUsable], [usesT3245], [attemptsOverNon3gpp]),
+   ([notProtected, snpnMode, cause121315, otherAccessUsable], [usesT3245, via3gpp], [attemptsOver3gpp])]
 
-/-- For #12, #13 or #15, the UE may attempt registration over the other access when it is available, the UE is not registered there yet, and the USIM or selected entry is not invalid there. -/
+/-- For #12, #13 or #15, the UE may try to register over the access that did not reject it, and only there: over non-3GPP access after a reject over 3GPP access, over 3GPP access after one over non-3GPP access; when that access is available, the UE is not registered there yet, and the USIM or selected entry is valid there. -/
 abbrev mayTryOtherAccessForArea : Rule (Step getsUnprotectedReject) where
   sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayTryOtherAccessForAreaCases
   demands x := x.done = true
-  respected := { facts := [(notProtected, true), (cause121315, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := mayRegisterOtherAccess, done := true }
-  broken := { facts := [(notProtected, true), (cause121315, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := mayRegisterOtherAccess, done := false }
+  respected := { facts := [(notProtected, true), (cause121315, true), (via3gpp, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := attemptsOverNon3gpp, done := true }
+  broken := { facts := [(notProtected, true), (cause121315, true), (via3gpp, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := attemptsOverNon3gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayTryOtherAccessForArea.watch : Watch mayTryOtherAccessForArea where read := fun es => onlyAbout (mayTryOtherAccessForAreaCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
@@ -290,17 +293,19 @@ abbrev unprotectedInHome : Rule (Step getsUnprotectedReject) where
 def unprotectedInHome.watch : Watch unprotectedInHome where read := fun es => onlyAbout (unprotectedInHomeCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
 
 def mayTryOtherAccessInHomeCases : List StepCase :=
-  [([notProtected, cause113673, inHomePlmn, otherAccessUsable], [usesT3245, snpnMode], [mayRegisterOtherAccess])]
+  [([notProtected, cause113673, inHomePlmn, via3gpp, otherAccessUsable], [usesT3245, snpnMode], [attemptsOverNon3gpp]),
+   ([notProtected, cause113673, inHomePlmn, otherAccessPointAvailable], [usesT3245, snpnMode, via3gpp], [attemptsOtherAccessPoint]),
+   ([notProtected, cause113673, inHomePlmn, otherAccessUsable], [usesT3245, snpnMode, via3gpp], [attemptsOver3gpp])]
 
-/-- Then the UE may attempt registration over the other access, or another access point of non-3GPP access, if available, not registered there and the USIM is not invalid there. -/
+/-- Then the UE may try to register: rejected over 3GPP access, over non-3GPP access when it is available, the UE is not registered there and the USIM is valid there; rejected over non-3GPP access, through another access point of non-3GPP access when one is available, whatever the state of 3GPP access, or over 3GPP access on the same three conditions. -/
 abbrev mayTryOtherAccessInHome : Rule (Step getsUnprotectedReject) where
   sources := [⟨"24.501", "5.3.20.2"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayTryOtherAccessInHomeCases
   demands x := x.done = true
-  respected := { facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := mayRegisterOtherAccess, done := true }
-  broken := { facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := mayRegisterOtherAccess, done := false }
+  respected := { facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (via3gpp, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := attemptsOverNon3gpp, done := true }
+  broken := { facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (via3gpp, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false)], deed := attemptsOverNon3gpp, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayTryOtherAccessInHome.watch : Watch mayTryOtherAccessInHome where read := fun es => onlyAbout (mayTryOtherAccessInHomeCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
@@ -377,18 +382,18 @@ abbrev shouldForbidForCause31Or62 : Rule (Step getsUnprotectedReject) where
 def shouldForbidForCause31Or62.watch : Watch shouldForbidForCause31Or62 where read := fun es => onlyAbout (shouldForbidForCause31Or62Cases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
 
 def storesStatusForCause31Or62Cases : List StepCase :=
-  [([notProtected, cause31Only, supportsCiotOptimizations, statusSetNotUpdated], [usesT3245, snpnMode, discardingIt], [storesStatusAs51322]),
-   ([notProtected, cause62Only, statusSetNotUpdated], [usesT3245, snpnMode, discardingIt], [storesStatusAs51322])]
+  [([notProtected, cause31Only, supportsCiotOptimizations, statusSetRoamingNotAllowed], [usesT3245, snpnMode, discardingIt], [storesStatusAs51322]),
+   ([notProtected, cause62Only, statusSetRoamingNotAllowed], [usesT3245, snpnMode, discardingIt], [storesStatusAs51322])]
 
-/-- Setting that status, it stores it as 5.1.3.2.2 says. -/
+/-- Having set 5U3 ROAMING NOT ALLOWED in this way, it stores this status as 5.1.3.2.2 says. -/
 abbrev storesStatusForCause31Or62 : Rule (Step getsUnprotectedReject) where
   sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.1.3.2.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase storesStatusForCause31Or62Cases
   demands x := x.done = true
-  respected := { facts := [(notProtected, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetNotUpdated, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }
-  broken := { facts := [(notProtected, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetNotUpdated, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := storesStatusAs51322, done := false }
+  respected := { facts := [(notProtected, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetRoamingNotAllowed, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }
+  broken := { facts := [(notProtected, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetRoamingNotAllowed, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := storesStatusAs51322, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def storesStatusForCause31Or62.watch : Watch storesStatusForCause31Or62 where read := fun es => onlyAbout (storesStatusForCause31Or62Cases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
@@ -414,11 +419,11 @@ def t3247ExpiryPlmnCases : List StepCase :=
    ([gprsInvalidBelow], [usesT3245, snpnMode], [validatesUsim3gpp]),
    ([non3gppInvalidBelow], [usesT3245, snpnMode], [validatesUsimNon3gpp]),
    ([nonGprsInvalidBelow], [usesT3245, snpnMode], [validatesNonEps]),
-   ([], [usesT3245, snpnMode, registeredForDisasterRoaming], [clearsForbiddenExtension]),
+   ([], [usesT3245, snpnMode], [clearsExtensionButDisasterPlmn]),
    ([supportsAGbOrIu], [usesT3245, snpnMode], [t3247As24008]),
    ([supportsS1], [usesT3245, snpnMode], [t3247As24301])]
 
-/-- When T3247 expires, out of SNPN access operation mode, a UE not using T3245 removes the tracking areas stored for rejects without integrity protection; sets the USIM valid for 5GS services over 3GPP access, over non-3GPP access, and for non-EPS services, each when its event counter is below its maximum; clears the forbidden PLMN lists and the lists of PLMNs where N1 mode is not allowed for PLMNs whose counters are above zero and below their maximum, the extension of the forbidden PLMNs except for a PLMN where it is registered for disaster roaming; acts as 24.008 and 24.301 say for A/Gb or Iu mode and S1 mode; registers if needed or performs PLMN selection; and considers the PLMNs whose disaster counter is so available for disaster roaming. -/
+/-- When T3247 expires, out of SNPN access operation mode, a UE not using T3245 removes the tracking areas stored for rejects without integrity protection; sets the USIM valid for 5GS services over 3GPP access, over non-3GPP access, and for non-EPS services, each when its event counter is below its maximum; clears the forbidden PLMN lists and the lists of PLMNs where N1 mode is not allowed for PLMNs whose counters are above zero and below their maximum, the extension of the forbidden PLMNs for such PLMNs except the one on which it is registered for disaster roaming, whether or not it is so registered; acts as 24.008 and 24.301 say for A/Gb or Iu mode and S1 mode; registers if needed or performs PLMN selection; and considers the PLMNs whose disaster counter is so available for disaster roaming. -/
 abbrev t3247ExpiryPlmn : Rule (Step (expires t3247)) where
   sources := [⟨"24.501", "5.3.20.2"⟩]
   strength := .must
@@ -448,68 +453,111 @@ abbrev t3247ExpirySnpn : Rule (Step (expires t3247)) where
 def t3247ExpirySnpn.watch : Watch t3247ExpirySnpn where read := fun es => onlyAbout (t3247ExpirySnpnCases.flatMap (·.2.2)) (ueSteps (expires t3247) .whole es)
 
 def clearsForbiddenAtSwitchOffCases : List StepCase :=
-  [([], [snpnMode, uiccRemovedNow], [clearsForbiddenPlmns]),
-   ([snpnMode], [], [clearsForbiddenSnpns])]
+  [([], [usesT3245, snpnMode, uiccRemovedNow], [clearsForbiddenPlmns]),
+   ([snpnMode], [usesT3245], [clearsForbiddenSnpns])]
 
-/-- At switch off, out of SNPN access operation mode, the UE removes from the forbidden PLMNs, and from the forbidden PLMNs for non-3GPP access, each PLMN whose attempt counter of the access is above zero and below its maximum, and considers available for disaster roaming the PLMNs whose disaster counter is so; in SNPN access operation mode, at switch off or removal of the UICC, it removes from the lists of forbidden SNPNs the SNPNs whose attempt counter for the access is so. -/
+/-- For a UE not configured to use T3245: at switch off, out of SNPN access operation mode, the UE removes from the forbidden PLMNs, and from the forbidden PLMNs for non-3GPP access, each PLMN whose attempt counter of the access is above zero and below its maximum, and considers available for disaster roaming the PLMNs whose disaster counter is so; in SNPN access operation mode, at switch off or removal of the UICC, it removes from the lists of forbidden SNPNs the SNPNs whose attempt counter for the access is so. -/
 abbrev clearsForbiddenAtSwitchOff : Rule (Step switchOffOrUicc) where
   sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase clearsForbiddenAtSwitchOffCases
   demands x := x.done = true
-  respected := { facts := [(snpnMode, false), (uiccRemovedNow, false)], deed := clearsForbiddenPlmns, done := true }
-  broken := { facts := [(snpnMode, false), (uiccRemovedNow, false)], deed := clearsForbiddenPlmns, done := false }
+  respected := { facts := [(usesT3245, false), (snpnMode, false), (uiccRemovedNow, false)], deed := clearsForbiddenPlmns, done := true }
+  broken := { facts := [(usesT3245, false), (snpnMode, false), (uiccRemovedNow, false)], deed := clearsForbiddenPlmns, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def clearsForbiddenAtSwitchOff.watch : Watch clearsForbiddenAtSwitchOff where read := fun es => onlyAbout (clearsForbiddenAtSwitchOffCases.flatMap (·.2.2)) (ueSteps switchOffOrUicc .whole es)
 
 def shouldClearForbiddenOnUsimRemovalCases : List StepCase :=
-  [([uiccRemovedNow], [snpnMode], [clearsForbiddenPlmns])]
+  [([uiccRemovedNow], [usesT3245, snpnMode], [clearsForbiddenPlmns])]
 
-/-- Out of SNPN access operation mode, at removal of the USIM the UE should do the same for the forbidden PLMNs and disaster roaming. -/
+/-- Out of SNPN access operation mode, a UE not configured to use T3245, at removal of the USIM the UE should do the same for the forbidden PLMNs and disaster roaming. -/
 abbrev shouldClearForbiddenOnUsimRemoval : Rule (Step switchOffOrUicc) where
   sources := [⟨"24.501", "5.3.20.2"⟩]
   strength := .should
   actors := ["UE"]
   applies x := x.inCase shouldClearForbiddenOnUsimRemovalCases
   demands x := x.done = true
-  respected := { facts := [(uiccRemovedNow, true), (snpnMode, false)], deed := clearsForbiddenPlmns, done := true }
-  broken := { facts := [(uiccRemovedNow, true), (snpnMode, false)], deed := clearsForbiddenPlmns, done := false }
+  respected := { facts := [(uiccRemovedNow, true), (usesT3245, false), (snpnMode, false)], deed := clearsForbiddenPlmns, done := true }
+  broken := { facts := [(uiccRemovedNow, true), (usesT3245, false), (snpnMode, false)], deed := clearsForbiddenPlmns, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def shouldClearForbiddenOnUsimRemoval.watch : Watch shouldClearForbiddenOnUsimRemoval where read := fun es => onlyAbout (shouldClearForbiddenOnUsimRemovalCases.flatMap (·.2.2)) (ueSteps switchOffOrUicc .whole es)
 
 def resetsCounterWhenPlmnAllowedCases : List StepCase :=
-  [([], [], [resets accessPlmnCounter])]
+  [([], [usesT3245], [resets accessPlmnCounter])]
 
-/-- When a PLMN leaves the forbidden PLMNs, or their extension, for the reasons of 23.122 4.4.6 or annex C, the UE resets its PLMN-specific attempt counter. -/
+/-- When a PLMN leaves the forbidden PLMNs, or their extension, for the reasons of 23.122 4.4.6 or annex C, a UE not configured to use T3245 resets its PLMN-specific attempt counter. -/
 abbrev resetsCounterWhenPlmnAllowed : Rule (Step plmnLeavesForbidden) where
   sources := [⟨"24.501", "5.3.20.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase resetsCounterWhenPlmnAllowedCases
   demands x := x.done = true
-  respected := { facts := [], deed := resets accessPlmnCounter, done := true }
-  broken := { facts := [], deed := resets accessPlmnCounter, done := false }
+  respected := { facts := [(usesT3245, false)], deed := resets accessPlmnCounter, done := true }
+  broken := { facts := [(usesT3245, false)], deed := resets accessPlmnCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def resetsCounterWhenPlmnAllowed.watch : Watch resetsCounterWhenPlmnAllowed where read := fun es => onlyAbout (resetsCounterWhenPlmnAllowedCases.flatMap (·.2.2)) (ueSteps plmnLeavesForbidden .whole es)
 
 def clearsSnpnsOnEntryUpdateCases : List StepCase :=
-  [([snpnMode], [], [clearsEntrySnpns])]
+  [([snpnMode], [usesT3245], [clearsEntrySnpns])]
 
-/-- When an entry of the list of subscriber data is updated, the UE removes from the lists of forbidden SNPNs of each access, and those for localized services, the SNPNs of that entry whose attempt counter for the access is above zero and below its maximum. -/
+/-- When an entry of the list of subscriber data is updated, a UE not configured to use T3245 removes from the lists of forbidden SNPNs of each access, and those for localized services, the SNPNs of that entry whose attempt counter for the access is above zero and below its maximum. -/
 abbrev clearsSnpnsOnEntryUpdate : Rule (Step entryUpdatedSnpn) where
   sources := [⟨"24.501", "5.3.20.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase clearsSnpnsOnEntryUpdateCases
   demands x := x.done = true
-  respected := { facts := [(snpnMode, true)], deed := clearsEntrySnpns, done := true }
-  broken := { facts := [(snpnMode, true)], deed := clearsEntrySnpns, done := false }
+  respected := { facts := [(snpnMode, true), (usesT3245, false)], deed := clearsEntrySnpns, done := true }
+  broken := { facts := [(snpnMode, true), (usesT3245, false)], deed := clearsEntrySnpns, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def clearsSnpnsOnEntryUpdate.watch : Watch clearsSnpnsOnEntryUpdate where read := fun es => onlyAbout (clearsSnpnsOnEntryUpdateCases.flatMap (·.2.2)) (ueSteps entryUpdatedSnpn .whole es)
+
+def t3247KeptRunningCases : List StepCase :=
+  [([notProtected, plmnListedCause, runs t3247], [usesT3245, snpnMode], [starts t3247, startsT3247Plmn]),
+   ([notProtected, snpnMode, snpnListedCause, runs t3247], [usesT3245], [starts t3247, startsT3247Plmn, startsT3247Short, startsT3247InPeriod])]
+
+/-- Such a reject, with one of the causes listed, does not start T3247 again while it runs: the UE starts it only when it is not running. -/
+abbrev t3247KeptRunning : Rule (Step getsUnprotectedReject) where
+  sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase t3247KeptRunningCases
+  demands x := x.done = false
+  respected := { facts := [(notProtected, true), (plmnListedCause, true), ((runs t3247), true), (usesT3245, false), (snpnMode, false)], deed := startsT3247Plmn, done := false }
+  broken := { facts := [(notProtected, true), (plmnListedCause, true), ((runs t3247), true), (usesT3245, false), (snpnMode, false)], deed := startsT3247Plmn, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def t3247KeptRunning.watch : Watch t3247KeptRunning where read := fun es => onlyAbout (t3247KeptRunningCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
+
+def countersStopAtMaximumCases : List StepCase :=
+  [([notProtected], [usesT3245, snpnMode, gprsInvalidBelow], [increments usimCounter]),
+   ([notProtected], [usesT3245, snpnMode, nonGprsInvalidBelow], [increments nonGprsCounter]),
+   ([notProtected], [usesT3245, snpnMode, non3gppInvalidBelow], [increments non3gppInvalidCounter]),
+   ([notProtected], [usesT3245, snpnMode, plmnCounterBelow], [increments accessPlmnCounter]),
+   ([notProtected], [usesT3245, snpnMode, n1CounterBelow], [increments accessN1Counter]),
+   ([notProtected], [usesT3245, snpnMode, n1Non3gppCounterBelow], [increments n1Non3gppCounter]),
+   ([notProtected], [usesT3245, snpnMode, disasterCounterBelow], [increments disasterCounter]),
+   ([notProtected, snpnMode], [usesT3245, entryInvalid3gppBelow], [increments entryCounter]),
+   ([notProtected, snpnMode], [usesT3245, entryInvalidNon3gppBelow], [increments entryNon3gppCounter]),
+   ([notProtected, snpnMode], [usesT3245, snpnCounterBelow], [increments accessSnpnCounter]),
+   ([notProtected, snpnMode], [usesT3245, snpnNon3gppCounterBelow], [increments snpnNon3gppCounter])]
+
+/-- A counter of these clauses that has reached its maximum is not incremented by such a reject: each step up waits for a value below the maximum. -/
+abbrev countersStopAtMaximum : Rule (Step getsUnprotectedReject) where
+  sources := [⟨"24.501", "5.3.20.2"⟩, ⟨"24.501", "5.3.20.3"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase countersStopAtMaximumCases
+  demands x := x.done = false
+  respected := { facts := [(notProtected, true), (usesT3245, false), (snpnMode, false), (gprsInvalidBelow, false)], deed := increments usimCounter, done := false }
+  broken := { facts := [(notProtected, true), (usesT3245, false), (snpnMode, false), (gprsInvalidBelow, false)], deed := increments usimCounter, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def countersStopAtMaximum.watch : Watch countersStopAtMaximum where read := fun es => onlyAbout (countersStopAtMaximumCases.flatMap (·.2.2)) (ueSteps getsUnprotectedReject .whole es)
 
 end FiveG.Nas

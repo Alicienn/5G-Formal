@@ -360,15 +360,15 @@ def transportWhenRestrictedCases : List StepCase :=
    ([registeredOk, highPriority, highPriorityNotExempt, hasNonAllowedList, taiInNonAllowed, connected .gpp], [carriesAllowedSm, carriesNetworkSm, carriesSmsPayload, carriesLpp, carriesUppCmi, carriesSlpp, carriesLcs, sendsSorPurpose, sendsPolicyPurpose, sendsParametersPurpose, carriesCiot], [performsTransport]),
    ([registeredOk, highPriority, highPriorityNotExempt, hasNonAllowedList, taiInNonAllowed, rrcInactive], [carriesAllowedSm, carriesNetworkSm, carriesSmsPayload, carriesLpp, carriesUppCmi, carriesSlpp, carriesLcs, sendsSorPurpose, sendsPolicyPurpose, sendsParametersPurpose, carriesCiot], [performsTransport])]
 
-/-- There, in 5GMM-CONNECTED mode, it uses NAS transport only to carry: SMS; LPP; SLPP; location services messages; UPP-CMI, SOR, UE policy, UE parameters update or CIoT user data containers; 5GSM messages of procedures started by the network, or that it may start there. -/
+/-- There, in 5GMM-CONNECTED mode, it does not perform the NAS transport procedure for anything but: SMS; LPP; SLPP; location services messages; UPP-CMI, SOR, UE policy, UE parameters update or CIoT user data containers; 5GSM messages of procedures started by the network, or that it may start there. -/
 abbrev transportWhenRestricted : Rule (Step transportToStart) where
   sources := [⟨"24.501", "5.3.5.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase transportWhenRestrictedCases
-  demands x := x.done = true
-  respected := { facts := [(registeredOk, true), (hasAllowedList, true), (campedInRa, true), ((connected .gpp), true), (highPriority, false), (taiInAllowed, false), (carriesAllowedSm, false), (carriesNetworkSm, false), (carriesSmsPayload, false), (carriesLpp, false), (carriesUppCmi, false), (carriesSlpp, false), (carriesLcs, false), (sendsSorPurpose, false), (sendsPolicyPurpose, false), (sendsParametersPurpose, false), (carriesCiot, false)], deed := performsTransport, done := true }
-  broken := { facts := [(registeredOk, true), (hasAllowedList, true), (campedInRa, true), ((connected .gpp), true), (highPriority, false), (taiInAllowed, false), (carriesAllowedSm, false), (carriesNetworkSm, false), (carriesSmsPayload, false), (carriesLpp, false), (carriesUppCmi, false), (carriesSlpp, false), (carriesLcs, false), (sendsSorPurpose, false), (sendsPolicyPurpose, false), (sendsParametersPurpose, false), (carriesCiot, false)], deed := performsTransport, done := false }
+  demands x := x.done = false
+  respected := { facts := [(registeredOk, true), (hasAllowedList, true), (campedInRa, true), ((connected .gpp), true), (highPriority, false), (taiInAllowed, false), (carriesAllowedSm, false), (carriesNetworkSm, false), (carriesSmsPayload, false), (carriesLpp, false), (carriesUppCmi, false), (carriesSlpp, false), (carriesLcs, false), (sendsSorPurpose, false), (sendsPolicyPurpose, false), (sendsParametersPurpose, false), (carriesCiot, false)], deed := performsTransport, done := false }
+  broken := { facts := [(registeredOk, true), (hasAllowedList, true), (campedInRa, true), ((connected .gpp), true), (highPriority, false), (taiInAllowed, false), (carriesAllowedSm, false), (carriesNetworkSm, false), (carriesSmsPayload, false), (carriesLpp, false), (carriesUppCmi, false), (carriesSlpp, false), (carriesLcs, false), (sendsSorPurpose, false), (sendsPolicyPurpose, false), (sendsParametersPurpose, false), (carriesCiot, false)], deed := performsTransport, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def transportWhenRestricted.watch : Watch transportWhenRestricted where read := fun es => onlyAbout (transportWhenRestrictedCases.flatMap (·.2.2)) (ueSteps transportToStart .whole es)
@@ -390,18 +390,18 @@ abbrev erasesAreaLists : Rule (Step switchOffOrUsim) where
 def erasesAreaLists.watch : Watch erasesAreaLists where read := fun es => onlyAbout (erasesAreaListsCases.flatMap (·.2.2)) (ueSteps switchOffOrUsim .whole es)
 
 def forbiddenLeavesAreaListsCases : List StepCase :=
-  [([taWasAllowed], [], [removesTaFromAllowed]),
-   ([taWasNonAllowed], [], [removesTaFromNonAllowed])]
+  [([forbiddenByRegistrationReject, taWasAllowed], [], [removesTaFromAllowed]),
+   ([forbiddenByRegistrationReject, taWasNonAllowed], [], [removesTaFromNonAllowed])]
 
-/-- A tracking area added to a list of 5GS forbidden tracking areas is removed from the list of allowed tracking areas, and from that of non-allowed tracking areas, where it is. -/
+/-- A tracking area added to a list of 5GS forbidden tracking areas as 5.5.1.2.5 or 5.5.1.3.5 say is removed from the list of allowed tracking areas, and from that of non-allowed tracking areas, where it is. Additions for other reasons are not concerned. -/
 abbrev forbiddenLeavesAreaLists : Rule (Step forbiddenTaAdded) where
   sources := [⟨"24.501", "5.3.5.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase forbiddenLeavesAreaListsCases
   demands x := x.done = true
-  respected := { facts := [(taWasAllowed, true)], deed := removesTaFromAllowed, done := true }
-  broken := { facts := [(taWasAllowed, true)], deed := removesTaFromAllowed, done := false }
+  respected := { facts := [(forbiddenByRegistrationReject, true), (taWasAllowed, true)], deed := removesTaFromAllowed, done := true }
+  broken := { facts := [(forbiddenByRegistrationReject, true), (taWasAllowed, true)], deed := removesTaFromAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def forbiddenLeavesAreaLists.watch : Watch forbiddenLeavesAreaLists where read := fun es => onlyAbout (forbiddenLeavesAreaListsCases.flatMap (·.2.2)) (ueSteps forbiddenTaAdded .whole es)

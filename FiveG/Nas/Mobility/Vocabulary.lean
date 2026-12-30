@@ -959,6 +959,29 @@ def plmnLeavesForbidden := mmCause "PLMN removed from the forbidden PLMNs for th
 def entryUpdatedSnpn := mmCause "update of an entry of the list of subscriber data"
 def clearsEntrySnpns := mmDeed "removes from the lists of permanently and temporarily forbidden SNPNs of each access, and those for localized services, the SNPNs of the entry whose attempt counter for the access is above zero and below its maximum"
 
+/-! ### Added on 2026-12-30, after a reading of 5.3.5.2, 5.3.19 and 5.3.20
+
+Each registration attempt that 5.3.20 allows names one access and its own conditions, so the attempt is split by where it goes: `mayRegisterOtherAccess` stays, for what it already says.
+`otherAccessUsable` keeps its meaning; `otherAccessPointAvailable` is the only condition of an attempt through another access point of non-3GPP access. -/
+
+/-- The UE tries to register over 3GPP access. -/
+def attemptsOver3gpp := mmDeed "makes a registration attempt over 3GPP access"
+/-- The UE tries to register over non-3GPP access, coming from 3GPP access. -/
+def attemptsOverNon3gpp := mmDeed "makes a registration attempt over non-3GPP access"
+/-- The UE tries again over non-3GPP access, through an access point other than the one that rejected it. -/
+def attemptsOtherAccessPoint := mmDeed "makes a registration attempt through another access point of non-3GPP access"
+def otherAccessPointAvailable := fact "with another access point of non-3GPP access available"
+/-- For #31 and #62, the UE chose to set 5U3 instead of discarding the message. -/
+def statusSetRoamingNotAllowed := fact "having set the 5GS update status to 5U3 ROAMING NOT ALLOWED"
+/-- At the expiry of T3247: the PLMN on which the UE is registered for disaster roaming services stays in the extension, the others whose counter allows it leave. -/
+def clearsExtensionButDisasterPlmn := mmDeed "removes from the extension of the forbidden PLMNs list each PLMN whose attempt counter is above zero and below its maximum, except one on which it is registered for disaster roaming services"
+/-- A rejection that rests on the control plane data back-off time stored for the UE, and not on another reason. -/
+def rejectsCpDataForBackOff := mmDeed "rejects the transfer of user data via the control plane because of the stored control plane data back-off time"
+/-- The local policy of the network spares UEs configured for high priority access from rejections that rest on the back-off time. -/
+def policySparesHighPriority := fact "with a local policy that spares UEs configured for high priority access from rejections for the back-off time"
+/-- The tracking area becomes forbidden as 5.5.1.2.5 or 5.5.1.3.5 say, by a registration that is rejected, and not for another reason such as 5.6.1 or 5.3.20. -/
+def forbiddenByRegistrationReject := fact "adding it as 5.5.1.2.5 or 5.5.1.3.5 say"
+
 /-! ## CIoT 5GS optimizations, MICO mode with active time and eDRX, forbidden wireline access area (24.501 5.3.21, 5.3.22, 5.3.23). -/
 
 def indicatesCiotSupport := mmDeed "indicates its support of CIoT 5GS optimizations, and may indicate a preference, in the REGISTRATION REQUEST"

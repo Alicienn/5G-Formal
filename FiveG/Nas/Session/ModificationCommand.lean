@@ -531,9 +531,9 @@ abbrev noCompressionRenegotiationOtherwise : Rule (Step buildsModificationComman
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase noCompressionRenegotiationOtherwiseCases
-  demands x := x.done = true
-  respected := { facts := [(cpCiotSession, false)], deed := commandHas "IP header compression configuration" "", done := true }
-  broken := { facts := [(cpCiotSession, false)], deed := commandHas "IP header compression configuration" "", done := false }
+  demands x := x.done = false
+  respected := { facts := [(cpCiotSession, false)], deed := commandHas "IP header compression configuration" "", done := false }
+  broken := { facts := [(cpCiotSession, false)], deed := commandHas "IP header compression configuration" "", done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noCompressionRenegotiationOtherwise.watch : Watch noCompressionRenegotiationOtherwise where read := fun es => onlyAbout (noCompressionRenegotiationOtherwiseCases.flatMap (·.2.2)) (networkSteps buildsModificationCommand .whole es)

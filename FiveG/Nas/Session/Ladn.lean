@@ -26,15 +26,15 @@ def ladnHoldsNowhereElseCases : List StepCase :=
    ([hasLadnArea, taiInLadnArea, snpnMode], [taiOfRegistered], [considersInsideLadn]),
    ([hasLadnArea, taiInLadnArea], [taiOfRegistered, taiOfEquivalent], [considersInsideLadn])]
 
-/-- It takes itself as outside without LADN service area information for the DNN, in a TAI out of it, and in a TAI of no PLMN or SNPN where this information holds. -/
+/-- It does not take itself as inside, and so is outside, without LADN service area information for the DNN, in a TAI out of it, and in a TAI of no PLMN or SNPN where this information holds. -/
 abbrev ladnHoldsNowhereElse : Rule (Step locatesForLadn) where
   sources := [⟨"24.501", "6.2.6"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase ladnHoldsNowhereElseCases
-  demands x := x.done = true
-  respected := { facts := [(hasLadnArea, false)], deed := considersInsideLadn, done := true }
-  broken := { facts := [(hasLadnArea, false)], deed := considersInsideLadn, done := false }
+  demands x := x.done = false
+  respected := { facts := [(hasLadnArea, false)], deed := considersInsideLadn, done := false }
+  broken := { facts := [(hasLadnArea, false)], deed := considersInsideLadn, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def ladnHoldsNowhereElse.watch : Watch ladnHoldsNowhereElse where read := fun es => onlyAbout (ladnHoldsNowhereElseCases.flatMap (·.2.2)) (ueSteps locatesForLadn .whole es)

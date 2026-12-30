@@ -36,6 +36,23 @@ abbrev givesSmallDataRatesUp : Rule (Step getsRateControl) where
   broken_ok := by decide +kernel
 def givesSmallDataRatesUp.watch : Watch givesSmallDataRatesUp where read := fun es => onlyAbout (givesSmallDataRatesUpCases.flatMap (·.2.2)) (ueSteps getsRateControl .whole es)
 
+def ratesHoldForTheirSessionCases : List StepCase :=
+  [([], [], [appliesRatesToItsSession])]
+
+/-- The small data rates that a NAS procedure indicates hold for the PDU session of that procedure, not for others, and stay in force until a new value comes or the session is released. -/
+abbrev ratesHoldForTheirSession : Rule (Step getsRateControl) where
+  sources := [⟨"24.501", "6.2.13"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase ratesHoldForTheirSessionCases
+  demands x := x.done = true
+  respected := { facts := [], deed := appliesRatesToItsSession, done := true }
+  broken := { facts := [], deed := appliesRatesToItsSession, done := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+  unobservable := "which PDU session the rates bind shows only in the rate of later uplink messages"
+def ratesHoldForTheirSession.watch : Watch ratesHoldForTheirSession where read := fun es => onlyAbout (ratesHoldForTheirSessionCases.flatMap (·.2.2)) (ueSteps getsRateControl .whole es)
+
 def mayGiveSmallDataRateCases : List StepCase :=
   [([indicatedCiot], [], [givesRateControl]),
    ([indicatedCiot, alsoGivesRateControl], [], [givesExceptionRateControl])]

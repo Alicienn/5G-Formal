@@ -1230,6 +1230,11 @@ def lastSendAfterExpiry := fact "one whose last REMOTE UE REPORT was sent at an 
 /-- A remote UE report is under way for the PDU session. -/
 def reportingIt := fact "one whose remote UE report for this PDU session is under way"
 
+/-! ## Added on 2026-12-30, after a reading of 6.2.13 -/
+
+/-- What the UE does with the small data rates that a NAS procedure gives: they hold for the PDU session of this procedure alone, and last until another value comes for it or it is released. -/
+def appliesRatesToItsSession := smDeed "small data rates of the procedure held for its PDU session alone, until a new value or the release"
+
 /-! ## End of 6.3, 6.5, 6.6 -/
 
 /-! ## UE-requested PDU session modification and release (6.4.2, 6.4.3)

@@ -614,17 +614,17 @@ abbrev mayGiveReattempt : Rule (Step rejectsSm) where
 def mayGiveReattempt.watch : Watch mayGiveReattempt where read := fun es => onlyAbout (mayGiveReattemptCases.flatMap (·.2.2)) (networkSteps rejectsSm .whole es)
 
 def noReattemptForSomeCausesCases : List StepCase :=
-  [([smCauseIs 26], [], [includesReattempt]),
-   ([smCauseIs 28], [], [includesReattempt]),
-   ([smCauseIs 39], [], [includesReattempt]),
-   ([smCauseIs 46], [], [includesReattempt]),
-   ([smCauseIs 54], [], [includesReattempt]),
-   ([smCauseIs 67], [], [includesReattempt]),
-   ([smCauseIs 68], [], [includesReattempt]),
-   ([smCauseIs 69], [], [includesReattempt]),
-   ([smCauseIs 86], [], [includesReattempt])]
+  [([smCauseIs 26], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 28], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 39], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 46], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 54], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 67], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 68], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 69], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 86], [], [includesReattempt, forEquivalents])]
 
-/-- It does not give it for those causes. -/
+/-- It does not give it for those causes, nor, since that is said in it, a back-off for the equivalent PLMNs or SNPNs. -/
 abbrev noReattemptForSomeCauses : Rule (Step rejectsSm) where
   sources := [⟨"24.501", "6.2.12"⟩]
   strength := .must
@@ -638,17 +638,17 @@ abbrev noReattemptForSomeCauses : Rule (Step rejectsSm) where
 def noReattemptForSomeCauses.watch : Watch noReattemptForSomeCauses where read := fun es => onlyAbout (noReattemptForSomeCausesCases.flatMap (·.2.2)) (networkSteps rejectsSm .whole es)
 
 def mayBackOffForEquivalentsCases : List StepCase :=
-  [([], [], [forEquivalents])]
+  [([], [smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 54, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86], [forEquivalents])]
 
-/-- In the re-attempt indicator, the network may say that the back-off holds for each PLMN of the equivalent PLMN list, or each SNPN of the equivalent SNPN list, of the moment. -/
+/-- In the re-attempt indicator, so only for the causes where it may give one, the network may say that the back-off holds for each PLMN of the equivalent PLMN list, or each SNPN of the equivalent SNPN list, of the moment. -/
 abbrev mayBackOffForEquivalents : Rule (Step rejectsSm) where
   sources := [⟨"24.501", "6.2.12"⟩]
   strength := .may
   actors := ["SMF"]
   applies x := x.inCase mayBackOffForEquivalentsCases
   demands x := x.done = true
-  respected := { facts := [], deed := forEquivalents, done := true }
-  broken := { facts := [], deed := forEquivalents, done := false }
+  respected := { facts := [(smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 54, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false)], deed := forEquivalents, done := true }
+  broken := { facts := [(smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 54, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false)], deed := forEquivalents, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayBackOffForEquivalents.watch : Watch mayBackOffForEquivalents where read := fun es => onlyAbout (mayBackOffForEquivalentsCases.flatMap (·.2.2)) (networkSteps rejectsSm .whole es)

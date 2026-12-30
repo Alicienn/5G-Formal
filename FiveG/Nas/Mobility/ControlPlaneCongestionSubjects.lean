@@ -9,10 +9,10 @@ def mmControlPlaneCongestion0Scenario : List Event :=
   ++ story 1100 "P0r1c0n" (know [isNetwork, cpCongestionActive, inAcceptOrServiceAnswer] ++ on fillsMessage [putsT3448] ++ ends)
   ++ story 1200 "P0r2c0n" (know [isNetwork, cpCongestionActive, inAcceptOrServiceAnswer] ++ on fillsMessage [storesCpBackOff] ++ ends)
   ++ story 1300 "P0r3c0n" (know [isNetwork, cpCongestionActive, inAcceptOrServiceAnswer] ++ on fillsMessage [desynchronisesT3448] ++ ends)
-  ++ story 1400 "P0r4c0u" (know [isUe] ++ on getsT3448 [startsT3448Given] ++ ends)
+  ++ story 1400 "P0r4c0u" (know [isUe, t3448Usable, integrityProtected] ++ on getsT3448 [startsT3448Given] ++ ends)
   ++ story 1500 "P0r5c0n" (know [isNetwork] ++ on stopsT3448ByAccept [acceptWithoutT3448] ++ ends)
-  ++ story 1600 "P0r6c0n" (know [isNetwork, cpBackOffStored] ++ lack [highPriority] ++ on getsCpData [rejectsCpData] ++ ends)
-  ++ story 1700 "P0r7c0n" (know [isNetwork, highPriority] ++ on getsCpData [] [rejectsCpData] ++ ends)
+  ++ story 1600 "P0r6c0n" (know [isNetwork, cpBackOffStored] ++ lack [highPriority] ++ on getsCpData [rejectsCpDataForBackOff] ++ ends)
+  ++ story 1700 "P0r7c0n" (know [isNetwork, highPriority, policySparesHighPriority] ++ on getsCpData [] [rejectsCpDataForBackOff] ++ ends)
 
 def mmControlPlaneCongestion0Subject : Subject where
   title := "5GMM: control plane data back-off and T3245, part 1"
@@ -39,6 +39,19 @@ def mmControlPlaneCongestion1Subject : Subject where
   title := "5GMM: control plane data back-off and T3245, part 2"
   members := [⟨noCpDataDuringT3448.watch⟩, ⟨mayAnswerDuringT3448.watch⟩, ⟨stopsT3448OnLeaving.watch⟩, ⟨startsT3245OnForbidding.watch⟩, ⟨t3245ExpiryErases.watch⟩, ⟨t3245AfterSwitchOn.watch⟩, ⟨startsT3245ForSnpn.watch⟩, ⟨startsT3245ForLocalized.watch⟩]
   scenario := mmControlPlaneCongestion1Scenario
+  together := Or.inr (by decide +kernel)
+
+def mmControlPlaneCongestion2Scenario : List Event :=
+  story 1000 "P2r0c0n" (know [isNetwork, inAcceptOrServiceAnswer] ++ lack [cpCongestionActive] ++ on fillsMessage [] [putsT3448] ++ ends)
+  ++ story 1100 "P2r1c0u" (know [isUe, usesT3245, runs t3245] ++ lack [snpnMode] ++ on forbidsPlmnOrUsim [] [startsT3245As4116] ++ ends)
+  ++ story 1200 "P2r2c0u" (know [isUe, usesT3245, snpnMode, runs t3245] ++ on forbidsSnpnOrEntry [] [startsT3245Random] ++ ends)
+  ++ story 1300 "P2r3c0u" (know [isUe, usesT3245, snpnMode, runs t3245, nextValidPeriod] ++ on forbidsLocalizedSnpn [] [startsT3245InPeriod] ++ ends)
+  ++ story 1400 "P2r4c0u" (know [isUe, usesT3245, registeredForDisasterRoaming] ++ lack [snpnMode] ++ on (expires t3245) [] [erasesForbiddenPlmns] ++ ends)
+
+def mmControlPlaneCongestion2Subject : Subject where
+  title := "5GMM: control plane data back-off and T3245, part 3"
+  members := [⟨noT3448WithoutCongestion.watch⟩, ⟨t3245KeptRunning.watch⟩, ⟨t3245KeptRunningForSnpn.watch⟩, ⟨t3245KeptRunningForLocalized.watch⟩, ⟨t3245KeepsListsInDisaster.watch⟩]
+  scenario := mmControlPlaneCongestion2Scenario
   together := Or.inr (by decide +kernel)
 
 end FiveG.Nas

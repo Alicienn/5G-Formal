@@ -942,9 +942,9 @@ theorem mayTryOtherAccessPointNon3gpp_or_unprotectedInvalidatesNon3gpp : Apart m
 theorem mayTryOtherAccessPointNon3gpp_or_mayTryOtherAccessAfterInvalid : Apart mayTryOtherAccessPointNon3gpp mayTryOtherAccessAfterInvalid := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessPointNon3gpp_or_unprotectedOtherwiseAs551 : Apart mayTryOtherAccessPointNon3gpp unprotectedOtherwiseAs551 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessPointNon3gpp_or_unprotectedAs551ForOthers : Apart mayTryOtherAccessPointNon3gpp unprotectedAs551ForOthers := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def mayTryOtherAccessPointNon3gpp_with_mayTryOtherAccessForArea : Agree mayTryOtherAccessPointNon3gpp mayTryOtherAccessForArea := ⟨{ facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (cause121315, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := mayRegisterOtherAccess, done := true }, by decide +kernel⟩
+theorem mayTryOtherAccessPointNon3gpp_or_mayTryOtherAccessForArea : Apart mayTryOtherAccessPointNon3gpp mayTryOtherAccessForArea := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessPointNon3gpp_or_unprotectedInHome : Apart mayTryOtherAccessPointNon3gpp unprotectedInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def mayTryOtherAccessPointNon3gpp_with_mayTryOtherAccessInHome : Agree mayTryOtherAccessPointNon3gpp mayTryOtherAccessInHome := ⟨{ facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (cause113673, true), (inHomePlmn, true), (otherAccessUsable, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := mayRegisterOtherAccess, done := true }, by decide +kernel⟩
+def mayTryOtherAccessPointNon3gpp_with_mayTryOtherAccessInHome : Agree mayTryOtherAccessPointNon3gpp mayTryOtherAccessInHome := ⟨{ facts := [(notProtected, true), (cause367, true), (registeredOtherAccess, true), (cause113673, true), (inHomePlmn, true), (otherAccessPointAvailable, true), (usesT3245, false), (snpnMode, false), (via3gpp, false)], deed := attemptsOtherAccessPoint, done := true }, by decide +kernel⟩
 theorem mayTryOtherAccessPointNon3gpp_or_countsRejectsAway : Apart mayTryOtherAccessPointNon3gpp countsRejectsAway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessPointNon3gpp_or_countsN1Rejects : Apart mayTryOtherAccessPointNon3gpp countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessPointNon3gpp_or_mayDiscardCause31Or62 : Apart mayTryOtherAccessPointNon3gpp mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -962,7 +962,7 @@ theorem unprotectedInvalidates3gpp_or_countsRejectsAway : Apart unprotectedInval
 theorem unprotectedInvalidates3gpp_or_countsN1Rejects : Apart unprotectedInvalidates3gpp countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem unprotectedInvalidates3gpp_or_mayDiscardCause31Or62 : Apart unprotectedInvalidates3gpp mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 def unprotectedInvalidates3gpp_with_shouldForbidForCause31Or62 : Agree unprotectedInvalidates3gpp shouldForbidForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (cause31Only, true), (supportsCiotOptimizations, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false), (discardingIt, false)], deed := setsUpdateStatus roamingNotAllowed, done := true }, by decide +kernel⟩
-def unprotectedInvalidates3gpp_with_storesStatusForCause31Or62 : Agree unprotectedInvalidates3gpp storesStatusForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetNotUpdated, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }, by decide +kernel⟩
+def unprotectedInvalidates3gpp_with_storesStatusForCause31Or62 : Agree unprotectedInvalidates3gpp storesStatusForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetRoamingNotAllowed, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }, by decide +kernel⟩
 theorem unprotectedInvalidates3gpp_or_countsDisasterRejects : Apart unprotectedInvalidates3gpp countsDisasterRejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem unprotectedInvalidatesNon3gpp_or_mayTryOtherAccessAfterInvalid : Apart unprotectedInvalidatesNon3gpp mayTryOtherAccessAfterInvalid := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem unprotectedInvalidatesNon3gpp_or_unprotectedOtherwiseAs551 : Apart unprotectedInvalidatesNon3gpp unprotectedOtherwiseAs551 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -974,13 +974,13 @@ theorem unprotectedInvalidatesNon3gpp_or_countsRejectsAway : Apart unprotectedIn
 theorem unprotectedInvalidatesNon3gpp_or_countsN1Rejects : Apart unprotectedInvalidatesNon3gpp countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem unprotectedInvalidatesNon3gpp_or_mayDiscardCause31Or62 : Apart unprotectedInvalidatesNon3gpp mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 def unprotectedInvalidatesNon3gpp_with_shouldForbidForCause31Or62 : Agree unprotectedInvalidatesNon3gpp shouldForbidForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause367, true), (non3gppInvalidBelow, true), (cause31Only, true), (supportsCiotOptimizations, true), (usesT3245, false), (snpnMode, false), (via3gpp, false), (registeredOtherAccess, false), (discardingIt, false)], deed := setsUpdateStatus roamingNotAllowed, done := true }, by decide +kernel⟩
-def unprotectedInvalidatesNon3gpp_with_storesStatusForCause31Or62 : Agree unprotectedInvalidatesNon3gpp storesStatusForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause367, true), (non3gppInvalidBelow, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetNotUpdated, true), (usesT3245, false), (snpnMode, false), (via3gpp, false), (registeredOtherAccess, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }, by decide +kernel⟩
+def unprotectedInvalidatesNon3gpp_with_storesStatusForCause31Or62 : Agree unprotectedInvalidatesNon3gpp storesStatusForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause367, true), (non3gppInvalidBelow, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetRoamingNotAllowed, true), (usesT3245, false), (snpnMode, false), (via3gpp, false), (registeredOtherAccess, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }, by decide +kernel⟩
 theorem unprotectedInvalidatesNon3gpp_or_countsDisasterRejects : Apart unprotectedInvalidatesNon3gpp countsDisasterRejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessAfterInvalid_or_unprotectedOtherwiseAs551 : Apart mayTryOtherAccessAfterInvalid unprotectedOtherwiseAs551 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessAfterInvalid_or_unprotectedAs551ForOthers : Apart mayTryOtherAccessAfterInvalid unprotectedAs551ForOthers := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def mayTryOtherAccessAfterInvalid_with_mayTryOtherAccessForArea : Agree mayTryOtherAccessAfterInvalid mayTryOtherAccessForArea := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (cause121315, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := mayRegisterOtherAccess, done := true }, by decide +kernel⟩
+def mayTryOtherAccessAfterInvalid_with_mayTryOtherAccessForArea : Agree mayTryOtherAccessAfterInvalid mayTryOtherAccessForArea := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (cause121315, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := attemptsOverNon3gpp, done := true }, by decide +kernel⟩
 theorem mayTryOtherAccessAfterInvalid_or_unprotectedInHome : Apart mayTryOtherAccessAfterInvalid unprotectedInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def mayTryOtherAccessAfterInvalid_with_mayTryOtherAccessInHome : Agree mayTryOtherAccessAfterInvalid mayTryOtherAccessInHome := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (cause113673, true), (inHomePlmn, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := mayRegisterOtherAccess, done := true }, by decide +kernel⟩
+def mayTryOtherAccessAfterInvalid_with_mayTryOtherAccessInHome : Agree mayTryOtherAccessAfterInvalid mayTryOtherAccessInHome := ⟨{ facts := [(notProtected, true), (cause367, true), (via3gpp, true), (gprsInvalidBelow, true), (otherAccessUsable, true), (cause113673, true), (inHomePlmn, true), (usesT3245, false), (snpnMode, false), (registeredOtherAccess, false)], deed := attemptsOverNon3gpp, done := true }, by decide +kernel⟩
 theorem mayTryOtherAccessAfterInvalid_or_countsRejectsAway : Apart mayTryOtherAccessAfterInvalid countsRejectsAway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessAfterInvalid_or_countsN1Rejects : Apart mayTryOtherAccessAfterInvalid countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessAfterInvalid_or_mayDiscardCause31Or62 : Apart mayTryOtherAccessAfterInvalid mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -1007,7 +1007,7 @@ theorem unprotectedAs551ForOthers_or_shouldForbidForCause31Or62 : Apart unprotec
 theorem unprotectedAs551ForOthers_or_storesStatusForCause31Or62 : Apart unprotectedAs551ForOthers storesStatusForCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem unprotectedAs551ForOthers_or_countsDisasterRejects : Apart unprotectedAs551ForOthers countsDisasterRejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessForArea_or_unprotectedInHome : Apart mayTryOtherAccessForArea unprotectedInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def mayTryOtherAccessForArea_with_mayTryOtherAccessInHome : Agree mayTryOtherAccessForArea mayTryOtherAccessInHome := ⟨{ facts := [(notProtected, true), (cause121315, true), (otherAccessUsable, true), (cause113673, true), (inHomePlmn, true), (usesT3245, false), (snpnMode, false)], deed := mayRegisterOtherAccess, done := true }, by decide +kernel⟩
+def mayTryOtherAccessForArea_with_mayTryOtherAccessInHome : Agree mayTryOtherAccessForArea mayTryOtherAccessInHome := ⟨{ facts := [(notProtected, true), (cause121315, true), (via3gpp, true), (otherAccessUsable, true), (cause113673, true), (inHomePlmn, true), (usesT3245, false), (snpnMode, false)], deed := attemptsOverNon3gpp, done := true }, by decide +kernel⟩
 theorem mayTryOtherAccessForArea_or_countsRejectsAway : Apart mayTryOtherAccessForArea countsRejectsAway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessForArea_or_countsN1Rejects : Apart mayTryOtherAccessForArea countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessForArea_or_mayDiscardCause31Or62 : Apart mayTryOtherAccessForArea mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -1019,7 +1019,7 @@ theorem unprotectedInHome_or_countsRejectsAway : Apart unprotectedInHome countsR
 theorem unprotectedInHome_or_countsN1Rejects : Apart unprotectedInHome countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem unprotectedInHome_or_mayDiscardCause31Or62 : Apart unprotectedInHome mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 def unprotectedInHome_with_shouldForbidForCause31Or62 : Agree unprotectedInHome shouldForbidForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (cause31Only, true), (supportsCiotOptimizations, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := setsUpdateStatus roamingNotAllowed, done := true }, by decide +kernel⟩
-def unprotectedInHome_with_storesStatusForCause31Or62 : Agree unprotectedInHome storesStatusForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetNotUpdated, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }, by decide +kernel⟩
+def unprotectedInHome_with_storesStatusForCause31Or62 : Agree unprotectedInHome storesStatusForCause31Or62 := ⟨{ facts := [(notProtected, true), (cause113673, true), (inHomePlmn, true), (cause31Only, true), (supportsCiotOptimizations, true), (statusSetRoamingNotAllowed, true), (usesT3245, false), (snpnMode, false), (discardingIt, false)], deed := storesStatusAs51322, done := true }, by decide +kernel⟩
 theorem unprotectedInHome_or_countsDisasterRejects : Apart unprotectedInHome countsDisasterRejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessInHome_or_countsRejectsAway : Apart mayTryOtherAccessInHome countsRejectsAway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayTryOtherAccessInHome_or_countsN1Rejects : Apart mayTryOtherAccessInHome countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -1082,5 +1082,71 @@ theorem suspendedStopsT3521_or_staysInactiveWhenSuspendedAgain : Apart suspended
 theorem stopsOldDefinitions_or_idleOnOtherPlmn : Apart stopsOldDefinitions idleOnOtherPlmn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldKeepOldDefinitions_or_idleOnOtherPlmn : Apart shouldKeepOldDefinitions idleOnOtherPlmn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem nullCipheringNewPlmnDeletes_or_idleOnOtherPlmn : Apart nullCipheringNewPlmnDeletes idleOnOtherPlmn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_countersStopAtMaximum : Apart t3247KeptRunning countersStopAtMaximum := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_countsDisasterRejects : Apart t3247KeptRunning countsDisasterRejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_countsN1Rejects : Apart t3247KeptRunning countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_countsRejectsAway : Apart t3247KeptRunning countsRejectsAway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_mayDiscardCause31Or62 : Apart t3247KeptRunning mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_mayTryOtherAccessAfterInvalid : Apart t3247KeptRunning mayTryOtherAccessAfterInvalid := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_mayTryOtherAccessForArea : Apart t3247KeptRunning mayTryOtherAccessForArea := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_mayTryOtherAccessInHome : Apart t3247KeptRunning mayTryOtherAccessInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_mayTryOtherAccessPointNon3gpp : Apart t3247KeptRunning mayTryOtherAccessPointNon3gpp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_shouldForbidForCause31Or62 : Apart t3247KeptRunning shouldForbidForCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_storesStatusForCause31Or62 : Apart t3247KeptRunning storesStatusForCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedAs551ForOthers : Apart t3247KeptRunning unprotectedAs551ForOthers := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedForbidsTaOtherAccess : Apart t3247KeptRunning unprotectedForbidsTaOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedInHome : Apart t3247KeptRunning unprotectedInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedInvalidates3gpp : Apart t3247KeptRunning unprotectedInvalidates3gpp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedInvalidatesNon3gpp : Apart t3247KeptRunning unprotectedInvalidatesNon3gpp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedOtherwiseAs551 : Apart t3247KeptRunning unprotectedOtherwiseAs551 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedStopsTimersPlmn : Apart t3247KeptRunning unprotectedStopsTimersPlmn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3247KeptRunning_or_unprotectedStopsTimersSnpn : Apart t3247KeptRunning unprotectedStopsTimersSnpn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_countsDisasterRejects : Apart countersStopAtMaximum countsDisasterRejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_countsN1Rejects : Apart countersStopAtMaximum countsN1Rejects := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_countsRejectsAway : Apart countersStopAtMaximum countsRejectsAway := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_mayDiscardCause31Or62 : Apart countersStopAtMaximum mayDiscardCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_mayTryOtherAccessAfterInvalid : Apart countersStopAtMaximum mayTryOtherAccessAfterInvalid := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_mayTryOtherAccessForArea : Apart countersStopAtMaximum mayTryOtherAccessForArea := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_mayTryOtherAccessInHome : Apart countersStopAtMaximum mayTryOtherAccessInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_mayTryOtherAccessPointNon3gpp : Apart countersStopAtMaximum mayTryOtherAccessPointNon3gpp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_shouldForbidForCause31Or62 : Apart countersStopAtMaximum shouldForbidForCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_storesStatusForCause31Or62 : Apart countersStopAtMaximum storesStatusForCause31Or62 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedAs551ForOthers : Apart countersStopAtMaximum unprotectedAs551ForOthers := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedForbidsTaOtherAccess : Apart countersStopAtMaximum unprotectedForbidsTaOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedInHome : Apart countersStopAtMaximum unprotectedInHome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedInvalidates3gpp : Apart countersStopAtMaximum unprotectedInvalidates3gpp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedInvalidatesNon3gpp : Apart countersStopAtMaximum unprotectedInvalidatesNon3gpp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedOtherwiseAs551 : Apart countersStopAtMaximum unprotectedOtherwiseAs551 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedStopsTimersPlmn : Apart countersStopAtMaximum unprotectedStopsTimersPlmn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem countersStopAtMaximum_or_unprotectedStopsTimersSnpn : Apart countersStopAtMaximum unprotectedStopsTimersSnpn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_activeTimeWhenAccepted : Apart noT3448WithoutCongestion activeTimeWhenAccepted := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_givesLpWusps : Apart noT3448WithoutCongestion givesLpWusps := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_givesNegotiatedWus : Apart noT3448WithoutCongestion givesNegotiatedWus := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_givesPeips : Apart noT3448WithoutCongestion givesPeips := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_givesT3447 : Apart noT3448WithoutCongestion givesT3447 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_indicatesCeOutcome : Apart noT3448WithoutCongestion indicatesCeOutcome := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_indicatesSmsAllowed : Apart noT3448WithoutCongestion indicatesSmsAllowed := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_indicatesSupportedCiot : Apart noT3448WithoutCongestion indicatesSupportedCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_mayConveyHpase : Apart noT3448WithoutCongestion mayConveyHpase := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_mayGiveAllPlmnArea : Apart noT3448WithoutCongestion mayGiveAllPlmnArea := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_mayGiveEmergencyLists : Apart noT3448WithoutCongestion mayGiveEmergencyLists := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_mayGiveSatellitePeriod : Apart noT3448WithoutCongestion mayGiveSatellitePeriod := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_mayGiveT3448InCongestion : Apart noT3448WithoutCongestion mayGiveT3448InCongestion := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_negotiatedEdrxOnAccept : Apart noT3448WithoutCongestion negotiatedEdrxOnAccept := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_networkDropsLpWusps : Apart noT3448WithoutCongestion networkDropsLpWusps := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_networkDropsPeips : Apart noT3448WithoutCongestion networkDropsPeips := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_networkDropsWus : Apart noT3448WithoutCongestion networkDropsWus := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_noEmergencySupportInNbN1 : Apart noT3448WithoutCongestion noEmergencySupportInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_oneKindOfArea : Apart noT3448WithoutCongestion oneKindOfArea := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_shouldDesynchroniseT3448 : Apart noT3448WithoutCongestion shouldDesynchroniseT3448 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_shouldNotMixActiveTime : Apart noT3448WithoutCongestion shouldNotMixActiveTime := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_shouldPageBeforeActiveTimer : Apart noT3448WithoutCongestion shouldPageBeforeActiveTimer := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_snpnExtendedOnlyPlmn : Apart noT3448WithoutCongestion snpnExtendedOnlyPlmn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_storesCpBackOffTime : Apart noT3448WithoutCongestion storesCpBackOffTime := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem noT3448WithoutCongestion_or_weighsRequestedT3512 : Apart noT3448WithoutCongestion weighsRequestedT3512 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3245KeptRunning_or_startsT3245OnForbidding : Apart t3245KeptRunning startsT3245OnForbidding := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3245KeptRunningForSnpn_or_startsT3245ForSnpn : Apart t3245KeptRunningForSnpn startsT3245ForSnpn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3245KeptRunningForLocalized_or_startsT3245ForLocalized : Apart t3245KeptRunningForLocalized startsT3245ForLocalized := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem t3245KeepsListsInDisaster_or_t3245ExpiryErases : Apart t3245KeepsListsInDisaster t3245ExpiryErases := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 
 end FiveG.Nas

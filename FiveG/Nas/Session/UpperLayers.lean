@@ -163,10 +163,11 @@ def dataOffHoldsUplinkCases : List StepCase :=
    ([dataOffActive, viaGpp, packetKind "IP", exemptListIs subscribedList], [listedIn subscribedList, listedIn usimList, imsTraffic, xcapTraffic], [sendsUplink]),
    ([dataOffActive, viaGpp, packetKind "IP", exemptListIs entryList], [listedIn entryList, listedIn usimList, imsTraffic, xcapTraffic], [sendsUplink]),
    ([dataOffActive, viaGpp, packetKind "IP", exemptListIs plmnSubscriptionList], [listedIn plmnSubscriptionList, listedIn usimList, imsTraffic, xcapTraffic], [sendsUplink]),
+   ([dataOffActive, viaGpp, packetKind "IP"], [exemptListIs homeList, exemptListIs visitedList, exemptListIs subscribedList, exemptListIs entryList, exemptListIs plmnSubscriptionList, listedIn usimList, imsTraffic, xcapTraffic], [sendsUplink]),
    ([dataOffActive, viaGpp, packetKind "Ethernet"], [packetKind "IP"], [sendsUplink]),
    ([dataOffActive, viaGpp, packetKind "Unstructured"], [packetKind "IP"], [sendsUplink])]
 
-/-- With 3GPP PS data off activated, the UE sends over 3GPP access no uplink IP packet of a service out of the exempt list that holds where it is, out of the USIM file and out of the procedures of 24.229 and 24.623; and no uplink Ethernet or Unstructured packet. -/
+/-- With 3GPP PS data off activated, the UE sends over 3GPP access no uplink IP packet of a service out of the exempt list that holds where it is, out of the USIM file and out of the procedures of 24.229 and 24.623, and, when no exempt list holds for it, none beyond the last three; and no uplink Ethernet or Unstructured packet. -/
 abbrev dataOffHoldsUplink : Rule (Step getsUplinkPacket) where
   sources := [⟨"24.501", "6.2.10"⟩]
   strength := .must
