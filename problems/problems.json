@@ -5572,7 +5572,7 @@
   "clauses": [
    "24.501 6.4.2.4.3"
   ],
-  "problem": "The paragraph that starts the back-off timer of the modification lists the causes for which it does not apply, and #87 is not among them; a later paragraph of the same clause has the UE ignore the Back-off timer value IE for #87.",
+  "problem": "When a PDU SESSION MODIFICATION REJECT carries cause #87 and a Back-off timer value IE, the opening paragraph of the clause makes the UE start or deactivate the back-off timer, because #87 is not in its list of excluded causes. A later paragraph of the same clause tells the UE to ignore the Back-off timer value IE for #87. The UE cannot do both.",
   "quotes": [
    [
     "24.501 6.4.2.4.3",
@@ -5590,8 +5590,8 @@
    "FiveG.Nas.ignoresBackOffForSomeCauses"
   ],
   "found_by": "author, 24.501 6.4.2 and 6.4.3",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The opening paragraph of 6.4.2.4.3 excludes #26, #37, #44, #45, #46, #59, #67, #69, #83 and #84, which are exactly the causes whose later paragraphs say to ignore the timer, except #87, whose paragraph also says to ignore it."
  },
  {
   "id": "24.501/184",
@@ -5599,7 +5599,7 @@
   "clauses": [
    "24.501 6.4.2.4.3"
   ],
-  "problem": "Item a), which gives #32 and #33 the configured SM Retry Timer value or 12 minutes as back-off timer value, sits under the paragraph whose condition is that the Back-off timer value IE is included; a value of the UE makes sense only when the network gave none.",
+  "problem": "The report says the rule that gives #32 and #33 the configured SM Retry Timer value, or 12 minutes, sits under the paragraph that requires a Back-off timer value IE in the reject, where a value chosen by the UE would make no sense.",
   "quotes": [
    [
     "24.501 6.4.2.4.3",
@@ -5611,8 +5611,8 @@
    "FiveG.Nas.retryTimerFor32And33"
   ],
   "found_by": "author, 24.501 6.4.2 and 6.4.3",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "In 6.4.2.4.3 item a) for #32 and #33 comes right after the paragraph 'If the Back-off timer value IE is not included', and its item b) sends the other causes to 6.2.12, so the configured or default value applies when the network gave no timer, which is the only reading."
  },
  {
   "id": "24.501/185",
@@ -5620,7 +5620,7 @@
   "clauses": [
    "24.501 6.4.2.4.3"
   ],
-  "problem": "The list of what ends the deactivated back-off timer stops short: the selected entry of the list of subscriber data is named without saying what happens to it, where other places say that it is updated.",
+  "problem": "In the case of a deactivated back-off timer in an SNPN with DNN and S-NSSAI provided, the list of what lifts the ban ends with the selected entry of the list of subscriber data but omits the verb. The neighbouring items say that the entry is updated.",
   "quotes": [
    [
     "24.501 6.4.2.4.3",
@@ -5630,8 +5630,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501 6.4.2 and 6.4.3",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item b) 1) ii) of 6.4.2.4.3 stops at 'the selected entry in the \"list of subscriber data\";', while b) 2) ii) and a) 1) ii) end with 'is updated', which is clearly what is meant."
  },
  {
   "id": "24.501/186",
@@ -5639,7 +5639,7 @@
   "clauses": [
    "24.501 6.4.2.4.2"
   ],
-  "problem": "In the handling of a PDU SESSION MODIFICATION REJECT, the lists of the T3585 to stop name the access over which a PDU SESSION RELEASE COMMAND, or a PDU SESSION AUTHENTICATION COMMAND, is received, copied from other clauses; in a PLMN two items of the same list say the same thing.",
+  "problem": "In the handling of a PDU SESSION MODIFICATION REJECT with #69, the lists of T3585 timers to stop name the access over which a PDU SESSION RELEASE COMMAND (in item c) or a PDU SESSION AUTHENTICATION COMMAND (SNPN items) is received, although the message received is the modification reject. In item c) the first two PLMN items are identical, and the last SNPN item says registered PLMN instead of registered SNPN.",
   "quotes": [
    [
     "24.501 6.4.2.4.2",
@@ -5652,8 +5652,8 @@
    "FiveG.Nas.takesUnforwardedBackOff"
   ],
   "found_by": "author, 24.501 6.4.2 and 6.4.3",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In the #69 part of 6.4.2.4.2, the single-access SNPN items of a) 2), b) 2) and c) ii) name the PDU SESSION AUTHENTICATION COMMAND, c) 1) i) and c) 2) i) items A) and B) both read 'all the PLMNs ... PDU SESSION RELEASE COMMAND', and every SNPN list ends with 'registered PLMN', while the PLMN items a) and b) correctly name the PDU SESSION MODIFICATION REJECT."
  },
  {
   "id": "24.501/187",
@@ -5661,7 +5661,7 @@
   "clauses": [
    "24.501 6.4.2.4.2"
   ],
-  "problem": "For #69 the ABO bit is described as applying the timer in all PLMNs or all SNPNs, where the same bit for #67, and the definition of the IE, speak of all equivalent SNPNs.",
+  "problem": "For cause #69 the clause quotes the value of the ABO bit as applying the timer in all PLMNs or all SNPNs, while the IE definition and the same sentence for #67 say all equivalent SNPNs. The consequence in the same sentence already says all the equivalent SNPNs.",
   "quotes": [
    [
     "24.501 6.4.2.4.2",
@@ -5673,20 +5673,25 @@
    "FiveG.Nas.t3585Reach"
   ],
   "found_by": "author, 24.501 6.4.2 and 6.4.3",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "9.11.4.21 names value 1 of the ABO bit 'all PLMNs or all equivalent SNPNs' and the #67 sentence of 6.4.2.4.2 quotes it so, while the #69 sentence drops 'equivalent' and then applies T3585 'for all the PLMNs or all the equivalent SNPNs'."
  },
  {
   "id": "24.501/188",
   "kind": "wording",
   "clauses": [
-   "24.501 6.4.2.2"
+   "24.501 6.4.2.2",
+   "24.501 9.11.4.30"
   ],
-  "problem": "The MBS operation for a join is called Join multicast MBS session, and the one for a leave Leave MBS session; the type of multicast MBS session ID is called Source specific IP multicast address in one sentence and is split by IP version in the next.",
+  "problem": "When the UE asks to join or leave multicast MBS sessions in a PDU session modification, the clause names the leave operation Leave MBS session, while the IE defines Leave multicast MBS session. It also names a type of multicast MBS session ID Source specific IP multicast address, which the IE splits into an IPv4 and an IPv6 value, as the next sentence of the clause does.",
   "quotes": [
    [
     "24.501 6.4.2.2",
-    "shall set the MBS operation to"
+    "to \"Leave MBS session\" for the leave case"
+   ],
+   [
+    "24.501 6.4.2.2",
+    "\"Source specific IP multicast address\" depending on the type"
    ]
   ],
   "reading": "The rule keeps the names of the clause.",
@@ -5694,8 +5699,8 @@
    "FiveG.Nas.mbsContainerInRequest"
   ],
   "found_by": "author, 24.501 6.4.2 and 6.4.3",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Table 9.11.4.30 codes MBS operation 'Join multicast MBS session' and 'Leave multicast MBS session' and the types 'Source specific IP multicast address for IPv4' and 'for IPv6', so the names in 6.4.2.2 are slips that the coding resolves."
  },
  {
   "id": "24.501/189",
@@ -5703,7 +5708,7 @@
   "clauses": [
    "24.501 4.6.2.3"
   ],
-  "problem": "The body lets the UE NAS choose whether to give an NSSAI to the lower layers for an initial NAS message in 5GMM-IDLE mode, while the title of the table of inclusion modes says which NSSAI has to be given in each mode.",
+  "problem": "The report says the clause first lets the UE choose whether to give an NSSAI to the lower layers with an initial NAS message in 5GMM-IDLE mode, while the table of NSSAI inclusion modes says which NSSAI shall be given in each mode.",
   "quotes": [
    [
     "24.501 4.6.2.3",
@@ -5719,16 +5724,16 @@
    "FiveG.Nas.nssaiByInclusionMode"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "In 4.6.2.3 the opening 'may' only says an NSSAI can be given at all; the next paragraph says the UE 'shall operate' in the inclusion mode, the UE 'shall store' a mode even when the AMF gives none, and the table, mode D included, says what shall be given, so no UE choice remains."
  },
  {
   "id": "24.501/190",
-  "kind": "gap",
+  "kind": "ambiguity",
   "clauses": [
    "24.501 4.23.2"
   ],
-  "problem": "A sentence about the UE in 5GMM-DEREGISTERED.LIMITED-SERVICE lacks its verb: it does not say what happens to the entry of the lists before the UE selects a PLMN.",
+  "problem": "A sentence on the UE in 5GMM-DEREGISTERED.LIMITED-SERVICE state that has an entry in the lists of PLMNs not allowed at the present location has lost its verb, so the event that makes the UE perform PLMN selection is unknown. It may be the removal of an entry (the PLMN becomes usable again) or something else about the entry.",
   "quotes": [
    [
     "24.501 4.23.2",
@@ -5740,8 +5745,8 @@
    "FiveG.Nas.endsLocationEntry"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The sentence in 4.23.2 has no verb for 'an entry from the lists'; the paragraphs before it are about removing and deleting entries, which makes removal the likely reading, but the words do not say it, so this is an ambiguity rather than a gap."
  },
  {
   "id": "24.501/191",
@@ -5749,7 +5754,7 @@
   "clauses": [
    "24.501 4.23.2"
   ],
-  "problem": "'technoloy' is a typing slip for technology.",
+  "problem": "In the description of an entry of the list of LSP PLMNs not allowed at the present location, technology is misspelt.",
   "quotes": [
    [
     "24.501 4.23.2",
@@ -5759,8 +5764,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item a) of the LSP list in 4.23.2 writes 'technoloy', while the next paragraph writes 'PLMN identity/access technology combination'."
  },
  {
   "id": "24.501/192",
@@ -5769,7 +5774,7 @@
    "24.501 6.4.1.4.3",
    "24.501 6.4.1.4.1"
   ],
-  "problem": "Without a Back-off timer value IE the UE must ignore any Re-attempt indicator IE, yet 6.4.1.4.1 lets the network send that IE without back-off timer for #50, #51, #57, #58 and #61, and 6.4.1.4.3 then uses it to decide when the UE may ask another PDU session type in an equivalent PLMN or SNPN.",
+  "problem": "After a PDU SESSION ESTABLISHMENT REJECT without a Back-off timer value IE, a general sentence tells the UE to ignore any Re-attempt indicator IE. Yet the network may send that IE without a back-off timer for #50, #51, #57, #58 and #61, and the handling of those causes uses it to decide whether the UE may try again in an equivalent PLMN or SNPN. Both cannot be followed.",
   "quotes": [
    [
     "24.501 6.4.1.4.3",
@@ -5785,8 +5790,8 @@
    "FiveG.Nas.ignoresTimersForSomeCauses"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The sentence of 6.4.1.4.3 that has the UE ignore the indicator when no back-off timer came with it has no cause condition, while the #50/#51/#57/#58/#61 paragraph of the same clause lifts the ban in an equivalent PLMN or SNPN only if the Re-attempt indicator allows it, and 6.4.1.4.1 lets the network send it without a timer for exactly these causes."
  },
  {
   "id": "24.501/193",
@@ -5794,7 +5799,7 @@
   "clauses": [
    "24.501 6.4.1.2"
   ],
-  "problem": "Read word for word, item 2) i) forbids a handover from non-3GPP access to 3GPP access whenever the S-NSSAI is not in the partially allowed NSSAI, even when it is in the allowed NSSAI for 3GPP access, which item 1) already permits; the intent is probably an S-NSSAI in neither list.",
+  "problem": "Read word for word, the clause forbids handing over a non-emergency PDU session from non-3GPP to 3GPP access whenever its S-NSSAI is not in the partially allowed NSSAI. Since an S-NSSAI in the partially allowed NSSAI is not in the allowed NSSAI, which the item before requires, no such handover would ever be possible. The intent is probably an S-NSSAI in neither list.",
   "quotes": [
    [
     "24.501 6.4.1.2",
@@ -5806,17 +5811,17 @@
    "FiveG.Nas.noHandoverOutsideAllowedSlice"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item b) 1) of 6.4.1.2 forbids the handover if the S-NSSAI is not in the allowed NSSAI of the target access and 2) i) if it is not in the partially allowed NSSAI for 3GPP access; 4.6.2.11 puts an S-NSSAI in one list or the other, so the literal reading forbids every handover to 3GPP access."
  },
  {
   "id": "24.501/194",
   "kind": "wording",
   "clauses": [
-   "24.501 6.4.1.2",
-   "24.501 6.4.1.3"
+   "24.501 6.4.1.3",
+   "24.501 6.4.1.2"
   ],
-  "problem": "The MBS operation and the container have different names in the two clauses: Join multicast MBS session and Join MBS session; Requested MBS container and Requested multicast MBS container.",
+  "problem": "In PDU session establishment the UE sets the MBS operation to Join multicast MBS session, the name the IE defines, but the network side checks for an operation called Join MBS session. The same paragraph of the network side also names a Requested multicast MBS container IE and a single Source specific IP multicast address type, neither of which exists under that name.",
   "quotes": [
    [
     "24.501 6.4.1.2",
@@ -5833,8 +5838,8 @@
    "FiveG.Nas.answersMbsJoinInAccept"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Table 9.11.4.30 names only 'Join multicast MBS session' and the IE is 'Requested MBS container', while 6.4.1.3 writes 'Join MBS session' and 'Requested multicast MBS container IE'."
  },
  {
   "id": "24.501/195",
@@ -5842,7 +5847,7 @@
   "clauses": [
    "24.501 6.4.1.4.2"
   ],
-  "problem": "In the lists of the T3585 timers to stop, the SNPN items name the access of a PDU SESSION AUTHENTICATION COMMAND and item c) names a PDU SESSION RELEASE COMMAND, while the message received is the PDU SESSION ESTABLISHMENT REJECT; in c) i) the items A) and B) are identical, and the last SNPN item says registered PLMN.",
+  "problem": "In the handling of a PDU SESSION ESTABLISHMENT REJECT with #69, the lists of T3585 timers to stop name the access of a PDU SESSION AUTHENTICATION COMMAND in the SNPN items, and of a PDU SESSION RELEASE COMMAND in item c), although the message received is the establishment reject. In item c) the first two PLMN items are identical, and the last SNPN item says registered PLMN.",
   "quotes": [
    [
     "24.501 6.4.1.4.2",
@@ -5854,8 +5859,8 @@
    "FiveG.Nas.takesCongestionBackOffAtReject"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In the #69 part of 6.4.1.4.2 the PLMN items of a) and b) correctly name the PDU SESSION ESTABLISHMENT REJECT, but c) items A) and B) both read 'all the PLMNs ... PDU SESSION RELEASE COMMAND', the single-access SNPN items name the PDU SESSION AUTHENTICATION COMMAND, and each SNPN list ends with 'registered PLMN'; the same slips are in 6.4.2.4.2 (24.501/186)."
  },
  {
   "id": "24.501/196",
@@ -5863,7 +5868,7 @@
   "clauses": [
    "24.501 6.4.1.4.2"
   ],
-  "problem": "In the lifting conditions of a deactivated T3584, item b) 2) names an authentication command for the [S-NSSAI, DNN] combination instead of [S-NSSAI, no DNN], item b) 3) one for [no S-NSSAI, no DNN] instead of [no S-NSSAI, DNN], b) 4) names none, and b) 3) lacks the credentials-holder case for the update of the entry; c) 3) says no NSSAI for no S-NSSAI.",
+  "problem": "In the conditions that lift a deactivated T3584, several combinations are miscopied: for [S-NSSAI, no DNN] the authentication command is for [S-NSSAI, DNN] and the update of the selected entry lacks its verb; for [no S-NSSAI, DNN] it is for [no S-NSSAI, no DNN] and the credentials-holder case is missing; for [no S-NSSAI, no DNN] no authentication command is named. In the zero-timer case, no NSSAI is written for no S-NSSAI.",
   "quotes": [
    [
     "24.501 6.4.1.4.2",
@@ -5873,16 +5878,17 @@
   "reading": "The lifting conditions are part of the reading of a held back timer; the rules do not depend on these slips.",
   "rules": [],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Items b) 2), b) 3) and b) 4) of the #67 part of 6.4.1.4.2 differ from b) 1) exactly as reported, and c) 3) says 'no NSSAI' where c) 3) is about [no S-NSSAI, DNN]."
  },
  {
   "id": "24.501/197",
   "kind": "gap",
   "clauses": [
-   "24.501 6.4.1.4.2"
+   "24.501 6.4.1.4.2",
+   "24.501 6.2.8"
   ],
-  "problem": "For T3584 without the ABO bit the clause applies the timer for the registered PLMN only, saying nothing of an SNPN, while the same sentence for T3585 says registered PLMN or registered SNPN.",
+  "problem": "The report says that for T3584 without the ABO bit the establishment reject clause applies the timer to the registered PLMN only, saying nothing of an SNPN, while the same sentence for T3585 says registered PLMN or registered SNPN.",
   "quotes": [
    [
     "24.501 6.4.1.4.2",
@@ -5894,8 +5900,8 @@
    "FiveG.Nas.t3584Reach"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The general clause 6.2.8 says for #67 without the ABO bit that 'the UE applies the timer T3584 for the registered PLMN or the registered SNPN', and the T3584 lists of 6.4.1.4.2 itself cover SNPNs, so the SNPN case is answered; only the words of that one sentence are short."
  },
  {
   "id": "24.501/198",
@@ -5903,7 +5909,7 @@
   "clauses": [
    "24.501 6.4.1.4.3"
   ],
-  "problem": "Several SNPN items of the back-off handling say current PLMN for the current SNPN, and the list of conditions after a DNN refused in a slice numbers two items iii).",
+  "problem": "Several SNPN items of the back-off handling after a PDU session establishment reject say the current PLMN where the current SNPN is meant. In the list of what lifts the ban after a DNN refused in a slice, two items are numbered iii).",
   "quotes": [
    [
     "24.501 6.4.1.4.3",
@@ -5913,8 +5919,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Items a) 3) ii) and a) 4) ii) of 6.4.1.4.3 are SNPN items that say 'in the current PLMN', and item b) 2) of the not-forwarded DNN case lists 'iii) the selected entry' and 'iii) the DNN is included'."
  },
  {
   "id": "24.501/199",
@@ -5922,7 +5928,7 @@
   "clauses": [
    "24.501 6.4.1.6"
   ],
-  "problem": "For a handover of a non-emergency PDU session, the sentence that keeps the PDU session on the source access comes after the fifth expiry of T3580 without saying whether it applies at that expiry only or at each one; and the restart of T3580 is asked only if still needed, without saying when it is not.",
+  "problem": "The report says that, for a handover of a non-emergency PDU session, the sentence keeping the session on the source access after T3580 expiries does not say whether it applies at the fifth expiry only or at each one, and that the restart of T3580 'if still needed' does not say when it is not needed.",
   "quotes": [
    [
     "24.501 6.4.1.6",
@@ -5935,20 +5941,25 @@
    "FiveG.Nas.retransmitsAtExpiry"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "In 6.4.1.6 a) the sentence comes right after the abort on the fifth expiry, as the same sentence follows the abort in items b) and b1), and before that the handover is simply pending, so both readings give the same behaviour; 'if still needed' is explained by the next sentence, which limits retransmissions to four."
  },
  {
   "id": "24.501/200",
   "kind": "ambiguity",
   "clauses": [
-   "24.501 6.4.1.6"
+   "24.501 6.4.1.6",
+   "24.501 6.1.4.1"
   ],
-  "problem": "Items e) and f) can both describe an MA PDU session with a PDN connection as user-plane resource that receives an accept over non-3GPP access, and they ask different registrations: over both accesses, or over non-3GPP access with a tracking area update.",
+  "problem": "Two abnormal cases can describe the same MA PDU session: one whose user-plane resource is a PDN connection on 3GPP access, receiving a PDU SESSION ESTABLISHMENT ACCEPT over non-3GPP access with values that do not match. One case asks for registration over both accesses, the other for registration over non-3GPP access plus a tracking area update in S1 mode.",
   "quotes": [
    [
     "24.501 6.4.1.6",
     "For an MA PDU session established on a single access"
+   ],
+   [
+    "24.501 6.4.1.6",
+    "For an MA PDU session has a PDN connection as a user-plane resource"
    ]
   ],
   "reading": "Item e) is read for MA PDU sessions without a PDN connection as user-plane resource.",
@@ -5956,8 +5967,8 @@
    "FiveG.Nas.releasesOnMismatchOverOtherAccess"
   ],
   "found_by": "author, 24.501 6.4.1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item e) of 6.4.1.6 covers any MA PDU session established on a single access, and 6.1.4.1 f) treats an MA PDU session established over 3GPP access whose user-plane resource is a PDN connection as one such session, so item f) is a special case of e) with a different action and nothing says which wins."
  },
  {
   "id": "24.501/201",
@@ -5965,7 +5976,7 @@
   "clauses": [
    "24.501 6.4.1.3"
   ],
-  "problem": "In the list of answers to semantic errors in QoS operations, the condition on a non-default QoS rule after case 4, case 5, or case 7 can qualify the three cases or only case 7; the release asked in the other cases depends on the reading.",
+  "problem": "Among the answers to semantic errors in the QoS rules of a PDU SESSION ESTABLISHMENT ACCEPT, the condition 'non-default QoS rule' after cases 4, 5 and 7 may qualify all three or only case 7. Cases 5 and 7 concern non-default rules by definition, so the readings differ for case 4 on the default rule: the UE asks to delete the rule, or releases the PDU session.",
   "quotes": [
    [
     "24.501 6.4.1.3",
@@ -5977,6 +5988,33 @@
    "FiveG.Nas.answersSemanticQosInAccept"
   ],
   "found_by": "author, 24.501 6.4.1",
+  "check": "confirmed",
+  "why": "In 6.4.1.3 a) case 4 is any operation other than 'Create new QoS rule', which may concern the default rule, and the sentence that lists cases 4, 5 and 7 and then names the non-default QoS rule has no comma to tell whether the condition limits case 4; the 'Otherwise' release applies to case 4 only under the first reading."
+ },
+ {
+  "id": "24.501/202",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.2.8",
+   "24.501 6.4.1.4.2"
+  ],
+  "problem": "When quoting the value of the ABO bit, the general clause on S-NSSAI based congestion (for #67) and the establishment reject clause (for #69) drop the word all before equivalent SNPNs. The IE definition and the following words of the same sentences say all the equivalent SNPNs.",
+  "quotes": [
+   [
+    "24.501 6.2.8",
+    "The back-off timer is applied in all PLMNs or equivalent SNPNs"
+   ],
+   [
+    "24.501 6.4.1.4.2",
+    "The back-off timer is applied in all PLMNs or equivalent SNPNs"
+   ]
+  ],
+  "reading": "The rule on the reach of T3584 and T3585 reads all equivalent SNPNs.",
+  "rules": [
+   "FiveG.Nas.t3584Reach",
+   "FiveG.Nas.t3585Reach"
+  ],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },
@@ -13208,7 +13246,7 @@
    "38.321 5.2",
    "38.321 5.18.35"
   ],
-  "problem": "At a conditional LTM cell switch to a candidate cell without two TAGs whose ltm-TimeAlignmentTimer is running, the first branch applies the stored TA value and starts the timer with the remaining time. Because the measured-TA branch is an else of the following two-TAG condition only, it is also taken when a Timing Advance was measured, so the measured value replaces the stored one and the timer restarts in full. Most likely the measured value was meant only when no stored value is valid.",
+  "problem": "At a conditional LTM cell switch to a candidate cell without two TAGs whose ltm-TimeAlignmentTimer is running, the first branch applies the stored TA value and starts timeAlignmentTimer with the remaining time. The branch using a measured Timing Advance is an else of the following two-TAG condition only, so it is also taken in that case, and the measured value replaces the stored one and the timer restarts in full. Most likely the measured value was meant only when no stored value is valid.",
   "quotes": [
    [
     "38.321 5.2",
@@ -13224,6 +13262,124 @@
    "FiveG.Mac.cltmSwitchTa"
   ],
   "found_by": "checker",
+  "check": "confirmed",
+  "why": "In 38.321 5.2 the conditional LTM switch has three level-2 branches, 'if' one TAG, 'if' two TAGs and 'else if' measured, so with one TAG and a running timer the two-TAG test fails and the measured branch runs after the stored-value branch."
+ },
+ {
+  "id": "38.321/12",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.4.4",
+   "38.321 5.4.5"
+  ],
+  "problem": "A transmitted MAC PDU with an Extended Long or Extended Short BSR cancels all BSRs triggered before its assembly (5.4.5), but 5.4.4 cancels the pending SRs for BSR only for a Long, Refined Long or Short BSR. For an IAB-MT with logicalChannelGroupIAB-Ext, the SR stays pending after the BSR it served is gone, and nothing else cancels it unless the grants accommodate all pending data.",
+  "quotes": [
+   [
+    "38.321 5.4.4",
+    "includes a Long, Refined Long or Short BSR MAC CE which contains buffer status"
+   ],
+   [
+    "38.321 5.4.5",
+    "includes a Long, Refined Long, Extended Long, Short, or Extended"
+   ]
+  ],
+  "reading": "srCancelOnPdu cancels SRs for BSR for the three formats of 5.4.4 only; bsrCancelOnPdu and bsrCancelOnlyIf take the five formats of 5.4.5.",
+  "rules": [
+   "FiveG.Mac.srCancelOnPdu",
+   "FiveG.Mac.bsrCancelOnPdu",
+   "FiveG.Mac.bsrCancelOnlyIf"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.4.5"
+  ],
+  "problem": "The Refined Long BSR is chosen when the data of an LCG is within the buffer sizes of Table 6.1.3.1-3. The words allow two readings: at most the largest size of that table, or between its smallest and largest sizes; with zero data or data below the first step the format differs.",
+  "quotes": [
+   [
+    "38.321 5.4.5",
+    "is within the buffer sizes specified in Table 6.1.3.1-3"
+   ]
+  ],
+  "reading": "The rules do not decide it: the writer of a course states for each LCG whether its data is within the table (withinRefined) or above it (aboveRefined).",
+  "rules": [
+   "FiveG.Mac.regularBsrFormat",
+   "FiveG.Mac.paddingBsrFormat"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/14",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.4.5"
+  ],
+  "problem": "A Padding BSR is triggered when the padding bits reach the size of the Buffer Status Report MAC CE plus its subheader, but the BSR formats have different sizes and the trigger does not say which one counts; the format clauses that follow start from the Short BSR, or the Extended Short BSR with logicalChannelGroupIAB-Ext.",
+  "quotes": [
+   [
+    "38.321 5.4.5",
+    "larger than the size of the Buffer Status Report MAC CE plus its subheader"
+   ]
+  ],
+  "reading": "bsrTrigger takes the size of the Short BSR plus subheader, or of the Extended Short BSR with logicalChannelGroupIAB-Ext, the smallest format the padding clauses can carry.",
+  "rules": [
+   "FiveG.Mac.bsrTrigger"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/15",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.4.6"
+  ],
+  "problem": "In the Single Entry PHR branch no Serving Cell is chosen by a loop, yet several conditions speak of 'this Serving Cell' (multipanelSchemeSDM or SFN, FR1 or FR2, the active BWP); only the Type 1 power headroom names the PCell.",
+  "quotes": [
+   [
+    "38.321 5.4.6",
+    "configured with twoPHRMode and if this Serving Cell is configured with multipanelSchemeSDM"
+   ]
+  ],
+  "reading": "phrValues and phrGeneration read 'this Serving Cell' of the Single Entry branch as the PCell.",
+  "rules": [
+   "FiveG.Mac.phrValues",
+   "FiveG.Mac.phrGeneration"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/16",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.4.4"
+  ],
+  "problem": "The parameter that allows an SR and a PUSCH of different PUCCH groups together is written in two spellings in the clause.",
+  "quotes": [
+   [
+    "38.321 5.4.4",
+    "simultaneousSR-PUSCH-diffPUCCHgroups"
+   ],
+   [
+    "38.321 5.4.4",
+    "simultaneousSR-PUSCH-diffPUCCH-Groups"
+   ]
+  ],
+  "reading": "Both spellings are taken as one parameter: the writer states the overlapping grants allowed together with the SR (simultaneousWithSr).",
+  "rules": [
+   "FiveG.Mac.srOverGrants"
+  ],
+  "found_by": "author, 38.321",
   "check": "reported",
   "why": ""
  },

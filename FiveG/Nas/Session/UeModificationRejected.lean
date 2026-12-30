@@ -233,9 +233,9 @@ def retryTimerFor32And33.watch : Watch retryTimerFor32And33 where read := fun es
 def keepsModificationBackOffCases : List StepCase :=
   [([holdsTimer rejectionBackOff], [], [stops rejectionBackOff])]
 
-/-- A change of PLMN or SNPN, an inter-system change or a registration over the other access neither stops the back-off timer nor ends its deactivation. -/
+/-- A change of PLMN or SNPN, an inter-system change or a registration over the other access neither stops the back-off timer of the establishment or of the modification of a PDU session nor ends its deactivation. -/
 abbrev keepsModificationBackOff : Rule (Step changesNetwork) where
-  sources := [⟨"24.501", "6.4.2.4.3"⟩]
+  sources := [⟨"24.501", "6.4.1.4.3"⟩, ⟨"24.501", "6.4.2.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase keepsModificationBackOffCases

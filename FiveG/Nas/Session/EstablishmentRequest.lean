@@ -593,7 +593,7 @@ abbrev indicatesSdnaEpc : Rule (Step buildsSmRequest) where
 def indicatesSdnaEpc.watch : Watch indicatesSdnaEpc where read := fun es => onlyAbout (indicatesSdnaEpcCases.flatMap (·.2.2)) (ueSteps buildsSmRequest .whole es)
 
 def indicatesRtpMmiiCases : List StepCase :=
-  [([buildsEstablishment, supportsRtpMmii], [], [estCapability "RTPMMII" "supported"])]
+  [([buildsEstablishment, supportsRtpmmii], [], [estCapability "RTPMMII" "supported"])]
 
 /-- A UE that supports (S)RTP multiplexed media identification information sets the RTPMMII bit. -/
 abbrev indicatesRtpMmii : Rule (Step buildsSmRequest) where
@@ -602,8 +602,8 @@ abbrev indicatesRtpMmii : Rule (Step buildsSmRequest) where
   actors := ["UE"]
   applies x := x.inCase indicatesRtpMmiiCases
   demands x := x.done = true
-  respected := { facts := [(buildsEstablishment, true), (supportsRtpMmii, true)], deed := estCapability "RTPMMII" "supported", done := true }
-  broken := { facts := [(buildsEstablishment, true), (supportsRtpMmii, true)], deed := estCapability "RTPMMII" "supported", done := false }
+  respected := { facts := [(buildsEstablishment, true), (supportsRtpmmii, true)], deed := estCapability "RTPMMII" "supported", done := true }
+  broken := { facts := [(buildsEstablishment, true), (supportsRtpmmii, true)], deed := estCapability "RTPMMII" "supported", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def indicatesRtpMmii.watch : Watch indicatesRtpMmii where read := fun es => onlyAbout (indicatesRtpMmiiCases.flatMap (·.2.2)) (ueSteps buildsSmRequest .whole es)
@@ -710,7 +710,7 @@ abbrev givesC2Container : Rule (Step buildsSmRequest) where
 def givesC2Container.watch : Watch givesC2Container where read := fun es => onlyAbout (givesC2ContainerCases.flatMap (·.2.2)) (ueSteps buildsSmRequest .whole es)
 
 def indicatesRediscoveryCases : List StepCase :=
-  [([buildsEstablishment, supportsRediscoveryUe], [], [estEpco "EAS rediscovery support indication"])]
+  [([buildsEstablishment, supportsEasRediscovery], [], [estEpco "EAS rediscovery support indication"])]
 
 /-- A UE that supports EAS rediscovery includes the EAS rediscovery support indication in the ePCO. -/
 abbrev indicatesRediscovery : Rule (Step buildsSmRequest) where
@@ -719,8 +719,8 @@ abbrev indicatesRediscovery : Rule (Step buildsSmRequest) where
   actors := ["UE"]
   applies x := x.inCase indicatesRediscoveryCases
   demands x := x.done = true
-  respected := { facts := [(buildsEstablishment, true), (supportsRediscoveryUe, true)], deed := estEpco "EAS rediscovery support indication", done := true }
-  broken := { facts := [(buildsEstablishment, true), (supportsRediscoveryUe, true)], deed := estEpco "EAS rediscovery support indication", done := false }
+  respected := { facts := [(buildsEstablishment, true), (supportsEasRediscovery, true)], deed := estEpco "EAS rediscovery support indication", done := true }
+  broken := { facts := [(buildsEstablishment, true), (supportsEasRediscovery, true)], deed := estEpco "EAS rediscovery support indication", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def indicatesRediscovery.watch : Watch indicatesRediscovery where read := fun es => onlyAbout (indicatesRediscoveryCases.flatMap (·.2.2)) (ueSteps buildsSmRequest .whole es)

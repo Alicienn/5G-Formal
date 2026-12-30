@@ -22,7 +22,7 @@ def transportsRequestAndStarts.watch : Watch transportsRequestAndStarts where re
 def transportsUrspSliceCases : List StepCase :=
   [([buildsEstablishment, newSession, chosenByUrsp, inHomeOrSubscribed], [noSliceToGive], [estTransports "S-NSSAI of the allowed NSSAI matching the URSP rule, else the local configuration or the default URSP rule"]),
    ([buildsEstablishment, newSession, chosenByUrsp, inNonSubscribedSnpnWithUrsp], [noSliceToGive], [estTransports "S-NSSAI of the allowed NSSAI that is in the URSP rule", estTransports "mapped S-NSSAI of that S-NSSAI"]),
-   ([buildsEstablishment, newSession, chosenByUrsp, inOtherPlmn], [noSliceToGive], [estTransports "mapped S-NSSAI equal to one of the URSP rule, else of the local configuration or the default URSP rule", estTransports "S-NSSAI of the allowed NSSAI associated with that mapped S-NSSAI"])]
+   ([buildsEstablishment, newSession, chosenByUrsp, notImsiPlmn], [noSliceToGive], [estTransports "mapped S-NSSAI equal to one of the URSP rule, else of the local configuration or the default URSP rule", estTransports "S-NSSAI of the allowed NSSAI associated with that mapped S-NSSAI"])]
 
 /-- For a new PDU session or MA PDU session chosen by a URSP rule with S-NSSAIs or by local configuration, the UE transports: in the PLMN of its IMSI or its subscribed SNPN, the S-NSSAI of the allowed NSSAI that matches the rule, else the local configuration or the default URSP rule; in a non-subscribed SNPN with a rule of its signalled URSP, the S-NSSAI of the allowed NSSAI in the rule and its mapped S-NSSAI; in another PLMN, the mapped S-NSSAI equal to one of the rule, else of the local configuration or the default URSP rule, and the S-NSSAI of the allowed NSSAI associated with it. -/
 abbrev transportsUrspSlice : Rule (Step buildsSmRequest) where
@@ -39,7 +39,7 @@ def transportsUrspSlice.watch : Watch transportsUrspSlice where read := fun es =
 
 def transportsRelaySliceCases : List StepCase :=
   [([buildsEstablishment, newSession, chosenForRelay, inHomeOrSubscribed], [noRelaySlice, newMa], [estTransports "S-NSSAI of the allowed NSSAI for the S-NSSAI of the relay parameters"]),
-   ([buildsEstablishment, newSession, chosenForRelay, inOtherPlmn], [noRelaySlice, newMa], [estTransports "mapped S-NSSAI for the S-NSSAI of the relay parameters", estTransports "S-NSSAI of the allowed NSSAI associated with that mapped S-NSSAI"])]
+   ([buildsEstablishment, newSession, chosenForRelay, notImsiPlmn], [noRelaySlice, newMa], [estTransports "mapped S-NSSAI for the S-NSSAI of the relay parameters", estTransports "S-NSSAI of the allowed NSSAI associated with that mapped S-NSSAI"])]
 
 /-- For a new PDU session chosen by the PDU session parameters of a 5G ProSe layer-3 UE-to-network relay UE with an S-NSSAI, the UE transports: in the PLMN of its IMSI, the S-NSSAI of the allowed NSSAI for the S-NSSAI of the selected parameters; in another PLMN, the mapped S-NSSAI for it and the S-NSSAI of the allowed NSSAI associated with this one. -/
 abbrev transportsRelaySlice : Rule (Step buildsSmRequest) where
@@ -57,7 +57,7 @@ def transportsRelaySlice.watch : Watch transportsRelaySlice where read := fun es
 def transportsPartiallyAllowedSliceCases : List StepCase :=
   [([buildsEstablishment, newSession, chosenByUrsp, withPartiallyAllowed, inHomeOrSubscribed], [noSliceToGive, newMa], [estTransports "S-NSSAI of the partially allowed NSSAI matching the URSP rule, else the local configuration or the default URSP rule"]),
    ([buildsEstablishment, newSession, chosenByUrsp, withPartiallyAllowed, inNonSubscribedSnpnWithUrsp], [noSliceToGive, newMa], [estTransports "S-NSSAI of the partially allowed NSSAI that is in the URSP rule", estTransports "mapped S-NSSAI of that S-NSSAI"]),
-   ([buildsEstablishment, newSession, chosenByUrsp, withPartiallyAllowed, inOtherPlmn], [noSliceToGive, newMa], [estTransports "mapped S-NSSAI equal to one of the URSP rule, else of the local configuration or the default URSP rule", estTransports "S-NSSAI of the partially allowed NSSAI associated with that mapped S-NSSAI"])]
+   ([buildsEstablishment, newSession, chosenByUrsp, withPartiallyAllowed, notImsiPlmn], [noSliceToGive, newMa], [estTransports "mapped S-NSSAI equal to one of the URSP rule, else of the local configuration or the default URSP rule", estTransports "S-NSSAI of the partially allowed NSSAI associated with that mapped S-NSSAI"])]
 
 /-- With the partially allowed NSSAI and the current TA in the list of TAs of the S-NSSAI, for a new PDU session chosen by a URSP rule or local configuration, the UE transports the S-NSSAI of the partially allowed NSSAI in the same way: matching the rule in the PLMN of its IMSI or its subscribed SNPN; the one in the rule and its mapped S-NSSAI in a non-subscribed SNPN; the mapped S-NSSAI and the S-NSSAI of the partially allowed NSSAI associated with it in another PLMN. -/
 abbrev transportsPartiallyAllowedSlice : Rule (Step buildsSmRequest) where

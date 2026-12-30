@@ -4,7 +4,7 @@ import FiveG.Nas.Session.EstablishmentVocabulary
 namespace FiveG.Nas
 
 def endsOnRejectCases : List StepCase :=
-  [([], [], [stops t3580, releasesPti, considersNotEstablished])]
+  [([], [], [stops t3580, releasesPtiValue, considersNotEstablished])]
 
 /-- On the reject and a PDU session ID received by the NAS transport procedure, the UE stops T3580, releases the PTI value allocated and considers the PDU session not established. -/
 abbrev endsOnReject : Rule (Step getsEstablishmentReject) where
@@ -194,12 +194,12 @@ abbrev usesRetryTimerWithoutBackOff : Rule (Step getsEstablishmentReject) where
 def usesRetryTimerWithoutBackOff.watch : Watch usesRetryTimerWithoutBackOff where read := fun es => onlyAbout (usesRetryTimerWithoutBackOffCases.flatMap (·.2.2)) (ueSteps getsEstablishmentReject .whole es)
 
 def scopesForEquivalentsCases : List StepCase :=
-  [([backOffInMessage, noEquivalentReattempt, reattemptAllowed], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, askedMa, snpnMode], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only"]),
-   ([backOffInMessage, noEquivalentReattempt, askedMa, reattemptAllowed], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, smCauseIs 33, snpnMode], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only"]),
-   ([backOffInMessage, noEquivalentReattempt], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, askedMa, snpnMode, reattemptAllowed], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in S1 and N1 mode"]),
-   ([backOffInMessage, noEquivalentReattempt, askedMa], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, smCauseIs 33, snpnMode, reattemptAllowed], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in S1 and N1 mode"]),
-   ([backOffInMessage, noEquivalentReattempt, snpnMode, supportsEquivalentSnpns], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, askedMa], [timerScope rejectionBackOff "each SNPN of the equivalent SNPN list with the combination, in N1 mode"]),
-   ([backOffInMessage, noEquivalentReattempt, askedMa, snpnMode, supportsEquivalentSnpns], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, smCauseIs 33], [timerScope rejectionBackOff "each SNPN of the equivalent SNPN list with the combination, in N1 mode"])]
+  [([backOffInMessage, equivalentReattemptRefused, reattemptAllowed], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, askedMa, snpnMode], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only"]),
+   ([backOffInMessage, equivalentReattemptRefused, askedMa, reattemptAllowed], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, smCauseIs 33, snpnMode], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only"]),
+   ([backOffInMessage, equivalentReattemptRefused], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, askedMa, snpnMode, reattemptAllowed], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in S1 and N1 mode"]),
+   ([backOffInMessage, equivalentReattemptRefused, askedMa], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, smCauseIs 33, snpnMode, reattemptAllowed], [timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in S1 and N1 mode"]),
+   ([backOffInMessage, equivalentReattemptRefused, snpnMode, supportsEquivalentSnpns], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, askedMa], [timerScope rejectionBackOff "each SNPN of the equivalent SNPN list with the combination, in N1 mode"]),
+   ([backOffInMessage, equivalentReattemptRefused, askedMa, snpnMode, supportsEquivalentSnpns], [backOffValueIs "zero", smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 50, smCauseIs 51, smCauseIs 54, smCauseIs 57, smCauseIs 58, smCauseIs 61, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86, smCauseIs 33], [timerScope rejectionBackOff "each SNPN of the equivalent SNPN list with the combination, in N1 mode"])]
 
 /-- When the Re-attempt indicator IE says that re-attempt in an equivalent PLMN or SNPN is not allowed, the back-off timer started or deactivated holds for each PLMN of the equivalent PLMN list with the combination, in N1 mode only if re-attempt in S1 mode is allowed, in S1 and N1 mode otherwise; in an SNPN, for a UE supporting equivalent SNPNs, for each SNPN of the equivalent SNPN list, in N1 mode. -/
 abbrev scopesForEquivalents : Rule (Step getsEstablishmentReject) where
@@ -208,8 +208,8 @@ abbrev scopesForEquivalents : Rule (Step getsEstablishmentReject) where
   actors := ["UE"]
   applies x := x.inCase scopesForEquivalentsCases
   demands x := x.done = true
-  respected := { facts := [(backOffInMessage, true), (noEquivalentReattempt, true), (reattemptAllowed, true), (backOffValueIs "zero", false), (smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 50, false), (smCauseIs 51, false), (smCauseIs 54, false), (smCauseIs 57, false), (smCauseIs 58, false), (smCauseIs 61, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false), (askedMa, false), (snpnMode, false)], deed := timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only", done := true }
-  broken := { facts := [(backOffInMessage, true), (noEquivalentReattempt, true), (reattemptAllowed, true), (backOffValueIs "zero", false), (smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 50, false), (smCauseIs 51, false), (smCauseIs 54, false), (smCauseIs 57, false), (smCauseIs 58, false), (smCauseIs 61, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false), (askedMa, false), (snpnMode, false)], deed := timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only", done := false }
+  respected := { facts := [(backOffInMessage, true), (equivalentReattemptRefused, true), (reattemptAllowed, true), (backOffValueIs "zero", false), (smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 50, false), (smCauseIs 51, false), (smCauseIs 54, false), (smCauseIs 57, false), (smCauseIs 58, false), (smCauseIs 61, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false), (askedMa, false), (snpnMode, false)], deed := timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only", done := true }
+  broken := { facts := [(backOffInMessage, true), (equivalentReattemptRefused, true), (reattemptAllowed, true), (backOffValueIs "zero", false), (smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 50, false), (smCauseIs 51, false), (smCauseIs 54, false), (smCauseIs 57, false), (smCauseIs 58, false), (smCauseIs 61, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false), (askedMa, false), (snpnMode, false)], deed := timerScope rejectionBackOff "each PLMN of the equivalent PLMN list with the combination, in N1 mode only", done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def scopesForEquivalents.watch : Watch scopesForEquivalents where read := fun es => onlyAbout (scopesForEquivalentsCases.flatMap (·.2.2)) (ueSteps getsEstablishmentReject .whole es)
@@ -403,22 +403,6 @@ abbrev mayWithholdInEquivalent : Rule (Step changesNetwork) where
   broken_ok := by decide +kernel
 def mayWithholdInEquivalent.watch : Watch mayWithholdInEquivalent where read := fun es => onlyAbout (mayWithholdInEquivalentCases.flatMap (·.2.2)) (ueSteps changesNetwork .whole es)
 
-def keepsRejectBackOffAcrossChangesCases : List StepCase :=
-  [([holdsTimer rejectionBackOff], [], [stops rejectionBackOff])]
-
-/-- A change of PLMN or SNPN, an inter-system change, or a registration over another access type stops no back-off timer of the PDU session establishment, which stays deactivated if it was. -/
-abbrev keepsRejectBackOffAcrossChanges : Rule (Step changesNetwork) where
-  sources := [⟨"24.501", "6.4.1.4.3"⟩]
-  strength := .must
-  actors := ["UE"]
-  applies x := x.inCase keepsRejectBackOffAcrossChangesCases
-  demands x := x.done = false
-  respected := { facts := [(holdsTimer rejectionBackOff, true)], deed := stops rejectionBackOff, done := false }
-  broken := { facts := [(holdsTimer rejectionBackOff, true)], deed := stops rejectionBackOff, done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def keepsRejectBackOffAcrossChanges.watch : Watch keepsRejectBackOffAcrossChanges where read := fun es => onlyAbout (keepsRejectBackOffAcrossChangesCases.flatMap (·.2.2)) (ueSteps changesNetwork .whole es)
-
 def appliesRetryAtRatChangeForPdnCases : List StepCase :=
   [([inHomePlmn, retryAtRatConfigured], [reattemptIndicated], [appliesRetryAtRat])]
 
@@ -437,9 +421,9 @@ def appliesRetryAtRatChangeForPdn.watch : Watch appliesRetryAtRatChangeForPdn wh
 
 def abortsWhenDnnNotInSliceCases : List StepCase :=
   [([notForwardedFor dnnRefusal], [], [stops t3580, abortsEstablishment]),
-   ([notForwardedFor dnnRefusal, backOffFromMm, backOffValueIs "neither zero nor deactivated"], [], [startsAsReceived dnnSliceBackOff]),
-   ([notForwardedFor dnnRefusal, backOffFromMm, backOffValueIs "deactivated"], [], [deactivates dnnSliceBackOff]),
-   ([notForwardedFor dnnRefusal], [backOffFromMm], [deactivates dnnSliceBackOff])]
+   ([notForwardedFor dnnRefusal, backOffFrom5gmm, backOffValueIs "neither zero nor deactivated"], [], [startsAsReceived dnnSliceBackOff]),
+   ([notForwardedFor dnnRefusal, backOffFrom5gmm, backOffValueIs "deactivated"], [], [deactivates dnnSliceBackOff]),
+   ([notForwardedFor dnnRefusal], [backOffFrom5gmm], [deactivates dnnSliceBackOff])]
 
 /-- Told that the request was not forwarded because the DNN is not supported or not subscribed in a slice, the UE stops T3580 and aborts the procedure; with a value neither zero nor deactivated it starts the back-off timer with it for the PLMN, or the SNPN with the selected entry or PLMN subscription, the DNN and the S-NSSAI sent or no S-NSSAI; without value or with a deactivated one it holds this timer deactivated. -/
 abbrev abortsWhenDnnNotInSlice : Rule (Step establishmentNotForwarded) where
@@ -455,7 +439,7 @@ abbrev abortsWhenDnnNotInSlice : Rule (Step establishmentNotForwarded) where
 def abortsWhenDnnNotInSlice.watch : Watch abortsWhenDnnNotInSlice where read := fun es => onlyAbout (abortsWhenDnnNotInSliceCases.flatMap (·.2.2)) (ueSteps establishmentNotForwarded .whole es)
 
 def mayAskAgainAfterDnnRefusalCases : List StepCase :=
-  [([notForwardedFor dnnRefusal, backOffFromMm, backOffValueIs "zero"], [], [initiates establishmentProc])]
+  [([notForwardedFor dnnRefusal, backOffFrom5gmm, backOffValueIs "zero"], [], [initiates establishmentProc])]
 
 /-- With a zero value, it may ask again for the same combination. -/
 abbrev mayAskAgainAfterDnnRefusal : Rule (Step establishmentNotForwarded) where
@@ -464,8 +448,8 @@ abbrev mayAskAgainAfterDnnRefusal : Rule (Step establishmentNotForwarded) where
   actors := ["UE"]
   applies x := x.inCase mayAskAgainAfterDnnRefusalCases
   demands x := x.done = true
-  respected := { facts := [(notForwardedFor dnnRefusal, true), (backOffFromMm, true), (backOffValueIs "zero", true)], deed := initiates establishmentProc, done := true }
-  broken := { facts := [(notForwardedFor dnnRefusal, true), (backOffFromMm, true), (backOffValueIs "zero", true)], deed := initiates establishmentProc, done := false }
+  respected := { facts := [(notForwardedFor dnnRefusal, true), (backOffFrom5gmm, true), (backOffValueIs "zero", true)], deed := initiates establishmentProc, done := true }
+  broken := { facts := [(notForwardedFor dnnRefusal, true), (backOffFrom5gmm, true), (backOffValueIs "zero", true)], deed := initiates establishmentProc, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayAskAgainAfterDnnRefusal.watch : Watch mayAskAgainAfterDnnRefusal where read := fun es => onlyAbout (mayAskAgainAfterDnnRefusalCases.flatMap (·.2.2)) (ueSteps establishmentNotForwarded .whole es)

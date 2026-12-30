@@ -116,7 +116,7 @@ def establishmentRequest5Scenario : List Event :=
   ++ story 1600 "Est5r1x2" (know [isUe, buildsEstablishment, tpmicSet, residenceTimeAvailable] ++ lack [] ++ on buildsSmRequest [estIncludes "UE-DS-TT residence time IE"] ++ ends)
   ++ story 1700 "Est5r1x3" (know [isUe, buildsEstablishment, tpmicSet, portContainerFromDsTt] ++ lack [] ++ on buildsSmRequest [estIncludes "Port management information container IE"] ++ ends)
   ++ story 1800 "Est5r2x0" (know [isUe, buildsEstablishment, supportsSdnaEpc] ++ lack [] ++ on buildsSmRequest [estCapability "SDNAEPC" "supported"] ++ ends)
-  ++ story 1900 "Est5r3x0" (know [isUe, buildsEstablishment, supportsRtpMmii] ++ lack [] ++ on buildsSmRequest [estCapability "RTPMMII" "supported"] ++ ends)
+  ++ story 1900 "Est5r3x0" (know [isUe, buildsEstablishment, supportsRtpmmii] ++ lack [] ++ on buildsSmRequest [estCapability "RTPMMII" "supported"] ++ ends)
   ++ story 2000 "Est5r4x0" (know [isUe, buildsEstablishment, supportsS1, twoOctetRulesInEpco] ++ lack [] ++ on buildsSmRequest [estEpco "QoS rules with the length of two octets support indicator"] ++ ends)
   ++ story 2100 "Est5r4x1" (know [isUe, buildsEstablishment, supportsS1, twoOctetDescriptionsInEpco] ++ lack [] ++ on buildsSmRequest [estEpco "QoS flow descriptions with the length of two octets support indicator"] ++ ends)
   ++ story 2200 "Est5r5x0" (know [isUe, buildsEstablishment, supportsUrspInEps] ++ lack [] ++ on buildsSmRequest [estEpco "URSP provisioning in EPS support indicator"] ++ ends)
@@ -136,7 +136,7 @@ def establishmentRequest5Subject : Subject where
 def establishmentRequest6Scenario : List Event :=
   story 1000 "Est6r0x0" (know [isUe, buildsEstablishment, supportsUas, forC2] ++ lack [] ++ on buildsSmRequest [estIncludes "Service-level-AA container IE", estIncludes "service-level device ID set to the CAA-level UAV ID"] ++ ends)
   ++ story 1100 "Est6r0x1" (know [isUe, buildsEstablishment, supportsUas, forC2, c2PayloadAvailable] ++ lack [] ++ on buildsSmRequest [estIncludes "service-level-AA payload set to the C2 authorization payload, of type C2 authorization payload"] ++ ends)
-  ++ story 1200 "Est6r1x0" (know [isUe, buildsEstablishment, supportsRediscoveryUe] ++ lack [] ++ on buildsSmRequest [estEpco "EAS rediscovery support indication"] ++ ends)
+  ++ story 1200 "Est6r1x0" (know [isUe, buildsEstablishment, supportsEasRediscovery] ++ lack [] ++ on buildsSmRequest [estEpco "EAS rediscovery support indication"] ++ ends)
   ++ story 1300 "Est6r2x0" (know [isUe, buildsEstablishment, needsPairId] ++ lack [] ++ on buildsSmRequest [estIncludes "PDU session pair ID IE"] ++ ends)
   ++ story 1400 "Est6r2x1" (know [isUe, buildsEstablishment, needsRsn] ++ lack [] ++ on buildsSmRequest [estIncludes "RSN IE"] ++ ends)
   ++ story 1500 "Est6r3x0" (know [isUe, buildsEstablishment, needsPvs] ++ lack [registeredForOnboarding] ++ on buildsSmRequest [estEpco "PVS information request"] ++ ends)

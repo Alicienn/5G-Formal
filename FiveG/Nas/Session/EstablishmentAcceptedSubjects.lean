@@ -5,7 +5,7 @@ import FiveG.Nas.Story
 namespace FiveG.Nas
 
 def establishmentAccepted1Scenario : List Event :=
-  story 1000 "Est1r0x0" (know [isUe] ++ lack [] ++ on getsEstablishmentAccept [stops t3580, releasesPti, considersSessionEstablished] ++ ends)
+  story 1000 "Est1r0x0" (know [isUe] ++ lack [] ++ on getsEstablishmentAccept [stops t3580, releasesPtiValue, considersSessionEstablished] ++ ends)
   ++ story 1100 "Est1r1x0" (know [isUe, bearerCreateOp, createdWithoutDescription] ++ lack [] ++ on getsEstablishmentAccept [asksLonelyMappedDeletion] ++ ends)
   ++ story 1200 "Est1r2x0" (know [isUe, ebiWithoutMapped] ++ lack [] ++ on getsEstablishmentAccept [keepsEbiAssociation] ++ ends)
   ++ story 1300 "Est1r3x0" (know [isUe, asksHandover] ++ lack [] ++ on getsEstablishmentAccept [deletesStored oldParameters] ++ ends)

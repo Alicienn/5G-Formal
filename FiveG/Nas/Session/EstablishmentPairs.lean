@@ -3345,7 +3345,6 @@ theorem keepsApnRates_or_usesServingRate : Apart keepsApnRates usesServingRate :
 theorem keepsApnRates_or_usesSmallDataRates : Apart keepsApnRates usesSmallDataRates := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsAssociationWithoutEbi_or_modificationDuringEstablishment : Apart keepsAssociationWithoutEbi modificationDuringEstablishment := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsAssociationWithoutEbi_or_releaseDuringEstablishment : Apart keepsAssociationWithoutEbi releaseDuringEstablishment := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem keepsBackOffAcrossChanges_or_keepsRejectBackOffAcrossChanges : Apart keepsBackOffAcrossChanges keepsRejectBackOffAcrossChanges := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsBackOffAcrossChanges_or_mayWithholdInEquivalent : Apart keepsBackOffAcrossChanges mayWithholdInEquivalent := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsEmergencyTimers_or_modificationDuringEstablishment : Apart keepsEmergencyTimers modificationDuringEstablishment := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsEmergencyTimers_or_releaseDuringEstablishment : Apart keepsEmergencyTimers releaseDuringEstablishment := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -3398,7 +3397,6 @@ theorem keepsLonelyEbi_or_takesNetworkMacSupport : Apart keepsLonelyEbi takesNet
 theorem keepsLonelyEbi_or_usesDnsSecurity : Apart keepsLonelyEbi usesDnsSecurity := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsLonelyEbi_or_usesServingRate : Apart keepsLonelyEbi usesServingRate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsLonelyEbi_or_usesSmallDataRates : Apart keepsLonelyEbi usesSmallDataRates := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem keepsRejectBackOffAcrossChanges_or_mayWithholdInEquivalent : Apart keepsRejectBackOffAcrossChanges mayWithholdInEquivalent := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsSourceAccessAtExpiry_or_mayActOnEmergencyExpiry : Apart keepsSourceAccessAtExpiry mayActOnEmergencyExpiry := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem keepsSourceAccessAtExpiry_or_retransmitsAtExpiry : Apart keepsSourceAccessAtExpiry retransmitsAtExpiry := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem leavesMbsAtHandover_or_mayJoinAfterZeroBackOff : Apart leavesMbsAtHandover mayJoinAfterZeroBackOff := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -3554,7 +3552,7 @@ theorem mayAskAfterUrspFor33_or_shouldReactivateTransferred : Apart mayAskAfterU
 theorem mayAskAfterUrspFor33_or_startsRejectBackOff : Apart mayAskAfterUrspFor33 startsRejectBackOff := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskAfterUrspFor33_or_takesCongestionBackOffAtReject : Apart mayAskAfterUrspFor33 takesCongestionBackOffAtReject := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskAfterUrspFor33_or_usesRetryTimerWithoutBackOff : Apart mayAskAfterUrspFor33 usesRetryTimerWithoutBackOff := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def mayAskAgainAfterDnnRefusal_with_mayAskAgainNotForwarded : Agree mayAskAgainAfterDnnRefusal mayAskAgainNotForwarded := ⟨{ facts := [(notForwardedFor dnnRefusal, true), (backOffFromMm, true), (backOffValueIs "zero", true), (notForwardedFor dnnCongestion, true)], deed := initiates establishmentProc, done := true }, by decide +kernel⟩
+def mayAskAgainAfterDnnRefusal_with_mayAskAgainNotForwarded : Agree mayAskAgainAfterDnnRefusal mayAskAgainNotForwarded := ⟨{ facts := [(notForwardedFor dnnRefusal, true), (backOffFrom5gmm, true), (backOffValueIs "zero", true), (notForwardedFor dnnCongestion, true)], deed := initiates establishmentProc, done := true }, by decide +kernel⟩
 theorem mayAskAgainAfterDnnRefusal_or_takesCongestionBackOffNotForwarded : Apart mayAskAgainAfterDnnRefusal takesCongestionBackOffNotForwarded := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskAgainAfterDnnRefusal_or_takesMaxWhenNotForwarded : Apart mayAskAgainAfterDnnRefusal takesMaxWhenNotForwarded := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskAgainAfterReject_or_mayAskInitialAfterMissingSession : Apart mayAskAgainAfterReject mayAskInitialAfterMissingSession := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -4840,7 +4838,7 @@ def transportsPartiallyAllowedSlice_with_transportsUrspSlice : Agree transportsP
 theorem transportsPartiallyAllowedSlice_or_typeFromPolicy : Apart transportsPartiallyAllowedSlice typeFromPolicy := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem transportsPartiallyAllowedSlice_or_usesApplicationDnn : Apart transportsPartiallyAllowedSlice usesApplicationDnn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem transportsRelaySlice_or_transportsRequestAndStarts : Apart transportsRelaySlice transportsRequestAndStarts := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def transportsRelaySlice_with_transportsUrspSlice : Agree transportsRelaySlice transportsUrspSlice := ⟨{ facts := [(buildsEstablishment, true), (newSession, true), (chosenForRelay, true), (inOtherPlmn, true), (chosenByUrsp, true), (noRelaySlice, false), (newMa, false), (noSliceToGive, false)], deed := estTransports "S-NSSAI of the allowed NSSAI associated with that mapped S-NSSAI", done := true }, by decide +kernel⟩
+def transportsRelaySlice_with_transportsUrspSlice : Agree transportsRelaySlice transportsUrspSlice := ⟨{ facts := [(buildsEstablishment, true), (newSession, true), (chosenForRelay, true), (notImsiPlmn, true), (chosenByUrsp, true), (noRelaySlice, false), (newMa, false), (noSliceToGive, false)], deed := estTransports "S-NSSAI of the allowed NSSAI associated with that mapped S-NSSAI", done := true }, by decide +kernel⟩
 theorem transportsRelaySlice_or_typeFromPolicy : Apart transportsRelaySlice typeFromPolicy := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem transportsRelaySlice_or_usesApplicationDnn : Apart transportsRelaySlice usesApplicationDnn := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem transportsRequestAndStarts_or_transportsUrspSlice : Apart transportsRequestAndStarts transportsUrspSlice := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

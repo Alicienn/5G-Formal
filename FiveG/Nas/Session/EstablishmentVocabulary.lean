@@ -10,7 +10,7 @@ The forms are those of the session vocabulary: causes `smCause`, deeds `smDeed`,
 * **At the UE.** `wantsEstablishment`: the UE is about to send a PDU SESSION ESTABLISHMENT REQUEST, because upper layers ask connectivity or for a handover or a transfer; the facts before it describe the request and the UE. `buildsSmRequest` with the fact `buildsEstablishment` (session vocabulary): it fills the request, and each deed is something the request carries or a value it gets; `transportsSm` sends it. `getsEstablishmentAccept`, `getsEstablishmentReject`: the answer of the network arrives for the request under way; the facts describe the request, the answer and the PDU session. `establishmentNotForwarded`: the 5GMM sublayer tells the 5GSM sublayer that the request was not forwarded, with `notForwardedFor reason`. `t3580Expires`: T3580 expires while the procedure is under way, with `fifthT3580` on its fifth expiry. `getsNetworkSm` with `establishingIt`: a release or modification command comes while the request waits for its answer. `notifiedNon3gpp`, `establishmentCut`: a NOTIFICATION, or the release of the N1 NAS signalling connection, during the procedure.
 * **At the network.** `getsEstablishmentRequest` of the session vocabulary is the request itself, before any decision; `acceptsSession`: the SMF has accepted the connectivity and builds the PDU SESSION ESTABLISHMENT ACCEPT; `rejectsEstablishment`: it rejects it and builds the PDU SESSION ESTABLISHMENT REJECT; `acceptNotForwarded`: it learns that the accept did not reach the UE.
 * **Back-off and retry.** `getsEstablishmentReject` with `smCauseIs n` is the reject with this 5GSM cause; `backOffInMessage`, `backOffValueIs` and `withIe` say what it has. `wantsSm` with `blockedBy timer` is a new 5GSM procedure while this timer runs or is deactivated for what it is for; `leftNetworkOnly timer`, when the timer holds only in the network left. `changesNetwork` is a change of PLMN or SNPN, an inter-system change or a registration over the other access.
-* **A deed changes the state as its words say.** `stops t3580` leaves T3580 stopped; `releasesPti` makes the PTI free again; `considersSessionEstablished`, `considersNotEstablished` give the PDU session its state at the UE; `startsAsReceived`, `deactivates` and `stops` act on the back-off timer named. A deed omitted means that the node does not do it. -/
+* **A deed changes the state as its words say.** `stops t3580` leaves T3580 stopped; `releasesPtiValue` makes the PTI free again; `considersSessionEstablished`, `considersNotEstablished` give the PDU session its state at the UE; `startsAsReceived`, `deactivates` and `stops` act on the back-off timer named. A deed omitted means that the node does not do it. -/
 namespace FiveG.Nas
 
 /-! ## Timers and procedures -/
@@ -135,13 +135,11 @@ def ethernetCompressionNegotiated := fact "with control plane CIoT 5GS optimizat
 def residenceTimeAvailable := fact "having the UE-DS-TT residence time"
 def portContainerFromDsTt := fact "given a Port management information container by the DS-TT"
 def supportsSdnaEpc := fact "supporting secondary DN authentication and authorization over EPC"
-def supportsRtpMmii := fact "supporting (S)RTP multiplexed media identification information"
 def twoOctetRulesInEpco := fact "supporting QoS rules of two octets of length in the ePCO"
 def twoOctetDescriptionsInEpco := fact "supporting QoS flow descriptions of two octets of length in the ePCO"
 def supportsUrspInEps := fact "supporting URSP provisioning in EPS"
 def supportsLocalAddressTft := fact "supporting local IP address in traffic flow aggregate description and TFT filter in S1 mode"
 def forC2 := fact "requesting a PDU session for C2 communication"
-def supportsRediscoveryUe := fact "supporting EAS rediscovery"
 def needsPairId := fact "needing a PDU session pair ID by the matching URSP rule or local configuration"
 def needsRsn := fact "needing an RSN by the matching URSP rule or local configuration"
 def needsPvs := fact "needing PVS information"
@@ -161,7 +159,6 @@ def noRelayDnn := fact "having no DNN in the selected relay parameters"
 /-- Where the UE is: in the PLMN of the PLMN code of its IMSI, or its subscribed SNPN; in a non-subscribed SNPN, with a rule of the non-subscribed SNPN signalled URSP; in another PLMN. -/
 def inHomeOrSubscribed := fact "in the PLMN of the PLMN code derived from the IMSI or in the subscribed SNPN"
 def inNonSubscribedSnpnWithUrsp := fact "in a non-subscribed SNPN, with a rule of the non-subscribed SNPN signalled URSP"
-def inOtherPlmn := fact "in a PLMN whose PLMN code is not the one derived from the IMSI"
 def alternativeExists := fact "having an alternative S-NSSAI for the S-NSSAI or its mapped S-NSSAI"
 def sliceNotProvidedByNetwork := fact "having a PDU session whose S-NSSAI the network did not provide, as 4.6.1 or 6.1.4.2 say"
 /-- About the DNN: the matching rule is a non-default URSP rule and has no DNN; no non-default rule matches; the connectivity needs PAP/CHAP; a default DNN, or a DNN, is configured for the S-NSSAI; the application gives a DNN; the default URSP rule has one. -/
@@ -318,7 +315,6 @@ def takesMacRanges := smDeed "UE taken as supporting the MAC address range type 
 
 /-- The UE receives the PDU SESSION ESTABLISHMENT ACCEPT, with a PDU session ID, by the NAS transport procedure; the facts say what it has (`withIe`, `ieValue`) and what the UE asked. -/
 def getsEstablishmentAccept := smCause "PDU SESSION ESTABLISHMENT ACCEPT received"
-def releasesPti := smDeed "allocated PTI value released"
 def considersSessionEstablished := smDeed "PDU session considered established"
 /-- The accept answers a handover between accesses; arrives over the other access of an MA PDU session established over one access. -/
 def overOtherAccessOfMa := fact "receiving it over the other access of an MA PDU session established on one access"
@@ -419,13 +415,10 @@ def reRegistersForEmergency := smDeed "local de-registration if not de-registere
 def reestablishesTransferred := initiates "UE-requested PDU session establishment with the PDU session type, SSC mode, DNN and S-NSSAI, with its mapped S-NSSAI if given, of the transferred PDU session"
 /-- The UE was rejected with #86 for a request without the CAA-level UAV ID as service-level device ID. -/
 def refusedWithoutUavId := fact "rejected with #86 for a request without the CAA-level UAV ID"
-/-- The 5GMM sublayer gave a back-off timer value with the indication that the request was not forwarded. -/
-def backOffFromMm := fact "given a back-off timer value by the 5GMM sublayer"
 def askedMa := fact "having requested an MA PDU session"
 def typeGiven := fact "having given a PDU session type IE in the request"
 def smRetryForSnpn := fact "having an SM Retry Timer value for the current SNPN"
 def startsEstablishmentBackOffWith (what : String) : Act := { verb := "starts the back-off timer of the PDU session establishment with", name := what }
-def noEquivalentReattempt := fact "told by the Re-attempt indicator IE that re-attempt in an equivalent PLMN or SNPN is not allowed"
 def asksOtherType := initiates "UE-requested PDU session establishment of a new PDU session with another PDU session type"
 def asksInitialAgain := initiates "UE-requested PDU session establishment with request type initial request for the same DNN and (mapped) S-NSSAI, or their absence"
 def evaluatesUrsp := performs "evaluation of the URSP rules, if available, as 24.526 says"

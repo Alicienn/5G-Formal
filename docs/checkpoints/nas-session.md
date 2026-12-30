@@ -29,3 +29,7 @@ Protocol, written on 2026-12-30 before any rule: 24.501 6.4.1, the establishment
 6.4.1 done on 2026-12-30 for **$27.72**, by an agent of Opus 5.5: 237 new rules in 13 files, 18 older ones that now cite these clauses, 4,826 pairs settled. 10 problems of the text, 24.501/192 to 201. With it, clause 6 is written, but for what the readings will ask. Six words that this slice and the one of 6.4.2 had both defined became one; seven that differed got another name.
 
 To look at in the next repair: `releasesAtCommand` (6.3.3.3) asks for an answer to a release command that 6.4.1.6 c) iii) tells the UE to ignore while an establishment is under way, and the same for the modification command. The two sides use different deeds, so no pair shows it.
+
+**Check of the reported problems**, 2026-12-30: a new agent of Opus 5.5 took 24.501/183 to 201 and 38.321/11 for **$2.32**: 16 confirmed, 4 rejected, 1 more found (24.501/202). Where it rejects, the rules already follow the reading that it gives. The one that matters most, 24.501/193: read to the letter, 6.4.1.2 lets no UE hand a session over from non-3GPP to 3GPP access, since it asks for an S-NSSAI in two lists that exclude each other.
+
+Two slices written at the same time meet only in the main copy: 6.4.1 and 6.4.2 had 2,134 pairs that neither author could see. A script of the author of 6.4.2 sorted them from the cases of the rules, 2,131 that never meet and 3 that agree, no conflict, and Lean checked each. The same meeting showed one rule and eleven words written twice.

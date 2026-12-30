@@ -38,7 +38,7 @@ abbrev retransmitsAtExpiry : Rule (Step t3580Expires) where
 def retransmitsAtExpiry.watch : Watch retransmitsAtExpiry where read := fun es => onlyAbout (retransmitsAtExpiryCases.flatMap (·.2.2)) (ueSteps t3580Expires .whole es)
 
 def abortsAtFifthExpiryCases : List StepCase :=
-  [([fifthT3580], [emergencyRequest], [abortsEstablishment, releasesPti, setsTransactionState transactionInactive])]
+  [([fifthT3580], [emergencyRequest], [abortsEstablishment, releasesPtiValue, setsTransactionState transactionInactive])]
 
 /-- At the fifth expiry it aborts the procedure, releases the PTI allocated and enters PROCEDURE TRANSACTION INACTIVE. -/
 abbrev abortsAtFifthExpiry : Rule (Step t3580Expires) where
@@ -110,8 +110,8 @@ abbrev noEstablishmentAfterUasRefusal : Rule (Step wantsEstablishment) where
 def noEstablishmentAfterUasRefusal.watch : Watch noEstablishmentAfterUasRefusal where read := fun es => onlyAbout (noEstablishmentAfterUasRefusalCases.flatMap (·.2.2)) (ueSteps wantsEstablishment .whole es)
 
 def releaseDuringEstablishmentCases : List StepCase :=
-  [([smMessageIs releaseCommandName, establishingIt, forMaOtherAccess], [withIe accessTypeIe, asksHandover], [proceedsWithRelease, abortsEstablishment, stops t3580, releasesPti, setsTransactionState transactionInactive]),
-   ([smMessageIs releaseCommandName, establishingIt, forMaOtherAccess, accessTypeFirst], [asksHandover], [proceedsWithRelease, abortsEstablishment, stops t3580, releasesPti, setsTransactionState transactionInactive]),
+  [([smMessageIs releaseCommandName, establishingIt, forMaOtherAccess], [withIe accessTypeIe, asksHandover], [proceedsWithRelease, abortsEstablishment, stops t3580, releasesPtiValue, setsTransactionState transactionInactive]),
+   ([smMessageIs releaseCommandName, establishingIt, forMaOtherAccess, accessTypeFirst], [asksHandover], [proceedsWithRelease, abortsEstablishment, stops t3580, releasesPtiValue, setsTransactionState transactionInactive]),
    ([smMessageIs releaseCommandName, establishingIt, asksHandover], [], [abortsEstablishment, proceedsWithRelease]),
    ([smMessageIs releaseCommandName, establishingIt], [forMaOtherAccess, asksHandover], [ignores "PDU SESSION RELEASE COMMAND", goesOnWithEstablishment]),
    ([smMessageIs releaseCommandName, establishingIt, forMaOtherAccess, withIe accessTypeIe], [accessTypeFirst, asksHandover], [ignores "PDU SESSION RELEASE COMMAND", goesOnWithEstablishment])]

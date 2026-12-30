@@ -4,7 +4,7 @@ import FiveG.Nas.Session.EstablishmentVocabulary
 namespace FiveG.Nas
 
 def endsOnAcceptCases : List StepCase :=
-  [([], [], [stops t3580, releasesPti, considersSessionEstablished])]
+  [([], [], [stops t3580, releasesPtiValue, considersSessionEstablished])]
 
 /-- On the accept and a PDU session ID received by the NAS transport procedure, the UE stops T3580, releases the PTI value allocated and considers the PDU session established. -/
 abbrev endsOnAccept : Rule (Step getsEstablishmentAccept) where
