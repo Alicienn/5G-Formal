@@ -15,14 +15,14 @@ theorem amDrbTriggersStatus_or_umDrbTriggersStatus : Apart amDrbTriggersStatus u
 theorem amMrbLinks_or_dapsLinks : Apart amMrbLinks dapsLinks := ⟨fun x h k => by simp_all⟩
 theorem amMrbLinks_or_duplicationLinks : Apart amMrbLinks duplicationLinks := ⟨fun x h k => by simp_all⟩
 theorem amMrbLinks_or_ehcOnlyForData : Apart amMrbLinks ehcOnlyForData := ⟨fun x h k => by simp_all⟩
-theorem amMrbLinks_or_indirectN3cLinks : Apart amMrbLinks indirectN3cLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem amMrbLinks_or_indirectSrapLinks : Apart amMrbLinks indirectSrapLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem amMrbLinks_or_indirectN3cLinks : Apart amMrbLinks indirectN3cLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem amMrbLinks_or_indirectSrapLinks : Apart amMrbLinks indirectSrapLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
 theorem amMrbLinks_or_mayUseUdc : Apart amMrbLinks mayUseUdc := ⟨fun x h k => by simp_all⟩
-theorem amMrbLinks_or_n3cForAll : Apart amMrbLinks n3cForAll := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem amMrbLinks_or_n3cForAll : Apart amMrbLinks n3cForAll := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
 theorem amMrbLinks_or_otherLinks : Apart amMrbLinks otherLinks := ⟨fun x h k => by simp_all⟩
-theorem amMrbLinks_or_relayHasSrap : Apart amMrbLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem amMrbLinks_or_rohcOnlyForData : Apart amMrbLinks rohcOnlyForData := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem amMrbLinks_or_shortSnForSrbs : Apart amMrbLinks shortSnForSrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem amMrbLinks_or_relayHasSrap : Apart amMrbLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
+theorem amMrbLinks_or_rohcOnlyForData : Apart amMrbLinks rohcOnlyForData := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSrb]⟩
+theorem amMrbLinks_or_shortSnForSrbs : Apart amMrbLinks shortSnForSrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSrb]⟩
 theorem amMrbLinks_or_splitBearerLinks : Apart amMrbLinks splitBearerLinks := ⟨fun x h k => by simp_all⟩
 theorem amMrbLinks_or_umMrbLinks : Apart amMrbLinks umMrbLinks := ⟨fun x h k => by simp_all⟩
 def amMrbLinks_with_ehcCidLengths : Agree amMrbLinks ehcCidLengths := ⟨{ bearer := .mrb, discardTimer := true, ehcSend := true }, by decide +kernel⟩
@@ -49,15 +49,15 @@ theorem bufferFilledWithZeros_or_bufferResetToZeros : Apart bufferFilledWithZero
 theorem bufferIsFifo_or_bufferPrefilled : Apart bufferIsFifo bufferPrefilled := ⟨fun x h k => by simp_all⟩
 theorem bufferIsFifo_or_bufferResetToZeros : Apart bufferIsFifo bufferResetToZeros := ⟨fun x h k => by simp_all⟩
 theorem bufferPrefilled_or_bufferResetToZeros : Apart bufferPrefilled bufferResetToZeros := ⟨fun x h k => by simp_all⟩
-theorem cipheringApplied_or_controlNotCiphered : Apart cipheringApplied controlNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem cipheringApplied_or_controlNotCiphered : Apart cipheringApplied controlNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem cipheringApplied_or_controlNotProtected : Apart cipheringApplied controlNotProtected := ⟨fun x h k => by simp_all⟩
 theorem cipheringApplied_or_integrityApplied : Apart cipheringApplied integrityApplied := ⟨fun x h k => by simp_all⟩
-theorem cipheringApplied_or_notAppliedWhenInactive : Apart cipheringApplied notAppliedWhenInactive := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem cipheringApplied_or_notAppliedWhenInactive : Apart cipheringApplied notAppliedWhenInactive := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem cipheringApplied_or_protectsHeaderAndData : Apart cipheringApplied protectsHeaderAndData := ⟨fun x h k => by simp_all⟩
-theorem cipheringApplied_or_securityCommandNotCiphered : Apart cipheringApplied securityCommandNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem cipheringApplied_or_sidelinkSrb0NotCiphered : Apart cipheringApplied sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem cipheringApplied_or_sidelinkSrb0NotProtected : Apart cipheringApplied sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem cipheringApplied_or_someBearersNotCiphered : Apart cipheringApplied someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem cipheringApplied_or_securityCommandNotCiphered : Apart cipheringApplied securityCommandNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink]⟩
+theorem cipheringApplied_or_sidelinkSrb0NotCiphered : Apart cipheringApplied sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
+theorem cipheringApplied_or_sidelinkSrb0NotProtected : Apart cipheringApplied sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
+theorem cipheringApplied_or_someBearersNotCiphered : Apart cipheringApplied someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem cipheringApplied_or_someBearersNotProtected : Apart cipheringApplied someBearersNotProtected := ⟨fun x h k => by simp_all⟩
 theorem cipheringApplied_or_uuIntegrityKeys : Apart cipheringApplied uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
 def cipheringApplied_with_sidelinkBearerInput : Agree cipheringApplied sidelinkBearerInput := ⟨{ config := { bearer := .slDrb }, step := .ciphering, sending := true, configured := some { algorithm := 1, key := 1 }, active := true, control := false, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := some { algorithm := { algorithm := 1, key := 1 }, name := .nrpek, count := 5, bearer := 1, direction := 0, first := 2, stop := 12 } }, by decide +kernel⟩
@@ -67,12 +67,12 @@ def cipheringApplied_with_u2uBearerInput : Agree cipheringApplied u2uBearerInput
 theorem ciphersData_or_controlNotCiphered : Apart ciphersData controlNotCiphered := ⟨fun x h k => by simp_all⟩
 theorem ciphersData_or_controlNotProtected : Apart ciphersData controlNotProtected := ⟨fun x h k => by simp_all⟩
 theorem ciphersData_or_integrityApplied : Apart ciphersData integrityApplied := ⟨fun x h k => by simp_all⟩
-theorem ciphersData_or_notAppliedWhenInactive : Apart ciphersData notAppliedWhenInactive := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem ciphersData_or_notAppliedWhenInactive : Apart ciphersData notAppliedWhenInactive := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem ciphersData_or_protectsHeaderAndData : Apart ciphersData protectsHeaderAndData := ⟨fun x h k => by simp_all⟩
-theorem ciphersData_or_securityCommandNotCiphered : Apart ciphersData securityCommandNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem ciphersData_or_sidelinkSrb0NotCiphered : Apart ciphersData sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem ciphersData_or_sidelinkSrb0NotProtected : Apart ciphersData sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem ciphersData_or_someBearersNotCiphered : Apart ciphersData someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem ciphersData_or_securityCommandNotCiphered : Apart ciphersData securityCommandNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem ciphersData_or_sidelinkSrb0NotCiphered : Apart ciphersData sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem ciphersData_or_sidelinkSrb0NotProtected : Apart ciphersData sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem ciphersData_or_someBearersNotCiphered : Apart ciphersData someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem ciphersData_or_someBearersNotProtected : Apart ciphersData someBearersNotProtected := ⟨fun x h k => by simp_all⟩
 theorem ciphersData_or_uuIntegrityKeys : Apart ciphersData uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
 def ciphersData_with_sidelinkBearerInput : Agree ciphersData sidelinkBearerInput := ⟨{ config := { bearer := .slDrb }, step := .ciphering, sending := true, configured := some { algorithm := 1, key := 1 }, active := true, control := false, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := some { algorithm := { algorithm := 1, key := 1 }, name := .nrpek, count := 5, bearer := 1, direction := 0, first := 2, stop := 12 } }, by decide +kernel⟩
@@ -102,7 +102,7 @@ theorem confirmerNotTold_or_deactivatedLinksDiscard : Apart confirmerNotTold dea
 theorem confirmerNotTold_or_deactivationDiscardsOthers : Apart confirmerNotTold deactivationDiscardsOthers := ⟨fun x h k => by simp_all⟩
 theorem confirmerNotTold_or_deactivationDiscardsSecondary : Apart confirmerNotTold deactivationDiscardsSecondary := ⟨fun x h k => by simp_all⟩
 theorem confirmerNotTold_or_noOtherDiscardsDuplicates : Apart confirmerNotTold noOtherDiscardsDuplicates := ⟨fun x h k => by simp_all⟩
-theorem continuedVariables_or_rxDelivAsConfigured : Apart continuedVariables rxDelivAsConfigured := ⟨fun x h k => by simp_all [InitialCount.continued, PdcpConfig.startsFromFirst, PdcpConfig.mrbFromFirst, PdcpConfig.sidelinkFromFirst, BearerKind.isSrb, BearerKind.isSidelink]⟩
+theorem continuedVariables_or_rxDelivAsConfigured : Apart continuedVariables rxDelivAsConfigured := ⟨fun x h k => by simp_all [InitialCount.continued, BearerKind.isSrb]⟩
 theorem continuedVariables_or_rxDelivFromZero : Apart continuedVariables rxDelivFromZero := ⟨fun x h k => by simp_all⟩
 theorem continuedVariables_or_rxNextFromZero : Apart continuedVariables rxNextFromZero := ⟨fun x h k => by simp_all⟩
 theorem continuedVariables_or_txNextFromZero : Apart continuedVariables txNextFromZero := ⟨fun x h k => by simp_all⟩
@@ -111,37 +111,37 @@ def continuedVariables_with_rxNextFromFirstPdu : Agree continuedVariables rxNext
 theorem controlNotCiphered_or_controlNotProtected : Apart controlNotCiphered controlNotProtected := ⟨fun x h k => by simp_all⟩
 theorem controlNotCiphered_or_integrityApplied : Apart controlNotCiphered integrityApplied := ⟨fun x h k => by simp_all⟩
 theorem controlNotCiphered_or_protectsHeaderAndData : Apart controlNotCiphered protectsHeaderAndData := ⟨fun x h k => by simp_all⟩
-theorem controlNotCiphered_or_sidelinkBearerInput : Apart controlNotCiphered sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_sidelinkDirection : Apart controlNotCiphered sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_sidelinkKeys : Apart controlNotCiphered sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_sidelinkSrb0NotProtected : Apart controlNotCiphered sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
+theorem controlNotCiphered_or_sidelinkBearerInput : Apart controlNotCiphered sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_sidelinkDirection : Apart controlNotCiphered sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_sidelinkKeys : Apart controlNotCiphered sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_sidelinkSrb0NotProtected : Apart controlNotCiphered sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all⟩
 theorem controlNotCiphered_or_someBearersNotProtected : Apart controlNotCiphered someBearersNotProtected := ⟨fun x h k => by simp_all⟩
-theorem controlNotCiphered_or_u2uBearerInput : Apart controlNotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_usesConfiguredAlgorithm : Apart controlNotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_usesCount : Apart controlNotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_uuBearerInput : Apart controlNotCiphered uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_uuCipheringKeys : Apart controlNotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotCiphered_or_uuDirection : Apart controlNotCiphered uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem controlNotCiphered_or_u2uBearerInput : Apart controlNotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem controlNotCiphered_or_usesConfiguredAlgorithm : Apart controlNotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_usesCount : Apart controlNotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_uuBearerInput : Apart controlNotCiphered uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_uuCipheringKeys : Apart controlNotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotCiphered_or_uuDirection : Apart controlNotCiphered uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem controlNotCiphered_or_uuIntegrityKeys : Apart controlNotCiphered uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
 def controlNotCiphered_with_notAppliedWhenInactive : Agree controlNotCiphered notAppliedWhenInactive := ⟨{ config := { bearer := .drb }, step := .ciphering, sending := true, configured := none, active := true, control := true, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := none }, by decide +kernel⟩
 def controlNotCiphered_with_securityCommandNotCiphered : Agree controlNotCiphered securityCommandNotCiphered := ⟨{ config := { bearer := .slDrb }, step := .ciphering, sending := true, configured := some { algorithm := 1, key := 1 }, active := true, control := true, command := true, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := none }, by decide +kernel⟩
 def controlNotCiphered_with_sidelinkSrb0NotCiphered : Agree controlNotCiphered sidelinkSrb0NotCiphered := ⟨{ config := { bearer := .slSrb0 }, step := .ciphering, sending := true, configured := some { algorithm := 1, key := 1 }, active := true, control := true, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := none }, by decide +kernel⟩
 def controlNotCiphered_with_someBearersNotCiphered : Agree controlNotCiphered someBearersNotCiphered := ⟨{ config := { bearer := .mrb }, step := .ciphering, sending := true, configured := some { algorithm := 1, key := 1 }, active := true, control := true, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := none }, by decide +kernel⟩
-theorem controlNotProtected_or_integrityApplied : Apart controlNotProtected integrityApplied := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem controlNotProtected_or_integrityApplied : Apart controlNotProtected integrityApplied := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem controlNotProtected_or_protectsHeaderAndData : Apart controlNotProtected protectsHeaderAndData := ⟨fun x h k => by simp_all⟩
 theorem controlNotProtected_or_securityCommandNotCiphered : Apart controlNotProtected securityCommandNotCiphered := ⟨fun x h k => by simp_all⟩
-theorem controlNotProtected_or_sidelinkBearerInput : Apart controlNotProtected sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotProtected_or_sidelinkDirection : Apart controlNotProtected sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotProtected_or_sidelinkKeys : Apart controlNotProtected sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem controlNotProtected_or_sidelinkBearerInput : Apart controlNotProtected sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotProtected_or_sidelinkDirection : Apart controlNotProtected sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotProtected_or_sidelinkKeys : Apart controlNotProtected sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem controlNotProtected_or_sidelinkSrb0NotCiphered : Apart controlNotProtected sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all⟩
 theorem controlNotProtected_or_someBearersNotCiphered : Apart controlNotProtected someBearersNotCiphered := ⟨fun x h k => by simp_all⟩
-theorem controlNotProtected_or_u2uBearerInput : Apart controlNotProtected u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotProtected_or_usesConfiguredAlgorithm : Apart controlNotProtected usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotProtected_or_usesCount : Apart controlNotProtected usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotProtected_or_uuBearerInput : Apart controlNotProtected uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem controlNotProtected_or_u2uBearerInput : Apart controlNotProtected u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem controlNotProtected_or_usesConfiguredAlgorithm : Apart controlNotProtected usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotProtected_or_usesCount : Apart controlNotProtected usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotProtected_or_uuBearerInput : Apart controlNotProtected uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem controlNotProtected_or_uuCipheringKeys : Apart controlNotProtected uuCipheringKeys := ⟨fun x h k => by simp_all⟩
-theorem controlNotProtected_or_uuDirection : Apart controlNotProtected uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem controlNotProtected_or_uuIntegrityKeys : Apart controlNotProtected uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem controlNotProtected_or_uuDirection : Apart controlNotProtected uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem controlNotProtected_or_uuIntegrityKeys : Apart controlNotProtected uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 def controlNotProtected_with_notAppliedWhenInactive : Agree controlNotProtected notAppliedWhenInactive := ⟨{ config := { bearer := .drb }, step := .integrity, sending := true, configured := none, active := true, control := true, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 4, rekeyed := false, use := none }, by decide +kernel⟩
 def controlNotProtected_with_sidelinkSrb0NotProtected : Agree controlNotProtected sidelinkSrb0NotProtected := ⟨{ config := { bearer := .slSrb0 }, step := .integrity, control := true, command := false, configured := some ⟨1, 1⟩, use := none }, by decide +kernel⟩
 def controlNotProtected_with_someBearersNotProtected : Agree controlNotProtected someBearersNotProtected := ⟨{ config := { bearer := .mrb }, step := .integrity, sending := true, configured := some { algorithm := 1, key := 1 }, active := true, control := true, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 4, rekeyed := false, use := none }, by decide +kernel⟩
@@ -198,15 +198,15 @@ theorem criticalHasUnsent_or_volumeHasRetransmissions : Apart criticalHasUnsent 
 theorem criticalHasUnsent_or_volumeHasUnsent : Apart criticalHasUnsent volumeHasUnsent := ⟨fun x h k => by simp_all⟩
 theorem dapsConfigurationAdds_or_dapsReleaseRemoves : Apart dapsConfigurationAdds dapsReleaseRemoves := ⟨fun x h k => by simp_all⟩
 theorem dapsHasTwoSets_or_dapsReleaseRemoves : Apart dapsHasTwoSets dapsReleaseRemoves := ⟨fun x h k => by simp_all⟩
-theorem dapsLinks_or_discardTimersOnlyForDrbs : Apart dapsLinks discardTimersOnlyForDrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem dapsLinks_or_discardTimersOnlyForDrbs : Apart dapsLinks discardTimersOnlyForDrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isDrb]⟩
 theorem dapsLinks_or_ehcOnlyForData : Apart dapsLinks ehcOnlyForData := ⟨fun x h k => by simp_all⟩
-theorem dapsLinks_or_indirectN3cLinks : Apart dapsLinks indirectN3cLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem dapsLinks_or_indirectSrapLinks : Apart dapsLinks indirectSrapLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem dapsLinks_or_n3cForAll : Apart dapsLinks n3cForAll := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem dapsLinks_or_indirectN3cLinks : Apart dapsLinks indirectN3cLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem dapsLinks_or_indirectSrapLinks : Apart dapsLinks indirectSrapLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem dapsLinks_or_n3cForAll : Apart dapsLinks n3cForAll := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
 theorem dapsLinks_or_otherLinks : Apart dapsLinks otherLinks := ⟨fun x h k => by simp_all⟩
-theorem dapsLinks_or_relayHasSrap : Apart dapsLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem dapsLinks_or_rohcOnlyForData : Apart dapsLinks rohcOnlyForData := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem dapsLinks_or_shortSnForSrbs : Apart dapsLinks shortSnForSrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem dapsLinks_or_relayHasSrap : Apart dapsLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
+theorem dapsLinks_or_rohcOnlyForData : Apart dapsLinks rohcOnlyForData := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSrb]⟩
+theorem dapsLinks_or_shortSnForSrbs : Apart dapsLinks shortSnForSrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSrb]⟩
 theorem dapsLinks_or_udcOnlyForDrb : Apart dapsLinks udcOnlyForDrb := ⟨fun x h k => by simp_all⟩
 theorem dapsLinks_or_umMrbLinks : Apart dapsLinks umMrbLinks := ⟨fun x h k => by simp_all⟩
 def dapsLinks_with_duplicationLinks : Agree dapsLinks duplicationLinks := ⟨{ bearer := .drb, links := [{ kind := .am, target := false }, { kind := .am, target := true }], duplication := true, daps := true }, by decide +kernel⟩
@@ -270,11 +270,11 @@ theorem deactivationDiscardsSecondary_or_noOtherDiscardsDuplicates : Apart deact
 theorem decompressesStoredEhc_or_decompressesStoredRohc : Apart decompressesStoredEhc decompressesStoredRohc := ⟨fun x h k => by simp_all⟩
 theorem decompressesStoredEhc_or_decompressesStoredSidelink : Apart decompressesStoredEhc decompressesStoredSidelink := ⟨fun x h k => by simp_all⟩
 theorem decompressesStoredRohc_or_decompressesStoredSidelink : Apart decompressesStoredRohc decompressesStoredSidelink := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeToBoth_or_delayVolumeToDuplicates : Apart delayVolumeToBoth delayVolumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem delayVolumeToBoth_or_delayVolumeToPrimary : Apart delayVolumeToBoth delayVolumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeToBoth_or_delayVolumeToDuplicates : Apart delayVolumeToBoth delayVolumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
+theorem delayVolumeToBoth_or_delayVolumeToPrimary : Apart delayVolumeToBoth delayVolumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem delayVolumeToBoth_or_delayVolumeToPrimaryAlone : Apart delayVolumeToBoth delayVolumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem delayVolumeToBoth_or_delayVolumeZeroBesideBoth : Apart delayVolumeToBoth delayVolumeZeroBesideBoth := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeToBoth_or_delayVolumeZeroToDeactivated : Apart delayVolumeToBoth delayVolumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeToBoth_or_delayVolumeZeroToDeactivated : Apart delayVolumeToBoth delayVolumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem delayVolumeToBoth_or_delayVolumeZeroToOthers : Apart delayVolumeToBoth delayVolumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem delayVolumeToBoth_or_feedbackVolumeToSource : Apart delayVolumeToBoth feedbackVolumeToSource := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToBoth_or_volumeNotToTarget : Apart delayVolumeToBoth volumeNotToTarget := ⟨fun x h k => by simp_all⟩
@@ -291,9 +291,9 @@ theorem delayVolumeToBoth_or_volumeZeroToDeactivated : Apart delayVolumeToBoth v
 theorem delayVolumeToBoth_or_volumeZeroToOthers : Apart delayVolumeToBoth volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToDuplicates_or_delayVolumeToPrimary : Apart delayVolumeToDuplicates delayVolumeToPrimary := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToDuplicates_or_delayVolumeToPrimaryAlone : Apart delayVolumeToDuplicates delayVolumeToPrimaryAlone := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeToDuplicates_or_delayVolumeZeroBesideBoth : Apart delayVolumeToDuplicates delayVolumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeToDuplicates_or_delayVolumeZeroBesideBoth : Apart delayVolumeToDuplicates delayVolumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem delayVolumeToDuplicates_or_delayVolumeZeroToDeactivated : Apart delayVolumeToDuplicates delayVolumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeToDuplicates_or_delayVolumeZeroToOthers : Apart delayVolumeToDuplicates delayVolumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeToDuplicates_or_delayVolumeZeroToOthers : Apart delayVolumeToDuplicates delayVolumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem delayVolumeToDuplicates_or_feedbackVolumeToSource : Apart delayVolumeToDuplicates feedbackVolumeToSource := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToDuplicates_or_volumeNotToTarget : Apart delayVolumeToDuplicates volumeNotToTarget := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToDuplicates_or_volumeToBoth : Apart delayVolumeToDuplicates volumeToBoth := ⟨fun x h k => by simp_all⟩
@@ -323,7 +323,7 @@ theorem delayVolumeToPrimaryAlone_or_volumeZeroBesideBoth : Apart delayVolumeToP
 theorem delayVolumeToPrimaryAlone_or_volumeZeroBesidePaths : Apart delayVolumeToPrimaryAlone volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToPrimaryAlone_or_volumeZeroToDeactivated : Apart delayVolumeToPrimaryAlone volumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToPrimaryAlone_or_volumeZeroToOthers : Apart delayVolumeToPrimaryAlone volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeToPrimary_or_delayVolumeToPrimaryAlone : Apart delayVolumeToPrimary delayVolumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeToPrimary_or_delayVolumeToPrimaryAlone : Apart delayVolumeToPrimary delayVolumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem delayVolumeToPrimary_or_delayVolumeZeroBesideBoth : Apart delayVolumeToPrimary delayVolumeZeroBesideBoth := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToPrimary_or_delayVolumeZeroToDeactivated : Apart delayVolumeToPrimary delayVolumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToPrimary_or_delayVolumeZeroToOthers : Apart delayVolumeToPrimary delayVolumeZeroToOthers := ⟨fun x h k => by simp_all⟩
@@ -340,7 +340,7 @@ theorem delayVolumeToPrimary_or_volumeZeroBesideBoth : Apart delayVolumeToPrimar
 theorem delayVolumeToPrimary_or_volumeZeroBesidePaths : Apart delayVolumeToPrimary volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToPrimary_or_volumeZeroToDeactivated : Apart delayVolumeToPrimary volumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeToPrimary_or_volumeZeroToOthers : Apart delayVolumeToPrimary volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeZeroBesideBoth_or_delayVolumeZeroToDeactivated : Apart delayVolumeZeroBesideBoth delayVolumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeZeroBesideBoth_or_delayVolumeZeroToDeactivated : Apart delayVolumeZeroBesideBoth delayVolumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem delayVolumeZeroBesideBoth_or_delayVolumeZeroToOthers : Apart delayVolumeZeroBesideBoth delayVolumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem delayVolumeZeroBesideBoth_or_feedbackVolumeToSource : Apart delayVolumeZeroBesideBoth feedbackVolumeToSource := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeZeroBesideBoth_or_volumeNotToTarget : Apart delayVolumeZeroBesideBoth volumeNotToTarget := ⟨fun x h k => by simp_all⟩
@@ -355,7 +355,7 @@ theorem delayVolumeZeroBesideBoth_or_volumeZeroBesideBoth : Apart delayVolumeZer
 theorem delayVolumeZeroBesideBoth_or_volumeZeroBesidePaths : Apart delayVolumeZeroBesideBoth volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeZeroBesideBoth_or_volumeZeroToDeactivated : Apart delayVolumeZeroBesideBoth volumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeZeroBesideBoth_or_volumeZeroToOthers : Apart delayVolumeZeroBesideBoth volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
-theorem delayVolumeZeroToDeactivated_or_delayVolumeZeroToOthers : Apart delayVolumeZeroToDeactivated delayVolumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem delayVolumeZeroToDeactivated_or_delayVolumeZeroToOthers : Apart delayVolumeZeroToDeactivated delayVolumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem delayVolumeZeroToDeactivated_or_feedbackVolumeToSource : Apart delayVolumeZeroToDeactivated feedbackVolumeToSource := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeZeroToDeactivated_or_volumeNotToTarget : Apart delayVolumeZeroToDeactivated volumeNotToTarget := ⟨fun x h k => by simp_all⟩
 theorem delayVolumeZeroToDeactivated_or_volumeToBoth : Apart delayVolumeZeroToDeactivated volumeToBoth := ⟨fun x h k => by simp_all⟩
@@ -392,7 +392,7 @@ def deliversAtOnce_with_deliversInOrder : Agree deliversAtOnce deliversInOrder :
 def deliversAtOnce_with_updatesRxDeliv : Agree deliversAtOnce updatesRxDeliv := ⟨{ outOfOrder := true, count := 0, deliv := 0, sdu := { sdu := some [1], handed := false, failed := false }, known := [(0, some { sdu := some [1], handed := false, failed := false }), (1, some { sdu := some [2], handed := true, failed := false })], delivered := [[1]], delivAfter := some 2 }, by decide +kernel⟩
 theorem deliversInOrder_or_deliversNothingEarly : Apart deliversInOrder deliversNothingEarly := ⟨fun x h k => by simp_all⟩
 theorem deliversNothingEarly_or_updatesRxDeliv : Apart deliversNothingEarly updatesRxDeliv := ⟨fun x h k => by simp_all⟩
-theorem discardTimersOnlyForDrbs_or_mayUseUdc : Apart discardTimersOnlyForDrbs mayUseUdc := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem discardTimersOnlyForDrbs_or_mayUseUdc : Apart discardTimersOnlyForDrbs mayUseUdc := ⟨fun x h k => by simp_all [BearerKind.isDrb]⟩
 def discardTimersOnlyForDrbs_with_ehcCidLengths : Agree discardTimersOnlyForDrbs ehcCidLengths := ⟨{ bearer := .mrb, rohcSend := some { maxCid := 15, profiles := [1] }, ehcSend := true }, by decide +kernel⟩
 def discardTimersOnlyForDrbs_with_indirectN3cLinks : Agree discardTimersOnlyForDrbs indirectN3cLinks := ⟨{ bearer := .mrb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], split := true }, by decide +kernel⟩
 def discardTimersOnlyForDrbs_with_indirectSrapLinks : Agree discardTimersOnlyForDrbs indirectSrapLinks := ⟨{ bearer := .mrb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true }, by decide +kernel⟩
@@ -441,11 +441,11 @@ theorem duplicates_or_sidelinkDuplicates : Apart duplicates sidelinkDuplicates :
 theorem duplicates_or_splits : Apart duplicates splits := ⟨fun x h k => by simp_all⟩
 theorem duplicates_or_toPrimary : Apart duplicates toPrimary := ⟨fun x h k => by simp_all⟩
 theorem duplicates_or_toTheOnlyOne : Apart duplicates toTheOnlyOne := ⟨fun x h k => by simp_all⟩
-theorem duplicationLinks_or_indirectN3cLinks : Apart duplicationLinks indirectN3cLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem duplicationLinks_or_indirectSrapLinks : Apart duplicationLinks indirectSrapLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem duplicationLinks_or_n3cForAll : Apart duplicationLinks n3cForAll := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem duplicationLinks_or_indirectN3cLinks : Apart duplicationLinks indirectN3cLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem duplicationLinks_or_indirectSrapLinks : Apart duplicationLinks indirectSrapLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem duplicationLinks_or_n3cForAll : Apart duplicationLinks n3cForAll := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
 theorem duplicationLinks_or_otherLinks : Apart duplicationLinks otherLinks := ⟨fun x h k => by simp_all⟩
-theorem duplicationLinks_or_relayHasSrap : Apart duplicationLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem duplicationLinks_or_relayHasSrap : Apart duplicationLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
 theorem duplicationLinks_or_splitBearerLinks : Apart duplicationLinks splitBearerLinks := ⟨fun x h k => by simp_all⟩
 theorem duplicationLinks_or_umMrbLinks : Apart duplicationLinks umMrbLinks := ⟨fun x h k => by simp_all⟩
 def duplicationLinks_with_ehcCidLengths : Agree duplicationLinks ehcCidLengths := ⟨{ bearer := .drb, links := [{ kind := .am, target := false }, { kind := .am, target := false }], duplication := true, discardTimer := true, ehcSend := true }, by decide +kernel⟩
@@ -515,14 +515,14 @@ theorem feedbackOnlyIfReceived_or_udcFeedbackDelivered : Apart feedbackOnlyIfRec
 theorem feedbackVolumeToSource_or_volumeNotToTarget : Apart feedbackVolumeToSource volumeNotToTarget := ⟨fun x h k => by simp_all⟩
 theorem feedbackVolumeToSource_or_volumeToBoth : Apart feedbackVolumeToSource volumeToBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem feedbackVolumeToSource_or_volumeToBothPaths : Apart feedbackVolumeToSource volumeToBothPaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem feedbackVolumeToSource_or_volumeToDuplicates : Apart feedbackVolumeToSource volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem feedbackVolumeToSource_or_volumeToPrimary : Apart feedbackVolumeToSource volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem feedbackVolumeToSource_or_volumeToDuplicates : Apart feedbackVolumeToSource volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
+theorem feedbackVolumeToSource_or_volumeToPrimary : Apart feedbackVolumeToSource volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem feedbackVolumeToSource_or_volumeToPrimaryAlone : Apart feedbackVolumeToSource volumeToPrimaryAlone := ⟨fun x h k => by simp_all⟩
 theorem feedbackVolumeToSource_or_volumeToSource : Apart feedbackVolumeToSource volumeToSource := ⟨fun x h k => by simp_all⟩
 theorem feedbackVolumeToSource_or_volumeToTarget : Apart feedbackVolumeToSource volumeToTarget := ⟨fun x h k => by simp_all⟩
 theorem feedbackVolumeToSource_or_volumeZeroBesideBoth : Apart feedbackVolumeToSource volumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem feedbackVolumeToSource_or_volumeZeroBesidePaths : Apart feedbackVolumeToSource volumeZeroBesidePaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem feedbackVolumeToSource_or_volumeZeroToDeactivated : Apart feedbackVolumeToSource volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem feedbackVolumeToSource_or_volumeZeroToDeactivated : Apart feedbackVolumeToSource volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem feedbackVolumeToSource_or_volumeZeroToOthers : Apart feedbackVolumeToSource volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
 theorem firstThresholdHasControlPdus_or_volumeHasControlPdus : Apart firstThresholdHasControlPdus volumeHasControlPdus := ⟨fun x h k => by simp_all [VolumeCount.threshold]⟩
 theorem firstThresholdHasControlPdus_or_volumeHasNothingElse : Apart firstThresholdHasControlPdus volumeHasNothingElse := ⟨fun x h k => by simp_all [VolumeCount.threshold]⟩
@@ -550,10 +550,10 @@ theorem indicatesCritical_or_indicatesReportingOnlyThen : Apart indicatesCritica
 theorem indicatesDiscard_or_indicatesDiscardOnlyThen : Apart indicatesDiscard indicatesDiscardOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem indicatesReporting_or_indicatesReportingOnlyThen : Apart indicatesReporting indicatesReportingOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem indirectN3cLinks_or_indirectSrapLinks : Apart indirectN3cLinks indirectSrapLinks := ⟨fun x h k => by simp_all⟩
-theorem indirectN3cLinks_or_otherLinks : Apart indirectN3cLinks otherLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem indirectN3cLinks_or_otherLinks : Apart indirectN3cLinks otherLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSidelink]⟩
 theorem indirectN3cLinks_or_relayHasSrap : Apart indirectN3cLinks relayHasSrap := ⟨fun x h k => by simp_all⟩
-theorem indirectN3cLinks_or_splitBearerLinks : Apart indirectN3cLinks splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem indirectN3cLinks_or_umMrbLinks : Apart indirectN3cLinks umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem indirectN3cLinks_or_splitBearerLinks : Apart indirectN3cLinks splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem indirectN3cLinks_or_umMrbLinks : Apart indirectN3cLinks umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
 def indirectN3cLinks_with_mayUseEhc : Agree indirectN3cLinks mayUseEhc := ⟨{ bearer := .drb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], split := true, discardTimer := true, ehcSend := true }, by decide +kernel⟩
 def indirectN3cLinks_with_mayUseRohc : Agree indirectN3cLinks mayUseRohc := ⟨{ bearer := .drb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], split := true, discardTimer := true, rohcSend := some { maxCid := 15, profiles := [1] } }, by decide +kernel⟩
 def indirectN3cLinks_with_mayUseUdc : Agree indirectN3cLinks mayUseUdc := ⟨{ bearer := .drb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], split := true, discardTimer := true, udc := some { bufferSize := 4, sipSdp := false, dictionary := none } }, by decide +kernel⟩
@@ -561,21 +561,21 @@ def indirectN3cLinks_with_rohcOnlyForData : Agree indirectN3cLinks rohcOnlyForDa
 def indirectN3cLinks_with_shortSnForSrbs : Agree indirectN3cLinks shortSnForSrbs := ⟨{ bearer := .srb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], split := true }, by decide +kernel⟩
 def indirectN3cLinks_with_udcOnlyForDrb : Agree indirectN3cLinks udcOnlyForDrb := ⟨{ bearer := .mrb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], split := true }, by decide +kernel⟩
 theorem indirectSrapLinks_or_n3cForAll : Apart indirectSrapLinks n3cForAll := ⟨fun x h k => by simp_all⟩
-theorem indirectSrapLinks_or_otherLinks : Apart indirectSrapLinks otherLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem indirectSrapLinks_or_splitBearerLinks : Apart indirectSrapLinks splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem indirectSrapLinks_or_umMrbLinks : Apart indirectSrapLinks umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem indirectSrapLinks_or_otherLinks : Apart indirectSrapLinks otherLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSidelink]⟩
+theorem indirectSrapLinks_or_splitBearerLinks : Apart indirectSrapLinks splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
+theorem indirectSrapLinks_or_umMrbLinks : Apart indirectSrapLinks umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit]⟩
 def indirectSrapLinks_with_mayUseEhc : Agree indirectSrapLinks mayUseEhc := ⟨{ bearer := .drb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true, discardTimer := true, ehcSend := true }, by decide +kernel⟩
 def indirectSrapLinks_with_mayUseRohc : Agree indirectSrapLinks mayUseRohc := ⟨{ bearer := .drb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true, discardTimer := true, rohcSend := some { maxCid := 15, profiles := [1] } }, by decide +kernel⟩
 def indirectSrapLinks_with_mayUseUdc : Agree indirectSrapLinks mayUseUdc := ⟨{ bearer := .drb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true, discardTimer := true, udc := some { bufferSize := 4, sipSdp := false, dictionary := none } }, by decide +kernel⟩
 def indirectSrapLinks_with_rohcOnlyForData : Agree indirectSrapLinks rohcOnlyForData := ⟨{ bearer := .srb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true }, by decide +kernel⟩
 def indirectSrapLinks_with_shortSnForSrbs : Agree indirectSrapLinks shortSnForSrbs := ⟨{ bearer := .srb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true }, by decide +kernel⟩
 def indirectSrapLinks_with_udcOnlyForDrb : Agree indirectSrapLinks udcOnlyForDrb := ⟨{ bearer := .mrb, relay := .multiPathSl, links := [{ kind := .am, target := false }, { kind := .srap, target := false }], split := true }, by decide +kernel⟩
-theorem integrityApplied_or_notAppliedWhenInactive : Apart integrityApplied notAppliedWhenInactive := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem integrityApplied_or_notAppliedWhenInactive : Apart integrityApplied notAppliedWhenInactive := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem integrityApplied_or_securityCommandNotCiphered : Apart integrityApplied securityCommandNotCiphered := ⟨fun x h k => by simp_all⟩
 theorem integrityApplied_or_sidelinkSrb0NotCiphered : Apart integrityApplied sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all⟩
-theorem integrityApplied_or_sidelinkSrb0NotProtected : Apart integrityApplied sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
+theorem integrityApplied_or_sidelinkSrb0NotProtected : Apart integrityApplied sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem integrityApplied_or_someBearersNotCiphered : Apart integrityApplied someBearersNotCiphered := ⟨fun x h k => by simp_all⟩
-theorem integrityApplied_or_someBearersNotProtected : Apart integrityApplied someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem integrityApplied_or_someBearersNotProtected : Apart integrityApplied someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.needed, PdcpConfig.plainSidelink]⟩
 theorem integrityApplied_or_uuCipheringKeys : Apart integrityApplied uuCipheringKeys := ⟨fun x h k => by simp_all⟩
 theorem keepsReordering_or_setsRxReord : Apart keepsReordering setsRxReord := ⟨fun x h k => by grind [ReorderingStep.was, ReorderingStep.starts]⟩
 theorem keepsReordering_or_startsReordering : Apart keepsReordering startsReordering := ⟨fun x h k => by grind [ReorderingStep.was, ReorderingStep.starts]⟩
@@ -644,8 +644,8 @@ def mayUseRohc_with_shortSnForSrbs : Agree mayUseRohc shortSnForSrbs := ⟨{ bea
 def mayUseRohc_with_splitBearerLinks : Agree mayUseRohc splitBearerLinks := ⟨{ bearer := .drb, links := [{ kind := .am, target := false }, { kind := .am, target := false }], split := true, discardTimer := true, rohcSend := some { maxCid := 15, profiles := [1] } }, by decide +kernel⟩
 def mayUseRohc_with_udcOnlyForDrb : Agree mayUseRohc udcOnlyForDrb := ⟨{ bearer := .mrb, discardTimer := true, rohcSend := some { maxCid := 15, profiles := [1] } }, by decide +kernel⟩
 def mayUseRohc_with_umMrbLinks : Agree mayUseRohc umMrbLinks := ⟨{ bearer := .mrb, am := false, links := [{ kind := .umReceiving, target := false }], discardTimer := true, rohcSend := some { maxCid := 15, profiles := [1] } }, by decide +kernel⟩
-theorem mayUseUdc_or_rohcOnlyForData : Apart mayUseUdc rohcOnlyForData := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem mayUseUdc_or_shortSnForSrbs : Apart mayUseUdc shortSnForSrbs := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem mayUseUdc_or_rohcOnlyForData : Apart mayUseUdc rohcOnlyForData := ⟨fun x h k => by simp_all [BearerKind.isSrb]⟩
+theorem mayUseUdc_or_shortSnForSrbs : Apart mayUseUdc shortSnForSrbs := ⟨fun x h k => by simp_all [BearerKind.isSrb]⟩
 theorem mayUseUdc_or_udcOnlyForDrb : Apart mayUseUdc udcOnlyForDrb := ⟨fun x h k => by simp_all⟩
 theorem mayUseUdc_or_umMrbLinks : Apart mayUseUdc umMrbLinks := ⟨fun x h k => by simp_all⟩
 def mayUseUdc_with_n3cForAll : Agree mayUseUdc n3cForAll := ⟨{ bearer := .drb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }], discardTimer := true, udc := some { bufferSize := 4, sipSdp := false, dictionary := none } }, by decide +kernel⟩
@@ -677,10 +677,10 @@ theorem multiPathSplits_or_sidelinkDuplicates : Apart multiPathSplits sidelinkDu
 theorem multiPathSplits_or_splits : Apart multiPathSplits splits := ⟨fun x h k => by simp_all⟩
 theorem multiPathSplits_or_toPrimary : Apart multiPathSplits toPrimary := ⟨fun x h k => by simp_all⟩
 theorem multiPathSplits_or_toTheOnlyOne : Apart multiPathSplits toTheOnlyOne := ⟨fun x h k => by simp_all⟩
-theorem n3cForAll_or_otherLinks : Apart n3cForAll otherLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem n3cForAll_or_otherLinks : Apart n3cForAll otherLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSidelink]⟩
 theorem n3cForAll_or_relayHasSrap : Apart n3cForAll relayHasSrap := ⟨fun x h k => by simp_all⟩
-theorem n3cForAll_or_splitBearerLinks : Apart n3cForAll splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem n3cForAll_or_umMrbLinks : Apart n3cForAll umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem n3cForAll_or_splitBearerLinks : Apart n3cForAll splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
+theorem n3cForAll_or_umMrbLinks : Apart n3cForAll umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
 def n3cForAll_with_rohcOnlyForData : Agree n3cForAll rohcOnlyForData := ⟨{ bearer := .srb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }] }, by decide +kernel⟩
 def n3cForAll_with_shortSnForSrbs : Agree n3cForAll shortSnForSrbs := ⟨{ bearer := .srb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }] }, by decide +kernel⟩
 def n3cForAll_with_udcOnlyForDrb : Agree n3cForAll udcOnlyForDrb := ⟨{ bearer := .mrb, relay := .multiPathN3c, links := [{ kind := .am, target := false }, { kind := .n3c, target := false }] }, by decide +kernel⟩
@@ -693,17 +693,17 @@ theorem noMacOtherwise_or_srbFormat : Apart noMacOtherwise srbFormat := ⟨fun x
 def noRohcSegmentation_with_rohcCidWithinMax : Agree noRohcSegmentation rohcCidWithinMax := ⟨{ profiles := [1], large := some false, profile := some 1, segments := some false, contexts := some 3, cid := some 3 }, by decide +kernel⟩
 def noRohcSegmentation_with_rohcReservesCid : Agree noRohcSegmentation rohcReservesCid := ⟨{ ehc := false, maxCid := some 15, profiles := [1], large := some false, profile := some 1, segments := some false, contexts := some 2, cid := none }, by decide +kernel⟩
 def noRohcSegmentation_with_usesAllowedProfiles : Agree noRohcSegmentation usesAllowedProfiles := ⟨{ ehc := true, maxCid := some 15, profiles := [1], large := some false, profile := some 1, segments := some false, contexts := some 2, cid := some 2 }, by decide +kernel⟩
-theorem notAppliedWhenInactive_or_protectsHeaderAndData : Apart notAppliedWhenInactive protectsHeaderAndData := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_sidelinkBearerInput : Apart notAppliedWhenInactive sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_sidelinkDirection : Apart notAppliedWhenInactive sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_sidelinkKeys : Apart notAppliedWhenInactive sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_u2uBearerInput : Apart notAppliedWhenInactive u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_usesConfiguredAlgorithm : Apart notAppliedWhenInactive usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_usesCount : Apart notAppliedWhenInactive usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_uuBearerInput : Apart notAppliedWhenInactive uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_uuCipheringKeys : Apart notAppliedWhenInactive uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_uuDirection : Apart notAppliedWhenInactive uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem notAppliedWhenInactive_or_uuIntegrityKeys : Apart notAppliedWhenInactive uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem notAppliedWhenInactive_or_protectsHeaderAndData : Apart notAppliedWhenInactive protectsHeaderAndData := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_sidelinkBearerInput : Apart notAppliedWhenInactive sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_sidelinkDirection : Apart notAppliedWhenInactive sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_sidelinkKeys : Apart notAppliedWhenInactive sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_u2uBearerInput : Apart notAppliedWhenInactive u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem notAppliedWhenInactive_or_usesConfiguredAlgorithm : Apart notAppliedWhenInactive usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_usesCount : Apart notAppliedWhenInactive usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_uuBearerInput : Apart notAppliedWhenInactive uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_uuCipheringKeys : Apart notAppliedWhenInactive uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_uuDirection : Apart notAppliedWhenInactive uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem notAppliedWhenInactive_or_uuIntegrityKeys : Apart notAppliedWhenInactive uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 def notAppliedWhenInactive_with_securityCommandNotCiphered : Agree notAppliedWhenInactive securityCommandNotCiphered := ⟨{ config := { bearer := .slDrb }, step := .ciphering, sending := true, configured := none, active := true, control := false, command := true, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := none }, by decide +kernel⟩
 def notAppliedWhenInactive_with_sidelinkSrb0NotCiphered : Agree notAppliedWhenInactive sidelinkSrb0NotCiphered := ⟨{ config := { bearer := .slSrb0 }, step := .ciphering, sending := true, configured := none, active := true, control := false, command := false, sn := 5, count := some 5, length := 12, header := 2, sdap := 0, mac := 0, rekeyed := false, use := none }, by decide +kernel⟩
 def notAppliedWhenInactive_with_sidelinkSrb0NotProtected : Agree notAppliedWhenInactive sidelinkSrb0NotProtected := ⟨{ config := { bearer := .slSrb0 }, step := .integrity, control := false, command := false, configured := none, use := none }, by decide +kernel⟩
@@ -716,7 +716,7 @@ theorem oneRohcCompressor_or_oneRohcDecompressor : Apart oneRohcCompressor oneRo
 theorem oneRohcCompressor_or_twoRohcDecompressors : Apart oneRohcCompressor twoRohcDecompressors := ⟨fun x h k => by simp_all⟩
 theorem oneRohcDecompressor_or_twoRohcDecompressors : Apart oneRohcDecompressor twoRohcDecompressors := ⟨fun x h k => by simp_all⟩
 theorem onlyUplinkChannel_or_sameChannelParameters : Apart onlyUplinkChannel sameChannelParameters := ⟨fun x h k => by simp_all⟩
-theorem otherLinks_or_relayHasSrap : Apart otherLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem otherLinks_or_relayHasSrap : Apart otherLinks relayHasSrap := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSidelink]⟩
 theorem otherLinks_or_splitBearerLinks : Apart otherLinks splitBearerLinks := ⟨fun x h k => by simp_all⟩
 theorem otherLinks_or_umMrbLinks : Apart otherLinks umMrbLinks := ⟨fun x h k => by simp_all⟩
 theorem otherwiseKeepsStored_or_reestablishDelivers : Apart otherwiseKeepsStored reestablishDelivers := ⟨fun x h k => by simp_all⟩
@@ -737,9 +737,9 @@ theorem pollingTimeOnlyThen_or_retransmissionTimeIndicated : Apart pollingTimeOn
 theorem pollingTimeOnlyThen_or_retransmissionTimeOnlyThen : Apart pollingTimeOnlyThen retransmissionTimeOnlyThen := ⟨fun x h k => by simp_all⟩
 theorem protectsHeaderAndData_or_securityCommandNotCiphered : Apart protectsHeaderAndData securityCommandNotCiphered := ⟨fun x h k => by simp_all⟩
 theorem protectsHeaderAndData_or_sidelinkSrb0NotCiphered : Apart protectsHeaderAndData sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all⟩
-theorem protectsHeaderAndData_or_sidelinkSrb0NotProtected : Apart protectsHeaderAndData sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
+theorem protectsHeaderAndData_or_sidelinkSrb0NotProtected : Apart protectsHeaderAndData sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem protectsHeaderAndData_or_someBearersNotCiphered : Apart protectsHeaderAndData someBearersNotCiphered := ⟨fun x h k => by simp_all⟩
-theorem protectsHeaderAndData_or_someBearersNotProtected : Apart protectsHeaderAndData someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem protectsHeaderAndData_or_someBearersNotProtected : Apart protectsHeaderAndData someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem protectsHeaderAndData_or_uuCipheringKeys : Apart protectsHeaderAndData uuCipheringKeys := ⟨fun x h k => by simp_all⟩
 def reconfigurationKeepsTimers_with_reconfigurationKeepsVariables : Agree reconfigurationKeepsTimers reconfigurationKeepsVariables := ⟨{ value := some (3, 3), timer := some { was := true, stopped := false, started := false } }, by decide +kernel⟩
 theorem reconfiguredIdle_or_reconfiguredRestarts : Apart reconfiguredIdle reconfiguredRestarts := ⟨fun x h k => by simp_all⟩
@@ -785,8 +785,8 @@ theorem reestablishResetsReceive_or_suspendResetsReceive : Apart reestablishRese
 theorem reestablishResetsRohcSend_or_reestablishResetsUdc : Apart reestablishResetsRohcSend reestablishResetsUdc := ⟨fun x h k => by simp_all⟩
 theorem reestablishResetsTxNext_or_suspendResetsTxNext : Apart reestablishResetsTxNext suspendResetsTxNext := ⟨fun x h k => by simp_all⟩
 theorem reestablishmentSendsAgain_or_switchingSendsAgain : Apart reestablishmentSendsAgain switchingSendsAgain := ⟨fun x h k => by simp_all⟩
-theorem relayHasSrap_or_splitBearerLinks : Apart relayHasSrap splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
-theorem relayHasSrap_or_umMrbLinks : Apart relayHasSrap umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem relayHasSrap_or_splitBearerLinks : Apart relayHasSrap splitBearerLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
+theorem relayHasSrap_or_umMrbLinks : Apart relayHasSrap umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct]⟩
 def relayHasSrap_with_rohcOnlyForData : Agree relayHasSrap rohcOnlyForData := ⟨{ bearer := .srb, relay := .u2n, links := [{ kind := .am, target := false }, { kind := .srap, target := false }] }, by decide +kernel⟩
 def relayHasSrap_with_shortSnForSrbs : Agree relayHasSrap shortSnForSrbs := ⟨{ bearer := .srb, relay := .u2n, links := [{ kind := .am, target := false }, { kind := .srap, target := false }] }, by decide +kernel⟩
 def relayHasSrap_with_udcOnlyForDrb : Agree relayHasSrap udcOnlyForDrb := ⟨{ bearer := .mrb, relay := .u2n, links := [{ kind := .am, target := false }, { kind := .srap, target := false }] }, by decide +kernel⟩
@@ -811,14 +811,14 @@ def rohcCompresses_with_udcCompresses : Agree rohcCompresses udcCompresses := �
 theorem rohcFeedbackDelivered_or_udcFeedbackDelivered : Apart rohcFeedbackDelivered udcFeedbackDelivered := ⟨fun x h k => by simp_all⟩
 theorem rohcFeedbackFormat_or_statusFormat : Apart rohcFeedbackFormat statusFormat := ⟨fun x h k => by simp_all⟩
 theorem rohcFeedbackFormat_or_udcFeedbackFormat : Apart rohcFeedbackFormat udcFeedbackFormat := ⟨fun x h k => by simp_all⟩
-theorem rohcOnlyForData_or_umMrbLinks : Apart rohcOnlyForData umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem rohcOnlyForData_or_umMrbLinks : Apart rohcOnlyForData umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSrb]⟩
 def rohcOnlyForData_with_splitBearerLinks : Agree rohcOnlyForData splitBearerLinks := ⟨{ bearer := .srb, links := [{ kind := .am, target := false }, { kind := .am, target := false }], split := true }, by decide +kernel⟩
 def rohcReservesCid_with_usesAllowedProfiles : Agree rohcReservesCid usesAllowedProfiles := ⟨{ ehc := false, maxCid := some 15, profiles := [1], large := some false, profile := some 1, segments := some false, contexts := some 2, cid := none }, by decide +kernel⟩
 theorem rxDelivAsConfigured_or_rxDelivFromFirstPdu : Apart rxDelivAsConfigured rxDelivFromFirstPdu := ⟨fun x h k => by simp_all⟩
 theorem rxDelivAsConfigured_or_rxDelivFromZero : Apart rxDelivAsConfigured rxDelivFromZero := ⟨fun x h k => by simp_all⟩
 theorem rxDelivAsConfigured_or_rxNextFromFirstPdu : Apart rxDelivAsConfigured rxNextFromFirstPdu := ⟨fun x h k => by simp_all⟩
 theorem rxDelivAsConfigured_or_rxNextFromZero : Apart rxDelivAsConfigured rxNextFromZero := ⟨fun x h k => by simp_all⟩
-theorem rxDelivFromFirstPdu_or_rxDelivFromZero : Apart rxDelivFromFirstPdu rxDelivFromZero := ⟨fun x h k => by simp_all [InitialCount.continued, PdcpConfig.startsFromFirst, PdcpConfig.mrbFromFirst, PdcpConfig.sidelinkFromFirst, BearerKind.isSrb, BearerKind.isSidelink]⟩
+theorem rxDelivFromFirstPdu_or_rxDelivFromZero : Apart rxDelivFromFirstPdu rxDelivFromZero := ⟨fun x h k => by simp_all [InitialCount.continued, PdcpConfig.startsFromFirst, PdcpConfig.mrbFromFirst, PdcpConfig.sidelinkFromFirst, BearerKind.isSrb]⟩
 theorem rxDelivFromFirstPdu_or_rxNextFromFirstPdu : Apart rxDelivFromFirstPdu rxNextFromFirstPdu := ⟨fun x h k => by simp_all⟩
 theorem rxDelivFromFirstPdu_or_rxNextFromZero : Apart rxDelivFromFirstPdu rxNextFromZero := ⟨fun x h k => by simp_all⟩
 theorem rxDelivFromZero_or_rxNextFromFirstPdu : Apart rxDelivFromZero rxNextFromFirstPdu := ⟨fun x h k => by simp_all⟩
@@ -830,14 +830,14 @@ def sduTypeIsRight_with_shortDrbFormat : Agree sduTypeIsRight shortDrbFormat := 
 def sduTypeIsRight_with_sidelinkSrbFormat : Agree sduTypeIsRight sidelinkSrbFormat := ⟨{ format := .sidelinkSrb, length := 3, header := { dc := some 1, type := none, reserved := 0, sn := 5, session := none, length := 2 }, mac := false, integrity := false, last := [0, 0, 0, 0], sduLength := some 1, type := none, unprotected := false, sidelinkDrb := true }, by decide +kernel⟩
 def sduTypeIsRight_with_srbAlwaysHasMac : Agree sduTypeIsRight srbAlwaysHasMac := ⟨{ format := .srb, length := 7, header := { dc := some 1, type := none, reserved := 0, sn := 5, session := none, length := 2 }, mac := true, integrity := false, last := [0, 0, 0, 0], sduLength := some 1, type := none, unprotected := false, sidelinkDrb := true }, by decide +kernel⟩
 def sduTypeIsRight_with_srbFormat : Agree sduTypeIsRight srbFormat := ⟨{ format := .srb, length := 3, header := { dc := some 1, type := none, reserved := 0, sn := 5, session := none, length := 2 }, mac := false, integrity := false, last := [0, 0, 0, 0], sduLength := some 1, type := none, unprotected := false, sidelinkDrb := true }, by decide +kernel⟩
-theorem securityCommandNotCiphered_or_sidelinkBearerInput : Apart securityCommandNotCiphered sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem securityCommandNotCiphered_or_sidelinkDirection : Apart securityCommandNotCiphered sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem securityCommandNotCiphered_or_sidelinkKeys : Apart securityCommandNotCiphered sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem securityCommandNotCiphered_or_sidelinkSrb0NotProtected : Apart securityCommandNotCiphered sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
+theorem securityCommandNotCiphered_or_sidelinkBearerInput : Apart securityCommandNotCiphered sidelinkBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem securityCommandNotCiphered_or_sidelinkDirection : Apart securityCommandNotCiphered sidelinkDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem securityCommandNotCiphered_or_sidelinkKeys : Apart securityCommandNotCiphered sidelinkKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem securityCommandNotCiphered_or_sidelinkSrb0NotProtected : Apart securityCommandNotCiphered sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [BearerKind.isSidelink]⟩
 theorem securityCommandNotCiphered_or_someBearersNotProtected : Apart securityCommandNotCiphered someBearersNotProtected := ⟨fun x h k => by simp_all⟩
-theorem securityCommandNotCiphered_or_u2uBearerInput : Apart securityCommandNotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem securityCommandNotCiphered_or_usesConfiguredAlgorithm : Apart securityCommandNotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem securityCommandNotCiphered_or_usesCount : Apart securityCommandNotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem securityCommandNotCiphered_or_u2uBearerInput : Apart securityCommandNotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem securityCommandNotCiphered_or_usesConfiguredAlgorithm : Apart securityCommandNotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem securityCommandNotCiphered_or_usesCount : Apart securityCommandNotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem securityCommandNotCiphered_or_uuBearerInput : Apart securityCommandNotCiphered uuBearerInput := ⟨fun x h k => by simp_all⟩
 theorem securityCommandNotCiphered_or_uuCipheringKeys : Apart securityCommandNotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all⟩
 theorem securityCommandNotCiphered_or_uuDirection : Apart securityCommandNotCiphered uuDirection := ⟨fun x h k => by simp_all⟩
@@ -853,12 +853,12 @@ def shortDrbFormat_with_unprotectedHasNoSession : Agree shortDrbFormat unprotect
 theorem shortSidelinkFormat_or_sidelinkSrbFormat : Apart shortSidelinkFormat sidelinkSrbFormat := ⟨fun x h k => by simp_all⟩
 theorem shortSidelinkFormat_or_srbAlwaysHasMac : Apart shortSidelinkFormat srbAlwaysHasMac := ⟨fun x h k => by simp_all⟩
 theorem shortSidelinkFormat_or_srbFormat : Apart shortSidelinkFormat srbFormat := ⟨fun x h k => by simp_all⟩
-theorem shortSnForSrbs_or_umMrbLinks : Apart shortSnForSrbs umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, PdcpConfig.multiPathSplit, BearerKind.isSrb, BearerKind.isSidelink, BearerKind.isDrb]⟩
+theorem shortSnForSrbs_or_umMrbLinks : Apart shortSnForSrbs umMrbLinks := ⟨fun x h k => by simp_all [PdcpConfig.direct, BearerKind.isSrb]⟩
 def shortSnForSrbs_with_splitBearerLinks : Agree shortSnForSrbs splitBearerLinks := ⟨{ bearer := .srb, links := [{ kind := .am, target := false }, { kind := .am, target := false }], split := true }, by decide +kernel⟩
-theorem sidelinkBearerInput_or_sidelinkSrb0NotCiphered : Apart sidelinkBearerInput sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkBearerInput_or_sidelinkSrb0NotProtected : Apart sidelinkBearerInput sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkBearerInput_or_someBearersNotCiphered : Apart sidelinkBearerInput someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkBearerInput_or_someBearersNotProtected : Apart sidelinkBearerInput someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem sidelinkBearerInput_or_sidelinkSrb0NotCiphered : Apart sidelinkBearerInput sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkBearerInput_or_sidelinkSrb0NotProtected : Apart sidelinkBearerInput sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkBearerInput_or_someBearersNotCiphered : Apart sidelinkBearerInput someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkBearerInput_or_someBearersNotProtected : Apart sidelinkBearerInput someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem sidelinkBearerInput_or_u2uBearerInput : Apart sidelinkBearerInput u2uBearerInput := ⟨fun x h k => by simp_all⟩
 theorem sidelinkBearerInput_or_uuBearerInput : Apart sidelinkBearerInput uuBearerInput := ⟨fun x h k => by simp_all⟩
 theorem sidelinkBearerInput_or_uuCipheringKeys : Apart sidelinkBearerInput uuCipheringKeys := ⟨fun x h k => by simp_all⟩
@@ -868,10 +868,10 @@ theorem sidelinkControlToOne_or_sidelinkDuplicates : Apart sidelinkControlToOne 
 theorem sidelinkControlToOne_or_splits : Apart sidelinkControlToOne splits := ⟨fun x h k => by simp_all⟩
 theorem sidelinkControlToOne_or_toPrimary : Apart sidelinkControlToOne toPrimary := ⟨fun x h k => by simp_all⟩
 theorem sidelinkControlToOne_or_toTheOnlyOne : Apart sidelinkControlToOne toTheOnlyOne := ⟨fun x h k => by simp_all⟩
-theorem sidelinkDirection_or_sidelinkSrb0NotCiphered : Apart sidelinkDirection sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkDirection_or_sidelinkSrb0NotProtected : Apart sidelinkDirection sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkDirection_or_someBearersNotCiphered : Apart sidelinkDirection someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkDirection_or_someBearersNotProtected : Apart sidelinkDirection someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem sidelinkDirection_or_sidelinkSrb0NotCiphered : Apart sidelinkDirection sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkDirection_or_sidelinkSrb0NotProtected : Apart sidelinkDirection sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkDirection_or_someBearersNotCiphered : Apart sidelinkDirection someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkDirection_or_someBearersNotProtected : Apart sidelinkDirection someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem sidelinkDirection_or_uuBearerInput : Apart sidelinkDirection uuBearerInput := ⟨fun x h k => by simp_all⟩
 theorem sidelinkDirection_or_uuCipheringKeys : Apart sidelinkDirection uuCipheringKeys := ⟨fun x h k => by simp_all⟩
 theorem sidelinkDirection_or_uuDirection : Apart sidelinkDirection uuDirection := ⟨fun x h k => by simp_all⟩
@@ -880,53 +880,53 @@ def sidelinkDirection_with_u2uBearerInput : Agree sidelinkDirection u2uBearerInp
 theorem sidelinkDuplicates_or_splits : Apart sidelinkDuplicates splits := ⟨fun x h k => by simp_all⟩
 theorem sidelinkDuplicates_or_toPrimary : Apart sidelinkDuplicates toPrimary := ⟨fun x h k => by simp_all⟩
 theorem sidelinkDuplicates_or_toTheOnlyOne : Apart sidelinkDuplicates toTheOnlyOne := ⟨fun x h k => by simp_all⟩
-theorem sidelinkKeys_or_sidelinkSrb0NotCiphered : Apart sidelinkKeys sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkKeys_or_sidelinkSrb0NotProtected : Apart sidelinkKeys sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkKeys_or_someBearersNotCiphered : Apart sidelinkKeys someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkKeys_or_someBearersNotProtected : Apart sidelinkKeys someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem sidelinkKeys_or_sidelinkSrb0NotCiphered : Apart sidelinkKeys sidelinkSrb0NotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkKeys_or_sidelinkSrb0NotProtected : Apart sidelinkKeys sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkKeys_or_someBearersNotCiphered : Apart sidelinkKeys someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkKeys_or_someBearersNotProtected : Apart sidelinkKeys someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem sidelinkKeys_or_uuBearerInput : Apart sidelinkKeys uuBearerInput := ⟨fun x h k => by simp_all⟩
 theorem sidelinkKeys_or_uuCipheringKeys : Apart sidelinkKeys uuCipheringKeys := ⟨fun x h k => by simp_all⟩
 theorem sidelinkKeys_or_uuDirection : Apart sidelinkKeys uuDirection := ⟨fun x h k => by simp_all⟩
 theorem sidelinkKeys_or_uuIntegrityKeys : Apart sidelinkKeys uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
-theorem sidelinkSrb0NotCiphered_or_sidelinkSrb0NotProtected : Apart sidelinkSrb0NotCiphered sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotCiphered_or_someBearersNotCiphered : Apart sidelinkSrb0NotCiphered someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem sidelinkSrb0NotCiphered_or_sidelinkSrb0NotProtected : Apart sidelinkSrb0NotCiphered sidelinkSrb0NotProtected := ⟨fun x h k => by simp_all⟩
+theorem sidelinkSrb0NotCiphered_or_someBearersNotCiphered : Apart sidelinkSrb0NotCiphered someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never]⟩
 theorem sidelinkSrb0NotCiphered_or_someBearersNotProtected : Apart sidelinkSrb0NotCiphered someBearersNotProtected := ⟨fun x h k => by simp_all⟩
-theorem sidelinkSrb0NotCiphered_or_u2uBearerInput : Apart sidelinkSrb0NotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkSrb0NotCiphered_or_usesConfiguredAlgorithm : Apart sidelinkSrb0NotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkSrb0NotCiphered_or_usesCount : Apart sidelinkSrb0NotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkSrb0NotCiphered_or_uuBearerInput : Apart sidelinkSrb0NotCiphered uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkSrb0NotCiphered_or_uuCipheringKeys : Apart sidelinkSrb0NotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem sidelinkSrb0NotCiphered_or_uuDirection : Apart sidelinkSrb0NotCiphered uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem sidelinkSrb0NotCiphered_or_u2uBearerInput : Apart sidelinkSrb0NotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem sidelinkSrb0NotCiphered_or_usesConfiguredAlgorithm : Apart sidelinkSrb0NotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotCiphered_or_usesCount : Apart sidelinkSrb0NotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotCiphered_or_uuBearerInput : Apart sidelinkSrb0NotCiphered uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotCiphered_or_uuCipheringKeys : Apart sidelinkSrb0NotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotCiphered_or_uuDirection : Apart sidelinkSrb0NotCiphered uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem sidelinkSrb0NotCiphered_or_uuIntegrityKeys : Apart sidelinkSrb0NotCiphered uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
-theorem sidelinkSrb0NotProtected_or_someBearersNotCiphered : Apart sidelinkSrb0NotProtected someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_someBearersNotProtected : Apart sidelinkSrb0NotProtected someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_u2uBearerInput : Apart sidelinkSrb0NotProtected u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_usesConfiguredAlgorithm : Apart sidelinkSrb0NotProtected usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_usesCount : Apart sidelinkSrb0NotProtected usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_uuBearerInput : Apart sidelinkSrb0NotProtected uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_uuCipheringKeys : Apart sidelinkSrb0NotProtected uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_uuDirection : Apart sidelinkSrb0NotProtected uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
-theorem sidelinkSrb0NotProtected_or_uuIntegrityKeys : Apart sidelinkSrb0NotProtected uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.isDrb]⟩
+theorem sidelinkSrb0NotProtected_or_someBearersNotCiphered : Apart sidelinkSrb0NotProtected someBearersNotCiphered := ⟨fun x h k => by simp_all [SecurityApplied.never]⟩
+theorem sidelinkSrb0NotProtected_or_someBearersNotProtected : Apart sidelinkSrb0NotProtected someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never]⟩
+theorem sidelinkSrb0NotProtected_or_u2uBearerInput : Apart sidelinkSrb0NotProtected u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotProtected_or_usesConfiguredAlgorithm : Apart sidelinkSrb0NotProtected usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotProtected_or_usesCount : Apart sidelinkSrb0NotProtected usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotProtected_or_uuBearerInput : Apart sidelinkSrb0NotProtected uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotProtected_or_uuCipheringKeys : Apart sidelinkSrb0NotProtected uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotProtected_or_uuDirection : Apart sidelinkSrb0NotProtected uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem sidelinkSrb0NotProtected_or_uuIntegrityKeys : Apart sidelinkSrb0NotProtected uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem sidelinkSrbFormat_or_srbAlwaysHasMac : Apart sidelinkSrbFormat srbAlwaysHasMac := ⟨fun x h k => by simp_all⟩
 theorem sidelinkSrbFormat_or_srbFormat : Apart sidelinkSrbFormat srbFormat := ⟨fun x h k => by simp_all⟩
 def sidelinkSrbFormat_with_unprotectedHasNoSession : Agree sidelinkSrbFormat unprotectedHasNoSession := ⟨{ format := .sidelinkSrb, length := 3, header := { dc := some 1, type := none, reserved := 0, sn := 5, session := none, length := 2 }, mac := false, integrity := false, last := [0, 0, 0, 0], sduLength := some 1, type := none, unprotected := true, sidelinkDrb := false }, by decide +kernel⟩
 theorem sidelinkTriggersStatus_or_statusOnlyWhenTriggered : Apart sidelinkTriggersStatus statusOnlyWhenTriggered := ⟨fun x h k => by simp_all [StatusTrigger.asked]⟩
 theorem sidelinkTriggersStatus_or_umDrbTriggersStatus : Apart sidelinkTriggersStatus umDrbTriggersStatus := ⟨fun x h k => by simp_all⟩
 theorem someBearersNotCiphered_or_someBearersNotProtected : Apart someBearersNotCiphered someBearersNotProtected := ⟨fun x h k => by simp_all⟩
-theorem someBearersNotCiphered_or_u2uBearerInput : Apart someBearersNotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotCiphered_or_usesConfiguredAlgorithm : Apart someBearersNotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotCiphered_or_usesCount : Apart someBearersNotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotCiphered_or_uuBearerInput : Apart someBearersNotCiphered uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotCiphered_or_uuCipheringKeys : Apart someBearersNotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotCiphered_or_uuDirection : Apart someBearersNotCiphered uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem someBearersNotCiphered_or_u2uBearerInput : Apart someBearersNotCiphered u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem someBearersNotCiphered_or_usesConfiguredAlgorithm : Apart someBearersNotCiphered usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotCiphered_or_usesCount : Apart someBearersNotCiphered usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotCiphered_or_uuBearerInput : Apart someBearersNotCiphered uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotCiphered_or_uuCipheringKeys : Apart someBearersNotCiphered uuCipheringKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotCiphered_or_uuDirection : Apart someBearersNotCiphered uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem someBearersNotCiphered_or_uuIntegrityKeys : Apart someBearersNotCiphered uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
-theorem someBearersNotProtected_or_u2uBearerInput : Apart someBearersNotProtected u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotProtected_or_usesConfiguredAlgorithm : Apart someBearersNotProtected usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotProtected_or_usesCount : Apart someBearersNotProtected usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotProtected_or_uuBearerInput : Apart someBearersNotProtected uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem someBearersNotProtected_or_u2uBearerInput : Apart someBearersNotProtected u2uBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink, BearerKind.sidelinkNumber]⟩
+theorem someBearersNotProtected_or_usesConfiguredAlgorithm : Apart someBearersNotProtected usesConfiguredAlgorithm := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotProtected_or_usesCount : Apart someBearersNotProtected usesCount := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotProtected_or_uuBearerInput : Apart someBearersNotProtected uuBearerInput := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem someBearersNotProtected_or_uuCipheringKeys : Apart someBearersNotProtected uuCipheringKeys := ⟨fun x h k => by simp_all⟩
-theorem someBearersNotProtected_or_uuDirection : Apart someBearersNotProtected uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
-theorem someBearersNotProtected_or_uuIntegrityKeys : Apart someBearersNotProtected uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, SecurityApplied.needed, PdcpConfig.plainSidelink, BearerKind.isSidelink, BearerKind.isSrb, BearerKind.sidelinkNumber]⟩
+theorem someBearersNotProtected_or_uuDirection : Apart someBearersNotProtected uuDirection := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
+theorem someBearersNotProtected_or_uuIntegrityKeys : Apart someBearersNotProtected uuIntegrityKeys := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem splitBearerLinks_or_umMrbLinks : Apart splitBearerLinks umMrbLinks := ⟨fun x h k => by simp_all⟩
 def splitBearerLinks_with_udcOnlyForDrb : Agree splitBearerLinks udcOnlyForDrb := ⟨{ bearer := .srb, links := [{ kind := .am, target := false }, { kind := .am, target := false }], split := true }, by decide +kernel⟩
 theorem splits_or_toPrimary : Apart splits toPrimary := ⟨fun x h k => by simp_all⟩
@@ -965,51 +965,51 @@ theorem udcStaticHuffman_or_udcUncompressedPacket : Apart udcStaticHuffman udcUn
 theorem uuCipheringKeys_or_uuIntegrityKeys : Apart uuCipheringKeys uuIntegrityKeys := ⟨fun x h k => by simp_all⟩
 theorem volumeNotToTarget_or_volumeToBoth : Apart volumeNotToTarget volumeToBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeNotToTarget_or_volumeToBothPaths : Apart volumeNotToTarget volumeToBothPaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeNotToTarget_or_volumeToDuplicates : Apart volumeNotToTarget volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeNotToTarget_or_volumeToPrimary : Apart volumeNotToTarget volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeNotToTarget_or_volumeToDuplicates : Apart volumeNotToTarget volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
+theorem volumeNotToTarget_or_volumeToPrimary : Apart volumeNotToTarget volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem volumeNotToTarget_or_volumeToPrimaryAlone : Apart volumeNotToTarget volumeToPrimaryAlone := ⟨fun x h k => by simp_all⟩
 theorem volumeNotToTarget_or_volumeToSource : Apart volumeNotToTarget volumeToSource := ⟨fun x h k => by simp_all⟩
 theorem volumeNotToTarget_or_volumeToTarget : Apart volumeNotToTarget volumeToTarget := ⟨fun x h k => by simp_all⟩
 theorem volumeNotToTarget_or_volumeZeroBesideBoth : Apart volumeNotToTarget volumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeNotToTarget_or_volumeZeroBesidePaths : Apart volumeNotToTarget volumeZeroBesidePaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeNotToTarget_or_volumeZeroToDeactivated : Apart volumeNotToTarget volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeNotToTarget_or_volumeZeroToDeactivated : Apart volumeNotToTarget volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem volumeNotToTarget_or_volumeZeroToOthers : Apart volumeNotToTarget volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
-theorem volumeToBothPaths_or_volumeToDuplicates : Apart volumeToBothPaths volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToBothPaths_or_volumeToPrimary : Apart volumeToBothPaths volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToBothPaths_or_volumeToDuplicates : Apart volumeToBothPaths volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
+theorem volumeToBothPaths_or_volumeToPrimary : Apart volumeToBothPaths volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeToBothPaths_or_volumeToPrimaryAlone : Apart volumeToBothPaths volumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBothPaths_or_volumeToSource : Apart volumeToBothPaths volumeToSource := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBothPaths_or_volumeToTarget : Apart volumeToBothPaths volumeToTarget := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBothPaths_or_volumeZeroBesideBoth : Apart volumeToBothPaths volumeZeroBesideBoth := ⟨fun x h k => by simp_all⟩
 theorem volumeToBothPaths_or_volumeZeroBesidePaths : Apart volumeToBothPaths volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
-theorem volumeToBothPaths_or_volumeZeroToDeactivated : Apart volumeToBothPaths volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToBothPaths_or_volumeZeroToDeactivated : Apart volumeToBothPaths volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeToBothPaths_or_volumeZeroToOthers : Apart volumeToBothPaths volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBoth_or_volumeToBothPaths : Apart volumeToBoth volumeToBothPaths := ⟨fun x h k => by simp_all⟩
-theorem volumeToBoth_or_volumeToDuplicates : Apart volumeToBoth volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToBoth_or_volumeToPrimary : Apart volumeToBoth volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToBoth_or_volumeToDuplicates : Apart volumeToBoth volumeToDuplicates := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
+theorem volumeToBoth_or_volumeToPrimary : Apart volumeToBoth volumeToPrimary := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeToBoth_or_volumeToPrimaryAlone : Apart volumeToBoth volumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBoth_or_volumeToSource : Apart volumeToBoth volumeToSource := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBoth_or_volumeToTarget : Apart volumeToBoth volumeToTarget := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToBoth_or_volumeZeroBesideBoth : Apart volumeToBoth volumeZeroBesideBoth := ⟨fun x h k => by simp_all⟩
 theorem volumeToBoth_or_volumeZeroBesidePaths : Apart volumeToBoth volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
-theorem volumeToBoth_or_volumeZeroToDeactivated : Apart volumeToBoth volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToBoth_or_volumeZeroToDeactivated : Apart volumeToBoth volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeToBoth_or_volumeZeroToOthers : Apart volumeToBoth volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToDuplicates_or_volumeToPrimary : Apart volumeToDuplicates volumeToPrimary := ⟨fun x h k => by simp_all⟩
 theorem volumeToDuplicates_or_volumeToPrimaryAlone : Apart volumeToDuplicates volumeToPrimaryAlone := ⟨fun x h k => by simp_all⟩
-theorem volumeToDuplicates_or_volumeToSource : Apart volumeToDuplicates volumeToSource := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToDuplicates_or_volumeToTarget : Apart volumeToDuplicates volumeToTarget := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToDuplicates_or_volumeZeroBesideBoth : Apart volumeToDuplicates volumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToDuplicates_or_volumeZeroBesidePaths : Apart volumeToDuplicates volumeZeroBesidePaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToDuplicates_or_volumeToSource : Apart volumeToDuplicates volumeToSource := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
+theorem volumeToDuplicates_or_volumeToTarget : Apart volumeToDuplicates volumeToTarget := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
+theorem volumeToDuplicates_or_volumeZeroBesideBoth : Apart volumeToDuplicates volumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
+theorem volumeToDuplicates_or_volumeZeroBesidePaths : Apart volumeToDuplicates volumeZeroBesidePaths := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeToDuplicates_or_volumeZeroToDeactivated : Apart volumeToDuplicates volumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
-theorem volumeToDuplicates_or_volumeZeroToOthers : Apart volumeToDuplicates volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToDuplicates_or_volumeZeroToOthers : Apart volumeToDuplicates volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem volumeToPrimaryAlone_or_volumeToSource : Apart volumeToPrimaryAlone volumeToSource := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimaryAlone_or_volumeToTarget : Apart volumeToPrimaryAlone volumeToTarget := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimaryAlone_or_volumeZeroBesideBoth : Apart volumeToPrimaryAlone volumeZeroBesideBoth := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimaryAlone_or_volumeZeroBesidePaths : Apart volumeToPrimaryAlone volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimaryAlone_or_volumeZeroToDeactivated : Apart volumeToPrimaryAlone volumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimaryAlone_or_volumeZeroToOthers : Apart volumeToPrimaryAlone volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
-theorem volumeToPrimary_or_volumeToPrimaryAlone : Apart volumeToPrimary volumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToPrimary_or_volumeToSource : Apart volumeToPrimary volumeToSource := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToPrimary_or_volumeToTarget : Apart volumeToPrimary volumeToTarget := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToPrimary_or_volumeToPrimaryAlone : Apart volumeToPrimary volumeToPrimaryAlone := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
+theorem volumeToPrimary_or_volumeToSource : Apart volumeToPrimary volumeToSource := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
+theorem volumeToPrimary_or_volumeToTarget : Apart volumeToPrimary volumeToTarget := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem volumeToPrimary_or_volumeZeroBesideBoth : Apart volumeToPrimary volumeZeroBesideBoth := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimary_or_volumeZeroBesidePaths : Apart volumeToPrimary volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
 theorem volumeToPrimary_or_volumeZeroToDeactivated : Apart volumeToPrimary volumeZeroToDeactivated := ⟨fun x h k => by simp_all⟩
@@ -1017,18 +1017,18 @@ theorem volumeToPrimary_or_volumeZeroToOthers : Apart volumeToPrimary volumeZero
 theorem volumeToSource_or_volumeToTarget : Apart volumeToSource volumeToTarget := ⟨fun x h k => by simp_all⟩
 theorem volumeToSource_or_volumeZeroBesideBoth : Apart volumeToSource volumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToSource_or_volumeZeroBesidePaths : Apart volumeToSource volumeZeroBesidePaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToSource_or_volumeZeroToDeactivated : Apart volumeToSource volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToSource_or_volumeZeroToDeactivated : Apart volumeToSource volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem volumeToSource_or_volumeZeroToOthers : Apart volumeToSource volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
 theorem volumeToTarget_or_volumeZeroBesideBoth : Apart volumeToTarget volumeZeroBesideBoth := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeToTarget_or_volumeZeroBesidePaths : Apart volumeToTarget volumeZeroBesidePaths := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeToTarget_or_volumeZeroToDeactivated : Apart volumeToTarget volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeToTarget_or_volumeZeroToDeactivated : Apart volumeToTarget volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem volumeToTarget_or_volumeZeroToOthers : Apart volumeToTarget volumeZeroToOthers := ⟨fun x h k => by simp_all⟩
 theorem volumeZeroBesideBoth_or_volumeZeroBesidePaths : Apart volumeZeroBesideBoth volumeZeroBesidePaths := ⟨fun x h k => by simp_all⟩
-theorem volumeZeroBesideBoth_or_volumeZeroToDeactivated : Apart volumeZeroBesideBoth volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeZeroBesideBoth_or_volumeZeroToDeactivated : Apart volumeZeroBesideBoth volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeZeroBesideBoth_or_volumeZeroToOthers : Apart volumeZeroBesideBoth volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeZeroBesidePaths_or_volumeZeroToDeactivated : Apart volumeZeroBesidePaths volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeZeroBesidePaths_or_volumeZeroToDeactivated : Apart volumeZeroBesidePaths volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much]⟩
 theorem volumeZeroBesidePaths_or_volumeZeroToOthers : Apart volumeZeroBesidePaths volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
-theorem volumeZeroToDeactivated_or_volumeZeroToOthers : Apart volumeZeroToDeactivated volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem volumeZeroToDeactivated_or_volumeZeroToOthers : Apart volumeZeroToDeactivated volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.little]⟩
 theorem allLinksDeactivated_or_linksOffKeepsDrbOff : Apart allLinksDeactivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
 theorem drbActivated_or_linksOffKeepsDrbOff : Apart drbActivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
 theorem drbDeactivated_or_linksOffKeepsDrbOff : Apart drbDeactivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩

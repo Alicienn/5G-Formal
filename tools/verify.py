@@ -70,17 +70,13 @@ def side_by_side(f, items):
     with ThreadPoolExecutor(SIDE) as ex: return list(ex.map(f, items))
 
 
-# Lean warnings of files written before 2026-12-29, when they began to be refused. Never add a file or raise a number.
-OLD_WARNINGS = {"FiveG/NrPdcp/Pairs.lean": 537, "FiveG/Sdap/Pairs.lean": 92, "FiveG/Nas/Pairs.lean": 1}
-
-
 def warned(out):
     """Refuse the Lean warnings that a successful build prints and nobody would see. Lake prints them again when nothing has to be rebuilt.
     `sorry` is left out: it makes a rule that is not proved, which the evidence says."""
     found = {}
     for f, l, w in re.findall(r"^warning: (FiveG[^:\n]*\.lean):(\d+):\d+: (.*)", out.replace("\\", "/"), re.M):
         if "sorry" not in w: found.setdefault(f, []).append(f"line {l}, {w}")
-    if new := [f"{f}: {len(w)} Lean warnings, {OLD_WARNINGS.get(f, 0)} allowed. The first: {w[0]}" for f, w in sorted(found.items()) if len(w) > OLD_WARNINGS.get(f, 0)]: raise Fail("\n".join(new))
+    if new := [f"{f}: {len(w)} Lean warnings. The first: {w[0]}" for f, w in sorted(found.items())]: raise Fail("\n".join(new))
 
 
 def lint(root):

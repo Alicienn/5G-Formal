@@ -13,3 +13,5 @@ The author searched `specs/` once too widely and saw a few ASN.1 lines of 37.579
 # Second slice: transfer of data
 
 Protocol, written on 2026-12-30 before any rule: 38.321 5.3 to 5.6, about 21,200 words: HARQ, logical channel prioritization, scheduling requests, buffer status, power headroom and the other reports. One agent of Opus 5.5, under the conditions of the first slice; it continues the vocabulary of `FiveG/Mac/Events.lean`. Expected: $15 to $22.
+
+**First reading of the first slice**, 2026-12-30: 17 clauses in one packet, one new agent of Opus 5.5, **$2.65**: the 17 planted errors found, **all 87 rules accepted**, 9 demands missing: the association period of the PRACH occasions for system information (5.1.2), the PUSCH occasion of contention-free 2-step access (5.1.2a), the variables set again after a change of occasion type (5.1.4, 5.1.5), contention resolution on a non-terrestrial network (5.1.5), and four in 5.2. They go to the author of the next repair.
