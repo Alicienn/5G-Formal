@@ -151,3 +151,13 @@ Protocol, written on 2026-12-30 before any rule: 24.501 5.5.1.1 and 5.5.1.2, the
 - Several refusals are of older rules that hold cases of other clauses as well: the rule may be right and only say more than this clause does. They are to be judged one by one.
 
 Nothing is repaired yet. The author of 5.5.1.3, at work when the reading ended, was given it, so as not to repeat the same omission.
+
+# The definitions of the messages: 8.2 and 8.3
+
+2026-12-30, one author for the messages of 24.501 8.2 and 8.3 that no rule cited yet: **$18.98**, 38 rules, 12 remarks on the text, 24.501/231 to 242, not checked yet. Launched on Opus 5.6, it ran on Opus 5.5 from its first answer; Opus 5.6 took part in the correction.
+
+- **A capture found an error that the proofs could not.** `requestSecurityIes` asked for the 5GMM capability in every REGISTRATION REQUEST, as 8.2.6.3 says when it is read alone. In three captures UERANSIM leaves it out of its first request. The author blamed UERANSIM, but 4.4.6 shows that UERANSIM is right: without a security context a UE sends the cleartext elements only, and the entire message comes in SECURITY MODE COMPLETE. The captures show both.
+- The correction is in the reading of the message, so all the rules on REGISTRATION REQUEST and CONTROL PLANE SERVICE REQUEST have it at once. The rule and the captures now agree, with no case left out for that purpose.
+- **What to keep from it:** a contradiction with a capture is looked at from the text before the software is blamed.
+- One pair is contradictory on purpose, 8.2.7.54.1 against 8.2.7.54.2: see 24.501/231.
+- On a course of 30,000 events, a third of them requests, the slowest watch takes 19 seconds.
