@@ -146,7 +146,7 @@ def dataOffChangeByModificationCases : List StepCase :=
 
 /-- The UE gives a change of its 3GPP PS data off UE status for a PDU session with a UE-requested PDU session modification. -/
 abbrev dataOffChangeByModification : Rule (Step dataOffChanges .session) where
-  sources := [⟨"24.501", "6.2.10"⟩]
+  sources := [⟨"24.501", "6.2.10"⟩, ⟨"24.501", "6.4.2.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase dataOffChangeByModificationCases

@@ -56,7 +56,7 @@ def answersTransactionByProcedureCases : List StepCase :=
 
 /-- A successful modification or release that the UE requested makes the network run its own modification or release procedure for the PDU session. -/
 abbrev answersTransactionByProcedure : Rule (Step acceptsTransaction) where
-  sources := [⟨"24.501", "6.1.2"⟩]
+  sources := [⟨"24.501", "6.1.2"⟩, ⟨"24.501", "6.4.2.3"⟩, ⟨"24.501", "6.4.3.3"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase answersTransactionByProcedureCases

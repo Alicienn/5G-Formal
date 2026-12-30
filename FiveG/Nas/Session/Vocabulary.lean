@@ -1232,4 +1232,191 @@ def reportingIt := fact "one whose remote UE report for this PDU session is unde
 
 /-! ## End of 6.3, 6.5, 6.6 -/
 
+/-! ## UE-requested PDU session modification and release (6.4.2, 6.4.3)
+
+Additions only. What reaches the UE: the answer of the network to its own request (`getsOwnAnswer`), an indication of 5GMM that a 5GSM message or CIoT user data was not forwarded (`getsSmNotForwarded`), an expiry of T3581 or T3582, the release of the N1 NAS signalling connection during the request (`requestCut`), the expiry of a back-off timer (`backOffEnds`). None of these changes a fact by itself: the facts said before it stay, and the deeds after it say what the UE does. What reaches the SMF is the `getsUeSm` of 6.3, then `buildsModificationReject` or `buildsReleaseReject` when it refuses. -/
+
+/-! ### Messages, causes and forms -/
+
+def modificationRejectName := smName 0xca
+def releaseRejectName := smName 0xd2
+/-- The UE receives, with a PDU session ID by the NAS transport of 5.4.5, the answer to its own UE-requested modification or release: `smMessageIs` says which message. The facts before it describe the PDU session and what the UE asked. -/
+def getsOwnAnswer := smCause "answer of the network to a UE-requested modification or release"
+/-- 5GMM tells 5GSM that a 5GSM message, or CIoT user data, was not forwarded: `notForwardedBecause` says why, with one of the reasons of `notForwarded`; the facts below say what came with the indication. -/
+def getsSmNotForwarded := smCause "indication of 5GMM that a 5GSM message or CIoT user data was not forwarded"
+def notForwardedBecause (reason : String) : Act := { verb := "is", name := "told by 5GMM that it was not forwarded because of", value := reason }
+/-- The indication came with the PDU SESSION MODIFICATION REQUEST, or the PDU SESSION RELEASE REQUEST, that the UE sent for this PDU session. -/
+def withModificationRequestSent := fact "one whose indication came with its PDU SESSION MODIFICATION REQUEST for the PDU session"
+def withReleaseRequestSent := fact "one whose indication came with its PDU SESSION RELEASE REQUEST for the PDU session"
+/-- 5GMM gave a back-off timer value with the indication; `backOffValueIs` says which. -/
+def backOffFrom5gmm := fact "given a back-off timer value by the 5GMM sublayer"
+/-- A deed: this IE of the PDU SESSION MODIFICATION REQUEST, or of the PDU SESSION RELEASE REQUEST, gets this value; the one of a reject, at the SMF. -/
+def modRequestHas (ie value : String) : Act := setsSm (fieldOf modificationRequestName ie) value
+def relRequestHas (ie value : String) : Act := setsSm (fieldOf releaseRequestName ie) value
+def modRejectHas (ie value : String) : Act := setsSm (fieldOf modificationRejectName ie) value
+def relRejectHas (ie value : String) : Act := setsSm (fieldOf releaseRejectName ie) value
+/-- A deed: the request type, or the MA PDU session information, of the UL NAS TRANSPORT that carries the request gets this value. -/
+def ulRequestTypeIs (value : String) : Act := setsSm "request type of the UL NAS TRANSPORT" value
+def maInfoIs (value : String) : Act := setsSm "MA PDU session information of the UL NAS TRANSPORT" value
+/-- Deeds: the UE releases the PTI value it allocated to its request; the SMF rejects the request with this 5GSM cause. -/
+def releasesPtiValue := smDeed "allocated PTI value released"
+def rejectsModificationWith (n : Nat) : Act := comesToAnswer modificationRejectName n
+/-- The SMF builds a PDU SESSION MODIFICATION REJECT, or a PDU SESSION RELEASE REJECT: the facts before it say why. -/
+def buildsModificationReject := smCause "PDU SESSION MODIFICATION REJECT to build"
+def buildsReleaseReject := smCause "PDU SESSION RELEASE REJECT to build"
+/-- T3581, T3582 expires; `fifthExpiry` holds at the fifth expiry. -/
+def t3581Expires := smCause "expiry of T3581"
+def t3582Expires := smCause "expiry of T3582"
+/-- The N1 NAS signalling connection is released while the UE-requested modification (`modifyingOwnIt`) or release (`releasingIt`) of the PDU session is under way; the procedure began over an existing connection; the last sending of the request came from an expiry of its timer. -/
+def requestCut := smCause "N1 NAS signalling connection released during a UE-requested modification or release"
+def requestOverExisting := fact "one whose UE-requested procedure began over an existing N1 NAS signalling connection"
+def lastRequestAfterExpiry := fact "one whose last request was sent at an expiry of its timer"
+/-- A back-off timer of 5GSM expires: `expiredTimer` names it, T3396, T3584, T3585 or `rejectionBackOff`, as associated with what the PDU session was established with. -/
+def backOffEnds := smCause "expiry of a 5GSM back-off timer"
+def expiredTimer (timer : String) : Act := { verb := "is", name := "one whose expired back-off timer is", value := timer }
+/-- The UE enters 5GMM-REGISTERED.NORMAL-SERVICE; an inter-system change from S1 mode to N1 mode is done, the facts before it describing one PDU session. -/
+def normalServiceEntered := smCause "5GMM-REGISTERED.NORMAL-SERVICE entered"
+def changedToN1 := smCause "inter-system change from S1 mode to N1 mode done"
+/-- The UE fills the Uplink data status IE of a SERVICE REQUEST: the facts before it describe one PDU session. -/
+def fillsUplinkStatus := smCause "Uplink data status IE of a SERVICE REQUEST to fill"
+/-- Service area restrictions keep the UE from signalling the release of the PDU session that it wants. -/
+def restrictedRelease := smCause "PDU session release held back by service area restrictions"
+
+/-! ### What the UE knows when it starts or builds a modification (6.4.2.1, 6.4.2.2) -/
+
+/-- The UE needs to indicate its 5GSM parameters and capabilities, as item e) of 6.4.2.1 says, for this PDN connection; it could not, being in 5GMM-REGISTERED.NON-ALLOWED-SERVICE. The modification is only for this. -/
+def needsCapabilityIndication := fact "needing to indicate its 5GSM parameters and capabilities for the PDN connection"
+def heldInNonAllowedService := fact "one that did not perform this modification while in 5GMM-REGISTERED.NON-ALLOWED-SERVICE"
+def forCapabilityIndication := fact "modifying only to indicate 5GSM parameters and capabilities after the change from S1 mode"
+/-- The modification is for an error case of 6.4.1.3 or 6.3.2.3. -/
+def forErrorCase := fact "modifying for an error case of 6.4.1.3 or 6.3.2.3"
+/-- The UE asks a specific QoS handling; a dedicated QoS flow for some service data flows; newly created QoS rules, QoS flow descriptions. -/
+def requestsSpecificQos := fact "requesting a specific QoS handling"
+def wantsDedicatedFlow := fact "requesting the binding of service data flows to a dedicated QoS flow"
+def newRulesAsked := fact "requesting newly created QoS rules"
+def newDescriptionsAsked := fact "requesting newly created QoS flow descriptions"
+/-- The UE asks to join, or to leave, multicast MBS sessions of the PDU session; the ID it has for one is a TMGI, a source specific IP multicast address. -/
+def mbsJoinOp := fact "requesting to join multicast MBS sessions of the PDU session"
+def mbsLeaveOp := fact "requesting to leave multicast MBS sessions of the PDU session"
+def mbsIdTmgi := fact "holding a TMGI as multicast MBS session ID"
+def mbsIdSource := fact "holding a source specific IP multicast address as multicast MBS session ID"
+/-- The multicast MBS session to join is for local MBS service; the UE has valid information of its MBS service areas; its current TAI, the CGI of its current cell, is in one of them. -/
+def localMbs := fact "about a multicast MBS session for local MBS service"
+def validMbsArea := fact "holding valid information on the MBS service areas of the multicast MBS session"
+def taiInMbsArea := fact "in a TAI of an MBS service area of the multicast MBS session"
+def cellInMbsArea := fact "in a cell whose CGI is in an MBS service area of the multicast MBS session"
+/-- The modification is to say that the UE supports reflective QoS, that it does not; to revoke the support it indicated; the UE revoked it before for this PDU session. The same for multi-homed IPv6 PDU sessions. -/
+def givesRqosSupport := fact "modifying to indicate support of reflective QoS"
+def givesRqosNoSupport := fact "modifying to indicate no support of reflective QoS"
+def revokingRqos := fact "modifying to revoke the support of reflective QoS it indicated"
+def rqosRevoked := fact "one for which the UE revoked the usage of reflective QoS"
+def givesMh6Support := fact "modifying to indicate support of multi-homed IPv6 PDU session"
+def givesMh6NoSupport := fact "modifying to indicate no support of multi-homed IPv6 PDU session"
+def moreThan16Filters := fact "supporting more than 16 packet filters for the PDU session"
+/-- A UE-requested modification of the PDU session succeeded already in giving this: `"RQoS"`, `"MH6-PDU"`, `"packet filters"`, `"integrity rate"`, `"always-on"`, `"DNS"`, `"EAS rediscovery"`, `"EDC"`. -/
+def indicatedBefore (what : String) : Act := { verb := "is", name := "one that already gave by a successful UE-requested modification", value := what }
+/-- The modification asks the deletion of a non-default QoS rule for errors in QoS operations or packet filters, of a QoS flow description for errors in QoS operations, or of a mapped EPS bearer context for errors in the mapped EPS bearer operation, the TFT operation or packet filters. -/
+def deletesForErrors := fact "modifying to delete QoS rules, QoS flow descriptions or mapped EPS bearer contexts for errors"
+def wantsAlwaysOn := fact "requesting an always-on PDU session"
+def supportsPortTransfer := fact "supporting transfer of port management information containers"
+/-- The UE asks a re-negotiation of the IP, the Ethernet, header compression configuration. -/
+def renegotiatesIpCompression := fact "requesting re-negotiation of the IP header compression configuration"
+def renegotiatesEthernetCompression := fact "requesting re-negotiation of the Ethernet header compression configuration"
+/-- The network indicated, in the 5GS network feature support IE, control plane CIoT 5GS optimization and IP, or Ethernet, header compression for it; the UE indicated the same in the 5GMM capability IE of its REGISTRATION REQUEST. -/
+def networkOffersIpCompression := fact "with a network that indicated control plane CIoT 5GS optimization and IP header compression for it"
+def networkOffersEthernetCompression := fact "with a network that indicated control plane CIoT 5GS optimization and Ethernet header compression for it"
+def ueOffersIpCompression := fact "one that indicated control plane CIoT 5GS optimization and IP header compression for it at registration"
+def ueOffersEthernetCompression := fact "one that indicated control plane CIoT 5GS optimization and Ethernet header compression for it at registration"
+/-- The UE modifies an established PDU session for C2 communication, and has a C2 authorization payload; one for PIN-DN or PIN indirect communication. -/
+def modifiesForC2 := fact "modifying an established PDU session for C2 communication"
+def c2PayloadAvailable := fact "having a C2 authorization payload"
+def modifiesPinSession := fact "modifying an established PDU session for PIN-DN or PIN indirect communication"
+def supportsEasRediscovery := fact "supporting EAS rediscovery"
+/-- The UE supports URSP rule enforcement reports and the matching URSP rule asks for a report; this rule was newly enforced while in S1 mode. -/
+def reportsUrsp := fact "supporting URSP rule enforcement reports and told by the matching URSP rule to send one"
+def enforcedInS1 := fact "one whose matching URSP rule was newly enforced while in S1 mode"
+def supportsRtpmmii := fact "supporting (S)RTP multiplexed media identification information"
+/-- The UE is registered in a network supporting ATSSS; it asks to modify the PDU session to an MA PDU session; it allows the network to upgrade it to one. -/
+def atsssNetwork := fact "registered in a network supporting ATSSS"
+def asksMaUpgrade := fact "requesting the modification of the PDU session to an MA PDU session"
+def allowsMaUpgrade := fact "allowing the network to upgrade the PDU session to an MA PDU session"
+def measuresPerFlow := fact "with a performance measurement function able to measure over the QoS flow of a non-default QoS rule"
+/-- The UE modifies an established PDU session for QoS differentiation of traffic of non-3GPP devices connecting through it; it suspends the one it asked for some device identifiers. -/
+def modifiesForDeviceQos := fact "modifying an established PDU session for QoS differentiation of traffic of non-3GPP devices behind it"
+def suspendsDeviceQos := fact "suspending QoS differentiation asked before for non-3GPP device identifiers"
+/-- At the SMF, for an MA PDU session modification: what the 5GSM capability of the request supports, read from the bits that `readsSteeringFrom` names; what the DNN configuration allows; some of the newer steering bits are set. -/
+def requestIndicates (what : String) : Act := { verb := "is", name := "given in the 5GSM capability of the request support for", value := what }
+def dnnAllows (what : String) : Act := { verb := "is", name := "with a DNN configuration that allows", value := what }
+def newSteeringBits := fact "given some of the ATSSS-LL, MPTCP, MPQUIC-UDP, MPQUIC-IP and MPQUIC-E bits set"
+/-- The request asks an MA PDU session modification. -/
+def forMaModification := fact "asking an MA PDU session modification"
+def readsSteeringFrom (bits : String) : Act := setsSm "bits read for the steering functionalities of the request" bits
+def ensuresCapability (what : String) : Act := setsSm "capability of the MA PDU session being modified" what
+
+/-! ### Refusals and their handling (6.4.2.4, 6.4.3.4) -/
+
+/-- At the SMF: it refuses the request; the request is for a PDU session for LADN outside its service area; it modifies or deletes packet filters that the network created without request of the UE; its Extended protocol configuration options give a 3GPP PS data off UE status that the SMF finds changed; it asks with request type "MA PDU request" a modification to an MA PDU session that policy and subscription refuse; it names non-3GPP device identifiers not available for the UE. -/
+def refusesModification := fact "not accepting the UE-requested PDU session modification"
+def refusesRelease := fact "not accepting the UE-requested PDU session release"
+def ladnOutsideRequest := fact "asked to modify a PDU session for LADN outside its service area"
+def networkFiltersTouched := fact "asked to modify or delete packet filters created by the network without request of the UE"
+def dataOffChangeSeen := fact "given a 3GPP PS data off UE status that the SMF finds changed"
+def maUpgradeRefused := fact "refusing by policy and subscription a modification to an MA PDU session asked as MA PDU request"
+def deviceIdsMissing := fact "given non-3GPP device identifiers not available for the UE"
+/-- The 5GSM cause that the SMF puts in the PDU SESSION MODIFICATION REJECT. -/
+def rejectCauseIs (n : Nat) : Act := { verb := "is", name := "sending the PDU SESSION MODIFICATION REJECT with the 5GSM cause", value := "#" ++ toString n }
+/-- At the UE: its request asked to join, to leave, multicast MBS sessions; to delete non-default QoS rules. -/
+def askedMbsJoin := fact "one whose request asked to join multicast MBS sessions"
+def askedMbsLeave := fact "one whose request asked to leave multicast MBS sessions"
+def askedRuleDeletion := fact "one whose request asked to delete non-default QoS rules"
+/-- An SM Retry Timer value is configured, by 24.368 or in NASCONFIG of the USIM; in an SNPN, one for the current SNPN by 24.368, or one of NASCONFIG with the USIM used to register to it. -/
+def smRetryConfigured := fact "configured with an SM Retry Timer value"
+def snpnRetryAvailable := fact "with an SM Retry Timer value usable for the current SNPN"
+/-- A deed: the back-off timer of the PDU session modification starts with this value. -/
+def startsBackOffWith (value : String) : Act := setsSm "back-off timer of the PDU session modification started with" value
+/-- The back-off timer of the modification, started at a PDU SESSION MODIFICATION REJECT or deactivated by it, runs or stays deactivated for the PLMN or SNPN left; for the new one. -/
+def backOffOfLeftNetwork := fact "one whose modification back-off timer runs or is deactivated for the PLMN or SNPN left"
+def backOffForNewNetwork := fact "one whose modification back-off timer runs or is deactivated for the new PLMN or SNPN"
+/-- The modification was rejected with #32 or #33 without Re-attempt indicator IE; the new PLMN is in the list of equivalent PLMNs, or the new SNPN in the list of equivalent SNPNs. -/
+def rejected32or33Bare := fact "one whose modification was rejected with #32 or #33 without Re-attempt indicator IE"
+def toEquivalentNetwork := fact "registered to a new PLMN or SNPN of the list of equivalent ones"
+/-- An SM_RetryAtRATChange value is configured; the modification back-off timer runs for the PLMN and the DNN of the PDU session, with its S-NSSAI or none. -/
+def retryAtRatConfigured := fact "configured with an SM_RetryAtRATChange value"
+def backOffForTheDnn := fact "one whose modification back-off timer runs for the PLMN and DNN of the PDU session"
+/-- The network gave a Re-attempt indicator IE about re-attempt in S1 mode, which the UE does not ignore; one that says that re-attempt in an equivalent PLMN or SNPN is not allowed. -/
+def reattemptS1Given := fact "given a Re-attempt indicator IE on re-attempt in S1 mode that it does not ignore"
+def equivalentReattemptRefused := fact "told by the Re-attempt indicator IE that re-attempt in an equivalent PLMN or SNPN is not allowed"
+/-- The back-off timer of a [PLMN, DNN] or [PLMN, no DNN] combination started or deactivated in S1 mode at a BEARER RESOURCE ALLOCATION REJECT or BEARER RESOURCE MODIFICATION REJECT; it came with re-attempt in N1 mode not allowed; allowed. -/
+def s1BackOff := "back-off timer of an EPS bearer resource allocation or modification rejected in S1 mode"
+def s1BackOffForbidsN1 := fact "one whose back-off timer of S1 mode came with re-attempt in N1 mode not allowed"
+def s1BackOffAllowsN1 := fact "one whose back-off timer of S1 mode came with re-attempt in N1 mode allowed"
+/-- The modification was rejected with #46 and the LADN information of the LADN DNN, or the extended LADN information of the LADN DNN and S-NSSAI, was not updated since. -/
+def ladnRejectStands := fact "one whose modification was rejected with #46 with no update of its LADN information since"
+/-- At a change of PLMN or SNPN, this timer, applied for the registered PLMN or SNPN, runs or is deactivated for the network left but not for the new one; T3585 applied for all the equivalent SNPNs does not hold for the new SNPN, which is not equivalent. -/
+def heldOnlyInOld (timer : String) : Act := { verb := "is", name := "one whose timer of the registered network left does not hold in the new one", value := timer }
+def t3585OnlyInOldEquivalents := fact "one whose T3585 of all the equivalent SNPNs left does not hold in the new non-equivalent SNPN"
+/-- The PDU SESSION MODIFICATION REQUEST was sent for this PDN connection established in S1 mode after the change to N1 mode. -/
+def sentModificationAfterS1 := fact "one whose modification request was sent for the PDN connection after the change to N1 mode"
+
+/-! ### Abnormal cases (6.4.2.5, 6.4.2.6, 6.4.3.5, 6.4.3.6) -/
+
+/-- Deeds: the registration for mobility and periodic registration update with the PDU session status IE; over each access with user-plane resources of an MA PDU session, or over the access of a single access PDU session. -/
+def registersWithSessionStatus := performs "registration for mobility and periodic registration update with the PDU session status IE"
+def registersOverAccesses := performs "registration for mobility and periodic registration update with the PDU session status IE over the accesses of the PDU session"
+/-- The local release follows a rejection with #31 of the deletion of non-default QoS rules; service area restrictions that hold back the release. -/
+def rejectedAt31AfterDeletion := fact "one released locally after a rejection with #31 of its deletion of non-default QoS rules"
+def releasedWhileRestricted := fact "one released locally while service area restrictions held back the release"
+/-- At the SMF: the request has a 5GSM cause among #41, #42, #44, #45, #83, #84 and #85; the AMF said that the message was exempted from this congestion control; the request gives the 3GPP PS data off UE status; its 5GSM capability indicates no steering functionality nor steering mode. -/
+def requestCauseAllowed := fact "given in the request a 5GSM cause among #41, #42, #44, #45, #83, #84 and #85"
+def exemptedFrom (what : String) : Act := { verb := "is", name := "told by the AMF that the message was exempted from", value := what }
+def givesDataOffStatusIe := fact "given the 3GPP PS data off UE status in the Extended protocol configuration options"
+def noSteeringIndicated := fact "given a 5GSM capability that indicates no steering functionality nor steering mode"
+/-- The UE releases the PDU session for errors in QoS operations or packet filters, or because the numbers of authorized QoS rules, packet filters or authorized QoS flow descriptions reached its maximum. -/
+def releasesForErrors := fact "releasing for errors in QoS operations or packet filters, or for a maximum number reached"
+/-- Deeds when service area restrictions hold back the release: it waits until they no longer do; the PDU session status IE goes in the next registration, over each access with user-plane resources of an MA PDU session or the access of a single access one. -/
+def delaysRelease := smDeed "release delayed until service area restrictions no longer hold"
+def statusInNextRegistration := smDeed "PDU session status IE in the next registration over the accesses of the PDU session"
+
+/-! ## End of 6.4.2, 6.4.3 -/
+
 end FiveG.Nas

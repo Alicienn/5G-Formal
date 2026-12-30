@@ -94,7 +94,7 @@ def mayReleaseOutsideCases : List StepCase :=
 
 /-- Outside it, the UE may release the PDU session for LADN, or modify it to give a change of its 3GPP PS data off UE status. -/
 abbrev mayReleaseOutside : Rule (Step startsForLadn) where
-  sources := [⟨"24.501", "6.2.6"⟩]
+  sources := [⟨"24.501", "6.2.6"⟩, ⟨"24.501", "6.4.3.1"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayReleaseOutsideCases
@@ -111,7 +111,7 @@ def nothingElseOutsideCases : List StepCase :=
 
 /-- Outside it, the UE starts no other procedure for the PDU session for LADN. -/
 abbrev nothingElseOutside : Rule (Step startsForLadn) where
-  sources := [⟨"24.501", "6.2.6"⟩]
+  sources := [⟨"24.501", "6.2.6"⟩, ⟨"24.501", "6.4.2.2"⟩, ⟨"24.501", "6.4.2.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase nothingElseOutsideCases

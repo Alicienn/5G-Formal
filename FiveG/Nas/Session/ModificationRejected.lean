@@ -142,7 +142,7 @@ def ownModificationYieldsCases : List StepCase :=
 
 /-- A command without procedure transaction identity for the PDU session that the UE is asking to modify ends this UE-requested modification inside the UE: the PDU session goes to PDU SESSION ACTIVE and the network-requested modification goes on. -/
 abbrev ownModificationYields : Rule (Step getsNetworkSm) where
-  sources := [⟨"24.501", "6.3.2.6"⟩]
+  sources := [⟨"24.501", "6.3.2.6"⟩, ⟨"24.501", "6.4.2.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase ownModificationYieldsCases
@@ -194,7 +194,7 @@ def ignoresModificationRequestCases : List StepCase :=
 
 /-- A PDU SESSION MODIFICATION REQUEST for the PDU session that the network is modifying, in state PDU SESSION MODIFICATION PENDING, is ignored, except its URSP rule enforcement reports if any, and the modification goes on as if it had not come; one for the PDU session that the network is releasing is ignored, and the release goes on. -/
 abbrev ignoresModificationRequest : Rule (Step getsUeSm) where
-  sources := [⟨"24.501", "6.3.2.5"⟩, ⟨"24.501", "6.3.3.5"⟩]
+  sources := [⟨"24.501", "6.3.2.5"⟩, ⟨"24.501", "6.3.3.5"⟩, ⟨"24.501", "6.4.2.6"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase ignoresModificationRequestCases
