@@ -21,7 +21,7 @@ abbrev mayUseDrx : Rule (IdleDeed [usesDrx]) where
   broken_ok := by decide +kernel
 def mayUseDrx.watch : Watch mayUseDrx where read := occasions [usesDrx]
 
-/-- An L2 U2N Relay UE monitors the paging occasions of its PC5-RRC connected L2 U2N Remote UEs, and an L2 Last U2N Relay UE those of its downstream L2 U2N Remote UEs. The DRX cycle and the UE_ID are then those of the Remote UE, as the rules below say for a setup with `remote`. -/
+/-- An L2 Last U2N Relay UE monitors the paging occasions of its downstream L2 U2N Remote UEs, and an L2 U2N Relay UE those of its PC5-RRC connected L2 U2N Remote UEs. The DRX cycle and the UE_ID are then those of the Remote UE, as the rules below say for a setup with `remote`. -/
 abbrev relayMonitorsForRemote : Rule (IdleDeed [monitorsRemotePos]) where
   sources := [⟨"38.304", "7.1"⟩]
   strength := .must

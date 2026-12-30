@@ -61,10 +61,11 @@ def bindingScenario : List Event :=
      .known "correlation ID" "7", .known "bound NF set" "set1.amfset"],
    say 12 12 "AMF" (SbiAct.callbackPrefix 1 true), say 13 13 "UDM" (SbiAct.understands 1 "bound service" ["namf-comm", "namf-evts"]),
    answers 14 14 "UDM" "AMF" 1 (aResponse 201 (("3gpp-sbi-binding", exclusive) :: usualBack aUdm (peers ++ instanceA)) "{}") [.receiverKnowsNoRedundancy true, .known "bound NF service set" "setxyz"],
-   say 15 15 "AMF" (SbiAct.reselects 1 instanceA [] true), say 16 16 "AMF" (SbiAct.understands 1 "binding scope" ["callback"]),
-   asks 21 21 "AMF" "UDM" 2 (aGet (usual anAmf (peers ++ instanceB))) [.exclusive],
+   say 15 15 "AMF" (SbiAct.reselects 1 instanceA [] true),
+   asks 21 21 "AMF" "UDM" 2 (aGet (("3gpp-sbi-binding", "bl=nf-instance; nfinst=" ++ instanceA) :: usual anAmf (peers ++ instanceB))) [.exclusive],
    answers 22 22 "UDM" "AMF" 2 (aResponse 200 (("3gpp-sbi-binding", group) :: usualBack aUdm (peers ++ instanceA)) "{}") [.updatesSeveral],
    say 23 23 "AMF" (SbiAct.rebinds 2 { uri := "https://udm1.example.com/s/1" } true),
+   say 24 24 "UDM" (SbiAct.understands 2 "binding scope" ["callback"]),
    asks 31 31 "UDM" "SCP" 3 (aPost (("3gpp-sbi-request-info", "idempotency-key=k2; callback-uri-prefix=\"/notify\"") :: ("3gpp-sbi-routing-binding", backup ++ "; servname=namf-comm") :: ("3gpp-sbi-callback", "Nudm_SDM_Notification") :: ("3gpp-sbi-nrf-uri", nrf) :: usual aUdm toScp))
      [.communication .delegated, .selectionAtScp, .callback "Nudm_SDM_Notification" 1, .forSubscription 1, .updatedBinding]]
 

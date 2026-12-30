@@ -776,7 +776,7 @@
   ],
   "found_by": "author, 23.122",
   "check": "confirmed",
-  "why": "4.9.4 a) 2) and b) 2) quantify over the entries 'such that an SNPN with the SNPN identity of the entry or an equivalent SNPN is available'; when none is available the condition holds with no failure at all and the MS would enter the 'No SIM' state, which the abnormal-case heading does not suggest."
+  "why": "4.9.4 a) 2) and b) 2) quantify over the entries for which an SNPN with the entry's SNPN identity, or an equivalent SNPN, is available; when none is available the condition holds with no failure at all and the MS would enter the 'No SIM' state, which the abnormal-case heading does not suggest."
  },
  {
   "id": "23.122/34",
@@ -4395,7 +4395,7 @@
   ],
   "found_by": "author, 24.501",
   "check": "rejected",
-  "why": "In 5.4.1.2.3A.1, 5.4.1.2.3B.1 and 5.4.1.2.3C.1 the network only 'should' transport the EAP-failure in an AUTHENTICATION REJECT, so nothing binds an AMF that continues an emergency registration; the paragraph elsewhere only names that case."
+  "why": "In 5.4.1.2.3A.1, in 5.4.1.2.3B.1 and in 5.4.1.2.3C.1 the network only 'should' transport the EAP-failure in an AUTHENTICATION REJECT, so nothing binds an AMF that continues an emergency registration; the paragraph elsewhere only names that case."
  },
  {
   "id": "24.501/130",
@@ -5257,6 +5257,310 @@
   "found_by": "author, 24.501",
   "check": "confirmed",
   "why": "4.5.1 events 2), 3), 4) and 7) except a request that moved the UE from '5GMM-IDLE mode or 5GMM-IDLE mode with suspend indication', event 8) only from '5GMM-IDLE mode'; read literally, a policy request that resumed a suspended UE is checked twice, and nothing says why 8) differs."
+ },
+ {
+  "id": "24.501/169",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.3.5.2"
+  ],
+  "problem": "Outside the allowed area in 5GMM-CONNECTED mode, the UE gets two different sets of limits depending on how the network sent the restriction. With a list of non-allowed tracking areas, it may not ask the lower layers to resume a suspended connection, and it may also send the Uplink data status IE for high priority access. With a list of allowed tracking areas, neither point appears. No reason is given, so it is unclear whether the difference is meant or one variant is missing text.",
+  "quotes": [
+   [
+    "24.501 5.3.5.2",
+    "except for emergency services or for high priority access"
+   ]
+  ],
+  "reading": "Each variant is formalized as written: the resume ban and the high priority exception apply only where the text puts them.",
+  "rules": [
+   "FiveG.Nas.noServiceWhenConnectedRestricted",
+   "FiveG.Nas.noUplinkStatusInRestrictedService"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In 5.3.5.2 item b)2)ii) of the allowed-list variant names only the service request, and its Uplink data status sentence allows emergency services only, while the same item of the non-allowed-list variant adds 'or request the lower layers to resume a suspended connection' and 'or for high priority access'; nothing else in the clause explains the difference."
+ },
+ {
+  "id": "24.501/170",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.3.20.2"
+  ],
+  "problem": "The last item of the list of attempt counters carries the label 'g)-' instead of 'g)'.",
+  "quotes": [
+   [
+    "24.501 5.3.20.2",
+    "g)- a list of PLMN-specific attempt counters for the UE determined PLMN"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The list in 5.3.20.2 runs a) to f) and its last item is printed 'g)-'."
+ },
+ {
+  "id": "24.501/171",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.3.26"
+  ],
+  "problem": "When the UE comes back into satellite coverage, one sentence says it starts the discontinuous coverage maximum time offset timer with a random value, and then again that it starts the same timer. The timer is meant to be started once.",
+  "quotes": [
+   [
+    "24.501 5.3.26",
+    "and starts the discontinuous coverage maximum time offset timer."
+   ]
+  ],
+  "reading": "Read as one start with a random value up to the stored offset.",
+  "rules": [
+   "FiveG.Nas.waitsBackInCoverage"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The paragraph of 5.3.26 on returning into coverage reads 'the UE starts the discontinuous coverage maximum time offset timer to a random value ... and starts the discontinuous coverage maximum time offset timer', a doubled clause that names a single start."
+ },
+ {
+  "id": "24.501/172",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.3.25"
+  ],
+  "problem": "One of the events that ends the PEIPS pause speaks of the release procedure 'of the emergency PDU', missing the word 'session'.",
+  "quotes": [
+   [
+    "24.501 5.3.25",
+    "the PDU session release procedure of the emergency PDU;"
+   ]
+  ],
+  "reading": "Read as the release of the emergency PDU session.",
+  "rules": [
+   "FiveG.Nas.peipsOnlyWhenNegotiated"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The first bullet of the list in 5.3.25 ends with 'of the emergency PDU;' while the other bullets say 'emergency PDU session'."
+ },
+ {
+  "id": "24.501/173",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.3.3.3",
+   "24.501 6.3.1A.2",
+   "24.501 6.3.2.3"
+  ],
+  "problem": "Where the UE stops T3585 in an SNPN, the lists in the release, service-level authentication and modification clauses speak of the access over which a PDU SESSION AUTHENTICATION COMMAND is received, although each list follows the receipt of a different message. Item 4) of these SNPN lists also says 'registered PLMN' where the registered SNPN is meant. The same copied lists recur under cause #69 in 6.3.3.3.",
+  "quotes": [
+   [
+    "24.501 6.3.3.3",
+    "for the access over which the PDU SESSION AUTHENTICATION COMMAND message is received"
+   ]
+  ],
+  "reading": "Rules stop the T3585 that runs for the PDU session in any reach, over the access of the message actually received.",
+  "rules": [
+   "FiveG.Nas.stopsBackOffOnCommand",
+   "FiveG.Nas.takesReleaseBackOff"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The PLMN lists in 6.3.3.3, 6.3.1A.2 and 6.3.2.3 name the PDU SESSION RELEASE COMMAND, the SERVICE-LEVEL AUTHENTICATION COMMAND and the PDU SESSION MODIFICATION COMMAND respectively, but each SNPN list items 1) and 3) names the PDU SESSION AUTHENTICATION COMMAND, and each item 4) begins 'the timer T3585 applied for the registered PLMN' inside 'in an SNPN'."
+ },
+ {
+  "id": "24.501/174",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.3.2.4"
+  ],
+  "problem": "In the last list of 6.3.2.4 the purposes are swapped: errors in QoS rules are said to call for deleting the erroneous mapped EPS bearer contexts, and errors in mapped EPS bearer contexts for deleting the erroneous QoS rules. The sentence that follows the list puts them back the right way.",
+  "quotes": [
+   [
+    "24.501 6.3.2.4",
+    "to delete the erroneous mapped EPS bearer contexts; and"
+   ]
+  ],
+  "reading": "Rules read errors in QoS rules as asking to delete QoS rules, and errors in mapped EPS bearer contexts as asking to delete these contexts.",
+  "rules": [
+   "FiveG.Nas.mayAskOneDeletion",
+   "FiveG.Nas.causeInDeletionRequest"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Items a) and b) of the list before NOTE 6 in 6.3.2.4 pair QoS rule errors with deleting mapped EPS bearer contexts and the reverse, while the closing sentence says the single request deletes 'the erroneous QoS rules, and optionally ... the erroneous mapped EPS bearer contexts'."
+ },
+ {
+  "id": "24.501/175",
+  "kind": "reference",
+  "clauses": [
+   "24.501 6.3.2.6",
+   "24.501 6.3.2.4"
+  ],
+  "problem": "Abnormal case c) has the UE send a PDU SESSION MODIFICATION REJECT message 'as specified in clause 6.3.2.4'. That message is the one the network sends to reject a UE request; the UE's message defined in 6.3.2.4 is the PDU SESSION MODIFICATION COMMAND REJECT.",
+  "quotes": [
+   [
+    "24.501 6.3.2.6",
+    "shall send the PDU SESSION MODIFICATION REJECT message as specified in clause 6.3.2.4"
+   ]
+  ],
+  "reading": "The rule sends the PDU SESSION MODIFICATION COMMAND REJECT.",
+  "rules": [
+   "FiveG.Nas.discardsOtherIesAtRejection"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "6.3.2.4 has the UE create a PDU SESSION MODIFICATION COMMAND REJECT; the PDU SESSION MODIFICATION REJECT does exist (8.3.8) but is a network-to-UE message, so the name in 6.3.2.6 c) is wrong, though not, as reported, a message that does not exist."
+ },
+ {
+  "id": "24.501/176",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.3.2.2"
+  ],
+  "problem": "Two sentences on the replaced S-NSSAI are garbled. One says the SMF 'shall include and' cause #39, with a stray 'and'; the other drops the 'shall' before 'include replaced S-NSSAI'.",
+  "quotes": [
+   [
+    "24.501 6.3.2.2",
+    "shall include and 5GSM cause #39"
+   ],
+   [
+    "24.501 6.3.2.2",
+    "the SMF include replaced S-NSSAI in the Alternative S-NSSAI IE"
+   ]
+  ],
+  "reading": "Both are read as requirements on the SMF.",
+  "rules": [
+   "FiveG.Nas.asksSsc3Reactivation",
+   "FiveG.Nas.retainsOnAlternativeSlice"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In 6.3.2.2 the SSC mode 3 paragraph reads 'the SMF shall include and 5GSM cause #39' and the paragraph on retaining the PDU session reads 'the SMF include replaced S-NSSAI', both visibly meant as 'shall include'."
+ },
+ {
+  "id": "24.501/177",
+  "kind": "reference",
+  "clauses": [
+   "24.501 6.3.2.3"
+  ],
+  "problem": "The sentence on ECS configuration information names a 'SESSION ESTABLISHMENT REQUEST' message; the message is the PDU SESSION ESTABLISHMENT REQUEST.",
+  "quotes": [
+   [
+    "24.501 6.3.2.3",
+    "in the SESSION ESTABLISHMENT REQUEST message or while in S1 mode"
+   ]
+  ],
+  "reading": "Read as the PDU SESSION ESTABLISHMENT REQUEST.",
+  "rules": [
+   "FiveG.Nas.passesEdgeInformationUp"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "The ECS paragraph of 6.3.2.3 says 'in the SESSION ESTABLISHMENT REQUEST message', and 24.501 has no message of that name."
+ },
+ {
+  "id": "24.501/178",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.3.3.3"
+  ],
+  "problem": "For cause #29 with a back-off timer, the four cases that fix what the timer blocks overlap. A UE that gave both a DNN and an S-NSSAI also gave a DNN, so it fits case 1 (block that DNN on that slice) and case 2 (block that DNN on every slice); a UE that gave a DNN but no S-NSSAI fits cases 2 and 3, and one that gave no DNN fits cases 3 and 4. The scope of the block, and so which later requests are refused, depends on which case is taken.",
+  "quotes": [
+   [
+    "24.501 6.3.3.3",
+    "if the UE provided a DNN to the network during the PDU session establishment"
+   ]
+  ],
+  "reading": "The rule starts one timer for exactly what the UE gave at the establishment: PLMN or SNPN, DNN or none, (mapped) S-NSSAI or none.",
+  "rules": [
+   "FiveG.Nas.takesAuthBackOff",
+   "FiveG.Nas.noAuthRetryWhileHeld"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In the #29 paragraph of 6.3.3.3 items a)1) to a)4) and b)1) to b)4) are conditioned on 'a DNN and S-NSSAI', 'a DNN', 'did not provide a DNN or S-NSSAI or any of the two' and 'did not provide a DNN', which are not exclusive, and they block [DNN, S-NSSAI], [DNN], three no-S-NSSAI or no-DNN combinations and [no DNN] respectively."
+ },
+ {
+  "id": "24.501/179",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.3.3.3"
+  ],
+  "problem": "In the SNPN items for cause #29, the UE is kept from asking again 'in the current PLMN' where the current SNPN is meant.",
+  "quotes": [
+   [
+    "24.501 6.3.3.3",
+    "in the current PLMN using the selected entry of the"
+   ]
+  ],
+  "reading": "Read as the current SNPN.",
+  "rules": [
+   "FiveG.Nas.noAuthRetryWhileHeld"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "Items a)2)ii) and a)3)ii) of the #29 paragraph in 6.3.3.3 begin 'in an SNPN' and then say 'in the current PLMN using the selected entry of the \"list of subscriber data\"', while a)1)ii), a)4)ii) and b)ii) say 'in the current SNPN'."
+ },
+ {
+  "id": "24.501/180",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.3.3.3"
+  ],
+  "problem": "For cause #67 with a deactivated timer, when the UE gave an S-NSSAI but no DNN, one of the messages that lifts the block is a PDU SESSION AUTHENTICATION COMMAND for a session established 'the [S-NSSAI, DNN] combination', where no DNN was given and the word 'for' is missing. The neighbouring events in the same sentence say [S-NSSAI, no DNN].",
+  "quotes": [
+   [
+    "24.501 6.3.3.3",
+    "established the [S-NSSAI of the PDU session, DNN] combination"
+   ]
+  ],
+  "reading": "Read as the combination of the S-NSSAI and no DNN; the stop of T3584 by the command follows the PDU session.",
+  "rules": [
+   "FiveG.Nas.stopsBackOffOnCommand"
+  ],
+  "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "In item 2) of the deactivated-timer case of #67 in 6.3.3.3 the MODIFICATION COMMAND and RELEASE COMMAND events say 'established for the [S-NSSAI of the PDU session, no DNN] combination' but the AUTHENTICATION COMMAND event says 'established the [S-NSSAI of the PDU session, DNN] combination'."
+ },
+ {
+  "id": "24.501/181",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.3.3.2"
+  ],
+  "problem": "After a move between NB and WB tracking areas, or when a PDU session is no longer only for control plane CIoT optimization, the SMF 'shall' include either cause #39 or a cause other than #39, which every cause satisfies.",
+  "quotes": [
+   [
+    "24.501 6.3.3.2",
+    "include a 5GSM cause value other than #39"
+   ]
+  ],
+  "reading": "The rule lets the SMF choose #39; any other cause is also allowed.",
+  "rules": [
+   "FiveG.Nas.mayReactivateAfterCiotMove"
+  ],
+  "found_by": "author, 24.501",
+  "check": "rejected",
+  "why": "NOTE 2 right after the two options in 6.3.3.2 says 'The included 5GSM cause value is up to the network implementation', so the text clearly leaves the choice open; the empty 'shall' is unusual but has one reading."
+ },
+ {
+  "id": "24.501/182",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.3.3.3"
+  ],
+  "problem": "Under cause #69 with a timer value of zero, both PLMN lists of T3585 timers to stop give the same item twice (A and B: all PLMNs, over the access of the message), so the timer for all PLMNs and both access types is missing, unlike the lists of the non-zero and deactivated cases. Item C there also says 'current access type or both' instead of the access of the message, and the no-S-NSSAI item lacks its 'if running' and the lead-in of its list.",
+  "quotes": [
+   [
+    "24.501 6.3.3.3",
+    "for current access type or both 3GPP access type and non-3GPP access type, if running;"
+   ]
+  ],
+  "reading": "Rules stop the T3585 that runs for the PDU session in any reach, over the access of the message actually received.",
+  "rules": [
+   "FiveG.Nas.takesReleaseBackOff"
+  ],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "24.560/1",
@@ -6686,7 +6990,7 @@
   ],
   "found_by": "author, 29.244",
   "check": "confirmed",
-  "why": "5.2.1 says the QER Correlation ID 'shall be only used to enforce the APN-AMBR when the UE is in EPC', while 5.4.15.3 uses the same QER Correlation ID to associate the QER of the APN rate control with all PDN connections to the same APN."
+  "why": "5.2.1 says the QER Correlation ID shall serve only to enforce the APN-AMBR when the UE is in EPC, while 5.4.15.3 uses the same QER Correlation ID to associate the QER of the APN rate control with all PDN connections to the same APN."
  },
  {
   "id": "29.244/44",
@@ -6760,7 +7064,7 @@
   ],
   "found_by": "author, 29.244",
   "check": "confirmed",
-  "why": "5.4.10 asks the CP function to provision 'the Volume (or Time) Quota, and with the Volume (or Time) Quota if a quota threshold was received'; NOTE 5 of 5.2.2.2.1 shows that the second one is the Volume (or Time) Threshold."
+  "why": "5.4.10 asks the CP function to provision the Volume (or Time) Quota and, if a quota threshold was received, the Volume (or Time) Quota again; NOTE 5 of 5.2.2.2.1 shows that the second one is the Volume (or Time) Threshold."
  },
  {
   "id": "29.244/47",
@@ -7018,7 +7322,7 @@
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
   "check": "rejected",
-  "why": "Besides the contrast with the IP case in 5.20.1, TS 23.501 5.32.6.1 says 'For the same Ethernet type MA PDU Session, either ATSSS-LL functionality or MPQUIC-E functionality is enabled', and 5.32.2 NOTE 8 says the same."
+  "why": "Besides the contrast with the IP case in 5.20.1, TS 23.501 5.32.6.1 says either ATSSS-LL functionality or MPQUIC-E functionality is enabled for the same Ethernet type MA PDU Session, and 5.32.2 NOTE 8 says the same."
  },
  {
   "id": "29.244/58",
@@ -8996,7 +9300,7 @@
   ],
   "found_by": "author, 29.244",
   "check": "confirmed",
-  "why": "In 8.2.241, PSSAI and NPDSI each say 'This bit may be set to \"1\" for the RTP Header Extension for PDU Set Marking', and nothing says whether setting them for the other extension types of Table 8.2.234-1 is forbidden or merely meaningless."
+  "why": "In 8.2.241, PSSAI and NPDSI each allow the bit to be set to \"1\" for the RTP Header Extension for PDU Set Marking, and nothing says whether setting them for the other extension types of Table 8.2.234-1 is forbidden or merely meaningless."
  },
  {
   "id": "29.244/150",
@@ -9067,7 +9371,7 @@
    "29.244 8.2.234",
    "29.244 2"
   ],
-  "problem": "The RTP Header Extension Type table cites TS 26.522 as reference [79] in one row and as [59] in the next two, but [59] in clause 2 is TS 24.193 (ATSSS stage 3). The first row also lacks its closing parenthesis.",
+  "problem": "The table of RTP Header Extension Types cites TS 26.522 as reference [79] in the first row and as [59] in the next two, but [59] in the reference list is TS 24.193, the ATSSS stage 3. The first row also lacks its closing parenthesis.",
   "quotes": [
    [
     "29.244 8.2.234",
@@ -9077,8 +9381,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Table 8.2.234-1 has '(see clause 4.4.2.2 of TS 26.522 [79]' without closing parenthesis, then 'TS 26.522 [59]' twice, while clause 2 lists [59] as 3GPP TS 24.193 and [79] as 3GPP TS 26.522."
  },
  {
   "id": "29.244/154",
@@ -9086,7 +9390,7 @@
   "clauses": [
    "29.244 8.2.156"
   ],
-  "problem": "In the PMF Control Information figure, the last QFI value is given the octet range '7-(7+p-1)', the range of the whole list, instead of the single octet (7+p-1).",
+  "problem": "In the PMF Control Information figure the last QFI value is given the octet range '7-(7+p-1)', which is the range of the whole list, instead of the single octet 7+p-1.",
   "quotes": [
    [
     "29.244 8.2.156",
@@ -9096,8 +9400,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Figure 8.2.156-1 places QFI 1 in octet 7, QFI 2 in octet 8 and 'value of QFI p' in '7-(7+p-1)', while the text says each octet after the Number of QFI carries one QFI value."
  },
  {
   "id": "29.244/155",
@@ -9105,7 +9409,7 @@
   "clauses": [
    "29.244 8.2.62"
   ],
-  "problem": "The UE IP Address text has typing slips: 'sshall' in the V4 bullet and a doubled 'to' in the IPv6 Prefix Length paragraph.",
+  "problem": "The UE IP Address text has two typing slips: 'sshall' in the V4 bullet and a doubled 'to' in the IPv6 Prefix Length paragraph.",
   "quotes": [
    [
     "29.244 8.2.62",
@@ -9115,8 +9419,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.62 reads 'the CHV4 bit sshall not be set' in the Bit 2 bullet and 'the value shall be set to to (decimal) 72' in the octet s paragraph."
  },
  {
   "id": "29.244/156",
@@ -9134,8 +9438,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.209 has 'an IP4 or an IPv6 address' and 'the CP fuction' in the Bit 3 bullet and 'if present, it shall contain the respective IP address values' in its last sentence."
  },
  {
   "id": "29.244/157",
@@ -9143,7 +9447,7 @@
   "clauses": [
    "29.244 8.2.26"
   ],
-  "problem": "The Apply Action text writes 'seto to' for 'set to' in the spare bits of octet 6.",
+  "problem": "The Apply Action text writes 'seto to' for 'set to' for the spare bits of octet 6.",
   "quotes": [
    [
     "29.244 8.2.26",
@@ -9153,8 +9457,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The last bullet on octet 6 in 8.2.26 reads 'Spare, for future use and seto to \"0\"'."
  },
  {
   "id": "29.244/158",
@@ -9162,7 +9466,7 @@
   "clauses": [
    "29.244 8.2.43"
   ],
-  "problem": "The FQ-CSID text speaks of 'Node-Address Type' values being reserved, while the field is named FQ-CSID Node-ID Type in the figure and in the list of values just above.",
+  "problem": "The FQ-CSID text says values of 'Node-Address Type' are reserved, while the field is called FQ-CSID Node-ID Type in the figure and in the list of values just above.",
   "quotes": [
    [
     "29.244 8.2.43",
@@ -9172,8 +9476,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Figure 8.2.43-1 and the sentence introducing the values name the field 'FQ-CSID Node-ID Type'; no field is called Node-Address Type, Node-Address being the address field itself."
  },
  {
   "id": "29.244/159",
@@ -9181,7 +9485,7 @@
   "clauses": [
    "29.244 8.2.168"
   ],
-  "problem": "The Reporting Frequency text has typing slips: 'typeof' and 'periodicly'.",
+  "problem": "The Reporting Frequency text has two typing slips: 'typeof' and 'periodicly'.",
   "quotes": [
    [
     "29.244 8.2.168",
@@ -9191,8 +9495,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.168 reads 'the typeof requested QoS Monitoring reports' and, in the PERIO bullet, 'is reported periodicly'."
  },
  {
   "id": "29.244/160",
@@ -9200,7 +9504,7 @@
   "clauses": [
    "29.244 8.2.241"
   ],
-  "problem": "The figure of the RTP Header Extension Additional Information is captioned 'RTP Extension Header Additional Information', inverting the IE name, and the NPDSI bullet counts the number of PDUs in a PDU Set 'in bytes'.",
+  "problem": "The figure of the RTP Header Extension Additional Information is captioned 'RTP Extension Header Additional Information', inverting the name of the IE, and the NPDSI bullet speaks of the number of PDUs in a PDU Set 'in bytes', a count that has no unit.",
   "quotes": [
    [
     "29.244 8.2.241",
@@ -9210,8 +9514,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The caption of Figure 8.2.241-1 is 'RTP Extension Header Additional Information' against the clause title 'RTP Header Extension Additional Information', and the Bit 3 bullet says 'the Number of PDUs in the PDU Set in bytes', copied from the PSSAI bullet on the PDU Set size."
  },
  {
   "id": "29.281/1",
@@ -10615,7 +10919,7 @@
   "rules": [],
   "found_by": "author, 29.500",
   "check": "confirmed",
-  "why": "6.10.12.3.4 routes the request from the SCP in the target domain to the target NF instance 'possibly (re)selected by the target NF instance'; the NF instance cannot select itself, and the SCP in the target domain is meant."
+  "why": "6.10.12.3.4 has the target NF instance, 'possibly (re)selected by the target NF instance', receive the request from the SCP in the target domain; the NF instance cannot select itself, and the SCP in the target domain is meant."
  },
  {
   "id": "29.500/51",
@@ -10636,7 +10940,7 @@
   ],
   "found_by": "author, 29.500",
   "check": "confirmed",
-  "why": "6.10.12.4.2 says the source SCP adds the token 'if the NF service consumer did not include an access token request in its service request', while the rest of the sentence is about including an access token in the service request; an access token is meant."
+  "why": "6.10.12.4.2 has the source SCP add the token when the NF service consumer's service request does not include an 'access token request', while the rest of the sentence is about including an access token in the service request; an access token is meant."
  },
  {
   "id": "29.500/52",
@@ -11006,6 +11310,29 @@
   "found_by": "author, 29.500",
   "check": "confirmed",
   "why": "6.10.12.3.3 defines a request with the target address as one with 3gpp-Sbi-Target-apiRoot or a telescopic FQDN, while 6.1.4.3.4, to which it sends them, also covers a target taken 'from the request URI' when TLS is not used towards the sending SEPP; that case falls under the paragraph for requests without target."
+ },
+ {
+  "id": "29.500/68",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 5.2.3.2.6",
+   "29.500 6.12.4",
+   "29.500 6.12.1"
+  ],
+  "problem": "The scope parameter of a Binding Indication, and the rule that its absence means 'callback', apply to service requests other than notification requests and to notification and callback responses. Callback requests are not named. If a callback request counts as a service request, a Binding Indication without scope in it means 'callback'; but 6.12.1 says such a binding in a callback request updates the binding of the producer's resource, like one in a notification request, which the scope rule sets apart.",
+  "quotes": [
+   [
+    "29.500 5.2.3.2.6",
+    "other than a notification request, or in a notification or callback response"
+   ]
+  ],
+  "reading": "The rule gives the meaning only in requests that are neither notification nor callback requests, and in the responses to both.",
+  "rules": [
+   "FiveG.Sbi.absencesAreUnderstood"
+  ],
+  "found_by": "author, 29.500",
+  "check": "confirmed",
+  "why": "5.2.3.2.6 excludes only notification requests from the scope rule, while 6.12.1 lists a Binding Indication in a notification request (item 4) and in a callback request (item 6) as the same kind of binding for the producer's resource; neither clause says whether a callback request counts as a service request."
  },
  {
   "id": "29.536/1",
@@ -11580,7 +11907,7 @@
   ],
   "found_by": "checker",
   "check": "confirmed",
-  "why": "8.2.11.2 says the gNB-CU-UP shall report only once unless otherwise requested within the Reporting Periodicity for Data Collection IE, but in 9.2.1.23 that IE is an enumeration of periods that can be used and an averaging window, with no value that requests periodic or single reporting."
+  "why": "8.2.11.2 says that, unless the Reporting Periodicity for Data Collection IE requests otherwise, the gNB-CU-UP shall report only once, but in 9.2.1.23 that IE is an enumeration of periods that can be used and an averaging window, with no value that requests periodic or single reporting."
  },
  {
   "id": "38.304/1",
@@ -12306,7 +12633,9 @@
   "reading": "The rules follow 5.3.3.2.",
   "rules": [
    "FiveG.NrRlc.countsPdus",
-   "FiveG.NrRlc.countsBytes"
+   "FiveG.NrRlc.countsBytes",
+   "FiveG.NrRlc.repeatKeepsPduCount",
+   "FiveG.NrRlc.repeatKeepsByteCount"
   ],
   "found_by": "author, 38.322",
   "check": "confirmed",
@@ -14000,7 +14329,7 @@
   "clauses": [
    "38.413 8.3.3.4"
   ],
-  "problem": "The UE returns \"before the reception of the UE CONTEXT RELEASE COMMAND message or the expiry of the timer\": before both, or before one of them.",
+  "problem": "The text has the UE return before the UE CONTEXT RELEASE COMMAND message is received or the timer expires: before both, or before one of them.",
   "quotes": [
    [
     "38.413 8.3.3.4",
@@ -14139,7 +14468,7 @@
   ],
   "found_by": "author of FiveG/Ngap (UE mobility)",
   "check": "confirmed",
-  "why": "8.4.2.2 asks for the DL Forwarding UP TNL Information IE in the PDU Session Resource Setup Response Transfer IE within the admitted list, but 9.2.3.5 gives each admitted item a Handover Request Acknowledge Transfer IE (9.3.4.11), which carries that IE."
+  "why": "8.4.2.2 asks the PDU Session Resource Setup Response Transfer IE within the admitted list to carry the DL Forwarding UP TNL Information IE, but 9.2.3.5 gives each admitted item a Handover Request Acknowledge Transfer IE (9.3.4.11), which carries that IE."
  },
  {
   "id": "38.413/38",

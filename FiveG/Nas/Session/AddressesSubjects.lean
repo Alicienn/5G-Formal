@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Addresses
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of iP address allocation for a PDU session: by the SMF, in the UE, via NAS signalling, by IPv6 prefix delegation, for a 5G-RG or the W-AGF and for a ProSe relay (24.501 6.2.4). -/
 namespace FiveG.Nas

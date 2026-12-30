@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.EsmQos
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of qoS rules and QoS flow descriptions carried in ESM messages with the N26 interface: what the network may give, how the UE stores and checks them, and the 5GSM cause of each error (24.501 6.1.4.1). -/
 namespace FiveG.Nas

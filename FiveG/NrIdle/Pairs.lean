@@ -16,6 +16,8 @@ open FiveG.Nas
 def micoMayActAtOnce_with_micoActsAtTheEnd : Agree micoMayActAtOnce micoActsAtTheEnd := ⟨{ deed := expiryAction, known := [micoEnds, Nas.micoMode, expiredDuringMico] }, by decide +kernel⟩
 /-- A UE that has chosen a cell by cell selection, and one by reselection, registers in the same way. -/
 def registersInChosenCell_with_registersOutsideAreas : Agree registersInChosenCell registersOutsideAreas := ⟨{ deed := registers, known := [cellChosen, cellReselected, registrationNecessary] }, by decide +kernel⟩
+/-- An exclude-listed cell whose exclusion of 5.2.4.4 also still runs, and that the UE leaves out. -/
+def excludedCellsStayOut_with_notCandidates : Agree excludedCellsStayOut notCandidates := ⟨{ deed := considersCandidate, done := false, known := [excludedForNow, excludeListed] }, by decide +kernel⟩
 /-- A frequency without the MBS service that is also deprioritised while T325 runs. -/
 def mayBeLowest_with_mustBeLowest : Agree mayBeLowest mustBeLowest :=
   ⟨{ deed := considersFrequency lowest, known := [t325Runs, deprioritisedFrequency, sharedSpectrum, bestNotCandidate, secondAlsoUnsuitable] }, by decide +kernel⟩

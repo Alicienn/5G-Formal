@@ -1,4 +1,4 @@
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 import FiveG.Nas.TransportUe
 import FiveG.Nas.TransportNetwork
 import FiveG.Nas.TransportDownlink

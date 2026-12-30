@@ -138,15 +138,15 @@ abbrev exclusiveBindingIsToAnInstance : Rule BindingSent where
   broken_ok := by decide +kernel
 def exclusiveBindingIsToAnInstance.watch : Watch exclusiveBindingIsToAnInstance where read := inMessages bindingsSent
 
-/-- no-redundancy is signalled only if the receiver is known to support it. -/
+/-- no-redundancy is signalled only if the receiver is known to support it: neither to a receiver known not to support it, nor to one whose support is unknown. -/
 abbrev exclusiveBindingIsUnderstood : Rule BindingSent where
   sources := [⟨"29.500", "5.2.3.2.6"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.routing = false ∧ x.gives "no-redundancy" = true ∧ x.supported.isSome = true
+  applies x := x.routing = false ∧ x.gives "no-redundancy" = true
   demands x := x.supported = some true
   respected := fullBinding
-  broken := { parameters := parsed "bl=nfservice-instance; nfservinst=a; nfinst=b; no-redundancy=true", supported := some false }
+  broken := { parameters := parsed "bl=nfservice-instance; nfservinst=a; nfinst=b; no-redundancy=true" }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def exclusiveBindingIsUnderstood.watch : Watch exclusiveBindingIsUnderstood where read := inMessages bindingsSent
@@ -412,7 +412,7 @@ def restrictionMayNameTheCallback.watch : Watch restrictionMayNameTheCallback wh
 
 /-! ## What the absence of a parameter means -/
 
-/-- A parameter that a header does not have, beside those that it has, and what the receiver understands. `all`: everything of that kind.
+/-- A parameter that a header does not have, beside those that it has, and what the receiver understands. `all`: everything of that kind. `onlyWhereScoped`: the meaning holds only in the messages where a Binding Indication may carry a scope (`HeaderRead.scopeDefined`).
 From: 29.500 5.2.3.2.6, 29.500 5.2.3.2.12, 29.500 5.2.3.3.10, 29.500 5.2.3.3.15 -/
 structure AbsenceMeaning where
   header : String
@@ -420,25 +420,27 @@ structure AbsenceMeaning where
   missing : List String
   thing : String
   means : List String
+  onlyWhereScoped : Bool := false
 deriving DecidableEq
-/-- * No scope in a Binding Indication: "callback". No servname with the scope "other-service": all the services of the consumer.
+/-- * No scope in a Binding Indication: "callback", but only in a request that is not a notification or callback request, and in the response to a notification or a callback. No servname with the scope "other-service": all the services of the consumer.
 * No oauth2-requested-services: nothing is said about authorization.
 * No reselection in 3gpp-Sbi-Selection-Info: "false".
 * Neither callback-root nor callback-uri-prefix in the restriction: all the notifications of the subscription. -/
 def absences : List AbsenceMeaning := [
-  ⟨"3gpp-sbi-binding", [], ["scope"], "binding scope", ["callback"]⟩,
-  ⟨"3gpp-sbi-binding", [("scope", "other-service")], ["servname"], "bound service", ["all"]⟩,
-  ⟨"3gpp-sbi-nrf-uri", [], ["oauth2-requested-services"], "NRF service that requires authorization", []⟩,
-  ⟨"3gpp-sbi-selection-info", [], ["reselection"], "reselection asked", ["false"]⟩,
-  ⟨"3gpp-sbi-binding-indication-notify-restricted", [], ["callback-root", "callback-uri-prefix"], "restricted notifications", ["all"]⟩]
-/-- What a node takes a header with one element to say about one thing.
+  { header := "3gpp-sbi-binding", present := [], missing := ["scope"], thing := "binding scope", means := ["callback"], onlyWhereScoped := true },
+  { header := "3gpp-sbi-binding", present := [("scope", "other-service")], missing := ["servname"], thing := "bound service", means := ["all"] },
+  { header := "3gpp-sbi-nrf-uri", present := [], missing := ["oauth2-requested-services"], thing := "NRF service that requires authorization", means := [] },
+  { header := "3gpp-sbi-selection-info", present := [], missing := ["reselection"], thing := "reselection asked", means := ["false"] },
+  { header := "3gpp-sbi-binding-indication-notify-restricted", present := [], missing := ["callback-root", "callback-uri-prefix"], thing := "restricted notifications", means := ["all"] }]
+/-- What a node takes a header with one element to say about one thing. `scopeDefined`: the header came in a request that is not a notification or callback request, or in the response to a notification or a callback; elsewhere the text gives no meaning to a missing scope.
 From: 29.500 5.2.3.2.6, 29.500 5.2.3.2.12, 29.500 5.2.3.3.10, 29.500 5.2.3.3.15 -/
 structure HeaderRead where
   headers : List (String × String)
   thing : String
   understood : List String
+  scopeDefined : Bool := true
 deriving DecidableEq
-def HeaderRead.absent (x : HeaderRead) : List AbsenceMeaning := absences.filter fun a => a.thing == x.thing && match (headerIn x.headers a.header).map elementsOf with
+def HeaderRead.absent (x : HeaderRead) : List AbsenceMeaning := absences.filter fun a => a.thing == x.thing && (!a.onlyWhereScoped || x.scopeDefined) && match (headerIn x.headers a.header).map elementsOf with
   | some [ps] => a.present.all ps.contains && a.missing.all fun n => !has ps n
   | _ => false
 /-- The receiver understands the absence of these parameters as the text says (`absences`). -/
@@ -448,10 +450,12 @@ abbrev absencesAreUnderstood : Rule HeaderRead where
   actors := ["NF service consumer", "NF service producer", "SCP"]
   applies x := x.absent ≠ []
   demands x := ∀ a ∈ x.absent, x.understood = a.means
-  respected := ⟨[("3gpp-sbi-binding", "bl=nf-set; nfset=s")], "binding scope", ["callback"]⟩
-  broken := ⟨[("3gpp-sbi-binding", "bl=nf-set; nfset=s; scope=other-service")], "bound service", []⟩
+  respected := { headers := [("3gpp-sbi-binding", "bl=nf-set; nfset=s")], thing := "binding scope", understood := ["callback"] }
+  broken := { headers := [("3gpp-sbi-binding", "bl=nf-set; nfset=s; scope=other-service")], thing := "bound service", understood := [] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def absencesAreUnderstood.watch : Watch absencesAreUnderstood where read := inActs fun s a => match a with | .understands e t v => ((s.received e).map (⟨·, t, v⟩)).toList | _ => []
+/-- Whether a header received in this exchange came where a missing scope has a meaning: in a request that is not for a notification or a callback, or in the response to one. -/
+def SbiStep.receivedScoped (s : SbiStep) (e : Nat) : Bool := (s.exchange? e).any fun x => if x.client == s.node then isCallback x.facts else !isCallback x.facts
+def absencesAreUnderstood.watch : Watch absencesAreUnderstood where read := inActs fun s a => match a with | .understands e t v => ((s.received e).map fun h => { headers := h, thing := t, understood := v, scopeDefined := s.receivedScoped e }).toList | _ => []
 
 end FiveG.Sbi

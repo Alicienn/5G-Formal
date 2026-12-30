@@ -64,7 +64,7 @@ def valuesMeanWhatTheTextSays.watch : Watch valuesMeanWhatTheTextSays where
 From: 38.413 9.3.1 -/
 def advice : List (String × List Meaning) := [
   ("E-UTRAN Cell Capacity Class Value", whole "there is a linear relation between the cell capacity and the value"),
-  ("E-UTRAN Capacity Value", all [whole "it was measured and reported so that the minimum E-UTRAN resource usage of existing services is reserved according to implementation", whole "it was measured on a linear scale"]),
+  ("E-UTRAN Capacity Value", all [whole "it was measured and reported so as to reserve, according to implementation, the minimum E-UTRAN resource usage of existing services", whole "it was measured on a linear scale"]),
   ("Cause", all ((["Encryption and/or integrity protection algorithms not supported", "Not supported 5QI value", "Slice(s) not supported", "RedCap UE not supported", "eRedCap UE not supported", "2Rx XR UE not supported"].map fun w => if_ "Radio Network Layer Cause" w "the related capability is missing") ++
     (["Cell not available", "Radio resources not available", "Resources not available for the slice(s)", "N26 interface not available", "RSN not available for the UP"].map fun w => if_ "Radio Network Layer Cause" w "the related capability is present, but not enough resources were available for the action requested")))]
 def adviceOn (element : String) : List Meaning := (advice.lookup element).getD []

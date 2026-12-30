@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Qos
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of quality of service of a PDU session: signalled and derived QoS rules, QoS flow descriptions, session-AMBR, UL packet matching, reflective QoS and the MA PDU session (24.501 6.2.5). -/
 namespace FiveG.Nas

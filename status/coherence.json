@@ -131,6 +131,7 @@
     "FiveG.Gtpu.restorationIsElsewhere",
     "FiveG.Gtpu.securityIsElsewhere",
     "FiveG.Gtpu.joinsAsTheRfcs",
+    "FiveG.Gtpu.joinsAsBothRfcs",
     "FiveG.Gtpu.newFunctionsAreCompatible",
     "FiveG.Gtpu.newHeadersNeedNoComprehension",
     "FiveG.Gtpu.newElementsAreOptional",
@@ -737,7 +738,7 @@
    ],
    "level": "conflict",
    "captures": [],
-   "pairs": 204,
+   "pairs": 220,
    "open": [],
    "conflicts": [
     [
@@ -776,7 +777,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 53,
+   "pairs": 55,
    "open": [],
    "conflicts": []
   },
@@ -792,6 +793,55 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 50,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.au1Subject": {
+   "title": "5GSM: authentication and authorization by the DN, part 1",
+   "rules": [
+    "FiveG.Nas.noAuthOfEmergency",
+    "FiveG.Nas.mayAuthenticateOnboarding",
+    "FiveG.Nas.defaultCredentialsForOnboarding",
+    "FiveG.Nas.carriesEapOutcome",
+    "FiveG.Nas.carriesSlaOutcome",
+    "FiveG.Nas.passesSlaResponseUp",
+    "FiveG.Nas.infiniteEapRetransmission",
+    "FiveG.Nas.sendsAuthCommand"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 63,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.au2Subject": {
+   "title": "5GSM: authentication and authorization by the DN, part 2",
+   "rules": [
+    "FiveG.Nas.passesDnMessageUp",
+    "FiveG.Nas.sendsAuthComplete",
+    "FiveG.Nas.endsAuthRound",
+    "FiveG.Nas.releaseRequestWins",
+    "FiveG.Nas.answersInactiveSession",
+    "FiveG.Nas.ignoresDuringOwnRelease",
+    "FiveG.Nas.sendsAuthResult"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 199,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.au3Subject": {
+   "title": "5GSM: authentication and authorization by the DN, part 3",
+   "rules": [
+    "FiveG.Nas.sendsSlaCommand",
+    "FiveG.Nas.noSlaPayloadTypeOtherwise",
+    "FiveG.Nas.sendsSlaComplete",
+    "FiveG.Nas.noSlaPayloadTypeBack"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -959,7 +1009,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 66,
+   "pairs": 67,
    "open": [],
    "conflicts": []
   },
@@ -1547,6 +1597,260 @@
     ]
    ]
   },
+  "FiveG.Nas.ma10Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 10",
+   "rules": [
+    "FiveG.Nas.givesPortContainerBack",
+    "FiveG.Nas.endsModificationAtSmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 71,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma1Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 1",
+   "rules": [
+    "FiveG.Nas.stopsBackOffOnCommand"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 61,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma2Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 2",
+   "rules": [
+    "FiveG.Nas.keepsEmergencyTimers",
+    "FiveG.Nas.processesCommandInOrder",
+    "FiveG.Nas.dropsWhatGoesWithDeletedRules",
+    "FiveG.Nas.keepsAssociationWithoutEbi",
+    "FiveG.Nas.replacesStoredQos"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 295,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma3Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 3",
+   "rules": [
+    "FiveG.Nas.checksMappedContexts",
+    "FiveG.Nas.checksTftOperations"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 121,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma4Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 4",
+   "rules": [
+    "FiveG.Nas.checksTftSyntax",
+    "FiveG.Nas.checksTftFilters",
+    "FiveG.Nas.updatesEbiAssociation"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 180,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma5Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 5",
+   "rules": [
+    "FiveG.Nas.mayAskOneDeletion",
+    "FiveG.Nas.causeInDeletionRequest",
+    "FiveG.Nas.completesModification",
+    "FiveG.Nas.endsOwnRequest",
+    "FiveG.Nas.shouldKeepPti",
+    "FiveG.Nas.modificationRetransmission",
+    "FiveG.Nas.mayGiveLifetimeUp"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 406,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma6Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 6",
+   "rules": [
+    "FiveG.Nas.shouldReestablishSsc3",
+    "FiveG.Nas.shouldCopySsc3Session",
+    "FiveG.Nas.ssc3SliceOfNewSession",
+    "FiveG.Nas.storesRateControlOfCommand"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 238,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma7Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 7",
+   "rules": [
+    "FiveG.Nas.dropsUnusableEbis",
+    "FiveG.Nas.takesAlwaysOnOfCommand",
+    "FiveG.Nas.notAlwaysOnOtherwise",
+    "FiveG.Nas.handsPortContainerDown"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 238,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma8Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 8",
+   "rules": [
+    "FiveG.Nas.takesMbsDecision",
+    "FiveG.Nas.mayGiveMbsStartUp",
+    "FiveG.Nas.noRefusedJoin",
+    "FiveG.Nas.mayJoinAfterZeroTimer",
+    "FiveG.Nas.mayRestartT3587"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 180,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.ma9Subject": {
+   "title": "5GSM: the network-requested modification accepted, part 9",
+   "rules": [
+    "FiveG.Nas.passesEdgeInformationUp",
+    "FiveG.Nas.takesAlternativeSlice",
+    "FiveG.Nas.takesProtocolDescriptions",
+    "FiveG.Nas.mayUseDescriptionsOfCommand",
+    "FiveG.Nas.takesL4sIndication",
+    "FiveG.Nas.mayMarkL4s",
+    "FiveG.Nas.fixesMappedAfterComplete"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 406,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc1Subject": {
+   "title": "5GSM: the network-requested modification command, part 1",
+   "rules": [
+    "FiveG.Nas.sendsModificationCommand",
+    "FiveG.Nas.givesChangedQos",
+    "FiveG.Nas.filtersWithinUeMaximum",
+    "FiveG.Nas.mayBindToDedicatedFlow",
+    "FiveG.Nas.mayBindToExistingFlow",
+    "FiveG.Nas.existingFlowOnlyIfNoDedicated",
+    "FiveG.Nas.oneFlowForSegregation",
+    "FiveG.Nas.ruleForSegregatedFlows"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 316,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc2Subject": {
+   "title": "5GSM: the network-requested modification command, part 2",
+   "rules": [
+    "FiveG.Nas.describesNewFlow",
+    "FiveG.Nas.givesChangedParameters",
+    "FiveG.Nas.learnsCapabilityOfRequest",
+    "FiveG.Nas.mayGiveRqTimer",
+    "FiveG.Nas.noRqTimerWithoutRqos",
+    "FiveG.Nas.givesPortContainer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 243,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc3Subject": {
+   "title": "5GSM: the network-requested modification command, part 3",
+   "rules": [
+    "FiveG.Nas.firstModificationAfterS1",
+    "FiveG.Nas.noAlwaysOnUnasked",
+    "FiveG.Nas.alwaysOnForUrllc",
+    "FiveG.Nas.mayGiveProtocolDescription",
+    "FiveG.Nas.noProtocolDescriptionOtherwise"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 205,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc4Subject": {
+   "title": "5GSM: the network-requested modification command, part 4",
+   "rules": [
+    "FiveG.Nas.answersMbsJoin",
+    "FiveG.Nas.mayGiveMbsDetails",
+    "FiveG.Nas.noMbsBackOffOtherwise",
+    "FiveG.Nas.tellsMbsRemoval",
+    "FiveG.Nas.mayUpdateAtRemoval"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 205,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc5Subject": {
+   "title": "5GSM: the network-requested modification command, part 5",
+   "rules": [
+    "FiveG.Nas.updatesMbsSession",
+    "FiveG.Nas.givesAtsssUpdate",
+    "FiveG.Nas.asksSsc3Reactivation",
+    "FiveG.Nas.mayGiveAddressLifetime",
+    "FiveG.Nas.noAddressLifetimeOtherwise",
+    "FiveG.Nas.mayRenegotiateCompression",
+    "FiveG.Nas.noCompressionRenegotiationOtherwise"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 280,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc6Subject": {
+   "title": "5GSM: the network-requested modification command, part 6",
+   "rules": [
+    "FiveG.Nas.givesC2Result",
+    "FiveG.Nas.givesUuaaResult",
+    "FiveG.Nas.ecsContent",
+    "FiveG.Nas.givesDnsServers",
+    "FiveG.Nas.givesRediscovery",
+    "FiveG.Nas.rediscoveryImpactSupported",
+    "FiveG.Nas.restoresPcscf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 280,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mc7Subject": {
+   "title": "5GSM: the network-requested modification command, part 7",
+   "rules": [
+    "FiveG.Nas.retainsOnAlternativeSlice",
+    "FiveG.Nas.givesN3qaiIe",
+    "FiveG.Nas.maySignalSrtp",
+    "FiveG.Nas.noSrtpOtherwise",
+    "FiveG.Nas.mayGiveL4s",
+    "FiveG.Nas.noL4sOtherwise"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 243,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.messagesSubject": {
    "title": "NAS: the four de-registration messages",
    "rules": [
@@ -1564,6 +1868,1068 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 265,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmAssistance0Subject": {
+   "title": "5GMM: paging assistance and unavailability period, part 1",
+   "rules": [
+    "FiveG.Nas.indicatesWusSupport",
+    "FiveG.Nas.mayGiveWusProbability",
+    "FiveG.Nas.noWusProbabilityInEmergency",
+    "FiveG.Nas.mayNegotiateWusProbability",
+    "FiveG.Nas.asksAssistanceAfterEmergency",
+    "FiveG.Nas.givesNegotiatedWus",
+    "FiveG.Nas.wusOnlyWhenNegotiated",
+    "FiveG.Nas.dropsWusWithoutNegotiation"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 103,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmAssistance1Subject": {
+   "title": "5GMM: paging assistance and unavailability period, part 2",
+   "rules": [
+    "FiveG.Nas.networkDropsWus",
+    "FiveG.Nas.indicatesPeipsSupport",
+    "FiveG.Nas.mayGivePeipsProbability",
+    "FiveG.Nas.givesPeips",
+    "FiveG.Nas.passesPeipsToLowerLayers",
+    "FiveG.Nas.peipsOnlyWhenNegotiated",
+    "FiveG.Nas.dropsPeipsWithoutNegotiation",
+    "FiveG.Nas.networkDropsPeips"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 115,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmAssistance2Subject": {
+   "title": "5GMM: paging assistance and unavailability period, part 3",
+   "rules": [
+    "FiveG.Nas.mayUpdatePeips",
+    "FiveG.Nas.mayStoreContextsForUnavailability",
+    "FiveG.Nas.mayGiveSatellitePeriod",
+    "FiveG.Nas.unreachableDuringPeriod",
+    "FiveG.Nas.shouldTimeForUnavailability",
+    "FiveG.Nas.amfReleasesAfterUnavailability",
+    "FiveG.Nas.reportsCoverageLoss",
+    "FiveG.Nas.waitsBackInCoverage"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 26,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmAssistance3Subject": {
+   "title": "5GMM: paging assistance and unavailability period, part 4",
+   "rules": [
+    "FiveG.Nas.noSignallingDuringOffset",
+    "FiveG.Nas.offsetBrokenBy",
+    "FiveG.Nas.offsetExpiry",
+    "FiveG.Nas.endOfPeriodRegistration",
+    "FiveG.Nas.unavailabilityStopsTimers",
+    "FiveG.Nas.noCellAfterUnavailableRegistration",
+    "FiveG.Nas.mayDeactivateAsInPeriod",
+    "FiveG.Nas.mayDeregisterLocallyInPeriod"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmAssistance4Subject": {
+   "title": "5GMM: paging assistance and unavailability period, part 5",
+   "rules": [
+    "FiveG.Nas.noCellAfterUnavailableDeregistration",
+    "FiveG.Nas.registersAfterUnavailability",
+    "FiveG.Nas.indicatesLpWuspsSupport",
+    "FiveG.Nas.givesLpWusps",
+    "FiveG.Nas.passesLpWuspsToLowerLayers",
+    "FiveG.Nas.lpWuspsOnlyWhenNegotiated",
+    "FiveG.Nas.dropsLpWuspsWithoutNegotiation",
+    "FiveG.Nas.networkDropsLpWusps"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 75,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmAssistance5Subject": {
+   "title": "5GMM: paging assistance and unavailability period, part 6",
+   "rules": [
+    "FiveG.Nas.maySupportPeips",
+    "FiveG.Nas.maySupportLpWus"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCiot0Subject": {
+   "title": "5GMM: CIoT optimizations and wireline area, part 1",
+   "rules": [
+    "FiveG.Nas.mayIndicateCiot",
+    "FiveG.Nas.nbN1IndicatesControlPlane",
+    "FiveG.Nas.noUserPlanePreferenceWithoutSupport",
+    "FiveG.Nas.noEmergencyInNbN1",
+    "FiveG.Nas.noEmergencySessionInNbN1",
+    "FiveG.Nas.noEmergencySupportInNbN1",
+    "FiveG.Nas.networkSupportsControlPlane",
+    "FiveG.Nas.userPlaneNeedsN3"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 97,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCiot1Subject": {
+   "title": "5GMM: CIoT optimizations and wireline area, part 2",
+   "rules": [
+    "FiveG.Nas.indicatesSupportedCiot",
+    "FiveG.Nas.ciotSupportMeansAcceptance",
+    "FiveG.Nas.indicatesSmsAllowed",
+    "FiveG.Nas.decidesSessionKind",
+    "FiveG.Nas.noCpOnlyAfterSessionsWithout",
+    "FiveG.Nas.noUnsupportedCiot",
+    "FiveG.Nas.nbN1UserPlaneLimit",
+    "FiveG.Nas.amfUserPlaneLimit"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 48,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCiot2Subject": {
+   "title": "5GMM: CIoT optimizations and wireline area, part 3",
+   "rules": [
+    "FiveG.Nas.onlyDefaultQosRuleInNbN1",
+    "FiveG.Nas.passesCiotToLowerLayers",
+    "FiveG.Nas.shouldPageBeforeActiveTimer",
+    "FiveG.Nas.rejectsForbiddenWireline",
+    "FiveG.Nas.noAccessAfter77"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 24,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCongestion0Subject": {
+   "title": "5GMM: congestion control, part 1",
+   "rules": [
+    "FiveG.Nas.mayRejectInCongestion",
+    "FiveG.Nas.shouldSpareRequests",
+    "FiveG.Nas.shouldDesynchroniseT3346",
+    "FiveG.Nas.mayGiveOtherCauseInLocalizedSnpn",
+    "FiveG.Nas.startsT3346FromReject",
+    "FiveG.Nas.pagingStopsT3346",
+    "FiveG.Nas.t3346KeptWhenDeregistered",
+    "FiveG.Nas.t3346AfterSwitchOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCongestion1Subject": {
+   "title": "5GMM: congestion control, part 2",
+   "rules": [
+    "FiveG.Nas.t3346StopsInNewNetwork",
+    "FiveG.Nas.t3346AreaChange",
+    "FiveG.Nas.mayStartDespiteT3346",
+    "FiveG.Nas.amfMayStartDnnCongestion",
+    "FiveG.Nas.amfMayStartSliceCongestion",
+    "FiveG.Nas.amfUsesSelectedDnn",
+    "FiveG.Nas.amfDnnCongestionAs545",
+    "FiveG.Nas.ueDnnCongestionAs627"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmCongestion2Subject": {
+   "title": "5GMM: congestion control, part 3",
+   "rules": [
+    "FiveG.Nas.amfSliceCongestionAs545",
+    "FiveG.Nas.ueSliceCongestionAs628"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmControlPlaneCongestion0Subject": {
+   "title": "5GMM: control plane data back-off and T3245, part 1",
+   "rules": [
+    "FiveG.Nas.mayActivateCpCongestion",
+    "FiveG.Nas.mayGiveT3448InCongestion",
+    "FiveG.Nas.storesCpBackOffTime",
+    "FiveG.Nas.shouldDesynchroniseT3448",
+    "FiveG.Nas.startsT3448FromMessage",
+    "FiveG.Nas.stopsT3448WithoutValue",
+    "FiveG.Nas.mayRejectCpData",
+    "FiveG.Nas.sparesHighPriorityCpData"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 70,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmControlPlaneCongestion1Subject": {
+   "title": "5GMM: control plane data back-off and T3245, part 2",
+   "rules": [
+    "FiveG.Nas.noCpDataDuringT3448",
+    "FiveG.Nas.mayAnswerDuringT3448",
+    "FiveG.Nas.stopsT3448OnLeaving",
+    "FiveG.Nas.startsT3245OnForbidding",
+    "FiveG.Nas.t3245ExpiryErases",
+    "FiveG.Nas.t3245AfterSwitchOn",
+    "FiveG.Nas.startsT3245ForSnpn",
+    "FiveG.Nas.startsT3245ForLocalized"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEdrx0Subject": {
+   "title": "5GMM: eDRX, service gap control and enhanced coverage, part 1",
+   "rules": [
+    "FiveG.Nas.edrxWhenAccepted",
+    "FiveG.Nas.edrxOnlyWhenNegotiated",
+    "FiveG.Nas.storedDrxOtherwise",
+    "FiveG.Nas.mayAskEdrx",
+    "FiveG.Nas.noEdrxForEmergency",
+    "FiveG.Nas.mayNegotiateWithEmergency",
+    "FiveG.Nas.negotiatedEdrxOnAccept",
+    "FiveG.Nas.resumesEdrxAfterEmergency"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 88,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEdrx1Subject": {
+   "title": "5GMM: eDRX, service gap control and enhanced coverage, part 2",
+   "rules": [
+    "FiveG.Nas.drxPerGuti",
+    "FiveG.Nas.sgcOnly3gpp",
+    "FiveG.Nas.sgcActiveWithValue",
+    "FiveG.Nas.indicatesSgcSupport",
+    "FiveG.Nas.givesT3447",
+    "FiveG.Nas.storesT3447Value",
+    "FiveG.Nas.sgcRejectsAs539",
+    "FiveG.Nas.startsT3447OnReleaseUe"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 52,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEdrx2Subject": {
+   "title": "5GMM: eDRX, service gap control and enhanced coverage, part 3",
+   "rules": [
+    "FiveG.Nas.networkStartsT3447",
+    "FiveG.Nas.allowsDuringT3447",
+    "FiveG.Nas.t3447KeptWhenConnected",
+    "FiveG.Nas.t3447KeptOnPlmnChange",
+    "FiveG.Nas.amfStopsT3447ToS1",
+    "FiveG.Nas.keepsT3447FromS1",
+    "FiveG.Nas.keepsT3447RunningFromS1",
+    "FiveG.Nas.t3447AfterSwitchOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEdrx3Subject": {
+   "title": "5GMM: eDRX, service gap control and enhanced coverage, part 4",
+   "rules": [
+    "FiveG.Nas.indicatesCeSupport",
+    "FiveG.Nas.indicatesCeOutcome",
+    "FiveG.Nas.noEnhancedCoverageWhenRestricted",
+    "FiveG.Nas.ceTimersAs419",
+    "FiveG.Nas.ceChangeAsksRegistration",
+    "FiveG.Nas.ceChangeUpdatesSmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 49,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEquivalent0Subject": {
+   "title": "5GMM: equivalent networks and abnormal cases, part 1",
+   "rules": [
+    "FiveG.Nas.storesEquivalentPlmnList",
+    "FiveG.Nas.equivalentListAtRegistrationEnd",
+    "FiveG.Nas.keepsEquivalentsAtSwitchOff",
+    "FiveG.Nas.dropsEquivalentList",
+    "FiveG.Nas.dropsSnpnListOnEntryUpdate",
+    "FiveG.Nas.atMost16Equivalents",
+    "FiveG.Nas.maySupportEquivalentSnpns",
+    "FiveG.Nas.storesEquivalentSnpnList"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEquivalent1Subject": {
+   "title": "5GMM: equivalent networks and abnormal cases, part 2",
+   "rules": [
+    "FiveG.Nas.snpnListAtRegistrationEnd",
+    "FiveG.Nas.mayRetransmitAfterFailure",
+    "FiveG.Nas.deletesGutiWhenLost",
+    "FiveG.Nas.shouldResetAfterGutiLoss",
+    "FiveG.Nas.storesStatusAfterGutiLoss"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEstablishment0Subject": {
+   "title": "5GMM: N1 NAS signalling connection, establishment, part 1",
+   "rules": [
+    "FiveG.Nas.asksRrcForInitialMessage",
+    "FiveG.Nas.connectedOnceRrcEstablished",
+    "FiveG.Nas.connectedOnceNon3gppEstablished",
+    "FiveG.Nas.givesCoreNetworkType",
+    "FiveG.Nas.noTemporaryIdentityAfterRequestedRegistration",
+    "FiveG.Nas.guamiForServiceOverNon3gpp",
+    "FiveG.Nas.noTmsiOverNon3gpp",
+    "FiveG.Nas.selectedGuamiOverUntrusted"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 76,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEstablishment1Subject": {
+   "title": "5GMM: N1 NAS signalling connection, establishment, part 2",
+   "rules": [
+    "FiveG.Nas.gutiOverTrusted",
+    "FiveG.Nas.suciOverTrusted",
+    "FiveG.Nas.guamiOverWireline",
+    "FiveG.Nas.noIdentityOverWireline",
+    "FiveG.Nas.mappedGuami",
+    "FiveG.Nas.tmsiInRegistrationArea",
+    "FiveG.Nas.noGuamiInRegistrationArea",
+    "FiveG.Nas.selectedGuamiOutsideArea"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 88,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEstablishment2Subject": {
+   "title": "5GMM: N1 NAS signalling connection, establishment, part 3",
+   "rules": [
+    "FiveG.Nas.noTmsiOutsideArea",
+    "FiveG.Nas.noTemporaryIdentityWithoutGuti",
+    "FiveG.Nas.indicatesIabNode",
+    "FiveG.Nas.givesSelectedNetwork",
+    "FiveG.Nas.choosesInSharedNetwork",
+    "FiveG.Nas.mayGiveNssai",
+    "FiveG.Nas.indicatesOnboarding",
+    "FiveG.Nas.fallbackWithNothingPending"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 111,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmEstablishment3Subject": {
+   "title": "5GMM: N1 NAS signalling connection, establishment, part 4",
+   "rules": [
+    "FiveG.Nas.fallbackWithPendingData",
+    "FiveG.Nas.fallbackWithPendingProcedure",
+    "FiveG.Nas.fallbackWithOtherProcedure",
+    "FiveG.Nas.fallbackOnlyInsideNsAos",
+    "FiveG.Nas.fallbackInNonAllowedArea",
+    "FiveG.Nas.fallbackInNonAllowedAreaWithoutUplinkStatus",
+    "FiveG.Nas.fallbackAsServiceAreaSays"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 70,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmIdentities0Subject": {
+   "title": "5GMM: identities and registration areas, part 1",
+   "rules": [
+    "FiveG.Nas.supiNotImsiIsNai",
+    "FiveG.Nas.onboardingSupiUsed",
+    "FiveG.Nas.supiConcealed",
+    "FiveG.Nas.suciInInitialRegistration",
+    "FiveG.Nas.nullSchemeLeavesSupi",
+    "FiveG.Nas.nullSchemeWhenNeeded",
+    "FiveG.Nas.anonymousSuci",
+    "FiveG.Nas.wagfUsesNullScheme"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmIdentities1Subject": {
+   "title": "5GMM: identities and registration areas, part 2",
+   "rules": [
+    "FiveG.Nas.rgUsesNullSchemeForAun3",
+    "FiveG.Nas.peiPerSubscription",
+    "FiveG.Nas.keepsPeiUntilDeregistered",
+    "FiveG.Nas.peiNotShared",
+    "FiveG.Nas.peiFormats",
+    "FiveG.Nas.imeiForRadioUe",
+    "FiveG.Nas.eui64ForNon3gppUe",
+    "FiveG.Nas.peiInEmergencyRegistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmIdentities2Subject": {
+   "title": "5GMM: identities and registration areas, part 3",
+   "rules": [
+    "FiveG.Nas.permanentMacOfRg",
+    "FiveG.Nas.rgPeiFromMac",
+    "FiveG.Nas.wagfPeiFromMac",
+    "FiveG.Nas.wagfMayUseEui64",
+    "FiveG.Nas.macPeiIncluded",
+    "FiveG.Nas.amfMayAskPei",
+    "FiveG.Nas.twifConvertsNai",
+    "FiveG.Nas.oneGutiForSamePlmn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmIdentities3Subject": {
+   "title": "5GMM: identities and registration areas, part 4",
+   "rules": [
+    "FiveG.Nas.twoGutisForTwoPlmns",
+    "FiveG.Nas.gutiKeptForOtherAccess",
+    "FiveG.Nas.gutiInRegistrationRequest",
+    "FiveG.Nas.newGutiAtRegistration",
+    "FiveG.Nas.shouldRenewAtPeriodic",
+    "FiveG.Nas.mayRenewAnyTime",
+    "FiveG.Nas.takesNewGuti",
+    "FiveG.Nas.oldGutiInvalidOnAcknowledgement"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmIdentities4Subject": {
+   "title": "5GMM: identities and registration areas, part 5",
+   "rules": [
+    "FiveG.Nas.taiListOfTheAccess",
+    "FiveG.Nas.noMixedNbN1List",
+    "FiveG.Nas.taiListNotEmpty",
+    "FiveG.Nas.mayLeaveOutSameList",
+    "FiveG.Nas.mayReallocateTaiList",
+    "FiveG.Nas.taiListStaysValid",
+    "FiveG.Nas.taiListDeletedWhenDeregistered",
+    "FiveG.Nas.lastTaiIncluded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmIdentities5Subject": {
+   "title": "5GMM: identities and registration areas, part 6",
+   "rules": [
+    "FiveG.Nas.lastTaiStored"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmInactive0Subject": {
+   "title": "5GMM: RRC inactive indication, suspend and resume, part 1",
+   "rules": [
+    "FiveG.Nas.noInactiveInNbN1",
+    "FiveG.Nas.inactiveWhenSuspended",
+    "FiveG.Nas.restartsEcallTimersWhenInactive",
+    "FiveG.Nas.staysInactiveWhenSuspendedAgain",
+    "FiveG.Nas.restrictionsAsInIdle",
+    "FiveG.Nas.asksConnectedWhenTriggered",
+    "FiveG.Nas.noConnectedOutsideSlice",
+    "FiveG.Nas.idleForRcuRegistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 25,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmInactive1Subject": {
+   "title": "5GMM: RRC inactive indication, suspend and resume, part 2",
+   "rules": [
+    "FiveG.Nas.connectedAgainFromInactive",
+    "FiveG.Nas.idleOnOtherPlmn",
+    "FiveG.Nas.notIdleOnEquivalent",
+    "FiveG.Nas.idleOnRefresh",
+    "FiveG.Nas.inactiveFallbackNothingPending",
+    "FiveG.Nas.inactiveFallbackForProcedure",
+    "FiveG.Nas.inactiveFallbackForOther",
+    "FiveG.Nas.inactiveFallbackWithData"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 49,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmInactive2Subject": {
+   "title": "5GMM: RRC inactive indication, suspend and resume, part 3",
+   "rules": [
+    "FiveG.Nas.inactiveFallbackAsServiceAreaSays",
+    "FiveG.Nas.resumeFailureWhileBarred",
+    "FiveG.Nas.resumeFailureRecovers",
+    "FiveG.Nas.idleWhenRrcIdle",
+    "FiveG.Nas.idleAndUpdateOnOtherRat",
+    "FiveG.Nas.recoversAfterLimitedService",
+    "FiveG.Nas.mayRejectRanPaging",
+    "FiveG.Nas.idleOnAmfPaging"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmInactive3Subject": {
+   "title": "5GMM: RRC inactive indication, suspend and resume, part 4",
+   "rules": [
+    "FiveG.Nas.connectsOnTimingChange",
+    "FiveG.Nas.suspendsOnIdleIndication",
+    "FiveG.Nas.suspendKeepsConnection",
+    "FiveG.Nas.rcuRegistrationDropsSuspend",
+    "FiveG.Nas.connectedWhenResumed",
+    "FiveG.Nas.bareServiceNotSent",
+    "FiveG.Nas.fallbackAtResume",
+    "FiveG.Nas.resumeFailureWithSuspend"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 18,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmInactive4Subject": {
+   "title": "5GMM: RRC inactive indication, suspend and resume, part 5",
+   "rules": [
+    "FiveG.Nas.networkConnectedOnResume"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmLists0Subject": {
+   "title": "5GMM: emergency numbers and forbidden lists, part 1",
+   "rules": [
+    "FiveG.Nas.mayGiveEmergencyLists",
+    "FiveG.Nas.snpnExtendedOnlyPlmn",
+    "FiveG.Nas.storesEmergencyLists",
+    "FiveG.Nas.emergencyListValidity",
+    "FiveG.Nas.keepsListsWhenAbsent",
+    "FiveG.Nas.dropsListsAtSwitchOff",
+    "FiveG.Nas.storesTenAndTwentyNumbers",
+    "FiveG.Nas.ignoresNon3gppLists"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 61,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmLists1Subject": {
+   "title": "5GMM: emergency numbers and forbidden lists, part 2",
+   "rules": [
+    "FiveG.Nas.storesNon3gppListsInCountry",
+    "FiveG.Nas.replacesPlmnOnlyList",
+    "FiveG.Nas.keepsForbiddenTaLists",
+    "FiveG.Nas.erasesForbiddenTaLists",
+    "FiveG.Nas.allowedTaLeavesForbidden",
+    "FiveG.Nas.validityMetLeavesForbidden",
+    "FiveG.Nas.emergencyKeepsForbidden",
+    "FiveG.Nas.emergencyKeepsForbiddenOnValidity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmLists2Subject": {
+   "title": "5GMM: emergency numbers and forbidden lists, part 3",
+   "rules": [
+    "FiveG.Nas.updatesForbiddenOnCause",
+    "FiveG.Nas.storesOwnForbiddenTais",
+    "FiveG.Nas.ignoresOtherForbiddenTais",
+    "FiveG.Nas.mayLeaveForbiddenOnEpsBearer",
+    "FiveG.Nas.forbiddenListsFull",
+    "FiveG.Nas.forbiddenPlmnListsPerAccess",
+    "FiveG.Nas.forbiddenPlmnsKeptInSnpnMode"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmRelease0Subject": {
+   "title": "5GMM: N1 NAS signalling connection, release, part 1",
+   "rules": [
+    "FiveG.Nas.idleWhenAsReleased",
+    "FiveG.Nas.restartsEcallTimers",
+    "FiveG.Nas.t3540AfterCause",
+    "FiveG.Nas.t3540MayAfterCause3or6",
+    "FiveG.Nas.t3540MayAfterAuthenticationReject",
+    "FiveG.Nas.t3540AfterServiceReject",
+    "FiveG.Nas.t3540AfterRegistrationAccept",
+    "FiveG.Nas.t3540MayAfterUnavailability"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmRelease1Subject": {
+   "title": "5GMM: N1 NAS signalling connection, release, part 2",
+   "rules": [
+    "FiveG.Nas.t3540AfterRegistrationReject",
+    "FiveG.Nas.t3540AfterRegistrationAsked",
+    "FiveG.Nas.t3540AfterServiceAccept",
+    "FiveG.Nas.t3540MayAfterNoMoreData",
+    "FiveG.Nas.t3540MayAfterLastData",
+    "FiveG.Nas.t3540AfterCagRefusal",
+    "FiveG.Nas.t3540AfterCause22",
+    "FiveG.Nas.t3540AfterDeregistrationAccept"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmRelease2Subject": {
+   "title": "5GMM: N1 NAS signalling connection, release, part 3",
+   "rules": [
+    "FiveG.Nas.t3540AfterReregistrationAsked",
+    "FiveG.Nas.t3540Expiry",
+    "FiveG.Nas.t3540StopsForEmergency",
+    "FiveG.Nas.t3540MayStopAfterServiceReject",
+    "FiveG.Nas.t3540MayStopForIms",
+    "FiveG.Nas.t3540StopsWithUserPlane",
+    "FiveG.Nas.t3540MaySendWithUserPlane",
+    "FiveG.Nas.t3540StopsForDeregistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmRelease3Subject": {
+   "title": "5GMM: N1 NAS signalling connection, release, part 4",
+   "rules": [
+    "FiveG.Nas.t3540StopsForCommon",
+    "FiveG.Nas.t3540WaitsForOtherServices",
+    "FiveG.Nas.t3540StopsForDlTransport",
+    "FiveG.Nas.t3540MaySignalAfterDlTransport",
+    "FiveG.Nas.t3540StopsForNotification",
+    "FiveG.Nas.t3540StopsForUpdate",
+    "FiveG.Nas.t3540StopsWhenReleased",
+    "FiveG.Nas.t3540StopsForSignalling"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmRelease4Subject": {
+   "title": "5GMM: N1 NAS signalling connection, release, part 5",
+   "rules": [
+    "FiveG.Nas.t3540NoCiotData",
+    "FiveG.Nas.t3540MayStopForException",
+    "FiveG.Nas.mayReleaseWhenFollowOnUnusable",
+    "FiveG.Nas.mayReleaseInPlmnSearch",
+    "FiveG.Nas.releasesAfterUnavailableDeregistration",
+    "FiveG.Nas.releasesAfterUnavailableRegistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea0Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 1",
+   "rules": [
+    "FiveG.Nas.serviceAreaNotOverNon3gpp",
+    "FiveG.Nas.mayConveyHpase",
+    "FiveG.Nas.oneKindOfArea",
+    "FiveG.Nas.allAllowedWithoutList",
+    "FiveG.Nas.storesAllowedArea",
+    "FiveG.Nas.storesNonAllowedArea",
+    "FiveG.Nas.normalServiceInsideArea",
+    "FiveG.Nas.nonAllowedServiceOutsideArea"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 52,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea1Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 2",
+   "rules": [
+    "FiveG.Nas.noUplinkStatusInRestrictedUpdate",
+    "FiveG.Nas.noFollowOnInRestrictedUpdate",
+    "FiveG.Nas.noServiceWhenIdleRestricted",
+    "FiveG.Nas.noServiceWhenConnectedRestricted",
+    "FiveG.Nas.noUplinkStatusInRestrictedService",
+    "FiveG.Nas.uplinkOnlyForEmergencySession",
+    "FiveG.Nas.allowedStatusWhenRestricted",
+    "FiveG.Nas.noSmWhenRestricted"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea2Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 3",
+   "rules": [
+    "FiveG.Nas.transportWhenRestricted",
+    "FiveG.Nas.erasesAreaLists",
+    "FiveG.Nas.forbiddenLeavesAreaLists",
+    "FiveG.Nas.enforcesAfterCause28",
+    "FiveG.Nas.wirelineNoUplinkStatus",
+    "FiveG.Nas.wirelineNoService",
+    "FiveG.Nas.wirelineNoSm",
+    "FiveG.Nas.rgStopsEnforcing"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea3Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 4",
+   "rules": [
+    "FiveG.Nas.wagfStopsEnforcing",
+    "FiveG.Nas.noMicoRequestWhenExcluded",
+    "FiveG.Nas.mayAskActiveTime",
+    "FiveG.Nas.micoOnlyWhenGiven",
+    "FiveG.Nas.activeTimeWhenAccepted",
+    "FiveG.Nas.mayGiveAllPlmnArea",
+    "FiveG.Nas.shouldNotMixActiveTime",
+    "FiveG.Nas.weighsRequestedT3512"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 129,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea4Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 5",
+   "rules": [
+    "FiveG.Nas.amfStartsActiveTimer",
+    "FiveG.Nas.amfStopsActiveTimer",
+    "FiveG.Nas.mayActivateMicoInIdle",
+    "FiveG.Nas.startsT3324InIdle",
+    "FiveG.Nas.mayActivateMicoAtT3324",
+    "FiveG.Nas.stopsT3324WhenConnected",
+    "FiveG.Nas.micoStopsTimers",
+    "FiveG.Nas.micoKeepsListedTimers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea5Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 6",
+   "rules": [
+    "FiveG.Nas.mayLeaveMicoForMbs",
+    "FiveG.Nas.mayActAfterMico",
+    "FiveG.Nas.emergencyDisablesMico",
+    "FiveG.Nas.emergencyStopsT3512",
+    "FiveG.Nas.emergencyStopsStrictTimer",
+    "FiveG.Nas.micoStaysOffUntilAccepted",
+    "FiveG.Nas.shouldWaitAfterEmergency",
+    "FiveG.Nas.strictTimerAfterRegistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 24,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmServiceArea6Subject": {
+   "title": "5GMM: service area restrictions and MICO mode, part 7",
+   "rules": [
+    "FiveG.Nas.strictTimerKept",
+    "FiveG.Nas.strictTimerExpiry",
+    "FiveG.Nas.s1DisablesMico",
+    "FiveG.Nas.mayRenegotiateMico",
+    "FiveG.Nas.mayLeaveMico"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 19,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmTimers0Subject": {
+   "title": "5GMM: periodic and de-registration timers, part 1",
+   "rules": [
+    "FiveG.Nas.amfStartsNon3gppImplicit",
+    "FiveG.Nas.ueStartsNon3gppTimer",
+    "FiveG.Nas.stopsNon3gppTimer",
+    "FiveG.Nas.stopsNon3gppTimerOnConnection",
+    "FiveG.Nas.non3gppImplicitLonger",
+    "FiveG.Nas.appliesT3512",
+    "FiveG.Nas.noPeriodicWhenDeactivated",
+    "FiveG.Nas.t3512StartsInIdle"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmTimers1Subject": {
+   "title": "5GMM: periodic and de-registration timers, part 2",
+   "rules": [
+    "FiveG.Nas.t3512StopsOutOfIdle",
+    "FiveG.Nas.strictT3512AfterRegistration",
+    "FiveG.Nas.strictT3512Kept",
+    "FiveG.Nas.strictT3512KeptWhenConnected",
+    "FiveG.Nas.t3512Expiry",
+    "FiveG.Nas.noPeriodicForEmergency",
+    "FiveG.Nas.mayReregisterAfterEmergency",
+    "FiveG.Nas.reachableTimerValue"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmTimers2Subject": {
+   "title": "5GMM: periodic and de-registration timers, part 3",
+   "rules": [
+    "FiveG.Nas.reachableTimerOnRelease",
+    "FiveG.Nas.timersStopOnConnection",
+    "FiveG.Nas.non3gppImplicitStops",
+    "FiveG.Nas.reachableExpiry",
+    "FiveG.Nas.implicitTimerWithMico",
+    "FiveG.Nas.implicitExpiry",
+    "FiveG.Nas.non3gppImplicitExpiry",
+    "FiveG.Nas.non3gppDeregExpiry"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmTimers3Subject": {
+   "title": "5GMM: periodic and de-registration timers, part 4",
+   "rules": [
+    "FiveG.Nas.timersCoverT3346",
+    "FiveG.Nas.deregTimerCoversT3346",
+    "FiveG.Nas.appliesT3502",
+    "FiveG.Nas.defaultT3502",
+    "FiveG.Nas.defaultT3502Otherwise"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmUnprotected0Subject": {
+   "title": "5GMM: reject messages without integrity protection, part 1",
+   "rules": [
+    "FiveG.Nas.maintainsPlmnCounters",
+    "FiveG.Nas.maintainsSnpnEntryCounters",
+    "FiveG.Nas.erasesCountersWhenUiccRemoved",
+    "FiveG.Nas.countersSurviveMico",
+    "FiveG.Nas.unprotectedStopsTimersPlmn",
+    "FiveG.Nas.unprotectedStopsTimersSnpn",
+    "FiveG.Nas.unprotectedForbidsTaOtherAccess",
+    "FiveG.Nas.mayTryOtherAccessPointNon3gpp"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 63,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmUnprotected1Subject": {
+   "title": "5GMM: reject messages without integrity protection, part 2",
+   "rules": [
+    "FiveG.Nas.unprotectedInvalidates3gpp",
+    "FiveG.Nas.unprotectedInvalidatesNon3gpp",
+    "FiveG.Nas.mayTryOtherAccessAfterInvalid",
+    "FiveG.Nas.unprotectedOtherwiseAs551",
+    "FiveG.Nas.unprotectedAs551ForOthers",
+    "FiveG.Nas.mayTryOtherAccessForArea",
+    "FiveG.Nas.unprotectedInHome",
+    "FiveG.Nas.mayTryOtherAccessInHome"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 108,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmUnprotected2Subject": {
+   "title": "5GMM: reject messages without integrity protection, part 3",
+   "rules": [
+    "FiveG.Nas.countsRejectsAway",
+    "FiveG.Nas.countsN1Rejects",
+    "FiveG.Nas.mayDiscardCause31Or62",
+    "FiveG.Nas.shouldForbidForCause31Or62",
+    "FiveG.Nas.storesStatusForCause31Or62",
+    "FiveG.Nas.countsDisasterRejects",
+    "FiveG.Nas.t3247ExpiryPlmn",
+    "FiveG.Nas.t3247ExpirySnpn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 88,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mmUnprotected3Subject": {
+   "title": "5GMM: reject messages without integrity protection, part 4",
+   "rules": [
+    "FiveG.Nas.clearsForbiddenAtSwitchOff",
+    "FiveG.Nas.shouldClearForbiddenOnUsimRemoval",
+    "FiveG.Nas.resetsCounterWhenPlmnAllowed",
+    "FiveG.Nas.clearsSnpnsOnEntryUpdate"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mr1Subject": {
+   "title": "5GSM: the network-requested modification rejected or abnormal, part 1",
+   "rules": [
+    "FiveG.Nas.rejectsModification",
+    "FiveG.Nas.insufficientResourcesCause"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 121,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mr2Subject": {
+   "title": "5GSM: the network-requested modification rejected or abnormal, part 2",
+   "rules": [
+    "FiveG.Nas.answersSemanticQosErrors"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 61,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mr3Subject": {
+   "title": "5GSM: the network-requested modification rejected or abnormal, part 3",
+   "rules": [
+    "FiveG.Nas.answersSyntacticQosErrors"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 61,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mr4Subject": {
+   "title": "5GSM: the network-requested modification rejected or abnormal, part 4",
+   "rules": [
+    "FiveG.Nas.answersFilterErrors",
+    "FiveG.Nas.discardsOtherIesAtRejection",
+    "FiveG.Nas.ownModificationYields",
+    "FiveG.Nas.endsAtCommandReject",
+    "FiveG.Nas.mayKeepOrReleaseAfterT3591",
+    "FiveG.Nas.ignoresModificationRequest",
+    "FiveG.Nas.abortsUnforwardedCommand",
+    "FiveG.Nas.mayRetryAfterHandover"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 202,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.mr5Subject": {
+   "title": "5GSM: the network-requested modification rejected or abnormal, part 5",
+   "rules": [
+    "FiveG.Nas.noRetryWithoutHandover",
+    "FiveG.Nas.userPlaneWinsOverModification",
+    "FiveG.Nas.noUserPlaneDuringRelease",
+    "FiveG.Nas.establishmentWinsOverModification"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 13,
    "open": [],
    "conflicts": []
   },
@@ -2038,6 +3404,98 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 118,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.re1Subject": {
+   "title": "5GSM: the network-requested release, part 1",
+   "rules": [
+    "FiveG.Nas.givesReleaseCause",
+    "FiveG.Nas.asksReactivationAtRelease",
+    "FiveG.Nas.noAccessTypeForRequest",
+    "FiveG.Nas.removesFromMbsAtRelease",
+    "FiveG.Nas.mayReactivateAfterCiotMove",
+    "FiveG.Nas.ladnReleaseCause",
+    "FiveG.Nas.mayGiveReleaseBackOff"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 56,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.re2Subject": {
+   "title": "5GSM: the network-requested release, part 2",
+   "rules": [
+    "FiveG.Nas.noReleaseBackOffForPriority",
+    "FiveG.Nas.shouldGiveBackOffFor29",
+    "FiveG.Nas.releasesForUuaa",
+    "FiveG.Nas.givesUuaaRevocation",
+    "FiveG.Nas.sendsReleaseCommand",
+    "FiveG.Nas.noSkipIndicationOtherwise"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 45,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.re3Subject": {
+   "title": "5GSM: the network-requested release, part 3",
+   "rules": [
+    "FiveG.Nas.releasesAtCommand",
+    "FiveG.Nas.releasesOnOtherAccessAnyway",
+    "FiveG.Nas.leavesMbsAtRelease",
+    "FiveG.Nas.startsSliceTimerAtRelease",
+    "FiveG.Nas.shouldReestablishAfterRelease",
+    "FiveG.Nas.bothSlicesAfterRelease",
+    "FiveG.Nas.ignoresBackOffWith39",
+    "FiveG.Nas.ignoresReattemptWith26"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 460,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.re4Subject": {
+   "title": "5GSM: the network-requested release, part 4",
+   "rules": [
+    "FiveG.Nas.takesReleaseBackOff"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 61,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.re5Subject": {
+   "title": "5GSM: the network-requested release, part 5",
+   "rules": [
+    "FiveG.Nas.takesAuthBackOff",
+    "FiveG.Nas.mayAskAgainAfterRelease",
+    "FiveG.Nas.noAuthRetryWhileHeld",
+    "FiveG.Nas.keepsBackOffAcrossChanges",
+    "FiveG.Nas.keepsBackOffWhenDeregistered"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 132,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.re6Subject": {
+   "title": "5GSM: the network-requested release, part 6",
+   "rules": [
+    "FiveG.Nas.restartsBackOffAfterSwitchOn",
+    "FiveG.Nas.passesUuaaRevocationUp",
+    "FiveG.Nas.endsReleaseAtSmf",
+    "FiveG.Nas.endsReleaseAtSkip",
+    "FiveG.Nas.releaseRequestDuringRelease"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 80,
    "open": [],
    "conflicts": []
   },
@@ -3012,7 +4470,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 20,
+   "pairs": 22,
    "open": [],
    "conflicts": []
   },
@@ -3084,7 +4542,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 22,
+   "pairs": 24,
    "open": [],
    "conflicts": []
   },
@@ -3123,7 +4581,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 67,
+   "pairs": 73,
    "open": [],
    "conflicts": []
   },
@@ -3143,7 +4601,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 82,
+   "pairs": 83,
    "open": [],
    "conflicts": []
   },
@@ -3703,6 +5161,39 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 28,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.sr1Subject": {
+   "title": "5GSM: status, ePCO and remote UE report, part 1",
+   "rules": [
+    "FiveG.Nas.ueTakesStatus",
+    "FiveG.Nas.ueQuietAtOtherStatus",
+    "FiveG.Nas.smfTakesStatus",
+    "FiveG.Nas.pcoInEpco",
+    "FiveG.Nas.noReportWhileHeld"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.sr2Subject": {
+   "title": "5GSM: status, ePCO and remote UE report, part 2",
+   "rules": [
+    "FiveG.Nas.buildsRemoteReport",
+    "FiveG.Nas.answersRemoteReport",
+    "FiveG.Nas.endsRemoteReport",
+    "FiveG.Nas.repeatsRemoteReport",
+    "FiveG.Nas.reportYieldsToRelease",
+    "FiveG.Nas.mayResendAfterCut",
+    "FiveG.Nas.smfReportYieldsToRelease",
+    "FiveG.Nas.smfAnswersInactiveReport"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 149,
    "open": [],
    "conflicts": []
   },
@@ -4301,7 +5792,8 @@
     "FiveG.NetworkSelection.timerShouldNotBeRestarted",
     "FiveG.NetworkSelection.listsKept",
     "FiveG.NetworkSelection.listsShouldBeKept",
-    "FiveG.NetworkSelection.optionsOfTheLists"
+    "FiveG.NetworkSelection.optionsOfTheLists",
+    "FiveG.NetworkSelection.capabilityEntryHasItsReason"
    ],
    "level": "no conflict",
    "captures": [],
@@ -4461,11 +5953,12 @@
     "FiveG.NetworkSelection.placeIsListed",
     "FiveG.NetworkSelection.placeEntryContent",
     "FiveG.NetworkSelection.placeEntryEnds",
-    "FiveG.NetworkSelection.placeEntryMayEnd"
+    "FiveG.NetworkSelection.placeEntryMayEnd",
+    "FiveG.NetworkSelection.placeOnlyAfterReject"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -4707,7 +6200,8 @@
     "FiveG.NetworkSelection.noDisasterRoamingWhenDisabled",
     "FiveG.NetworkSelection.mintNotInSnpns",
     "FiveG.NetworkSelection.closedCellsForDisaster",
-    "FiveG.NetworkSelection.epsServiceForNationalRoaming"
+    "FiveG.NetworkSelection.epsServiceForNationalRoaming",
+    "FiveG.NetworkSelection.disasterListKeepsItsProvider"
    ],
    "level": "no conflict",
    "captures": [],
@@ -6396,6 +7890,7 @@
     "FiveG.NrIdle.relayDiscoveryAllowed",
     "FiveG.NrIdle.relayDiscoversInCoverage",
     "FiveG.NrIdle.remoteUeMayUseItsRelay",
+    "FiveG.NrIdle.onlyRemoteUeSkipsCellSelection",
     "FiveG.NrIdle.sidelinkInLimitedService",
     "FiveG.NrIdle.micoMayStopAs",
     "FiveG.NrIdle.micoKeeps",
@@ -6500,11 +7995,12 @@
     "FiveG.NrIdle.cagSearchWithinCriteria",
     "FiveG.NrIdle.rederivesPriority",
     "FiveG.NrIdle.rederivedUntilNews",
-    "FiveG.NrIdle.criteriaCheckedAgain"
+    "FiveG.NrIdle.criteriaCheckedAgain",
+    "FiveG.NrIdle.excludedCellsStayOut"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -6589,11 +8085,12 @@
    "title": "38.304: tasks of NAS and AS in idle and inactive mode",
    "rules": [
     "FiveG.NrIdle.layersDoTheirTasks",
-    "FiveG.NrIdle.tasksStayInTheirLayer"
+    "FiveG.NrIdle.tasksStayInTheirLayer",
+    "FiveG.NrIdle.tasksStayInTheirMode"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -6688,7 +8185,6 @@
     "FiveG.NrPdcp.decompressesForCell",
     "FiveG.NrPdcp.profilesSupported",
     "FiveG.NrPdcp.sameChannelParameters",
-    "FiveG.NrPdcp.targetStaysInIr",
     "FiveG.NrPdcp.rohcFeedbackSubmitted",
     "FiveG.NrPdcp.shortDrbFormat",
     "FiveG.NrPdcp.dataReservedBitsZero",
@@ -6883,6 +8379,7 @@
     "FiveG.NrPdcp.drbDeactivated",
     "FiveG.NrPdcp.linksDeactivated",
     "FiveG.NrPdcp.allLinksDeactivated",
+    "FiveG.NrPdcp.linksOffKeepsDrbOff",
     "FiveG.NrPdcp.duplicationUnchanged",
     "FiveG.NrPdcp.confirmedDiscardsDuplicates",
     "FiveG.NrPdcp.confirmerNotTold",
@@ -6892,7 +8389,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 452,
+   "pairs": 459,
    "open": [],
    "conflicts": []
   },
@@ -6910,8 +8407,6 @@
     "FiveG.NrPdcp.sameChannelParameters",
     "FiveG.NrPdcp.ehcReservesCid",
     "FiveG.NrPdcp.ehcCidWithinMax",
-    "FiveG.NrPdcp.rohcNewFlow",
-    "FiveG.NrPdcp.ehcNewFlow",
     "FiveG.NrPdcp.ehcFeedbackSubmitted",
     "FiveG.NrPdcp.fullHeaderAnswered",
     "FiveG.NrPdcp.ehcFeedbackForContext",
@@ -6955,7 +8450,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 273,
+   "pairs": 272,
    "open": [],
    "conflicts": []
   },
@@ -7021,7 +8516,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 216,
+   "pairs": 215,
    "open": [],
    "conflicts": []
   },
@@ -7070,7 +8565,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 344,
+   "pairs": 346,
    "open": [],
    "conflicts": []
   },
@@ -7365,6 +8860,7 @@
     "FiveG.NrPdcp.sduSize",
     "FiveG.NrPdcp.deliversOnlyWithReason",
     "FiveG.NrPdcp.carriesGivenSdu",
+    "FiveG.NrPdcp.plainDataIsSdu",
     "FiveG.NrPdcp.newPduHasNextSn",
     "FiveG.NrPdcp.resubmitsBeforeNew",
     "FiveG.NrPdcp.waitingGoInOrder",
@@ -7379,7 +8875,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 477,
+   "pairs": 474,
    "open": [],
    "conflicts": []
   },
@@ -7402,7 +8898,6 @@
     "FiveG.NrPdcp.variableIn32Bits",
     "FiveG.NrPdcp.rxNextFromFirstPdu",
     "FiveG.NrPdcp.rxDelivFromFirstPdu",
-    "FiveG.NrPdcp.rxDelivIsPositive",
     "FiveG.NrPdcp.establishes",
     "FiveG.NrPdcp.sduSize",
     "FiveG.NrPdcp.storesTheOthers",
@@ -7425,7 +8920,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 320,
+   "pairs": 317,
    "open": [],
    "conflicts": []
   },
@@ -7685,10 +9180,14 @@
     "FiveG.NrRlc.pollResetsPdus",
     "FiveG.NrRlc.pollResetsBytes",
     "FiveG.NrRlc.pollRecordsSn",
+    "FiveG.NrRlc.pollSnOnlyWithPoll",
+    "FiveG.NrRlc.repeatKeepsPduCount",
+    "FiveG.NrRlc.repeatKeepsByteCount",
     "FiveG.NrRlc.pollStartsTimer",
     "FiveG.NrRlc.pollRestartsTimer",
     "FiveG.NrRlc.stopsPollRetransmit",
     "FiveG.NrRlc.pollExpiryConsiders",
+    "FiveG.NrRlc.pollExpiryLeavesStopped",
     "FiveG.NrRlc.pollExpiryPolls",
     "FiveG.NrRlc.timersOfEntities",
     "FiveG.NrRlc.timersStartOnOccasion",
@@ -7696,7 +9195,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 109,
+   "pairs": 114,
    "open": [],
    "conflicts": []
   },
@@ -10326,11 +11825,12 @@
     "FiveG.Sbi.previousNfMayBeNamed",
     "FiveG.Sbi.idempotencyKeyMayBeAUuid",
     "FiveG.Sbi.requestInfoMayBeUsed",
-    "FiveG.Sbi.seppEvaluatesThePurpose"
+    "FiveG.Sbi.seppEvaluatesThePurpose",
+    "FiveG.Sbi.seppEvaluatesAReceivedPurpose"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 35,
+   "pairs": 36,
    "open": [],
    "conflicts": []
   },
@@ -10589,6 +12089,17 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Sbi.snpnDiscoverySubject": {
+   "title": "5G services: discovery headers of a requester or a target in an SNPN",
+   "rules": [
+    "FiveG.Sbi.snpnFactorsAreThere"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -10871,8 +12382,36 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 14717,
+ "pairs": 18771,
  "skipped": [
+  [
+   "5G-RG",
+   "UE",
+   43,
+   "FiveG.Nas.anonymousSuci",
+   "FiveG.Nas.rgUsesNullSchemeForAun3"
+  ],
+  [
+   "5G-RG",
+   "W-AGF",
+   3,
+   "FiveG.Nas.rgUsesNullSchemeForAun3",
+   "FiveG.Nas.wagfUsesNullScheme"
+  ],
+  [
+   "5G-RG, W-AGF",
+   "AMF",
+   25,
+   "FiveG.Nas.activeTimeWhenAccepted",
+   "FiveG.Nas.macPeiIncluded"
+  ],
+  [
+   "5G-RG, W-AGF",
+   "UE",
+   9,
+   "FiveG.Nas.gutiInRegistrationRequest",
+   "FiveG.Nas.macPeiIncluded"
+  ],
   [
    "AIMLE client",
    "source AIMLE client",
@@ -10953,14 +12492,14 @@
   [
    "AMF",
    "SMF",
-   18,
-   "FiveG.Ngap.amfIgnoresInterfaceIes",
-   "FiveG.Ngap.smfMayUseIes"
+   27,
+   "FiveG.Nas.amfMayStartDnnCongestion",
+   "FiveG.Nas.mayStartDnnCongestion"
   ],
   [
    "AMF",
    "UE",
-   31,
+   151,
    "FiveG.Nas.amfProcessesDespiteMac",
    "FiveG.Nas.failedCommandAsIn"
   ],
@@ -11114,9 +12653,9 @@
   [
    "NF service consumer, NF service producer",
    "SEPP",
-   1,
+   2,
    "FiveG.Sbi.requestInfoMayBeUsed",
-   "FiveG.Sbi.seppEvaluatesThePurpose"
+   "FiveG.Sbi.seppEvaluatesAReceivedPurpose"
   ],
   [
    "NF service consumer, NF service producer, SCP",
@@ -11205,7 +12744,7 @@
   [
    "SMF",
    "UE",
-   20,
+   22,
    "FiveG.Nas.controlPlaneOnlyToSession",
    "FiveG.Nas.determinesAlwaysOnAtN1"
   ],
@@ -11218,24 +12757,17 @@
   ],
   [
    "UE",
+   "W-AGF",
+   11,
+   "FiveG.Nas.anonymousSuci",
+   "FiveG.Nas.wagfUsesNullScheme"
+  ],
+  [
+   "UE",
    "ePDG",
    1,
    "FiveG.Nas.epdgConnectionGetsId",
    "FiveG.Nas.epdgConnectionGetsSlice"
-  ],
-  [
-   "UE",
-   "receiving PDCP entity",
-   3,
-   "FiveG.NrPdcp.rxDelivAsConfigured",
-   "FiveG.NrPdcp.rxDelivIsPositive"
-  ],
-  [
-   "UE",
-   "receiving PDCP entity, transmitting PDCP entity",
-   1,
-   "FiveG.NrPdcp.continuedVariables",
-   "FiveG.NrPdcp.rxDelivIsPositive"
   ],
   [
    "UE, transmitting PDCP entity",

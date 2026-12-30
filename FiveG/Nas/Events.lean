@@ -56,7 +56,8 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 
 An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
 The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7), and the primary authentication (5.4.1), with nodes for its EAP servers, and the NAS transport (5.4.5, 8.2.10, 8.2.11).
-The general part of session management (6.1, 6.2) has its own file, `FiveG/Nas/Session/Vocabulary.lean`, which imports this one and only adds to it: what comes to the 5GSM entity, what it does, the PDU session and PDN connection facts, and the coordination with ESM; its header says how to write them, for the procedures of 6.3 to 6.6 too. -/
+The general part of session management (6.1, 6.2) has its own file, `FiveG/Nas/Session/Vocabulary.lean`, which imports this one and only adds to it: what comes to the 5GSM entity, what it does, the PDU session and PDN connection facts, and the coordination with ESM; its header says how to write them, for the procedures of 6.3 to 6.6 too.
+The general part of mobility management (5.3) has its own file too, `FiveG/Nas/Mobility/Vocabulary.lean`, which imports the session vocabulary and only adds to it: what comes to the 5GMM entity (`mmCause`), what it does (`mmDeed`), and the facts of 5.3, each set before the cause; its header says how to write them. -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -283,7 +284,7 @@ def hasCagEntry := fact "in possession of a CAG information list entry for the c
 def hasUpdatedCagEntry := fact "left with a CAG information list entry for the current PLMN"
 /-- The UE has a stored "CAG information list". -/
 def hasCagList := fact "in possession of a CAG information list"
-/-- This entry contains an "indication that the UE is only allowed to access 5GS via CAG cells". Say it as it is once the list is updated. -/
+/-- This entry has an "indication that the UE is only allowed to access 5GS via CAG cells". Say it as it is once the list is updated. -/
 def onlyViaCag := fact "only allowed to access 5GS via CAG cells"
 /-- One or more CAG-IDs are authorized based on the "allowed CAG list" for the current PLMN, once it is updated. -/
 def someCagAuthorized := fact "authorized for one or more CAG-IDs of the current PLMN"
@@ -393,7 +394,7 @@ def uuaaRevocation := "UUAA revocation"
 def aerialSubscription := "change of the aerial UE subscription"
 /-- A disaster condition no longer applies in the current location of the UE. -/
 def disasterOver := "end of the disaster condition"
-/-- All the TAIs received from the satellite NG-RAN are forbidden for roaming or for regional provision of service. -/
+/-- Every TAI that the satellite NG-RAN gave is forbidden, for roaming or for regional provision of service. -/
 def satelliteTaisForbidden := "all TAIs of the satellite NG-RAN forbidden"
 def iabNotAuthorized := "IAB-node operation not authorized"
 /-- The UE is no longer allowed to operate as MBSR; it becomes allowed. -/
@@ -523,7 +524,7 @@ def aun3Contexts := "contexts of the AUN3 devices behind the 5G-RG"
 def radioCapability := "UE radio capability information or UE radio capability ID"
 
 def stores (item : String) : Act := { verb := "stores", name := item }
-/-- The UE stores the current TAI in a list; "of the SNPN": for the current SNPN and the selected entry of the "list of subscriber data" or the selected PLMN subscription; "with GINs": along with the GINs broadcast by the SNPN, if any. -/
+/-- The UE stores the current TAI in a list; "of the SNPN": for the current SNPN and the selected PLMN subscription or the selected entry of the "list of subscriber data"; "with GINs": along with the GINs broadcast by the SNPN, if any. -/
 def currentTaiRoaming := "current TAI in 5GS forbidden tracking areas for roaming"
 def currentTaiRegional := "current TAI in 5GS forbidden tracking areas for regional provision of service"
 def currentTaiRoamingSnpn := "current TAI in 5GS forbidden tracking areas for roaming, of the SNPN"
@@ -572,7 +573,7 @@ def revalidates (item : String) : Act := { verb := "considers as valid again", n
 def usimFor5gs := "USIM for 5GS services"
 def usimForNonEps := "USIM for non-EPS services"
 def usimForSnpn := "USIM for the current SNPN"
-/-- The selected entry of the "list of subscriber data" with the SNPN identity of the current SNPN; the selected entry, for 3GPP access. -/
+/-- The selected entry of the "list of subscriber data" having the SNPN identity of the current SNPN; the selected entry, for 3GPP access. -/
 def subscriberEntry := "selected entry of the list of subscriber data"
 def subscriberEntryFor3gpp := "selected entry of the list of subscriber data for 3GPP access"
 
@@ -799,7 +800,7 @@ def dataOffChange := fact "to indicate a change of 3GPP PS data off UE status"
 def signallingForDistantLadn := fact "to signal for a PDU session for LADN outside the LADN service area"
 /-- The user data to be sent, CIoT user data via the control plane included, is for a PDU session for LADN while the UE is outside the LADN service area. -/
 def dataForDistantLadn := fact "to send user data for a PDU session for LADN outside the LADN service area"
-/-- The UE is registered in a PLMN or SNPN other than the one where T3525 started. The UE in 5GMM-CONNECTED mode receives mobile terminated signalling, or downlink data over the user plane. -/
+/-- The UE is registered in a PLMN or SNPN other than the one where T3525 started. The UE receives, in 5GMM-CONNECTED mode, mobile terminated signalling, or downlink data over the user plane. -/
 def onNewPlmn := fact "registered in a new PLMN or SNPN since T3525 started"
 def reachedWhileConnected := fact "receiving mobile terminated signalling or downlink data in 5GMM-CONNECTED mode"
 /-- Uplink user data is pending, to be sent via user-plane resources over the access of the request. -/
@@ -1261,7 +1262,7 @@ def acceptsPeips := fact "granted the PEIPS assistance information"
 def acceptsLpWusps := fact "granted the LP-WUSPS assistance information"
 /-- LP-WUS is disabled for the UE; it is enabled when this ceases. -/
 def lpWusDisabled := fact "one with LP-WUS disabled"
-/-- Changes to the allowed NSSAI require the UE to initiate a registration procedure, but the AMF is unable to determine an allowed NSSAI. -/
+/-- The allowed NSSAI changes in a way that calls for a new registration of the UE, and the AMF finds no allowed NSSAI to give. -/
 def allowedUnknown := fact "in need of a registration without an allowed NSSAI determined"
 /-- The subscription information includes the NSSRG information. With `.of` an S-NSSAI: `nssrgValue v`: this is one of its NSSRG values; `defaultSlice`: it is a default S-NSSAI; `subscribedSlice`: it is subscribed; `pendingSlice`: it is in the pending NSSAI. `allSubscribedAllowed`: the UDM indicated that all subscribed S-NSSAIs can be given. -/
 def subscribedNssrg := fact "one whose subscription includes NSSRG information"
@@ -1534,7 +1535,7 @@ def justAuthenticated := fact "just through a primary authentication and key agr
 def contextUsable := fact "able to continue with a valid 5G NAS security context"
 def establishingEmergency := fact "establishing an emergency PDU session"
 def supportsN26 := fact "supporting the N26 interface"
-/-- The UE set the S1 mode bit to "S1 mode supported" in the 5GMM capability IE of its REGISTRATION REQUEST. Read in this message if the AMF receives it with this IE. -/
+/-- In the 5GMM capability IE of its REGISTRATION REQUEST, the UE set the S1 mode bit to "S1 mode supported". Read in this message if the AMF receives it with this IE. -/
 def ueS1Mode := fact "serving a UE that indicated S1 mode supported in its 5GMM capability"
 /-- The request of the UE did not pass the integrity check at the AMF; the AMF cannot decipher its NAS message container IE. -/
 def requestFailedCheck := fact "given an initial NAS message that failed the integrity check"
@@ -2529,7 +2530,7 @@ def storesBothValid : Act := { verb := "stores as annex C says the current nativ
 
 /-! ### Causes: changes in 5GMM-CONNECTED mode -/
 
-/-- The AMF prepares the S1 mode to N1 mode NAS transparent container for an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode; the UE receives the command to perform this change. -/
+/-- The AMF prepares the S1 mode to N1 mode NAS transparent container for an inter-system change from S1 to N1 mode in 5GMM-CONNECTED mode, and the UE receives the command for this change. -/
 def preparesFromS1 : Act := { verb := "prepares an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode" }
 def toldToLeaveS1 : Act := { verb := "receives the command to perform an inter-system change to N1 mode in 5GMM-CONNECTED mode" }
 /-- In 5GMM-CONNECTED mode, the inter-system change from S1 mode to N1 mode fails to complete; the one from N1 mode to S1 mode. -/
@@ -2624,7 +2625,7 @@ def getsInitialMessage : Act := { verb := "receives the initial NAS message of a
 
 /-! ### Causes: secure exchange -/
 
-/-- The UE sends the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode; the AMF receives it and decides which context to take into use. -/
+/-- The UE sends the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode; on receiving it, the AMF decides which context to take into use. -/
 def sendsRequestAfterS1 : Act := { verb := "sends the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode" }
 def getsRequestAfterS1 : Act := { verb := "receives the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode" }
 /-- The AMF has created, by the means that the text allows it, a fresh 5G NAS security context for a UE that sent its REGISTRATION REQUEST unprotected after an inter-system change from S1 mode to N1 mode in 5GMM-IDLE mode. -/

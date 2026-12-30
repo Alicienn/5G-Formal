@@ -1,4 +1,4 @@
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 import FiveG.Nas.SecurityContexts
 import FiveG.Nas.ContextTransfer
 import FiveG.Nas.SecureExchange
@@ -198,7 +198,7 @@ def nasCountScenario : List Event :=
     ++ on getsNasMessage [estimatesHigher] ++ ends)
   ++ story 17000 "UE17" (know [isUe, countAccepted] ++ lack [usesNullIntegrity]
     ++ on getsNasMessage [] [acceptsCount] ++ ends)
-  ++ story 18000 "UE18" (know [isUe, integrityProtected] ++ lack [usesNullIntegrity]
+  ++ story 18000 "UE18" (know [isUe, integrityProtected] ++ lack [usesNullIntegrity, failsIntegrity]
     ++ on getsNasMessage [storesEstimate] ++ ends)
   ++ story 19000 "UE19" (know [isUe, changeInConnected]
     ++ on derivesMapped [zeroesBothCounts] ++ ends)

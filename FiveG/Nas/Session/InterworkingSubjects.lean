@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Interworking
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of the coordination of 5GSM with ESM with the N26 interface, from N1 mode to S1 mode: mapped EPS bearer contexts, EPS bearer contexts made from PDU sessions, what is kept, and what follows the EPS attach or tracking area update; PDN connections made in S1 mode; changes of mapped EPS bearer contexts and QoS flows (24.501 6.1.4.1). -/
 namespace FiveG.Nas

@@ -279,7 +279,7 @@ def contradictoryNssaiFails.watch : Watch contradictoryNssaiFails where
 
 /-! ## Mobility restrictions -/
 
-/-- What an NG-RAN node knows of mobility restrictions after a DOWNLINK NAS TRANSPORT, an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST. `received`: the message has the Mobility Restriction List IE. `stored`: the node had mobility restriction information. `unrestricted`: it considers that no roaming and no access restriction apply to the UE, except for the PNI NPN mobility. `particularArp`: one of the QoS flows includes the particular ARP value of TS 23.501.
+/-- What an NG-RAN node knows of mobility restrictions after a DOWNLINK NAS TRANSPORT, an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST. `received`: the message has the Mobility Restriction List IE. `stored`: the node had mobility restriction information. `unrestricted`: except for the PNI NPN mobility, it considers that no roaming and no access restriction apply to the UE. `particularArp`: one of the QoS flows includes the particular ARP value of TS 23.501.
 From: 38.413 8.3.1.2, 38.413 8.4.2.2, 38.413 8.6.2.2 -/
 structure RestrictionsKnown where
   message : String

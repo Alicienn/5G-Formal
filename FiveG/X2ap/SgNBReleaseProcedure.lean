@@ -483,7 +483,7 @@ abbrev releaseInitiation : Rule ReleaseOpening where
   broken_ok := by decide
 def releaseInitiation.watch : Watch releaseInitiation where read := openings
 
-/-- "Upon reception of the SGNB RELEASE REQUEST message the en-gNB shall stop providing user data to the UE." -/
+/-- Once it has the SGNB RELEASE REQUEST, the en-gNB gives the UE no more user data. -/
 abbrev releaseStopsUserData : Rule Release where
   sources := [⟨"36.423", "8.7.9.2"⟩]
   strength := .must
@@ -496,7 +496,7 @@ abbrev releaseStopsUserData : Rule Release where
   broken_ok := by decide
 def releaseStopsUserData.watch : Watch releaseStopsUserData where read := releases .userData .enGNB
 
-/-- "The SgNB UE X2AP ID IE shall be included if it has been obtained from the en-gNB." -/
+/-- An SgNB UE X2AP ID that the en-gNB has given is in the message. -/
 abbrev releaseIncludesObtainedId : Rule Release where
   sources := [⟨"36.423", "8.7.9.2"⟩]
   strength := .must
@@ -522,7 +522,7 @@ abbrev releaseGivesForwardingEndpoint : Rule Release where
   broken_ok := by decide
 def releaseGivesForwardingEndpoint.watch : Watch releaseGivesForwardingEndpoint where read := releases .configuration .request
 
-/-- The endpoint is there "to indicate that the en-gNB should perform data forwarding of uplink/downlink packets for that E-RAB". -/
+/-- The endpoint tells the en-gNB to forward the data of this E-RAB, in the direction that it is for. -/
 abbrev releaseForwards : Rule Release where
   sources := [⟨"36.423", "8.7.9.2"⟩]
   strength := .should
@@ -548,7 +548,7 @@ abbrev releaseKeepsContext : Rule Release where
   broken_ok := by decide
 def releaseKeepsContext.watch : Watch releaseKeepsContext where read := releases .resources .enGNB
 
-/-- "If the en-gNB confirms the request to release en-gNB resources it shall send the SGNB RELEASE REQUEST ACKNOWLEDGE message to the MeNB." -/
+/-- An en-gNB that agrees to the release answers the MeNB with a SGNB RELEASE REQUEST ACKNOWLEDGE. -/
 abbrev releaseAcknowledged : Rule Release where
   sources := [⟨"36.423", "8.7.9.2"⟩]
   strength := .must
@@ -595,7 +595,7 @@ def acknowledgedIds (es : List Event) : List (Nat × AcknowledgedId) := (around 
   let uses := !(notesOn after s.to "uses the SgNB UE X2AP ID of the acknowledgement" ue).isEmpty || after.any later
   return (((after.find? (·.node == s.to)).map (·.number)).getD s.number, ⟨asked.sgNBId.isSome, a.sgNBId, uses⟩)
 
-/-- "If the MeNB did not include the SgNB UE X2AP ID IE in the SGNB RELEASE REQUEST message, the MeNB shall ignore" it in the acknowledgement. -/
+/-- A MeNB whose SGNB RELEASE REQUEST had no SgNB UE X2AP ID ignores the one in the acknowledgement. -/
 abbrev releaseIgnoresId : Rule AcknowledgedId where
   sources := [⟨"36.423", "8.7.9.2"⟩]
   strength := .must
@@ -621,7 +621,7 @@ abbrev releaseCountsTime : Rule Release where
   broken_ok := by decide
 def releaseCountsTime.watch : Watch releaseCountsTime where read := releases .meNBAfter .meNB
 
-/-- "so that information regarding time since Secondary Node Release may be transferred towards the MME as specified in TS 36.413" -/
+/-- What this is for: the time since the release of the secondary node can reach the MME, as 36.413 describes. -/
 abbrev releaseReportsTime : Rule Release where
   sources := [⟨"36.423", "8.7.9.2"⟩, ⟨"36.413", "9.2.1.143"⟩]
   strength := .may

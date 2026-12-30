@@ -887,7 +887,7 @@ abbrev volumeNotToTarget : Rule VolumeTold where
   broken_ok := by decide +kernel
 def volumeNotToTarget.watch : Watch volumeNotToTarget where read := observe (atOnce Moment.volumesTold)
 
-/-- Once uplink data switching has been requested, the PDCP data volume excluding the PDCP Control PDU for interspersed ROHC feedback associated with the source cell is indicated to the MAC entity associated with the target cell. -/
+/-- Once uplink data switching has been requested, the PDCP data volume is indicated to the MAC entity associated with the target cell, excluding the PDCP Control PDU for interspersed ROHC feedback associated with the source cell. -/
 abbrev volumeToTarget : Rule VolumeTold where
   sources := [⟨"38.323", "5.6"⟩]
   strength := .must

@@ -71,7 +71,7 @@ abbrev marksInactive3gpp : Rule (Step (gets ueRequestName)) where
   broken_ok := by decide +kernel
 def marksInactive3gpp.watch : Watch marksInactive3gpp where read := networkSteps (gets ueRequestName)
 
-/-- When the request is for non-3GPP access, or for both, the UE is marked as inactive in the AMF for 5GS services for non-3GPP access, and the AMF enters 5GMM-DEREGISTERED for non-3GPP access. -/
+/-- When the request is for non-3GPP access, or for both, the AMF marks the UE as inactive for 5GS services for non-3GPP access and enters 5GMM-DEREGISTERED for non-3GPP access. -/
 abbrev marksInactiveNon3gpp : Rule (Step (gets ueRequestName)) where
   sources := [⟨"24.501", "5.5.2.2.4"⟩, ⟨"24.501", "5.5.2.2.5"⟩]
   strength := .must

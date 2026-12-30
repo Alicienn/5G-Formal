@@ -173,7 +173,7 @@ abbrev heldAfterHighPriority : Rule (Step (toRequestService [])) where
   broken_ok := by decide +kernel
 def heldAfterHighPriority.watch : Watch heldAfterHighPriority where read := fun es => onlyAbout [comesToSend anyServiceRequest, mobility (comesToSend registrationRequestName)] (ueSteps (toRequestService []) .whole es)
 
-/-- After a SERVICE REJECT with #28 to a request with "high priority access", when the network does not indicate that high priority access UEs are not exempt from service area restrictions, the UE may perform the service request procedure or the registration procedure for mobility and periodic registration update. -/
+/-- After a SERVICE REJECT with #28 to a request with "high priority access", the UE may perform the service request procedure or the registration procedure for mobility and periodic registration update, unless the network indicates that high priority access UEs are not exempt from service area restrictions. -/
 abbrev mayTryAgainWithHighPriority : Rule (Step (rejectedService [28])) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .may

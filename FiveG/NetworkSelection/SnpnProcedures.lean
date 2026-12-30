@@ -84,7 +84,7 @@ abbrev localizedAgainWhileMet : Rule (IdleDeed [localizedReattemptLater]) where
   broken_ok := by decide +kernel
 def localizedAgainWhileMet.watch : Watch localizedAgainWhileMet where read := occasions [localizedReattemptLater]
 
-/-- If registration cannot be achieved because no SNPN is available, allowable, and identified by an SNPN identity in an entry of the "list of subscriber data" in the ME, the phone indicates "no service" to the user, waits until there is a new one, and then repeats the procedure. -/
+/-- If registration cannot be achieved because no available and allowable SNPN has its SNPN identity in an entry of the "list of subscriber data" in the ME, the phone indicates "no service" to the user, waits until there is a new one, and then repeats the procedure. -/
 abbrev noSnpnService : Rule (IdleDeed [indicatesNoService, waitsForSnpn, repeatsSnpnProcedure]) where
   sources := [⟨"23.122", "4.9.3.1.1"⟩]
   strength := .must
@@ -97,7 +97,7 @@ abbrev noSnpnService : Rule (IdleDeed [indicatesNoService, waitsForSnpn, repeats
   broken_ok := by decide +kernel
 def noSnpnService.watch : Watch noSnpnService where read := occasions [indicatesNoService, waitsForSnpn, repeatsSnpnProcedure]
 
-/-- If there were SNPNs that were available, allowable, and identified by an SNPN identity in an entry of the "list of subscriber data" in the ME, but an LR failure made registration on them unsuccessful, the phone selects one of them again and enters a limited service state. -/
+/-- If there were available and allowable SNPNs whose SNPN identity is in an entry of the "list of subscriber data" in the ME, but registration on them was unsuccessful because of an LR failure, the phone selects one of them again and enters a limited service state. -/
 abbrev failedSnpnAgain : Rule (IdleDeed [selectsFailedSnpnAgain, entersLimitedService]) where
   sources := [⟨"23.122", "4.9.3.1.1"⟩]
   strength := .must
@@ -195,7 +195,7 @@ abbrev snpnListsMayBeShown : Rule (IdleDeed [indicatesSnpnListed, indicatesLocal
   broken_ok := by decide +kernel
 def snpnListsMayBeShown.watch : Watch snpnListsMayBeShown where read := occasions [indicatesSnpnListed, indicatesLocalizedPreferred, indicatesLocalizedListed]
 
-/-- For each SNPN that it indicates, the phone forwards the human-readable network name along with the SNPN identity to the upper layers, if the system information broadcast for the SNPN includes this name. -/
+/-- For each SNPN that it indicates, if the system information broadcast for the SNPN includes the human-readable network name, the phone forwards this name along with the SNPN identity to the upper layers. -/
 abbrev snpnNameForwarded : Rule (IdleDeed [forwardsSnpnName]) where
   sources := [⟨"23.122", "4.9.3.1.2"⟩, ⟨"23.122", "4.9.3.1.4"⟩]
   strength := .must
@@ -260,7 +260,7 @@ abbrev onboardingSnpnMayBeIndicated : Rule (IdleDeed [indicatesOnboardingSnpn]) 
   broken_ok := by decide +kernel
 def onboardingSnpnMayBeIndicated.watch : Watch onboardingSnpnMayBeIndicated where read := occasions [indicatesOnboardingSnpn]
 
-/-- In automatic mode, if this registration is not successful, the phone can select another SNPN that indicates that onboarding is allowed and matches the onboarding SNPN selection information, if pre-configured, and attempt the registration on it; or perform SNPN selection not for onboarding services, by its SNPN selection mode. If there is no such SNPN, or an LR failure made registration on all of them unsuccessful, it can indicate no onboarding services to upper layers, enter limited service state and wait until a new such SNPN is available to repeat the procedure; or perform SNPN selection not for onboarding services. -/
+/-- In automatic mode, if this registration is not successful, the phone can select another SNPN that indicates that onboarding is allowed and matches the onboarding SNPN selection information, if pre-configured, and attempt the registration on it; or perform SNPN selection not for onboarding services, by its SNPN selection mode. If there is no such SNPN, or an LR failure made registration on all of them unsuccessful, it can indicate to upper layers no onboarding services, enter limited service state and wait until a new such SNPN is available to repeat the procedure; or perform SNPN selection not for onboarding services. -/
 abbrev afterFailedOnboarding : Rule (IdleDeed [triesOtherOnboardingSnpn, ordinarySnpnSelection, indicatesNoOnboarding, entersLimitedService, waitsForOnboardingSnpn]) where
   sources := [⟨"23.122", "4.9.3.1.3"⟩]
   strength := .may
@@ -273,7 +273,7 @@ abbrev afterFailedOnboarding : Rule (IdleDeed [triesOtherOnboardingSnpn, ordinar
   broken_ok := by decide +kernel
 def afterFailedOnboarding.watch : Watch afterFailedOnboarding where read := occasions [triesOtherOnboardingSnpn, ordinarySnpnSelection, indicatesNoOnboarding, entersLimitedService, waitsForOnboardingSnpn]
 
-/-- In manual mode, the phone indicates to upper layers one or more SNPNs which are available and indicate that onboarding is allowed, and for each of them whether it matches the onboarding SNPN selection information, if pre-configured. -/
+/-- In manual mode, the phone indicates to upper layers one or more available SNPNs that indicate that onboarding is allowed, and for each of them whether it matches the onboarding SNPN selection information, if pre-configured. -/
 abbrev onboardingSnpnsShown : Rule (IdleDeed [indicatesOnboardingSnpns, indicatesOnboardingMatch]) where
   sources := [⟨"23.122", "4.9.3.1.4"⟩]
   strength := .must

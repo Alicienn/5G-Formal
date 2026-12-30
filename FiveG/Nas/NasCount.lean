@@ -273,7 +273,7 @@ abbrev acceptsCountOnce : Rule (Step getsNasMessage) where
 def acceptsCountOnce.watch : Watch acceptsCountOnce where read := fun es => ueSteps getsNasMessage .whole es ++ networkSteps getsNasMessage .whole es
 
 def updatesAfterCheckCases : List StepCase :=
-  [([integrityProtected], [usesNullIntegrity], [storesEstimate])]
+  [([integrityProtected], [usesNullIntegrity, failsIntegrity], [storesEstimate])]
 /-- After a successful integrity validation, without 5G-IA0, the receiver stores the estimated NAS COUNT as its own. -/
 abbrev updatesAfterCheck : Rule (Step getsNasMessage) where
   sources := [⟨"24.501", "4.4.3.3"⟩]
@@ -281,8 +281,8 @@ abbrev updatesAfterCheck : Rule (Step getsNasMessage) where
   actors := ["UE", "AMF"]
   applies x := x.inCase updatesAfterCheckCases
   demands x := x.done = true
-  respected := { facts := [(integrityProtected, true), (usesNullIntegrity, false)], deed := storesEstimate, done := true }
-  broken := { facts := [(integrityProtected, true), (usesNullIntegrity, false)], deed := storesEstimate, done := false }
+  respected := { facts := [(integrityProtected, true), (usesNullIntegrity, false), (failsIntegrity, false)], deed := storesEstimate, done := true }
+  broken := { facts := [(integrityProtected, true), (usesNullIntegrity, false), (failsIntegrity, false)], deed := storesEstimate, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def updatesAfterCheck.watch : Watch updatesAfterCheck where read := fun es => ueSteps getsNasMessage .whole es ++ networkSteps getsNasMessage .whole es

@@ -1,4 +1,4 @@
-import FiveG.Nas.Reading
+import FiveG.Nas.CommonReading
 
 /-! What the 5GS session management of 24.501 6.1 and 6.2 adds to the vocabulary of `FiveG/Nas/Events.lean`: what reaches the 5GSM entity of the UE or of the network, what is known of a PDU session, a PDN connection or a QoS rule, and what the entity does.
 
@@ -793,5 +793,443 @@ def usesProtocolDescription := smDeed "protocol description used to find PDUs of
 def includesRedundancyIds := smDeed "PDU session pair ID, RSN or both in the PDU SESSION ESTABLISHMENT REQUEST"
 def handlesAsRedundant := smDeed "PDU sessions handled as redundant"
 def operatesAs23501 := performs "handling of redundant PDU sessions of 23.501 5.33.2"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/-! ## Network-requested 5GSM procedures, 5GSM status, remote UE report (6.3, 6.5, 6.6) -/
+
+/-! ### Messages, procedures and timers -/
+
+def authCommandName := smName 0xc5
+def authCompleteName := smName 0xc6
+def authResultName := smName 0xc7
+def establishmentAcceptName := smName 0xc2
+def establishmentRejectName := smName 0xc3
+def modificationRequestName := smName 0xc9
+def modificationCommandName := smName 0xcb
+def modificationCompleteName := smName 0xcc
+def commandRejectName := smName 0xcd
+def releaseRequestName := smName 0xd1
+def releaseCommandName := smName 0xd3
+def releaseCompleteName := smName 0xd4
+def slaCommandName := smName 0xd8
+def slaCompleteName := smName 0xd9
+def remoteReportName := smName 0xda
+def remoteResponseName := smName 0xdb
+def sessionAuthProc := "PDU session authentication and authorization"
+def eapResultProc := "PDU EAP result message transport"
+def slaProc := "service-level authentication and authorization"
+def remoteReportProc := "remote UE report"
+/-- The timers of the network that guard its PDU SESSION AUTHENTICATION COMMAND, PDU SESSION MODIFICATION COMMAND, PDU SESSION RELEASE COMMAND and SERVICE-LEVEL AUTHENTICATION COMMAND; T3593, the wait of the network for the release of an SSC mode 3 PDU session; T3586, the timer of the UE that guards its REMOTE UE REPORT; T3587, the timer of the UE that holds back its requests to join a multicast MBS session; T3581 and T3582, those of its PDU SESSION MODIFICATION REQUEST and PDU SESSION RELEASE REQUEST. -/
+def t3590 := "T3590"
+def t3591 := "T3591"
+def t3592 := "T3592"
+def t3593 := "T3593"
+def t3594 := "T3594"
+def t3586 := "T3586"
+def t3587 := "T3587"
+def t3581 := "T3581"
+def t3582 := "T3582"
+/-- The field of a 5GSM message: this information element of this message. -/
+def fieldOf (message ie : String) : String := ie ++ " IE of the " ++ message
+
+/-! ### Forms of the network-requested procedures -/
+
+/-- The UE receives with a PDU session ID, by the NAS transport of 5.4.5, a 5GSM message of a procedure that the network starts: `smMessageIs` says which. The facts before it describe the PDU session that the PDU session ID names. -/
+def getsNetworkSm := smCause "5GSM message of a network-requested procedure"
+/-- The SMF receives a 5GSM message of the UE: `smMessageIs` says which. The facts before it describe the PDU session that it names. -/
+def getsUeSm := smCause "5GSM message of the UE"
+def smMessageIs (m : String) : Act := { verb := "is", name := "given the 5GSM message", value := m }
+/-- A deed: the network sends this 5GSM message; the UE transports it with the PDU session ID by the NAS transport of 5.4.5. -/
+def sendsSmMessage (m : String) : Act := { verb := "sends the 5GSM message", name := m }
+def transportsSm (m : String) : Act := { verb := "transports by the NAS transport procedure of 5.4.5", name := m }
+/-- A deed: the network carries this, an EAP message or a service-level-AA response, in this 5GSM message. -/
+def carriesIn (what message : String) : Act := { verb := "transports in the 5GSM message", name := what, value := message }
+/-- The UE requested the release of the PDU session that the message names, and its UE-requested release is still under way. -/
+def releasingIt := fact "one whose UE-requested release of this PDU session is under way"
+/-- A back-off timer runs for what the UE gave at the establishment of the PDU session: T3396 for its DNN, or for no DNN if it gave none; T3584 for its pair of S-NSSAI or none and DNN or none; T3585 for its S-NSSAI, or none. This whatever the reach of the timer: all PLMNs or the registered PLMN; in an SNPN, all equivalent SNPNs or the registered one, with the RSNPN or an equivalent SNPN, and, where the UE keeps timers so, with the selected entry of the list of subscriber data or PLMN subscription; for T3585, the access of the message or both accesses. -/
+def runsForSession (timer : String) : Act := { verb := "is", name := "held back for what the PDU session was established with by the running timer", value := timer }
+
+/-! ### PDU session authentication and authorization, service-level-AA (6.3.1, 6.3.1A) -/
+
+/-- The SMF is to start a PDU session authentication and authorization, or a service-level authentication and authorization, during or after the establishment of a PDU session. -/
+def wantsSessionAuth := smCause "PDU session authentication and authorization or service-level-AA to start"
+/-- The SMF has an EAP-request for the UE: from the DN, or its own. -/
+def hasEapRequest := smCause "EAP-request message for the UE"
+/-- The DN authentication of the UE, or the service-level-AA of the UE, has ended, with success or not. -/
+def dnAuthEnds := smCause "end of the DN authentication of the UE"
+def slaEnds := smCause "end of the service-level-AA of the UE"
+/-- The SMF has the EAP-success of the DN, the authentication having succeeded after the establishment. -/
+def hasEapSuccess := smCause "EAP-success message of the DN after the establishment"
+/-- The SMF has a service-level-AA payload of the DN, given via the NEF, or for UUAA via the UAS-NF. -/
+def hasSlaPayload := smCause "service-level-AA payload of the DN"
+/-- The upper layers of the UE give an EAP-response to the EAP-request received; a service-level-AA payload. -/
+def getsEapResponse := smCause "EAP-response message of the upper layers"
+def getsSlaPayload := smCause "service-level-AA payload of the upper layers"
+/-- The UE receives a service-level-AA response in a PDU SESSION ESTABLISHMENT ACCEPT or a PDU SESSION ESTABLISHMENT REJECT. -/
+def getsSlaResponse := smCause "service-level-AA response in the answer to the establishment request"
+/-- The procedure runs during the UE-requested establishment of the PDU session, not after it. -/
+def duringEstablishment := fact "authenticating during the UE-requested PDU session establishment"
+def authSucceeded := fact "one whose authentication and authorization completed successfully"
+/-- The PDU session authentication and authorization, or the service-level-AA, of this PDU session is under way at the SMF. -/
+def authenticatingIt := fact "one whose authentication and authorization by the DN is under way"
+def slaAuthenticatingIt := fact "one whose service-level authentication and authorization is under way"
+/-- The DN gave a payload type with the service-level-AA payload; the UE received one in the SERVICE-LEVEL AUTHENTICATION COMMAND. -/
+def withPayloadType := fact "given a payload type with the service-level-AA payload"
+def eapReceived := "EAP message received in the EAP message IE"
+def slaPayloadReceived := "service-level-AA payload received in the Service-level-AA container IE"
+def secondaryCredentials := "default UE credentials for secondary authentication"
+/-- A deed of the SMF: what the UE sent in the message goes to the DN, or for an EAP message is handled by the SMF itself. -/
+def givesEapToDn := smDeed "EAP message received given to the DN or handled locally"
+def givesSlaToDn := smDeed "service-level-AA payload received given to the DN"
+def authenticatorTimer := "authenticator retransmission timer of RFC 3748 4.3"
+/-! ### The timers of the network that guard a 5GSM command (6.3.1.2.3, 6.3.1A.4, 6.3.2.5, 6.3.3.5) -/
+
+/-- The 5GSM timers of the network that guard a message, with this message and its procedure, as `guardedMessages` has those of 5GMM. -/
+def smGuardedMessages : List (String × String × String) := [(t3590, authCommandName, sessionAuthProc), (t3591, modificationCommandName, nwModificationProc), (t3592, releaseCommandName, nwReleaseProc), (t3594, slaCommandName, slaProc)]
+/-- The expiries of these timers at the network, read as the cause `guardExpires`: the fact `guards` names the timer, and `fifthExpiry` holds when four expiries of it came before, since it was last started other than at one of its expiries. -/
+def smGuardSteps (es : List Event) : List (Nat × Step guardExpires) :=
+  (nodesOf isNetwork es).flatMap fun l =>
+    (((momentsOf l).foldl (fun (acc : List (Nat × Step guardExpires) × List (String × Nat)) m =>
+      match smGuardedMessages.find? fun (t, _, _) => m.cause == expires t with
+      | some (t, _, _) =>
+        let n := (acc.2.lookup t).getD 0
+        ((m.whole.map fun (i, d, b) => (i, ({ facts := (guards t, true) :: (fifthExpiry, n ≥ 4) :: m.before.all, reason := m.why, deed := d, done := b } : Step guardExpires))).reverse ++ acc.1, (t, n + 1) :: acc.2)
+      | none => (acc.1, acc.2.map fun (t, n) => if m.deeds.any (fun (_, b, a) => b && a == starts t) then (t, 0) else (t, n))) ([], [])).1).reverse
+/-! ### The PDU SESSION MODIFICATION COMMAND that the SMF builds (6.3.2.2) -/
+
+/-- The SMF builds a PDU SESSION MODIFICATION COMMAND to start the network-requested modification of a PDU session: the facts before it say why, and what the SMF knows of the PDU session and of the UE. -/
+def buildsModificationCommand := smCause "PDU SESSION MODIFICATION COMMAND to build"
+/-- A deed: this IE goes in the PDU SESSION MODIFICATION COMMAND, with this content, or with what the name of the IE says when the content is empty. -/
+def commandHas (ie value : String) : Act := { verb := "includes in the PDU SESSION MODIFICATION COMMAND", name := ie, value := value }
+def epcoIe := "Extended protocol configuration options"
+def mbsContainerIe := "Received MBS container"
+def authorizedRulesIe := "Authorized QoS rules"
+def authorizedDescriptionsIe := "Authorized QoS flow descriptions"
+def smCauseIe := "5GSM cause"
+def rulesModified := fact "one whose authorized QoS rules are modified"
+def rulesToSync := fact "one whose authorized QoS rules are marked to be synchronised with the UE"
+def descriptionsModified := fact "one whose authorized QoS flow descriptions are modified"
+def descriptionsToSync := fact "one whose authorized QoS flow descriptions are marked to be synchronised with the UE"
+/-- The UE asked for traffic segregation of service data flows; a dedicated QoS flow can carry them; it asked so for several flows of different QoS handling; the SMF allows segregation of flows of a QoS rule. -/
+def segregationAsked := fact "asked by the UE for traffic segregation of service data flows"
+def dedicatedFlowPossible := fact "able to bind the segregated service data flows to a dedicated QoS flow"
+def segregationOfSeveral := fact "asked for traffic segregation of several service data flows of different QoS handling"
+def allowsSegregation := fact "allowing traffic segregation of service data flows of a QoS rule"
+def bindsSegregated (flow : String) : Act := setsSm "QoS flow of the service data flows to segregate" flow
+/-- The SMF creates an authorized QoS rule for a new QoS flow, which `gbrFlow` and `qfiNot5qi` then describe; this flow can be mapped to an EPS bearer as 23.502 4.11.1 says, or serves a PDU session for relaying as 23.304 5.6.2.1 says. -/
+def newRuleForNewFlow := fact "creating an authorized QoS rule for a new QoS flow"
+def mappableToEps := fact "creating a new QoS flow that can be mapped to an EPS bearer"
+def forRelaying := fact "creating a new QoS flow for a PDU session used for relaying"
+def ambrModified := fact "one whose session-AMBR is modified"
+def mappedModified := fact "one whose mapped EPS bearer contexts are modified"
+def associationChanged := fact "one whose association of a QoS flow with a mapped EPS bearer context changed"
+/-- The network-requested modification answers a UE-requested modification of the PDU session. -/
+def triggeredByUe := fact "modifying because of a UE-requested PDU session modification"
+/-- A bit of the 5GSM capability IE of the PDU SESSION MODIFICATION REQUEST, and its value. -/
+def capabilityIs (bit value : String) : Act := { verb := "is", name := "given in the 5GSM capability of the request", value := bit ++ " " ++ value }
+def rqosConsidered := fact "one for whose QoS flows the SMF considers reflective QoS supported"
+/-- A port management information container is to reach the UE, as 23.501 and 23.502 say; the UE set the TPMIC bit, supporting the transfer of such containers. -/
+def portInfoToDeliver := fact "having a port management information container to deliver"
+def tpmicSet := fact "one that supports the transfer of port management information containers"
+/-- The command answers the first UE-requested modification of a PDN connection established in S1 mode, after its inter-system change to N1 mode: none succeeded yet. -/
+def firstAfterS1 := fact "answering the first UE-requested modification of a PDN connection after its change from S1 mode"
+def filterNumberInRequest := fact "given a maximum number of supported packet filters in the request"
+/-- The SMF, by its policies or configuration and the Always-on PDU session requested IE if any, wants the PDU session always-on; the UE included this IE. -/
+def alwaysOnNeeded := fact "requiring the PDU session to be always-on"
+def alwaysOnAsked := fact "asked by the UE for an always-on PDU session"
+def alwaysOnIe := "Always-on PDU session indication"
+def edcAllowed := fact "a network allowing the use of EDC"
+def edcRequired := fact "a network requiring the use of EDC"
+/-- A QoS flow for URLLC is created in the PDU session; the SMF had already said always-on required in the establishment or a network-requested modification. -/
+def urllcFlowCreated := fact "creating a QoS flow for URLLC"
+def alwaysOnRequiredGiven := fact "one already told that the PDU session is required to be always-on"
+/-- A single access PDU session of an IP PDU session type; over 3GPP access; over wireline access. -/
+def singleAccessIp := fact "a single access PDU session of IP PDU session type"
+def single3gppIp := fact "a single access PDU session over 3GPP access of IP PDU session type"
+def overWireline := fact "a PDU session established over wireline access"
+def descriptionByPolicy := fact "deciding by operator policy to give the protocol description for UL PDU set based handling"
+def l4sByPolicy := fact "having determined by operator policy the ECN marking for L4S of the 5G-RG"
+/-- The UE asked to join multicast MBS sessions in the Requested MBS container of its request; it may join some; it may not join some; one refused has not started or will not start soon; one asked has a source specific IP multicast address as ID. -/
+def joinAsked := fact "asked by the UE to join multicast MBS sessions"
+def joinAllowed := fact "allowing the UE to join some multicast MBS sessions"
+def joinRefused := fact "refusing to let the UE join some multicast MBS sessions"
+def refusedNotStarted := fact "refusing a join because the multicast MBS session has not started or will not start soon"
+def sourceSpecific := fact "asked to join a multicast MBS session given by source specific IP multicast address"
+/-- Security protection applies to the multicast MBS session, with the control plane security procedure of 33.501 W.4.1.2. -/
+def mbsSecured := fact "protecting a multicast MBS session by the control plane security procedure"
+def noMulticastFlows := fact "one with no QoS flow dedicated for multicast"
+def wantsMulticastFlows := fact "wanting new QoS flows dedicated for multicast"
+/-- The SMF removes the UE from multicast MBS sessions, of its own or because the UE asked to leave them; one of them is released. -/
+def removesFromMbs := fact "removing the UE from multicast MBS sessions"
+def leaveAsked := fact "asked by the UE to leave multicast MBS sessions"
+def mbsReleased := fact "removing the UE because the multicast MBS session is released"
+def updatesMbsSecurity := fact "updating the MBS security information of a multicast MBS session joined"
+def updatesMbsArea := fact "updating the MBS service area of a multicast MBS session joined"
+def updatesAtsss := fact "having ATSSS parameters to update"
+/-- The SMF relocates the anchor of an SSC mode 3 PDU session with multiple PDU sessions, as 23.502 says; it re-establishes the PDU session on the alternative S-NSSAI, or on the replaced S-NSSAI again available. -/
+def relocatesSsc3 := fact "relocating the SSC mode 3 PDU session anchor with multiple PDU sessions"
+def reestablishesOnAlternative := fact "re-establishing the PDU session on the alternative S-NSSAI"
+def reestablishesOnReplaced := fact "re-establishing the PDU session on the replaced S-NSSAI"
+/-- Control plane CIoT 5GS optimization is enabled for the PDU session; the UE gave an IP, an Ethernet, header compression configuration in its establishment or modification request; the SMF supports control plane CIoT 5GS optimization with IP, Ethernet, header compression. -/
+def ipCompressionAsked := fact "given an IP header compression configuration by the UE"
+def ethernetCompressionAsked := fact "given an Ethernet header compression configuration by the UE"
+def smfIpCompression := fact "supporting IP header compression for control plane CIoT 5GS optimization"
+def smfEthernetCompression := fact "supporting Ethernet header compression for control plane CIoT 5GS optimization"
+/-- The modification goes with a C2 authorization; with a successful UUAA-SM result of a re-authentication of a PDU session for UAS services. The UAS-NF gave a payload, a payload type, a CAA-level UAV ID. -/
+def withC2Authorization := fact "modifying with a C2 authorization procedure"
+def uuaaReauthenticated := fact "given a successful UUAA-SM result of a re-authentication"
+def uasPayload := fact "given a payload by the UAS-NF"
+def uasPayloadType := fact "given a payload type by the UAS-NF"
+def caaUavId := fact "given the CAA-level UAV ID by the UAS-NF"
+/-- The SMF needs to give the UE new ECS configuration information; DNS server addresses; the UE asked for DNS server addresses in its establishment or modification request. -/
+def needsNewEcs := fact "having new ECS configuration information for the UE"
+def givesEcsInCommand := fact "giving ECS configuration information in the command"
+def needsDns := fact "having DNS server addresses for the UE"
+def dnsAsked := fact "asked by the UE for DNS server addresses"
+/-- The SMF triggers EAS rediscovery; the UE indicated support of it in its establishment or modification request; the UE supports indications with impacted EAS IPv4 or IPv6 address ranges, or FQDN. -/
+def triggersRediscovery := fact "triggering EAS rediscovery"
+def indicatedRediscovery := fact "one that indicated support of EAS rediscovery"
+def impactIpv4Supported := fact "one that supports EAS rediscovery indications with impacted EAS IPv4 address range"
+def impactIpv6Supported := fact "one that supports EAS rediscovery indications with impacted EAS IPv6 address range"
+def impactFqdnSupported := fact "one that supports EAS rediscovery indications with impacted EAS FQDN"
+/-- The UE asked for P-CSCF addresses and the SMF gave some at the establishment; the modification is for P-CSCF restoration. -/
+def pcscfGiven := fact "one given P-CSCF addresses at the establishment"
+def pcscfRestoration := fact "modifying for P-CSCF restoration"
+/-- The S-NSSAI or mapped S-NSSAI of the PDU session is to be replaced, the SMF keeping the PDU session; the replaced S-NSSAI is available again, the SMF keeping the PDU session. -/
+def retainedOnAlternative := fact "keeping the PDU session while its S-NSSAI is replaced"
+def retainedOnReplaced := fact "keeping the PDU session while the replaced S-NSSAI is available again"
+def givesN3qai := fact "giving the authorized QoS flow descriptions with the N3QAI"
+def indicatedSrtp := fact "one that indicated support of (S)RTP multiplexed media identification information"
+/-! ### What the UE does with a PDU SESSION MODIFICATION COMMAND (6.3.2.3) -/
+
+/-- The 5GSM message received has this IE; this IE with this value, or with an element of this value, such as a rule operation code or an MBS decision. -/
+def withIe (ie : String) : Act := { verb := "is", name := "given in the 5GSM message the IE", value := ie }
+def ieValue (ie value : String) : Act := { verb := "is", name := "given in the 5GSM message", value := ie ++ ": " ++ value }
+/-- The message has a Back-off timer value IE. -/
+def backOffInMessage := fact "given a Back-off timer value IE in the 5GSM message"
+/-- The UE accepts the PDU SESSION MODIFICATION COMMAND: it found no reason to reject it as 6.3.2.4 says. -/
+def acceptsCommand := fact "accepting the PDU SESSION MODIFICATION COMMAND"
+/-- The command has the PTI that the UE gave to its own UE-requested modification, or release; the UE has not yet released the PTI of this procedure, and the command has it. -/
+def ptiOfOwnRequest := fact "given the PTI of its own UE-requested modification"
+def ptiOfOwnRelease := fact "given the PTI of its own UE-requested release"
+def ptiStillKept := fact "given a PTI of the procedure not yet released"
+def lifetimeGiven := fact "given a PDU session address lifetime in the Extended protocol configuration options"
+/-- The UE is registered over both accesses, in the same PLMN; in different PLMNs. -/
+def bothInSamePlmn := fact "registered over both accesses in the same PLMN"
+def bothInOtherPlmns := fact "registered over both accesses in different PLMNs"
+/-- A deed: the UE starts the UE-requested PDU session establishment of 6.4.1 over this access or these accesses. -/
+def reestablishesOver (target : String) : Act := { verb := "initiates the UE-requested PDU session establishment of 6.4.1 over", value := target }
+/-- A deed: the UE gives this parameter of the PDU SESSION ESTABLISHMENT REQUEST, or of its UL NAS TRANSPORT, of the re-established PDU session this value. -/
+def reestablishedWith (parameter value : String) : Act := setsSm ("re-established PDU session: " ++ parameter) value
+/-- Kinds of errors that the UE finds in the mapped EPS bearer contexts of the command, numbered as in 6.3.2.3: in the mapped EPS bearer operation; in the TFT operations; in the packet filters of a TFT. Written with `detects`. -/
+def mappedSemantic := "semantic error in the mapped EPS bearer operation"
+def tftSemantic := "semantic error in TFT operations"
+def tftSyntactic := "syntactical error in TFT operations"
+def tftFilterSemantic := "semantic error in packet filters of a TFT"
+def tftFilterSyntactic := "syntactical error in packet filters of a TFT"
+/-- The mapped EPS bearer context that exists with the EPS bearer identity of a create operation belongs to the PDU session being modified. -/
+def bearerOfThisSession := fact "one whose existing mapped EPS bearer context of the same identity belongs to the PDU session modified"
+/-- The TFT operation of the mapped EPS bearer context. -/
+def tftOperationIs (op : String) : Act := { verb := "is", name := "given the TFT operation", value := op }
+/-- The packet filters concerned belong to the default EPS bearer context; the new request itself has two packet filters with one identifier. -/
+def ofDefaultBearer := fact "about packet filters of the default EPS bearer context"
+def idsTwiceInRequest := fact "given two packet filters with the same identifier in the new request"
+/-- The checks of items 2, 3 and 4 of the TFT, or of items 3 and 4, find an error too. -/
+def laterTftError := fact "finding an error of a later item of the TFT checks"
+/-- A deed: after the PDU SESSION MODIFICATION COMPLETE, the UE starts a UE-requested modification whose PDU SESSION MODIFICATION REQUEST deletes the mapped EPS bearer context, with this 5GSM cause. -/
+def asksMappedDeletion (n : Nat) : Act := { verb := "asks after the PDU SESSION MODIFICATION COMPLETE to delete the mapped EPS bearer context with the 5GSM cause", value := "#" ++ toString n }
+/-- The UE found errors in the mapped EPS bearer contexts that ask for a modification request to delete them; errors in QoS rules that ask for one to delete QoS rules, as 6.3.2.4 says. -/
+def mappedErrorsToDelete := fact "finding mapped EPS bearer contexts to delete for errors"
+def rulesErrorsToDelete := fact "finding QoS rules to delete for errors"
+/-- Some authorized QoS flow descriptions received have an EPS bearer identity in their parameters list; one received for a QoS flow that can be transferred to EPS has a new one. -/
+def descriptionsWithEbi := fact "given authorized QoS flow descriptions with an EPS bearer identity"
+def newEbiForFlow := fact "given a new EPS bearer identity for a QoS flow that can be transferred to EPS"
+def bearerDeleteOp := fact "given the operation code Delete existing EPS bearer in the Mapped EPS bearer contexts"
+def bearerCreateOp := fact "given the operation code Create new EPS bearer in the Mapped EPS bearer contexts"
+/-- For the mapped EPS bearer context created, neither the command has a QoS flow description nor one exists with its EPS bearer identity. -/
+def createdWithoutDescription := fact "creating a mapped EPS bearer context without QoS flow description"
+/-- The PDU session has mapped EPS bearer contexts, none of them associated with the default QoS rule. -/
+def mappedWithoutDefault := fact "one whose mapped EPS bearer contexts are none of the default QoS rule"
+/-- The QoS flow of a description received is associated with a mapped EPS bearer context. -/
+def flowAssociated := fact "one whose QoS flow is associated with a mapped EPS bearer context"
+def previouslyRequired := fact "one told before that the PDU session is required to be always-on"
+/-- The UE supports DNS server addresses in protocol configuration options. -/
+def supportsDnsInPco := fact "supporting DNS server addresses in protocol configuration options"
+/-- A deed on an MBS decision: the UE considers that it joined, left; that the join is rejected; that the session is released. -/
+def mbsOutcome (what : String) : Act := setsSm "multicast MBS session of the TMGI received" what
+def mbsTmgi := "TMGI received"
+/-- The rejection cause received is that the UE is outside the local MBS service area, which neither its current TAI nor its current cell is in; that the session has not started or will not start soon. -/
+def outsideMbsArea := fact "told it is outside of the local MBS service area, with neither its TAI nor its cell in the area received"
+def mbsNotStarted := fact "told the multicast MBS session has not started or will not start soon"
+/-- The MBS back-off timer value: neither zero nor deactivated; deactivated; zero. -/
+def mbsTimerIs (what : String) : Act := { verb := "is", name := "given the MBS back-off timer value", value := what }
+/-- The UE is to join a multicast MBS session that the facts describe. -/
+def wantsMbsJoin := smCause "join of a multicast MBS session to request"
+def sameTmgiHeldBack := fact "about the TMGI, or its source or destination IP address information, of a running T3587"
+def sameTmgiBarred := fact "about the TMGI of a deactivated MBS back-off timer, since which the UE was not switched off, its USIM not removed, its entry of the list of subscriber data not updated"
+def sameAreaRefused := fact "about a multicast MBS session refused as outside the area, with neither its TAI nor its cell in the area received"
+def joinsMbs := initiates "request to join the multicast MBS session"
+/-- The UE is switched on with the same USIM after a switch off while T3587 ran: the time left then is longer than the time switched off; or not. -/
+def switchedOnT3587 := indication "switched on with the same USIM after a switch off while T3587 ran"
+def t3587TimeLeft := fact "one whose T3587 had more time left at switch off than the time switched off"
+/-- The protocol description field received for an existing QoS rule has length 1; more than 1. The ECN marking for L4S indication received has contents of length 0; more than 0 for the QoS rule, which its entry names or not. -/
+def descriptionLength (what : String) : Act := { verb := "is", name := "given a protocol description field of length", value := what }
+def l4sLength (what : String) : Act := { verb := "is", name := "given ECN marking for L4S contents of length", value := what }
+def ruleInL4sEntry := fact "about a QoS rule named in the ECN marking for L4S entry"
+def l4sStored := fact "one with an ECN marking for L4S indication stored for the QoS rule"
+/-! ### The PDU SESSION MODIFICATION COMMAND rejected, and the abnormal cases of the modification (6.3.2.4 to 6.3.2.6) -/
+
+/-- The UE rejects the PDU SESSION MODIFICATION COMMAND. -/
+def rejectsCommand := fact "rejecting the PDU SESSION MODIFICATION COMMAND"
+/-- Kinds of errors that the UE finds in the QoS rules and QoS flow descriptions of the command, numbered as in the four lists of 6.3.2.4. Written with `detects`, as the lists of 6.1.4.1 are. -/
+def commandSemanticQos := "semantic error in the QoS operations of the command"
+def commandSyntacticQos := "syntactical error in the QoS operations of the command"
+def commandSemanticFilter := "semantic error in the packet filters of the command"
+def commandSyntacticFilter := "syntactical error in the packet filters of the command"
+/-- A deed: the UE rejects the command with this 5GSM cause; it starts a UE-requested release of the PDU session with this cause; after the PDU SESSION MODIFICATION COMPLETE, or the end of the modification, it sends a PDU SESSION MODIFICATION REQUEST with this cause to delete what is named. -/
+def rejectsCommandWith (n : Nat) : Act := { verb := "rejects the PDU SESSION MODIFICATION COMMAND with the 5GSM cause", value := "#" ++ toString n }
+def asksReleaseWith (n : Nat) : Act := { verb := "initiates the UE-requested PDU session release with the 5GSM cause", value := "#" ++ toString n }
+def asksQosDeletion (what : String) (n : Nat) : Act := { verb := "asks after the modification to delete with the 5GSM cause", name := what, value := "#" ++ toString n }
+/-- The checks of packet filters find an error too. -/
+def filterErrorToo := fact "finding an error in packet filters too"
+/-- The Authorized QoS rules IE has another valid QoS rule; the command has another valid QoS flow description. -/
+def otherValidRule := fact "given another valid QoS rule in the command"
+def otherValidDescription := fact "given another valid QoS flow description in the command"
+/-- The QoS rule of a GBR QoS flow left without QoS flow description is the default QoS rule; the QoS flow description lacking a mandatory parameter is the one of the default QoS rule. -/
+def gbrRuleIsDefault := fact "one whose QoS rule of a GBR QoS flow without description is the default QoS rule"
+def defaultOfBadDescription := fact "one whose default QoS rule is of the QoS flow description lacking parameters"
+/-- The UE cannot afford the establishment of 6.4.1 that the reactivation asks; it refuses new or modified QoS rules, or QoS flow descriptions, for want of room, such as the number of rules, packet filters or descriptions it supports. -/
+def noResourcesToReestablish := fact "lacking the resources to start the PDU session establishment again"
+def refusesForRuleRoom := fact "refusing new or modified QoS rules for want of room"
+def refusesForDescriptionRoom := fact "refusing new or modified QoS flow descriptions for want of room"
+/-- The UE rejects the command for a semantic error in QoS operations or in packet filters; the command has other optional IEs. -/
+def semanticRejection := fact "rejecting the command for a semantic error in QoS operations or in packet filters"
+def otherOptionalIes := fact "given other optional IEs in the command"
+/-- The command has no procedure transaction identity; the UE-requested modification of this PDU session is under way. -/
+def noPtiGiven := fact "given no procedure transaction identity"
+def modifyingOwnIt := fact "one whose UE-requested modification of this PDU session is under way"
+/-- At the SMF: its network-requested modification of the PDU session is under way; its network-requested release of it; it keeps the previous configuration of the PDU session after the fifth expiry of T3591. -/
+def modifyingIt := fact "one whose network-requested modification of this PDU session is under way"
+def releasingItNw := fact "one whose network-requested release of this PDU session is under way"
+/-- T3591 expires for the fifth time, the SMF giving up the modification. -/
+def t3591Exhausted := smCause "fifth expiry of T3591"
+def keepsPrevious := fact "keeping the previous configuration of the PDU session"
+/-- The SMF learns from the n2SmInfo attribute of 29.502 that the access network did not forward to the UE the DL NAS TRANSPORT with its command; because of a handover. -/
+def commandNotForwarded := smCause "DL NAS TRANSPORT of the command not forwarded by the access network"
+def dueToHandover := fact "not forwarded because of a handover"
+/-- The AMF asks the SMF to re-establish the user-plane resources of the PDU session. -/
+def userPlaneReestablishAsked := smCause "indication to re-establish the user-plane resources"
+def establishmentRequestName := smName 0xc1
+def userPlaneProc := "re-establishment of the user-plane resources of 29.502 5.2.2.3.2.2"
+/-! ### The network-requested PDU session release (6.3.3) -/
+
+/-- The SMF builds a PDU SESSION RELEASE COMMAND; a deed: it puts this IE in it, with this value or content. -/
+def buildsReleaseCommand := smCause "PDU SESSION RELEASE COMMAND to build"
+def releaseHas (ie value : String) : Act := { verb := "includes in the PDU SESSION RELEASE COMMAND", name := ie, value := value }
+def accessTypeIe := "Access type"
+/-- What the SMF knows when it builds the command: it relocates the anchor of an SSC mode 2 PDU session with different PDU sessions, as 23.502 says. -/
+def relocatesSsc2 := fact "relocating the SSC mode 2 PDU session anchor with different PDU sessions"
+/-- The release comes from a UE-requested release. -/
+def forReleaseRequest := fact "releasing because of a UE-requested PDU session release"
+/-- The command it sends: with this 5GSM cause; with an Access type IE, saying 3GPP access; the PDU session has multicast MBS sessions. -/
+def releaseCauseIs (n : Nat) : Act := { verb := "is", name := "sending the PDU SESSION RELEASE COMMAND with the 5GSM cause", value := "#" ++ toString n }
+def releaseWithAccessType := fact "sending the PDU SESSION RELEASE COMMAND with the Access type IE"
+def releaseOver3gpp := fact "sending the PDU SESSION RELEASE COMMAND with the Access type IE saying 3GPP access"
+def mbsAssociated := fact "one whose PDU session has multicast MBS sessions"
+/-- The SMF, by local policy and subscription, releases the PDU session after the UE moved between tracking areas of NB-N1 mode and WB-N1 mode, of NB-S1 mode and WB-N1 mode, of WB-S1 mode and NB-N1 mode, or because the PDU session is no longer only for control plane CIoT 5GS optimization. -/
+def ciotModeMoved := fact "releasing because of a move between NB and WB tracking areas, or a PDU session no longer only for control plane CIoT"
+/-- The AMF told the SMF that the UE is out of the LADN service area, and the SMF releases the PDU session. -/
+def outOfLadnRelease := fact "releasing because the UE is out of the LADN service area"
+/-- The UE is of high priority access in the selected PLMN or SNPN, or the PDU session was established with request type "initial emergency request" or "existing emergency PDU session". -/
+def priorityOrEmergency := fact "one of high priority access, or of a PDU session established as an emergency one"
+/-- The UAS-NF tells the SMF, during a service-level-AA re-authentication of an established PDU session for UAS services, that UUAA-SM failed, or revokes the UUAA; that the C2 authorization of a PDU session for C2 communication is revoked. -/
+def uuaaWithdrawn := smCause "UUAA-SM failed or revoked by the UAS-NF"
+def uuaaSmWithdrawn := fact "told that UUAA-SM failed, or revoked, for an established PDU session for UAS services"
+def c2Revoked := fact "told that the C2 authorization of a PDU session for C2 communication is revoked"
+/-- The SMF lets the AMF skip sending the N1 SM container to the UE. -/
+def allowsSkip := fact "allowing the AMF to skip sending the N1 SM container"
+/-- The AMF tells the SMF that N1 SM delivery was skipped; the command went with the N1 SM delivery skip allowed indication. -/
+def deliverySkipped := smCause "indication that N1 SM delivery was skipped"
+def sentWithSkip := fact "one whose PDU SESSION RELEASE COMMAND went with the N1 SM delivery skip allowed indication"
+/-- At the UE. The MA PDU session has user-plane resources on both accesses; only on the access of the Access type IE; only on the other access. -/
+def userPlaneOnBoth := fact "one whose MA PDU session has user-plane resources on both accesses"
+def userPlaneOnNamedOnly := fact "one whose MA PDU session has user-plane resources only on the access of the Access type IE"
+def userPlaneOnOtherOnly := fact "one whose MA PDU session has user-plane resources only on the access other than that of the Access type IE"
+/-- The UE is configured with on-demand S-NSSAIs with a slice deregistration inactivity timer, and no PDU session, nor user-plane resources of an MA PDU session, is left with the on-demand S-NSSAI of the PDU session over an access. -/
+def onDemandLeftUnused := fact "one whose on-demand S-NSSAI, with a slice deregistration inactivity timer, is left without PDU session or MA user-plane resources over an access"
+/-- The back-off timer value received: neither zero nor deactivated; deactivated; zero. -/
+def backOffValueIs (what : String) : Act := { verb := "is", name := "given the back-off timer value", value := what }
+/-- A deed: the UE holds the timer deactivated. -/
+def deactivates (timer : String) : Act := { verb := "holds deactivated", name := timer }
+/-- The back-off timer that a release with #29 starts for the PDU session establishment, for the PLMN or SNPN, with the selected entry or PLMN subscription in an SNPN, and for the DNN and (mapped) S-NSSAI that the UE gave at the establishment, or their absence. -/
+def authBackOff := "back-off timer of the PDU session establishment after #29"
+/-- The UE changes PLMN or SNPN, makes an inter-system change, or registers over the other access type; a back-off timer runs or is deactivated. -/
+def changesNetwork := smCause "change of PLMN or SNPN, inter-system change, or registration over another access type"
+def holdsTimer (timer : String) : Act := { verb := "is", name := "running or holding deactivated the timer", value := timer }
+/-- The UE enters 5GMM-DEREGISTERED, staying switched on with the same USIM and the same entry of the list of subscriber data. -/
+def deregisteredKeepingUsim := smCause "5GMM-DEREGISTERED entered, still switched on with the same USIM and entry"
+/-- The UE is switched on with the same USIM and the same entry of the list of subscriber data after a switch off while the timer ran; the time left at switch off is longer than the time switched off; the UE cannot tell this time. -/
+def switchedOnWithTimer := smCause "switched on with the same USIM and entry after a switch off while a back-off timer ran"
+def ranAtSwitchOff (timer : String) : Act := { verb := "is", name := "one whose timer ran at switch off", value := timer }
+def moreLeftThanOff := fact "one whose timer had more time left at switch off than the time switched off"
+def offTimeUnknown := fact "unable to tell the time switched off"
+/-- The UE is told by a PDU SESSION RELEASE COMMAND that it may ask again: a zero value, or no back-off timer value with #26, #67 or #69. -/
+def releaseFrees := fact "told by the release that it may ask again"
+/-- At the SMF: its command had no procedure transaction identity; the MA PDU session has user-plane resources on an access other than that of the Access type IE it sent. -/
+def commandWithoutPti := fact "one whose PDU SESSION RELEASE COMMAND has no procedure transaction identity"
+def userPlaneOnOtherAccess := fact "one whose MA PDU session has user-plane resources on the access other than that of the Access type IE sent"
+/-! ### 5GSM status, extended protocol configuration options, remote UE report (6.5, 6.6) -/
+
+/-- The UE or the SMF receives a 5GSM STATUS; its cause is read with `smCauseIs`. The PTI it carries is that of a PDU SESSION ESTABLISHMENT ACCEPT. -/
+def getsSmStatus := smCause "5GSM STATUS received"
+def ptiOfEstablishmentAccept := fact "given the PTI of a PDU SESSION ESTABLISHMENT ACCEPT"
+/-- Deeds at a 5GSM STATUS: the 5GSM procedures under way for its PDU session ID, for its PTI, for either, are aborted; the timers of these procedures are stopped. -/
+def sessionProcedures := "5GSM procedures under way for the PDU session ID received"
+def ptiProcedures := "5GSM procedures under way for the PTI received"
+def ptiOrSessionProcedures := "5GSM procedures under way for the PTI or the PDU session ID received"
+def stopsTheirTimers := smDeed "timers of the aborted procedures stopped"
+def radioVisibleChange := smDeed "state transition, or action seen from the radio interface"
+/-- The UE or the SMF has protocol configuration options to give in a 5GSM procedure. -/
+def givesPco := smCause "protocol configuration options to give in a 5GSM procedure"
+/-- The UE, acting as 5G ProSe layer-3 UE-to-network relay, has newly connected or disconnected 5G ProSe remote UEs to tell the network of, as 23.304 says. -/
+def remoteUesChange := smCause "5G ProSe remote UEs connected or disconnected"
+/-- A deed: the UE puts this in the REMOTE UE REPORT. -/
+def reportHas (ie value : String) : Act := { verb := "includes in the REMOTE UE REPORT", name := ie, value := value }
+/-- What the relay knows of a remote UE. The security of 5G ProSe communication via the relay runs over the user plane; over the control plane, as 33.503 says; the RSC is for emergency services and the remote UE is known by a PEI (24.554); the UP-PRUK ID given is a 64-bit string; the relay gave it an IPv4 address and enabled UDP, TCP. -/
+def userPlaneSecurity := fact "one whose 5G ProSe security via the relay runs over the user plane"
+def controlPlaneSecurity := fact "one whose 5G ProSe security via the relay runs over the control plane"
+def emergencyRscByPei := fact "one known by a PEI for an RSC of emergency services"
+def prukId64 := fact "given a UP-PRUK ID that is a 64-bit string"
+def ipv4WithUdp := fact "one given an IPv4 address by the relay, with UDP enabled"
+def ipv4WithTcp := fact "one given an IPv4 address by the relay, with TCP enabled"
+/-- A timer T3396, T3584 or T3585 runs. -/
+def runsT (timer : String) : Act := { verb := "is", name := "one whose timer runs", value := timer }
+/-- At the SMF: the DN gave an EAP-success or EAP-failure for the remote UE. -/
+def dnEapOutcome := fact "given by the DN an EAP-success or EAP-failure for the remote UE"
+/-- T3586 expires the first or second time; the third time. -/
+def t3586Expires := smCause "expiry of T3586"
+def thirdExpiry := fact "at the third expiry"
+/-- A deed: the UE sends this 5GSM message again. -/
+def resendsSm (m : String) : Act := { verb := "sends again the 5GSM message", name := m }
+/-- At the UE, during a remote UE report: the N1 NAS signalling connection is released; the report went first over an existing N1 NAS signalling connection; its last sending was due to an expiry of T3586. -/
+def reportCut := smCause "N1 NAS signalling connection released during the remote UE report"
+def reportOverExisting := fact "one whose REMOTE UE REPORT went first over an existing N1 NAS signalling connection"
+def lastSendAfterExpiry := fact "one whose last REMOTE UE REPORT was sent at an expiry of T3586"
+/-- A remote UE report is under way for the PDU session. -/
+def reportingIt := fact "one whose remote UE report for this PDU session is under way"
+
+/-! ## End of 6.3, 6.5, 6.6 -/
 
 end FiveG.Nas

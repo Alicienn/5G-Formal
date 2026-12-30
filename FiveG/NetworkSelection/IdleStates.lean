@@ -6,7 +6,7 @@ open FiveG.Nas FiveG.NrIdle
 
 /-! ## Service indication, pageability and MM restart -/
 
-/-- In A/Gb mode, the service indication should be set if the phone is camped on a suitable cell and in updated state, or in connected mode having been camped on a suitable cell, and, if it is capable of services requiring registration, in updated state. Neither the 10 seconds during which it may stay set nor the second it may take is judged. -/
+/-- In A/Gb mode, the service indication should be set if the phone is in updated state and camped on a suitable cell, or in connected mode after camping on a suitable cell, and, if it is capable of services requiring registration, in updated state. Neither the 10 seconds during which it may stay set nor the second it may take is judged. -/
 abbrev serviceIndicated : Rule (IdleDeed [serviceIndicationSet]) where
   sources := [⟨"23.122", "4.6"⟩, ⟨"23.122", "5"⟩]
   strength := .should
@@ -19,7 +19,7 @@ abbrev serviceIndicated : Rule (IdleDeed [serviceIndicationSet]) where
   broken_ok := by decide +kernel
 def serviceIndicated.watch : Watch serviceIndicated where read := occasions [serviceIndicationSet]
 
-/-- A specific CTS service indication should be set when the CTS MS is attached to a CTS fixed part. -/
+/-- When the CTS MS is attached to a CTS fixed part, a specific CTS service indication should be set. -/
 abbrev ctsServiceIndicated : Rule (IdleDeed [ctsIndicationSet]) where
   sources := [⟨"23.122", "4.6"⟩]
   strength := .should

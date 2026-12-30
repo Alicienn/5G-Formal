@@ -131,6 +131,7 @@ abbrev maySegmentAgain : Rule MadePdu where
   broken_ok := by decide
 def maySegmentAgain.watch : Watch maySegmentAgain where read := look (one Beat.madePdu)
 
+
 /-- The number of re-segmentations is not limited: a segment that comes from one or more earlier cuts can be cut again. -/
 abbrev resegmentationUnlimited : Rule MadePdu where
   sources := [⟨"38.322", "4.2.1.3.2"⟩]
@@ -406,6 +407,58 @@ abbrev pollRecordsSn : Rule SubmittedAmd where
   broken_ok := by decide
 def pollRecordsSn.watch : Watch pollRecordsSn where read := look (one (·.submittedAmdSaying .pollSn))
 
+/-- A state variable or a counter around an AMD PDU submitted without a poll, when the course says it: POLL_SN, PDU_WITHOUT_POLL or BYTE_WITHOUT_POLL. `new`: how many octets of its Data field were never transmitted before, when that is known.
+From: 38.322 5.3.3.2, 38.322 7.1 -/
+structure UnpolledAmd where
+  new : Option Nat := none
+  value : Nat
+  valueAfter : Nat
+deriving DecidableEq
+def Beat.unpolledAmd (q : Quantity) (b : Beat) : Option UnpolledAmd := match b.dataPdu? with
+  | some p =>
+    let get (e : Entity) : Nat := match q with | .pduWithoutPoll => e.tx.pduWithoutPoll | .byteWithoutPoll => e.tx.byteWithoutPoll | _ => e.tx.pollSn
+    if b.before.config.kind ≠ .am || pollField p == 1 || (b.said q).isNone then none else some ⟨b.carried.map (newOctets b.before.tx ·), get b.before, get b.after⟩
+  | none => none
+
+/-- POLL_SN is set when a poll is included, and at no other submission: an AMD PDU without a poll leaves it as it was. -/
+abbrev pollSnOnlyWithPoll : Rule UnpolledAmd where
+  sources := [⟨"38.322", "5.3.3.2"⟩, ⟨"38.322", "7.1"⟩]
+  strength := .must
+  actors := ["transmitting side of an AM RLC entity"]
+  applies _ := True
+  demands x := x.valueAfter = x.value
+  respected := { value := 3, valueAfter := 3 }
+  broken := { value := 3, valueAfter := 5 }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pollSnOnlyWithPoll.watch : Watch pollSnOnlyWithPoll where read := look (one (Beat.unpolledAmd .pollSn))
+
+/-- PDU_WITHOUT_POLL counts the AMD PDUs that carry data never transmitted before (38.322/3): one without a poll that only retransmits leaves it as it was. -/
+abbrev repeatKeepsPduCount : Rule UnpolledAmd where
+  sources := [⟨"38.322", "5.3.3.2"⟩]
+  strength := .must
+  actors := ["transmitting side of an AM RLC entity"]
+  applies x := x.new = some 0
+  demands x := x.valueAfter = x.value
+  respected := { new := some 0, value := 2, valueAfter := 2 }
+  broken := { new := some 0, value := 2, valueAfter := 3 }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def repeatKeepsPduCount.watch : Watch repeatKeepsPduCount where read := look (one (Beat.unpolledAmd .pduWithoutPoll))
+
+/-- BYTE_WITHOUT_POLL counts only the octets never transmitted before: a PDU without a poll that only retransmits leaves it as it was. -/
+abbrev repeatKeepsByteCount : Rule UnpolledAmd where
+  sources := [⟨"38.322", "5.3.3.2"⟩]
+  strength := .must
+  actors := ["transmitting side of an AM RLC entity"]
+  applies x := x.new = some 0
+  demands x := x.valueAfter = x.value
+  respected := { new := some 0, value := 20, valueAfter := 20 }
+  broken := { new := some 0, value := 20, valueAfter := 30 }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def repeatKeepsByteCount.watch : Watch repeatKeepsByteCount where read := look (one (Beat.unpolledAmd .byteWithoutPoll))
+
 /-- And t-PollRetransmit is started if it does not run. -/
 abbrev pollStartsTimer : Rule SubmittedAmd where
   sources := [⟨"38.322", "5.3.3.2"⟩]
@@ -555,7 +608,7 @@ def nackedSdus (b : Beat) (r : List Beat) : List NackedSdu := match b.statusRead
 
 /-- The RLC SDU or segment for which a negative acknowledgement was received is considered for retransmission, if TX_Next_Ack <= SN <= the highest SN submitted, and if stopReTxDiscardedSDU is not configured or no discard was indicated for the SDU. -/
 abbrev considersNacked : Rule NackedSdu where
-  sources := [⟨"38.322", "5.3.2"⟩]
+  sources := [⟨"38.322", "5.3.2"⟩, ⟨"38.322", "7.4"⟩]
   strength := .must
   actors := ["transmitting side of an AM RLC entity"]
   applies x := (∃ h ∈ x.highest, after (2 ^ x.snBits) x.nextAck x.sn ≤ after (2 ^ x.snBits) x.nextAck h) ∧ ((x.stopConfigured = true ∧ x.discardAsked = false) ∨ x.stopConfigured = false)
@@ -692,7 +745,7 @@ def resetsCount.watch : Watch resetsCount where read := look (one Beat.countRese
 
 /-- t-PollRetransmit expires. `waiting`: the SN of the first SDU of which something was never transmitted; `repeating`: of the first with something to retransmit; `[]` if there is none.
 `highestSubmitted`: the highest SN among the SDUs submitted; `notAcked`: the SN of the first SDU not positively acknowledged and, among those of `considered`, of the others not positively acknowledged. SDUs whose transmission and retransmission are stopped are in none of these.
-`considered`: the SNs that the entity then considers for retransmission, when the course shows it, or only the first that it shows. `nextPoll`: whether the next AMD PDU, if any, includes a poll.
+`considered`: the SNs that the entity then considers for retransmission, when the course shows it, or only the first that it shows. `nextPoll`: whether the next AMD PDU, if any, includes a poll. `stopped`: those of `considered` whose retransmission is stopped.
 From: 38.322 5.3.3.4 -/
 structure PollExpiry where
   snBits : Nat := 12
@@ -703,6 +756,7 @@ structure PollExpiry where
   notAcked : List Nat
   considered : Option (List Nat)
   nextPoll : Option Bool
+  stopped : List Nat := []
 deriving DecidableEq
 
 def PollExpiry.stalled (x : PollExpiry) : Bool := !x.waiting.isEmpty && x.waiting.all fun sn => !inside (2 ^ x.snBits) x.nextAck (amWindowSize x.snBits) sn
@@ -723,7 +777,8 @@ def pollExpiry (b : Beat) (r : List Beat) : List PollExpiry :=
   let highest := (List.range s.sentEnd).reverse.find? fun p => (s.at_ p).any fun o => !o.stopped c && !o.sent.isEmpty
   [{ snBits := c.sendBits, nextAck := t.nextAck, waiting := t.waiting c, repeating := t.repeating c, highestSubmitted := highest.map sn
      notAcked := ((s.firstIn s.awaiting fun o => !o.stopped c).toList ++ shown.filter open_).eraseDups.map sn
-     considered := if shown ≠ [] then some (shown.map sn) else if none_ then some [] else none, nextPoll := inLife (fun x _ => if x.before.config.kind = .am then x.dataPdu?.map (pollField · == 1) else none) r }]
+     considered := if shown ≠ [] then some (shown.map sn) else if none_ then some [] else none, nextPoll := inLife (fun x _ => if x.before.config.kind = .am then x.dataPdu?.map (pollField · == 1) else none) r
+     stopped := (shown.filter fun p => (s.at_ p).any fun o => o.stopped c).map sn }]
 
 /-- If the transmission buffer and the retransmission buffer are empty, or if no new RLC SDU or segment can be transmitted because those that wait are outside the transmitting window,
 the entity considers for retransmission the RLC SDU with the highest SN among those submitted, or any RLC SDU not positively acknowledged. SDUs of which the retransmission is stopped (5.2.3.1.1) are left out everywhere. -/
@@ -738,6 +793,19 @@ abbrev pollExpiryConsiders : Rule PollExpiry where
   respected_ok := by decide
   broken_ok := by decide
 def pollExpiryConsiders.watch : Watch pollExpiryConsiders where read := look pollExpiry
+
+/-- At the expiry, an RLC SDU whose retransmission is stopped is never among those considered for retransmission, whatever else is considered with it. -/
+abbrev pollExpiryLeavesStopped : Rule PollExpiry where
+  sources := [⟨"38.322", "5.3.3.4"⟩, ⟨"38.322", "5.2.3.1.1"⟩]
+  strength := .must
+  actors := ["transmitting side of an AM RLC entity"]
+  applies _ := True
+  demands x := x.stopped = []
+  respected := { nextAck := 4, waiting := [], repeating := [], highestSubmitted := some 6, notAcked := [4, 6], considered := some [6], nextPoll := some true }
+  broken := { nextAck := 4, waiting := [], repeating := [], highestSubmitted := some 6, notAcked := [4, 6], considered := some [5, 6], nextPoll := some true, stopped := [5] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pollExpiryLeavesStopped.watch : Watch pollExpiryLeavesStopped where read := look pollExpiry
 
 /-- In any case, it includes a poll in an AMD PDU, if there is one: the next that it submits. -/
 abbrev pollExpiryPolls : Rule PollExpiry where

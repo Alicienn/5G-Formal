@@ -349,7 +349,7 @@ abbrev followsStatus : Rule (Step (gets configurationCommandName)) where
   broken_ok := by decide +kernel
 def followsStatus.watch : Watch followsStatus where read := fun es => onlyAbout (receivedStatus.flatMap (·.2.2)) (ueSteps (gets configurationCommandName) .whole es)
 
-/-- With "SMS over NAS available", the UE may request the use of SMS over NAS transport by a registration procedure for mobility and periodic registration update, after the completion of the generic UE configuration update procedure. -/
+/-- With "SMS over NAS available", once the generic UE configuration update procedure is completed, the UE may ask for the use of SMS over NAS transport through a registration procedure for mobility and periodic registration update. -/
 abbrev mayRegisterForSms : Rule (Step (gets configurationCommandName)) where
   sources := [⟨"24.501", "5.4.4.3"⟩]
   strength := .may

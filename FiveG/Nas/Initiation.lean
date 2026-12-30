@@ -58,7 +58,7 @@ abbrev deregistersWhenWanted : Rule (Step toDeregister) where
   broken_ok := by decide +kernel
 def deregistersWhenWanted.watch : Watch deregistersWhenWanted where read := ueSteps toDeregister
 
-/-- If the UE is registered for disaster roaming over 3GPP access and has successfully registered over non-3GPP access on another PLMN, it invokes the de-registration procedure. -/
+/-- A UE registered for disaster roaming over 3GPP access invokes the de-registration procedure if it has successfully registered over non-3GPP access on another PLMN. -/
 abbrev leavesDisasterRoaming : Rule (Step toDeregister) where
   sources := [⟨"24.501", "5.5.2.1"⟩]
   strength := .must
@@ -71,7 +71,7 @@ abbrev leavesDisasterRoaming : Rule (Step toDeregister) where
   broken_ok := by decide +kernel
 def leavesDisasterRoaming.watch : Watch leavesDisasterRoaming where read := ueSteps toDeregister
 
-/-- If the UE in 5GMM-CONNECTED mode determines to obtain service on a higher priority PLMN due to SOR then, under the conditions of 23.122 annex C, it performs the UE-initiated de-registration procedure. -/
+/-- When a UE in 5GMM-CONNECTED mode decides, due to SOR, to obtain service on a higher priority PLMN, it performs the UE-initiated de-registration procedure under the conditions of 23.122 annex C. -/
 abbrev leavesForSteering : Rule (Step toDeregister) where
   sources := [⟨"24.501", "5.5.2.1"⟩]
   strength := .must

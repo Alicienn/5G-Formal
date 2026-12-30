@@ -270,7 +270,7 @@ def advisedActions : List ActionCase := [⟨contextSetup.request, ["Location Rep
   ⟨handoverCommand, inCommand ["Additional UL Forwarding UP TNL Information"], "initiates data forwarding of the PDU session split in different tunnels, with the information received", [.notCancelled], []⟩,
   ⟨pathSwitchAcknowledge, [pathSwitch.okList], "continues to use the old values received from the source NG-RAN node", [.notAccepted], []⟩]
 
-/-- The NG-RAN node should perform the location reporting that an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST asks for, forward the data for which a HANDOVER COMMAND gives tunnels, and go on with the old QoS parameters if it could not accept those of a PATH SWITCH REQUEST ACKNOWLEDGE; the SMF should remove the Additional Transport Layer Information of a PDU session that is not split; after an authentication failure, the NG-RAN node and the AMF should locally release the allocated NG resources. -/
+/-- The NG-RAN node should perform the location reporting that an INITIAL CONTEXT SETUP REQUEST or a HANDOVER REQUEST asks for, forward the data for which a HANDOVER COMMAND gives tunnels, and go on with the old QoS parameters if it could not accept those of a PATH SWITCH REQUEST ACKNOWLEDGE; the SMF should remove the Additional Transport Layer Information of a PDU session that is not split; after an authentication failure, the NG-RAN node and the AMF should release the allocated NG resources locally. -/
 abbrev shouldActOnContext : Rule Doing where
   sources := [⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.4.2"⟩]
   strength := .should

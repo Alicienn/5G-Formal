@@ -480,7 +480,7 @@ def handlesBarred (b : BarredHandling) : Act := { verb := "handles the barred ce
 def performsMeasurements (of : String) : Act := { verb := "performs measurements of", name := of }
 def intraFrequency := "intra-frequency cells"
 def higherFrequencies := "higher priority NR inter-frequency or inter-RAT frequencies"
-def otherFrequencies := "NR inter-frequency cells of equal or lower priority, or inter-RAT frequency cells of lower priority"
+def otherFrequencies := "inter-RAT frequency cells of lower priority, or NR inter-frequency cells of equal or lower priority"
 /-- Deeds of 5.2.4.9: relaxed measurements; the reference level set to this value: `lowMobility` for SrxlevRef of 5.2.4.9.1, `stationary` for SrxlevRefStationary, `lpwusMr` for SrxlevRef and `lpwusLr` for Qrxlevmeas_lrRef of 5.2.4.12.5. -/
 def relaxes (r : RelaxedUse) : Act := { verb := "performs relaxed measurements", about := pack r }
 def setsReference (which : String) (value : Int) : Act := { verb := "sets the reference level", name := which, about := pack value }
@@ -683,7 +683,7 @@ def onReservedCell := fact "on a reserved cell"
 def inRegionallyForbiddenArea := fact "camped on a cell of a tracking area forbidden for regional provision of service"
 def hasStoredInformation := fact "in possession of stored information of frequencies, for the cell selection or the search"
 def storedFromSamePlmn := fact "in possession of parameter values stored from a different cell of the same higher priority PLMN"
-def periodicSearch := fact "evaluating a cell as a result of a periodic search for a higher priority PLMN while camped normally in a VPLMN"
+def periodicSearch := fact "evaluating a cell, while camped normally in a VPLMN, as a result of a periodic search for a higher priority PLMN"
 
 /-! ### Facts: priorities -/
 
@@ -739,6 +739,8 @@ def aboutInterFrequency := fact "about an inter-frequency cell"
 def odExcluded := fact "about a cell in intraFreqOD-SIB1-ExcludedCellList or interFreqOD-SIB1-ExcludedCellList, whichever is for its frequency"
 def mibUnavailable := fact "unable to acquire the MIB of the cell"
 def excludedAsBarred := fact "about a cell to be excluded from the candidate list as stated in clause 5.3.1"
+/-- The cell, or its frequency, is still out of the candidates by an exclusion of 5.2.4.4 or 5.3.1 whose time has not run out and that nothing has removed. The reading adds it to a reselection. -/
+def excludedForNow := fact "about a cell whose exclusion from the candidates still runs"
 def sharedSpectrum := fact "about a frequency with shared spectrum channel access"
 def bestNotCandidate := fact "in the case where the highest ranked cell or best cell is unsuitable for one of the four reasons and no candidate"
 def secondAlsoUnsuitable := fact "in the case where the second highest ranked cell of the frequency is unsuitable for one of the four reasons"

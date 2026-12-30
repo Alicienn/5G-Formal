@@ -171,7 +171,7 @@ def wrongFlowFails.watch : Watch wrongFlowFails where
     | some (q, r) => (q.message.sessionsIn p.list).eraseDups.flatMap fun s => (p.askedFlows q.message s).map fun (f, i) => m.was.checkFlow p q r.message s f i
     | none => []
 
-/-- A QoS flow of a modification request: whether it is in both the QoS Flow Add or Modify Request List IE and the QoS Flow to Release List IE, whether it existed, and whether the node releases it.
+/-- A QoS flow of a modification request: whether it is in both the QoS Flow to Release List IE and the QoS Flow Add or Modify Request List IE, whether it existed, and whether the node releases it.
 From: 38.413 8.2.3.4 -/
 structure FlowInBothLists where
   inBoth : Bool

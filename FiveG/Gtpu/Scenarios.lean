@@ -36,7 +36,7 @@ def capabilityScenario : List Event :=
     .follows .protocolErrors .n3 29060, .follows .pathFailure .n3 23007, .follows .recoveryTimeStamp .n3 23527, .follows .errorIndication .n3 23527, .follows .security .n3 33401, .reassemblyBuffer 1544 1500 44, .entitiesPerAddress 1, .instanceServes 1,
     .handlesInner false false false, .handlesInner true true false, .adds { header := some 0x40, element := some 231 }, .canConfigure .t3Response true, .canConfigure .n3Requests true, .canConfigure .codePoints true, .signalsAddress ⟨160, ip 1 ++ octets 16 1, some (ip 1), some (octets 16 1)⟩,
     .receives { between 9 1 ([0x1e, 1, 0, 0] ++ octets 16 0) with targetPort := 3386 }, .discards true]
-  ++ storyAt 51 51 "gNB" [.configured { kind := .gnb, addresses := [ip 2], mbs := true }, .follows .ipTransport .n3 38300, .follows .groupMembership .n3mb 4604, .signalsAddress ⟨32, ip 2, some (ip 2), none⟩]
+  ++ storyAt 51 51 "gNB" [.configured { kind := .gnb, addresses := [ip 2], mbs := true }, .follows .ipTransport .n3 38300, .follows .groupMembership .n3mb 4604, .follows .groupMembership .n3mb 4607, .signalsAddress ⟨32, ip 2, some (ip 2), none⟩]
   ++ storyAt 61 61 "GGSN" [.configured { kind := .ggsn, addresses := [ip 3] }, .supports .givenSequenceNumbers .gn true, .gatewayTraffic .ggsn false]
   ++ storyAt 71 71 "PGW" [.configured { kind := .pgw, addresses := [ip 4] }, .gatewayTraffic .pgw false]
 
@@ -126,7 +126,7 @@ def sessionScenario : List Event :=
     .receives (between 2 1 up), .treatsAsFlow 5, .uses .flowSequence true, .uses .delays true, .uses .congestion true, .uses .bitrate true, .uses .frameSpare false, .delivers 1 [2] none, .receives (between 2 1 up), .discards true,
     .receives (between 2 1 (gpdu 7 [2] [(0x85, padded [0x10, 0x45, 1, 1])])), .uses .d1Indication false]
   ++ storyAt 31 31 "gNB" [.configured { kind := .gnb, addresses := [ip 2] }, .tunnelSet { n3 with here := n3.there, there := n3.here, peerKind := some .upf }, .tunnelSet { id := 2, interface := .xn, there := some ⟨ip 3, 5, 2152⟩, peerKind := some .gnb },
-    .receives (between 1 2 (down 9 9)), .treatsAsFlow 5, .uses .rqi true, .uses .ppi true, .uses .qmp true, .uses .flowSequence true, .uses .frameSpare false, .countsFrom 8, .neededByPeer true, .relays (between 2 3 (down 5 9)), .receives (between 1 2 (down 9 9)), .discards true,
+    .receives (between 1 2 (down 9 9)), .treatsAsFlow 5, .uses .rqi true, .uses .ppi true, .uses .qmp true, .uses .flowSequence true, .uses .frameSpare false, .uses .mbsSequence true, .neededByPeer true, .relays (between 2 3 (down 5 9)), .receives (between 1 2 (down 9 9)), .discards true,
     .tpduFromAbove 1 [2] {}, .sends (between 2 1 up), .frameIsAbout fullUplink.facts,
     .tpduFromAbove 1 [2] {}, .sends (between 2 1 (gpdu 7 [2] [(0x85, [0x10, 0x46, 0x80, 1, 9, 0])])), .frameIsAbout { flow := some 6 }]
   ++ storyAt 51 51 "R-UPF" [.configured { kind := .upf, addresses := [ip 5] }, .tunnelSet { id := 1, interface := .n3, here := some ⟨ip 5, 3, 2152⟩, peerKind := some .gnb, onward := some 2 }, .tunnelSet { id := 2, interface := .n9, there := some ⟨ip 1, 8, 2152⟩, peerKind := some .upf, flows := [richFlow] },

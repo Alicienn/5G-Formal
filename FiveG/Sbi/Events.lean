@@ -1780,7 +1780,7 @@ deriving DecidableEq
 
 /-- All that can be said about a node, beside the messages that it sends. An `exchange` names a message that the node received, or sent; a `connection` is a number of your choice for an HTTP/2 connection of this node.
 * `configured node`, `settled`: see "What is remembered".
-* Connections: `connects connection peer version`: it has a connection to this peer, a host and port; `version` is the version of HTTP, `"2"`. `streamsExhausted connection`: no stream identifier is left. `shutsDownGracefully connection error`: it sends a GOAWAY frame with this error code to shut the connection down gracefully. `closes connection unfinished`: it closes the connection after a GOAWAY frame was sent or received; `unfinished`: how many streams, not above the last one that the frame allows, are still in progress.
+* Connections: `connects connection peer version`: it has a connection to this peer, a host and port; `version` is the version of HTTP, `"2"`. `streamsExhausted connection`: no stream identifier is left. `shutsDownGracefully connection error`: it sends a GOAWAY frame with this error code to shut the connection down gracefully. `receivesShutdown connection`: it receives on this connection a GOAWAY frame with the error code NO_ERROR, by which its peer shuts the connection down gracefully. `closes connection unfinished`: it closes the connection after a GOAWAY frame was sent or received; `unfinished`: how many streams, not above the last one that the frame allows, are still in progress.
   `sendsPing`, `receivesPing`, `acknowledgesPing`. `connectionFails connection handled`: as a server, it detects the failure of the connection; `handled`: it follows the connection error handling of RFC 9113 5.4.1. `pushDisabled connection`: the client has set SETTINGS_ENABLE_PUSH to 0. `pushes connection`: as a server, it pushes a resource.
 * Messages received: `finds exchange finding`, `does exchange deed b`: it does this, or it does not. `understands exchange thing values`: what it takes a header to mean, with the things of the table `absences` of `FiveG/Sbi/Bindings.lean`; `["all"]`: everything of that kind; `[]`: nothing is said. `treatsAs exchange status recognized`: as a client, it treats the response as if it had this status code; `recognized`: it recognizes the code received.
 * Bindings and selection: `selects exchange selection`: an SCP chooses the target of the request. `rebinds exchange context b`: it uses the Binding Indication of the message from now on for this context. `reselects exchange chosen within backupSupported`: the preferred entity of the Binding Indication of the message is not reachable, and the node takes `chosen`; `within`: the identifiers of the sets or instances among which it looked for it; `backupSupported`: it supports the `backupnf` parameter.
@@ -1838,6 +1838,7 @@ inductive SbiAct where
   | assignsPriorities (first : SbiMessageClass) (p : Nat) (second : SbiMessageClass) (q : Nat) (ranked : Bool)
   | fallsBack (signalled : List String) (available : List SbiFallback) (chosen : SbiFallback)
   | throttles (k requests : Nat) (answers : List Nat) (accepts perThousand : Nat)
+  | receivesShutdown (connection : Nat)
 deriving DecidableEq
 
 /-! ## As lines of a capture
@@ -2162,12 +2163,13 @@ def SbiAct.words : SbiAct → String
   | .assignsPriorities .. => "SBI assigns priorities"
   | .fallsBack .. => "SBI falls back"
   | .throttles .. => "SBI throttles"
+  | .receivesShutdown _ => "SBI receives GOAWAY"
 
 def SbiAct.data : SbiAct → Octets
   | .configured n => pack n
   | .settled => []
   | .connects c p v => join [pack c, pack p, pack v]
-  | .streamsExhausted c | .sendsPing c | .receivesPing c | .acknowledgesPing c | .pushDisabled c | .pushes c | .notProcessed c => pack c
+  | .streamsExhausted c | .sendsPing c | .receivesPing c | .acknowledgesPing c | .pushDisabled c | .pushes c | .notProcessed c | .receivesShutdown c => pack c
   | .shutsDownGracefully c n | .closes c n | .ranks c n => join [pack c, pack n]
   | .connectionFails c b | .callbackPrefix c b => join [pack c, pack b]
   | .finds e f => join [pack e, pack f]
@@ -2215,6 +2217,7 @@ def SbiAct.ofWords (words : String) (o : Octets) : Option SbiAct :=
   | "SBI sends PING" => some (.sendsPing (unpack o))
   | "SBI receives PING" => some (.receivesPing (unpack o))
   | "SBI acknowledges PING" => some (.acknowledgesPing (unpack o))
+  | "SBI receives GOAWAY" => some (.receivesShutdown (unpack o))
   | "SBI connection fails" => let l := l (); some (.connectionFails (part l 0) (part l 1))
   | "SBI push disabled" => some (.pushDisabled (unpack o))
   | "SBI pushes" => some (.pushes (unpack o))
@@ -2258,6 +2261,7 @@ example : ∀ a ∈ ([.configured { kind := .sepp, nfType := "SEPP", instanceId 
     .writes .formBody ["a", "b"] "c", .readsUri "a" "b", .ranks 0 5, .defines "a" "b", .supports .peerCorrelation true, .metricChanges true 300 false, .reducesRequests 20 100 80, .takesPriority 1 true 24,
     .appliesControlInfoTo 1 true { notification := true, uri := "a", boundTo := ["b", "c"], boundInstance := "d", boundService := "e", relay := "f", slice := "g", dnn := "h" } true, .assignsPriorities .priorityService 1 .optionalOrDelayTolerant 2 true,
     .fallsBack ["nfset"] [.sameInstance, .otherInstanceOfTheSet] .otherInstanceOfTheSet, .throttles 150 5 [200, 503] 1 583] : List SbiAct), SbiAct.ofWords a.words a.data = some a := by decide +kernel
+example : SbiAct.ofWords (SbiAct.receivesShutdown 4).words (SbiAct.receivesShutdown 4).data = some (.receivesShutdown 4) := by decide +kernel
 example : ∀ c ∈ SbiChoice.all, SbiAct.ofWords "SBI chooses" (SbiAct.chooses 7 c [(.controlPlaneFunction, true), (.sendsToAlternative, false)] true).data = some (.chooses 7 c [(.controlPlaneFunction, true), (.sendsToAlternative, false)] true) := by decide +kernel
 example : ∀ c ∈ SbiCondition.all, (unpack (pack (SbiFact.holds c true)) : SbiFact) = .holds c true := by decide +kernel
 example : ∀ d ∈ SbiDeed.all, SbiAct.ofWords "SBI does" (SbiAct.does 7 d true).data = some (.does 7 d true) := by decide +kernel

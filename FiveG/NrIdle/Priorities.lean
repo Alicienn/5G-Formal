@@ -258,6 +258,19 @@ abbrev notCandidates : Rule (IdleDeed [considersCandidate]) where
   broken_ok := by decide +kernel
 def notCandidates.watch : Watch notCandidates where read := occasions [considersCandidate]
 
+/-- While the exclusion of a cell, or of its frequency, for a reason of 5.2.4.4 or 5.3.1 still runs, the UE does not consider this cell as a candidate, and so does not reselect to it. Reselecting to a cell counts as considering it (`implied`). -/
+abbrev excludedCellsStayOut : Rule (IdleDeed [considersCandidate]) where
+  sources := [⟨"38.304", "5.2.4.4"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.is excludedForNow
+  demands x := x.done = false
+  respected := { deed := considersCandidate, done := false, known := [excludedForNow] }
+  broken := { deed := considersCandidate, known := [excludedForNow] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def excludedCellsStayOut.watch : Watch excludedCellsStayOut where read := occasions [considersCandidate]
+
 /-- For the highest ranked cell, and the best cell according to the absolute priority criteria, the UE checks whether the access is restricted as 5.3.1 says. -/
 abbrev checksAccessOfBestCell : Rule (IdleDeed [checksAccessRestriction]) where
   sources := [⟨"38.304", "5.2.4.4"⟩]
@@ -392,7 +405,8 @@ def prioritiesScenario : List Event :=
   story 78 "ue 24" [(.fact, isUe), (.fact, sliceCellWithoutNsag), (.deed, rederivesWithoutNsag)] ++
   story 81 "ue 25" [(.fact, isUe), (.fact, newSliceInformation), (.omission, rederivedPriorityInUse)] ++
   story 84 "ue 26" [(.fact, isUe), (.fact, priorityRederived), (.deed, reselectionCheckedAgain)] ++
-  story 94 "ue 27" [(.fact, isUe), (.cause, bestCellUnsuitable), (.deed, excludesBestCell)]
+  story 94 "ue 27" [(.fact, isUe), (.cause, bestCellUnsuitable), (.deed, excludesBestCell)] ++
+  story 98 "ue 28" [(.fact, isUe), (.fact, excludedForNow), (.omission, considersCandidate)]
 
 def prioritiesSubject : Subject where
   title := "38.304: reselection priorities and candidates"
@@ -402,7 +416,7 @@ def prioritiesSubject : Subject where
     ⟨mustBeLowest.watch⟩, ⟨hsdnCells.watch⟩, ⟨mayBeHighest.watch⟩, ⟨mayBeLowest.watch⟩,
     ⟨mobileIabIsIdentified.watch⟩, ⟨mayNarrowToMobileIab.watch⟩, ⟨notCandidates.watch⟩, ⟨checksAccessOfBestCell.watch⟩,
     ⟨limitationsRemoved.watch⟩, ⟨excludesUnsuitableBestCell.watch⟩, ⟨maySearchCags.watch⟩, ⟨cagSearchWithinCriteria.watch⟩, ⟨rederivesPriority.watch⟩,
-    ⟨rederivedUntilNews.watch⟩, ⟨criteriaCheckedAgain.watch⟩]
+    ⟨rederivedUntilNews.watch⟩, ⟨criteriaCheckedAgain.watch⟩, ⟨excludedCellsStayOut.watch⟩]
   scenario := prioritiesScenario
   together := Or.inr (by decide +kernel)
 

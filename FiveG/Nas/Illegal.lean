@@ -6,7 +6,7 @@ open FiveG.NrRlc (Octets)
 
 /-! ## An invalidity ends -/
 
-/-- The UE considers the USIM as invalid for 5GS services until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. -/
+/-- Until switching off, the UICC containing the USIM is removed or T3245 expires, the UE considers the USIM as invalid for 5GS services. The same after a SERVICE REJECT. -/
 abbrev usimInvalidFor5gs : Rule Revalidation where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -32,7 +32,7 @@ abbrev usimInvalidForNonEps : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidForNonEps.watch : Watch usimInvalidForNonEps where read := revalidations
 
-/-- The UE considers the USIM as invalid for the current SNPN until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. The same after an AUTHENTICATION REJECT that is integrity protected, or with T3245 in use. -/
+/-- Until switching off, the UICC containing the USIM is removed or T3245 expires, the UE considers the USIM as invalid for the current SNPN. The same after a SERVICE REJECT. The same after an AUTHENTICATION REJECT that is integrity protected, or with T3245 in use. -/
 abbrev usimInvalidForSnpn : Rule Revalidation where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.1.2.2.11"⟩, ⟨"24.501", "5.4.1.3.5"⟩]
   strength := .must
@@ -99,7 +99,7 @@ abbrev illegalUsim : Rule (Step (refused [3, 6])) where
   broken_ok := by decide +kernel
 def illegalUsim.watch : Watch illegalUsim where read := fun es => onlyAbout [invalidates usimFor5gs] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs, it considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): for an SNPN, a UE that is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. -/
 abbrev illegalEntry : Rule (Step (refused [3, 6])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -112,7 +112,7 @@ abbrev illegalEntry : Rule (Step (refused [3, 6])) where
   broken_ok := by decide +kernel
 def illegalEntry.watch : Watch illegalEntry where read := fun es => onlyAbout [invalidates subscriberEntry] (ueSteps (refused [3, 6]) .whole es)
 
-/-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if the UE supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both, it considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT, if the UE is not registered for onboarding services in SNPN. -/
+/-- #3 (Illegal UE), #6 (Illegal ME): for an SNPN, a UE that supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT, if the UE is not registered for onboarding services in SNPN. -/
 abbrev illegalEntryFor3gpp : Rule (Step (refused [3, 6])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -257,7 +257,7 @@ abbrev noServicesUsim : Rule (Step (refused [7])) where
   broken_ok := by decide +kernel
 def noServicesUsim.watch : Watch noServicesUsim where read := fun es => onlyAbout [invalidates usimFor5gs] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs, it considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. -/
+/-- #7 (5GS services not allowed): for an SNPN, a UE that is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. -/
 abbrev noServicesEntry : Rule (Step (refused [7])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -270,7 +270,7 @@ abbrev noServicesEntry : Rule (Step (refused [7])) where
   broken_ok := by decide +kernel
 def noServicesEntry.watch : Watch noServicesEntry where read := fun es => onlyAbout [invalidates subscriberEntry] (ueSteps (refused [7]) .whole es)
 
-/-- #7 (5GS services not allowed): in case of SNPN, if the UE is not registered for onboarding services in SNPN and supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both, it considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT. -/
+/-- #7 (5GS services not allowed): for an SNPN, a UE that is not registered for onboarding services in SNPN and supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT. -/
 abbrev noServicesEntryFor3gpp : Rule (Step (refused [7])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must

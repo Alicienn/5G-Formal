@@ -45,7 +45,7 @@ abbrev splitBearerLinks : Rule PdcpConfig where
   broken_ok := by decide +kernel
 def splitBearerLinks.watch : Watch splitBearerLinks where read := observe (atOnce Moment.configGiven)
 
-/-- With PDCP duplication, it is associated with N UM RLC entities for the same direction, 2 × N UM RLC entities, N for each direction, or N AM RLC entities, where N is from 2 to 4. -/
+/-- With PDCP duplication, it is associated with N AM RLC entities, N UM RLC entities for the same direction, or 2 × N UM RLC entities, N for each direction, where N is from 2 to 4. -/
 abbrev duplicationLinks : Rule PdcpConfig where
   sources := [⟨"38.323", "4.2.1"⟩]
   strength := .must
@@ -71,26 +71,26 @@ abbrev dapsLinks : Rule PdcpConfig where
   broken_ok := by decide +kernel
 def dapsLinks.watch : Watch dapsLinks where read := observe (atOnce Moment.configGiven)
 
-/-- The entity of a UM MRB is associated with one UM RLC entity (MTCH or downlink DTCH), two (MTCH and downlink DTCH, or downlink and uplink DTCH), or three (MTCH, downlink DTCH and uplink DTCH). Seen from the UE. -/
+/-- The entity of a UM MRB is associated with one UM RLC entity (MTCH or downlink DTCH), two (MTCH and downlink DTCH, or downlink and uplink DTCH), or three (MTCH, downlink DTCH and uplink DTCH). In the UE, MTCH and downlink DTCH receive and uplink DTCH sends; in the network, MTCH and downlink DTCH send, and there both are UM entities that send. -/
 abbrev umMrbLinks : Rule PdcpConfig where
   sources := [⟨"38.323", "4.2.1"⟩]
   strength := .must
   actors := ["upper layers"]
-  applies x := x.bearer = .mrb ∧ x.am = false ∧ x.atUe = true ∧ x.direct = true
-  demands x := x.links.length = x.rlcTotal ∧ x.rlcCounts ∈ [[0, 0, 1, 0], [0, 1, 0, 0], [0, 1, 1, 0], [1, 1, 0, 0], [1, 1, 1, 0]]
+  applies x := x.bearer = .mrb ∧ x.am = false ∧ x.direct = true
+  demands x := x.links.length = x.rlcTotal ∧ (x.atUe = true → x.rlcCounts ∈ [[0, 0, 1, 0], [0, 1, 0, 0], [0, 1, 1, 0], [1, 1, 0, 0], [1, 1, 1, 0]]) ∧ (x.atUe = false → x.rlcCounts ∈ [[1, 0, 0, 0], [2, 0, 0, 0], [1, 1, 0, 0], [2, 1, 0, 0]])
   respected := { bearer := .mrb, am := false, channel := .mtch, scope := .groupcast, links := [{ kind := .umReceivingMtch }, { kind := .umReceiving }] }
   broken := { bearer := .mrb, am := false, links := [{ kind := .umTransmitting }] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def umMrbLinks.watch : Watch umMrbLinks where read := observe (atOnce Moment.configGiven)
 
-/-- The entity of an AM MRB is associated with one AM RLC entity, or with one UM RLC entity for MTCH and one AM RLC entity. -/
+/-- The entity of an AM MRB is associated with one AM RLC entity, or with one UM RLC entity for MTCH and one AM RLC entity. In the network, that UM entity sends. -/
 abbrev amMrbLinks : Rule PdcpConfig where
   sources := [⟨"38.323", "4.2.1"⟩]
   strength := .must
   actors := ["upper layers"]
-  applies x := x.bearer = .mrb ∧ x.am = true ∧ x.atUe = true ∧ x.direct = true
-  demands x := x.links.length = x.rlcTotal ∧ x.rlcCounts ∈ [[0, 0, 0, 1], [0, 0, 1, 1]]
+  applies x := x.bearer = .mrb ∧ x.am = true ∧ x.direct = true
+  demands x := x.links.length = x.rlcTotal ∧ x.rlcCounts ∈ (if x.atUe then [[0, 0, 0, 1], [0, 0, 1, 1]] else [[0, 0, 0, 1], [1, 0, 0, 1]])
   respected := { bearer := .mrb, scope := .groupcast, links := [{ kind := .umReceivingMtch }, { kind := .am }] }
   broken := { bearer := .mrb, links := [{ kind := .am }, { kind := .am }] }
   respected_ok := by decide +kernel
@@ -149,12 +149,12 @@ abbrev n3cForAll : Rule PdcpConfig where
   broken_ok := by decide +kernel
 def n3cForAll.watch : Watch n3cForAll where read := observe (atOnce Moment.configGiven)
 
-/-- Otherwise it is associated with one UM RLC entity, two UM RLC entities, one for each direction, or one AM RLC entity. Sidelink bearers, for which two RLC entities mean duplication, are left out. -/
+/-- Otherwise it is associated with one AM RLC entity, one UM RLC entity, or two UM RLC entities, one for each direction. A sidelink bearer has no flag for duplication: two RLC entities of one kind make it duplicated, so it is judged here when it has at most one of each kind. -/
 abbrev otherLinks : Rule PdcpConfig where
   sources := [⟨"38.323", "4.2.1"⟩]
   strength := .must
   actors := ["upper layers"]
-  applies x := x.split = false ∧ x.duplication = false ∧ x.daps = false ∧ x.bearer ≠ .mrb ∧ x.direct = true ∧ x.bearer.isSidelink = false
+  applies x := x.split = false ∧ x.duplication = false ∧ x.daps = false ∧ x.bearer ≠ .mrb ∧ x.direct = true ∧ (x.bearer.isSidelink = false ∨ x.rlcCounts.all (· ≤ 1) = true)
   demands x := x.links.length = x.rlcTotal ∧ x.rlcCounts ∈ [[1, 0, 0, 0], [0, 1, 0, 0], [1, 1, 0, 0], [0, 0, 0, 1]]
   respected := { bearer := .drb }
   broken := { bearer := .drb, links := [{ kind := .umTransmitting }, { kind := .umTransmitting }] }
@@ -477,7 +477,7 @@ def maintainsTxNext.watch : Watch maintainsTxNext where read := observe (atOnce 
 
 /-- The receiving PDCP entity maintains RX_NEXT, RX_DELIV and RX_REORD. -/
 abbrev maintainsReceiveVariables : Rule MaintainedState where
-  sources := [⟨"38.323", "7.1"⟩]
+  sources := [⟨"38.323", "7.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["receiving PDCP entity"]
   applies x := x.receives = true
@@ -616,7 +616,7 @@ def continuedVariables.watch : Watch continuedVariables where read := observe (a
 
 /-- For sidelink broadcast and groupcast and SRB4, for a multicast MRB whose PDCP COUNT is not synchronized and for a broadcast MRB, the SN part of the initial RX_NEXT is (x + 1) modulo 2^length, where x is the SN of the first PDCP Data PDU received. The HFN part is left to the UE. -/
 abbrev rxNextFromFirstPdu : Rule InitialCount where
-  sources := [⟨"38.323", "7.1"⟩]
+  sources := [⟨"38.323", "7.1"⟩, ⟨"38.323", "5.1.1"⟩]
   strength := .must
   actors := ["receiving PDCP entity"]
   applies x := x.v = .rxNext ∧ x.first ≠ none ∧ x.config.startsFromFirst = true
@@ -629,7 +629,7 @@ def rxNextFromFirstPdu.watch : Watch rxNextFromFirstPdu where read := observe (a
 
 /-- For the same, except for a multicast MRB for which initialRX-DELIV is provided, the SN part of the initial RX_DELIV is (x - 0.5 × 2^(length - 1)) modulo 2^length. -/
 abbrev rxDelivFromFirstPdu : Rule InitialCount where
-  sources := [⟨"38.323", "7.1"⟩]
+  sources := [⟨"38.323", "7.1"⟩, ⟨"38.323", "5.1.1"⟩]
   strength := .must
   actors := ["receiving PDCP entity"]
   applies x := x.v = .rxDeliv ∧ x.first ≠ none ∧ x.config.startsFromFirst = true ∧ x.config.initialDeliv = none
@@ -640,22 +640,9 @@ abbrev rxDelivFromFirstPdu : Rule InitialCount where
   broken_ok := by decide +kernel
 def rxDelivFromFirstPdu.watch : Watch rxDelivFromFirstPdu where read := observe (atOnce Moment.initialCounts)
 
-/-- For sidelink broadcast and groupcast and SRB4, the UE selects the HFN part of RX_NEXT so that the initial RX_DELIV is a positive value. -/
-abbrev rxDelivIsPositive : Rule InitialCount where
-  sources := [⟨"38.323", "7.1"⟩]
-  strength := .should
-  actors := ["UE"]
-  applies x := x.v = .rxDeliv ∧ x.first ≠ none ∧ x.config.sidelinkFromFirst = true
-  demands x := 0 < x.value
-  respected := { config := { bearer := .slDrb, scope := .broadcast }, v := .rxDeliv, first := some 7, value := 7168 - 4096 + 7 }
-  broken := { config := { bearer := .slDrb, scope := .broadcast }, v := .rxDeliv, first := some 1024, value := 0 }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def rxDelivIsPositive.watch : Watch rxDelivIsPositive where read := observe (atOnce Moment.initialCounts)
-
 /-- For a multicast MRB, the initial RX_DELIV is initialRX-DELIV, if it is provided. -/
 abbrev rxDelivAsConfigured : Rule InitialCount where
-  sources := [⟨"38.323", "7.1"⟩]
+  sources := [⟨"38.323", "7.1"⟩, ⟨"38.323", "5.1.1"⟩]
   strength := .must
   actors := ["receiving PDCP entity"]
   applies x := x.v = .rxDeliv ∧ x.config.bearer = .mrb ∧ x.config.scope = .groupcast ∧ x.config.initialDeliv ≠ none
@@ -1256,7 +1243,7 @@ abbrev decompressesStoredSidelink : Rule StoredDecompression where
   broken_ok := by decide +kernel
 def decompressesStoredSidelink.watch : Watch decompressesStoredSidelink where read := observe (atOnce Moment.storedDecompression)
 
-/-- For AM DRBs and AM MRBs of Uu, it performs header decompression using EHC for all stored PDCP SDUs if drb-ContinueEHC-DL is not configured. -/
+/-- For AM DRBs and AM MRBs of Uu, if drb-ContinueEHC-DL is not configured, it performs header decompression using EHC for all stored PDCP SDUs. -/
 abbrev decompressesStoredEhc : Rule StoredDecompression where
   sources := [⟨"38.323", "5.1.2"⟩]
   strength := .must

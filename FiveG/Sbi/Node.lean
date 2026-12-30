@@ -32,6 +32,8 @@ structure SbiLink where
   peer : String
   exhausted : Bool := false
   lastPing : Option Nat := none
+  /-- A GOAWAY frame with NO_ERROR was sent or received on it: it is being shut down gracefully. -/
+  graceful : Bool := false
 
 /-- Something that a node still has to do: open another connection to this peer, acknowledge a PING of this connection, send the request of this exchange again.
 From: 29.500 5.2.6, 29.500 5.2.8 -/
@@ -192,6 +194,8 @@ def acted (s : SbiState) (time : Nat) (node : String) : SbiAct → SbiState
     | some l => if l.exhausted then s else ((s.withLink node c fun l => { l with exhausted := true }).countUsable node l.peer (· - 1)).owes node (.connection l.peer)
     | none => s
   | .closes c _ => s.dropLink node c
+  | .shutsDownGracefully c e => if e == 0 then s.withLink node c fun l => { l with graceful := true } else s
+  | .receivesShutdown c => s.withLink node c fun l => { l with graceful := true }
   | .sendsPing c => s.withLink node c fun l => { l with lastPing := some time }
   | .receivesPing c => s.owes node (.acknowledgement c)
   | .acknowledgesPing c => s.paid node (.acknowledgement c)

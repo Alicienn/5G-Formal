@@ -45,9 +45,9 @@ def courses(pid, rules, mods):
     if sys.platform == "win32": deep(exe)
     def one(x):
         i, k = x
-        try: return x, verify.run(status.ROOT, exe, i, str(k), timeout=LIMIT)
+        try: return x, verify.run(status.ROOT, exe, i, str(k), timeout=LIMIT, light=True)
         except (verify.Fail, subprocess.TimeoutExpired): return x, None
-    jobs = [(i, k) for i in verify.run(status.ROOT, exe).split("\n")[:-1] for k in range(len(groups))]
+    jobs = [(i, k) for i in verify.run(status.ROOT, exe, light=True).split("\n")[:-1] for k in range(len(groups))]
     with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) * 3 // 4)) as ex: done = list(ex.map(one, jobs))
     for (i, k), text in done:
         if text is None: lost.setdefault(i, []).extend(groups[k]); continue
@@ -74,7 +74,8 @@ def library(pid):
 
 def result(pid):
     ev = status.load(status.STATUS / "evidence.json"); rules = library(pid)[0]; must = {r for r in rules if ev[r]["strength"] == "must"}
-    mods = [verify.module(status.ROOT, p) for p in verify.library(status.ROOT)]
+    at = {r["rule"]: r["at"] for r in verify.extracted(status.ROOT, [verify.module(status.ROOT, p) for p in verify.library(status.ROOT)]) if "rule" in r}
+    mods = {at[r] for r in rules}               # and what they import: the program is compiled, and the whole library takes minutes
     got, lost = courses(pid, rules, mods); cases = {}
     for i, c in got.items():
         base = c["courses"]["0"][1]; broken = lambda v: {r for r, (_, no) in v.items() if no and r in must}; ref = broken(base)

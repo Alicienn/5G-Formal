@@ -2,7 +2,9 @@
 
     python tools/verify.py            build, check, and write evidence.json, objects.json and coherence.json in status/
     python tools/verify.py --dry      same work, write nothing: to try a draft
-    python tools/verify.py --check    same work, and fail if these files say anything else
+    python tools/verify.py --check    same work, and fail if these files say anything else; right after a run of verify.py it only sees that nothing has moved, except in the CI
+
+What was worked out for a file, a rule or a pair is kept in .cache/kept under the hash of all that it depends on. VERIFY_FRESH=1 ignores it, as the CI does. VERIFY_JOBS=n sets how many programs run at once.
 
 1. Sources: no construct that could fool Lean or this program, every clause cited exists.
 2. Lean builds the library. A rule carries a situation that respects it and one that breaks it, both proved: the kernel checks them.
@@ -19,9 +21,10 @@
 A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas, and without the names of a list of names
 that nothing else in it says (`meaning`): a word added to a vocabulary does not lapse the reviews of the rules that do not use it.
 """
-import collections, functools, hashlib, json, os, re, subprocess, sys, tempfile
+import collections, contextlib, functools, hashlib, inspect, json, os, re, subprocess, sys, tempfile, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import build
 
 ROOT = Path(__file__).resolve().parent.parent
 SIDE = int(os.environ.get("VERIFY_JOBS") or min(3, os.cpu_count() or 1))      # Lean processes at the same time; each one loads the library
@@ -53,8 +56,11 @@ def library(root): return sorted(p for p in (root / "FiveG").rglob("*.lean") if 
 def module(root, p): return ".".join(p.relative_to(root).with_suffix("").parts)
 
 
-def run(root, *args, timeout=1800):
-    r = subprocess.run([str(a) for a in args], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+def run(root, *args, timeout=1800, light=False):
+    """The output of a program. Light: it does not load the library, so it needs no slot."""
+    if args[:2] == ("lake", "build"): r = build.build(root, *args[2:])
+    else:
+        with contextlib.nullcontext() if light else build.slot("run"): r = subprocess.run([str(a) for a in args], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     if r.returncode: raise Fail(f"{' '.join(map(str, args[:4]))}: " + (r.stdout + r.stderr).strip()[-3000:])
     return r.stdout
 
@@ -85,6 +91,45 @@ def lint(root):
         if m := FORBIDDEN.search(src): raise Fail(f"{p.relative_to(root).as_posix()}:{src[:m.start()].count(chr(10)) + 1}: {m[0]} is not allowed")
         for i in re.findall(r"^\s*(?:public\s+|meta\s+)*import\s+(?:all\s+)?([\w.]+)", src, re.M):
             if not i.startswith(("FiveG", "Init", "Std")): raise Fail(f"{p.relative_to(root).as_posix()}: may not import {i}")
+
+
+def stamps(root, mods):
+    """{module: the hash that lake gave to all that its compiled form depends on: its text, its imports with theirs, its options, the version of Lean}. Nothing where lake left none."""
+    out = {}
+    for m in mods:
+        try: out[m] = json.loads((root / ".lake/build/lib/lean" / Path(*m.split("."))).with_suffix(".trace").read_text(encoding="utf-8")).get("depHash")
+        except (OSError, ValueError): pass
+    return out
+
+
+def kept(root, kind, keys, make):
+    """{name: value} for `keys`, {name: key}. `make` gives the values of the names whose key was never seen; a key says all that a value depends on, or is empty, and then nothing is kept.
+    A fresh copy of the repository has nothing kept, so the CI works everything out again. VERIFY_FRESH=1 does it here."""
+    d = root / ".cache/kept" / kind; d.mkdir(parents=True, exist_ok=True); out = {}; place = lambda n: d / (hashlib.sha256(f"{n}\0{keys[n]}".encode()).hexdigest()[:40] + ".z")
+    for n in keys:
+        if keys[n] and not os.environ.get("VERIFY_FRESH"):
+            try: out[n] = json.loads(zlib.decompress(place(n).read_bytes())); os.utime(place(n))
+            except (OSError, ValueError, zlib.error): pass
+    new = make([n for n in keys if n not in out]) if len(out) < len(keys) else {}
+    for n, v in new.items():
+        if keys[n]: t = place(n).with_suffix(f".{os.getpid()}"); t.write_bytes(zlib.compress(json.dumps(v).encode(), 1)); os.replace(t, place(n))
+    for f in d.iterdir():                                     # what no run used for a week
+        with contextlib.suppress(OSError):
+            if time.time() - f.stat().st_mtime > 7 * 86400: f.unlink()
+    return out | new
+
+
+def extracted(root, mods):
+    """The lines of Extract.lean. They are kept for each file, under the hash of all that it depends on."""
+    st = stamps(root, mods); how = hashlib.sha256((ROOT / "tools/Extract.lean").read_bytes()).hexdigest()
+    def make(todo):
+        n = SIDE if len(todo) > 20 else 1; out = {m: [] for m in todo}      # a few files are not worth more than one process
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:   # a command line cannot hold the names of all the files
+            run(ROOT, "lake", "build", "extract"); exe = ROOT / ".lake/build/bin" / ("extract" + ".exe" * (os.name == "nt"))      # interpreted, it takes three times the memory and the time
+            f = Path(t) / "modules"; f.write_text("\n".join(f"{int(m in out)} {m}" for m in mods), encoding="utf-8")
+            for l in sum(side_by_side(lambda i: run(root, "lake", "env", exe, i, n, f).splitlines(), range(n)), []): r = json.loads(l); out[r.pop("in")].append(r)
+        return out
+    return [r for rs in kept(root, "rows", {m: st.get(m) and st[m] + how for m in mods}, make).values() for r in rs]
 
 
 def captures(root):
@@ -129,21 +174,37 @@ def lean_run(root, mods, body, args, parts=""):
         f = Path(t) / "Run.lean"; f.write_text("".join(f"import {m}\n" for m in mods) + RUNNER.replace("-- the parts --", parts) + body, encoding="utf-8"); return run(root, "lake", "env", "lean", "--run", f, *args).splitlines()
 
 
-def judge(root, mods, rules, caps):
-    """{rule: {capture: [how many packets respect it, which packets break it]}}"""
-    if not rules or not caps: return {}
+def by_capture(root, mods, rules, caps):
+    """{rule: {capture: [[number of a packet, whether it respects the rule], ...]}}, for the captures where the rule judges something"""
     out = {r: {} for r in rules}
     parts = [rules[i:i + 500] for i in range(0, len(rules), 500)]
     table = lambda part: "\n".join(f"@[noinline] def part{i} (ps : List Event) := {r}.watch.judge ps" for i, r in enumerate(part)) + \
         "\ndef table : List (String × (List Event → List (Nat × Bool))) := [" + ", ".join(f'("{r}", part{i})' for i, r in enumerate(part)) + "]"
     # one block that names a hundred watches is too deep for Lean's compiler: a table and a loop are not
     for line in sum(side_by_side(lambda part: lean_run(root, mods, "    for (r, g) in table do show_ r (g ps)\n", [p for p, _ in caps.values()], table(part)), parts), []):
-        r, path, v = line.split("\t"); name = Path(path).name; p, ours = caps[name]
-        src = {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")}
-        seen = [(int(n), b) for n, b in (x.split(":") for x in v.split())]
-        if any(n not in src for n, _ in seen): raise Fail(f"{r}.watch judges an event that is not in {name}")
-        seen = [(n, b) for n, b in seen if src[n] not in ours]
-        if seen: out[r][name] = [len({n for n, b in seen if b == "1"}), sorted({n for n, b in seen if b == "0"})]
+        r, path, v = line.split("\t")
+        if v: out[r][Path(path).name] = [[int(n), b == "1"] for n, b in (x.split(":") for x in v.split())]
+    return out
+
+
+def on_what(caps): return hashlib.sha256("".join(f"{n} {hashlib.sha256(p.read_bytes()).hexdigest()}\n" for n, (p, _) in sorted(caps.items())).encode() + RUNNER.encode()).hexdigest()
+
+
+def judge(root, mods, rules, caps, places):
+    """{rule: {capture: [how many packets respect it, which packets break it]}}. `places` gives the file of each watch."""
+    if not rules or not caps: return {}
+    st = stamps(root, mods); what = on_what(caps) + hashlib.sha256(inspect.getsource(by_capture).encode()).hexdigest(); files = {}
+    for r in rules: files.setdefault(places[r], []).append(r)
+    def make(todo):
+        got = by_capture(root, mods, [r for m in todo for r in files[m]], caps); return {m: {r: got[r] for r in files[m]} for m in todo}
+    judged = {r: v for rs in kept(root, "judged", {m: st.get(m) and st[m] + what + " ".join(rs) for m, rs in files.items()}, make).values() for r, v in rs.items()}
+    src = {name: {int(l.split("\t")[0]): l.split("\t")[3] for l in p.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")} for name, (p, _) in caps.items()}
+    out = {r: {} for r in rules}
+    for r in rules:
+        for name, seen in judged[r].items():
+            if any(n not in src[name] for n, _ in seen): raise Fail(f"{r}.watch judges an event that is not in {name}")
+            seen = [(n, b) for n, b in seen if src[name][n] not in caps[name][1]]
+            if seen: out[r][name] = [len({n for n, b in seen if b}), sorted({n for n, b in seen if not b})]
     return out
 
 
@@ -151,16 +212,22 @@ def judge(root, mods, rules, caps):
 def stripped(p, stamp): return strip(p.read_text(encoding="utf-8")).split("\n")
 
 
+@functools.lru_cache(maxsize=20000)
+def shown(p, stamp, places):
+    """What a file has at these places, without comments. Many rules rest on the same places of a file."""
+    lines = stripped(p, stamp); spans = []
+    for a, b in places:
+        if spans and a <= spans[-1][1]: spans[-1][1] = max(b, spans[-1][1])
+        else: spans.append([a, b])
+    return "\n\n".join("\n".join(l.rstrip() for l in lines[a - 1:b] if l.strip()) for a, b in spans)
+
+
 def dossier(root, ranges):
     """The text a reader must see, grouped by file, without comments."""
-    out = []
-    for m in sorted({r[0] for r in ranges}):
-        p = (root / Path(*m.split("."))).with_suffix(".lean"); lines = stripped(p, p.stat().st_mtime_ns); spans = []
-        for a, b in sorted((r[1], r[2]) for r in ranges if r[0] == m):
-            if spans and a <= spans[-1][1]: spans[-1][1] = max(b, spans[-1][1])
-            else: spans.append([a, b])
-        out += ["\n".join(l.rstrip() for l in lines[a - 1:b] if l.strip()) for a, b in spans]
-    return "\n\n".join(out)
+    places = {}
+    for m, a, b in ranges: places.setdefault(m, set()).add((a, b))
+    files = [((root / Path(*m.split("."))).with_suffix(".lean"), tuple(sorted(places[m]))) for m in sorted(places)]
+    return "\n\n".join(shown(p, p.stat().st_mtime_ns, at) for p, at in files)
 
 
 ENUM = re.compile(r"^inductive (\S+)[^\n]*where\n((?:[ \t]*\|[^\n]*\n?)+)", re.M)
@@ -185,6 +252,25 @@ def meaning(text):
         return m[0][:m.start(2) - m.start()] + "".join(f"  | {' '.join((c + a).split())}\n" for c, a in found if c not in gone[m[1]])
     text = PACKED.sub(lambda m: f"instance : Packs {m[1]} := packsIn [{left(m)}]", ENUM.sub(cases, text))
     return ALL.sub(lambda m: f"def {m[1]}.all : List {m[1]} := [{left(m)}]" if m[1] in lists else m[0], text)
+
+
+MARKS = ROOT / ".cache/marks.json"      # mark of a text -> its digest, so that `meaning` works only on what is new; a fresh copy, such as the CI, has none
+
+
+class Marks:
+    """The digest of the meaning of a text. What was worked out before is kept, under a mark of the code that did it."""
+    def __init__(self, frame):
+        self.frame = frame; self.how = hashlib.sha256((inspect.getsource(meaning) + repr([p.pattern for p in (ENUM, CASE, ALL, PACKED, WORD)])).encode()).hexdigest()
+        try: self.had = json.loads(MARKS.read_text(encoding="utf-8")).get(self.how, {})
+        except (OSError, ValueError): self.had = {}
+
+    def digest(self, text):
+        k = hashlib.sha256(f"{self.frame}\0{text}".encode()).hexdigest()
+        if k not in self.had: self.had[k] = hashlib.sha256((self.frame + meaning(text)).encode()).hexdigest()[:20]
+        return self.had[k]
+
+    def keep(self):
+        MARKS.parent.mkdir(exist_ok=True); new = MARKS.with_suffix(f".{os.getpid()}"); new.write_text(json.dumps({self.how: self.had}), encoding="utf-8"); os.replace(new, MARKS)
 
 
 def key(s): return re.sub(r"[^a-z0-9]", "", s.lower())
@@ -214,6 +300,21 @@ def catalogue(root, rows, clauses=None):
     return out
 
 
+def follow(rows):
+    """Give each rule `ranges`, the places of all that its meaning rests on (its own first field says if it is the rule or its watch), and `rests`, their names. Extract.lean writes each arrow once; proofs are not among them."""
+    nodes = {r["node"]: r for r in rows if "node" in r}
+    for r in (r for r in rows if "rule" in r):
+        own = {r["rule"], r["rule"] + ".watch"}; seen = set(); todo = [r["rule"]] + [r["rule"] + ".watch"] * r["watched"]
+        while todo:
+            n = todo.pop()
+            if n in seen: continue
+            if n not in nodes: raise Fail(f"{r['rule']} rests on {n}, which Extract.lean did not list")
+            seen.add(n); todo += nodes[n]["uses"]
+        if lost := [n for n in seen if not nodes[n]["at"]]: raise Fail(f"{lost[0]} is written nowhere: a reader could not see it")
+        at = {tuple(nodes[n]["at"]) for n in seen}
+        r["ranges"] = sorted([a[0] in own, *a[1:]] for a in at if len(a) > 1); r["rests"] = sorted({a[0] for a in at} - own)
+
+
 def evidence(root=ROOT, clauses=None, objs=None, coh=None, judged=True):
     """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing. `objs` receives the catalogue. `judged=False` leaves the captures out: a reader does not see them."""
     objs = {} if objs is None else objs; extra = []
@@ -221,11 +322,10 @@ def evidence(root=ROOT, clauses=None, objs=None, coh=None, judged=True):
     if not mods:
         if coh is not None: import coherence; coh.update(coherence.EMPTY)
         return {}
-    n = SIDE if len(mods) > 20 else 1      # a small library is not worth more than one
-    rows = sum(side_by_side(lambda i: [json.loads(l) for l in run(root, "lake", "env", "lean", "--run", ROOT / "tools/Extract.lean", i, n, *mods).splitlines()], range(n)), [])
-    rows.sort(key=lambda r: ("rule" not in r, r.get("rule") or r.get("object") or r.get("subject") or r.get("pair")))
-    found = [r for r in rows if "rule" in r]; objs.update(catalogue(root, rows, clauses))
-    frame = strip((root / "FiveG/Rule.lean").read_text(encoding="utf-8")); out = {}
+    rows = extracted(root, mods)
+    rows.sort(key=lambda r: ("rule" not in r, r.get("rule") or r.get("object") or r.get("subject") or r.get("pair") or r["node"]))
+    follow(rows); found = [r for r in rows if "rule" in r]; objs.update(catalogue(root, rows, clauses))
+    frame = strip((root / "FiveG/Rule.lean").read_text(encoding="utf-8")); out = {}; marks = Marks(frame)
     names = {}
     for f in found:
         if f["strength"] == "?" or not f["actors"] or not all(a.strip() and a != "?" for a in f["actors"]): raise Fail(f"{f['rule']}: strength and actors must be written out")
@@ -235,10 +335,11 @@ def evidence(root=ROOT, clauses=None, objs=None, coh=None, judged=True):
         for ts, c in f["sources"]:
             if clauses and c not in clauses(ts): raise Fail(f"{f['rule']} cites {ts} {c}, which does not exist")
         own, base = (dossier(root, [r[1:] for r in f["ranges"] if r[0] == o]) for o in (True, False)); text = base + "\n\n" + own
-        out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": hashlib.sha256((frame + meaning(text)).encode()).hexdigest()[:20], "proved": set(f["axioms"]) <= AXIOMS,
+        out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": marks.digest(text), "proved": set(f["axioms"]) <= AXIOMS,
                           "unobservable": f["unobservable"], "watched": f["watched"], "captures": {}, "own": own, "base": [r[1:] for r in f["ranges"] if not r[0]]}
+    marks.keep()
     if coh is not None: extra.append((rows, mods, caps))
-    for r, v in ({} if not judged else judge(root, mods, [r for r, e in out.items() if e["watched"] and e["proved"]], caps)).items(): out[r]["captures"] = v
+    for r, v in ({} if not judged else judge(root, mods, [r for r, e in out.items() if e["watched"] and e["proved"]], caps, {r["rule"]: r["at"] for r in found})).items(): out[r]["captures"] = v
     if extra: import coherence; coh.update(coherence.compute(root, out, *extra[0]))
     return out
 
@@ -254,9 +355,20 @@ def near(objs, had):
         if like: print(f"new type {n}: look at " + ", ".join(like[:5]) + " first, in case one is enough")
 
 
+def seal(root=ROOT, results=True):
+    """The hash of everything that a verification reads, and of what it writes."""
+    h = hashlib.sha256(); files = [*(root / "FiveG").rglob("*.lean"), *(root / "captures").iterdir(), *(root / "tools").glob("*.*"), *(root / x for x in ("lakefile.toml", "lean-toolchain", "lake-manifest.json", "specs/outline.json")),
+                                   *(root / f"status/{x}.json" for x in ("evidence", "objects", "coherence") if results)]
+    for f in sorted(f for f in files if f.is_file()): b = f.read_bytes().replace(b"\r\n", b"\n"); h.update(f"{f.relative_to(root).as_posix()} {len(b)}\n".encode() + b)
+    return h.hexdigest()
+
+
 def main():
     import status
-    objs, coh = {}, {}
+    if other := set(sys.argv[1:]) - {"--dry", "--check"}: sys.exit(__doc__ if other & {"--help", "-h"} else f"unknown: {' '.join(other)}")
+    objs, coh = {}, {}; place = ROOT / ".cache/verified"; fresh = os.environ.get("VERIFY_FRESH") or os.environ.get("CI")
+    if "--check" in sys.argv and not fresh and place.exists() and place.read_text() == seal(): print("ok, verified a moment ago: nothing has changed since"); return
+    before = seal(results=False)
     try: ev = saved(evidence(ROOT, status.tree, objs, coh))
     except (Fail, FileNotFoundError) as e: sys.exit(f"REFUSED: {e}")
     f, g, h = (ROOT / f"status/{x}.json" for x in ("evidence", "objects", "coherence"))
@@ -266,6 +378,7 @@ def main():
     old, had = status.load(f, {}), status.load(g, {}); [status.save(*x) for x in ((f, ev), (g, objs), (h, coh)) if "--dry" not in sys.argv]; near(objs, had)
     changed = [r for r in ev if r in old and old[r]["digest"] != ev[r]["digest"]]
     if changed: print(f"{len(changed)} rules changed, their reviews lapse: " + ", ".join(changed[:10]) + (", ..." if len(changed) > 10 else ""))
+    if "--dry" not in sys.argv and seal(results=False) == before: place.parent.mkdir(exist_ok=True); place.write_text(seal())
     import coherence; coherence.show(coh); bad = [r for r, e in ev.items() if e["strength"] == "must" and any(b for _, b in e["captures"].values())]
     print(f"{len(ev)} rules, {sum(e['proved'] for e in ev.values())} proved, {sum(bool(e['captures']) for e in ev.values())} seen in a capture"); print(*(f"CONTRADICTED by a capture: {r}" for r in bad), sep="\n")
 

@@ -483,7 +483,6 @@ theorem ehcFeedbackFormat_or_rohcFeedbackFormat : Apart ehcFeedbackFormat rohcFe
 theorem ehcFeedbackFormat_or_statusFormat : Apart ehcFeedbackFormat statusFormat := ⟨fun x h k => by simp_all⟩
 theorem ehcFeedbackFormat_or_udcFeedbackFormat : Apart ehcFeedbackFormat udcFeedbackFormat := ⟨fun x h k => by simp_all⟩
 theorem ehcFeedbackSubmitted_or_rohcFeedbackSubmitted : Apart ehcFeedbackSubmitted rohcFeedbackSubmitted := ⟨fun x h k => by simp_all⟩
-theorem ehcNewFlow_or_rohcNewFlow : Apart ehcNewFlow rohcNewFlow := ⟨fun x h k => by simp_all⟩
 theorem ehcOnlyForData_or_mayUseEhc : Apart ehcOnlyForData mayUseEhc := ⟨fun x h k => by simp_all⟩
 theorem ehcOnlyForData_or_mayUseUdc : Apart ehcOnlyForData mayUseUdc := ⟨fun x h k => by simp_all⟩
 theorem ehcOnlyForData_or_umMrbLinks : Apart ehcOnlyForData umMrbLinks := ⟨fun x h k => by simp_all⟩
@@ -822,12 +821,9 @@ theorem rxDelivAsConfigured_or_rxNextFromZero : Apart rxDelivAsConfigured rxNext
 theorem rxDelivFromFirstPdu_or_rxDelivFromZero : Apart rxDelivFromFirstPdu rxDelivFromZero := ⟨fun x h k => by simp_all [InitialCount.continued, PdcpConfig.startsFromFirst, PdcpConfig.mrbFromFirst, PdcpConfig.sidelinkFromFirst, BearerKind.isSrb, BearerKind.isSidelink]⟩
 theorem rxDelivFromFirstPdu_or_rxNextFromFirstPdu : Apart rxDelivFromFirstPdu rxNextFromFirstPdu := ⟨fun x h k => by simp_all⟩
 theorem rxDelivFromFirstPdu_or_rxNextFromZero : Apart rxDelivFromFirstPdu rxNextFromZero := ⟨fun x h k => by simp_all⟩
-theorem rxDelivFromZero_or_rxDelivIsPositive : Apart rxDelivFromZero rxDelivIsPositive := ⟨fun x h k => by simp_all⟩
 theorem rxDelivFromZero_or_rxNextFromFirstPdu : Apart rxDelivFromZero rxNextFromFirstPdu := ⟨fun x h k => by simp_all⟩
 theorem rxDelivFromZero_or_rxNextFromZero : Apart rxDelivFromZero rxNextFromZero := ⟨fun x h k => by simp_all⟩
 theorem rxDelivFromZero_or_txNextFromZero : Apart rxDelivFromZero txNextFromZero := ⟨fun x h k => by simp_all⟩
-theorem rxDelivIsPositive_or_rxNextFromZero : Apart rxDelivIsPositive rxNextFromZero := ⟨fun x h k => by simp_all⟩
-theorem rxDelivIsPositive_or_txNextFromZero : Apart rxDelivIsPositive txNextFromZero := ⟨fun x h k => by simp_all⟩
 theorem rxNextFromFirstPdu_or_rxNextFromZero : Apart rxNextFromFirstPdu rxNextFromZero := ⟨fun x h k => by simp_all⟩
 theorem rxNextFromZero_or_txNextFromZero : Apart rxNextFromZero txNextFromZero := ⟨fun x h k => by simp_all⟩
 def sduTypeIsRight_with_shortDrbFormat : Agree sduTypeIsRight shortDrbFormat := ⟨{ format := .drbShort, length := 3, header := { dc := some 1, type := none, reserved := 0, sn := 5, session := none, length := 2 }, mac := false, integrity := false, last := [0, 0, 0, 0], sduLength := some 1, type := none, unprotected := false, sidelinkDrb := true }, by decide +kernel⟩
@@ -1033,5 +1029,11 @@ theorem volumeZeroBesideBoth_or_volumeZeroToOthers : Apart volumeZeroBesideBoth 
 theorem volumeZeroBesidePaths_or_volumeZeroToDeactivated : Apart volumeZeroBesidePaths volumeZeroToDeactivated := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeZeroBesidePaths_or_volumeZeroToOthers : Apart volumeZeroBesidePaths volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
 theorem volumeZeroToDeactivated_or_volumeZeroToOthers : Apart volumeZeroToDeactivated volumeZeroToOthers := ⟨fun x h k => by simp_all [VolumeTold.much, VolumeTold.little]⟩
+theorem allLinksDeactivated_or_linksOffKeepsDrbOff : Apart allLinksDeactivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
+theorem drbActivated_or_linksOffKeepsDrbOff : Apart drbActivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
+theorem drbDeactivated_or_linksOffKeepsDrbOff : Apart drbDeactivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
+theorem duplicationUnchanged_or_linksOffKeepsDrbOff : Apart duplicationUnchanged linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
+theorem linksActivated_or_linksOffKeepsDrbOff : Apart linksActivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
+theorem linksOffKeepsDrbOff_or_srbDuplicates : Apart linksOffKeepsDrbOff srbDuplicates := ⟨fun x h k => by simp_all⟩
 
 end FiveG.NrPdcp

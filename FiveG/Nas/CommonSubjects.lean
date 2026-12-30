@@ -1,4 +1,4 @@
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 import FiveG.Nas.SecurityMode
 import FiveG.Nas.SecurityModeUe
 import FiveG.Nas.CommonProcedures

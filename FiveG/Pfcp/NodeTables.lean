@@ -418,7 +418,7 @@ def Container.nodeRows : Container → List ElementRow
   -- 7.4.5.1.2
   | .group 102 => [
     { name := "Remote GTP-U Peer", type := 103, need := .mandatory, on := [.sxa, .sxb, .n4, .n4mb], several := true,
-      says := "the IP address of the remote GTP-U peer towards which a user plane path failure was detected" }]
+      says := "the IP address of the remote GTP-U peer; a user plane path failure was detected towards it" }]
   -- 7.4.5.1.3
   | .group 187 => [
     { name := "Remote GTP-U Peer", type := 103, need := .mandatory, on := [.sxa, .sxb, .n4, .n4mb], several := true,

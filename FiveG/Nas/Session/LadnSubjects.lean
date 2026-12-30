@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Ladn
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of local area data networks: where the LADN information holds, what the UE may do inside and outside the LADN service area, and what the AMF and the SMF do (24.501 6.2.6). -/
 namespace FiveG.Nas

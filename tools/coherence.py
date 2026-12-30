@@ -16,7 +16,7 @@ either the example is careless, or an obligation forgets an exception, or the te
 What this does not see: rules about different types, which only a scenario brings together; conflicts of three rules; a conflict in a situation nobody wrote.
 A rule without a watch takes no part, nor do two rules with no actor in common: the program lists both.
 """
-import collections, json, re, subprocess, sys, tempfile
+import collections, hashlib, inspect, json, re, subprocess, sys, tempfile
 from pathlib import Path
 import verify
 
@@ -42,7 +42,7 @@ def compute(root, ev, rows, mods, caps):
                 x, y = set(ev[a]["actors"]), set(ev[b]["actors"])
                 if x & y or "any" in x | y: todo[a, b] = None
                 else: skipped.setdefault(tuple(sorted((", ".join(sorted(x)), ", ".join(sorted(y))))), []).append([a, b])
-    seen = verdicts(root, mods, [g for g in by.values() if len(g) > 1], caps) if todo else {}
+    seen = verdicts(root, mods, [g for g in by.values() if len(g) > 1], caps, {r["rule"]: r["at"] for r in rows if "rule" in r}) if todo else {}
     must = lambda r: ev[r]["strength"] == "must"
     for a, b in todo:
         va, vb = seen[a], seen[b]; g = by[ev[a]["on"]]; kind = said.get((a, b), ("", ""))[0]; good = {r: va[2 * i] + vb[2 * i] for i, r in enumerate(g)}
@@ -66,13 +66,18 @@ def at_work(e, c):
     return n > 0 and (e["strength"] == "may" or not bad)
 
 
-def verdicts(root, mods, groups, caps):
+def verdicts(root, mods, groups, caps, places):
     """{rule: one character for each situation of its type}: `1` respected, `0` broken, `-` does not apply. First the two situations of each rule."""
-    parts = [[]]
-    for g in groups:
-        if parts[-1] and sum(map(len, parts[-1])) + len(g) > 500: parts.append([])
-        parts[-1].append(g)
-    return {r: v for d in verify.side_by_side(lambda part: verdicts_of(root, mods, part, caps), parts) for r, v in d.items()}
+    st = verify.stamps(root, mods); what = verify.on_what(caps) + hashlib.sha256(inspect.getsource(verdicts_of).encode()).hexdigest(); names = {g[0]: g for g in groups}
+    key = lambda g: "" if any(places[r] not in st for r in g) else what + " ".join(f"{r} {st[places[r]]}" for r in g)
+    def make(todo):
+        parts = [[]]
+        for g in (names[n] for n in todo):
+            if parts[-1] and sum(map(len, parts[-1])) + len(g) > 500: parts.append([])
+            parts[-1].append(g)
+        got = {r: v for d in verify.side_by_side(lambda part: verdicts_of(root, mods, part, caps), parts) for r, v in d.items()}
+        return {n: {r: got[r] for r in names[n]} for n in todo}
+    return {r: v for rs in verify.kept(root, "verdicts", {n: key(g) for n, g in names.items()}, make).values() for r, v in rs.items()}
 
 
 def verdicts_of(root, mods, groups, caps):

@@ -826,7 +826,7 @@ def purposes : List (String × List String) := [
   ("RIM functionality, as specified in TS 38.300", ["RIM Information Transfer"]),
   ("paging", ["NB-IoT Default Paging DRX"]),
   ("the NG-RAN node supports the S-NSSAIs for the tracking area and the SNPN", ["Item"]),
-  ("location of the UEs served by the NG-RAN node, as specified in TS 23.501", ["Additional ULI"]),
+  ("location of the UEs that the NG-RAN node serves, as specified in TS 23.501", ["Additional ULI"]),
   ("the NG-RAN node supports the WAB-gNB functionality", ["Additional ULI"]),
   ("registration area management of the UE", ["Supported TA List"]),
   ("association of the TNLA with the NG-C interface instance", ["Global RAN Node ID"]),

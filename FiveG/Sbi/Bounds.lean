@@ -107,6 +107,29 @@ abbrev crossPlmnFactorsAreThere : Rule (About "discovery headers between PLMNs")
   broken_ok := by decide +kernel
 def crossPlmnFactorsAreThere.watch : Watch crossPlmnFactorsAreThere where read := about "discovery headers between PLMNs"
 
+/-- An SNPN ID as `SbiNode` writes a network: a PLMN ID, a hyphen and the NID. -/
+def isSnpnId (s : String) : Bool := s != "" && (s.toList.filter (· == '-')).length == 2
+/-- The sender belongs to an SNPN, and the target is known to be in another network. -/
+def fromSnpnElsewhere (x : SbiSent) : Bool := isSnpnId x.sender.network && !(x.knows "target network").isEmpty && (x.knows "target network").all (· != x.sender.network)
+/-- The target is known to be in an SNPN. -/
+def towardsSnpn (x : SbiSent) : Bool := !(x.knows "target network").isEmpty && (x.knows "target network").all isSnpnId
+
+/-- When the request goes to an SCP with discovery headers, they include requester-snpn-list if the requester belongs to an SNPN and looks for services of another network, and target-snpn if the services looked for are those of an SNPN, as 29.510 Table 6.2.3.2.3.1-1 asks of these parameters. -/
+abbrev snpnFactorsAreThere : Rule (About "discovery headers of SNPNs") where
+  sources := [⟨"29.500", "5.2.3.2.7"⟩, ⟨"29.510", "6.2.3.2.3.1"⟩]
+  strength := .must
+  actors := ["NF service consumer", "NF service producer", "SCP"]
+  applies x := x.sent.isRequest = true ∧ isIndirect x.sent.facts = true ∧ x.sent.next.all (·.kind == .scp) = true ∧ discoveryIn x.sent.headers ≠ [] ∧ (fromSnpnElsewhere x.sent = true ∨ towardsSnpn x.sent = true)
+  demands x := (fromSnpnElsewhere x.sent = true → "requester-snpn-list" ∈ (discoveryIn x.sent.headers).map (·.1)) ∧ (towardsSnpn x.sent = true → "target-snpn" ∈ (discoveryIn x.sent.headers).map (·.1))
+  respected := { sent := { sender := { anAmf with network := "123-45-000007ed9d5" }, next := some anScp, request := aGet [("3gpp-sbi-discovery-target-nf-type", "UDM"), ("3gpp-sbi-discovery-requester-nf-type", "AMF"),
+      ("3gpp-sbi-discovery-requester-snpn-list", "[{\"mcc\":\"123\",\"mnc\":\"45\",\"nid\":\"000007ed9d5\"}]"), ("3gpp-sbi-discovery-target-snpn", "{\"mcc\":\"999\",\"mnc\":\"01\",\"nid\":\"000007ed9d6\"}")],
+                            facts := [.communication .delegated, .known "target network" "999-01-000007ed9d6"] } }
+  broken := { sent := { sender := { anAmf with network := "123-45-000007ed9d5" }, next := some anScp, request := aGet [("3gpp-sbi-discovery-target-nf-type", "UDM"), ("3gpp-sbi-discovery-requester-nf-type", "AMF")],
+                            facts := [.communication .delegated, .known "target network" "999-01"] } }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def snpnFactorsAreThere.watch : Watch snpnFactorsAreThere where read := about "discovery headers of SNPNs"
+
 /-! ## A signed assertion -/
 
 /-- The same claims as `anAssertion`, with a JOSE header that names no signature algorithm. -/
@@ -275,6 +298,12 @@ def boundsSubject : Subject where
     ⟨boundedHeadersStayInPlace.watch⟩, ⟨correlationNamesTheUe.watch⟩, ⟨purposeIsAnN32Purpose.watch⟩, ⟨idempotencyKeyIsForNonIdempotent.watch⟩, ⟨otherScopesAreOfTheProducer.watch⟩,
     ⟨congestionRiskNeedsExcessiveTraffic.watch⟩]
   scenario := boundsScenario
+  together := Or.inr (by decide +kernel)
+
+def snpnDiscoverySubject : Subject where
+  title := "5G services: discovery headers of a requester or a target in an SNPN"
+  members := [⟨snpnFactorsAreThere.watch⟩]
+  scenario := courseOfMessage 1 snpnFactorsAreThere.respected
   together := Or.inr (by decide +kernel)
 
 def frameworkBoundsSubject : Subject where

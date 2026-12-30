@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Congestion
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of dNN based and S-NSSAI based congestion control, and the back-off after a rejection not due to congestion control (24.501 6.2.7, 6.2.8, 6.2.12). -/
 namespace FiveG.Nas
@@ -30,8 +30,8 @@ def smCongestion1aSubject : Subject where
   together := Or.inr (by decide +kernel)
 
 def smCongestion1bScenario : List Event :=
-  story 1000 "C0br0x0" (know [isUe, blockedBy t3396] ++ lack [snpnMode, emergencyRequest, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 1100 "C0br0x1" (know [isUe, blockedBy t3396, snpnMode] ++ lack [emergencyRequest, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  story 1000 "C0br0x0" (know [isUe, blockedBy t3396] ++ lack [snpnMode, emergencyRequest, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 1100 "C0br0x1" (know [isUe, blockedBy t3396, snpnMode] ++ lack [emergencyRequest, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
   ++   story 2000 "C0br1x0" (know [isUe, hasMmContext, emergencyRequest, blockedBy t3396] ++ on wantsSm [emergencyEstablishment] ++ ends)
   ++   story 2100 "C0br1x1" (know [isUe, hasMmContext, emergencyRequest, blockedBy t3584] ++ on wantsSm [emergencyEstablishment] ++ ends)
   ++   story 2200 "C0br1x2" (know [isUe, hasMmContext, emergencyRequest, blockedBy rejectionBackOff] ++ on wantsSm [emergencyEstablishment] ++ ends)
@@ -84,22 +84,22 @@ def smCongestion2aSubject : Subject where
 
 def smCongestion2bScenario : List Event :=
   story 1000 "C1br0x0" (know [isUe, backOffIs t3584, forEmergencyProcedure, sliceProvided] ++ lack [dnnProvided] ++ on getsSmBackOff [] [starts t3584] ++ ends)
-  ++   story 2000 "C1br1x0" (know [isUe, blockedBy t3584] ++ lack [emergencyRequest, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 3000 "C1br2x0" (know [isUe, allPlmnsTimer t3584, inHomePlmn, timerMatchesProvided] ++ lack [snpnMode, mappedProvided, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 3100 "C1br2x1" (know [isUe, allPlmnsTimer t3584, timerMatchesMapped] ++ lack [snpnMode, inHomePlmn, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 3200 "C1br2x2" (know [isUe, allPlmnsTimer t3584, inHomePlmn, mappedProvided, timerMatchesMapped] ++ lack [snpnMode, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 3300 "C1br2x3" (know [isUe, allPlmnsTimerNoSlice t3584, timerMatchesProvided] ++ lack [snpnMode, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 4000 "C1br3x0" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3584, inSubscribedSnpn, timerMatchesProvided] ++ lack [highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
-  ++   story 4100 "C1br3x1" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3584, timerMatchesMapped] ++ lack [inSubscribedSnpn, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
-  ++   story 4200 "C1br3x2" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimerNoSlice t3584, timerMatchesProvided] ++ lack [highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
-  ++   story 5000 "C1br4x0" (know [isUe, blockedBy t3585] ++ lack [highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
-  ++   story 6000 "C1br5x0" (know [isUe, allPlmnsTimer t3585, inHomePlmn, timerMatchesProvided] ++ lack [snpnMode, mappedProvided, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 6100 "C1br5x1" (know [isUe, allPlmnsTimer t3585, timerMatchesMapped] ++ lack [snpnMode, inHomePlmn, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 6200 "C1br5x2" (know [isUe, allPlmnsTimer t3585, inHomePlmn, mappedProvided, timerMatchesMapped] ++ lack [snpnMode, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 6300 "C1br5x3" (know [isUe, allPlmnsTimerNoSlice t3585, timerMatchesProvided] ++ lack [snpnMode, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
-  ++   story 7000 "C1br6x0" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, inSubscribedSnpn, timerMatchesProvided] ++ lack [highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
-  ++   story 7100 "C1br6x1" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, timerMatchesMapped] ++ lack [inSubscribedSnpn, highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
-  ++   story 7200 "C1br6x2" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimerNoSlice t3585, timerMatchesProvided] ++ lack [highPriority, dataOffChange] ++ on wantsSm [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 2000 "C1br1x0" (know [isUe, blockedBy t3584] ++ lack [emergencyRequest, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 3000 "C1br2x0" (know [isUe, allPlmnsTimer t3584, inHomePlmn, timerMatchesProvided] ++ lack [snpnMode, mappedProvided, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 3100 "C1br2x1" (know [isUe, allPlmnsTimer t3584, timerMatchesMapped] ++ lack [snpnMode, inHomePlmn, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 3200 "C1br2x2" (know [isUe, allPlmnsTimer t3584, inHomePlmn, mappedProvided, timerMatchesMapped] ++ lack [snpnMode, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 3300 "C1br2x3" (know [isUe, allPlmnsTimerNoSlice t3584, timerMatchesProvided] ++ lack [snpnMode, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 4000 "C1br3x0" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3584, inSubscribedSnpn, timerMatchesProvided] ++ lack [highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 4100 "C1br3x1" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3584, timerMatchesMapped] ++ lack [inSubscribedSnpn, highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 4200 "C1br3x2" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimerNoSlice t3584, timerMatchesProvided] ++ lack [highPriority, dataOffChange, emergencyRequest] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 5000 "C1br4x0" (know [isUe, blockedBy t3585] ++ lack [highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 6000 "C1br5x0" (know [isUe, allPlmnsTimer t3585, inHomePlmn, timerMatchesProvided] ++ lack [snpnMode, mappedProvided, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 6100 "C1br5x1" (know [isUe, allPlmnsTimer t3585, timerMatchesMapped] ++ lack [snpnMode, inHomePlmn, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 6200 "C1br5x2" (know [isUe, allPlmnsTimer t3585, inHomePlmn, mappedProvided, timerMatchesMapped] ++ lack [snpnMode, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 6300 "C1br5x3" (know [isUe, allPlmnsTimerNoSlice t3585, timerMatchesProvided] ++ lack [snpnMode, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc] ++ ends)
+  ++   story 7000 "C1br6x0" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, inSubscribedSnpn, timerMatchesProvided] ++ lack [highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 7100 "C1br6x1" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, timerMatchesMapped] ++ lack [inSubscribedSnpn, highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
+  ++   story 7200 "C1br6x2" (know [isUe, snpnMode, supportsEquivalentSnpns, allPlmnsTimerNoSlice t3585, timerMatchesProvided] ++ lack [highPriority, dataOffChange] ++ on wantsSm [] [initiates establishmentProc, initiates ueModificationProc] ++ ends)
   ++   story 8000 "C1br7x0" (know [isUe, smCauseIs 67] ++ on rejectedWithoutTimer [usesLocalBackOff "for the DNN and S-NSSAI"] ++ ends)
   ++   story 9000 "C1br8x0" (know [isUe, smCauseIs 69] ++ on rejectedWithoutTimer [usesLocalBackOff "for the S-NSSAI"] ++ ends)
 
@@ -144,8 +144,8 @@ def smCongestion3aScenario : List Event :=
   ++   story 8200 "C2ar7x2" (know [isUe, backOffIs rejectionBackOff, atModification, sliceProvided] ++ lack [snpnMode, inHomePlmn] ++ on getsSmBackOff [timerScope rejectionBackOff "S-NSSAI: the mapped one of the PDU session"] ++ ends)
   ++   story 8300 "C2ar7x3" (know [isUe, backOffIs rejectionBackOff, atModification, sliceProvided, inHomePlmn, mappedProvided] ++ lack [snpnMode] ++ on getsSmBackOff [timerScope rejectionBackOff "S-NSSAI: the mapped one of the PDU session"] ++ ends)
   ++   story 8400 "C2ar7x4" (know [isUe, backOffIs rejectionBackOff, atModification] ++ lack [snpnMode, sliceProvided] ++ on getsSmBackOff [timerScope rejectionBackOff "S-NSSAI: none"] ++ ends)
-  ++   story 9000 "C2ar8x0" (know [isUe, backOffIs rejectionBackOff, forEmergencyProcedure] ++ lack [dnnProvided, sliceProvided] ++ on getsSmBackOff [starts rejectionBackOff] ++ ends)
-  ++   story 9100 "C2ar8x1" (know [isUe, backOffIs rejectionBackOff, forEmergencyProcedure, smCauseIs 27] ++ lack [dnnProvided] ++ on getsSmBackOff [starts rejectionBackOff] ++ ends)
+  ++   story 9000 "C2ar8x0" (know [isUe, backOffIs rejectionBackOff, forEmergencyProcedure] ++ lack [dnnProvided, sliceProvided] ++ on getsSmBackOff [] [starts rejectionBackOff] ++ ends)
+  ++   story 9100 "C2ar8x1" (know [isUe, backOffIs rejectionBackOff, forEmergencyProcedure, smCauseIs 27] ++ lack [dnnProvided] ++ on getsSmBackOff [] [starts rejectionBackOff] ++ ends)
   ++   story 10000 "C2ar9x0" (know [isUe, hasMmContext, blockedBy rejectionBackOff, highPriority] ++ on wantsSm [startsSm] ++ ends)
 
 def smCongestion3aSubject : Subject where

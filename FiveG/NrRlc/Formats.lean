@@ -247,9 +247,9 @@ abbrev statusIsControl : Rule SubmittedStatus where
   broken_ok := by decide
 def statusIsControl.watch : Watch statusIsControl where read := look (one Beat.submittedStatus)
 
-/-- The CPT field, the next three bits, is 000. -/
+/-- The CPT field, the next three bits, is 000. Any control PDU of an AM entity is read here: the STATUS PDU is the one kind that it submits. -/
 abbrev statusType : Rule SubmittedStatus where
-  sources := [⟨"38.322", "6.2.2.5"⟩, ⟨"38.322", "6.2.3.9"⟩]
+  sources := [⟨"38.322", "6.2.2.5"⟩, ⟨"38.322", "6.2.3.9"⟩, ⟨"38.322", "4.2.1.3.1"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies _ := True
@@ -330,10 +330,10 @@ abbrev sidelinkSnLength : Rule EntityConfig where
   broken_ok := by decide
 def sidelinkSnLength.watch : Watch sidelinkSnLength where read := look (one Beat.configuration)
 
-/-- The logical channels through which a TM entity can be configured to submit and receive. -/
+/-- The logical channels through which a TM entity can be configured to submit and receive: these, and no other. -/
 abbrev tmChannels : Rule EntityConfig where
   sources := [⟨"38.322", "4.2.1.1.1"⟩]
-  strength := .may
+  strength := .must
   actors := ["TM RLC entity"]
   applies c := c.kind = .tmTransmitting ∨ c.kind = .tmReceiving
   demands c := c.channel ∈ [LogicalChannel.bcch, .ccch, .pcch, .sbcch]
@@ -343,10 +343,10 @@ abbrev tmChannels : Rule EntityConfig where
   broken_ok := by decide
 def tmChannels.watch : Watch tmChannels where read := look (one Beat.configuration)
 
-/-- The same for a UM entity. -/
+/-- The same for a UM entity: these channels, and no other. -/
 abbrev umChannels : Rule EntityConfig where
   sources := [⟨"38.322", "4.2.1.2.1"⟩]
-  strength := .may
+  strength := .must
   actors := ["UM RLC entity"]
   applies c := c.kind = .umTransmitting ∨ c.kind = .umReceiving
   demands c := c.channel ∈ [LogicalChannel.dtch, .scch, .stch, .mcch, .mtch]
@@ -356,10 +356,10 @@ abbrev umChannels : Rule EntityConfig where
   broken_ok := by decide
 def umChannels.watch : Watch umChannels where read := look (one Beat.configuration)
 
-/-- The same for an AM entity. -/
+/-- The same for an AM entity: these channels, and no other. -/
 abbrev amChannels : Rule EntityConfig where
   sources := [⟨"38.322", "4.2.1.3.1"⟩]
-  strength := .may
+  strength := .must
   actors := ["AM RLC entity"]
   applies c := c.kind = .am
   demands c := c.channel ∈ [LogicalChannel.dcch, .dtch, .scch, .stch]

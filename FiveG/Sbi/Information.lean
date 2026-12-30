@@ -532,7 +532,7 @@ def crossesAtSepp (s : SbiStep) (e : Nat) : Bool := match s.exchange? e with
   | none => false
 /-- A SEPP evaluates the intended purpose of a request that it receives from its network for another one, or from its peer SEPP: from the source and the target network, and from 3gpp-Sbi-Interplmn-Purpose when the request has it, against its local policy; then it continues or rejects the request. -/
 abbrev seppEvaluatesThePurpose : Rule HeaderUsed where
-  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "6.14.3"⟩]
+  sources := [⟨"29.500", "6.14.3"⟩]
   strength := .must
   actors := ["SEPP"]
   applies _ := True
@@ -542,5 +542,20 @@ abbrev seppEvaluatesThePurpose : Rule HeaderUsed where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def seppEvaluatesThePurpose.watch : Watch seppEvaluatesThePurpose where read := inActs fun s a => match a with | .does e .evaluatesPurpose b => if s.config.kind == .sepp && crossesAtSepp s e then [⟨b⟩] else [] | _ => []
+
+/-- A SEPP that receives 3gpp-Sbi-Interplmn-Purpose in a request evaluates its value against its local policy, and then continues or rejects the request. Without the header, Table 5.2.3.3-1 asks nothing of it; 6.14.3 does (`seppEvaluatesThePurpose`). -/
+abbrev seppEvaluatesAReceivedPurpose : Rule HeaderUsed where
+  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "6.14.3"⟩]
+  strength := .must
+  actors := ["SEPP"]
+  applies _ := True
+  demands x := x.uses = true
+  respected := ⟨true⟩
+  broken := ⟨false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def seppEvaluatesAReceivedPurpose.watch : Watch seppEvaluatesAReceivedPurpose where read := inActs fun s a => match a with
+  | .does e .evaluatesPurpose b => if s.config.kind == .sepp && crossesAtSepp s e && (s.received e).any (fun h => (headerIn h "3gpp-sbi-interplmn-purpose").isSome) then [⟨b⟩] else []
+  | _ => []
 
 end FiveG.Sbi

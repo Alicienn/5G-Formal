@@ -35,7 +35,7 @@ def sendingSubject : Subject where
     ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩, ⟨rohcOnlyForData.watch⟩, ⟨ehcOnlyForData.watch⟩, ⟨udcOnlyForDrb.watch⟩, ⟨discardTimersOnlyForDrbs.watch⟩,
     ⟨snLengths.watch⟩, ⟨shortSnForSrbs.watch⟩, ⟨oneBearerEach.watch⟩, ⟨oneEntityEach.watch⟩, ⟨maintainsTxNext.watch⟩, ⟨maintainsReceiveVariables.watch⟩,
     ⟨maintainsDiscardTimers.watch⟩, ⟨maintainsReordering.watch⟩, ⟨variableIn32Bits.watch⟩, ⟨txNextFromZero.watch⟩, ⟨rxNextFromZero.watch⟩, ⟨rxDelivFromZero.watch⟩,
-    ⟨establishes.watch⟩, ⟨sduSize.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmitsBeforeNew.watch⟩,
+    ⟨establishes.watch⟩, ⟨sduSize.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨plainDataIsSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmitsBeforeNew.watch⟩,
     ⟨waitingGoInOrder.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨incrementsTxNext.watch⟩, ⟨startsLowImportanceTimer.watch⟩, ⟨startsDiscardTimer.watch⟩, ⟨startsNoDiscardTimer.watch⟩,
     ⟨timerNotRestarted.watch⟩, ⟨toTheOnlyOne.watch⟩,
     ⟨macIsCalculated.watch⟩]
@@ -209,7 +209,7 @@ def dapsScenario : List Event :=
 
 def dapsSubject : Subject where
   title := "NR PDCP: DAPS bearers"
-  members := [⟨compressesForCell.watch⟩, ⟨decompressesForCell.watch⟩, ⟨profilesSupported.watch⟩, ⟨sameChannelParameters.watch⟩, ⟨targetStaysInIr.watch⟩, ⟨rohcFeedbackSubmitted.watch⟩,
+  members := [⟨compressesForCell.watch⟩, ⟨decompressesForCell.watch⟩, ⟨profilesSupported.watch⟩, ⟨sameChannelParameters.watch⟩, ⟨rohcFeedbackSubmitted.watch⟩,
     ⟨shortDrbFormat.watch⟩, ⟨dataReservedBitsZero.watch⟩, ⟨macWhenConfigured.watch⟩, ⟨noMacOtherwise.watch⟩, ⟨dcSaysData.watch⟩, ⟨statusFormat.watch⟩,
     ⟨rohcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨cipheringApplied.watch⟩, ⟨usesConfiguredAlgorithm.watch⟩, ⟨usesCount.watch⟩,
     ⟨uuBearerInput.watch⟩, ⟨uuDirection.watch⟩, ⟨uuCipheringKeys.watch⟩, ⟨ciphersData.watch⟩, ⟨pdcpChannels.watch⟩, ⟨dapsLinks.watch⟩,
@@ -250,7 +250,7 @@ def duplicationScenario : List Event :=
     .duplicationForLinks true [1], .duplicates true [1], .tellsVolume .bufferStatus 0 .entire, .tellsVolume .bufferStatus 1 .exceptControl, .tellsVolume .bufferStatus 2 .zero, .tellsVolume .delayStatus 0 .entire, .tellsVolume .delayStatus 1 .exceptControl, .tellsVolume .delayStatus 2 .zero,
     .sduFromAbove 2 [2] {}, .submits 0 (drbPdu 1 [2]), .submits 1 (drbPdu 1 [2]), .confirmed 1 2, .tells 0 (.discard 2) true,
     .duplicationForLinks true [2], .duplicates true [1, 2], .duplicationForLinks false [1], .duplicates true [2], .tells 1 .discardDuplicates true, .tells 2 .discardDuplicates false, .duplicationForLinks false [2], .duplicates false [], .tells 2 .discardDuplicates true,
-    .duplicationForBearer true, .duplicates true [1, 2], .recoveryAsked [], .submits 0 (statusReport 0 []), .duplicationForBearer false, .duplicates false [], .tells 1 .discardDuplicates true, .tells 0 .discardDuplicates false, .settled]
+    .duplicationForBearer true, .duplicates true [1, 2], .recoveryAsked [], .submits 0 (statusReport 0 []), .duplicationForBearer false, .duplicates false [], .tells 1 .discardDuplicates true, .tells 0 .discardDuplicates false, .duplicationForLinks false [1], .duplicates false [], .settled]
   ++ story 201 "UE DRB2" [.configured { aDrb with duplication := true, links := twoAm }, .sduFromAbove 1 [1] {}, .submits 0 (drbPdu 0 [1]), .reconfigured { aDrb with duplication := true, links := twoAm, duplicationState := [1] }, .sduFromAbove 2 [2] {}, .submits 0 (drbPdu 1 [2]), .submits 1 (drbPdu 1 [2]),
     .duplicationForBearer false, .reconfigured { aDrb with duplication := true, links := twoAm, duplicationState := [1], outOfOrder := true }, .sduFromAbove 3 [3] {}, .submits 0 (drbPdu 2 [3]), .settled]
 
@@ -263,7 +263,7 @@ def duplicationSubject : Subject where
     ⟨bitmapOnlyWhenMissing.watch⟩, ⟨volumeToPrimary.watch⟩, ⟨volumeToDuplicates.watch⟩, ⟨volumeZeroToDeactivated.watch⟩, ⟨delayVolumeToPrimary.watch⟩, ⟨delayVolumeToDuplicates.watch⟩,
     ⟨delayVolumeZeroToDeactivated.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsBeforeNew.watch⟩, ⟨waitingGoInOrder.watch⟩,
     ⟨sendsEverySdu.watch⟩, ⟨recoverySendsAgain.watch⟩, ⟨duplicates.watch⟩, ⟨controlToPrimary.watch⟩, ⟨toPrimary.watch⟩, ⟨srbDuplicates.watch⟩,
-    ⟨drbActivated.watch⟩, ⟨linksActivated.watch⟩, ⟨drbDeactivated.watch⟩, ⟨linksDeactivated.watch⟩, ⟨allLinksDeactivated.watch⟩, ⟨duplicationUnchanged.watch⟩,
+    ⟨drbActivated.watch⟩, ⟨linksActivated.watch⟩, ⟨drbDeactivated.watch⟩, ⟨linksDeactivated.watch⟩, ⟨allLinksDeactivated.watch⟩, ⟨linksOffKeepsDrbOff.watch⟩, ⟨duplicationUnchanged.watch⟩,
     ⟨confirmedDiscardsDuplicates.watch⟩, ⟨confirmerNotTold.watch⟩, ⟨deactivationDiscardsOthers.watch⟩, ⟨deactivatedLinksDiscard.watch⟩, ⟨noOtherDiscardsDuplicates.watch⟩]
   scenario := duplicationScenario
   together := Or.inr (by decide +kernel)
@@ -335,7 +335,7 @@ def sidelinkGroupcastSubject : Subject where
   title := "NR PDCP: sidelink groupcast and broadcast, discovery"
   members := [⟨plainSidelinkFormat.watch⟩, ⟨dataReservedBitsZero.watch⟩, ⟨noMacOtherwise.watch⟩, ⟨someBearersNotCiphered.watch⟩, ⟨someBearersNotProtected.watch⟩, ⟨notAppliedWhenInactive.watch⟩,
     ⟨pdcpChannels.watch⟩, ⟨rohcOnlyForData.watch⟩, ⟨ehcOnlyForData.watch⟩, ⟨udcOnlyForDrb.watch⟩, ⟨discardTimersOnlyForDrbs.watch⟩, ⟨snLengths.watch⟩,
-    ⟨shortSnForSrbs.watch⟩, ⟨variableIn32Bits.watch⟩, ⟨rxNextFromFirstPdu.watch⟩, ⟨rxDelivFromFirstPdu.watch⟩, ⟨rxDelivIsPositive.watch⟩, ⟨establishes.watch⟩,
+    ⟨shortSnForSrbs.watch⟩, ⟨variableIn32Bits.watch⟩, ⟨rxNextFromFirstPdu.watch⟩, ⟨rxDelivFromFirstPdu.watch⟩, ⟨establishes.watch⟩,
     ⟨sduSize.watch⟩, ⟨storesTheOthers.watch⟩, ⟨updatesRxNext.watch⟩, ⟨deliversNothingEarly.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨keepsReordering.watch⟩,
     ⟨startsReordering.watch⟩, ⟨startsReorderingOnlyThen.watch⟩, ⟨setsRxReord.watch⟩, ⟨expiryDelivers.watch⟩, ⟨expiryUpdatesRxDeliv.watch⟩, ⟨expiryStartsOnlyThen.watch⟩,
     ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmitsBeforeNew.watch⟩, ⟨waitingGoInOrder.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨toTheOnlyOne.watch⟩]
@@ -375,8 +375,8 @@ def ehcScenario : List Event :=
 def ehcSubject : Subject where
   title := "NR PDCP: Ethernet header compression"
   members := [⟨sendingOrder.watch⟩, ⟨receivingOrder.watch⟩, ⟨rohcOnlyWhereItIs.watch⟩, ⟨nonIpBypassesRohc.watch⟩, ⟨ehcCompresses.watch⟩, ⟨ehcDecompresses.watch⟩,
-    ⟨udcOnlyWhereItIs.watch⟩, ⟨profilesSupported.watch⟩, ⟨sameChannelParameters.watch⟩, ⟨ehcReservesCid.watch⟩, ⟨ehcCidWithinMax.watch⟩, ⟨rohcNewFlow.watch⟩,
-    ⟨ehcNewFlow.watch⟩, ⟨ehcFeedbackSubmitted.watch⟩, ⟨fullHeaderAnswered.watch⟩, ⟨ehcFeedbackForContext.watch⟩, ⟨ehcFeedbackDelivered.watch⟩, ⟨feedbackOnlyIfReceived.watch⟩,
+    ⟨udcOnlyWhereItIs.watch⟩, ⟨profilesSupported.watch⟩, ⟨sameChannelParameters.watch⟩, ⟨ehcReservesCid.watch⟩, ⟨ehcCidWithinMax.watch⟩, 
+    ⟨ehcFeedbackSubmitted.watch⟩, ⟨fullHeaderAnswered.watch⟩, ⟨ehcFeedbackForContext.watch⟩, ⟨ehcFeedbackDelivered.watch⟩, ⟨feedbackOnlyIfReceived.watch⟩,
     ⟨fullHeaderPacket.watch⟩, ⟨compressedHeaderPacket.watch⟩, ⟨fullHeaderUntilFeedback.watch⟩, ⟨compressedAfterFeedback.watch⟩, ⟨zeroCidIsUncompressed.watch⟩, ⟨restoresFromContext.watch⟩,
     ⟨takesFullHeader.watch⟩, ⟨contextForEachFullHeader.watch⟩, ⟨shortDrbFormat.watch⟩, ⟨dataReservedBitsZero.watch⟩, ⟨noMacOtherwise.watch⟩, ⟨dcSaysData.watch⟩,
     ⟨ehcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩, ⟨mayUseRohc.watch⟩,

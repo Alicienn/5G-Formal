@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.UpperLayers
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of the interaction of the 5GSM entities with the upper layers, 3GPP PS data off and multi-homed IPv6 PDU sessions (24.501 6.2.9 to 6.2.11). -/
 namespace FiveG.Nas

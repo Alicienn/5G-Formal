@@ -188,3 +188,5 @@ Protocol, written on 2026-12-30 before any rule: about 33,600 words, by one agen
 Done on 2026-12-30 for **$8.84** against $12 to $20 expected: 113 calls, 50 minutes, one new rule, and the rows of 201 clauses in the tables of the eighth slice. No forbidden source was opened. $0.26 a thousand words, the cheapest slice so far: the form was there already. 21 new problems of the text, 29.244/132 to 152, not checked by anyone else yet. On a course of 30,000 messages with 12 of the new elements each, the slowest watch takes 12 seconds. Every clause of 29.244 now has its rules.
 
 **Check of the reported problems**, 2026-12-30: a new agent of Opus 5.5 took 29.244/117 to 152 for **$1.99**. 29 confirmed, 7 rejected (one of them a repeat), 8 more found and not checked by anyone else.
+
+**Repair of RLC, PDCP, SDAP and GTP-U**, 2026-12-30: one agent of Opus 5.5 took the 9 refusals and the 61 demands that the readings had left, for **$17.53**. 7 new rules, about 25 made wider or stricter, 4 removed because they came from notes that ask for nothing; for the others the text has only a plain condition, or the rule had been written since.

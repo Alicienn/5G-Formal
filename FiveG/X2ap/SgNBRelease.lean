@@ -411,7 +411,7 @@ abbrev releaseCriticality : Rule ReleaseRequest where
   broken_ok := by decide
 def releaseCriticality.watch : Watch releaseCriticality where read := releaseRequests
 
-/-- "This choice tag is used if the PDCP at SgNB IE in the EN-DC Resource Configuration IE is set to the value" present, or not present. -/
+/-- Which choice is made: whether the EN-DC Resource Configuration IE says that the SgNB has PDCP. -/
 abbrev releaseChoiceTag : Rule ReleaseRequest where
   sources := [⟨"36.423", "9.1.4.11"⟩]
   strength := .must

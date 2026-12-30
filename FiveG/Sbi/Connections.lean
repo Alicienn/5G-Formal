@@ -179,7 +179,7 @@ abbrev shutdownIsWithoutError : Rule ConnectionCount where
   broken_ok := by decide +kernel
 def shutdownIsWithoutError.watch : Watch shutdownIsWithoutError where read := inActs fun _ a => match a with | .shutsDownGracefully _ n => [⟨.shutsDownGracefully, n⟩] | _ => []
 
-/-- After a GOAWAY frame, its sender and its receiver leave the connection open until all the streams in progress that are not above its Last-Stream-Id are completed. -/
+/-- After the GOAWAY frame of a graceful shutdown, with NO_ERROR, its sender and its receiver leave the connection open until all the streams in progress that are not above its Last-Stream-Id are completed. A connection closed after a GOAWAY frame with an error code is not judged. -/
 abbrev streamsInProgressAreFinished : Rule ConnectionCount where
   sources := [⟨"29.500", "5.2.6"⟩]
   strength := .should
@@ -190,7 +190,7 @@ abbrev streamsInProgressAreFinished : Rule ConnectionCount where
   broken := ⟨.closed, 3⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def streamsInProgressAreFinished.watch : Watch streamsInProgressAreFinished where read := inActs fun _ a => match a with | .closes _ n => [⟨.closed, n⟩] | _ => []
+def streamsInProgressAreFinished.watch : Watch streamsInProgressAreFinished where read := inActs fun s a => match a with | .closes c n => if (s.before.link? s.node c).any (·.graceful) then [⟨.closed, n⟩] else [] | _ => []
 
 /-- A PING frame that a node sends. `sinceLast`: the microseconds since the last one that it sent on this connection.
 From: 29.500 5.2.6 -/

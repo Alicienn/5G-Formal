@@ -60,7 +60,7 @@ def peiInCampedCell.watch : Watch peiInCampedCell where read := observe fun s =>
 /-- The configuration for paging adaptation, or for a UE that supports it the ordinary one, is there for this deed. -/
 def IdleDeed.adaptationGiven {l : List Act} (x : IdleDeed l) : Bool := x.is supportsPagingAdaptation && ((x.deed == peiByAdaptation && x.is supportsPei && x.is adaptedPeiSignalled) || (x.deed == peiByOrdinary && x.is supportsPei && x.is peiConfigured && !x.is adaptedPeiSignalled) || (x.deed == wakeUpByAdaptation && x.is supportsLpWus && x.is adaptedLoListSignalled))
 
-/-- In RRC_IDLE or RRC_INACTIVE, a UE that supports paging adaptation and PEI can monitor the PEI occasion according to pagingAdaptPEI-Config, pei-FrameOffset-r19 and pagingAdaptFirstPDCCH-MonitoringOccasionOfPEI-O if pagingAdaptPEI-Config is signalled, and according to pei-Config-r17 if this is configured and the other is absent. One that supports paging adaptation and LP-WUS can monitor the LP-WUS occasion according to lpwus-LO-FrameOffsetListForPagingAdapt if this is signalled. -/
+/-- In RRC_IDLE or RRC_INACTIVE, a UE that supports paging adaptation and PEI can monitor the PEI occasion: if pagingAdaptPEI-Config is signalled, according to it, pei-FrameOffset-r19 and pagingAdaptFirstPDCCH-MonitoringOccasionOfPEI-O; if it is absent and pei-Config-r17 is configured, according to pei-Config-r17. One that supports paging adaptation and LP-WUS can monitor the LP-WUS occasion according to lpwus-LO-FrameOffsetListForPagingAdapt if this is signalled. -/
 abbrev adaptedOccasions : Rule (IdleDeed [peiByAdaptation, peiByOrdinary, wakeUpByAdaptation]) where
   sources := [⟨"38.304", "7.2.1"⟩, ⟨"38.304", "7.5.0"⟩]
   strength := .may

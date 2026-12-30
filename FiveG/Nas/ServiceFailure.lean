@@ -42,7 +42,7 @@ abbrev emergencyBarredNotice : Rule (Step serviceFails) where
   broken_ok := by decide +kernel
 def emergencyBarredNotice.watch : Watch emergencyBarredNotice where read := fun es => onlyAbout [performs failureNotice] (ueSteps serviceFails .whole es)
 
-/-- If the service request for initiating an emergency services fallback is not accepted or fails due to AUTHENTICATION REJECT, the UE does not attempt to select an E-UTRA cell connected to EPC or 5GCN, and it is camped on an NR or E-UTRA cell connected to 5GCN in the same PLMN where the last service request was attempted, it informs upper layers of the failure of the procedure. -/
+/-- If the service request for initiating an emergency services fallback is not accepted or fails due to AUTHENTICATION REJECT, and the UE, without attempting to select an E-UTRA cell connected to EPC or 5GCN, is camped on an NR or E-UTRA cell connected to 5GCN in the PLMN where it last attempted a service request, it informs upper layers of the failure of the procedure. -/
 abbrev fallbackFailureNotice : Rule (Step serviceFails) where
   sources := [⟨"24.501", "5.6.1.6A"⟩]
   strength := .must
@@ -68,7 +68,7 @@ abbrev fallbackExpiryNotice : Rule (Step serviceFails) where
   broken_ok := by decide +kernel
 def fallbackExpiryNotice.watch : Watch fallbackExpiryNotice where read := fun es => onlyAbout [performs failureNotice] (ueSteps serviceFails .whole es)
 
-/-- If the service request procedure for initiating an emergency services fallback fails due to another abnormal case of 5.6.1.7, a SERVICE REJECT that is one included, the UE may abort the procedure, if not aborted already, and attempt to select an E-UTRA cell connected to EPC or 5GCN. -/
+/-- If the service request procedure for initiating an emergency services fallback fails due to another abnormal case of 5.6.1.7, a SERVICE REJECT that is one included, the UE may abort the procedure, unless already aborted, and attempt to select an E-UTRA cell connected to EPC or 5GCN. -/
 abbrev fallbackMaySelectEutra : Rule (Step serviceFails) where
   sources := [⟨"24.501", "5.6.1.6A"⟩]
   strength := .may

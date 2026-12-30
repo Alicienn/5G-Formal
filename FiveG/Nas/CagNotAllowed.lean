@@ -71,7 +71,7 @@ abbrev noCagForgetsCell : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagForgetsCell.watch : Watch noCagForgetsCell where read := fun es => onlyAbout [updatesCag cellIdsDeleted] (ueSteps (refused [76]) .whole es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): without a "CAG information list" received, from a non-CAG cell, the UE stores an "indication that the UE is only allowed to access 5GS via CAG cells" in the entry for the current PLMN. The same after a SERVICE REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, without a "CAG information list" received, the UE stores in the entry for the current PLMN an "indication that the UE is only allowed to access 5GS via CAG cells". The same after a SERVICE REJECT. -/
 abbrev noCagStoresIndication : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -162,7 +162,7 @@ abbrev noCagNonCag : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagNonCag.watch : Watch noCagNonCag where read := fun es => onlyAbout [enters limitedService, performs cellSearchCag] (ueSteps (refused [76]) .whole es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if no CAG-ID is authorized based on the "allowed CAG list" for the current PLMN, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if the "allowed CAG list" for the current PLMN authorizes no CAG-ID, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. -/
 abbrev noCagNonCagPlmn : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must

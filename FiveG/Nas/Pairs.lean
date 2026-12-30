@@ -1,4 +1,4 @@
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! Pairs of rules of the de-registration procedure that no known situation brings together: they never meet (`Apart`), or here is a situation where both are respected (`Agree`). -/
 namespace FiveG.Nas

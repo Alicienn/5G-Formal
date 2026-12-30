@@ -42,7 +42,7 @@ abbrev resetsCounterByCause : Rule (Step (rejectedService [31, 76, 78])) where
   broken_ok := by decide +kernel
 def resetsCounterByCause.watch : Watch resetsCounterByCause where read := fun es => onlyAbout [resets serviceCounter] (ueSteps (rejectedService [31, 76, 78]) .whole es)
 
-/-- For #3, #6, #7, #9, #11, #12, #78 and, for a UE not operating in SNPN access operation mode, #36: if the message was received via 3GPP access and the UE is operating in single-registration mode, it handles the EMM state, EPS update status, 4G-GUTI, last visited registered TAI, TAI list and eKSI as 24.301 specifies for a service request rejected with the EMM cause with the same value. -/
+/-- For #3, #6, #7, #9, #11, #12, #78 and, for a UE not operating in SNPN access operation mode, #36: a UE operating in single-registration mode that received the message via 3GPP access handles the EMM state, EPS update status, 4G-GUTI, last visited registered TAI, TAI list and eKSI in the way 24.301 specifies for a service request rejected with the EMM cause with the same value. -/
 abbrev rejectHandlesEmm : Rule (Step (rejectedService [3, 6, 7, 9, 11, 12, 36, 78])) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -133,7 +133,7 @@ abbrev onboardingCounter : Rule (Step (rejectedService [3, 6, 7])) where
   broken_ok := by decide +kernel
 def onboardingCounter.watch : Watch onboardingCounter where read := fun es => onlyAbout [setsToMaximum snpnCounterAny] (ueSteps (rejectedService [3, 6, 7]) .whole es)
 
-/-- #11 and #73: if the message has been successfully integrity checked, the UE sets the PLMN-specific attempt counter and the PLMN-specific attempt counter for non-3GPP access for that PLMN to its maximum value; for #11, if it maintains them. -/
+/-- #11 and #73: if the message has been successfully integrity checked, the UE sets the PLMN-specific attempt counter and the PLMN-specific attempt counter for non-3GPP access to their maximum value for that PLMN; for #11, if it maintains them. -/
 abbrev plmnCounters : Rule (Step (rejectedService [11, 73])) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -237,7 +237,7 @@ abbrev implicitlyDeregistered : Rule (Step (rejectedService [10])) where
   broken_ok := by decide +kernel
 def implicitlyDeregistered.watch : Watch implicitlyDeregistered where read := fun es => onlyAbout [enters normalService, deletes mappedContext, deletes partialContext] (ueSteps (rejectedService [10]) .whole es)
 
-/-- #9 and #10: if the service request was initiated for any reason other than emergency services fallback or initiating an emergency PDU session, the UE performs a new initial registration procedure. -/
+/-- #9 and #10: unless the service request was initiated for emergency services fallback or for initiating an emergency PDU session, the UE performs a new initial registration procedure. -/
 abbrev registersAnew : Rule (Step (rejectedService [9, 10])) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -315,7 +315,7 @@ abbrev unauthorizedSearchNon3gpp : Rule (Step (rejectedService [73])) where
   broken_ok := by decide +kernel
 def unauthorizedSearchNon3gpp.watch : Watch unauthorizedSearchNon3gpp where read := fun es => onlyAbout [enters limitedService, performs networkSelection] (ueSteps (rejectedService [73]) .whole es)
 
-/-- #73: if the message was received via 3GPP access and the UE is operating in single-registration mode, it sets the EPS update status to EU3 ROAMING NOT ALLOWED, enters the state EMM-DEREGISTERED and deletes any 4G-GUTI, last visited registered TAI, TAI list and eKSI. -/
+/-- #73: a UE operating in single-registration mode that received the message via 3GPP access sets the EPS update status to EU3 ROAMING NOT ALLOWED, enters the state EMM-DEREGISTERED and deletes any 4G-GUTI, last visited registered TAI, TAI list and eKSI. -/
 abbrev unauthorizedEps : Rule (Step (rejectedService [73])) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -380,7 +380,7 @@ abbrev rejectRemovesTai : Rule (Step (rejectedService [13, 15])) where
   broken_ok := by decide +kernel
 def rejectRemovesTai.watch : Watch rejectRemovesTai where read := fun es => onlyAbout [deletes currentTaiInTaiList] (ueSteps (rejectedService [13, 15]) .whole es)
 
-/-- #12, #13 and #15: if SERVICE REJECT is not integrity protected, the UE memorizes, for non-integrity protected NAS reject message, that it stored the current TAI in the list of "5GS forbidden tracking areas for regional provision of service" (#12) or "for roaming" (#13, #15); in SNPN access operation mode, in that of the current SNPN and the selected entry or PLMN subscription. -/
+/-- #12, #13 and #15: if SERVICE REJECT is not integrity protected, the UE memorizes, for non-integrity protected NAS reject message, that it added the current TAI to the list of "5GS forbidden tracking areas for regional provision of service" (#12) or "for roaming" (#13, #15); in SNPN access operation mode, in that of the current SNPN and the selected entry or PLMN subscription. -/
 abbrev memorizesTai : Rule (Step (rejectedService [12, 13, 15])) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must

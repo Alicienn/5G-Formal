@@ -144,3 +144,5 @@ The 15 missing demands of the second readings, and a doubt of the author on the 
 2026-12-30, two new readers of Opus 5.5. 10 clauses of 38.304, **$1.82**: every rule accepted, 5 demands missing. 16 clauses of 23.122, **$4.28**: 2 rules refused, 7 demands missing. All 26 planted errors were found.
 
 The two refusals were right and are corrected. One fact stood for a phone that started SNPN access operation mode for an emergency call and for one that stopped it; the text tells the first to go back to a PLMN, and allows the second to go back to an SNPN. Two earlier readers had accepted it.
+
+The demands that were missing are now stated, by the agent that also repaired the core services ([service-base.md](service-base.md)).
