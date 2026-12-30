@@ -98,3 +98,9 @@ The stored answers kept their value only where the old mark was the one of the s
 # The NRF: 29.510 clause 5
 
 Protocol, written on 2026-12-30 before any rule: 29.510 clause 5 and annex D, about 22,900 words: management of the profiles, discovery, access tokens, bootstrapping. The tables of clause 6 come after. One agent of Opus 5.6, in a copy of the repository without the reserved specifications; it continues the vocabulary of `FiveG/Sbi/`. Expected: $15 to $22.
+
+Done on 2026-12-30 for **$12.43**, $0.54 a thousand words, by an agent of Opus 5.6: 215 rules in 19 subjects, no conflict. No forbidden source was opened. 19 problems of the text, 29.510/1 to 19. The first whole slice by this model since the user asked for it again, and the cheapest of its size.
+
+# The NRF: 29.510 clause 6, first part
+
+Protocol, written on 2026-12-30 before any rule: 6.1 without its data model, 6.3 and 6.4, about 21,000 words, mostly tables. One agent of Opus 5.6, which launches no other. Expected: $11 to $18. Then 6.2, 35,600 words, and 6.1.6, 58,000.

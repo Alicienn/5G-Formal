@@ -720,6 +720,48 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.broadcastSubject": {
+   "title": "Broadcast reception, PCH, BCH and multicast demultiplexing",
+   "rules": [
+    "FiveG.Mac.broadcastReads",
+    "FiveG.Mac.tbAllocation",
+    "FiveG.Mac.tbNewOrRetx",
+    "FiveG.Mac.tbDecoding",
+    "FiveG.Mac.tbDelivery",
+    "FiveG.Mac.tbAcknowledgement",
+    "FiveG.Mac.pchReception",
+    "FiveG.Mac.bchReception",
+    "FiveG.Mac.demultiplexing",
+    "FiveG.Mac.unconfiguredLcid",
+    "FiveG.Mac.dlRachLessDone"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 26,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.bsrSubject": {
+   "title": "Buffer Status Reporting",
+   "rules": [
+    "FiveG.Mac.bsrTrigger",
+    "FiveG.Mac.srDelay",
+    "FiveG.Mac.bsrSr",
+    "FiveG.Mac.regularBsrFormat",
+    "FiveG.Mac.paddingBsrFormat",
+    "FiveG.Mac.bsrGeneration",
+    "FiveG.Mac.oneBsr",
+    "FiveG.Mac.retxBsrRestart",
+    "FiveG.Mac.bsrCancelOnPdu",
+    "FiveG.Mac.bsrCancelMay",
+    "FiveG.Mac.bsrCancelOnlyIf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 91,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.ccchSubject": {
    "title": "Contention resolution for the CCCH",
    "rules": [
@@ -731,6 +773,39 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.cgRetransmissionSubject": {
+   "title": "Configured grants with cg-RetransmissionTimer",
+   "rules": [
+    "FiveG.Mac.cgDelivery",
+    "FiveG.Mac.cgRetxSelection",
+    "FiveG.Mac.cgUciToggle",
+    "FiveG.Mac.retxSameTbs",
+    "FiveG.Mac.transmissionTimers",
+    "FiveG.Mac.pendingByTransmission",
+    "FiveG.Mac.pendingCleared"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.configuredGrantSubject": {
+   "title": "Configured uplink grants and their HARQ processes",
+   "rules": [
+    "FiveG.Mac.cgDelivery",
+    "FiveG.Mac.cgProcessId",
+    "FiveG.Mac.transmissionTimers",
+    "FiveG.Mac.feedbackStops",
+    "FiveG.Mac.cgTimerExpiry",
+    "FiveG.Mac.harqNewTransmission"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
    "open": [],
    "conflicts": []
   },
@@ -751,6 +826,49 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.downlinkSubject": {
+   "title": "Downlink assignments and the downlink HARQ operation",
+   "rules": [
+    "FiveG.Mac.dlForcedToggle",
+    "FiveG.Mac.dlNdiComparison",
+    "FiveG.Mac.dlStopsTimers",
+    "FiveG.Mac.dlRachLessDone",
+    "FiveG.Mac.dlDelivery",
+    "FiveG.Mac.dlCsNotToggled",
+    "FiveG.Mac.spsDeactivated",
+    "FiveG.Mac.spsActivated",
+    "FiveG.Mac.configuredReception",
+    "FiveG.Mac.spsProcessId",
+    "FiveG.Mac.tbAllocation",
+    "FiveG.Mac.tbNewOrRetx",
+    "FiveG.Mac.tbDecoding",
+    "FiveG.Mac.tbDelivery",
+    "FiveG.Mac.tbAcknowledgement",
+    "FiveG.Mac.demultiplexing"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 48,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.dynamicGrantSubject": {
+   "title": "Uplink grants on the PDCCH and in a Random Access Response",
+   "rules": [
+    "FiveG.Mac.ulDelivery",
+    "FiveG.Mac.ulForcedToggle",
+    "FiveG.Mac.ulNdiComparison",
+    "FiveG.Mac.grantTimers",
+    "FiveG.Mac.ulRachLessDone",
+    "FiveG.Mac.csGrantNdi1",
+    "FiveG.Mac.cgType2"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 28,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.fallbackSubject": {
    "title": "2-step Random Access falling back to Msg3",
    "rules": [
@@ -762,6 +880,20 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 48,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.grantPrioritySubject": {
+   "title": "Prioritization between overlapping uplink grants",
+   "rules": [
+    "FiveG.Mac.grantPrioritization",
+    "FiveG.Mac.cancelledGrant",
+    "FiveG.Mac.harqNewTransmission",
+    "FiveG.Mac.ulDelivery"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
    "open": [],
    "conflicts": []
   },
@@ -783,6 +915,33 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 43,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.lcpSubject": {
+   "title": "Logical channel prioritization and multiplexing",
+   "rules": [
+    "FiveG.Mac.bjInit",
+    "FiveG.Mac.bjUpdate",
+    "FiveG.Mac.multiplexing",
+    "FiveG.Mac.lcSelection",
+    "FiveG.Mac.dapsSelection",
+    "FiveG.Mac.priorityAdjustable",
+    "FiveG.Mac.additionalPriorityUse",
+    "FiveG.Mac.firstAllocation",
+    "FiveG.Mac.secondAllocation",
+    "FiveG.Mac.equalPriority",
+    "FiveG.Mac.noNeedlessSegment",
+    "FiveG.Mac.fullSegment",
+    "FiveG.Mac.maximiseData",
+    "FiveG.Mac.notOnlyPadding",
+    "FiveG.Mac.skipUplink",
+    "FiveG.Mac.ceOrdering",
+    "FiveG.Mac.ceOverSidelink"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 189,
    "open": [],
    "conflicts": []
   },
@@ -822,6 +981,40 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 79,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.otherReportsSubject": {
+   "title": "Pre-emptive BSR, Timing Advance reporting and Delay Status Reporting",
+   "rules": [
+    "FiveG.Mac.preemptiveTriggerMay",
+    "FiveG.Mac.preemptiveOnlyIf",
+    "FiveG.Mac.reportGeneration",
+    "FiveG.Mac.reportSrWithoutResources",
+    "FiveG.Mac.oneReportEach",
+    "FiveG.Mac.reportCancelOnPdu",
+    "FiveG.Mac.tarTrigger",
+    "FiveG.Mac.dsrTriggerCancel"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 44,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.phrSubject": {
+   "title": "Power Headroom Reporting",
+   "rules": [
+    "FiveG.Mac.phrTrigger",
+    "FiveG.Mac.phrFirstResource",
+    "FiveG.Mac.phrGeneration",
+    "FiveG.Mac.phrValues",
+    "FiveG.Mac.phrAfterReport",
+    "FiveG.Mac.phrSdtCancel"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 80,
    "open": [],
    "conflicts": []
   },
@@ -919,6 +1112,26 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.srSubject": {
+   "title": "Scheduling Request",
+   "rules": [
+    "FiveG.Mac.srCounterReset",
+    "FiveG.Mac.srConfiguration",
+    "FiveG.Mac.srCancelOnPdu",
+    "FiveG.Mac.srCancelOnEvent",
+    "FiveG.Mac.srWithoutPucch",
+    "FiveG.Mac.srPrioritized",
+    "FiveG.Mac.srOverGrants",
+    "FiveG.Mac.srSignalling",
+    "FiveG.Mac.raStopMay",
+    "FiveG.Mac.raStopOnlyIf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.successRarSubject": {
    "title": "2-step Random Access with a successRAR",
    "rules": [
@@ -973,6 +1186,23 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 68,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.uplinkHarqSubject": {
+   "title": "The uplink HARQ entity and HARQ process",
+   "rules": [
+    "FiveG.Mac.harqNewTransmission",
+    "FiveG.Mac.harqRetransmission",
+    "FiveG.Mac.raGrantProcess",
+    "FiveG.Mac.bundleLimits",
+    "FiveG.Mac.processStores",
+    "FiveG.Mac.generateTransmission",
+    "FiveG.Mac.feedbackStops"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
    "open": [],
    "conflicts": []
   },
@@ -1124,7 +1354,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 66,
+   "pairs": 68,
    "open": [],
    "conflicts": []
   },
@@ -1141,7 +1371,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 228,
+   "pairs": 234,
    "open": [],
    "conflicts": []
   },
@@ -1807,6 +2037,265 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.establishmentAbnormalNetwork1Subject": {
+   "title": "5GSM: abnormal cases of the PDU session establishment on the network side, part 1",
+   "rules": [
+    "FiveG.Nas.replacesEmergencySession",
+    "FiveG.Nas.rejectsNonCompliantContainer",
+    "FiveG.Nas.rejectsUnknownExisting",
+    "FiveG.Nas.rejectsNewMaWithoutSteering",
+    "FiveG.Nas.rejectsWhenAcceptLost"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 74,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAbnormalUe1Subject": {
+   "title": "5GSM: abnormal cases of the PDU session establishment in the UE, part 1",
+   "rules": [
+    "FiveG.Nas.mayActOnEmergencyExpiry",
+    "FiveG.Nas.retransmitsAtExpiry",
+    "FiveG.Nas.abortsAtFifthExpiry",
+    "FiveG.Nas.keepsSourceAccessAtExpiry",
+    "FiveG.Nas.abortsWhenNotForwarded",
+    "FiveG.Nas.noEstablishmentAfterUasRefusal",
+    "FiveG.Nas.releaseDuringEstablishment",
+    "FiveG.Nas.modificationDuringEstablishment",
+    "FiveG.Nas.releasesOnMismatchOverOtherAccess"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 198,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAbnormalUe2Subject": {
+   "title": "5GSM: abnormal cases of the PDU session establishment in the UE, part 2",
+   "rules": [
+    "FiveG.Nas.handsOverAfterNotification",
+    "FiveG.Nas.mayRetransmitAfterCut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccept1Subject": {
+   "title": "5GSM: what the SMF puts in the PDU SESSION ESTABLISHMENT ACCEPT, part 1",
+   "rules": [
+    "FiveG.Nas.sendsTheAccept",
+    "FiveG.Nas.noRestrictionCheckForEmergency",
+    "FiveG.Nas.givesAuthorizedRules",
+    "FiveG.Nas.mayGiveDescriptions",
+    "FiveG.Nas.givesDescriptionsWhenNeeded",
+    "FiveG.Nas.emergencyQosDescriptions",
+    "FiveG.Nas.givesMappedContexts",
+    "FiveG.Nas.selectsSscMode",
+    "FiveG.Nas.noSscMode3Selected",
+    "FiveG.Nas.givesSliceAndDnn",
+    "FiveG.Nas.alternativeAsSlice"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 435,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccept2Subject": {
+   "title": "5GSM: what the SMF puts in the PDU SESSION ESTABLISHMENT ACCEPT, part 2",
+   "rules": [
+    "FiveG.Nas.givesSelectedType",
+    "FiveG.Nas.wagfLinkLocal",
+    "FiveG.Nas.givesSessionAmbr",
+    "FiveG.Nas.takesUeQosCapabilities"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 178,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccept3Subject": {
+   "title": "5GSM: what the SMF puts in the PDU SESSION ESTABLISHMENT ACCEPT, part 3",
+   "rules": [
+    "FiveG.Nas.mayGiveRqTimerInAccept",
+    "FiveG.Nas.mayGiveExtendedTagFilters",
+    "FiveG.Nas.keepsIntegrityRates",
+    "FiveG.Nas.takesMultiHoming",
+    "FiveG.Nas.givesNetworkFeatures",
+    "FiveG.Nas.answersAlwaysOn",
+    "FiveG.Nas.noAlwaysOnIeUnasked",
+    "FiveG.Nas.givesAtsssContainer",
+    "FiveG.Nas.noAtsssWhenNotNeeded",
+    "FiveG.Nas.givesControlPlaneOnly",
+    "FiveG.Nas.answersHeaderCompression"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 451,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccept4Subject": {
+   "title": "5GSM: what the SMF puts in the PDU SESSION ESTABLISHMENT ACCEPT, part 4",
+   "rules": [
+    "FiveG.Nas.answersMbsJoinInAccept",
+    "FiveG.Nas.mayGiveMbsDetailsInAccept",
+    "FiveG.Nas.nsacOnlyForSomeExisting",
+    "FiveG.Nas.removesFromMbsAtHandover",
+    "FiveG.Nas.givesUuaaOutcome",
+    "FiveG.Nas.givesC2Outcome",
+    "FiveG.Nas.mayGivePvs"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 281,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccept5Subject": {
+   "title": "5GSM: what the SMF puts in the PDU SESSION ESTABLISHMENT ACCEPT, part 5",
+   "rules": [
+    "FiveG.Nas.shouldGivePvsForCredentials",
+    "FiveG.Nas.mayGiveEcs",
+    "FiveG.Nas.givesDnsServersInAccept",
+    "FiveG.Nas.givesRdsAccepted",
+    "FiveG.Nas.mayEnforceDnsTls",
+    "FiveG.Nas.givesPcscf",
+    "FiveG.Nas.givesEdcUsage",
+    "FiveG.Nas.answersMacRanges",
+    "FiveG.Nas.givesN3qaiWithDescriptions",
+    "FiveG.Nas.echoesUrspInEps",
+    "FiveG.Nas.mayGiveSetHandling"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 451,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAcceptErrors1Subject": {
+   "title": "5GSM: errors the UE finds in the PDU SESSION ESTABLISHMENT ACCEPT, part 1",
+   "rules": [
+    "FiveG.Nas.answersSemanticQosInAccept"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 38,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAcceptErrors2Subject": {
+   "title": "5GSM: errors the UE finds in the PDU SESSION ESTABLISHMENT ACCEPT, part 2",
+   "rules": [
+    "FiveG.Nas.answersSyntacticQosInAccept",
+    "FiveG.Nas.answersFilterErrorsInAccept"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 75,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAcceptErrors3Subject": {
+   "title": "5GSM: errors the UE finds in the PDU SESSION ESTABLISHMENT ACCEPT, part 3",
+   "rules": [
+    "FiveG.Nas.answersMappedErrorsInAccept",
+    "FiveG.Nas.mayJoinDeletions"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 75,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccepted1Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT ACCEPT, part 1",
+   "rules": [
+    "FiveG.Nas.endsOnAccept",
+    "FiveG.Nas.asksDeletionOfLonelyMapped",
+    "FiveG.Nas.keepsLonelyEbi",
+    "FiveG.Nas.dropsOldParametersAtHandover",
+    "FiveG.Nas.leavesMbsAtHandover",
+    "FiveG.Nas.resetsOnOtherAccessOfMa",
+    "FiveG.Nas.resetsSliceUsageTimer",
+    "FiveG.Nas.storesQosOfAccept",
+    "FiveG.Nas.mayReleaseAtQosMaximum",
+    "FiveG.Nas.alwaysOnAsTold",
+    "FiveG.Nas.notAlwaysOnUnlessRequired",
+    "FiveG.Nas.storesMappedOfAccept",
+    "FiveG.Nas.dropsMappedWithoutDefault",
+    "FiveG.Nas.controlPlaneOnlyIfTold"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 441,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccepted2Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT ACCEPT, part 2",
+   "rules": [
+    "FiveG.Nas.dropsEbisOfNonIpSession",
+    "FiveG.Nas.dropsEpsDataInDisasterRoaming",
+    "FiveG.Nas.passesMtu",
+    "FiveG.Nas.rgPassesAcs",
+    "FiveG.Nas.usesSmallDataRates",
+    "FiveG.Nas.usesServingRate",
+    "FiveG.Nas.keepsApnRates",
+    "FiveG.Nas.usesDnsSecurity",
+    "FiveG.Nas.passesC2Contents",
+    "FiveG.Nas.passesConfigurationServers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 306,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAccepted3Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT ACCEPT, part 3",
+   "rules": [
+    "FiveG.Nas.handlesMbsDecision",
+    "FiveG.Nas.mayPassMbsStart",
+    "FiveG.Nas.associatesRedundancy",
+    "FiveG.Nas.takesAlternativeOfAccept",
+    "FiveG.Nas.passesEdcUsage",
+    "FiveG.Nas.takesNetworkMacSupport",
+    "FiveG.Nas.storesSetHandling",
+    "FiveG.Nas.mayUseSetHandling",
+    "FiveG.Nas.noRqosWithZeroTimer",
+    "FiveG.Nas.mayAskOtherIpVersion",
+    "FiveG.Nas.mayAskPathSwitchWithOld",
+    "FiveG.Nas.mayJoinAfterZeroBackOff"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 352,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentAtSmf1Subject": {
+   "title": "5GSM: what the SMF does with a PDU SESSION ESTABLISHMENT REQUEST before answering, part 1",
+   "rules": [
+    "FiveG.Nas.usesDefaultDnn",
+    "FiveG.Nas.checksAuthContainers",
+    "FiveG.Nas.startsEapAuthentication",
+    "FiveG.Nas.relocationAcceptedByUe",
+    "FiveG.Nas.onboardingFromIndication",
+    "FiveG.Nas.portManagementAs23502",
+    "FiveG.Nas.startsUuaaSm",
+    "FiveG.Nas.ensuresSteering"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 132,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.establishmentCauseSubject": {
    "title": "NAS: RRC establishment cause",
    "rules": [
@@ -1816,6 +2305,353 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentCongestion1Subject": {
+   "title": "5GSM: congestion back-off after a rejected or not forwarded PDU session establishment, part 1",
+   "rules": [
+    "FiveG.Nas.takesCongestionBackOffAtReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 13,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentCongestion2Subject": {
+   "title": "5GSM: congestion back-off after a rejected or not forwarded PDU session establishment, part 2",
+   "rules": [
+    "FiveG.Nas.takesCongestionBackOffNotForwarded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentCongestion3Subject": {
+   "title": "5GSM: congestion back-off after a rejected or not forwarded PDU session establishment, part 3",
+   "rules": [
+    "FiveG.Nas.ignoresReattemptNotForwarded",
+    "FiveG.Nas.mayAskAgainNotForwarded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentInitiation1Subject": {
+   "title": "5GSM: which PDU session establishments the UE requests, part 1",
+   "rules": [
+    "FiveG.Nas.onlyEmergencyWhenRegisteredForIt",
+    "FiveG.Nas.checksCellBeforeEmergencyTransfer",
+    "FiveG.Nas.noSecondEmergencySession",
+    "FiveG.Nas.mayTransferEmergency",
+    "FiveG.Nas.noHandoverOutsideAllowedSlice",
+    "FiveG.Nas.mayRequestMaSession",
+    "FiveG.Nas.noMaWithoutAtsss",
+    "FiveG.Nas.mayAddOtherAccess",
+    "FiveG.Nas.noRequestWhileSlaOngoing"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 117,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentLimits1Subject": {
+   "title": "5GSM: when the UE may not request a PDU session, and the maximum numbers of PDU sessions, part 1",
+   "rules": [
+    "FiveG.Nas.noLadnRequestOutside",
+    "FiveG.Nas.noTransferTo3gppWithDataOff",
+    "FiveG.Nas.noRequestBeyondUserPlane",
+    "FiveG.Nas.noTransferToNon3gppControlPlaneOnly",
+    "FiveG.Nas.noRequestOutsideSliceArea",
+    "FiveG.Nas.noRequestAtMax",
+    "FiveG.Nas.keepsEmergencyWhenReleasing",
+    "FiveG.Nas.tellsAfterLocalReleaseForEmergency",
+    "FiveG.Nas.takesMaxWhenNotForwarded",
+    "FiveG.Nas.clearsMaxAtSwitchOff",
+    "FiveG.Nas.clearsMaxWithUsim"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 98,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentLimits2Subject": {
+   "title": "5GSM: when the UE may not request a PDU session, and the maximum numbers of PDU sessions, part 2",
+   "rules": [
+    "FiveG.Nas.clearsMaxOnEntryUpdate",
+    "FiveG.Nas.mayClearMaxOnNewNetwork",
+    "FiveG.Nas.mayReleaseForUserPlane",
+    "FiveG.Nas.keepsExceptionReportingSession",
+    "FiveG.Nas.releasesForExceptionReporting",
+    "FiveG.Nas.releasesForUserPlaneBySignalling",
+    "FiveG.Nas.noLocalReleaseForUserPlane"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentReject1Subject": {
+   "title": "5GSM: the PDU SESSION ESTABLISHMENT REJECT at the SMF, part 1",
+   "rules": [
+    "FiveG.Nas.sendsTheReject",
+    "FiveG.Nas.rejectCauseForType",
+    "FiveG.Nas.rejectCauseForService",
+    "FiveG.Nas.rejectCauseForAuthentication",
+    "FiveG.Nas.rejectCauseForUuaa",
+    "FiveG.Nas.rejectsUnauthorizedC2",
+    "FiveG.Nas.mayRejectAfterNbWbMove"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 74,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentReject2Subject": {
+   "title": "5GSM: the PDU SESSION ESTABLISHMENT REJECT at the SMF, part 2",
+   "rules": [
+    "FiveG.Nas.mayGiveBackOffInReject",
+    "FiveG.Nas.noBackOffForPriorityCongestion",
+    "FiveG.Nas.shouldBackOffAfterAuthFailure",
+    "FiveG.Nas.noBackOffForPriority"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 30,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentReject3Subject": {
+   "title": "5GSM: the PDU SESSION ESTABLISHMENT REJECT at the SMF, part 3",
+   "rules": [
+    "FiveG.Nas.mayGiveReattemptInReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRejected1Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT REJECT, part 1",
+   "rules": [
+    "FiveG.Nas.endsOnReject",
+    "FiveG.Nas.mayActOnEmergencyReject",
+    "FiveG.Nas.shouldReactivateTransferred",
+    "FiveG.Nas.givesUavIdAfterRefusal",
+    "FiveG.Nas.ignoresTimersForSomeCauses"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 149,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRejected2Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT REJECT, part 2",
+   "rules": [
+    "FiveG.Nas.startsRejectBackOff",
+    "FiveG.Nas.mayAskAgainAfterReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 25,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRejected3Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT REJECT, part 3",
+   "rules": [
+    "FiveG.Nas.usesRetryTimerWithoutBackOff"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 13,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRejected4Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT REJECT, part 4",
+   "rules": [
+    "FiveG.Nas.scopesForEquivalents",
+    "FiveG.Nas.releasesForMissingSession",
+    "FiveG.Nas.mayAskInitialAfterMissingSession",
+    "FiveG.Nas.mayAskOtherTypeAfter28",
+    "FiveG.Nas.evaluatesUrspAfterRefusal",
+    "FiveG.Nas.mayAskAfterUrspFor33",
+    "FiveG.Nas.heldBackByEstablishmentBackOff",
+    "FiveG.Nas.mayAskWhenTimerHoldsElsewhere"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 104,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRejected5Subject": {
+   "title": "5GSM: what the UE does with the PDU SESSION ESTABLISHMENT REJECT, part 5",
+   "rules": [
+    "FiveG.Nas.emergencyDespiteT3585",
+    "FiveG.Nas.noTypeOrSscAgainstRefusal",
+    "FiveG.Nas.noLadnRequestAfter46",
+    "FiveG.Nas.mayWithholdInEquivalent",
+    "FiveG.Nas.appliesRetryAtRatChangeForPdn",
+    "FiveG.Nas.abortsWhenDnnNotInSlice",
+    "FiveG.Nas.mayAskAgainAfterDnnRefusal"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 75,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequest1Subject": {
+   "title": "5GSM: what the UE puts in the PDU SESSION ESTABLISHMENT REQUEST, part 1",
+   "rules": [
+    "FiveG.Nas.allocatesNewSessionId",
+    "FiveG.Nas.n5cwAvoidsId15",
+    "FiveG.Nas.twifAllocatesId15",
+    "FiveG.Nas.allocatesPti",
+    "FiveG.Nas.emergencyTypeFromCapability",
+    "FiveG.Nas.typeFromPolicy",
+    "FiveG.Nas.setsRequestedSscMode",
+    "FiveG.Nas.noSscMode3ForNonIp",
+    "FiveG.Nas.sscMode1ForTransfersAndEmergency",
+    "FiveG.Nas.mayGiveDnIdentity",
+    "FiveG.Nas.shouldAskMbsJoin"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 985,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequest2Subject": {
+   "title": "5GSM: what the UE puts in the PDU SESSION ESTABLISHMENT REQUEST, part 2",
+   "rules": [
+    "FiveG.Nas.fillsMbsJoin",
+    "FiveG.Nas.noLocalMbsJoinOutside",
+    "FiveG.Nas.shouldIndicateRqos"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 306,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequest3Subject": {
+   "title": "5GSM: what the UE puts in the PDU SESSION ESTABLISHMENT REQUEST, part 3",
+   "rules": [
+    "FiveG.Nas.givesFilterMaximum",
+    "FiveG.Nas.indicatesE8",
+    "FiveG.Nas.givesIntegrityRates",
+    "FiveG.Nas.indicatesEthernetInS1",
+    "FiveG.Nas.asksAlwaysOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 505,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequest4Subject": {
+   "title": "5GSM: what the UE puts in the PDU SESSION ESTABLISHMENT REQUEST, part 4",
+   "rules": [
+    "FiveG.Nas.handoverKeepsIdAndSlice",
+    "FiveG.Nas.n5cwHandoverUsesId15",
+    "FiveG.Nas.mayAllowUpgrade",
+    "FiveG.Nas.noUpgradeWithoutAtsss",
+    "FiveG.Nas.maSliceOnlyIfAllowedOnBoth",
+    "FiveG.Nas.maOtherAccessSettings",
+    "FiveG.Nas.indicatesSteeringSupport",
+    "FiveG.Nas.indicatesFlowMeasurements",
+    "FiveG.Nas.asksPdnAsMaResource",
+    "FiveG.Nas.includesRdsRequest",
+    "FiveG.Nas.indicatesDnsSecurity",
+    "FiveG.Nas.mayGiveDnsProtocols"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1170,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequest5Subject": {
+   "title": "5GSM: what the UE puts in the PDU SESSION ESTABLISHMENT REQUEST, part 5",
+   "rules": [
+    "FiveG.Nas.includesHeaderCompression",
+    "FiveG.Nas.givesPortManagement",
+    "FiveG.Nas.indicatesSdnaEpc",
+    "FiveG.Nas.indicatesRtpMmii",
+    "FiveG.Nas.indicatesTwoOctetItems",
+    "FiveG.Nas.indicatesUrspInEps",
+    "FiveG.Nas.indicatesLocalAddressTft",
+    "FiveG.Nas.wagfMaySuggestIid",
+    "FiveG.Nas.asksDnsServerAddresses"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 796,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequest6Subject": {
+   "title": "5GSM: what the UE puts in the PDU SESSION ESTABLISHMENT REQUEST, part 6",
+   "rules": [
+    "FiveG.Nas.givesC2Container",
+    "FiveG.Nas.indicatesRediscovery",
+    "FiveG.Nas.givesRedundancyIds",
+    "FiveG.Nas.asksPvsInformation",
+    "FiveG.Nas.indicatesMacRanges",
+    "FiveG.Nas.givesEnforcementReports",
+    "FiveG.Nas.givesUuaaContainer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 700,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentTransport1Subject": {
+   "title": "5GSM: what the UE transports with the PDU SESSION ESTABLISHMENT REQUEST, part 1",
+   "rules": [
+    "FiveG.Nas.transportsRequestAndStarts",
+    "FiveG.Nas.transportsUrspSlice",
+    "FiveG.Nas.transportsRelaySlice",
+    "FiveG.Nas.transportsPartiallyAllowedSlice",
+    "FiveG.Nas.transportsExistingSlice",
+    "FiveG.Nas.noSliceWithoutSource",
+    "FiveG.Nas.transportsAlternativeSlice",
+    "FiveG.Nas.transportsChosenDnn",
+    "FiveG.Nas.noDnnWithoutSource"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 891,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentTransport2Subject": {
+   "title": "5GSM: what the UE transports with the PDU SESSION ESTABLISHMENT REQUEST, part 2",
+   "rules": [
+    "FiveG.Nas.shouldGiveDefaultDnn",
+    "FiveG.Nas.usesApplicationDnn",
+    "FiveG.Nas.givesRequestType",
+    "FiveG.Nas.transportsOldId",
+    "FiveG.Nas.noDnnNorSliceForEmergency"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 505,
    "open": [],
    "conflicts": []
   },
@@ -2732,7 +3568,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 84,
+   "pairs": 86,
    "open": [],
    "conflicts": []
   },
@@ -2743,7 +3579,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 64,
+   "pairs": 66,
    "open": [],
    "conflicts": []
   },
@@ -2758,7 +3594,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 310,
+   "pairs": 320,
    "open": [],
    "conflicts": []
   },
@@ -2770,7 +3606,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 127,
+   "pairs": 131,
    "open": [],
    "conflicts": []
   },
@@ -2783,7 +3619,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 189,
+   "pairs": 195,
    "open": [],
    "conflicts": []
   },
@@ -2800,7 +3636,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 427,
+   "pairs": 441,
    "open": [],
    "conflicts": []
   },
@@ -2814,7 +3650,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 250,
+   "pairs": 258,
    "open": [],
    "conflicts": []
   },
@@ -2828,7 +3664,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 250,
+   "pairs": 258,
    "open": [],
    "conflicts": []
   },
@@ -2843,7 +3679,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 190,
+   "pairs": 196,
    "open": [],
    "conflicts": []
   },
@@ -2860,7 +3696,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 427,
+   "pairs": 441,
    "open": [],
    "conflicts": []
   },
@@ -4029,7 +4865,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 127,
+   "pairs": 131,
    "open": [],
    "conflicts": []
   },
@@ -4040,7 +4876,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 64,
+   "pairs": 66,
    "open": [],
    "conflicts": []
   },
@@ -4051,7 +4887,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 64,
+   "pairs": 66,
    "open": [],
    "conflicts": []
   },
@@ -4069,7 +4905,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 233,
+   "pairs": 239,
    "open": [],
    "conflicts": []
   },
@@ -4608,7 +5444,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 484,
+   "pairs": 500,
    "open": [],
    "conflicts": []
   },
@@ -4619,7 +5455,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 64,
+   "pairs": 66,
    "open": [],
    "conflicts": []
   },
@@ -4634,7 +5470,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 149,
+   "pairs": 158,
    "open": [],
    "conflicts": []
   },
@@ -4649,7 +5485,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 103,
+   "pairs": 105,
    "open": [],
    "conflicts": []
   },
@@ -5585,7 +6421,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 109,
+   "pairs": 261,
    "open": [],
    "conflicts": []
   },
@@ -5624,7 +6460,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 40,
+   "pairs": 48,
    "open": [],
    "conflicts": []
   },
@@ -5644,7 +6480,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 8,
+   "pairs": 50,
    "open": [],
    "conflicts": []
   },
@@ -5696,7 +6532,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 36,
+   "pairs": 44,
    "open": [],
    "conflicts": []
   },
@@ -5735,7 +6571,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 109,
+   "pairs": 133,
    "open": [],
    "conflicts": []
   },
@@ -5755,7 +6591,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 89,
+   "pairs": 93,
    "open": [],
    "conflicts": []
   },
@@ -5952,7 +6788,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 32,
+   "pairs": 74,
    "open": [],
    "conflicts": []
   },
@@ -6051,7 +6887,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 29,
+   "pairs": 113,
    "open": [],
    "conflicts": []
   },
@@ -6071,7 +6907,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 78,
+   "pairs": 138,
    "open": [],
    "conflicts": []
   },
@@ -6091,7 +6927,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 63,
+   "pairs": 165,
    "open": [],
    "conflicts": []
   },
@@ -6111,7 +6947,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 113,
+   "pairs": 281,
    "open": [],
    "conflicts": []
   },
@@ -6301,7 +7137,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 100,
+   "pairs": 220,
    "open": [],
    "conflicts": []
   },
@@ -6315,7 +7151,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 63,
+   "pairs": 123,
    "open": [],
    "conflicts": []
   },
@@ -6348,7 +7184,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 185,
+   "pairs": 189,
    "open": [],
    "conflicts": []
   },
@@ -6806,7 +7642,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 90,
+   "pairs": 92,
    "open": [],
    "conflicts": []
   },
@@ -6851,7 +7687,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 68,
+   "pairs": 72,
    "open": [],
    "conflicts": []
   },
@@ -6865,7 +7701,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 26,
+   "pairs": 31,
    "open": [],
    "conflicts": []
   },
@@ -6893,7 +7729,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 23,
+   "pairs": 27,
    "open": [],
    "conflicts": []
   },
@@ -6908,7 +7744,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 91,
+   "pairs": 211,
    "open": [],
    "conflicts": []
   },
@@ -6923,7 +7759,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 167,
+   "pairs": 407,
    "open": [],
    "conflicts": []
   },
@@ -6938,7 +7774,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 205,
+   "pairs": 505,
    "open": [],
    "conflicts": []
   },
@@ -6953,7 +7789,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 205,
+   "pairs": 505,
    "open": [],
    "conflicts": []
   },
@@ -6968,7 +7804,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 166,
+   "pairs": 406,
    "open": [],
    "conflicts": []
   },
@@ -6983,7 +7819,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 205,
+   "pairs": 505,
    "open": [],
    "conflicts": []
   },
@@ -6998,7 +7834,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 205,
+   "pairs": 505,
    "open": [],
    "conflicts": []
   },
@@ -7013,7 +7849,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 205,
+   "pairs": 505,
    "open": [],
    "conflicts": []
   },
@@ -7043,7 +7879,7 @@
    ],
    "level": "conflict",
    "captures": [],
-   "pairs": 69,
+   "pairs": 73,
    "open": [],
    "conflicts": [
     [
@@ -7064,7 +7900,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 57,
+   "pairs": 59,
    "open": [],
    "conflicts": []
   },
@@ -7079,7 +7915,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 59,
+   "pairs": 65,
    "open": [],
    "conflicts": []
   },
@@ -7114,7 +7950,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 43,
+   "pairs": 47,
    "open": [],
    "conflicts": []
   },
@@ -7129,7 +7965,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 144,
+   "pairs": 148,
    "open": [],
    "conflicts": []
   },
@@ -13890,14 +14726,14 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 21161,
+ "pairs": 28468,
  "skipped": [
   [
    "5G-RG",
    "UE",
-   43,
-   "FiveG.Nas.anonymousSuci",
-   "FiveG.Nas.rgUsesNullSchemeForAun3"
+   82,
+   "FiveG.Nas.alwaysOnAsTold",
+   "FiveG.Nas.rgPassesAcs"
   ],
   [
    "5G-RG",
@@ -14103,6 +14939,13 @@
    "FiveG.Sbi.timestampIsTheBestKnown"
   ],
   [
+   "MAC entity",
+   "UE",
+   66,
+   "FiveG.Mac.additionalPriorityUse",
+   "FiveG.Mac.fullSegment"
+  ],
+  [
    "MB-SMF",
    "NG-RAN node",
    14,
@@ -14278,11 +15121,25 @@
    "FiveG.NrRlc.umChannels"
   ],
   [
+   "TWIF",
+   "UE",
+   104,
+   "FiveG.Nas.allocatesNewSessionId",
+   "FiveG.Nas.twifAllocatesId15"
+  ],
+  [
+   "TWIF",
+   "W-AGF",
+   1,
+   "FiveG.Nas.twifAllocatesId15",
+   "FiveG.Nas.wagfMaySuggestIid"
+  ],
+  [
    "UE",
    "W-AGF",
-   11,
-   "FiveG.Nas.anonymousSuci",
-   "FiveG.Nas.wagfUsesNullScheme"
+   115,
+   "FiveG.Nas.allocatesNewSessionId",
+   "FiveG.Nas.wagfMaySuggestIid"
   ],
   [
    "UE",
