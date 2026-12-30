@@ -80,9 +80,9 @@ deriving DecidableEq
 
 def PresenceCase.covers (c : PresenceCase) (x : Presence) : Bool := c.element == x.element && c.place == x.place && c.ie == x.ie && c.given == x.given
 
-/-- An IE with a condition of presence is there when the condition holds, and only then: that is what C says. The semantics descriptions tie others in the same way, or in one direction only: an IE that is to be there in some case, or one that applies only in some case. -/
+/-- An IE with a condition of presence is there when the condition holds, and only then: that is what C says. For a condition the table is what counts, even where the ASN.1 says otherwise. The semantics descriptions tie others in the same way, or in one direction only: an IE that is to be there in some case, or one that applies only in some case. -/
 abbrev presentOnItsCondition : Rule Presence where
-  sources := (["9.3.1.3", "9.3.1.10", "9.3.1.12", "9.3.1.18", "9.3.1.25", "9.3.1.27", "9.3.1.29", "9.3.1.65", "9.3.1.83", "9.3.1.123", "9.3.1.124", "9.3.1.151", "9.3.1.169", "9.3.1.171", "9.3.1.177", "9.3.1.178", "9.3.1.220", "9.3.1.224", "9.3.1.235", "9.3.1.237", "9.3.1.258", "10.3.3"] ++ transferPresenceClauses).map fun c => ⟨"38.413", c⟩
+  sources := (["9.3.1.3", "9.3.1.10", "9.3.1.12", "9.3.1.18", "9.3.1.25", "9.3.1.27", "9.3.1.29", "9.3.1.65", "9.3.1.83", "9.3.1.123", "9.3.1.124", "9.3.1.151", "9.3.1.169", "9.3.1.171", "9.3.1.177", "9.3.1.178", "9.3.1.220", "9.3.1.224", "9.3.1.235", "9.3.1.237", "9.3.1.258", "10.3.3"] ++ transferPresenceClauses).map (fun c => ⟨"38.413", c⟩) ++ [⟨"38.413", "9.0"⟩, ⟨"38.413", "9.1.1"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := ∃ c ∈ presenceCases, c.covers x = true ∧ (c.tie = .exactly ∨ x.holds = decide (c.tie = .whenever))

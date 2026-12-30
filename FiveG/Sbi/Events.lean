@@ -835,6 +835,8 @@ inductive SbiCondition where
   | hopLimitReceived
   /-- The request received has 3gpp-Sbi-Scp-apiRoot. -/
   | scpApiRootReceived
+  /-- The NF registers no port number in the NRF. -/
+  | registersNoPort
 deriving DecidableEq
 
 /-! ## Messages and what their sender knows -/
@@ -868,6 +870,7 @@ deriving DecidableEq
   `"own service instance"`: the NF service instance ID of the sender; `"FQDN of the destination"`: that of the destination NF. `"status of the upstream response"`: the status code that the producer received from another producer, such as `"503"`. `"milliseconds of the original request"`: the value of 3gpp-Sbi-Max-Rsp-Time in the request because of which this one is sent to an upstream service.
   `""path and query after the apiRoot"`: those of the target URI without its deployment-specific string; for a callback URI of which it is not known whether it has one, the whole path. `"cache key of this apiRoot"`: the value of `ck` that the client gave before for the same apiRoot. `"authority by local configuration"`: what the client is configured to put in :authority when the target is not selected.
   `""callback URI prefix"`: the deployment-specific string of the callback URI. `"NF type of the consumer"`, `"NF type of the producer"`. `"major version of the request URI"`, such as `"2"`. `"network on whose behalf"`: the PLMN ID or SNPN ID on whose behalf the request is sent, written as a value of the header.
+  `"allowed purpose between PLMNs"`: at a SEPP, a value of N32Purpose that it allows between the source and the target network of the request: one that it is configured with, for a request from its own network, one negotiated with its peer, for a request from the peer SEPP. `"between visited networks"`, `"true"`: the request goes between AMFs, or between SMFs, of two different visited PLMNs.
   `""absolute URI of the created resource"`: the Location received, resolved with the target URI of the request sent to the producer. `"URI of the new target"`: to which the request is redirected. `"access token obtained from the NRF"`: by the SCP, for this request.
   `""stored Binding Indication"`: the one that the sender keeps for the resource, subscription, callback or service of the request, as 3gpp-Sbi-Binding has it. `"Binding Indication of the source NF"`: the one that an intermediate NF received for the event notifications.
   `""clause of the callback"`: the specification and the clause that define the callback procedure, such as `"29.502 5.2.2.10"`. `"name built for the callback"`: the API name of the heading of the annex A.x of that specification, an underscore, and the name of the callback service operation in the OpenAPI file.
@@ -1551,6 +1554,10 @@ inductive SbiChoice where
   | treatsCallbackAsNotification
   /-- It compares the value of 3gpp-Sbi-Callback without regard to case. -/
   | comparesCallbackIgnoringCase
+  /-- An NF is ready to accept connections on TCP port 80 for "http" URIs and on TCP port 443 for "https" URIs. -/
+  | listensOnDefaultPorts
+  /-- A specification defines the API with the OpenAPI Specification as its interface definition language. -/
+  | definesApiWithOpenApi
 deriving DecidableEq
 
 /-- A request, or an NF to select, to which a node may apply load or overload control information. Empty texts and lists: not known, or none.
@@ -1749,6 +1756,12 @@ inductive SbiFeature where
   | forwardingDepthControl
   /-- At an SCP, the detection of loops with the Via header. -/
   | loopDetectionByVia
+  /-- TCP as the transport of HTTP/2, one TCP connection for each HTTP/2 connection. -/
+  | tcpTransport
+  /-- Messages of the media type multipart/related, with a vendor-specific subtype of 3GPP, whose JSON part refers to the other parts by their Content-ID. -/
+  | multipartRelated
+  /-- At a SEPP, a configured knowledge of its relationships with other PLMNs, such as roaming. -/
+  | plmnRelationships
 deriving DecidableEq
 
 /-- Where a text is written as a part of a URI. `component`: a path segment or the value of a query parameter. `arrayInQuery`: the value of a query parameter that is an array of strings. `jsonAttribute`: a component of a URI in a JSON attribute. `headerParameter`: a component of a URI or of an absolute path in a header. `formBody`: a name or a value in a body of type `application/x-www-form-urlencoded`.
@@ -1887,7 +1900,7 @@ def SbiCondition.all : List SbiCondition := [.controlPlaneFunction, .aspectSelfC
   .bindingReceived, .bindingStored, .newBindingReceived, .resourceOwnerChanged, .subscriptionIdChanged, .storedUriAvailable, .storedUriUnreachable, .alternativeInBoundEntity, .boundEntityAvailable,
   .onlyOneInstanceCanServe, .receiverSupportsNoRedundancy, .ownerIsInASet, .ownerHasServicePersistence, .servesByDifferentSets, .bindingForSeveralContexts, .groupBindingSupported, .createsContext,
   .updatesGroupBinding, .severalContextsShareIt, .bindingForOtherServices, .bindingForSubscriptionChanges, .bindingForNotifications, .smfServiceOfSameSession, .amfServiceOfSameUe, .bindingInProfile,
-  .targetsSpecificInstance, .bindingNamesAService, .bindingHasChanged, .createsResourceAndSubscription, .keepsCache, .consumesNotifications, .hopLimitReceived, .scpApiRootReceived]
+  .targetsSpecificInstance, .bindingNamesAService, .bindingHasChanged, .createsResourceAndSubscription, .keepsCache, .consumesNotifications, .hopLimitReceived, .scpApiRootReceived, .registersNoPort]
 instance : Packs SbiCondition := ⟨fun c => pack (placeIn SbiCondition.all c), fun o => (SbiCondition.all[FiveG.Gtpu.valueOf o]?).getD .controlPlaneFunction⟩
 def SbiChoice.all : List SbiChoice := [.interactsThroughServices, .keepsServiceIndependent, .usesAdvertisedUri, .usesTls, .connectsToServerOrProxy, .connectsByAuthority, .connectsByOtherHeadersOrContent, .usesBothTlsMethods, .formsTelescopicFqdn,
   .appliesIndirectRouting, .routesByTelescopicFqdnOnly, .forwardsAsIsOnEstablishedTls, .usesHttpsToPeerSepp, .offersSeveralServices, .hasSeveralOperations, .communicatesIndirectly, .hasOwnConnectionAsClient, .actsAsHttpServer,
@@ -1922,12 +1935,12 @@ def SbiChoice.all : List SbiChoice := [.interactsThroughServices, .keepsServiceI
   .includesTokenForAnyInstance, .reselectsWithinTheSet, .followsSelectionWithoutDelegation, .followsAuthorizationWithDelegation, .routesAsWithAnScp, .routesAsBetweenScps, .choosesSeppByTargetNetwork,
   .selectsAlternativeScp, .routesToTargetAsUsual, .storesBinding, .keepsStoredBinding, .deletesOldBinding, .addressesStoredUri, .addressesInstanceOfBoundEntity, .selectsBoundEntity, .considersExclusivelyBound,
   .givesOneBindingForSeveral, .updatesBindingAtEachRoot, .selectsByBinding, .usesBindingForOtherService, .registersBindingInProfile, .fetchesBindingFromProfile, .updatesBindingInProfile, .sendsToBoundConsumer,
-  .looksUpEndpointAtServiceLevel, .derivesAlternativeUri, .bindsResourceAndSubscriptionAlike, .treatsCallbackAsNotification, .comparesCallbackIgnoringCase]
+  .looksUpEndpointAtServiceLevel, .derivesAlternativeUri, .bindsResourceAndSubscriptionAlike, .treatsCallbackAsNotification, .comparesCallbackIgnoringCase, .listensOnDefaultPorts, .definesApiWithOpenApi]
 instance : Packs SbiChoice := ⟨fun c => pack (placeIn SbiChoice.all c), fun o => (SbiChoice.all[FiveG.Gtpu.valueOf o]?).getD .interactsThroughServices⟩
 def SbiFeature.all : List SbiFeature := [.serviceRegistration, .serviceDiscovery, .serviceAuthorization, .interServiceCommunication, .tls, .json, .telescopicFqdns, .targetApiRootTowardsOtherPlmn, .subscribeNotify, .statusCodeOverloadControl, .uriVersioning,
   .clientCredentialsGrant, .n32CapabilityNegotiation, .n32ParameterExchange, .n32JoseForwarding, .messagePriorityHeader, .streamPriority, .loadControlHeader, .overloadControlHeader, .loadControlBySlice, .overloadControlBySlice,
   .gzipInRequests, .gzipInResponses, .lateRequestDetection, .ueCorrelation, .peerCorrelation,
-  .indirectCommunication, .differingApiRoot, .indirectWithoutDelegatedDiscovery, .reselectionWithoutBinding, .indirectAuthorization, .forwardingDepthControl, .loopDetectionByVia]
+  .indirectCommunication, .differingApiRoot, .indirectWithoutDelegatedDiscovery, .reselectionWithoutBinding, .indirectAuthorization, .forwardingDepthControl, .loopDetectionByVia, .tcpTransport, .multipartRelated, .plmnRelationships]
 instance : Packs SbiFeature := packsIn SbiFeature.all .serviceRegistration
 def SbiMessageClass.all : List SbiMessageClass := [.priorityService, .emergencyCall, .restOfMessages, .laterInProcedure, .earlierInProcedure, .updatesOrEndsSession, .establishesSession, .failureDeregistersUser, .ofNonRegisteredUser, .mandatoryProcedure, .optionalOrDelayTolerant]
 instance : Packs SbiMessageClass := packsIn SbiMessageClass.all .priorityService

@@ -526,9 +526,13 @@ abbrev requestInfoMayBeUsed : Rule HeaderUsed where
   broken_ok := by decide +kernel
 def requestInfoMayBeUsed.watch : Watch requestInfoMayBeUsed where read := inActs fun s a => match a with | .does e .usesRequestInfo b => if (s.received e).any fun h => (headerIn h "3gpp-sbi-request-info").isSome then [⟨b⟩] else [] | _ => []
 
-/-- A SEPP that receives 3gpp-Sbi-Interplmn-Purpose evaluates it against its local policy, and continues or rejects the request. -/
+/-- The node received the request of this exchange, from its peer SEPP or from a node of its network that sends it to another network. -/
+def crossesAtSepp (s : SbiStep) (e : Nat) : Bool := match s.exchange? e with
+  | some x => x.server == s.node && (((s.before.node? x.client).any fun c => c.kind == .sepp && c.network != s.config.network) || (truths x.facts "target network").any (· != s.config.network))
+  | none => false
+/-- A SEPP evaluates the intended purpose of a request that it receives from its network for another one, or from its peer SEPP: from the source and the target network, and from 3gpp-Sbi-Interplmn-Purpose when the request has it, against its local policy; then it continues or rejects the request. -/
 abbrev seppEvaluatesThePurpose : Rule HeaderUsed where
-  sources := [⟨"29.500", "5.2.3.3.1"⟩]
+  sources := [⟨"29.500", "5.2.3.3.1"⟩, ⟨"29.500", "6.14.3"⟩]
   strength := .must
   actors := ["SEPP"]
   applies _ := True
@@ -537,6 +541,6 @@ abbrev seppEvaluatesThePurpose : Rule HeaderUsed where
   broken := ⟨false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def seppEvaluatesThePurpose.watch : Watch seppEvaluatesThePurpose where read := inActs fun s a => match a with | .does e .evaluatesPurpose b => if s.config.kind == .sepp && (s.received e).any fun h => (headerIn h "3gpp-sbi-interplmn-purpose").isSome then [⟨b⟩] else [] | _ => []
+def seppEvaluatesThePurpose.watch : Watch seppEvaluatesThePurpose where read := inActs fun s a => match a with | .does e .evaluatesPurpose b => if s.config.kind == .sepp && crossesAtSepp s e then [⟨b⟩] else [] | _ => []
 
 end FiveG.Sbi

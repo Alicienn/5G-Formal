@@ -117,7 +117,7 @@ def exampleCount : ElementSent := ⟨"COUNT Value for PDCP SN Length 12", [num "
 
 /-- An element has every IE whose presence is M, and one of the alternatives of every CHOICE whose presence is M, in each place where the table wants them: in the element itself, and in each item or group that is there. -/
 abbrev hasMandatoryParts : Rule ElementSent where
-  sources := clausesWith (·.need == .mandatory)
+  sources := clausesWith (·.need == .mandatory) ++ [⟨"38.413", "9.1.1"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf x, r.need = .mandatory
@@ -130,7 +130,7 @@ def hasMandatoryParts.watch : Watch hasMandatoryParts where read := observe elem
 
 /-- An IE of an element comes once in each place, and a CHOICE has one alternative. A list comes once too, with as many items as its range allows. -/
 abbrev partsWithinRange : Rule ElementSent where
-  sources := clausesWith fun _ => true
+  sources := clausesWith (fun _ => true) ++ [⟨"38.413", "9.1.3"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf x, ∃ k ∈ insideAt r.place x.content, 1 ≤ r.countIn k
@@ -164,7 +164,7 @@ deriving DecidableEq
 
 /-- Where a message gives the criticality of an IE of an element, it is the Assigned Criticality of the table. -/
 abbrev elementCriticalityAsAssigned : Rule CriticalitySent where
-  sources := clausesWith (·.criticality != none)
+  sources := clausesWith (·.criticality != none) ++ [⟨"38.413", "9.1.2"⟩, ⟨"38.413", "9.1.4"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf ⟨x.element, []⟩, r.name = x.ie ∧ r.criticality ≠ none
