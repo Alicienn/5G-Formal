@@ -18343,6 +18343,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.UserPlane.dataLinkSubject1": {
+   "title": "38.414: data link layer",
+   "rules": [
+    "FiveG.UserPlane.anyDataLinkMayBeUsed",
+    "FiveG.UserPlane.dataLinkFitsTheUpperLayer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.UserPlane.exposureSubject1": {
    "title": "23.501: exposure and QoS monitoring",
    "rules": [
@@ -18355,6 +18367,78 @@
     "FiveG.UserPlane.qosIsReportedAsSet",
     "FiveG.UserPlane.qosReportsStayWithinBounds",
     "FiveG.UserPlane.qosReportsShouldWait"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.homeRoutedRestorationSubject1": {
+   "title": "23.527: failure of a V-SMF or an H-SMF",
+   "rules": [
+    "FiveG.UserPlane.smfTellsWhatCanBeRestored",
+    "FiveG.UserPlane.smfClaimsNoMore",
+    "FiveG.UserPlane.hSmfHandlesAFailedVSmf",
+    "FiveG.UserPlane.hSmfShouldReselect",
+    "FiveG.UserPlane.amfHandlesAFailedVSmf",
+    "FiveG.UserPlane.amfShouldReselect",
+    "FiveG.UserPlane.amfMayEndTheSession",
+    "FiveG.UserPlane.vSmfHandlesAFailedHSmf",
+    "FiveG.UserPlane.vSmfMayReselectOrRelease"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.mbsAccessRestorationSubject1": {
+   "title": "23.527: MBS after a failure of the NG-RAN or the AMF",
+   "rules": [
+    "FiveG.UserPlane.sharedTunnelMayBeGiven",
+    "FiveG.UserPlane.sharedTunnelIsNotSwitched",
+    "FiveG.UserPlane.amfReportsRanEvents",
+    "FiveG.UserPlane.mbSmfRestartsBroadcast",
+    "FiveG.UserPlane.severalRansMayBeNamed",
+    "FiveG.UserPlane.broadcastMayGetAnotherAmf",
+    "FiveG.UserPlane.mbSmfWaitsForTheSet",
+    "FiveG.UserPlane.sharedTunnelMayStay",
+    "FiveG.UserPlane.upfReportsRanFailure",
+    "FiveG.UserPlane.smfMayRestoreMulticast",
+    "FiveG.UserPlane.newTunnelReplacesTheOld",
+    "FiveG.UserPlane.requestsMayNameTheRans"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.mbsAccessRestorationSubject2": {
+   "title": "23.527: MBS after a failure of the NG-RAN or the AMF (2)",
+   "rules": [
+    "FiveG.UserPlane.failedRansAreForgotten",
+    "FiveG.UserPlane.deliveryFailuresAreNotified",
+    "FiveG.UserPlane.n3mbPathMayBeRepaired"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.mbsRestorationSubject1": {
+   "title": "23.527: failure of the MB-UPF",
+   "rules": [
+    "FiveG.UserPlane.mbsRestorationIsOptional",
+    "FiveG.UserPlane.mbUpfShouldNotReuseAtOnce",
+    "FiveG.UserPlane.mbSmfMayRestore",
+    "FiveG.UserPlane.mbsRestorationKeepsAddresses",
+    "FiveG.UserPlane.mbsRestorationAsksNoNewAddress",
+    "FiveG.UserPlane.newMbUpfIsSetUp",
+    "FiveG.UserPlane.newMbUpfIsMadeKnown",
+    "FiveG.UserPlane.newMbUpfAddressIsUsed"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18418,6 +18502,179 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.UserPlane.n4RestorationSubject1": {
+   "title": "23.527: restoration over N4",
+   "rules": [
+    "FiveG.UserPlane.heartbeatsDetectFailures",
+    "FiveG.UserPlane.failedNodeMayLoseContexts",
+    "FiveG.UserPlane.oldAddressesAreNotReusedAtOnce",
+    "FiveG.UserPlane.smfShouldNotReuseFteidsAtOnce",
+    "FiveG.UserPlane.noErrorIndicationSoonAfterRestart",
+    "FiveG.UserPlane.unmatchedPduIsDiscarded",
+    "FiveG.UserPlane.restartIsToldInHeartbeats",
+    "FiveG.UserPlane.smfOfASetKeepsItsStartTime",
+    "FiveG.UserPlane.sessionRestorationMayStart",
+    "FiveG.UserPlane.restorationShouldBeOrdered",
+    "FiveG.UserPlane.restorationIsIndicated",
+    "FiveG.UserPlane.oldResourceIsGivenBack"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.n4RestorationSubject2": {
+   "title": "23.527: restoration over N4 (2)",
+   "rules": [
+    "FiveG.UserPlane.restorationCauseOnlyWithoutResource",
+    "FiveG.UserPlane.associationIsSetUpAgain",
+    "FiveG.UserPlane.reactiveRestorationFollowsTraffic",
+    "FiveG.UserPlane.reactiveAnswerFitsTheCheck",
+    "FiveG.UserPlane.smfErrorIndicationPassesThrough",
+    "FiveG.UserPlane.sessionsOfALostSmfAreDeleted",
+    "FiveG.UserPlane.retentionIsAsked",
+    "FiveG.UserPlane.askedSessionsAreRetained",
+    "FiveG.UserPlane.sessionsMoveWithinTheSet",
+    "FiveG.UserPlane.excludedSessionsDoNotMove",
+    "FiveG.UserPlane.smfSetMayPrepareAndSteer",
+    "FiveG.UserPlane.upfMayChooseWhenToMove"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.n4RestorationSubject3": {
+   "title": "23.527: restoration over N4 (3)",
+   "rules": [
+    "FiveG.UserPlane.moveRequestSaysWhatItIs",
+    "FiveG.UserPlane.n4PathFailureIsANodeFailure",
+    "FiveG.UserPlane.partialFailureHandlingIsOptional",
+    "FiveG.UserPlane.csidsAreManaged",
+    "FiveG.UserPlane.oneFqCsidWithOneCsid",
+    "FiveG.UserPlane.partialFailureIsReported",
+    "FiveG.UserPlane.setDeletionNeedsASupportingPeer",
+    "FiveG.UserPlane.groupsMayBeFormed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.offloadPrinciplesSubject1": {
+   "title": "29.244 D: PFCP over N16a",
+   "rules": [
+    "FiveG.UserPlane.n16aCarriesSessionMessages",
+    "FiveG.UserPlane.n16aCarriesNothingElse",
+    "FiveG.UserPlane.iSmfTranslatesTheRules",
+    "FiveG.UserPlane.idsAndPrecedencesAreShared",
+    "FiveG.UserPlane.n16aUsesMultipart",
+    "FiveG.UserPlane.dnaiIsForTheAnchor"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.offloadRelocationSubject1": {
+   "title": "29.244 D: change of the UL CL and the local anchor",
+   "rules": [
+    "FiveG.UserPlane.smfMovesBothUpfs",
+    "FiveG.UserPlane.oldUpfsStayForTheForwarding",
+    "FiveG.UserPlane.smfAsksForTheForwarding",
+    "FiveG.UserPlane.smfLeavesForwardingTunnelsOut",
+    "FiveG.UserPlane.iSmfSetsTheForwardingUp",
+    "FiveG.UserPlane.iSmfEndsTheMove",
+    "FiveG.UserPlane.targetMayBeAskedToForward",
+    "FiveG.UserPlane.targetISmfForwards",
+    "FiveG.UserPlane.sourceISmfForwards",
+    "FiveG.UserPlane.sourceMayReuseItsTunnel"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.offloadRulesSubject1": {
+   "title": "29.244 D: UL CL and local anchor of the I-SMF",
+   "rules": [
+    "FiveG.UserPlane.iSmfEstablishesTheUpfs",
+    "FiveG.UserPlane.smfInstructsBothUpfs",
+    "FiveG.UserPlane.anchorMayBeNamed",
+    "FiveG.UserPlane.smfLeavesTheTunnelsOut",
+    "FiveG.UserPlane.iSmfCompletesTheRules",
+    "FiveG.UserPlane.iSmfAnswersForTheUpfs",
+    "FiveG.UserPlane.upfIdentityMayBePassedOn",
+    "FiveG.UserPlane.createdItemsAreNotGiven",
+    "FiveG.UserPlane.smfFollowsTheChanges",
+    "FiveG.UserPlane.smfMayAskAndUpdate",
+    "FiveG.UserPlane.releaseGivesTheLastUsage",
+    "FiveG.UserPlane.iSmfMayReportInUpdates"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.offloadRulesSubject2": {
+   "title": "29.244 D: UL CL and local anchor of the I-SMF (2)",
+   "rules": [
+    "FiveG.UserPlane.smfCompletesTheRelease"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.pathRestorationSubject1": {
+   "title": "23.527: user plane restoration",
+   "rules": [
+    "FiveG.UserPlane.pathFailureMayBeProbed",
+    "FiveG.UserPlane.errorIndicationsAreReported",
+    "FiveG.UserPlane.smfHandlesErrorOfAn",
+    "FiveG.UserPlane.splitSessionLeavesAChoice",
+    "FiveG.UserPlane.choiceIsForSplitSessions",
+    "FiveG.UserPlane.amfActsOnTheTransfer",
+    "FiveG.UserPlane.amfAnswerFitsTheUeState",
+    "FiveG.UserPlane.anChoosesTheRepair",
+    "FiveG.UserPlane.anReleasesAfterUpfError",
+    "FiveG.UserPlane.anShouldSayWhy",
+    "FiveG.UserPlane.forwardingErrorsMayBeIgnored",
+    "FiveG.UserPlane.forwardingErrorsKeepTheSession"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.pathRestorationSubject2": {
+   "title": "23.527: user plane restoration (2)",
+   "rules": [
+    "FiveG.UserPlane.smfMayRestoreAfterAnRelease",
+    "FiveG.UserPlane.smfRestoresOnlyItsUpfs",
+    "FiveG.UserPlane.smfHandlesErrorOfUpf",
+    "FiveG.UserPlane.pathChangesShouldReachOam",
+    "FiveG.UserPlane.smfChoosesForAFailedPath",
+    "FiveG.UserPlane.smfEndsAFailedPath",
+    "FiveG.UserPlane.unlimitedKeepingIsForAnPaths",
+    "FiveG.UserPlane.restartReportingIsOptional",
+    "FiveG.UserPlane.restartOfAPeerIsReported",
+    "FiveG.UserPlane.restartReportNeedsSupport"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.UserPlane.pathsSubject1": {
    "title": "23.501: tunnels, end markers and buffering",
    "rules": [
@@ -18450,6 +18707,175 @@
     "FiveG.UserPlane.expiredPacketsStay",
     "FiveG.UserPlane.ipupsForwardsOnlyValidPackets",
     "FiveG.UserPlane.upfForwardingFunctions"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.profileRestorationSubject1": {
+   "title": "23.527: restoration of UDR data",
+   "rules": [
+    "FiveG.UserPlane.dataRestorationIsOptional",
+    "FiveG.UserPlane.restartShouldBeNotified",
+    "FiveG.UserPlane.notificationMayDescribeTheLoss",
+    "FiveG.UserPlane.notificationShouldBeNarrow",
+    "FiveG.UserPlane.otherPlmnsNeedAnIdentifier",
+    "FiveG.UserPlane.identifiersAreUnderstood",
+    "FiveG.UserPlane.restorationTimesAreUtc",
+    "FiveG.UserPlane.timeLimitIsKept",
+    "FiveG.UserPlane.consumersMayAnnounceThemselves",
+    "FiveG.UserPlane.callbackIsThatOfTheProfile",
+    "FiveG.UserPlane.oneCallbackForTheInstance",
+    "FiveG.UserPlane.udmMayPassTheNotificationOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.profileRestorationSubject2": {
+   "title": "23.527: restoration of UDR data (2)",
+   "rules": [
+    "FiveG.UserPlane.consumersMayRestore",
+    "FiveG.UserPlane.otherDataAreNotRestored",
+    "FiveG.UserPlane.resynchronizationIsFlagged",
+    "FiveG.UserPlane.synchronizationTimeMayBeGiven",
+    "FiveG.UserPlane.newestDataHaveNoTime",
+    "FiveG.UserPlane.olderRegistrationDoesNotWin",
+    "FiveG.UserPlane.oneUeShouldBeRestoredAtOnce",
+    "FiveG.UserPlane.migratedTrafficIsSwitched",
+    "FiveG.UserPlane.switchAloneIsRequested",
+    "FiveG.UserPlane.amfMayPassTheGroupOn",
+    "FiveG.UserPlane.amfLearnsTheNewAusf",
+    "FiveG.UserPlane.amfFindsTheNewAusf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.profileRestorationSubject3": {
+   "title": "23.527: restoration of UDR data (3)",
+   "rules": [
+    "FiveG.UserPlane.ausfMayBeToldPerUe",
+    "FiveG.UserPlane.amfMayTellTheSmf",
+    "FiveG.UserPlane.smfResynchronizesThen"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.reselectionSubject1": {
+   "title": "23.527: reselection of instances",
+   "rules": [
+    "FiveG.UserPlane.instancesMayBeSelected",
+    "FiveG.UserPlane.scpCanSelectInstances",
+    "FiveG.UserPlane.targetPlmnShouldReselect",
+    "FiveG.UserPlane.targetScpIsNamed",
+    "FiveG.UserPlane.bindingSelectionIsSupported",
+    "FiveG.UserPlane.consumerMayTakeAnotherInstance",
+    "FiveG.UserPlane.scpCanTakeAnotherInstance",
+    "FiveG.UserPlane.sameNfNeedsStorageAndVersion",
+    "FiveG.UserPlane.newInstanceAnswersAlike",
+    "FiveG.UserPlane.scpReceivesTheTarget",
+    "FiveG.UserPlane.scpShouldReceiveTheService",
+    "FiveG.UserPlane.scpReselectsAUnreachableProducer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.reselectionSubject2": {
+   "title": "23.527: reselection of instances (2)",
+   "rules": [
+    "FiveG.UserPlane.anyInstanceMayBeTaken",
+    "FiveG.UserPlane.itsResourcesMayBeGone",
+    "FiveG.UserPlane.producerMayTakeAnotherConsumer",
+    "FiveG.UserPlane.scpCanTakeAnotherConsumer",
+    "FiveG.UserPlane.callbackPrefixFollowsTheConsumer",
+    "FiveG.UserPlane.scpShouldKnowTheConsumer",
+    "FiveG.UserPlane.scpMayKnowMoreOfTheConsumer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.serviceRestorationSubject1": {
+   "title": "23.527: restart of a producer or a consumer",
+   "rules": [
+    "FiveG.UserPlane.peerFailureMayBeDetected",
+    "FiveG.UserPlane.restorationShouldSpareThePeer",
+    "FiveG.UserPlane.restartTimeMayBeSignalled",
+    "FiveG.UserPlane.suspendedPeerMayBeCleanedUp",
+    "FiveG.UserPlane.reachablePeerIsNotCleanedUp",
+    "FiveG.UserPlane.recoveryTimeMayBeRegistered",
+    "FiveG.UserPlane.entityRecoveryTimeIsUpdated",
+    "FiveG.UserPlane.resourcesMayBeTakenAsLost",
+    "FiveG.UserPlane.producerIsBound",
+    "FiveG.UserPlane.producerMayGiveItsStamp",
+    "FiveG.UserPlane.consumerIdentifiesItself",
+    "FiveG.UserPlane.consumerIdDoesNotChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.serviceRestorationSubject2": {
+   "title": "23.527: restart of a producer or a consumer (2)",
+   "rules": [
+    "FiveG.UserPlane.callbackStampMayBeGiven",
+    "FiveG.UserPlane.consumerIsRemembered",
+    "FiveG.UserPlane.consumerRestartMayBeSeen"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.timingRestorationSubject1": {
+   "title": "23.527: monitoring of time synchronization",
+   "rules": [
+    "FiveG.UserPlane.timingPartnersMayBeWatched",
+    "FiveG.UserPlane.ranForgetsTssSubscriptions",
+    "FiveG.UserPlane.tsctsfShouldSubscribeAgain",
+    "FiveG.UserPlane.amfSubscriptionStillExists",
+    "FiveG.UserPlane.ranFailureReachesTheTsctsf",
+    "FiveG.UserPlane.amfMayStopTssReporting",
+    "FiveG.UserPlane.otherTsctsfKeepsTheReporting"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.upSelectionSubject1": {
+   "title": "29.244 B: selection of CP and UP functions",
+   "rules": [
+    "FiveG.UserPlane.cpFunctionsAreSelected",
+    "FiveG.UserPlane.oneSgwCPerUser",
+    "FiveG.UserPlane.cpAndUpFitTogether",
+    "FiveG.UserPlane.loadShouldCountBothPlanes",
+    "FiveG.UserPlane.selectionOptions",
+    "FiveG.UserPlane.cpSelectsItsUpFunction",
+    "FiveG.UserPlane.candidatesAreChosen",
+    "FiveG.UserPlane.incapableCandidatesAreLeftOut",
+    "FiveG.UserPlane.combinedFunctionSelectsACouple",
+    "FiveG.UserPlane.coupleIsNotSelectedByParts",
+    "FiveG.UserPlane.dnsGivesTheCandidates"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18512,6 +18938,23 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.UserPlane.warningRestorationSubject1": {
+   "title": "23.527: warning system",
+   "rules": [
+    "FiveG.UserPlane.ranReportsPwsTrouble",
+    "FiveG.UserPlane.pwsRestartShouldGoTwice",
+    "FiveG.UserPlane.pwsRestartReachesEveryCbc",
+    "FiveG.UserPlane.cbcReloadsWarnings",
+    "FiveG.UserPlane.cbcIgnoresDuplicates",
+    "FiveG.UserPlane.reloadShouldNameTheCells",
+    "FiveG.UserPlane.reloadMayChangeTheNumber"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.X2ap.sgNBRelease": {
    "title": "X2AP: MeNB initiated SgNB Release",
    "rules": [
@@ -18563,7 +19006,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 30798,
+ "pairs": 30805,
  "skipped": [
   [
    "5G-RG",

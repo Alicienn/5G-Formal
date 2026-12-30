@@ -477,7 +477,7 @@ def groupIdIsStored.watch : Watch groupIdIsStored where read := observe (service
 def sessionsMayBeMovedTogetherCases : List (ServiceDeed × List (List ServiceCircumstance)) := [(.asksToMoveSessions, [[.byFqCsid], [.byGroupId], [.byCpAddress]])]
 /-- An SMF of the set may ask the UP function, with a PFCP Session Set Modification Request, to send the PFCP Session Report Requests for a set of sessions to the same or to another SMF. It names the sessions by FQ-CSIDs, by Group Ids or by addresses of the CP function, and may give different sets different addresses. -/
 abbrev sessionsMayBeMovedTogether : Rule (Service [.asksToMoveSessions]) where
-  sources := [⟨"29.244", "5.22.4"⟩]
+  sources := [⟨"29.244", "5.22.4"⟩, ⟨"23.527", "4.7.3"⟩]
   strength := .may
   actors := ["SMF", "CP function", "MB-SMF", "PGW-C"]
   applies x := x.calledFor sessionsMayBeMovedTogetherCases = true

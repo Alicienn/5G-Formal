@@ -2931,7 +2931,7 @@
   "type": true,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 67,
-  "rules": 3148
+  "rules": 3351
  },
  "FiveG.Gtpu.ParameterSetting": {
   "doc": "Whether an operator can set a parameter of a node.",
@@ -4347,7 +4347,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 75,
-  "rules": 3148
+  "rules": 3351
  },
  "FiveG.Gtpu.keyOf": {
   "doc": "",
@@ -4644,7 +4644,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 82,
-  "rules": 3148
+  "rules": 3351
  },
  "FiveG.Gtpu.partsOf": {
   "doc": "",
@@ -4653,7 +4653,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 81,
-  "rules": 3148
+  "rules": 3351
  },
  "FiveG.Gtpu.passes": {
   "doc": "A datagram on its way: `sender` sends it and `receiver` receives it. The time is in microseconds.",
@@ -5058,7 +5058,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 76,
-  "rules": 3148
+  "rules": 3351
  },
  "FiveG.Gtpu.startElement": {
   "doc": "",
@@ -5337,7 +5337,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 74,
-  "rules": 3148
+  "rules": 3351
  },
  "FiveG.Gtpu.withId": {
   "doc": "",
@@ -170012,7 +170012,7 @@
   "type": true,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 44,
-  "rules": 7494
+  "rules": 7697
  },
  "FiveG.NrRlc.Outgoing": {
   "doc": "The SDUs of an entity, each at a place, in the order in which it got them. `end_`: the next place. `ids`: the place of each SDU by its number in the course. `sns`: the places by SN, for the SNs that are fixed. `unsent`, `again`, `awaiting`: the places of the SDUs of which something was never submitted, of those with something to submit again, of those not positively acknowledged. `sentEnd`: after the last place of which something was submitted. `turned`: TX_Next or TX_Next_Ack was said to have a value that does not follow from the SDUs, so that their SNs may not be in order: then nothing may be left out because of its place. `fixedEnd`: after the last place of which the SN is fixed.",
@@ -171932,7 +171932,7 @@
   "type": false,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 470,
-  "rules": 6099
+  "rules": 6302
  },
  "FiveG.NrRlc.octetsOf": {
   "doc": "",
@@ -171959,7 +171959,7 @@
   "type": false,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 296,
-  "rules": 2890
+  "rules": 3093
  },
  "FiveG.NrRlc.pollDue": {
   "doc": "`x < RX_Highest_Status or x >= RX_Next + AM_Window_Size`: a poll received with SN = x is answered without delay (38.322 5.3.4).",
@@ -205192,6 +205192,54 @@
   "line": 13,
   "rules": 10
  },
+ "FiveG.UserPlane.AnnexCase": {
+  "doc": "What holds when a node acts, in the annexes B and D of 29.244 and in 38.414 4. The UL CL stands for the uplink classifier or the branching point, PSA2 for the local PDU session anchor. * `meetsUpperLayer`: the protocol fulfils the requirements towards the upper layer * `failsUpperLayer`: the protocol does not fulfil the requirements towards the upper layer * `selectingGatewayC`: the SGW-C or PGW-C is selected in a network with separate control and user planes * `userHasSgwC`: the user has an SGW-C already * `reportingGatewayLoad`: the dynamic load of the SGW or PGW is reported to the MME, SGSN, TWAN or ePDG * `cpIsDedicated`: the CP function is dedicated to certain mapped UE usage types * `allItsUpAreDedicated`: all the UP functions that the CP function controls are dedicated to certain mapped UE usage types * `selectingSgwU`: the SGW-C selects an SGW-U * `selectingPgwU`: the PGW-C selects a PGW-U * `selectingUp`: a UP function is to be selected for the session * `locationRequired`: the local policy requires the location of the user for the selection * `candidateLacksCapability`: the candidate lacks a capability required for the session * `pgwUForTheApn`: the PGW-C has assigned a PGW-U to the UE for the same APN * `addressRequested`: the PAA of the Create Session Request has a non-null IPv4 address or an IPv6 prefix * `noAddressRequested`: the PAA has no such address or prefix * `combinedCp`: the CP function is a combined SGW-C/PGW-C * `dnsUsed`: the DNS procedures for the selection are supported * `notRoamingOrLbo`: the user does not roam, or roams with local breakout * `pgwUSelectedBefore`: the PGW-U is already selected * `nearNodePreferred`: a collocated or topologically closer node is preferred * `sessionOffloaded`: the I-SMF has inserted a UL CL and PSA2 in the PDU session * `oneUpfForBoth`: one UPF is both the UL CL and PSA2 * `pfcpMessageOverN16a`: the node sends a PFCP session related message over N16a * `aboutPsa2`: the message is about PSA2 * `aboutUlCl`: the message is about the UL CL * `allocatingIds`: the node allocates an ID for a rule * `settingPrecedence`: the node sets the Precedence of a PDR * `selectsNewUpfs`: the I-SMF decides to select a new PSA2, UL CL or both for the PDU session * `ulClEstablished`: the I-SMF establishes the PFCP session with the UL CL * `psa2Established`: the I-SMF establishes the PFCP session with PSA2 * `insertionIndicated`: the I-SMF told the SMF that it inserted a UL CL and PSA2 * `requestForUlCl`: the SMF sends the PFCP Session Establishment Request for the UL CL * `requestForPsa2`: the SMF sends the PFCP Session Establishment Request for PSA2 * `rulesApply`: some QERs or URRs apply * `severalAnchors`: the I-SMF inserted more than one local anchor * `oneAnchor`: the I-SMF inserted one local anchor * `instructionsReceived`: the I-SMF received the requests of the SMF for the UL CL and PSA2 * `endpointNeedsUpdate`: this is necessary, for example for a framed route received from the SMF * `networkInstanceNeeded`: a Network Instance is needed * `separateUpfs`: the UL CL and PSA2 are different UPFs * `removalIndicated`: the I-SMF told the SMF that it removes the UL CL and PSA2 * `deletionsReceived`: the I-SMF received the two PFCP Session Deletion Requests of the SMF * `offloadChangeIndicated`: the I-SMF told the SMF of a change of the traffic offload * `ulClChangeNeeded`: the rules of the UL CL have to change * `changeRequestsReceived`: the I-SMF received the requests of the SMF for this change * `usageAsked`: the SMF asked for usage reports * `modificationReceived`: the I-SMF received a PFCP Session Modification Request of the SMF * `releaseByRequest`: the I-SMF ends the PDU session with a Release Request to the SMF * `usageToReport`: the I-SMF has usage of the UL CL or of the local anchor to report to the SMF * `moreUsageToReport`: there are more usage measurements than the Release Request can carry * `releaseRequestReceived`: the SMF received the Release Request of the I-SMF * `reportsInTheRequest`: the request has PFCP Session Report Requests * `releaseByUpdate`: the I-SMF asks for the release with an Update Request to the SMF * `updateRequestReceived`: the SMF received an Update Request of the I-SMF * `releaseTriggeredBySmf`: the SMF triggers the release of the PDU session with an Update Request to the I-SMF * `releaseUpdateReceived`: the I-SMF received this Update Request * `moreReportsAnnounced`: a PFCP Session Deletion Response said that more usage reports were to come * `moreReportsReceived`: the SMF received these further reports * `lastReportReceived`: the SMF received the last usage report * `oneISmf`: the same I-SMF controls the old and the new UPFs * `twoISmfs`: a target I-SMF controls the new UPFs and a source I-SMF the old ones * `changeOfBothIndicated`: the I-SMF told the SMF of a change of the UL CL and PSA * `insertionOfNewIndicated`: the I-SMF told the SMF of the insertion of a new UL CL and PSA * `targetInsertionIndicated`: the target I-SMF told the SMF of the insertion of the UL CL and PSA * `continuityRequired`: data forwarding between the new and the old UL CL is required for the continuity of the EAS session * `continuityNotRequired`: such data forwarding is not required * `bothSupportN9fsc`: the I-SMF and the SMF both support N9FSC * `sameDetection`: the same detection information applies to both * `allFourRequestsReceived`: the I-SMF received the two establishment requests and the two deletion requests of the SMF * `forwardingRulesReceived`: the I-SMF received from the SMF the rules for the N9 forwarding * `oldTunnelReusable`: the old N3 UL F-TEID can be used again * `oldUlClAssignsTunnel`: the old UL CL assigns a new F-TEID for the traffic from the new one * `removalOfOldIndicated`: the I-SMF told the SMF that it removes the old UL CL and PSA * `oldRemovalReceived`: the I-SMF received the requests of the SMF to delete the sessions of the old UL CL and PSA * `continuityAskedOfSource`: the source I-SMF received from the target I-SMF the request for the N9 forwarding tunnel * `sourceAnswered`: the target I-SMF received the answer of the source I-SMF * `inactivityOfNew`: the new UL CL reported that the N9 forwarding tunnel is inactive * `removalBySourceIndicated`: the source I-SMF told the SMF that it removes the old UL CL and PSA",
+  "from": [
+   "29.244 B.1",
+   "29.244 B.2",
+   "29.244 D.1",
+   "29.244 D.2",
+   "38.414 4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 289,
+  "rules": 42
+ },
+ "FiveG.UserPlane.AnnexCase.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 450,
+  "rules": 42
+ },
+ "FiveG.UserPlane.AnnexDeed": {
+  "doc": "What a node does to select a CP or UP function, or for the traffic that a UPF of the I-SMF offloads (29.244 annexes B and D), and with which data link protocol (38.414 4). * `usesDataLinkProtocol`: the node uses this data link protocol under NG-U * `selectsAsWithoutSplit`: the SGW-C or PGW-C is selected by the principles of 29.303 for an SGW or PGW * `selectsSecondSgwC`: a second SGW-C is selected for a user that has one * `alignsServiceAreas`: the service area of the SGW-C corresponds to that of its SGW-Us * `meshesWithRadio`: every SGW-U of the service area is connected with all the eNBs of its TAs and all the RNCs or BSCs of its RAs * `loadCountsBothPlanes`: the dynamic load reported takes into account the operating status of the resources of the CP function and of its UP functions * `declaresDedicated`: the SGW-C or PGW-C is declared in the DNS as dedicated to these mapped UE usage types * `provisionsCommonUsageTypes`: the DNS has for the CP function all the mapped UE usage types that it and its UP functions both support * `canSelectForNr`: the MME or SGSN is able to select an SGW-C and a PGW-C optimized for NR, as 29.303 says * `combinesNrGateways`: the SGW-C and the PGW-C optimized for NR are one combined function * `selectsItsUpFunction`: the SGW-C, PGW-C or TDF-C selects the SGW-U, PGW-U or TDF-U itself * `takesOtherSgwUForOtherPdn`: the SGW-C selects another SGW-U for another PDN connection of the same user * `canWeighSgwU`: the SGW-C is able to consider for the selection the location of the SGW-U and of the user, the capabilities of the SGW-U and those required, the mapped UE usage type, the dynamic load, the relative static capacity, and the flags that ask for an SGW-U optimized for NR * `canWeighPgwU`: the PGW-C is able to consider for the selection the APN requested, the location of the PGW-U and of the user, the capabilities of the PGW-U and those required, the mapped UE usage type, the dynamic load, the relative static capacity, a PDN connection that exists for the same UE and APN, and the flags that ask for a PGW-U optimized for NR * `listsSgwUByLocation`: the SGW-C takes the location of the user into account for its list of candidate SGW-Us * `listsPgwUByApn`: the PGW-C takes the APN requested into account for its list of candidate PGW-Us * `selectsCapableUpFunction`: the CP function takes a candidate that supports all the capabilities required for the session, as the PFCP Association Setup told them * `selectsIncapableUpFunction`: the CP function selects this candidate * `keepsThePgwU`: the PGW-C selects the same PGW-U for the new PDN connection * `selectsPgwUForAddress`: the PGW-C selects a PGW-U that can support the IP address or prefix requested * `canSelectCombinedUp`: the combined SGW-C/PGW-C is able to select a combined SGW-U/PGW-U, for all the PDN connections of the UE * `selectsBestCouple`: the combined SGW-C/PGW-C selects, for the APN requested, the best couple of SGW-U and PGW-U among all the couples of candidates * `selectsPartsAlone`: the combined SGW-C/PGW-C selects the SGW-U and the PGW-U independently of each other * `canSelectTdfU`: the TDF-C is able to select the TDF-U as 23.214 5.12.5 says * `supportsDnsSelection`: the CP function selects the UP function with the DNS * `capacityInDns`: the DNS has the relative static capacity of the SGW-U and PGW-U * `usesCanonicalNodeId`: the Node ID of the SGW-U or PGW-U is a canonical node name * `fetchesSgwUFromDns`: the SGW-C retrieves the candidate SGW-Us from the DNS with the location of the user, as 29.303 says * `fetchesPgwUFromDns`: the PGW-C retrieves the candidate PGW-Us from the DNS with the APN requested, as 29.303 says * `triesCollocatedSgwU`: the SGW-C tries to select an SGW-U collocated with the PGW-U * `prefersCollocation`: the PGW-C prefers first a PGW-U collocated with the SGW-U, then the pair whose canonical node names have the most labels in common * `givesSgwUNodeId`: the SGW-C gives the PGW-C the Node ID of the SGW-U * `exchangesSessionMessages`: the SMF and the I-SMF exchange PFCP session related messages, for the N4 information of the SMF and the usage reports of the I-SMF * `supportsAllSessionMessages`: all the PFCP session related messages of 29.244 7.5 are supported over N16a * `appliesSessionRequirements`: the requirements of 29.244 for PFCP session related procedures and messages are applied to N16a, where annex D says nothing else * `showsUpfLayout`: the I-SMF lets the SMF see whether one UPF is both the UL CL and PSA2 * `assumesTwoUpfs`: the node treats the UL CL and PSA2 as separate UPFs over N16a, with separate messages for each * `translatesForUpfs`: the I-SMF translates the N4 information of the SMF into N4 rules for the UL CL and PSA2 * `mergesForOneUpf`: the I-SMF merges the N4 information received for the UL CL and for PSA2 * `exchangesOffloadRules`: the N4 information over N16a has the rules for the traffic offloaded by PSA2 * `exchangesOtherRules`: the N4 information over N16a has rules for the traffic that goes by PSA1 * `makesPsa1Rules`: the I-SMF makes by itself the N4 rules for the traffic between the AN and PSA1, and sends them to the UL CL with those that come from the SMF * `keepsIdsApart`: the PDR, FAR, URR and QER IDs of the I-SMF differ from those of the SMF * `keepsPrecedencesApart`: the Precedence values of the I-SMF differ from those of the SMF * `sendsNodeMessage`: the node sends a PFCP node related message over N16a * `givesLoadOrOverload`: the node gives PFCP load or overload control information over N16a * `forwardsDataOverN16a`: the node uses the data forwarding procedures of 29.244 5.3 over N16a * `sendsInBinaryPart`: the PFCP session related message is in a binary body part of an HTTP multipart message of Nsmf_PDUSession * `saysWhichUpf`: the JSON body part says whether the message is about the UL CL or about PSA2 * `givesDnai`: the JSON body part has the DNAI IE for the message * `usesLowIds`: the I-SMF allocates PDR, FAR, URR and QER IDs of at most 255 * `usesLowPriority`: the I-SMF sets Precedence values of at least 65536 * `usesHighIds`: the SMF allocates PDR, FAR, URR and QER IDs from 256 on * `usesHighPriority`: the SMF sets Precedence values of at most 65535 * `establishesWithNewUpfs`: the I-SMF establishes PFCP sessions with the new UPFs that it selected, the UL CL, PSA2 or both * `ulClUplinkRules`: the I-SMF creates in the UL CL at least a UL PDR for the traffic from the AN and a UL FAR that forwards it to PSA1 * `ulClDownlinkRules`: the I-SMF creates in the UL CL a DL PDR for the traffic from PSA1 and a DL FAR that forwards it to the AN * `psa2UplinkRules`: the I-SMF creates in PSA2 at least a UL PDR for the traffic from the UL CL and a UL FAR that forwards it to the DN * `psa2DownlinkRules`: the I-SMF creates in PSA2 a DL PDR for the traffic from the DN and a DL FAR that forwards it to the UL CL * `asksForBothUpfs`: the SMF sends the I-SMF two PFCP Session Establishment Requests, one for the UL CL and one for PSA2 * `givesUplinkEndpoint`: the request has one Create Traffic Endpoint IE for the uplink, with just a Traffic Endpoint ID * `givesDownlinkEndpoint`: the request has one Create Traffic Endpoint IE for the downlink, with a Traffic Endpoint ID and, for PSA2, any other information that defines the N6 endpoint * `givesUplinkPdr`: the request has at least one UL PDR with the Source Interface Access, the uplink Traffic Endpoint, any other detection information needed for the UL CL, and the IDs of the FAR, URR and QER that apply * `givesDownlinkPdr`: the request has at least one DL PDR with the Source Interface Core, the downlink Traffic Endpoint, any other detection information needed for PSA2, and the IDs of the FAR, URR and QER that apply * `givesUplinkFar`: the request has one UL FAR that forwards or drops the traffic, with the Destination Interface Core * `givesDownlinkFar`: the request has one DL FAR that forwards or drops the traffic, with the Destination Interface Access * `givesQersAndUrrs`: the request has the QERs and URRs that apply * `namesAnchorInFar`: the UL FAR for the UL CL has the Data Network Access Identifier of the local anchor to which the traffic goes * `givesTunnelInUplinkEndpoint`: the Create Traffic Endpoint IE for the uplink has a Network Instance or a Local F-TEID * `givesTunnelInDownlinkEndpoint`: the Create Traffic Endpoint IE for the downlink has a Network Instance or a Local F-TEID * `givesHeaderRemoval`: a UL PDR has the Outer Header Removal IE * `givesHeaderCreation`: the DL FAR has the Outer Header Creation IE * `mapsEndpoints`: the I-SMF maps the traffic endpoints that the SMF asks for to those that it created in the UL CL and in PSA2 * `updatesAnchorEndpoint`: the I-SMF updates the downlink traffic endpoint in PSA2 * `addsHeaderRemoval`: the I-SMF adds the Outer Header Removal IE to the UL PDR of the UL CL * `addsHeaderCreation`: the I-SMF adds to the DL traffic of the UL CL an Outer Header Creation IE for a GTP-U header with the F-TEID of the 5G-AN * `addsNetworkInstance`: the I-SMF adds a Network Instance IE there * `addsN9Information`: the I-SMF puts the N9 protocol information in the UL FAR of the UL CL and the DL FAR of PSA2 * `findsAnchorByDnai`: the I-SMF finds the local anchor for the uplink traffic by the Data Network Access Identifier in the UL FAR * `overwritesApplyAction`: the I-SMF overwrites the Apply Action of the DL FAR of the SMF by the state of the user plane connection of the PDU session * `answersForBothUpfs`: the I-SMF returns two PFCP Session Establishment Responses, for the UL CL and for PSA2 * `passesNodeIdAndSeid`: the I-SMF sets the Node ID and the UP F-SEID of the responses to those that the UL CL and PSA2 gave * `givesCreatedItems`: a response has a Created PDR or a Created Traffic Endpoint * `deletesForBothUpfs`: the SMF sends the I-SMF two PFCP Session Deletion Requests, for the UL CL and for the local anchor * `answersDeletions`: the I-SMF returns a PFCP Session Deletion Response for each, with the usage reports if there are any * `establishesForNewDnai`: the SMF sends the I-SMF a PFCP Session Establishment Request for the new DNAI * `deletesForOldDnai`: the SMF sends the I-SMF a PFCP Session Deletion Request for the old DNAI * `modifiesUlCl`: the SMF sends the I-SMF a PFCP Session Modification Request for the UL CL * `answersEachChange`: the I-SMF returns the PFCP Session Establishment and Deletion Responses, and the Modification Response if there was such a request * `asksForUsage`: the SMF asks the I-SMF to report the usage of the traffic * `reportsUsage`: the I-SMF reports the usage in PFCP Session Report Requests, Session Modification Responses and Session Deletion Responses * `sendsUpdatedRules`: the SMF sends a PFCP Session Modification Request with updated rules for the UL CL or for PSA2 * `answersModification`: the I-SMF returns a PFCP Session Modification Response * `deletesInUpfsFirst`: the I-SMF deletes the PFCP sessions of the UL CL and the local anchor before it sends the Release Request to the SMF, to get their usage reports * `reportsInRelease`: the Release Request has one PFCP Session Report Request for the UL CL, for the local anchor or for each, as there is usage to report * `answersInRelease`: the Release Response of the SMF has the PFCP Session Report Responses * `updatesBeforeRelease`: the I-SMF sends one or more Update Requests to the SMF before the Release Request * `takesSessionsAsDeleted`: the SMF considers that the PFCP sessions between the I-SMF and the UL CL and the local anchor are deleted * `reportsInUpdate`: the Update Request has one PFCP Session Report Request for the UL CL, for the local anchor or for each, as there is usage to report * `answersInUpdate`: the Update Response of the SMF has the PFCP Session Report Responses * `deletesInUpdate`: the Update Request of the SMF that triggers the release has two PFCP Session Deletion Requests, for the UL CL and for the local anchor * `answersDeletionInUpdate`: the Update Response of the I-SMF has the PFCP Session Deletion Responses, with the usage reports if there are any * `announcesMoreReports`: a PFCP Session Deletion Response says that more usage reports are to come * `sendsMoreReports`: the I-SMF sends more Update Requests with PFCP Session Report Requests * `answersMoreReports`: the SMF returns Update Responses with the PFCP Session Report Responses * `tellsReleaseAtTheEnd`: the SMF notifies the I-SMF that the PDU session is released * `asksForNewUpfs`: the SMF sends the I-SMF a PFCP Session Establishment Request for the new DNAI and one for the new UL CL * `deletesForOldUpfs`: the SMF sends the I-SMF a PFCP Session Deletion Request for the old DNAI and one for the old UL CL * `answersForAllUpfs`: the I-SMF returns two PFCP Session Establishment Responses and two PFCP Session Deletion Responses * `givesForwardingPdr`: the request for the new UL CL has UL PDRs for the traffic that goes to the old UL CL, with the Source Interface Access, the uplink Traffic Endpoint, any other detection information needed, and the IDs that apply * `givesForwardingFar`: the request for the new UL CL has one UL FAR that forwards this traffic to the old UL CL, with the Destination Interface Core * `ranksForwardingFirst`: these UL PDRs have a higher precedence than the UL PDR for the traffic offloaded to PSA2 * `givesForwardingInUpdate`: the Update Request says that an N9 forwarding tunnel is required, and has the Rule IDs of these UL PDRs and the timer that detects the end of the activity on the tunnel * `removesHeaderInForwarding`: a UL PDR of the SMF for the traffic that goes to the old UL CL has the Outer Header Removal IE * `createsHeaderInForwarding`: the UL FAR of the SMF for the traffic that goes to the old UL CL has the Outer Header Creation IE * `addsRemovalToForwarding`: the I-SMF adds the Outer Header Removal IE to these UL PDRs for the new UL CL * `pointsForwardingToOldTunnel`: the I-SMF adds to this UL FAR for the new UL CL an Outer Header Creation IE with the old N3 UL F-TEID of the old UL CL * `receivesForwardedDownlink`: the I-SMF gives the new UL CL a DL PDR for the traffic from the old one and a DL FAR that forwards it to the NG-RAN * `assignsForwardingTunnel`: the new UL CL assigns a new N9 DL F-TEID for the old one * `turnsOldDownlink`: the I-SMF of the old UL CL updates the Outer Header Creation IE in its DL FAR with the F-TEID that the new UL CL assigned * `updatesOldUplinkPdrs`: the I-SMF updates the UL PDRs of the old UL CL for the traffic from the new one * `watchesOldTunnel`: the I-SMF of the old UL CL gives it the time received in a User Plane Inactivity Timer IE, so that it reports the inactivity of the forwarding tunnel * `pointsForwardingToNewTunnel`: the I-SMF adds to the UL FAR of the new UL CL an Outer Header Creation IE with the new F-TEID that the old one assigned * `addsInstanceToForwarding`: the I-SMF adds a Network Instance IE to this UL FAR * `removesForwardingAndOldUpfs`: the I-SMF removes the UL PDRs of the Rule IDs received from the new UL CL, and the PFCP sessions in the old UL CL and the old anchor * `asksTargetForContinuity`: the SMF gives the target I-SMF the additional information for the N9 forwarding, as step 4 of D.2.7 defines it * `watchesNewTunnel`: the target I-SMF gives the new UL CL a URR with the User Plane Inactivity Timer received from the SMF, and associates it with the PDRs for the traffic to and from the old UL CL * `mapsTheForwardingRules`: the target I-SMF maps the rules of the SMF for the new UL CL as steps 5 and 6 of D.2.7 say * `asksSourceForTunnel`: the target I-SMF sends the source I-SMF an Nsmf_PDUSession_UpdateSMContext Request that says that an N9 forwarding tunnel is required, with the tunnel information of the target UL CL and the timer * `answersWithTunnel`: the source I-SMF gives the target I-SMF its information, such as the F-TEID in the old UL CL for the uplink traffic from the new one * `reusesOldUplinkTunnel`: the F-TEID given is the old N3 UL F-TEID * `givesNewUplinkTunnel`: the F-TEID given is a new N9 UL F-TEID that the old UL CL assigned * `updatesForwardingFar`: the target I-SMF updates with the F-TEID received the UL FAR for the forwarding in the new UL CL * `releasesForwardingRules`: the target I-SMF releases in the new UL CL the UL PDRs for the traffic to the old one and the DL PDRs for the traffic from it * `deletesAtTheSource`: the SMF sends the source I-SMF a PFCP Session Deletion Request for the old DNAI and one for the old UL CL * `removesOldSessions`: the source I-SMF removes the PFCP sessions in the old UL CL and the old anchor",
+  "from": [
+   "29.244 B.1",
+   "29.244 B.2",
+   "29.244 D.1",
+   "29.244 D.2",
+   "38.414 4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 9,
+  "rules": 42
+ },
+ "FiveG.UserPlane.AnnexDeed.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 286,
+  "rules": 42
+ },
  "FiveG.UserPlane.Conduct": {
   "doc": "What a node did, among `deeds`, the circumstances that held then, and whether it did it.",
   "from": [],
@@ -205199,7 +205247,7 @@
   "type": true,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 15,
-  "rules": 112
+  "rules": 315
  },
  "FiveG.UserPlane.Conduct.called": {
   "doc": "Some line of the table concerns what the node did.",
@@ -205208,7 +205256,7 @@
   "type": false,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 30,
-  "rules": 112
+  "rules": 315
  },
  "FiveG.UserPlane.Conduct.meets": {
   "doc": "The line is about this deed, all its circumstances hold, and none of those that it excludes.",
@@ -205217,7 +205265,7 @@
   "type": false,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 27,
-  "rules": 112
+  "rules": 315
  },
  "FiveG.UserPlane.Line": {
   "doc": "One line of the table of a rule: the deed, the circumstances that must all hold, and those that must all be missing.",
@@ -205226,7 +205274,7 @@
   "type": true,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 23,
-  "rules": 112
+  "rules": 315
  },
  "FiveG.UserPlane.Line.excludes": {
   "doc": "Two lines can never concern the same act: other deeds, or a circumstance that one asks for and the other excludes.",
@@ -205317,6 +205365,56 @@
   "line": 502,
   "rules": 103
  },
+ "FiveG.UserPlane.RestoringCase": {
+  "doc": "What holds when a node acts, after a failure or a restart (23.527). * `peerOverPfcp`: the node has a peer over a PFCP based interface, N4 or N4mb * `ownFailure`: the node failed * `justRestarted`: the node is restarting or has just restarted * `fteidsAllocatedByUpf`: the UPF allocates the F-TEIDs * `ueAddressesAllocatedByUpf`: the PSA UPF allocates the UE IP addresses * `fteidsAllocatedBySmf`: the SMF allocates the F-TEIDs * `pduMatchesNoPdr`: a GTP-U packet arrives that matches no PDR * `silentPeriodAfterRestart`: the UPF restarted, and the configurable period after it has not ended * `associationIsBack`: the PFCP association with the UPF that restarted has just been set up again * `proactiveSupported`: the SMF supports the proactive restoration * `reactiveSupported`: the SMF supports the reactive restoration * `restoringPfcpSessions`: the SMF restores PFCP sessions * `reestablishingASession`: the SMF establishes a PFCP session again after the restart of the UPF * `restorationAsked`: the request restores a PFCP session with an address or F-TEID used before * `oldResourceAvailable`: the node still has this address * `oldResourceGone`: this address is no longer available at the node * `intermediateUpfRestarted`: the Intermediate UPF restarted * `gpduOfWildcardTunnel`: the SMF received the G-PDU by the wildcarded PDR * `activeSessionFound`: the SMF has an active session for it * `noActiveSession`: the SMF has no active session for it * `sessionCheckDone`: the SMF has checked whether it has an active session for the G-PDU * `errorIndicationFromTheSmf`: the SMF gave the GTP-U Error Indication to forward * `smfEntityRestarted`: the UPF detects that the PFCP entity of the SMF restarted * `smfOfSetRestarted`: the SMF, which belongs to an SMF set, is restarting or has just restarted * `setProceduresUsed`: the MPAS or SSET procedure for SMF sets is used * `setProceduresNotUsed`: neither MPAS nor SSET is used * `reestablishingAssociation`: the SMF sets up its PFCP association with the UPF again * `associationExistedForNodeId`: the UPF already had an association for the same Node ID * `retentionAsked`: the request to set up the association has the PFCP Session Retention Information * `sessionMovedElsewhere`: the PFCP session was moved to another SMF of the set * `smfSilentForTheTime`: the PFCP entity of the SMF has not responded for the time configured * `toldToMoveSessions`: an SMF of the set told the UPF to move the PFCP session * `sessionIsExcluded`: the PFCP session was excluded from the restoration * `sessionTakesPart`: the PFCP session was not excluded from the restoration * `noSmfOfTheSetResponds`: no SMF of the set has responded for the time configured * `establishingPfcpSession`: the SMF establishes a PFCP session * `modifyingPfcpSession`: the SMF modifies a PFCP session * `belongsToSmfSet`: the SMF belongs to an SMF set * `smfOfTheSetFailed`: an SMF of the set failed * `reportRequestReceived`: the SMF received a PFCP Session Report Request for a session of the set * `movingSessionToAlternative`: the UPF turns to an alternative SMF for the PFCP session * `nothingToReport`: the UPF has no report of any kind for the session * `payloadForTheOldSmf`: payload packets came that an UL PDR and FAR send to the old SMF over N4-u * `n4uTunnelReceived`: the response of the SMF has an N4-u F-TEID * `pathToUpfDown`: the N4 path to the UPF is down * `pathToSmfDown`: the N4 path to the SMF is down * `partialFailureSupported`: the node supports the handling of partial failures * `resourcesFailed`: internal resources of the node failed * `givingFqCsid`: the node gives an FQ-CSID * `fqCsidReceived`: the peer gave an FQ-CSID for the PFCP session * `partialFailureFound`: the node finds that a part of it failed * `peerKnownToSupport`: the peer is known to support the handling of partial failures * `peerNotKnownToSupport`: the peer is not known to support it * `setDeletionReceived`: a PFCP Session Set Deletion Request reports a partial failure for FQ-CSIDs * `groupFailure`: a partial or complete failure affects all the PFCP sessions of an FQ-CSID or of a Group Id * `userPlaneTunnels`: the node has a user plane path with another GTP-U entity * `unicastOverN3mb`: N3mb uses unicast transport * `noUnicastOverN3mb`: N3mb does not use unicast transport * `errorIndicationReceived`: the UPF received a GTP-U Error Indication, from a 5G-AN or another UPF * `errorOf5gAn`: the Error Indication came to the UPF from a 5G-AN * `connectionSeenActive`: the SMF sees the user plane connection of the PDU session as activated * `connectionSeenInactive`: the SMF does not see it as activated * `splitSession`: the PDU session is split between two 5G-AN nodes * `sessionNotSplit`: the PDU session is not split * `modifyForFailedTunnel`: the SMF sends the modify request with a User Plane Failure Indication for an Error Indication * `releaseCommandToTransfer`: the AMF received a request to transfer a PDU Session Resource Release Command * `modifyRequestToTransfer`: the AMF received a request to transfer a PDU Session Resource Modify Request * `ueConnected`: the UE is in CM-CONNECTED for the access of the PDU session * `ueIdle`: the UE is not in CM-CONNECTED for the access of the PDU session * `modifyWithFailureReceived`: the 5G-AN received a modify request with a User Plane Failure Indication * `anReleasedTheTunnel`: the 5G-AN released the tunnel and its QoS flows * `errorAtAnFromUpf`: the 5G-AN received an Error Indication from a UPF over a NG-U tunnel that is not for indirect forwarding * `errorAtAnDirectForwarding`: the 5G-AN received an Error Indication from another 5G-AN over an Xn-U tunnel for direct forwarding * `errorAtAnIndirectForwarding`: the 5G-AN received an Error Indication from a UPF over a NG-U tunnel for indirect forwarding * `anToldOfTheError`: the 5G-AN told the SMF that it released the resources because of an Error Indication * `relatedUpfIsPsa`: the UPF concerned is a PSA UPF * `relatedUpfIsOwnIntermediate`: the UPF concerned is an I-UPF that the same SMF controls * `relatedUpfIsForeign`: the UPF concerned is neither a PSA UPF nor an I-UPF of the same SMF * `errorReportOfUpf`: the SMF received an Error Indication Report about an Error Indication from another UPF * `sourceUpfOfAnotherSmf`: the UPF that sent the Error Indication is not controlled by the same SMF * `connectivityCannotBeRestored`: the SMF cannot restore the user plane connectivity of the PDU session * `pathFailed`: the UPF detected that a user plane path failed * `pathRecovered`: the UPF detected that a failed user plane path recovered * `pathFailureReported`: the SMF received a PFCP Node Report Request with a User Plane Path Failure Report * `pathTowardsAn`: the path that failed leads to a 5G-AN * `pathNotTowardsAn`: the path that failed does not lead to a 5G-AN * `keptForAWhile`: the SMF chose to keep the contexts for the duration configured * `durationIsOver`: this duration has expired * `pathStillDown`: the path is still down * `keptTowardsAn`: the SMF decided to keep the contexts because the path leads to a 5G-AN * `tellingTheMaster`: the SMF tells the master 5G-AN node of the path failure * `decidedToDeleteContexts`: the SMF decided to delete the PDU session contexts of the path * `restartOfPeerSeen`: Error Indications, or Echo messages with a larger Recovery Time Stamp, show the UPF that its peer restarted * `cpSupportsRestartReporting`: the CP function supports the report of the restart of a GTP-U entity * `cpWithoutRestartReporting`: the CP function does not support this report * `peerIs5gAn`: the peer that restarted is a 5G-AN * `restartReportReceived`: the SMF received the report of the restart of a peer GTP-U entity * `restoringContexts`: the NF restores contexts in a peer * `peerReportedSuspended`: the NRF notified the NF that a peer NF or NF service is suspended * `cannotReachPeer`: the NF cannot communicate with this peer * `canReachPeer`: the NF can still communicate with this peer * `restartLosesContexts`: a restart of the NF or NF service loses its contexts * `contextsBoundToEntity`: the contexts are bound to an NF service set, an NF instance or an NF set * `entityRestarted`: the whole NF service set, NF instance or NF set restarted * `entityTimeRegistered`: the NF had registered the recoveryTime of this entity * `newerRecoveryTimeKnown`: the NRF notified, or the peer gave, a recovery time later than before * `producerDetectionUsed`: the NF implements the detection of the restart of a producer in the signalling between NFs * `consumerDetectionUsed`: the NF implements the detection of the restart of a consumer in the signalling between NFs * `creationAccepted`: the request to create a resource is accepted * `noBindingReceived`: the response has no Binding Indication * `stampReceivedWithBinding`: the response has a recovery timestamp in its Binding Indication * `contextsWereLost`: the restart of the NF service lost contexts * `creatingAResource`: the consumer asks a producer to create a resource * `callbackBindingGiven`: the consumer puts a Binding Indication for callbacks in the request * `consumerIdReceived`: the request has a Consumer Id and a recovery timestamp * `callbackBindingReceived`: the request has a Binding Indication for callbacks * `otherServiceBindingReceived`: the request has a Binding Indication for other services * `consumerRestarted`: the consumer restarted before this request * `storedStampOlder`: the recovery timestamp received is newer than the one stored * `otherConsumerTookOver`: another consumer took over the use of the resource * `newConsumerSeen`: a request for the resource has a new Consumer Id or a new Binding Indication for callbacks * `consumerInASet`: the consumer belongs to an NF set or NF service set that shares its callback contexts * `indirectBetweenPlmns`: the communication is indirect between two PLMNs, and the target PLMN may select the NF * `reselectionDelegated`: the consumer, or the producer for a notification, leaves the reselection to the SCP * `reselectionNeeded`: a reselection is necessary * `targetScpKnown`: the source PLMN has the address of an SCP of the target PLMN for the target NF type * `bindingAvailable`: a Binding Indication or a Routing Binding Indication is available for the target * `noBindingAvailable`: no Binding Indication or Routing Binding Indication is available for the target * `instanceUnavailable`: the service instance selected before is no longer available * `storageSharedInNf`: the profile of the NF instance says that its resources persist in storage shared by the instances of the NF service * `noSharedStorage`: the profile of the NF instance does not say this * `sameMajorVersion`: the new instance offers the same major version of the service * `otherMajorVersion`: the new instance does not offer the same major version of the service * `inASet`: the profile says that the instance belongs to an NF set or an NF service set * `notInASet`: the profile names no NF set and no NF service set * `tookOverTheRequest`: the service instance receives a request that went to it in the place of a former one * `indirectCommunication`: the communication is indirect * `targetNotReachable`: the target that the request names is not reachable * `anotherTargetExists`: another instance fits what the request gives * `consumerUnavailable`: the consumer that is the target of the notification or callback is not available * `otherEndpointConfigured`: another endpoint address is configured for the consumer NF instance, or for its service with resources that persist in shared storage * `consumerSetOrBackup`: the consumer has an NF set, an NF service set or a backup * `sendingToNewConsumer`: the notification or callback goes to another consumer service instance than the callback URI says * `oldPrefixInUri`: the callback URI included a prefix * `newInstanceHasPrefix`: the new consumer service instance has a callback URI prefix * `udrRestarted`: the UDR restarted * `notificationPolicy`: the deployment policy asks for such notifications * `migratingSubscribers`: the data of subscribers move to another UDR * `sendingNotification`: the node sends a notification to restore data * `toAnotherPlmn`: the notification goes to UDM consumers in another PLMN than that of the UDM * `restorationNotified`: the node received a notification to restore data * `severalIdentifiers`: the notification has several identifiers * `timeInNotification`: the node gives or records one of these times * `timeLimitGiven`: the notification has a time-based indication * `resynchronizing`: the node restores data in the UDR after the notification * `registeringInUdm`: the consumer registers in the UDM * `callbackGiven`: the UDM consumer gives a dataRestorationCallbackUri when it registers * `callbackRegistered`: a UDM consumer gave its dataRestorationCallbackUri when it registered, and the configuration lets the UDM use it * `synchronizedInTheWindow`: the last synchronization of the data was between the lastReplicationTime and the recoveryTime of the notification * `synchronizedOutsideTheWindow`: the last synchronization of the data was not between these two times * `storingTemporaryData`: the consumer stores temporary data in the UDR * `amfAndExposureDataAffected`: AMF data and Event Exposure data of the same UE have to be restored * `ownDataNotSurelyNewest`: the consumer does not ensure that its resynchronization is the most recent and correct * `ownDataSurelyNewest`: the consumer ensures that its resynchronization is the most recent, accurate and correct * `synchronizationTimeReceived`: the registration request has udrRestartInd and a lastSynchronizationTime * `restoringExposure`: the NEF subscribes again to exposure events * `restorationForOneUe`: the restoration was asked for an individual UE * `receivedTimeIsOlder`: the time received is older than the registration time stored in the UDR before * `newGroupForSubscribers`: the subscribers have moved to a new UDM or UDR group * `dataAlreadyRecovered`: their temporary data were recovered from the original UDR * `switchAndResynchronization`: both the switch of the traffic and the resynchronization are required * `rediscoveryIndicated`: the consumer received a UDM or UDR rediscovery indication * `udmGroupChanged`: the UDM Group ID in the UE context changed by the new selection of the UDM * `ausfReallocated`: the UE was moved to another AUSF * `ausfRediscoveryIndicated`: the AMF received an AUSF rediscovery indication for the UE * `primaryAuthenticationNeeded`: a primary authentication of the UE is required * `fewUesMoved`: only one or a few UEs were moved to another AUSF * `amfResynchronizesUe`: the AMF has started the resynchronization for the UE * `amfSaidItResynchronizes`: the AMF told the SMF that it started the resynchronization for the UE * `resynchronizationExpected`: the UDM had asked the SMF by a notification to resynchronize this UE * `establishingOrUpdating`: a PDU session is established or updated between the V-SMF or I-SMF and the H-SMF or SMF * `peerReselectionSupported`: the SMF can select another peer SMF by the binding indication of the contexts or by the NF profile of the peer * `peerReselectionNotSupported`: the SMF cannot select another peer SMF in this way * `otherInstanceCanTakeOver`: another SMF service instance can take over the PDU session if the one that serves it fails * `noInstanceCanTakeOver`: the PDU session is bound to this SMF service instance alone * `messageToAmf`: the V-SMF or I-SMF sends a service request or response to the AMF * `contextUpdateToNewAmf`: the V-SMF or I-SMF sends an Update SM Context Response to the new AMF * `vSmfFailed`: the V-SMF failed, as the node detected * `hSmfFailed`: the H-SMF failed, as the V-SMF detected * `hSmfHasPsetr`: the H-SMF supports PSETR * `hSmfLacksPsetr`: the H-SMF does not support PSETR * `vSmfHasDlset`: the V-SMF supports DLSET * `vSmfLacksDlset`: the V-SMF does not support DLSET * `vSmfHasPsetr`: the V-SMF supports PSETR * `vSmfLacksPsetr`: the V-SMF does not support PSETR * `hSmfHasDlset`: the H-SMF supports DLSET * `hSmfLacksDlset`: the H-SMF does not support DLSET * `askedToDelete`: the AMF asked the V-SMF to delete the PDU session after the failure of another V-SMF * `pwsOperationFailed`: an ongoing PWS operation failed in one or more cells of the NG-RAN * `ranRestarted`: the NG-RAN restarted * `warningServiceOperational`: the warning message service is operational in one or more of its cells * `ranMustReload`: the NG-RAN needs to reload its warning message data for another reason, such as the restart of one cell * `twoAmfsReachable`: the NG-RAN can use two AMFs of the AMF Region * `severalCbcs`: the AMF has interfaces with several CBCs * `restartIndicationToForward`: the AMF received a PWS Restart Indication * `restartIndicationAtCbc`: the CBC received a PWS Restart Indication * `firstIndication`: it is not a duplicate of one received shortly before for the same cell * `duplicateIndication`: it came shortly after another one for the same cell * `warningsForTheCells`: the CBC has warning messages for these cells * `resendingWarnings`: the CBC sends warning message data again after a PWS Restart Indication * `updateNeeded`: this is necessary * `ngSetupToRestartedAmf`: the NG-RAN sends an NG SETUP REQUEST to an AMF that restarted * `amfOfTssFailed`: the TSCTSF detected that the AMF instance by which it had subscribed failed, with or without restart * `ranOfTssFailed`: the AMF detected that an NG-RAN node failed, with or without restart * `toldRanFailedForGood`: the AMF told the TSCTSF that the NG-RAN failed without restart * `toldRanRestarted`: the AMF told the TSCTSF that the NG-RAN failed with restart * `tsctsfFailed`: a TSCTSF instance that had subscribed to TSS reports at the AMF failed, with or without restart * `noOtherTsctsf`: no other TSCTSF instance can be selected * `otherTsctsf`: another TSCTSF instance can be selected * `tsctsfDoesNotAnswer`: the TSCTSF does not answer the TSS reports forwarded, or answers RESOURCE_CONTEXT_NOT_FOUND or SUBSCRIPTION_NOT_FOUND * `mbsRestoredAfterRestart`: the MB-SMF restores the PFCP session of an MBS session in an MB-UPF that restarted * `mbAssociationIsBack`: the PFCP association with the MB-UPF that restarted has just been set up again * `mbsMulticastTransport`: N3mb or N19mb uses multicast transport * `mbsUnicastTransport`: N3mb or N19mb uses unicast transport * `ingressMulticast`: N6mb or Nmb9 uses multicast transport * `ingressUnicast`: N6mb or Nmb9 uses unicast transport * `multicastOverN3mb`: N3mb uses multicast transport * `multicastOverN19mb`: N19mb uses multicast transport * `multicastSession`: the MBS session is a multicast session * `broadcastSession`: the MBS session is a broadcast session * `restorationRefused`: the MB-UPF rejected the restoration because the address is not available * `mbUpfFailedForGood`: the MB-UPF failed without restart * `restoringAtAnotherMbUpf`: the MB-SMF establishes the PFCP session of the MBS session in another MB-UPF * `newMbUpfInUse`: another MB-UPF now serves the MBS session * `newAddressAtAmf`: the AMF received the new N3mb address from the MB-SMF * `newAddressAtRan`: the NG-RAN received the new N3mb address * `newAddressAtSmf`: the SMF received the new N19mb address from the MB-SMF * `newAddressAtUpf`: the UPF received the new N19mb address * `newIngressAtSource`: the AF or MBSF received the new ingress tunnel address * `broadcastInFailedRan`: the failure of the NG-RAN affects a broadcast MBS session * `ranJoinsService`: a new NG-RAN is deployed for a TAI of the service area of the MBS session * `ranFailedForGood`: the NG-RAN failed without restart * `sharedUserPlane`: several NG-RAN nodes share one user plane entity * `mbSmfHandlesSharedTunnels`: the MB-SMF supports the handling of shared NG-U terminations * `tunnelOfOtherRans`: the DL F-TEID belongs to other NG-RAN nodes as well * `tunnelOfThisRanOnly`: the DL F-TEID belongs to no other NG-RAN node * `ranEventNotified`: the MB-SMF learned that the NG-RAN restarted, or that a new one is there * `mbSmfRestoresBroadcast`: the MB-SMF restores broadcast MBS sessions by the procedure of 8.3.2.3 * `newRanTunnelReceived`: the response has a new DL F-TEID of the NG-RAN * `toldByMbUpf`: the MB-SMF learned it from a report of the MB-UPF * `amfOfBroadcastFailed`: the AMF that handled the broadcast MBS session failed without restart * `noAmfCameForward`: no AMF of the set has told the MB-SMF that it took the session over * `anAmfCameForward`: an AMF of the set has told the MB-SMF that it took the session over * `noNgapAsked`: the MB-SMF said that no NGAP signalling is needed * `toldByAmf`: the MB-SMF learned of the failure from the AMF * `ranFailureSeenByEcho`: Echo messages to the address of the DL F-TEID of the NG-RAN, or an Error Indication from it, show that the NG-RAN failed, with or without restart * `activeInFailedRan`: a multicast MBS session was active in the NG-RAN that failed * `newDistributionSetup`: the MB-SMF receives a Distribution Setup Request from an NG-RAN that restarted * `oldTunnelStillThere`: the earlier N3mb DL F-TEID of this NG-RAN is still in the MB-UPF * `sessionToActivateOrUpdate`: the MB-SMF has a multicast MBS session to activate, deactivate or update * `amfOfSetFailed`: the MB-SMF already knows that an AMF by which NG-RAN nodes had established shared delivery failed * `ranFoundFailed`: the MB-SMF found that an NG-RAN node failed or restarted * `sendingMbsTransfer`: the MB-SMF sends an Namf_MBSCommunication_N2MessageTransfer Request * `ranReturnedFailure`: an NG-RAN node returned a failure for the request * `ranNotReachableByAmf`: the AMF cannot send an N2 message to an NG-RAN node that the request names * `n3mbPathFailureReported`: the MB-UPF reported to the MB-SMF the failure of an N3mb path * `pathRestorationSupported`: the restoration after a failure of the N3mb path is supported * `pathFailureIndicated`: the NG-RAN received a session modification or update with the N3mb path failure indication * `mocnSharing`: MBS MOCN RAN sharing is supported",
+  "from": [
+   "23.527 4",
+   "23.527 5",
+   "23.527 6",
+   "23.527 7",
+   "23.527 8",
+   "23.527 9"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 595,
+  "rules": 161
+ },
+ "FiveG.UserPlane.RestoringCase.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 1138,
+  "rules": 161
+ },
+ "FiveG.UserPlane.RestoringDeed": {
+  "doc": "What a node does to detect a failure or a restart, or to restore what it took away (23.527). * `probesByHeartbeat`: the node uses the PFCP Heartbeat Request and Response to find out that the PFCP entity of its peer failed or restarted * `forgetsAffectedContexts`: the PFCP associations and the session contexts that the failure of the node affects are deleted * `reassignsOldFteid`: soon after its own restart, the node gives an F-TEID that it used before to something else than the session that had it * `reassignsOldUeAddress`: soon after its own restart, the UPF gives a UE IP address that it used before to something else than the session that had it * `sendsErrorIndicationForNoPdr`: the UPF answers with a GTP-U Error Indication to the node from which the packet came * `discardsPduWithoutPdr`: the UPF discards the packet * `givesStartTimeInHeartbeats`: the node puts its own Recovery Time Stamp in every Heartbeat Request and Response that it sends * `changesItsStartTime`: the SMF gives another Recovery Time Stamp than before in its Heartbeat messages * `startsRestoringSessions`: the SMF begins to restore PFCP sessions in the UPF right away * `restoresProactively`: the SMF establishes the PFCP sessions again without waiting for their traffic * `ordersSessionsByPolicy`: the SMF restores the PFCP sessions in the order of priority that the policy of the operator gives * `limitsRestorationLoad`: the SMF keeps under control the load that its restoration puts on the UPF * `indicatesRestoration`: the SMF puts the restoration indication in the PFCP Session Establishment Request * `acceptsTheOldResource`: the UPF, or MB-UPF, accepts the address or F-TEID that the SMF, or MB-SMF, asks for in the restoration * `refusesWithRestorationCause`: the UPF, or MB-UPF, rejects the PFCP Session Establishment Request with the cause that says that the resource asked for in the restoration is not available * `reestablishesAssociation`: the PFCP association between the SMF and the Intermediate UPF is set up again * `provisionsWildcardPdr`: the SMF establishes a PFCP session with a wildcarded PDR, so that G-PDUs that match no other PDR come to an F-TEID that it uses for this tunnel alone * `looksForItsSession`: the SMF checks whether it has an active session for the G-PDU * `reestablishesTheSessionFound`: the SMF establishes again, in the Intermediate UPF, the PFCP sessions that correspond to the G-PDU * `answersForMissingSession`: the SMF makes a GTP-U Error Indication addressed to the source of the G-PDU and sends it to the Intermediate UPF * `deletesTheGpdu`: the SMF deletes the G-PDU * `forwardsErrorIndicationUnchanged`: the Intermediate UPF forwards the GTP-U Error Indication without a change * `deletesSessionsOfRestartedSmf`: the UPF deletes the session contexts that the restart of the PFCP entity in the SMF affects * `asksToRetainSessions`: the SMF puts the PFCP Session Retention Information in its request, so that the UPF keeps all its PFCP sessions * `retainsTheSession`: the UPF keeps the PFCP session, which was established with the existing association * `deletesSessionsOfLostSmf`: the UPF deletes the session contexts that the failure of the PFCP entity in the SMF affects * `movesTheSession`: the UPF moves the PFCP session to another PFCP entity of the same SMF or of another SMF * `deletesTheExcludedSession`: the UPF deletes the PFCP session locally * `deletesSessionsOfTheSet`: the UPF deletes all the session contexts that the SMFs of the set established * `excludesFromRestoration`: the SMF tells the UPF that the PFCP session does not take part in the restoration * `givesAlternativeSmfAddresses`: the SMF gives Alternative SMF IP Addresses when it sets up the PFCP association * `identifiesTheSessionGroup`: the SMF gives the PFCP session an FQ-CSID, a Group Id or both when it establishes it * `asksToMoveGroups`: the SMF asks the UPF to move groups of PFCP sessions, named by FQ-CSID, Group Id or IP address of the CP function, to other SMFs of the set * `redirectsTheReport`: the SMF turns the UPF to another SMF of the set, or another PFCP entity: it rejects the PFCP Session Report Request with the cause Redirection Requested and the new address, or passes the request on * `reportsOnlyToMove`: the UPF sends a PFCP Session Report Request to an alternative SMF without having anything to report * `reportsWhenItHasAReport`: the UPF waits until it has a report for the session before it turns to an alternative SMF * `reportsForPendingPayload`: the UPF sends a PFCP Session Report Request to an alternative SMF because of payload that was to go to the old SMF * `setsUisr`: the UPF sets the Report Type of the request to UISR * `givesReasonOfTheMove`: the UPF gives the reason for which it sends the request * `saysPayloadIsPending`: the UPF says in the request that payload packets wait to go to the new SMF over a new N4-u tunnel * `usesTheNewN4uTunnel`: the UPF sends the data for the new PFCP entity to the N4-u F-TEID received * `treatsAsUpfFailure`: the SMF behaves as for a UPF that failed without restart * `treatsAsSmfFailure`: the UPF behaves as for an SMF that failed without restart * `supportsPartialFailure`: the node supports the handling of partial failures over N4 * `namesSessionsByCsid`: a CSID stands for a set of PFCP sessions in the node that assigned it * `mapsCsidToResources`: the node keeps a local mapping from each CSID to its internal resources * `signalsFailedCsids`: the node signals to its peers the FQ-CSIDs that correspond to the resources that failed * `hasUniqueNodeIdentifier`: the node identifier in the FQ-CSID is unique in all the EPS and 5GS networks * `assignsFqCsid`: the node gives its FQ-CSID in the PFCP Session Establishment Request, for the SMF, or Response, for the UPF * `updatesFqCsid`: the node gives another FQ-CSID in the PFCP Session Modification Request, for the SMF, or Response, for the UPF * `assignsSeveralFqCsids`: the node assigns more than one FQ-CSID to the same PFCP session * `givesOtherThanOneCsid`: the FQ-CSID has no CSID or more than one * `storesPeerFqCsid`: the node stores the FQ-CSID received with the PFCP session * `sendsSetDeletion`: the node sends its peer a PFCP Session Set Deletion Request with all its CSIDs of the components that failed * `findsSessionsOfCsids`: the node finds the PFCP sessions that match the FQ-CSIDs received * `restoresAsAfterFailure`: the node goes on for these sessions as after a failure of the peer * `supportsMovingSessionSets`: the node supports moving together the PFCP sessions of an FQ-CSID, a Group Id or an SMF IP address * `allocatesGroupId`: the SMF gives a globally unique Group Id in the PFCP Session Establishment Request * `updatesGroupId`: the SMF gives another Group Id in a PFCP Session Modification Request * `startsRestorationOfTheGroup`: the SMF starts the restoration of the PFCP sessions that share the FQ-CSID or the Group Id * `probesPathByEcho`: the node detects the failure of a user plane path with GTP-U Echo Request and Response * `findsSessionOfError`: the UPF identifies the PFCP session to which the Error Indication belongs * `sendsErrorReport`: the UPF sends the SMF an Error Indication Report * `asksToBufferDownlink`: the SMF modifies the PFCP session so that the UPF buffers the downlink packets * `buffersOnlyTheFailedLeg`: the SMF asks for this only in the FAR that has the F-TEID of the 5G-AN reported * `asksAnToRelease`: because of the Error Indication, the SMF asks the 5G-AN through the AMF, with Namf_Communication_N1N2MessageTransfer, to release the resources of the PDU session * `asksAnToReleaseOrModify`: because of the Error Indication, the SMF sends the 5G-AN through the AMF, with Namf_Communication_N1N2MessageTransfer, either the request to release the resources of the PDU session or a modify request with a User Plane Failure Indication * `asksAnToModify`: because of the Error Indication, the SMF sends the 5G-AN through the AMF, instead of a release, a modify request with a User Plane Failure Indication * `saysWhichTunnelFailed`: the User Plane Failure Indication of the modify request has the N3 DL F-TEID and says that the UPF received an Error Indication for it * `forwardsTheRelease`: the AMF goes on with the request to release the resources in the 5G-AN * `rejectsForIdleUe`: the AMF rejects the request with an error that says that the UE is in CM-IDLE for the access of the PDU session * `sendsModifyToAn`: the AMF sends a PDU Session Resource Modify Request to the 5G-AN * `allocatesNewDownlinkTunnel`: the 5G-AN allocates a new N3 DL F-TEID, and says so in the User Plane Failure Indication Report * `movesFlowsToOtherTunnel`: the 5G-AN decides to move the QoS flows of the failed tunnel to the other one, and says so in the User Plane Failure Indication Report * `releasesTunnelAndFlows`: the 5G-AN decides to release the tunnel and its QoS flows, and says so in the User Plane Failure Indication Report * `releasesFlowsInSmf`: the SMF releases the QoS flows that belonged to the tunnel * `notifiesResourceRelease`: the 5G-AN starts a PDU Session Resource Notify procedure * `releasesResourcesAtOnce`: the 5G-AN releases immediately the resources of the PDU session * `saysReleaseIsForTheError`: the 5G-AN tells the SMF that the release is due to the Error Indication from the NG-U tunnel * `restoresPfcpSessionAfterAnError`: the SMF establishes the PFCP session of the PDU session again, as after a restart of the UPF * `ignoresErrorIndication`: the 5G-AN ignores the Error Indication * `deletesForwardingContext`: the 5G-AN deletes locally the context of the forwarding tunnel * `deletesSessionForForwardingTunnel`: because of the Error Indication, the 5G-AN deletes the PDU session and its bearers * `findsPduSessionByFteid`: the SMF identifies the PDU session by the remote F-TEID of the report * `deletesBothSessions`: the SMF deletes the PFCP session and the PDU session * `tellsOam`: the UPF also notifies the Operation and Maintenance system of the change of the path * `deletesContextsOfThePath`: the SMF deletes the PDU session contexts of the path that failed * `keepsContextsForAWhile`: the SMF keeps the PDU session contexts of the path for at most the duration that the operator configured * `keepsContextsTowardsAn`: the SMF keeps the PDU session contexts of the path without this limit of time * `switchesToBufferAndNotify`: the SMF sends for each PFCP session affected a PFCP Session Modification Request that changes the Apply Action from FORW to BUFF and NOCP * `reestablishesAnResourcesEarly`: the SMF tries to establish the resources in the NG-RAN again before a downlink data notification or a service request * `tellsMasterOfThePath`: the SMF tells the master 5G-AN node that the path towards one 5G-AN failed, with the procedure for Error Indications * `saysPathAndTunnel`: the modify request transfer has a User Plane Failure Indication that says that the path failed, and the N3 DL F-TEID with the address of the 5G-AN that is not reached * `modifiesOrDeletesPfcpSessions`: the SMF modifies or deletes in the UPF the PFCP sessions affected * `supportsRestartReporting`: the node supports the report of the restart of a peer GTP-U entity * `detectsRestartOfPeer`: the GTP-U entity detects the restart of its peer as TS 23.007 says * `reportsRestartOfPeer`: the UPF sends a PFCP Node Report Request that says that the GTP-U entity named by the Remote GTP-U Peer IE restarted * `saysSessionsAreModified`: this report says that the UPF has modified the PFCP sessions of that peer * `dropsTunnelsOfPeer`: the UPF takes the F-TEIDs that the peer had allocated out of the FARs, and changes the Apply Action of these FARs to BUFF and NOCP * `acknowledgesRestartReport`: the SMF answers with a PFCP Node Report Response * `behavesAsForErrorReports`: the SMF behaves for the PFCP sessions affected as if it had received an Error Indication Report * `detectsPeerByNrf`: the NF detects with the NRF that a peer NF or NF service failed or restarted * `detectsPeerByStamp`: the NF detects the restart of a peer by the recovery time information in the messages exchanged with it * `givesStampOfBinding`: the NF gives, in HTTP signalling between NFs or, for a producer, through the NRF, a recovery timestamp for the binding entity of the highest resiliency level that it supports for the context * `ordersContextsByPolicy`: the NF restores the contexts in the order that the policy of the operator gives * `limitsLoadOnPeer`: the NF controls the load that its restoration puts on the peer * `supportsNrfDetection`: the NF supports the detection of failures and restarts with the NRF * `supportsProducerDetection`: the NF supports the detection of the restart of a producer in the signalling between NFs * `supportsConsumerDetection`: the NF supports the detection of the restart of a consumer in the signalling between NFs * `cleansUpAfterFailure`: the NF starts its restoration or clean-up actions for the NF, or NF service, that the NRF reported as suspended * `registersRecoveryTime`: the NF registers in its profile the recoveryTime of itself, or of its NF service * `registersEntityRecoveryTime`: the NF registers in its profile the recoveryTime of the NF service set, NF instance or NF set to which its contexts are bound * `updatesEntityRecoveryTime`: the NF, or the OAM for it, updates in its profile the recoveryTime of the NF service set, NF instance or NF set that restarted * `takesResourcesAsLost`: the NF considers as lost the resources that were created in the peer, or in the entity to which the recovery time belongs, before this time * `givesServiceInstanceId`: the producer gives the ID of its NF service instance in the response * `bindsToServiceInstance`: the consumer associates the resource created with the NF service instance of the producer * `putsStampInBinding`: the producer puts the recovery timestamp in the Binding Indication of its response * `bindsToEntityAndStamp`: the consumer associates the resource created with the binding entity and the recovery timestamp received * `givesLastStamp`: the producer gives its last recovery timestamp in its responses * `startsCleanUpByStamp`: the consumer starts its restoration or clean-up actions * `givesConsumerIdAndStamp`: the consumer puts its Consumer Id and its last recovery timestamp in the request * `changesConsumerId`: the consumer gives another Consumer Id than in its other requests for the same service * `hasUniqueConsumerId`: the Consumer Id is globally unique * `putsStampInCallbackBinding`: the consumer puts in its Binding Indication for callbacks the recovery timestamp of the highest binding entity that this names * `storesConsumerIdAndStamp`: the producer stores the Consumer Id and the recovery timestamp received, and associates the resource created with them * `bindsCallbackToEntity`: the producer associates the callback resource and the recovery timestamp with the highest binding entity that the Binding Indication names * `usesOtherServiceBinding`: the producer uses the binding information for other services, and its timestamp, to find out whether resources that it created in the consumer were lost * `comparesStamps`: the producer detects the restart of the consumer by a recovery timestamp newer than the one that it stored * `updatesConsumerOfResource`: the Consumer Id or the Binding Indication for callbacks of the resource is updated * `takesConsumerAsChanged`: the producer considers that another consumer handles the resource, and associates it with the new Consumer Id, or as the new Binding Indication says, and with the timestamp that belongs to it * `takesConsumerContextsAsLost`: the producer considers as lost the contexts in the consumer that belong to the resources associated with the Consumer Id, or bound to the entity, and the timestamp of before * `exposesSeveralInstances`: the NF instance exposes several instances of the same NF service * `consumerDiscoversInstances`: the consumer discovers with the NRF all the available instances of the NF service, and selects one * `scpDiscoversInstances`: the SCP is able to discover with the NRF all the available instances of the NF service, and to select one * `producerDiscoversConsumers`: the producer discovers with the NRF all the instances of the set of the consumer that can receive the notifications or callbacks, and selects one * `scpDiscoversConsumers`: the SCP is able to discover with the NRF all the instances of the set of the consumer that can receive the notifications or callbacks, and to select one * `targetScpReselects`: it is an SCP of the target PLMN that reselects the producer, or the consumer of a notification * `givesTargetScpAddress`: the SCP of the source PLMN gives the address of the SCP of the target PLMN in the request that it forwards there * `selectsByBinding`: the node supports the selection and reselection of the instance by the Binding Indication as 29.500 6.12 says * `consumerTakesAnother`: the consumer selects another instance of the same NF service in the NF instance, or in the set, and invokes the service there with the addressing parameters of this instance * `scpTakesAnother`: the SCP is able to select another instance of the same NF service in the NF instance, or in the set, and to invoke the service there with the addressing parameters of this instance * `takesAnotherInTheNf`: the consumer or the SCP takes the other service instance of the same NF instance as one that has the same resources * `givesTheSameResult`: the new service instance gives the result that the former one would have given * `namesTheTarget`: the consumer puts in the request at least one of the discovery headers for the target NF instance, NF set, NF service set, AMF region and AMF set * `describesTheTarget`: the consumer gives in discovery headers the target NF type, the service name and the S-NSSAI requested * `scpReselectsProducer`: the SCP uses what the consumer gave to discover and reselect an instance of the producer * `takesAnyExposedInstance`: the consumer or the SCP reselects any of the service instances exposed * `assumesResourcesRemain`: the consumer or the SCP assumes that the resources created in the former service instance are still valid * `producerTakesAnotherConsumer`: the producer selects another endpoint of the consumer NF instance, or another instance in its set or the backup consumer, and sends the notification or callback there with the addressing parameters of this one * `scpTakesAnotherConsumer`: the SCP is able to select another endpoint of the consumer NF instance, or another instance in its set or the backup consumer, and to send the notification or callback there with the addressing parameters of this one * `removesOldCallbackPrefix`: the prefix of the old callback URI is taken out of the notification URI * `addsNewCallbackPrefix`: the callback URI prefix of the new instance is put in the notification URI * `givesConsumerType`: the producer gives the NF type of the consumer in the discovery header for the target NF type * `givesMoreConsumerFactors`: the producer puts other discovery headers in the notification or callback request * `givesPrefixInRequestInfo`: the producer gives the callback URI prefix in 3gpp-Sbi-Request-Info * `supportsDataRestoration`: the node supports the restoration of the profiles related to the UDR * `notifiesAfterRestart`: the UDR notifies its consumers when it restarts * `usesRestorationForMigration`: the restoration of profiles is used to migrate the temporary data of subscribers to another UDR * `namesAffectedData`: the notification has one or more identifiers of the data to restore: Reset-IDs; ranges of SUPIs or GPSIs; DNNs and S-NSSAIs; UDR or UDM Group ID; PLMN ID of the UDR; the kind of data; that it is group data for any UE * `narrowsTheNotification`: the notification has some identifier that narrows the set of profiles affected as much as possible * `givesSomeIdentifier`: the notification has at least one of the identifiers of the data to restore * `supportsEveryIdentifier`: the receiver of the notification supports all the identifiers * `intersectsIdentifiers`: the profiles affected are those that fit all the identifiers of the notification together * `givesReplicationTime`: the notification has the lastReplicationTime * `givesRecoveryTime`: the notification has the recoveryTime * `givesTimeLimit`: the notification has a time-based indication, the time before which the restoration is to be done * `givesTimesInUtc`: the lastReplicationTime, recoveryTime and lastSynchronizationTime are in UTC * `spreadsTheRestoration`: the node chooses the moments of its restoration requests so that they cause no high load * `finishesInTime`: the restoration is done before the time that the indication gives * `tellsItsIdentityToUdr`: the UDR consumer gives its identity to the UDR * `givesCallbackToUdm`: the UDM consumer gives its dataRestorationCallbackUri to the UDM when it registers there * `givesProfileCallbackUri`: the dataRestorationCallbackUri given is the one in the NF profile that the consumer registered in the NRF * `givesCallbackPerUe`: the UDM consumer gives another dataRestorationCallbackUri for another UE * `notifiesConsumersOfPlmn`: the UDM notifies the UDM consumers of its PLMN at the dataRestorationCallbackUri of their NF profile * `notifiesRegisteredCallbacks`: the UDM notifies the UDM consumers at the dataRestorationCallbackUri that they gave when they registered * `restoresTemporaryData`: the consumer restores in the UDR the temporary data that the notification concerns * `givesResetId`: the UDR gives the consumer the Reset-ID that it assigned to the temporary data * `restoresInSteps`: the UDM asks first for the AMF data and, when the AMF has registered a UE again, asks the NEF for the Event Exposure data of this UE * `flagsResynchronization`: the request of the UDM consumer has udrRestartInd * `givesSynchronizationTime`: the request has the lastSynchronizationTime that the UDM consumer stored * `comparesSynchronizationTime`: the UDM compares this time with the data in the UDR, to keep the registration of the most recent consumer * `givesOldSubscriptionId`: the NEF gives the ID of its stored Event Exposure subscription in the Nudm_EE_Subscription request * `restoresOneUeAtOnce`: the consumer starts the procedure immediately * `usesAnotherUdm`: the UDM consumer sends its resynchronization requests to another UDM instance than the one that notified it * `overwritesNewerRegistration`: the UDM overwrites the profile in the UDR with that of the request * `routesToTheTargetUdr`: the traffic of the subscribers goes to the target UDR, and to the target UDM if the UDM changes too * `switchesTraffic`: the consumer sends the traffic of the subscribers to UDR or UDM instances of the new group * `asksForSwitchAlone`: the consumers are asked to switch the traffic with a rediscovery, without a resynchronization * `switchesBeforeResynchronizing`: the consumer switches the traffic before it starts to resynchronize the resources * `givesMigrationIndications`: the notification has indications for a migration: SUPI or GPSI ranges and the PLMN ID of the UDR; group data for any UE; rediscovery of the UDM or of the UDR; no resynchronization; the time limit; the data to resynchronize * `findsGroupByUser`: the consumer discovers and selects the UDM or UDR instances of the new group by the identity of the user * `forgetsOldGroup`: the consumer discards the UDM or UDR Group ID that it had in the UE context * `tellsGroupToOthers`: the AMF updates the UDM Group ID in other NFs * `tellsAmfOfNewAusf`: the AMF is informed that it has to turn to the newly allocated AUSF for a primary authentication of the UE * `discoversNewAusf`: the AMF first discovers the newly assigned AUSF of the UE * `tellsAmfPerUe`: the UDM informs the AMF UE by UE, with an AUSF rediscovery indication in Nudm_UECM_Re-AuthenticationNotification * `tellsSmfOfResynchronization`: the AMF tells the SMFs with PDU sessions of the UE that it started the resynchronization for this UE * `resynchronizesTheUe`: the SMF resynchronizes the UE at that moment * `setsPsetr`: the SMF sets the PSETR feature bit in its SupportedFeatures * `setsDlset`: the SMF sets the DLSET feature bit in its SupportedFeatures * `setsDlsetTowardsAmf`: the V-SMF or I-SMF sets the DLSET feature bit in its request or response to the AMF * `tellsAnchorSupport`: the V-SMF or I-SMF sets anchorSmfPsetrSupportInd to true in the Update SM Context Response * `findsSessionsOfFailedSmf`: the node retrieves all the PDU sessions associated with the SMF that failed * `hSmfKeepsSession`: the H-SMF keeps the PDU session * `hSmfReselects`: the H-SMF reselects another V-SMF service instance, for example when it has a request to send * `hSmfDeletesSession`: the H-SMF deletes the PDU session, locally if it supports PSETR * `amfKeepsSession`: the AMF keeps the PDU session * `amfReselects`: the AMF reselects another V-SMF service instance, for example when it has a request to send * `amfReselectsToDelete`: the AMF reselects another V-SMF service instance to have it delete the PDU session towards the UE and the UPF * `amfReleasesSession`: the AMF releases the PDU session locally, tells the UE of its release, or both * `vSmfKeepsSession`: the V-SMF keeps the PDU session * `vSmfReselects`: the V-SMF reselects another H-SMF service instance, for example when it has a request to send * `vSmfReleasesSession`: the V-SMF releases the PDU session towards the AMF and the UE * `asksUeToReactivate`: the V-SMF asks the UE to reactivate the PDU session * `sendsPwsFailure`: the NG-RAN sends a PWS Failure Indication for these cells * `deletesWarnings`: the NG-RAN deletes all its warning message data * `sendsPwsRestart`: the NG-RAN sends a PWS Restart Indication with its identity, the identities of the cells, and the TAIs and Emergency Area IDs with which these are configured * `sendsRestartByTwoAmfs`: the NG-RAN sends the PWS Restart Indication by two AMFs of the AMF Region * `forwardsToAllCbcs`: the AMF forwards the PWS Restart Indication to all its CBCs * `takesServiceAsRestarted`: the CBC considers the warning message service in the cells as operational, with no warning message broadcast * `resendsWarnings`: the CBC sends the warning message data for these cells to the NG-RAN again, with the same message identifier and serial number * `namesRanInWarning`: the CBC gives the identity of the NG-RAN that it received, in the Write-Replace-Warning-Request over SBc or in the globalRanNodeList of the NonUeN2MessageTransfer over N50 * `limitsAreaToReload`: the CBC sets the warning area list to the cells to reload that matter for the warning message * `changesNumberOfBroadcasts`: the CBC updates the number of broadcasts requested * `actsOnRestartIndication`: the CBC acts on the PWS Restart Indication for the cell * `detectsPartnerFailure`: the node detects the failure of the AMF or TSCTSF instance, with or without restart, by the procedures of 6.2 and 6.3 * `deletesTssSubscriptions`: the NG-RAN deletes the subscriptions for TSS reporting that the AMF had created before its failure * `subscribesThroughAnAmf`: the TSCTSF subscribes to the TSS reporting again, with Namf_NonUeN2InfoSubscribe and Namf_NonUeN2MessageTransfer, by the AMF that restarted or another AMF that serves the area * `tellsRanFailureToTsctsf`: the AMF sends the TSCTSFs that subscribed to the TSS reporting an Namf_NonUeN2InfoNotify whose tssInfo has the NG-RAN node ID and, in ngranFailureInfo, whether the NG-RAN failed with or without restart * `logsRanFailure`: the TSCTSF logs the failure of the NG-RAN * `expectsNoMoreTss`: the TSCTSF considers that no more TSS information comes from the NG-RAN * `subscribesAtTheRan`: the TSCTSF subscribes to the TSS reporting of the NG-RAN again with Namf_NonUeN2MessageTransfer * `subscribesAtTheAmf`: the TSCTSF sends for this an Namf_NonUeN2InfoSubscribe * `supportsTsctsfRestoration`: the AMF supports the restoration after a failure of a TSCTSF * `dropsTsctsfSubscription`: the AMF deletes locally the subscription of the TSCTSF for non-UE specific N2 information, and forwards no more reports to it * `stopsTssReporting`: the AMF sends the NG-RAN from which it gets a report for the TSCTSF an NGAP Timing Synchronization Status Request with the Routing ID of the TSCTSF, to stop the reporting * `supportsMbUpfRestoration`: the node supports the restoration of MBS sessions after a failure of the MB-UPF * `reusesOldMulticastAddress`: soon after its restart, the MB-UPF gives an N3mb or N19mb LL SSM address that it used before to something else than the MBS session that had it * `reusesOldIngressAddress`: soon after its restart, the MB-UPF gives an N6mb or Nmb9 ingress tunnel address that it used before to something else than the MBS session that had it * `startsRestoringMbs`: the MB-SMF begins to restore the PFCP sessions of the MBS sessions affected right away * `givesMbsRestorationIndication`: the PFCP Session Establishment Request has the MBS Restoration Indication * `givesOldMulticastAddress`: the request has the N3mb or N19mb LL SSM address and the C-TEID that the MBS session used before * `givesOldIngressAddress`: the request has, in the Local Ingress Tunnel IE for the downlink PDRs, the N6mb or Nmb9 ingress tunnel address that the MBS session used before * `asksNewMulticastByFlag`: the request has the PLLSSM flag set * `asksNewIngressByChoose`: the Local Ingress Tunnel IE of the request has the CHOOSE bit set * `goesOnAsWithoutRestart`: the MB-SMF goes on as for a failure of the MB-UPF without restart, with the same MB-UPF or another one * `restoresAtAnotherMbUpf`: the MB-SMF selects another MB-UPF and restores there the PFCP sessions of the MBS sessions * `asksToJoinTheSource`: the MB-SMF asks the new MB-UPF to join the multicast tree towards the SSM address that the AF, AS or MBSTF had given * `asksNewIngressAddress`: the MB-SMF asks the new MB-UPF to allocate an N6mb or Nmb9 ingress tunnel address * `asksNewMulticastAddress`: the MB-SMF asks the new MB-UPF to allocate an N3mb or N19mb LL SSM address and C-TEID * `asksToSendToEndpoints`: the MB-SMF asks the new MB-UPF to send the data to the DL F-TEID of each N3mb or N19mb endpoint that expects them * `tellsAmfsMulticastSession`: the MB-SMF sends the AMFs that handle the session an Namf_MBSCommunication_N2MessageTransfer with a Multicast Session Update Request that has the new N3mb LL SSM address and C-TEID * `tellsAmfsBroadcastSession`: the MB-SMF sends the AMFs that handle the session an Namf_MBSBroadcast_ContextUpdate with a Broadcast Session Modification Request that has the new N3mb LL SSM address and C-TEID * `passesAddressToRan`: the AMF forwards the new address and C-TEID to the NG-RAN nodes that handle the MBS session * `ranChangesMulticastGroup`: the NG-RAN joins the new multicast transport address and leaves the previous one * `tellsSmfNewAddress`: the MB-SMF sends the SMF that handles the session an Nmbsmf_MBSSession_ContextStatusNotify with the event MULT_TRANS_ADD_CHANGE and the new N19mb LL SSM address and C-TEID * `tellsUpfNewAddress`: the SMF gives the UPF that ends the N19mb tunnel the new LL SSM address and C-TEID * `upfChangesMulticastGroup`: the UPF joins the new multicast transport address and leaves the previous one * `tellsSourceNewIngress`: the MB-SMF sends the AF, NEF or MBSF an Nmbsmf_MBSSession_StatusNotify with the event Ingress Tunnel Address Change and the new N6mb or Nmb9 ingress tunnel address * `sendsToNewIngress`: the AF or MBSF starts to send the MBS data to the new ingress tunnel address * `supportsRanRestoration`: the node supports the restoration of MBS sessions after a failure of the NG-RAN * `restoresBroadcastByAmf`: the AMF restores the broadcast MBS session in the NG-RAN with the last N2 container stored * `restoresBroadcastByMbSmf`: the MB-SMF restores the broadcast MBS session in the NG-RAN * `givesSharedTunnel`: the NG-RAN gives in its response a DL F-TEID that other NG-RAN nodes signalled before * `switchesDistribution`: after the response of the restarted NG-RAN, the MB-SMF modifies the PFCP session in the MB-UPF to send to the DL F-TEID received and no longer to the earlier one * `tellsRanEventToMbSmf`: the AMF sends the MB-SMF, for each MBS session affected, an Namf_MBSBroadcast_ContextStatusNotify with the MBS Session ID, the NG-RAN ID and the event * `removesRanTunnel`: the MB-SMF modifies the PFCP sessions affected to remove the DL F-TEID of the NG-RAN * `restartsBroadcastInRan`: the MB-SMF sends the AMF an Namf_MBSBroadcast_ContextUpdate with the MBS Session Setup or Modification Request Transfer and the NG-RAN ID, to start the MBS session in the NG-RAN * `provisionsNewRanTunnel`: the MB-SMF modifies the PFCP session to provision the new DL F-TEID of the NG-RAN * `namesSeveralRans`: this request has the IDs of several NG-RAN nodes * `anotherAmfTakesOver`: another AMF of the set is selected, by its implementation, and tells the MB-SMF with Namf_MBSBroadcast_ContextStatusNotify that it now serves the broadcast MBS session, with or without a new binding indication * `mbSmfReselectsAmf`: the MB-SMF selects another AMF of the set and sends it an Namf_MBSBroadcast_ContextUpdate that says that no NGAP message is needed, only the storage of the container * `skipsNgapSignalling`: the AMF sends no NGAP message to the NG-RANs of the service area * `skipsTunnelRemoval`: the MB-SMF leaves the DL F-TEID of the failed NG-RAN in the PFCP sessions * `reportsRanFailureToSmf`: the UPF reports to the SMF that the NG-RAN failed * `reportsRanFailureToMbSmf`: the MB-UPF reports to the MB-SMF that the NG-RAN failed * `waitsForServiceRequests`: the SMF waits until the UEs that joined the MBS sessions request the service, and then restores the MBS session in the NG-RAN * `findsAffectedUes`: the SMF works out which UEs joined the MBS sessions affected, to restore the service for them * `replacesRanTunnel`: the MB-SMF replaces in the MB-UPF the DL F-TEID that the NG-RAN had for the MBS session with the one of the Distribution Setup Request * `sendsRequestWithRanList`: the MB-SMF sends the AMFs its requests to activate, deactivate or update the multicast MBS session, with the list of the NG-RAN node IDs that established the shared delivery * `addsRansOfFailedAmf`: the MB-SMF puts at once in its request to an AMF the NG-RAN nodes that had established shared delivery by the AMF that failed * `forgetsFailedRan`: the MB-SMF removes the NG-RAN node from its MBS session context * `givesNotificationUri`: the request of the MB-SMF has a notification URI * `notifiesDeliveryFailure`: the AMF sends an Namf_MBSCommunication_Notify about the failure to the notification URI received * `supportsPathRestoration`: the node supports the restoration of MBS sessions after a failure of the N3mb path * `modifiesBroadcastForPath`: the MB-SMF starts the Broadcast Session Modification towards the NG-RAN affected, with an N3mb path failure indication * `updatesMulticastForPath`: the MB-SMF starts the Multicast Session Update towards the NG-RAN affected, with an N3mb path failure indication * `takesDataOfOther5gc`: the NG-RAN switches to the N3mb data of another 5GC * `givesNewRanTunnel`: the NG-RAN allocates a new DL F-TEID for the N3mb data of the MB-UPF and gives it",
+  "from": [
+   "23.527 4",
+   "23.527 5",
+   "23.527 6",
+   "23.527 7",
+   "23.527 8",
+   "23.527 9"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 9,
+  "rules": 161
+ },
+ "FiveG.UserPlane.RestoringDeed.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 592,
+  "rules": 161
+ },
  "FiveG.UserPlane.addressMayComeFromSeveralPlaces.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205380,6 +205478,213 @@
   "line": 306,
   "rules": 1
  },
+ "FiveG.UserPlane.amfActsOnTheTransfer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfAnswerFitsTheUeState.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfFindsTheNewAusf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 351,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfHandlesAFailedVSmf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfLearnsTheNewAusf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 336,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfMayEndTheSession.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfMayPassTheGroupOn.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 321,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfMayStopTssReporting.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfMayTellTheSmf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 381,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfReportsRanEvents.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfShouldReselect.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.amfSubscriptionStillExists.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.anChoosesTheRepair.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.anReleasesAfterUpfError.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 126,
+  "rules": 1
+ },
+ "FiveG.UserPlane.anShouldSayWhy.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.anchorMayBeNamed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.annexConducts": {
+  "doc": "The acts of this vocabulary about one of `deeds`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 457,
+  "rules": 42
+ },
+ "FiveG.UserPlane.annexSays": {
+  "doc": "The event in which `node` tells that it did, or did not do, `d` while the circumstances `k` held.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 455,
+  "rules": 0
+ },
+ "FiveG.UserPlane.annexWords": {
+  "doc": "The words of the acts of this vocabulary.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/AnnexEvents.lean",
+  "line": 453,
+  "rules": 42
+ },
+ "FiveG.UserPlane.anyDataLinkMayBeUsed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/DataLink.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.anyInstanceMayBeTaken.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 186,
+  "rules": 1
+ },
+ "FiveG.UserPlane.askedSessionsAreRetained.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 291,
+  "rules": 1
+ },
+ "FiveG.UserPlane.associationIsSetUpAgain.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 201,
+  "rules": 1
+ },
  "FiveG.UserPlane.associationOptions.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205407,6 +205712,15 @@
   "line": 66,
   "rules": 1
  },
+ "FiveG.UserPlane.ausfMayBeToldPerUe.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 366,
+  "rules": 1
+ },
  "FiveG.UserPlane.autoconfigurationIsSupported.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205414,6 +205728,15 @@
   "type": false,
   "file": "FiveG/UserPlane/Addresses.lean",
   "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.bindingSelectionIsSupported.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 66,
   "rules": 1
  },
  "FiveG.UserPlane.broadcastDoesNotLoop.table": {
@@ -205434,6 +205757,15 @@
   "line": 66,
   "rules": 1
  },
+ "FiveG.UserPlane.broadcastMayGetAnotherAmf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
  "FiveG.UserPlane.broadcastRulesAreGiven.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205441,6 +205773,60 @@
   "type": false,
   "file": "FiveG/UserPlane/VnGroups.lean",
   "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.callbackIsThatOfTheProfile.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.callbackPrefixFollowsTheConsumer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 246,
+  "rules": 1
+ },
+ "FiveG.UserPlane.callbackStampMayBeGiven.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 186,
+  "rules": 1
+ },
+ "FiveG.UserPlane.candidatesAreChosen.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.cbcIgnoresDuplicates.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.cbcReloadsWarnings.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 51,
   "rules": 1
  },
  "FiveG.UserPlane.chargingIsPausedAndResumed.table": {
@@ -205452,6 +205838,24 @@
   "line": 111,
   "rules": 1
  },
+ "FiveG.UserPlane.choiceIsForSplitSessions.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.combinedFunctionSelectsACouple.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 126,
+  "rules": 1
+ },
  "FiveG.UserPlane.conducts": {
   "doc": "The acts of the vocabulary with these words that are about one of `deeds`, each with the number of its event.",
   "from": [],
@@ -205459,7 +205863,7 @@
   "type": false,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 55,
-  "rules": 112
+  "rules": 315
  },
  "FiveG.UserPlane.consumerElseGoesThroughSmf.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
@@ -205468,6 +205872,51 @@
   "type": false,
   "file": "FiveG/UserPlane/Exposure.lean",
   "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.consumerIdDoesNotChange.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.consumerIdentifiesItself.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.consumerIsRemembered.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 201,
+  "rules": 1
+ },
+ "FiveG.UserPlane.consumerMayTakeAnotherInstance.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.consumerRestartMayBeSeen.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 216,
   "rules": 1
  },
  "FiveG.UserPlane.consumerShouldSubscribeDirectly.table": {
@@ -205479,6 +205928,105 @@
   "line": 21,
   "rules": 1
  },
+ "FiveG.UserPlane.consumersMayAnnounceThemselves.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 126,
+  "rules": 1
+ },
+ "FiveG.UserPlane.consumersMayRestore.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 186,
+  "rules": 1
+ },
+ "FiveG.UserPlane.coupleIsNotSelectedByParts.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.cpAndUpFitTogether.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.cpFunctionsAreSelected.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.cpSelectsItsUpFunction.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.createdItemsAreNotGiven.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.csidsAreManaged.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 411,
+  "rules": 1
+ },
+ "FiveG.UserPlane.dataLinkCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/DataLinkSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.dataLinkFitsTheUpperLayer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/DataLink.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.dataRestorationIsOptional.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
  "FiveG.UserPlane.delegationIsAggregatedAndExcluded.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205488,12 +206036,39 @@
   "line": 486,
   "rules": 1
  },
+ "FiveG.UserPlane.deliveryFailuresAreNotified.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 201,
+  "rules": 1
+ },
  "FiveG.UserPlane.dhcpv6MayBeSupported.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
   "also": [],
   "type": false,
   "file": "FiveG/UserPlane/Addresses.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.dnaiIsForTheAnchor.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciples.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.dnsGivesTheCandidates.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
   "line": 156,
   "rules": 1
  },
@@ -205506,6 +206081,24 @@
   "line": 381,
   "rules": 1
  },
+ "FiveG.UserPlane.entityRecoveryTimeIsUpdated.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.errorIndicationsAreReported.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
  "FiveG.UserPlane.establishmentShouldNameTheSlice.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205513,6 +206106,15 @@
   "type": false,
   "file": "FiveG/UserPlane/N4Procedures.lean",
   "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.excludedSessionsDoNotMove.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 321,
   "rules": 1
  },
  "FiveG.UserPlane.expiredPacketsStay.table": {
@@ -205542,6 +206144,24 @@
   "line": 6,
   "rules": 1
  },
+ "FiveG.UserPlane.failedNodeMayLoseContexts.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.failedRansAreForgotten.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 186,
+  "rules": 1
+ },
  "FiveG.UserPlane.farAdviceIsFollowed.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205567,6 +206187,24 @@
   "type": false,
   "file": "FiveG/UserPlane/N4Parameters.lean",
   "line": 126,
+  "rules": 1
+ },
+ "FiveG.UserPlane.forwardingErrorsKeepTheSession.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.forwardingErrorsMayBeIgnored.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 156,
   "rules": 1
  },
  "FiveG.UserPlane.framesDoNotGoBack.table": {
@@ -205605,6 +206243,33 @@
   "line": 21,
   "rules": 1
  },
+ "FiveG.UserPlane.groupsMayBeFormed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 471,
+  "rules": 1
+ },
+ "FiveG.UserPlane.hSmfHandlesAFailedVSmf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.hSmfShouldReselect.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 51,
+  "rules": 1
+ },
  "FiveG.UserPlane.headerEventsNeedReporting.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205623,6 +206288,105 @@
   "line": 66,
   "rules": 1
  },
+ "FiveG.UserPlane.heartbeatsDetectFailures.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.homeRoutedRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.iSmfAnswersForTheUpfs.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.iSmfCompletesTheRules.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.iSmfEndsTheMove.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.iSmfEstablishesTheUpfs.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.iSmfMayReportInUpdates.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.iSmfSetsTheForwardingUp.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.iSmfTranslatesTheRules.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciples.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.identifiersAreUnderstood.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.idsAndPrecedencesAreShared.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciples.lean",
+  "line": 51,
+  "rules": 1
+ },
  "FiveG.UserPlane.inactivityStopsTimeMeasurement.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205630,6 +206394,24 @@
   "type": false,
   "file": "FiveG/UserPlane/N4Parameters.lean",
   "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.incapableCandidatesAreLeftOut.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.instancesMayBeSelected.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 6,
   "rules": 1
  },
  "FiveG.UserPlane.intermediateUpfMayChange.table": {
@@ -205657,6 +206439,24 @@
   "type": false,
   "file": "FiveG/UserPlane/Paths.lean",
   "line": 261,
+  "rules": 1
+ },
+ "FiveG.UserPlane.itsResourcesMayBeGone.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 201,
+  "rules": 1
+ },
+ "FiveG.UserPlane.loadShouldCountBothPlanes.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 51,
   "rules": 1
  },
  "FiveG.UserPlane.localPfdsAreNotRetrieved.table": {
@@ -205713,6 +206513,150 @@
   "line": 36,
   "rules": 1
  },
+ "FiveG.UserPlane.mbSmfMayRestore.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.mbSmfRestartsBroadcast.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.mbSmfWaitsForTheSet.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.mbUpfShouldNotReuseAtOnce.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.mbsAccessRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.mbsAccessRestorationCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestorationSubjects.lean",
+  "line": 37,
+  "rules": 0
+ },
+ "FiveG.UserPlane.mbsRestorationAsksNoNewAddress.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.mbsRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.mbsRestorationIsOptional.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.mbsRestorationKeepsAddresses.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.migratedTrafficIsSwitched.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 291,
+  "rules": 1
+ },
+ "FiveG.UserPlane.moveRequestSaysWhatItIs.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 366,
+  "rules": 1
+ },
+ "FiveG.UserPlane.n16aCarriesNothingElse.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciples.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.n16aCarriesSessionMessages.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciples.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.n16aUsesMultipart.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciples.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.n3mbPathMayBeRepaired.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 216,
+  "rules": 1
+ },
  "FiveG.UserPlane.n4Conducts": {
   "doc": "The acts of this vocabulary about one of `deeds`.",
   "from": [],
@@ -205740,6 +206684,15 @@
   "line": 56,
   "rules": 0
  },
+ "FiveG.UserPlane.n4PathFailureIsANodeFailure.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 381,
+  "rules": 1
+ },
  "FiveG.UserPlane.n4ProceduresCourse1": {
   "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
   "from": [],
@@ -205747,6 +206700,33 @@
   "type": false,
   "file": "FiveG/UserPlane/N4ProceduresSubjects.lean",
   "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.n4RestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4RestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.n4RestorationCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4RestorationSubjects.lean",
+  "line": 34,
+  "rules": 0
+ },
+ "FiveG.UserPlane.n4RestorationCourse3": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4RestorationSubjects.lean",
+  "line": 73,
   "rules": 0
  },
  "FiveG.UserPlane.n4Says": {
@@ -205776,6 +206756,69 @@
   "line": 186,
   "rules": 1
  },
+ "FiveG.UserPlane.newInstanceAnswersAlike.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 126,
+  "rules": 1
+ },
+ "FiveG.UserPlane.newMbUpfAddressIsUsed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.newMbUpfIsMadeKnown.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.newMbUpfIsSetUp.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.newTunnelReplacesTheOld.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.newestDataHaveNoTime.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 246,
+  "rules": 1
+ },
+ "FiveG.UserPlane.noErrorIndicationSoonAfterRestart.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 66,
+  "rules": 1
+ },
  "FiveG.UserPlane.noIdentifierForNewAnchor.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205785,6 +206828,159 @@
   "line": 426,
   "rules": 1
  },
+ "FiveG.UserPlane.notificationMayDescribeTheLoss.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.notificationShouldBeNarrow.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.offloadPrinciplesCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadPrinciplesSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.offloadRelocationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.offloadRulesCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRulesSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.offloadRulesCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRulesSubjects.lean",
+  "line": 73,
+  "rules": 0
+ },
+ "FiveG.UserPlane.oldAddressesAreNotReusedAtOnce.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.oldResourceIsGivenBack.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.oldUpfsStayForTheForwarding.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.olderRegistrationDoesNotWin.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 261,
+  "rules": 1
+ },
+ "FiveG.UserPlane.oneCallbackForTheInstance.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.oneFqCsidWithOneCsid.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 426,
+  "rules": 1
+ },
+ "FiveG.UserPlane.oneSgwCPerUser.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.oneUeShouldBeRestoredAtOnce.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 276,
+  "rules": 1
+ },
+ "FiveG.UserPlane.otherDataAreNotRestored.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 201,
+  "rules": 1
+ },
+ "FiveG.UserPlane.otherPlmnsNeedAnIdentifier.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.otherTsctsfKeepsTheReporting.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
  "FiveG.UserPlane.packsInTwo": {
   "doc": "An enumeration of up to 65,536 values, written in two octets as the place of the value in the list of all; `d` for a place that does not exist.",
   "from": [],
@@ -205792,7 +206988,61 @@
   "type": false,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 12,
-  "rules": 112
+  "rules": 315
+ },
+ "FiveG.UserPlane.partialFailureHandlingIsOptional.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 396,
+  "rules": 1
+ },
+ "FiveG.UserPlane.partialFailureIsReported.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 441,
+  "rules": 1
+ },
+ "FiveG.UserPlane.pathChangesShouldReachOam.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 231,
+  "rules": 1
+ },
+ "FiveG.UserPlane.pathFailureMayBeProbed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.pathRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.pathRestorationCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestorationSubjects.lean",
+  "line": 46,
+  "rules": 0
  },
  "FiveG.UserPlane.pathsCourse1": {
   "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
@@ -205864,6 +207114,15 @@
   "type": false,
   "file": "FiveG/UserPlane/N4Parameters.lean",
   "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.peerFailureMayBeDetected.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 6,
   "rules": 1
  },
  "FiveG.UserPlane.pfdAnalyticsMayBeUsed.table": {
@@ -205938,6 +207197,78 @@
   "line": 126,
   "rules": 1
  },
+ "FiveG.UserPlane.producerIsBound.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 126,
+  "rules": 1
+ },
+ "FiveG.UserPlane.producerMayGiveItsStamp.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.producerMayTakeAnotherConsumer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 216,
+  "rules": 1
+ },
+ "FiveG.UserPlane.profileRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.profileRestorationCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestorationSubjects.lean",
+  "line": 39,
+  "rules": 0
+ },
+ "FiveG.UserPlane.profileRestorationCourse3": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestorationSubjects.lean",
+  "line": 68,
+  "rules": 0
+ },
+ "FiveG.UserPlane.pwsRestartReachesEveryCbc.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.pwsRestartShouldGoTwice.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
  "FiveG.UserPlane.qerFieldsAreBounded.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205974,6 +207305,69 @@
   "line": 111,
   "rules": 1
  },
+ "FiveG.UserPlane.ranFailureReachesTheTsctsf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.ranForgetsTssSubscriptions.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.ranReportsPwsTrouble.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.reachablePeerIsNotCleanedUp.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.reactiveAnswerFitsTheCheck.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 231,
+  "rules": 1
+ },
+ "FiveG.UserPlane.reactiveRestorationFollowsTraffic.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 216,
+  "rules": 1
+ },
+ "FiveG.UserPlane.recoveryTimeMayBeRegistered.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
  "FiveG.UserPlane.redirectionIsArranged.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -205992,6 +207386,33 @@
   "line": 156,
   "rules": 1
  },
+ "FiveG.UserPlane.releaseGivesTheLastUsage.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.reloadMayChangeTheNumber.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.reloadShouldNameTheCells.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestoration.lean",
+  "line": 81,
+  "rules": 1
+ },
  "FiveG.UserPlane.remainingDataMayBeSent.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206000,6 +207421,294 @@
   "file": "FiveG/UserPlane/Exposure.lean",
   "line": 66,
   "rules": 1
+ },
+ "FiveG.UserPlane.requestsMayNameTheRans.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.reselectionCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ReselectionSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.reselectionCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ReselectionSubjects.lean",
+  "line": 34,
+  "rules": 0
+ },
+ "FiveG.UserPlane.resourcesMayBeTakenAsLost.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restartIsToldInHeartbeats.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restartOfAPeerIsReported.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 306,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restartReportNeedsSupport.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 321,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restartReportingIsOptional.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 291,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restartShouldBeNotified.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restartTimeMayBeSignalled.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restorationCauseOnlyWithoutResource.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 186,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restorationIsIndicated.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restorationShouldBeOrdered.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restorationShouldSpareThePeer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restorationTimesAreUtc.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.restoringConducts": {
+  "doc": "The acts of this vocabulary about one of `deeds`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 1145,
+  "rules": 161
+ },
+ "FiveG.UserPlane.restoringSays": {
+  "doc": "The event in which `node` tells that it did, or did not do, `d` while the circumstances `k` held.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 1143,
+  "rules": 0
+ },
+ "FiveG.UserPlane.restoringWords": {
+  "doc": "The words of the acts of this vocabulary.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/RestoringEvents.lean",
+  "line": 1141,
+  "rules": 161
+ },
+ "FiveG.UserPlane.resynchronizationIsFlagged.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 216,
+  "rules": 1
+ },
+ "FiveG.UserPlane.retentionIsAsked.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 276,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sameNfNeedsStorageAndVersion.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpCanSelectInstances.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpCanTakeAnotherConsumer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 231,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpCanTakeAnotherInstance.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpMayKnowMoreOfTheConsumer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 276,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpReceivesTheTarget.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpReselectsAUnreachableProducer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpShouldKnowTheConsumer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 261,
+  "rules": 1
+ },
+ "FiveG.UserPlane.scpShouldReceiveTheService.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 156,
+  "rules": 1
+ },
+ "FiveG.UserPlane.selectionOptions.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelection.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.serviceRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestorationSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.serviceRestorationCourse2": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestorationSubjects.lean",
+  "line": 41,
+  "rules": 0
  },
  "FiveG.UserPlane.sessionEventsAreReported.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
@@ -206028,6 +207737,15 @@
   "line": 36,
   "rules": 1
  },
+ "FiveG.UserPlane.sessionRestorationMayStart.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 126,
+  "rules": 1
+ },
  "FiveG.UserPlane.sessionsAreTunnelled.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206035,6 +207753,69 @@
   "type": false,
   "file": "FiveG/UserPlane/Paths.lean",
   "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sessionsMoveWithinTheSet.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 306,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sessionsOfALostSmfAreDeleted.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 261,
+  "rules": 1
+ },
+ "FiveG.UserPlane.setDeletionNeedsASupportingPeer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 456,
+  "rules": 1
+ },
+ "FiveG.UserPlane.severalRansMayBeNamed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 66,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sharedTunnelIsNotSwitched.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sharedTunnelMayBeGiven.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sharedTunnelMayStay.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 111,
   "rules": 1
  },
  "FiveG.UserPlane.shorterPrefixMayBeDelegated.table": {
@@ -206062,6 +207843,15 @@
   "type": false,
   "file": "FiveG/UserPlane/Addresses.lean",
   "line": 351,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfAsksForTheForwarding.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 36,
   "rules": 1
  },
  "FiveG.UserPlane.smfAsksForTunnelInfo.table": {
@@ -206100,6 +207890,51 @@
   "line": 126,
   "rules": 1
  },
+ "FiveG.UserPlane.smfChoosesForAFailedPath.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 246,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfClaimsNoMore.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfCompletesTheRelease.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 186,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfEndsAFailedPath.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 261,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfErrorIndicationPassesThrough.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 246,
+  "rules": 1
+ },
  "FiveG.UserPlane.smfFollowsTheAllocator.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206107,6 +207942,15 @@
   "type": false,
   "file": "FiveG/UserPlane/Addresses.lean",
   "line": 321,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfFollowsTheChanges.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 126,
   "rules": 1
  },
  "FiveG.UserPlane.smfGivesFlowPolicing.table": {
@@ -206118,6 +207962,24 @@
   "line": 96,
   "rules": 1
  },
+ "FiveG.UserPlane.smfHandlesErrorOfAn.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfHandlesErrorOfUpf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 216,
+  "rules": 1
+ },
  "FiveG.UserPlane.smfHandlesUsageReporting.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206125,6 +207987,42 @@
   "type": false,
   "file": "FiveG/UserPlane/UsageAndPolicy.lean",
   "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfInstructsBothUpfs.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfLeavesForwardingTunnelsOut.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfLeavesTheTunnelsOut.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfMayAskAndUpdate.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 141,
   "rules": 1
  },
  "FiveG.UserPlane.smfMayAskMacForwarding.table": {
@@ -206163,6 +208061,24 @@
   "line": 336,
   "rules": 1
  },
+ "FiveG.UserPlane.smfMayRestoreAfterAnRelease.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 186,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfMayRestoreMulticast.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 141,
+  "rules": 1
+ },
  "FiveG.UserPlane.smfMaySteerByDetection.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206181,6 +208097,42 @@
   "line": 216,
   "rules": 1
  },
+ "FiveG.UserPlane.smfMovesBothUpfs.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfOfASetKeepsItsStartTime.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfRestoresOnlyItsUpfs.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 201,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfResynchronizesThen.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 396,
+  "rules": 1
+ },
  "FiveG.UserPlane.smfServesDhcpAndInformsPcf.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206188,6 +208140,15 @@
   "type": false,
   "file": "FiveG/UserPlane/Addresses.lean",
   "line": 216,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfSetMayPrepareAndSteer.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 336,
   "rules": 1
  },
  "FiveG.UserPlane.smfShapesHeaderHandling.table": {
@@ -206199,6 +208160,15 @@
   "line": 231,
   "rules": 1
  },
+ "FiveG.UserPlane.smfShouldNotReuseFteidsAtOnce.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 51,
+  "rules": 1
+ },
  "FiveG.UserPlane.smfStartsBuffering.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206206,6 +208176,42 @@
   "type": false,
   "file": "FiveG/UserPlane/Paths.lean",
   "line": 171,
+  "rules": 1
+ },
+ "FiveG.UserPlane.smfTellsWhatCanBeRestored.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sourceISmfForwards.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 126,
+  "rules": 1
+ },
+ "FiveG.UserPlane.sourceMayReuseItsTunnel.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.UserPlane.splitSessionLeavesAChoice.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 51,
   "rules": 1
  },
  "FiveG.UserPlane.srrOptions.table": {
@@ -206226,6 +208232,33 @@
   "line": 231,
   "rules": 1
  },
+ "FiveG.UserPlane.suspendedPeerMayBeCleanedUp.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ServiceRestoration.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.switchAloneIsRequested.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 306,
+  "rules": 1
+ },
+ "FiveG.UserPlane.synchronizationTimeMayBeGiven.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 231,
+  "rules": 1
+ },
  "FiveG.UserPlane.tablesApart": {
   "doc": "No line of one table can concern the same act as a line of the other.",
   "from": [],
@@ -206233,6 +208266,69 @@
   "type": false,
   "file": "FiveG/UserPlane/Conduct.lean",
   "line": 35,
+  "rules": 0
+ },
+ "FiveG.UserPlane.targetISmfForwards.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.targetMayBeAskedToForward.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRelocation.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.UserPlane.targetPlmnShouldReselect.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.targetScpIsNamed.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/Reselection.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.UserPlane.timeLimitIsKept.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.timingPartnersMayBeWatched.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 6,
+  "rules": 1
+ },
+ "FiveG.UserPlane.timingRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestorationSubjects.lean",
+  "line": 6,
   "rules": 0
  },
  "FiveG.UserPlane.told": {
@@ -206269,6 +208365,24 @@
   "type": false,
   "file": "FiveG/UserPlane/UsageAndPolicy.lean",
   "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.tsctsfShouldSubscribeAgain.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/TimingRestoration.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.UserPlane.udmMayPassTheNotificationOn.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/ProfileRestoration.lean",
+  "line": 171,
   "rules": 1
  },
  "FiveG.UserPlane.ueAvoidsItsIdentities.table": {
@@ -206370,6 +208484,33 @@
   "line": 51,
   "rules": 1
  },
+ "FiveG.UserPlane.unlimitedKeepingIsForAnPaths.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/PathRestoration.lean",
+  "line": 276,
+  "rules": 1
+ },
+ "FiveG.UserPlane.unmatchedPduIsDiscarded.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 81,
+  "rules": 1
+ },
+ "FiveG.UserPlane.upSelectionCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/UpSelectionSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
  "FiveG.UserPlane.upfBuildsEndMarkersOnRequest.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206397,6 +208538,15 @@
   "line": 276,
   "rules": 1
  },
+ "FiveG.UserPlane.upfIdentityMayBePassedOn.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/OffloadRules.lean",
+  "line": 96,
+  "rules": 1
+ },
  "FiveG.UserPlane.upfManagesTunnelSpace.table": {
   "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
   "from": [],
@@ -206404,6 +208554,15 @@
   "type": false,
   "file": "FiveG/UserPlane/Paths.lean",
   "line": 21,
+  "rules": 1
+ },
+ "FiveG.UserPlane.upfMayChooseWhenToMove.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/N4Restoration.lean",
+  "line": 351,
   "rules": 1
  },
  "FiveG.UserPlane.upfMayGiveDnsAndNat.table": {
@@ -206440,6 +208599,15 @@
   "type": false,
   "file": "FiveG/UserPlane/Paths.lean",
   "line": 201,
+  "rules": 1
+ },
+ "FiveG.UserPlane.upfReportsRanFailure.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/MbsAccessRestoration.lean",
+  "line": 126,
   "rules": 1
  },
  "FiveG.UserPlane.upfShouldAnswerResolution.table": {
@@ -206514,12 +208682,39 @@
   "line": 231,
   "rules": 1
  },
+ "FiveG.UserPlane.vSmfHandlesAFailedHSmf.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 111,
+  "rules": 1
+ },
+ "FiveG.UserPlane.vSmfMayReselectOrRelease.table": {
+  "doc": "The deeds of the rule below, each with the circumstances that must hold and those that must be missing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/HomeRoutedRestoration.lean",
+  "line": 126,
+  "rules": 1
+ },
  "FiveG.UserPlane.vnGroupsCourse1": {
   "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
   "from": [],
   "also": [],
   "type": false,
   "file": "FiveG/UserPlane/VnGroupsSubjects.lean",
+  "line": 6,
+  "rules": 0
+ },
+ "FiveG.UserPlane.warningRestorationCourse1": {
+  "doc": "Each rule of the subject below meets each of its cases once, and is followed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/UserPlane/WarningRestorationSubjects.lean",
   "line": 6,
   "rules": 0
  },
