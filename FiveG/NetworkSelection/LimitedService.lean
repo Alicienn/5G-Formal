@@ -62,9 +62,9 @@ abbrev campsOnAcceptableInLimited : Rule (IdleDeed [acceptableCellSearch]) where
   broken_ok := by decide +kernel
 def campsOnAcceptableInLimited.watch : Watch campsOnAcceptableInLimited where read := occasions [acceptableCellSearch]
 
-/-- In limited service state with a valid SIM, and for item l, the phone searches for available and allowable PLMNs in the manner of 4.4.3.1 and, when indicated in the SIM, also of 4.4.3.4. For items a, c, d and f, a phone in SNPN access operation mode with a valid entry in the "list of subscriber data" searches for available and allowable SNPNs in the manner of 4.9.3.1. Not judged: a phone that performs ProSe, V2X or A2X communication on the PLMN selected for it, which 3.1B to 3.1D keep from searching. -/
+/-- In limited service state with a valid SIM, and for item l, the phone searches for available and allowable PLMNs in the manner of 4.4.3.1 and, when indicated in the SIM, also of 4.4.3.4. For items a, c, d and f, a phone in SNPN access operation mode with a valid entry in the "list of subscriber data" searches for available and allowable SNPNs in the manner of 4.9.3.1. The exception is a phone that performs ProSe, V2X or A2X communication on the PLMN selected for it, which 3.1B to 3.1D keep from searching. -/
 abbrev searchesInLimitedService : Rule (IdleDeed [searchAsAtSwitchOn, searchAsInvestigation, snpnSearchAsAtSwitchOn]) where
-  sources := [⟨"23.122", "3.5"⟩]
+  sources := [⟨"23.122", "3.5"⟩, ⟨"23.122", "3.1B"⟩, ⟨"23.122", "3.1C"⟩, ⟨"23.122", "3.1D"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := (x.deed = snpnSearchAsAtSwitchOn ∧ x.is snpnMode ∧ ¬ x.is noSubscriberEntry ∧ limitedByAny x.known ["a", "c", "d", "f"] = true) ∨ (¬ (x.deed = snpnSearchAsAtSwitchOn) ∧ ¬ x.is snpnMode ∧ ¬ x.is sidelinkWhileLimited ∧ ((x.is validSim ∧ x.is inLimitedService) ∨ x.is (limitedBy "l")) ∧ (x.deed = searchAsInvestigation → x.is investigationInSim))

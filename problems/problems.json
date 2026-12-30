@@ -1454,7 +1454,7 @@
   "clauses": [
    "23.122 C.4.3"
   ],
-  "problem": "The flow providing SOR-CMCI after registration has several slips: 'subcribed' twice, a missing 'or' in 'registered on the PLMN the non-subscribed SNPN', and 'attempting to obtained service'.",
+  "problem": "The flow giving SOR-CMCI after registration has several typing slips: 'subscribed' is misspelled twice, an 'or' is missing between 'the PLMN' and 'the non-subscribed SNPN', and 'attempting to obtained service' has a wrong verb form.",
   "quotes": [
    [
     "23.122 C.4.3",
@@ -1468,8 +1468,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.4.3 has 'non-subcribed SNPN' in step ii) and 'subcribed SNPN' in iii), 'registered on the PLMN the non-subscribed SNPN' and 'attempting to obtained service' in its last paragraphs, all slips with an obvious meaning."
  },
  {
   "id": "23.122/65",
@@ -1487,8 +1487,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Step 7 c) B) i) of C.2 reads 'he UE shall release'; the same sentence in step 7 b) B) i) reads 'the UE shall release'."
  },
  {
   "id": "23.122/66",
@@ -1506,8 +1506,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Step 4 b) of C.7 says 'in automatic network, then', while the parallel step b) of C.4.3 and the rest of 23.122 say 'automatic network selection mode'."
  },
  {
   "id": "24.501/1",
@@ -4626,8 +4626,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item f) of 5.4.1.2.4.5 reads 'If that the current TAI is not in the TAI list', with 'that' too many; the meaning is clear."
  },
  {
   "id": "24.501/141",
@@ -4645,8 +4645,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item c) of 5.4.1.3.6 reads 'is already in use in the UE shall send', where a second 'the UE' or a comma is missing; the meaning is clear."
  },
  {
   "id": "24.501/142",
@@ -4664,8 +4664,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In 5.4.1.3.5 item c) i), the SNPN sentence for 3GPP access mixes 'the UE shall consider the entry' with 'shall be considered invalid'; the matching sentence for non-3GPP access in item c) ii) reads correctly 'consider ... as invalid'."
  },
  {
   "id": "24.501/143",
@@ -4685,8 +4685,8 @@
    "FiveG.Nas.ulHasSessionId"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.10.2 ends with 'or \"CIoT user data.' while 9.11.3.40 names the value 'CIoT user data container' and 5.4.5.2.5 uses that full name."
  },
  {
   "id": "24.501/144",
@@ -4704,8 +4704,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In item 17) i) of 5.4.5.2.5 the third choice is written 'C is set to' while the two before are 'A)' and 'B)'."
  },
  {
   "id": "24.501/145",
@@ -4723,8 +4723,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The sentence for case h6) in 5.4.5.3.2 reads 'not forwarded because because the UE'."
  },
  {
   "id": "24.501/146",
@@ -4733,7 +4733,7 @@
    "24.501 5.4.5.2.4",
    "24.501 5.4.5.3.2"
   ],
-  "problem": "While T3447 runs, 5.4.5.2.4 lets the AMF choose whether to give a back-off timer with the 5GSM message sent back with cause #22, as in case f); but for case f) 5.4.5.3.2 always asks for the Back-off timer value IE.",
+  "problem": "When T3447 runs and the UE does not support service gap control, 5.4.5.2.4 lets the AMF choose whether to add a back-off timer when it returns the unforwarded 5GSM message with cause #22. The returned message is built as case f), and for case f) 5.4.5.3.2 always requires the Back-off timer value IE, so an AMF that uses the freedom breaks 5.4.5.3.2.",
   "quotes": [
    [
     "24.501 5.4.5.2.4",
@@ -4750,8 +4750,8 @@
    "FiveG.Nas.givesReturnCause"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item d) of 5.4.5.2.4 (T3447 running, no service gap control) says the AMF 'may include a back-off timer' and points to case f) of 5.4.5.3.1, whose list in 5.4.5.3.2 says in e) 'include the Back-off timer value IE' with no condition; the CIoT case of 5.4.5.2.4 just below says 'include', which shows the two can not both be read as written."
  },
  {
   "id": "24.501/147",
@@ -4760,7 +4760,7 @@
    "24.501 8.2.11.3",
    "24.501 5.4.5.3.2"
   ],
-  "problem": "8.2.11.3 says the Additional information IE is in every DL NAS TRANSPORT that carries a location services message container, while NOTE 3 of 5.4.5.3.2 says it is not included when the message goes between the UE and the AMF, from a location services application, and the procedure lists no such IE in that case.",
+  "problem": "8.2.11.3 says that the Additional information IE is present in every DL NAS TRANSPORT carrying a location services message container. NOTE 3 of 5.4.5.3.2 says that it is absent when the container goes between the UE and the AMF (from a location services application), and the procedure for that case does not list it.",
   "quotes": [
    [
     "24.501 8.2.11.3",
@@ -4777,8 +4777,8 @@
    "FiveG.Nas.transportsToUe"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.11.3 says the Additional information IE 'is included' whenever the payload container type is 'Location services message container', while NOTE 3 of 5.4.5.3.2 says that for transport between a UE and an AMF it is not included, and the procedure for a location services application lists only the type and the payload."
  },
  {
   "id": "24.501/148",
@@ -4787,7 +4787,7 @@
    "24.501 5.4.5.2.5",
    "24.501 5.4.5.2.3"
   ],
-  "problem": "In item 4) B), with two or more S-NSSAIs in the allowed NSSAI and one default S-NSSAI among them, the AMF is to use \"the S-NSSAI in the allowed NSSAI\", which does not say which one; item 9) B) and 5.4.5.2.3 name the default one.",
+  "problem": "In item 4) B), the allowed NSSAI has two or more S-NSSAIs and exactly one of them is a default S-NSSAI, but the AMF is told to use 'the S-NSSAI in the allowed NSSAI' without saying which. Item 9) B), in the same situation, names the default S-NSSAI.",
   "quotes": [
    [
     "24.501 5.4.5.2.5",
@@ -4799,8 +4799,8 @@
    "FiveG.Nas.reselectsWith"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Item 4) B) of 5.4.5.2.5 says 'the S-NSSAI in the allowed NSSAI' although the allowed NSSAI has two or more S-NSSAIs, whereas the identical case in item 9) B) says 'the default S-NSSAI in the allowed NSSAI'; the default one is surely meant, but the words of 4) B) allow any S-NSSAI of the allowed NSSAI, and our rule follows them."
  },
  {
   "id": "24.560/1",
@@ -6979,17 +6979,17 @@
    "FiveG.Pfcp.requestsAreHeldAndRepeated"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "6.4 says a response not matching an outstanding request 'should be discarded', and 7.6.5 says of the same response, with the same example of no corresponding outstanding request, 'it shall discard the message'."
  },
  {
   "id": "29.244/77",
-  "kind": "contradiction",
+  "kind": "ambiguity",
   "clauses": [
    "29.244 7.6.2",
    "29.244 7.6.1"
   ],
-  "problem": "Any message with an unsupported version is to be answered with a Version Not Supported Response, so also a response, or such a refusal itself, which could make two entities answer each other without end. The message is moreover to be silently discarded, although an answer is sent.",
+  "problem": "7.6.2 asks for a Version Not Supported Response to any message of an unsupported version, not only to requests, while 6.2.6.2.2 speaks of requests. Read literally, a response, or a Version Not Supported Response itself, of an unsupported version must be answered too, so two entities that share no version could answer each other without end.",
   "quotes": [
    [
     "29.244 7.6.2",
@@ -7002,8 +7002,8 @@
    "FiveG.Pfcp.messagesAreDiscarded"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "7.6.2 says 'a message' of an unsupported version is answered with a Version Not Supported Response, with no exception for responses, while 6.2.6.2.2 speaks only of a request; 7.4.4.7 puts the highest supported version in that response, so two peers with no common version could keep answering each other. The second half of the report fails: 7.6.1 defines 'silently discarded' as discarding without further processing, which does not forbid the answer."
  },
  {
   "id": "29.244/78",
@@ -7023,8 +7023,8 @@
    "FiveG.Pfcp.protocolErrorsShouldBeLogged"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The third paragraph of 7.6.3 says the entity 'should log the error' and, in the same sentence, 'shall stop retransmissions ..., notify the PFCP application layer of the error, and log the error'."
  },
  {
   "id": "29.244/79",
@@ -7044,8 +7044,8 @@
    "FiveG.Pfcp.wrongRequestsAreAnswered"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "7.6.8 begins 'Apart from Echo Request message', but PFCP has no Echo Request (only GTP-U, in 5.24.5.2, has one), and 7.6.6 and 7.6.7 set apart the Heartbeat Request in the same place."
  },
  {
   "id": "29.244/80",
@@ -7063,8 +7063,8 @@
   "reading": "No obligation to include it.",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "7.2.3.2 defines Optional as 'the IE shall be included as a service option', then 'Therefore, the IE may be included or not'; the second sentence settles it, so nobody is misled."
  },
  {
   "id": "29.244/81",
@@ -7090,8 +7090,8 @@
    "FiveG.Pfcp.resultsAreReportedInTime"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.39.3.3 and 5.39.3.4 report when the value 'exceeds' the threshold 'as specified for Event Triggered QoS monitoring reporting in clause 5.39.2', and 5.39.2 reports 'when the measurement result matches or exceeds' the threshold, so a value equal to the threshold is reported by one and not the other."
  },
  {
   "id": "29.244/82",
@@ -7110,8 +7110,8 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.38.7.1 says 'as further defined in clause 5.37.7.3'; 5.37 has only 5.37.1 to 5.37.3, and 'Using connect-UDP' is 5.38.7.3."
  },
  {
   "id": "29.244/83",
@@ -7133,8 +7133,8 @@
    "FiveG.Pfcp.upfMarksAndMeasures"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.38.5.4 sends the UPF to 'clause 5.38.6 for encrypted traffic', but 5.38.6 is about (S)RTP multiplexed media flows; 5.38.7.1 is the clause on media related information when the connection is encrypted, and the paragraph just before cites 5.38.7."
  },
  {
   "id": "29.244/84",
@@ -7142,7 +7142,7 @@
   "clauses": [
    "29.244 5.38.7.2"
   ],
-  "problem": "The UPF is instructed to return the address of the MoQ relay in a request; it can only do so in the response, as the same clause says further on.",
+  "problem": "The report says that the UPF is told to return the MoQ relay address in a request, although it can only do so in a response.",
   "quotes": [
    [
     "29.244 5.38.7.2",
@@ -7154,8 +7154,8 @@
    "FiveG.Pfcp.moqRelayAddressIsReturned"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "In 5.38.7.2 the phrase 'in a PFCP Session Establishment Request or a PFCP Session Modification Request' names the message that carries the SMF's instruction (by setting MQRAI in the MoQ Control Information IE), exactly as in the bullet before it, and the same clause then says the UPF includes the MoQ Relay IP Address IE in the response; the sentence is clear."
  },
  {
   "id": "29.244/85",
@@ -7175,8 +7175,8 @@
    "FiveG.Pfcp.mbsDataHasItsEntry"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.34.2.2 says 'a Create Tunnel Endpoint IE'; no such IE exists in 29.244, and the same list goes on with 'Traffic EndPoint ID' and 'Created Traffic Endpoint IE', so Create Traffic Endpoint is meant."
  },
  {
   "id": "29.244/86",
@@ -7194,8 +7194,8 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.34.3.2 reads 'see clause 8.2.3 of TS 23.527 []', with the reference number missing."
  },
  {
   "id": "29.244/87",
@@ -7215,8 +7215,8 @@
    "FiveG.Pfcp.n6DelayIsMeasuredAsAsked"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.33.8.3 names an 'N6 Delay Measurement Failure Report IE' in the PFCP Node Report Request, while 7.4.5.1 has only the N6 Delay Measurement Report IE (7.4.5.1.8), which carries an N6 Delay Measurement Failure Information IE when measurements cannot be made."
  },
  {
   "id": "29.244/88",
@@ -7236,8 +7236,8 @@
    "FiveG.Pfcp.failedPfdsAreRemembered"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The sentence of 5.42 runs 'the CP function shall consider ... and derive and store ..., so that the CP function should avoid to provision ..., and log the error', so 'log the error' can belong to the 'shall' or to the 'should' part; elsewhere in 7.6 logging is a 'should'."
  },
  {
   "id": "29.244/89",
@@ -7257,8 +7257,8 @@
    "FiveG.Pfcp.pagingControlMayHave"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The bullet list in 5.36.2 ends with 'requested QFI(s);' and nothing follows, as if a final item were missing; the clause then ends."
  },
  {
   "id": "29.244/90",
@@ -7284,8 +7284,8 @@
    "FiveG.Pfcp.faultyRequestsAreRefused"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "7.6.3 asks for a response with Cause 'Invalid Length' to a request of inconsistent length with no exception, while 7.6.6 and 7.6.7 set the Heartbeat Request apart, and the Heartbeat Response of 7.4.2.2 has only the Recovery Time Stamp IE, so it can not carry that Cause."
  },
  {
   "id": "29.244/91",
@@ -7296,7 +7296,7 @@
    "29.244 5.39.2",
    "29.244 5.34.3.3"
   ],
-  "problem": "Typing errors: UP IP address usage for UE IP address usage; is is; immmediately; roles roles; Frequence; Nmb9 written as an address beside N6mb; MBS-UPF for MB-UPF in the title of 5.34.3.3.",
+  "problem": "Several typing errors: 'UP IP address usage' for UE IP address usage and 'is is' in 5.35.1, 'roles roles' in 5.33.8.3, 'immmediately' and 'Frequence' in 5.39.2, and 'MBS-UPF' for MB-UPF in the title of 5.34.3.3.",
   "quotes": [
    [
     "29.244 5.35.1",
@@ -7318,6 +7318,63 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "confirmed",
+  "why": "5.35.1 has 'UP IP address usage' for UE IP address usage and 'it is is not', 5.33.8.3 'roles roles', 5.39.2 'immmediately' and 'Reporting Frequence', and the title of 5.34.3.3 'MBS-UPF' while its text says MB-UPF. The 'N6mb / Nmb9 address' of NOTE 1 of 5.34.3.3 is not a slip: 3.1 defines the MBS ingress address over the N6mb or Nmb9 interface."
+ },
+ {
+  "id": "29.244/92",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.38.7.1"
+  ],
+  "problem": "In the list of the N6 signalling methods, 'further' is written 'futher' twice.",
+  "quotes": [
+   [
+    "29.244 5.38.7.1",
+    "as futher defined in clause 5.38.7.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/93",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.42"
+  ],
+  "problem": "The first sentence of the clause on partial acceptance of PFD management repeats the article: 'the the PAPFD feature'.",
+  "quotes": [
+   [
+    "29.244 5.42",
+    "indicates support of the the PAPFD feature"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/94",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.38.7.2"
+  ],
+  "problem": "In the list of what the UPF does when it acts as a MoQ relay, the first item ends with a stray full stop before 'and', so the item seems to end where it goes on.",
+  "quotes": [
+   [
+    "29.244 5.38.7.2",
+    "that is extracted by the MoQ relay. and"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },
@@ -9012,8 +9069,8 @@
    "FiveG.Sbi.seppDecidesByThePurpose"
   ],
   "found_by": "author, 29.500",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "6.14.3 has a request without the header taken 'as roaming and inter-PLMN mobility', two purposes, while the test above it lets a request through when 'the purpose' matches 'any one of' the allowed purposes, which is written for one purpose; nothing says whether one allowed purpose or both are needed."
  },
  {
   "id": "29.500/64",
@@ -9033,8 +9090,8 @@
    "FiveG.Sbi.seppDecidesByThePurpose"
   ],
   "found_by": "author, 29.500",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The last sentence of 6.14.3 ('shall be considered as inter PLMN mobility' for AMF or V-SMF signalling between two VPLMNs) carries no condition and follows the sentence about requests without the header; whether it overrides a header that gives another purpose, or applies only when the header is absent, is not said."
  },
  {
   "id": "29.500/65",
@@ -9057,8 +9114,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 29.500",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "6.14.2 reads 'the any additional information may be associated' and 6.14.3 reads 'intended purpose in the received in the 3gpp-Sbi-Interplmn-Purpose header'."
  },
  {
   "id": "29.500/66",
@@ -9084,8 +9141,8 @@
    "FiveG.Sbi.purposeMayBeDetailed"
   ],
   "found_by": "author, 29.500",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The ABNF of 5.2.3.3.11 is 'N32Purpose \":\" OWS additional-info OWS' with additional-info = token, which can not be empty, so the colon and the information are required, while 6.14.2 says the additional information 'may be associated'."
  },
  {
   "id": "29.536/1",
@@ -13818,10 +13875,9 @@
  },
  {
   "id": "38.413/106",
-  "kind": "contradiction",
+  "kind": "gap",
   "clauses": [
    "38.413 4.1",
-   "38.413 8.4.2.3",
    "38.413 8.17.1.2",
    "38.413 8.17.1.3",
    "38.413 8.17.2.2",
@@ -13829,7 +13885,7 @@
    "38.413 8.18.1.3",
    "38.413 8.18.5.3"
   ],
-  "problem": "4.1 forbids an optional IE in a response unless the procedure text says that it is included, but no procedure text speaks of seven optional IEs of responses: the Target to Source Failure Transparent Container of HANDOVER FAILURE, the MBS session transfers of BROADCAST SESSION SETUP RESPONSE and FAILURE and of BROADCAST SESSION MODIFICATION RESPONSE and FAILURE, and the MBS Area Session ID of DISTRIBUTION SETUP FAILURE and of MULTICAST SESSION UPDATE FAILURE. Read literally, these IEs can never be sent.",
+  "problem": "4.1 forbids an optional IE in a response unless the procedure text says to include it, yet the procedure text never mentions six optional IEs of responses: the MBS session transfers of BROADCAST SESSION SETUP RESPONSE and FAILURE and of BROADCAST SESSION MODIFICATION RESPONSE and FAILURE, and the MBS Area Session ID of DISTRIBUTION SETUP FAILURE and of MULTICAST SESSION UPDATE FAILURE. Nothing says when they are sent, and read literally they can never be sent.",
   "quotes": [
    [
     "38.413 4.1",
@@ -13841,8 +13897,8 @@
    "FiveG.Ngap.includesOnlyIndicatedIes"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "4.1 forbids an optional IE in a response unless the procedure text explicitly says to include it, and 8.17.1.2, 8.17.1.3, 8.17.2.2, 8.17.2.3, 8.18.1.3 and 8.18.5.3 say nothing of the optional MBS session transfers of the broadcast session responses and failures (for example MBS Session Setup Failure Transfer in 9.2.16.3) nor of the MBS Area Session ID of DISTRIBUTION SETUP FAILURE (9.2.17.3) and MULTICAST SESSION UPDATE FAILURE. The HANDOVER FAILURE case of the report does not hold: 8.4.2.3 tells the target node how to fill the failure transparent container in that message."
  },
  {
   "id": "38.413/107",
@@ -13867,17 +13923,20 @@
    "FiveG.Ngap.includesOnlyIndicatedIes"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "4.1 requires that the procedure text 'explicitly' indicate that an optional IE shall be included in a response, while texts such as 8.4.4.2 only say what the NG-RAN node does if the NR V2X Services Authorized IE is contained in the PATH SWITCH REQUEST ACKNOWLEDGE; whether that counts as an indication decides whether the AMF may send such IEs at all."
  },
  {
   "id": "38.413/108",
-  "kind": "ambiguity",
+  "kind": "contradiction",
   "clauses": [
    "38.413 4.1",
-   "38.413 10.3.4.2"
+   "38.413 10.3.4.2",
+   "38.413 10.3.2",
+   "38.413 8.4.2.2",
+   "38.413 9.2.3.4"
   ],
-  "problem": "When a function that the receiver need only perform if supported comes in an IE marked Reject IE that the receiver does not comprehend, 4.1 has it go on with the procedure, while 10.3.4.2 has it execute nothing and reject the procedure.",
+  "problem": "When an IE that carries a 'shall, if supported' function has the criticality Reject IE and the receiver does not support that function, 4.1 says the receiver goes on with the procedure, while clause 10 counts the IE as not comprehended and has the receiver execute nothing and reject the procedure. The IAB Authorized IE of HANDOVER REQUEST is such a case.",
   "quotes": [
    [
     "38.413 4.1",
@@ -13888,11 +13947,13 @@
     "none of the functional requests of the message shall be executed"
    ]
   ],
-  "reading": "",
-  "rules": [],
+  "reading": "The rule follows 10.3.4.2: a Reject IE that is not comprehended in an initiating message makes the receiver reject the procedure.",
+  "rules": [
+   "FiveG.Ngap.rejectsOrTerminates"
+  ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "4.1 says a node that does not support a 'shall, if supported' function 'shall proceed with the execution of the EP', while 10.3.1 (case 6) and 10.3.2 treat an IE for a function that is not supported as not comprehended and 10.3.4.2 then has a Reject IE stop all functional requests and reject the procedure; the case happens, for example with the IAB Authorized IE, criticality reject in HANDOVER REQUEST (9.2.3.4) and 'shall, if supported' in 8.4.2.2."
  },
  {
   "id": "38.413/109",
@@ -13914,8 +13975,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.20.5.2 writes 'AIOT SESSION RELEASE REQEUST message' once, and in the same sentence names 'the AIOTF Identifier IE' but 'the A-IoT Correlation Identifier' without 'IE'."
  },
  {
   "id": "38.413/110",
@@ -13937,8 +13998,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "9.2.19.1 has the A-IoT Correlation Identifier at message level and again as the first IE of the Inventory Request Transfer of 9.3.6.1, and 9.2.19.5 and 9.3.6.5 do the same with the RAN A-IoT Device NGAP ID; 8.20 asks only that the message-level values be copied from the request, and no clause says the two copies are equal or which prevails."
  },
  {
   "id": "38.415/1",

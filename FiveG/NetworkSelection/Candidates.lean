@@ -37,7 +37,7 @@ abbrev noCapabilityNoCandidate : Rule Candidate where
   sources := [⟨"23.122", "3.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := (userReselection :: automaticProcedures).contains x.procedure = true ∧ x.view.me.lacksCapability x.offer.combination = true ∧ x.view.otherAvailable x.offer.network = true ∧ ¬ (x.procedure = disasterSelection ∧ x.view.offersDisaster x.offer = true)
+  applies x := (userReselection :: automaticProcedures).contains x.procedure = true ∧ x.view.capabilityBars x.procedure x.offer = true ∧ x.view.otherAvailable x.offer.network = true
   demands x := x.considered = false
   respected := { view := { sim := exampleSim, me := { listed := [(eutranNotAllowed, netA)] }, offers := [{ network := netB, technology := .ngran }] }, offer := { network := netA, technology := .eutran }, considered := false }
   broken := { view := { sim := exampleSim, me := { listed := [(eutranNotAllowed, netA)] }, offers := [{ network := netB, technology := .ngran }] }, offer := { network := netA, technology := .eutran }, considered := true }
