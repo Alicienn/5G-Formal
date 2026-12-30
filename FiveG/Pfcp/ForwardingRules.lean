@@ -191,7 +191,7 @@ def DownlinkArrival.calls (x : DownlinkArrival) : Bool :=
 
 /-- With NOCP, the UP function notifies the CP function about the first downlink packet for a FAR in EPC, and about the first one for each QoS flow of a FAR in 5GC; with DDPN and BDPN, about the first one discarded or buffered for each service data flow. While a DL Buffering Duration runs, it sends no further notification for NOCP, unless the BAR has EDBN set to 1: then it notifies the first packet buffered for each QoS flow of the FAR. -/
 abbrev firstPacketIsNotified : Rule DownlinkArrival where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.9.2"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.flag = .nocp ∨ x.durationRuns = false
@@ -358,7 +358,7 @@ def bufferingEnds.watch : Watch bufferingEnds where read := observe (handlings [
 
 /-- When the UP function can be configured with extended buffering, the AMF, MME or SGSN asks for it, and the CP function wishes further reports for data of other QoS flows or bearers, it may keep the extended buffering time for itself, without provisioning it, and go on setting NOCP to 1. If it did, and the user plane connection is still not established when this time expires, it may ask with DROBU to drop the buffered data. -/
 abbrev cpMayKeepTheBufferingTime : Rule (Handling [.keepsTheBufferingTime, .asksToDropTheBuffer]) where
-  sources := [⟨"29.244", "5.2.4.3"⟩]
+  sources := [⟨"29.244", "5.2.4.3"⟩, ⟨"29.244", "7.5.4.1"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := if x.deed = .keepsTheBufferingTime then .upBuffersForLong ∈ x.known ∧ .longBufferingAsked ∈ x.known ∧ .wantsFurtherReports ∈ x.known else .keptTheTime ∈ x.known ∧ .stillNoConnection ∈ x.known
@@ -412,7 +412,7 @@ def qerOptions : PfcpStep → List (OptionTaken QerOption) := optionsTaken 7 Qer
 
 /-- In a QER, the CP function may ask for gating control, for MBR, GBR or packet rate enforcement, for DL flow level marking for application detection, for Service Class Indicator marking, and for 5GC for reflective QoS. A QER with a Packet Rate, over Sxb or N4, may also have a Packet Rate Status and the flag RCSR. -/
 abbrev qerMayAsk : Rule (OptionTaken QerOption) where
-  sources := [⟨"29.244", "5.2.5.2"⟩, ⟨"29.244", "5.4.15.2"⟩]
+  sources := [⟨"29.244", "5.2.5.2"⟩, ⟨"29.244", "5.4.15.2"⟩, ⟨"29.244", "7.5.2.5"⟩, ⟨"29.244", "7.5.4.5"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -674,7 +674,7 @@ def trafficIsDistributedByTheMar.watch : Watch trafficIsDistributedByTheMar wher
 
 /-- With the autonomous load-balance flag, the Weights are default percentages, and the UPF may determine its own ones, to maximize the bandwidth in the downlink. -/
 abbrev upfMayChooseItsPercentages : Rule (Handling [.choosesItsPercentages]) where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "7.5.2.8"⟩]
   strength := .may
   actors := ["UPF", "UP function"]
   applies x := .autonomousBalance ∈ x.known

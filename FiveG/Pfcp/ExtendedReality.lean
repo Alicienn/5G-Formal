@@ -67,7 +67,7 @@ def markingBit (g : RuleGoal) : Nat := match g with | .l4sMarking => 3 | .pduSet
 
 /-- To have the packets of a QoS flow marked, the SMF sets in the QER of its PDRs the indicator of this marking: for L4S, for PDU Sets, for the end of a data burst, for its size, or for the time to the next one; to stop it, it sets the indicator to 0. All but the marking for L4S are for downlink PDRs. -/
 abbrev markingIsAskedInTheQer : Rule (GoalSeen [.l4sMarking, .pduSetMarking, .burstEndMarking, .burstSizeMarking, .nextBurstMarking]) where
-  sources := [⟨"29.244", "5.38.1"⟩, ⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.4.4"⟩, ⟨"29.244", "5.38.5.2"⟩, ⟨"29.244", "5.38.5.3"⟩, ⟨"29.244", "5.38.7.2"⟩]
+  sources := [⟨"29.244", "5.38.1"⟩, ⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.4.4"⟩, ⟨"29.244", "5.38.5.2"⟩, ⟨"29.244", "5.38.5.3"⟩, ⟨"29.244", "5.38.7.2"⟩, ⟨"29.244", "7.5.2.5"⟩, ⟨"29.244", "7.5.4.5"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True

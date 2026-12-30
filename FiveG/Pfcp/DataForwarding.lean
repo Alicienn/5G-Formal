@@ -429,7 +429,7 @@ def endMarkersAsked (s : PfcpStep) : List EndMarkersAsked := match s.happens wit
 
 /-- To make the UP function construct and send End Marker packets, the CP function sends a PFCP Session Modification Request that has one or more FARs with the new downstream F-TEID and with the SNDEM flag. -/
 abbrev endMarkersAreAskedWithTheNewFteid : Rule EndMarkersAsked where
-  sources := [⟨"29.244", "5.3.2"⟩]
+  sources := [⟨"29.244", "5.3.2"⟩, ⟨"29.244", "7.5.4.3"⟩]
   strength := .must
   actors := ["CP function"]
   applies _ := True

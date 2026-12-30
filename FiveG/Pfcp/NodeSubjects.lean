@@ -14,7 +14,7 @@ def exchangeSubject : Subject where
 def associationSubject : Subject where
   title := "PFCP nodes: setting up and updating an association"
   members := [⟨mandatoryElementsPresent.watch⟩, ⟨conditionalElementsPresent.watch⟩, ⟨recommendedElementsPresent.watch⟩, ⟨optionalElementsPresent.watch⟩, ⟨noElementOutsideItsCondition.watch⟩, ⟨noElementWhereNotApplicable.watch⟩,
-    ⟨severalElementsAllowed.watch⟩, ⟨elementsSayWhatTheTableWants.watch⟩, ⟨requestsAreAnswered.watch⟩, ⟨mayStartProcedures.watch⟩, ⟨eachPurposeHasItsProcedure.watch⟩, ⟨causeTellsTheOutcome.watch⟩,
+    ⟨severalElementsAllowed.watch⟩, ⟨noMoreElementsThanAllowed.watch⟩, ⟨elementsSayWhatTheTableWants.watch⟩, ⟨requestsAreAnswered.watch⟩, ⟨mayStartProcedures.watch⟩, ⟨eachPurposeHasItsProcedure.watch⟩, ⟨causeTellsTheOutcome.watch⟩,
     ⟨peerAddressIsRetrieved.watch⟩, ⟨interfacesAreConfiguredOrLookedUp.watch⟩, ⟨upSetsUpWithItsCpFunctions.watch⟩, ⟨sessionsComeAfterTheAssociation.watch⟩, ⟨nodeIdIdentifiesTheAssociation.watch⟩, ⟨secondSetupReplacesTheFirst.watch⟩,
     ⟨sessionsAreRetainedOnRequest.watch⟩, ⟨flagsSayWhatIsTrue.watch⟩, ⟨updateReplacesWhatWasStored.watch⟩, ⟨nullLengthStopsTheMeasurements.watch⟩]
   scenario := associationScenario
@@ -54,7 +54,7 @@ def throttlingSubject : Subject where
 def pfdSubject : Subject where
   title := "PFCP nodes: Packet Flow Descriptions"
   members := [⟨mandatoryElementsPresent.watch⟩, ⟨conditionalElementsPresent.watch⟩, ⟨recommendedElementsPresent.watch⟩, ⟨optionalElementsPresent.watch⟩, ⟨noElementOutsideItsCondition.watch⟩, ⟨noElementWhereNotApplicable.watch⟩,
-    ⟨severalElementsAllowed.watch⟩, ⟨elementsSayWhatTheTableWants.watch⟩, ⟨requestsAreAnswered.watch⟩, ⟨messagesGoTheirWay.watch⟩, ⟨eachPurposeHasItsProcedure.watch⟩, ⟨causeTellsTheOutcome.watch⟩,
+    ⟨severalElementsAllowed.watch⟩, ⟨noMoreElementsThanAllowed.watch⟩, ⟨elementsSayWhatTheTableWants.watch⟩, ⟨requestsAreAnswered.watch⟩, ⟨messagesGoTheirWay.watch⟩, ⟨eachPurposeHasItsProcedure.watch⟩, ⟨causeTellsTheOutcome.watch⟩,
     ⟨successMeansDone.watch⟩, ⟨partialSuccessHasItsClause.watch⟩, ⟨requestHasTheFullSet.watch⟩, ⟨supportIsAnnounced.watch⟩, ⟨pfdsAreReplaced.watch⟩, ⟨failedPfdsAreRefused.watch⟩,
     ⟨refusedPfdsAreDiscarded.watch⟩, ⟨pfdsShouldBeAcceptedInPart.watch⟩, ⟨pfdsApplyToAllSessions.watch⟩, ⟨lostApplicationIsReported.watch⟩]
   scenario := pfdScenario

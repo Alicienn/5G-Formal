@@ -415,7 +415,7 @@ def urrDuties : List (RuleDeed × List Circumstance) := [(.stopsMeasuring, [.urr
 
 /-- When a URR is removed, the UP function stops its measurements. When the last PDR of a URR is removed, it stops them too, keeps the URR and resets its measurements. When a measurement is deactivated with the flag INAM, it stops measuring and stores the current counts, which are resumed when the URR is activated again. -/
 abbrev urrIsStoppedKeptOrStored : Rule (Handling [.stopsMeasuring, .keepsTheUrr, .resetsTheCounts, .storesTheCounts]) where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.calledFor urrDuties = true
@@ -493,7 +493,7 @@ def numberOfMore (o : Octets) : Nat := number (o.take 2) % 32768
 
 /-- When not all usage reports, for a query, a removal or the end of the session, are in the PFCP Session Modification or Deletion Response, the UP function sends the others in additional PFCP Session Report Requests and announces them in the response: with the flag AURI, or with their total number. The cause of a Deletion Response is then "More Usage Report to send". -/
 abbrev additionalReportsAreAnnounced : Rule ReportsLeft where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.5.1"⟩, ⟨"29.244", "7.5.7.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.left ≠ 0
@@ -510,7 +510,7 @@ def remainingReports (s : PfcpStep) : List RemainingReports := match s.happens w
 
 /-- When the response only said with AURI that more usage reports follow, one of the additional PFCP Session Report Requests has their total number. -/
 abbrev totalOfReportsIsTold : Rule RemainingReports where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := moreReports x.announced = true
@@ -523,7 +523,7 @@ def totalOfReportsIsTold.watch : Watch totalOfReportsIsTold where read := observ
 
 /-- The UP function may set the flag AURI to 1 in every additional PFCP Session Report Request but the last one. -/
 abbrev moreReportsMayBeMarked : Rule RemainingReports where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .may
   actors := ["UP function"]
   applies x := 2 ≤ x.infos.length
@@ -536,7 +536,7 @@ def moreReportsMayBeMarked.watch : Watch moreReportsMayBeMarked where read := ob
 
 /-- The last additional PFCP Session Report Request does not say with AURI that more follow. After a deletion, it has the flag PSDBU set to 1, and those before it do not. -/
 abbrev lastReportIsNotMarkedAsFollowed : Rule RemainingReports where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -576,7 +576,7 @@ def pendingAtDeletion (s : PfcpStep) : List PendingAtDeletion := match s.happens
 
 /-- The PFCP Session Deletion Response has the flag PURU set to 1 if there are PFCP Session Report Requests that have not been acknowledged yet. -/
 abbrev unansweredReportsAreTold : Rule PendingAtDeletion where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.7.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.unanswered = true

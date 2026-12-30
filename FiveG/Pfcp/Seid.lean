@@ -77,7 +77,7 @@ def sendings (es : List Event) : List (Nat × Sending) :=
 
 /-- The SEID field has the value that the receiving entity provided. -/
 abbrev seidProvidedByPeer : Rule Sending where
-  sources := [⟨"29.244", "7.2.2.4.1"⟩, ⟨"29.244", "5.6.2"⟩, ⟨"29.244", "6.3.4.2"⟩, ⟨"29.244", "6.3.5.2"⟩]
+  sources := [⟨"29.244", "7.2.2.4.1"⟩, ⟨"29.244", "5.6.2"⟩, ⟨"29.244", "6.3.4.2"⟩, ⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "7.5.6"⟩]
   strength := .must
   actors := ["sending entity", "CP function", "UP function"]
   applies x := x.message.sFlag = true ∧ x.peerSeid ≠ none

@@ -622,7 +622,7 @@ def lastUsageIsTerminatedByUp.watch : Watch lastUsageIsTerminatedByUp where read
 
 /-- The last PFCP Session Report Request for the session, and no earlier one, has PSDBU at 1. -/
 abbrev lastReportSaysThatTheSessionIsDeleted : Rule SessionEndedByUp where
-  sources := [⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.18.2"⟩]
+  sources := [⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.18.2"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.reports ≠ []

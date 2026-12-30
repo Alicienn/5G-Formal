@@ -57,7 +57,7 @@ def associationScenario : List Event := course [
   goes "smf" "upf" (nodeMessage .associationSetupRequest 1 [ie 60 (nodeId 1), startedAt 1, ie 89 cpFeatures, ie 180 [0, 1, 97], driftControl]), does "smf" (.elementTrue 180 true), does "smf" (.sentFor .setUpAssociation),
   does "upf" (.storesIdentifier "smf" (nodeId 1)), does "upf" (.handled true),
   goes "upf" "smf" (nodeMessage .associationSetupResponse 1 [ie 60 (nodeId 2), causeIs 1, startedAt 2, ie 43 upFeatures, ie 184 [2], ie 354 [1]]), does "smf" (.storesIdentifier "upf" (nodeId 2)),
-  goes "smf" "upf" (sessionMessage .sessionEstablishmentRequest 0 2 [ie 60 (nodeId 1), ie 57 [2, 0, 0, 0, 0, 0, 0, 0, 7, 10, 0, 0, 1]]),
+  goes "smf" "upf" (sessionMessage .sessionEstablishmentRequest 0 2 [ie 60 (nodeId 1), ie 57 [2, 0, 0, 0, 0, 0, 0, 0, 7, 10, 0, 0, 1], group 1 [ie 56 [0, 1], ie 29 [0, 0, 0, 1], group 2 [ie 20 [0]], ie 108 [0, 0, 0, 1]], group 3 [ie 108 [0, 0, 0, 1], ie 44 [1, 0]]]),
   goes "upf" "smf" (sessionMessage .sessionEstablishmentResponse 7 2 [ie 60 (nodeId 2), causeIs 1, ie 57 [2, 0, 0, 0, 0, 0, 0, 0, 9, 10, 0, 0, 2]]),
   does "upf" (.sessionSet { id := 1, peer := "smf", cpSeid := 7, upSeid := 9, cpAddress := [10, 0, 0, 1] }), does "upf" (.sessionSet { id := 2, peer := "smf", cpSeid := 8, upSeid := 10, cpAddress := [10, 0, 0, 9] }),
   does "upf" (.fact .n6ProtocolsChanged true), does "upf" (.fact .poolsConfigured true),
@@ -101,20 +101,20 @@ def controlScenario : List Event := course [
   does "upf2" (.configured { upfConfig with nodeId := nodeId 3, loadControl := true }), does "smf" (.associated "upf" (nodeId 2) cpFeaturesWithControl upFeatures),
   does "smf" (.supports .lossAlgorithm true), does "smf" (.supports .setupByCp true), does "smf" (.supports .setupByUp true), does "upf" (.supports .loadMetric true), does "upf" (.supports .periodOfValidity true), does "upf2" (.supports .overloadControl false),
   does "upf" (.computes .load 20), does "upf" (.overloadIs .present), does "upf" (.computes .overload 30), does "upf" (.fact .overloadForNode true), does "upf" (.includesWhen .load .everyMessage),
-  goes "upf" "smf" (sessionMessage .sessionReportRequest 7 1 [ie 39 [1], group 51 (loadIs 7 20), group 54 (reductionIs 3 30)]),
+  goes "upf" "smf" (sessionMessage .sessionReportRequest 7 1 [ie 39 [1], group 83 [ie 56 [0, 1]], group 51 (loadIs 7 20), group 54 (reductionIs 3 30)]),
   does "upf" (.sentOnlyToCarry .load false), does "upf" (.sentOnlyToCarry .overload false), does "upf" (.calculationCosts .overload false false), does "upf" (.generatedAt .load 7), does "upf" (.elementTrue 53 true),
   does "upf" (.includesParameter .load false false true), does "upf" (.includesParameter .overload true true true),
   does "smf" (.holdsInformation .load (loadIs 7 20).flatten), does "smf" (.holdsInformation .overload (reductionIs 3 30).flatten), does "smf" (.linksTo .load .nodeId), does "smf" (.linksTo .overload .nodeId),
   does "smf" (.usesParameters .overload [53, 55, 110]), does "smf" (.actsOn .load true), does "smf" (.mitigatesFor .load false), does "smf" (.relies .overload "upf" true),
   goes "smf" "upf" (sessionMessage .sessionReportResponse 9 1 [causeIs 1]),
   does "upf" (.computes .load 60), does "upf" (.advertisesVariation .load false false), does "upf" (.enoughVariation .load true true), does "upf" (.adjustsReduction true),
-  goes "upf" "smf" (sessionMessage .sessionReportRequest 7 2 [ie 39 [1], group 51 (loadIs 8 60), group 54 (reductionIs 3 30)]), does "upf" (.propagates .load true),
+  goes "upf" "smf" (sessionMessage .sessionReportRequest 7 2 [ie 39 [1], group 83 [ie 56 [0, 1]], group 51 (loadIs 8 60), group 54 (reductionIs 3 30)]), does "upf" (.propagates .load true),
   does "smf" (.takesAsChanged .load true), does "smf" (.takesAsChanged .overload false), does "smf" (.discards .overload true), does "smf" (.holdsInformation .load (loadIs 8 60).flatten), does "smf" (.holdsInformation .overload (reductionIs 3 30).flatten),
   goes "smf" "upf" (sessionMessage .sessionReportResponse 9 2 [causeIs 1]),
   does "upf" (.computes .addressUsage 50), does "upf" (.fact .usageReportingSupported true), goes "upf" "smf" (nodeMessage .associationUpdateRequest 3 [ie 60 (nodeId 2), group 267 usageIs]),
   does "smf" (.holdsInformation .addressUsage usageIs.flatten), does "smf" (.relies .addressUsage "upf" true), does "smf" (.handled true), goes "smf" "upf" (nodeMessage .associationUpdateResponse 3 [ie 60 (nodeId 1), causeIs 1]),
   does "upf" .settled, does "upf" (.restarted 9), does "smf" (.associated "upf" (nodeId 2) cpFeaturesWithControl upFeatures), does "upf" (.computes .load 10),
-  goes "upf" "smf" (sessionMessage .sessionReportRequest 7 1 [ie 39 [1], group 51 (loadIs 1 10)]), does "smf" (.holdsInformation .load (loadIs 1 10).flatten), goes "smf" "upf" (sessionMessage .sessionReportResponse 9 1 [causeIs 1])]
+  goes "upf" "smf" (sessionMessage .sessionReportRequest 7 1 [ie 39 [1], group 83 [ie 56 [0, 1]], group 51 (loadIs 1 10)]), does "smf" (.holdsInformation .load (loadIs 1 10).flatten), goes "smf" "upf" (sessionMessage .sessionReportResponse 9 1 [causeIs 1])]
 
 /-- A session related message with this priority in its header. -/
 def withPriority (kind : MessageKind) (seid sequence priority : UInt8) (elements : List Octets) : Message :=
@@ -125,7 +125,7 @@ def throttlingScenario : List Event := course [
   does "smf" (.configured { smfConfig with features := cpFeaturesWithControl, headerPriority := some true, overloadControl := true }), does "upf" (.configured { upfConfig with headerPriority := some true, overloadControl := true }),
   does "smf" (.associated "upf" (nodeId 2) cpFeaturesWithControl upFeatures), does "smf" (.associated "upf2" (nodeId 3) cpFeaturesWithControl upFeatures), does "smf2" (.associated "upf" (nodeId 2) cpFeaturesWithControl upFeatures),
   does "upf" (.overloadIs .present), does "upf" (.computes .overload 10), does "upf" (.adjustsReduction true),
-  goes "upf" "smf" (withPriority .sessionReportRequest 7 1 2 [ie 39 [1], group 54 (reductionIs 3 10)]), goes "smf" "upf" (withPriority .sessionReportResponse 9 1 2 [causeIs 1]), does "upf" .settled,
+  goes "upf" "smf" (withPriority .sessionReportRequest 7 1 2 [ie 39 [1], group 83 [ie 56 [0, 1]], group 54 (reductionIs 3 10)]), goes "smf" "upf" (withPriority .sessionReportResponse 9 1 2 [causeIs 1]), does "upf" .settled,
   does "smf" (.throttlesWithLoss true), does "smf" (.throttles {}), does "smf" (.throttles { alternative := true, fate := .redirected }), does "smf" (.throttles { related := .emergency, reachableWithout := false }),
   does "smf" (.reduces "upf" 50 5), does "smf" (.spares .priority true), does "smf" (.spares .emergency true), does "smf" (.derivesPriority .arp),
   does "upf" (.prioritizes .headerPriority), does "smf" (.ranks .emergency 0 .other 5), does "smf" (.ranksByBearer [9, 2, 5] 2), does "smf" (.supportsPriority true),

@@ -138,12 +138,13 @@ inductive UpFeature where
   | bundling
   | n6Tunnels
   | mappedAddresses
+  | ciot
 deriving DecidableEq
 /-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD, PSUCC, ARDR, BUNDL: octet, counted from the first of the content, and bit. -/
 def CpFeature.place : CpFeature → Nat × Nat
   | .loadControl => (1, 1) | .overloadControl => (1, 2) | .enhancedRelease => (1, 3) | .smfSetSessions => (1, 4)
   | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3) | .partialSuccess => (2, 1) | .additionalReports => (1, 7) | .bundling => (1, 5)
-/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM; DDND, DLBD, TRST, HEEU, TREU, UDBC, QUOAC, DPDRA, MNOP, MTE, VTIME, NORP, MT-EDT, ETHAR, DDDS, QUASF, NSPOC, DRQOS, AFSFC, REDSM, DBDM, PDUSM, EDBNC, MT-SDT, USHPH, PSITLM; GCOM, RTTL, IPTV, TSN, MPTCP, ATSSS-LL, GPQM, RDS, RTTWP, L2TP, MPQUIC-UDP, TSCTS, DRTSC, DETNET, CN-TL, MPQUIC-IP, MPQUIC-E; UPBER, IPREP, DNSTS, MBSCH, EML4S, DYNTR, MUXMF, MOQ, CONUDP, UDPOPT, QMCON, QMDRM, QMABR, UPSBIES, EPPPI, MBSN4, N6JEDB, BUNDL, UN6TU, UMN6IP. -/
+/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM; DDND, DLBD, TRST, HEEU, TREU, UDBC, QUOAC, DPDRA, MNOP, MTE, VTIME, NORP, MT-EDT, ETHAR, DDDS, QUASF, NSPOC, DRQOS, AFSFC, REDSM, DBDM, PDUSM, EDBNC, MT-SDT, USHPH, PSITLM; GCOM, RTTL, IPTV, TSN, MPTCP, ATSSS-LL, GPQM, RDS, RTTWP, L2TP, MPQUIC-UDP, TSCTS, DRTSC, DETNET, CN-TL, MPQUIC-IP, MPQUIC-E; UPBER, IPREP, DNSTS, MBSCH, EML4S, DYNTR, MUXMF, MOQ, CONUDP, UDPOPT, QMCON, QMDRM, QMABR, UPSBIES, EPPPI, MBSN4, N6JEDB, BUNDL, UN6TU, UMN6IP; CIOT. -/
 def UpFeature.place : UpFeature → Nat × Nat
   | .pfdManagement => (1, 6) | .enhancedRelease => (2, 8) | .smfSetAssociations => (4, 1) | .sessionRestoration => (6, 6)
   | .perSliceResources => (7, 3) | .n6DelayMeasurement => (10, 2) | .partialPfdAcceptance => (11, 7)
@@ -164,6 +165,7 @@ def UpFeature.place : UpFeature → Nat × Nat
   | .connectUdp => (11, 1) | .udpOption => (11, 5) | .congestionMonitoring => (8, 6) | .rateMonitoring => (9, 3)
   | .bitrateMonitoring => (11, 6) | .eventSubscription => (9, 6) | .pagingPolicyControl => (7, 4) | .multicastDelivery => (7, 2)
   | .jitterMeasurement => (8, 5) | .bundling => (3, 7) | .n6Tunnels => (9, 8) | .mappedAddresses => (9, 7)
+  | .ciot => (5, 5)
 def cpHas (features : Octets) (f : CpFeature) : Bool := bitOf features f.place.1 f.place.2
 def upHas (features : Octets) (f : UpFeature) : Bool := bitOf features f.place.1 f.place.2
 
@@ -370,6 +372,8 @@ structure PfcpNode where
   ending : Std.TreeMap Nat (List Elements) := ∅
   lastSent : Option Travelling := none
   lastReceived : Option Travelling := none
+  /-- The cases of the conditions of the session tables that the node said true or not, by `keyOfName` of their words. -/
+  circumstances : Std.TreeMap Nat Bool := ∅
 
 /-- All the nodes of a course. Maps have as key a number made of what identifies the thing, by `keyOfName` and `both`.
 From: none, it gathers what the course says of the nodes -/
@@ -641,6 +645,7 @@ def PfcpNet.does (s : PfcpNet) (time : Nat) (n : String) (a : PfcpAct) : PfcpNet
       let s := if urr == 0 then s.setContent { c with idle := some t } else s
       if timer == 0 || t ≤ timer || urr == 0 && c.inactivityTold then s else s.withNode n fun x => if x.owed.contains owes then x else { x with owed := owes :: x.owed }
   | .releasesLocally p true => { s with associations := s.associations.erase (eitherWay n p) }
+  | .circumstance w b => s.withNode n fun x => { x with circumstances := x.circumstances.insert (keyOfName w) b }
   | _ => s
 
 /-! ## Steps -/

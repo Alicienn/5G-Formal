@@ -67,7 +67,7 @@ def twiceActivated (s : PfcpStep) : List TwiceActivated := match s.happens with
 
 /-- When a Create PDR or Update PDR has both an Activate Predefined Rules IE and a predefined FAR, URR or QER ID, the UP function either takes the rules with these IDs instead of those of the predefined rule, and so accepts the message, or rejects it with the cause "Rule creation/modification Failure" and the Failed Rule ID. -/
 abbrev twoActivationsAreMergedOrRefused : Rule TwiceActivated where
-  sources := [⟨"29.244", "5.4.9"⟩]
+  sources := [⟨"29.244", "5.4.9"⟩, ⟨"29.244", "7.5.2.2"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -385,7 +385,7 @@ def transportIsMarked.watch : Watch transportIsMarked where read := observe (han
 
 /-- When the anchor SMF has told an I-SMF or V-SMF that transport level marking is applied to QoS flows, it may ask the I-UPF or V-UPF to derive the marking of outgoing packets from the one of the incoming packets, with TLMIP set to 1 in the downlink and uplink FARs of these QoS flows. -/
 abbrev incomingMarkingMayBeReused : Rule (Handling [.asksForTheIncomingMarking]) where
-  sources := [⟨"29.244", "5.4.13"⟩]
+  sources := [⟨"29.244", "5.4.13"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.4.3"⟩]
   strength := .may
   actors := ["SMF"]
   applies x := .anchorMarks ∈ x.known

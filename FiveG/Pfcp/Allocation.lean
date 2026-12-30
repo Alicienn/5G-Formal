@@ -67,7 +67,7 @@ def fteidsAsked (s : PfcpStep) : List FteidAsked := match s.happens with
 
 /-- Only the UP function allocates F-TEIDs: in the Local F-TEID of a PDR or Traffic Endpoint to create, and in the one for redundant transmission, the CP function sets the CHOOSE flag. An F-TEID that the UP function had allocated is not a new one, and a restoration brings existing ones. -/
 abbrev fteidIsAskedOfTheUpFunction : Rule FteidAsked where
-  sources := [⟨"29.244", "5.5.1"⟩, ⟨"29.244", "5.5.3"⟩]
+  sources := [⟨"29.244", "5.5.1"⟩, ⟨"29.244", "5.5.3"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"29.244", "7.5.4.13"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.known = false ∧ x.restoration = false
@@ -301,7 +301,7 @@ def severalAddressesMayBeAssigned.watch : Watch severalAddressesMayBeAssigned wh
 
 /-- The CP function asks the UP function to allocate a UE IP address or prefix, with the CHOOSE flags, only if the UP function announced the UEIP feature; and it includes the Network Instance, which tells the pool. -/
 abbrev allocationByUpIsAskedWithItsPool : Rule AddressesAsked where
-  sources := [⟨"29.244", "5.14"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.1"⟩]
+  sources := [⟨"29.244", "5.14"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.7"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := ∃ a ∈ x.addresses, a.chooses = true

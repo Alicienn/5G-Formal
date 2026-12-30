@@ -1,11 +1,12 @@
 import FiveG.Pfcp.Network
 
-/-! The information elements of the PFCP node related messages, and of the grouped elements in them: the tables of 29.244 7.4, with those of the Load Control Information and the Overload Control Information (7.5.3.3, 7.5.3.4) that 6.2.3 and 6.2.4 speak of. The rules over all these tables are in `NodeElements.lean`. -/
+/-! The information elements of the PFCP node related messages, and of the grouped elements in them: the tables of 29.244 7.4, with those of the Load Control Information and the Overload Control Information (7.5.3.3, 7.5.3.4) that 6.2.3 and 6.2.4 speak of. The tables of the session related messages (7.5) are in the files `SessionTables*.lean`, in the same form; `SessionTables.lean` gathers them all in `Container.rows`. The rules over all these tables are in `NodeElements.lean`. -/
 namespace FiveG.Pfcp
 open FiveG.NrRlc (Octets)
 
 /-- What the condition of a table speaks of. `sentBy`: this function sends the message. `senderSupportsAFeature`: it supports at least one feature of those that its Features IE can say. `cpAnnounces`, `upAnnounces`: that function announced the feature, in this message or before. `partiallyAccepted`, `rejected`, `rejectedForMissingOrFaultyElement`: what the Cause of the message says.
 `flag type bit`: beside it, the first octet of the element of this type has this bit at 1. `without type`: there is no element of this type beside it. `told`: a fact.
+Added for the session related messages: `holds what`: the sender said, by the act `circumstance`, that the case written in `what` is true; `causeIs n`: the Cause of the message has this value; `alongside type`: there is an element of this type beside it; `within kind`: the message is of this kind; `asked type`: the request that the message answers has an element of this type at its own level; `someBitSet type`: beside it, the element of this type has at least one bit at 1; `flagAt type octet bit`: as `flag`, in another octet of the element; `notHolds what`: the sender said that this case is not true; `several type`: the message has at least two elements of this type at its own level; `valueIs type value`: beside it, the element of this type has this value in the four low bits of its first octet, as an interface, a steering mode or a steering functionality has it; `unless c`: the condition `c` is not met; `changes`: in an update, the element changes what the UP function holds; the rules of `SessionProcedures.lean` judge it, `modificationBringsWhatIsWanted` and `updatesHaveOnlyChanges`, so it is not judged here.
 From: 29.244 7.2.3.2 -/
 inductive Condition where
   | sentBy (side : Side)
@@ -18,6 +19,18 @@ inductive Condition where
   | flag (type bit : Nat)
   | without (type : Nat)
   | told (f : Fact)
+  | holds (what : String)
+  | causeIs (n : Nat)
+  | alongside (type : Nat)
+  | within (kind : MessageKind)
+  | asked (type : Nat)
+  | someBitSet (type : Nat)
+  | flagAt (type octet bit : Nat)
+  | notHolds (what : String)
+  | several (type : Nat)
+  | valueIs (type value : Nat)
+  | unless (c : Condition)
+  | changes
 deriving DecidableEq
 
 /-- What a table asks for one element: `mandatory`: it shall be there; `conditional`: it shall be there if the condition is met; `recommended`: it should then be there; `optional`: it may be there, if there is a condition only when it is met.
@@ -31,6 +44,7 @@ inductive Need where
 deriving DecidableEq
 
 /-- One row of a table. `on`: the reference points with an X. `several`: several elements of this type may be present. `when`: the condition: at least one item of each list. `only`: written in the same way, when the text leaves no other occasion for the element. `nodeType`: for an FQ-CSID, the Node Type that tells its row from the others. `says`: what the element says.
+Added for the session related messages: `least`: how many elements of this type a mandatory or conditional row asks for; `most`: when several may be there, how many at most, `none` when the table sets no bound; `severalWhen`: written as `when`, the condition under which several may be there, `[]` when there is none.
 From: 29.244 7.4.1
 Differs: FiveG.Ngap.IeRow, a row of the tables of NGAP -/
 structure ElementRow where
@@ -43,19 +57,24 @@ structure ElementRow where
   only : List (List Condition) := []
   nodeType : Option Nat := none
   says : String
+  least : Nat := 1
+  most : Option Nat := none
+  severalWhen : List (List Condition) := []
 deriving DecidableEq
 
-/-- What a table describes: a message, or a grouped element, by its IE type.
-From: 29.244 7.4.1, 29.244 7.2.3.3 -/
+/-- What a table describes: a message, or a grouped element, by its IE type. `groupOf kind type`: the grouped element when it is at the level of a message of this kind, and `groupIn outer type` when it is inside the grouped element of type `outer`, for the few grouped elements whose table depends on where they are.
+From: 29.244 7.4.1, 29.244 7.2.3.3, 29.244 7.5.1 -/
 inductive Container where
   | message (kind : MessageKind)
   | group (type : Nat)
+  | groupOf (kind : MessageKind) (type : Nat)
+  | groupIn (outer type : Nat)
 deriving DecidableEq
 
 def allInterfaces : List Interface := [.sxa, .sxb, .sxc, .n4, .n4mb]
 
-/-- The rows of each table. -/
-def Container.rows : Container → List ElementRow
+/-- The rows of each table of the node related messages. -/
+def Container.nodeRows : Container → List ElementRow
   -- 7.4.2.1
   | .message .heartbeatRequest => [
     { name := "Recovery Time Stamp", type := 96, need := .mandatory, on := allInterfaces,
@@ -339,7 +358,7 @@ def Container.rows : Container → List ElementRow
     { name := "Maximum Packet Delay Threshold", type := 236, need := .optional, on := [.n4], when := [[.flag 237 2]], only := [[.flag 237 2]],
       says := "the threshold for the maximum packet delay" },
     { name := "Minimum Waiting Time", type := 55, need := .optional, on := [.n4], when := [[.flag 237 2]], only := [[.flag 237 2]],
-      says := "the minimum waiting time between two consecutive reports for the same type of measurement and the same remote GTP-U peer" }]
+      says := "how long to wait at least between two reports on one type of measurement for the same remote GTP-U peer" }]
   -- 7.4.4.1.4
   | .group 355 => [
     { name := "N6 Delay Measurement Control Information ID", type := 377, need := .mandatory, on := [.n4],
@@ -363,7 +382,7 @@ def Container.rows : Container → List ElementRow
     { name := "Maximum Packet Delay Threshold", type := 236, need := .optional, on := [.n4], when := [[.flag 375 2]], only := [[.flag 375 2]],
       says := "the threshold for the maximum packet delay" },
     { name := "Minimum Waiting Time", type := 55, need := .optional, on := [.n4], when := [[.flag 375 2]], only := [[.flag 375 2]],
-      says := "the minimum waiting time between two consecutive reports for the same type of measurement and the same measurement endpoint" }]
+      says := "how long to wait at least between two reports on one type of measurement for the same measurement endpoint" }]
   -- 7.4.4.1.4
   | .group 378 => [
     { name := "Measurement Protocol", type := 354, need := .mandatory, on := [.n4],

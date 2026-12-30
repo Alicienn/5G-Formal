@@ -10,7 +10,7 @@ open FiveG.NrRlc (Octets octets)
 def resourcesFollowTheSlice.table : List (RuleDeed × List Circumstance) := [(.allocatesPerSlice, [.slicesInForce]), (.allocatesPerInstance, [.slicesNotInForce])]
 /-- A UP function that supports the allocation by Network Instance and S-NSSAI, and is configured for it, allocates its resources by both, when the S-NSSAI is available; any other one goes by the Network Instance. -/
 abbrev resourcesFollowTheSlice : Rule (Handling [.allocatesPerSlice, .allocatesPerInstance]) where
-  sources := [⟨"29.244", "5.35.1"⟩]
+  sources := [⟨"29.244", "5.35.1"⟩, ⟨"29.244", "7.5.2.1"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.due resourcesFollowTheSlice.table = true
