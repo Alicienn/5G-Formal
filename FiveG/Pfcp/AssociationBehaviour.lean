@@ -258,7 +258,7 @@ def sessionRequestsAnswered (s : PfcpStep) : List SessionRequestAnswered := matc
 
 /--  -/
 abbrev noSessionWithoutAssociation : Rule SessionRequestAnswered where
-  sources := [⟨"29.244", "5.8.3"⟩]
+  sources := [⟨"29.244", "5.8.3"⟩, ⟨"29.244", "8.2.1"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.associated = false

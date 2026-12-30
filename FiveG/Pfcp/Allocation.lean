@@ -209,7 +209,7 @@ def whatWasAllocatedIsReturned.watch : Watch whatWasAllocatedIsReturned where re
 
 /-- PDRs created in one request with the same CHOOSE ID get the same F-TEID. -/
 abbrev sameChooseIdGetsTheSameFteid : Rule AllocationReturned where
-  sources := [⟨"29.244", "5.5.3"⟩]
+  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "8.2.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.what ∈ [.fteid, .redundantFteid]
@@ -262,7 +262,7 @@ def addressesAsked (s : PfcpStep) : List AddressesAsked := match s.happens with
 
 /-- The CP function gives an IPv6 Prefix Length, with the IP6PL flag, only if the UP function announced the IP6PL feature. -/
 abbrev prefixLengthNeedsTheFeature : Rule AddressesAsked where
-  sources := [⟨"29.244", "5.14"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.1"⟩]
+  sources := [⟨"29.244", "5.14"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "8.2.62"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := ∃ a ∈ x.addresses, a.length.isSome = true

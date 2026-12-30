@@ -245,7 +245,7 @@ def causesGiven (s : PfcpStep) : List CauseGiven := match s.happens with
 
 /-- The cause is a successful one when the node has done what the request asks for, and an error cause otherwise. For PFDs, node reports and session reports, and for the establishment and the modification of a session, the successful cause is "success", 1. When PFDs fail, or a session is not established or modified as asked, other rules say the cause. -/
 abbrev causeTellsTheOutcome : Rule CauseGiven where
-  sources := [⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "6.2.9.3"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩]
+  sources := [⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "6.2.9.3"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩, ⟨"29.244", "8.2.1"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x :=

@@ -576,7 +576,7 @@ structure RequestSettled where
   answered : Bool
 deriving DecidableEq
 
-/-- The request is answered: its receiver reports the result in a response of the procedure, for the procedures that have two, the one that says that it succeeded or the one that says that it did not. For an NG SETUP REQUEST see `answersNgSetup`. -/
+/-- The request is answered: its receiver reports the result in a response of the procedure, for the procedures that have two, the one that says that it succeeded or the one that says that it did not. This holds for every Class 1 procedure of 38.413 8.1, the NG Setup included; which of its two messages answers an NG SETUP REQUEST is in `answersNgSetup`. -/
 abbrev answersTheRequest : Rule RequestSettled where
   sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩,
     ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩,
@@ -585,7 +585,7 @@ abbrev answersTheRequest : Rule RequestSettled where
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.request ∈ ["PDU SESSION RESOURCE SETUP REQUEST", "PDU SESSION RESOURCE RELEASE COMMAND", "PDU SESSION RESOURCE MODIFY REQUEST", "PDU SESSION RESOURCE MODIFY INDICATION", "INITIAL CONTEXT SETUP REQUEST",
     "UE CONTEXT RELEASE COMMAND", "UE CONTEXT MODIFICATION REQUEST", "UE CONTEXT SUSPEND REQUEST", "UE CONTEXT RESUME REQUEST", "MT COMMUNICATION HANDLING REQUEST", "HANDOVER REQUIRED", "HANDOVER REQUEST", "PATH SWITCH REQUEST", "HANDOVER CANCEL",
-    "RAN CONFIGURATION UPDATE", "AMF CONFIGURATION UPDATE", "NG RESET", "NG REMOVAL REQUEST", "WRITE-REPLACE WARNING REQUEST", "PWS CANCEL REQUEST", "UE RADIO CAPABILITY CHECK REQUEST", "UE RADIO CAPABILITY ID MAPPING REQUEST",
+    "NG SETUP REQUEST", "RAN CONFIGURATION UPDATE", "AMF CONFIGURATION UPDATE", "NG RESET", "NG REMOVAL REQUEST", "WRITE-REPLACE WARNING REQUEST", "PWS CANCEL REQUEST", "UE RADIO CAPABILITY CHECK REQUEST", "UE RADIO CAPABILITY ID MAPPING REQUEST",
     "BROADCAST SESSION SETUP REQUEST", "BROADCAST SESSION MODIFICATION REQUEST", "BROADCAST SESSION RELEASE REQUEST", "BROADCAST SESSION TRANSPORT REQUEST", "DISTRIBUTION SETUP REQUEST", "DISTRIBUTION RELEASE REQUEST",
     "MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION UPDATE REQUEST", "TIMING SYNCHRONISATION STATUS REQUEST", "INVENTORY REQUEST", "COMMAND REQUEST",
     "AIOT SESSION RELEASE COMMAND"]

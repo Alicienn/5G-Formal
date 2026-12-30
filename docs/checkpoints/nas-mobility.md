@@ -118,6 +118,8 @@ Protocol, written on 2026-12-30 before any rule: 24.501 4.4 and 4.5, about 24,00
 
 Done on 2026-12-30 for **$20.67** against $20 to $25 expected: 238 calls, 120 minutes, 153 new rules, and 9 older ones that now cite these clauses too. No forbidden source was opened. $0.86 a thousand words. 10 new problems of the text, 24.501/159 to 168; a check confirms 8 of them. The largest is in 4.4.4.3: until the security context is in use the AMF processes only some messages, and then two others also after a failed integrity check. Not expressed: that the phone gives its access identities to the lower layers in RRC inactive, since the text leaves open when.
 
+First reading, 2026-12-30, by a new agent of Opus 5.5: **$3.99**, 28 clauses. 214 of 215 judgements accept the rule, 9 demands are missing, and the 28 planted errors were found. The refusal is right: `updatesAfterCheck` updated the stored count for a message that fails the check.
+
 # What the procedures share: 5.3
 
 Protocol, written on 2026-12-30 before any rule: 24.501 5.3, about 36,300 words. One agent of Opus 5.5, under the conditions of the last slice. Expected: $22 to $32.

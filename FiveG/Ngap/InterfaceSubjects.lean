@@ -48,4 +48,17 @@ def mbsSubject : Subject where
   scenario := mbsScenario
   together := Or.inr (by decide +kernel)
 
+/-- The number 212 is a multicast session whose shared NG-U transport is over unicast. -/
+def unicastDistributionScenario : List Event := inOrder (
+  theNodes [] [] [] ++ [fun n => nodeIs n "MBSMF1" "MB-SMF"] ++
+  [toAmfOn 212 "DISTRIBUTION SETUP REQUEST" [mbs, group "MBS Distribution Setup Request Transfer" [unicast]]] ++
+  inNode "MBSMF1" 212 [.uses unicast "downlink termination point for the shared NG-U transport"] ++ inNode "AMF1" 212 [.succeeds "DISTRIBUTION SETUP REQUEST"] ++
+  [toRanOn 212 "DISTRIBUTION SETUP RESPONSE" [mbs, group "MBS Distribution Setup Response Transfer" [mbs, num "MBS Session Status" 1]]])
+
+def unicastDistributionSubject : Subject where
+  title := "NGAP: a multicast session whose shared NG-U transport is over unicast"
+  members := [⟨sentInItsDirection.watch⟩, ⟨respondsToARequest.watch⟩, ⟨answersWithTheOutcome.watch⟩, ⟨mbSmfUsesIes.watch⟩, ⟨omitsWhatIsNotIndicated.watch⟩]
+  scenario := unicastDistributionScenario
+  together := Or.inr (by decide +kernel)
+
 end FiveG.Ngap

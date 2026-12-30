@@ -123,7 +123,7 @@ def pauseNotificationNeedsItsConditions.watch : Watch pauseNotificationNeedsItsC
 def pauseIsPassedOnAndObeyedCases : List (ServiceDeed × List (List ServiceCircumstance)) := [(.sendsTheStartOfThePause, [[.droppedThresholdReached]]), (.stopsTheMeasurement, [[.obeysThePause, .pauseIndicated], [.obeysThePause, .sumpcReceived], [.obeysThePause, .updateWithInam, .ciamSet]]), (.resumesTheMeasurement, [[.obeysThePause, .rumucReceived], [.obeysThePause, .updateWithoutInam, .ciamSet]])]
 /-- The UP function sends a Start Pause of Charging indication upstream when the Dropped DL Traffic Threshold is reached for a URR with SSPOC. For the URRs with ASPOC, it stops the measurement when such an indication comes from downstream, and stops or resumes it with SUMPC or RUMUC, whatever the value of INAM; for a single one, it does as INAM says in an Update URR with CIAM. -/
 abbrev pauseIsPassedOnAndObeyed : Rule (Service [.sendsTheStartOfThePause, .stopsTheMeasurement, .resumesTheMeasurement]) where
-  sources := [⟨"29.244", "5.30"⟩]
+  sources := [⟨"29.244", "5.30"⟩, ⟨"29.244", "8.2.31"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.calledFor pauseIsPassedOnAndObeyedCases = true
@@ -162,7 +162,7 @@ def newUrrStaysInactive.watch : Watch newUrrStaysInactive where read := observe 
 
 /-- For a URR with ASPOC, the UP function ignores INAM in a Measurement Information that has CIAM at 0. -/
 abbrev inactiveFlagIsIgnoredWithoutCiam : Rule (Service [.followsTheInactiveFlag]) where
-  sources := [⟨"29.244", "5.30"⟩]
+  sources := [⟨"29.244", "5.30"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.calledFor [(.followsTheInactiveFlag, [[.obeysThePause, .ciamCleared]])] = true

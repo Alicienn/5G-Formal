@@ -16,7 +16,7 @@ def elementsFitInside : Nat → Octets → Bool
 
 /-- Each element has a header of 4 octets, also inside a grouped one; the length of a grouped element is the sum of the lengths of the elements in it, with their headers. -/
 abbrev elementsHaveTheirLength : Rule Message where
-  sources := [⟨"29.244", "7.2.3.3"⟩]
+  sources := [⟨"29.244", "7.2.3.3"⟩, ⟨"29.244", "8.1.1"⟩, ⟨"29.244", "8.1.2"⟩]
   strength := .must
   actors := ["any"]
   applies _ := True
@@ -85,7 +85,7 @@ def refusalMayTellMore.watch : Watch refusalMayTellMore where read := observe re
 
 /-- A response that says that a mandatory or conditional element is missing, or that a mandatory one is incorrect, gives the type of this element in its Offending IE. -/
 abbrev missingElementIsNamed : Rule RefusalSent where
-  sources := [⟨"29.244", "7.2.3.2"⟩, ⟨"29.244", "7.6.6"⟩, ⟨"29.244", "7.6.8"⟩]
+  sources := [⟨"29.244", "7.2.3.2"⟩, ⟨"29.244", "7.6.6"⟩, ⟨"29.244", "7.6.8"⟩, ⟨"29.244", "8.2.22"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.cause ∈ [66, 67, 69]

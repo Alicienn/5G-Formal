@@ -156,10 +156,10 @@ abbrev afterStartOfSnpnMode : Rule (IdleDeed [campsOnEmergencySnpn, onboardingSe
   sources := [⟨"23.122", "3.5"⟩, ⟨"23.122", "4.9.4"⟩]
   strength := .may
   actors := ["MS", "UE"]
-  applies x := x.is snpnMode ∧ ((x.deed = campsOnEmergencySnpn ∧ x.is changedModeForEmergency ∧ x.is emergencySnpnFound) ∨ (x.deed = onboardingSelection ∧ x.is hasDefaultCredentials ∧ (x.is changedModeForOnboarding ∨ x.is (limitedBy "b") ∨ x.is inNoSimState)))
+  applies x := x.is snpnMode ∧ ((x.deed = campsOnEmergencySnpn ∧ x.is startedModeForEmergency ∧ x.is emergencySnpnFound) ∨ (x.deed = onboardingSelection ∧ x.is hasDefaultCredentials ∧ (x.is changedModeForOnboarding ∨ x.is (limitedBy "b") ∨ x.is inNoSimState)))
   demands x := x.done = true
-  respected := { deed := campsOnEmergencySnpn, known := [snpnMode, changedModeForEmergency, emergencySnpnFound] }
-  broken := { deed := campsOnEmergencySnpn, done := false, known := [snpnMode, changedModeForEmergency, emergencySnpnFound] }
+  respected := { deed := campsOnEmergencySnpn, known := [snpnMode, startedModeForEmergency, emergencySnpnFound] }
+  broken := { deed := campsOnEmergencySnpn, done := false, known := [snpnMode, startedModeForEmergency, emergencySnpnFound] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def afterStartOfSnpnMode.watch : Watch afterStartOfSnpnMode where read := occasions [campsOnEmergencySnpn, onboardingSelection]
@@ -169,10 +169,10 @@ abbrev returnsToPlmnAfterCall : Rule (IdleDeed [stopsSnpnMode, performs plmnSele
   sources := [⟨"23.122", "3.5"⟩]
   strength := .should
   actors := ["MS", "UE"]
-  applies x := ((x.deed = stopsSnpnMode ∧ x.is snpnMode) ∨ (x.deed = performs plmnSelection ∧ ¬ x.is snpnMode)) ∧ x.is changedModeForEmergency ∧ x.is emergencyCallReleased
+  applies x := ((x.deed = stopsSnpnMode ∧ x.is snpnMode) ∨ (x.deed = performs plmnSelection ∧ ¬ x.is snpnMode)) ∧ x.is startedModeForEmergency ∧ x.is emergencyCallReleased
   demands x := x.done = true
-  respected := { deed := stopsSnpnMode, known := [snpnMode, changedModeForEmergency, emergencyCallReleased] }
-  broken := { deed := stopsSnpnMode, done := false, known := [snpnMode, changedModeForEmergency, emergencyCallReleased] }
+  respected := { deed := stopsSnpnMode, known := [snpnMode, startedModeForEmergency, emergencyCallReleased] }
+  broken := { deed := stopsSnpnMode, done := false, known := [snpnMode, startedModeForEmergency, emergencyCallReleased] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def returnsToPlmnAfterCall.watch : Watch returnsToPlmnAfterCall where read := occasions [stopsSnpnMode, performs plmnSelection]
@@ -208,10 +208,10 @@ abbrev mayReturnToSnpnMode : Rule (IdleDeed [startsSnpnMode, performs snpnSelect
   sources := [⟨"23.122", "3.5"⟩, ⟨"23.122", "4.9.4"⟩]
   strength := .may
   actors := ["MS", "UE"]
-  applies x := ((x.deed = startsSnpnMode ∧ ¬ x.is snpnMode) ∨ (x.deed = performs snpnSelection ∧ x.is snpnMode)) ∧ ((x.is changedModeForEmergency ∧ x.is emergencyCallReleased) ∨ (x.is changedModeForConfiguration ∧ x.is snpnConfigurationComplete))
+  applies x := ((x.deed = startsSnpnMode ∧ ¬ x.is snpnMode) ∨ (x.deed = performs snpnSelection ∧ x.is snpnMode)) ∧ ((x.is stoppedModeForEmergency ∧ x.is emergencyCallReleased) ∨ (x.is changedModeForConfiguration ∧ x.is snpnConfigurationComplete))
   demands x := x.done = true
-  respected := { deed := startsSnpnMode, known := [changedModeForEmergency, emergencyCallReleased] }
-  broken := { deed := startsSnpnMode, done := false, known := [changedModeForEmergency, emergencyCallReleased] }
+  respected := { deed := startsSnpnMode, known := [stoppedModeForEmergency, emergencyCallReleased] }
+  broken := { deed := startsSnpnMode, done := false, known := [stoppedModeForEmergency, emergencyCallReleased] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayReturnToSnpnMode.watch : Watch mayReturnToSnpnMode where read := occasions [startsSnpnMode, performs snpnSelection]
@@ -257,11 +257,11 @@ def cagSelectionAfterRelease.watch : Watch cagSelectionAfterRelease where read :
 
 def modeChangeScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, enabledForSnpn), (.fact, needsEmergencyCall), (.fact, noEmergencyPlmn), (.fact, emergencySnpnFound), (.deed, startsSnpnMode)] ++
-  story 7 "ue 2" [(.fact, isUe), (.fact, snpnMode), (.fact, changedModeForEmergency), (.fact, emergencySnpnFound), (.deed, campsOnEmergencySnpn)] ++
-  story 12 "ue 3" [(.fact, isUe), (.fact, snpnMode), (.fact, changedModeForEmergency), (.cause, emergencyCallReleased), (.deed, stopsSnpnMode)] ++
+  story 7 "ue 2" [(.fact, isUe), (.fact, snpnMode), (.fact, startedModeForEmergency), (.fact, emergencySnpnFound), (.deed, campsOnEmergencySnpn)] ++
+  story 12 "ue 3" [(.fact, isUe), (.fact, snpnMode), (.fact, startedModeForEmergency), (.cause, emergencyCallReleased), (.deed, stopsSnpnMode)] ++
   story 17 "ue 4" [(.fact, isUe), (.fact, snpnMode), (.fact, changedModeForOnboarding), (.cause, onboardingComplete), (.deed, stopsSnpnMode)] ++
   story 22 "ue 5" [(.fact, isUe), (.fact, snpnMode), (.fact, needsEmergencyCall), (.fact, supportsPlmnAccess), (.fact, noEmergencySnpn), (.fact, emergencyPlmnFound), (.deed, stopsSnpnMode)] ++
-  story 29 "ue 6" [(.fact, isUe), (.fact, changedModeForEmergency), (.cause, emergencyCallReleased), (.deed, startsSnpnMode)] ++
+  story 29 "ue 6" [(.fact, isUe), (.fact, stoppedModeForEmergency), (.cause, emergencyCallReleased), (.deed, startsSnpnMode)] ++
   story 33 "ue 7" [(.fact, isUe), (.fact, snpnMode), (.fact, supportsLocalizedServices), (.fact, localizedServicesEnabled), (.fact, inLimitedService), (.fact, noSnpnAvailable), (.cause, localizedValidityMet), (.deed, performs snpnSelection)] ++
   story 41 "ue 8" [(.fact, isUe), (.fact, automaticMode), (.fact, limitedBy "i"), (.cause, cagBecomesAuthorized), (.deed, proceduresOfSwitchOn)] ++
   story 47 "ue 9" [(.fact, isUe), (.fact, automaticMode), (.fact, limitedBy "i"), (.fact, emergencyPduSession), (.cause, cagBecomesAuthorized), (.omission, proceduresOfSwitchOn)]

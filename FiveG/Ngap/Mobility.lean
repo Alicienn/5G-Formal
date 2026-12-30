@@ -272,6 +272,29 @@ def includesWhatIsDue.watch : Watch includesWhatIsDue where
       | some s => (s.message.sessionsIn pathSwitch.list).flatMap fun k => if k == 0 then [] else ["PDU Set based Handling Indicator", "ECN Marking or Congestion Information Reporting Status"].map fun ie => ⟨pathSwitchRequest, "PDU session to be switched", ie, m.supports s.source ie, has (pathSwitch.asked s.message k) ie⟩
       | none => []
 
+/-- An occasion on which the procedure text does not ask for an optional IE of a response, though it asks for it on another, and the IE. -/
+def iesNotIndicated : List (String × String × String) := [
+  ("DISTRIBUTION SETUP RESPONSE", "the request has Shared NG-U Unicast TNL Information", "Shared NG-U Multicast TNL Information")]
+
+/-- On each of these occasions the response leaves the IE out: 4.1 keeps out of a response every optional IE that the text does not ask for, and the multicast address of the shared NG-U transport is asked for only when the NG-RAN node gave no unicast endpoint, which the MB-SMF then uses. -/
+abbrev omitsWhatIsNotIndicated : Rule IeOnOccasion where
+  sources := [⟨"38.413", "4.1"⟩, ⟨"38.413", "8.18.1.2"⟩]
+  strength := .must
+  actors := ["MB-SMF"]
+  applies x := ∃ d ∈ iesNotIndicated, d.1 = x.message ∧ d.2.1 = x.occasion ∧ d.2.2 = x.ie
+  demands x := x.included = false
+  respected := ⟨"DISTRIBUTION SETUP RESPONSE", "the request has Shared NG-U Unicast TNL Information", "Shared NG-U Multicast TNL Information", true, false⟩
+  broken := ⟨"DISTRIBUTION SETUP RESPONSE", "the request has Shared NG-U Unicast TNL Information", "Shared NG-U Multicast TNL Information", true, true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+/-- The MB-SMF writes the transfer of a DISTRIBUTION SETUP RESPONSE; the request is the last DISTRIBUTION SETUP REQUEST about the same MBS session. -/
+def omitsWhatIsNotIndicated.watch : Watch omitsWhatIsNotIndicated where
+  read := observe fun m => match m.sending "DISTRIBUTION SETUP RESPONSE", m.was.sent "DISTRIBUTION SETUP REQUEST" with
+    | some r, some q => let unicastGiven := !(everywhere ["MBS Distribution Setup Request Transfer", "Shared NG-U Unicast TNL Information"] q.message.ies).isEmpty
+      if unicastGiven then [⟨"DISTRIBUTION SETUP RESPONSE", "the request has Shared NG-U Unicast TNL Information", "Shared NG-U Multicast TNL Information", true,
+        !(everywhere ["MBS Distribution Setup Response Transfer", "Shared NG-U Multicast TNL Information"] r.message.ies).isEmpty⟩] else []
+    | _, _ => []
+
 /-- An occasion, the IE that may be in the message, or may be left out of it, and which of the two: `true`, it may be included; `false`, it may be omitted. Of the PATH SWITCH REQUEST ACKNOWLEDGE, the SMF writes the transfer. -/
 def iesAllowed : List (String × String × String × Bool) := [
   ("HANDOVER REQUEST ACKNOWLEDGE", "data forwarding not possible for the PDU session", "DL Forwarding UP TNL Information", false), ("HANDOVER REQUEST ACKNOWLEDGE", "intra-system handover, data forwarding not possible for the PDU session", "Data Forwarding Response DRB List", false),

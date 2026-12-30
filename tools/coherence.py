@@ -68,22 +68,24 @@ def at_work(e, c):
 
 def verdicts(root, mods, groups, caps):
     """{rule: one character for each situation of its type}: `1` respected, `0` broken, `-` does not apply. First the two situations of each rule."""
-    parts = [[]]                                              # Lean cannot compile one block of several hundred lines
+    parts = [[]]
     for g in groups:
-        if parts[-1] and sum(map(len, parts[-1])) + len(g) > 100: parts.append([])
+        if parts[-1] and sum(map(len, parts[-1])) + len(g) > 500: parts.append([])
         parts[-1].append(g)
     return {r: v for d in verify.side_by_side(lambda part: verdicts_of(root, mods, part, caps), parts) for r, v in d.items()}
 
 
 def verdicts_of(root, mods, groups, caps):
+    defs = 'def mark (v : Option Bool) : String := match v with | none => "-" | some true => "1" | some false => "0"\n'
+    for i, g in enumerate(groups):                            # a definition for each group, then a loop: one block that names them all is too deep for Lean's compiler
+        own = ", ".join(f"{r}.respected, {r}.broken" for r in g); read = " ++ ".join(f"((all.flatMap fun es => ({r}.watch.read es).map (·.2)).take 2000)" for r in g)
+        defs += f"@[noinline] def group{i} (all : List (List Event)) : List (String × String) :=\n  let xs := [{own}] ++ {read}\n  [" + ", ".join(f'("{r}", String.join (xs.map fun x => mark ({r}.watch.verdict x)))' for r in g) + "]\n"
+    defs += "def table : List (List (List Event) → List (String × String)) := [" + ", ".join(f"group{i}" for i in range(len(groups))) + "]"
     body = """    pure ()
   let all ← files.mapM load
-  let mark (v : Option Bool) : String := match v with | none => "-" | some true => "1" | some false => "0"
+  for g in table do for (r, v) in g all do IO.println (r ++ "\\t" ++ v)
 """
-    for i, g in enumerate(groups):
-        own = ", ".join(f"{r}.respected, {r}.broken" for r in g); read = " ++ ".join(f"((all.flatMap fun es => ({r}.watch.read es).map (·.2)).take 2000)" for r in g)
-        body += f"  let xs{i} := [{own}] ++ {read}\n" + "".join(f'  IO.println ("{r}\\t" ++ String.join (xs{i}.map fun x => mark ({r}.watch.verdict x)))\n' for r in g)
-    return dict(l.split("\t") for l in verify.lean_run(root, mods, body, [p for p, _ in caps.values()]))
+    return dict(l.split("\t") for l in verify.lean_run(root, mods, body, [p for p, _ in caps.values()], defs))
 
 
 def show(c):

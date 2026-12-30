@@ -224,7 +224,7 @@ def sendsMessageDue.watch : Watch sendsMessageDue where
 
 /-! ## Location reports -/
 
-/-- A reason to send a LOCATION REPORT, after a LOCATION REPORTING CONTROL of this event type, and whether the NG-RAN node sent one when it had the time to. `trigger`: "request", "change of location" or "change of PSCell"; `pscell`: the Additional Location Information IE is set to "Include PSCell"; `dual`: Dual Connectivity is activated.
+/-- A reason to send a LOCATION REPORT, after a LOCATION REPORTING CONTROL of this event type, and whether the NG-RAN node sent one when it had the time to. `trigger`: "request", "change of location", "change of PSCell" or "activation of Dual Connectivity"; `pscell`: the Additional Location Information IE is set to "Include PSCell"; `dual`: Dual Connectivity is activated.
 From: 38.413 8.12.1.2 -/
 structure ReportDue where
   eventType : String
@@ -235,12 +235,12 @@ structure ReportDue where
 deriving DecidableEq
 
 def cellTypes : List String := ["change of serving cell", "change of serving cell and UE presence in the area of interest"]
-/-- Asked to report directly, the NG-RAN node sends a report. Asked to report upon change of serving cell, it sends one immediately and whenever the location of the UE changes; with "Include PSCell" and Dual Connectivity activated, also whenever the PSCell changes. -/
+/-- Asked to report directly, the NG-RAN node sends a report. Asked to report upon change of serving cell, it sends one immediately and whenever the location of the UE changes; with "Include PSCell" and Dual Connectivity activated, also whenever the PSCell changes; with "Include PSCell", also when Dual Connectivity becomes active. -/
 abbrev reportsLocation : Rule ReportDue where
   sources := [⟨"38.413", "8.12.1.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
-  applies x := (x.eventType = "direct" ∧ x.trigger = "request") ∨ (x.eventType ∈ cellTypes ∧ (x.trigger ∈ ["request", "change of location"] ∨ (x.trigger = "change of PSCell" ∧ x.pscell = true ∧ x.dual = true)))
+  applies x := (x.eventType = "direct" ∧ x.trigger = "request") ∨ (x.eventType ∈ cellTypes ∧ (x.trigger ∈ ["request", "change of location"] ∨ (x.trigger = "change of PSCell" ∧ x.pscell = true ∧ x.dual = true) ∨ (x.trigger = "activation of Dual Connectivity" ∧ x.pscell = true)))
   demands x := x.sent = true
   respected := ⟨"change of serving cell", "change of PSCell", true, true, true⟩
   broken := ⟨"change of serving cell", "change of location", false, false, false⟩
@@ -255,7 +255,8 @@ def reportsLocation.watch : Watch reportsLocation where
         let u := m.was; let t := partsIn q.message.ies "Location Reporting Request Type"
         let row (trigger : String) (since : Nat) : ReportDue := ⟨(wordIn t "Event Type").getD "", trigger, has t "Additional Location Information", u.saysSo "Dual Connectivity is activated", since < u.sentAt "LOCATION REPORT"⟩
         let changed (trigger fact : String) := ((u.act "is so" none none fact).filter fun (k, a) => a.yes && q.number < k).toList.map fun (k, _) => row trigger k
-        row "request" q.number :: changed "change of location" "the location of the UE has changed" ++ changed "change of PSCell" "the PSCell of the UE has changed"
+        row "request" q.number :: changed "change of location" "the location of the UE has changed" ++ changed "change of PSCell" "the PSCell of the UE has changed" ++
+          changed "activation of Dual Connectivity" "Dual Connectivity has just been activated"
 
 /-- A LOCATION REPORT after a LOCATION REPORTING CONTROL that stops or cancels. `stopped`: its event type; `cancelled`: the Location Reporting Reference ID to be cancelled; `reported`: the event type that the report is for; `areas`: the Location Reporting Reference IDs whose UE presence it gives.
 From: 38.413 8.12.1.2 -/

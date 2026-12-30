@@ -8,211 +8,217 @@
     "digest": "cc0b9f208a933a4d69a9",
     "match": true,
     "observable": true,
-    "why": "On loss of coverage a new network is selected automatically in automatic mode, or available networks are indicated to the user in manual mode."
+    "why": "4.1: on loss of coverage of the registered network, a new one is selected automatically in automatic mode, or available networks are indicated to the user in manual mode."
+   },
+   "FiveG.NrIdle.cagSearchOutsideSnpnMode": {
+    "digest": "93ee7d3afd56d39a34d0",
+    "match": true,
+    "observable": true,
+    "why": "4.1/4.2: the search of available CAGs belongs to a UE not operating in SNPN access mode."
    },
    "FiveG.NrIdle.cagsAreReported": {
     "digest": "526d8303c2bab5d2860a",
     "match": true,
     "observable": true,
-    "why": "Each found PLMN is reported with any associated CAG-ID broadcast by the cell."
+    "why": "4.1 and 5.1.1.2: found PLMNs are reported to NAS with any associated CAG-ID(s)."
    },
    "FiveG.NrIdle.equivalentsProvided": {
     "digest": "eafa7fc67987cf303f03",
     "match": true,
     "observable": true,
-    "why": "NAS shall provide the equivalent PLMN/SNPN list, if available."
+    "why": "4.1: NAS shall provide the list of equivalent PLMNs or SNPNs, if available."
    },
    "FiveG.NrIdle.foundCellIsSelected": {
     "digest": "6c4cfaba0334ac655a00",
     "match": true,
     "observable": true,
-    "why": "Once a suitable cell is found it shall be selected (5.2.3.1)."
+    "why": "5.2.3.1/5.2.1: once a suitable cell is found it shall be selected."
    },
    "FiveG.NrIdle.foundNetworksReported": {
     "digest": "df6a18d536d1eb8b88e0",
     "match": true,
     "observable": true,
-    "why": "Each found PLMN (strongest or, with shared spectrum, multiple strongest cells) and each SNPN found in the strongest cell is reported to NAS."
+    "why": "5.1.1.2/5.1.2.2: each PLMN read in the strongest cell (or multiple strongest cells with shared spectrum) and each SNPN read in the strongest cell shall be reported to NAS."
    },
    "FiveG.NrIdle.manualSelectionReport": {
     "digest": "f534ff8d9abcf37e1fa7",
     "match": true,
     "observable": true,
-    "why": "On NAS request the AS reports CAG-IDs with manual CAG selection indicator and HRNN, or SNPNs with HRNN, as broadcast."
+    "why": "4.1/5.1.1.2/5.1.2.2: reports on request for manual CAG or SNPN selection carry the HRNN and, for CAGs, the manual CAG selection allowed indicator."
    },
    "FiveG.NrIdle.micoActsAtTheEnd": {
     "digest": "c15f065917f7b1126e0f",
     "match": true,
     "observable": true,
-    "why": "The action of a timer that expired during MICO mode is done at the latest when MICO mode is deactivated."
+    "why": "4.1: an action of a timer that expired during MICO is performed at the latest when MICO mode is deactivated."
    },
    "FiveG.NrIdle.micoEndsAndTasksResume": {
     "digest": "0ef0bc9ad9620f09489b",
     "match": true,
     "observable": true,
-    "why": "When MICO mode is deactivated the UE shall perform all idle mode tasks."
+    "why": "4.1: when MICO mode is deactivated the UE shall perform all idle mode tasks."
    },
    "FiveG.NrIdle.micoKeeps": {
     "digest": "723e04e1737831c9e36f",
     "match": true,
     "observable": true,
-    "why": "During MICO mode the AS configuration is kept and running timers continue."
+    "why": "4.1: when MICO mode is activated the AS configuration is kept and all running timers continue to run."
    },
    "FiveG.NrIdle.micoMayActAtOnce": {
     "digest": "ea16df9c7427ccc96e0b",
     "match": true,
     "observable": true,
-    "why": "The UE may act on a timer that expired during MICO mode immediately."
+    "why": "4.1: the UE may perform the action of a timer that expired during MICO immediately."
    },
    "FiveG.NrIdle.micoMaySkipTasks": {
     "digest": "c7464a0fb1b403cad2fb",
     "match": true,
     "observable": true,
-    "why": "During MICO mode the UE need not perform idle mode tasks."
+    "why": "4.1: when MICO mode is activated the UE need not perform any idle mode tasks, a permission."
    },
    "FiveG.NrIdle.micoMayStopAs": {
     "digest": "8bf381365f4a7c89eee7",
     "match": true,
     "observable": true,
-    "why": "Upper layers may deactivate the AS in RRC_IDLE when MICO mode is activated."
+    "why": "4.1: in RRC_IDLE, upper layers may deactivate the AS layer when MICO mode is activated."
    },
    "FiveG.NrIdle.monitorsSuitableCell": {
     "digest": "9adaf7b7554e7a7996bc",
     "match": true,
     "observable": true,
-    "why": "For normal service the UE camps on a suitable cell and monitors its control channels (4.1, 5.2.1)."
+    "why": "5.2.1: for normal service the UE camps on a suitable cell and monitors its control channel(s); 4.1 describes the same."
    },
    "FiveG.NrIdle.nasMayAskForCags": {
     "digest": "9e5c1c71fa30a8994aaf",
     "match": true,
     "observable": true,
-    "why": "Outside SNPN access mode NAS may trigger a search for available CAGs."
+    "why": "4.1: for a UE not in SNPN access mode, a search of available CAGs may be triggered by NAS."
    },
    "FiveG.NrIdle.nasMayGiveSlices": {
     "digest": "b4034fcf2f5b82ad7f2b",
     "match": true,
     "observable": true,
-    "why": "NAS may provide network slices and NSAG information for cell reselection."
+    "why": "4.1: NAS may provide network slices and NSAG information for cell reselection."
    },
    "FiveG.NrIdle.networkSelectedAtSwitchOn": {
     "digest": "eccbba0c1bed2262ca62",
     "match": true,
     "observable": true,
-    "why": "At switch-on a PLMN or SNPN is selected by NAS."
+    "why": "4.1: when the UE is switched on a PLMN or SNPN is selected by NAS."
    },
    "FiveG.NrIdle.newNetworkOrRatMeansIdle": {
     "digest": "f338204cddd345c6e964",
     "match": true,
     "observable": true,
-    "why": "Selecting a new PLMN/SNPN (4.1) or reselecting to another RAT (5.2.4.8) moves an RRC_INACTIVE UE to RRC_IDLE."
+    "why": "4.1 and 5.2.4.8: selecting a new PLMN/SNPN, or reselecting to another RAT, moves the UE from RRC_INACTIVE to RRC_IDLE."
    },
    "FiveG.NrIdle.noRegistrationWithoutNeed": {
     "digest": "a899177f8eb73585bd8d",
     "match": true,
     "observable": true,
-    "why": "UEs only capable of services that need no registration do not register."
+    "why": "4.1: registration is not performed by UEs only capable of services that need no registration."
    },
    "FiveG.NrIdle.ratsMayBeSet": {
     "digest": "cb6991b2899d7428beda",
     "match": true,
     "observable": true,
-    "why": "Associated RATs may be set for the selected PLMN/SNPN."
+    "why": "4.1: for the selected PLMN/SNPN associated RAT(s) may be set by NAS."
    },
    "FiveG.NrIdle.registersInChosenCell": {
     "digest": "8443d2476c4d4d84d48d",
     "match": true,
     "observable": true,
-    "why": "If necessary the UE registers in the tracking area of the chosen cell."
+    "why": "4.1: the UE shall, if necessary, register its presence in the tracking area of the chosen cell; the exceptions are supported by 4.1 and 23.122."
    },
    "FiveG.NrIdle.registersOutsideAreas": {
     "digest": "0d1620e2b57339e91eac",
     "match": true,
     "observable": true,
-    "why": "Location registration is performed when the reselected cell is in no tracking area the UE is registered to, except for UEs that need no registration or in eCall inactive state."
+    "why": "4.1: if the new cell is in no tracking area where the UE is registered, location registration is performed."
    },
    "FiveG.NrIdle.relayDiscoversInCoverage": {
     "digest": "4e3d96a2cc5b5c83d070",
     "match": true,
     "observable": true,
-    "why": "Only the U2N Remote, U2U Remote and U2U Relay UEs may perform relay discovery out of coverage, so a U2N Relay UE must be in coverage."
+    "why": "4.1: the U2N Relay UE is allowed relay discovery only in coverage, while only the remote UEs and the U2U Relay UE may also do it out of coverage."
    },
    "FiveG.NrIdle.relayDiscoveryAllowed": {
     "digest": "caba9212e89aaf2950a0",
     "match": true,
     "observable": true,
-    "why": "Remote and U2U UEs may perform relay discovery in or out of coverage, the U2N Relay UE in coverage."
+    "why": "4.1: the listed UE roles may perform relay discovery, the U2N Relay UE only in coverage."
    },
    "FiveG.NrIdle.remoteUeMayUseItsRelay": {
     "digest": "4fcaab878c872139ac98",
     "match": true,
     "observable": true,
-    "why": "An L2 U2N Remote UE in RRC_IDLE/INACTIVE may perform procedures via the relay and report TA information from its parent (5.4), and may skip cell selection and reselection."
+    "why": "4.1 and 5.4: an L2 U2N Remote UE in RRC_IDLE/INACTIVE may perform procedures and take TA information via its relay, and may choose not to perform cell selection and reselection."
    },
    "FiveG.NrIdle.reportsCagsOnRequest": {
     "digest": "f4b48852c5abf7eed455",
     "match": true,
     "observable": true,
-    "why": "Upon NAS request the AS reports the available CAG-IDs found."
+    "why": "4.1/5.1.1.2: on request of NAS the AS reports available CAG-IDs with their PLMNs."
    },
    "FiveG.NrIdle.reselectsOnlyWhenMet": {
-    "digest": "d2a0d45b7619a3cc891c",
+    "digest": "f6cc12522041c801008d",
     "match": true,
     "observable": true,
-    "why": "A reselection may only be made when the new cell is better (or above thresholds) for TreselectionRAT and more than 1 second after camping."
+    "why": "5.2.4.5/5.2.4.6: reselection only if the criterion held during TreselectionRAT and more than 1 second has elapsed since camping."
    },
    "FiveG.NrIdle.reselectsWhenMet": {
-    "digest": "fd440c64b6012d4be3e2",
+    "digest": "16866da98d2fd4708bf3",
     "match": true,
     "observable": true,
-    "why": "When the reselection criteria of 5.2.4.5/5.2.4.6 are met (and for equal priority the cell is highest ranked) the UE must reselect, as 4.1 and 5.2.1 say."
+    "why": "4.1/5.2.1/5.2.4.5/5.2.4.6: when the reselection criteria are met for a candidate (the highest ranked one for equal priority), the UE reselects."
    },
    "FiveG.NrIdle.rnaUpdateOnlyInactive": {
     "digest": "e9a0f0822a41aad362c3",
     "match": true,
     "observable": true,
-    "why": "RNA update applies only in RRC_INACTIVE."
+    "why": "4.1: RNA update is only applicable in RRC_INACTIVE."
    },
    "FiveG.NrIdle.rnaUpdateWhenDue": {
     "digest": "e3446496d72ed654efa6",
     "match": true,
     "observable": true,
-    "why": "An RRC_INACTIVE UE performs RNAU periodically or on selecting a cell outside the configured RNA, and an L2 Remote UE when its relay's serving cell changes outside the RNA (5.5)."
+    "why": "4.1 and 5.5: in RRC_INACTIVE, RNAU is performed periodically, or on a selected cell outside the configured RNA, or for an L2 remote UE when its relay's serving cell changes outside the RNA."
    },
    "FiveG.NrIdle.searchesHigherPriorityNetworks": {
     "digest": "ab35f2e10048695a194e",
     "match": true,
     "observable": true,
-    "why": "The UE shall search for higher priority PLMNs at the intervals of TS 23.122."
+    "why": "4.1: if necessary the UE shall search for higher priority PLMNs at regular intervals as in 23.122."
    },
    "FiveG.NrIdle.selectedBecomesRegistered": {
     "digest": "6bb22879e56a030d4a60",
     "match": true,
     "observable": true,
-    "why": "After a successful location registration the selected PLMN/SNPN becomes the registered one."
+    "why": "4.1: after a successful location registration the selected PLMN/SNPN becomes the registered one."
    },
    "FiveG.NrIdle.selectsCellAfterNetwork": {
     "digest": "872502d8111b7a8262c7",
     "match": true,
     "observable": true,
-    "why": "Once a PLMN/SNPN is selected, the cell selection procedure shall be performed."
+    "why": "4.1 and 5.1.1.2/5.1.2.2: once another PLMN/SNPN is selected the UE shall search for a suitable cell of it."
    },
    "FiveG.NrIdle.sidelinkInAndOutOfCoverage": {
     "digest": "6c5ef513dcde1200d0a6",
     "match": true,
     "observable": true,
-    "why": "Sidelink communication, non-relay discovery and ranging may be performed in or out of coverage."
+    "why": "4.1: the UE may perform NR/V2X sidelink communication, non-relay discovery and ranging in or out of coverage."
    },
    "FiveG.NrIdle.suitableCells": {
     "digest": "63a01fc73b2a41f6726b",
     "match": true,
     "observable": true,
-    "why": "A cell is taken as suitable exactly when it meets the 4.5 conditions, or is acceptable during an emergency call for that PLMN/SNPN."
+    "why": "Suitability as defined in 4.5 (selected/registered/equivalent network, CAG rules, not barred, TA not forbidden, RAT not restricted, criterion S), with the emergency-call exception; the camping on a suitable cell of 4.1 relies on it."
    }
   },
   "missing": [
-   "The text allows NAS to trigger a CAG search only for a UE not operating in SNPN access mode, but no item objects when NAS triggers one in SNPN access mode.",
-   "Upper layers may deactivate the AS only in RRC_IDLE with MICO mode activated, but no item objects to a deactivation outside these conditions.",
-   "The UE may skip idle mode tasks only while MICO mode is activated, but no item objects to skipping them outside MICO mode."
+   "No item objects when a UE that is not an L2 U2N Remote UE chooses not to perform cell selection and reselection (skipsCellSelection), which only that UE may choose.",
+   "No item objects when the UE skips idle mode tasks (skipsIdleTasks) while MICO mode is not activated.",
+   "No item objects when upper layers deactivate the AS layer (deactivatesAs) outside RRC_IDLE or without MICO mode activated."
   ],
   "out": null,
   "failed": 0
@@ -222,92 +228,100 @@
   "reader": "Opus 5.5",
   "date": "2026-12-30",
   "rules": {
+   "FiveG.NrIdle.cagSearchOutsideSnpnMode": {
+    "digest": "93ee7d3afd56d39a34d0",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 31: the CAG search request is a task of NAS outside SNPN access mode."
+   },
    "FiveG.NrIdle.cagsAreReported": {
     "digest": "526d8303c2bab5d2860a",
     "match": true,
     "observable": true,
-    "why": "Each reported PLMN carries the CAG-IDs broadcast for it."
+    "why": "Same as item 9."
    },
    "FiveG.NrIdle.equivalentsProvided": {
     "digest": "eafa7fc67987cf303f03",
     "match": true,
     "observable": true,
-    "why": "NAS provides the equivalent PLMN/SNPN list to AS."
+    "why": "Same as item 18; Table 4.2-1 also has NAS provide the equivalent lists to AS."
    },
    "FiveG.NrIdle.foundCellIsSelected": {
     "digest": "6c4cfaba0334ac655a00",
     "match": true,
     "observable": true,
-    "why": "Once a suitable cell is found it shall be selected."
+    "why": "Same as item 23; Table 4.2-1: if a cell satisfying the criteria is found, camp on it."
    },
    "FiveG.NrIdle.foundNetworksReported": {
     "digest": "df6a18d536d1eb8b88e0",
     "match": true,
     "observable": true,
-    "why": "Each found PLMN, and each SNPN found in the strongest cell, is reported to NAS."
+    "why": "Same as item 12: found PLMNs and SNPNs of the strongest cell(s) are reported."
    },
    "FiveG.NrIdle.layersDoTheirTasks": {
     "digest": "727b9656abc9e4a72c28",
     "match": true,
     "observable": true,
-    "why": "Each layer performs the tasks Table 4.2-1 gives it for its mode."
+    "why": "4.2: Table 4.2-1 assigns each listed task to NAS or AS, per access mode; the task lists match the table."
    },
    "FiveG.NrIdle.manualSelectionReport": {
     "digest": "f534ff8d9abcf37e1fa7",
     "match": true,
     "observable": true,
-    "why": "On NAS request the AS reports CAG-IDs with indicator and HRNN, or SNPNs with HRNN, as broadcast."
+    "why": "Same as item 11."
    },
    "FiveG.NrIdle.mayReportAlone": {
     "digest": "9885f9ad3c587860f062",
     "match": true,
     "observable": true,
-    "why": "The AS may report available networks to NAS autonomously."
+    "why": "4.2: AS may report available networks to NAS autonomously."
    },
    "FiveG.NrIdle.ratsMayBeSet": {
     "digest": "cb6991b2899d7428beda",
     "match": true,
     "observable": true,
-    "why": "Associated RATs may be set for a selected PLMN."
+    "why": "Same as item 5; Table 4.2-1 says associated RATs may be set for each PLMN."
    },
    "FiveG.NrIdle.reportsAreaInformation": {
     "digest": "a3451e3842da0b7e6ef4",
     "match": true,
     "observable": true,
-    "why": "The AS reports tracking area information to NAS (4.2, 5.4)."
+    "why": "4.2/5.4: AS shall report tracking area (registration area) information to NAS for the cell it camps on."
    },
    "FiveG.NrIdle.rnaUpdateWhenDue": {
     "digest": "e3446496d72ed654efa6",
     "match": true,
     "observable": true,
-    "why": "An RRC_INACTIVE UE performs RNAU periodically or when entering a cell outside the configured RNA."
+    "why": "Same as item 27."
    },
    "FiveG.NrIdle.searchesCellOfSelectedCag": {
     "digest": "e90e2a8cae94cadb5d71",
     "match": true,
     "observable": true,
-    "why": "When NAS selects a CAG, the UE searches for an acceptable or suitable cell of that CAG."
+    "why": "4.2/5.1.1.2: on selection of a CAG by NAS, the UE searches an acceptable or suitable cell of that CAG."
    },
    "FiveG.NrIdle.searchesOnRequest": {
     "digest": "89fc760a015de6ebd7fe",
     "match": true,
     "observable": true,
-    "why": "On NAS request the AS searches for available PLMNs/SNPNs and reports them."
+    "why": "4.2: AS reports available PLMNs/SNPNs on request from NAS, which needs a search."
    },
    "FiveG.NrIdle.snpnsOnlyOnNr": {
     "digest": "042c087a052584c2467e",
     "match": true,
     "observable": true,
-    "why": "In SNPN access mode the search for SNPNs considers only NR cells."
+    "why": "4.2: a UE in SNPN access mode searches for available SNPNs considering only NR cells."
    },
    "FiveG.NrIdle.tasksStayInTheirLayer": {
     "digest": "44cacd04bc396f9d9440",
     "match": true,
     "observable": true,
-    "why": "Table 4.2-1 assigns each listed task to NAS or AS, so a task is done only by its layer."
+    "why": "4.2: the functional division gives each listed task to one layer."
    }
   },
-  "missing": [],
+  "missing": [
+   "No item objects when a layer performs a task that Table 4.2-1 gives only for the other access mode (for example AS CAG tasks or PLMN reports in SNPN access mode), except the NAS CAG search request and the SNPN search on non-NR cells."
+  ],
   "out": null,
   "failed": 0
  },
@@ -478,84 +492,88 @@
     "digest": "526d8303c2bab5d2860a",
     "match": true,
     "observable": true,
-    "why": "Each found PLMN is reported with its associated CAG-IDs."
+    "why": "Same as item 9: any associated CAG-ID is reported with each PLMN."
    },
    "FiveG.NrIdle.foundNetworksReported": {
     "digest": "df6a18d536d1eb8b88e0",
     "match": true,
     "observable": true,
-    "why": "Each found PLMN is reported to NAS, with high quality or its RSRP."
+    "why": "Same as item 12."
    },
    "FiveG.NrIdle.manualSelectionReport": {
     "digest": "f534ff8d9abcf37e1fa7",
     "match": true,
     "observable": true,
-    "why": "On NAS request CAG-IDs are reported with the manual CAG selection indicator and HRNN as broadcast."
+    "why": "Same as item 11."
    },
    "FiveG.NrIdle.mayReadMoreCells": {
     "digest": "d6284e9aea09eb0d34f6",
     "match": true,
     "observable": true,
-    "why": "With shared spectrum channel access the UE may read several strongest cells."
+    "why": "5.1.1.2: with shared spectrum channel access the UE may read the system information of multiple strongest cells."
    },
    "FiveG.NrIdle.mayStopSearch": {
     "digest": "4e2cb82d5a70107d3d60",
     "match": true,
     "observable": true,
-    "why": "The search may be stopped on NAS request."
+    "why": "5.1.1.2: the search for PLMNs may be stopped on request from NAS."
    },
    "FiveG.NrIdle.mayUseStoredInformation": {
     "digest": "5597c92f07328ac917b6",
     "match": true,
     "observable": true,
-    "why": "The UE may optimise the search with stored information."
+    "why": "5.1.1.2: the UE may optimise the search using stored information."
    },
    "FiveG.NrIdle.qualityIsReported": {
     "digest": "e7b9278e3cc99ac19898",
     "match": true,
     "observable": true,
-    "why": "For an NR cell, RSRP >= -110 dBm gives a high quality report without RSRP, otherwise the RSRP is reported."
+    "why": "5.1.1.2: with RSRP >= -110 dBm a PLMN is reported as high quality without RSRP, otherwise with its RSRP."
    },
    "FiveG.NrIdle.readsStrongestCell": {
     "digest": "375a79107a996c14d215",
     "match": true,
     "observable": true,
-    "why": "On each carrier the UE reads the system information of the strongest cell."
+    "why": "5.1.1.2: on each carrier the UE shall search for the strongest cell and read its system information."
    },
    "FiveG.NrIdle.reportsCagsOnRequest": {
     "digest": "f4b48852c5abf7eed455",
     "match": true,
     "observable": true,
-    "why": "Upon NAS request the AS reports the CAG-IDs found."
+    "why": "5.1.1.2: upon request by NAS the UE shall report available CAG-IDs with their PLMNs."
    },
    "FiveG.NrIdle.sameQualityInACell": {
     "digest": "f43cf1a7cd4e97ac676e",
     "match": true,
     "observable": true,
-    "why": "The quality reported is the same for each PLMN found in one cell."
+    "why": "5.1.1.2: the quality measure reported shall be the same for each PLMN found in one cell."
    },
    "FiveG.NrIdle.scansAllChannels": {
-    "digest": "6825c98f25abe160c501",
+    "digest": "5d3eac14de52ef74229e",
     "match": true,
     "observable": true,
-    "why": "The UE scans all RF channels of the NR bands it supports unless the search is stopped, stored information is used or a suitable cell is found."
+    "why": "5.1.1.2/5.2.3.1: all RF channels shall be scanned, unless the search is stopped on request, stored information is used, or a suitable cell is found."
    },
    "FiveG.NrIdle.searchesCellOfSelectedCag": {
     "digest": "e90e2a8cae94cadb5d71",
     "match": true,
     "observable": true,
-    "why": "If NAS has selected a CAG, the UE searches for an acceptable or suitable cell of it."
+    "why": "5.1.1.2: if NAS selected a CAG and gave it to AS, the UE shall search an acceptable or suitable cell of that CAG."
    },
    "FiveG.NrIdle.selectsCellAfterNetwork": {
     "digest": "872502d8111b7a8262c7",
     "match": true,
     "observable": true,
-    "why": "Once a PLMN is selected the cell selection procedure is performed."
+    "why": "5.1.1.2: once a PLMN is selected, cell selection shall be performed for a suitable cell of it."
+   },
+   "FiveG.NrIdle.stopsOnlyOnRequest": {
+    "digest": "1533f5e14b2e6357b4f8",
+    "match": true,
+    "observable": true,
+    "why": "5.1.1.2: all channels shall be scanned and the search may be stopped on request from NAS, so stopping it otherwise is excluded."
    }
   },
-  "missing": [
-   "The PLMN search may be stopped only on request from NAS, but no item objects to a search stopped without such a request (scansAllChannels simply exempts any stopped search)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -606,133 +624,137 @@
     "digest": "df6a18d536d1eb8b88e0",
     "match": true,
     "observable": true,
-    "why": "Each found network is reported to NAS, for SNPNs those read in the strongest cell."
+    "why": "5.1.2.2: each SNPN read in the strongest cell shall be reported to NAS."
    },
    "FiveG.NrIdle.manualSelectionReport": {
     "digest": "f534ff8d9abcf37e1fa7",
     "match": true,
     "observable": true,
-    "why": "On NAS request SNPNs are reported with their HRNN as broadcast."
+    "why": "5.1.2.2: on request by NAS for manual selection the UE reports SNPN identifiers with their HRNN."
    },
    "FiveG.NrIdle.mayReadMoreCells": {
     "digest": "d6284e9aea09eb0d34f6",
     "match": true,
     "observable": true,
-    "why": "With shared spectrum channel access the UE may read several strongest cells."
+    "why": "5.1.2.2: with shared spectrum the UE may read multiple strongest cells."
    },
    "FiveG.NrIdle.mayStopSearch": {
     "digest": "4e2cb82d5a70107d3d60",
     "match": true,
     "observable": true,
-    "why": "The SNPN search may be stopped on NAS request."
+    "why": "5.1.2.2: the search for SNPNs may be stopped on request from NAS."
    },
    "FiveG.NrIdle.mayUseStoredInformation": {
     "digest": "5597c92f07328ac917b6",
     "match": true,
     "observable": true,
-    "why": "The UE may optimise the SNPN search with stored information."
+    "why": "5.1.2.2: the UE may optimise the SNPN search using stored information."
    },
    "FiveG.NrIdle.readsStrongestCell": {
     "digest": "375a79107a996c14d215",
     "match": true,
     "observable": true,
-    "why": "On each carrier the UE reads the strongest cell."
+    "why": "5.1.2.2: on each carrier the UE shall search for the strongest cell and read its system information."
    },
    "FiveG.NrIdle.scansAllChannels": {
-    "digest": "6825c98f25abe160c501",
+    "digest": "5d3eac14de52ef74229e",
     "match": true,
     "observable": true,
-    "why": "The UE scans all RF channels of the NR bands unless the search is stopped or stored information is used."
+    "why": "5.1.2.2: the UE shall scan all RF channels to find available SNPNs."
    },
    "FiveG.NrIdle.selectsCellAfterNetwork": {
     "digest": "872502d8111b7a8262c7",
     "match": true,
     "observable": true,
-    "why": "Once an SNPN is selected the cell selection procedure is performed."
+    "why": "5.1.2.2: once an SNPN is selected, cell selection shall be performed."
+   },
+   "FiveG.NrIdle.stopsOnlyOnRequest": {
+    "digest": "1533f5e14b2e6357b4f8",
+    "match": true,
+    "observable": true,
+    "why": "5.1.2.2: stopping the SNPN search is allowed on request from NAS, against the duty to scan all channels."
    }
   },
-  "missing": [
-   "The SNPN search may be stopped only on request from NAS, but no item objects to a search stopped without such a request."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.2.1": {
   "text": "9eddf317b4bf897a",
   "reader": "Opus 5.5",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "rules": {
    "FiveG.NrIdle.cellQuantityFromBeams": {
     "digest": "6b53568feb3432c1089e",
     "match": true,
     "observable": true,
-    "why": "5.2.1: highest beam value if nrofSS-BlocksToAverage or absThreshSS-BlocksConsolidation is absent or the best beam is at or below the threshold, else the linear average of up to N best beams above it."
+    "why": "5.2.1: highest beam value when parameters are absent or the highest beam is at or below the threshold, otherwise the linear average of up to N highest beams above it."
    },
    "FiveG.NrIdle.elsewhereSpecified": {
     "digest": "d8f3b4f51585afa7b545",
     "match": true,
-    "observable": false,
-    "why": "5.1.1.3, 5.2.3.3, 5.2.1, 5.4 and 5.2.4.8 hand each of these matters to the named specification, the last one for a UE in RRC_INACTIVE reselecting another RAT."
+    "observable": true,
+    "why": "5.2.1: measurements as specified in 38.133; the other references come from the listed clauses."
    },
    "FiveG.NrIdle.foundCellIsSelected": {
     "digest": "6c4cfaba0334ac655a00",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 4, which the text supports."
+    "why": "5.2.1: the UE shall select a suitable cell; 5.2.3.1 makes it the found one."
    },
    "FiveG.NrIdle.mayUseStoredInformation": {
     "digest": "5597c92f07328ac917b6",
     "match": true,
     "observable": true,
-    "why": "5.2.1 and 5.1.x.2: stored information, if available, may be used to speed up the search."
+    "why": "5.2.1: stored information for several RATs may be used to expedite cell selection."
    },
    "FiveG.NrIdle.monitorsSuitableCell": {
     "digest": "9adaf7b7554e7a7996bc",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 32, which the text supports."
+    "why": "5.2.1: for normal service the UE monitors the control channels of the suitable cell it camps on."
    },
    "FiveG.NrIdle.nasIsInformedOfChanges": {
     "digest": "0c3f4522e4f47a41308e",
     "match": true,
     "observable": true,
-    "why": "5.2.1 and 6.1: NAS is informed when cell selection or reselection changes the received NAS system information."
+    "why": "5.2.1: NAS is informed if selection or reselection changes the system information relevant for NAS."
    },
    "FiveG.NrIdle.ncrStopsForwarding": {
     "digest": "c0396757625ab3518966",
     "match": true,
     "observable": true,
-    "why": "5.2.1: an NCR-MT in RRC_INACTIVE that (re)selects another cell than the last one with side control configuration, or detects no suitable cell, shall tell NCR-Fwd to cease forwarding."
+    "why": "5.2.1: an NCR-MT in RRC_INACTIVE indicates to NCR-Fwd to cease forwarding in both cases."
    },
    "FiveG.NrIdle.parametersFromRightCell": {
     "digest": "614710588b67f44a9e19",
     "match": true,
     "observable": true,
-    "why": "5.2.1: serving cell parameters for Srxlev/Squal of non-serving cells, target cell parameters for the final check."
+    "why": "5.2.1: serving cell parameters for non-serving cells in reselection evaluation, target cell parameters for the final check."
    },
    "FiveG.NrIdle.ratsMayBeSet": {
     "digest": "cb6991b2899d7428beda",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 33, which the text supports."
+    "why": "5.2.1: NAS can control the RATs, for instance by indicating RATs associated with the selected PLMN."
    },
    "FiveG.NrIdle.reselectsWhenMet": {
-    "digest": "fd440c64b6012d4be3e2",
+    "digest": "16866da98d2fd4708bf3",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 34, which the text supports."
+    "why": "Same as item 20: if a better cell is found, that cell is selected."
    },
    "FiveG.NrIdle.searchesBetterCellWhenCamped": {
     "digest": "376b898fba89ce180700",
     "match": true,
     "observable": true,
-    "why": "5.2.1: when camped on a cell, the UE shall regularly search for a better cell according to the reselection criteria."
+    "why": "5.2.1: when camped on a cell the UE shall regularly search for a better cell."
    },
    "FiveG.NrIdle.suitableCells": {
     "digest": "63a01fc73b2a41f6726b",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 13, which the text supports."
+    "why": "Same as item 4: 5.2.1 says the UE shall camp on a suitable cell for normal service."
    }
   },
   "missing": [],
@@ -758,43 +780,43 @@
  "5.2.3.1": {
   "text": "c339c819095f7a5e",
   "reader": "Opus 5.5",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "rules": {
    "FiveG.NrIdle.foundCellIsSelected": {
     "digest": "6c4cfaba0334ac655a00",
     "match": true,
     "observable": true,
-    "why": "Once a suitable cell is found it must be selected."
+    "why": "5.2.3.1: once a suitable cell is found it shall be selected."
    },
    "FiveG.NrIdle.mayReadMoreCells": {
     "digest": "d6284e9aea09eb0d34f6",
     "match": true,
     "observable": true,
-    "why": "With shared spectrum channel access the UE may read the system information of several strongest cells."
+    "why": "5.2.3.1: with shared spectrum the UE may search for the next strongest cell(s)."
    },
    "FiveG.NrIdle.mayReadOnlyStrongest": {
     "digest": "6e4420e0cbf6d995f5dd",
     "match": true,
     "observable": true,
-    "why": "Outside shared spectrum the UE need only search for the strongest cell on each frequency."
+    "why": "5.2.3.1: on each frequency the UE need only search for the strongest cell."
    },
    "FiveG.NrIdle.scansAllChannels": {
-    "digest": "6825c98f25abe160c501",
+    "digest": "5d3eac14de52ef74229e",
     "match": true,
     "observable": true,
-    "why": "The UE must scan all RF channels in its NR bands, unless the search is stopped, uses stored information, or (for cell selection) a suitable cell is found."
+    "why": "5.2.3.1: initial cell selection scans all RF channels to find a suitable cell, until one is found."
    },
    "FiveG.NrIdle.statesFollowFigure": {
     "digest": "8910c8257e7319813600",
     "match": true,
     "observable": true,
-    "why": "The transitions match figure 5.2.2-1, with exit 1 on new PLMN/SNPN selection and on USIM insertion."
+    "why": "5.2.3.1 and the 5.2.2 figure: transitions between cell selection states, including from stored information to initial cell selection when no suitable cell is found."
    },
    "FiveG.NrIdle.storedSelectionNeedsInformation": {
     "digest": "d2006f8019a98b545965",
     "match": true,
     "observable": true,
-    "why": "Cell selection by leveraging stored information requires stored information of frequencies."
+    "why": "5.2.3.1: cell selection by leveraging stored information requires stored information of frequencies."
    }
   },
   "missing": [],
@@ -1266,65 +1288,71 @@
     "digest": "c456c982f2bfde708be3",
     "match": true,
     "observable": true,
-    "why": "Mobile IAB exclusion, shared spectrum lowest priority and re-derived NSAG priority each last at most 300 seconds."
+    "why": "5.2.4.4 (shared frequency lowest), 5.2.4.1 (mobile-IAB exclusion) and 5.2.4.11 (re-derived priority) all limit these to 300 seconds."
    },
    "FiveG.NrIdle.checksAccessOfBestCell": {
     "digest": "a5619c505a4501cba32e",
     "match": true,
     "observable": true,
-    "why": "For the highest ranked or best cell the UE checks access restriction per 5.3.1."
+    "why": "5.2.4.4: for the highest ranked or best cell the UE shall check if access is restricted per 5.3.1."
    },
    "FiveG.NrIdle.considersOthersInSharedSpectrum": {
     "digest": "cb2db2208209fe3cd50f",
     "match": true,
     "observable": true,
-    "why": "In shared spectrum the UE should keep considering the other cells on the same frequency."
+    "why": "5.2.4.4: with shared spectrum the UE should continue to consider other cells on the same frequency."
+   },
+   "FiveG.NrIdle.excludesAroundBestCell": {
+    "digest": "fbea742e93f6d82b8698",
+    "match": true,
+    "observable": true,
+    "why": "5.2.4.4: the exclusions apply to the highest ranked or best cell."
    },
    "FiveG.NrIdle.excludesOnlyForAReason": {
     "digest": "cd993bc205b66a3e18ea",
     "match": true,
     "observable": true,
-    "why": "The UE excludes cells only for the reasons and scopes 5.2.4.4 gives, with shared spectrum same-frequency exclusion left to the should-rule."
+    "why": "5.2.4.4: exclusions are tied to the listed reasons and scopes; the shared-spectrum case is a should, so it is allowed."
    },
    "FiveG.NrIdle.excludesUnsuitableBestCell": {
     "digest": "1a95157e582fda95bc0f",
     "match": true,
     "observable": true,
-    "why": "An unsuitable best cell for a 5.2.4.4 reason is excluded with the cells named for that reason."
+    "why": "5.2.4.4: when the highest ranked or best cell is unsuitable for one of those reasons the UE shall not consider it and the named cells as candidates."
    },
    "FiveG.NrIdle.excludesUnsuitableCells": {
     "digest": "32f48db948ccad9ad24d",
     "match": true,
     "observable": true,
-    "why": "Exclusion for the 5.2.4.4 reasons lasts a positive time of at most 300 seconds."
+    "why": "5.2.4.4: the exclusion lasts for a maximum of 300 seconds."
    },
    "FiveG.NrIdle.limitationsRemoved": {
     "digest": "23a1e6dbbe796272e9ff",
     "match": true,
     "observable": true,
-    "why": "The 5.3.1 limitation ends when the highest ranked cell changes, all end in any cell selection, and those on a redirected frequency end."
+    "why": "5.2.4.4: limitations removed when the highest ranked cell changes, on entering any cell selection, and on redirection to the frequency."
    },
    "FiveG.NrIdle.lowersOnlyIfSecondUnsuitable": {
     "digest": "7818fafceeabc98f7342",
     "match": true,
     "observable": true,
-    "why": "A shared spectrum frequency is lowered only when the best cell is no candidate and the second highest ranked cell is also unsuitable."
+    "why": "5.2.4.4: lowering a shared spectrum frequency is allowed only when the best cell is no candidate and the second highest ranked cell is also unsuitable."
    },
    "FiveG.NrIdle.mayBeLowest": {
     "digest": "15f0ab9763242138a43b",
     "match": true,
     "observable": true,
-    "why": "The UE may take a frequency as lowest under the MBS conditions of 5.2.4.1 or when, in shared spectrum, the best and second cells are unsuitable for the four reasons."
+    "why": "5.2.4.4 (shared spectrum second cell unsuitable) and 5.2.4.1 (MBS outside ISA) allow lowest priority."
    },
    "FiveG.NrIdle.notCandidates": {
     "digest": "0e51e85b3f7a2edcb75a",
     "match": true,
     "observable": true,
-    "why": "Exclude-listed, non-allow-listed, OD-SIB1 excluded, OAM-forbidden or 5.3.1-excluded cells are not considered as candidates."
+    "why": "5.2.4.1 and 5.2.4.4: exclude-listed, non-allow-listed, OD-SIB1 excluded, NCR-MT OAM lists, and cells excluded by 5.3.1 are no candidates."
    }
   },
   "missing": [
-   "Exclusion for the listed reasons is tied to the highest ranked or best cell, but no item objects when the UE excludes cells because some other, not highest ranked, cell is unsuitable."
+   "No item objects when the UE considers as a candidate, or reselects to, a cell that it excluded for one of the 5.2.4.4 reasons while the exclusion runs: the reselection items drop excluded cells instead of judging them."
   ],
   "out": null,
   "failed": 0
@@ -1332,31 +1360,31 @@
  "5.2.4.5": {
   "text": "6c0cd6ad27253abb",
   "reader": "Opus 5.5",
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "rules": {
    "FiveG.NrIdle.reselectsOnlyWhenMet": {
-    "digest": "d2a0d45b7619a3cc891c",
+    "digest": "f6cc12522041c801008d",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 6, which the text supports."
+    "why": "5.2.4.5: reselection needs the criterion during TreselectionRAT and more than 1 second since camping."
    },
    "FiveG.NrIdle.reselectsToBestOffer": {
-    "digest": "5b3734564da27341936a",
+    "digest": "dfa0d9888215a5d87dd6",
     "match": true,
     "observable": true,
-    "why": "5.2.4.5: higher priority takes precedence, and among several cells meeting the criteria the highest ranked on the top NR frequency or the strongest on the top inter-RAT frequency is reselected."
+    "why": "5.2.4.5: higher priority takes precedence; among the highest priority frequency(ies), the highest ranked NR cell or the strongest cell of another RAT."
    },
    "FiveG.NrIdle.reselectsToHighestRanked": {
-    "digest": "fa79551312bfdaca0393",
+    "digest": "33eb28a531ad4bc2f9f0",
     "match": true,
     "observable": true,
-    "why": "5.2.4.6: at equal priority the UE reselects to the highest ranked cell, with the rangeToBestCell rule when configured."
+    "why": "5.2.4.5: reselection to an equal priority NR frequency is based on the ranking of 5.2.4.6."
    },
    "FiveG.NrIdle.reselectsWhenMet": {
-    "digest": "fd440c64b6012d4be3e2",
+    "digest": "16866da98d2fd4708bf3",
     "match": true,
     "observable": true,
-    "why": "Same rule as item 34, which the text supports."
+    "why": "5.2.4.5: reselection shall be performed when the criteria are met."
    }
   },
   "missing": [],
@@ -1372,43 +1400,43 @@
     "digest": "32f48db948ccad9ad24d",
     "match": true,
     "observable": true,
-    "why": "Exclusion for the 5.2.4.4 reasons lasts at most 300 seconds."
+    "why": "Same as item 108."
    },
    "FiveG.NrIdle.rankingValues": {
     "digest": "80e1b87d0744d03828ef",
     "match": true,
     "observable": true,
-    "why": "Rs = Qmeas,s + Qhyst - Qoffsettemp and Rn = Qmeas,n - Qoffset - Qoffsettemp, with Qoffsetfrequency for inter-frequency."
+    "why": "5.2.4.6: Rs = Qmeas,s + Qhyst - Qoffsettemp and Rn = Qmeas,n - Qoffset - Qoffsettemp, with Qoffset as in the table."
    },
    "FiveG.NrIdle.ranksCellsFulfillingS": {
     "digest": "25715001e07cd321efcd",
     "match": true,
     "observable": true,
-    "why": "The UE ranks the cells that fulfil criterion S."
+    "why": "5.2.4.6: the UE ranks all cells that fulfil criterion S."
    },
    "FiveG.NrIdle.ranksWithAverages": {
     "digest": "637e75b6447faa39ae3d",
     "match": true,
     "observable": true,
-    "why": "R values are calculated using averaged RSRP results."
+    "why": "5.2.4.6: R values are calculated using averaged RSRP results."
    },
    "FiveG.NrIdle.reselectsOnlyWhenMet": {
-    "digest": "d2a0d45b7619a3cc891c",
+    "digest": "f6cc12522041c801008d",
     "match": true,
     "observable": true,
-    "why": "Reselection only after TreselectionRAT and more than 1 second on the serving cell."
+    "why": "5.2.4.6: reselect only if the new cell is better during TreselectionRAT and more than 1 second has elapsed."
    },
    "FiveG.NrIdle.reselectsToHighestRanked": {
-    "digest": "fa79551312bfdaca0393",
+    "digest": "33eb28a531ad4bc2f9f0",
     "match": true,
     "observable": true,
-    "why": "Equal priority reselection goes to the highest ranked cell, considering rangeToBestCell."
+    "why": "5.2.4.6: reselection to the highest ranked cell, or with rangeToBestCell to the one with most beams."
    },
    "FiveG.NrIdle.reselectsWhenMet": {
-    "digest": "fd440c64b6012d4be3e2",
+    "digest": "16866da98d2fd4708bf3",
     "match": true,
     "observable": true,
-    "why": "When the criteria are met the UE reselects."
+    "why": "Same as item 20."
    }
   },
   "missing": [],
@@ -1424,109 +1452,109 @@
     "digest": "ee14cffc7084266acf23",
     "match": true,
     "observable": true,
-    "why": "absThreshSS-BlocksConsolidation and nrofSS-BlocksToAverage come from SIB2 for the serving frequency and SIB4 for an inter-frequency."
+    "why": "5.2.4.7.0: absThreshSS-BlocksConsolidation and nrofSS-BlocksToAverage of SIB2 apply to the serving frequency, those of SIB4 to the inter-frequency."
    },
    "FiveG.NrIdle.cellQuantityFromBeams": {
     "digest": "6b53568feb3432c1089e",
     "match": true,
     "observable": true,
-    "why": "The cell quantity is the highest beam, or the linear power average of up to N best beams above the threshold (5.2.1)."
+    "why": "Same as item 85."
    },
    "FiveG.NrIdle.criterionS": {
     "digest": "e6031e5116591bc48a57",
     "match": true,
     "observable": true,
-    "why": "Criterion S is fulfilled when Srxlev > 0 and Squal > 0."
+    "why": "5.2.3.2: criterion S is fulfilled when Srxlev > 0 and Squal > 0."
    },
    "FiveG.NrIdle.mayOmitMeasurements": {
     "digest": "9c42e483eae125acb5aa",
     "match": true,
     "observable": true,
-    "why": "The UE may omit measurements when the serving cell is above the search thresholds or TN skipping applies."
+    "why": "5.2.4.2: the UE may not measure when the serving cell suffices, or a TN frequency it is outside of."
    },
    "FiveG.NrIdle.mayRelaxMeasurements": {
     "digest": "cc18a9cb9ac4eacbd772",
     "match": true,
     "observable": true,
-    "why": "In the allowed cases of 5.2.4.9.0 the UE may relax measurements."
+    "why": "5.2.4.9.0: the UE may choose to perform relaxed measurements when allowed."
    },
    "FiveG.NrIdle.measuresBeforeEndOfService": {
     "digest": "bee4d0c651badb4e9e7b",
     "match": true,
     "observable": true,
-    "why": "With t-Service and time-based support the UE measures before t-Service."
+    "why": "5.2.4.2: with t-Service in SIB19 and support of time-based initiation, the UE shall measure before t-Service."
    },
    "FiveG.NrIdle.measuresWhenNeeded": {
     "digest": "8f248ee5345aef2aa074",
     "match": true,
     "observable": true,
-    "why": "Required measurements per 5.2.4.2 are done."
+    "why": "5.2.4.2: the UE shall measure higher priority frequencies, and intra or lower/equal ones unless the serving cell exceeds the thresholds and is within distanceThresh where applicable."
    },
    "FiveG.NrIdle.parametersFromRightCell": {
     "digest": "614710588b67f44a9e19",
     "match": true,
     "observable": true,
-    "why": "Non-serving cells use serving cell parameters, except the final check which uses the target cell's (5.2.1)."
+    "why": "Same as item 83."
    },
    "FiveG.NrIdle.priorityOfFrequency": {
     "digest": "4ffb7a3f022794ea6aef",
     "match": true,
     "observable": true,
-    "why": "Dedicated priorities apply when camped normally, otherwise those of system information, special highest/lowest cases aside."
+    "why": "5.2.4.1/5.2.4.7.0: dedicated priorities override system information in camped normally state, and only system information priorities apply otherwise."
    },
    "FiveG.NrIdle.rankingValues": {
     "digest": "80e1b87d0744d03828ef",
     "match": true,
     "observable": true,
-    "why": "The R values follow the formulas of 5.2.4.6."
+    "why": "Same as item 121."
    },
    "FiveG.NrIdle.referencesAreSet": {
     "digest": "df4b26159a0be5b0a001",
     "match": true,
     "observable": true,
-    "why": "The reference levels are set after cell change, on a rise, after failing for TSearchDeltaP, or on an LR/MR change for LP-WUS, and only then."
+    "why": "5.2.4.9.1/5.2.4.9.3/5.2.4.12.5: the reference is set to the current value on the listed events only."
    },
    "FiveG.NrIdle.relaxationCriteria": {
     "digest": "1f643b5ad99fb1c2af37",
     "match": true,
     "observable": true,
-    "why": "The low mobility, stationary, LP-WUS and not-at-cell-edge criteria follow 5.2.4.9.1-4 and 5.2.4.12.5."
+    "why": "5.2.4.9.1-5.2.4.9.4 and 5.2.4.12.5: the criteria as defined."
    },
    "FiveG.NrIdle.relaxesOnlyThen": {
     "digest": "83aa904a97a13303e2e5",
     "match": true,
     "observable": true,
-    "why": "Relaxed measurements are done only in the cases of 5.2.4.9.0 and not on VarMeasIdleConfig frequencies with CA/DC."
+    "why": "5.2.4.9.0: relaxed measurement only in the listed allowed cases and never for VarMeasIdleConfig frequencies with CA/DC."
    },
    "FiveG.NrIdle.reselectsOnlyWhenMet": {
-    "digest": "d2a0d45b7619a3cc891c",
+    "digest": "f6cc12522041c801008d",
     "match": true,
     "observable": true,
-    "why": "Reselection only when the conditions hold for TreselectionRAT and after 1 second."
+    "why": "Same as item 33."
    },
    "FiveG.NrIdle.reselectsToBestOffer": {
-    "digest": "5b3734564da27341936a",
+    "digest": "dfa0d9888215a5d87dd6",
     "match": true,
     "observable": true,
-    "why": "Among several cells meeting the criteria the UE takes the highest priority, the highest ranked for NR or the strongest for another RAT (5.2.4.5)."
+    "why": "Same as item 114."
    },
    "FiveG.NrIdle.reselectsToHighestRanked": {
-    "digest": "fa79551312bfdaca0393",
+    "digest": "33eb28a531ad4bc2f9f0",
     "match": true,
     "observable": true,
-    "why": "Equal priority reselection goes to the highest ranked cell."
+    "why": "Same as item 116."
    },
    "FiveG.NrIdle.reselectsWhenMet": {
-    "digest": "fd440c64b6012d4be3e2",
+    "digest": "16866da98d2fd4708bf3",
     "match": true,
     "observable": true,
-    "why": "When the criteria are met the UE reselects."
+    "why": "Same as item 20, with parameters read from the serving cell."
    },
    "FiveG.NrIdle.timerIsScaled": {
     "digest": "0a2d46a5289e60e6bb34",
     "match": true,
     "observable": true,
-    "why": "Treselection is scaled and rounded up."
+    "why": "5.2.4.3.1: TreselectionRAT multiplied by sf-High or sf-Medium if broadcast, rounded up to the second."
    }
   },
   "missing": [],

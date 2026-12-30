@@ -152,5 +152,11 @@ theorem storesInterfaceIes_or_storesUeIes : Apart storesInterfaceIes storesUeIes
 theorem usesFlowIes_or_usesInterfaceIes : Apart usesFlowIes usesInterfaceIes := ⟨useCasesApart (by decide +kernel)⟩
 theorem usesInterfaceIes_or_usesSessionIes : Apart usesInterfaceIes usesSessionIes := ⟨useCasesApart (by decide +kernel)⟩
 theorem usesInterfaceIes_or_usesUeIes : Apart usesInterfaceIes usesUeIes := ⟨useCasesApart (by decide +kernel)⟩
+/-- An occasion on which an IE is due is none of those on which the text does not ask for it. -/
+theorem includesWhatIsDue_or_omitsWhatIsNotIndicated : Apart includesWhatIsDue omitsWhatIsNotIndicated := ⟨fun x h k => by
+  obtain ⟨d, hd, h⟩ := h
+  obtain ⟨a, ha, k⟩ := k
+  have := List.all_eq_true.mp (List.all_eq_true.mp (show (iesDue.all fun d => iesNotIndicated.all fun a => d.2.1 != a.2.1) = true by decide +kernel) d hd) a ha
+  simp [h.2.1, k.2.1] at this⟩
 
 end FiveG.Ngap

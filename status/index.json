@@ -1,11 +1,11 @@
 {
  "rules": {
-  "written": 5137,
-  "proved": 5137,
-  "seen": 188,
+  "written": 5154,
+  "proved": 5154,
+  "seen": 193,
   "contradicted": 9,
-  "reader": 2122,
-  "confirmed": 64
+  "reader": 2496,
+  "confirmed": 76
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -641,8 +641,8 @@
    "status": "in progress",
    "clauses": 85,
    "todo": 0,
-   "written": 17,
-   "checked": 68,
+   "written": 5,
+   "checked": 80,
    "confirmed": 0,
    "out": 0,
    "words": 109256,
@@ -651,7 +651,7 @@
    "work": [
     [
      "1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.allowableCombinations",
@@ -730,9 +730,7 @@
        "checked"
       ]
      ],
-     [
-      "In a shared network the registered SNPN is the SNPN of the CN operator that accepted the LR; no item covers the registered SNPN (only the registered PLMN)."
-     ]
+     []
     ],
     [
      "2",
@@ -1019,9 +1017,10 @@
       ]
      ],
      [
-      "Timer TH must be started only if not already running; no item objects when TH is restarted while it runs.",
-      "A VPLMN is stored in the extension of the forbidden PLMNs list only under the listed conditions (T3245 not configured, message integrity-protected or attempt counter at maximum); no item objects when it is stored without them.",
-      "A PLMN is removed from the forbidden PLMNs or forbidden PLMNs for GPRS service list only under the listed conditions; no item objects when it is removed without any of them."
+      "No item objects to adding a PLMN to the forbidden PLMNs list or the forbidden PLMNs for GPRS service list without one of the reject causes the clause names.",
+      "No item objects to removing a PLMN from the forbidden PLMNs list or the forbidden PLMNs for GPRS service list outside the stated cases (manual selection then successful LR or PS procedure, T3245 or T3247 expiry); only emergency and disaster accesses are covered by item 70.",
+      "No item objects to adding a PLMN to a capability list (E-UTRAN, satellite NG-RAN or satellite E-UTRAN not allowed, voice, cause #27, NB-IoT) or starting its timer when the MS did not disable the capability for that reason.",
+      "No item objects to adding an entry to the list of PLMNs (or LSP PLMNs) not allowed to operate at the present UE location without an integrity protected #78 reject."
      ]
     ],
     [
@@ -1089,7 +1088,7 @@
     ],
     [
      "3.1B",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.noPeriodicDuringSidelink",
@@ -1148,7 +1147,7 @@
     ],
     [
      "3.1C",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.noPeriodicDuringSidelink",
@@ -1207,7 +1206,7 @@
     ],
     [
      "3.1D",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.noPeriodicDuringSidelink",
@@ -1450,7 +1449,8 @@
       ]
      ],
      [
-      "When a CAG-ID becomes authorized while an emergency PDU session exists, the PLMN selection must wait until that session is released; no item objects when it is performed before the release."
+      "An MS that started SNPN access operation mode to make an emergency call should, after the call is released, stop SNPN access operation mode and perform PLMN selection (item 124 also binds an MS that had stopped SNPN mode).",
+      "An MS that stopped SNPN access operation mode for an emergency call may, after the call is released, restart it and perform SNPN selection; and after configuration of SNPN subscription parameters in a PLMN completes, the MS may start SNPN mode and perform SNPN selection (item 127 also covers an MS that had started SNPN mode)."
      ]
     ],
     [
@@ -1705,13 +1705,12 @@
       ]
      ],
      [
-      "Registration after the disaster roaming wait timer expires must wait for the release of an established emergency PDU session or PDN connection; no item objects when it is initiated before that release.",
-      "The disaster roaming wait timer is not started when the MS holds a valid access identity 1, 2, 12, 13 or 14 (or 11 or 15 for the return case); no item objects when it is started then."
+      "Each list of PLMN(s) to be used in disaster condition is stored together with the identity of the PLMN that provided it."
      ]
     ],
     [
      "3.10.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.closedCellsForDisaster",
@@ -1910,7 +1909,7 @@
     ],
     [
      "4.4.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.allInformationUsed",
@@ -1993,7 +1992,7 @@
     ],
     [
      "4.4.3.1.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.actsAsECallOnly",
@@ -2080,7 +2079,7 @@
     ],
     [
      "4.4.3.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.allTechnologiesSearched",
@@ -2434,7 +2433,7 @@
     ],
     [
      "4.4.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.allTechnologiesSearched",
@@ -2523,7 +2522,7 @@
     ],
     [
      "4.4.3.3.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.aboveTheEquivalents",
@@ -2598,7 +2597,7 @@
     ],
     [
      "4.4.3.3.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.availableAndAllowable",
@@ -2707,7 +2706,7 @@
     ],
     [
      "4.4.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.availableAndAllowable",
@@ -2881,7 +2880,7 @@
     ],
     [
      "4.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.attachesAtActivation",
@@ -2952,9 +2951,7 @@
        "checked"
       ]
      ],
-     [
-      "A normal updating LR, or the RAU/TAU/registration on entering a new PLMN, is not made while the LAI/TAI/PLMN is in a forbidden list (unless an emergency PDN connection or PDU session exists); no item objects when it is made."
-     ]
+     []
     ],
     [
      "4.5.3",
@@ -3594,7 +3591,7 @@
     ],
     [
      "4.9.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.NetworkSelection.afterStartOfSnpnMode",
@@ -6149,8 +6146,8 @@
    "status": "in progress",
    "clauses": 849,
    "todo": 499,
-   "written": 350,
-   "checked": 0,
+   "written": 330,
+   "checked": 20,
    "confirmed": 0,
    "out": 0,
    "words": 744757,
@@ -6159,7 +6156,7 @@
    "work": [
     [
      "4.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noProtectionOf5gsmAlone",
@@ -6170,7 +6167,7 @@
     ],
     [
      "4.4.2.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfDropsPreviousCurrent",
@@ -6253,7 +6250,7 @@
     ],
     [
      "4.4.2.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.marksStoredInvalid",
@@ -6283,7 +6280,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when the UE stores the current native 5G NAS security context as valid at times other than entering 5GMM-DEREGISTERED or aborting the initial registration, beyond the moment it leaves 5GMM-DEREGISTERED (for example while in 5GMM-REGISTERED)."
+     ]
     ],
     [
      "4.4.2.2",
@@ -6326,7 +6325,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when the AMF or the UE activates the new mapped context for a non-3GPP access in 5GMM-IDLE mode before the AMF sends or the UE receives the REGISTRATION ACCEPT message."
+     ]
     ],
     [
      "4.4.2.3",
@@ -6377,11 +6378,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when the AMF or the UE activates the new 5G NAS security context for a non-3GPP access in 5GMM-IDLE mode before the AMF sends or the UE receives the REGISTRATION ACCEPT message."
+     ]
     ],
     [
      "4.4.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfMapsToEps",
@@ -6471,11 +6474,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when the AMF deletes the source MME's EPS security context or re-establishes the secure exchange with a protected reply although the ngKSI check or MAC verification of the initial NAS message failed."
+     ]
     ],
     [
      "4.4.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.currentUntilCommand",
@@ -6499,14 +6504,14 @@
       ],
       [
        "FiveG.Nas.replaysCapabilities",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "4.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfMapsToEps",
@@ -6581,7 +6586,7 @@
     ],
     [
      "4.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.acceptsCountOnce",
@@ -6635,11 +6640,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The receiver updates its stored NAS COUNT with the estimated NAS COUNT only after successful integrity validation (item 103 leaves out the success condition and is rejected)."
+     ]
     ],
     [
      "4.4.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.estimatesFromSequence",
@@ -6662,7 +6669,7 @@
     ],
     [
      "4.4.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.activatesOrAuthenticatesNearWrap",
@@ -6732,11 +6739,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when the UE uses a current 5G NAS security context with 5G-IA0 outside the four allowed cases; item 129 covers only the AMF's selection."
+     ]
     ],
     [
      "4.4.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.discardsFailedOnceSecure",
@@ -6763,7 +6772,7 @@
     ],
     [
      "4.4.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfProcessesDespiteMac",
@@ -6842,7 +6851,7 @@
     ],
     [
      "4.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfCiphersAll",
@@ -6893,7 +6902,7 @@
     ],
     [
      "4.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.amfOpensContainer",
@@ -6921,14 +6930,14 @@
       ],
       [
        "FiveG.Nas.returnsRequest",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "4.4.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.homeProtectsContainers",
@@ -6962,11 +6971,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE provides the applicable access identities to the lower layers for access attempts that the lower layers identify in 5GMM-CONNECTED mode with RRC inactive indication.",
+      "No item objects when the UE performs access control checks in 5GMM-CONNECTED mode for an event outside the listed ones (for example a 5GMM specific procedure such as a registration after handover)."
+     ]
     ],
     [
      "4.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.categoryByTable",
@@ -7001,7 +7013,7 @@
     ],
     [
      "4.5.2A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.categoryByTable",
@@ -7079,11 +7091,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE handles operator-defined access category definitions received at registration as clauses 5.5.1.2.4 and 5.5.1.3.4 say; the accepted items cover only the CONFIGURATION UPDATE COMMAND of clause 5.4.4.3."
+     ]
     ],
     [
      "4.5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.alleviationMayRetry",
@@ -7130,7 +7144,7 @@
     ],
     [
      "4.5.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.alleviationMayRetry",
@@ -7177,7 +7191,7 @@
     ],
     [
      "4.5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.broadBarringMayMove",
@@ -7200,7 +7214,7 @@
     ],
     [
      "4.5.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.categoryForCause",
@@ -22159,9 +22173,9 @@
    "version": "19.6.0",
    "area": "5G core",
    "status": "in progress",
-   "clauses": 659,
-   "todo": 302,
-   "written": 356,
+   "clauses": 663,
+   "todo": 28,
+   "written": 634,
    "checked": 1,
    "confirmed": 0,
    "out": 0,
@@ -33349,6 +33363,5796 @@
       ]
      ],
      []
+    ],
+    [
+     "8.1.1",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsHaveTheirLength",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.vendorElementsNameTheirVendor",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.1.2",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsHaveTheirLength",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.lengthFollowsTheTypeTable",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.1",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.additionalReportsAreAnnounced",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.causeTellsTheOutcome",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.causesFollowTheirReason",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.faultyRequestsAreRefused",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.mandatoryElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.noSessionWithoutAssociation",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.unknownSessionAnswer",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.2",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.3",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sameChooseIdGetsTheSameFteid",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.4",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.5",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.6",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.7",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.8",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.9",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.highestPrecedenceIsTaken",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.12",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.13",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.14",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.15",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.16",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.17",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.18",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.19",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.usageIsReportedWhenThereIsACause",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.20",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.21",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.22",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.missingElementIsNamed",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.23",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.24",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.25",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesShouldBeAsAdvised",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.26",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.farMayAsk",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.firstPacketIsNotified",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.packetsAreTreatedAsTheFarSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.27",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.28",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.notificationWaitsForTheDelay",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.29",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.30",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.31",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.mbUpfKeepsOrDropsTheTunnels",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.pauseIsPassedOnAndObeyed",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.32",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.33",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.34",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.35",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.36",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.37",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.38",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.39",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.40",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.41",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.reportNamesItsTrigger",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.42",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.43",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.44",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.45",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.46",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.47",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.48",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.49",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.50",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.51",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.52",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.53",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.54",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.55",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.56",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.57",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.58",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.59",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.usageIsReportedOnBothSidesOfEnforcement",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.60",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.61",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.62",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.prefixLengthNeedsTheFeature",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.63",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.64",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.65",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.66",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.67",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.68",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.applicationReportSaysWhatWasDetected",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.inactiveFlagIsIgnoredWithoutCiam",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.pauseIsPassedOnAndObeyed",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.timeMeteringStarts",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.urrIsStoppedKeptOrStored",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.usageIsReportedOnBothSidesOfEnforcement",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.69",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.70",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.71",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.72",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.73",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.74",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.75",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.76",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.77",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.78",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.79",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.80",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.81",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.83",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.84",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.85",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.86",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.87",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.88",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.89",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.90",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.91",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.92",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.93",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.94",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.95",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.96",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.97",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.98",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.99",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.100",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.101",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.102",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.103",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.104",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.105",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.106",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.107",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.108",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sendersWriteElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.109",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.110",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.111",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.112",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.113",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.114",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.115",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.116",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.117",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.118",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.119",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.120",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.121",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.122",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.123",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.124",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.125",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.126",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.127",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.128",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.129",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.130",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.131",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.132",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.133",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.134",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.135",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.136",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.137",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.138",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.139",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.140",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.141",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sendersWriteElementsAsTold",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.142",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sendersWriteElementsAsTold",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.143",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.144",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.145",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.146",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.147",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.148",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.149",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.150",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.151",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.152",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.153",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.154",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.155",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.156",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.157",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.158",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.159",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.160",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.161",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.162",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.163",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.164",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.165",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.166",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.167",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.168",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.169",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.170",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.171",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sendersWriteElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.172",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.173",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.174",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.175",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.176",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.177",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.178",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.179",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.180",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.181",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.182",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.183",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.184",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.185",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.186",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.187",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.188",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.189",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.190",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.191",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.192",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.193",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.194",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.195",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.196",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.197",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.198",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.199",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.200",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.201",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.202",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.203",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.204",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.205",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.206",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.207",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.208",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.209",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.210",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.211",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.212",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.213",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.214",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.215",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.216",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.217",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.218",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.219",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.223",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.225",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.226",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.227",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.229",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.230",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.231",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.232",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.233",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.234",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.235",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.236",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.237",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.238",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.239",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.240",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sendersWriteElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.241",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.cpFunctionWritesElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.242",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.243",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.244",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.245",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.246",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.247",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.248",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.249",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.250",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.251",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.252",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.253",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.254",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.255",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.256",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.257",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.258",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.259",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.260",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.261",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.262",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.263",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.laterValuesAreTakenAsTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.264",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.265",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.266",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.267",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.268",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.269",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.270",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesMayBeSo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.271",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.272",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.273",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.274",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.275",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.276",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.277",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.278",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.279",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.280",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.receiversReadElementsAsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.281",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.282",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.elementsFollowTheirFigure",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.valuesAreAsTheTextWants",
+       "checked"
+      ]
+     ],
+     []
     ]
    ]
   },
@@ -35601,8 +41405,8 @@
    "status": "in progress",
    "clauses": 196,
    "todo": 2,
-   "written": 66,
-   "checked": 126,
+   "written": 11,
+   "checked": 181,
    "confirmed": 2,
    "out": 0,
    "words": 80321,
@@ -35611,7 +41415,7 @@
    "work": [
     [
      "4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlPlaneIsServiceBased",
@@ -35634,7 +41438,7 @@
     ],
     [
      "4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.communicationMayGoThroughAnScp",
@@ -35649,13 +41453,11 @@
        "checked"
       ]
      ],
-     [
-      "No item allows NF service consumers and producers to communicate either directly or indirectly via an SCP."
-     ]
+     []
     ],
     [
      "4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.advertisedUriMayBeUsed",
@@ -35678,13 +41480,11 @@
        "checked"
       ]
      ],
-     [
-      "The producer may use advertisement URIs only based on operator policy, and no item objects when it uses them against operator policy."
-     ]
+     []
     ],
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.http2IsUsed",
@@ -35699,13 +41499,11 @@
        "checked"
       ]
      ],
-     [
-      "All 3GPP NFs, SCP and SEPP included, shall support TLS, while the items require TLS support of NFs only."
-     ]
+     []
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.http2IsUsed",
@@ -35716,7 +41514,7 @@
     ],
     [
      "5.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersAreProcessed",
@@ -35751,7 +41549,7 @@
       ],
       [
        "FiveG.Sbi.recommendedStandardHeadersAreThere",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.relaysInsertVia",
@@ -35775,32 +41573,30 @@
       ],
       [
        "FiveG.Sbi.standardHeadersMayBeUsed",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.userAgentStartsWithTheType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.userAgentTellsTheType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.viaNamesTheRelay",
        "checked"
       ]
      ],
-     [
-      "The Allow header shall be used to indicate the methods supported by the target resource, and no item requires it."
-     ]
+     []
     ],
     [
      "5.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customValuesHaveNoOuterSpace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.definedNamesAreWellFormed",
@@ -35879,16 +41675,16 @@
       ]
      ],
      [
-      "Intermediaries may update only the destination (on reselection) and the SCP/SEPP parameters of 3gpp-Sbi-NF-Peer-Info, and no item objects when they change other parameters while forwarding it."
+      "No item objects when a mandatory custom header whose use the table ties to one kind of message (Producer-Id, Target-Nf-Id in 307 or 308, Access-Scope, Access-Token, Target-Nf-Group-Id, Lci from a producer, Oci from an overloaded NF) is sent in another kind of message or by another sender."
      ]
     ],
     [
      "5.2.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -35903,7 +41699,7 @@
     ],
     [
      "5.2.3.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.callbackHasTheVersion",
@@ -35915,31 +41711,29 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.3.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
        "checked"
       ]
      ],
-     [
-      "The header belongs in requests to an SCP, SEPP or between SEPPs and in SCP responses after (re)selection without a Location header, and no item objects when it appears elsewhere, e.g. in a response carrying a Location header."
-     ]
+     []
     ],
     [
      "5.2.3.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.backupAmfIsWithoutSet",
@@ -35959,7 +41753,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.instanceIdsAreUuids",
@@ -35978,9 +41772,7 @@
        "checked"
       ]
      ],
-     [
-      "servname may be present in a Routing Binding Indication of a notification or callback request, and no item objects when it is in a routing binding of another request."
-     ]
+     []
     ],
     [
      "5.2.3.2.6",
@@ -36012,7 +41804,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.exclusiveBindingIsNoChoice",
@@ -36080,7 +41872,8 @@
       ]
      ],
      [
-      "scope applies in service requests other than notification requests and in notification or callback responses, and no item objects to scope in a notification request."
+      "No accepted item makes the receiver read an absent scope as callback in a service request other than a notification request or in a notification or callback response, nor an absent servname with scope other-service as all services.",
+      "No accepted item objects when no-redundancy is signalled to a receiver whose support of the parameter is not known."
      ]
     ],
     [
@@ -36093,7 +41886,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.factorsAreConveyed",
@@ -36113,16 +41906,16 @@
       ]
      ],
      [
-      "Discovery headers shall comply with the conditional presence rules of TS 29.510 Table 6.2.3.2.3.1-1, while the items only require the two mandatory parameters."
+      "Apart from target-nf-type, requester-nf-type and the two PLMN lists between PLMNs, no item checks that discovery headers follow the other conditions of presence of TS 29.510 Table 6.2.3.2.3.1-1."
      ]
     ],
     [
      "5.2.3.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.instanceIdsAreUuids",
@@ -36137,7 +41930,7 @@
     ],
     [
      "5.2.3.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlScopeFitsTheSender",
@@ -36145,7 +41938,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.extensionMayBeIgnored",
@@ -36184,14 +41977,11 @@
        "checked"
       ]
      ],
-     [
-      "When Extend-Registration-Timer is true, the receiving IMS entity (I-CSCF, S-CSCF) is to extend the registration timers, and no item requires it.",
-      "S-NSSAI and DNN are for S-NSSAI/DNN based overload control by an SMF, and no item objects when another NF includes them."
-     ]
+     []
     ],
     [
      "5.2.3.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.capacityMayBeGiven",
@@ -36203,7 +41993,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.lastKnownInstanceIsAssumed",
@@ -36226,13 +42016,11 @@
        "checked"
       ]
      ],
-     [
-      "S-NSSAI, DNN and Relative-Capacity are for S-NSSAI/DNN based load control by an SMF, and no item objects when another NF includes them."
-     ]
+     []
     ],
     [
      "5.2.3.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.assertionHasItsClaims",
@@ -36248,12 +42036,10 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
-     [
-      "The assertion shall be digitally signed using JWS, and no item checks the signature or objects to an unsigned token."
-     ]
+     []
     ],
     [
      "5.2.3.2.12",
@@ -36265,7 +42051,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -36280,32 +42066,32 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item makes the receiver read an absent oauth2-requested-services parameter as no indication about the use of OAuth2 for the NRF services."
+     ]
     ],
     [
      "5.2.3.2.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
        "checked"
       ]
      ],
-     [
-      "The header belongs in 307/308 responses, and no item objects when it appears in another message."
-     ]
+     []
     ],
     [
      "5.2.3.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -36316,7 +42102,7 @@
     ],
     [
      "5.2.3.2.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.configuredNetworkIsSaid",
@@ -36324,7 +42110,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -36339,11 +42125,11 @@
     ],
     [
      "5.2.3.2.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.scopeNamesTheService",
@@ -36354,11 +42140,11 @@
     ],
     [
      "5.2.3.2.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -36369,11 +42155,11 @@
     ],
     [
      "5.2.3.2.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -36384,7 +42170,7 @@
     ],
     [
      "5.2.3.2.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.consumerNrfHasDiscovery",
@@ -36396,7 +42182,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -36407,11 +42193,11 @@
     ],
     [
      "5.2.3.2.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.destinationIsNamed",
@@ -36458,7 +42244,7 @@
     ],
     [
      "5.2.3.2.22",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.assertionHasItsClaims",
@@ -36474,28 +42260,25 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.3.2.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
        "checked"
       ]
      ],
-     [
-      "No item requires the source PLMN to include 3gpp-Sbi-Scp-apiRoot in a request sent towards the target PLMN under indirect communication with possible NF selection at the target PLMN when the target SCP's apiRoot is known.",
-      "No item objects when 3gpp-Sbi-Scp-apiRoot is sent outside such an inter-PLMN request (in a response or a request inside one PLMN)."
-     ]
+     []
     ],
     [
      "5.2.3.3.1",
@@ -36503,7 +42286,7 @@
      [
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.idempotencyKeyIsForNonIdempotent",
@@ -36519,7 +42302,7 @@
       ],
       [
        "FiveG.Sbi.optionalCustomHeadersMayBeUsed",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -36547,20 +42330,18 @@
       ]
      ],
      [
-      "No item objects when 3gpp-Sbi-Selection-Info or 3gpp-Sbi-Retry-Info is sent in a request that is not for indirect communication.",
-      "No item objects when 3gpp-Sbi-Other-Access-Scopes is sent outside a service request for indirect communication with delegated discovery.",
-      "No item objects when 3gpp-Sbi-Interplmn-Purpose is sent though the target NF is in the same PLMN.",
-      "No item objects when 3gpp-Sbi-Binding-Indication-Notify-Restricted is sent outside a subscription creation request inserted by an intermediate NF.",
-      "No item objects when 3gpp-Sbi-Max-Rsp-Time or 3gpp-Sbi-Request-Info is sent in a response, or 3gpp-Sbi-Response-Info in a request."
+      "No accepted item makes the SEPP evaluate a received 3gpp-Sbi-Interplmn-Purpose against its local policy and continue or reject the request.",
+      "No item objects when 3gpp-Sbi-Binding-Indication-Notify-Restricted is sent in a service request that does not create a subscription or by an NF that is not an intermediate NF.",
+      "No item objects when 3gpp-Sbi-Consumer-Info is sent outside a service request creating a subscription or providing a Callback URI, or 3gpp-Sbi-Notif-Accepted-Encoding outside an HTTP request."
      ]
     ],
     [
      "5.2.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.timestampIsTheBestKnown",
@@ -36571,11 +42352,11 @@
     ],
     [
      "5.2.3.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -36586,7 +42367,7 @@
     ],
     [
      "5.2.3.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.correlationNamesTheUe",
@@ -36598,21 +42379,18 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
-     [
-      "No item checks that the correlation information really identifies the UE (or other subject) the request or response relates to.",
-      "With item 22 rejected, no item checks that each cvalue has the format of Table 5.2.3.3.4-1 for its ctype."
-     ]
+     []
     ],
     [
      "5.2.3.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -36623,11 +42401,11 @@
     ],
     [
      "5.2.3.3.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -36638,7 +42416,7 @@
     ],
     [
      "5.2.3.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.consumerInfoMayHaveMore",
@@ -36646,7 +42424,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -36669,7 +42447,7 @@
     ],
     [
      "5.2.3.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.contextIsFollowed",
@@ -36677,7 +42455,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.instanceIdsAreUuids",
@@ -36704,9 +42482,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when request-retransmitted, context-transferred or no-retry is sent in a response that is not an error response."
-     ]
+     []
     ],
     [
      "5.2.3.3.10",
@@ -36718,11 +42494,11 @@
       ],
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.excludedInstanceIsIdentified",
@@ -36758,16 +42534,16 @@
       ]
      ],
      [
-      "No item objects when 3gpp-Sbi-Selection-Info is sent in a request that is not for indirect communication."
+      "No accepted item makes the SCP read an absent reselection parameter as false."
      ]
     ],
     [
      "5.2.3.3.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.purposeIsAnN32Purpose",
@@ -36778,17 +42554,15 @@
        "checked"
       ]
      ],
-     [
-      "No item checks that N32Purpose takes one of the values of TS 29.573 clause 6.1.5.3.9."
-     ]
+     []
     ],
     [
      "5.2.3.3.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.causesFollowTheReason",
@@ -36796,7 +42570,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.idempotencyKeyIsForNonIdempotent",
@@ -36839,38 +42613,34 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when an idempotency-key is included in an idempotent request or by an SCP instead of the NF acting as HTTP client."
-     ]
+     []
     ],
     [
      "5.2.3.3.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.noRetriesMeansOnce",
        "checked"
       ]
      ],
-     [
-      "No item objects when 3gpp-Sbi-Retry-Info is sent in a request that is not for indirect communication."
-     ]
+     []
     ],
     [
      "5.2.3.3.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.otherScopesAreOfTheProducer",
@@ -36881,9 +42651,7 @@
        "checked"
       ]
      ],
-     [
-      "No item checks that the other access scopes are NF service names of the NF service producer or resource/operation-level scopes of these APIs."
-     ]
+     []
     ],
     [
      "5.2.3.3.15",
@@ -36895,7 +42663,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.restrictedNotificationHasNoBinding",
@@ -36910,7 +42678,7 @@
     ],
     [
      "5.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.connectionsAreSupported",
@@ -36921,7 +42689,7 @@
     ],
     [
      "5.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.consumerMayDisablePush",
@@ -36983,21 +42751,19 @@
        "checked"
       ]
      ],
-     [
-      "With item 89 rejected, no item checks that a GOAWAY sent for a graceful shutdown carries the error code NO_ERROR (0x0)."
-     ]
+     []
     ],
     [
      "5.2.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.notApplicableCodesAreNotUsed",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.okHasABody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.problemDetailsAreProcessed",
@@ -37016,7 +42782,7 @@
     ],
     [
      "5.2.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.causeGoesWithItsCode",
@@ -37068,7 +42834,7 @@
       ],
       [
        "FiveG.Sbi.statusIsOfTheTables",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.unknownAttributesOfAPatch",
@@ -37091,7 +42857,7 @@
     ],
     [
      "5.2.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.clientMayFollowTheGuidelines",
@@ -37122,13 +42888,11 @@
        "checked"
       ]
      ],
-     [
-      "No item covers treating a received status code that is recognized but not recommended as the x00 code of its class."
-     ]
+     []
     ],
     [
      "5.2.7.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.causeGoesWithItsCode",
@@ -37184,16 +42948,14 @@
       ],
       [
        "FiveG.Sbi.statusIsOfTheTables",
-       "checked"
+       "confirmed"
       ]
      ],
-     [
-      "No item objects when an SCP or SEPP sends 429 NF_CONGESTION_RISK without having detected excessive traffic from that NF service consumer."
-     ]
+     []
     ],
     [
      "5.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.alternativeServerIsPreferred",
@@ -37252,7 +43014,7 @@
     ],
     [
      "5.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.unsupportedQueryIsHandled",
@@ -37263,7 +43025,7 @@
     ],
     [
      "5.2.10.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.formBodiesAreEncoded",
@@ -37278,7 +43040,7 @@
     ],
     [
      "5.2.10.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.otherCharactersMayBeEncoded",
@@ -37297,7 +43059,7 @@
     ],
     [
      "5.2.10.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.formBodiesAreEncoded",
@@ -37312,7 +43074,7 @@
     ],
     [
      "5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.defaultPortsAreOpen",
@@ -37327,15 +43089,15 @@
     ],
     [
      "5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.contentIsJson",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.jsonStringsAreUtf8",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.requiredFeaturesAreSupported",
@@ -37346,7 +43108,7 @@
     ],
     [
      "5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.apisAreWrittenInOpenApi",
@@ -37467,7 +43229,7 @@
     ],
     [
      "6.1.4.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.httpsBetweenSepps",
@@ -38248,7 +44010,7 @@
     ],
     [
      "6.4.3.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -38661,7 +44423,7 @@
     ],
     [
      "6.5.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.anyMemberMaySend",
@@ -38744,9 +44506,7 @@
        "checked"
       ]
      ],
-     [
-      "The new consumer should update the producers with the new notification URI by updating or creating the subscription for explicit subscriptions, and by a service update request for implicit ones; the only items that state these means (290, 299) make them mandatory, so no accepted item states them at should strength."
-     ]
+     []
     ],
     [
      "6.5.3.3",
@@ -40505,7 +46265,7 @@
     ],
     [
      "6.10.12.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.eachHopIsTheRightOne",
@@ -40536,13 +46296,11 @@
        "checked"
       ]
      ],
-     [
-      "When the source PLMN has selected a target NF instance, the SCP must route the request to the SEPP as specified in clause 6.1.4.3; no item states this."
-     ]
+     []
     ],
     [
      "6.10.12.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.targetHeaderBetweenSepps",
@@ -40561,9 +46319,7 @@
        "checked"
       ]
      ],
-     [
-      "A request that carries the address of the target NF instance must be routed between the cSEPP and the pSEPP as in clause 6.1.4.3.4, with 3gpp-Sbi-Target-apiRoot over TLS when both SEPPs support it; both items for this (243, 244) are wrong."
-     ]
+     []
     ],
     [
      "6.10.12.3.4",
@@ -40836,9 +46592,7 @@
        "checked"
       ]
      ],
-     [
-      "When the multi-context feature is supported for the API and a Binding Indication covers several contexts, its group parameter must be set to true; the only item for this (285) drops the support condition."
-     ]
+     []
     ],
     [
      "6.12.2",
@@ -41012,7 +46766,7 @@
       ]
      ],
      [
-      "After deriving the alternative notification or callback URI, the NF service producer or SCP must use that URI in subsequent notifications; no item states this."
+      "No accepted item makes the producer read a consumer Binding Indication without scope as applicable to notification and callback requests."
      ]
     ],
     [
@@ -47343,8 +53097,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 10,
-   "checked": 54,
+   "written": 3,
+   "checked": 61,
    "confirmed": 0,
    "out": 0,
    "words": 31293,
@@ -47497,9 +53251,9 @@
       ]
      ],
      [
-      "The text allows NAS to trigger a CAG search only for a UE not operating in SNPN access mode, but no item objects when NAS triggers one in SNPN access mode.",
-      "Upper layers may deactivate the AS only in RRC_IDLE with MICO mode activated, but no item objects to a deactivation outside these conditions.",
-      "The UE may skip idle mode tasks only while MICO mode is activated, but no item objects to skipping them outside MICO mode."
+      "No item objects when a UE that is not an L2 U2N Remote UE chooses not to perform cell selection and reselection (skipsCellSelection), which only that UE may choose.",
+      "No item objects when the UE skips idle mode tasks (skipsIdleTasks) while MICO mode is not activated.",
+      "No item objects when upper layers deactivate the AS layer (deactivatesAs) outside RRC_IDLE or without MICO mode activated."
      ]
     ],
     [
@@ -47567,7 +53321,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when a layer performs a task that Table 4.2-1 gives only for the other access mode (for example AS CAG tasks or PLMN reports in SNPN access mode), except the NAS CAG search request and the SNPN search on non-NR cells."
+     ]
     ],
     [
      "4.3",
@@ -47678,7 +53434,7 @@
     ],
     [
      "5.1.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cagsAreReported",
@@ -47737,9 +53493,7 @@
        "checked"
       ]
      ],
-     [
-      "The PLMN search may be stopped only on request from NAS, but no item objects to a search stopped without such a request (scansAllChannels simply exempts any stopped search)."
-     ]
+     []
     ],
     [
      "5.1.1.3",
@@ -47769,7 +53523,7 @@
     ],
     [
      "5.1.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.foundNetworksReported",
@@ -47808,13 +53562,11 @@
        "checked"
       ]
      ],
-     [
-      "The SNPN search may be stopped only on request from NAS, but no item objects to a search stopped without such a request."
-     ]
+     []
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cellQuantityFromBeams",
@@ -47880,7 +53632,7 @@
     ],
     [
      "5.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.foundCellIsSelected",
@@ -48153,12 +53905,12 @@
       ]
      ],
      [
-      "Exclusion for the listed reasons is tied to the highest ranked or best cell, but no item objects when the UE excludes cells because some other, not highest ranked, cell is unsuitable."
+      "No item objects when the UE considers as a candidate, or reselects to, a cell that it excluded for one of the 5.2.4.4 reasons while the exclusion runs: the reselection items drop excluded cells instead of judging them."
      ]
     ],
     [
      "5.2.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.reselectsOnlyWhenMet",
@@ -48181,7 +53933,7 @@
     ],
     [
      "5.2.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.excludesUnsuitableCells",
@@ -48216,7 +53968,7 @@
     ],
     [
      "5.2.4.7.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.beamParametersOfTheFrequency",
@@ -54683,9 +60435,9 @@
    "status": "in progress",
    "clauses": 817,
    "todo": 9,
-   "written": 586,
-   "checked": 175,
-   "confirmed": 47,
+   "written": 650,
+   "checked": 113,
+   "confirmed": 45,
    "out": 0,
    "words": 199815,
    "tables": 736,
@@ -54697,7 +60449,7 @@
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -54708,7 +60460,15 @@
        "checked"
       ],
       [
+       "FiveG.Ngap.ignoresAndContinues",
+       "checked"
+      ],
+      [
        "FiveG.Ngap.includesOnlyIndicatedIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.omitsWhatIsNotIndicated",
        "checked"
       ]
      ],
@@ -54737,7 +60497,7 @@
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ]
      ],
      [
@@ -54757,7 +60517,7 @@
     ],
     [
      "8.2.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.acceptedFlowHasADrb",
@@ -54781,7 +60541,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.closesInterruptedProcedure",
@@ -55022,7 +60782,7 @@
     ],
     [
      "8.2.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.allocatesOrFreesResources",
@@ -55034,7 +60794,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.executesTheRequest",
@@ -55107,7 +60867,7 @@
     ],
     [
      "8.2.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.acceptedFlowHasADrb",
@@ -55127,7 +60887,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.carriesOutFailureDecision",
@@ -55426,7 +61186,7 @@
     ],
     [
      "8.2.5.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.amfTransfersToSmf",
@@ -55434,7 +61194,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.emptyBearerIsRemoved",
@@ -55516,7 +61276,7 @@
     ],
     [
      "8.3.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -55528,7 +61288,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -55635,7 +61395,7 @@
     ],
     [
      "8.3.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.amfTransfersToSmf",
@@ -55643,7 +61403,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -55666,7 +61426,7 @@
     ],
     [
      "8.3.1.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.contradictoryNssaiFails",
@@ -55746,7 +61506,7 @@
     ],
     [
      "8.3.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -55766,7 +61526,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.releaseNamesTheConnection",
@@ -55811,7 +61571,7 @@
     ],
     [
      "8.3.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -55819,7 +61579,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -55878,11 +61638,11 @@
     ],
     [
      "8.3.4.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56146,7 +61906,7 @@
     ],
     [
      "8.3.10.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.sentInItsDirection",
@@ -56191,7 +61951,7 @@
     ],
     [
      "8.3.11.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -56215,7 +61975,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56238,11 +61998,11 @@
     ],
     [
      "8.3.11.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56276,7 +62036,7 @@
     ],
     [
      "8.3.12.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -56300,7 +62060,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56327,7 +62087,7 @@
     ],
     [
      "8.3.12.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -56335,7 +62095,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56365,7 +62125,7 @@
     ],
     [
      "8.3.13.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.amfUsesIes",
@@ -56373,7 +62133,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56392,11 +62152,11 @@
     ],
     [
      "8.3.13.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56426,7 +62186,7 @@
     ],
     [
      "8.3.14.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -56480,7 +62240,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56545,7 +62305,7 @@
     ],
     [
      "8.4.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -56553,7 +62313,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56638,7 +62398,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56772,7 +62532,7 @@
     ],
     [
      "8.4.2.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersOnIeSupport",
@@ -56780,7 +62540,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -56799,7 +62559,7 @@
     ],
     [
      "8.4.2.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -56883,7 +62643,7 @@
     ],
     [
      "8.4.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -56907,7 +62667,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -57026,7 +62786,7 @@
     ],
     [
      "8.4.4.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -57034,7 +62794,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -57083,11 +62843,11 @@
     ],
     [
      "8.4.5.2",
-     "confirmed",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.sentInItsDirection",
@@ -57156,7 +62916,7 @@
     ],
     [
      "8.4.7.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -57280,7 +63040,7 @@
     ],
     [
      "8.4.10.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.dropsPacketsBelowTheCount",
@@ -57455,7 +63215,7 @@
     ],
     [
      "8.6.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.allocatesUniqueIdentifier",
@@ -57785,7 +63545,7 @@
     ],
     [
      "8.7.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.amfIgnoresInterfaceIes",
@@ -57805,7 +63565,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -57836,11 +63596,11 @@
     ],
     [
      "8.7.2.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -57893,11 +63653,11 @@
     ],
     [
      "8.7.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -57948,11 +63708,11 @@
     ],
     [
      "8.7.3.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -58025,7 +63785,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.carriesOutReset",
@@ -58066,7 +63826,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.carriesOutReset",
@@ -58121,11 +63881,11 @@
     ],
     [
      "8.7.4.4.3",
-     "confirmed",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ]
      ],
      []
@@ -58295,7 +64055,7 @@
     ],
     [
      "8.7.9.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -58303,7 +64063,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -58330,11 +64090,11 @@
     ],
     [
      "8.7.9.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -58463,7 +64223,7 @@
     ],
     [
      "8.9.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -58475,7 +64235,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.broadcastsEachPart",
@@ -58528,7 +64288,7 @@
     ],
     [
      "8.9.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.amfActsOnInterfaceMessage",
@@ -58536,7 +64296,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.cancelsTheWarning",
@@ -58712,7 +64472,7 @@
     ],
     [
      "8.11.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -58755,7 +64515,7 @@
     ],
     [
      "8.11.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.ignoresContextIes",
@@ -59033,7 +64793,7 @@
     ],
     [
      "8.14.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.amfStoresInterfaceIes",
@@ -59067,7 +64827,7 @@
     ],
     [
      "8.14.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -59083,7 +64843,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.establishesConnectionByDownlinkNas",
@@ -59121,11 +64881,11 @@
     ],
     [
      "8.14.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.indicationsAreTrue",
@@ -59249,11 +65009,11 @@
     ],
     [
      "8.17.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59272,11 +65032,11 @@
     ],
     [
      "8.17.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59302,7 +65062,7 @@
     ],
     [
      "8.17.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -59310,7 +65070,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59337,11 +65097,11 @@
     ],
     [
      "8.17.2.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59367,7 +65127,7 @@
     ],
     [
      "8.17.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -59375,7 +65135,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.forwardsTransparently",
@@ -59435,11 +65195,11 @@
     ],
     [
      "8.17.5.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59458,11 +65218,11 @@
     ],
     [
      "8.17.5.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59496,7 +65256,7 @@
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59519,6 +65279,10 @@
        "checked"
       ],
       [
+       "FiveG.Ngap.omitsWhatIsNotIndicated",
+       "checked"
+      ],
+      [
        "FiveG.Ngap.sentInItsDirection",
        "confirmed"
       ]
@@ -59530,11 +65294,11 @@
     ],
     [
      "8.18.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59572,7 +65336,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.copiesFromRequest",
@@ -59609,7 +65373,7 @@
     ],
     [
      "8.18.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -59617,7 +65381,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59636,11 +65400,11 @@
     ],
     [
      "8.18.3.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59670,7 +65434,7 @@
     ],
     [
      "8.18.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -59678,7 +65442,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.copiesFromRequest",
@@ -59712,7 +65476,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59749,11 +65513,11 @@
     ],
     [
      "8.18.5.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59783,7 +65547,7 @@
     ],
     [
      "8.19.1.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -59806,7 +65570,7 @@
     ],
     [
      "8.19.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -59814,7 +65578,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59840,7 +65604,7 @@
     ],
     [
      "8.19.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.indicationsAreTrue",
@@ -59882,7 +65646,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59915,11 +65679,11 @@
     ],
     [
      "8.20.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -59995,11 +65759,11 @@
     ],
     [
      "8.20.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -60022,11 +65786,11 @@
     ],
     [
      "8.20.3.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.answersWithTheOutcome",
@@ -60064,7 +65828,7 @@
     ],
     [
      "8.20.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -60072,7 +65836,7 @@
       ],
       [
        "FiveG.Ngap.answersTheRequest",
-       "confirmed"
+       "checked"
       ],
       [
        "FiveG.Ngap.respondsToARequest",
@@ -74618,7 +80382,7 @@
     ],
     [
      "10.3.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.ignoresAndContinues",
@@ -74641,7 +80405,7 @@
     ],
     [
      "10.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.handlesUnknownProcedures",
@@ -74705,7 +80469,7 @@
     ],
     [
      "10.3.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.handlesLocally",
@@ -74728,7 +80492,7 @@
     ],
     [
      "10.3.5",
-     "checked",
+     "written",
      [
       [
        "FiveG.Ngap.handlesLocally",

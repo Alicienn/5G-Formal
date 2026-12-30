@@ -288,7 +288,7 @@ def ApplicationReport.told (x : ApplicationReport) : Elements := (elementsOf x.r
 
 /-- When it detects the start or stop of an application, the UP function sends a Usage Report with the trigger Start of Traffic or Stop of Traffic and an Application Detection Information that has the Application ID. For the start, it also has the Flow Information and the Application Instance ID if the traffic flow information is deducible; for the stop, the Application Instance ID if one was given with the start. If the PDI has no UE IP address, the report has the one of the UE, and the Network Instance when several PDNs with overlapping addresses are used. With the flag for Reduced Application Detection Information, only the Application ID is reported. -/
 abbrev applicationReportSaysWhatWasDetected : Rule ApplicationReport where
-  sources := [⟨"29.244", "5.4.11"⟩]
+  sources := [⟨"29.244", "5.4.11"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

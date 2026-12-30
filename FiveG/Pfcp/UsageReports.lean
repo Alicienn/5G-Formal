@@ -107,7 +107,7 @@ def thresholdsApplyAfterEnforcement.watch : Watch thresholdsApplyAfterEnforcemen
 
 /-- The UP function starts time metering as soon as it receives the flag "Immediate Start Time Metering", otherwise when the first packet is received. -/
 abbrev timeMeteringStarts : Rule (Handling [.startsTimeMetering]) where
-  sources := [⟨"29.244", "5.2.2.2.1"⟩]
+  sources := [⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -166,7 +166,7 @@ def causesWhileInactive : List ReportCause := [.holdingTime, .validityTime, .per
 
 /-- The UP function generates a usage report for a URR when a provisioned reporting trigger occurs, and otherwise not: a threshold or quota reached, the period, the Quota Holding Time, the Quota Validity Time or the User Plane Inactivity Timer over, the start or stop of traffic, MAC addresses to report, a report for a URR to which it is linked, an End Marker, and for Envelope Closure the end of the Inactivity Detection Time, the first empty interval by Continuous Time Periods, the end of each interval by Discrete Time Periods. It also does so after a Monitoring Time; on a query, or when the URR or its last PDR is removed, if there are non-null measurements; at the end of the session, for the resources consumed; and for a quota of zero, if there is usage to report. While the measurement is deactivated, and not because of that, it still reports for the times and the period, a linked report, a query, a removal and the end of the session. -/
 abbrev usageIsReportedWhenThereIsACause : Rule UsageOccasion where
-  sources := [⟨"29.244", "5.2.2.1"⟩, ⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.2.4"⟩, ⟨"29.244", "5.2.2.5"⟩, ⟨"29.244", "5.4.11"⟩, ⟨"29.244", "5.13.5"⟩]
+  sources := [⟨"29.244", "5.2.2.1"⟩, ⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.2.4"⟩, ⟨"29.244", "5.2.2.5"⟩, ⟨"29.244", "5.4.11"⟩, ⟨"29.244", "5.13.5"⟩, ⟨"29.244", "8.2.19"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.inactive = false ∨ x.causes = [] ∨ x.causes.any causesWhileInactive.contains = true
@@ -186,7 +186,7 @@ def ReportCause.place : ReportCause → Option (Nat × Nat)
 
 /-- A usage report says in its Usage Report Trigger what caused it: for example Linked Usage Reporting for a linked report, EMRRE for an End Marker, Start of Traffic or Stop of Traffic for an application. -/
 abbrev reportNamesItsTrigger : Rule UsageOccasion where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.2.4"⟩, ⟨"29.244", "5.2.2.5"⟩, ⟨"29.244", "5.4.11"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.2.4"⟩, ⟨"29.244", "5.2.2.5"⟩, ⟨"29.244", "5.4.11"⟩, ⟨"29.244", "8.2.41"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.reported = true
@@ -354,7 +354,7 @@ def severalUsagesBeforeMayBeReported.watch : Watch severalUsagesBeforeMayBeRepor
 
 /-- The UP function reports the traffic volume after any QoS enforcement. If the CP function asked to measure it before QoS enforcement too, it sends two usage reports for the URR in the same message, each with a Usage Information that says whether the traffic is the one before or after enforcement; if it did not ask, there is none for before. -/
 abbrev usageIsReportedOnBothSidesOfEnforcement : Rule ReportsTogether where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "8.2.59"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -415,7 +415,7 @@ def urrDuties : List (RuleDeed × List Circumstance) := [(.stopsMeasuring, [.urr
 
 /-- When a URR is removed, the UP function stops its measurements. When the last PDR of a URR is removed, it stops them too, keeps the URR and resets its measurements. When a measurement is deactivated with the flag INAM, it stops measuring and stores the current counts, which are resumed when the URR is activated again. -/
 abbrev urrIsStoppedKeptOrStored : Rule (Handling [.stopsMeasuring, .keepsTheUrr, .resetsTheCounts, .storesTheCounts]) where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.calledFor urrDuties = true
@@ -493,7 +493,7 @@ def numberOfMore (o : Octets) : Nat := number (o.take 2) % 32768
 
 /-- When not all usage reports, for a query, a removal or the end of the session, are in the PFCP Session Modification or Deletion Response, the UP function sends the others in additional PFCP Session Report Requests and announces them in the response: with the flag AURI, or with their total number. The cause of a Deletion Response is then "More Usage Report to send". -/
 abbrev additionalReportsAreAnnounced : Rule ReportsLeft where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.5.1"⟩, ⟨"29.244", "7.5.7.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "7.5.5.1"⟩, ⟨"29.244", "7.5.7.1"⟩, ⟨"29.244", "8.2.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.left ≠ 0

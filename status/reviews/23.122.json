@@ -8,120 +8,118 @@
     "digest": "e90bb3ddd86ecf70c1a6",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "The combination definition: any technology for mode C or no A/Gb and Iu; otherwise forbidden for GPRS only matters on packet-only technologies, as in the example."
    },
    "FiveG.NetworkSelection.allowablePlmns": {
     "digest": "5ffb62bec7f6e49e852e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "Allowable PLMN: not in the forbidden PLMNs (with the ME extension), and for mode C or an MS without A/Gb and Iu also not in the forbidden PLMNs for GPRS service."
    },
    "FiveG.NetworkSelection.allowableSnpns": {
     "digest": "411bb2e408fc76d5655c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "An allowable SNPN is outside the permanent and temporary forbidden lists of its kind (ordinary, localized, onboarding)."
    },
    "FiveG.NetworkSelection.alwaysHighQuality": {
     "digest": "efbbd8d206cc4e724fac",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "1.2 says a found EC-GSM-IoT cell, or a found enhanced coverage cell meeting its CE mode limit, is considered received with high quality signal."
    },
    "FiveG.NetworkSelection.cagIsAuthorized": {
     "digest": "60c2ad67c5ad6d448b68",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "A CAG-ID is authorized when it has no time validity information or one of its periods matches the current time."
    },
    "FiveG.NetworkSelection.cellBelongsToAll": {
     "digest": "58048a6b10f04fb39c8c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "In a shared network a cell belongs to all PLMNs in the system information, and to the SNPNs too for E-UTRA connected to 5GCN and NR."
    },
    "FiveG.NetworkSelection.countriesByMcc": {
     "digest": "28e96219bd094580811a",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "A country is one MCC, with the five listed ranges each counting as one country."
    },
    "FiveG.NetworkSelection.eCallCellCriteria": {
     "digest": "a1bd6e97df6efcb7ce7e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "For an MS in eCall only mode a suitable or acceptable cell must also meet 4.4.3.1.1 l): eCall over IMS advertised or the PLMN available in GERAN or UTRAN."
    },
    "FiveG.NetworkSelection.homeOrVisited": {
     "digest": "5d825876536c276b3696",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "With a non-empty EHPLMN list its entries replace the HPLMN, which otherwise is the home; any other PLMN is visited."
    },
    "FiveG.NetworkSelection.procedureOfRegistration": {
     "digest": "b43d9f6ae2bd8f1266c8",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "The LR definition fixes the procedure by attachment and network operation mode: LU, RAU, both in mode II, TAU via E-UTRAN, registration via NG-RAN."
    },
    "FiveG.NetworkSelection.registeredPlmnIsOperator": {
-    "digest": "5b2ab98e5c0cad3b8b46",
+    "digest": "a02f5706236c96e3ce52",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "In a shared network the RPLMN or RSNPN is the identity of the CN operator that accepted the LR."
    },
    "FiveG.NetworkSelection.satelliteCarriers": {
     "digest": "391e8dc5a2432ae2eea4",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "Satellite E-UTRAN and NG-RAN carriers are those broadcasting cellBarredNTN, the plain E-UTRAN and NG-RAN technologies the others."
    },
    "FiveG.NetworkSelection.securedPacketHolds": {
     "digest": "f2d92567c7e0906134dc",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "A secured packet contains one or more of the preferred list, SOR-CMCI and SOR-SENSE, and nothing else."
    },
    "FiveG.NetworkSelection.sharedCells": {
     "digest": "c7f409cc44ce45226336",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "A cell is part of a shared network when two or more identities are received, SNPN identities counting only for cells connected to 5GCN."
    },
    "FiveG.NetworkSelection.sharedMccs": {
     "digest": "10df2c3445e3c0a5df69",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "A shared MCC is one assigned as shared by ITU-T, except 999."
    },
    "FiveG.NetworkSelection.sorAfProvides": {
     "digest": "152525f93ff848b1202c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "The SOR-AF gives the UDM a), b) or neither, never both, and the store indicator only with the SOR-CMCI."
    },
    "FiveG.NetworkSelection.steeringInformationHolds": {
     "digest": "713950e535f1350b8481",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "The steering of roaming information carries exactly one of b) 1) to 4), and the store indicator only comes with the SOR-CMCI."
    },
    "FiveG.NetworkSelection.steeringSnpnsHold": {
     "digest": "11d66f5c20dd4110de0f",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "SOR-SNPN-SI holds a list of SNPNs, of GINs or both, and each SOR-SNPN-SI-LS entry carries time validity information."
    },
    "FiveG.NrIdle.snpnsOnlyOnNr": {
     "digest": "042c087a052584c2467e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 1.2 says, with the same strength, actors, condition and demand."
+    "why": "SNPNs only use NG-RAN and 38.304 4.2 says the AS considers only NR cells when searching for SNPNs."
    }
   },
-  "missing": [
-   "In a shared network the registered SNPN is the SNPN of the CN operator that accepted the LR; no item covers the registered SNPN (only the registered PLMN)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -258,283 +256,302 @@
     "digest": "bf8a20fbc0fccf52a3ec",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "After #15 the LA, TA or 5GS TA is added to the list for roaming of the mode in which it came."
    },
    "FiveG.NetworkSelection.areaAvoidedAfterCause15": {
     "digest": "a6791b825b42bf59214a",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "After #15 the MS looks for a cell of the same PLMN outside the forbidden areas for roaming of its mode."
    },
    "FiveG.NetworkSelection.areaIsListed": {
     "digest": "445352fc2757d89e921c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "When informed that an area is forbidden, the LA or TA is added to the matching list for roaming."
    },
    "FiveG.NetworkSelection.availableAndAllowable": {
     "digest": "cac9c4ee15c33b9302da",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "In automatic mode, user reselection and the periodic attempts only available and allowable combinations are selected."
    },
    "FiveG.NetworkSelection.availableIndicated": {
     "digest": "c28ea34da371cec26341",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "In manual mode the MS indicates available PLMNs, using all supported access technologies."
    },
    "FiveG.NetworkSelection.capabilityListed": {
     "digest": "a0e9d56d657600afc422",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "With the cause #15 parameters enabled, the PLMN is added and TE, TS or TL started on disabling."
    },
    "FiveG.NetworkSelection.capabilityShouldBeListed": {
     "digest": "49f9225e6f9dfe44c645",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The voice centric and cause #27 lists (TD, TF, TW, TG, and the SNPN ones) should be filled and their timers started when not running."
    },
    "FiveG.NetworkSelection.controlReleasesPlmn": {
     "digest": "a1a00fdb94c8cd1387a2",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Utilization control information not restricting E-UTRAN or satellite NG-RAN removes the PLMN from that list."
    },
    "FiveG.NetworkSelection.counterReleasesN1": {
     "digest": "3126d034571fc153cf8a",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "On T3247 expiry the MS removes PLMNs whose N1 attempt counter is above zero and below the maximum."
    },
    "FiveG.NetworkSelection.emergencyPassesOver": {
     "digest": "1d0b9be2f19cc87f6e56",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Emergency, RLOS and disaster roaming (under 4.4.3.1.1) may access forbidden PLMNs, and emergency registration the forbidden SNPNs."
    },
    "FiveG.NetworkSelection.emergencyPassesOverCapability": {
     "digest": "fcb160d954fdd8cb0363",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Emergency attach or registration may use PLMNs in the E-UTRAN, satellite, N1 and restrictions lists as each bullet allows."
    },
    "FiveG.NetworkSelection.emergencyRemovesNothing": {
     "digest": "3cabcd66bb77b85a6673",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Emergency, RLOS and disaster roaming accesses remove no entry from the forbidden lists."
    },
    "FiveG.NetworkSelection.escapePlmn": {
     "digest": "ec3cf5713e2408ad2d32",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "In A/Gb mode an ME without SoLSA may treat the escape PLMN code as a forbidden PLMN."
    },
-   "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+   "FiveG.NetworkSelection.extensionOnlyThen": {
+    "digest": "a740ae327e1356b22790",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The extension may only receive a VPLMN under the stated condition."
+   },
+   "FiveG.NetworkSelection.followsOrder": {
+    "digest": "344035b3b4843ec9fafb",
+    "match": true,
+    "observable": true,
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.forbiddenPlmnListed": {
     "digest": "ece5f8f1a0a0e545ed74",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "After one of the four causes a VPLMN goes in the forbidden PLMNs list exactly in the four cases listed (T3245, integrity protection, no counters, counter at maximum)."
    },
    "FiveG.NetworkSelection.forbiddenPlmnRemoved": {
     "digest": "2bebe38257ff530c9b3d",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The removal cases of the forbidden PLMNs list and of its ME extension (manual selection and LR not for disaster roaming, T3245, T3247)."
    },
    "FiveG.NetworkSelection.ganMayReselect": {
     "digest": "e92253ab69d434acadab",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "In GAN mode after Location not allowed the MS may try another PLMN."
    },
    "FiveG.NetworkSelection.gprsForbiddenListed": {
     "digest": "10909a059f325fcfaf41",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "A VPLMN rejecting with GPRS or EPS services not allowed in this PLMN goes in the forbidden PLMNs for GPRS service list."
    },
    "FiveG.NetworkSelection.gprsForbiddenRemoved": {
     "digest": "fff74f204b7b9c554e74",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The three removal cases of the forbidden PLMNs for GPRS service list: manual selection then a successful PS procedure, T3245 expiry, T3247 expiry with the PS counter between zero and the maximum."
    },
    "FiveG.NetworkSelection.homeIsNeverForbidden": {
     "digest": "9f002ea24034f84e34ab",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The HPLMN or an EHPLMN shall not be stored in the forbidden PLMNs or forbidden PLMNs for GPRS service lists."
    },
    "FiveG.NetworkSelection.listsDeleted": {
     "digest": "b1a43fd633eb4e3a40ac",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Each list is deleted on the events the text gives (switch off, SIM removal, its timer, voice back, configuration changes, periodic deletion of forbidden areas)."
    },
    "FiveG.NetworkSelection.listsKept": {
     "digest": "d5aee5d9476dcc6b2084",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "With the cause #15 disabling parameters enabled, or with utilization control, the MS shall maintain these lists."
    },
    "FiveG.NetworkSelection.listsRetained": {
     "digest": "41301b6092ff4fc0e34f",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The forbidden PLMNs list is retained at switch off and SIM removal, the restrictions list sits in non-volatile memory until USIM removal."
    },
    "FiveG.NetworkSelection.listsShouldBeKept": {
     "digest": "78f33cff93abb25eddce",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The MS should maintain the voice and cause #27 lists for N1 mode and satellite NG-RAN."
    },
    "FiveG.NetworkSelection.mayUseExtension": {
     "digest": "f8c995019cdfe115b02f",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "A VPLMN may go in the extension after one of the four causes when T3245 is not used, the message is not integrity protected and the counter is below the maximum."
    },
    "FiveG.NetworkSelection.nbIotMayBeListed": {
     "digest": "654fd8199337fe9f5e92",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The NB-IoT list entry and TH may be added and started when NB-IoT is disabled in NB-S1 mode."
    },
    "FiveG.NetworkSelection.noCapabilityNoCandidate": {
-    "digest": "4616742b4cd78ff75e92",
-    "match": false,
+    "digest": "856e27bbca4722b8b8ad",
+    "match": true,
     "observable": true,
-    "why": "The item exempts every capability-disable list during disaster selection, while the text disregards only the list of PLMNs with E-UTRAN not allowed."
+    "why": "A PLMN in one of these capability lists is not a candidate for the barred technologies unless no other PLMN is available."
+   },
+   "FiveG.NetworkSelection.noUpdateInForbiddenPlmn": {
+    "digest": "50f1d1d6b6adf1dee644",
+    "match": true,
+    "observable": true,
+    "why": "4.5.2 asks for the update on a new PLMN only when the cell is outside the forbidden lists or an emergency connection exists, which 3.1 uses to stop repeated attempts."
+   },
+   "FiveG.NetworkSelection.noUpdatingInForbiddenArea": {
+    "digest": "a5d2e774c41727ca7790",
+    "match": true,
+    "observable": true,
+    "why": "Normal updating is asked on entering an area only outside the forbidden lists, so none is made there without another trigger."
    },
    "FiveG.NetworkSelection.notAtThisPlace": {
     "digest": "1323a94c0961bb5eaebf",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "A PLMN in the location lists is a candidate for those technologies only when far from the stored location (t, u)."
    },
    "FiveG.NetworkSelection.optionsOfTheLists": {
     "digest": "b992e7aa9743ad510e17",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Support of the cause #15 disabling features is optional, and an MS in NB-S1 mode may keep the NB-IoT list."
    },
    "FiveG.NetworkSelection.placeEntryContent": {
     "digest": "13291c7ec9513885f671",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "After an integrity protected #78 the MS starts the timer and, when it knows its location, stores it with a distance value."
    },
    "FiveG.NetworkSelection.placeEntryEnds": {
     "digest": "9ac94187e8d5ceecf011",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "An entry is deleted when its timer expires or the UE registers to the stored PLMN or combination."
    },
    "FiveG.NetworkSelection.placeEntryMayEnd": {
     "digest": "e9fe6a8b1ad57bb3189c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "An entry may be deleted when far from its stored location, and an LSP entry also when it leaves the LSP list or its SelectedSATFeature leaf is unset."
    },
    "FiveG.NetworkSelection.placeIsListed": {
     "digest": "abb8304e992ac1e2c6fa",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "An integrity protected #78 fills the location list from a satellite cell and the LSP list under the LSP conditions, and only then."
    },
    "FiveG.NetworkSelection.restrictedNoCandidate": {
     "digest": "d8eb1b440a0589642f39",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "A restricted combination is not a candidate, except in disaster selection under bullet r."
    },
    "FiveG.NetworkSelection.restrictionsApplied": {
     "digest": "6cc97d5def3a6791cc84",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The MS applies the stored restrictions to the sending PLMN, and to its equivalents when the information applies to them."
    },
    "FiveG.NetworkSelection.restrictionsForLowerLayers": {
     "digest": "3ee421b8a76a510a40fa",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The restrictions list is provided to lower layers."
    },
    "FiveG.NetworkSelection.restrictionsStored": {
     "digest": "41b81129bf2eb7724b86",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "On receiving utilization control information the MS stores it with the current PLMN identity, in non-volatile memory."
    },
    "FiveG.NetworkSelection.roomInTheLists": {
     "digest": "03caa41ab186e332aebe",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "Each of these lists must hold at least one entry."
    },
    "FiveG.NetworkSelection.s101ListKept": {
     "digest": "9ad98c00b7cc963342e6",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "A UE capable of S101 mode maintains the forbidden PLMNs for attach in S101 mode list."
    },
    "FiveG.NetworkSelection.searchAfterCause15": {
     "digest": "4572060fc322f6b39a61",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "After #15 the MS shall search for a suitable cell in the same PLMN."
    },
    "FiveG.NetworkSelection.serviceOnlyAfterSelection": {
     "digest": "3b4751dcdedf9f480a6f",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "In manual mode the MS seeks normal service on a VPLMN only after the user selects it."
    },
    "FiveG.NetworkSelection.timerBounds": {
     "digest": "3a02e2acaf21448f33b3",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "The timer values stay within the bounds the text gives (TD to TH within T, TS and TL 24 h, TSENSE 2 min to T, averaging window below TSENSE)."
    },
    "FiveG.NetworkSelection.timerNotRestarted": {
-    "digest": "d7b43ceeae91b895f4d5",
+    "digest": "759a664730dd088a7590",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "TE, TS, TL and TH are started only if not already running."
    },
    "FiveG.NetworkSelection.timerShouldNotBeRestarted": {
     "digest": "83b5ff69b0c76ba96c0d",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "TF, TW, TG and the SNPN timers should be started only if not already running."
    },
    "FiveG.NetworkSelection.wholeLocationArea": {
     "digest": "b194a1815977b455c964",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "LA restrictions hold for the whole location area, whatever its routing areas."
    },
    "FiveG.NrIdle.automaticOrManual": {
     "digest": "a564e9ef5584e8727868",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.1 says, with the same strength, actors, condition and demand."
+    "why": "There are two modes of PLMN selection, automatic and manual."
    }
   },
   "missing": [
-   "Timer TH must be started only if not already running; no item objects when TH is restarted while it runs.",
-   "A VPLMN is stored in the extension of the forbidden PLMNs list only under the listed conditions (T3245 not configured, message integrity-protected or attempt counter at maximum); no item objects when it is stored without them.",
-   "A PLMN is removed from the forbidden PLMNs or forbidden PLMNs for GPRS service list only under the listed conditions; no item objects when it is removed without any of them."
+   "No item objects to adding a PLMN to the forbidden PLMNs list or the forbidden PLMNs for GPRS service list without one of the reject causes the clause names.",
+   "No item objects to removing a PLMN from the forbidden PLMNs list or the forbidden PLMNs for GPRS service list outside the stated cases (manual selection then successful LR or PS procedure, T3245 or T3247 expiry); only emergency and disaster accesses are covered by item 70.",
+   "No item objects to adding a PLMN to a capability list (E-UTRAN, satellite NG-RAN or satellite E-UTRAN not allowed, voice, cause #27, NB-IoT) or starting its timer when the MS did not disable the capability for that reason.",
+   "No item objects to adding an entry to the list of PLMNs (or LSP PLMNs) not allowed to operate at the present UE location without an integrity protected #78 reject."
   ],
   "out": null,
   "failed": 0
@@ -570,90 +587,101 @@
     "digest": "d7fc72306728f35d7031",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "A CAG cell with an authorized CAG-ID, or a CSG cell in the allowed or operator list, of a disaster roaming PLMN may be accessed for disaster roaming."
    },
    "FiveG.NetworkSelection.disasterEndDetermined": {
     "digest": "245797ba63f5b3cd4fcd",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "The disaster condition ends in the listed cases a) to e) (a) to f) for EPS) and only then."
    },
    "FiveG.NetworkSelection.disasterInformationGiven": {
     "digest": "8b5b38dacbdae96c0d5b",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "The network may provide each item in the procedures the text names (registration, configuration update, de-registration, failures, parameters update, attach or TAU for EPS)."
    },
    "FiveG.NetworkSelection.disasterInformationInUsim": {
     "digest": "1010e00ca3a06c8a07dc",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "The USIM can be pre-configured with the disaster roaming enabled indication, applicability indication, HPLMN list and both wait ranges."
    },
    "FiveG.NetworkSelection.disasterInformationStored": {
     "digest": "f4634e5bbecc4d82e916",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "Disaster roaming information provisioned by the network is stored in the non-volatile memory of the ME."
    },
    "FiveG.NetworkSelection.noDisasterRoamingWhenDisabled": {
     "digest": "5267b651ecb29d0952b4",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "Without the enabled indication (or with it set to disabled) the MS shall not perform disaster roaming, in 5GS or EPS."
    },
    "FiveG.NetworkSelection.noRegistrationDuringWait": {
     "digest": "10d601578afcb787b003",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "While the timer runs the MS initiates no registration (attach in EPS) except for emergency."
+   },
+   "FiveG.NetworkSelection.noWaitWithValidIdentity": {
+    "digest": "19142b3d4895b86c7202",
+    "match": true,
+    "observable": true,
+    "why": "With a valid access identity (class 11-15 for EPS return) the timer is not started."
    },
    "FiveG.NetworkSelection.registersAfterEmergency": {
     "digest": "c5556e538ecf61486abb",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "After the timer expired during an emergency session, the MS shall register after its release if still camped on the selected PLMN."
    },
    "FiveG.NetworkSelection.registersAfterWait": {
     "digest": "ee4a528805f4486f1401",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "After expiry, or when no timer was started, without an emergency session the MS may register if still on the selected PLMN."
    },
    "FiveG.NetworkSelection.storedAfterRefresh": {
     "digest": "925685f7cb190d98b774",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "A USAT REFRESH for an updated item makes the MS store it from the USIM into the ME."
    },
    "FiveG.NetworkSelection.storedAtInsertion": {
     "digest": "400d5511888b7a52d3c3",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "At USIM insertion each item present in the USIM is stored in the ME when absent there or stored with another SUPI (4)i) literally says 'is stored', read as the evident typo)."
    },
    "FiveG.NetworkSelection.waitGoesOnInEmergency": {
     "digest": "697985a358972fc3cdaf",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "When performing an emergency registration (or emergency attach in EPS) the MS shall keep the wait timer running."
    },
    "FiveG.NetworkSelection.waitTimerStarted": {
     "digest": "d43a7a1c1874db74b51e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "On selecting the PLMN with a wait range stored and no valid access identity (any case in EPS roaming, no class 11-15 for EPS return) the MS starts the timer."
    },
    "FiveG.NetworkSelection.waitWithinRange": {
     "digest": "27b9b504e12db28d27dd",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.10.2 says, with the same strength, actors, condition and demand."
+    "why": "The timer is a random number within the wait range."
+   },
+   "FiveG.NetworkSelection.waitsForRelease": {
+    "digest": "9167de6707dff711f8ac",
+    "match": true,
+    "observable": true,
+    "why": "When the timer expired during an emergency session or PDN connection, registration waits for its release."
    }
   },
   "missing": [
-   "Registration after the disaster roaming wait timer expires must wait for the release of an established emergency PDU session or PDN connection; no item objects when it is initiated before that release.",
-   "The disaster roaming wait timer is not started when the MS holds a valid access identity 1, 2, 12, 13 or 14 (or 11 or 15 for the return case); no item objects when it is started then."
+   "Each list of PLMN(s) to be used in disaster condition is stored together with the identity of the PLMN that provided it."
   ],
   "out": null,
   "failed": 0
@@ -667,85 +695,97 @@
     "digest": "d7fc72306728f35d7031",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "A CAG cell with an authorized CAG-ID, or a CSG cell in the allowed or operator list, of a disaster roaming PLMN may be accessed for disaster roaming."
    },
    "FiveG.NetworkSelection.disasterEndDetermined": {
     "digest": "245797ba63f5b3cd4fcd",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The disaster condition ends in the listed cases a) to e) (a) to f) for EPS) and only then."
    },
    "FiveG.NetworkSelection.disasterInformationGiven": {
     "digest": "8b5b38dacbdae96c0d5b",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The network may provide each item in the procedures the text names (registration, configuration update, de-registration, failures, parameters update, attach or TAU for EPS)."
    },
    "FiveG.NetworkSelection.disasterInformationStored": {
     "digest": "f4634e5bbecc4d82e916",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Disaster roaming information provisioned by the network is stored in the non-volatile memory of the ME."
    },
    "FiveG.NetworkSelection.epsServiceForNationalRoaming": {
     "digest": "e324f636d1d02274c2a6",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "An MS with MINT-EPS in 5G-only national roaming can obtain EPS service from that VPLMN in the disaster area."
    },
    "FiveG.NetworkSelection.mintSupportOptional": {
     "digest": "f1075168cbf4eaf5b846",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The MS may support MINT, MINT-EPS or both."
    },
    "FiveG.NetworkSelection.noDisasterRoamingWhenDisabled": {
     "digest": "5267b651ecb29d0952b4",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Without the enabled indication (or with it set to disabled) the MS shall not perform disaster roaming, in 5GS or EPS."
    },
    "FiveG.NetworkSelection.noRegistrationDuringWait": {
     "digest": "10d601578afcb787b003",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "While the timer runs the MS initiates no registration (attach in EPS) except for emergency."
+   },
+   "FiveG.NetworkSelection.noWaitWithValidIdentity": {
+    "digest": "19142b3d4895b86c7202",
+    "match": true,
+    "observable": true,
+    "why": "With a valid access identity (class 11-15 for EPS return) the timer is not started."
    },
    "FiveG.NetworkSelection.registersAfterEmergency": {
     "digest": "c5556e538ecf61486abb",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "After the timer expired during an emergency session, the MS shall register after its release if still camped on the selected PLMN."
    },
    "FiveG.NetworkSelection.registersAfterWait": {
     "digest": "ee4a528805f4486f1401",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "After expiry, or when no timer was started, without an emergency session the MS may register if still on the selected PLMN."
    },
    "FiveG.NetworkSelection.storedAtInsertion": {
     "digest": "400d5511888b7a52d3c3",
     "match": true,
     "observable": true,
-    "why": "Matches insertion handling as 3.10.3 refers back to it; 4)i) read as the evident typo for 'no ... is stored'."
+    "why": "At USIM insertion each item present in the USIM is stored in the ME when absent there or stored with another SUPI (4)i) literally says 'is stored', read as the evident typo)."
    },
    "FiveG.NetworkSelection.waitGoesOnInEmergency": {
     "digest": "697985a358972fc3cdaf",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "When performing an emergency registration (or emergency attach in EPS) the MS shall keep the wait timer running."
    },
    "FiveG.NetworkSelection.waitTimerStarted": {
     "digest": "d43a7a1c1874db74b51e",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "On selecting the PLMN with a wait range stored and no valid access identity (any case in EPS roaming, no class 11-15 for EPS return) the MS starts the timer."
    },
    "FiveG.NetworkSelection.waitWithinRange": {
     "digest": "27b9b504e12db28d27dd",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The timer is a random number within the wait range."
+   },
+   "FiveG.NetworkSelection.waitsForRelease": {
+    "digest": "9167de6707dff711f8ac",
+    "match": true,
+    "observable": true,
+    "why": "When the timer expired during an emergency session or PDN connection, registration waits for its release."
    }
   },
   "missing": [],
@@ -889,73 +929,79 @@
     "digest": "4b1ff2dbe3feea77f139",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "On a VPLMN selected for the communication the MS shall not scan for higher priority PLMNs."
    },
    "FiveG.NetworkSelection.noSearchDuringSidelink": {
     "digest": "d5cea5b6362248bbbf14",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "While communicating in limited service the MS shall not search for available and allowable PLMNs."
    },
    "FiveG.NetworkSelection.plmnSelectionOnCsg": {
     "digest": "de4bcf4538012d0d0f09",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "A user PLMN selection there deletes the stored mode, uses the stored RPLMN and follows 4.4.3.1."
    },
    "FiveG.NetworkSelection.registersForSidelink": {
     "digest": "c6590908d4d01d47dbca",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "When a PLMN meets the conditions the MS shall attempt to register on it."
+   },
+   "FiveG.NetworkSelection.searchesInLimitedService": {
+    "digest": "e7451e0bc82fd9429ac9",
+    "match": true,
+    "observable": true,
+    "why": "In limited service with a valid SIM (or for item l) the MS searches as in 4.4.3.1 and 4.4.3.4 when the SIM says so; in SNPN mode for a, c, d, f with a valid entry as in 4.9.3.1; not during the limited sidelink case."
    },
    "FiveG.NetworkSelection.sidelinkAfterSwitchOn": {
     "digest": "afcc552955bd0a916610",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Switched on again after being switched off on the selected PLMN, the MS uses the stored RPLMN and behaves as in 4.4.3.1."
    },
    "FiveG.NetworkSelection.sidelinkDuplicatesStored": {
     "digest": "9c8d7d7189c5855ca6de",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The duplicates are stored unless this selection follows another one of the same kind or a manual CSG selection."
    },
    "FiveG.NetworkSelection.sidelinkEntersAutomaticMode": {
     "digest": "d9487e28045e5d97ea32",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The MS enters automatic mode at the start of this PLMN selection."
    },
    "FiveG.NetworkSelection.sidelinkPhoneGoesOn": {
     "digest": "5efb824d6fe67f3fe2a1",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "After a failure, coverage loss or no suitable cell the MS takes one of the options A to C3 that the case allows."
    },
    "FiveG.NetworkSelection.sidelinkPlmnConditions": {
     "digest": "a3adba6a62e0fdfa6ec2",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The chosen PLMN is allowable, advertised in the provisioned resources and meets condition 1) or 2), excluding PLMNs where registration failed."
    },
    "FiveG.NetworkSelection.sidelinkPlmnRestored": {
     "digest": "64e276d456034bc27871",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "With no PLMN meeting the conditions, or when the communication is no longer needed, the MS returns to the stored mode and RPLMN."
    },
    "FiveG.NetworkSelection.sidelinkRefusalListed": {
     "digest": "f7ac77fe56b1c7c63edc",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Rejection with the three causes updates the forbidden list; other failures update it when required, otherwise the PLMN is remembered as failed."
    },
    "FiveG.NetworkSelection.storedRegisteredDeleted": {
     "digest": "ab8cda753f8fc32ccdd1",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The stored RPLMN duplicate is deleted once registered on the PLMN the user selected."
    }
   },
   "missing": [],
@@ -971,73 +1017,79 @@
     "digest": "4b1ff2dbe3feea77f139",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "On a VPLMN selected for the communication the MS shall not scan for higher priority PLMNs."
    },
    "FiveG.NetworkSelection.noSearchDuringSidelink": {
     "digest": "d5cea5b6362248bbbf14",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "While communicating in limited service the MS shall not search for available and allowable PLMNs."
    },
    "FiveG.NetworkSelection.plmnSelectionOnCsg": {
     "digest": "de4bcf4538012d0d0f09",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "A user PLMN selection there deletes the stored mode, uses the stored RPLMN and follows 4.4.3.1."
    },
    "FiveG.NetworkSelection.registersForSidelink": {
     "digest": "c6590908d4d01d47dbca",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "When a PLMN meets the conditions the MS shall attempt to register on it."
+   },
+   "FiveG.NetworkSelection.searchesInLimitedService": {
+    "digest": "e7451e0bc82fd9429ac9",
+    "match": true,
+    "observable": true,
+    "why": "In limited service with a valid SIM (or for item l) the MS searches as in 4.4.3.1 and 4.4.3.4 when the SIM says so; in SNPN mode for a, c, d, f with a valid entry as in 4.9.3.1; not during the limited sidelink case."
    },
    "FiveG.NetworkSelection.sidelinkAfterSwitchOn": {
     "digest": "afcc552955bd0a916610",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Switched on again after being switched off on the selected PLMN, the MS uses the stored RPLMN and behaves as in 4.4.3.1."
    },
    "FiveG.NetworkSelection.sidelinkDuplicatesStored": {
     "digest": "9c8d7d7189c5855ca6de",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The duplicates are stored unless this selection follows another one of the same kind or a manual CSG selection."
    },
    "FiveG.NetworkSelection.sidelinkEntersAutomaticMode": {
     "digest": "d9487e28045e5d97ea32",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The MS enters automatic mode at the start of this PLMN selection."
    },
    "FiveG.NetworkSelection.sidelinkPhoneGoesOn": {
     "digest": "5efb824d6fe67f3fe2a1",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "After a failure, coverage loss or no suitable cell the MS takes one of the options A to C3 that the case allows."
    },
    "FiveG.NetworkSelection.sidelinkPlmnConditions": {
     "digest": "a3adba6a62e0fdfa6ec2",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The chosen PLMN is allowable, advertised in the provisioned resources and meets condition 1) or 2), excluding PLMNs where registration failed."
    },
    "FiveG.NetworkSelection.sidelinkPlmnRestored": {
     "digest": "64e276d456034bc27871",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "With no PLMN meeting the conditions, or when the communication is no longer needed, the MS returns to the stored mode and RPLMN."
    },
    "FiveG.NetworkSelection.sidelinkRefusalListed": {
     "digest": "f7ac77fe56b1c7c63edc",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Rejection with the three causes updates the forbidden list; other failures update it when required, otherwise the PLMN is remembered as failed."
    },
    "FiveG.NetworkSelection.storedRegisteredDeleted": {
     "digest": "ab8cda753f8fc32ccdd1",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The stored RPLMN duplicate is deleted once registered on the PLMN the user selected."
    }
   },
   "missing": [],
@@ -1053,73 +1105,79 @@
     "digest": "4b1ff2dbe3feea77f139",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "On a VPLMN selected for the communication the MS shall not scan for higher priority PLMNs."
    },
    "FiveG.NetworkSelection.noSearchDuringSidelink": {
     "digest": "d5cea5b6362248bbbf14",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "While communicating in limited service the MS shall not search for available and allowable PLMNs."
    },
    "FiveG.NetworkSelection.plmnSelectionOnCsg": {
     "digest": "de4bcf4538012d0d0f09",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "A user PLMN selection there deletes the stored mode, uses the stored RPLMN and follows 4.4.3.1."
    },
    "FiveG.NetworkSelection.registersForSidelink": {
     "digest": "c6590908d4d01d47dbca",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "When a PLMN meets the conditions the MS shall attempt to register on it."
+   },
+   "FiveG.NetworkSelection.searchesInLimitedService": {
+    "digest": "e7451e0bc82fd9429ac9",
+    "match": true,
+    "observable": true,
+    "why": "In limited service with a valid SIM (or for item l) the MS searches as in 4.4.3.1 and 4.4.3.4 when the SIM says so; in SNPN mode for a, c, d, f with a valid entry as in 4.9.3.1; not during the limited sidelink case."
    },
    "FiveG.NetworkSelection.sidelinkAfterSwitchOn": {
     "digest": "afcc552955bd0a916610",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Switched on again after being switched off on the selected PLMN, the MS uses the stored RPLMN and behaves as in 4.4.3.1."
    },
    "FiveG.NetworkSelection.sidelinkDuplicatesStored": {
     "digest": "9c8d7d7189c5855ca6de",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The duplicates are stored unless this selection follows another one of the same kind or a manual CSG selection."
    },
    "FiveG.NetworkSelection.sidelinkEntersAutomaticMode": {
     "digest": "d9487e28045e5d97ea32",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The MS enters automatic mode at the start of this PLMN selection."
    },
    "FiveG.NetworkSelection.sidelinkPhoneGoesOn": {
     "digest": "5efb824d6fe67f3fe2a1",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "After a failure, coverage loss or no suitable cell the MS takes one of the options A to C3 that the case allows."
    },
    "FiveG.NetworkSelection.sidelinkPlmnConditions": {
     "digest": "a3adba6a62e0fdfa6ec2",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The chosen PLMN is allowable, advertised in the provisioned resources and meets condition 1) or 2), excluding PLMNs where registration failed."
    },
    "FiveG.NetworkSelection.sidelinkPlmnRestored": {
     "digest": "64e276d456034bc27871",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "With no PLMN meeting the conditions, or when the communication is no longer needed, the MS returns to the stored mode and RPLMN."
    },
    "FiveG.NetworkSelection.sidelinkRefusalListed": {
     "digest": "f7ac77fe56b1c7c63edc",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "Rejection with the three causes updates the forbidden list; other failures update it when required, otherwise the PLMN is remembered as failed."
    },
    "FiveG.NetworkSelection.storedRegisteredDeleted": {
     "digest": "ab8cda753f8fc32ccdd1",
     "match": true,
     "observable": true,
-    "why": "Same strength, actors, condition and demand as the clause."
+    "why": "The stored RPLMN duplicate is deleted once registered on the PLMN the user selected."
    }
   },
   "missing": [],
@@ -1289,113 +1347,120 @@
     "digest": "5e23e88b436c2a0dd817",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "After starting SNPN mode for an emergency call the MS may camp on that SNPN, and with default credentials may select an SNPN for onboarding."
+   },
+   "FiveG.NetworkSelection.cagSelectionAfterRelease": {
+    "digest": "5b74f5db5329115895d3",
+    "match": true,
+    "observable": true,
+    "why": "With an emergency PDU session the PLMN selection waits for its release."
    },
    "FiveG.NetworkSelection.campsOnAcceptableInLimited": {
     "digest": "c1de28c87e38cb4bca03",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "For items a to f outside SNPN mode, and for b in SNPN mode, the MS attempts to camp on an acceptable cell."
    },
    "FiveG.NetworkSelection.leavesSnpnModeForCall": {
     "digest": "187572785817a6319af5",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "In SNPN mode needing an emergency call, with no emergency SNPN but an emergency PLMN, the MS shall leave SNPN mode and camp on that PLMN."
    },
    "FiveG.NetworkSelection.limitedServiceCases": {
     "digest": "e2abf51d0e899c332c31",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "In the listed situations the MS cannot get normal service, except that a, c, f in automatic mode first cause a new selection."
    },
    "FiveG.NetworkSelection.mayReturnToSnpnMode": {
     "digest": "424ef7a59fb607409859",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "changedModeForEmergency also covers an MS that started SNPN mode for the call, for which the text gives no permission to continue with SNPN selection (it should stop SNPN mode)."
    },
    "FiveG.NetworkSelection.mayStartSnpnMode": {
     "digest": "12a077472a99d4353b88",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "An MS enabled for SNPN may start SNPN mode for an emergency call through an SNPN, or for configuration with default credentials when no PLMN serves."
    },
    "FiveG.NetworkSelection.mayStopSnpnMode": {
     "digest": "3c390ba9dcb91ab6be7e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "After onboarding, or with no onboarding SNPN and PLMN credentials, the MS may leave SNPN mode and select a PLMN."
    },
    "FiveG.NetworkSelection.noEmergencyInNbS1": {
     "digest": "177bab13506868c22a9b",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "An MS in NB-S1 mode shall never attempt emergency calls or RLOS access."
    },
    "FiveG.NetworkSelection.noLrInLimitedService": {
     "digest": "595b0e28e2fbf75c8c13",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "In limited service, LR requests are only emergency (and RLOS for non-eCall) attaches or registrations, or with a valid SIM or entry on a suitable cell or after manual reselection."
    },
    "FiveG.NetworkSelection.presenceNeedNotBeKnown": {
     "digest": "45250246ca70915572b1",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "In limited service the network need not know the MS is there."
    },
    "FiveG.NetworkSelection.requestWhenNeeded": {
     "digest": "65cadce01631a3a5bcf4",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "At switch on an MS with a SIM that needs registration makes an LR request, which limited service holds back."
    },
    "FiveG.NetworkSelection.returnsToPlmnAfterCall": {
     "digest": "a7dfb25a5c17c80568ac",
-    "match": true,
-    "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
-   },
-   "FiveG.NetworkSelection.searchesInLimitedService": {
-    "digest": "4012a09c944b339cbc48",
     "match": false,
     "observable": true,
-    "why": "The item adds an exception for ProSe/V2X/A2X communication in limited service that neither clause 3.5 nor 4.4.3.1 states, so the demand is weaker than the text."
+    "why": "The should applies only to an MS that started SNPN mode for the call, but changedModeForEmergency also covers one that stopped it, which the text instead lets restart SNPN mode."
+   },
+   "FiveG.NetworkSelection.searchesInLimitedService": {
+    "digest": "e7451e0bc82fd9429ac9",
+    "match": true,
+    "observable": true,
+    "why": "In limited service with a valid SIM (or for item l) the MS searches as in 4.4.3.1 and 4.4.3.4 when the SIM says so; in SNPN mode for a, c, d, f with a valid entry as in 4.9.3.1; not during the limited sidelink case."
    },
    "FiveG.NetworkSelection.selectionWhenCagAuthorized": {
     "digest": "70b41bbb275bf8d4cc0e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "For items i and j in automatic mode, a CAG-ID of another PLMN becoming authorized starts PLMN selection, or does so after the emergency session ends if still authorized."
    },
    "FiveG.NetworkSelection.selectionWhenValidityMet": {
     "digest": "93f09185a145fdb4deca",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "With localized services enabled and no SNPN available, validity becoming met shall trigger SNPN selection."
    },
    "FiveG.NetworkSelection.servingPlmnIsSelected": {
     "digest": "f14970be0a7ab2a02b92",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "During an emergency attach or registration, or an RLOS attach, the serving cell's PLMN is taken as the selected PLMN."
    },
    "FiveG.NetworkSelection.sidelinkInLimitedService": {
     "digest": "12d53ed9e05b6181fcbb",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "ProSe, V2X and A2X communication can be initiated in limited service due to a, c or f."
    },
    "FiveG.NetworkSelection.subscriptionInvalid": {
     "digest": "9ee127e66b3fbbef2236",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 3.5 says, with the same strength, actors, condition and demand."
+    "why": "Illegal MS or ME makes the SIM (or the subscriber entry) invalid, IMSI unknown makes it invalid for non-GPRS services."
    }
   },
   "missing": [
-   "When a CAG-ID becomes authorized while an emergency PDU session exists, the PLMN selection must wait until that session is released; no item objects when it is performed before the release."
+   "An MS that started SNPN access operation mode to make an emergency call should, after the call is released, stop SNPN access operation mode and perform PLMN selection (item 124 also binds an MS that had stopped SNPN mode).",
+   "An MS that stopped SNPN access operation mode for an emergency call may, after the call is released, restart it and perform SNPN selection; and after configuration of SNPN subscription parameters in a PLMN completes, the MS may start SNPN mode and perform SNPN selection (item 127 also covers an MS that had started SNPN mode)."
   ],
   "out": null,
   "failed": 0
@@ -3521,96 +3586,106 @@
     "digest": "11bc1b9002569279b9d2",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "Activation in the same LA with UPDATED status and attach/detach used gives IMSI attach, elsewhere normal updating."
    },
    "FiveG.NetworkSelection.attachesWithImsi": {
     "digest": "e5a63627237054388a3e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "On a new PLMN neither registered nor equivalent, an MS attached for PS and configured for AttachWithIMSI attaches with IMSI."
    },
    "FiveG.NetworkSelection.disasterRequests": {
     "digest": "cd1d31a48a5fbf57e4c6",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "An MS with MINT (MINT-EPS) needing its first registration (attach) to the disaster roaming PLMN requests that LR."
    },
    "FiveG.NetworkSelection.gprsAttachAtActivation": {
     "digest": "bc90ff582180af946923",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "A GPRS MS attaches when activated, only if the selected PLMN is not forbidden for GPRS service."
    },
    "FiveG.NetworkSelection.noImsiAttachElsewhere": {
     "digest": "101403a1b97d0eaaef7b",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "IMSI attach is asked only on activation in the same location area."
+   },
+   "FiveG.NetworkSelection.noUpdateInForbiddenPlmn": {
+    "digest": "50f1d1d6b6adf1dee644",
+    "match": true,
+    "observable": true,
+    "why": "4.5.2 asks for the update on a new PLMN only when the cell is outside the forbidden lists or an emergency connection exists, which 3.1 uses to stop repeated attempts."
    },
    "FiveG.NetworkSelection.noUpdateWhenAttachDue": {
     "digest": "d25d58273e5d6599d14c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "Condition c) withholds the RAU or TAU when an attach with IMSI is due."
+   },
+   "FiveG.NetworkSelection.noUpdatingInForbiddenArea": {
+    "digest": "a5d2e774c41727ca7790",
+    "match": true,
+    "observable": true,
+    "why": "Normal updating is asked on entering an area only outside the forbidden lists, so none is made there without another trigger."
    },
    "FiveG.NetworkSelection.normalUpdatingRequested": {
     "digest": "25eb54e681981d9f6d11",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "Normal updating is requested in idle mode on each listed trigger, and when the MS is unknown in the VLR or SGSN."
    },
    "FiveG.NetworkSelection.periodicRequests": {
     "digest": "c5a2695d46eae3979aa9",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "Periodic requests follow timer expiry with status UPDATED, except when attached or registered for emergency."
    },
    "FiveG.NetworkSelection.procedureOfRegistration": {
     "digest": "b43d9f6ae2bd8f1266c8",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "The LR definition fixes the procedure by attachment and network operation mode: LU, RAU, both in mode II, TAU via E-UTRAN, registration via NG-RAN."
    },
    "FiveG.NetworkSelection.statusAfterNoImsi": {
     "digest": "489ff0f9e3108b306b42",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "4.3.3: illegal ME or MS, GPRS not allowed, both not allowed and IMSI unknown with a SIM give ROAMING NOT ALLOWED for the statuses concerned."
    },
    "FiveG.NetworkSelection.updateInConnectedMode": {
     "digest": "2f17fb3fa9e869ba4771",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "A GPRS MS attached to both with simultaneous operation performs a RAU in connected mode on entering a routing area outside the forbidden LAs."
    },
    "FiveG.NetworkSelection.updateOnNewPlmn": {
     "digest": "c3086012cdedb12541d8",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "On a new PLMN the MS performs the RAU, TAU or registration update when a), b), b1) and c) hold."
    },
    "FiveG.NetworkSelection.updateOnNewPlmnForRlos": {
     "digest": "da9dd829f668e8a077f4",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "An MS attached for RLOS entering a new PLMN performs a TAU when its TAI list lacks the serving TAI."
    },
    "FiveG.NetworkSelection.updatingAfterCombined": {
     "digest": "bf3a9228b57548162696",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "When the combined procedure gets MSC not reachable or no answer the MS performs location updating or falls back to GPRS only."
    },
    "FiveG.NetworkSelection.updatingAfterGprsRefusal": {
     "digest": "1d3a09942238b232d845",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.5.2 says, with the same strength, actors, condition and demand."
+    "why": "A combined procedure rejected with GPRS not allowed leads to the location updating procedure."
    }
   },
-  "missing": [
-   "A normal updating LR, or the RAU/TAU/registration on entering a new PLMN, is not made while the LAI/TAI/PLMN is in a forbidden list (unless an emergency PDN connection or PDU session exists); no item objects when it is made."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -4963,61 +5038,61 @@
     "digest": "2f4bfdc9a34ae9abe85b",
     "match": true,
     "observable": true,
-    "why": "The ME uses the SIM information (HPLMN Selector, User selector, Forbidden PLMNs, EHPLMN) and the local extension of the forbidden list."
+    "why": "The ME shall use all SIM information for PLMN selection and the local extension of the forbidden PLMNs."
    },
    "FiveG.NetworkSelection.availableIndicated": {
     "digest": "c28ea34da371cec26341",
     "match": true,
     "observable": true,
-    "why": "In manual mode the MS indicates the PLMNs available with all supported access technologies."
+    "why": "In manual mode the MS indicates available PLMNs, using all supported access technologies."
    },
    "FiveG.NetworkSelection.codesOfHplmnSelectorUnused": {
     "digest": "fb44bcbb974c1f65c4c9",
     "match": true,
     "observable": true,
-    "why": "The MS shall not use the PLMN codes of the HPLMN Selector with Access Technology."
+    "why": "The MS shall not use the PLMN codes of the HPLMN Selector with Access Technology file."
    },
    "FiveG.NetworkSelection.entriesOfSelectors": {
     "digest": "44488ab916075cf72edb",
     "match": true,
     "observable": true,
-    "why": "An entry without technology covers all supported ones, an entry with only unsupported ones is ignored, others are used when the other criteria hold."
+    "why": "An entry without technology covers all supported ones, an entry with only unsupported ones is ignored, others are used when the criteria hold."
    },
    "FiveG.NetworkSelection.equivalentsAreEquivalent": {
     "digest": "e6c0123e2a325299a4b8",
     "match": true,
     "observable": true,
-    "why": "All PLMNs of the stored list are equivalent for selection, reselection and handover."
+    "why": "All PLMNs in the stored list are equivalent for selection, reselection and handover."
    },
    "FiveG.NetworkSelection.equivalentsDeletedAfterEmergency": {
     "digest": "548a2d2d57feb4c0cc74",
     "match": true,
     "observable": true,
-    "why": "The list is deleted after detach when attached for emergency or RLOS, or after de-registration when registered for emergency."
+    "why": "The equivalent PLMNs list is deleted after detach from emergency or RLOS attachment, or de-registration from emergency registration."
    },
    "FiveG.NetworkSelection.equivalentsReplaced": {
     "digest": "ef0a68159b3865edafa1",
     "match": true,
     "observable": true,
-    "why": "The list of equivalent PLMNs is replaced or deleted at the end of each attach, area update or registration procedure."
+    "why": "The equivalent PLMNs list is replaced or deleted at the end of each attach, update or registration procedure."
    },
    "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+    "digest": "344035b3b4843ec9fafb",
     "match": true,
     "observable": true,
-    "why": "Attempts follow the priority order of i) to vii) and of the periodic procedures, starting with the highest priority available EHPLMN."
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.homeOrVisited": {
     "digest": "5d825876536c276b3696",
     "match": true,
     "observable": true,
-    "why": "Home when the PLMN is the HPLMN or, if the EHPLMN list is present and not empty, an EHPLMN; visited otherwise, as 1.2 and 4.4.3.0 define."
+    "why": "With a non-empty EHPLMN list its entries replace the HPLMN, which otherwise is the home; any other PLMN is visited."
    },
    "FiveG.NetworkSelection.lspListUsed": {
     "digest": "98da9c52a9cfcad91991",
     "match": true,
     "observable": true,
-    "why": "An ME without support treats the list as empty, and with lists in both USIM and ME uses the USIM one."
+    "why": "Without support the list is treated as empty; present in USIM and ME, the USIM list is used."
    },
    "FiveG.NetworkSelection.lspSupportOptional": {
     "digest": "0a2ea72927951fa219f8",
@@ -5035,43 +5110,43 @@
     "digest": "d51418e5ccaef0a6efa9",
     "match": true,
     "observable": true,
-    "why": "After reselection to a shared cell suitable for several PLMNs the MS chooses one of them."
+    "why": "On reselecting a shared cell suitable for several PLMNs the MS chooses one of them."
    },
    "FiveG.NetworkSelection.operatorSelectorUsed": {
     "digest": "6c367cd58d92234cda2c",
     "match": true,
     "observable": true,
-    "why": "Requirement p): the ME list when its last update came from steering of roaming with a list, the SIM list otherwise."
+    "why": "The ME list is used when its last update came from steering of roaming, otherwise the SIM list (p)."
    },
    "FiveG.NetworkSelection.registeredIsEquivalent": {
     "digest": "d1abdc21aba15ffd59b3",
     "match": true,
     "observable": true,
-    "why": "The stored list is the downloaded list plus the PLMN code of the registered PLMN that downloaded it."
+    "why": "The stored list is the downloaded equivalent PLMNs plus the RPLMN that downloaded it."
    },
    "FiveG.NetworkSelection.registeredPlmnKept": {
     "digest": "ee59d157a19b245b1e65",
     "match": true,
     "observable": true,
-    "why": "If the registered PLMN is among the PLMNs of the shared cell, the MS does not choose another one."
+    "why": "If the RPLMN is among the PLMNs of the shared cell the MS shall not choose another."
    },
    "FiveG.NetworkSelection.selectionWithoutRegistration": {
     "digest": "39637406f1d09f45e2d8",
     "match": true,
     "observable": true,
-    "why": "Without services that need registration, PLMN selection is performed without registration."
+    "why": "Without services needing registration the PLMN selection procedures run without registration."
    },
    "FiveG.NetworkSelection.shownInOrder": {
     "digest": "c1fcd3062fb786af913c",
     "match": true,
     "observable": true,
-    "why": "The presentation order of i to v-0, with the SIM field on all EHPLMNs and requirement h) within step v."
+    "why": "Presented PLMNs follow the order of 4.4.3.1.2 (home, user, operator, high quality, by quality within a technology, LSP list)."
    },
    "FiveG.NrIdle.noRegistrationWithoutNeed": {
     "digest": "a899177f8eb73585bd8d",
     "match": true,
     "observable": true,
-    "why": "An MS only capable of services without registration performs PLMN selection without registration."
+    "why": "Without services needing registration the selection runs without registration."
    }
   },
   "missing": [],
@@ -5087,121 +5162,121 @@
     "digest": "2adc2d703b03d570c18a",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "An MS supporting eCall and normal call asked for an eCall may act as in eCall only mode in automatic mode."
    },
    "FiveG.NetworkSelection.allTechnologiesForRegistered": {
-    "digest": "d9b1aa978188a910a301",
-    "match": false,
+    "digest": "b169f01962223077f928",
+    "match": true,
     "observable": true,
-    "why": "returnOccasion includes the start of SNPN access operation mode, where 4.9.3.1.0 selects the registered SNPN on NG-RAN only, so a search over all access technologies is not demanded there."
+    "why": "Without SENSE (or after stopping it) the RPLMN is sought on all technologies without the USIM thresholds."
    },
    "FiveG.NetworkSelection.automaticInstead": {
     "digest": "2bf93785560f77954af9",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "In automatic mode the SOR list, LSP list and eCall alternatives allow proceeding with 4.4.3.1.1 instead of returning."
    },
    "FiveG.NetworkSelection.cagAtManualHome": {
     "digest": "65978abd7ce7daeef79f",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "An MS supporting CAG selecting its home PLMN in manual mode follows bullet m."
    },
    "FiveG.NetworkSelection.cagDecides": {
     "digest": "6c5e31279b0d39b28a61",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "Requirement m: an NG-RAN cell counts only if a CAG cell with an authorized CAG-ID or a non-CAG cell allowed by the CAG information list."
    },
    "FiveG.NetworkSelection.featuresNeeded": {
     "digest": "9bb81f46454c9a815e2e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "Requirements j, k, l, n, o, s and s1 bar PLMNs lacking the needed feature, in the steps each names (s and s1 not in user reselection)."
    },
    "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+    "digest": "344035b3b4843ec9fafb",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.homeInManualMode": {
     "digest": "e93fe5323b3a42cdd4f8",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "At switch on in manual mode with the RPLMN and equivalents unavailable, the MS may select the highest EHPLMN or the HPLMN."
    },
    "FiveG.NetworkSelection.homeInstead": {
     "digest": "c83ec4e1cd0c81002671",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "In automatic mode with an EHPLMN or the HPLMN found, the MS may register there instead (if the SIM allows, above threshold with SENSE)."
    },
    "FiveG.NetworkSelection.homeInsteadOnlyIf": {
     "digest": "26470326b4a8a5f63a3e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "Registration on the home PLMN instead is an automatic mode option the SIM may bar, and over a technology above threshold with SENSE."
    },
    "FiveG.NetworkSelection.ignoresDisasterPlmn": {
     "digest": "4187a0c97d034ca7ba7b",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "At switch on the MS ignores a forbidden RPLMN last used for disaster roaming in the listed cases."
    },
    "FiveG.NetworkSelection.mayKeepLooking": {
     "digest": "fbc5d6018a64e999bc86",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "On recovery with the RPLMN unavailable an MS attached to GPRS, via E-UTRAN or via NG-RAN may continue looking for it."
    },
    "FiveG.NetworkSelection.modeAtSwitchOn": {
     "digest": "164541ecace754316b3e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "At switch on the user preferred mode is used if provided, otherwise the mode used before switch off."
    },
    "FiveG.NetworkSelection.noCpbcchSearch": {
     "digest": "7b05a78dc3d5764bdbe8",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "In A/Gb mode or GSM COMPACT an MS with voice or without packet services shall not search for CPBCCH carriers."
    },
    "FiveG.NetworkSelection.noWeakRegisteredTechnology": {
     "digest": "a287a6dcdfb832896537",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "With SENSE applicable the RPLMN is selected only on a technology at or above the threshold."
    },
    "FiveG.NetworkSelection.procedureWithoutRegistered": {
     "digest": "75b8043cca6037215e6b",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "Without RPLMN, with it unavailable, failing or too weak, the MS runs the procedure of its mode."
    },
    "FiveG.NetworkSelection.registersAfterReturn": {
     "digest": "0f971872bf793758cd17",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "After returning to the RPLMN the MS attempts LR if necessary."
    },
    "FiveG.NetworkSelection.selectedPlmnIndicated": {
     "digest": "1b9664b161a72aea69d5",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "After successful registration the MS indicates the selected PLMN."
    },
    "FiveG.NetworkSelection.selectsRegisteredPlmn": {
     "digest": "0fe9ccc73e5861900913",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "At switch on, recovery or end of SNPN mode the MS selects the RPLMN or an equivalent when available (above threshold with SENSE)."
    },
    "FiveG.NetworkSelection.staysInManualMode": {
     "digest": "591178912e11bb75c4bd",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.1.0 says, with the same strength, actors, condition and demand."
+    "why": "The MS shall remain in manual mode."
    }
   },
   "missing": [],
@@ -5217,163 +5292,163 @@
     "digest": "69db5e4a63b9a8cfc204",
     "match": true,
     "observable": true,
-    "why": "Requirements d), f), g) and the PLMN Selector case of c): search with all technologies."
+    "why": "The MS searches all its technologies in i, in the steps after the selectors, and in ii and iii with the PLMN Selector file."
    },
    "FiveG.NetworkSelection.availableAndAllowable": {
     "digest": "cac9c4ee15c33b9302da",
     "match": true,
     "observable": true,
-    "why": "Bullets i to v-0 and the periodic procedures attempt only available and allowable combinations."
+    "why": "In automatic mode, user reselection and the periodic attempts only available and allowable combinations are selected."
    },
    "FiveG.NetworkSelection.cagDecides": {
     "digest": "6c5e31279b0d39b28a61",
     "match": true,
     "observable": true,
-    "why": "Requirement m) on CAG cells."
+    "why": "Requirement m: an NG-RAN cell counts only if a CAG cell with an authorized CAG-ID or a non-CAG cell allowed by the CAG information list."
    },
    "FiveG.NetworkSelection.choosesRlosPlmn": {
     "digest": "80330ee67f87f7c49994",
     "match": true,
     "observable": true,
-    "why": "RLOS: a preferred PLMN from the RLOS preferred list if one is allowed and available, otherwise another allowed one."
+    "why": "The MS selects a preferred RLOS PLMN with an allowed MCC, otherwise another RLOS PLMN with an allowed MCC."
    },
    "FiveG.NetworkSelection.compactIsLast": {
     "digest": "5ecfad427b177489ce63",
     "match": true,
     "observable": true,
-    "why": "Requirements e) and g): a packet only MS supporting GSM COMPACT without technology storage ranks GSM COMPACT lowest."
+    "why": "A packet only MS with GSM COMPACT and a SIM without access technology storage ranks GSM COMPACT lowest (e, g)."
    },
    "FiveG.NetworkSelection.compactPlmnsIgnored": {
     "digest": "b778197792b93031e41f",
     "match": true,
     "observable": true,
-    "why": "Requirement a): an MS with voice ignores PLMNs where it found GSM COMPACT."
+    "why": "An MS with voice capability ignores PLMNs where it has identified GSM COMPACT (a)."
    },
    "FiveG.NetworkSelection.determinedByTheIndication": {
     "digest": "60488eec480cbf65354f",
     "match": true,
     "observable": true,
-    "why": "Bullet q2): the RPLMN if of the same country and allowable, otherwise the first allowable PLMN of that country from home and selectors."
+    "why": "q2): the RPLMN if allowable and in a country with the indication, otherwise the first allowable home, user or operator PLMN of such a country."
    },
    "FiveG.NetworkSelection.determinedByTheLists": {
     "digest": "a92a45cde8b4a118af56",
     "match": true,
     "observable": true,
-    "why": "Bullet q1): the RPLMN if listed and allowable, otherwise the first allowable listed PLMN in the given order."
+    "why": "q1): the RPLMN if allowable and in a broadcast list, otherwise the first allowable listed PLMN in the stated order."
    },
    "FiveG.NetworkSelection.disasterRoamingOnlyIf": {
     "digest": "b64ab69a8ca398ee7310",
     "match": true,
     "observable": true,
-    "why": "Requirement r): disaster roaming selection only with MINT or MINT-EPS, outside non-3GPP registration and ePDG, on a cell offering it."
+    "why": "Steps v-a to vii run only under bullet r: MINT or MINT-EPS enabled, no non-3GPP registration or ePDG connection, a cell offering disaster roaming."
    },
    "FiveG.NetworkSelection.featuresNeeded": {
     "digest": "9bb81f46454c9a815e2e",
     "match": true,
     "observable": true,
-    "why": "Requirements j), k), l), n), o), s) and s1) remove the PLMNs lacking the needed features from the candidates."
+    "why": "Requirements j, k, l, n, o, s and s1 bar PLMNs lacking the needed feature, in the steps each names (s and s1 not in user reselection)."
    },
    "FiveG.NetworkSelection.firstPlmnAgain": {
     "digest": "7b758dec6518f4654269",
     "match": true,
     "observable": true,
-    "why": "When available and allowable PLMNs failed, the MS selects the first such PLMN again and enters limited service state."
+    "why": "When registration failed on available and allowable PLMNs (or disaster roaming was refused) the MS selects the first again and enters limited service."
    },
    "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+    "digest": "344035b3b4843ec9fafb",
     "match": true,
     "observable": true,
-    "why": "Attempts follow the priority order of i) to vii)."
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.hplmnSelectorOptimises": {
     "digest": "d7b151c7bae81a650ebc",
     "match": true,
     "observable": true,
-    "why": "Requirement f): the HPLMN Selector may be used to optimise step i."
+    "why": "The HPLMN Selector file may be used to optimise step i."
    },
    "FiveG.NetworkSelection.listedTechnologiesOnly": {
     "digest": "402fa4d7efb5b61e6a4a",
     "match": true,
     "observable": true,
-    "why": "Requirement c): in ii and iii the MS should limit its search to the access technologies of the entry."
+    "why": "In ii and iii the MS should limit its search to the technologies of the selector entry (c)."
    },
    "FiveG.NetworkSelection.listsCleaned": {
     "digest": "044ce579f21f05b9b1f1",
     "match": true,
     "observable": true,
-    "why": "After selecting an allowable PLMN for disaster roaming the MS removes the combination and areas from the lists."
+    "why": "Having selected such a combination for disaster roaming, the MS removes it from those lists."
    },
    "FiveG.NetworkSelection.listsDisregarded": {
     "digest": "f42611b39b04196feade",
     "match": true,
     "observable": true,
-    "why": "With MINT or MINT-EPS the listed restrictions are disregarded for an allowable PLMN offering disaster roaming."
+    "why": "With MINT (MINT-EPS) enabled, selecting an allowable PLMN for disaster roaming disregards the restrictions, forbidden TA and E-UTRAN not allowed lists."
    },
    "FiveG.NetworkSelection.noCpbcchSearch": {
     "digest": "7b05a78dc3d5764bdbe8",
     "match": true,
     "observable": true,
-    "why": "Requirement b) on CPBCCH carriers."
+    "why": "In A/Gb mode or GSM COMPACT an MS with voice or without packet services shall not search for CPBCCH carriers."
    },
    "FiveG.NetworkSelection.noServiceIndicated": {
     "digest": "4cf30b9e839b31f7b727",
     "match": true,
     "observable": true,
-    "why": "With no PLMN available and allowable and no RLOS to use, the MS indicates no service and waits."
+    "why": "With no PLMN available and allowable and no usable RLOS PLMN the MS indicates no service and waits."
    },
    "FiveG.NetworkSelection.notAtThisPlace": {
     "digest": "1323a94c0961bb5eaebf",
     "match": true,
     "observable": true,
-    "why": "Requirements t) and u) on PLMNs not allowed to operate at the present location."
+    "why": "A PLMN in the location lists is a candidate for those technologies only when far from the stored location (t, u)."
    },
    "FiveG.NetworkSelection.oldSelectorUsed": {
     "digest": "9afdf7381468d3e6e9ce",
     "match": true,
     "observable": true,
-    "why": "Without access technology storage the MS uses the PLMN Selector file in ii and iii and in the presentation."
+    "why": "With a SIM without access technology storage the PLMN Selector file is used instead (c, and 4.4.3.1.2)."
    },
    "FiveG.NetworkSelection.operatorSelectorUsed": {
     "digest": "6c367cd58d92234cda2c",
     "match": true,
     "observable": true,
-    "why": "Requirement p): the ME list when its last update came from steering of roaming with a list, the SIM list otherwise."
+    "why": "The ME list is used when its last update came from steering of roaming, otherwise the SIM list (p)."
    },
    "FiveG.NetworkSelection.procedureRepeated": {
     "digest": "a02d6159826f91cbbd74",
     "match": true,
     "observable": true,
-    "why": "After waiting for a new allowable PLMN the MS repeats the procedure."
+    "why": "With no PLMN available and allowable the MS waits for a new one and repeats the procedure."
    },
    "FiveG.NetworkSelection.rlosPlmnIndicated": {
     "digest": "bfac475611868b018236",
     "match": true,
     "observable": true,
-    "why": "The MS indicates the PLMN selected for access to RLOS."
+    "why": "The MS indicates the PLMN selected for RLOS."
    },
    "FiveG.NetworkSelection.selectedPlmnIndicated": {
     "digest": "1b9664b161a72aea69d5",
     "match": true,
     "observable": true,
-    "why": "If successful registration is achieved the MS indicates the selected PLMN."
+    "why": "After successful registration the MS indicates the selected PLMN."
    },
    "FiveG.NetworkSelection.senseStops": {
     "digest": "26f20a765e23b4c52c70",
     "match": true,
     "observable": true,
-    "why": "Requirement v): if no candidate reaches the threshold the MS stops applying it and repeats the selection."
+    "why": "When no candidate reaches the threshold the MS stops SENSE and repeats the selection."
    },
    "FiveG.NetworkSelection.tooWeakNoCandidate": {
     "digest": "5e65a3514a7c0d6d82c7",
     "match": true,
     "observable": true,
-    "why": "Requirement v): below the threshold a combination of i), ii), iii), v) or v-0) is not a candidate."
+    "why": "With SENSE applicable a combination below its threshold is not a candidate in the steps the procedure names (v, j, 4.4.3.5)."
    },
    "FiveG.NetworkSelection.voicelessPlmnsAvoided": {
     "digest": "66bbdf71448bfffb79d8",
     "match": true,
     "observable": true,
-    "why": "Requirement i): no voiceless PLMN as candidate unless in GERAN/UTRAN or no other allowed PLMN."
+    "why": "PLMNs where voice was not possible are not candidates unless in GERAN or UTRAN or no other allowed PLMN is available (i)."
    }
   },
   "missing": [],
@@ -5745,91 +5820,91 @@
     "digest": "69db5e4a63b9a8cfc204",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "The MS searches all its technologies in i, in the steps after the selectors, and in ii and iii with the PLMN Selector file."
    },
    "FiveG.NetworkSelection.availableAndAllowable": {
     "digest": "cac9c4ee15c33b9302da",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "In automatic mode, user reselection and the periodic attempts only available and allowable combinations are selected."
    },
    "FiveG.NetworkSelection.cagDecides": {
     "digest": "6c5e31279b0d39b28a61",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "Requirement m: an NG-RAN cell counts only if a CAG cell with an authorized CAG-ID or a non-CAG cell allowed by the CAG information list."
    },
    "FiveG.NetworkSelection.compactIsLast": {
     "digest": "5ecfad427b177489ce63",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "A packet only MS with GSM COMPACT and a SIM without access technology storage ranks GSM COMPACT lowest (e, g)."
    },
    "FiveG.NetworkSelection.compactPlmnsIgnored": {
     "digest": "b778197792b93031e41f",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "An MS with voice capability ignores PLMNs where it has identified GSM COMPACT (a)."
    },
    "FiveG.NetworkSelection.equivalentsNotForUser": {
     "digest": "cac642e7c0a196661907",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "The equivalent PLMNs list is not applied to user reselection in automatic mode."
    },
    "FiveG.NetworkSelection.featuresNeeded": {
     "digest": "9bb81f46454c9a815e2e",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "Requirements j, k, l, n, o, s and s1 bar PLMNs lacking the needed feature, in the steps each names (s and s1 not in user reselection)."
    },
    "FiveG.NetworkSelection.hplmnSelectorOptimises": {
     "digest": "d7b151c7bae81a650ebc",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "The HPLMN Selector file may be used to optimise step i."
    },
    "FiveG.NetworkSelection.listedTechnologiesOnly": {
     "digest": "402fa4d7efb5b61e6a4a",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "In ii and iii the MS should limit its search to the technologies of the selector entry (c)."
    },
    "FiveG.NetworkSelection.noCpbcchSearch": {
     "digest": "7b05a78dc3d5764bdbe8",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "In A/Gb mode or GSM COMPACT an MS with voice or without packet services shall not search for CPBCCH carriers."
    },
    "FiveG.NetworkSelection.oldSelectorUsed": {
     "digest": "9afdf7381468d3e6e9ce",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "With a SIM without access technology storage the PLMN Selector file is used instead (c, and 4.4.3.1.2)."
    },
    "FiveG.NetworkSelection.operatorSelectorUsed": {
     "digest": "6c367cd58d92234cda2c",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "The ME list is used when its last update came from steering of roaming, otherwise the SIM list (p)."
    },
    "FiveG.NetworkSelection.reselectionOrder": {
-    "digest": "d27a45921c02c508220d",
+    "digest": "dd6cbc9157d5d953836a",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "User reselection follows i to vi, excluding the previous combination, which may only come once i to iv are exhausted."
    },
    "FiveG.NetworkSelection.tooWeakNoCandidate": {
     "digest": "5e65a3514a7c0d6d82c7",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "With SENSE applicable a combination below its threshold is not a candidate in the steps the procedure names (v, j, 4.4.3.5)."
    },
    "FiveG.NetworkSelection.userReselectionFollowed": {
     "digest": "ee38cb65a63bc7a1e509",
     "match": true,
     "observable": true,
-    "why": "The rule states what clause 4.4.3.2.1 says, with the same strength, actors, condition and demand."
+    "why": "A user reselection request in automatic mode starts the user reselection procedure."
    }
   },
   "missing": [],
@@ -5877,103 +5952,103 @@
     "digest": "17b518e15a8c48ab6430",
     "match": true,
     "observable": true,
-    "why": "A PLMN is selected only if above the equivalent PLMNs of the same country not aborted by SOR, with the satellite exceptions."
+    "why": "f1, g: a selected PLMN must be above the equivalent PLMNs of the same country (or the satellite shared MCC ones), those aborted due to SOR left out."
    },
    "FiveG.NetworkSelection.firstAttempt": {
     "digest": "597da67569cb2161fb12",
     "match": true,
     "observable": true,
-    "why": "The first attempt comes 2 minutes to T after switch on, or after selecting the VPLMN only with Fast First Higher Priority search."
+    "why": "The first attempt comes between 2 minutes and T, after switch on, or on selecting a VPLMN only with Fast First search."
    },
    "FiveG.NetworkSelection.followingAttempts": {
     "digest": "353c3f325f986d32deb5",
     "match": true,
     "observable": true,
-    "why": "Following attempts come at time T after the last one."
+    "why": "The following attempts come at time T after the last, later only if postponed."
    },
    "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+    "digest": "344035b3b4843ec9fafb",
     "match": true,
     "observable": true,
-    "why": "The periodic attempts follow the order of i) to iii) (or i) to v) on a lower selection-priority VPLMN)."
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.neverBelowMinimum": {
     "digest": "35cc121442fbbbedfa3e",
     "match": true,
     "observable": true,
-    "why": "T is never less than the MinimumPeriodicSearchTimer."
+    "why": "T is never below the MinimumPeriodicSearchTimer."
    },
    "FiveG.NetworkSelection.noAttemptsIfToldSo": {
     "digest": "2a9a21a07737722c8dbc",
     "match": true,
     "observable": true,
-    "why": "When T says no periodic attempts, none are made except when steering of roaming asks for one."
+    "why": "When T says no periodic attempts are made, none is made unless steering of roaming asks to act as on T expiry."
    },
    "FiveG.NetworkSelection.nonLspTimer": {
     "digest": "e3a7b8177e49ea1b6f74",
     "match": true,
     "observable": true,
-    "why": "On a lower selection-priority combination not in the operator selector, T is PeriodicSearchTimerNonLSP."
+    "why": "When T is set from PeriodicSearchTimerNonLSP (on an LSP combination outside the operator selector, for the implementation specific window) it takes that value."
    },
    "FiveG.NetworkSelection.periodicAttemptsMade": {
     "digest": "15f1d28861e3243f729a",
     "match": true,
     "observable": true,
-    "why": "When T expires and the conditions hold, the MS makes the periodic attempt."
+    "why": "On timer expiry the MS makes the attempt when all its conditions hold and nothing postpones it."
    },
    "FiveG.NetworkSelection.periodicAttemptsOnlyThen": {
     "digest": "622aabcab57b5b336059",
     "match": true,
     "observable": true,
-    "why": "Periodic attempts only in automatic mode, roaming or in disaster roaming, outside emergency, in idle or RRC inactive."
+    "why": "Periodic attempts only in automatic mode, outside emergency, in idle or RRC inactive, when roaming or registered for disaster roaming."
    },
    "FiveG.NetworkSelection.periodicAttemptsWait": {
     "digest": "a4a01ee0abb1f0bc34ed",
     "match": true,
     "observable": true,
-    "why": "Periodic attempts may be postponed in the listed situations."
+    "why": "Periodic attempts may be postponed in the cases each clause lists."
    },
    "FiveG.NetworkSelection.remainsOnVplmn": {
     "digest": "6bc1c5fdd127d4dbae24",
     "match": true,
     "observable": true,
-    "why": "If no higher priority PLMN, or the best is the current or an equivalent one, the MS remains on the VPLMN."
+    "why": "Without a higher priority PLMN, or when the best is the current or an equivalent one, the MS stays on the VPLMN (e, h)."
    },
    "FiveG.NetworkSelection.searchTimerRange": {
     "digest": "ddab611bfc143d78fe9e",
     "match": true,
     "observable": true,
-    "why": "T stays in the range given for the MS and its access."
+    "why": "T lies in the range and steps the text gives for the MS type and access."
    },
    "FiveG.NetworkSelection.searchTimerValue": {
     "digest": "c4bd112a7661c52cce7d",
     "match": true,
     "observable": true,
-    "why": "T is the stored or default value, raised to the MinimumPeriodicSearchTimer."
+    "why": "T is the stored value or the default (60 min, 72 h, 60 min for disaster, none for case a), raised to the minimum timer."
    },
    "FiveG.NetworkSelection.searchTimersRunOn": {
     "digest": "babc83a751e3ecd45963",
     "match": true,
     "observable": true,
-    "why": "The MS does not stop T or TSENSE on PSM, MICO, unavailability or deactivation of the access stratum."
+    "why": "T and TSENSE are not stopped on PSM, MICO, unavailability or access stratum deactivation (T in disaster roaming not on the latter)."
    },
    "FiveG.NetworkSelection.searchesHigherPriority": {
     "digest": "d3c50355e64cc7888fc0",
     "match": true,
     "observable": true,
-    "why": "The MS looks for its HPLMN/EHPLMN or a higher priority selector entry, or for i) to v) on a lower selection-priority VPLMN."
+    "why": "The attempt targets the home, user or operator PLMNs, or i to v from an LSP VPLMN, of higher priority."
    },
    "FiveG.NetworkSelection.staysInTheCountry": {
     "digest": "3fb646a5470fbcfcf048",
     "match": true,
     "observable": true,
-    "why": "Attempts in i) to iii) stay in the country of the serving VPLMN, except for the listed shared MCC cases."
+    "why": "Attempts stay in the country of the serving VPLMN, apart from the listed shared MCC and LSP exceptions."
    },
    "FiveG.NetworkSelection.tooWeakNoCandidate": {
     "digest": "5e65a3514a7c0d6d82c7",
     "match": true,
     "observable": true,
-    "why": "Requirement j): below the threshold no selection in i) to iii)."
+    "why": "With SENSE applicable a combination below its threshold is not a candidate in the steps the procedure names (v, j, 4.4.3.5)."
    }
   },
   "missing": [],
@@ -5989,79 +6064,79 @@
     "digest": "cac9c4ee15c33b9302da",
     "match": true,
     "observable": true,
-    "why": "Disaster roaming attempts only on allowable PLMNs."
+    "why": "In automatic mode, user reselection and the periodic attempts only available and allowable combinations are selected."
    },
    "FiveG.NetworkSelection.firstAttempt": {
     "digest": "597da67569cb2161fb12",
     "match": true,
     "observable": true,
-    "why": "The first attempt comes 2 minutes to T after the disaster roaming registration."
+    "why": "The first attempt comes between 2 minutes and T, after switch on, or on selecting a VPLMN only with Fast First search."
    },
    "FiveG.NetworkSelection.followingAttempts": {
     "digest": "353c3f325f986d32deb5",
     "match": true,
     "observable": true,
-    "why": "Following attempts come at time T after the last one."
+    "why": "The following attempts come at time T after the last, later only if postponed."
    },
    "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+    "digest": "344035b3b4843ec9fafb",
     "match": true,
     "observable": true,
-    "why": "Attempts follow the order of 4.4.3.1.1 among allowable PLMNs of the same country."
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.neverBelowMinimum": {
     "digest": "35cc121442fbbbedfa3e",
     "match": true,
     "observable": true,
-    "why": "T is never less than the MinimumPeriodicSearchTimer."
+    "why": "T is never below the MinimumPeriodicSearchTimer."
    },
    "FiveG.NetworkSelection.noAttemptsIfToldSo": {
     "digest": "2a9a21a07737722c8dbc",
     "match": true,
     "observable": true,
-    "why": "When T says no periodic attempts, none are made."
+    "why": "When T says no periodic attempts are made, none is made unless steering of roaming asks to act as on T expiry."
    },
    "FiveG.NetworkSelection.periodicAttemptsMade": {
     "digest": "15f1d28861e3243f729a",
     "match": true,
     "observable": true,
-    "why": "When T expires in disaster roaming the MS makes the attempt."
+    "why": "On timer expiry the MS makes the attempt when all its conditions hold and nothing postpones it."
    },
    "FiveG.NetworkSelection.periodicAttemptsOnlyThen": {
     "digest": "622aabcab57b5b336059",
     "match": true,
     "observable": true,
-    "why": "Periodic attempts only in automatic mode, in disaster roaming, without an emergency PDU session, in idle or RRC inactive."
+    "why": "Periodic attempts only in automatic mode, outside emergency, in idle or RRC inactive, when roaming or registered for disaster roaming."
    },
    "FiveG.NetworkSelection.periodicAttemptsWait": {
     "digest": "a4a01ee0abb1f0bc34ed",
     "match": true,
     "observable": true,
-    "why": "Periodic attempts may be postponed in the listed situations."
+    "why": "Periodic attempts may be postponed in the cases each clause lists."
    },
    "FiveG.NetworkSelection.searchTimerRange": {
     "digest": "ddab611bfc143d78fe9e",
     "match": true,
     "observable": true,
-    "why": "The disaster range is 30 minutes to 40 hours in 30 minute steps."
+    "why": "T lies in the range and steps the text gives for the MS type and access."
    },
    "FiveG.NetworkSelection.searchTimerValue": {
     "digest": "c4bd112a7661c52cce7d",
     "match": true,
     "observable": true,
-    "why": "T is the stored value or the 60 minute default, raised to the minimum."
+    "why": "T is the stored value or the default (60 min, 72 h, 60 min for disaster, none for case a), raised to the minimum timer."
    },
    "FiveG.NetworkSelection.searchTimersRunOn": {
     "digest": "babc83a751e3ecd45963",
     "match": true,
     "observable": true,
-    "why": "The MS does not stop T on PSM, MICO or unavailability while in disaster roaming."
+    "why": "T and TSENSE are not stopped on PSM, MICO, unavailability or access stratum deactivation (T in disaster roaming not on the latter)."
    },
    "FiveG.NetworkSelection.staysInTheCountry": {
     "digest": "3fb646a5470fbcfcf048",
     "match": true,
     "observable": true,
-    "why": "Attempts stay in the country of the serving PLMN, except for the satellite shared MCC cases."
+    "why": "Attempts stay in the country of the serving VPLMN, apart from the listed shared MCC and LSP exceptions."
    }
   },
   "missing": [],
@@ -6151,79 +6226,79 @@
     "digest": "cac9c4ee15c33b9302da",
     "match": true,
     "observable": true,
-    "why": "Attempts only on available and allowable combinations."
+    "why": "In automatic mode, user reselection and the periodic attempts only available and allowable combinations are selected."
    },
    "FiveG.NetworkSelection.followsOrder": {
-    "digest": "3249bcf2c9fade75d018",
+    "digest": "344035b3b4843ec9fafb",
     "match": true,
     "observable": true,
-    "why": "Attempts follow the order of i) to v-0)."
+    "why": "Selection follows the order of 4.4.3.1.1 (and of the periodic procedures): no higher placed wanted combination is left untried."
    },
    "FiveG.NetworkSelection.periodicAttemptsMade": {
     "digest": "15f1d28861e3243f729a",
     "match": true,
     "observable": true,
-    "why": "When TSENSE expires with the signal below threshold, the MS makes the attempt."
+    "why": "On timer expiry the MS makes the attempt when all its conditions hold and nothing postpones it."
    },
    "FiveG.NetworkSelection.periodicAttemptsOnlyThen": {
     "digest": "622aabcab57b5b336059",
     "match": true,
     "observable": true,
-    "why": "a) and e): only in automatic mode, outside emergency, in idle or RRC inactive."
+    "why": "Periodic attempts only in automatic mode, outside emergency, in idle or RRC inactive, when roaming or registered for disaster roaming."
    },
    "FiveG.NetworkSelection.periodicAttemptsWait": {
     "digest": "a4a01ee0abb1f0bc34ed",
     "match": true,
     "observable": true,
-    "why": "Attempts may be postponed in the situations of f)."
+    "why": "Periodic attempts may be postponed in the cases each clause lists."
    },
    "FiveG.NetworkSelection.searchTimersRunOn": {
     "digest": "babc83a751e3ecd45963",
     "match": true,
     "observable": true,
-    "why": "TSENSE and T are not stopped on PSM, MICO, unavailability or access stratum deactivation."
+    "why": "T and TSENSE are not stopped on PSM, MICO, unavailability or access stratum deactivation (T in disaster roaming not on the latter)."
    },
    "FiveG.NetworkSelection.senseStops": {
     "digest": "26f20a765e23b4c52c70",
     "match": true,
     "observable": true,
-    "why": "d): if all are below the threshold the MS stops applying it and repeats the selection."
+    "why": "When no candidate reaches the threshold the MS stops SENSE and repeats the selection."
    },
    "FiveG.NetworkSelection.senseTimerStarted": {
     "digest": "0e06c1819344d00871ce",
     "match": true,
     "observable": true,
-    "why": "b): start TSENSE on low signal if not already running."
+    "why": "On detecting the signal below the threshold the MS starts TSENSE if not already running."
    },
    "FiveG.NetworkSelection.senseTimerStopped": {
     "digest": "6efb8dd47016038eca55",
     "match": true,
     "observable": true,
-    "why": "c): when T expires while TSENSE runs and the signal is low, stop TSENSE and do the actions of 4.4.3.5 instead of those of T."
+    "why": "If T expires while TSENSE runs and the signal is below, the MS stops TSENSE and acts per 4.4.3.5 instead of T."
    },
    "FiveG.NetworkSelection.staysIfSignalIsBack": {
     "digest": "9d6efaaf37e22c73014f",
     "match": true,
     "observable": true,
-    "why": "c): if the signal is back at expiry of TSENSE the MS stays on the selected PLMN."
+    "why": "If on TSENSE expiry the averaged signal is at or above the threshold, the MS stays on the selected PLMN."
    },
    "FiveG.NetworkSelection.staysInTheCountry": {
     "digest": "3fb646a5470fbcfcf048",
     "match": true,
     "observable": true,
-    "why": "g): attempts stay in the country of the serving VPLMN with the listed exceptions."
+    "why": "Attempts stay in the country of the serving VPLMN, apart from the listed shared MCC and LSP exceptions."
    },
    "FiveG.NetworkSelection.timerBounds": {
     "digest": "3a02e2acaf21448f33b3",
     "match": true,
     "observable": true,
-    "why": "Bounds of TD, TE, TF, TG, TH, TS, TL, TSENSE, the averaging window, the area period, the emergency list delay and the 60 minute timers."
+    "why": "The timer values stay within the bounds the text gives (TD to TH within T, TS and TL 24 h, TSENSE 2 min to T, averaging window below TSENSE)."
    },
    "FiveG.NetworkSelection.tooWeakNoCandidate": {
     "digest": "5e65a3514a7c0d6d82c7",
     "match": true,
     "observable": true,
-    "why": "Only combinations at or above the threshold are candidates."
+    "why": "With SENSE applicable a combination below its threshold is not a candidate in the steps the procedure names (v, j, 4.4.3.5)."
    }
   },
   "missing": [],
