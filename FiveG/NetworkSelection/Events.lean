@@ -46,6 +46,10 @@ The sections "Added" at the end of this file serve clauses 3.2 to 3.11, 4.5 to 4
 * `holdsLocalizedEntry`, `decidesValidity`, and the acts that carry a timer, a matching of PLMN codes or an entry of the "CAG information list", are complete in themselves too.
 * `performs snpnSelection` and `performs plmnSelection` are the two selection processes; `automaticSnpnProcedure`, `manualSnpnProcedure` and their counterparts for onboarding services are the procedures within the former.
 
+## CSG lists, sidelink and steering of roaming
+
+The last two sections "Added" serve clauses 3.1A to 3.1D and annex C, and each begins with its own conventions. In short: none of their acts changes what is remembered, except as every fact and cause does; what an AMF, a UDM or an SOR-AF does for a phone is written on the node of this phone; `inFlow "C.3"` says which flow of annex C goes on; and `setsSteeringTimer` and `givesCmciRules` are complete in themselves.
+
 ## What is not written
 
 * **Facts are complete**: what is not said to hold is false. A phone supports none of the options below unless it is said.
@@ -1774,5 +1778,373 @@ def usesTwoDigitCode := fact "in current use of a 2-digit MNC in PCS1900 for Nor
 def newOperatorSameDigits := fact "a new operator of PCS1900 for North America with a 3-digit MNC whose first two digits are those of an existing operator"
 def usesCodeWithZero := performs "use of the new MNC made of the 2 digits in use and a 3rd digit 0"
 def usesThirdDigitZero := performs "use of an MNC with 0 as 3rd digit"
+
+/-! ## Added: CSG lists, and PLMN selection for ProSe, V2X and A2X communication (3.1A to 3.1D)
+
+"Sidelink" stands here for ProSe communications, V2X communication over PC5 and A2X communication over PC5. A phone performs PLMN selection for one of them at a time; `sidelinkIsProse` says that it is for ProSe communications, whose conditions are finer. -/
+
+def automaticCsgSelection := fact "in automatic CSG selection mode, with a PLMN selected"
+def cellWithoutCsg := fact "about a cell that is not a CSG cell"
+def csgListsInUsim := fact "able to find the Allowed CSG list and the Operator CSG list in the USIM"
+/-- It holds from the message until the exclusion ends, which `endsCsgExclusion` says. -/
+def csgExcluded := fact "about a CSG of the Operator CSG list, with its PLMN, that an integrity protected message refused with cause #25, and that is still kept out"
+def permittedCsgsChange := occurs "change of the contents of the permitted CSG list"
+def csgExclusionOver := occurs "end of the time chosen for keeping out a CSG refused with cause #25"
+def operatorCsgsUpdated := occurs "update of the Operator CSG list"
+def csgExclusionTimer := "time for which a CSG of the Operator CSG list refused with cause #25 is kept out"
+def provisionsCsgLists := performs "provision of the phone with an Allowed CSG list, an Operator CSG list and the associated PLMN identities"
+def csgListsFromUsim := performs "retrieval of the CSG lists from the USIM"
+def csgListsBy24285 := performs "retrieval of the CSG lists as 24.285 describes"
+def campsInAutomaticCsg := performs "camping on this cell of the selected PLMN"
+def startsInAutomaticCsg := performs "stay in automatic CSG selection mode upon switch on"
+def givesPermittedCsgs := performs "provision of the permitted CSG list to the AS"
+def givesUpdatedCsgs := performs "provision of an updated permitted CSG list to the AS"
+def putsInPermittedCsgs := performs "inclusion of the CSG and its PLMN in the permitted CSG list provided to the AS"
+def endsCsgExclusion := performs "end of the exclusion of a CSG refused with cause #25"
+
+def needsSidelinkPlmn := fact "supporting ProSe, V2X or A2X communication and in need of PLMN selection for it"
+def sidelinkIsProse := fact "in need of this PLMN selection for ProSe communications"
+def followsSidelinkSelection := fact "one whose PLMN selection follows another one due to the same kind of communication, or a manual CSG selection in another PLMN"
+def plmnAllowable := fact "about an allowable PLMN"
+def advertisedByEutraCell := fact "about a PLMN advertised by the E-UTRA cell in the radio resources provisioned for the communication"
+def advertisedByNgranCell := fact "about a PLMN advertised by the NR or NG-RAN cell in the radio resources provisioned for the communication"
+def providesProseOverEutra := fact "about a PLMN that provides radio resources for ProSe communications over E-UTRA PC5"
+def providesProseOverNr := fact "about a PLMN that provides radio resources for 5G ProSe communications over NR PC5"
+def providesV2xOrA2x := fact "about a PLMN that provides radio resources for the V2X or A2X communication over PC5"
+def authorizedForEpsProse := fact "about a PLMN in the list of those authorized for ProSe communications of 24.334"
+def authorizedFor5gProse := fact "about a PLMN in the list of those authorized for 5G ProSe communications over PC5 of 24.554"
+def authorizedForV2xOrA2x := fact "about a PLMN in the list of those authorized for the V2X or A2X communication over PC5"
+def plmnOfRelay := fact "about a PLMN advertised by its 5G ProSe layer-2 UE-to-network relay UE"
+/-- The PLMN in question is in this list. -/
+def plmnIn (list : String) : Act := fact ("about a PLMN in the list " ++ list)
+def failedOnPlmn := fact "about a PLMN on which it has failed to register"
+def sidelinkPlmnFound := fact "finding a PLMN that meets the conditions for the ProSe, V2X or A2X communication"
+def onSidelinkPlmn := fact "on the PLMN selected for ProSe, V2X or A2X communication"
+def refusedOnSidelinkPlmn := fact "refused by this PLMN with PLMN not allowed, EPS services not allowed or 5GS services not allowed"
+def failedOtherwise := fact "refused by this PLMN with another cause than these three"
+def failureUpdatesPlmnList := fact "handling a failure that requires updating a list of forbidden PLMNs"
+def commonSidelinkResources := fact "about a PLMN that provides the common radio resources needed for the communication"
+def refusedElsewhereForSidelink := fact "finding a PLMN of the cell in the provisioned radio resources on which its registration has previously failed with one of these three causes"
+def sidelinkCoverageLost := fact "no longer in the coverage of the PLMN selected for the communication"
+def noSuitableSidelinkCell := fact "unable to find a suitable cell on the PLMN selected for the communication"
+def sidelinkWhileLimited := fact "performing in limited service state the ProSe, V2X or A2X communication for which it selected a PLMN"
+def sidelinkGoesOn := fact "performing the ProSe, V2X or A2X communication for which it selected its PLMN"
+def switchedOffOnSidelink := fact "one that was switched off while on the PLMN selected for ProSe, V2X or A2X communication"
+def selectionLeftSidelink := fact "performing the PLMN selection that the user initiated on the PLMN selected for ProSe, V2X or A2X communication"
+def sidelinkSelectionStarts := occurs "start of the PLMN selection due to ProSe, V2X or A2X communication"
+def sidelinkChoiceFails := occurs "absence of any PLMN that meets the conditions for the ProSe, V2X or A2X communication"
+def sidelinkEnds := occurs "end of the need for the ProSe, V2X or A2X communication"
+def entersAutomaticPlmnMode := performs "entry into the automatic mode of PLMN selection"
+def sidelinkPlmnChoice := performs "choice of the PLMN for ProSe, V2X or A2X communication"
+def registersOnSidelinkPlmn := performs "attempt to register on the PLMN chosen for ProSe, V2X or A2X communication"
+def updatesForbiddenPlmns := performs "update of the appropriate list of forbidden PLMNs"
+def remembersFailedPlmn := performs "memory of the PLMN as one on which it has failed to register"
+/-- Ways, for `goesOnWith`, of a phone that cannot use the PLMN selected for the communication as intended. `noWay` of 38.304: none of them. -/
+def limitedSidelink := "ProSe, V2X or A2X communication in limited service state"
+def returnToStoredPlmn := "return to the stored PLMN selection mode and registered PLMN"
+def newSidelinkChoice := "new choice of a PLMN for ProSe, V2X or A2X communication"
+def provisionedSidelink := "ProSe, V2X or A2X procedures to use provisioned radio resources"
+
+/-! ## Added: steering of roaming over the control plane (C)
+
+The flows of C.2 to C.8 take place between a phone, an AMF, a UDM and an SOR-AF. **What the network does for one phone is written on the node of this phone**, as if the phone were the subject: `does _ _ "MS" (storesSupport sorCmci)` says that the UDM stores the indicator for it. The actors of a rule say who acts.
+
+* `inFlow "C.3"` says which flow goes on, by its clause. Say `ceases` when it is over.
+* The outcome of the security check is a cause: `steeringVerified`, `steeringCheckFails`, or `steeringMissing` if information that the phone expects is not there. `steeringSucceeded` is the fact that remains of the first one. After a secured packet, the USIM answers with `steeringRefresh`, together with the fact `refreshFromPacket`.
+* What the phone then does is said with `goesOnWith` and one of the four ways below, and later with the attempt itself: `periodicSearchNow` for a PLMN, `searchesHigherSnpn` for an SNPN.
+* An SOR-CMCI is available as `cmciReceived`, over NAS, or `cmciStored`, in the ME or the USIM. The timers Tsor-cm are written in one act, `setsSteeringTimer`, which is complete in itself; the fact `steeringTimersRun` says that some run. -/
+
+def inFlow (clause : String) : Act := fact ("steered in the flow of " ++ clause)
+/-- One of these flows goes on. -/
+def flowIn (known : List Act) (clauses : List String) : Bool := clauses.any fun c => known.contains (inFlow c)
+def registrationFlows : List String := ["C.2", "C.5"]
+def laterFlows : List String := ["C.3", "C.4.3", "C.6", "C.7", "C.8"]
+
+/-! ### The phone, its network and its registration -/
+
+def supportsN1Mode := fact "supporting N1 mode"
+def onHplmn := fact "in its HPLMN"
+def onEhplmn := fact "in an EHPLMN"
+def onNonSubscribedSnpn := fact "in a non-subscribed SNPN"
+/-- What the REGISTRATION REQUEST of the registration that goes on indicates. -/
+def asInitial := fact "registering with initial registration"
+def asEmergency := fact "registering with emergency registration"
+def asMobility := fact "registering with mobility registration updating"
+def sorSnpnSi := "SOR-SNPN-SI"
+def sorSnpnSiLs := "SOR-SNPN-SI-LS"
+def storeCmciIndicator := "Store SOR-CMCI in ME indicator"
+def securedPacket := "secured packet"
+def noPlmnListChange := "indication that no change of the stored Operator Controlled PLMN Selector is needed"
+def noSnpnSiChange := "indication that no change of the stored SOR-SNPN-SI is needed"
+def noListInPacket := "indication that the secured packet does not include the list of preferred PLMN/access technology combinations"
+/-- The ME supports this; the UDM has stored this for the phone; the phone has told it, in its 5GMM capability or, for the second one, in the header of the SOR transparent container. -/
+def meSupports (item : String) : Act := fact ("one whose ME supports " ++ item)
+def supportStored (item : String) : Act := fact ("one for which the UDM stores the ME support of " ++ item)
+def supportInCapability (item : String) : Act := fact ("one that indicates in this registration the ME support of " ++ item)
+def supportInContainer (item : String) : Act := fact ("one whose SOR transparent container sets to supported the ME support of " ++ item)
+def supportChanged := fact "one whose ME support of SOR-SNPN-SI changes in this registration"
+/-- The case that the text excepts several times: the phone supports equivalent SNPNs, its ME does not support SOR-SNPN-SI, and it is in an SNPN equivalent to the subscribed one. -/
+def equivalentWithoutSupport (known : List Act) : Bool := known.contains FiveG.Nas.supportsEquivalentSnpns && !known.contains (meSupports sorSnpnSi) && known.contains equivalentToSubscribed
+
+/-! ### What the home network has and wants -/
+
+def homeWantsSteering := fact "of an HPLMN or subscribed SNPN that supports and wants to use steering of roaming over the control plane in 5GS"
+def homeExpectsSteering := fact "configured by its HPLMN or subscribed SNPN to expect steering of roaming information due to initial registration in a visited network"
+def markedForSteering := fact "marked in its subscription in the UDM as expecting steering of roaming information due to initial registration in a visited network"
+def holderWithAaaServer := fact "of a credentials holder with AAA server"
+def sorAfPolicy := fact "of a home network whose policy for the SOR-AF invocation is present in the UDM"
+def udmSupportsSorAf := fact "of a UDM that supports obtaining steering information from the SOR-AF"
+def udmSupports (item : String) : Act := fact ("of a UDM that supports " ++ item)
+def udmIsToSteer := fact "one to which the UDM is to provide steering of roaming information in this registration"
+/-- This was obtained by the UDM, from the UDR or from the SOR-AF, or is available there. -/
+def udmObtained (item : String) : Act := fact ("one for which the UDM has obtained " ++ item)
+def availableInUdr (item : String) : Act := fact ("one for which the UDR has " ++ item)
+def steeringFromSorAf := fact "one for which the SOR-AF gives the UDM new steering information"
+def steeringFromUdr := fact "one for which new steering information becomes available in the UDM from the UDR"
+def homeSteersPlmnsInSnpn := fact "of an HPLMN that supports sending the list of preferred PLMNs or a secured packet to a phone in an SNPN"
+def sorAfAnswerHas (item : String) : Act := fact ("one for which the SOR-AF gives the UDM " ++ item)
+def startedBySorAf := fact "in a flow invoked by an update request of the SOR-AF"
+def sorAfLate := fact "one for which the SOR-AF has not answered the UDM within the time defined by the operator"
+def steeringNotForwarded := fact "one for which the UDM cannot successfully forward the steering information to the AMF"
+def usimSupportsCmci := fact "of a USIM that supports SOR-CMCI, as the SOR-AF has determined"
+def packetHasCmciOnly := fact "one for which the SOR-AF provides the SOR-CMCI in a secured packet"
+def acknowledgementWanted := fact "of a home network that decided that the phone is to acknowledge the successful security check"
+def acknowledgementAsked := fact "asked by the UDM for an acknowledgement in the steering information"
+def acknowledgementVerified := fact "one whose acknowledgement the UDM has received and verified"
+def containerReceived := fact "one whose SOR transparent container the AMF has received"
+def amfHasSubscription := fact "one for which the AMF already has subscription data"
+def steeringUpdateAtInitial := fact "one whose context at the AMF asks to retrieve SoR information at initial registration"
+def steeringUpdateAtEmergency := fact "one whose context at the AMF asks to retrieve SoR information at emergency registration"
+def steeringAtAmf := fact "one for which the AMF has received steering information from the UDM"
+def steeringFromHome := fact "one for which the visited network has received steering information from the home network"
+def acknowledgementFromPhone := fact "one from which the visited network has received an acknowledgement for the home network"
+def emergencyAuthenticated := fact "authenticated by the AMF in an initial registration for emergency services"
+def homePolicyAllows := fact "of a home network whose policy provides for steering in this case"
+
+/-! ### What the phone receives, and what it does -/
+
+/-- This is in the steering information received. For the lists of SNPNs, the part of SOR-SNPN-SI or SOR-SNPN-SI-LS that bears this name. -/
+def steeringHas (item : String) : Act := fact ("given by the steering information " ++ item)
+def steeringVerified := occurs "successful security check of steering of roaming information"
+def steeringCheckFails := occurs "unsuccessful security check of steering of roaming information"
+def steeringMissing := occurs "absence of expected steering of roaming information in REGISTRATION ACCEPT of an initial registration"
+def steeringInDownlink := occurs "steering of roaming information received in DL NAS TRANSPORT"
+def steeringSucceeded := fact "one whose last security check of steering information was successful"
+def steeringAltered := fact "given steering information that the visited network altered"
+def steeringRemoved := fact "deprived by the visited network of steering information during initial registration"
+def refreshFromPacket := fact "given a USAT REFRESH command that results from a secured packet received over NAS"
+def dataDownloadActive := fact "one whose USIM has data download via SMS Point-to-point allocated and activated"
+def uiccConfirmed := fact "told by the UICC that it has received the secured packet successfully"
+def acceptHasContainer := fact "given an SOR transparent container in REGISTRATION ACCEPT"
+def buildsContainer := fact "building the SOR transparent container that acknowledges"
+def cmciReceived := fact "given an SOR-CMCI over N1 NAS signalling in steering information whose security check was successful"
+def cmciStored := fact "configured with an SOR-CMCI stored in the ME or in the USIM"
+def cmciInMe := fact "configured with an SOR-CMCI stored in the non-volatile memory of the ME"
+def cmciInUsim := fact "configured with an SOR-CMCI stored in the USIM"
+def cmciIsEmpty := fact "given an SOR-CMCI without any rule"
+def cmciToBeStored := fact "told to store in the ME the SOR-CMCI that it received in plain text"
+def cmciNotToBeStored := fact "told not to store in the ME the SOR-CMCI that it received"
+def ongoingSessions := fact "with ongoing PDU sessions or services"
+def higherPossible := fact "finding that there is a higher priority network than the selected one, or without a list and unable to tell"
+def higherListed := fact "finding, from its list of available networks, that there is a higher priority one than the selected one"
+def decidesSelection := fact "deciding to perform SNPN selection on this steering information"
+def inAbortedList := fact "in a network of the list of those where registration was aborted due to SOR"
+def inUserList := fact "in a network of the user controlled list of preferred networks"
+def abortedSnpns := "SNPNs where registration was aborted due to SOR"
+def switchedToAutomatic := occurs "switch from manual to automatic network selection mode"
+def switchedToManual := occurs "switch from automatic to manual network selection mode"
+def remembersFailure := fact "one that remembers that it is still registered where, in manual mode, its steering information failed the check or was missing"
+def waitsForSteering := fact "waiting for idle mode or RRC inactive before it attempts to obtain service on a higher priority network"
+def releasedForSteering := fact "one that has locally released its N1 NAS signalling connection because of steering"
+def releaseDue := fact "bound to release locally its N1 NAS signalling connection because of steering, and not done with it"
+def releaseWayTaken := fact "using the way of the local release for steering"
+def steeredAttemptsPending := fact "one whose attempts to obtain service on a higher priority network due to steering are not completed"
+def hadEmergencySession := fact "one whose emergency PDU session was released after the steering information came"
+def onNgranCell := fact "camped on an NG-RAN cell"
+def needsN1Disabled := fact "in need of disabling the N1 mode capability"
+def emergencyServicePending := fact "with an emergency service pending"
+def backOnLastRegistered := fact "one that after its attempts could select no higher priority network, and selected the last registered one"
+def appliesCmciNow := fact "applying SOR-CMCI rules for this steering"
+def connectionEnded := fact "one whose N1 NAS signalling connection is released"
+def connectionLasts := fact "one whose N1 NAS signalling connection was not released within the time that it chose"
+def newUsim := occurs "insertion of a new USIM"
+def switchesOff := occurs "switch off"
+def usimRemoved := occurs "removal of the USIM, or of the UICC that contains it"
+def subscribedIdentityUpdated := occurs "update of the subscriber identifier or of the identity of the subscribed SNPN of the selected entry"
+def selectedEntryUpdated := occurs "update of the selected entry of the list of subscriber data"
+def lastSteeringHadList := fact "one whose last received steering information had the list of preferred PLMN/access technology combinations"
+def identifiedBySi := fact "about an SNPN that the received SOR-SNPN-SI lists, or stored along with a GIN that it lists"
+def identifiedBySiLs := fact "about an SNPN that the received SOR-SNPN-SI-LS lists, or stored along with a GIN that it lists"
+def areaOfSiLs := fact "about a tracking area of the location validity information that the received SOR-SNPN-SI-LS gives for an SNPN or a GIN, in a list associated with this SNPN or GIN and with the selected entry or PLMN subscription"
+def holderSnpns := "credentials holder controlled prioritized list of preferred SNPNs"
+def holderGins := "credentials holder controlled prioritized list of GINs"
+def holderLocalizedSnpns := "credentials holder controlled prioritized list of preferred SNPNs for access for localized services in SNPN"
+def holderLocalizedGins := "credentials holder controlled prioritized list of preferred GINs for access for localized services in SNPN"
+
+/-- Ways, for `goesOnWith`: C.4 decides, with the rules of the SOR-CMCI; the phone releases the connection locally, after any emergency PDU session, and then attempts; it keeps the connection; it waits for idle mode or RRC inactive, and then attempts. -/
+def cmciWay := "actions of C.4"
+def releaseWay := "local release of the N1 NAS signalling connection, then attempt on a higher priority network"
+def stayWay := "no local release of the N1 NAS signalling connection"
+def waitWay := "wait for idle mode or RRC inactive, then attempt on a higher priority network"
+
+/-! ### Deeds of the networks -/
+
+def steersThisWay := performs "provision of steering of roaming information with the mechanism of annex C"
+def steersInRegistration := performs "provision of steering of roaming information during this registration"
+def givesSnpnSi := performs "provision of the SOR-SNPN-SI after registration"
+def configuresExpectation := performs "configuration of the phone to expect steering of roaming information at initial registration in a visited network"
+def marksExpectation := performs "marking of this expectation in the subscription information in the UDM"
+def updatesBySteering (item : String) : Act := { verb := "updates in the phone by steering of roaming", name := item }
+def relaysSteering := performs "transparent relay to the phone of the steering information of the home network"
+def relaysAcknowledgement := performs "transparent relay to the home network of the acknowledgement of the phone"
+def homeCmciSupport := performs "support of SOR-CMCI by the home network"
+def configuresCmci := performs "configuration of an SOR-CMCI in the phone"
+def sendsCmci := performs "provision of an SOR-CMCI over N1 NAS signalling"
+def emptiesUsimCmci := performs "update of the SOR-CMCI in the USIM so that it has no rule"
+def hidesUsimCmci := performs "making the SOR-CMCI file of the USIM unavailable"
+def udmFromUdr := performs "obtaining by the UDM of steering information from the UDR"
+def udmFromSorAf := performs "obtaining by the UDM of steering information from the SOR-AF"
+def holdsSorAfPolicy := performs "presence in the UDM of the policy for the SOR-AF invocation"
+def discardsSteering := performs "discarding of the steering information obtained"
+def informsUdm (matter : String) : Act := { verb := "informs the UDM of", name := matter }
+def snpnSiSupport := "ME support of SOR-SNPN-SI"
+def equivalentCase := "phone with equivalent SNPNs and without ME support of SOR-SNPN-SI, in an equivalent SNPN"
+def storesSupport (item : String) : Act := { verb := "stores in the UDM the ME support of", name := item }
+def deletesSupport (item : String) : Act := { verb := "deletes from the UDM the ME support of", name := item }
+def givesRegistrationType := performs "provision of the registration type to the UDM"
+def asksSubscriptionData := performs "request of the AMF to the UDM for subscription data or steering information"
+def acceptsWithoutSteering := performs "sending of REGISTRATION ACCEPT without steering information"
+def udmObtains (item : String) : Act := { verb := "obtains in the UDM", name := item }
+def asksToStoreCmci := performs "indication to the phone to store the SOR-CMCI in the ME"
+def sorAfRequestHas (item : String) : Act := { verb := "gives in the request to the SOR-AF", name := item }
+def networkIdentity := "identity of the PLMN or SNPN where the phone registers"
+def supiOfPhone := "SUPI of the phone"
+def accessType := "access type"
+def sorAfGives (item : String) : Act := { verb := "gives as SOR-AF to the UDM", name := item }
+def neitherOfThem := "answer without a list or a secured packet"
+def cmciInPacket := "SOR-CMCI in a secured packet"
+def sorAfUpdatesUdm := performs "request of the SOR-AF to the UDM to update the phone"
+def notifiesAmf := performs "notification of the AMF with the steering information, for transparent delivery to the phone"
+def formsFromObtained := performs "forming of the steering information from what the UDM has obtained"
+def formsFromNoChange := performs "forming of the steering information from the indication that no change is needed"
+def tellsNotToStore := performs "inclusion of the indicator not to store the SOR-CMCI in the ME"
+def includesForPhone (item : String) : Act := { verb := "includes in the steering information", name := item }
+def answersWithSteering := performs "answer of the UDM to the AMF with the steering information"
+def asksAcknowledgement := performs "request to the phone, in the steering information, for an acknowledgement"
+def subscribesToChanges := performs "subscription of the AMF at the UDM to changes of the subscription data, steering information included"
+def sendsInAccept := performs "sending of the steering information to the phone in REGISTRATION ACCEPT"
+def sendsInDownlink := performs "sending of the steering information to the phone in DL NAS TRANSPORT"
+def passesContainer := performs "provision of the SOR transparent container to the UDM"
+def verifiesAcknowledgement := performs "verification that the acknowledgement is provided by the phone"
+def informsSorAf := performs "information of the SOR-AF about the successful delivery"
+def deliveryNoticeHas (item : String) : Act := { verb := "gives in the delivery information to the SOR-AF", name := item }
+def successfulDelivery := "successful delivery"
+def appliesSteeringFlow := performs "steering procedure of this clause"
+
+/-! ### Deeds of the phone -/
+
+def controlPlaneSteering := performs "support of steering of roaming over the control plane in 5GS"
+def cmciSupport := performs "support of SOR-CMCI"
+def detectsAlteration := performs "detection that the visited network altered the steering information"
+def detectsRemoval := performs "detection that the visited network removed the steering information"
+def tellsSupport (item : String) : Act := { verb := "indicates to the home network the ME support of", name := item }
+def setsSupport (item : String) : Act := { verb := "sets to supported in the SOR transparent container the ME support of", name := item }
+def usesCmciOf (place : String) : Act := { verb := "uses the SOR-CMCI", name := place }
+def ofTheMessage := "received over N1 NAS signalling"
+def ofTheMe := "stored in the ME"
+def ofTheUsim := "stored in the USIM"
+def considersWithCmci := performs "consideration of the steering information together with the available SOR-CMCI"
+def storesWithSupi (item : String) : Act := { verb := "stores in the ME together with the SUPI", name := item }
+def checksSteering := performs "security check of the steering information"
+def uploadsPacket := performs "upload of the secured packet to the USIM"
+def replacesHolderList (list : String) : Act := { verb := "replaces with the received one the", name := list }
+def takesCurrentAsLowest := performs "treatment of the current PLMN or SNPN as the one of lowest priority"
+def completesPlainly := performs "sending of REGISTRATION COMPLETE without an SOR transparent container"
+def completesWithAcknowledgement := performs "sending of REGISTRATION COMPLETE with an SOR transparent container that acknowledges"
+def acknowledgesInUplink := performs "sending of UL NAS TRANSPORT with an SOR transparent container that acknowledges"
+def searchesHigherSnpn := performs "attempt to obtain service on a higher priority SNPN as 4.9.3 says"
+def releasesForSteering := performs "local release, because of steering, of the N1 NAS signalling connection"
+def suspendsSessionMessages := performs "suspension of the transmission of 5GSM messages"
+def newConnection := performs "establishment of a new N1 NAS signalling connection"
+def decidesOnSelection := performs "SNPN selection after steering information"
+
+/-! ### SOR-CMCI rules and the timers Tsor-cm (C.4) -/
+
+def steeringTimersRun := fact "one with Tsor-cm timers running"
+def securityTimerRuns := fact "one with the Tsor-cm timer of the criterion of an unsuccessful security check running"
+def deregisteredForSteering := fact "one that has performed the de-registration procedure because of steering"
+def securityCriterionStored := fact "one whose stored SOR-CMCI has the criterion of an unsuccessful security check"
+def securityValueZero := fact "one whose stored SOR-CMCI gives the value zero for an unsuccessful security check"
+def upperLayersAskEmergency := fact "asked by the upper layers for an emergency PDU session or an emergency services fallback"
+def exemptEnded := fact "one whose emergency PDU session or high priority service was released"
+def cmciUnsupportedRule := fact "about an SOR-CMCI rule with a criterion that it does not support"
+def serviceIsEmergency := fact "about an emergency service or its PDU session"
+def idleByItself := occurs "entry into idle mode that is not due to a lower layer failure"
+def connectionUnrecovered := occurs "failure to recover the N1 NAS signalling connection"
+def rrcInactiveEntered := occurs "entry into 5GMM-CONNECTED mode with RRC inactive indication"
+def otherTechnologySelected := occurs "selection of a cell of another access technology than NG-RAN and satellite NG-RAN"
+def noTimerStarted := occurs "finding that no Tsor-cm timer is started for any PDU session or service"
+def lastTimerEnds := occurs "expiry of the last running Tsor-cm timer, or its stop because its PDU session was released or its service stopped"
+def itemOfTimerEnds := occurs "release of the PDU session, or stop of the service, associated with a Tsor-cm timer"
+def startsSecurityTimer := performs "start of the Tsor-cm timer of the criterion of an unsuccessful security check"
+def startsOtherTimer := performs "start of a Tsor-cm timer of another criterion"
+def stopsOtherTimers := performs "stop of all other running Tsor-cm timers"
+def stopsSecurityTimer := performs "stop of the Tsor-cm timer of the criterion of an unsuccessful security check"
+def stopsItsTimer := performs "stop of the Tsor-cm timer associated with this PDU session or service"
+def stopsSteeringTimers := performs "stop of all running Tsor-cm timers"
+def followsCmciRules := performs "application of the SOR-CMCI rules as C.4.2 says"
+def usesCmciRule := performs "use of the SOR-CMCI rule"
+def forcesRelease := performs "release of the PDU session or service in order to enter idle mode for steering"
+def deregistersForSteering := performs "de-registration procedure that releases all PDU sessions and services because of steering"
+def staysOutOfIdle := performs "stay out of idle mode in spite of the steering information"
+def supportsVoiceRule := performs "support of one SOR-CMCI rule for the service type criterion MMTEL voice call"
+def supportsMatchAllRule := performs "support of one SOR-CMCI rule for the match all type criterion"
+
+/-- The criteria of SOR-CMCI rules. `dnn`, `sst`, `sstSd`: attributes of a PDU session. `imsSignalling`, `voice`, `video`, `sms`: services, the last one SMS over NAS or SMSoIP. `securityCheck`: the security check was not successful. `matchAll`.
+From: 23.122 C.4.1 -/
+inductive CmciKind where
+  | dnn | sst | sstSd | imsSignalling | voice | video | sms | securityCheck | matchAll
+deriving DecidableEq
+def CmciKind.all : List CmciKind := [.dnn, .sst, .sstSd, .imsSignalling, .voice, .video, .sms, .securityCheck, .matchAll]
+instance : Packs CmciKind := packsIn CmciKind.all .matchAll
+/-- An SOR-CMCI rule. `dnn`: the DNN network identifier. `seconds`: the value of the timer, `none` for infinity.
+From: 23.122 C.4.1 -/
+structure CmciRule where
+  kind : CmciKind
+  dnn : Option String := none
+  sst : Option Nat := none
+  sd : Option Nat := none
+  seconds : Option Nat
+deriving DecidableEq
+instance : Packs CmciRule where
+  pack r := join [pack r.kind, pack r.dnn, pack r.sst, pack r.sd, pack r.seconds]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+/-- Deed of the HPLMN or subscribed SNPN: it gives the phone an SOR-CMCI with these rules. -/
+def givesCmciRules (rules : List CmciRule) : Act := { verb := "gives an SOR-CMCI", about := pack rules }
+/-- When a timer Tsor-cm is decided: at a steering whose security check is successful; for a PDU session or service established while such timers run; at a new SOR-CMCI while they run.
+From: 23.122 C.4.2 -/
+inductive TimerMoment where
+  | steering | newItem | newCmci
+deriving DecidableEq
+def TimerMoment.all : List TimerMoment := [.steering, .newItem, .newCmci]
+instance : Packs TimerMoment := packsIn TimerMoment.all .steering
+/-- What a phone does with the timer Tsor-cm of one PDU session or service. `rules`: the SOR-CMCI that applies, `rules` with supported criteria only. `dnn`, `sst`, `sd`: of the PDU session, from PDU SESSION ESTABLISHMENT ACCEPT, the DNN as network identifier. `service`: the ongoing service, one of the four service criteria. `before`: the current value of its timer, if it runs. `highest`: the highest current value of all running timers. `after`: the value that its timer has now, if it runs. In a value, `none` is infinity.
+From: 23.122 C.4.2 -/
+structure SteeringTimer where
+  moment : TimerMoment := .steering
+  rules : List CmciRule
+  dnn : Option String := none
+  sst : Option Nat := none
+  sd : Option Nat := none
+  service : Option CmciKind := none
+  before : Option (Option Nat) := none
+  highest : Option Nat := none
+  after : Option (Option Nat) := none
+deriving DecidableEq
+instance : Packs SteeringTimer where
+  pack t := join [pack t.moment, pack t.rules, pack t.dnn, pack t.sst, pack t.sd, pack t.service, pack t.before, pack t.highest, pack t.after]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6, part l 7, part l 8⟩
+/-- Deed: the phone decides on the timer Tsor-cm of a PDU session or service that is exempt from nothing, in automatic network selection mode. Write it for each of them. -/
+def setsSteeringTimer (t : SteeringTimer) : Act := { verb := "decides on a Tsor-cm timer", about := pack t }
 
 end FiveG.NetworkSelection

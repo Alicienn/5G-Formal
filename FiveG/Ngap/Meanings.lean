@@ -1,12 +1,12 @@
-import FiveG.Ngap.ElementMeanings
+import FiveG.Ngap.TransferMeanings
 
-/-! That the elements of the radio network layer are used with the meaning that 38.413 9.3.1 gives them: the facts that their values stand for, the values that a case asks for, their units, the scales of priority, the order of the lists, and what the core passes on as it is. -/
+/-! That the elements of the radio network layer are used with the meaning that 38.413 9.3.1 to 9.3.6 give them: the facts that their values stand for, the values that a case asks for, their units, the scales of priority, the order of the lists, and what the core passes on as it is. -/
 namespace FiveG.Ngap
 
 /-! ## Facts and values -/
 
-def meaningsOf (element : String) : List Meaning := (meanings.lookup element).getD []
-def clausesOf (elements_ : List String) : List Source := (elements.filter fun e => elements_.contains e.title).map fun e => ⟨"38.413", e.clause⟩
+def meaningsOf (element : String) : List Meaning := ((meanings ++ transferMeanings).lookup element).getD []
+def clausesOf (elements_ : List String) : List Source := (everyElement.filter fun e => elements_.contains e.title).map fun e => ⟨"38.413", e.clause⟩
 
 /-- A message has something written in an element, and a node says whether the fact that this means is so: the node that sends the message, before it, or the one that receives it, of what it takes the message to say.
 From: 38.413 9.3.1 -/
@@ -19,7 +19,7 @@ deriving DecidableEq
 def Meaning.key (m : Meaning) (element : String) : String := (if m.ie == "" then element else m.ie) ++ ": " ++ m.fact
 /-- The IEs with the name of the meaning, for each place of the element where they can be. -/
 def Meaning.found (m : Meaning) (e : ElementSent) : List (List Ie) :=
-  ((tableOf e).filter fun r => r.names.contains m.ie && (m.under == "" || r.place.contains m.under)).flatMap fun r => (insideAt r.place e.content).map fun k => k.filter (·.name == m.ie)
+  ((tableOf e).filter fun r => r.names.contains m.ie && (m.under == "" || r.place.contains m.under || (m.under == "." && r.place.isEmpty))).flatMap fun r => (insideAt r.place e.content).map fun k => k.filter (·.name == m.ie)
 /-- The element has what the meaning is about. -/
 def Meaning.isIn (m : Meaning) (e : ElementSent) : Bool := match m.written with
   | .whole => true
@@ -32,9 +32,9 @@ def Meaning.isIn (m : Meaning) (e : ElementSent) : Bool := match m.written with
 
 /-- What an element, an IE of it or a value stands for is so when it is sent, and the node that receives it takes it for this and for nothing else. For a value that says the contrary, the fact is not so. -/
 abbrev valuesMeanWhatTheTextSays : Rule Meant where
-  sources := clausesOf (meanings.map (·.1))
+  sources := ((elements.filter fun e => (meanings.map (·.1)).contains e.title).map fun e => ⟨"38.413", e.clause⟩) ++ transferMeaningClauses.map (⟨"38.413", ·⟩)
   strength := .must
-  actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
+  actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := x.meaning ∈ meaningsOf x.element
   demands x := x.said = x.meaning.so
   respected := ⟨"DAPS Response Information", { ie := "DAPS Response Indicator", written := .word "DAPS HO not accepted", fact := "the DAPS Handover requested is accepted for the DRB", so := false }, false⟩
@@ -99,13 +99,14 @@ def allowances : List (String × List Meaning) := [
   ("MDT Configuration-NR", given "Geography Based" "it is used with an NTN deployment"),
   ("Last Visited Cell Information", whole "it contains cell specific information"), ("Last Visited PSCell Information", whole "it contains cell specific information"),
   ("E-UTRAN Capacity Value", whole "it is weighted according to the ratio of the cell capacity class values that are available"),
-  ("UE Application Layer Measurement Configuration Information", all [given "NG-RAN CGI" "it is an NR CGI", given "NG-RAN CGI" "it is an E-UTRA CGI"])]
+  ("UE Application Layer Measurement Configuration Information", all [given "NG-RAN CGI" "it is an NR CGI", given "NG-RAN CGI" "it is an E-UTRA CGI"]),
+  ("AMF Name", whole "it is a name of the AMF that a human can read"), ("AIOTF Name", whole "it is a name of the AIOTF that a human can read")]
 def allowedOf (element : String) : List Meaning := (allowances.lookup element).getD []
 
 /-- What the text leaves open: the containers between two RAN nodes may carry the IE of 38.413, of TS 36.413 or of TS 25.413; an Emergency Area ID may consist of several cells; several E-RABs may have the same address for the forwarding of downlink data; the geographical area of an MDT configuration can be used with an NTN;
-what is said of the last visited cells and PSCells may be specific to the cell; the E-UTRAN Capacity Value can be weighted; the cells of the area of a QoE measurement can be NR or E-UTRA cells. -/
+what is said of the last visited cells and PSCells may be specific to the cell; the E-UTRAN Capacity Value can be weighted; the cells of the area of a QoE measurement can be NR or E-UTRA cells; the name of an AMF or of an AIOTF can be one that a human reads. -/
 abbrev valuesMayBe : Rule Meant where
-  sources := [⟨"38.413", "9.3.1.20"⟩, ⟨"38.413", "9.3.1.21"⟩, ⟨"38.413", "9.3.1.48"⟩, ⟨"38.413", "9.3.1.96"⟩, ⟨"38.413", "9.3.1.121"⟩, ⟨"38.413", "9.3.1.169"⟩, ⟨"38.413", "9.3.1.186"⟩, ⟨"38.413", "9.3.1.199"⟩, ⟨"38.413", "9.3.1.224"⟩, ⟨"38.413", "9.3.1.235"⟩]
+  sources := [⟨"38.413", "9.3.1.20"⟩, ⟨"38.413", "9.3.1.21"⟩, ⟨"38.413", "9.3.1.48"⟩, ⟨"38.413", "9.3.1.96"⟩, ⟨"38.413", "9.3.1.121"⟩, ⟨"38.413", "9.3.1.169"⟩, ⟨"38.413", "9.3.1.186"⟩, ⟨"38.413", "9.3.1.199"⟩, ⟨"38.413", "9.3.1.224"⟩, ⟨"38.413", "9.3.1.235"⟩, ⟨"38.413", "9.3.3.21"⟩, ⟨"38.413", "9.3.3.76"⟩]
   strength := .may
   actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := x.meaning ∈ allowedOf x.element
@@ -174,7 +175,11 @@ def amounts : List Scale := [
   scale "M7 Configuration" "report" 1 ["M7 Report Amount"], scale "M7 Configuration" "minute" 1 ["M7 Collection Period"], scale "Time Synchronisation Assistance Information" "ns" 1 ["Uu Time Synchronisation Error Budget"], scale "Survival Time" "us",
   scale "NR Paging eDRX Information" "0.25 hyperframe" 4 ["NR Paging eDRX Cycle"], scale "NR Paging eDRX Information" "0.01 s" 128 ["NR Paging Time Window"], tenths "Last Visited PSCell Information" ["Time Stay", "SCG Activation Time"],
   scale "Clock Quality Acceptance Criteria" "ns" 25 ["Clock Accuracy"], scale "Clock Accuracy" "ns" 25 ["Clock Accuracy Value"], scale "Burst Arrival Time Window" "us" 1 ["Burst Arrival Time Window Start", "Burst Arrival Time Window End"],
-  scale "TSC Feedback Information" "us" 1 ["Burst Arrival Time Offset"], scale "N6 Jitter Information" "us" 500 ["N6 Jitter Lower Bound", "N6 Jitter Upper Bound"], scale "Available Bitrate Report Threshold List" "bit/s" 1000 ["Reporting Threshold"], scale "Altitude" "m"].flatMap id
+  scale "TSC Feedback Information" "us" 1 ["Burst Arrival Time Offset"], scale "N6 Jitter Information" "us" 500 ["N6 Jitter Lower Bound", "N6 Jitter Upper Bound"], scale "Available Bitrate Report Threshold List" "bit/s" 1000 ["Reporting Threshold"], scale "Altitude" "m",
+  seconds "Extended Connected Time" ["Extended Connected Time"], scale "Paging Policy Differentiation" "byte" 1 ["DL Data Size"],
+  scale "NR Paging Long eDRX Information for RRC INACTIVE" "hyperframe" 1 ["NR Paging Long eDRX Cycle for RRC INACTIVE"], scale "NR Paging Long eDRX Information for RRC INACTIVE" "0.01 s" 128 ["NR Paging Time Window for RRC_INACTIVE"],
+  scale "Geographical Area" "m" 50 ["Distance Radius"], scale "Inventory Assistance Information" "byte" 1 ["Expected D2R Message Size"], scale "Inventory Assistance Information" "0.1 s" 1 ["Time Interval"],
+  scale "Command Assistance Information" "byte" 1 ["Estimate of Expected D2R Message Size"]].flatMap id
 
 /-- What a value stands for on a scale, in its smallest unit. -/
 def Scale.worth (s : Scale) (v : IeValue) : Option Int := match v with
@@ -205,7 +210,7 @@ def Scale.asks (s : Scale) (a : Int) : Option Int := match s.over with
 abbrev givesAmountsInTheirUnit : Rule AmountSent where
   sources := clausesOf (amounts.map (·.element))
   strength := .must
-  actors := ["AMF", "NG-RAN node", "SMF"]
+  actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
   applies x := ∃ s ∈ scaleOf x, s.asks x.amount ≠ none ∧ s.worth x.value ≠ none
   demands x := ∃ s ∈ scaleOf x, s.worth x.value = s.asks x.amount
   respected := ⟨"Expected UE Activity Behaviour", "Expected Idle Period", 600, .number 181⟩
@@ -257,11 +262,11 @@ structure PriorityCompared where
 deriving DecidableEq
 
 /-- The IEs that give a priority. For the Paging Priority, the number is that of the level: 1 for PrioLevel1. -/
-def priorities : List String := ["Priority Level", "Paging Priority", "NB-IoT UE Priority", "Alternative QoS Parameters Set Index", "Assistance Information for QoE Measurement"]
+def priorities : List String := ["Priority Level", "Paging Priority", "NB-IoT UE Priority", "Alternative QoS Parameters Set Index", "Assistance Information for QoE Measurement", "RAN Paging Priority"]
 
-/-- A lower value is a higher priority, for the Priority Level of the allocation and retention priority and of a QoS flow, the Paging Priority, the NB-IoT UE Priority, the index of an alternative QoS parameters set and the priority of a QoE measurement configuration. -/
+/-- A lower value is a higher priority, for the Priority Level of the allocation and retention priority and of a QoS flow, the Paging Priority, the NB-IoT UE Priority, the index of an alternative QoS parameters set, the priority of a QoE measurement configuration and the RAN Paging Priority. -/
 abbrev lowerValueIsHigherPriority : Rule PriorityCompared where
-  sources := [⟨"38.413", "9.3.1.19"⟩, ⟨"38.413", "9.3.1.78"⟩, ⟨"38.413", "9.3.1.84"⟩, ⟨"38.413", "9.3.1.145"⟩, ⟨"38.413", "9.3.1.152"⟩, ⟨"38.413", "9.3.1.224"⟩]
+  sources := [⟨"38.413", "9.3.1.19"⟩, ⟨"38.413", "9.3.1.78"⟩, ⟨"38.413", "9.3.1.84"⟩, ⟨"38.413", "9.3.1.145"⟩, ⟨"38.413", "9.3.1.152"⟩, ⟨"38.413", "9.3.1.224"⟩, ⟨"38.413", "9.3.3.15"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := x.ie ∈ priorities ∧ x.first ≠ x.second
@@ -411,13 +416,15 @@ structure Relay where
 deriving DecidableEq
 
 def passages : List Relay := [⟨"Source to Target Transparent Container", [handoverRequired], handoverRequest⟩, ⟨"Target to Source Transparent Container", [handoverAcknowledge], handoverCommand⟩, ⟨"Target to Source Failure Transparent Container", [handoverFailure], preparationFailure⟩,
-  ⟨"RAN Status Transfer Transparent Container", [uplinkStatus], downlinkStatus⟩, ⟨"Early Status Transfer Transparent Container", [uplinkEarlyStatus], downlinkEarlyStatus⟩, ⟨"Recommended Cells for Paging", [releaseComplete, suspendRequest], "PAGING"⟩]
+  ⟨"RAN Status Transfer Transparent Container", [uplinkStatus], downlinkStatus⟩, ⟨"Early Status Transfer Transparent Container", [uplinkEarlyStatus], downlinkEarlyStatus⟩, ⟨"Recommended Cells for Paging", [releaseComplete, suspendRequest], "PAGING"⟩,
+  ⟨"Configured NSSAI", [rerouteNas], initialUe⟩, ⟨"Rejected NSSAI in PLMN", [rerouteNas], initialUe⟩, ⟨"Rejected NSSAI in TA", [rerouteNas], initialUe⟩]
 
-/-- The core network passes on, as they are, the containers between the source and the target RAN node, which the one produces and the other receives, and the recommended cells for paging: these IEs are transparent to it. -/
+/-- The core network passes on, as they are, the containers between the source and the target RAN node, which the one produces and the other receives, and the recommended cells for paging: these IEs are transparent to it.
+The NG-RAN node passes on in the same way, from the REROUTE NAS REQUEST to the INITIAL UE MESSAGE, the NSSAIs that the source AMF gives to the target AMF. -/
 abbrev passesTransparentIes : Rule PassedOn where
-  sources := (["9.3.1.20", "9.3.1.21", "9.3.1.29", "9.3.1.30", "9.3.1.71", "9.3.1.108", "9.3.1.186", "9.3.1.187", "9.3.1.190"]).map fun c => ⟨"38.413", c⟩
+  sources := (["9.3.1.20", "9.3.1.21", "9.3.1.29", "9.3.1.30", "9.3.1.71", "9.3.1.108", "9.3.1.186", "9.3.1.187", "9.3.1.190", "9.3.3.27"]).map fun c => ⟨"38.413", c⟩
   strength := .must
-  actors := ["AMF"]
+  actors := ["AMF", "NG-RAN node"]
   applies x := ∃ p ∈ passages, p.ie = x.ie
   demands x := x.sent = x.received
   respected := ⟨"RAN Status Transfer Transparent Container", raw "RAN Status Transfer Transparent Container" [1], raw "RAN Status Transfer Transparent Container" [1]⟩
@@ -463,26 +470,47 @@ def keepsSecurityCapabilitiesWhole.watch : Watch keepsSecurityCapabilitiesWhole 
       | some i => if (m.node source).kind == "AMF" then ((m.was.act "NAS security securityCapabilities").bind (·.2.ies.head?)).toList.map (⟨·, i⟩) else (brought source).map (⟨·, i⟩))
     | .act n a => if a.what != "holds" || !a.yes || !(m.node n).isRan then [] else (match a.ies.head? with | some i => if i.name == securityCapabilities then (brought n).map (⟨·, i⟩) else [] | none => [])
 
-/-- An NG-RAN node that has an IE: whether it interprets its content.
-From: 38.413 9.3.1.262 -/
+/-- A node that has an IE: its kind, and whether it interprets its content.
+From: 38.413 9.3.1.262, 38.413 9.3.2.4, 38.413 9.3.3.4, 38.413 9.3.3.14, 38.413 9.3.4, 38.413 9.3.5, 38.413 9.3.6 -/
 structure ContentRead where
   kind : String
   ie : String
   interpreted : Bool
 deriving DecidableEq
 
-/-- A gNB does not interpret the content of the Associated Session ID IE: it only compares it, as a whole, with that of other MBS sessions. The text says it of the gNB, not of the ng-eNB. -/
-abbrev readsNothingInAssociatedSession : Rule ContentRead where
-  sources := [⟨"38.413", "9.3.1.262"⟩]
+/-- The IEs whose content a node of this kind keeps to as a whole, with the clause that says so. -/
+def opaqueContents : List (String × String × String) :=
+  [("NG-RAN node", "Associated Session ID", "9.3.1.262"), ("NG-RAN node", "NAS-PDU", "9.3.3.4"), ("AMF", "NRPPa-PDU", "9.3.3.14")] ++
+    (smfTables ++ mbSmfTables ++ aiotfTables).map fun t => ("AMF", t.title, t.clause)
+
+/-- A gNB does not interpret the content of the Associated Session ID IE: it only compares it, as a whole, with that of other MBS sessions. The text says it of the gNB, not of the ng-eNB.
+The NG-RAN node transfers a NAS-PDU without interpreting it, and the AMF an NRPPa-PDU. The transfers between the NG-RAN node and the SMF, the MB-SMF or the AIOTF are transparent to the AMF; for those of the AIOTF the text says so in indirect communication, which is the only one where the AMF has them. -/
+abbrev interpretsNoOpaqueContent : Rule ContentRead where
+  sources := opaqueContents.map fun (_, _, c) => ⟨"38.413", c⟩
   strength := .must
-  actors := ["NG-RAN node"]
-  applies x := x.kind = "NG-RAN node" ∧ x.ie = "Associated Session ID"
+  actors := ["AMF", "NG-RAN node"]
+  applies x := opaqueContents.any fun (k, ie, _) => k == x.kind && ie == x.ie
   demands x := x.interpreted = false
   respected := ⟨"NG-RAN node", "Associated Session ID", false⟩
-  broken := ⟨"NG-RAN node", "Associated Session ID", true⟩
+  broken := ⟨"AMF", "PDU Session Resource Setup Request Transfer", true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def readsNothingInAssociatedSession.watch : Watch readsNothingInAssociatedSession where
+def interpretsNoOpaqueContent.watch : Watch interpretsNoOpaqueContent where
   read := observe fun m => match m.telling "interprets the content" with | some (n, a) => [⟨(m.node n).kind, a.detail, a.yes⟩] | none => []
+
+/-- The radio network layer is not meant to interpret a transport layer address: it should leave this to the transport layer. -/
+abbrev leavesAddressesToTransportLayer : Rule ContentRead where
+  sources := [⟨"38.413", "9.3.2.4"⟩]
+  strength := .should
+  actors := ["AMF", "NG-RAN node"]
+  applies x := x.ie = "Transport Layer Address"
+  demands x := x.interpreted = false
+  respected := ⟨"NG-RAN node", "Transport Layer Address", false⟩
+  broken := ⟨"AMF", "Transport Layer Address", true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+/-- Only what is said of a transport layer address. -/
+def leavesAddressesToTransportLayer.watch : Watch leavesAddressesToTransportLayer where
+  read := observe fun m => match m.telling "interprets the content" with | some (n, a) => if a.detail == "Transport Layer Address" then [⟨(m.node n).kind, a.detail, a.yes⟩] else [] | none => []
 
 end FiveG.Ngap

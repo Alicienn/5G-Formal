@@ -117,7 +117,7 @@ def identifiersStored (s : PfcpStep) : List IdentifierStored := match s.happens 
 
 /-- A node that accepts an association stores the Node ID of the other function as the identifier of the association. -/
 abbrev nodeIdIdentifiesTheAssociation : Rule IdentifierStored where
-  sources := [⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩]
+  sources := [⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "5.22.3"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies _ := True
@@ -207,7 +207,7 @@ def flagsRaised (s : PfcpStep) : List FlagRaised := match s.happens with
 
 /-- The UP function sets PSREI to 1 when the sessions that the CP function asked to retain have been retained, and UUPSI, over N4, when the UPF is configured to be used for IPUPS; not otherwise. -/
 abbrev flagsSayWhatIsTrue : Rule FlagRaised where
-  sources := [⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.1"⟩, ⟨"29.244", "7.4.4.1.1"⟩, ⟨"29.244", "7.4.4.2"⟩]
+  sources := [⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.1"⟩, ⟨"29.244", "7.4.4.1.1"⟩, ⟨"29.244", "7.4.4.2"⟩, ⟨"29.244", "5.27"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.flag ≠ .releasePreparation

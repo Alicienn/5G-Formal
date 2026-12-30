@@ -33,14 +33,14 @@ def Message.switchOff (m : Message) : Bool := octetAt m 3 / 8 % 2 == 1
 def Message.reregister (m : Message) : Bool := octetAt m 3 / 4 % 2 == 1
 /-- The contents of the 5GS mobile identity IE of a DEREGISTRATION REQUEST from the UE or of a REGISTRATION REQUEST. -/
 def Message.identity (m : Message) : Octets := (m.drop 6).take (octetAt m 4 * 256 + octetAt m 5)
-def Message.ies (m : Message) : List (Nat × Octets) :=
-  let r := match m.type with
+/-- The octets after the mandatory part. -/
+def Message.optional (m : Message) : Octets := match m.type with
     | some 0x47 | some 0x4d | some 0x4f => m.drop 4
     | some 0x4e | some 0x54 | some 0x55 | some 0x66 => m.drop 3
     | some 0x65 => []
     | some 0x42 => m.drop (4 + octetAt m 3)
     | _ => (m.drop 6).drop (octetAt m 4 * 256 + octetAt m 5)
-  optionalIes r.length r
+def Message.ies (m : Message) : List (Nat × Octets) := optionalIes m.optional.length m.optional
 def Message.ie (m : Message) (iei : Nat) : Option Octets := m.ies.lookup iei
 /-- The whole message: the one in the NAS message container if there is one, else the message itself (24.501 4.4.6). -/
 def Message.entire (m : Message) : Message := match m.ie 0x71 with

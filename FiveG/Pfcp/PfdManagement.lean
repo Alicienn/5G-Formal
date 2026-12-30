@@ -36,15 +36,16 @@ abbrev requestHasTheFullSet : Rule PfdRequest where
 def requestHasTheFullSet.watch : Watch requestHasTheFullSet where read := observe pfdRequests
 
 /-- Whether a UP function supports something, and whether it sets the flag for it in the UP Function Features of an association setup.
-From: 29.244 6.2.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.21.1, 29.244 5.2.4.1, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.13.6 -/
+From: 29.244 6.2.5.1, 29.244 5.15, 29.244 5.15A.1, 29.244 5.21.1, 29.244 5.2.4.1, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.13.6, 29.244 5.20.1, 29.244 5.24.3 -/
 structure FeatureFlag where
   feature : UpFeature
   supported : Bool
   announced : Bool
 deriving DecidableEq
-/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC and ETHAR. -/
+/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC and ETHAR; MPTCP, ATSSS-LL, MPQUIC-UDP, MPQUIC-IP, MPQUIC-E, RESPS, RTTL, QFQM, GPQM, DRTSC, CN-TL and DDDS. -/
 def announcedCapabilities : List (Capability × UpFeature) := [(.pfdManagement, .pfdManagement), (.trace, .trace), (.ueMeasurements, .ueMeasurements), (.addressesByUp, .addressAllocation),
-  (.extendedNotification, .extendedNotification), (.redirectionByUp, .redirection), (.trafficSteering, .trafficSteering), (.steeringMetadata, .serviceChaining), (.anchorRelocation, .anchorRelocation)]
+  (.extendedNotification, .extendedNotification), (.redirectionByUp, .redirection), (.trafficSteering, .trafficSteering), (.steeringMetadata, .serviceChaining), (.anchorRelocation, .anchorRelocation),
+  (.mptcpSteering, .mptcp), (.lowLayerSteering, .lowLayerSteering), (.mpquicUdpSteering, .mpquicUdp), (.mpquicIpSteering, .mpquicIp), (.mpquicEthernetSteering, .mpquicEthernet), (.sessionRestoration, .sessionRestoration), (.redundantTransport, .redundantTransport), (.flowMonitoring, .qosFlowMonitoring), (.pathMonitoring, .pathMonitoring), (.directTscReporting, .directTscReporting), (.tsnTalker, .tsnTalker), (.deliveryStatus, .dropNotification)]
 /-- The UP Function Features of a message that sets up an association. -/
 def featuresToldBy (s : PfcpNet) (m : Travelling) : Option Octets :=
   if s.side m.source m.target != some .up || !(m.message.is .associationSetupRequest || m.message.is .associationSetupResponse && m.message.accepts) then none else some ((m.message.element 43).getD [])
@@ -54,9 +55,9 @@ def featureFlags (s : PfcpStep) : List FeatureFlag := match s.happens with
     | none => []
   | _ => []
 
-/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, the allocation of UE IP addresses, the Extended DL Buffering Notification Control, the enforcement of traffic redirection, Traffic Steering, Traffic Steering with Metadata, or the relocation of the Ethernet PDU session anchor sets the flag for it: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC, ETHAR; one that does not leaves it at 0. -/
+/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, the allocation of UE IP addresses, the Extended DL Buffering Notification Control, the enforcement of traffic redirection, Traffic Steering, Traffic Steering with Metadata, the relocation of the Ethernet PDU session anchor, a steering functionality of ATSSS, the restoration of the sessions of an FQ-CSID, a Group Id or an address, redundant transmission at the transport layer, the monitoring of the packet delay per QoS flow or per GTP-U path, the direct reporting of TSC management information events, the TSN talker and listener, or the downlink data delivery status sets the flag for it: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC, ETHAR, MPTCP, ATSSS-LL, MPQUIC-UDP, MPQUIC-IP, MPQUIC-E, RESPS, RTTL, QFQM, GPQM, DRTSC, CN-TL, DDDS; one that does not leaves it at 0. -/
 abbrev supportIsAnnounced : Rule FeatureFlag where
-  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.4.7"⟩, ⟨"29.244", "5.4.8"⟩, ⟨"29.244", "5.13.6"⟩]
+  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.4.7"⟩, ⟨"29.244", "5.4.8"⟩, ⟨"29.244", "5.13.6"⟩, ⟨"29.244", "5.20.1"⟩, ⟨"29.244", "5.22.4"⟩, ⟨"29.244", "5.24.3"⟩, ⟨"29.244", "5.24.4.1"⟩, ⟨"29.244", "5.24.5.1"⟩, ⟨"29.244", "5.26.3.2"⟩, ⟨"29.244", "5.26A.1"⟩, ⟨"29.244", "5.28.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.feature ∈ announcedCapabilities.map (·.2)
@@ -92,7 +93,7 @@ def mandatoryFlagsAreSet.watch : Watch mandatoryFlagsAreSet where read := observ
 
 /-- A UP function that sets ULM also sets QFQM, for the monitoring of the packet delay of a QoS flow; a UPF that sets SSET or MPAS also sets UEIP, since it has to support the allocation of UE IP addresses. -/
 abbrev featuresGoTogether : Rule FeaturesTold where
-  sources := [⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩]
+  sources := [⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := .n4 ∈ x.interfaces ∧ (upHas x.features .ueMeasurements = true ∨ upHas x.features .smfSetSessions = true ∨ upHas x.features .smfSetAssociations = true)

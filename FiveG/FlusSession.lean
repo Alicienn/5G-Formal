@@ -49,7 +49,7 @@ def standsIn (word : List Char) : List Char → (free : Bool) → Bool
 
 /-- A PUT on a path of the FLUS API, or what the source sends just after it noted that it wants a full modification. -/
 def aims (es : List Event) (x : Http.Exchange) : Bool :=
-  (x.request.method == "PUT" && x.request.path.contains "flus") || (Http.notesBefore es x).any (·.what == "full modification of the FLUS session")
+  (x.request.method == "PUT" && x.request.path.contains "flus") || (Http.notes es).any (·.what == "full modification of the FLUS session") && (Http.notesBefore es x).any (·.what == "full modification of the FLUS session")
 
 def updateOf (es : List Event) (x : Http.Exchange) : FullUpdate :=
   let before := Http.notesBefore es x

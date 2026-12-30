@@ -55,7 +55,7 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 ## Extending it
 
 An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
-The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7). -/
+The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7), and the primary authentication (5.4.1), with nodes for its EAP servers. -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -1624,11 +1624,251 @@ def reactionForeseen := fact "told by the procedures how to react to the semanti
 /-- The thresholds for errors were reached during this dedicated connection. -/
 def thresholdReached := fact "beyond the thresholds for errors of the connection"
 
+/-! ## Primary authentication and key agreement (24.501 5.4.1)
+
+The network is told that it `isToInitiate primaryAuthentication`. In the EAP based procedure it then gets each EAP message that it has to transport with `isGivenEapMessage`, and the UE gets it in the NAS message. The method is read in the messages: no EAP message IE means 5G AKA; otherwise the type of the last EAP-request says EAP-AKA', EAP-TLS or another method.
+An EAP server is a node of its own: `isAusf`, or `isAaaServer`. It is told `startsMethod`, gets the messages of the UE with `isGivenEapMessage` and sends its own with `sendsEap`.
+What the UE finds wrong in a challenge is said before the challenge, with `finds`, and taken back with `ceases` before the next one: nothing is wrong unless it is said. The network says in the same way what it finds in the answer: `answerValid`, `mappingWrong`.
+A W-AGF that acts on behalf of an N5GC device, or a 5G-RG on behalf of an AUN3 device, is a UE with the fact `actsForN5gc` or `actsForAun3`; the network that serves it has `servesN5gc` or `servesAun3`. -/
+
+/-! ### Messages -/
+
+/-- AUTHENTICATION REQUEST with an ngKSI, an ABBA of value 0000H and optional IEs: RAND and AUTN of a 5G authentication challenge, or an EAP message. -/
+def authenticationRequest (ksi : Nat) (ies : Octets) : Message := [0x7e, 0x00, 0x56, ksi.toUInt8, 2, 0, 0] ++ ies
+def challengeExample (n : UInt8) : Octets := 0x21 :: List.replicate 16 n ++ tlv 0x20 (List.replicate 16 1)
+/-- AUTHENTICATION RESPONSE with the RES* of 5G AKA, or with an EAP message; AUTHENTICATION RESULT; AUTHENTICATION FAILURE; AUTHENTICATION REJECT. -/
+def resStarExample : Octets := tlv 0x2d (List.replicate 16 1)
+def authenticationResponse (ies : Octets) : Message := [0x7e, 0x00, 0x57] ++ ies
+def authenticationResult (ksi : Nat) (eap : Octets) (ies : Octets := []) : Message := [0x7e, 0x00, 0x5a, ksi.toUInt8] ++ octets 2 eap.length ++ eap ++ ies
+def authenticationFailure (cause : Nat) (ies : Octets := []) : Message := [0x7e, 0x00, 0x59, cause.toUInt8] ++ ies
+def autsExample : Octets := tlv 0x30 (List.replicate 14 1)
+def authenticationReject (ies : Octets := []) : Message := [0x7e, 0x00, 0x58] ++ ies
+/-- An EAP-request (code 1) or EAP-response (code 2) of this type (RFC 3748 4.1): 1 Identity, 13 EAP-TLS, 21 EAP-TTLS, 50 EAP-AKA'. -/
+def eapOfType (code type : UInt8) (rest : Octets := []) : Octets := [code, 1] ++ octets 2 (5 + rest.length) ++ [type] ++ rest
+/-- An EAP-AKA' message: subtype (RFC 4187 11) and attributes. -/
+def eapAka (code subtype : UInt8) (attributes : Octets := []) : Octets := eapOfType code 50 ([subtype, 0, 0] ++ attributes)
+/-- Attributes: AT_KDF with this value, AT_KDF_INPUT with this network name of a length that is a multiple of four, AT_RESULT_IND, AT_PERMANENT_ID_REQ, AT_CLIENT_ERROR_CODE with the code 0 "unable to process packet", AT_NOTIFICATION that implies success or failure. -/
+def atKdf (value : Nat) : Octets := [24, 1] ++ octets 2 value
+def atKdfInput (name : Octets) : Octets := [23, (1 + name.length / 4).toUInt8] ++ octets 2 name.length ++ name
+def atResultInd : Octets := [135, 1, 0, 0]
+def atPermanentReq : Octets := [10, 1, 0, 0]
+def atUnableToProcess : Octets := [22, 1, 0, 0]
+def atNotification (success : Bool) : Octets := if success then [12, 1, 0x80, 0] else [12, 1, 0x40, 0]
+/-- The serving network name "5G:x" stands for the SNN of 9.12.1. -/
+def snnExample : Octets := [0x35, 0x47, 0x3a, 0x78]
+
+/-! ### Causes -/
+
+def primaryAuthentication := "primary authentication and key agreement"
+/-- The timer after whose expiry the lists and counters changed by a message without integrity protection are erased.
+Differs: FiveG.NetworkSelection.t3247, the same timer in the vocabulary of network selection, which does not import the one of NAS -/
+def t3247 := "T3247"
+def t3516 := "T3516"
+def t3520 := "T3520"
+/-- An EAP message, given as octets, comes to the node by another way than NAS: to the AMF from the AUSF, to be transported to the UE; to an EAP server, from the UE. -/
+def isGivenEapMessage (o : Octets) : Act := { verb := "is given the EAP message", about := o }
+/-- The EAP server starts one of these: the authentication with EAP-AKA', or the EAP based identification. -/
+def startsMethod (what : String) : Act := { verb := "is to start in EAP", name := what }
+def eapAkaPrime := "EAP-AKA'"
+def eapIdentification := "EAP based identification"
+/-- The UE could not transmit its AUTHENTICATION RESPONSE or AUTHENTICATION FAILURE. Say with `taiChanged` and `inTaiList` what became of the current TAI. -/
+def authenticationAnswerLost := indication "transmission failure of AUTHENTICATION RESPONSE or AUTHENTICATION FAILURE"
+/-- The UE enters 5GMM-IDLE mode: lower layer failure, release of the N1 NAS signalling connection, change to S1 mode. -/
+def becomesIdle := indication "5GMM-IDLE mode entered"
+/-- The current TAI changes after a challenge and before its answer is sent. Say with `inTaiList` whether the new one is in the list. -/
+def taiChangesBeforeAnswer := indication "change in the current TAI before the AUTHENTICATION RESPONSE is sent"
+/-- The UE concludes, for whatever reason, that the network has failed the authentication check. -/
+def deemsNetworkFalse : Act := { verb := "deems that the network has failed the authentication check" }
+/-- After an AUTHENTICATION FAILURE with #20 or #26, the network has compared the 5G-GUTI with the SUPI, as `mappingWrong` says. After one with #21, the re-synchronisation is complete. -/
+def mappingChecked := indication "mapping of the 5G-GUTI to the SUPI checked"
+def resynchronised := indication "re-synchronisation complete"
+/-- The PDU session establishment procedure that was under way is completed. -/
+def establishmentCompleted := indication "PDU session establishment procedure completed"
+
+/-! ### Facts: the nodes and what they support -/
+
+def isAusf := fact "an AUSF"
+def isAaaServer := fact "an AAA server of the credentials holder or a default credentials server"
+/-- The node supports a method, in a role. -/
+def supports (what : String) : Act := { verb := "supports", name := what }
+def eapProcedure := "the EAP based primary authentication and key agreement procedure"
+def akaProcedure := "the 5G AKA based primary authentication and key agreement procedure"
+def akaPrimePeer := "acting as EAP-AKA' peer"
+def akaPrimeServer := "acting as EAP-AKA' server"
+def tlsPeer := "acting as EAP-TLS peer"
+def tlsServer := "acting as EAP-TLS server"
+def otherPeer := "acting as EAP peer of another method with mutual authentication and generation of EMSK or MSK"
+def otherServer := "acting as EAP server of another method with mutual authentication and generation of EMSK or MSK"
+def ttlsPeer := "acting as EAP peer of EAP-TTLS with two phases of authentication and as peer of a legacy authentication protocol"
+def ttlsServer := "acting as EAP server of EAP-TTLS with two phases of authentication"
+def legacyServer := "acting as server of a legacy authentication protocol"
+def deviceServerO := "acting as EAP server of at least one method of 33.501 annex O"
+def deviceServerZ := "acting as EAP server of at least one method of 33.501 annex Z"
+/-- The AUSF supports the authentication of N5GC devices, of AUN3 devices. -/
+def authenticatesN5gc := fact "supporting authentication of the N5GC device"
+def authenticatesAun3 := fact "supporting authentication of the AUN3 device"
+/-- The method is EAP-TTLS with two phases of authentication, used in an SNPN. -/
+def usesTtls := fact "authenticating by EAP-TTLS with two phases of authentication"
+
+/-! ### Facts: the UE -/
+
+/-- What the UE finds wrong in the challenge that comes next. -/
+def finds (what : String) : Act := { verb := "finds in the challenge", name := what }
+def macFailure := "an invalid MAC code"
+def non5gBit := "a separation bit set to 0"
+def ksiInUse := "an ngKSI already in use"
+def sqnFailure := "a sequence number out of range"
+/-- For EAP-AKA': a network name that is not the SNN or not that of the selected network; an AUTN that is not accepted; another error. -/
+def snnFailure := "a network name that fails the SNN check"
+def autnRefused := "an AUTN that is not accepted"
+def otherEapError := "another error"
+/-- EAP-TLS: the server certificate; another method, or what the device behind the UE says: the network is not authenticated. -/
+def serverRefused := "a network that fails to be authenticated"
+def challengeFaults : List String := [macFailure, non5gBit, ksiInUse, sqnFailure, snnFailure, autnRefused, otherEapError, serverRefused]
+/-- The course does not tell what the UE finds when it checks a challenge, as in a capture of real traffic: nothing follows then from the silence on a fault. Without this fact, a UE that is not said to find a fault accepts the challenge. -/
+def hidesItsFindings := fact "one whose own check of the challenge the course does not tell"
+/-- The handling of the EAP-request of EAP-TLS or another method results in the generation of MSK or EMSK; the ME has chosen to generate a new KAUSF before the EAP-success message comes, and did it with the last EAP-request. -/
+def generatesKeys := fact "led by the EAP message to the generation of MSK or EMSK"
+def generatesEarly := fact "one that generates a new KAUSF before the EAP-success message"
+def hasNewKeys := fact "in possession of a new KAUSF, a new KSEAF and a partial native 5G NAS security context from the EAP-request"
+/-- These credentials contain an indication to use MSK for the derivation of KAUSF. -/
+def mskIn (credentials : String) : Act := { verb := "has an indication to use MSK in", name := credentials }
+def usimCredentials := "the credentials in the USIM"
+def defaultCredentials := "the default UE credentials for primary authentication"
+def entryCredentials := "the credentials in the selected entry of the list of subscriber data"
+/-- After a handover or an inter-system change to N1 mode in 5GMM-CONNECTED mode; when it is false, the UE came from 5GMM-IDLE mode and had no handover since. -/
+def movedWhileConnected := fact "after a handover or inter-system change to N1 mode in 5GMM-CONNECTED mode"
+def sharedCell := fact "in a shared network cell"
+def hasValid4gGuti := fact "in possession of a valid 4G-GUTI"
+/-- With `.over` the access: the counter for the events "SIM/USIM considered invalid for GPRS services" or "USIM considered invalid for 5GS services over non-3GPP access", or for "the entry for the current SNPN considered invalid" over this access, has a value less than its maximum. Without: the SNPN-specific attempt counter. -/
+def belowMaximum : Act := fact "left with a counter below its maximum value"
+/-- An emergency service is started or ongoing in a way that no PDU session shows. A PDU session establishment procedure is ongoing. -/
+def emergencyOngoing := fact "in an emergency service that is started or ongoing"
+def establishingSession := fact "in an ongoing PDU session establishment procedure"
+/-- It has to release the non-emergency PDU sessions, but waits for the end of the PDU session establishment procedure. -/
+def releaseHeldBack := fact "one that has to release the non-emergency PDU sessions once the PDU session establishment procedure is completed"
+/-- The EAP message that comes was received before. -/
+def duplicateEap := fact "given a duplicate of an EAP message"
+
+/-! ### Facts: the network -/
+
+/-- After success, the AMF intends to initiate a security mode control that takes the new partial context into use. -/
+def intendsToSecure := fact "to initiate a security mode control that takes the new partial context into use"
+def servesN5gc := fact "sending to a W-AGF acting on behalf of an N5GC device"
+/-- The network has decided not to retrieve the SUCI by an identification after the failure; the SUCI was used in a restarted authentication. -/
+def declinesIdentification := fact "one that does not initiate an identification after the failure"
+def restartedWithSuci := fact "in a primary authentication restarted with the SUCI"
+/-- The AMF is configured to allow emergency registration without user identity, or prefers for an emergency PDU session not to follow the procedures for the authentication failure. -/
+def allowsWithoutIdentity := fact "configured to allow emergency registration without user identity"
+def sparesEmergency := fact "one that does not apply the procedures for the authentication failure to an emergency PDU session"
+def answerValid := fact "given a valid authentication response"
+def mappingWrong := fact "one whose mapping of the 5G-GUTI to the SUPI was incorrect"
+/-- For an EAP server: the EAP-response passes the procedures of RFC 5448; the earlier ones for the challenge were successful; the SNN that the server has to use. -/
+def responseAccepted := fact "successful in handling the EAP-response"
+def challengeSucceeded := fact "successful in the earlier handling of the EAP-AKA' challenge"
+def snnIs (o : Octets) : Act := (fact "aware of the SNN").of o
+
+/-! ### Deeds -/
+
+/-- An EAP server sends an EAP message. -/
+def sendsEap (o : Octets) : Act := { verb := "sends the EAP message", about := o }
+/-- The node generates a key, or derives one from another. -/
+def generates (key : String) : Act := { verb := "generates", name := key }
+def generatesFrom (key source : String) : Act := { verb := "generates", name := key, value := source }
+def msk := "MSK"
+def emsk := "EMSK"
+def newKausf := "new KAUSF"
+def newKseaf := "new KSEAF"
+def newKamf := "new KAMF"
+def pairwiseKey := "Pairwise master key"
+def resAndResStar := "RES and RES*"
+/-- The response that the USIM computes, for EAP-AKA'. -/
+def resOnly := "RES"
+def ckAndIk := "CK and IK"
+def ckIkPrime := "CK' and IK'"
+/-- For `stores` and `deletes`: RAND with RES*; the partial context, which exists already as `partialContext`; the KAMF in it. -/
+def randAndRes := "RAND and RES*"
+def kamfInContext := "KAMF in the new 5G NAS security context"
+def creates (item : String) : Act := { verb := "creates", name := item }
+def newPartialContext := "partial native 5G NAS security context identified by the ngKSI"
+def identityInEap := "provision of the requested identity of 33.501 F.2 in the EAP-response"
+/-- The ME passes this to the USIM; the relay passes this on to the device behind it. -/
+def passesToUsim (what : String) : Act := { verb := "passes to the USIM", name := what }
+def randAndAutn := "RAND and AUTN"
+def passesToDevice (what : String) : Act := { verb := "passes to the device", name := what }
+def anEapMessage := "EAP message"
+def theAbba := "ABBA"
+/-- The identity of the network that the UE uses for the check of the network name or for the KAMF. -/
+def usesNetworkIdentity (which : String) : Act := { verb := "uses the network identity", value := which }
+def ofSelected := "that of the selected PLMN or SNPN"
+def ofBroadcast := "that of the broadcast system information"
+def ofGuti5g := "that of the 5G-GUTI"
+def ofGuti4g := "that of the 4G-GUTI"
+/-- For `performs`. -/
+def challengeCheck := "check of RAND and AUTN"
+def ngKsiCheck := "check that the ngKSI is not already in use"
+def usimCheck := "check whether there is a USIM"
+def kdfCheck := "check of the key derivation function in AT_KDF"
+def snnCheck := "check of the network name against the SNN and the identity of the network"
+def incorrectAutnHandling := "handling of RFC 5448 3.2 for an incorrect AUTN"
+def rfcHandling := "handling of the EAP-request/AKA'-challenge message of RFC 5448"
+def duplicateHandling := "handling of a duplicate EAP message of RFC 3748"
+def eapHandling := "handling of the EAP message received"
+def aun3KeyHandling := "handling of the AUN3 device security key"
+def annexU := "requirements of 33.501 annex U"
+def resStarCheck := "check of the correctness of RES*"
+def verificationTooEarly := "verification of the container with the new KAUSF"
+def answerDiscarded := "discard of the AUTHENTICATION RESPONSE to be sent"
+def unchangedContexts := "keeping of the 5GMM context and 5G NAS security context of the UE unchanged"
+def mappingCheck := "check of the 5G-GUTI against the SUPI"
+def resynchronisation := "re-synchronisation with the AUTS parameter: unused vectors deleted, new ones obtained"
+def newParameters := "renegotiation with the UDM or AUSF of new authentication parameters"
+def newKsiSelection := "selection of a new ngKSI"
+def rrcRelease := "request to RRC to locally release the RRC connection"
+def securityExecution := "security mode control procedure"
+/-- The AMF puts the EAP-failure message in a response of the current 5GMM specific procedure. -/
+def eapInResponse := "transport of the EAP-failure message in a response of the current 5GMM specific procedure"
+def barsCell : Act := { verb := "treats the active cell as barred" }
+def deemsPassed : Act := { verb := "deems that the network has passed the authentication check" }
+/-- The UE ends the non-emergency PDU sessions by the UE-requested procedure; the AMF tells the SMF to end them. -/
+def requestsReleaseOfOthers : Act := { verb := "initiates the UE-requested release of all non-emergency PDU sessions" }
+def tellsSmfReleaseOfOthers : Act := { verb := "indicates to the SMF to release all non-emergency PDU sessions" }
+def currentContext := "the current 5G NAS security context"
+/-- For `aborts`. -/
+def ongoingSpecific := "any ongoing 5GMM specific procedure"
+/-- The UE handles this as 24.301 says when the authentication is not accepted by the network. -/
+def asAuthenticationReject (parameter : String) : Act := { verb := "handles as for an authentication not accepted in EPS", name := parameter }
+def emmParameters := "EMM parameters"
+/-- The UE proceeds with this list item of 5.3.20 for 5GMM cause #3. -/
+def proceedsAs (item : String) : Act := { verb := "proceeds for 5GMM cause #3 as list item", name := item }
+def itemPlmn3gpp := "1) a) of 5.3.20.2"
+def itemPlmnNon3gpp := "1) b) of 5.3.20.2"
+def itemSnpn3gpp := "a) 1) of 5.3.20.3"
+def itemSnpnNon3gpp := "a) 2) of 5.3.20.3"
+/-- For `invalidates`: the USIM as a whole, or for one access, or for the selected entry; the entry for non-3GPP access. -/
+def usimWhole := "USIM"
+def usimFor5gsOver3gpp := "USIM for 5GS services via 3GPP access"
+def usimFor5gsOverNon3gpp := "USIM for 5GS services via non-3GPP access"
+def usimForSnpnOver3gpp := "USIM for the current SNPN via 3GPP access"
+def usimForSnpnOverNon3gpp := "USIM for the current SNPN and for non-3GPP access"
+def usimForEntry := "USIM for the selected entry"
+def usimForEntryOver3gpp := "USIM for the selected entry via 3GPP access"
+/-- The same item, considered as invalid without an end by T3245. -/
+def lasting (item : String) : String := item ++ ", whatever T3245 does"
+def subscriberEntryForNon3gpp := "selected entry of the list of subscriber data for non-3GPP access"
+/-- What the node states of itself: after it, the deeds `supports` say what it supports, and `omits` what it does not; `mskIn` and `hasSpecificSupi` what its credentials are. -/
+def declaresItself : Act := { verb := "states what it supports and holds" }
+def hasSpecificSupi : Act := { verb := "holds a SUPI with the SUPI format network specific identifier" }
+def eapOverN12 := "exchange of EAP messages using N12"
+/-- Nothing is wrong in a challenge, a USIM is there, and no credentials contain an indication to use MSK, unless it is said. -/
+def usuallyInAuthentication : List (Act × Bool) :=
+  (hasUsim, true) :: ([generatesKeys, generatesEarly, hasNewKeys, movedWhileConnected, sharedCell, emergencyOngoing, establishingSession, releaseHeldBack, duplicateEap, usesTtls, servesN5gc, mskIn usimCredentials, mskIn defaultCredentials, mskIn entryCredentials, declinesIdentification, restartedWithSuci, allowsWithoutIdentity, sparesEmergency] ++ challengeFaults.map finds : List Act).map (·, false)
+
 /-- The facts of these procedures that have a value from the start. -/
 def usuallyCommon : List (Act × Bool) :=
   ([ptiInUse, sessionExists, homeSlice, supportsNssaa, supports3gppAccess].map (·, true)) ++
   ([newFrom5gAka, newFromEap, needsMapped, bringsNew, authenticationFailed, justAuthenticated, establishingEmergency, capabilitiesAltered, actsForFnRg, actsForN5gc, actsForAun3, withoutImei, updateForFallback, identityUnavailable, servesAun3, requestFailedCheck, containerUndecipherable,
-    unsolicited, sessionInactive, repeatsAccepted, repeatsRejected, reactionForeseen, thresholdReached] ++ mandatoryFaults.map hasFault ++ conditionalFaults.map hasFault ++ conditionalFaults.map (hasFault <| inContainer ·) ++ [semanticFault, notImplemented, wrongState].map hasFault).map (·, false)
+    unsolicited, sessionInactive, repeatsAccepted, repeatsRejected, reactionForeseen, thresholdReached] ++ mandatoryFaults.map hasFault ++ conditionalFaults.map hasFault ++ conditionalFaults.map (hasFault <| inContainer ·) ++ [semanticFault, notImplemented, wrongState].map hasFault).map (·, false) ++ usuallyInAuthentication
 
 /-! ### Deeds: security -/
 

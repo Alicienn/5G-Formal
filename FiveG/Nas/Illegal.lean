@@ -19,9 +19,9 @@ abbrev usimInvalidFor5gs : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidFor5gs.watch : Watch usimInvalidFor5gs where read := revalidations
 
-/-- The UE considers the USIM as invalid for non-EPS services until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. -/
+/-- The UE considers the USIM as invalid for non-EPS services until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. The same after an AUTHENTICATION REJECT that is integrity protected, or with T3245 in use. -/
 abbrev usimInvalidForNonEps : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.1.2.2.11"⟩, ⟨"24.501", "5.4.1.2.3.1"⟩, ⟨"24.501", "5.4.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = usimForNonEps
@@ -32,9 +32,9 @@ abbrev usimInvalidForNonEps : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidForNonEps.watch : Watch usimInvalidForNonEps where read := revalidations
 
-/-- The UE considers the USIM as invalid for the current SNPN until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. -/
+/-- The UE considers the USIM as invalid for the current SNPN until switching off, the UICC containing the USIM is removed or T3245 expires. The same after a SERVICE REJECT. The same after an AUTHENTICATION REJECT that is integrity protected, or with T3245 in use. -/
 abbrev usimInvalidForSnpn : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.1.2.2.11"⟩, ⟨"24.501", "5.4.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = usimForSnpn
@@ -45,9 +45,9 @@ abbrev usimInvalidForSnpn : Rule Revalidation where
   broken_ok := by decide +kernel
 def usimInvalidForSnpn.watch : Watch usimInvalidForSnpn where read := revalidations
 
-/-- The UE considers the selected entry of the "list of subscriber data" as invalid until it is switched off, the entry is updated or T3245 expires. The same after a SERVICE REJECT. -/
+/-- The UE considers the selected entry of the "list of subscriber data" as invalid until it is switched off, the entry is updated or T3245 expires. The same after a SERVICE REJECT. The same after an AUTHENTICATION REJECT that is integrity protected, or with T3245 in use. -/
 abbrev entryInvalid : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.1.2.2.11"⟩, ⟨"24.501", "5.4.1.2.3.1"⟩, ⟨"24.501", "5.4.1.2.3A.1"⟩, ⟨"24.501", "5.4.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = subscriberEntry
@@ -58,9 +58,9 @@ abbrev entryInvalid : Rule Revalidation where
   broken_ok := by decide +kernel
 def entryInvalid.watch : Watch entryInvalid where read := revalidations
 
-/-- The UE considers the selected entry of the "list of subscriber data" as invalid for 3GPP access until it is switched off, the entry is updated or T3245 expires. The same after a SERVICE REJECT. -/
+/-- The UE considers the selected entry of the "list of subscriber data" as invalid for 3GPP access until it is switched off, the entry is updated or T3245 expires. The same after a SERVICE REJECT. The same after an AUTHENTICATION REJECT that is integrity protected, or with T3245 in use. -/
 abbrev entryInvalidFor3gpp : Rule Revalidation where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.item = subscriberEntryFor3gpp

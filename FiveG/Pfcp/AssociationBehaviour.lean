@@ -596,7 +596,7 @@ def sessionsEndedByUp (s : PfcpStep) : List SessionEndedByUp :=
 
 /--  -/
 abbrev endOfASessionIsReported : Rule SessionEndedByUp where
-  sources := [⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.18.2"⟩]
+  sources := [⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.18.2"⟩, ⟨"29.244", "5.31.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

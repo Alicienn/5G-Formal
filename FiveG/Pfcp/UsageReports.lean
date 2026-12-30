@@ -399,7 +399,7 @@ def reportIsTakenFromTheQuota.watch : Watch reportIsTakenFromTheQuota where read
 
 /-- After a usage report, the UP function continues to apply the other parameters of the URR and to measure, and after a session report, whether it went to the CP function, a consumer or the trace collection entity, to apply all the SRRs, until the CP function says otherwise. -/
 abbrev reportingGoesOn : Rule (Handling [.continues]) where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.8.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.8.3.1"⟩, ⟨"29.244", "5.24.4.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := .urrReported ∈ x.known ∨ .srrReported ∈ x.known
@@ -673,7 +673,7 @@ def poolLimitsAreEnforced.watch : Watch poolLimitsAreEnforced where read := obse
 
 /-- With redundant transmission on N3 or N9, or at the transport layer, the UPF counts the traffic only once in its usage reports, without the redundant packets. -/
 abbrev redundantPacketsAreCountedOnce : Rule (Handling [.countsRedundantPackets]) where
-  sources := [⟨"29.244", "5.2.2.3.3"⟩]
+  sources := [⟨"29.244", "5.2.2.3.3"⟩, ⟨"29.244", "5.24.2.1"⟩, ⟨"29.244", "5.24.3"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies _ := True
@@ -686,7 +686,7 @@ def redundantPacketsAreCountedOnce.watch : Watch redundantPacketsAreCountedOnce 
 
 /-- With redundant transmission, the quota that the SMF provides is the one for the non-redundant transmission. -/
 abbrev quotaIsWithoutRedundantTraffic : Rule (Handling [.countsRedundantInTheQuota]) where
-  sources := [⟨"29.244", "5.2.2.3.3"⟩]
+  sources := [⟨"29.244", "5.2.2.3.3"⟩, ⟨"29.244", "5.24.2.1"⟩, ⟨"29.244", "5.24.3"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True

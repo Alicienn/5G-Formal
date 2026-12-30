@@ -8,7 +8,7 @@ open FiveG.Nas FiveG.NrIdle
 
 /-- The HPLMN may configure, in the USIM if the Operator CSG list is available there or as 24.285 says, whether the phone provides to the user the CSGs of a certain PLMN without any restriction, or only those of the Operator CSG list for this PLMN. -/
 abbrev hplmnMayRestrictCsgs : Rule (IdleDeed [configuresCsgDisplay]) where
-  sources := [⟨"23.122", "4.4.3.1.3.1"⟩]
+  sources := [⟨"23.122", "4.4.3.1.3.1"⟩, ⟨"23.122", "3.1A"⟩]
   strength := .may
   actors := ["HPLMN"]
   applies _ := True
@@ -21,7 +21,7 @@ def hplmnMayRestrictCsgs.watch : Watch hplmnMayRestrictCsgs where read := occasi
 
 /-- For each PLMN, the phone provides to the user the available CSGs, using all access technologies which support CSGs and which it supports; if the HPLMN has configured the restriction for this PLMN, only those of the Operator CSG list. Without a configuration there is no restriction. -/
 abbrev csgsProvided : Rule (IdleDeed [providesCsg]) where
-  sources := [⟨"23.122", "4.4.3.1.3.1"⟩]
+  sources := [⟨"23.122", "4.4.3.1.3.1"⟩, ⟨"23.122", "3.1A"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.is csgListAsked ∧ x.is csgAvailable
@@ -32,12 +32,12 @@ abbrev csgsProvided : Rule (IdleDeed [providesCsg]) where
   broken_ok := by decide +kernel
 def csgsProvided.watch : Watch csgsProvided where read := occasions [providesCsg]
 
-/-- With each CSG, the phone provides the associated PLMN. For a PLMN without restriction, it indicates whether the CSG identity is in the Allowed CSG list or in the Operator CSG list for this PLMN; for one with the restriction, that it is in the Operator CSG list. -/
+/-- With each CSG, the phone provides the associated PLMN. For a PLMN without restriction, it indicates whether the CSG identity is in the Allowed CSG list or in the Operator CSG list for this PLMN; for one with the restriction, that it is in the Operator CSG list, unless 3.1A forbids it after a refusal with cause #25. -/
 abbrev csgInformation : Rule (IdleDeed [givesPlmnOfCsg, givesCsgLists, givesOperatorCsgList]) where
-  sources := [⟨"23.122", "4.4.3.1.3.1"⟩]
+  sources := [⟨"23.122", "4.4.3.1.3.1"⟩, ⟨"23.122", "3.1A"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is csgProvided ∧ (x.deed = givesPlmnOfCsg ∨ (x.deed = givesCsgLists ∧ ¬ x.is csgsRestricted) ∨ (x.deed = givesOperatorCsgList ∧ x.is csgsRestricted))
+  applies x := x.is csgProvided ∧ (x.deed = givesPlmnOfCsg ∨ (x.deed = givesCsgLists ∧ ¬ x.is csgsRestricted) ∨ (x.deed = givesOperatorCsgList ∧ x.is csgsRestricted ∧ ¬ x.is csgExcluded))
   demands x := x.done = true
   respected := { deed := givesPlmnOfCsg, known := [csgProvided] }
   broken := { deed := givesPlmnOfCsg, done := false, known := [csgProvided] }
@@ -235,12 +235,12 @@ abbrev modeAfterCsgSwitchOn : Rule (IdleDeed [restoresPlmnMode]) where
   broken_ok := by decide +kernel
 def modeAfterCsgSwitchOn.watch : Watch modeAfterCsgSwitchOn where read := occasions [restoresPlmnMode]
 
-/-- If the user initiates a PLMN selection while the phone is on the CSG of another PLMN, the phone deletes the stored PLMN selection mode, uses the stored registered PLMN as registered PLMN, returns to automatic CSG selection mode and follows the procedures of 4.4.3.1. -/
+/-- If the user initiates a PLMN selection while the phone is on the CSG of another PLMN, the phone deletes the stored PLMN selection mode, uses the stored registered PLMN as registered PLMN, returns to automatic CSG selection mode and follows the procedures of 4.4.3.1. So it does, without the return to automatic CSG selection mode, while on the PLMN selected for ProSe, V2X or A2X communication. -/
 abbrev plmnSelectionOnCsg : Rule (IdleDeed [deletesStoredMode, automaticCsgMode, restoresRegistered, proceduresOfSwitchOn]) where
-  sources := [⟨"23.122", "4.4.3.1.3.3"⟩]
+  sources := [⟨"23.122", "4.4.3.1.3.3"⟩, ⟨"23.122", "3.1B"⟩, ⟨"23.122", "3.1C"⟩, ⟨"23.122", "3.1D"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is onOtherPlmnCsg ∧ x.is plmnSelectionAsked
+  applies x := x.is plmnSelectionAsked ∧ (x.is onOtherPlmnCsg ∨ (x.is onSidelinkPlmn ∧ x.deed ≠ automaticCsgMode))
   demands x := x.done = true
   respected := { deed := deletesStoredMode, known := [plmnSelectionAsked, onOtherPlmnCsg] }
   broken := { deed := deletesStoredMode, done := false, known := [plmnSelectionAsked, onOtherPlmnCsg] }
@@ -248,12 +248,12 @@ abbrev plmnSelectionOnCsg : Rule (IdleDeed [deletesStoredMode, automaticCsgMode,
   broken_ok := by decide +kernel
 def plmnSelectionOnCsg.watch : Watch plmnSelectionOnCsg where read := occasions [deletesStoredMode, automaticCsgMode, restoresRegistered, proceduresOfSwitchOn]
 
-/-- It deletes the stored registered PLMN once this PLMN selection has been completed successfully. -/
+/-- It deletes the stored registered PLMN once this PLMN selection has been completed successfully; if it left a PLMN selected for ProSe, V2X or A2X communication, once it has successfully registered to the PLMN then selected. -/
 abbrev storedRegisteredDeleted : Rule (IdleDeed [deletesStoredRegistered]) where
-  sources := [⟨"23.122", "4.4.3.1.3.3"⟩]
+  sources := [⟨"23.122", "4.4.3.1.3.3"⟩, ⟨"23.122", "3.1B"⟩, ⟨"23.122", "3.1C"⟩, ⟨"23.122", "3.1D"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is plmnSelectionCompleted ∧ x.is selectionLeftCsg
+  applies x := (x.is plmnSelectionCompleted ∧ x.is selectionLeftCsg) ∨ (x.is lrAccepted ∧ x.is selectionLeftSidelink)
   demands x := x.done = true
   respected := { deed := deletesStoredRegistered, known := [plmnSelectionCompleted, selectionLeftCsg] }
   broken := { deed := deletesStoredRegistered, done := false, known := [plmnSelectionCompleted, selectionLeftCsg] }

@@ -38,7 +38,7 @@ def driftReports (s : PfcpStep) : List DriftReport := match s.happens with
 
 /-- The time offset, or the cumulative rateRatio, is reported only when it exceeds its threshold compared to the previous report. -/
 abbrev driftIsReportedBeyondItsThreshold : Rule DriftReport where
-  sources := [⟨"29.244", "7.4.4.1.2"⟩]
+  sources := [⟨"29.244", "7.4.4.1.2"⟩, ⟨"29.244", "5.26.4"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies _ := True
@@ -60,7 +60,7 @@ def setModifications (s : PfcpStep) : List SetModification := match s.happens wi
 
 /-- The Session Set Modification is performed only if the UP function indicated support of the RESPS feature. -/
 abbrev setModificationNeedsTheFeature : Rule SetModification where
-  sources := [⟨"29.244", "7.4.7.1"⟩]
+  sources := [⟨"29.244", "7.4.7.1"⟩, ⟨"29.244", "5.22.4"⟩]
   strength := .must
   actors := ["CP function"]
   applies _ := True
@@ -94,7 +94,7 @@ def reportsMoved (s : PfcpStep) : List ReportMoved := match s.happens with
 
 /-- For the sessions that a PFCP Session Change Info names by FQ-CSID, by Group Id or by the CP IP address in their F-SEID, the UP function sends the subsequent PFCP Session Report Requests to the alternative IP address that it gives. -/
 abbrev reportsGoToTheAlternative : Rule ReportMoved where
-  sources := [⟨"29.244", "7.4.7.1"⟩]
+  sources := [⟨"29.244", "7.4.7.1"⟩, ⟨"29.244", "5.22.4"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.concerned = true

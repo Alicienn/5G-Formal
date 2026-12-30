@@ -242,7 +242,7 @@ def renewsKausf.watch : Watch renewsKausf where read := commonAbout [deletes kau
 
 /-- The ME uses the valid KAUSF in the verification of the SOR transparent container and UE parameters update transparent container that it receives. -/
 abbrev verifiesWithKausf : Rule (Step verifiesContainer) where
-  sources := [⟨"24.501", "5.4.2.1"⟩]
+  sources := [⟨"24.501", "5.4.2.1"⟩, ⟨"24.501", "5.4.1.2.2.8"⟩, ⟨"24.501", "5.4.1.2.3.1"⟩, ⟨"24.501", "5.4.1.2.3A.1"⟩]
   strength := .must
   actors := ["ME", "UE"]
   applies x := x.concerns [performs verificationWithNew]

@@ -402,15 +402,15 @@ abbrev serverHasTheFormat : Rule SbiSent where
   broken_ok := by decide +kernel
 def serverHasTheFormat.watch : Watch serverHasTheFormat where read := inMessages fun x => [x]
 
-/-- The NF type at the beginning of the Server header of an NF is one of the enumeration NFType, in any case. -/
+/-- When the Server header of an NF gives an NF type, before a hyphen, this type is one of the enumeration NFType, in any case. The format itself is only advice: `serverHasTheFormat`. -/
 abbrev serverNamesAKnownType : Rule SbiSent where
   sources := [⟨"29.500", "5.2.2.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.isRequest = false ∧ x.originates = true ∧ x.sender.kind = .nf ∧ x.hasHeader "server" = true
+  applies x := x.isRequest = false ∧ x.originates = true ∧ x.sender.kind = .nf ∧ ∃ v ∈ x.header "server", '-' ∈ v.toList
   demands x := ∃ v ∈ x.header "server", isNfType (beforeHyphen v) = true
   respected := full401
-  broken := { sender := aUdm, request := aGet, response := some (aResponse 404 [("server", "nginx")]) }
+  broken := { sender := aUdm, request := aGet, response := some (aResponse 404 [("server", "nginx-1")]) }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def serverNamesAKnownType.watch : Watch serverNamesAKnownType where read := inMessages fun x => [x]

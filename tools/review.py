@@ -11,7 +11,7 @@ If the reader accepts it, the whole reading of that clause is thrown away: only 
 The reader must not be who wrote the rules. The program cannot see that: give the packet to a new agent, with nothing else.
 --out asks the reader to agree that a clause has nothing to formalize.
 """
-import argparse, datetime, json, random, re, secrets, subprocess, sys, tempfile
+import argparse, datetime, functools, json, random, re, secrets, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import spec, status, verify
@@ -68,12 +68,17 @@ def plant(own, rng=random):
     raise verify.Fail("no error can be planted: state `demands` in the rule itself")
 
 
+@functools.lru_cache(None)
+def sources():
+    """The text of each file of the library, without comments or empty lines. Read once: `bites` looks for a rule in it at every try."""
+    return ["\n".join(l.rstrip() for l in verify.strip(p.read_text(encoding="utf-8")).split("\n") if l.strip()) for p in verify.library(verify.ROOT)]
+
+
 def bites(own, bad):
     """Does the error change what the rule says? Lean must refuse one of the two proved examples, and nothing else in the file.
     Without this, a swap that means the same, such as `∃` for `∀` over a single value, would throw away a reader who is right."""
     a, b = next((x, y) for x, y in zip(own.split("\n\n"), bad.split("\n\n")) if x != y)
-    for p in verify.library(verify.ROOT):
-        src = "\n".join(l.rstrip() for l in verify.strip(p.read_text(encoding="utf-8")).split("\n") if l.strip())
+    for src in sources():
         if a not in src: continue
         first = src[:src.index(a)].count("\n") + 1; proofs = set(); inside = False
         for i, l in enumerate(b.split("\n")):
