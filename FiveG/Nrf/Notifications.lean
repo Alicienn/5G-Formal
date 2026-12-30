@@ -8,7 +8,7 @@ open FiveG.Sbi
 
 /-- A notification of the NRF, on NF instances or on SCP domain routing information, is sent to the callback URI that the consumer gave when it subscribed, with its path and its query. -/
 abbrev notificationGoesToTheWholeUri : Rule (NrfSent "path of a notification") where
-  sources := [⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "5.3.2.5"⟩]
+  sources := [⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "6.1.5.2.2"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.asksFor [.notifyStatus, .notifyRoutingInfo] = true ∧ x.known "callback URI" ≠ [] ∧ isIndirect x.sent.facts = false
@@ -27,7 +27,7 @@ def notificationContent (j : Json) : Bool :=
 
 /-- A notification on an NF instance names the event and the instance. That of a registration has the profile as well, and that of a changed profile the new data of the profile, whole or as changes. -/
 abbrev notificationHasItsContent : Rule (NrfSent "content of a notification") where
-  sources := [⟨"29.510", "5.2.2.6.2"⟩]
+  sources := [⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "6.1.5.2.2"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.asksFor [.notifyStatus] = true ∧ textAt x.json "event" ≠ some "SHARED_DATA_CHANGED"
@@ -167,7 +167,7 @@ def isOccasion (x : NrfDecided .notifies) : Bool := !isNoOccasion x && [.newlyRe
 
 /-- The NRF notifies its subscribers when an NF instance registers or deregisters, when the attributes that they monitor change, when its status changes, to SUSPENDED for a missing heart-beat too, and when it begins or ceases to match the condition of their subscription, or to be accessible to them because its authorization attributes changed. -/
 abbrev changesAreNotified : Rule (NrfDecided .notifies) where
-  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "D"⟩]
+  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "D"⟩, ⟨"29.510", "6.1.5.2.1"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.byNrf = true ∧ isOccasion x = true

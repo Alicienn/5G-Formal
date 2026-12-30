@@ -128083,6 +128083,42 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Nrf.absentFeaturesAreNotNone": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.6.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.concludesNoFeature",
+  "digest": "5fd7cc23be205afd248c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.absentStatusMeansOperative": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.6.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.considersOperative",
+  "digest": "c1a16a5c55501a7be14c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Nrf.acceptedEncodingsMayBeSaid": {
   "sources": [
    [
@@ -128095,7 +128131,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"encodings of the notifications\"",
-  "digest": "213bef37071a195afc1e",
+  "digest": "562e7e944f131a2ee8f9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128149,7 +128185,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"success of an update\"",
-  "digest": "58516e0708a99fad312a",
+  "digest": "53943fc70fa2f09ba0b5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128180,7 +128216,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"IP addresses for another PLMN\"",
-  "digest": "8607d3a09e51077cfaa3",
+  "digest": "5458ebce61979e23191f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128198,7 +128234,41 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.registersWith",
-  "digest": "badf09c2d4de4a00f6d1",
+  "digest": "c22fc4da0cb2b7bc3545",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.applicationErrorsHaveTheirStatus": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.7.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.5"
+   ],
+   [
+    "29.510",
+    "6.3.6.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"status of an application error\"",
+  "digest": "56cfdaffb2afce6daad6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128216,7 +128286,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"authorization attributes in a notification\"",
-  "digest": "c4ddf501e51325d95834",
+  "digest": "cadf294f4ef842fc7d3c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128234,7 +128304,229 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"part of the shared data\"",
-  "digest": "59cdbf21f4c474473257",
+  "digest": "d6eaefd5a4a4f2eec802",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bodyHasItsMediaType": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.3.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.1"
+   ],
+   [
+    "29.510",
+    "6.4.2.2.2"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF",
+   "NF service consumer",
+   "SCP",
+   "SEPP"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"media type of a body\"",
+  "digest": "030934f63a602ff154e4",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    137,
+    []
+   ],
+   "ueransim_wrong_key.tsv": [
+    38,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    26,
+    []
+   ]
+  }
+ },
+ "FiveG.Nrf.bootstrapAnswerShouldBeCacheable": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.2.2.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"cache control of bootstrapping\"",
+  "digest": "ce0b7aa2ba1e2400a599",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapAttributesHaveTheirType": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.6.2.2"
+   ],
+   [
+    "29.510",
+    "6.4.6.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"attributes of bootstrapping\"",
+  "digest": "3faa94d2f289e7d0d85d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapCacheHasAnAge": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.2.2.3"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"max-age of bootstrapping\"",
+  "digest": "1197963104438a35cb22",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapFeaturesCoverEveryService": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.6.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"features of every service\"",
+  "digest": "fd133875e1181675426d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapGetShouldBeConditional": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.2.2.5"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"conditional bootstrapping\"",
+  "digest": "a2cade5a3118e8ad8920",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapLinksNameTheResources": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.4.6.2.2"
+   ],
+   [
+    "29.510",
+    "6.4.6.3.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"links of bootstrapping\"",
+  "digest": "32698a7e695006a39a3e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapMayTellStatusAndFeatures": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.4.6.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"status and features in bootstrapping\"",
+  "digest": "57617a30be5e49622ce7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.bootstrapRedirectionTellsItsKind": {
+  "sources": [
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"kind of a bootstrapping redirection\"",
+  "digest": "43c3316a4a184a5df598",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128254,7 +128546,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.bootstraps",
-  "digest": "df6b20afbec29e231cf9",
+  "digest": "f8c53e465c4b3c31c0de",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128272,7 +128564,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.givesBsfEntry",
-  "digest": "6c9388a635c9656f2c8e",
+  "digest": "8107050e92018939826b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128290,7 +128582,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.checksCachedAuthorization",
-  "digest": "e7e3a1e1194d1a7232c0",
+  "digest": "9831f6622244d293ba42",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128308,7 +128600,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.servesOtherRequesters",
-  "digest": "1e97f22c84047757104e",
+  "digest": "706018fba1cd67308e8e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128326,7 +128618,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"callback URI of a subscription\"",
-  "digest": "a40f511e8d04078d6a57",
+  "digest": "c88631ccd07a8ef284e2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128344,7 +128636,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.prefersCanaries",
-  "digest": "50a769c2066bcb35fc30",
+  "digest": "ffe3a8e883bb3339b9d2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128363,7 +128655,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.looksAtCanaryFlag",
-  "digest": "34c702ee8f7f7ab3b5b7",
+  "digest": "21003517862ec48d9704",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128381,7 +128673,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"registration in Canary Release condition\"",
-  "digest": "b12a30d4c41dda3f0690",
+  "digest": "7c0b2a5532c8c23e7dd6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128401,7 +128693,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfSent \"Canary Release by the flag\"",
-  "digest": "e036f0a5af983183c794",
+  "digest": "d9e51f123befe7398dde",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128421,7 +128713,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfSent \"Canary Release by the status\"",
-  "digest": "b23bf04330ed30247c42",
+  "digest": "95039bc1b19076fd0679",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128440,7 +128732,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.selectsCanary",
-  "digest": "33943e2a17319a5381fa",
+  "digest": "055bfbbdb9b40dfca07b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128458,7 +128750,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.notifies",
-  "digest": "2b9c61b87da960a831d8",
+  "digest": "8c7c7cf2719e8ea8b9cd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128478,7 +128770,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.selectsCanary",
-  "digest": "e49b1b9b20ac61a07cbe",
+  "digest": "ed812f83ae3491093da2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128496,7 +128788,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"service instance that becomes a canary\"",
-  "digest": "8f8f905113542e90028d",
+  "digest": "7e3cdb1a450adb4821eb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128514,7 +128806,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.checksCapabilities",
-  "digest": "11bddaf044f529be6f79",
+  "digest": "ae29bf3c0f6411f813f8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128532,7 +128824,45 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.tellsCapability",
-  "digest": "80c3f1d0c2658654d5ae",
+  "digest": "c2663fc4d0c47386bd68",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.causeMayNameTheRefusal": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"cause of a refusal\"",
+  "digest": "c1dd0b94b144dbad2899",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128551,6 +128881,10 @@
    [
     "29.510",
     "5.3.2.2.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
    ]
   ],
   "strength": "must",
@@ -128558,7 +128892,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"cause of a failure\"",
-  "digest": "5ea4c53a5ec381b6f4c5",
+  "digest": "875cc48076a3305fc584",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128584,7 +128918,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.comparesCertificate",
-  "digest": "802cc02a75b54c7a178c",
+  "digest": "644927fd60c59d9fd0db",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128610,7 +128944,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"profile given back\"",
-  "digest": "b73b0ee81a90b61dbea2",
+  "digest": "d87af680193576b2bc48",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128646,6 +128980,10 @@
    [
     "29.510",
     "D"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.1"
    ]
   ],
   "strength": "must",
@@ -128653,7 +128991,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.notifies",
-  "digest": "0c63331ece1f71190047",
+  "digest": "939fd10498b5153aeca4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128671,7 +129009,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"changes in a notification\"",
-  "digest": "cdb4109830ea9ab846e7",
+  "digest": "1f5bbfb0e78f257a7cc5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128690,7 +129028,112 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.appliesChange",
-  "digest": "46fe9dd3ebd75709b2d1",
+  "digest": "3e16caacb2c9cadefbbb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.claimsAreTrue": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ],
+   [
+    "29.510",
+    "6.3.5.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"claims of a token\"",
+  "digest": "4cb9532d12e2c9ae7e88",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.claimsHaveTheirCardinality": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"cardinality of claims\"",
+  "digest": "4b9978e87f40de9a561e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.commonClausesAreApplied": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.5.1"
+   ],
+   [
+    "29.510",
+    "6.1.7.1"
+   ],
+   [
+    "29.510",
+    "6.1.7.2"
+   ],
+   [
+    "29.510",
+    "6.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.3.3.2.1"
+   ],
+   [
+    "29.510",
+    "6.3.6.1"
+   ],
+   [
+    "29.510",
+    "6.3.6.2"
+   ],
+   [
+    "29.510",
+    "6.4.2.1"
+   ],
+   [
+    "29.510",
+    "6.4.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF",
+   "NF service consumer",
+   "SCP",
+   "SEPP"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.appliesClause",
+  "digest": "1245154abb080ad72374",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128712,7 +129155,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"complete profiles\"",
-  "digest": "2800ff046038d9d7969b",
+  "digest": "b1d0414ec9dac87340f8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128734,7 +129177,43 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.givesCompleteProfile",
-  "digest": "980d158653ef493d8350",
+  "digest": "e79fd28ac31648b08ef0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.conditionalClaimsAreGiven": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"conditional claims\"",
+  "digest": "22a306916f356b0303ea",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.conditionalTokenParametersAreGiven": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"conditional parameters of a token request\"",
+  "digest": "37739fe99859cf302384",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128753,7 +129232,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.evaluatesConditions",
-  "digest": "1f165d276996c9c25ce4",
+  "digest": "61167c785a4fb23127c5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128771,7 +129250,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"combination of selection conditions\"",
-  "digest": "cbf67789b1d94ddf9ee5",
+  "digest": "c2745ba894d7caf1a0fc",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128789,7 +129268,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"kinds of selection conditions\"",
-  "digest": "ec26fb99bbd29438e8e6",
+  "digest": "1b13128548e0080522d2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128808,7 +129287,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.followsConditions",
-  "digest": "20fce165df8cbf8282a5",
+  "digest": "ea37327811af38cdfbec",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128846,7 +129325,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsSharedDataOperation",
-  "digest": "161155e60ce6873634e3",
+  "digest": "a9dd0b69973aeddcc913",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128868,7 +129347,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.isReadyAtCallback",
-  "digest": "aa9a7b497eb69208fbb9",
+  "digest": "e9f6410576d22574ebe6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128902,7 +129381,42 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"content from another NRF\"",
-  "digest": "b76660e57d30d5dbfd61",
+  "digest": "48f9624d40c5e8aa95a1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.contentTypesAreSupported": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.3.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.3.5.5.1"
+   ],
+   [
+    "29.510",
+    "6.4.2.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF",
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsContentType",
+  "digest": "e5a8c44073a446d4e3d9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128924,11 +129438,51 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"apiRoot of a subscription created by another NRF\"",
-  "digest": "c075f62db3885232ef79",
+  "digest": "4cbba6c8ce07162c5cd9",
   "proved": true,
   "unobservable": "",
   "watched": true,
   "captures": {}
+ },
+ "FiveG.Nrf.createdResourceIsAtItsUri": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"URI of a created resource\"",
+  "digest": "cf09c06a8d8ccd18ca52",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    22,
+    [
+     1900,
+     7600,
+     14400,
+     19800,
+     25600,
+     32300,
+     39100,
+     48500
+    ]
+   ]
+  }
  },
  "FiveG.Nrf.customAttributesAreGiven": {
   "sources": [
@@ -128942,7 +129496,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"custom and vendor-specific attributes\"",
-  "digest": "44f8db761b5a6f5c464b",
+  "digest": "722d5a07ccead8e44068",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128960,7 +129514,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"data of a custom NF\"",
-  "digest": "9fe74d5126c95e45f4d1",
+  "digest": "b6af1db2e9a5ba01d547",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -128978,7 +129532,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"instances and delegated discovery\"",
-  "digest": "3fac554b62958002329d",
+  "digest": "e796050737ee21cc5ea2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129004,7 +129558,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.removes",
-  "digest": "2b206e4814aa18f95e48",
+  "digest": "9841c7ba9dfa390f00b7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.dnnListIdsNeedTheFeature": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"DNN-List-Optimization without the feature\"",
+  "digest": "713695a19e7af12da065",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129022,7 +129594,25 @@
    "NF service producer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.changesStatus",
-  "digest": "d74cc98d1c3020628735",
+  "digest": "82e1d1c447f7df430efa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.emptyListHasOnlySelf": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"empty list\"",
+  "digest": "328dd1df1aa0c46569ab",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129044,11 +129634,308 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"routing information without domains\"",
-  "digest": "882d0e53969623ea2bfe",
+  "digest": "663305bd7bdc13202895",
   "proved": true,
   "unobservable": "",
   "watched": true,
   "captures": {}
+ },
+ "FiveG.Nrf.encodingHeadersMayBeGiven": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF",
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"encoding headers\"",
+  "digest": "733901e239e6037b8de3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    0,
+    [
+     1200,
+     1900,
+     2200,
+     2500,
+     2900,
+     3100,
+     6000,
+     7600,
+     8300,
+     8700,
+     9200,
+     9500,
+     12800,
+     14400,
+     15300,
+     15700,
+     19000,
+     19800,
+     20000,
+     20300,
+     20500,
+     20900,
+     21200,
+     21400,
+     25400,
+     25600,
+     25900,
+     26300,
+     30800,
+     32300,
+     33000,
+     33600,
+     38500,
+     39100,
+     39400,
+     39700,
+     39900,
+     40100,
+     40300,
+     40700,
+     40900,
+     41200,
+     41400,
+     41700,
+     46800,
+     48500,
+     49000,
+     49500,
+     49700,
+     49900,
+     50200,
+     50500,
+     50800,
+     51100,
+     51300,
+     51600,
+     51800,
+     52100,
+     52400,
+     52600,
+     88300,
+     88500,
+     88800,
+     89000,
+     89300,
+     89500,
+     89800,
+     90000,
+     90500,
+     90700,
+     91200,
+     91400,
+     103600,
+     103800,
+     104100,
+     104300,
+     110400,
+     110600,
+     110900,
+     111100,
+     111400,
+     111600,
+     112100,
+     112300,
+     112600,
+     112800,
+     113100,
+     113300,
+     113600,
+     113800,
+     114100,
+     114300,
+     115200,
+     115400,
+     115700,
+     115900,
+     116200,
+     116400,
+     116700,
+     116900,
+     117200,
+     117400,
+     117700,
+     117900,
+     118400,
+     118600,
+     118900,
+     119100,
+     120000,
+     120200
+    ]
+   ],
+   "ueransim_wrong_key.tsv": [
+    0,
+    [
+     57200,
+     57400,
+     57700,
+     57900,
+     58200,
+     58400,
+     66500,
+     66700,
+     67000,
+     67200,
+     67500,
+     67700,
+     68000,
+     68200,
+     68500,
+     68700,
+     69600,
+     69800,
+     70100,
+     70300,
+     70600,
+     70800,
+     71100,
+     71300,
+     71600,
+     71800,
+     72100,
+     72300,
+     72800,
+     73000,
+     73300,
+     73500,
+     74200,
+     74400,
+     74900,
+     75100,
+     75400,
+     75600,
+     75900,
+     76100,
+     76400,
+     76600,
+     76900,
+     77100,
+     77400,
+     77600,
+     77900,
+     78100,
+     79000,
+     79200,
+     79500,
+     79700,
+     80000,
+     80200,
+     80500,
+     80700,
+     81200,
+     81400,
+     81700,
+     81900,
+     82400,
+     82600,
+     82900,
+     83100,
+     84000,
+     84200,
+     84500,
+     84700,
+     85000,
+     85200,
+     85500,
+     85700,
+     86000,
+     86200,
+     86500,
+     86700
+    ]
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    0,
+    [
+     57300,
+     57500,
+     74900,
+     75100,
+     75400,
+     75600,
+     75900,
+     76100,
+     76400,
+     76600,
+     76900,
+     77100,
+     80400,
+     80600,
+     81000,
+     81200,
+     81900,
+     82100,
+     82400,
+     82600,
+     82900,
+     83100,
+     83600,
+     83800,
+     84100,
+     84300,
+     84600,
+     84800,
+     85100,
+     85300,
+     85600,
+     85800,
+     86700,
+     86900,
+     87200,
+     87400,
+     87700,
+     87900,
+     88200,
+     88400,
+     88700,
+     88900,
+     89200,
+     89400,
+     89900,
+     90100,
+     90400,
+     90600,
+     91500,
+     91700,
+     92000,
+     92200
+    ]
+   ]
+  }
  },
  "FiveG.Nrf.entityTagIsSentBack": {
   "sources": [
@@ -129059,6 +129946,10 @@
    [
     "29.510",
     "5.2.2.3.1D"
+   ],
+   [
+    "29.510",
+    "6.1.2.2.5"
    ]
   ],
   "strength": "should",
@@ -129066,11 +129957,123 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"precondition of an update\"",
-  "digest": "7cbf042f4eab97cfbca4",
+  "digest": "26dc82f99d3db32f132a",
   "proved": true,
   "unobservable": "",
   "watched": true,
   "captures": {}
+ },
+ "FiveG.Nrf.entityTagIsStrong": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.2.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.4.2.2.4"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"strength of an entity tag\"",
+  "digest": "9e8fbf0e7e70fd161dc7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.entityTagShouldBeGiven": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.2.4"
+   ],
+   [
+    "29.510",
+    "6.4.2.2.4"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"entity tag of a creation or update\"",
+  "digest": "ec699df1b042b5227f7a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    0,
+    [
+     1900,
+     2900,
+     3100,
+     7600,
+     9200,
+     9500,
+     14400,
+     15700,
+     19800,
+     20900,
+     21200,
+     21400,
+     25600,
+     26300,
+     32300,
+     33600,
+     39100,
+     40700,
+     40900,
+     41200,
+     41400,
+     41700,
+     48500,
+     51100,
+     51300,
+     51600,
+     51800,
+     52100,
+     52400,
+     52600
+    ]
+   ]
+  }
  },
  "FiveG.Nrf.entityTagStaysTheSame": {
   "sources": [
@@ -129084,7 +130087,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"entity tag after a heart-beat\"",
-  "digest": "9b35061e56183b69100d",
+  "digest": "c92127ecd879d540085b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129102,7 +130105,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"event of a notification\"",
-  "digest": "4caa94e58c9988541799",
+  "digest": "df698eb4c476c807a065",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129120,7 +130123,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.acceptsNfType",
-  "digest": "0c3362cc8af2834bb664",
+  "digest": "a9a2522c34da4f8f1e9d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129138,7 +130141,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.servesPlmnId",
-  "digest": "caf68a3987c14112cb9e",
+  "digest": "d0e3833c584193daf099",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129157,7 +130160,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.selectsOther",
-  "digest": "22e5aceca8436962e9cc",
+  "digest": "55016953a56578aadda7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129176,7 +130179,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.selectsCanary",
-  "digest": "2c4f90c67bd69de9805f",
+  "digest": "6c7a08377941c86599ed",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129200,7 +130203,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.subscribesAgain",
-  "digest": "3a7faad5fc16aed77a58",
+  "digest": "d488b8b50a8b1b7d0bd9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129226,7 +130229,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.notifies",
-  "digest": "0c695c601a03eccec552",
+  "digest": "f0471afc0b90d1992f04",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129249,6 +130252,14 @@
    [
     "29.510",
     "5.5.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.5"
    ]
   ],
   "strength": "must",
@@ -129256,7 +130267,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"error of a token or bootstrapping request\"",
-  "digest": "1b2fa21480e579709c53",
+  "digest": "f82af1e218864a86ec59",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129411,7 +130422,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"status of a failure\"",
-  "digest": "7d5e7f4b389107e9dc8c",
+  "digest": "39c53f75e41d5dcd9a4b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129429,7 +130440,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"features of a result to cache\"",
-  "digest": "589bb539f5c0629c3b76",
+  "digest": "9289691bc46ac523c496",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129447,7 +130458,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"filters of a list\"",
-  "digest": "b0c52a36314553e05d98",
+  "digest": "00af32cea512f1d8bbe2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129479,7 +130490,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfInvoked \"NRF of another PLMN\"",
-  "digest": "7071a175c334a349c1e0",
+  "digest": "f1c3d437dc8d838c25b9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129525,7 +130536,26 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"next hop of a request\"",
-  "digest": "9ba60208bea89638846e",
+  "digest": "ccc1752a4e2aa1eef5a1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.gzipShouldBeSupported": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.2.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NRF",
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsGzip",
+  "digest": "4513f6d1f029b5c219a9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129543,17 +130573,52 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.givesUeInformation",
-  "digest": "82cb60b7dabffbf5650a",
+  "digest": "c2e0ab9924e96aac12db",
   "proved": true,
   "unobservable": "",
   "watched": true,
   "captures": {}
+ },
+ "FiveG.Nrf.heartBeatAnswerHasNoEntityTag": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.2.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"entity tag in the answer to a heart-beat\"",
+  "digest": "acd708dc9d0b61e55c9b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    25,
+    []
+   ],
+   "ueransim_wrong_key.tsv": [
+    38,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    26,
+    []
+   ]
+  }
  },
  "FiveG.Nrf.heartBeatHasNoPrecondition": {
   "sources": [
    [
     "29.510",
     "5.2.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.2.2.5"
    ]
   ],
   "strength": "must",
@@ -129561,11 +130626,24 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"precondition of a heart-beat\"",
-  "digest": "ebc6a7e45d6e18127b23",
+  "digest": "b4beffd25391c52c7b43",
   "proved": true,
   "unobservable": "",
   "watched": true,
-  "captures": {}
+  "captures": {
+   "ueransim_session.tsv": [
+    25,
+    []
+   ],
+   "ueransim_wrong_key.tsv": [
+    38,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    26,
+    []
+   ]
+  }
  },
  "FiveG.Nrf.heartBeatIntervalIsGiven": {
   "sources": [
@@ -129583,7 +130661,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"interval at registration\"",
-  "digest": "b1facc3a953a68660841",
+  "digest": "cb38cd85f91e0a9a380e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129606,7 +130684,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"load in a heart-beat\"",
-  "digest": "1b1abcf20824cc524cc2",
+  "digest": "1b41de7009ac5846159f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129643,7 +130721,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.sendsHeartBeat",
-  "digest": "671a40a4ac978bf97b9f",
+  "digest": "79ae3bc17c591d2d58ac",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129665,7 +130743,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"identity sent within the home PLMN\"",
-  "digest": "590f7bf209486cb2f9ec",
+  "digest": "951b7f7ab8811b6e5ba4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129684,7 +130762,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"NRF that holds the profiles\"",
-  "digest": "a3a53c4622cfeb371095",
+  "digest": "f518ae24541781524f0a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129715,7 +130793,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"network of the target\"",
-  "digest": "92b9e9e8d00c2a851fc6",
+  "digest": "2d144cbc101364967c7d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129737,7 +130815,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.forwardsToTheHolder",
-  "digest": "2f3d0e30b25358eade4c",
+  "digest": "87e8c23edba3bdc3ff90",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129759,7 +130837,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"identity sent to the home PLMN\"",
-  "digest": "f14ac03fac1264cbbc36",
+  "digest": "34442679bed002b01fa6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129777,7 +130855,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.simplifiesResult",
-  "digest": "ed0a030694280136f8e6",
+  "digest": "6c7eedf5e37c86b673c4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129799,7 +130877,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"token for the NRF of another PLMN\"",
-  "digest": "82b1688afe87a0618035",
+  "digest": "224f7bec6c11b3863865",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129814,6 +130892,10 @@
    [
     "29.510",
     "5.2.2.2.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.2"
    ]
   ],
   "strength": "should",
@@ -129822,7 +130904,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"case of the identities\"",
-  "digest": "a633d0cc1c4f6cfa93f8",
+  "digest": "3c6156208cab4810b69c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129842,6 +130924,10 @@
    [
     "29.510",
     "5.2.2.2.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.2"
    ]
   ],
   "strength": "must",
@@ -129850,7 +130936,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"identity of a new resource\"",
-  "digest": "b9e38a88f3eebe955392",
+  "digest": "0e2d85073a6c78ef7f8d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129873,7 +130959,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"identity of a subscription in another PLMN\"",
-  "digest": "0488ffe52bb1fc16a75b",
+  "digest": "b35e64403fb30fce3da3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129895,7 +130981,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.usesIdentity",
-  "digest": "ac6da7cc616767001f73",
+  "digest": "3d608153776ab24362cd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129913,7 +130999,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.putsRoutingInTheIdentity",
-  "digest": "fc362a5182bfb538b4cc",
+  "digest": "df3fce6d9d8acaca79c2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129931,7 +131017,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"ignored parameters from another PLMN\"",
-  "digest": "712ba40cd03aa216ffab",
+  "digest": "58b808215d17d2b2b2e8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129953,7 +131039,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"query parameters that were ignored\"",
-  "digest": "66a0af19430511cab471",
+  "digest": "e90eef8a5362b92720c2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129972,7 +131058,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.judgesTheResult",
-  "digest": "01fec3d1822a0dfb8f1b",
+  "digest": "3b62de82bd391aaae2d2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -129990,7 +131076,72 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.notifies",
-  "digest": "e9cded7aaca138a317b7",
+  "digest": "47d633dd70bdf1d11cd2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.instanceIdsAreInLowerCase": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.1"
+   ],
+   [
+    "29.510",
+    "6.4.6.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NF service consumer",
+   "NF service producer",
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"case of instance IDs\"",
+  "digest": "17f02157b70e58ad375b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.instanceIdsAreReadWithoutCase": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.1"
+   ],
+   [
+    "29.510",
+    "6.4.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NF service producer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.treatsAsLowerCase",
+  "digest": "ebd47384e32944832d6d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.interPlmnFqdnNeedsTheFeature": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"interPlmnFqdn in a notification\"",
+  "digest": "0769f0950e9e8bd38afb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130028,7 +131179,47 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.handsOver",
-  "digest": "581d5293214f6401ce0f",
+  "digest": "c6c791f89b34b4b4553c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.keyErrorsNameTheirCause": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"cause of a key error\"",
+  "digest": "92bb5fb61a5d165aea49",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.keyRequestNamesItsIssuer": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service producer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"content of a key request\"",
+  "digest": "94e020d23d3c7ee7bb74",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130039,6 +131230,10 @@
    [
     "29.510",
     "5.4.1"
+   ],
+   [
+    "29.510",
+    "6.3.7"
    ]
   ],
   "strength": "may",
@@ -130046,7 +131241,55 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.offersKeyRetrieval",
-  "digest": "d18f6db8ad52dc2f8ec0",
+  "digest": "13d1f38d83e3375a3a5a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.keysHaveTheirEncoding": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.8"
+   ],
+   [
+    "29.510",
+    "6.3.5.5.1"
+   ],
+   [
+    "29.510",
+    "6.3.5.5.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"encoding of a key\"",
+  "digest": "a3163b1dacbf2354c042",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.limitGoesWithType": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"limit of a list\"",
+  "digest": "22c24cc8e6be1ae9b0f9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130064,7 +131307,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"limits of a result to cache\"",
-  "digest": "3abc3767254ca492c349",
+  "digest": "0ba3c17709884d836f6d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.listEntityTagFollowsTheList": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"entity tag of the list\"",
+  "digest": "22da9ab9929d796ac9e4",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130082,7 +131343,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"instances of a list\"",
-  "digest": "72dc1ca0e925f2d28965",
+  "digest": "da82c359f2c816029649",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130100,7 +131361,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"size of a list\"",
-  "digest": "d9633a2c0b30bcb778ba",
+  "digest": "5e2d687aaf15dd953455",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130132,7 +131393,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.resolvesTarget",
-  "digest": "dfb34ddb2ce80df218d4",
+  "digest": "d4fc269ec24425b5415f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130159,7 +131420,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"local routing information\"",
-  "digest": "fecfee87e5ae643208fc",
+  "digest": "cf14cca476351686dfe1",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130177,7 +131438,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"apiRoot of a subscription in another PLMN\"",
-  "digest": "a598dd6909f5fbe7b3d5",
+  "digest": "5874ba54f50d75f968ad",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130199,7 +131460,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.readsSharedData",
-  "digest": "18986010cf1ff4c8a3ef",
+  "digest": "dca9b4a42fe4def9d82f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130221,7 +131482,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"map of instances\"",
-  "digest": "b8f71d59b340caa2c0dc",
+  "digest": "b622ee3871299305c4c6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130243,7 +131504,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"map for a consumer that supports it\"",
-  "digest": "146e4aebf054db3d84e4",
+  "digest": "f1efe12cccf8e032c354",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130262,7 +131523,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.selectsCanary",
-  "digest": "5457d69f48905e6f3353",
+  "digest": "be9700c3d8c2f12ca64c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130280,7 +131541,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"reason of a notification\"",
-  "digest": "2ec7e5ef5c0805f8df0a",
+  "digest": "3cd8e9dbabfdebf33f4b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130298,7 +131559,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.withholdsLoad",
-  "digest": "f7d330bfc3efbb039322",
+  "digest": "0742985a2f43b0626f35",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130316,7 +131577,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.makesOtherChecks",
-  "digest": "ec8286ce9ba47c067fe7",
+  "digest": "8d17168c1b227c9b43c7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130334,7 +131595,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"client that does not match its certificate\"",
-  "digest": "17fcb91079343869ca17",
+  "digest": "1b07bff7d7c5beb1bcb1",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130345,6 +131606,10 @@
    [
     "29.510",
     "5.4.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.2"
    ]
   ],
   "strength": "may",
@@ -130352,7 +131617,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"information missing in a token request\"",
-  "digest": "c6de25d5d2b2db7d9fce",
+  "digest": "0d47c723cc005234da23",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130370,7 +131635,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"attributes to monitor\"",
-  "digest": "e48f4f4e7b3488958586",
+  "digest": "13c5bb26c0a951617bc3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130416,7 +131681,29 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"more information without a wish\"",
-  "digest": "663a670d41abb639938b",
+  "digest": "50ef3eaa1f8c235068d3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.multipartKeyIsWellFormed": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.3.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"multipart key\"",
+  "digest": "342b2c60fe7727cf04ae",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130434,7 +131721,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.authenticatesBy",
-  "digest": "139e0dafa4c7dbd00b95",
+  "digest": "731845c6edf4320aabfd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130452,7 +131739,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"new interval\"",
-  "digest": "9d7e8d162a83e2ef7a22",
+  "digest": "f6b7a4269ce9a9cbc4e8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130470,7 +131757,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.checksWithNewInterval",
-  "digest": "e2da4bc25366e10153fb",
+  "digest": "49931f6a1f8181ad3229",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130492,7 +131779,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"validity after an update\"",
-  "digest": "66c59494ed3aa73823b1",
+  "digest": "081e2e34ce72a5943937",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130522,7 +131809,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.learnsNextHop",
-  "digest": "787c9400ce4b61895489",
+  "digest": "e4d96b07bbfd5f270f9a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130540,11 +131827,100 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.suspends",
-  "digest": "1348c30ae53e46e5f48d",
+  "digest": "ad0d833f0d846d863b8a",
   "proved": true,
   "unobservable": "",
   "watched": true,
   "captures": {}
+ },
+ "FiveG.Nrf.nfmQueryParametersHaveTheirForm": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"form of the query of NFManagement\"",
+  "digest": "b8cac6348f9e541260b6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    52,
+    []
+   ]
+  }
+ },
+ "FiveG.Nrf.nfmScopesAreTheDefinedOnes": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"scopes of NFManagement\"",
+  "digest": "f70df9e208e887120a7c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.nfmUriHasVersionOne": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"version of the NFManagement URI\"",
+  "digest": "fca774e412814d0d5c38",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    107,
+    []
+   ],
+   "ueransim_wrong_key.tsv": [
+    38,
+    []
+   ],
+   "ueransim_wrong_dnn.tsv": [
+    26,
+    []
+   ]
+  }
  },
  "FiveG.Nrf.noMatchGivesAnEmptyArray": {
   "sources": [
@@ -130558,7 +131934,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"result without instances\"",
-  "digest": "ba1ffb9e32bddf9bceb0",
+  "digest": "2f152bf17306aeae912a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130576,7 +131952,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.registersAgain",
-  "digest": "7b9203ef56c6498ffc2a",
+  "digest": "1a23d3864f3ef44f8c2b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130603,6 +131979,10 @@
    [
     "29.510",
     "5.3.2.5"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
    ]
   ],
   "strength": "must",
@@ -130610,7 +131990,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"path of a notification\"",
-  "digest": "29d320a50f5a7546c2d1",
+  "digest": "2550ac31eff54251d2fd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130621,6 +132001,10 @@
    [
     "29.510",
     "5.2.2.6.2"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
    ]
   ],
   "strength": "must",
@@ -130628,7 +132012,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"content of a notification\"",
-  "digest": "2d562462f6c37b168ac1",
+  "digest": "cf69a08f23780a25d007",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130650,7 +132034,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"way of a notification\"",
-  "digest": "ba37129d8cba01a2a342",
+  "digest": "54b5852c441106c32e10",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130668,7 +132052,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"offer that nobody made\"",
-  "digest": "bf8cdb7d28c1c1d8dbc4",
+  "digest": "bfb6ab297ee5e30f1e3e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130686,7 +132070,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.givesBinding",
-  "digest": "a53e76d6de0d4e4a0167",
+  "digest": "8522f498376d0a622975",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130704,7 +132088,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"offer of a serving NRF\"",
-  "digest": "ae70e3f563d6f47421fe",
+  "digest": "2bfc95fadaf919258cf8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130722,7 +132106,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"token service of a registering NRF\"",
-  "digest": "0a7dc86b3c01823bcd96",
+  "digest": "fb4111e35aed9e168e9e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130740,7 +132124,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"information of a registering NRF\"",
-  "digest": "94a1c90e48b4d00865a8",
+  "digest": "d83a84394581a4b58983",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130774,7 +132158,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.offersService",
-  "digest": "e34c795c2fa984243745",
+  "digest": "47b5f7623ca9fc4cc83e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130792,7 +132176,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"registration of an NRF\"",
-  "digest": "3ceac318d7b6dfda7326",
+  "digest": "605ebc4b22072da21c36",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130815,7 +132199,25 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"instances of an NRF set\"",
-  "digest": "8955e03f7cefcac19670",
+  "digest": "bce4fec796a0039b6774",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.oauthMayAuthorizeTheApi": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.authorizesWithOAuth",
+  "digest": "ddc0d8eb602d64d7ee47",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130837,7 +132239,7 @@
    "OA&M"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.letsConvey",
-  "digest": "0c576cbd06d3c0c16259",
+  "digest": "0c159284b3c2427a68fe",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130856,7 +132258,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.readsSharedData",
-  "digest": "c40c04f461111d8b9b94",
+  "digest": "b4887fe9eb3966255c8f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130882,7 +132284,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"status of the instances found\"",
-  "digest": "fba5358eb767ec199ab7",
+  "digest": "77c409f3769d4d4884d7",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130900,7 +132302,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"selection that was not offered\"",
-  "digest": "3474dcbe46298614e384",
+  "digest": "44826c9194dc7798988f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -130993,7 +132395,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfInvoked \"permission\"",
-  "digest": "04909df6cd0770a08e6f",
+  "digest": "0a15fef264df22e78224",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131040,6 +132442,10 @@
    [
     "29.510",
     "5.3.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.9"
    ]
   ],
   "strength": "must",
@@ -131049,7 +132455,80 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfInvoked \"feature of an operation\"",
-  "digest": "e93f35c106218121af13",
+  "digest": "183562238e531096ba93",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.optionalClaimsMayBeGiven": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"optional claims\"",
+  "digest": "5bec4c30c66057b672a8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.optionalClaimsStayInTheirCase": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"claims out of their case\"",
+  "digest": "56847093b1b33b2478bb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.optionalNfmFeaturesMayBeSupported": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.9"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF",
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsFeature",
+  "digest": "fbf47f959b48c0fa5ee6",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.optionalTokenParametersMayBeGiven": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"optional parameters of a token request\"",
+  "digest": "0dea870b8c5a20770c58",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131067,7 +132546,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.notifies",
-  "digest": "92e489d139f882b6a23d",
+  "digest": "70bc9701840e10ea6e53",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131086,7 +132565,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.appliesChange",
-  "digest": "6b46c72516eacbe55495",
+  "digest": "b363938bdc3652ef5693",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131104,7 +132583,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.makesOtherChecks",
-  "digest": "9ee5aca78728f929ca69",
+  "digest": "070b0ab1f458038d385c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131126,7 +132605,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.processesTheRest",
-  "digest": "a88d006d11ba67926ea7",
+  "digest": "ccb6c8bc8a1d031cca00",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131144,7 +132623,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.addsLastChoices",
-  "digest": "5af8fc66a05c7ddc319d",
+  "digest": "5e417eb5e1351701a6f5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131163,7 +132642,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.reusesResult",
-  "digest": "54e0172e90f7defd4ab6",
+  "digest": "54f1993e91a9344bcca1",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131174,6 +132653,10 @@
    [
     "29.510",
     "5.4.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.3"
    ]
   ],
   "strength": "must",
@@ -131181,7 +132664,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"scope of a token\"",
-  "digest": "592664916584579df44c",
+  "digest": "e7fb350e27768a3634af",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.otherTagMeansAnotherList": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.concludesListChanged",
+  "digest": "664856f418e8583c3776",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131228,7 +132729,66 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"NRF of the own network\"",
-  "digest": "912dc1b6f29b339d7e4f",
+  "digest": "a9f4de8076a1b4669ea8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.pageParametersComeTogether": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"pages of a list\"",
+  "digest": "715355b886c268ce7670",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    8,
+    []
+   ]
+  }
+ },
+ "FiveG.Nrf.pagesExcludeLimit": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"limit beside pages\"",
+  "digest": "9bbf57b18909bcc751fe",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.pagingMayRestart": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.restartsPaging",
+  "digest": "5f877ee58cee672dc3b3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131246,7 +132806,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.acceptsSubscription",
-  "digest": "13273543732e3e265754",
+  "digest": "df215ae089ab4cf2bf94",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131268,7 +132828,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.asksPartnerNrf",
-  "digest": "3a4c5b53d1ef7f611450",
+  "digest": "01043a67a9968456942c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131290,7 +132850,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.hasPartnerConfiguration",
-  "digest": "fb594ebc369a9343e744",
+  "digest": "abbff48fe9a6316f760a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131312,7 +132872,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsPartnerRouting",
-  "digest": "e3945c5a289306663289",
+  "digest": "e5f555bfa6ce132abb40",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131334,7 +132894,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.appliesPatch",
-  "digest": "f5994add75cf56a0b332",
+  "digest": "3a397218bbb444f42363",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131352,7 +132912,7 @@
    "operator"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.setsPrecedence",
-  "digest": "050a8433b5b1768bed9c",
+  "digest": "fe9a4ab69761692696ed",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131370,7 +132930,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.ordersRest",
-  "digest": "627a71b2678ab6a71928",
+  "digest": "ceaf00903941cb9e0bdb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131414,7 +132974,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"details of a failure\"",
-  "digest": "17ee7b4b57f37b3af759",
+  "digest": "9e9d7321fd6e662c626f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131429,6 +132989,10 @@
    [
     "29.510",
     "5.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.9"
    ]
   ],
   "strength": "may",
@@ -131438,7 +133002,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfSent \"use of shared data\"",
-  "digest": "231c95eef21a433bad69",
+  "digest": "dda99f48fe386b759a23",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131457,7 +133021,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.weighsProfile",
-  "digest": "c25b7d03879abaf20913",
+  "digest": "b017d20fa35d692ab67d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131475,7 +133039,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"generic data of a profile\"",
-  "digest": "6595be80352bd65e599b",
+  "digest": "52a1b9a5465db9cefd69",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131494,11 +133058,95 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"profiles of the instances found\"",
-  "digest": "e9d96791a39a20a69543",
+  "digest": "9f8f400d971ccf701a82",
   "proved": true,
   "unobservable": "",
   "watched": true,
   "captures": {}
+ },
+ "FiveG.Nrf.readingMayHaveAnEntityTag": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"entity tag of a reading\"",
+  "digest": "51cf75bcb41828d32a80",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {
+   "ueransim_session.tsv": [
+    0,
+    [
+     3400,
+     4000,
+     4300,
+     9800,
+     10500,
+     10800,
+     11100,
+     16000,
+     16800,
+     17100,
+     17400,
+     17700,
+     21600,
+     22500,
+     22800,
+     23100,
+     23400,
+     23600,
+     26600,
+     27600,
+     27900,
+     28200,
+     28500,
+     28800,
+     29100,
+     33900,
+     35000,
+     35300,
+     35600,
+     35900,
+     36200,
+     36500,
+     36700,
+     42000,
+     43200,
+     43500,
+     43800,
+     44100,
+     44300,
+     44600,
+     44900,
+     45100,
+     52800,
+     54200,
+     54400,
+     54700,
+     55000,
+     55200,
+     55500,
+     55700,
+     55900,
+     56100
+    ]
+   ]
+  }
  },
  "FiveG.Nrf.reasonNeedsNoMatch": {
   "sources": [
@@ -131512,7 +133160,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"reason beside instances\"",
-  "digest": "539041dc8ecf5b929e43",
+  "digest": "e3c6fea9bb607296cd8e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131530,7 +133178,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"reason of no match\"",
-  "digest": "bfa0197b6a261f68f97f",
+  "digest": "1af53e3a7a1ca2095415",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131556,7 +133204,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"request after a redirection\"",
-  "digest": "0d2e7558d2bcd233cebf",
+  "digest": "171589c527d5820c1cbc",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131675,6 +133323,74 @@
    [
     "29.510",
     "5.5.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
    ]
   ],
   "strength": "must",
@@ -131683,7 +133399,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"redirection\"",
-  "digest": "a1f46d47eead91ce6dde",
+  "digest": "9c3bce335bd1f2a012eb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131709,7 +133425,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"redirection to the next NRF\"",
-  "digest": "cb85eca354c6333d9db1",
+  "digest": "2e0ba400bb9e9fdbe926",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.refusedTokenNamesWhatIsMissing": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"refusal of a token\"",
+  "digest": "0e83a6a337cb6b426700",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131727,7 +133461,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.makesDiscoverable",
-  "digest": "3af0e7258fdd0fdd6e87",
+  "digest": "8ccbd6e5381ec0727e2a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131749,7 +133483,27 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.usesInformationOfNrf",
-  "digest": "e65aa9a83ad3949b314a",
+  "digest": "927c05cfa1df2f7f33bc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.relaysGiveProblemDetailsForTheirErrors": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF",
+   "SCP",
+   "SEPP"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"problem details of a token request\"",
+  "digest": "f7e86fcd05855488e9d8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131772,7 +133526,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfSent \"registration of an SCP or SEPP\"",
-  "digest": "8d52583bdca2f5ad55b5",
+  "digest": "30adb9ddb26eabb6bc54",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -131879,6 +133633,86 @@
    [
     "29.510",
     "5.4.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.7"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
    ]
   ],
   "strength": "must",
@@ -131888,7 +133722,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"content of a request\"",
-  "digest": "70d5ee20f16170bdbf4f",
+  "digest": "28d8927f6a758495ba49",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132036,6 +133870,126 @@
    [
     "29.510",
     "5.5.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.1"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.4.1"
+   ],
+   [
+    "29.510",
+    "6.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.2"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
    ]
   ],
   "strength": "must",
@@ -132045,7 +133999,48 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"method and path\"",
-  "digest": "a36a677e743ea3c23925",
+  "digest": "e0290b2dc7f0c71aab0f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.requesterFeaturesAreTold": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"features of the requester\"",
+  "digest": "a2260832fdb20428c187",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.requiredNfmFeaturesAreSupported": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF",
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsFeature",
+  "digest": "46b78ec08c62a9480751",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132064,7 +134059,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.considersReuse",
-  "digest": "5fd864819204a134bc56",
+  "digest": "c78ec1a8e73355887d0c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132083,7 +134078,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.filtersItself",
-  "digest": "a264e7059ea9fe2d4bd0",
+  "digest": "4b580c7baf12323c0c66",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132105,7 +134100,61 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.verifiesCompleteProfile",
-  "digest": "de591a506776d91feb38",
+  "digest": "ff3aa4a4628dc52930f3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.roamingNrfProvidesNetworkClaims": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.providesClaim",
+  "digest": "c5a53dc3f6a330511627",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.routedRequestNamesTheProducerPlmn": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"target PLMN with subscription-based routing\"",
+  "digest": "7976601c6cefba12650f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.routedTokenRequestGoesStraight": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.routesTokenRequestDirectly",
+  "digest": "3b884818166ba091c0e9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132127,7 +134176,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.notifiesRouting",
-  "digest": "fe96bc39209f78c7648e",
+  "digest": "13ebb9869d47066b4e63",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132145,7 +134194,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.joinsLocalRouting",
-  "digest": "860afb5505fd36c7dc03",
+  "digest": "69c62b19458d61997c24",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132163,7 +134212,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"content of a routing notification\"",
-  "digest": "133cd1fb6a8c71d72d4e",
+  "digest": "7996b10063f58043bb1f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.samePageGivesTheSameItems": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"same page again\"",
+  "digest": "edb3a3b05b20bf7040d9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132182,7 +134249,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.sendsDiscovery",
-  "digest": "f52b46fc421f852260eb",
+  "digest": "0906f443d17a281206b9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132201,7 +134268,25 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.reusesResult",
-  "digest": "24a0df04d02b6f866b1c",
+  "digest": "3c03a81c4c4033286228",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.sameScopeMayBeLeftOut": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"scope as asked\"",
+  "digest": "e632f0bdd790d5ac2af0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132228,7 +134313,34 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.usesProcedures",
-  "digest": "d378bb33777839b721d3",
+  "digest": "848df373e38211af24aa",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.scopesHaveTheirForm": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.3"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer",
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"form of scopes\"",
+  "digest": "f7bb6fd9240e9c526d6f",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132246,7 +134358,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.givesUeInformation",
-  "digest": "ff07c92c45df0d8b07ea",
+  "digest": "0212072256044d6b9a29",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132272,7 +134384,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"services of an SCP\"",
-  "digest": "2f4769d89dde031ea792",
+  "digest": "a54bf1b7463c48a18236",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132290,7 +134402,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"offer of an SCP\"",
-  "digest": "a5c0be874a1d6ef9ae9f",
+  "digest": "775506cebbf954d4e0c2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132308,7 +134420,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.selectsForConsumer",
-  "digest": "ceb577b3c3d65994227f",
+  "digest": "507583b23a1b84af13bd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132326,7 +134438,89 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.isConfiguredWith",
-  "digest": "e4b17161196102e5d195",
+  "digest": "aed581e859c4838158fd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.scpRedirectionKeepsTheProducer": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SCP"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"redirection to another SCP\"",
+  "digest": "d7338eecb95ccc71957d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132354,7 +134548,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfInvoked \"status across PLMNs\"",
-  "digest": "6b1aa90d93161a6103b4",
+  "digest": "67a6a582739252aa8033",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132372,7 +134566,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"selection in the target domain\"",
-  "digest": "35b08d7fed3a95159a29",
+  "digest": "448db8e9f9cba01c08eb",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132391,7 +134585,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.appliesSelectionInfo",
-  "digest": "0cb2d9bc5309280828f5",
+  "digest": "abc05608d9bbc7c227e8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132410,7 +134604,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.appliesSelectionInfo",
-  "digest": "54fab4498f8af7636a27",
+  "digest": "e84392ea8d816a4c7602",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132428,7 +134622,43 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"more on the selection in the target domain\"",
-  "digest": "0958d5a0e245c8babc43",
+  "digest": "8560621c3fd18eede096",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.sentProfilesMayReferToSharedData": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.9"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"shared data in profiles sent\"",
+  "digest": "c0bb0248777fe06103cf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.sentProfilesNeedSharedDataRetrieval": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.9"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"shared data in profiles without the feature\"",
+  "digest": "7915721b68249af98a3a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132446,7 +134676,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.isConfiguredWith",
-  "digest": "20f89bbd04ff991561b9",
+  "digest": "3b6e6dc9f9a34a0e42aa",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132464,7 +134694,7 @@
    "operator"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.deploysServices",
-  "digest": "fb6a7fcd1abcd1cc64b0",
+  "digest": "7acfce073371e4c4a6f9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132482,7 +134712,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.keepsState",
-  "digest": "a7becfc102faf240d684",
+  "digest": "7ea307d2d2b804d9a21e",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132508,7 +134738,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.learnsTheSet",
-  "digest": "343d364c80c2fa5032d1",
+  "digest": "d60387848a922e472830",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132530,7 +134760,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.sharesContext",
-  "digest": "ecdf40041c13a9e82510",
+  "digest": "34f352958273bcbf4a11",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132549,7 +134779,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.readsSharedData",
-  "digest": "f589d9caaa1c8d4ee9af",
+  "digest": "65218ecc72d099ace5e0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132571,7 +134801,7 @@
    "OA&M"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.changesSharedDataAt",
-  "digest": "df9d84fbe46b857848c3",
+  "digest": "eb7475efd06fdbd20282",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132589,7 +134819,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.registersWithoutSharedData",
-  "digest": "5b8a02f37647dc461006",
+  "digest": "5604c1a78414c8eb80d8",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132613,7 +134843,7 @@
    "SEPP"
   ],
   "on": "FiveG.Nrf.NrfSent \"shared data without the feature\"",
-  "digest": "b0945f9b14c7939ee046",
+  "digest": "27d2ecd4755eb8b66489",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132655,7 +134885,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsSharedDataOperation",
-  "digest": "e36b6ccaeae4650e14ab",
+  "digest": "d988e63227944154781a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132673,7 +134903,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.suspends",
-  "digest": "2a79c78b6d34185984c0",
+  "digest": "549b806c5521372ca081",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.staticAuthorizationNeedsNoOAuth": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.authorizesWithOAuth",
+  "digest": "99c31bc5d866737d00dc",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132727,7 +134975,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"status from another NRF\"",
-  "digest": "c5bdae34d4690d595cf0",
+  "digest": "ecf763dc7679ed68742d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132745,7 +134993,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"subscription data for another PLMN\"",
-  "digest": "d659e2c99a630e35a7cf",
+  "digest": "ca19795a00a43307a62d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132763,7 +135011,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.checksAuthorization",
-  "digest": "293fcfe09b682a95c958",
+  "digest": "d82fe357fcd20d3351c5",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132781,7 +135029,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.prolongs",
-  "digest": "cc6207991fd9bd40f81c",
+  "digest": "f249c113fe7fc8b5e846",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132804,7 +135052,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"NFs of a subscription\"",
-  "digest": "ef62ec3f1a193699329d",
+  "digest": "5608120bea26b930ef66",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132836,7 +135084,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfSent \"URI of a subscription\"",
-  "digest": "e0c9e6cca1029e423df9",
+  "digest": "e1fd56d9e5f9b96e218d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -132971,6 +135219,86 @@
    [
     "29.510",
     "5.5.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.3"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.8"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
    ]
   ],
   "strength": "must",
@@ -132979,7 +135307,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"content of a success\"",
-  "digest": "8a18e9b0c1104deba49c",
+  "digest": "fbae57d91cb5c304dc0a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133127,6 +135455,78 @@
    [
     "29.510",
     "5.5.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.2.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.4.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.5.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.3"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.3.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.7.3.1"
+   ],
+   [
+    "29.510",
+    "6.1.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.4.3.2"
+   ],
+   [
+    "29.510",
+    "6.4.3.2.3.1"
    ]
   ],
   "strength": "must",
@@ -133135,7 +135535,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"status of a success\"",
-  "digest": "7f8c8dc6ad80fb76d182",
+  "digest": "7c17e3dd40fe0e169823",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133166,7 +135566,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.makesDiscoverable",
-  "digest": "31afed139eb656978748",
+  "digest": "c00f71d4232064fac2bf",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133184,7 +135584,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.isConfiguredWith",
-  "digest": "269ab92ad33cf0ef2a6a",
+  "digest": "a1637e6ce71b896de7c6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133202,7 +135602,61 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.authenticatesBy",
-  "digest": "69f5549c3de6b338b15c",
+  "digest": "13cf66e5a8f47dae0ca2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenAnswersAreNotCached": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"caching of a token answer\"",
+  "digest": "d5d3ec7ba6bfa1608efe",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenEndpointsAreSupported": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.supportsEndpoint",
+  "digest": "7d9b26613c080440e163",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenErrorMayBeExplained": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.5"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"explanation of a token error\"",
+  "digest": "cb532f5a22eea9c9c9d1",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133213,6 +135667,10 @@
    [
     "29.510",
     "5.4.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.3"
    ]
   ],
   "strength": "should",
@@ -133220,7 +135678,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"expiration of a token\"",
-  "digest": "f66f0a922287db55044a",
+  "digest": "3bdfa617082e7fbcd17b",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133231,6 +135689,14 @@
    [
     "29.510",
     "5.4.2.2.1"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.3"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.4"
    ]
   ],
   "strength": "must",
@@ -133238,7 +135704,83 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"form of a token\"",
-  "digest": "d3186f9dccc29531af66",
+  "digest": "90e704e97a93bec1ad34",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenIsObtainedFirst": {
+  "sources": [
+   [
+    "29.510",
+    "6.1.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.obtainsTokenFirst",
+  "digest": "ba9b3b7a11544fb0f486",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenParametersAreTrue": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"values of a token request\"",
+  "digest": "344ee61b9e0d3dbcf638",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenParametersHaveTheirCardinality": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.2.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"cardinality of a token request\"",
+  "digest": "32e1fb7cfb01df71faa3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.tokenParametersStayInTheirCase": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service consumer"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"parameters out of their case\"",
+  "digest": "ab570a218b8a078b04be",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133256,7 +135798,43 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"data of one NF type\"",
-  "digest": "5c19119c682b3558a418",
+  "digest": "af764ceeb24be07eb5ca",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.unallowedRequesterGets403": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"requester not allowed\"",
+  "digest": "cfe4998d4ac902d0bcca",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.unallowedRequesterShouldBeRefused": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.2"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NRF"
+  ],
+  "on": "FiveG.Nrf.NrfSent \"requester outside the authorization parameters\"",
+  "digest": "9a8c384813f74739f2c1",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133274,7 +135852,7 @@
    "SCP"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.servesOtherRequesters",
-  "digest": "97da9ec2cee65513858d",
+  "digest": "52e9b01b26ae7e9ea2fd",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133292,7 +135870,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.acceptsSubscription",
-  "digest": "fd7a81f8ad8ae804b438",
+  "digest": "656804c20326b07a3163",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133318,7 +135896,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"reduced profile\"",
-  "digest": "54f823a24811c1fd88e7",
+  "digest": "10ca92b34891a4e1ea91",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133341,7 +135919,25 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.storesAttribute",
-  "digest": "d57c5d5e38969748d8b7",
+  "digest": "b28fd8a9a7f7544533e3",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Nrf.unknownClaimsAreIgnored": {
+  "sources": [
+   [
+    "29.510",
+    "6.3.5.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service producer"
+  ],
+  "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.ignoresClaim",
+  "digest": "51a1a1ab8c8c8a5ecb74",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133352,6 +135948,10 @@
    [
     "29.510",
     "5.2.2.2.2"
+   ],
+   [
+    "29.510",
+    "6.1.3.3.3.2"
    ]
   ],
   "strength": "must",
@@ -133359,7 +135959,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"unknown shared data\"",
-  "digest": "04436acc8dd379fbbd81",
+  "digest": "4aa49e463eb8c4da570a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133377,7 +135977,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"resolution of the target network\"",
-  "digest": "e87a004d31e451404c5a",
+  "digest": "6cc5467ddba9c8416c99",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133407,7 +136007,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.handsOver",
-  "digest": "82a4f0450976b180ec79",
+  "digest": "058c82f447eb4e5ae6aa",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133425,7 +136025,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.registersSharedDataFirst",
-  "digest": "82611f127256a368a32d",
+  "digest": "85e4794c20711f6db2f3",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133443,7 +136043,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.bootstraps",
-  "digest": "374ffe5f99980ce18e6b",
+  "digest": "01ab703e2cd90ce16fec",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133481,7 +136081,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.asksAnotherNrf",
-  "digest": "de87ab80bb24ca8c5efd",
+  "digest": "bb4b524cb547368f1c9d",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133503,7 +136103,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.usesParameter",
-  "digest": "0365ca0903f79bcebc39",
+  "digest": "bfedcee4d768066a8a94",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133529,7 +136129,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"result of an update\"",
-  "digest": "d80e2fd4a4c6eb830d6d",
+  "digest": "256b7295b6aaa7c5713c",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133652,7 +136252,7 @@
    "NF service producer"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.changesStatus",
-  "digest": "0b69bc69dee12a1988cb",
+  "digest": "265af19858b112ea0fd6",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133667,6 +136267,14 @@
    [
     "29.510",
     "5.2.2.2.4"
+   ],
+   [
+    "29.510",
+    "6.1.3.6.2"
+   ],
+   [
+    "29.510",
+    "6.3.5.1"
    ]
   ],
   "strength": "must",
@@ -133674,7 +136282,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.treatsAsLowerCase",
-  "digest": "f7c47eb732fd2a7dd150",
+  "digest": "c18b2d003afd9114cb22",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133692,7 +136300,7 @@
    "NF service consumer"
   ],
   "on": "FiveG.Nrf.NrfSent \"suggested validity\"",
-  "digest": "469c7c7f5eadc5640cfe",
+  "digest": "c05adc6ac9629de31700",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133738,7 +136346,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfDecided FiveG.Nrf.NrfChoice.changesAttribute",
-  "digest": "f01906b13a3db83028aa",
+  "digest": "9754ffc6ee2217a80887",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -133756,7 +136364,7 @@
    "NRF"
   ],
   "on": "FiveG.Nrf.NrfSent \"whole profile in a notification\"",
-  "digest": "17b050f7ba8cd0cd250c",
+  "digest": "30159216e4c4225817c9",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -179291,6 +181899,10 @@
    [
     "29.500",
     "6.7.3"
+   ],
+   [
+    "29.510",
+    "6.3.3.2.1"
    ]
   ],
   "strength": "must",
@@ -179299,7 +181911,7 @@
    "NF service producer"
   ],
   "on": "FiveG.Sbi.About \"authorization\"",
-  "digest": "52803360fa1bd8db7650",
+  "digest": "f95e59b51eee3e6fe493",
   "proved": true,
   "unobservable": "",
   "watched": true,

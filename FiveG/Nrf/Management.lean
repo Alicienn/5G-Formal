@@ -64,7 +64,7 @@ def scpStatusStaysInThePlmn.watch : Watch scpStatusStaysInThePlmn where read := 
 
 /-- An operation that belongs to an optional feature is used only if both sides support this feature: the registration, the update and the removal of shared data with "Shared-Data-Registration"; their retrieval, and subscriptions to their changes with the notifications, with "Shared-Data-Retrieval"; the operations on SCP domain routing information with "SCPDRI". -/
 abbrev operationsNeedTheirFeature : Rule (NrfInvoked "feature of an operation") where
-  sources := [⟨"29.510", "5.2.1"⟩, ⟨"29.510", "5.2.2.1"⟩, ⟨"29.510", "5.2.2.2.1"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1"⟩, ⟨"29.510", "5.2.2.4.1"⟩, ⟨"29.510", "5.2.2.5.1"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.7.1"⟩, ⟨"29.510", "5.3.2.1"⟩]
+  sources := [⟨"29.510", "5.2.1"⟩, ⟨"29.510", "5.2.2.1"⟩, ⟨"29.510", "5.2.2.2.1"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1"⟩, ⟨"29.510", "5.2.2.4.1"⟩, ⟨"29.510", "5.2.2.5.1"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.7.1"⟩, ⟨"29.510", "5.3.2.1"⟩, ⟨"29.510", "6.1.9"⟩]
   strength := .must
   actors := ["NF service consumer", "SCP", "NRF"]
   applies x := x.isNot .featureSupported = true ∧ (x.op ∈ routingOps ++ [.putSharedData, .updateSharedData, .deregisterSharedData, .retrieveSharedData, .retrieveSharedDataList] ∨ x.op ∈ statusOps ∧ x.about = "shared data")
@@ -321,7 +321,7 @@ def identityIsUniqueInThePlmn.watch : Watch identityIsUniqueInThePlmn where read
 
 /-- The NRF handles a registration whose UUIDs have letters in upper case as if they were in lower case. -/
 abbrev upperCaseIsAccepted : Rule (NrfDecided .treatsAsLowerCase) where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "6.1.3.6.2"⟩, ⟨"29.510", "6.3.5.1"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.byNrf = true ∧ x.is .upperCaseUuid = true

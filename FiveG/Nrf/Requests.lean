@@ -8,7 +8,7 @@ open FiveG.Sbi
 
 /-- Each operation of the NRF is asked for with its own method on its own resource (`nrfRows`): a profile is registered or replaced with PUT, changed or confirmed with PATCH and removed with DELETE on the URI of the NF instance; shared data likewise on theirs; a subscription is created with POST on the collection, prolonged with PATCH and removed with DELETE on its own URI; lists, single profiles, shared data, discovery results, routing information and bootstrapping information are read with GET; tokens and keys are asked for with POST. The paths of the NFManagement and NFDiscovery services have their API names, `nnrf-nfm` and `nnrf-disc`; the endpoints for tokens, keys and bootstrapping stand directly after scheme and authority. A notification is a POST request. -/
 abbrev requestHasItsMethodAndPath : Rule (NrfSent "method and path") where
-  sources := [⟨"29.510", "5.1"⟩, ⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.2.3"⟩, ⟨"29.510", "5.3.2.2.6"⟩, ⟨"29.510", "5.3.2.3"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "5.5.2.2.1"⟩]
+  sources := [⟨"29.510", "5.1"⟩, ⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.2.3"⟩, ⟨"29.510", "5.3.2.2.6"⟩, ⟨"29.510", "5.3.2.3"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "5.5.2.2.1"⟩, ⟨"29.510", "6.1.3.1"⟩, ⟨"29.510", "6.1.3.2.2"⟩, ⟨"29.510", "6.1.3.3.2"⟩, ⟨"29.510", "6.1.3.4.2"⟩, ⟨"29.510", "6.1.3.5.2"⟩, ⟨"29.510", "6.1.3.6.2"⟩, ⟨"29.510", "6.1.3.7.2"⟩, ⟨"29.510", "6.1.3.2.3.1"⟩, ⟨"29.510", "6.1.3.2.3.2"⟩, ⟨"29.510", "6.1.3.3.3.1"⟩, ⟨"29.510", "6.1.3.3.3.2"⟩, ⟨"29.510", "6.1.3.3.3.3"⟩, ⟨"29.510", "6.1.3.3.3.4"⟩, ⟨"29.510", "6.1.3.4.3.1"⟩, ⟨"29.510", "6.1.3.5.3.1"⟩, ⟨"29.510", "6.1.3.5.3.2"⟩, ⟨"29.510", "6.1.3.6.3.1"⟩, ⟨"29.510", "6.1.3.6.3.2"⟩, ⟨"29.510", "6.1.3.6.3.3"⟩, ⟨"29.510", "6.1.3.6.3.4"⟩, ⟨"29.510", "6.1.3.7.3.1"⟩, ⟨"29.510", "6.1.5.2.2"⟩, ⟨"29.510", "6.3.2"⟩, ⟨"29.510", "6.3.4.1"⟩, ⟨"29.510", "6.3.4.2.2"⟩, ⟨"29.510", "6.3.4.3.2"⟩, ⟨"29.510", "6.4.1"⟩, ⟨"29.510", "6.4.3.1"⟩, ⟨"29.510", "6.4.3.2.2"⟩, ⟨"29.510", "6.4.3.2.3.1"⟩]
   strength := .must
   actors := ["NF service consumer", "SCP", "NRF"]
   applies x := x.isRequest = true ∧ x.intent ≠ none
@@ -31,15 +31,16 @@ def requestContent {a : String} (x : NrfSent a) : NrfOp → Bool
   | .subscribe => x.json.one "nfStatusNotificationUri" Json.isString
   | .subscribeRoutingInfo => x.json.one "callbackUri" Json.isString
   | .discover => !x.query.isEmpty
-  | .retrieveSharedDataList => x.query.any fun (n, v) => ["shared-data-ids", "sharedDataIdList"].contains n && v != ""
+  | .retrieveSharedDataList => x.sent.body.isEmpty && x.query.any fun (n, v) => ["shared-data-ids", "sharedDataIdList"].contains n && v != ""
   | .getToken => let f := formOf x.sent.body; f.contains ("grant_type", "client_credentials") && f.any (fun (n, v) => n == "nfInstanceId" && v != "") && f.any fun (n, v) => n == "scope" && v != ""
   | .retrieveKey => x.json.one "issuer" Json.isString && !(elementsAt x.json "headerParameters").isEmpty
-  | .deregister | .deregisterSharedData | .unsubscribe | .unsubscribeRoutingInfo => x.sent.body.isEmpty
+  | .deregister | .deregisterSharedData | .unsubscribe | .unsubscribeRoutingInfo | .listInstances | .checkCapabilities | .retrieveProfile | .retrieveSharedData => x.sent.body.isEmpty
+  | .bootstrap => x.sent.body.isEmpty && x.query.isEmpty
   | _ => true
 
-/-- What the body or the query of a request has. Registration or replacement of a profile: the NF instance, with the identity of the URI; of shared data: the shared data. Changes of a profile or of shared data: a list of operations, each to add, to remove or to replace. A heart-beat: the replacement of `nfStatus` by REGISTERED or UNDISCOVERABLE. The update of a subscription: a new `validityTime`, and no other change. Subscriptions: the callback URI. Discovery: the criteria, as query parameters. A list of shared data: the identities, in the query. A token: the grant type of client credentials, the NF instance and the scope. A key: the issuer of the token and the header parameters that identify the key. Removals: an empty body. -/
+/-- What the body or the query of a request has. Registration or replacement of a profile: the NF instance, with the identity of the URI; of shared data: the shared data. Changes of a profile or of shared data: a list of operations, each to add, to remove or to replace. A heart-beat: the replacement of `nfStatus` by REGISTERED or UNDISCOVERABLE. The update of a subscription: a new `validityTime`, and no other change. Subscriptions: the callback URI. Discovery: the criteria, as query parameters. A list of shared data: the identities, in the query. A token: the grant type of client credentials, the NF instance and the scope. A key: the issuer of the token and the header parameters that identify the key. Removals: an empty body. The GET of the list, of a profile, of shared data or of a set of shared data, the OPTIONS request and the removals have no body; the bootstrapping request has neither body nor query. -/
 abbrev requestHasItsContent : Rule (NrfSent "content of a request") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.5"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.4.2.3.1"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.5"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "6.1.3.2.3.1"⟩, ⟨"29.510", "6.1.3.2.3.2"⟩, ⟨"29.510", "6.1.3.3.3.1"⟩, ⟨"29.510", "6.1.3.3.3.2"⟩, ⟨"29.510", "6.1.3.3.3.3"⟩, ⟨"29.510", "6.1.3.3.3.4"⟩, ⟨"29.510", "6.1.3.4.3.1"⟩, ⟨"29.510", "6.1.3.5.3.1"⟩, ⟨"29.510", "6.1.3.5.3.2"⟩, ⟨"29.510", "6.1.3.6.3.1"⟩, ⟨"29.510", "6.1.3.6.3.2"⟩, ⟨"29.510", "6.1.3.6.3.3"⟩, ⟨"29.510", "6.1.3.6.3.4"⟩, ⟨"29.510", "6.1.3.7.3.1"⟩, ⟨"29.510", "6.1.5.2.2"⟩, ⟨"29.510", "6.3.4.2.2"⟩, ⟨"29.510", "6.3.4.3.2"⟩, ⟨"29.510", "6.3.5.2.2"⟩, ⟨"29.510", "6.3.5.2.7"⟩, ⟨"29.510", "6.4.3.2.3.1"⟩]
   strength := .must
   actors := ["NF service consumer", "SCP", "NRF"]
   applies x := x.isRequest = true ∧ x.op ≠ none
@@ -60,7 +61,7 @@ def uuidsIn {a : String} (x : NrfSent a) : List String :=
 
 /-- The identity that a consumer gives to its NF instance, or to shared data, in the URI of the registration is a UUID of version 4. -/
 abbrev identifiersAreUuids : Rule (NrfSent "identity of a new resource") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "6.1.3.6.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NRF"]
   applies x := x.asksFor [.putProfile, .putSharedData] = true
@@ -73,7 +74,7 @@ def identifiersAreUuids.watch : Watch identifiersAreUuids where read := nrfMessa
 
 /-- At a registration, the UUIDs in the URIs and in the contents of request and response are written with hexadecimal digits in lower case. -/
 abbrev identifiersAreInLowerCase : Rule (NrfSent "case of the identities") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "6.1.3.6.2"⟩]
   strength := .should
   actors := ["NF service consumer", "NRF"]
   applies x := x.opIn [.putProfile, .putSharedData] = true ∧ uuidsIn x ≠ []
@@ -104,7 +105,7 @@ def refersToSharedData (j : Json) : Bool := (namesIn j).any ["sharedProfileDataI
 
 /-- With the feature "Shared-Data-Registration", a profile that is registered or updated may have the identities of shared data in place of the data themselves. -/
 abbrev profileMayReferToSharedData : Rule (NrfSent "use of shared data") where
-  sources := [⟨"29.510", "5.2.1"⟩, ⟨"29.510", "5.2.2.1"⟩]
+  sources := [⟨"29.510", "5.2.1"⟩, ⟨"29.510", "5.2.2.1"⟩, ⟨"29.510", "6.1.9"⟩]
   strength := .may
   actors := ["NF service consumer", "SCP", "SEPP"]
   applies x := x.asksFor [.putProfile, .updateProfile] = true ∧ x.is .sharedRegistrationSupported = true
@@ -278,12 +279,12 @@ def conditionsMayBeOfTheseKinds.watch : Watch conditionsMayBeOfTheseKinds where 
 
 /-! ## Updates and heart-beats -/
 
-/-- A partial update of a profile, or of shared data, has the latest entity tag that the NRF gave for this resource in the If-Match header. -/
+/-- A partial update of a profile, of shared data or of a subscription has the latest entity tag that the NRF gave for this resource in the If-Match header. -/
 abbrev entityTagIsSentBack : Rule (NrfSent "precondition of an update") where
-  sources := [⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1D"⟩]
+  sources := [⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "6.1.2.2.5"⟩]
   strength := .should
   actors := ["NF service consumer"]
-  applies x := x.asksFor [.updateProfile, .updateSharedData] = true ∧ x.known "latest entity tag" ≠ []
+  applies x := x.asksFor [.updateProfile, .updateSharedData, .updateSubscription] = true ∧ x.known "latest entity tag" ≠ []
   demands x := ∃ t ∈ x.known "latest entity tag", x.header "if-match" = some t
   respected := { sent := nrfAsk .updateProfile "[{\"op\":\"replace\",\"path\":\"/capacity\",\"value\":50}]" (headers := [("if-match", "7")]) (facts := [.known "latest entity tag" "7"]) }
   broken := { sent := nrfAsk .updateProfile "[{\"op\":\"replace\",\"path\":\"/capacity\",\"value\":50}]" (facts := [.known "latest entity tag" "7"]) }
@@ -291,12 +292,12 @@ abbrev entityTagIsSentBack : Rule (NrfSent "precondition of an update") where
   broken_ok := by decide +kernel
 def entityTagIsSentBack.watch : Watch entityTagIsSentBack where read := nrfMessages "precondition of an update"
 
-/-- A heart-beat that changes no attribute of the profile has no If-Match header. -/
+/-- A heart-beat has no If-Match header: 5.2.2.3.2 says it of one that changes no attribute of the profile, 6.1.2.2.5 of every heart-beat. -/
 abbrev heartBeatHasNoPrecondition : Rule (NrfSent "precondition of a heart-beat") where
-  sources := [⟨"29.510", "5.2.2.3.2"⟩]
+  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "6.1.2.2.5"⟩]
   strength := .must
   actors := ["NF service consumer"]
-  applies x := x.asksFor [.heartBeat] = true ∧ x.is .nothingModified = true
+  applies x := x.asksFor [.heartBeat] = true
   demands x := x.header "if-match" = none
   respected := { sent := nrfAsk .heartBeat "[{\"op\":\"replace\",\"path\":\"/nfStatus\",\"value\":\"REGISTERED\"}]", told := [(.nothingModified, true)] }
   broken := { sent := nrfAsk .heartBeat "[{\"op\":\"replace\",\"path\":\"/nfStatus\",\"value\":\"REGISTERED\"}]" (headers := [("if-match", "7")]), told := [(.nothingModified, true)] }
