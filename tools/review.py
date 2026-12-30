@@ -26,7 +26,7 @@ ASK = """You check a formalization against its source. Read this whole file. You
 Each item below is one rule in Lean: `strength` says whether the text obliges (`must`, for shall), recommends (`should`) or allows (`may`), `actors` who is concerned, `applies` when it speaks, `demands` what it then asks for, recommends or allows. The two example situations that every rule needs are proved by Lean and left out here. Items are independent: two of them can be versions of the same rule. Some may be wrong.
 
 The file goes clause by clause. For each item, decide whether the clause above it really says this: same strength, same actors, same condition, same demand, same values, no stronger and no weaker. `watch` must find in a capture the situations that `applies` describes.
-Then compare each clause with all the items you accept, whatever clause they are under, and list every demand of the clause that none of them states. A clause that says when to do something may exclude, by this, doing it at another time or to something else: for each action that it ties to a condition, look for an item that objects when the action is done without it. If the text excludes this and no item objects, list it. Notes and examples ask for nothing.
+Then compare each clause with all the items you accept, whatever clause they are under, and list every demand of the clause that none of them states. A clause that says when to do something may exclude, by this, doing it at another time or to something else: for each action that it ties to a condition, look for an item that objects when the action is done without it. If the text excludes this and no item objects, list it. Examples, and notes in the running text, ask for nothing; a note inside a table that says shall, should or may does ask, like the table itself.
 
 Write your answers as JSON in `{answers}`:
 {{"items": {{"1": {{"match": true or false, "observable": true or false, "why": "one sentence"}}, ...}}, "missing": {{"<clause>": ["one sentence for each demand left out"], ...}}}}
@@ -106,6 +106,12 @@ def shown(ts, cid):
     return f"# TS {ts}, clause {cid}: {c['title']}\n\n" + "\n\n".join(map(spec.show, c["blocks"])) + ("\n\nFigures of the clause, to be opened: " + ", ".join(files) if files else "")
 
 
+def here(own, ts, c):
+    """The rule as it is read under this clause: of the clauses that it cites, only this one, and how many others. A general rule cites two hundred, and the list would come again under each of them."""
+    m = re.search(r"sources := \[([^\]]*)\]", own); n = m[1].count("⟨") if m else 0
+    return own if n < 2 else f'{own[:m.start()]}sources := [⟨"{ts}", "{c}"⟩ and {n - 1} more]{own[m.end():]}'
+
+
 def packet(ts, cids, why=None, ev=None):
     if not status.has_text(): raise verify.Fail("a reader needs the text of the specifications: see `Rebuild everything` in README.md")
     cids = [cids] if isinstance(cids, str) else list(dict.fromkeys(cids)); t = status.tree(ts)
@@ -123,7 +129,7 @@ def packet(ts, cids, why=None, ev=None):
         with ThreadPoolExecutor(4) as ex: traps = list(ex.map(lambda c: trap([e["own"] for e in by[c].values()], name=c), cids))
         for c, bad in zip(cids, traps):
             items = [(r, visible(e["own"]), e["digest"]) for r, e in by[c].items()] + [(None, bad, None)]; random.shuffle(items); body.append(shown(ts, c))
-            for r, own, d in items: n = str(len(key["items"]) + 1); key["items"][n] = [r, d, c]; body.append(f"## Item {n}, for clause {c}\n\n```lean\n{own}\n```")
+            for r, own, d in items: n = str(len(key["items"]) + 1); key["items"][n] = [r, d, c]; body.append(f"## Item {n}, for clause {c}\n\n```lean\n{here(own, ts, c)}\n```")
     DIR.mkdir(parents=True, exist_ok=True); KEYS.mkdir(parents=True, exist_ok=True); (DIR / f"{pid}.md").write_text("\n\n".join(body) + "\n", encoding="utf-8", newline="\n"); status.save(KEYS / f"{pid}.json", key)
     return pid
 
