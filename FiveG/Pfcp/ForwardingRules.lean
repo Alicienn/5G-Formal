@@ -11,15 +11,15 @@ open FiveG.NrRlc (Octets octets)
 /-- For the flags of the Apply Action with parameters: the octet and bit of the flag, and the type of the parameters in the FAR: FORW and Forwarding Parameters, DUPL and Duplicating Parameters, DFRT and Redundant Transmission Forwarding Parameters, FSSM and MBS Multicast Parameters, MBSU and MBS Unicast Parameters. -/
 def actionParameters : List (Nat × Nat × Nat) := [(1, 2, 4), (1, 5, 5), (1, 8, 270), (2, 4, 301), (2, 5, 302)]
 
-/-- A FAR that asks to forward, to duplicate, to duplicate for redundant transmission, or to forward MBS session data by multicast or unicast transport has the parameters for it: the Forwarding, Duplicating or Redundant Transmission Forwarding Parameters, the MBS Multicast or Unicast Parameters. When it asks to eliminate redundant packets, the PDRs that name it have the Redundant Transmission Detection Parameters. -/
+/-- A FAR that asks to forward, to duplicate, to duplicate for redundant transmission, or to forward MBS session data by multicast or unicast transport has the parameters for it: the Forwarding, Duplicating or Redundant Transmission Forwarding Parameters, the MBS Multicast or Unicast Parameters. -/
 abbrev actionsHaveTheirParameters : Rule (RuleAsked 3) where
   sources := [⟨"29.244", "5.2.3.1"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies _ := True
-  demands x := (actionParameters.all fun t => !(x.given.rule.first 44).any (bitOf · t.1 t.2.1) || x.given.rule.has t.2.2) = true ∧ ((x.given.rule.first 44).any (bitOf · 2 1) = true → ∀ p ∈ x.given.session, p.kind = 1 → (p.elements.contents 108).any (number · == x.given.id) = true → (detection x.given.session p).has 255 = true)
-  respected := ⟨{ sent := [(44, [2, 1]), (4, ie 42 [1])], rule := [(44, [2, 1]), (4, ie 42 [1])], session := [⟨1, 1, [(2, ie 20 [0] ++ group 255 [ie 21 [1, 0, 0, 0, 9, 10, 0, 1, 2]]), (108, [0, 0, 0, 1])]⟩], id := 1 }⟩
-  broken := ⟨{ sent := [(44, [2, 1]), (4, ie 42 [1])], rule := [(44, [2, 1]), (4, ie 42 [1])], session := [⟨1, 1, [(2, ie 20 [0]), (108, [0, 0, 0, 1])]⟩], id := 1 }⟩
+  demands x := (actionParameters.all fun t => !(x.given.rule.first 44).any (bitOf · t.1 t.2.1) || x.given.rule.has t.2.2) = true
+  respected := ⟨{ sent := [(44, [2, 0]), (4, ie 42 [0])], rule := [(44, [2, 0]), (4, ie 42 [0])] }⟩
+  broken := ⟨{ sent := [(44, [16, 0])], rule := [(44, [16, 0])] }⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def actionsHaveTheirParameters.watch : Watch actionsHaveTheirParameters where read := observe (rulesAsked 3)
@@ -202,15 +202,13 @@ abbrev firstPacketIsNotified : Rule DownlinkArrival where
   broken_ok := by decide +kernel
 def firstPacketIsNotified.watch : Watch firstPacketIsNotified where read := observe downlinkArrivals
 
-/-- A Downlink Data Report that a UP function sends. `reported`: the PDR IDs in it; `own`: those of the session. `sizeAsked`: a BAR of the session has RDSI set to 1 in the MT-EDT or MT-SDT Control Information. `size`: the report has the DL Data Packets Size, by itself or in a Downlink Data Service Information. `sizePerFlow`: the one that asks is the MT-SDT Control Information. `services`: the Downlink Data Service Information of the report.
-From: 29.244 5.2.3.1, 29.244 5.2.4.1, 29.244 7.5.8.2 -/
+/-- A Downlink Data Report that a UP function sends. `reported`: the PDR IDs in it; `own`: those of the session. `sizeAsked`: a BAR of the session has RDSI set to 1 in the MT-EDT or MT-SDT Control Information. `size`: the report has the DL Data Packets Size, by itself or in a Downlink Data Service Information.
+From: 29.244 5.2.3.1, 29.244 5.2.4.1 -/
 structure DownlinkReported where
   reported : List Nat
   own : List Nat
   sizeAsked : Bool := false
   size : Bool := false
-  sizePerFlow : Bool := false
-  services : List Octets := []
 deriving DecidableEq
 def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens with
   | .passes m _ => if !(m.message.is .sessionReportRequest) || !m.message.all.bit 39 1 then [] else
@@ -218,8 +216,7 @@ def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens w
       let r := m.message.all.inside 83
       { reported := (r.contents 56).map number, own := (pdrsIn c.rules).map (·.id)
         sizeAsked := c.rules.any fun b => b.kind == 85 && (b.elements.bit 249 1 || b.elements.bit 347 1)
-        size := r.has 250 || (r.contents 45).any (bitOf · 1 3)
-        sizePerFlow := c.rules.any fun b => b.kind == 85 && b.elements.bit 347 1, services := r.contents 45 }
+        size := r.has 250 || (r.contents 45).any (bitOf · 1 3) }
   | _ => []
 
 /-- The PFCP Session Report Request about a downlink packet has a Downlink Data Report that identifies the PDRs for which such packets were received. -/
@@ -235,31 +232,58 @@ abbrev downlinkReportNamesItsPdrs : Rule DownlinkReported where
   broken_ok := by decide +kernel
 def downlinkReportNamesItsPdrs.watch : Watch downlinkReportNamesItsPdrs where read := observe downlinkReported
 
-/-- When the BAR has an MT-EDT Control Information, or an MT-SDT Control Information, that asks for it, the UP function reports the sum of the DL Data Packets Size in its Downlink Data Report. For MT-SDT it reports one sum for each QoS flow: each Downlink Data Service Information has the QFI and the size for it. -/
+/-- When the BAR has an MT-EDT Control Information, or an MT-SDT Control Information, that asks for it, the UP function reports the sum of the DL Data Packets Size in its Downlink Data Report. -/
 abbrev packetSizesAreReported : Rule DownlinkReported where
-  sources := [⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "7.5.8.2"⟩]
+  sources := [⟨"29.244", "5.2.4.1"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.sizeAsked = true
-  demands x := x.size = true ∧ (x.sizePerFlow = true → x.services ≠ [] ∧ x.services.all (fun o => bitOf o 1 2 && bitOf o 1 3) = true)
-  respected := { reported := [2], own := [1, 2], sizeAsked := true, size := true, sizePerFlow := true, services := [[6, 5, 4, 0]] }
-  broken := { reported := [2], own := [1, 2], sizeAsked := true, size := true, sizePerFlow := true, services := [[4, 4, 0]] }
+  demands x := x.size = true
+  respected := { reported := [2], own := [1, 2], sizeAsked := true, size := true }
+  broken := { reported := [2], own := [1, 2], sizeAsked := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def packetSizesAreReported.watch : Watch packetSizesAreReported where read := observe downlinkReported
 
+/-- The Downlink Data Service Information in a Downlink Data Report. `reported`: the PDR IDs of the report. `services`: each Downlink Data Service Information. `sizePerFlow`: a BAR of the session has RDSI set to 1 in the MT-SDT Control Information.
+From: 29.244 7.5.8.2 -/
+structure ServiceInformationReported where
+  reported : List Nat
+  services : List Octets := []
+  sizePerFlow : Bool := false
+deriving DecidableEq
+def serviceInformationReported (s : PfcpStep) : List ServiceInformationReported := match s.happens with
+  | .passes m _ => if !(m.message.is .sessionReportRequest) || !m.message.all.bit 39 1 then [] else
+    (s.before.contentFor m).toList.map fun c =>
+      let r := m.message.all.inside 83
+      { reported := (r.contents 56).map number, services := r.contents 45, sizePerFlow := c.rules.any fun b => b.kind == 85 && b.elements.bit 347 1 }
+  | _ => []
+
+/-- When the MT-SDT Control Information of the BAR asks for it, the UPF reports the sum of the DL Data Packets Size for each QoS flow: each Downlink Data Service Information has the QFI and the size for it. -/
+abbrev sizesAreReportedForEachFlow : Rule ServiceInformationReported where
+  sources := [⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "7.5.8.2"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := x.sizePerFlow = true
+  demands x := x.services ≠ [] ∧ x.services.all (fun o => bitOf o 1 2 && bitOf o 1 3) = true
+  respected := { reported := [2], services := [[6, 5, 4, 0]], sizePerFlow := true }
+  broken := { reported := [2], services := [[4, 4, 0]], sizePerFlow := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sizesAreReportedForEachFlow.watch : Watch sizesAreReportedForEachFlow where read := observe serviceInformationReported
+
 /-- A Downlink Data Report with Downlink Data Service Information has as many of them as PDR IDs. -/
-abbrev oneServiceInformationForEachPdr : Rule DownlinkReported where
+abbrev oneServiceInformationForEachPdr : Rule ServiceInformationReported where
   sources := [⟨"29.244", "7.5.8.2"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.services ≠ []
   demands x := x.services.length = x.reported.length
-  respected := { reported := [2, 3], own := [1, 2, 3], services := [[2, 5], [2, 6]] }
-  broken := { reported := [2, 3], own := [1, 2, 3], services := [[2, 5]] }
+  respected := { reported := [2, 3], services := [[2, 5], [2, 6]] }
+  broken := { reported := [2, 3], services := [[2, 5]] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def oneServiceInformationForEachPdr.watch : Watch oneServiceInformationForEachPdr where read := observe downlinkReported
+def oneServiceInformationForEachPdr.watch : Watch oneServiceInformationForEachPdr where read := observe serviceInformationReported
 
 /-- With several PDR IDs in a Downlink Data Report, the Downlink Data Service Information of each is at the same place in the order as its PDR ID. -/
 abbrev serviceInformationFollowsItsPdr : Rule (Handling [.ordersTheServiceInformation]) where
@@ -919,5 +943,33 @@ abbrev failedRulesAreFound : Rule (Handling [.findsTheFailedRules]) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def failedRulesAreFound.watch : Watch failedRulesAreFound where read := observe (handlings [.findsTheFailedRules])
+
+/-! ## The PDRs of a FAR that eliminates redundant packets -/
+
+/-- A FAR that a request creates or updates, with the PDRs that name it. `action`: its Apply Action. `detections`: what each of these PDRs detects, with what its Traffic Endpoints say.
+From: 29.244 5.2.3.1 -/
+structure FarWithItsPdrs where
+  action : Octets
+  detections : List Elements
+deriving DecidableEq
+def farsWithTheirPdrs (s : PfcpStep) : List FarWithItsPdrs := match s.happens with
+  | .passes m _ => match rulesGiven 3 s with
+    | [] => []
+    | g :: _ => ((rulesBy (·.create) m.message.all ++ rulesBy (·.update) m.message.all).filter (·.kind == 3)).filterMap fun r => (ruleWith g.session 3 r.id).map fun far =>
+        { action := (far.elements.first 44).getD [], detections := ((pdrsIn g.session).filter fun p => (p.elements.contents 108).any (number · == r.id)).map (detection g.session) }
+  | _ => []
+
+/-- When a FAR asks to eliminate redundant packets, the PDRs that name it have the Redundant Transmission Detection Parameters. -/
+abbrev eliminationHasItsDetection : Rule FarWithItsPdrs where
+  sources := [⟨"29.244", "5.2.3.1"⟩]
+  strength := .must
+  actors := ["CP function", "SMF"]
+  applies x := bitOf x.action 2 1 = true
+  demands x := x.detections.all (·.has 255) = true
+  respected := ⟨[2, 1], [ie 20 [0] ++ group 255 [ie 21 [1, 0, 0, 0, 9, 10, 0, 1, 2]] |> elementsOf]⟩
+  broken := ⟨[2, 1], [elementsOf (ie 20 [0])]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def eliminationHasItsDetection.watch : Watch eliminationHasItsDetection where read := observe farsWithTheirPdrs
 
 end FiveG.Pfcp

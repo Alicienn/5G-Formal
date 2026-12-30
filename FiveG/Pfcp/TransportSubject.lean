@@ -4,15 +4,17 @@ import FiveG.Pfcp.RulePairs
 /-! The transport of PFCP (29.244 4) held together, with the pairs that no example settles. -/
 namespace FiveG.Pfcp
 
+def tells (node : String) (a : TransportAct) (n : Nat) : Event := FiveG.Gtpu.say n (n * 1000) node a
+
 /-- An SMF and a UPF say what carries their packets; the SMF sets up a session and gives its address, asks for a change from the same port, and gives another address; between two other functions the operator does without Ethernet. -/
 def transportScenario : List Event := course (pair "smf" "upf" .n4 1 ++ [
-  does "smf" (.supports .ipv4 true), does "smf" (.supports .ipv6 true), does "upf" (.supports .userPlaneIpv4 true), does "upf" (.supports .userPlaneIpv6 true),
-  does "smf" (.usesStack { layers := [.pfcp, .udp, .ip] }), does "upf" (.usesStack { userPlane := true, layers := [.gtpu, .udp, .ip] }), does "upf" (.usesStack { layers := [.pfcp, .udp, .ip], ethernet := false, otherLayer2 := true }),
-  establish 1 7 [pdr 1 9 [fromSide 0, chosenAs 1] [farId 1], far 1 2 [group 4 [towards 1]]], does "smf" (.selectsItsAddress false [10, 0, 0, 1] (some [10, 0, 0, 1])),
-  does "smf" (.sendsBetween { source := askedFrom, target := askedAt, own := [[10, 0, 0, 1]], peer := [[10, 0, 0, 2]], ports := [40000] }), established 1 7 9,
-  does "upf" (.sendsBetween { source := askedAt, target := askedFrom, own := [[10, 0, 0, 2], [10, 0, 0, 9]], peer := [[10, 0, 0, 1]], ports := [8805], answers := [askedFrom, askedAt] }),
-  modify 2 9 [ie 57 [2, 0, 0, 0, 0, 0, 0, 0, 7, 10, 0, 0, 3]], does "smf" (.selectsItsAddress true [10, 0, 0, 3] (some [10, 0, 0, 3])),
-  does "smf" (.sendsBetween { source := askedFrom, target := ⟨[10, 0, 0, 9], 8805⟩, own := [[10, 0, 0, 1], [10, 0, 0, 3]], peer := [[10, 0, 0, 2], [10, 0, 0, 9]], ports := [40000], expectedAt := some [10, 0, 0, 9] }), modified 2 7])
+  does "smf" (.supports .pfcpOverIpv4 true), does "smf" (.supports .pfcpOverIpv6 true), does "upf" (.supports .userPlaneIpv4 true), does "upf" (.supports .userPlaneIpv6 true),
+  tells "smf" (.usesStack { layers := [.pfcp, .udp, .ip] }), tells "upf" (.usesStack { userPlane := true, layers := [.gtpu, .udp, .ip] }), tells "upf" (.usesStack { layers := [.pfcp, .udp, .ip], ethernet := false, otherLayer2 := true }),
+  establish 1 7 [pdr 1 9 [fromSide 0, chosenAs 1] [farId 1], far 1 2 [group 4 [towards 1]]], tells "smf" (.selectsItsAddress false [10, 0, 0, 1] (some [10, 0, 0, 1])),
+  tells "smf" (.sendsBetween { source := askedFrom, target := askedAt, own := [[10, 0, 0, 1]], peer := [[10, 0, 0, 2]], ports := [40000] }), established 1 7 9,
+  tells "upf" (.sendsBetween { source := askedAt, target := askedFrom, own := [[10, 0, 0, 2], [10, 0, 0, 9]], peer := [[10, 0, 0, 1]], ports := [8805], answers := [askedFrom, askedAt] }),
+  modify 2 9 [ie 57 [2, 0, 0, 0, 0, 0, 0, 0, 7, 10, 0, 0, 3]], tells "smf" (.selectsItsAddress true [10, 0, 0, 3] (some [10, 0, 0, 3])),
+  tells "smf" (.sendsBetween { source := askedFrom, target := ⟨[10, 0, 0, 9], 8805⟩, own := [[10, 0, 0, 1], [10, 0, 0, 3]], peer := [[10, 0, 0, 2], [10, 0, 0, 9]], ports := [40000], expectedAt := some [10, 0, 0, 9] }), modified 2 7])
 
 def transportSubject : Subject where
   title := "PFCP: protocols, addresses and ports"

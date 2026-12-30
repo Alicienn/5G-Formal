@@ -73,7 +73,7 @@ def GoalSeen.epc {goals : List RuleGoal} (x : GoalSeen goals) : Bool := x.on.any
 
 /-! ## Rules that a request brings -/
 
-/-- A rule that a message creates or updates. `carrier`: the kind of this message, also a PFCP Session Report Response for a BAR. `created`: it is new. `on`: the reference points. `up`: the features that the UP function announced; `none`: not known. `sent`: the elements that the message gives for it; `rule`: all those that it has then. `session`: the rules of the session after the message. `id`: the ID of the rule, which is in none of the lists of elements.
+/-- A rule that a message creates or updates. `carrier`: the kind of this message, also a PFCP Session Report Response for a BAR. `created`: it is new. `on`: the reference points. `up`: the features that the UP function announced; `none`: not known. `sent`: the elements that the message gives for it; `rule`: all those that it has then. `session`: the rules of the session after the message.
 From: 29.244 5.2.1 -/
 structure RuleGiven where
   carrier : MessageKind := .sessionEstablishmentRequest
@@ -83,7 +83,6 @@ structure RuleGiven where
   sent : Elements
   rule : Elements
   session : List SessionRule := []
-  id : Nat := 0
 deriving DecidableEq
 /-- A PDR without what its Traffic Endpoints say. -/
 def RuleGiven.pdi (x : RuleGiven) : Elements := x.rule.inside 2
@@ -96,8 +95,8 @@ def rulesGiven (kind : Nat) (s : PfcpStep) : List RuleGiven := match s.happens w
   | .passes m _ =>
     if m.message.is .sessionReportResponse then
       if kind != 85 then [] else ((m.message.all).contents 12).map fun o =>
-        let all := elementsOf o; let l := all.filter (·.1 != 88)
-        ⟨.sessionReportResponse, false, s.before.interfaces m.source m.target, s.before.featuresOf .up m.source m.target, l, l, [], number ((all.first 88).getD [])⟩
+        let l := (elementsOf o).filter (·.1 != 88)
+        ⟨.sessionReportResponse, false, s.before.interfaces m.source m.target, s.before.featuresOf .up m.source m.target, l, l, []⟩
     else if !isRequest m.message then [] else
       let l := m.message.all
       let first := m.message.is .sessionEstablishmentRequest
@@ -108,8 +107,8 @@ def rulesGiven (kind : Nat) (s : PfcpStep) : List RuleGiven := match s.happens w
         let on := s.before.interfaces m.source m.target
         let up := s.before.featuresOf .up m.source m.target
         let which : MessageKind := if first then .sessionEstablishmentRequest else .sessionModificationRequest
-        created.map (fun r => ⟨which, true, on, up, r.elements, r.elements, after, r.id⟩)
-          ++ changed.filterMap fun r => (ruleWith after kind r.id).map fun a => ⟨which, false, on, up, r.elements, a.elements, after, r.id⟩
+        created.map (fun r => ⟨which, true, on, up, r.elements, r.elements, after⟩)
+          ++ changed.filterMap fun r => (ruleWith after kind r.id).map fun a => ⟨which, false, on, up, r.elements, a.elements, after⟩
   | _ => []
 
 /-- A rule of one kind that a message creates or updates. `kind`: the IE type that creates it.

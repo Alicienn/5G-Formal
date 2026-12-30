@@ -452,8 +452,8 @@ abbrev endpointNeedsTheOptimization : Rule (RuleAsked 127) where
   actors := ["CP function", "SMF"]
   applies x := x.given.created = true
   demands x := x.given.supports .pdiOptimization = true
-  respected := ⟨{ up := some [0, 2], sent := [(21, [5, 1])], rule := [(21, [5, 1])], id := 4 }⟩
-  broken := ⟨{ up := some [0, 0], sent := [(21, [5, 1])], rule := [(21, [5, 1])], id := 4 }⟩
+  respected := ⟨{ up := some [0, 2], sent := [(21, [5, 1])], rule := [(21, [5, 1])] }⟩
+  broken := ⟨{ up := some [0, 0], sent := [(21, [5, 1])], rule := [(21, [5, 1])] }⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def endpointNeedsTheOptimization.watch : Watch endpointNeedsTheOptimization where read := observe (rulesAsked 127)
