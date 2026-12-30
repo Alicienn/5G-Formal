@@ -245,3 +245,21 @@ The author, on Opus 5.6 from the first answer to the last: **$10.92**, 27 minute
 - What the readings taught is in `docs/writing.md`, 31 to 34.
 
 This repair made 281 rules lapse at first, because it changed the state that all the rules of PFCP share. The same author moved what one rule needs out of it, for **$2.78** more: 628 readings hold again instead of 37, and 20 rules lapse, 13 because they were corrected, two for a source added, five from before. `docs/writing.md`, 35, says how to avoid it.
+
+## Readings of 31 December: the elements of N4 and the repaired tunnels
+
+Three readers on Opus 5.5, one packet each.
+
+| Part | Clauses | Without remark | Cost |
+|---|---|---|---|
+| 23.501 5.8, after its repair | 49 | 40 | $4.90 |
+| 29.244 8.1 to 8.2.101 | 102 | 78 | $7.16 |
+| 29.244 8.2.102 to 8.2.282 | 176 | 169 | $3.25 |
+
+They refused 10 rules and list 42 missing demands in 40 clauses. Many of these demands are the same one: a field whose flag is not set must be absent, and the layout leaves the extra octets without a word. The first repair should look at this once for all the elements, against what the text says of octets that are present only if specified.
+
+In 23.501 5.8.2.13.1, "the lowest precedence value" is a trap: in 29.244 8.2.11 the lowest value has the highest precedence, so the rule for unknown destinations, read to the letter, would take all the traffic.
+
+Two refusals (8.2.118 and 8.2.263) come from our instruction to readers, which said that notes ask for nothing. A note inside a table is part of the table. The instruction now says so, and another reader must take these two clauses.
+
+A packet now shows, for a rule that cites many clauses, only the clause that it is read under and the number of the others. The rules of the first packet of clause 8 went from 2.1 MB to 0.18 MB.

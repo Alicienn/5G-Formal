@@ -4,8 +4,8 @@
   "proved": 8444,
   "seen": 230,
   "contradicted": 10,
-  "reader": 2243,
-  "confirmed": 101
+  "reader": 2399,
+  "confirmed": 108
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -5410,8 +5410,8 @@
    "status": "in progress",
    "clauses": 445,
    "todo": 393,
-   "written": 49,
-   "checked": 3,
+   "written": 9,
+   "checked": 43,
    "confirmed": 0,
    "out": 0,
    "words": 463433,
@@ -5591,18 +5591,13 @@
       ]
      ],
      [
-      "When the request is for IPv4 or IPv6 and the DNN supports that version, the SMF selects the requested PDU Session Type; no item states it.",
-      "In home routed roaming the V-SMF forwards the requested PDU Session Type to the H-SMF without interpreting it and returns the type the H-SMF selected; no item states it.",
-      "When the address is obtained from the UPF, the SMF provides the UPF with the information needed to derive it (e.g. the network instance); no item states it.",
-      "The SMF instructs the PSA UPF (or a UPF with N6 for an external server) to forward DHCP packets between UE, SMF and external server over the user plane; no item states it.",
-      "If the static address/prefix is stored in the UDM, the SMF retrieves it from the UDM during establishment, otherwise from the DHCP/DN-AAA server; no item states it.",
-      "The IP address/prefix is released by the SMF at PDU Session release, and the UPF treats addresses it allocated in an N4 session as released when that N4 session is released; no item states it.",
-      "A given IP address pool is controlled by a single entity (SMF, UPF or external server); no item objects when two entities allocate from the same pool."
+      "When the SMF releases the PDU Session because the static address/prefix in the subscription changed, it includes a cause value indicating that re-establishment is requested.",
+      "The DNS server information the UPF provides corresponds to the target network instance."
      ]
     ],
     [
      "5.8.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.receivedRulesComeFirst",
@@ -5625,7 +5620,7 @@
     ],
     [
      "5.8.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.advertisedPrefixIsTheUes",
@@ -5668,9 +5663,7 @@
        "checked"
       ]
      ],
-     [
-      "With the Control Plane CIoT 5GS Optimisation the RS/RA/NS/NA messages go between SMF and UE via the AMF after establishment, otherwise via the UPF; no item states the path."
-     ]
+     []
     ],
     [
      "5.8.2.2.4",
@@ -5706,37 +5699,31 @@
       ]
      ],
      [
-      "Depending on configuration, the SMF may obtain the delegated prefix from a local pool, from the PSA UPF or from the external DN; no item states this permission.",
-      "The delegation pool excludes the prefix allocated at establishment; no item objects when the SMF delegates that /64 as an ordinary prefix.",
-      "The /64 default prefix is allocated from the shorter network prefix when one is assigned; no item states it.",
-      "The UE uses DHCPv6 prefix delegation only after completing stateless autoconfiguration; no item objects to a Solicit sent before that.",
-      "The DHCPv6 Reply carries one or more IA_PD prefixes for every IA_PD option the UE sent; no item demands it."
+      "Depending on configuration, the SMF may obtain the shorter prefix from a locally provisioned pool, the PSA UPF or the external DN."
      ]
     ],
     [
      "5.8.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.fteidIsAskedOfTheUpFunction",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.UserPlane.smfAsksForTunnelInfo",
        "checked"
       ]
      ],
-     [
-      "CN Tunnel Info allocation and release is performed by the UPF; no item objects when the SMF allocates CN Tunnel Info itself."
-     ]
+     []
     ],
     [
      "5.8.2.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.fteidIsAskedOfTheUpFunction",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.removalFreesTheAllocation",
@@ -5744,7 +5731,7 @@
       ],
       [
        "FiveG.Pfcp.whatWasAllocatedIsReturned",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.UserPlane.smfAsksForTunnelInfo",
@@ -5755,14 +5742,11 @@
        "checked"
       ]
      ],
-     [
-      "In response to the allocation request the UPF provides the CN Tunnel Info to the SMF; no item demands it.",
-      "When the N4 Session is released the UPF releases the associated CN Tunnel Info; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.matchedPacketIsTreated",
@@ -5773,9 +5757,7 @@
        "checked"
       ]
      ],
-     [
-      "The SMF instructs the UPF how to detect user traffic belonging to a PDR; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.4.2",
@@ -5787,7 +5769,7 @@
       ],
       [
        "FiveG.Pfcp.pdrMayHave",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.UserPlane.rulesSayWhatToDetectAndDo",
@@ -5798,11 +5780,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For an Ethernet PDU Session the detection information is CN tunnel info, network instance, QFI and an Ethernet Packet Filter Set (and IP Packet Filter Set, Application Identifier or FQDN filter belong to IP sessions); no item ties the filter kind to the session type."
+     ]
     ],
     [
      "5.8.2.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.farTowardsTheCpFunction",
@@ -5817,13 +5801,11 @@
        "checked"
       ]
      ],
-     [
-      "For traffic detected by a PDR the SMF provides a FAR with forwarding operation and forwarding target information; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.dataMayBeForwarded",
@@ -5834,7 +5816,7 @@
     ],
     [
      "5.8.2.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.framesDoNotGoBack",
@@ -5865,11 +5847,7 @@
        "checked"
       ]
      ],
-     [
-      "When instructed, the UPF learns MAC addresses from the source MAC of DL traffic on N6 and of UL traffic on each PDU Session; no item states it.",
-      "The UPF forwards known-destination DL unicast on the PDU Session whose UL used that source MAC, and UL unicast on the port where the MAC was learned; no item states it.",
-      "A MAC address is no longer associated with a session after it has not been seen as source for a pre-defined time or is seen under another interface; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.6.1",
@@ -5888,7 +5866,7 @@
     ],
     [
      "5.8.2.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.smfHandlesUsageReporting",
@@ -5911,10 +5889,7 @@
        "checked"
       ]
      ],
-     [
-      "The SMF shall keep the mapping between each Monitoring key or Charging key (and Sponsor Identity) and its URR; no item demands it.",
-      "Each URR for usage monitoring or charging is associated with the PDR(s) whose traffic is to be accounted under it; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.6.3",
@@ -5933,7 +5908,7 @@
     ],
     [
      "5.8.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.flowRulesHaveTheirRates",
@@ -5960,13 +5935,11 @@
        "checked"
       ]
      ],
-     [
-      "The transport level marking value is determined from the 5QI, the Priority Level if signalled and optionally the ARP priority level; no item states this basis."
-     ]
+     []
     ],
     [
      "5.8.2.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.identifiersAreConfigured",
@@ -5989,7 +5962,7 @@
     ],
     [
      "5.8.2.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.pccRulesReachTheUpf",
@@ -6004,7 +5977,7 @@
     ],
     [
      "5.8.2.8.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.redirectDestinationIsGiven",
@@ -6023,7 +5996,7 @@
     ],
     [
      "5.8.2.8.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.lostApplicationIsReported",
@@ -6054,15 +6027,11 @@
        "checked"
       ]
      ],
-     [
-      "When the caching timer expires and no active PCC rule refers to the application identifier, the SMF tells the UPF to remove those PFDs; no item states it.",
-      "When a PDR needs PFDs and none are cached, the SMF retrieves them from the NEF (PFDF); no item states it.",
-      "PFDs from the NEF override pre-configured ones, which are used only once all NEF PFDs for the application are removed; no item objects when the SMF gives pre-configured PFDs while NEF PFDs exist."
-     ]
+     []
     ],
     [
      "5.8.2.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.endMarkersAreAskedWithTheNewFteid",
@@ -6089,7 +6058,7 @@
     ],
     [
      "5.8.2.9.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.endMarkerGoesAfterTheSwitch",
@@ -6120,15 +6089,11 @@
        "checked"
       ]
      ],
-     [
-      "After the path switch the SMF constructs the end marker packets and sends them to the UPF (or PSA UPF); no item states it.",
-      "The UPF forwards the SMF-built end markers to the source NG-RAN, and the PSA UPF to the source UPF; no item states it.",
-      "The UPF answers the path switch with an N4 Session Modification Response acknowledging success; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.bufferedPacketsMoveToTheNewUpf",
@@ -6151,11 +6116,7 @@
        "checked"
       ]
      ],
-     [
-      "Tunnels between UPFs of a PDU Session remain established when the UE enters CM-IDLE; no item objects to releasing them then.",
-      "When the N3 UPF is released the UPF connecting to it buffers DL packets, otherwise the N3 UPF does; no item states it.",
-      "When the UP connection is activated by DL data with a new N3 UPF, a forwarding tunnel carries the buffered packets from the old UPF to the new one; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.12",
@@ -6170,11 +6131,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UPF reports the removal of a UE MAC address only on absence of its traffic during the inactivity time given by the SMF; no item objects to a removal reported otherwise."
+     ]
     ],
     [
      "5.8.2.13.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.groupTrafficTakesTwoSteps",
@@ -6209,11 +6172,7 @@
        "checked"
       ]
      ],
-     [
-      "When N19-based forwarding is applied the SMF creates a group-level N4 Session with each involved UPF; no item states it.",
-      "Local switching relying on MAC learning without SMF involvement is not specified when the group's PSAs are connected over N19; no item objects when the SMF sets the Ethernet PDU Session Information on the internal PDR in that case.",
-      "When the SMF configures DL PDRs with reported MAC addresses it sets up loop-free forwarding rules and reacts to topology changes; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.13.1",
@@ -6236,11 +6195,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The unknown destination PDR has Source Interface 5G VN internal, a match-all filter and the lowest precedence, i.e. a precedence value higher than every other PDR of the session."
+     ]
     ],
     [
      "5.8.2.13.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.addressStaysWithTheUe",
@@ -6259,7 +6220,7 @@
     ],
     [
      "5.8.2.13.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.multicastReachesItsSubscribers",
@@ -6278,7 +6239,7 @@
     ],
     [
      "5.8.2.13.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.lookupGoesOnOnlyForReplication",
@@ -6313,13 +6274,11 @@
        "checked"
       ]
      ],
-     [
-      "A PDR matching a broadcast packet with the carry on indication makes the UPF continue the lookup of the other PDRs at the internal interface; no item demands it."
-     ]
+     []
     ],
     [
      "5.8.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.ipupsForwardsOnlyValidPackets",
@@ -6334,7 +6293,7 @@
     ],
     [
      "5.8.2.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.l2tpMayBeAsked",
@@ -6408,14 +6367,11 @@
        "checked"
       ]
      ],
-     [
-      "On N4 Session release the UPF implicitly terminates the UE subscriptions tied to it; no item objects to notifications sent afterwards.",
-      "The UPF may concatenate several reports of the same event to the same endpoint only if the Reporting suggestion information allows it; no item states the permission or objects to concatenating without it."
-     ]
+     []
     ],
     [
      "5.8.2.18",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.consumerIsNotifiedWhereItAsked",
@@ -6446,9 +6402,7 @@
        "checked"
       ]
      ],
-     [
-      "The SMF includes Reporting suggestion information and the Remaining data reporting indication in the SRR when it received them in a consumer subscription via the SMF; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.19.1",
@@ -6467,19 +6421,21 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When the UP connection of a PDU Session is deactivated, the SMF can activate buffering in the UPF."
+     ]
     ],
     [
      "5.8.2.19.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.downlinkReportNamesItsPdrs",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.farMayAsk",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.statusReportSaysWhy",
@@ -6510,15 +6466,11 @@
        "checked"
       ]
      ],
-     [
-      "The Downlink Data Report indicates the PDR on which the downlink packet was received or discarded; no item demands it.",
-      "Only the first downlink packet (and the first discarded one in a configured period) is reported, until buffering is terminated and re-activated; no item objects to further reports.",
-      "At UP activation the SMF updates the UPF's buffering state and the UPF forwards buffered downlink packets to the (R)AN; no item states it."
-     ]
+     []
     ],
     [
      "5.8.2.19.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.bufferIsEmptiedAtActivation",
@@ -6537,7 +6489,7 @@
     ],
     [
      "5.8.2.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.operatorFeaturesAreTold",
@@ -6592,13 +6544,12 @@
       ]
      ],
      [
-      "The SMF forwards Header Handling Control information from the PCC rule to the UPF, the UL part in the FAR of the UL PDR and the DL part in the FAR of the DL PDR; no item states it.",
-      "With One-time-report indicated, only the first occurrence of the action per packet flow is reported; no item objects to further reports."
+      "If reporting has been requested, the UPF reports the events of the header handling actions it executed."
      ]
     ],
     [
      "5.8.2.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.delayMayBeMeasured",
@@ -6633,7 +6584,7 @@
     ],
     [
      "5.8.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.bridgeSessionGetsItsPort",
@@ -6660,15 +6611,11 @@
        "checked"
       ]
      ],
-     [
-      "The N4 Session ID is assigned by the SMF and uniquely identifies an N4 session; no item states it.",
-      "When an N4 Session for bridge/router management is established, the UPF allocates a port number for the PDU Session and provides the port number and user-plane node ID to the SMF; no item states it.",
-      "N4 Session Release removes all control parameters of the N4 session; no item states it."
-     ]
+     []
     ],
     [
      "5.8.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.contextHoldsTheRules",
@@ -6687,7 +6634,7 @@
     ],
     [
      "5.8.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.highestPrecedenceIsTaken",
@@ -6699,7 +6646,7 @@
       ],
       [
        "FiveG.Pfcp.ruleIdsAreUnique",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.UserPlane.broadcastDoesNotLoop",
@@ -6726,14 +6673,11 @@
        "checked"
       ]
      ],
-     [
-      "The detection information of all rules is applied in the order given by Precedence; no item states it.",
-      "A PDR with the carry on indication makes the UP function continue the lookup of the other PDRs; no item demands it in general."
-     ]
+     []
     ],
     [
      "5.8.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.closedGateDiscards",
@@ -6741,7 +6685,7 @@
       ],
       [
        "FiveG.Pfcp.ruleIdsAreUnique",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upfMarksAndMeasures",
@@ -6764,19 +6708,15 @@
        "checked"
       ]
      ],
-     [
-      "The UPF inserts the QFI in the tunnel header of outgoing packets, and the PPI in the outer header of outgoing DL PDUs; no item demands it.",
-      "All PDRs that refer to the same QER share the same QoS resources (e.g. MFBR); no item states it.",
-      "Gate status closed blocks the flow; no item objects when packets of a closed gate pass."
-     ]
+     []
     ],
     [
      "5.8.5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.ruleIdsAreUnique",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.usageIsReportedWhenThereIsACause",
@@ -6799,7 +6739,7 @@
      [
       [
        "FiveG.Pfcp.ruleIdsAreUnique",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.UserPlane.contextOptions",
@@ -6835,14 +6775,12 @@
       ]
      ],
      [
-      "For FAR action forwarding the attributes of Note 2 are required, and for forwarding or duplicating those of Note 3 (destination interface, outer header creation, transport level marking, forwarding policy); no item demands them.",
-      "A FAR carries at most one list of PDU Set Importance based marking values and it is not forwarded to the I-SMF over N16a; no accepted item objects.",
-      "The container for header enrichment is only relevant for uplink; no accepted item objects to enriching downlink."
+      "Network instance, Send end marker and the header enrichment container are attributes of forwarding FARs, and Destination interface, Outer header creation, Transport level marking and Forwarding policy of forwarding or duplicating FARs; no accepted item ties these attributes to the FAR action."
      ]
     ],
     [
      "5.8.5.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.lastUsageIsReported",
@@ -6857,13 +6795,11 @@
        "checked"
       ]
      ],
-     [
-      "A final Usage Report is sent for a URR when it is no longer active (removed or no longer referenced by any PDR); no item demands it."
-     ]
+     []
     ],
     [
      "5.8.5.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.marSaysHowToSteer",
@@ -6871,7 +6807,7 @@
       ],
       [
        "FiveG.Pfcp.ruleIdsAreUnique",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upfMayChooseItsPercentages",
@@ -6890,13 +6826,11 @@
        "checked"
       ]
      ],
-     [
-      "The Steering Mode Indicator applies only when the steering mode is Load Balancing; no item objects to giving it in another mode."
-     ]
+     []
     ],
     [
      "5.8.5.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.bridgeSessionGetsItsPort",
@@ -6907,7 +6841,7 @@
     ],
     [
      "5.8.5.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.monitoringRuleSaysHowToReport",
@@ -6930,7 +6864,7 @@
     ],
     [
      "5.8.5.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.eventIsReportedToTheCpFunction",
@@ -6949,7 +6883,7 @@
     ],
     [
      "5.8.5.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.directReportGoesToTheTarget",
@@ -6972,11 +6906,11 @@
     ],
     [
      "5.8.5.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.downlinkReportNamesItsPdrs",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.statusReportSaysWhy",
@@ -41154,8 +41088,8 @@
    "status": "in progress",
    "clauses": 664,
    "todo": 2,
-   "written": 595,
-   "checked": 65,
+   "written": 348,
+   "checked": 312,
    "confirmed": 2,
    "out": 0,
    "words": 278645,
@@ -52638,11 +52572,11 @@
     ],
     [
      "8.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsHaveTheirLength",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.vendorElementsNameTheirVendor",
@@ -52653,11 +52587,11 @@
     ],
     [
      "8.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsHaveTheirLength",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
@@ -52665,7 +52599,7 @@
       ],
       [
        "FiveG.Pfcp.lengthFollowsTheTypeTable",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.receiversReadElementsAsTold",
@@ -52673,7 +52607,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -52696,7 +52630,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -52728,7 +52662,7 @@
       ],
       [
        "FiveG.Pfcp.unknownSessionAnswer",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upMayHandleElementsSo",
@@ -52740,14 +52674,16 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "Cause 66 (Mandatory IE missing) and 68 (Invalid length) must also be returned for faulty request messages other than Session Establishment and Modification Requests (Association Setup, PFD Management, Session Deletion, Session Report and so on). The only rule on them (faultyRequests) looks at these two requests alone."
+     ]
     ],
     [
      "8.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -52755,7 +52691,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52763,7 +52699,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -52774,7 +52710,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52782,11 +52718,11 @@
       ],
       [
        "FiveG.Pfcp.sameChooseIdGetsTheSameFteid",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -52794,22 +52730,25 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When CH is set, the TEID and IP address fields must be absent, and an address field must be absent when its flag is not set. The layout skips such fields without objecting, so nothing rejects an F-TEID that carries them as extra octets.",
+      "The F-TEID that the UP function assigns on CH must have an IPv4 address if V4 was set and an IPv6 address if V6 was set. No item checks the address family of the assigned F-TEID."
+     ]
     ],
     [
      "8.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52817,7 +52756,7 @@
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -52836,7 +52775,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -52848,7 +52787,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -52856,22 +52795,24 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag of octet 5 or of an (S)RTP instance is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52882,11 +52823,11 @@
     ],
     [
      "8.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52898,18 +52839,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -52917,7 +52858,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52928,7 +52869,7 @@
     ],
     [
      "8.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -52936,7 +52877,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52947,7 +52888,7 @@
     ],
     [
      "8.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -52955,7 +52896,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52966,11 +52907,11 @@
     ],
     [
      "8.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52985,11 +52926,11 @@
     ],
     [
      "8.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -52997,7 +52938,7 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -53008,7 +52949,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53016,26 +52957,28 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53046,11 +52989,11 @@
     ],
     [
      "8.2.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53065,7 +53008,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53073,26 +53016,29 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets.",
+      "The volumes of the Subsequent Volume Threshold must be numbers of octets. The meanings state this for the Volume Threshold (8.2.13) and the Subsequent Volume Quota, not for this IE."
+     ]
     ],
     [
      "8.2.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53103,11 +53049,11 @@
     ],
     [
      "8.2.18",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53118,11 +53064,11 @@
     ],
     [
      "8.2.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53130,7 +53076,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.usageIsReportedWhenThereIsACause",
@@ -53138,11 +53084,11 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -53153,7 +53099,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53161,7 +53107,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -53169,22 +53115,24 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "For Redirect Address Types 4 and 8, the Redirect Server Address and the Other Redirect Server Address must both hold an address (an IPv4 and an IPv6 address). No row checks that they are non-empty for type 4, nor that the Other Redirect Server Address is non-empty for type 8."
+     ]
     ],
     [
      "8.2.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53192,26 +53140,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.22",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53226,11 +53174,11 @@
     ],
     [
      "8.2.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53241,7 +53189,7 @@
     ],
     [
      "8.2.24",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -53249,7 +53197,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53257,14 +53205,14 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.25",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpShouldWriteElementsAsAdvised",
@@ -53272,7 +53220,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -53296,7 +53244,7 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesShouldBeAsAdvised",
@@ -53311,7 +53259,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53331,15 +53279,15 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -53350,7 +53298,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53362,14 +53310,16 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.28",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -53377,7 +53327,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53392,11 +53342,11 @@
     ],
     [
      "8.2.29",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53411,11 +53361,11 @@
     ],
     [
      "8.2.30",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53423,18 +53373,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.31",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53450,7 +53400,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -53458,18 +53408,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.32",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53477,7 +53427,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -53488,11 +53438,11 @@
     ],
     [
      "8.2.33",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53503,11 +53453,11 @@
     ],
     [
      "8.2.34",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53519,18 +53469,18 @@
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.35",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53545,11 +53495,11 @@
     ],
     [
      "8.2.36",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53564,7 +53514,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53572,18 +53522,20 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.38",
@@ -53591,7 +53543,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53599,14 +53551,16 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "The Node ID must contain an FQDN or an IPv4/IPv6 address, so Node ID Types 3 to 15 (spare) must not be sent. No row rejects them, and the layout reads them as an FQDN-like rest."
+     ]
     ],
     [
      "8.2.39",
@@ -53614,7 +53568,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53622,22 +53576,24 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.40",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53645,15 +53601,15 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -53664,7 +53620,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53676,26 +53632,28 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "A usage report sent because the UPF added the PDU session to, or removed it from, an IP multicast replication tree must set IPMJL, and one sent for a termination initiated by the UP function must set TEBUR. ReportCause has no case for either, so reportNamesItsTrigger never asks for these bits."
+     ]
     ],
     [
      "8.2.42",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53706,7 +53664,7 @@
     ],
     [
      "8.2.43",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -53714,7 +53672,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53722,11 +53680,11 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -53737,7 +53695,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53745,26 +53703,29 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets.",
+      "The Total, Uplink and Downlink Volume fields must contain numbers of octets. No meaning states the unit for the Volume Measurement."
+     ]
     ],
     [
      "8.2.45",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53775,11 +53736,11 @@
     ],
     [
      "8.2.46",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53790,11 +53751,11 @@
     ],
     [
      "8.2.47",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53805,11 +53766,11 @@
     ],
     [
      "8.2.48",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53824,7 +53785,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53832,10 +53793,12 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.50",
@@ -53843,7 +53806,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53851,26 +53814,29 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets.",
+      "The Total, Uplink and Downlink Volume quotas must be numbers of octets. No meaning states the unit for the Volume Quota."
+     ]
     ],
     [
      "8.2.51",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53881,11 +53847,11 @@
     ],
     [
      "8.2.52",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53896,11 +53862,11 @@
     ],
     [
      "8.2.53",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53911,11 +53877,11 @@
     ],
     [
      "8.2.54",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53926,11 +53892,11 @@
     ],
     [
      "8.2.55",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53949,7 +53915,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -53961,7 +53927,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -53969,22 +53935,24 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
        "checked"
       ]
      ],
-     []
+     [
+      "Each of the TEID, IPv4 Address, IPv6 Address, Port Number, C-TAG and S-TAG fields must be absent when its description bits are not set. The layout reads only the requested fields, so nothing objects to an unrequested field sent as extra octets."
+     ]
     ],
     [
      "8.2.57",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -53995,11 +53963,11 @@
     ],
     [
      "8.2.58",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54014,11 +53982,11 @@
     ],
     [
      "8.2.59",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54026,22 +53994,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.usageIsReportedOnBothSidesOfEnforcement",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.60",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54052,11 +54020,11 @@
     ],
     [
      "8.2.61",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54068,11 +54036,11 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -54083,7 +54051,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54099,7 +54067,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -54107,10 +54075,12 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.63",
@@ -54118,7 +54088,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54130,22 +54100,24 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.64",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -54153,7 +54125,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -54165,7 +54137,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -54176,11 +54148,11 @@
     ],
     [
      "8.2.65",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54195,7 +54167,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54203,14 +54175,16 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.67",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -54218,7 +54192,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54226,7 +54200,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -54241,7 +54215,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54269,26 +54243,28 @@
       ],
       [
        "FiveG.Pfcp.usageIsReportedOnBothSidesOfEnforcement",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "With MNOP set and volume-based measurement, the UP function must also measure and report the numbers of uplink, downlink and total packets. No item ties packet counts in the usage reports to the MNOP flag."
+     ]
     ],
     [
      "8.2.69",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54296,15 +54272,15 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -54315,7 +54291,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54323,22 +54299,24 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.71",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54349,11 +54327,11 @@
     ],
     [
      "8.2.72",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54364,11 +54342,11 @@
     ],
     [
      "8.2.73",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54379,11 +54357,11 @@
     ],
     [
      "8.2.74",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54394,11 +54372,11 @@
     ],
     [
      "8.2.75",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54409,11 +54387,11 @@
     ],
     [
      "8.2.76",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54421,7 +54399,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -54432,11 +54410,11 @@
     ],
     [
      "8.2.77",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54444,18 +54422,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.78",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54470,11 +54448,11 @@
     ],
     [
      "8.2.79",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54482,22 +54460,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.80",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54509,22 +54487,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.81",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54532,18 +54510,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.83",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54554,11 +54532,11 @@
     ],
     [
      "8.2.84",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54569,11 +54547,11 @@
     ],
     [
      "8.2.85",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54588,7 +54566,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54596,22 +54574,24 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.87",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54622,11 +54602,11 @@
     ],
     [
      "8.2.88",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54634,18 +54614,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.89",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54653,18 +54633,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.90",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54675,11 +54655,11 @@
     ],
     [
      "8.2.91",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54691,18 +54671,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.92",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54717,7 +54697,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54725,18 +54705,21 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "USOU needs SOUR and UDES needs DEST, because the source or destination MAC address value carries the lower end of the range. No item forbids USOU without SOUR or UDES without DEST.",
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.94",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54748,26 +54731,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.95",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54779,26 +54762,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.96",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54809,11 +54792,11 @@
     ],
     [
      "8.2.97",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54821,18 +54804,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.98",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54843,11 +54826,11 @@
     ],
     [
      "8.2.99",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54855,18 +54838,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.100",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54885,7 +54868,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54893,22 +54876,24 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When a flag is not set, its field must be absent. The layout reads only flagged fields, so nothing objects to an unflagged field sent as extra octets."
+     ]
     ],
     [
      "8.2.102",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54916,11 +54901,11 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -54931,7 +54916,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54939,14 +54924,16 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When the C-TAG or S-TAG is absent its Length field must still be present and set to 0, but the layout lets these length octets be left out and no item objects."
+     ]
     ],
     [
      "8.2.104",
@@ -54954,7 +54941,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54962,22 +54949,24 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "When the C-TAG or S-TAG is absent its Length field must still be present and set to 0, but the layout lets these length octets be left out and no item objects."
+     ]
     ],
     [
      "8.2.105",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -54988,11 +54977,11 @@
     ],
     [
      "8.2.106",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55003,11 +54992,11 @@
     ],
     [
      "8.2.107",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55018,11 +55007,11 @@
     ],
     [
      "8.2.108",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55034,18 +55023,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.109",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55056,11 +55045,11 @@
     ],
     [
      "8.2.110",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55071,11 +55060,11 @@
     ],
     [
      "8.2.111",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55086,11 +55075,11 @@
     ],
     [
      "8.2.112",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55101,11 +55090,11 @@
     ],
     [
      "8.2.113",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55116,11 +55105,11 @@
     ],
     [
      "8.2.114",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55131,11 +55120,11 @@
     ],
     [
      "8.2.115",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55146,11 +55135,11 @@
     ],
     [
      "8.2.116",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55158,14 +55147,14 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.117",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -55173,7 +55162,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55181,7 +55170,7 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -55196,7 +55185,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55204,18 +55193,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.119",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55227,18 +55216,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.120",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55250,7 +55239,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -55261,11 +55250,11 @@
     ],
     [
      "8.2.121",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55276,11 +55265,11 @@
     ],
     [
      "8.2.122",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55291,11 +55280,11 @@
     ],
     [
      "8.2.123",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55306,11 +55295,11 @@
     ],
     [
      "8.2.124",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55318,18 +55307,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.125",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55337,7 +55326,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -55348,7 +55337,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55363,15 +55352,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The sender must put a Weight Value from 0 to 100 (a shall); no accepted item asks for this as a must."
+     ]
     ],
     [
      "8.2.127",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55379,18 +55370,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.128",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -55398,7 +55389,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55409,11 +55400,11 @@
     ],
     [
      "8.2.129",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55421,7 +55412,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -55429,22 +55420,22 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.130",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55452,7 +55443,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -55463,11 +55454,11 @@
     ],
     [
      "8.2.131",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55475,22 +55466,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.132",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55501,11 +55492,11 @@
     ],
     [
      "8.2.133",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55513,18 +55504,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.134",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55536,18 +55527,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.135",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55555,15 +55546,15 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -55574,7 +55565,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55586,22 +55577,24 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
        "checked"
       ]
      ],
-     []
+     [
+      "When SUMPC is set, the UP function must stop the usage measurement for all URRs that have the ASPOC flag set; no row of upRows states this."
+     ]
     ],
     [
      "8.2.137",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55609,26 +55602,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.138",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55636,18 +55629,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.139",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55655,18 +55648,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.140",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55674,18 +55667,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.141",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55704,11 +55697,11 @@
     ],
     [
      "8.2.142",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55727,11 +55720,11 @@
     ],
     [
      "8.2.143",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55743,18 +55736,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.144",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55765,11 +55758,11 @@
     ],
     [
      "8.2.145",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55777,26 +55770,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.146",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55807,11 +55800,11 @@
     ],
     [
      "8.2.147",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55822,11 +55815,11 @@
     ],
     [
      "8.2.148",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55837,11 +55830,11 @@
     ],
     [
      "8.2.149",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55852,11 +55845,11 @@
     ],
     [
      "8.2.150",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55867,11 +55860,11 @@
     ],
     [
      "8.2.151",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55882,11 +55875,11 @@
     ],
     [
      "8.2.152",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55894,22 +55887,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.153",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55917,18 +55910,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.154",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55936,7 +55929,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -55947,11 +55940,11 @@
     ],
     [
      "8.2.155",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55959,14 +55952,14 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.156",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -55974,7 +55967,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -55982,7 +55975,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -55990,18 +55983,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.157",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56009,18 +56002,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.158",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56028,7 +56021,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -56043,11 +56036,11 @@
     ],
     [
      "8.2.159",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56055,18 +56048,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.160",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56074,18 +56067,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.161",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56096,11 +56089,11 @@
     ],
     [
      "8.2.162",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56111,11 +56104,11 @@
     ],
     [
      "8.2.163",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56126,11 +56119,11 @@
     ],
     [
      "8.2.164",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56141,11 +56134,11 @@
     ],
     [
      "8.2.165",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56153,18 +56146,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.166",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56172,7 +56165,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -56183,7 +56176,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56191,26 +56184,28 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "The UP function must measure the delays by GTP-U path monitoring when GTPUPM is 1, and by RAN and UPF time information in GTP-U packets when it is 0; no item asks this of the UP function."
+     ]
     ],
     [
      "8.2.168",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56222,26 +56217,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.169",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56249,26 +56244,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.170",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56279,11 +56274,11 @@
     ],
     [
      "8.2.171",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56295,22 +56290,22 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.172",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56318,18 +56313,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.173",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56340,11 +56335,11 @@
     ],
     [
      "8.2.174",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56356,7 +56351,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -56367,11 +56362,11 @@
     ],
     [
      "8.2.175",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56379,18 +56374,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.176",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56401,11 +56396,11 @@
     ],
     [
      "8.2.177",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56413,26 +56408,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.178",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56444,18 +56439,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.179",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56463,18 +56458,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.180",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56482,18 +56477,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.181",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56501,18 +56496,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.182",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56523,11 +56518,11 @@
     ],
     [
      "8.2.183",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56535,18 +56530,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.184",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56557,11 +56552,11 @@
     ],
     [
      "8.2.185",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56572,11 +56567,11 @@
     ],
     [
      "8.2.186",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56587,11 +56582,11 @@
     ],
     [
      "8.2.187",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56599,22 +56594,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.188",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56622,18 +56617,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.189",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56644,11 +56639,11 @@
     ],
     [
      "8.2.190",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56659,11 +56654,11 @@
     ],
     [
      "8.2.191",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56674,11 +56669,11 @@
     ],
     [
      "8.2.192",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56690,7 +56685,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -56701,11 +56696,11 @@
     ],
     [
      "8.2.193",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56716,11 +56711,11 @@
     ],
     [
      "8.2.194",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56731,11 +56726,11 @@
     ],
     [
      "8.2.195",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56746,11 +56741,11 @@
     ],
     [
      "8.2.196",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56762,26 +56757,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.197",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56789,22 +56784,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.198",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -56819,11 +56814,11 @@
     ],
     [
      "8.2.199",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56831,22 +56826,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.200",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -56854,7 +56849,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -56866,7 +56861,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -56874,18 +56869,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.201",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56896,11 +56891,11 @@
     ],
     [
      "8.2.202",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56911,11 +56906,11 @@
     ],
     [
      "8.2.203",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56926,11 +56921,11 @@
     ],
     [
      "8.2.204",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56942,7 +56937,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -56953,11 +56948,11 @@
     ],
     [
      "8.2.205",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56968,11 +56963,11 @@
     ],
     [
      "8.2.206",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -56984,22 +56979,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.207",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57007,22 +57002,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.208",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57034,7 +57029,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57045,11 +57040,11 @@
     ],
     [
      "8.2.209",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57057,7 +57052,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57065,18 +57060,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.210",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57087,11 +57082,11 @@
     ],
     [
      "8.2.211",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57103,18 +57098,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.212",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57125,11 +57120,11 @@
     ],
     [
      "8.2.213",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57140,11 +57135,11 @@
     ],
     [
      "8.2.214",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57152,22 +57147,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.215",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57179,18 +57174,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.216",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57202,7 +57197,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57213,11 +57208,11 @@
     ],
     [
      "8.2.217",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57225,18 +57220,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.218",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57244,18 +57239,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.219",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57263,22 +57258,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.223",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57290,7 +57285,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57301,11 +57296,11 @@
     ],
     [
      "8.2.225",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57313,7 +57308,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57321,22 +57316,22 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.226",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57344,7 +57339,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57359,11 +57354,11 @@
     ],
     [
      "8.2.227",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57371,18 +57366,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.229",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57390,18 +57385,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.230",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57412,11 +57407,11 @@
     ],
     [
      "8.2.231",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57424,7 +57419,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57435,11 +57430,11 @@
     ],
     [
      "8.2.232",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57450,11 +57445,11 @@
     ],
     [
      "8.2.233",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57462,18 +57457,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.234",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57484,11 +57479,11 @@
     ],
     [
      "8.2.235",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57496,18 +57491,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.236",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57515,18 +57510,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.237",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57537,11 +57532,11 @@
     ],
     [
      "8.2.238",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57553,18 +57548,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.239",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57572,18 +57567,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.240",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57595,22 +57590,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.241",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.cpFunctionWritesElements",
@@ -57618,7 +57613,7 @@
       ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -57634,22 +57629,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.242",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57657,7 +57652,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -57665,18 +57660,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.243",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57684,18 +57679,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.244",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57706,11 +57701,11 @@
     ],
     [
      "8.2.245",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57721,11 +57716,11 @@
     ],
     [
      "8.2.246",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57733,26 +57728,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.247",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57760,18 +57755,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.248",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57779,22 +57774,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.249",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57805,11 +57800,11 @@
     ],
     [
      "8.2.250",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMayBeHandledSo",
@@ -57821,22 +57816,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.251",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57847,11 +57842,11 @@
     ],
     [
      "8.2.252",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57862,11 +57857,11 @@
     ],
     [
      "8.2.253",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57877,11 +57872,11 @@
     ],
     [
      "8.2.254",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57892,11 +57887,11 @@
     ],
     [
      "8.2.255",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57904,18 +57899,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.256",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57926,11 +57921,11 @@
     ],
     [
      "8.2.257",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57941,11 +57936,11 @@
     ],
     [
      "8.2.258",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57953,18 +57948,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.259",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57975,11 +57970,11 @@
     ],
     [
      "8.2.260",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -57990,11 +57985,11 @@
     ],
     [
      "8.2.261",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58002,18 +57997,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.262",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58021,15 +58016,15 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -58040,7 +58035,7 @@
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58055,11 +58050,11 @@
     ],
     [
      "8.2.264",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58070,11 +58065,11 @@
     ],
     [
      "8.2.265",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58085,11 +58080,11 @@
     ],
     [
      "8.2.266",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58097,18 +58092,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.267",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58120,18 +58115,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.268",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58139,22 +58134,22 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.269",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58162,18 +58157,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.270",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58181,26 +58176,26 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesMayBeSo",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.271",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58208,18 +58203,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.272",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58227,7 +58222,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -58238,11 +58233,11 @@
     ],
     [
      "8.2.273",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58250,7 +58245,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upMayHandleElementsSo",
@@ -58265,11 +58260,11 @@
     ],
     [
      "8.2.274",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58280,11 +58275,11 @@
     ],
     [
      "8.2.275",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58295,11 +58290,11 @@
     ],
     [
      "8.2.276",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58307,18 +58302,18 @@
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.277",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58326,18 +58321,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.278",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58345,22 +58340,22 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.279",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58368,18 +58363,18 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "8.2.280",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58391,7 +58386,7 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
@@ -58402,11 +58397,11 @@
     ],
     [
      "8.2.281",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58417,11 +58412,11 @@
     ],
     [
      "8.2.282",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
@@ -58429,11 +58424,11 @@
       ],
       [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.valuesAreAsTheTextWants",
-       "checked"
+       "confirmed"
       ]
      ],
      []

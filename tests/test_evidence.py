@@ -179,6 +179,10 @@ class Reading(unittest.TestCase):
             for a, b, works in (("m.length + 4", "m.length + 5", True), ("m.length + 4", "4 + m.length", False), ("8 ≤ m.bytes", "7 < m.bytes", False), ("m.length + 4", "nonsense", False)):
                 with self.subTest(b): self.assertEqual(self.bites(own, own.replace(a, b)), works)
         finally: verify.library = keep
+    def test_a_general_rule_is_shown_with_the_clause_it_is_read_under(self):
+        own = 'abbrev r : Rule Nat where\n  sources := [⟨"1.1", "2"⟩,\n    ⟨"1.1", "3"⟩, ⟨"1.1", "4"⟩]\n  strength := .must'
+        self.assertEqual(review.here(own, "1.1", "3"), 'abbrev r : Rule Nat where\n  sources := [⟨"1.1", "3"⟩ and 2 more]\n  strength := .must')
+        one = '  sources := [⟨"1.1", "3"⟩]\n'; self.assertEqual(review.here(one, "1.1", "3"), one)
     def test_packet_does_not_name_the_trap(self):
         text = (review.DIR / f"{review.packet('29.244', '7.2.2.1', ev=self.ev)}.md").read_text(encoding="utf-8"); self.assertEqual(text.count("abbrev r "), 2); self.assertNotIn("planted", text); self.assertNotIn("by decide", text.split("# Item 1")[1])
     def test_accepted_once(self):
