@@ -59,7 +59,7 @@ def acceptStateIesCases : List StepCase :=
    ([writtenType 0x42, supportsLadnPerSlice, extendedLadnAreasHere], [], [putsIe 0x42 0x7d, containerCarries 1]),
    ([writtenType 0x42, over .gpp], [periodicRequested], [putsIe 0x42 0x5e]),
    ([writtenType 0x42, madeBearerStatus, supportsN26], [], [putsIe 0x42 0x60]),
-   ([writtenType 0x42, supportsEquivalentSnpns, servingSnpnChanged], [], [putsIe 0x42 0x32]),
+   ([writtenType 0x42, supportsEquivalentSnpns, changesServingSnpn], [], [putsIe 0x42 0x32]),
    ([writtenType 0x42, inclusionModeByPolicy], [], [putsIe 0x42 0xa0]),
    ([writtenType 0x42, givesPeipsNow], [], [putsIe 0x42 0x33]),
    ([writtenType 0x42, givesLpWuspsNow], [], [putsIe 0x42 0x64])]

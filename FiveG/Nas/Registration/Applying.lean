@@ -14,7 +14,7 @@ def storesSlicesGivenCases : List StepCase :=
 
 /-- The UE stores as 4.6.2.2 says the partially rejected, partially allowed, alternative, allowed and configured NSSAI and the NSAG information received; if the registration area has TAIs of different, equivalent PLMNs, the allowed NSSAI for each of them. -/
 abbrev storesSlicesGiven : Rule (Step takesAcceptSlices) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase storesSlicesGivenCases
@@ -38,7 +38,7 @@ def takesWithConfiguredCases : List StepCase :=
 
 /-- With a new configured NSSAI, the UE stores the NSSRG, location validity and time validity information and the on-demand NSSAI that come with it, and deletes what it had stored of each that does not come. It stops the slice deregistration inactivity timer, if it runs, of an S-NSSAI deleted from the on-demand NSSAI. -/
 abbrev takesWithConfigured : Rule (Step takesAcceptSlices) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesWithConfiguredCases
@@ -54,7 +54,7 @@ def takesSubscriptionNewsCases : List StepCase :=
 
 /-- Told that the network slicing subscription changed, the UE deletes the slicing information and the NSSAI inclusion mode of all networks but the current one, and takes out of the forbidden tracking areas for roaming those that are there for an S-NSSAI rejected in the registration area. -/
 abbrev takesSubscriptionNews : Rule (Step takesAcceptSlices) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesSubscriptionNewsCases
@@ -66,11 +66,12 @@ abbrev takesSubscriptionNews : Rule (Step takesAcceptSlices) where
 def takesSubscriptionNews.watch : Watch takesSubscriptionNews where read := fun es => onlyAbout (takesSubscriptionNewsCases.flatMap (·.2.2)) (ueSteps takesAcceptSlices .whole es)
 
 def dropsAllowedForNssaaCases : List StepCase :=
-  [([acceptHas "the NSSAA to be performed indicator", acceptHas "a pending NSSAI"], [acceptHas "an allowed NSSAI", acceptHas "a partially allowed NSSAI"], [deletesAllowedStored])]
+  [([acceptHas "the NSSAA to be performed indicator", acceptHas "a pending NSSAI"], [acceptHas "an allowed NSSAI", acceptHas "a partially allowed NSSAI"], [deletesAllowedStored]),
+   ([forUpdate, acceptHas "the NSSAA to be performed indicator", acceptHas "a pending NSSAI"], [], [deletesAllowedStored])]
 
 /-- Told that slice-specific authentication and authorization is to be performed, with a pending NSSAI and neither an allowed nor a partially allowed one, the UE deletes its stored allowed NSSAI. -/
 abbrev dropsAllowedForNssaa : Rule (Step takesAcceptSlices) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase dropsAllowedForNssaaCases
@@ -82,9 +83,9 @@ abbrev dropsAllowedForNssaa : Rule (Step takesAcceptSlices) where
 def dropsAllowedForNssaa.watch : Watch dropsAllowedForNssaa where read := fun es => onlyAbout (dropsAllowedForNssaaCases.flatMap (·.2.2)) (ueSteps takesAcceptSlices .whole es)
 
 def waitsForSlicesCases : List StepCase :=
-  [([], [sessionIsEmergency], [startsSessionProcedure]),
-   ([], [serviceCaseAllowed], [startsServiceRequest]),
-   ([], [transportAllowed], [startsNasTransport])]
+  [([], [sessionIsEmergency, forUpdate], [startsSessionProcedure]),
+   ([], [serviceCaseAllowed, forUpdate], [startsServiceRequest]),
+   ([], [transportAllowed, forUpdate], [startsNasTransport])]
 
 /-- With a pending NSSAI but neither an allowed nor a partially allowed one after a REGISTRATION ACCEPT that announced network slice-specific authentication and authorization, the UE waits for one of these two: until then it starts no 5GSM procedure except for emergency services, no service request except for four cases of 5.6.1.1, and no NAS transport except for the payloads that the clause names, which are neither N1 SM information nor service-level-AA information. -/
 abbrev waitsForSlices : Rule (Step waitsForAllowedNssai) where
@@ -93,8 +94,8 @@ abbrev waitsForSlices : Rule (Step waitsForAllowedNssai) where
   actors := ["UE"]
   applies x := x.inCase waitsForSlicesCases
   demands x := x.done = false
-  respected := { facts := [(sessionIsEmergency, false)], deed := startsSessionProcedure, done := false }
-  broken := { facts := [(sessionIsEmergency, false)], deed := startsSessionProcedure, done := true }
+  respected := { facts := [(forUpdate, false), (sessionIsEmergency, false)], deed := startsSessionProcedure, done := false }
+  broken := { facts := [(forUpdate, false), (sessionIsEmergency, false)], deed := startsSessionProcedure, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def waitsForSlices.watch : Watch waitsForSlices where read := fun es => onlyAbout (waitsForSlicesCases.flatMap (·.2.2)) (ueSteps waitsForAllowedNssai .whole es)
@@ -108,7 +109,7 @@ def settlesInclusionModeCases : List StepCase :=
 
 /-- The UE operates in the NSSAI inclusion mode received; without one, in the mode stored for the network and access type; without either, in mode D over 3GPP access and trusted non-3GPP access, and in mode B over untrusted non-3GPP access. -/
 abbrev settlesInclusionMode : Rule (Step takesAcceptMode) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase settlesInclusionModeCases
@@ -124,7 +125,7 @@ def settlesWirelineModeCases : List StepCase :=
 
 /-- A 5G-RG that registers over wireline access, with neither, operates in mode B. -/
 abbrev settlesWirelineMode : Rule (Step takesAcceptMode) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["5G-RG"]
   applies x := x.inCase settlesWirelineModeCases
@@ -141,7 +142,7 @@ def settlesCategoriesCases : List StepCase :=
 
 /-- With the Operator-defined access category definitions IE, the UE deletes the definitions stored for the registered PLMN and stores those received, if there are some. -/
 abbrev settlesCategories : Rule (Step takesAcceptCategories) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase settlesCategoriesCases
@@ -157,7 +158,7 @@ def keepsCategoriesCases : List StepCase :=
 
 /-- Without the Operator-defined access category definitions IE, the UE does not delete the definitions that it has stored for the registered PLMN. -/
 abbrev keepsCategories : Rule (Step takesAcceptCategories) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase keepsCategoriesCases
@@ -176,7 +177,7 @@ def choosesRegistrationModeCases : List StepCase :=
 
 /-- A UE that supports S1 mode operates in single-registration mode if interworking without N26 is not supported, or if it is and the UE supports only this mode. It stores the indicator as valid in the PLMN and its equivalents. -/
 abbrev choosesRegistrationMode : Rule (Step takesAcceptInterworking) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase choosesRegistrationModeCases
@@ -192,7 +193,7 @@ def mayWorkDualCases : List StepCase :=
 
 /-- If interworking without N26 is supported, a UE that supports S1 mode and dual-registration mode may operate in dual-registration mode. -/
 abbrev mayWorkDual : Rule (Step takesAcceptInterworking) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayWorkDualCases
@@ -212,7 +213,7 @@ def tellsUpperLayersAtAcceptCases : List StepCase :=
 
 /-- The UE gives the upper layers the indicators received for what it is capable of: IMS voice over PS session, with emergency services support and fallback; location services; ATSSS; non-3GPP access path switching. If the network does not support ATSSS, it releases locally its MA PDU session. -/
 abbrev tellsUpperLayersAtAccept : Rule (Step takesAcceptInterworking) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase tellsUpperLayersAtAcceptCases
@@ -228,7 +229,7 @@ def noPathSwitchingCases : List StepCase :=
 
 /-- If the network does not support non-3GPP access path switching, the UE does not register for it. -/
 abbrev noPathSwitching : Rule (Step takesAcceptInterworking) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noPathSwitchingCases
@@ -240,10 +241,10 @@ abbrev noPathSwitching : Rule (Step takesAcceptInterworking) where
 def noPathSwitching.watch : Watch noPathSwitching where read := fun es => onlyAbout (noPathSwitchingCases.flatMap (·.2.2)) (ueSteps takesAcceptInterworking .whole es)
 
 def releasesForSteeringCases : List StepCase :=
-  [([expectsSor, acceptHas "a SOR transparent container", triesOtherPlmn], [sorPassesIntegrity], [releasesAfterComplete]),
-   ([expectsSor, triesOtherPlmn], [acceptHas "a SOR transparent container"], [releasesWithoutComplete]),
-   ([expectsSorInSnpn, acceptHas "a SOR transparent container", triesOtherSnpn], [sorPassesIntegrity], [releasesAfterComplete]),
-   ([expectsSorInSnpn, triesOtherSnpn], [acceptHas "a SOR transparent container"], [releasesWithoutComplete])]
+  [([expectsSor, acceptHas "a SOR transparent container", triesOtherPlmn], [sorPassesIntegrity, forUpdate], [releasesAfterComplete]),
+   ([expectsSor, triesOtherPlmn], [acceptHas "a SOR transparent container", forUpdate], [releasesWithoutComplete]),
+   ([expectsSorInSnpn, acceptHas "a SOR transparent container", triesOtherSnpn], [sorPassesIntegrity, forUpdate], [releasesAfterComplete]),
+   ([expectsSorInSnpn, triesOtherSnpn], [acceptHas "a SOR transparent container", forUpdate], [releasesWithoutComplete])]
 
 /-- A UE that is to receive the steering of roaming information, by its USIM or, in SNPN access operation mode, by the configuration of the ME, and that attempts to obtain service on another PLMN, or SNPN, because the container failed the integrity check or did not come, releases locally the N1 NAS signalling connection: after REGISTRATION COMPLETE in the first case. -/
 abbrev releasesForSteering : Rule (Step takesAcceptSteering) where
@@ -252,61 +253,66 @@ abbrev releasesForSteering : Rule (Step takesAcceptSteering) where
   actors := ["UE"]
   applies x := x.inCase releasesForSteeringCases
   demands x := x.done = true
-  respected := { facts := [(expectsSor, true), (acceptHas "a SOR transparent container", true), (triesOtherPlmn, true), (sorPassesIntegrity, false)], deed := releasesAfterComplete, done := true }
-  broken := { facts := [(expectsSor, true), (acceptHas "a SOR transparent container", true), (triesOtherPlmn, true), (sorPassesIntegrity, false)], deed := releasesAfterComplete, done := false }
+  respected := { facts := [(forUpdate, false), (expectsSor, true), (acceptHas "a SOR transparent container", true), (triesOtherPlmn, true), (sorPassesIntegrity, false)], deed := releasesAfterComplete, done := true }
+  broken := { facts := [(forUpdate, false), (expectsSor, true), (acceptHas "a SOR transparent container", true), (triesOtherPlmn, true), (sorPassesIntegrity, false)], deed := releasesAfterComplete, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def releasesForSteering.watch : Watch releasesForSteering where read := fun es => onlyAbout (releasesForSteeringCases.flatMap (·.2.2)) (ueSteps takesAcceptSteering .whole es)
 
 def takesSteeringCases : List StepCase :=
-  [([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter], [], [storesSorCounterHere, followsSteering, sendsCompleteForSor]),
-   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, sorAsksAck], [], [includesSorAck, saysCmciSupported]),
-   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, sorAsksAck, canLocalizedSnpn], [], [saysSnpnLsSupported])]
+  [([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter], [forUpdate], [storesSorCounterHere, followsSteering, sendsCompleteForSor]),
+   ([forUpdate, acceptHas "a SOR transparent container", sorPassesIntegrity], [], [storesSorCounterHere, followsSteering, sendsCompleteForSor]),
+   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, sorAsksAck], [forUpdate], [includesSorAck, saysCmciSupported]),
+   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, sorAsksAck, canLocalizedSnpn], [forUpdate], [saysSnpnLsSupported])]
 
 /-- A container that passes the integrity check and the SOR counter check: the ME stores the SOR counter, the UE goes on as 23.122 annex C says and sends REGISTRATION COMPLETE, with its acknowledgement if one is requested. The acknowledgement says that the ME supports SOR-CMCI and, where the UE supports such access, SOR-SNPN-SI-LS. -/
 abbrev takesSteering : Rule (Step takesAcceptSteering) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesSteeringCases
   demands x := x.done = true
-  respected := { facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := storesSorCounterHere, done := true }
-  broken := { facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := storesSorCounterHere, done := false }
+  respected := { facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := storesSorCounterHere, done := true }
+  broken := { facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := storesSorCounterHere, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def takesSteering.watch : Watch takesSteering where read := fun es => onlyAbout (takesSteeringCases.flatMap (·.2.2)) (ueSteps takesAcceptSteering .whole es)
 
 def mayReleaseForSteeringCases : List StepCase :=
-  [([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, over .gpp, triesOtherPlmn], [], [releasesAfterComplete]),
-   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, over .gpp, triesOtherSnpn], [], [releasesAfterComplete]),
-   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, sorAsksAck, supportsCredentialsHolder], [snpnMode], [saysSnpnSiSupported])]
+  [([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, over .gpp, triesOtherPlmn], [forUpdate], [releasesAfterComplete]),
+   ([forUpdate, acceptHas "a SOR transparent container", sorPassesIntegrity, over .gpp, triesOtherPlmn], [], [releasesAfterComplete]),
+   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, over .gpp, triesOtherSnpn], [forUpdate], [releasesAfterComplete]),
+   ([forUpdate, acceptHas "a SOR transparent container", sorPassesIntegrity, over .gpp, triesOtherSnpn], [], [releasesAfterComplete]),
+   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter, sorAsksAck, supportsCredentialsHolder], [snpnMode, forUpdate], [saysSnpnSiSupported])]
 
 /-- After a steering of roaming container that passes the integrity and the counter check, over 3GPP access and attempting to obtain service on another PLMN or SNPN, the UE may release locally the N1 NAS signalling connection after REGISTRATION COMPLETE. Outside SNPN access operation mode, a UE that supports access with credentials from a credentials holder may say in the acknowledgement that the ME supports SOR-SNPN-SI. -/
 abbrev mayReleaseForSteering : Rule (Step takesAcceptSteering) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayReleaseForSteeringCases
   demands x := x.done = true
-  respected := { facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, true), (triesOtherPlmn, true)], deed := releasesAfterComplete, done := true }
-  broken := { facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, true), (triesOtherPlmn, true)], deed := releasesAfterComplete, done := false }
+  respected := { facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, true), (triesOtherPlmn, true)], deed := releasesAfterComplete, done := true }
+  broken := { facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, true), (triesOtherPlmn, true)], deed := releasesAfterComplete, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayReleaseForSteering.watch : Watch mayReleaseForSteering where read := fun es => onlyAbout (mayReleaseForSteeringCases.flatMap (·.2.2)) (ueSteps takesAcceptSteering .whole es)
 
 def keepsConnectionAfterSorCases : List StepCase :=
-  [([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter], [over .gpp], [releasesAfterComplete, releasesWithoutComplete]),
-   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter], [triesOtherPlmn, triesOtherSnpn], [releasesAfterComplete, releasesWithoutComplete])]
+  [([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter], [over .gpp, forUpdate], [releasesAfterComplete, releasesWithoutComplete]),
+   ([forUpdate, acceptHas "a SOR transparent container", sorPassesIntegrity], [over .gpp], [releasesAfterComplete, releasesWithoutComplete]),
+   ([acceptHas "a SOR transparent container", sorPassesIntegrity, sorPassesCounter], [triesOtherPlmn, triesOtherSnpn, forUpdate], [releasesAfterComplete, releasesWithoutComplete]),
+   ([forUpdate, acceptHas "a SOR transparent container", sorPassesIntegrity], [triesOtherPlmn, triesOtherSnpn], [releasesAfterComplete, releasesWithoutComplete])]
 
 /-- After a steering of roaming container that passes the integrity and the counter check, the UE does not release the connection locally over non-3GPP access, or if it does not attempt to obtain service on another PLMN or SNPN. -/
 abbrev keepsConnectionAfterSor : Rule (Step takesAcceptSteering) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase keepsConnectionAfterSorCases
   demands x := x.done = false
-  respected := { facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, false)], deed := releasesAfterComplete, done := false }
-  broken := { facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, false)], deed := releasesAfterComplete, done := true }
+  respected := { facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, false)], deed := releasesAfterComplete, done := false }
+  broken := { facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true), (over .gpp, false)], deed := releasesAfterComplete, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def keepsConnectionAfterSor.watch : Watch keepsConnectionAfterSor where read := fun es => onlyAbout (keepsConnectionAfterSorCases.flatMap (·.2.2)) (ueSteps takesAcceptSteering .whole es)
@@ -321,7 +327,7 @@ def appliesSteeringCases : List StepCase :=
 
 /-- From a container that passes the integrity check, the ME takes a list of preferred combinations in place of its highest priority entries; for a secured packet, behaves as for an SMS for the UICC; without such a list, in SNPN access operation mode, takes the SOR-SNPN-SI, and the SOR-SNPN-SI-LS that comes with it; and settles the SOR-CMCI that it is to store. It then goes on as 23.122 annex C says. -/
 abbrev appliesSteering : Rule (Step takesAcceptSteering) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase appliesSteeringCases
@@ -337,7 +343,7 @@ def discardsBadSteeringCases : List StepCase :=
 
 /-- The UE discards the content of a container that fails the integrity check. -/
 abbrev discardsBadSteering : Rule (Step takesAcceptSteering) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase discardsBadSteeringCases

@@ -31,7 +31,7 @@ theorem releasesForSteering_or_appliesSteering : Apart releasesForSteering appli
 theorem releasesForSteering_or_discardsBadSteering : Apart releasesForSteering discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem takesSteering_or_mayReleaseForSteering : Apart takesSteering mayReleaseForSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem takesSteering_or_keepsConnectionAfterSor : Apart takesSteering keepsConnectionAfterSor := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def takesSteering_with_appliesSteering : Agree takesSteering appliesSteering := ⟨{ facts := [(acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := followsSteering, done := true }, by decide +kernel⟩
+def takesSteering_with_appliesSteering : Agree takesSteering appliesSteering := ⟨{ facts := [(forUpdate, false), (acceptHas "a SOR transparent container", true), (sorPassesIntegrity, true), (sorPassesCounter, true)], deed := followsSteering, done := true }, by decide +kernel⟩
 theorem takesSteering_or_discardsBadSteering : Apart takesSteering discardsBadSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayReleaseForSteering_or_keepsConnectionAfterSor : Apart mayReleaseForSteering keepsConnectionAfterSor := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayReleaseForSteering_or_appliesSteering : Apart mayReleaseForSteering appliesSteering := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

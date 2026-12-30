@@ -40,4 +40,7 @@ def sameAfter (d c : Act) (p : Part) (es : List Event) : List (Nat × Step c p) 
 /-- A REGISTRATION ACCEPT gives forbidden TAIs that the UE stores whatever the access: it counts as a message that is no refusal, and without the Access technology utilization control IE, which prevents nothing there. -/
 def taisOfAccept (es : List Event) : List (Nat × Step getsForbiddenTais .trackingArea) := (sameAfter acceptForbidsTai getsForbiddenTais .trackingArea es).map fun (i, x) => (i, ⟨(serviceRefused, false) :: (carries 0x63, false) :: x.facts, x.reason, x.deed, x.done⟩)
 
+/-- Known true in a course of a registration for mobility and periodic registration update (24.501 5.5.1.3), unknown or false otherwise. -/
+def forUpdate := fact "at a registration for mobility and periodic registration update, not at an initial registration"
+
 end FiveG.Nas

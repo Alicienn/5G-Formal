@@ -12,7 +12,7 @@ def discardsUnprotectedRejectCases : List StepCase :=
 
 /-- Without integrity protection, the UE discards a REGISTRATION REJECT with #76, #78, #81 or #82, and behaves as 5.3.20.2 says for one with #62. -/
 abbrev discardsUnprotectedReject : Rule (Step getsInitialReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase discardsUnprotectedRejectCases
@@ -54,7 +54,7 @@ def treatsRejectAsAbnormalCases : List StepCase :=
 
 /-- The UE treats as an abnormal case a cause received where it does not apply: from an SNPN cell in SNPN access operation mode for #11, #31, #73, #76, #80, elsewhere for #74 and #75; over the wrong access; without what the cause is about in the request or in the UE. -/
 abbrev treatsRejectAsAbnormal : Rule (Step getsInitialReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase treatsRejectAsAbnormalCases
@@ -70,7 +70,7 @@ def treatsCongestionAsAbnormalCases : List StepCase :=
 
 /-- The UE treats #22 as an abnormal case without a T3346 value, or with one that is zero or deactivated. -/
 abbrev treatsCongestionAsAbnormal : Rule (Step getsCongestionReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase treatsCongestionAsAbnormalCases
@@ -86,7 +86,7 @@ def takesT3346FromRejectCases : List StepCase :=
 
 /-- With a T3346 value that is neither zero nor deactivated, the UE does not treat #22 as an abnormal case. -/
 abbrev takesT3346FromReject : Rule (Step getsCongestionReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesT3346FromRejectCases
@@ -98,29 +98,29 @@ abbrev takesT3346FromReject : Rule (Step getsCongestionReject) where
 def takesT3346FromReject.watch : Watch takesT3346FromReject where read := fun es => onlyAbout (takesT3346FromRejectCases.flatMap (·.2.2)) (ueSteps getsCongestionReject .whole es)
 
 def handlesEmmAsAttachRejectCases : List StepCase :=
-  [([causeIs 3, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 6, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 7, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 11, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 12, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 13, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 15, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 31, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 78, over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
-   ([causeIs 3, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 6, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 7, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 11, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 12, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 13, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 15, over .gpp, singleRegistration], [], [asAttachReject epsLastTai]),
-   ([causeIs 11, over .gpp, singleRegistration], [], [asAttachReject attachCounter]),
-   ([causeIs 12, over .gpp, singleRegistration], [], [asAttachReject attachCounter]),
-   ([causeIs 13, over .gpp, singleRegistration], [], [asAttachReject attachCounter]),
-   ([causeIs 15, over .gpp, singleRegistration], [], [asAttachReject attachCounter]),
-   ([causeIs 31, over .gpp, singleRegistration], [], [asAttachReject attachCounter]),
-   ([causeIs 78, over .gpp, singleRegistration], [], [asAttachReject attachCounter]),
-   ([causeIs 36, singleRegistration], [snpnMode], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsLastTai, asAttachReject epsTaiList, asAttachReject eKsi, asAttachReject attachCounter])]
+  [([causeIs 3, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 6, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 7, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 11, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 12, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 13, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 15, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 31, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 78, over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsTaiList, asAttachReject eKsi]),
+   ([causeIs 3, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 6, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 7, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 11, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 12, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 13, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 15, over .gpp, singleRegistration], [forUpdate], [asAttachReject epsLastTai]),
+   ([causeIs 11, over .gpp, singleRegistration], [forUpdate], [asAttachReject attachCounter]),
+   ([causeIs 12, over .gpp, singleRegistration], [forUpdate], [asAttachReject attachCounter]),
+   ([causeIs 13, over .gpp, singleRegistration], [forUpdate], [asAttachReject attachCounter]),
+   ([causeIs 15, over .gpp, singleRegistration], [forUpdate], [asAttachReject attachCounter]),
+   ([causeIs 31, over .gpp, singleRegistration], [forUpdate], [asAttachReject attachCounter]),
+   ([causeIs 78, over .gpp, singleRegistration], [forUpdate], [asAttachReject attachCounter]),
+   ([causeIs 36, singleRegistration], [snpnMode, forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsLastTai, asAttachReject epsTaiList, asAttachReject eKsi, asAttachReject attachCounter])]
 
 /-- In single-registration mode and for a message over 3GPP access, the UE handles its EMM state, EPS update status, 4G-GUTI, TAI list and eKSI as 24.301 says for an attach request rejected with the same cause; also the last visited registered TAI, but for #31 and #78, and the attach attempt counter, but for #3, #6 and #7; for #36, outside SNPN access operation mode. -/
 abbrev handlesEmmAsAttachReject : Rule (Step (registrationRejected [3, 6, 7, 11, 12, 13, 15, 31, 36, 78])) where
@@ -129,8 +129,8 @@ abbrev handlesEmmAsAttachReject : Rule (Step (registrationRejected [3, 6, 7, 11,
   actors := ["UE"]
   applies x := x.inCase handlesEmmAsAttachRejectCases
   demands x := x.done = true
-  respected := { facts := [(causeIs 3, true), (over .gpp, true), (singleRegistration, true)], deed := asAttachReject emmState, done := true }
-  broken := { facts := [(causeIs 3, true), (over .gpp, true), (singleRegistration, true)], deed := asAttachReject emmState, done := false }
+  respected := { facts := [(forUpdate, false), (causeIs 3, true), (over .gpp, true), (singleRegistration, true)], deed := asAttachReject emmState, done := true }
+  broken := { facts := [(forUpdate, false), (causeIs 3, true), (over .gpp, true), (singleRegistration, true)], deed := asAttachReject emmState, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def handlesEmmAsAttachReject.watch : Watch handlesEmmAsAttachReject where read := fun es => onlyAbout (handlesEmmAsAttachRejectCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [3, 6, 7, 11, 12, 13, 15, 31, 36, 78]) [3, 6, 7, 11, 12, 13, 15, 31, 36, 78] es)
@@ -141,7 +141,7 @@ def noAreaLimitsCases : List StepCase :=
 
 /-- #12: outside SNPN access operation mode when no forbidden TAIs for regional provision of service came, and always in this mode, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE. -/
 abbrev noAreaLimits : Rule (Step (registrationRejected [12])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noAreaLimitsCases
@@ -153,8 +153,8 @@ abbrev noAreaLimits : Rule (Step (registrationRejected [12])) where
 def noAreaLimits.watch : Watch noAreaLimits where read := fun es => onlyAbout (noAreaLimitsCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [12]) [12] es)
 
 def noRoamingLimitsCases : List StepCase :=
-  [([], [snpnMode, carries 0x1d], [entersLimitedOrSearch]),
-   ([snpnMode], [], [entersLimitedOrSearch]),
+  [([], [snpnMode, carries 0x1d, forUpdate], [entersLimitedOrSearch]),
+   ([snpnMode], [forUpdate], [entersLimitedOrSearch]),
    ([over .gpp, registeredInS1Mode], [singleRegistration], [choosesNetworkAs483]),
    ([over .gpp], [registeredInS1Mode], [performs plmnOrSnpnSelection]),
    ([over .gpp, singleRegistration], [], [performs plmnOrSnpnSelection]),
@@ -162,21 +162,21 @@ def noRoamingLimitsCases : List StepCase :=
 
 /-- #13: with the same conditions, about forbidden TAIs for roaming, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE or, at its option, PLMN-SEARCH. It performs network selection for non-3GPP access; for 3GPP access, a PLMN or SNPN selection, or the choice of 4.8.3 if it is registered in S1 mode and in dual-registration mode. -/
 abbrev noRoamingLimits : Rule (Step (registrationRejected [13])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noRoamingLimitsCases
   demands x := x.done = true
-  respected := { facts := [(snpnMode, false), (carries 0x1d, false)], deed := entersLimitedOrSearch, done := true }
-  broken := { facts := [(snpnMode, false), (carries 0x1d, false)], deed := entersLimitedOrSearch, done := false }
+  respected := { facts := [(forUpdate, false), (snpnMode, false), (carries 0x1d, false)], deed := entersLimitedOrSearch, done := true }
+  broken := { facts := [(forUpdate, false), (snpnMode, false), (carries 0x1d, false)], deed := entersLimitedOrSearch, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noRoamingLimits.watch : Watch noRoamingLimits where read := fun es => onlyAbout (noRoamingLimitsCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [13]) [13] es)
 
 def noCellLimitsCases : List StepCase :=
-  [([], [snpnMode, carries 0x1d, integrityProtected], [stores currentTaiRoaming, enters limitedService]),
-   ([], [snpnMode, carries 0x1d, satelliteBarredCause, carries 0x63], [stores currentTaiRoaming, enters limitedService]),
-   ([snpnMode], [], [enters limitedService])]
+  [([], [snpnMode, carries 0x1d, integrityProtected, forUpdate], [stores currentTaiRoaming, enters limitedService]),
+   ([], [snpnMode, carries 0x1d, satelliteBarredCause, carries 0x63, forUpdate], [stores currentTaiRoaming, enters limitedService]),
+   ([snpnMode], [forUpdate], [enters limitedService])]
 
 /-- #15: the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE in SNPN access operation mode, and outside it when no forbidden TAIs for roaming came and the message has neither the extended cause about satellite NG-RAN nor the Access technology utilization control IE, or is not integrity protected; outside this mode, it then stores the current TAI as forbidden for roaming. -/
 abbrev noCellLimits : Rule (Step (registrationRejected [15])) where
@@ -185,8 +185,8 @@ abbrev noCellLimits : Rule (Step (registrationRejected [15])) where
   actors := ["UE"]
   applies x := x.inCase noCellLimitsCases
   demands x := x.done = true
-  respected := { facts := [(snpnMode, false), (carries 0x1d, false), (integrityProtected, false)], deed := stores currentTaiRoaming, done := true }
-  broken := { facts := [(snpnMode, false), (carries 0x1d, false), (integrityProtected, false)], deed := stores currentTaiRoaming, done := false }
+  respected := { facts := [(forUpdate, false), (snpnMode, false), (carries 0x1d, false), (integrityProtected, false)], deed := stores currentTaiRoaming, done := true }
+  broken := { facts := [(forUpdate, false), (snpnMode, false), (carries 0x1d, false), (integrityProtected, false)], deed := stores currentTaiRoaming, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noCellLimits.watch : Watch noCellLimits where read := fun es => onlyAbout (noCellLimitsCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [15]) [15] es)
@@ -198,7 +198,7 @@ def refusedLeavesTaiCases : List StepCase :=
 
 /-- #15: outside SNPN access operation mode, the UE does not store the current TAI as forbidden for roaming if forbidden TAIs for roaming came or if the message, integrity protected, has the extended cause about satellite NG-RAN or the Access technology utilization control IE. -/
 abbrev refusedLeavesTai : Rule (Step (registrationRejected [15])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase refusedLeavesTaiCases
@@ -210,7 +210,7 @@ abbrev refusedLeavesTai : Rule (Step (registrationRejected [15])) where
 def refusedLeavesTai.watch : Watch refusedLeavesTai where read := fun es => onlyAbout (refusedLeavesTaiCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [15]) [15] es)
 
 def noCellSearchesCases : List StepCase :=
-  [([], [], [performs cellSearch]),
+  [([], [forUpdate], [performs cellSearch]),
    ([satelliteBarredCause, integrityProtected, satelliteDisablingAllowed], [], [disablesSatellite]),
    ([satelliteBarredCause], [integrityProtected], [ignoresExtendedCause]),
    ([satelliteBarredCause], [satelliteDisablingAllowed], [ignoresExtendedCause])]
@@ -222,8 +222,8 @@ abbrev noCellSearches : Rule (Step (registrationRejected [15])) where
   actors := ["UE"]
   applies x := x.inCase noCellSearchesCases
   demands x := x.done = true
-  respected := { facts := [], deed := performs cellSearch, done := true }
-  broken := { facts := [], deed := performs cellSearch, done := false }
+  respected := { facts := [(forUpdate, false)], deed := performs cellSearch, done := true }
+  broken := { facts := [(forUpdate, false)], deed := performs cellSearch, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noCellSearches.watch : Watch noCellSearches where read := fun es => onlyAbout (noCellSearchesCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [15]) [15] es)
@@ -234,7 +234,7 @@ def noCellKeepsSatelliteCases : List StepCase :=
 
 /-- #15: with the extended cause that satellite NG-RAN is not allowed in the PLMN, the UE does not disable its satellite NG-RAN capability if the message is not integrity protected or if it is not configured for it. -/
 abbrev noCellKeepsSatellite : Rule (Step (registrationRejected [15])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noCellKeepsSatelliteCases
@@ -246,10 +246,10 @@ abbrev noCellKeepsSatellite : Rule (Step (registrationRejected [15])) where
 def noCellKeepsSatellite.watch : Watch noCellKeepsSatellite where read := fun es => onlyAbout (noCellKeepsSatelliteCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [15]) [15] es)
 
 def refusedByCongestionCases : List StepCase :=
-  [([], [], [aborts registrationProcedure, setsUpdateStatus notUpdated, resets registrationCounter, performs staysInCell, performs cellReselection]),
-   ([], [registeringForOnboarding], [enters attemptingRegistration]),
-   ([registeringForOnboarding], [], [entersAttemptingOrSearch]),
-   ([over .gpp, singleRegistration], [], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject attachCounter])]
+  [([], [forUpdate], [aborts registrationProcedure, setsUpdateStatus notUpdated, resets registrationCounter, performs staysInCell, performs cellReselection]),
+   ([], [registeringForOnboarding, forUpdate], [enters attemptingRegistration]),
+   ([registeringForOnboarding], [forUpdate], [entersAttemptingOrSearch]),
+   ([over .gpp, singleRegistration], [forUpdate], [asAttachReject emmState, asAttachReject epsStatus, asAttachReject attachCounter])]
 
 /-- #22: the UE aborts the procedure, sets 5U2 NOT UPDATED, resets the registration attempt counter, stays in its cell, reselects cells as usual and enters 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION; registering for onboarding services in SNPN, this state or PLMN-SEARCH. In single-registration mode over 3GPP access, it handles its EMM state, EPS update status and attach attempt counter as 24.301 says for a rejected attach request. -/
 abbrev refusedByCongestion : Rule (Step (registrationRejected [22])) where
@@ -258,8 +258,8 @@ abbrev refusedByCongestion : Rule (Step (registrationRejected [22])) where
   actors := ["UE"]
   applies x := x.inCase refusedByCongestionCases
   demands x := x.done = true
-  respected := { facts := [], deed := aborts registrationProcedure, done := true }
-  broken := { facts := [], deed := aborts registrationProcedure, done := false }
+  respected := { facts := [(forUpdate, false)], deed := aborts registrationProcedure, done := true }
+  broken := { facts := [(forUpdate, false)], deed := aborts registrationProcedure, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def refusedByCongestion.watch : Watch refusedByCongestion where read := fun es => onlyAbout (refusedByCongestionCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [22]) [22] es)
@@ -281,7 +281,7 @@ abbrev congestionMaySearch : Rule (Step (registrationRejected [22])) where
 def congestionMaySearch.watch : Watch congestionMaySearch where read := fun es => onlyAbout (congestionMaySearchCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [22]) [22] es)
 
 def registersAfterCongestionCases : List StepCase :=
-  [([initialStillNeeded], [], [startsInitialAgain])]
+  [([initialStillNeeded], [forUpdate], [startsInitialAgain])]
 
 /-- When T3346, started by a REGISTRATION REJECT with #22, expires or is stopped, the UE starts the initial registration if it still needs it. -/
 abbrev registersAfterCongestion : Rule (Step rejectBackOffOver) where
@@ -290,15 +290,15 @@ abbrev registersAfterCongestion : Rule (Step rejectBackOffOver) where
   actors := ["UE"]
   applies x := x.inCase registersAfterCongestionCases
   demands x := x.done = true
-  respected := { facts := [(initialStillNeeded, true)], deed := startsInitialAgain, done := true }
-  broken := { facts := [(initialStillNeeded, true)], deed := startsInitialAgain, done := false }
+  respected := { facts := [(forUpdate, false), (initialStillNeeded, true)], deed := startsInitialAgain, done := true }
+  broken := { facts := [(forUpdate, false), (initialStillNeeded, true)], deed := startsInitialAgain, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def registersAfterCongestion.watch : Watch registersAfterCongestion where read := fun es => onlyAbout (registersAfterCongestionCases.flatMap (·.2.2)) (ueSteps rejectBackOffOver .whole es)
 
 def redirectsToEpcCases : List StepCase :=
-  [([], [], [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, disablesN1 .gpp, entersNoCellDeregistered]),
-   ([eutraWasDisabled], [], [enablesEutra])]
+  [([], [forUpdate], [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, disablesN1 .gpp, entersNoCellDeregistered]),
+   ([eutraWasDisabled], [forUpdate], [enablesEutra])]
 
 /-- #31: the UE sets 5U3 ROAMING NOT ALLOWED, stores it, deletes 5G-GUTI, last visited registered TAI, TAI list and ngKSI and resets the registration attempt counter. It enables the E-UTRA capability if it was disabled, disables the N1 mode capability for 3GPP access and enters 5GMM-DEREGISTERED.NO-CELL-AVAILABLE. -/
 abbrev redirectsToEpc : Rule (Step (registrationRejected [31])) where
@@ -307,8 +307,8 @@ abbrev redirectsToEpc : Rule (Step (registrationRejected [31])) where
   actors := ["UE"]
   applies x := x.inCase redirectsToEpcCases
   demands x := x.done = true
-  respected := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := true }
-  broken := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := false }
+  respected := { facts := [(forUpdate, false)], deed := setsUpdateStatus roamingNotAllowed, done := true }
+  broken := { facts := [(forUpdate, false)], deed := setsUpdateStatus roamingNotAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def redirectsToEpc.watch : Watch redirectsToEpc where read := fun es => onlyAbout (redirectsToEpcCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [31]) [31] es)
@@ -346,7 +346,7 @@ abbrev iabForgetsSnpns : Rule (Step (registrationRejected [36])) where
 def iabForgetsSnpns.watch : Watch iabForgetsSnpns where read := fun es => onlyAbout (iabForgetsSnpnsCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [36]) [36] es)
 
 def noSlicesAbortsCases : List StepCase :=
-  [([], [], [aborts registrationProcedure, entersAttemptingOrSearch])]
+  [([], [forUpdate], [aborts registrationProcedure, entersAttemptingOrSearch])]
 
 /-- #62: the UE aborts the procedure and enters 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION or PLMN-SEARCH. -/
 abbrev noSlicesAborts : Rule (Step (registrationRejected [62])) where
@@ -355,19 +355,19 @@ abbrev noSlicesAborts : Rule (Step (registrationRejected [62])) where
   actors := ["UE"]
   applies x := x.inCase noSlicesAbortsCases
   demands x := x.done = true
-  respected := { facts := [], deed := aborts registrationProcedure, done := true }
-  broken := { facts := [], deed := aborts registrationProcedure, done := false }
+  respected := { facts := [(forUpdate, false)], deed := aborts registrationProcedure, done := true }
+  broken := { facts := [(forUpdate, false)], deed := aborts registrationProcedure, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noSlicesAborts.watch : Watch noSlicesAborts where read := fun es => onlyAbout (noSlicesAbortsCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [62]) [62] es)
 
 def noSlicesInAreaCases : List StepCase :=
-  [([integrityProtected, hasAllowedNssai, someRejectedInArea], [someSliceNotRejected, snpnMode, carries 0x1d], [stores currentTaiRoaming, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
-   ([integrityProtected, hasConfiguredNssai, someRejectedInArea], [someSliceNotRejected, snpnMode, carries 0x1d], [stores currentTaiRoaming, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
-   ([integrityProtected, hasAllowedNssai, someRejectedInArea, snpnMode], [someSliceNotRejected], [stores currentTaiRoamingSnpn, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
-   ([integrityProtected, hasConfiguredNssai, someRejectedInArea, snpnMode], [someSliceNotRejected], [stores currentTaiRoamingSnpn, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
-   ([integrityProtected, someRejectedInArea], [hasAllowedNssai, hasConfiguredNssai, someDefaultNotRejected, snpnMode], [stores currentTaiRoaming, enters limitedService, performs cellSearch]),
-   ([integrityProtected, someRejectedInArea, snpnMode], [hasAllowedNssai, hasConfiguredNssai, someDefaultNotRejected], [stores currentTaiRoamingSnpn, enters limitedService, performs cellSearch])]
+  [([integrityProtected, hasAllowedNssai, someRejectedInArea], [someSliceNotRejected, snpnMode, carries 0x1d, forUpdate], [stores currentTaiRoaming, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
+   ([integrityProtected, hasConfiguredNssai, someRejectedInArea], [someSliceNotRejected, snpnMode, carries 0x1d, forUpdate], [stores currentTaiRoaming, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
+   ([integrityProtected, hasAllowedNssai, someRejectedInArea, snpnMode], [someSliceNotRejected, forUpdate], [stores currentTaiRoamingSnpn, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
+   ([integrityProtected, hasConfiguredNssai, someRejectedInArea, snpnMode], [someSliceNotRejected, forUpdate], [stores currentTaiRoamingSnpn, memorizesTaiForSlice, enters limitedService, performs cellSearch]),
+   ([integrityProtected, someRejectedInArea], [hasAllowedNssai, hasConfiguredNssai, someDefaultNotRejected, snpnMode, forUpdate], [stores currentTaiRoaming, enters limitedService, performs cellSearch]),
+   ([integrityProtected, someRejectedInArea, snpnMode], [hasAllowedNssai, hasConfiguredNssai, someDefaultNotRejected, forUpdate], [stores currentTaiRoamingSnpn, enters limitedService, performs cellSearch])]
 
 /-- #62, integrity protected: if all the S-NSSAIs of the allowed and configured NSSAI or, without both, of the default configured NSSAI are rejected, and one for the current registration area, the UE stores the current TAI as forbidden for roaming, enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell in another tracking area; in the first case it memorizes why it stored it and, outside SNPN access operation mode, does all this only if no forbidden TAIs for roaming came. -/
 abbrev noSlicesInArea : Rule (Step (registrationRejected [62])) where
@@ -376,8 +376,8 @@ abbrev noSlicesInArea : Rule (Step (registrationRejected [62])) where
   actors := ["UE"]
   applies x := x.inCase noSlicesInAreaCases
   demands x := x.done = true
-  respected := { facts := [(integrityProtected, true), (hasAllowedNssai, true), (someRejectedInArea, true), (someSliceNotRejected, false), (snpnMode, false), (carries 0x1d, false)], deed := stores currentTaiRoaming, done := true }
-  broken := { facts := [(integrityProtected, true), (hasAllowedNssai, true), (someRejectedInArea, true), (someSliceNotRejected, false), (snpnMode, false), (carries 0x1d, false)], deed := stores currentTaiRoaming, done := false }
+  respected := { facts := [(forUpdate, false), (integrityProtected, true), (hasAllowedNssai, true), (someRejectedInArea, true), (someSliceNotRejected, false), (snpnMode, false), (carries 0x1d, false)], deed := stores currentTaiRoaming, done := true }
+  broken := { facts := [(forUpdate, false), (integrityProtected, true), (hasAllowedNssai, true), (someRejectedInArea, true), (someSliceNotRejected, false), (snpnMode, false), (carries 0x1d, false)], deed := stores currentTaiRoaming, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noSlicesInArea.watch : Watch noSlicesInArea where read := fun es => onlyAbout (noSlicesInAreaCases.flatMap (·.2.2)) (rejectedAs (registrationRejected [62]) [62] es)
@@ -389,7 +389,7 @@ def refusedSlicesSelectionCases : List StepCase :=
 
 /-- #62: if all the S-NSSAIs of the allowed or configured NSSAI are rejected and none for the current registration area, the UE may perform a PLMN selection or SNPN selection; without allowed NSSAI, and with each S-NSSAI of its configured NSSAI rejected for the PLMN or SNPN or for failed or revoked NSSAA, it may disable the N1 mode capability for the current PLMN or SNPN. -/
 abbrev refusedSlicesSelection : Rule (Step (registrationRejected [62])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase refusedSlicesSelectionCases
@@ -422,7 +422,7 @@ def noNon3gppKeepsIdsCases : List StepCase :=
 
 /-- #72: a UE registering or registered to the same PLMN over 3GPP access does not delete its 5G-GUTI and ngKSI. -/
 abbrev noNon3gppKeepsIds : Rule (Step (registrationRejected [72])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noNon3gppKeepsIdsCases
@@ -488,16 +488,16 @@ def snpnSearches.watch : Watch snpnSearches where read := fun es => onlyAbout (s
 
 def servicesAbortCases : List StepCase :=
   [([], [], [aborts registrationProcedure]),
-   ([causeIs 79], [], [entersAttemptingOrSearch]),
+   ([causeIs 79], [forUpdate], [entersAttemptingOrSearch]),
    ([causeIs 81], [], [entersAttemptingOrSearch]),
    ([causeIs 82], [], [entersAttemptingOrSearch]),
-   ([causeIs 80], [], [setsUpdateStatus notUpdated, resets registrationCounter]),
+   ([causeIs 80], [forUpdate], [setsUpdateStatus notUpdated, resets registrationCounter]),
    ([causeIs 81], [], [setsUpdateStatus notUpdated, resets registrationCounter]),
    ([causeIs 82], [], [setsUpdateStatus notUpdated, resets registrationCounter]),
-   ([causeIs 80], [], [selectsPlmnFor80, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi]),
-   ([causeIs 80, integrityProtected, countsForDisaster], [], [maximizesDisasterCounter]),
-   ([causeIs 80, disasterTaiRemoved], [], [putsTaiBack]),
-   ([causeIs 80, over .gpp, singleRegistration], [], [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered]),
+   ([causeIs 80], [forUpdate], [selectsPlmnFor80, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi]),
+   ([causeIs 80, integrityProtected, countsForDisaster], [forUpdate], [maximizesDisasterCounter]),
+   ([causeIs 80, disasterTaiRemoved], [forUpdate], [putsTaiBack]),
+   ([causeIs 80, over .gpp, singleRegistration], [forUpdate], [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered]),
    ([causeIs 81, n3iwfGiven], [selectsBySliceN3iwf], [ignoresGivenN3iwf]),
    ([causeIs 82, tnanGiven], [selectsBySliceTngf], [ignoresGivenTnan])]
 
@@ -520,7 +520,7 @@ def mayUseGivenGatewayCases : List StepCase :=
 
 /-- #81, #82: a UE that supports the selection by slices may use the N3IWF identifier, or the TNAN information, received to select another one before an immediate new attempt. -/
 abbrev mayUseGivenGateway : Rule (Step (registrationRejected [79, 80, 81, 82])) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayUseGivenGatewayCases
@@ -569,7 +569,7 @@ def waitsAfterDisasterRejectCases : List StepCase :=
 
 /-- After #80, the UE does not attempt to register for disaster roaming on the PLMN that sent it: for the same PLMN with disaster condition, for a time that it takes between 12 and 24 hours; for any, for one between 3 and 10 minutes. -/
 abbrev waitsAfterDisasterReject : Rule (Step afterDisasterReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase waitsAfterDisasterRejectCases

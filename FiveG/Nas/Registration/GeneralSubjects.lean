@@ -83,10 +83,10 @@ def regGeneral0p2Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regGeneral1Scenario : List Event :=
-  story 1000 "Gener1p0r0c0" (know [isUe, forInitial] ++ on setsRegistrationType [typeInitial] ++ ends)
-  ++ story 1100 "Gener1p0r0c1" (know [isUe, registersForEmergency] ++ on setsRegistrationType [typeEmergencyReg] ++ ends)
-  ++ story 1200 "Gener1p0r0c2" (know [isUe, registeringForOnboarding] ++ on setsRegistrationType [typeOnboarding] ++ ends)
-  ++ story 1300 "Gener1p0r0c3" (know [isUe, forDisasterRoaming] ++ on setsRegistrationType [typeDisaster] ++ ends)
+  story 1000 "Gener1p0r0c0" (know [isUe, forInitial] ++ lack [onlyPeriodic, disasterUpdate] ++ on setsRegistrationType [typeInitial] ++ ends)
+  ++ story 1100 "Gener1p0r0c1" (know [isUe, registersForEmergency] ++ lack [onlyPeriodic, disasterUpdate] ++ on setsRegistrationType [typeEmergencyReg] ++ ends)
+  ++ story 1200 "Gener1p0r0c2" (know [isUe, registeringForOnboarding] ++ lack [onlyPeriodic, disasterUpdate] ++ on setsRegistrationType [typeOnboarding] ++ ends)
+  ++ story 1300 "Gener1p0r0c3" (know [isUe, forDisasterRoaming] ++ lack [onlyPeriodic, disasterUpdate] ++ on setsRegistrationType [typeDisaster] ++ ends)
   ++ story 1400 "Gener1p0r1c0" (know [isNetwork] ++ on acceptsMusimEmergency [] [setsCapability "N1 NAS signalling connection release", setsCapability "paging indication for voice services", setsCapability "reject paging request", setsCapability "paging restriction"] ++ ends)
   ++ story 1500 "Gener1p0r2c0" (know [isUe, needs5gs] ++ on initialNeeded [startsInitial] ++ ends)
   ++ story 1600 "Gener1p0r2c1" (know [isUe, registersForEmergency] ++ on initialNeeded [startsInitial] ++ ends)

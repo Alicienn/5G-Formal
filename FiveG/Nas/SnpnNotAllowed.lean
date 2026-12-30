@@ -9,7 +9,7 @@ open FiveG.NrRlc (Octets)
 
 /-- #36 (IAB-node operation not authorized): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noIabStatus : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter]
@@ -22,7 +22,7 @@ def noIabStatus.watch : Watch noIabStatus where read := fun es => onlyAbout [set
 
 /-- #36 (IAB-node operation not authorized): if the UE is not operating in SNPN access operation mode, it deletes the list of equivalent PLMNs, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs a PLMN selection. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabSearch : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.isNot snpnMode ∧ x.concerns [deletes equivalentPlmns, enters plmnSearch, performs plmnSelection]
@@ -35,7 +35,7 @@ def noIabSearch.watch : Watch noIabSearch where read := fun es => onlyAbout [del
 
 /-- #36 (IAB-node operation not authorized): the UE stores the PLMN identity in the forbidden PLMN list as 5.3.13A says. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabForbids : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.isNot snpnMode ∧ x.concerns [stores plmnForbidden]
@@ -48,7 +48,7 @@ def noIabForbids.watch : Watch noIabForbids where read := fun es => onlyAbout [s
 
 /-- #36 (IAB-node operation not authorized): if the UE is configured to use T3245, it starts T3245 and proceeds as 5.3.19A.1 says. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabT3245 : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.isNot snpnMode ∧ x.is usesT3245 ∧ x.concerns [starts t3245, performs t3245Handling]
@@ -61,7 +61,7 @@ def noIabT3245.watch : Watch noIabT3245 where read := fun es => onlyAbout [start
 
 /-- #36 (IAB-node operation not authorized): if the UE is not configured to use T3245, it does not start it. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabNoT3245 : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.isNot snpnMode ∧ x.isNot usesT3245 ∧ x.concerns [starts t3245]
@@ -87,7 +87,7 @@ def noIabEmm.watch : Watch noIabEmm where read := fun es => onlyAbout [asDetachR
 
 /-- #36 (IAB-node operation not authorized): if the UE is operating in SNPN access operation mode, it enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabSearchSnpn : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.concerns [enters plmnSearch, performs snpnSelection]
@@ -100,7 +100,7 @@ def noIabSearchSnpn.watch : Watch noIabSearchSnpn where read := fun es => onlyAb
 
 /-- #36 (IAB-node operation not authorized): if the UE supports neither credentials from a credentials holder nor equivalent SNPNs, it stores the SNPN identity in the "temporarily forbidden SNPNs" list, for 3GPP access. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabListPlain : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.isNot localizedSnpn ∧ x.isNot registeringForOnboarding ∧ x.isNot supportsCredentialsHolder ∧ x.isNot supportsEquivalentSnpns ∧ x.concerns [stores snpnTemporarily]
@@ -113,7 +113,7 @@ def noIabListPlain.watch : Watch noIabListPlain where read := fun es => onlyAbou
 
 /-- #36 (IAB-node operation not authorized): if the UE supports credentials from a credentials holder, equivalent SNPNs or both, the UE stores the SNPN identity in the "temporarily forbidden SNPNs" list for the access over which the message came and the selected entry of the "list of subscriber data" or the selected PLMN subscription, unless the SNPN is selected for localized services or the UE is performing initial registration for onboarding services in SNPN. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabList : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.isNot localizedSnpn ∧ x.isNot registeringForOnboarding ∧ (x.is supportsCredentialsHolder ∨ x.is supportsEquivalentSnpns) ∧ x.concerns [stores snpnTemporarilyEntry]
@@ -126,7 +126,7 @@ def noIabList.watch : Watch noIabList where read := fun es => onlyAbout [stores 
 
 /-- #36 (IAB-node operation not authorized): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the SNPN identity in the "temporarily forbidden SNPNs for access for localized services in SNPN" list for the access over which the message came and the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabListLocalized : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.is localizedSnpn ∧ x.isNot registeringForOnboarding ∧ x.concerns [stores snpnTemporarilyLocalized]
@@ -139,7 +139,7 @@ def noIabListLocalized.watch : Watch noIabListLocalized where read := fun es => 
 
 /-- #36 (IAB-node operation not authorized): if the UE is performing initial registration for onboarding services in SNPN, it stores the SNPN identity in the "temporarily forbidden SNPNs for onboarding services in SNPN" list for the access over which the message came. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabListOnboarding : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.is registeringForOnboarding ∧ x.concerns [stores snpnTemporarilyOnboarding]
@@ -152,7 +152,7 @@ def noIabListOnboarding.watch : Watch noIabListOnboarding where read := fun es =
 
 /-- #36 (IAB-node operation not authorized): if the UE supports access to an SNPN using credentials from a credentials holder, it stores the SNPN identity in the "temporarily forbidden SNPNs" list along with the GINs broadcast by the SNPN, if any, for the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabListWithGins : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.is supportsCredentialsHolder ∧ x.concerns [stores snpnTemporarilyGin]
@@ -165,7 +165,7 @@ def noIabListWithGins.watch : Watch noIabListWithGins where read := fun es => on
 
 /-- #36 (IAB-node operation not authorized): if access for localized services in SNPN is supported and enabled and the SNPN is selected for localized services, the UE stores the SNPN identity in the "temporarily forbidden SNPNs for access for localized services in SNPN" list along with the GINs broadcast by the SNPN, if any, for the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noIabListLocalizedWithGins : Rule (Step (refused [36])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ x.is iabNode ∧ x.is snpnMode ∧ x.is localizedServicesEnabled ∧ x.is localizedSnpn ∧ x.concerns [stores snpnTemporarilyLocalizedGin]
@@ -180,7 +180,7 @@ def noIabListLocalizedWithGins.watch : Watch noIabListLocalizedWithGins where re
 
 /-- #74 (Temporarily not authorized for this SNPN): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes the list of equivalent SNPNs, if available, any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev snpnForNowStatus : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, deletes equivalentSnpns, resets registrationCounter]
@@ -193,7 +193,7 @@ def snpnForNowStatus.watch : Watch snpnForNowStatus where read := fun es => only
 
 /-- #74 (Temporarily not authorized for this SNPN): the UE stores the SNPN identity in the "temporarily forbidden SNPNs" list for the access over which the message came and the selected entry of the "list of subscriber data" or the selected PLMN subscription, unless the SNPN is selected for localized services or the UE is registered for onboarding services in SNPN. After a SERVICE REJECT, 5.6.1.5 names no other list for an SNPN selected for localized services. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForNowList : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ (x.isNot localizedSnpn ∨ x.is serviceRefused) ∧ x.isNot registeredForOnboarding ∧ x.concerns [stores snpnTemporarilyEntry]
@@ -206,7 +206,7 @@ def snpnForNowList.watch : Watch snpnForNowList where read := fun es => onlyAbou
 
 /-- #74 (Temporarily not authorized for this SNPN): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the SNPN identity in the "temporarily forbidden SNPNs for access for localized services in SNPN" list for the access over which the message came and the selected entry or the selected PLMN subscription. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForNowListLocalized : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ x.is localizedSnpn ∧ x.isNot registeredForOnboarding ∧ x.exceptService [] ∧ x.concerns [stores snpnTemporarilyLocalized]
@@ -219,7 +219,7 @@ def snpnForNowListLocalized.watch : Watch snpnForNowListLocalized where read := 
 
 /-- #74 (Temporarily not authorized for this SNPN): if the UE is registered for onboarding services in SNPN, it stores the SNPN identity in the "temporarily forbidden SNPNs for onboarding services in SNPN" list for the access over which the message came. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForNowListOnboarding : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ x.is registeredForOnboarding ∧ x.concerns [stores snpnTemporarilyOnboarding]
@@ -232,7 +232,7 @@ def snpnForNowListOnboarding.watch : Watch snpnForNowListOnboarding where read :
 
 /-- #74 (Temporarily not authorized for this SNPN): if the UE supports access to an SNPN using credentials from a credentials holder, it stores the SNPN identity in the "temporarily forbidden SNPNs" list along with the GINs broadcast by the SNPN, if any, for the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev snpnForNowListWithGins : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ x.is supportsCredentialsHolder ∧ x.concerns [stores snpnTemporarilyGin]
@@ -245,7 +245,7 @@ def snpnForNowListWithGins.watch : Watch snpnForNowListWithGins where read := fu
 
 /-- #74 (Temporarily not authorized for this SNPN): if access for localized services in SNPN is supported and enabled and the SNPN is selected for localized services, the UE stores the SNPN identity in the "temporarily forbidden SNPNs for access for localized services in SNPN" list along with the GINs broadcast by the SNPN, if any, for the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev snpnForNowListLocalizedWithGins : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ x.is localizedServicesEnabled ∧ x.is localizedSnpn ∧ x.concerns [stores snpnTemporarilyLocalizedGin]
@@ -284,7 +284,7 @@ def snpnForNowSelection.watch : Watch snpnForNowSelection where read := fun es =
 
 /-- #74 (Temporarily not authorized for this SNPN): if the UE is registered for onboarding services in SNPN, it performs an SNPN selection or an SNPN selection for onboarding services. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForNowSelectionAny : Rule (Step (refused [74])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is snpnMode ∧ x.is registeredForOnboarding ∧ x.concerns [performs snpnSelectionAny]
@@ -299,7 +299,7 @@ def snpnForNowSelectionAny.watch : Watch snpnForNowSelectionAny where read := fu
 
 /-- #75 (Permanently not authorized for this SNPN): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes the list of equivalent SNPNs, if available, any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev snpnForGoodStatus : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, deletes equivalentSnpns, resets registrationCounter]
@@ -312,7 +312,7 @@ def snpnForGoodStatus.watch : Watch snpnForGoodStatus where read := fun es => on
 
 /-- #75 (Permanently not authorized for this SNPN): the UE stores the SNPN identity in the "permanently forbidden SNPNs" list for the access over which the message came and the selected entry of the "list of subscriber data" or the selected PLMN subscription, unless the SNPN is selected for localized services or the UE is registered for onboarding services in SNPN. After a SERVICE REJECT, 5.6.1.5 names no other list for an SNPN selected for localized services. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForGoodList : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ (x.isNot localizedSnpn ∨ x.is serviceRefused) ∧ x.isNot registeredForOnboarding ∧ x.concerns [stores snpnPermanently]
@@ -325,7 +325,7 @@ def snpnForGoodList.watch : Watch snpnForGoodList where read := fun es => onlyAb
 
 /-- #75 (Permanently not authorized for this SNPN): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the SNPN identity in the "permanently forbidden SNPNs for access for localized services in SNPN" list for the access over which the message came and the selected entry or the selected PLMN subscription. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForGoodListLocalized : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ x.is localizedSnpn ∧ x.isNot registeredForOnboarding ∧ x.exceptService [] ∧ x.concerns [stores snpnPermanentlyLocalized]
@@ -338,7 +338,7 @@ def snpnForGoodListLocalized.watch : Watch snpnForGoodListLocalized where read :
 
 /-- #75 (Permanently not authorized for this SNPN): if the UE is registered for onboarding services in SNPN, it stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list for the access over which the message came. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForGoodListOnboarding : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ x.is registeredForOnboarding ∧ x.concerns [stores snpnPermanentlyOnboarding]
@@ -351,7 +351,7 @@ def snpnForGoodListOnboarding.watch : Watch snpnForGoodListOnboarding where read
 
 /-- #75 (Permanently not authorized for this SNPN): if the UE supports access to an SNPN using credentials from a credentials holder, it stores the SNPN identity in the "permanently forbidden SNPNs" list along with the GINs broadcast by the SNPN, if any, for the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev snpnForGoodListWithGins : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ x.is supportsCredentialsHolder ∧ x.concerns [stores snpnPermanentlyGin]
@@ -364,7 +364,7 @@ def snpnForGoodListWithGins.watch : Watch snpnForGoodListWithGins where read := 
 
 /-- #75 (Permanently not authorized for this SNPN): if access for localized services in SNPN is supported and enabled and the SNPN is selected for localized services, the UE stores the SNPN identity in the "permanently forbidden SNPNs for access for localized services in SNPN" list along with the GINs broadcast by the SNPN, if any, for the selected entry or the selected PLMN subscription. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev snpnForGoodListLocalizedWithGins : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ x.is localizedServicesEnabled ∧ x.is localizedSnpn ∧ x.concerns [stores snpnPermanentlyLocalizedGin]
@@ -403,7 +403,7 @@ def snpnForGoodSelection.watch : Watch snpnForGoodSelection where read := fun es
 
 /-- #75 (Permanently not authorized for this SNPN): if the UE is registered for onboarding services in SNPN, it performs an SNPN selection or an SNPN selection for onboarding services. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev snpnForGoodSelectionAny : Rule (Step (refused [75])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnCell ∧ x.is globallyUniqueSnpn ∧ x.is snpnMode ∧ x.is registeredForOnboarding ∧ x.concerns [performs snpnSelectionAny]

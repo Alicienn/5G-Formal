@@ -9,7 +9,7 @@ open FiveG.NrRlc (Octets)
 
 /-- #22 (Congestion): the UE stops T3346 if it is running. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev congestionStops : Rule (Step (refused [22])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is backOffUsable ∧ x.is (runs t3346) ∧ x.concerns [stops t3346]
@@ -53,7 +53,7 @@ abbrev noN1Status : Rule (Step (refused [27])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.exceptService [deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters limitedService] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters limitedService]
+  applies x := ¬ x.is forUpdate ∧ x.exceptService [deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters limitedService] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters limitedService]
   demands x := x.done = true
   respected := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := true }
   broken := { facts := [], deed := setsUpdateStatus roamingNotAllowed, done := false }
@@ -63,7 +63,7 @@ def noN1Status.watch : Watch noN1Status where read := fun es => onlyAbout [setsU
 
 /-- #27 (N1 mode not allowed): the UE disables the N1 mode capability for both 3GPP access and non-3GPP access. After a SERVICE REJECT, for the access over which it came, and for the other one if the message was successfully integrity checked. The same after a REGISTRATION REJECT, for the access over which it came, and for the other one if it was successfully integrity checked. -/
 abbrev noN1Disables : Rule (Step (refused [27])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.checkedIfReject ∨ ∃ a ∈ Access.all, x.is (over a) ∧ x.deed = disablesN1 a) ∧ x.concerns [disablesN1 .gpp, disablesN1 .non]
@@ -79,7 +79,7 @@ abbrev noN1Eps : Rule (Step (refused [27])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.exceptService [resets attachCounter, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi] ∧ x.concerns [setsEpsStatus epsRoamingNotAllowed, resets attachCounter, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi]
+  applies x := ¬ x.is forUpdate ∧ x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.exceptService [resets attachCounter, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi] ∧ x.concerns [setsEpsStatus epsRoamingNotAllowed, resets attachCounter, entersEmm emmDeregistered, deletes guti4g, deletes epsLastTai, deletes epsTaiList, deletes eKsi]
   demands x := x.done = true
   respected := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := true }
   broken := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := false }
@@ -91,7 +91,7 @@ def noN1Eps.watch : Watch noN1Eps where read := fun es => onlyAbout [setsEpsStat
 
 /-- #62 (No network slices available): the UE sets the 5GS update status to 5U2 NOT UPDATED and resets the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesStatus : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [setsUpdateStatus notUpdated, resets registrationCounter]
@@ -117,7 +117,7 @@ def noSlicesState.watch : Watch noSlicesState where read := ueSteps (refused [62
 
 /-- #62 (No network slices available): if the allowed NSSAI or configured NSSAI contains S-NSSAIs that are not in the rejected NSSAI, the UE may remain where it is, reselect cells as usual, and register again asking for some of these slices. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesOtherSlices : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := (x.is hasAllowedNssai ∨ x.is hasConfiguredNssai) ∧ x.is someSliceNotRejected ∧ x.concerns [performs staysInCell, performs cellReselection, performs registrationWithOtherSlices]
@@ -156,7 +156,7 @@ def noSlicesDisablesN1.watch : Watch noSlicesDisablesN1 where read := fun es => 
 
 /-- #62 (No network slices available): the UE does not disable the N1 mode capability for the current PLMN or SNPN if it has an allowed NSSAI, or if an S-NSSAI of the configured NSSAI or, without it, of the default configured NSSAI was not rejected for one of these two reasons. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesKeepsN1 : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is hasAllowedNssai ∨ x.isNot allRejectedForGood) ∧ x.concerns [disablesN1ForPlmn]
@@ -169,7 +169,7 @@ def noSlicesKeepsN1.watch : Watch noSlicesKeepsN1 where read := fun es => onlyAb
 
 /-- #62 (No network slices available): without allowed and configured NSSAI, a UE whose default configured NSSAI still has a slice not rejected may remain where it is, reselect cells as usual, and register again with that default. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesDefaultSlices : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.isNot hasAllowedNssai ∧ x.isNot hasConfiguredNssai ∧ x.is someDefaultNotRejected ∧ x.concerns [performs staysInCell, performs cellReselection, performs registrationWithDefaultSlices]
@@ -247,7 +247,7 @@ def noSlicesAreaTaisOfEntry.watch : Watch noSlicesAreaTaisOfEntry where read := 
 
 /-- #62 (No network slices available): without allowed and configured NSSAI, in the other cases, the UE may perform a PLMN selection or SNPN selection. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesDefaultSelection : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.isNot hasAllowedNssai ∧ x.isNot hasConfiguredNssai ∧ x.isNot someDefaultNotRejected ∧ x.isNot someRejectedInArea ∧ x.concerns [performs plmnOrSnpnSelection]
@@ -260,7 +260,7 @@ def noSlicesDefaultSelection.watch : Watch noSlicesDefaultSelection where read :
 
 /-- #62 (No network slices available): in these other cases, if each S-NSSAI in the default configured NSSAI was rejected for the current PLMN or SNPN or for the failed or revoked NSSAA, the UE may disable the N1 mode capability for the current PLMN or SNPN. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesDefaultDisablesN1 : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.isNot hasAllowedNssai ∧ x.isNot hasConfiguredNssai ∧ x.isNot someDefaultNotRejected ∧ x.isNot someRejectedInArea ∧ x.is allRejectedForGood ∧ x.concerns [disablesN1ForPlmn]
@@ -273,7 +273,7 @@ def noSlicesDefaultDisablesN1.watch : Watch noSlicesDefaultDisablesN1 where read
 
 /-- #62 (No network slices available): if all the S-NSSAIs of the allowed NSSAI and configured NSSAI or, without both, of the default configured NSSAI are rejected, and the UE has rejected NSSAI for the maximum number of UEs reached and wants to obtain services in the current serving cell without a PLMN or SNPN selection, it may stay there and attempt to use these S-NSSAIs after their removal. The same after a REGISTRATION REJECT. -/
 abbrev noSlicesWaitsForRoom : Rule (Step (refused [62])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
   applies x := ((x.is hasAllowedNssai ∨ x.is hasConfiguredNssai) ∧ x.isNot someSliceNotRejected ∨ x.isNot hasAllowedNssai ∧ x.isNot hasConfiguredNssai ∧ x.isNot someDefaultNotRejected) ∧ x.is waitsForRoom ∧ x.concerns [performs staysInCell, performs useAfterRoom]
@@ -289,7 +289,7 @@ abbrev noSlicesEps : Rule (Step (refused [62])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered]
+  applies x := ¬ x.is forUpdate ∧ x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered]
   demands x := x.done = true
   respected := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsNotUpdated, done := true }
   broken := { facts := [(singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsNotUpdated, done := false }
@@ -342,7 +342,7 @@ def noNon3gppSearch.watch : Watch noNon3gppSearch where read := fun es => onlyAb
 
 /-- #77 (Wireline access area not allowed): the 5G-RG and the W-AGF acting on behalf of the FN-CRG or of the N5GC device set the 5GS update status to 5U3 ROAMING NOT ALLOWED and store it, delete 5G-GUTI, last visited registered TAI, TAI list and ngKSI, reset the registration attempt counter, enter 5GMM-DEREGISTERED and act as 5.3.23 says. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noWirelineStatus : Rule (Step (refused [77])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE", "5G-RG", "W-AGF"]
   applies x := x.is wirelineAccess ∧ ¬ x.is actsForFnBrg ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters deregistered, performs wirelineHandling]
@@ -386,7 +386,7 @@ abbrev noUasEps : Rule (Step (refused [79])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is supportsUas ∧ x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered]
+  applies x := ¬ x.is forUpdate ∧ x.is supportsUas ∧ x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered]
   demands x := x.done = true
   respected := { facts := [(supportsUas, true), (singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsNotUpdated, done := true }
   broken := { facts := [(supportsUas, true), (singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsNotUpdated, done := false }

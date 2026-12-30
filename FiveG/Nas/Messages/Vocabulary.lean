@@ -326,10 +326,6 @@ def hasNewConfigured := fact "in need of giving the UE a new configured NSSAI fo
 def tellsFeatures := fact "informing the UE of the support of features"
 /-- The network has to tell which PDU sessions tied to the access of the message are active on its side. -/
 def showsNetworkSessions := fact "needing to show which PDU sessions of the access of the message are active in the network"
-/-- The REGISTRATION REQUEST that the AMF answers had the Uplink data status IE. -/
-def uplinkStatusCame := fact "given a REGISTRATION REQUEST with the Uplink data status IE"
-/-- The REGISTRATION REQUEST that the AMF answers had the Allowed PDU session status IE. -/
-def allowedStatusCame := fact "given a REGISTRATION REQUEST with the Allowed PDU session status IE"
 /-- For at least one PDU session that the Allowed PDU session status IE names, the user-plane resources can be re-established over 3GPP access. -/
 def reestablishableOver3gpp := fact "able to re-establish over 3GPP access the user-plane resources of a PDU session of the Allowed PDU session status IE"
 /-- For one or more PDU sessions the user-plane resources cannot be re-established. -/
@@ -403,7 +399,7 @@ def allowedPlmnAmf := fact "an AMF of an allowed PLMN"
 /-- The network gives the UE a list of equivalent SNPNs. -/
 def assignsEquivalentSnpns := fact "assigning a list of equivalent SNPNs to the UE"
 /-- The serving SNPN of the UE changes. -/
-def servingSnpnChanged := fact "with a change of the serving SNPN"
+def changesServingSnpn := fact "with a change of the serving SNPN"
 /-- The network knows that the UE understands the Registration accept type 6 IE container. -/
 def knowsType6Understood := fact "knowing that the UE will not treat the Registration accept type 6 IE container as an unknown IE that requires comprehension"
 /-- The network updates the S-NSSAI location validity information. -/

@@ -138,3 +138,9 @@ Three things to know about these readings:
 - **The readers were right on every refusal.** Two of them concern the sources of E1AP rules: TS 37.483 9.1 is the clause that takes the meaning of the presence from NGAP.
 - **19 of the 43 missing demands were turned down**, each with its reason: the line that introduces a message only describes, a note on what this version supports bounds nothing without "shall", or an older rule states the demand already.
 - Three corrected rules cite more than 20 clauses each, so 140 clauses of 38.413 wait for a reading, the nine of the ASN.1 among them.
+
+**Second reading, the elements**, 2026-12-30: the 103 clauses of 9.1 to 9.3 whose rules changed, one new agent of Opus 5.5, **$5.04**: the 103 planted errors found, 92 clauses accepted whole, 2 rules refused under 9.3.1.123 only, where they cite a clause that does not say what they ask, 10 demands said to be missing.
+
+Nine of the ten are demands that the repair had turned down: the notes "the current version supports 1", and the messages that follow something "previously" asked for or established. Two readers who did not know of each other name them, against one author: to be settled. The tenth is new: the PLMN in the Trace Reference is coded as 9.3.3.5 says (9.2.10.4).
+
+The packet of all 140 clauses was 3 MB, too much for one reader. The 28 clauses of 4, 8 and 10 and the 9 of the ASN.1 are not read again yet.

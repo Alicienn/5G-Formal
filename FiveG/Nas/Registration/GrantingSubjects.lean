@@ -32,8 +32,8 @@ def regGranting0p0Scenario : List Event :=
   ++ story 3400 "Grant0p0r1c5" (know [isNetwork, acceptHas "an LP-WUS status"] ++ on getsInitialComplete [holdsLpWusStatusValid] ++ ends)
   ++ story 3500 "Grant0p0r1c6" (know [isNetwork, acceptHas "the LP-WUS status disabled"] ++ on getsInitialComplete [storesLpWusOff] ++ ends)
   ++ story 3600 "Grant0p0r1c7" (know [isNetwork, acceptHas "the LP-WUS status enabled"] ++ on getsInitialComplete [deletesLpWusOff] ++ ends)
-  ++ story 3700 "Grant0p0r2c0" (know [isNetwork, registrationRequestHad "Follow-on request pending"] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
-  ++ story 3800 "Grant0p0r2c1" (know [isNetwork, downlinkSignallingDue] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
+  ++ story 3700 "Grant0p0r2c0" (know [isNetwork, registrationRequestHad "Follow-on request pending"] ++ lack [forUpdate] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
+  ++ story 3800 "Grant0p0r2c1" (know [isNetwork, downlinkSignallingDue] ++ lack [forUpdate] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
 
 def regGranting0p0Subject : Subject where
   title := "T3550 and the completion of an initial registration in the AMF, part 1"
@@ -42,11 +42,11 @@ def regGranting0p0Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regGranting0p1Scenario : List Event :=
-  story 1000 "Grant0p1r0c0" (know [isNetwork, mayUseV2xPc5] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
-  ++ story 1100 "Grant0p1r0c1" (know [isNetwork, mayUseA2xPc5] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
-  ++ story 1200 "Grant0p1r0c2" (know [isNetwork, mayUseProse] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
-  ++ story 1300 "Grant0p1r1c0" (know [isNetwork, onboardingAsked] ++ on initialCompletedAtAmf [startsOnboardingTimer] ++ ends)
-  ++ story 1400 "Grant0p1r1c1" (know [isNetwork, onlyConfiguresSnpn] ++ on initialCompletedAtAmf [startsOnboardingTimer] ++ ends)
+  story 1000 "Grant0p1r0c0" (know [isNetwork, mayUseV2xPc5] ++ lack [forUpdate] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
+  ++ story 1100 "Grant0p1r0c1" (know [isNetwork, mayUseA2xPc5] ++ lack [forUpdate] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
+  ++ story 1200 "Grant0p1r0c2" (know [isNetwork, mayUseProse] ++ lack [forUpdate] ++ on initialCompletedAtAmf [] [releasesAtOnce] ++ ends)
+  ++ story 1300 "Grant0p1r1c0" (know [isNetwork, onboardingAsked] ++ lack [forUpdate] ++ on initialCompletedAtAmf [startsOnboardingTimer] ++ ends)
+  ++ story 1400 "Grant0p1r1c1" (know [isNetwork, onlyConfiguresSnpn] ++ lack [forUpdate] ++ on initialCompletedAtAmf [startsOnboardingTimer] ++ ends)
 
 def regGranting0p1Subject : Subject where
   title := "T3550 and the completion of an initial registration in the AMF, part 2"
@@ -55,13 +55,13 @@ def regGranting0p1Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regGranting1Scenario : List Event :=
-  story 1000 "Grant1p0r0c0" (know [isNetwork, registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated] ++ on settlesSmsHere [sendsAcceptAfterSmsf, keepsSmsfOfUe] ++ ends)
-  ++ story 1100 "Grant1p0r0c1" (know [isNetwork, registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated, allowsSmsNas] ++ on settlesSmsHere [saysSmsAllowed] ++ ends)
-  ++ story 1200 "Grant1p0r1c0" (know [isNetwork] ++ lack [smsfSelected] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
-  ++ story 1300 "Grant1p0r1c1" (know [isNetwork] ++ lack [smsfActivated] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
-  ++ story 1400 "Grant1p0r1c2" (know [isNetwork] ++ lack [allowsSmsNas] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
-  ++ story 1500 "Grant1p0r1c3" (know [isNetwork] ++ lack [registrationRequestHad "SMS over NAS supported"] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
-  ++ story 1600 "Grant1p0r2c0" (know [isNetwork, registrationRequestHad "SMS over NAS supported", smsfSelected] ++ on settlesSmsHere [] [sendsAcceptBeforeSmsf] ++ ends)
+  story 1000 "Grant1p0r0c0" (know [isNetwork, registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated] ++ lack [forUpdate] ++ on settlesSmsHere [sendsAcceptAfterSmsf, keepsSmsfOfUe] ++ ends)
+  ++ story 1100 "Grant1p0r0c1" (know [isNetwork, registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated, allowsSmsNas] ++ lack [forUpdate] ++ on settlesSmsHere [saysSmsAllowed] ++ ends)
+  ++ story 1200 "Grant1p0r1c0" (know [isNetwork] ++ lack [forUpdate, smsfSelected] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
+  ++ story 1300 "Grant1p0r1c1" (know [isNetwork] ++ lack [forUpdate, smsfActivated] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
+  ++ story 1400 "Grant1p0r1c2" (know [isNetwork] ++ lack [forUpdate, allowsSmsNas] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
+  ++ story 1500 "Grant1p0r1c3" (know [isNetwork] ++ lack [forUpdate, registrationRequestHad "SMS over NAS supported"] ++ on settlesSmsHere [saysSmsNotAllowed] ++ ends)
+  ++ story 1600 "Grant1p0r2c0" (know [isNetwork, registrationRequestHad "SMS over NAS supported", smsfSelected] ++ lack [forUpdate] ++ on settlesSmsHere [] [sendsAcceptBeforeSmsf] ++ ends)
   ++ story 1700 "Grant1p0r3c0" (know [isNetwork] ++ on sendsAcceptNow [includesResult] ++ ends)
 
 def regGranting1Subject : Subject where
@@ -117,14 +117,14 @@ def regGranting3Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regGranting4Scenario : List Event :=
-  story 1000 "Grant4p0r0c0" (know [isNetwork, registrationRequestHad "a UE determined PLMN with disaster condition"] ++ on handlesDisasterRequest [takesNamedDisasterPlmn] ++ ends)
-  ++ story 1100 "Grant4p0r0c1" (know [isNetwork, registrationRequestHad "an additional GUTI", plmnOfAdditionalHere] ++ lack [registrationRequestHad "a UE determined PLMN with disaster condition"] ++ on handlesDisasterRequest [takesPlmnOfAdditionalGuti] ++ ends)
-  ++ story 1200 "Grant4p0r0c2" (know [isNetwork, plmnOfGutiHere] ++ lack [registrationRequestHad "a UE determined PLMN with disaster condition", registrationRequestHad "an additional GUTI"] ++ on handlesDisasterRequest [takesPlmnOfGuti] ++ ends)
-  ++ story 1300 "Grant4p0r0c3" (know [isNetwork, plmnOfSuciHere] ++ lack [registrationRequestHad "a UE determined PLMN with disaster condition", registrationRequestHad "an additional GUTI"] ++ on handlesDisasterRequest [takesPlmnOfSuci] ++ ends)
-  ++ story 1400 "Grant4p0r0c4" (know [isNetwork, broadcastsDisaster, registrationRequestHad "an additional GUTI", plmnOfAdditionalAbroad] ++ lack [registrationRequestHad "a UE determined PLMN with disaster condition"] ++ on handlesDisasterRequest [takesPlmnByAgreement] ++ ends)
-  ++ story 1500 "Grant4p0r0c5" (know [isNetwork, broadcastsDisaster, plmnOfIdentityAbroad] ++ lack [registrationRequestHad "a UE determined PLMN with disaster condition", registrationRequestHad "an additional GUTI"] ++ on handlesDisasterRequest [takesPlmnByAgreement] ++ ends)
-  ++ story 1600 "Grant4p0r1c0" (know [isNetwork, disasterHolds, mayRoamInDisaster] ++ on handlesDisasterRequest [saysDisasterGranted] ++ ends)
-  ++ story 1700 "Grant4p0r1c1" (know [isNetwork, normalServicePossible] ++ on handlesDisasterRequest [saysNormalInstead] ++ ends)
+  story 1000 "Grant4p0r0c0" (know [isNetwork, registrationRequestHad "a UE determined PLMN with disaster condition"] ++ lack [forUpdate] ++ on handlesDisasterRequest [takesNamedDisasterPlmn] ++ ends)
+  ++ story 1100 "Grant4p0r0c1" (know [isNetwork, registrationRequestHad "an additional GUTI", plmnOfAdditionalHere] ++ lack [forUpdate, registrationRequestHad "a UE determined PLMN with disaster condition"] ++ on handlesDisasterRequest [takesPlmnOfAdditionalGuti] ++ ends)
+  ++ story 1200 "Grant4p0r0c2" (know [isNetwork, plmnOfGutiHere] ++ lack [forUpdate, registrationRequestHad "a UE determined PLMN with disaster condition", registrationRequestHad "an additional GUTI"] ++ on handlesDisasterRequest [takesPlmnOfGuti] ++ ends)
+  ++ story 1300 "Grant4p0r0c3" (know [isNetwork, plmnOfSuciHere] ++ lack [forUpdate, registrationRequestHad "a UE determined PLMN with disaster condition", registrationRequestHad "an additional GUTI"] ++ on handlesDisasterRequest [takesPlmnOfSuci] ++ ends)
+  ++ story 1400 "Grant4p0r0c4" (know [isNetwork, broadcastsDisaster, registrationRequestHad "an additional GUTI", plmnOfAdditionalAbroad] ++ lack [forUpdate, registrationRequestHad "a UE determined PLMN with disaster condition"] ++ on handlesDisasterRequest [takesPlmnByAgreement] ++ ends)
+  ++ story 1500 "Grant4p0r0c5" (know [isNetwork, broadcastsDisaster, plmnOfIdentityAbroad] ++ lack [forUpdate, registrationRequestHad "a UE determined PLMN with disaster condition", registrationRequestHad "an additional GUTI"] ++ on handlesDisasterRequest [takesPlmnByAgreement] ++ ends)
+  ++ story 1600 "Grant4p0r1c0" (know [isNetwork, disasterHolds, mayRoamInDisaster] ++ lack [forUpdate] ++ on handlesDisasterRequest [saysDisasterGranted] ++ ends)
+  ++ story 1700 "Grant4p0r1c1" (know [isNetwork, normalServicePossible] ++ lack [forUpdate] ++ on handlesDisasterRequest [saysNormalInstead] ++ ends)
 
 def regGranting4Subject : Subject where
   title := "Disaster roaming in the acceptance of an initial registration"

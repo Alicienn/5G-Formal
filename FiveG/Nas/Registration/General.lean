@@ -226,11 +226,15 @@ def registrationTypeByPurposeCases : List StepCase :=
   [([forInitial], [], [typeInitial]),
    ([registersForEmergency], [], [typeEmergencyReg]),
    ([registeringForOnboarding], [], [typeOnboarding]),
-   ([forDisasterRoaming], [], [typeDisaster])]
+   ([forDisasterRoaming], [], [typeDisaster]),
+   ([forUpdate, onlyPeriodic], [], [typePeriodic]),
+   ([forUpdate, disasterUpdate], [onlyPeriodic], [typeDisasterMobility]),
+   ([forUpdate], [onlyPeriodic, disasterUpdate], [typeMobility]),
+   ([forUpdate, needsNewGuti], [], [typeMobility])]
 
 /-- The 5GS registration type IE says what the registration is for: an initial one, emergency services, onboarding services in SNPN, or disaster roaming services. -/
 abbrev registrationTypeByPurpose : Rule (Step setsRegistrationType) where
-  sources := [⟨"24.501", "5.5.1.2.1"⟩]
+  sources := [⟨"24.501", "5.5.1.2.1"⟩, ⟨"24.501", "5.5.1.3.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase registrationTypeByPurposeCases
@@ -244,9 +248,9 @@ def registrationTypeByPurpose.watch : Watch registrationTypeByPurpose where read
 def noMusimFeaturesInEmergencyCases : List StepCase :=
   [([], [], [setsCapability "N1 NAS signalling connection release", setsCapability "paging indication for voice services", setsCapability "reject paging request", setsCapability "paging restriction"])]
 
-/-- In the REGISTRATION ACCEPT to a MUSIM UE that indicated emergency registration, the network indicates support of none of these: reject paging request, paging restriction, N1 NAS signalling connection release, paging indication for voice services. -/
+/-- In the REGISTRATION ACCEPT to a MUSIM UE that indicated emergency registration, or that is registered for emergency services and updates its registration, the network indicates support of none of these: reject paging request, paging restriction, N1 NAS signalling connection release, paging indication for voice services. -/
 abbrev noMusimFeaturesInEmergency : Rule (Step acceptsMusimEmergency) where
-  sources := [⟨"24.501", "5.5.1.2.1"⟩]
+  sources := [⟨"24.501", "5.5.1.2.1"⟩, ⟨"24.501", "5.5.1.3.1"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase noMusimFeaturesInEmergencyCases
@@ -303,7 +307,7 @@ def initialRequestTimersCases : List StepCase :=
 
 /-- With the REGISTRATION REQUEST of the initial registration, the UE starts T3510, and stops T3502 and T3511 if they run. -/
 abbrev initialRequestTimers : Rule (Step sendsInitialRequest) where
-  sources := [⟨"24.501", "5.5.1.2.2"⟩]
+  sources := [⟨"24.501", "5.5.1.2.2"⟩, ⟨"24.501", "5.5.1.3.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase initialRequestTimersCases

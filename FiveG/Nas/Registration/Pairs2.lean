@@ -99,7 +99,7 @@ theorem shouldNotAllowFull_or_fitsConfiguredToNssrg : Apart shouldNotAllowFull f
 theorem shouldNotAllowFull_or_updatesSliceInformation : Apart shouldNotAllowFull updatesSliceInformation := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldNotAllowFull_or_mayGiveNsagInfo : Apart shouldNotAllowFull mayGiveNsagInfo := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldNotAllowFull_or_limitsNsagTaiLists : Apart shouldNotAllowFull limitsNsagTaiLists := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def answersSubjectSlices_with_answersWithDefaults : Agree answersSubjectSlices answersWithDefaults := ⟨{ facts := [(nssaaSaid, true), (askedSubjectSlice, true), (noneAskedAllowed, true), (allDefaultsSubject, true), (givesAllowedNow, false), (onboardingAsked, false)], deed := saysNssaaToCome, done := true }, by decide +kernel⟩
+def answersSubjectSlices_with_answersWithDefaults : Agree answersSubjectSlices answersWithDefaults := ⟨{ facts := [(forUpdate, false), (nssaaSaid, true), (askedSubjectSlice, true), (noneAskedAllowed, true), (allDefaultsSubject, true), (givesAllowedNow, false), (onboardingAsked, false)], deed := saysNssaaToCome, done := true }, by decide +kernel⟩
 theorem answersSubjectSlices_or_mayPartlyRejectWithPending : Apart answersSubjectSlices mayPartlyRejectWithPending := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem answersSubjectSlices_or_pendingIsComplete : Apart answersSubjectSlices pendingIsComplete := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem answersSubjectSlices_or_noNsacDefaults : Apart answersSubjectSlices noNsacDefaults := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -189,7 +189,7 @@ theorem givesFreeDefaults_or_fitsConfiguredToNssrg : Apart givesFreeDefaults fit
 theorem givesFreeDefaults_or_updatesSliceInformation : Apart givesFreeDefaults updatesSliceInformation := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesFreeDefaults_or_mayGiveNsagInfo : Apart givesFreeDefaults mayGiveNsagInfo := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesFreeDefaults_or_limitsNsagTaiLists : Apart givesFreeDefaults limitsNsagTaiLists := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def givesNewConfigured_with_mayGiveNewConfigured : Agree givesNewConfigured mayGiveNewConfigured := ⟨{ facts := [(newConfiguredThere, true), (nssaiAsked, false), (onboardingAsked, false)], deed := putsNewConfigured, done := true }, by decide +kernel⟩
+def givesNewConfigured_with_mayGiveNewConfigured : Agree givesNewConfigured mayGiveNewConfigured := ⟨{ facts := [(forUpdate, false), (newConfiguredThere, true), (nssaiAsked, false), (onboardingAsked, false)], deed := putsNewConfigured, done := true }, by decide +kernel⟩
 theorem givesNewConfigured_or_fitsConfiguredToNssrg : Apart givesNewConfigured fitsConfiguredToNssrg := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesNewConfigured_or_updatesSliceInformation : Apart givesNewConfigured updatesSliceInformation := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesNewConfigured_or_mayGiveNsagInfo : Apart givesNewConfigured mayGiveNsagInfo := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

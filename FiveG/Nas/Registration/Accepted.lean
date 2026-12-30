@@ -4,11 +4,12 @@ import FiveG.Nas.Registration.Vocabulary
 namespace FiveG.Nas
 
 def entersRegisteredAtAcceptCases : List StepCase :=
-  [([], [], [resetsAttemptsAtAccept, ueEntersRegistered, setsUpdatedStatus])]
+  [([], [], [resetsAttemptsAtAccept, ueEntersRegistered, setsUpdatedStatus]),
+   ([forUpdate], [], [resetsServiceAttempts])]
 
 /-- On the REGISTRATION ACCEPT, the UE resets the registration attempt counter, enters 5GMM-REGISTERED and sets the 5GS update status to 5U1 UPDATED. -/
 abbrev entersRegisteredAtAccept : Rule (Step takesInitialAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase entersRegisteredAtAcceptCases
@@ -20,23 +21,27 @@ abbrev entersRegisteredAtAccept : Rule (Step takesInitialAccept) where
 def entersRegisteredAtAccept.watch : Watch entersRegisteredAtAccept where read := fun es => onlyAbout (entersRegisteredAtAcceptCases.flatMap (·.2.2)) (ueSteps takesInitialAccept .whole es)
 
 def resetsCountersAtAcceptCases : List StepCase :=
-  [([], [acceptFromSnpn, registeredForDisasterNow], [resetsPlmnCounter, resetsPlmnN1Counter]),
-   ([over .gpp], [acceptFromSnpn, registeredForDisasterNow], [resetsInvalidGprs, resetsInvalidNonGprs]),
-   ([over .non], [acceptFromSnpn, registeredForDisasterNow], [resetsInvalidNon3gpp]),
-   ([registeredForDisasterNow], [acceptFromSnpn], [resetsDisasterCounter]),
+  [([], [acceptFromSnpn, registeredForDisasterNow, forUpdate], [resetsPlmnCounter, resetsPlmnN1Counter]),
+   ([forUpdate], [acceptFromSnpn, disasterUpdate], [resetsPlmnCounter, resetsPlmnN1Counter]),
+   ([over .gpp], [acceptFromSnpn, registeredForDisasterNow, forUpdate], [resetsInvalidGprs, resetsInvalidNonGprs]),
+   ([forUpdate, over .gpp], [acceptFromSnpn, disasterUpdate], [resetsInvalidGprs, resetsInvalidNonGprs]),
+   ([over .non], [acceptFromSnpn, registeredForDisasterNow, forUpdate], [resetsInvalidNon3gpp]),
+   ([forUpdate, over .non], [acceptFromSnpn, disasterUpdate], [resetsInvalidNon3gpp]),
+   ([registeredForDisasterNow], [acceptFromSnpn, forUpdate], [resetsDisasterCounter]),
+   ([forUpdate, disasterUpdate], [acceptFromSnpn], [resetsDisasterCounter]),
    ([acceptFromSnpn], [], [resetsSnpnCounter]),
    ([acceptFromSnpn, over .gpp], [], [resetsInvalidEntry3gpp]),
    ([acceptFromSnpn, over .non], [], [resetsInvalidEntryNon3gpp])]
 
 /-- From a PLMN, unless the registration is for disaster roaming, the UE resets for the access of the message the PLMN-specific attempt counter and the PLMN-specific N1 mode attempt counter, and the counters of the USIM considered invalid that belong to this access; for disaster roaming, the PLMN-specific attempt counter for the UE determined PLMN with disaster condition; from an SNPN, for the access of the message, the SNPN-specific attempt counter and the counter of the entry considered invalid. -/
 abbrev resetsCountersAtAccept : Rule (Step takesAcceptCounters) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase resetsCountersAtAcceptCases
   demands x := x.done = true
-  respected := { facts := [(acceptFromSnpn, false), (registeredForDisasterNow, false)], deed := resetsPlmnCounter, done := true }
-  broken := { facts := [(acceptFromSnpn, false), (registeredForDisasterNow, false)], deed := resetsPlmnCounter, done := false }
+  respected := { facts := [(forUpdate, false), (acceptFromSnpn, false), (registeredForDisasterNow, false)], deed := resetsPlmnCounter, done := true }
+  broken := { facts := [(forUpdate, false), (acceptFromSnpn, false), (registeredForDisasterNow, false)], deed := resetsPlmnCounter, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def resetsCountersAtAccept.watch : Watch resetsCountersAtAccept where read := fun es => onlyAbout (resetsCountersAtAcceptCases.flatMap (·.2.2)) (ueSteps takesAcceptCounters .whole es)
@@ -67,7 +72,7 @@ def notRegisteredToBothCases : List StepCase :=
 
 /-- If the result names both accesses while the UE is not registered over the other one, the UE does not consider itself registered to both. -/
 abbrev notRegisteredToBoth : Rule (Step takesAcceptResult) where
-  sources := [⟨"24.501", "5.5.1.2.7"⟩]
+  sources := [⟨"24.501", "5.5.1.2.7"⟩, ⟨"24.501", "5.5.1.3.4"⟩, ⟨"24.501", "5.5.1.3.7"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase notRegisteredToBothCases
@@ -83,7 +88,7 @@ def smsAllowedForBothCases : List StepCase :=
 
 /-- If the UE is also registered over the other access to the same PLMN, the SMS allowed value of the REGISTRATION ACCEPT applies to both accesses. -/
 abbrev smsAllowedForBoth : Rule (Step takesAcceptResult) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase smsAllowedForBothCases
@@ -101,7 +106,7 @@ def takesAreaGivenCases : List StepCase :=
 
 /-- The UE replaces its TAI list with the one received or, told that all the PLMN is the registration area, treats all TAIs of the current PLMN as this area and deletes its old list. It follows the service area restrictions received. -/
 abbrev takesAreaGiven : Rule (Step takesAcceptLists) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesAreaGivenCases
@@ -114,16 +119,19 @@ def takesAreaGiven.watch : Watch takesAreaGiven where read := fun es => onlyAbou
 
 def takesEquivalentNetworksCases : List StepCase :=
   [([acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn], [takesEquivalentPlmns]),
-   ([acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn, registersForEmergency, registeredForDisasterNow], [leavesOutForbiddenPlmns]),
+   ([acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn, registersForEmergency, registeredForDisasterNow, forUpdate], [leavesOutForbiddenPlmns]),
+   ([forUpdate, acceptHas "a list of equivalent PLMNs"], [acceptFromSnpn, hasEmergencySession, disasterUpdate], [leavesOutForbiddenPlmns]),
    ([], [acceptFromSnpn, acceptHas "a list of equivalent PLMNs"], [deletesEquivalentPlmns]),
    ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [], [takesEquivalentSnpns]),
-   ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [registersForEmergency, registeringForOnboarding, localizedSnpn], [leavesOutForbiddenSnpns]),
-   ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn], [registersForEmergency, registeringForOnboarding], [leavesOutForbiddenLocalized]),
+   ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [registersForEmergency, registeringForOnboarding, localizedSnpn, forUpdate], [leavesOutForbiddenSnpns]),
+   ([forUpdate, acceptFromSnpn, acceptHas "a list of equivalent SNPNs"], [hasEmergencySession, registeredForOnboarding, localizedSnpn], [leavesOutForbiddenSnpns]),
+   ([acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn], [registersForEmergency, registeringForOnboarding, forUpdate], [leavesOutForbiddenLocalized]),
+   ([forUpdate, acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn], [hasEmergencySession, registeredForOnboarding], [leavesOutForbiddenLocalized]),
    ([acceptFromSnpn], [acceptHas "a list of equivalent SNPNs"], [deletesEquivalentSnpns])]
 
 /-- At each REGISTRATION ACCEPT, the UE replaces its list of equivalent PLMNs, or SNPNs, with the one received and the registered network added, or deletes it if none came. It removes forbidden PLMNs, unless the registration is for emergency or disaster roaming services; and forbidden SNPNs, of the lists for localized services in an SNPN selected for them, unless it is for emergency services or onboarding services in SNPN. -/
 abbrev takesEquivalentNetworks : Rule (Step takesAcceptLists) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesEquivalentNetworksCases
@@ -135,18 +143,20 @@ abbrev takesEquivalentNetworks : Rule (Step takesAcceptLists) where
 def takesEquivalentNetworks.watch : Watch takesEquivalentNetworks where read := fun es => onlyAbout (takesEquivalentNetworksCases.flatMap (·.2.2)) (ueSteps takesAcceptLists .whole es)
 
 def unforbidsAcceptingPlmnCases : List StepCase :=
-  [([plmnIsForbidden], [acceptFromSnpn, registersForEmergency, registeredForDisasterNow], [unforbidsPlmn]),
-   ([registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", plmnIsForbidden], [], [unforbidsPlmn])]
+  [([plmnIsForbidden], [acceptFromSnpn, registersForEmergency, registeredForDisasterNow, forUpdate], [unforbidsPlmn]),
+   ([forUpdate, plmnIsForbidden], [acceptFromSnpn, registeredForEmergency, disasterUpdate], [unforbidsPlmn]),
+   ([registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", plmnIsForbidden], [forUpdate], [unforbidsPlmn]),
+   ([forUpdate, disasterUpdate, acceptHas "the result that it is not for disaster roaming", plmnIsForbidden], [], [unforbidsPlmn])]
 
 /-- If the registered PLMN is in the forbidden PLMN list, the UE deletes it there, unless the registration is for emergency services or the UE is registered for disaster roaming services; it does so too if a request for disaster roaming was accepted as a registration not for disaster roaming. -/
 abbrev unforbidsAcceptingPlmn : Rule (Step takesAcceptLists) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase unforbidsAcceptingPlmnCases
   demands x := x.done = true
-  respected := { facts := [(plmnIsForbidden, true), (acceptFromSnpn, false), (registersForEmergency, false), (registeredForDisasterNow, false)], deed := unforbidsPlmn, done := true }
-  broken := { facts := [(plmnIsForbidden, true), (acceptFromSnpn, false), (registersForEmergency, false), (registeredForDisasterNow, false)], deed := unforbidsPlmn, done := false }
+  respected := { facts := [(forUpdate, false), (plmnIsForbidden, true), (acceptFromSnpn, false), (registersForEmergency, false), (registeredForDisasterNow, false)], deed := unforbidsPlmn, done := true }
+  broken := { facts := [(forUpdate, false), (plmnIsForbidden, true), (acceptFromSnpn, false), (registersForEmergency, false), (registeredForDisasterNow, false)], deed := unforbidsPlmn, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def unforbidsAcceptingPlmn.watch : Watch unforbidsAcceptingPlmn where read := fun es => onlyAbout (unforbidsAcceptingPlmnCases.flatMap (·.2.2)) (ueSteps takesAcceptLists .whole es)
@@ -158,7 +168,7 @@ def takesLadnCases : List StepCase :=
 
 /-- The UE stores the LADN and extended LADN information received, and considers the LADN DNNs that it asked for and that neither has as not available in the current registration area. -/
 abbrev takesLadn : Rule (Step takesAcceptLists) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesLadnCases
@@ -193,7 +203,7 @@ def acknowledgesAcceptCases : List StepCase :=
 
 /-- The UE answers with REGISTRATION COMPLETE when the REGISTRATION ACCEPT has something that it has to acknowledge: a 5G-GUTI, slicing information, operator-defined access categories, emergency numbers, CAG information, assistance information, LP-WUS status, radio capability ID or its deletion, truncated 5G-S-TMSI configuration; the NSAG information and PEIPS assistance information if it said that it acknowledges them; and the service-level-AA pending indication if it gave its CAA-level UAV ID. -/
 abbrev acknowledgesAccept : Rule (Step owesComplete) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase acknowledgesAcceptCases
@@ -211,7 +221,7 @@ def takesNewGutiAtAcceptCases : List StepCase :=
 
 /-- With a 5G-GUTI in the REGISTRATION ACCEPT, the UE stops T3519 if it runs and deletes any stored SUCI; if the message came over non-3GPP access and the UE is in 5GMM-REGISTERED over both accesses in the same PLMN, it gives the 5G-GUTI to the lower layer of 3GPP access. -/
 abbrev takesNewGutiAtAccept : Rule (Step takesInitialAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesNewGutiAtAcceptCases
@@ -226,14 +236,18 @@ def movesForCagCases : List StepCase :=
   [([registrationRequestHad "the CAG bit", acceptHas "a CAG information list"], [], [storesCagAsAnnexC]),
    ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell], [cellCagAuthorized, onlyViaCag], [searchesCellForCag]),
    ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag, someCagAuthorized], [cellCagAuthorized], [searchesCellForCag]),
-   ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag], [cellCagAuthorized, someCagAuthorized, registersForEmergency, movesEmergencySession], [selectsPlmnForCag]),
+   ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag], [cellCagAuthorized, someCagAuthorized, registersForEmergency, movesEmergencySession, forUpdate], [selectsPlmnForCag]),
+   ([forUpdate, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag], [cellCagAuthorized, someCagAuthorized, hasEmergencySession], [selectsPlmnForCag]),
    ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag, someCagAuthorized], [viaCagCell], [searchesCellForCag]),
-   ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag], [viaCagCell, someCagAuthorized, registersForEmergency, movesEmergencySession], [selectsPlmnForCag]),
-   ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", viaCagCell], [entryForPlmn], [searchesCellForCag])]
+   ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag], [viaCagCell, someCagAuthorized, registersForEmergency, movesEmergencySession, forUpdate], [selectsPlmnForCag]),
+   ([forUpdate, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag], [viaCagCell, someCagAuthorized, hasEmergencySession], [selectsPlmnForCag]),
+   ([registrationRequestHad "the CAG bit", acceptHas "a CAG information list", viaCagCell], [entryForPlmn], [searchesCellForCag]),
+   ([forUpdate, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag, hasEmergencySession], [cellCagAuthorized, someCagAuthorized], [releasesNonEmergencyCag]),
+   ([forUpdate, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag, hasEmergencySession], [viaCagCell, someCagAuthorized], [releasesNonEmergencyCag])]
 
 /-- A UE that set the CAG bit stores the CAG information list received as annex C says. If this does not let it stay in its cell, it searches for a suitable cell in 5GMM-REGISTERED.LIMITED-SERVICE: in a CAG cell without entry for the registered PLMN, or whose CAG-IDs are not authorized when the UE is not limited to CAG cells or some CAG-ID is authorized; in a non-CAG cell, when the UE is limited to CAG cells and some CAG-ID is authorized. If it is limited to CAG cells and no CAG-ID is authorized, it selects a PLMN in 5GMM-REGISTERED.PLMN-SEARCH, unless it registers for emergency services or to hand over an emergency PDU session. -/
 abbrev movesForCag : Rule (Step takesAcceptCag) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase movesForCagCases
@@ -251,7 +265,7 @@ def usesTimersGivenCases : List StepCase :=
 
 /-- The UE uses the T3512, T3324 and non-3GPP de-registration timer values received. -/
 abbrev usesTimersGiven : Rule (Step takesAcceptTimers) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase usesTimersGivenCases
@@ -269,7 +283,7 @@ def takesServiceGapCases : List StepCase :=
 
 /-- A UE that indicated support for service gap control stores the T3447 value received in place of the former one and uses it at the next start; if none came, it erases the stored one and stops T3447 if it runs. -/
 abbrev takesServiceGap : Rule (Step takesAcceptTimers) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesServiceGapCases
@@ -287,7 +301,7 @@ def takesT3448Cases : List StepCase :=
 
 /-- With a T3448 value that is neither zero nor deactivated, the UE stops T3448 if it runs and starts it with this value. With zero or deactivated, a UE that uses 5GS services with control plane CIoT 5GS optimization goes on as if it had not come. -/
 abbrev takesT3448 : Rule (Step takesAcceptTimers) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesT3448Cases
@@ -305,7 +319,7 @@ def takesDisasterInformationCases : List StepCase :=
 
 /-- A UE that supports MINT, MINT-EPS or both deletes its stored list of PLMNs to be used in disaster condition when a new one comes, and replaces its disaster roaming and return wait ranges with those that come. -/
 abbrev takesDisasterInformation : Rule (Step takesAcceptDisaster) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesDisasterInformationCases
@@ -321,7 +335,7 @@ def mayStoreDisasterListCases : List StepCase :=
 
 /-- A UE that supports MINT, MINT-EPS or both may store the list of PLMNs to be used in disaster condition received. -/
 abbrev mayStoreDisasterList : Rule (Step takesAcceptDisaster) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayStoreDisasterListCases
@@ -333,19 +347,22 @@ abbrev mayStoreDisasterList : Rule (Step takesAcceptDisaster) where
 def mayStoreDisasterList.watch : Watch mayStoreDisasterList where read := fun es => onlyAbout (mayStoreDisasterListCases.flatMap (·.2.2)) (ueSteps takesAcceptDisaster .whole es)
 
 def readsDisasterResultCases : List StepCase :=
-  [([registeredForDisasterNow, acceptHas "the result without additional information on disaster roaming"], [], [holdsDisasterRegistration]),
-   ([registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming"], [], [holdsNormalRegistration]),
-   ([registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", supportsS1], [], [registersToSayS1])]
+  [([registeredForDisasterNow, acceptHas "the result without additional information on disaster roaming"], [forUpdate], [holdsDisasterRegistration]),
+   ([forUpdate, disasterUpdate, acceptHas "the result without additional information on disaster roaming"], [], [holdsDisasterRegistration]),
+   ([registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming"], [forUpdate], [holdsNormalRegistration]),
+   ([forUpdate, disasterUpdate, acceptHas "the result that it is not for disaster roaming"], [], [holdsNormalRegistration]),
+   ([registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", supportsS1], [forUpdate], [registersToSayS1]),
+   ([forUpdate, disasterUpdate, acceptHas "the result that it is not for disaster roaming", supportsS1], [], [registersToSayS1])]
 
 /-- After a request for disaster roaming, the UE considers itself registered for disaster roaming services if the result has no additional information, or for normal service if it says that the registration is not for disaster roaming; in this case, supporting S1 mode, it initiates a registration for mobility and periodic registration update to say so. -/
 abbrev readsDisasterResult : Rule (Step takesAcceptDisaster) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase readsDisasterResultCases
   demands x := x.done = true
-  respected := { facts := [(registeredForDisasterNow, true), (acceptHas "the result without additional information on disaster roaming", true)], deed := holdsDisasterRegistration, done := true }
-  broken := { facts := [(registeredForDisasterNow, true), (acceptHas "the result without additional information on disaster roaming", true)], deed := holdsDisasterRegistration, done := false }
+  respected := { facts := [(forUpdate, false), (registeredForDisasterNow, true), (acceptHas "the result without additional information on disaster roaming", true)], deed := holdsDisasterRegistration, done := true }
+  broken := { facts := [(forUpdate, false), (registeredForDisasterNow, true), (acceptHas "the result without additional information on disaster roaming", true)], deed := holdsDisasterRegistration, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def readsDisasterResult.watch : Watch readsDisasterResult where read := fun es => onlyAbout (readsDisasterResultCases.flatMap (·.2.2)) (ueSteps takesAcceptDisaster .whole es)
@@ -359,7 +376,7 @@ def tellsLowerLayersAtAcceptCases : List StepCase :=
 
 /-- A UE that supports LP-WUS disabling tells the lower layers the LP-WUS status received, or that LP-WUS is enabled if none came. It tells them whether the paging indication for voice services is supported, as the bit received says and otherwise not. Operating as MBSR, it tells them the MBSR authorization received. -/
 abbrev tellsLowerLayersAtAccept : Rule (Step takesAcceptFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase tellsLowerLayersAtAcceptCases
@@ -377,7 +394,7 @@ def takesIdentifiersAtAcceptCases : List StepCase :=
 
 /-- The UE stores the truncated 5G-S-TMSI configuration received. Out of NB-N1 mode, having set the RACS bit, it stores the UE radio capability ID received or, asked to delete those that the network assigned, deletes them and registers again for mobility and periodic update after the completion. -/
 abbrev takesIdentifiersAtAccept : Rule (Step takesAcceptFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesIdentifiersAtAcceptCases
@@ -395,7 +412,7 @@ def takesCoverageInformationCases : List StepCase :=
 
 /-- The UE replaces the discontinuous coverage maximum time offset with the latest one received for the same satellite access technology and PLMN; it takes an Unavailability configuration IE as about unavailability due to discontinuous coverage, if it implements this type; a UE that supports it follows a request for reconnection. -/
 abbrev takesCoverageInformation : Rule (Step takesAcceptFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesCoverageInformationCases
@@ -413,7 +430,7 @@ def mayChooseUnavailabilityCases : List StepCase :=
 
 /-- A UE that does not implement the unavailability due to discontinuous coverage may ignore the Unavailability configuration IE. Given a duration or a start of the unavailability period, the UE may use it instead of its own, or its own. -/
 abbrev mayChooseUnavailability : Rule (Step takesAcceptFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayChooseUnavailabilityCases
@@ -430,7 +447,7 @@ def takesTechnologyControlCases : List StepCase :=
 
 /-- The UE stores the access technology utilization control received over 3GPP access with the current PLMN; having indicated its support, it deletes what it has for the current PLMN if none came. -/
 abbrev takesTechnologyControl : Rule (Step takesAcceptFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesTechnologyControlCases
@@ -446,7 +463,7 @@ def readsUasAnswerCases : List StepCase :=
 
 /-- A UE that gave its CAA-level UAV ID and gets no service-level-AA pending indication considers that the UUAA-MM procedure is not triggered. -/
 abbrev readsUasAnswer : Rule (Step takesAcceptFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase readsUasAnswerCases
@@ -463,7 +480,7 @@ def waitsForUuaaEndCases : List StepCase :=
 
 /-- A UE that gave its CAA-level UAV ID and got the service-level-AA pending indication attempts neither another registration for UAS services until the UUAA-MM procedure is completed, nor a PDU session for USS or C2 communication until it is completed successfully. -/
 abbrev waitsForUuaaEnd : Rule (Step waitsForUuaa) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase waitsForUuaaEndCases

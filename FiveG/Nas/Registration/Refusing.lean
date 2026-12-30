@@ -8,7 +8,7 @@ def rejectsInitialRequestCases : List StepCase :=
 
 /-- The AMF answers an initial registration request that the network cannot accept with a REGISTRATION REJECT that has an appropriate 5GMM cause value. -/
 abbrev rejectsInitialRequest : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase rejectsInitialRequestCases
@@ -23,9 +23,12 @@ def choosesRejectCauseCases : List StepCase :=
   [([congestionControl], [forLocalizedSnpn], [rejectsWith 22, givesT3346InReject]),
    ([inNbN1, barredByOperator], [], [rejectsWith 22, givesT3346InReject]),
    ([redirectsCiot], [], [rejectsWith 31]),
-   ([refusesAllRequested, registrationRequestHad "the NSSAA bit", defaultsNotAllowed], [], [rejectsWith 62]),
-   ([refusesAllRequested, registrationRequestHad "the NSSAA bit", nssaaLostForDefaults], [], [rejectsWith 62]),
-   ([refusesAllRequested, defaultsNeedNssaa], [registrationRequestHad "the NSSAA bit"], [rejectsWith 62]),
+   ([refusesAllRequested, registrationRequestHad "the NSSAA bit", defaultsNotAllowed], [forUpdate], [rejectsWith 62]),
+   ([forUpdate, refusesAllRequested, registrationRequestHad "the NSSAA bit", defaultsNotAllowed], [hasEmergencySession], [rejectsWith 62]),
+   ([refusesAllRequested, registrationRequestHad "the NSSAA bit", nssaaLostForDefaults], [forUpdate], [rejectsWith 62]),
+   ([forUpdate, refusesAllRequested, registrationRequestHad "the NSSAA bit", nssaaLostForDefaults], [hasEmergencySession], [rejectsWith 62]),
+   ([refusesAllRequested, defaultsNeedNssaa], [registrationRequestHad "the NSSAA bit", forUpdate], [rejectsWith 62]),
+   ([forUpdate, refusesAllRequested, defaultsNeedNssaa], [registrationRequestHad "the NSSAA bit", hasEmergencySession], [rejectsWith 62]),
    ([authenticatedOverN2], [homeAuthNotNeeded], [rejectsWith 72]),
    ([aun3NotAllowed], [], [rejectsWith 72]),
    ([refusesForCag, registrationRequestHad "the CAG bit"], [], [rejectsWith 76]),
@@ -34,7 +37,7 @@ def choosesRejectCauseCases : List StepCase :=
 
 /-- The network sets the 5GMM cause: #22, with a value for T3346, for NAS congestion control or, in NB-N1 mode, operator determined barring; #31 for a redirection to EPC for CIoT optimizations; #62 if all the S-NSSAIs requested are rejected and no default one can serve, NSSAA counted as the UE supports it; #72 for a request over non-3GPP access with the authenticated indication of N2 but without the one of N12 that spares the authentication by the home network, or for an AUN3 device that is not allowed; #76 for CAG restrictions of a UE that supports CAG; #78 for a satellite cell, or a cell with selected satellite features used by a UE that indicates its support, where the network is not allowed to operate. -/
 abbrev choosesRejectCause : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase choosesRejectCauseCases
@@ -50,7 +53,7 @@ def mayRejectLocalizedCases : List StepCase :=
 
 /-- Under NAS congestion control, for an SNPN providing access for localized services, the network may set an appropriate cause other than #22, without a value for T3346. -/
 abbrev mayRejectLocalized : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["AMF", "network"]
   applies x := x.inCase mayRejectLocalizedCases
@@ -66,7 +69,7 @@ def noBackOffWithOtherCauseCases : List StepCase :=
 
 /-- If, under NAS congestion control for an SNPN providing access for localized services, the network sets another cause than #22, it assigns no value for T3346; operator determined barring in NB-N1 mode is a case apart. -/
 abbrev noBackOffWithOtherCause : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase noBackOffWithOtherCauseCases
@@ -83,7 +86,7 @@ def rejectsForServicesCases : List StepCase :=
 
 /-- The AMF sets #79 for a UE that gave its CAA-level UAV ID and is not allowed to use UAS services, and #80 for a request for disaster roaming that it does not support for the PLMN with disaster condition. -/
 abbrev rejectsForServices : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase rejectsForServicesCases
@@ -99,7 +102,7 @@ def rejectsForUtilizationCases : List StepCase :=
 
 /-- To apply the access technology utilization control to a UE that indicated its support over 3GPP access, once NAS messages are exchanged securely, the AMF sends an integrity protected REGISTRATION REJECT with #15 and the control information for the current PLMN, which says that the access technology of the cell of the request is restricted. -/
 abbrev rejectsForUtilization : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase rejectsForUtilizationCases
@@ -116,7 +119,7 @@ def mayRejectForGatewayCases : List StepCase :=
 
 /-- Over non-3GPP access, the AMF may reject with #81 or #82 a UE that supports the selection of its N3IWF or TNGF by slices and uses one not compatible with the allowed NSSAI, and may provide information for one compatible with the requested NSSAI. -/
 abbrev mayRejectForGateway : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayRejectForGatewayCases
@@ -132,7 +135,7 @@ def rejectsWithoutCagCases : List StepCase :=
 
 /-- By operator policy, a UE that does not support CAG and is refused for CAG restrictions gets a 5GMM cause other than #76. -/
 abbrev rejectsWithoutCag : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.2.8"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.2.8"⟩, ⟨"24.501", "5.5.1.3.5"⟩, ⟨"24.501", "5.5.1.3.8"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase rejectsWithoutCagCases
@@ -148,7 +151,7 @@ def noCagCauseWithoutCagCases : List StepCase :=
 
 /-- A UE that does not support CAG and is refused for CAG restrictions does not get #76. -/
 abbrev noCagCauseWithoutCag : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.8"⟩]
+  sources := [⟨"24.501", "5.5.1.2.8"⟩, ⟨"24.501", "5.5.1.3.8"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase noCagCauseWithoutCagCases
@@ -161,11 +164,11 @@ def noCagCauseWithoutCag.watch : Watch noCagCauseWithoutCag where read := fun es
 
 def rejectsBadRequestCases : List StepCase :=
   [([protocolErrorHere], [], [rejectsWithProtocolCause]),
-   ([capabilitiesUnfit], [], [sendsRejectHere])]
+   ([capabilitiesUnfit], [forUpdate], [sendsRejectHere])]
 
 /-- A REGISTRATION REQUEST with a protocol error is rejected with one of the causes #96, #99, #100 and #111; one with invalid or unacceptable UE security capabilities is rejected, with a cause that the network chooses. -/
 abbrev rejectsBadRequest : Rule (Step refusesInitial) where
-  sources := [⟨"24.501", "5.5.1.2.8"⟩]
+  sources := [⟨"24.501", "5.5.1.2.8"⟩, ⟨"24.501", "5.5.1.3.8"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase rejectsBadRequestCases
@@ -181,7 +184,7 @@ def shouldGiveCagInRejectCases : List StepCase :=
 
 /-- With #76, the network should include the CAG information list, in either IE. -/
 abbrev shouldGiveCagInReject : Rule (Step fillsReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .should
   actors := ["AMF", "network"]
   applies x := x.inCase shouldGiveCagInRejectCases
@@ -197,7 +200,7 @@ def noExtendedCagUnsupportedCases : List StepCase :=
 
 /-- The CAG information list does not go in the Extended CAG information list IE to a UE that does not support it. -/
 abbrev noExtendedCagUnsupported : Rule (Step fillsReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase noExtendedCagUnsupportedCases
@@ -214,7 +217,7 @@ def givesForbiddenTaisInRejectCases : List StepCase :=
 
 /-- If the satellite NG-RAN gave several TAIs and all are forbidden to the UE, the AMF includes them in the IE for the forbidden tracking areas for roaming, in the one for regional provision of service, or in both. -/
 abbrev givesForbiddenTaisInReject : Rule (Step fillsReject) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesForbiddenTaisInRejectCases
@@ -232,7 +235,7 @@ def fillsRejectedNssaiCases : List StepCase :=
 
 /-- With #62, the rejected NSSAI has all the S-NSSAIs of the requested NSSAI. Rejected S-NSSAIs go in the Extended rejected NSSAI IE if the UE set the ER-NSSAI bit, and otherwise in the Rejected NSSAI IE. -/
 abbrev fillsRejectedNssai : Rule (Step fillsRejectedSlices) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase fillsRejectedNssaiCases
@@ -249,7 +252,7 @@ def fillsExtendedRejectedCases : List StepCase :=
 
 /-- In the Extended rejected NSSAI IE, the AMF gives the mapped S-NSSAIs where 4.6.1 requires them, and the S-NSSAIs requested for which the maximum number of UEs is reached. -/
 abbrev fillsExtendedRejected : Rule (Step fillsRejectedSlices) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase fillsExtendedRejectedCases
@@ -265,7 +268,7 @@ def mayGiveBackOffPerSliceCases : List StepCase :=
 
 /-- The AMF may add a back-off timer value for each S-NSSAI that it rejects in the Extended rejected NSSAI IE for the maximum number of UEs reached. -/
 abbrev mayGiveBackOffPerSlice : Rule (Step fillsRejectedSlices) where
-  sources := [⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGiveBackOffPerSliceCases
@@ -277,8 +280,8 @@ abbrev mayGiveBackOffPerSlice : Rule (Step fillsRejectedSlices) where
 def mayGiveBackOffPerSlice.watch : Watch mayGiveBackOffPerSlice where read := fun es => onlyAbout (mayGiveBackOffPerSliceCases.flatMap (·.2.2)) (networkSteps fillsRejectedSlices .whole es)
 
 def endsOnLayerFailureCases : List StepCase :=
-  [([], [], [abortsHereLocally, amfEntersRegistered]),
-   ([gaveNewGuti], [oldGutiFromOther, oldGutiInvalid], [holdsBothGutis])]
+  [([], [forUpdate], [abortsHereLocally, amfEntersRegistered]),
+   ([gaveNewGuti], [oldGutiFromOther, oldGutiInvalid, forUpdate], [holdsBothGutis])]
 
 /-- On a lower layer failure before REGISTRATION COMPLETE while T3550 runs, the AMF aborts the registration locally and enters 5GMM-REGISTERED. It holds a new 5G-GUTI and the old one valid until it can consider the old one as invalid or the deregistered context is released, unless another AMF allocated the old one. -/
 abbrev endsOnLayerFailure : Rule (Step layerFailsAtAmf) where
@@ -287,14 +290,14 @@ abbrev endsOnLayerFailure : Rule (Step layerFailsAtAmf) where
   actors := ["AMF"]
   applies x := x.inCase endsOnLayerFailureCases
   demands x := x.done = true
-  respected := { facts := [], deed := abortsHereLocally, done := true }
-  broken := { facts := [], deed := abortsHereLocally, done := false }
+  respected := { facts := [(forUpdate, false)], deed := abortsHereLocally, done := true }
+  broken := { facts := [(forUpdate, false)], deed := abortsHereLocally, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def endsOnLayerFailure.watch : Watch endsOnLayerFailure where read := fun es => onlyAbout (endsOnLayerFailureCases.flatMap (·.2.2)) (networkSteps layerFailsAtAmf .whole es)
 
 def noAcceptAfterFailureCases : List StepCase :=
-  [([], [], [resendsAccept])]
+  [([], [forUpdate], [resendsAccept])]
 
 /-- After a lower layer failure before REGISTRATION COMPLETE while T3550 runs, the AMF does not send the REGISTRATION ACCEPT again. -/
 abbrev noAcceptAfterFailure : Rule (Step layerFailsAtAmf) where
@@ -303,20 +306,20 @@ abbrev noAcceptAfterFailure : Rule (Step layerFailsAtAmf) where
   actors := ["AMF"]
   applies x := x.inCase noAcceptAfterFailureCases
   demands x := x.done = false
-  respected := { facts := [], deed := resendsAccept, done := false }
-  broken := { facts := [], deed := resendsAccept, done := true }
+  respected := { facts := [(forUpdate, false)], deed := resendsAccept, done := false }
+  broken := { facts := [(forUpdate, false)], deed := resendsAccept, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noAcceptAfterFailure.watch : Watch noAcceptAfterFailure where read := fun es => onlyAbout (noAcceptAfterFailureCases.flatMap (·.2.2)) (networkSteps layerFailsAtAmf .whole es)
 
 def handlesT3550ExpiryCases : List StepCase :=
   [([], [expiredFifth], [resendsAccept, restartsT3550Here]),
-   ([expiredFifth], [], [abortsInitialAtAmf, amfEntersRegistered]),
-   ([expiredFifth, gaveNewGuti], [oldGutiFromOther, oldGutiInvalid], [holdsBothGutis])]
+   ([expiredFifth], [forUpdate], [abortsInitialAtAmf, amfEntersRegistered]),
+   ([expiredFifth, gaveNewGuti], [oldGutiFromOther, oldGutiInvalid, forUpdate], [holdsBothGutis])]
 
-/-- At the first four expiries of T3550, the AMF sends the REGISTRATION ACCEPT again and restarts the timer; at the fifth, it aborts the registration and enters 5GMM-REGISTERED, and holds both 5G-GUTIs valid as after a lower layer failure. -/
+/-- At the first four expiries of T3550, the AMF sends the REGISTRATION ACCEPT again and restarts the timer; at the fifth, in an initial registration, it aborts the registration and enters 5GMM-REGISTERED, and holds both 5G-GUTIs valid as after a lower layer failure. -/
 abbrev handlesT3550Expiry : Rule (Step t3550Expires) where
-  sources := [⟨"24.501", "5.5.1.2.8"⟩]
+  sources := [⟨"24.501", "5.5.1.2.8"⟩, ⟨"24.501", "5.5.1.3.8"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase handlesT3550ExpiryCases
@@ -333,7 +336,7 @@ def stopsAtFifthExpiryCases : List StepCase :=
 
 /-- At the fifth expiry of T3550, the AMF does not send the REGISTRATION ACCEPT again; at the ones before, it does not abort the registration. -/
 abbrev stopsAtFifthExpiry : Rule (Step t3550Expires) where
-  sources := [⟨"24.501", "5.5.1.2.8"⟩]
+  sources := [⟨"24.501", "5.5.1.2.8"⟩, ⟨"24.501", "5.5.1.3.8"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase stopsAtFifthExpiryCases
@@ -349,7 +352,7 @@ def mayIdentifyOldGutiCases : List StepCase :=
 
 /-- While the AMF holds both 5G-GUTIs valid after an acceptance that was not completed, if the UE uses the old one, the network may use the identification procedure followed by a generic UE configuration update procedure. -/
 abbrev mayIdentifyOldGuti : Rule (Step oldGutiUsed) where
-  sources := [⟨"24.501", "5.5.1.2.8"⟩]
+  sources := [⟨"24.501", "5.5.1.2.8"⟩, ⟨"24.501", "5.5.1.3.8"⟩]
   strength := .may
   actors := ["AMF", "network"]
   applies x := x.inCase mayIdentifyOldGutiCases
@@ -459,7 +462,7 @@ abbrev keepsContextOfOther : Rule (Step requestWhenRegistered) where
 def keepsContextOfOther.watch : Watch keepsContextOfOther where read := fun es => onlyAbout (keepsContextOfOtherCases.flatMap (·.2.2)) (networkSteps requestWhenRegistered .whole es)
 
 def handlesUpdateBeforeCompleteCases : List StepCase :=
-  [([], [], [stopsT3550There, holdsAllocatedGuti, progressesUpdate])]
+  [([], [forUpdate], [stopsT3550There, holdsAllocatedGuti, progressesUpdate])]
 
 /-- On a request for mobility or periodic updating instead of the REGISTRATION COMPLETE expected, the AMF stops T3550, considers the 5G-GUTI allocated as valid and progresses the update. -/
 abbrev handlesUpdateBeforeComplete : Rule (Step updateBeforeComplete) where
@@ -468,14 +471,14 @@ abbrev handlesUpdateBeforeComplete : Rule (Step updateBeforeComplete) where
   actors := ["AMF"]
   applies x := x.inCase handlesUpdateBeforeCompleteCases
   demands x := x.done = true
-  respected := { facts := [], deed := stopsT3550There, done := true }
-  broken := { facts := [], deed := stopsT3550There, done := false }
+  respected := { facts := [(forUpdate, false)], deed := stopsT3550There, done := true }
+  broken := { facts := [(forUpdate, false)], deed := stopsT3550There, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def handlesUpdateBeforeComplete.watch : Watch handlesUpdateBeforeComplete where read := fun es => onlyAbout (handlesUpdateBeforeCompleteCases.flatMap (·.2.2)) (networkSteps updateBeforeComplete .whole es)
 
 def handlesDeregistrationBeforeCompleteCases : List StepCase :=
-  [([], [], [abortsInitialAtAmf, progressesDeregistration])]
+  [([], [forUpdate], [abortsInitialAtAmf, progressesDeregistration])]
 
 /-- On a DEREGISTRATION REQUEST instead of the REGISTRATION COMPLETE expected, the AMF aborts the initial registration and progresses the de-registration. -/
 abbrev handlesDeregistrationBeforeComplete : Rule (Step deregistersBeforeComplete) where
@@ -484,8 +487,8 @@ abbrev handlesDeregistrationBeforeComplete : Rule (Step deregistersBeforeComplet
   actors := ["AMF"]
   applies x := x.inCase handlesDeregistrationBeforeCompleteCases
   demands x := x.done = true
-  respected := { facts := [], deed := abortsInitialAtAmf, done := true }
-  broken := { facts := [], deed := abortsInitialAtAmf, done := false }
+  respected := { facts := [(forUpdate, false)], deed := abortsInitialAtAmf, done := true }
+  broken := { facts := [(forUpdate, false)], deed := abortsInitialAtAmf, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def handlesDeregistrationBeforeComplete.watch : Watch handlesDeregistrationBeforeComplete where read := fun es => onlyAbout (handlesDeregistrationBeforeCompleteCases.flatMap (·.2.2)) (networkSteps deregistersBeforeComplete .whole es)

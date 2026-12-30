@@ -7,3 +7,10 @@ Protocol, written on 2026-12-30 before any rule. It starts before packages 8 to 
 Done on 2026-12-30 for **$65.06** against $20 to $30 expected, $3.10 a thousand words: 230 rules, the vocabulary of RRC, 13 problems of the text, 38.331/1 to 13, not checked yet. No forbidden source was opened, neither by the author nor by its copies. Opus 5.5 did it, after a flagged message.
 
 Why so much: the author wrote the vocabulary, then launched five copies of itself, each with its whole conversation, and each paid to read it again at every call: $51.45 of the $65.06. It then had to repair what the copies had written apart: words defined twice, examples of one that broke the rules of another, 20 rules in no subject. It gained perhaps an hour. The prompts now say to launch no other agent.
+
+**First reading of the first slice**, 2026-12-30: 46 clauses in one packet, one new agent of Opus 5.5, as the author was: **$4.32**. The 46 planted errors found, 32 clauses accepted whole, 2 rules refused, 29 demands said to be missing.
+
+- `generalProtectedOnceActive` asks that every message be ciphered once security is active: RRCReestablishment is not (5.3.7.4), and Paging is on no signalling bearer.
+- `generalAlgorithmsWithSync` asks for a reconfiguration with sync whenever the algorithms are given; the reader says that they are also given, unchanged, with the first bearers, from memory and not from a clause: to be looked at.
+- The missing demands are mostly prohibitions that no rule states, and fields of SIB1.
+- `FiveG.Sdap.defaultHasUplinkHeader` cited 6.3.2, a heading without text, so its reading there is worth nothing. It now cites SDAP-Config, where the field is described.

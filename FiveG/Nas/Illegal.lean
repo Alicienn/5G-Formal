@@ -76,7 +76,7 @@ def entryInvalidFor3gpp.watch : Watch entryInvalidFor3gpp where read := revalida
 
 /-- #3 (Illegal UE), #6 (Illegal ME): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev illegalStatus : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi]
@@ -89,7 +89,7 @@ def illegalStatus.watch : Watch illegalStatus where read := fun es => onlyAbout 
 
 /-- #3 (Illegal UE), #6 (Illegal ME): in case of PLMN, the UE considers the USIM as invalid for 5GS services. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev illegalUsim : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot snpnMode ∧ x.concerns [invalidates usimFor5gs]
@@ -102,7 +102,7 @@ def illegalUsim.watch : Watch illegalUsim where read := fun es => onlyAbout [inv
 
 /-- #3 (Illegal UE), #6 (Illegal ME): for an SNPN, a UE that is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev illegalEntry : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.isNot registeredForOnboarding ∧ x.isNot supportsCredentialsHolder ∧ x.isNot supportsEquivalentSnpns ∧ x.concerns [invalidates subscriberEntry]
@@ -115,7 +115,7 @@ def illegalEntry.watch : Watch illegalEntry where read := fun es => onlyAbout [i
 
 /-- #3 (Illegal UE), #6 (Illegal ME): for an SNPN, a UE that supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT, if the UE is not registered for onboarding services in SNPN. The same after a REGISTRATION REJECT, if the UE is not registering for onboarding services in SNPN. -/
 abbrev illegalEntryFor3gpp : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ (x.is supportsCredentialsHolder ∨ x.is supportsEquivalentSnpns) ∧ (¬ x.is serviceRefused ∧ ¬ x.is registrationRefused ∨ x.isNot registeredForOnboarding) ∧ x.concerns [invalidates subscriberEntryFor3gpp]
@@ -128,7 +128,7 @@ def illegalEntryFor3gpp.watch : Watch illegalEntryFor3gpp where read := fun es =
 
 /-- #3 (Illegal UE), #6 (Illegal ME): in case of SNPN, if EAP-AKA' or 5G AKA based primary authentication was performed in the current SNPN, the UE considers the USIM as invalid for the current SNPN. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev illegalUsimInSnpn : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.is akaInSnpn ∧ x.concerns [invalidates usimForSnpn]
@@ -141,7 +141,7 @@ def illegalUsimInSnpn.watch : Watch illegalUsimInSnpn where read := fun es => on
 
 /-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it deletes the list of equivalent PLMNs, if any. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev illegalPlmns : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.isNot snpnMode ∧ x.concerns [deletes equivalentPlmns]
@@ -154,7 +154,7 @@ def illegalPlmns.watch : Watch illegalPlmns where read := fun es => onlyAbout [d
 
 /-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it deletes the list of equivalent SNPNs, if any. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev illegalSnpns : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.is snpnMode ∧ x.concerns [deletes equivalentSnpns]
@@ -167,7 +167,7 @@ def illegalSnpns.watch : Watch illegalSnpns where read := fun es => onlyAbout [d
 
 /-- #3 (Illegal UE), #6 (Illegal ME): if the UE is not registered for onboarding services in SNPN, it enters 5GMM-DEREGISTERED.NO-SUPI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev illegalNoSupi : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.concerns [enters noSupi]
@@ -193,7 +193,7 @@ def illegalEmm.watch : Watch illegalEmm where read := fun es => onlyAbout [asDet
 
 /-- #3 (Illegal UE), #6 (Illegal ME): in this case, the UE considers the USIM as invalid also for non-EPS services. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, the access being the one over which it came. -/
 abbrev illegalNonEps : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is singleRegistration ∧ x.is (requestFor .gpp) ∧ x.concerns [invalidates usimForNonEps]
@@ -206,7 +206,7 @@ def illegalNonEps.watch : Watch illegalNonEps where read := fun es => onlyAbout 
 
 /-- #3 (Illegal UE), #6 (Illegal ME): if the UE is registered for onboarding services in SNPN, it resets the registration attempt counter, stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection or an SNPN selection for onboarding services. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev illegalOnboarding : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is registeredForOnboarding ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny]
@@ -219,7 +219,7 @@ def illegalOnboarding.watch : Watch illegalOnboarding where read := fun es => on
 
 /-- #3 (Illegal UE), #6 (Illegal ME): if the UE also supports the registration procedure over the other access, it in addition handles the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. The same after a REGISTRATION REJECT, if it was successfully integrity checked. -/
 abbrev illegalOtherAccess : Rule (Step (refused [3, 6])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is supportsOtherAccess ∧ x.checkedIfReject ∧ x.concerns [performs otherAccessLikewise]
@@ -234,7 +234,7 @@ def illegalOtherAccess.watch : Watch illegalOtherAccess where read := fun es => 
 
 /-- #7 (5GS services not allowed): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noServicesStatus : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi]
@@ -247,7 +247,7 @@ def noServicesStatus.watch : Watch noServicesStatus where read := fun es => only
 
 /-- #7 (5GS services not allowed): in case of PLMN, the UE considers the USIM as invalid for 5GS services. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noServicesUsim : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot snpnMode ∧ x.concerns [invalidates usimFor5gs]
@@ -260,7 +260,7 @@ def noServicesUsim.watch : Watch noServicesUsim where read := fun es => onlyAbou
 
 /-- #7 (5GS services not allowed): for an SNPN, a UE that is not registered for onboarding services in SNPN and supports neither access to an SNPN using credentials from a credentials holder nor equivalent SNPNs considers the selected entry of the "list of subscriber data" as invalid. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev noServicesEntry : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.isNot registeredForOnboarding ∧ x.isNot supportsCredentialsHolder ∧ x.isNot supportsEquivalentSnpns ∧ x.concerns [invalidates subscriberEntry]
@@ -273,7 +273,7 @@ def noServicesEntry.watch : Watch noServicesEntry where read := fun es => onlyAb
 
 /-- #7 (5GS services not allowed): for an SNPN, a UE that is not registered for onboarding services in SNPN and supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs, or both considers the selected entry of the "list of subscriber data" as invalid for 3GPP access. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev noServicesEntryFor3gpp : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.isNot registeredForOnboarding ∧ (x.is supportsCredentialsHolder ∨ x.is supportsEquivalentSnpns) ∧ x.concerns [invalidates subscriberEntryFor3gpp]
@@ -286,7 +286,7 @@ def noServicesEntryFor3gpp.watch : Watch noServicesEntryFor3gpp where read := fu
 
 /-- #7 (5GS services not allowed): in case of SNPN, if EAP-AKA' or 5G AKA based primary authentication was performed in the current SNPN, the UE considers the USIM as invalid for the current SNPN. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noServicesUsimInSnpn : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.is akaInSnpn ∧ x.concerns [invalidates usimForSnpn]
@@ -299,7 +299,7 @@ def noServicesUsimInSnpn.watch : Watch noServicesUsimInSnpn where read := fun es
 
 /-- #7 (5GS services not allowed): if the UE is not registered for onboarding services in SNPN, it enters 5GMM-DEREGISTERED.NO-SUPI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev noServicesNoSupi : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot registeredForOnboarding ∧ x.concerns [enters noSupi]
@@ -325,7 +325,7 @@ def noServicesEmm.watch : Watch noServicesEmm where read := fun es => onlyAbout 
 
 /-- #7 (5GS services not allowed): if the UE is registered for onboarding services in SNPN, it resets the registration attempt counter, stores the SNPN identity in the "permanently forbidden SNPNs for onboarding services in SNPN" list, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs an SNPN selection or an SNPN selection for onboarding services. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT, registering for onboarding services counting as being registered for them. -/
 abbrev noServicesOnboarding : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is registeredForOnboarding ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [resets registrationCounter, stores snpnPermanentlyOnboarding, enters plmnSearch, performs snpnSelectionAny]
@@ -338,7 +338,7 @@ def noServicesOnboarding.watch : Watch noServicesOnboarding where read := fun es
 
 /-- #7 (5GS services not allowed): if the UE also supports the registration procedure over the other access, it in addition handles the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. The same after a REGISTRATION REJECT, if it was successfully integrity checked. -/
 abbrev noServicesOtherAccess : Rule (Step (refused [7])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is supportsOtherAccess ∧ x.checkedIfReject ∧ x.concerns [performs otherAccessLikewise]

@@ -26,7 +26,7 @@ def startsT3550WithContentCases : List StepCase :=
 
 /-- The AMF starts T3550 and enters 5GMM-COMMON-PROCEDURE-INITIATED when the REGISTRATION ACCEPT has something that the UE has to acknowledge, as the clause lists it; for the PEIPS assistance information and the NSAG information, only if the UE said that it acknowledges them. -/
 abbrev startsT3550WithContent : Rule (Step sendsAcceptNow) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase startsT3550WithContentCases
@@ -49,7 +49,7 @@ def takesCompletionCases : List StepCase :=
 
 /-- On REGISTRATION COMPLETE, the AMF stops T3550, changes to 5GMM-REGISTERED and considers as valid the 5G-GUTI, PEIPS and LP-WUSPS assistance information, UE radio capability ID and LP-WUS status that it sent; it stores "LP-WUS disabled" in the 5GMM context, or deletes it when the status is enabled. -/
 abbrev takesCompletion : Rule (Step getsInitialComplete) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase takesCompletionCases
@@ -66,7 +66,7 @@ def keepsConnectionForUeCases : List StepCase :=
 
 /-- The AMF does not release the NAS signalling connection at once after the registration if the UE set Follow-on request pending or the network has downlink signalling pending. -/
 abbrev keepsConnectionForUe : Rule (Step initialCompletedAtAmf) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase keepsConnectionForUeCases
@@ -84,7 +84,7 @@ def shouldKeepForPc5Cases : List StepCase :=
 
 /-- The AMF should not release the NAS signalling connection at once after the registration if the UE is authorized to use V2X or A2X communication over PC5 or 5G ProSe services. -/
 abbrev shouldKeepForPc5 : Rule (Step initialCompletedAtAmf) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .should
   actors := ["AMF"]
   applies x := x.inCase shouldKeepForPc5Cases
@@ -96,25 +96,26 @@ abbrev shouldKeepForPc5 : Rule (Step initialCompletedAtAmf) where
 def shouldKeepForPc5.watch : Watch shouldKeepForPc5 where read := fun es => onlyAbout (shouldKeepForPc5Cases.flatMap (·.2.2)) (networkSteps initialCompletedAtAmf .whole es)
 
 def mayTimeOnboardingCases : List StepCase :=
-  [([onboardingAsked], [], [startsOnboardingTimer]),
+  [([onboardingAsked], [forUpdate], [startsOnboardingTimer]),
+   ([forUpdate, registeredForOnboarding], [], [startsOnboardingTimer]),
    ([onlyConfiguresSnpn], [], [startsOnboardingTimer])]
 
 /-- After a registration for onboarding services in SNPN, or of a UE whose subscription only allows the configuration of SNPN subscription parameters in PLMN via the user plane, the AMF may start a timer of its own for onboarding services. -/
 abbrev mayTimeOnboarding : Rule (Step initialCompletedAtAmf) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayTimeOnboardingCases
   demands x := x.done = true
-  respected := { facts := [(onboardingAsked, true)], deed := startsOnboardingTimer, done := true }
-  broken := { facts := [(onboardingAsked, true)], deed := startsOnboardingTimer, done := false }
+  respected := { facts := [(forUpdate, false), (onboardingAsked, true)], deed := startsOnboardingTimer, done := true }
+  broken := { facts := [(forUpdate, false), (onboardingAsked, true)], deed := startsOnboardingTimer, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayTimeOnboarding.watch : Watch mayTimeOnboarding where read := fun es => onlyAbout (mayTimeOnboardingCases.flatMap (·.2.2)) (networkSteps initialCompletedAtAmf .whole es)
 
 def settlesSmsAllowedCases : List StepCase :=
-  [([registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated], [], [sendsAcceptAfterSmsf, keepsSmsfOfUe]),
-   ([registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated, allowsSmsNas], [], [saysSmsAllowed])]
+  [([registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated], [forUpdate], [sendsAcceptAfterSmsf, keepsSmsfOfUe]),
+   ([registrationRequestHad "SMS over NAS supported", smsfSelected, smsfActivated, allowsSmsNas], [forUpdate], [saysSmsAllowed])]
 
 /-- If the UE asked for SMS over NAS and an SMSF was selected, the AMF sends the REGISTRATION ACCEPT once the SMSF has confirmed the activation; it then says that SMS over NAS is allowed, if the network allows it, stores the SMSF address and the value of the bit, and considers the UE available for SMS over NAS. -/
 abbrev settlesSmsAllowed : Rule (Step settlesSmsHere) where
@@ -123,33 +124,33 @@ abbrev settlesSmsAllowed : Rule (Step settlesSmsHere) where
   actors := ["AMF"]
   applies x := x.inCase settlesSmsAllowedCases
   demands x := x.done = true
-  respected := { facts := [(registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true), (smsfActivated, true)], deed := sendsAcceptAfterSmsf, done := true }
-  broken := { facts := [(registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true), (smsfActivated, true)], deed := sendsAcceptAfterSmsf, done := false }
+  respected := { facts := [(forUpdate, false), (registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true), (smsfActivated, true)], deed := sendsAcceptAfterSmsf, done := true }
+  broken := { facts := [(forUpdate, false), (registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true), (smsfActivated, true)], deed := sendsAcceptAfterSmsf, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def settlesSmsAllowed.watch : Watch settlesSmsAllowed where read := fun es => onlyAbout (settlesSmsAllowedCases.flatMap (·.2.2)) (networkSteps settlesSmsHere .whole es)
 
 def settlesSmsRefusedCases : List StepCase :=
-  [([], [smsfSelected], [saysSmsNotAllowed]),
-   ([], [smsfActivated], [saysSmsNotAllowed]),
-   ([], [allowsSmsNas], [saysSmsNotAllowed]),
+  [([], [smsfSelected, forUpdate], [saysSmsNotAllowed]),
+   ([], [smsfActivated, forUpdate], [saysSmsNotAllowed]),
+   ([], [allowsSmsNas, forUpdate], [saysSmsNotAllowed]),
    ([], [registrationRequestHad "SMS over NAS supported"], [saysSmsNotAllowed])]
 
 /-- The AMF says that SMS over NAS is not allowed if the selection of an SMSF or the activation failed, if it does not allow it, or if the UE did not ask for it, with or without the 5GS update type IE. -/
 abbrev settlesSmsRefused : Rule (Step settlesSmsHere) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase settlesSmsRefusedCases
   demands x := x.done = true
-  respected := { facts := [(smsfSelected, false)], deed := saysSmsNotAllowed, done := true }
-  broken := { facts := [(smsfSelected, false)], deed := saysSmsNotAllowed, done := false }
+  respected := { facts := [(forUpdate, false), (smsfSelected, false)], deed := saysSmsNotAllowed, done := true }
+  broken := { facts := [(forUpdate, false), (smsfSelected, false)], deed := saysSmsNotAllowed, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def settlesSmsRefused.watch : Watch settlesSmsRefused where read := fun es => onlyAbout (settlesSmsRefusedCases.flatMap (·.2.2)) (networkSteps settlesSmsHere .whole es)
 
 def noAcceptBeforeSmsfCases : List StepCase :=
-  [([registrationRequestHad "SMS over NAS supported", smsfSelected], [], [sendsAcceptBeforeSmsf])]
+  [([registrationRequestHad "SMS over NAS supported", smsfSelected], [forUpdate], [sendsAcceptBeforeSmsf])]
 
 /-- If an SMSF was selected for a UE that asked for SMS over NAS, the AMF does not send the REGISTRATION ACCEPT before the SMSF has answered. -/
 abbrev noAcceptBeforeSmsf : Rule (Step settlesSmsHere) where
@@ -158,8 +159,8 @@ abbrev noAcceptBeforeSmsf : Rule (Step settlesSmsHere) where
   actors := ["AMF"]
   applies x := x.inCase noAcceptBeforeSmsfCases
   demands x := x.done = false
-  respected := { facts := [(registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true)], deed := sendsAcceptBeforeSmsf, done := false }
-  broken := { facts := [(registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true)], deed := sendsAcceptBeforeSmsf, done := true }
+  respected := { facts := [(forUpdate, false), (registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true)], deed := sendsAcceptBeforeSmsf, done := false }
+  broken := { facts := [(forUpdate, false), (registrationRequestHad "SMS over NAS supported", true), (smsfSelected, true)], deed := sendsAcceptBeforeSmsf, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noAcceptBeforeSmsf.watch : Watch noAcceptBeforeSmsf where read := fun es => onlyAbout (noAcceptBeforeSmsfCases.flatMap (·.2.2)) (networkSteps settlesSmsHere .whole es)
@@ -169,7 +170,7 @@ def givesRegistrationResultCases : List StepCase :=
 
 /-- The REGISTRATION ACCEPT has the 5GS registration result IE. -/
 abbrev givesRegistrationResult : Rule (Step sendsAcceptNow) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesRegistrationResultCases
@@ -186,7 +187,7 @@ def tellsInterworkingCases : List StepCase :=
 
 /-- For a UE that indicated S1 mode, an AMF that supports interworking with EPS says that interworking without N26 is not supported if it supports N26, that it is supported otherwise. -/
 abbrev tellsInterworking : Rule (Step setsNetworkFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase tellsInterworkingCases
@@ -205,7 +206,7 @@ def tellsFallbackCases : List StepCase :=
 
 /-- The EMF bit says for which cells connected to 5GCN, NR, E-UTRA, both or none, the network supports the emergency services fallback procedure. -/
 abbrev tellsFallback : Rule (Step setsNetworkFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase tellsFallbackCases
@@ -222,7 +223,7 @@ def tellsAccessIdentitiesCases : List StepCase :=
 
 /-- The AMF tells that access identity 1 or 2 is valid in the network and its equivalents by the MPS and the MCS indicator bit, as operator policy and the priority information of the subscription say. -/
 abbrev tellsAccessIdentities : Rule (Step setsNetworkFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase tellsAccessIdentitiesCases
@@ -238,7 +239,7 @@ def tellsNetworkFeaturesCases : List StepCase :=
 
 /-- In the 5GS network feature support IE, the network informs the UE of its support of specific features. -/
 abbrev tellsNetworkFeatures : Rule (Step setsNetworkFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase tellsNetworkFeaturesCases
@@ -259,7 +260,7 @@ def acceptsUeFeaturesCases : List StepCase :=
 
 /-- The AMF sets the bit of a feature that the UE indicated and the network accepts: N1 NAS signalling connection release, paging indication for voice services, reject paging request, ranging and sidelink positioning; and the paging restriction, if it sets the bit of the first or the third of them too. -/
 abbrev acceptsUeFeatures : Rule (Step setsNetworkFeatures) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase acceptsUeFeaturesCases
@@ -277,7 +278,7 @@ def answersDrxCases : List StepCase :=
 
 /-- The AMF answers requested DRX parameters, for NB-N1 mode too, with the negotiated ones, which replace those stored and which it uses; and requested extended DRX parameters with negotiated ones if it supports and accepts eDRX. -/
 abbrev answersDrx : Rule (Step givesDrxInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase answersDrxCases
@@ -294,7 +295,7 @@ def noEdrxUnaskedCases : List StepCase :=
 
 /-- The AMF gives no negotiated extended DRX parameters without a request for them, nor if it does not support or accept eDRX. -/
 abbrev noEdrxUnasked : Rule (Step givesDrxInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase noEdrxUnaskedCases
@@ -312,7 +313,7 @@ def mayBaseDrxCases : List StepCase :=
 
 /-- The AMF may set each from what the UE requested, from operator policy and, for extended DRX, also from information of NG-RAN and the subscription. -/
 abbrev mayBaseDrx : Rule (Step givesDrxInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayBaseDrxCases
@@ -330,7 +331,7 @@ def givesPoliciesCases : List StepCase :=
 
 /-- The AMF includes the NSSAI inclusion mode if operator policy requires it; the ciphering keys for ciphered broadcast assistance data that the UE requests, if it has valid ones for the subscription and tracking area; and the access technology utilization control for a UE that indicated its support over 3GPP access, if the network decides to apply it. -/
 abbrev givesPolicies : Rule (Step givesPoliciesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesPoliciesCases
@@ -346,7 +347,7 @@ def keepsOwnTechnologyCases : List StepCase :=
 
 /-- The access technology utilization control does not restrict the access technology of the NG-RAN cell on which the request came. -/
 abbrev keepsOwnTechnology : Rule (Step givesPoliciesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase keepsOwnTechnologyCases
@@ -364,7 +365,7 @@ def mayGivePoliciesCases : List StepCase :=
 
 /-- The AMF may include operator-defined access category definitions; for a UE that supports discontinuous coverage and is registered over satellite NG-RAN access, the discontinuous coverage maximum time offset; for a UE that supports the operator policy for high priority access exemptions, the HPASE bit. -/
 abbrev mayGivePolicies : Rule (Step givesPoliciesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGivePoliciesCases
@@ -385,7 +386,7 @@ def findsDisasterPlmnCases : List StepCase :=
 
 /-- In an initial registration for disaster roaming, the AMF takes as PLMN with disaster condition the one that the UE determined and gave; else that of the 5G-GUTI in the Additional GUTI IE, or without this IE that of the 5G-GUTI or SUCI in the 5GS mobile identity IE, if it is of its own country; else, if NG-RAN broadcasts the disaster roaming indication, the one that follows from the agreement between operators. -/
 abbrev findsDisasterPlmn : Rule (Step handlesDisasterRequest) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase findsDisasterPlmnCases
@@ -402,7 +403,7 @@ def tellsDisasterResultCases : List StepCase :=
 
 /-- The AMF gives no additional information in the disaster roaming registration result if a disaster condition applies to this PLMN and the UE is allowed for disaster roaming services; it says that the registration is accepted as one not for disaster roaming if the UE can be registered for normal service. -/
 abbrev tellsDisasterResult : Rule (Step handlesDisasterRequest) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase tellsDisasterResultCases
