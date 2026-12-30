@@ -138,3 +138,9 @@ The repair, by an agent of Opus 5.5 because the safeguards of Opus 5.6 stopped t
 The three refusals were right in substance and are corrected: the lift for disaster roaming holds for one list, not for all; the search over all access technologies is that of a PLMN, not of an SNPN; and the rule on limited service now cites 3.1B to 3.1D, where its exception is. The missing demands go to one author, with the priorities that a course does not state.
 
 The 15 missing demands of the second readings, and a doubt of the author on the priorities of reselection, by an agent of Opus 5.5: **$9.53**, 137 calls. 2 rules corrected, 2 extended, 9 new, and 4 demands left out, because another clause also allows what the reader wanted forbidden. The four reselection rules now stay silent when a course of events does not say that sidelink, HSDN, MBS or T325 left the priorities alone.
+
+# Third reading of the changed clauses
+
+2026-12-30, two new readers of Opus 5.5. 10 clauses of 38.304, **$1.82**: every rule accepted, 5 demands missing. 16 clauses of 23.122, **$4.28**: 2 rules refused, 7 demands missing. All 26 planted errors were found.
+
+The two refusals were right and are corrected. One fact stood for a phone that started SNPN access operation mode for an emergency call and for one that stopped it; the text tells the first to go back to a PLMN, and allows the second to go back to an SNPN. Two earlier readers had accepted it.
