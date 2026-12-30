@@ -59,6 +59,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
 * **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. The last UR-SEQN of each URR is remembered with them, from the usage reports that pass; a URR removed is forgotten. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
 * `treatsElement`, `meant` and `takesValue` change nothing: `meant` is judged with the last message that the node sent, the two others by what they say.
+  The deeds and circumstances that the elements of 8.2.76 to 8.2.282 added to `ElementDeed` and `ElementCircumstance`, at the end of their lists so that older courses read the same, change nothing either.
 * `serves`, `pursues` and the acts from `storesProxyEntry` to `addsAPathDelay` change nothing: a state that they speak of, such as an access that is lost or a tunnel that is removed, is said again in the circumstances of each act.
 * `updatesInstances` says by itself what the UPF held before and holds after, and is not remembered; `writesField` and `takesPresence` are not either.
 * No other act changes anything: it is judged with what the nodes remember, and forgotten.
@@ -3315,6 +3316,25 @@ instance : Packs InstanceUpdate where
 * `deletesThePduSessionContainer`: it sets the bit of the PDU Session Container in the GTP-U Extension Header Deletion.
 * `followsTheHttpFormat`: the Header Field Name and Value are as RFC 9110 clause 5 wants an HTTP header field.
 * `usesThisValue`: it uses the value of an Outer Header Creation or Removal that the circumstance names. `asksToModifyTheContainer`: it asks the PSA UPF to change the PDU Session Container that it keeps, for example its QFI.
+* Added for 8.2.76 to 8.2.282. `usesTheField`: it takes into account a field whose use a flag decides. `ignoresTheReservedBit`: it pays no attention to a reserved bit.
+  `setsAoci`: it sets AOCI in the OCI Flags. `reportsNonZeroUsage`: it reports every usage that is not zero for the sessions that the release of the association concerns.
+  `prefersTheAlternativeSmf`: it takes the alternative SMF address as the preferred one when it reselects a PFCP entity, as 5.22.2 and 5.22.3 say.
+  `replicatesThePacket`: it makes a copy of the packet and applies its FAR, QER and URR. `continuesDetection`: it goes on looking for PDRs of other sessions that match the packet, as 5.2.1 says.
+  `deletesTheSessionOnSmfFailure`: on an SMF failure it deletes the session as if there were no SMF set. `allocatesSteeringResources`: it allocates the resources of the steering function asked, as 5.20.2.1, 5.20.3.1 or 5.20.2A.1 says.
+  `includesBothAddressFamilies`: it gives both the IPv4 and the IPv6 addresses of the proxy or of the link-specific addresses. `reportsRateControlStatus`: it reports the rate control status when the session is released.
+  `requestsFromTheLns`: it asks the LNS for the address that the flag names. `replacesTheSourceAddress`: it puts the mapped N6 address in place of the private source address of the UE in traffic to N6.
+  `alsoReportsOverN4`: it reports event notifications over N4 as well. `allocatesALowLayerSsm`: it allocates a low layer SSM and a C-TEID. `joinsTheMulticastTree`: it joins the multicast tree of the SSM of the MBS session.
+  `assignsAUdpTunnel`: it allocates a UDP port with an IPv4 or IPv6 address as the V4 or V6 flag asks. `marksAsTheQerAsks`: it adds to the GTP-U packets the marking or information that the flag of the QER Indications names.
+  `measuresTrafficParameters`: it measures, and for the uplink periodicity reports, the parameter that the flag names, as 5.38.4 says. `echoesTheIndication`: it puts the default flow indication in its QoS monitoring report.
+  `assignsAMappedAddress`: it allocates an IPv4 address as mapped N6 address. `sendsToTheTraceCollectionEntity`: it sends the measurements to the trace collection entity, as 5.15A says.
+  `derivesTheDscpFromIncoming`: it sets the outer DSCP of outgoing packets from the DSCP of the incoming ones, as 5.4.13 says. `carriesAnotherIdentity`: it puts in the SUPI, GPSI or PEI field an identity of another kind than the one that field is kept for.
+  `movesTheIdentityToItsField`: it puts an IMSI, NAI, MSISDN or IMEI received inside another identity in the field of its own. `fillsTheMncWithOnes`: it writes 1111 for the third MNC digit.
+  `givesTheFullApn`: it writes the APN or DNN with both its network and operator identifiers. `copiesTheFramedPool`: it copies the value of Framed-Pool or Framed-Ipv6-Pool into the pool identity.
+  `writesThePortOnTwoOctets`: it writes the port number on the last two octets, the first two at zero. `disallowsPmfRtt`: it sets DRTTI. `setsUmn6rs`: it sets UMN6RS. `setsPduSetFlags`: it sets PSSAI or NPDSI.
+  `usesTheSeparateRoamingValue`: it keeps the value shared by roaming and non-roaming interfaces for the non-roaming one, and uses the value of the roaming one for it.
+  `usesAuthenticatedStamp`: it uses the authenticated mode of STAMP. `usesASecureTransport`: it uses a secure transport for STAMP. `usesUnauthenticatedStamp`: it uses the unauthenticated mode of STAMP.
+  `usesTheRouterId`: it encodes the user plane node ID as a router ID. `provisionsDeepInspection`: it provisions or activates a PDR that needs deep packet inspection predefined in the UPF.
+  `refersToAPtpPort`: the port number refers to a PTP port rather than an Ethernet port. `encodesAsAnNfInstanceId`: it encodes a Group Id as an NF Instance ID is.
 From: 29.244 8.1.2, 29.244 8.2.1, 29.244 8.2.2, 29.244 8.2.3, 29.244 8.2.5, 29.244 8.2.8, 29.244 8.2.9, 29.244 8.2.10, 29.244 8.2.20, 29.244 8.2.24, 29.244 8.2.25, 29.244 8.2.28, 29.244 8.2.31, 29.244 8.2.32, 29.244 8.2.43, 29.244 8.2.56, 29.244 8.2.58, 29.244 8.2.62, 29.244 8.2.64, 29.244 8.2.67, 29.244 8.2.68
 Differs: FiveG.Pfcp.RuleDeed, what a node does with the rules of a session; FiveG.Pfcp.ServiceDeed, what it does for the services of 5.20 to 5.31 -/
 inductive ElementDeed where
@@ -3374,6 +3394,46 @@ inductive ElementDeed where
   | followsTheHttpFormat
   | usesThisValue
   | asksToModifyTheContainer
+  | usesTheField
+  | ignoresTheReservedBit
+  | setsAoci
+  | reportsNonZeroUsage
+  | prefersTheAlternativeSmf
+  | replicatesThePacket
+  | continuesDetection
+  | deletesTheSessionOnSmfFailure
+  | allocatesSteeringResources
+  | includesBothAddressFamilies
+  | reportsRateControlStatus
+  | requestsFromTheLns
+  | replacesTheSourceAddress
+  | alsoReportsOverN4
+  | allocatesALowLayerSsm
+  | joinsTheMulticastTree
+  | assignsAUdpTunnel
+  | marksAsTheQerAsks
+  | measuresTrafficParameters
+  | echoesTheIndication
+  | assignsAMappedAddress
+  | sendsToTheTraceCollectionEntity
+  | derivesTheDscpFromIncoming
+  | carriesAnotherIdentity
+  | movesTheIdentityToItsField
+  | fillsTheMncWithOnes
+  | givesTheFullApn
+  | copiesTheFramedPool
+  | writesThePortOnTwoOctets
+  | disallowsPmfRtt
+  | setsUmn6rs
+  | setsPduSetFlags
+  | usesTheSeparateRoamingValue
+  | usesAuthenticatedStamp
+  | usesASecureTransport
+  | usesUnauthenticatedStamp
+  | usesTheRouterId
+  | provisionsDeepInspection
+  | refersToAPtpPort
+  | encodesAsAnNfInstanceId
 deriving DecidableEq
 /-- The deeds without a number, in this order; `givesCause n` is written as 1000 + n. -/
 def ElementDeed.plain : List ElementDeed := [.ignoresTheOctets, .takesAsAnError, .ordersAsTheTables, .handlesAnyOrder, .evaluatesSpareBits, .treatsAsAnInvalidElement,
@@ -3383,7 +3443,8 @@ def ElementDeed.plain : List ElementDeed := [.ignoresTheOctets, .takesAsAnError,
   .dropsTheBufferedPackets, .sendsEndMarkers, .reportsAllUrrsAtOnce, .removesTheCsid, .takesTheDefaultPrefix, .matchesOnThePrefix, .choosesByLocalConfiguration, .assignsAUeAddress,
   .ignoresTheSdBit, .takesCiamIntoAccount, .sendsToOneAddress, .asksBothGtpuFamilies, .recreatesStoredExtensionHeaders,
   .setsTheStoredMessageType, .givesTheTunnelEndpointAddress, .marksTheInterfaceOfOrigin, .buildsTheLowLayerSsmHeader, .storesTheExtensionHeaders, .storesTheMessageType,
-  .usesValue6ForGtpuRemoval, .popsTheOuterTag, .popsBothTags, .rejectsAsIncorrect, .includesTheDeletionField, .deletesThePduSessionContainer, .followsTheHttpFormat, .usesThisValue, .asksToModifyTheContainer]
+  .usesValue6ForGtpuRemoval, .popsTheOuterTag, .popsBothTags, .rejectsAsIncorrect, .includesTheDeletionField, .deletesThePduSessionContainer, .followsTheHttpFormat, .usesThisValue, .asksToModifyTheContainer,
+  .usesTheField, .ignoresTheReservedBit, .setsAoci, .reportsNonZeroUsage, .prefersTheAlternativeSmf, .replicatesThePacket, .continuesDetection, .deletesTheSessionOnSmfFailure, .allocatesSteeringResources, .includesBothAddressFamilies, .reportsRateControlStatus, .requestsFromTheLns, .replacesTheSourceAddress, .alsoReportsOverN4, .allocatesALowLayerSsm, .joinsTheMulticastTree, .assignsAUdpTunnel, .marksAsTheQerAsks, .measuresTrafficParameters, .echoesTheIndication, .assignsAMappedAddress, .sendsToTheTraceCollectionEntity, .derivesTheDscpFromIncoming, .carriesAnotherIdentity, .movesTheIdentityToItsField, .fillsTheMncWithOnes, .givesTheFullApn, .copiesTheFramedPool, .writesThePortOnTwoOctets, .disallowsPmfRtt, .setsUmn6rs, .setsPduSetFlags, .usesTheSeparateRoamingValue, .usesAuthenticatedStamp, .usesASecureTransport, .usesUnauthenticatedStamp, .usesTheRouterId, .provisionsDeepInspection, .refersToAPtpPort, .encodesAsAnNfInstanceId]
 def ElementDeed.code : ElementDeed → Nat
   | .givesCause n => 1000 + n
   | d => FiveG.NrRlc.placeIn ElementDeed.plain d
@@ -3405,6 +3466,17 @@ instance : Packs ElementDeed := ⟨fun d => pack d.code, fun o => let k : Nat :=
 * `extensionHeadersToForward`: an incoming GTP-PDU has extension headers that are to be forwarded. `signallingToForward`: a GTP-U signalling message, such as an End Marker, is to be forwarded. `removesGtpuWhateverTheIp`: the CP function asks to remove GTP-U/UDP/IP whether it is IPv4 or IPv6. `vlanPop`, `vlanPopPop`: the Outer Header Removal Description is VLAN TAG POP, or VLAN TAGs POP-POP. `unknownRemovalValue`: the UP function does not know the value of the Outer Header Removal Description.
 * `extensionHeadersNotForwarded`: extension headers of the incoming GTP-PDUs are not to be forwarded; `allExtensionHeadersStored`: all those to forward are to be stored. `forwardingTo4g`: the data are forwarded during a handover from 5GS to EPS, by a UPF that supports interworking. `httpHeaderEnrichment`: the Header Type is HTTP.
 * For the values of the Outer Header Creation and Removal: `nonIpSgiTunnelling`, the packets are of a non-IP PDN connection with SGi tunnelling over UDP/IP, sent uplink by a PGW-U or received downlink by it; `ethernetSessionOverN6`, they are of an Ethernet PDU session, over N6; `n6RoutingGiven`, the SMF was given explicit N6 traffic routing information and the anchor UPF sends them uplink or receives them downlink over N6; `mbsDataOverN19mb`, they are MBS session data that the PSA UPF receives from the MB-UPF over N19mb.
+* Added for 8.2.76 to 8.2.282. `fieldFlagged`, `fieldNotFlagged`: the flag that decides the use of a field is 1, or 0. `auriSet`: AURI is set.
+  `ociTiedToNodeId`: the UP function gave Overload Control Information to tie to its Node ID. `ociInRejectedEstablishment`: it gave it in a Session Establishment Response with a rejection cause.
+  `fromAnExcludedSource`: the packet comes from a source whose PRIUEAI, PRIN19I or PRIN6I flag is set: the PDU session of the UE, N19 or N6. `notFromAnExcludedSource`: it comes from none of them.
+  `tciSet`, `pmfiSet`: the flag of this name is set. `mpquicProxyAsked`: CUDP, CIP or CETH is set. `ipv4v6MpquicUdpOrIp`: the PDU session is IPv4v6 and the session needs MPQUIC-UDP or MPQUIC-IP steering. `mpquicE`: it needs MPQUIC-E steering.
+  `rateInKbps`: a data rate is written in kilobits per second. `rcsrSet`, `rcsrUnset`: RCSR is 1, or 0. `chooseTunnel`: CH of a Local Ingress Tunnel is set. `chooseMappedAddress`: CHV4 of a Mapped N6 IP Address is set.
+  The other names ending in `Set`: the flag of this name is set (`dqfiSet`: DQFI; `iqfisnSet`, `edbmiSet`, `eml4sSet`, `pdusmSet`, `dbsmiSet`, `tnbmiSet`: the flags of the QER Indications; `ulpmiSet`, `dlpmiSet`, `n6jmiSet`: those of the Traffic Parameter Measurement Indication).
+  `supiField`, `gpsiField`, `peiField`: the field of the User ID concerned. `imsiOrNaiInSupi`: the SMF received an IMSI or an NAI as SUPI. `msisdnReceived`: it received an MSISDN as SUPI or GPSI. `imeiInPei`: it received an IMEI as PEI.
+  `twoDigitMnc`: the MNC has two digits. `poolFromExternalServer`: the CP function got the pool from an external server. `bridgeInfoAsked`: BII was set in the Create Bridge/Router Info.
+  `ueWithoutPmfRtt`: the UE does not support PMF RTT measurements. `downlinkFar`, `uplinkFar`: the element is in a FAR for downlink, or uplink, traffic.
+  `pduSetMarkingExtension`, `otherHeaderExtension`: the RTP header extension is the one for PDU Set marking, or another one. `roamingSplitWanted`: roaming and non-roaming traffic are to be told apart.
+  `intpSet`, `intpUnset`, `conpSet`: INTP is 1, INTP is 0, CONP is 1. `withoutTsn`: IEEE TSN is not used. `dpidAnnounced`: the UPF announced DPID.
 From: 29.244 8.1.2, 29.244 8.2.1, 29.244 8.2.2, 29.244 8.2.3, 29.244 8.2.5, 29.244 8.2.8, 29.244 8.2.10, 29.244 8.2.20, 29.244 8.2.24, 29.244 8.2.25, 29.244 8.2.28, 29.244 8.2.31, 29.244 8.2.43, 29.244 8.2.56, 29.244 8.2.62, 29.244 8.2.64, 29.244 8.2.67, 29.244 8.2.68
 Differs: FiveG.Pfcp.Circumstance, the circumstances of the rules of a session; FiveG.Pfcp.ServiceCircumstance, those of the services of 5.20 to 5.31 -/
 inductive ElementCircumstance where
@@ -3501,6 +3573,66 @@ inductive ElementCircumstance where
   | ethernetSessionOverN6
   | n6RoutingGiven
   | mbsDataOverN19mb
+  | fieldFlagged
+  | fieldNotFlagged
+  | auriSet
+  | ociTiedToNodeId
+  | ociInRejectedEstablishment
+  | parpsSet
+  | ppeSet
+  | fromAnExcludedSource
+  | notFromAnExcludedSource
+  | dcaroniSet
+  | epriSet
+  | tciSet
+  | pmfiSet
+  | mpquicProxyAsked
+  | ipv4v6MpquicUdpOrIp
+  | mpquicE
+  | rateInKbps
+  | rcsrSet
+  | rcsrUnset
+  | reuiaSet
+  | redsaSet
+  | rensaSet
+  | umn6rsSet
+  | duplSet
+  | pllssmSet
+  | jmbssmSet
+  | chooseTunnel
+  | iqfisnSet
+  | edbmiSet
+  | eml4sSet
+  | pdusmSet
+  | dbsmiSet
+  | tnbmiSet
+  | ulpmiSet
+  | dlpmiSet
+  | n6jmiSet
+  | dqfiSet
+  | chooseMappedAddress
+  | uelmSet
+  | tlmipSet
+  | supiField
+  | gpsiField
+  | peiField
+  | imsiOrNaiInSupi
+  | msisdnReceived
+  | imeiInPei
+  | twoDigitMnc
+  | poolFromExternalServer
+  | bridgeInfoAsked
+  | ueWithoutPmfRtt
+  | downlinkFar
+  | uplinkFar
+  | otherHeaderExtension
+  | pduSetMarkingExtension
+  | roamingSplitWanted
+  | intpSet
+  | conpSet
+  | intpUnset
+  | withoutTsn
+  | dpidAnnounced
 deriving DecidableEq
 instance : Packs ElementCircumstance := packsIn [.unknownOctets, .nullLength, .elementsOutOfOrder, .causeZero, .partialPsucc, .partialPapfd, .noSpecificReason, .unknownFseid,
   .conditionalMissing, .mandatoryIncorrect, .unknownForwardingPolicy, .incompatibleFteidOption, .noAssociation, .ruleNotApplied, .congestion, .noResources, .ruleLacksResources,
@@ -3512,7 +3644,8 @@ instance : Packs ElementCircumstance := packsIn [.unknownOctets, .nullLength, .e
   .compliesWithThisRelease, .clearsTheDelay, .drobuSet, .sndemSet, .qaurrSet, .removesAnFqCsid, .noDelegationBits, .ueIpInPdi, .zeroDelegationBits, .zeroPrefixLength,
   .chooseIpv4, .chooseIpv6, .ueIpOutsidePdi, .ciamWithoutAspoc, .bothGtpuFamilies, .peerGaveBothAddresses, .peerGaveOneFamily, .storedExtensionHeaders,
   .storedMessageType, .n6Tunnelling, .n19Indication, .n6Indication, .lowLayerSsm, .extensionHeadersToForward, .signallingToForward, .removesGtpuWhateverTheIp, .vlanPop,
-  .vlanPopPop, .unknownRemovalValue, .extensionHeadersNotForwarded, .allExtensionHeadersStored, .forwardingTo4g, .httpHeaderEnrichment, .nonIpSgiTunnelling, .ethernetSessionOverN6, .n6RoutingGiven, .mbsDataOverN19mb] .unknownOctets
+  .vlanPopPop, .unknownRemovalValue, .extensionHeadersNotForwarded, .allExtensionHeadersStored, .forwardingTo4g, .httpHeaderEnrichment, .nonIpSgiTunnelling, .ethernetSessionOverN6, .n6RoutingGiven, .mbsDataOverN19mb,
+  .fieldFlagged, .fieldNotFlagged, .auriSet, .ociTiedToNodeId, .ociInRejectedEstablishment, .parpsSet, .ppeSet, .fromAnExcludedSource, .notFromAnExcludedSource, .dcaroniSet, .epriSet, .tciSet, .pmfiSet, .mpquicProxyAsked, .ipv4v6MpquicUdpOrIp, .mpquicE, .rateInKbps, .rcsrSet, .rcsrUnset, .reuiaSet, .redsaSet, .rensaSet, .umn6rsSet, .duplSet, .pllssmSet, .jmbssmSet, .chooseTunnel, .iqfisnSet, .edbmiSet, .eml4sSet, .pdusmSet, .dbsmiSet, .tnbmiSet, .ulpmiSet, .dlpmiSet, .n6jmiSet, .dqfiSet, .chooseMappedAddress, .uelmSet, .tlmipSet, .supiField, .gpsiField, .peiField, .imsiOrNaiInSupi, .msisdnReceived, .imeiInPei, .twoDigitMnc, .poolFromExternalServer, .bridgeInfoAsked, .ueWithoutPmfRtt, .downlinkFar, .uplinkFar, .otherHeaderExtension, .pduSetMarkingExtension, .roamingSplitWanted, .intpSet, .conpSet, .intpUnset, .withoutTsn, .dpidAnnounced] .unknownOctets
 
 /-- What the presence of an element means for a receiver.
 From: 29.244 7.2.3.2

@@ -1,7 +1,7 @@
 import FiveG.Pfcp.ElementHandling
 import FiveG.Pfcp.RuleScenarios
 
-/-! The rules of 29.244 8.1 and 8.2.1 to 8.2.75 by subject, each with a course of events in which all are at work and none is broken. -/
+/-! The rules of 29.244 8.1 and 8.2.1 to 8.2.282 by subject, each with a course of events in which all are at work and none is broken. -/
 namespace FiveG.Pfcp
 open FiveG.NrRlc (Octets octets)
 
@@ -41,12 +41,19 @@ def elementsHandled : List Event := course (pair "smf" "upf" .n4 1 ++ [
   does "upf" (.treatsElement (.givesCause 70) [.unknownForwardingPolicy] true),
   does "smf" (.treatsElement .ordersAsTheTables [] true),
   does "upf" (.treatsElement .buffersInTheUp [] true),
-  does "smf" (.treatsElement .buffersInTheCp [.cpBufferingWanted] true)])
+  does "smf" (.treatsElement .buffersInTheCp [.cpBufferingWanted] true),
+  does "upf" (.treatsElement .usesTheField [.fieldNotFlagged] false),
+  does "upf" (.treatsElement .replicatesThePacket [.fromAnExcludedSource] false),
+  does "smf" (.treatsElement .carriesAnotherIdentity [.gpsiField] false),
+  does "smf" (.treatsElement .fillsTheMncWithOnes [.twoDigitMnc] true),
+  does "upf" (.treatsElement .roundsUpTheBitRate [.rateInKbps] true),
+  does "upf" (.treatsElement .usesAuthenticatedStamp [.intpSet] true),
+  does "smf" (.treatsElement .setsUmn6rs [.uplinkFar] true)])
 
 def elementHandling : Subject where
   title := "What nodes do with elements"
   members := [⟨receiversReadElementsAsTold.watch⟩, ⟨upFunctionActsOnElements.watch⟩, ⟨cpFunctionWritesElements.watch⟩, ⟨causesFollowTheirReason.watch⟩,
-    ⟨elementsShouldBeHandledAsAdvised.watch⟩, ⟨elementsMayBeHandledSo.watch⟩]
+    ⟨sendersWriteElementsAsTold.watch⟩, ⟨elementsShouldBeHandledAsAdvised.watch⟩, ⟨elementsMayBeHandledSo.watch⟩]
   scenario := elementsHandled
   together := Or.inr (by decide +kernel)
 

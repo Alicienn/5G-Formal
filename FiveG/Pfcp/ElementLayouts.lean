@@ -2,7 +2,7 @@ import FiveG.Pfcp.InformationElements
 
 /-! How the information elements of 29.244 clause 8 are laid out: the table of types of 8.1.2, and the figures of 8.2 as data, with a reader for them.
 A figure is a list of fields, read one after the other from octet 5; a field is there when its test holds on the fields read before it.
-The rules that use these tables are in `ElementCoding.lean`; what the values mean is in `ElementMeanings.lean`. The slices that follow add rows to `ieTypes` and figures to `ieLayouts`. -/
+The rules that use these tables are in `ElementCoding.lean`; what the values mean is in `ElementMeanings.lean`. The figures of 8.2.76 to 8.2.282 follow those of 8.2.1 to 8.2.75 in the same list. -/
 namespace FiveG.Pfcp
 open FiveG.NrRlc (Octets octets)
 
@@ -469,6 +469,8 @@ deriving DecidableEq
 * `inside ts`: the element is directly in a grouped element of one of these types. `inMessage ms`: it is in a message of one of these types. `sentBy s`: the sender is a function of this side.
 * `bit f o b`: bit `b` of octet `o` of the field `f` is 1.
 * `upHas o b`: the UP function that is the sender or the receiver has announced bit `b` of octet `o + 4` of its UP Function Features.
+* `has f v`: one of the fields named `f`, which may be repeated, has the value `v`. `eachAtMost f v`: every octet of every field named `f` is at most `v`.
+* `base64 f`: every octet of the field is a character of the base64 alphabet, or `=`. `lastNonZero f`: the field does not end with an octet 0.
 From: 29.244 8.2.1 -/
 inductive IeTest where
   | yes
@@ -487,6 +489,10 @@ inductive IeTest where
   | sentBy (s : Side)
   | upHas (o b : Nat)
   | bit (f : String) (o b : Nat)
+  | has (f : String) (v : Nat)
+  | eachAtMost (f : String) (v : Nat)
+  | base64 (f : String)
+  | lastNonZero (f : String)
   | not (t : IeTest)
   | and (a b : IeTest)
   | or (a b : IeTest)
@@ -540,6 +546,9 @@ def isLabels : Nat → Octets → Bool
   | _, [] => true
   | fuel + 1, k :: r => 1 ≤ k.toNat && k.toNat ≤ 63 && k.toNat ≤ r.length && isLabels fuel (r.drop k.toNat)
 
+/-- A character of the base64 alphabet of RFC 4648, or the padding `=`. -/
+def isBase64Octet (c : Nat) : Bool := (65 ≤ c && c ≤ 90) || (97 ≤ c && c ≤ 122) || (48 ≤ c && c ≤ 57) || c == 43 || c == 47 || c == 61
+
 def IeTest.holds (x : IeSeen) (g : List IeGot) (more : Bool) : IeTest → Bool
   | .yes => true
   | .more => more
@@ -557,6 +566,10 @@ def IeTest.holds (x : IeSeen) (g : List IeGot) (more : Bool) : IeTest → Bool
   | .sentBy s => x.side == some s
   | .upHas o b => x.up.any (bitOf · o b)
   | .bit f o b => bitOf (dataIn g f) o b
+  | .has f v => g.any fun e => e.name == f && e.value == v
+  | .eachAtMost f v => g.all fun e => e.name != f || e.data.all (·.toNat ≤ v)
+  | .base64 f => (dataIn g f).all fun o => isBase64Octet o.toNat
+  | .lastNonZero f => (dataIn g f).getLast?.all (·.toNat != 0)
   | .not t => !t.holds x g more
   | .and a b => a.holds x g more && b.holds x g more
   | .or a b => a.holds x g more || b.holds x g more
@@ -643,6 +656,24 @@ def tos (when : IeTest) : List IeField := [fd "ToS/Traffic Class" (.octets 1) wh
 def notCh : IeTest := .not (.set "CH")
 /-- A bit of the description of an Outer Header Creation, written octet/bit. -/
 def ohc (bits : List String) : IeTest := .any (bits.map .set)
+
+/-- An IPv4 address when V4 is set, then an IPv6 address when V6 is. -/
+def v4v6 (a4 a6 : String) : List IeField := [fd a4 (.octets 4) (.set "V4"), fd a6 (.octets 16) (.set "V6")]
+/-- The octets of a C-TAG or S-TAG after its length (8.2.94, 8.2.95): the flags, then the first bits of the VID with DEI and PCP, then the last octet of the VID.
+With a `figure`, the same octets as a field of another element. -/
+def vlanTag (clause : String) (type : Nat) (figure : String) : IeLayout :=
+  ⟨clause, type, figure, [flags (sp 5 :: one ["VID", "DEI", "PCP"]), flags [("VID first bits", 4), ("DEI Flag", 1), ("PCP value", 3)], fd "VID last octet" (.octets 1)]⟩
+/-- A number of MAC addresses, the addresses, then a C-TAG and an S-TAG each after its length, which later releases added. -/
+def macList (clause : String) (type : Nat) : IeLayout :=
+  ⟨clause, type, "", [fd "Number of MAC addresses" (.octets 1), fd "MAC address value" (.repeated "Number of MAC addresses" 6), fd "C-TAG" (.counted 1) .more "C-TAG", fd "S-TAG" (.counted 1) .more "S-TAG"]⟩
+/-- The MCC and the MNC, a digit in each half octet. -/
+def plmn : List IeField := [flags [("MCC digit 2", 4), ("MCC digit 1", 4)], flags [("MNC digit 3", 4), ("MCC digit 3", 4)], flags [("MNC digit 2", 4), ("MNC digit 1", 4)]]
+/-- As many octets as the field `f` says, up to 63. -/
+def byLength (f : String) : IePiece := .sizedBy f ((List.range 64).map fun n => (n, n))
+/-- Two addresses, each after an octet with its type and its length, as in the Multicast Transport Information. -/
+def ssmAddresses (d s : String) (when : IeTest) : List IeField :=
+  [flags [(d ++ " Address Type", 2), (d ++ " Address Length", 6)] when, fd ("IP " ++ d ++ " Address") (byLength (d ++ " Address Length")) when,
+   flags [(s ++ " Address Type", 2), (s ++ " Address Length", 6)] when, fd ("IP " ++ s ++ " Address") (byLength (s ++ " Address Length")) when]
 
 def ieLayouts : List IeLayout := [
   plain "8.2.1" 19 "Cause value" 1,
@@ -746,7 +777,233 @@ def ieLayouts : List IeLayout := [
   whole "8.2.72" 106 "Predefined Rules Name",
   whole "8.2.73" 107 "Predefined Rules Name",
   plain "8.2.74" 108 "FAR ID value" 4,
-  plain "8.2.75" 109 "QER ID value" 4]
+  plain "8.2.75" 109 "QER ID value" 4,
+  ⟨"8.2.76", 110, "", [flags (sp 7 :: one ["AOCI"])]⟩,
+  ⟨"8.2.77", 111, "", [flags (sp 6 :: one ["URSS", "SARR"])]⟩,
+  timer "8.2.78" 112,
+  ⟨"8.2.79", 113, "", [flags [sp 5, ("PDN Type", 3)]]⟩,
+  ⟨"8.2.80", 114, "", [flags [sp 3, ("Rule ID Type", 5)], fd "Rule ID value" (.sizedBy "Rule ID Type" [(0, 2), (1, 4), (2, 4), (3, 4), (4, 1), (5, 2), (6, 1)])]⟩,
+  ⟨"8.2.81", 115, "", [flags [sp 6, ("BTIT", 2)], fd "Base Time Interval" (.octets 4)]⟩,
+  plain "8.2.83" 117 "User Plane Inactivity Timer" 4,
+  ⟨"8.2.84", 119, "", [fd "Value-Digits" (.octets 8), fd "Exponent" (.octets 4)]⟩,
+  plain "8.2.85" 120 "URR ID value" 4,
+  volumes "8.2.86" 121,
+  plain "8.2.87" 122 "Time Quota value" 4,
+  ⟨"8.2.88", 123, "", [flags (sp 7 :: one ["RQI"])]⟩,
+  ⟨"8.2.89", 124, "", [flags [sp 2, ("QFI value", 6)]]⟩,
+  plain "8.2.90" 125 "Query URR Reference value" 4,
+  ⟨"8.2.91", 126, "", [flags [("AURI", 1), ("Number of Additional Usage Reports high bits", 7)], fd "Number of Additional Usage Reports low octet" (.octets 1)]⟩,
+  plain "8.2.92" 131 "Traffic Endpoint ID value" 1,
+  ⟨"8.2.93", 133, "", [flags (sp 4 :: one ["UDES", "USOU", "DEST", "SOUR"]), fd "Source MAC address value" (.octets 6) (.set "SOUR"), fd "Destination MAC address value" (.octets 6) (.set "DEST"),
+    fd "Upper Source MAC address value" (.octets 6) (.set "USOU"), fd "Upper Destination MAC address value" (.octets 6) (.set "UDES")]⟩,
+  vlanTag "8.2.94" 134 "",
+  vlanTag "8.2.95" 135 "",
+  plain "8.2.96" 136 "Ethertype" 2,
+  ⟨"8.2.97", 137, "", [flags (sp 6 :: one ["INS", "ARP"])]⟩,
+  plain "8.2.98" 138 "Ethernet Filter ID value" 4,
+  ⟨"8.2.99", 139, "", [flags (sp 7 :: one ["BIDE"])]⟩,
+  plain "8.2.100" 140 "Packet Count value" 1,
+  ⟨"8.2.101", 141, "", [flags (sp 1 :: one ["PEIF", "GPSIF", "SUPIF", "NAIF", "MSISDNF", "IMEIF", "IMSIF"]), fd "IMSI" (.counted 1) (.set "IMSIF"), fd "IMEI" (.counted 1) (.set "IMEIF"),
+    fd "MSISDN" (.counted 1) (.set "MSISDNF"), fd "NAI" (.counted 1) (.set "NAIF"), fd "SUPI" (.counted 1) (.set "SUPIF"), fd "GPSI" (.counted 1) (.set "GPSIF"), fd "PEI" (.counted 1) (.set "PEIF")]⟩,
+  ⟨"8.2.102", 142, "", [flags (sp 7 :: one ["ETHI"])]⟩,
+  macList "8.2.103" 144, vlanTag "8.2.103" 144 "C-TAG", vlanTag "8.2.103" 144 "S-TAG",
+  macList "8.2.104" 145, vlanTag "8.2.104" 145 "C-TAG", vlanTag "8.2.104" 145 "S-TAG",
+  plain "8.2.105" 146 "Ethernet Inactivity Timer" 4,
+  plain "8.2.106" 150 "Subsequent Event Quota" 4,
+  plain "8.2.107" 151 "Subsequent Event Threshold" 4,
+  ⟨"8.2.108", 152, "", plmn ++ [fd "Trace ID" (.octets 3), fd "Triggering Events" (.counted 1), fd "Session Trace Depth" (.octets 1), fd "List of Interfaces" (.counted 1),
+    fd "IP Address of Trace Collection Entity" (.counted 1)]⟩,
+  whole "8.2.109" 153 "Framed-Route",
+  plain "8.2.110" 154 "Framed-Routing" 4,
+  whole "8.2.111" 155 "Framed-IPv6-Route",
+  plain "8.2.112" 148 "Event Quota" 4,
+  plain "8.2.113" 149 "Event Threshold" 4,
+  plain "8.2.114" 156 "Time Stamp" 4,
+  plain "8.2.115" 157 "Averaging Window" 4,
+  ⟨"8.2.116", 158, "", [flags [sp 5, ("PPI value", 3)]]⟩,
+  whole "8.2.117" 159 "APN/DNN",
+  ⟨"8.2.118", 160, "", [flags [sp 2, ("Interface Type value", 6)]]⟩,
+  ⟨"8.2.119", 161, "", [flags (sp 6 :: one ["PPPCP", "PSDBU"])]⟩,
+  ⟨"8.2.120", 162, "", [flags (sp 7 :: one ["PARPS"])]⟩,
+  plain "8.2.121" 163 "Activation Time" 4,
+  plain "8.2.122" 164 "Deactivation Time" 4,
+  plain "8.2.123" 170 "MAR ID value" 2,
+  ⟨"8.2.124", 171, "", [flags [sp 4, ("Steering Functionality Value", 4)]]⟩,
+  ⟨"8.2.125", 172, "", [flags [sp 4, ("Steering Mode Value", 4)]]⟩,
+  plain "8.2.126" 173 "Weight Value" 1,
+  ⟨"8.2.127", 174, "", [flags [sp 4, ("Priority Value", 4)]]⟩,
+  ⟨"8.2.128", 177, "", [fd "UE IP address Pool Identity" (.counted 2)]⟩,
+  ⟨"8.2.129", 178, "", flags (sp 5 :: one ["PPE", "V4", "V6"]) :: v4v6 "IPv4 Address" "IPv6 Address"⟩,
+  ⟨"8.2.130", 179, "", [flags (sp 4 :: one ["DCARONI", "PRIN6I", "PRIN19I", "PRIUEAI"])]⟩,
+  ⟨"8.2.131", 180, "", [flags [sp 8], fd "FQDN" .rest]⟩,
+  plain "8.2.132" 181 "Validity Time value" 4,
+  plain "8.2.133" 182 "Number of Reports" 2,
+  ⟨"8.2.134", 184, "", [flags (sp 6 :: one ["UUPSI", "PSREI"])]⟩,
+  ⟨"8.2.135", 185, "", flags (sp 6 :: one ["V4", "V6"]) :: v4v6 "IPv4 Address" "IPv6 Address"⟩,
+  ⟨"8.2.136", 186, "", [flags (sp 4 :: one ["EPRI", "HRSBOM", "SUMPC", "RESTI"])]⟩,
+  ⟨"8.2.137", 191, "", [flags (sp 4 :: one ["A", "R", "V4", "V6"]), fd "(start) IPv4 address" (.octets 4) (.set "V4"), fd "(start) IPv6 address" (.octets 16) (.set "V6"),
+    fd "(end) IPv4 address" (.octets 4) (.and (.set "R") (.set "V4")), fd "(end) IPv6 address" (.octets 16) (.and (.set "R") (.set "V6"))]⟩,
+  ⟨"8.2.138", 192, "", flags (sp 5 :: one ["MPL", "V4", "V6"]) :: v4v6 "IPv4 address" "IPv6 address" ++ [fd "mask/prefix length" (.octets 1) (.set "MPL")]⟩,
+  ⟨"8.2.139", 193, "", [flags (sp 5 :: one ["APR", "DL", "UL"]), fd "Number of Remaining Uplink Packets Allowed" (.octets 2) (.set "UL"),
+    fd "Number of Remaining Additional Uplink Packets Allowed" (.octets 2) (.and (.set "APR") (.set "UL")), fd "Number of Remaining Downlink Packets Allowed" (.octets 2) (.set "DL"),
+    fd "Number of Remaining Additional Downlink Packets Allowed" (.octets 2) (.and (.set "APR") (.set "DL")), fd "Rate Control Status Validity Time" (.octets 8) (.or (.set "UL") (.set "DL"))]⟩,
+  ⟨"8.2.140", 194, "", [flags (sp 6 :: one ["RII", "BII"])]⟩,
+  plain "8.2.141" 196 "Port Number value" 4,
+  plain "8.2.142" 197 "Port Number value" 4,
+  ⟨"8.2.143", 198, "", [flags (sp 7 :: one ["BID"]), fd "User Plane Node ID value" (.octets 8) (.set "BID")]⟩,
+  whole "8.2.144" 202 "Port Management Information",
+  ⟨"8.2.145", 204, "", [flags (sp 6 :: one ["RRCR", "RRTO"])]⟩,
+  plain "8.2.146" 206 "Time Domain Number value" 1,
+  plain "8.2.147" 207 "Time Offset Threshold" 8,
+  plain "8.2.148" 208 "Cumulative rateRatio Threshold" 4,
+  plain "8.2.149" 209 "Time Offset Measurement" 8,
+  plain "8.2.150" 210 "Cumulative rateRatio Measurement" 4,
+  plain "8.2.151" 215 "SRR ID value" 1,
+  ⟨"8.2.152", 217, "", [flags (sp 7 :: one ["RRCA"])]⟩,
+  ⟨"8.2.153", 219, "", [flags [sp 4, ("Availability Status", 2), ("Access Type", 2)]]⟩,
+  ⟨"8.2.154", 222, "", [flags (sp 7 :: one ["TCI"])]⟩,
+  ⟨"8.2.155", 223, "", [flags (sp 7 :: one ["LLI"])]⟩,
+  ⟨"8.2.156", 224, "", [flags (sp 5 :: one ["PQPM", "DRTTI", "PMFI"]), fd "Number of QFI" (.octets 1) (.or (.set "PQPM") .more), fd "value of QFI" (.repeated "Number of QFI" 1)]⟩,
+  ⟨"8.2.157", 228, "", [flags (sp 6 :: one ["V6", "V4"]), fd "MPTCP Proxy Type" (.octets 1), fd "MPTCP Proxy Port" (.octets 2)] ++ v4v6 "MPTCP Proxy IPv4 Address" "MPTCP Proxy IPv6 Address"⟩,
+  ⟨"8.2.158", 229, "", [flags (sp 4 :: one ["NV6", "NV4", "V6", "V4"]), fd "IPv4 Address for 3GPP Access" (.octets 4) (.set "V4"), fd "IPv6 Address for 3GPP Access" (.octets 16) (.set "V6"),
+    fd "IPv4 Address for Non-3GPP Access" (.octets 4) (.set "NV4"), fd "IPv6 Address for Non-3GPP Access" (.octets 16) (.set "NV6")]⟩,
+  ⟨"8.2.159", 230, "", [flags (sp 5 :: one ["MAC", "V6", "V4"])] ++ v4v6 "PMF IPv4 Address" "PMF IPv6 Address" ++
+    [fd "PMF Port for 3GPP Access" (.octets 2) (.or (.set "V4") (.set "V6")), fd "PMF Port for Non-3GPP Access" (.octets 2) (.or (.set "V4") (.set "V6")),
+     fd "PMF MAC Address for 3GPP Access" (.octets 6) (.set "MAC"), fd "PMF MAC Address for Non-3GPP Access" (.octets 6) (.set "MAC")]⟩,
+  ⟨"8.2.160", 231, "", [flags (sp 7 :: one ["LLI"])]⟩,
+  whole "8.2.161" 232 "Data Network Access Identifier",
+  plain "8.2.162" 234 "Delay Value" 4,
+  plain "8.2.163" 235 "Delay Value" 4,
+  plain "8.2.164" 236 "Delay Value" 4,
+  ⟨"8.2.165", 237, "", [flags (sp 5 :: one ["IRE", "THR", "PER"])]⟩,
+  ⟨"8.2.166", 241, "", [flags (sp 6 :: one ["N3", "N9"])]⟩,
+  ⟨"8.2.167", 243, "", [flags (one ["ULDR", "DLDR", "ULCI", "DLCI", "GTPUPM", "RPPD", "ULPD", "DLPD"]), flags (sp 6 :: one ["ULAB", "DLAB"]) .more]⟩,
+  ⟨"8.2.168", 244, "", [flags (sp 5 :: one ["Reserved", "PERIO", "EVETT"])]⟩,
+  ⟨"8.2.169", 245, "", [flags (sp 5 :: one ["RP", "UL", "DL"]), fd "Downlink packet delay threshold" (.octets 4) (.set "DL"), fd "Uplink packet delay threshold" (.octets 4) (.set "UL"),
+    fd "Round trip packet delay threshold" (.octets 4) (.set "RP")]⟩,
+  plain "8.2.170" 246 "Minimum Wait Time" 4,
+  ⟨"8.2.171", 248, "", [flags (one ["ULDR", "DLDR", "ULCI", "DLCI", "PLMF", "RPPD", "ULPD", "DLPD"]), fd "Downlink packet delay" (.octets 4) (.set "DLPD"), fd "Uplink packet delay" (.octets 4) (.set "ULPD"),
+    fd "Round trip packet delay" (.octets 4) (.set "RPPD"), fd "Downlink Congestion information" (.octets 2) (.set "DLCI"), fd "Uplink Congestion information" (.octets 2) (.set "ULCI"),
+    fd "Average downlink data rate" (.octets 5) (.set "DLDR"), fd "Average uplink data rate" (.octets 5) (.set "ULDR")]⟩,
+  ⟨"8.2.172", 249, "", [flags (sp 7 :: one ["RDSI"])]⟩,
+  plain "8.2.173" 250 "DL Data Packets Size" 2,
+  ⟨"8.2.174", 251, "", [flags (sp 7 :: one ["RCSR"])]⟩,
+  plain "8.2.175" 253 "NF Instance ID" 16,
+  ⟨"8.2.176", 257, "", [fd "SST" (.octets 1), fd "SD" (.octets 3)]⟩,
+  ⟨"8.2.177", 258, "", [flags (sp 6 :: one ["V6", "V4"])]⟩,
+  ⟨"8.2.178", 259, "", [flags (sp 7 :: one ["UUPSI"])]⟩,
+  ⟨"8.2.179", 260, "", [flags (sp 6 :: one ["BUFF", "DROP"])]⟩,
+  ⟨"8.2.180", 262, "", [flags (sp 7 :: one ["RDS"])]⟩,
+  ⟨"8.2.181", 265, "", [flags (sp 6 :: one ["MQAI", "MTAI"])]⟩,
+  whole "8.2.182" 266 "User Plane Node Management Information",
+  ⟨"8.2.183", 268, "", [flags (sp 6 :: one ["IPv6", "IPv4"]), fd "Number of UE IPv4 Addresses" (.octets 4) (.set "IPv4"), fd "Number of UE IPv6 Addresses" (.octets 4) (.set "IPv6")]⟩,
+  plain "8.2.184" 269 "Validity Timer" 2,
+  ⟨"8.2.185", 274, "", [fd "Type of the offending IE" (.octets 2), fd "Value of the offending IE" .rest]⟩,
+  plain "8.2.186" 275 "RAT Type" 1,
+  ⟨"8.2.187", 278, "", [fd "Proxy Authen Type Value" (.octets 2), flags (sp 4 :: one ["PAI", "PAR", "PAC", "PAN"]), fd "Proxy Authen Name Value" (.counted 1) (.set "PAN"),
+    fd "Proxy Authen Challenge Value" (.counted 1) (.set "PAC"), fd "Proxy Authen Response Value" (.counted 1) (.set "PAR"), fd "Proxy Authen ID" (.octets 1) (.set "PAI")]⟩,
+  whole "8.2.188" 280 "LNS Address value",
+  plain "8.2.189" 281 "Tunnel Preference value" 3,
+  whole "8.2.190" 282 "Calling Number value",
+  whole "8.2.191" 283 "Called Number value",
+  ⟨"8.2.192", 284, "", [flags (sp 5 :: one ["RENSA", "REDSA", "REUIA"])]⟩,
+  plain "8.2.193" 285 "DNS Server Address value" 4,
+  plain "8.2.194" 286 "NBNS Server Address value" 4,
+  plain "8.2.195" 287 "Maximum Receive Unit value" 2,
+  ⟨"8.2.196", 288, "", [flags (sp 6 :: one ["PLR", "RTT"]), fd "RTT value" (.octets 2) (.set "RTT"), fd "Packet Loss Rate value" (.octets 1) (.set "PLR")]⟩,
+  ⟨"8.2.197", 289, "", [flags (sp 6 :: one ["UEAI", "ALBI"])]⟩,
+  whole "8.2.198" 291 "Group Id",
+  ⟨"8.2.199", 292, "", flags (sp 6 :: one ["V4", "V6"]) :: v4v6 "IPv4 Address" "IPv6 Address"⟩,
+  ⟨"8.2.200", 293, "", [flags (sp 1 :: one ["UMN6RS", "SPN", "SIPV6", "SIPV4", "DPN", "DIPV6", "DIPV4"]), fd "Destination IPv4 Address" (.octets 4) (.set "DIPV4"),
+    fd "Destination IPv6 Address" (.octets 16) (.set "DIPV6"), fd "Destination Port Number" (.octets 2) (.set "DPN"), fd "Source IPv4 Address" (.octets 4) (.set "SIPV4"),
+    fd "Source IPv6 Address" (.octets 16) (.set "SIPV6"), fd "Source Port Number" (.octets 2) (.set "SPN")]⟩,
+  ⟨"8.2.201", 294, "", [fd "Domain Name Pattern" (.counted 2)]⟩,
+  whole "8.2.202" 296 "Event Notification URI",
+  whole "8.2.203" 297 "Notification Correlation ID",
+  ⟨"8.2.204", 298, "", [flags (sp 7 :: one ["DUPL"])]⟩,
+  whole "8.2.205" 299 "Predefined Rules Name",
+  ⟨"8.2.206", 305, "", [flags (sp 5 :: one ["NIDI", "SSMI", "TMGI"]), fd "TMGI" (.octets 6) (.set "TMGI")] ++ ssmAddresses "Distribution" "Source" (.set "SSMI") ++ [fd "NID" (.octets 6) (.set "NIDI")]⟩,
+  ⟨"8.2.207", 306, "", [flags [sp 8], fd "Common Tunnel Endpoint Identifier" (.octets 4)] ++ ssmAddresses "Distribution" "Source" .yes⟩,
+  ⟨"8.2.208", 307, "", [flags (sp 5 :: one ["MBS RESTI", "JMBSSM", "PLLSSM"])]⟩,
+  ⟨"8.2.209", 308, "", [flags (sp 5 :: one ["CH", "V6", "V4"]), fd "UDP Port" (.octets 2) notCh, fd "IPv4 address" (.octets 4) (.and (.set "V4") notCh),
+    fd "IPv6 address" (.octets 16) (.and (.set "V6") notCh)]⟩,
+  plain "8.2.210" 309 "MBS Unicast Parameters ID value" 2,
+  ⟨"8.2.211", 312, "", [flags (sp 5 :: one ["N19DTR", "JMTI", "NN19DT"])]⟩,
+  whole "8.2.212" 313 "Tunnel Password value",
+  plain "8.2.213" 314 "Area Session ID value" 2,
+  ⟨"8.2.214", 317, "", [flags [sp 5, ("PPI Value", 3)], fd "DSCP Values" .rest]⟩,
+  ⟨"8.2.215", 318, "", [flags (sp 7 :: one ["PURU"])]⟩,
+  ⟨"8.2.216", 319, "", [flags (sp 2 :: one ["TNBMI", "DBSMI", "PDUSM", "EML4S", "EDBMI", "IQFISN"])]⟩,
+  ⟨"8.2.217", 320, "", [fd "Enterprise ID" (.octets 2), fd "Report Types of octet 7" (.octets 1), fd "Report Types of the next octets" .rest]⟩,
+  ⟨"8.2.218", 321, "", [flags (sp 7 :: one ["CTDI"])]⟩,
+  whole "8.2.219" 322 "Metadata",
+  ⟨"8.2.219", 325, "", [flags (sp 7 :: one ["DL"]), fd "Downlink N6 Jitter threshold" (.octets 4) (.set "DL")]⟩,
+  ⟨"8.2.219", 326, "", [flags [sp 8], fd "DL Periodicity" (.octets 4)]⟩,
+  ⟨"8.2.219", 327, "", [flags (sp 7 :: one ["DL"]), fd "DL Periodicity" (.octets 4) (.set "DL"), fd "Lower DL Jitter Measurement" (.octets 4) (.set "DL"),
+    fd "Higher DL Jitter Measurement" (.octets 4) (.set "DL")]⟩,
+  ⟨"8.2.223", 328, "", [flags (sp 5 :: one ["N6JMI", "DLPMI", "ULPMI"])]⟩,
+  ⟨"8.2.223", 329, "", [flags [sp 8], fd "UL Periodicity" (.octets 4)]⟩,
+  ⟨"8.2.225", 330, "", [flags (sp 5 :: one ["CETH", "CIP", "CUDP"])]⟩,
+  ⟨"8.2.226", 332, "", [flags (sp 6 :: one ["V6", "V4"]), fd "MPQUIC Proxy Type" (.octets 1), fd "MPQUIC Proxy Port" (.octets 2)] ++ v4v6 "MPQUIC Proxy IPv4 Address" "MPQUIC Proxy IPv6 Address"⟩,
+  ⟨"8.2.227", 333, "", [flags [sp 4, ("Transport Mode Value", 4)]]⟩,
+  ⟨"8.2.229", 335, "", [flags [sp 4, ("Reporting Urgency value", 4)], fd "Reporting Time Info" (.octets 4) (.or (.is "Reporting Urgency value" 0) .more)]⟩,
+  whole "8.2.230" 336 "TL-Container Information",
+  ⟨"8.2.231", 337, "", [flags (sp 7 :: one ["DQFI"])]⟩,
+  ⟨"8.2.232", 338, "", [fd "SST" (.octets 1), fd "SD" (.octets 3)]⟩,
+  ⟨"8.2.233", 339, "", [flags [sp 4, ("Media Transport Protocol", 4)]]⟩,
+  plain "8.2.234" 342 "RTP Header Extension Type" 1,
+  plain "8.2.235" 343 "RTP Header Extension ID" 1,
+  plain "8.2.236" 344 "Payload Type" 1,
+  plain "8.2.237" 345 "Payload Format" 1,
+  ⟨"8.2.238", 346, "", [flags (sp 7 :: one ["EDBN"])]⟩,
+  ⟨"8.2.239", 347, "", [flags (sp 7 :: one ["RDSI"])]⟩,
+  ⟨"8.2.240", 348, "", [flags (sp 4 :: one ["ULDR", "DLDR", "ULCI", "DLCI"]), fd "DL Congestion information threshold" (.octets 2) (.set "DLCI"),
+    fd "UL Congestion information threshold" (.octets 2) (.set "ULCI"), fd "DL Data Rate threshold" (.octets 5) (.set "DLDR"), fd "UL Data Rate threshold" (.octets 5) (.set "ULDR")]⟩,
+  ⟨"8.2.241", 349, "", [flags (sp 5 :: one ["NPDSI", "PSSAI", "FI"]), flags [sp 4, ("NPDS", 1), ("PSSA", 1), ("Format", 2)]]⟩,
+  ⟨"8.2.242", 350, "", [flags (sp 6 :: one ["V4", "CHV4"]), fd "IPv4 address" (.octets 4) (.set "V4")]⟩,
+  ⟨"8.2.243", 351, "", [flags (sp 2 :: one ["DPO", "DIPV6", "DIPV4", "SPO", "SIPV6", "SIPV4"]), fd "Source IPv4 address" (.octets 4) (.set "SIPV4"),
+    fd "Source IPv6 address" (.octets 16) (.set "SIPV6"), fd "Source Port Number" (.octets 2) (.set "SPO"), fd "Destination IPv4 address" (.octets 4) (.set "DIPV4"),
+    fd "Destination IPv6 address" (.octets 16) (.set "DIPV6"), fd "Destination Port Number" (.octets 2) (.set "DPO")]⟩,
+  whole "8.2.244" 352 "URI",
+  ⟨"8.2.245", 353, "", [fd "Job Type" (.octets 1), fd "Number of Measurement Types" (.octets 1), fd "Measurement Type value" (.repeated "Number of Measurement Types" 1), fd "Time Period" (.octets 3)]⟩,
+  ⟨"8.2.246", 354, "", [flags (sp 4 :: one ["OTHER", "STAMP", "OWAMP", "TWAMP"])]⟩,
+  ⟨"8.2.247", 357, "", [flags (sp 6 :: one ["MAXD", "MIND"]), fd "Average Packet Delay" (.octets 4), fd "Minimum Packet Delay" (.octets 4) (.set "MIND"), fd "Maximum Packet Delay" (.octets 4) (.set "MAXD")]⟩,
+  ⟨"8.2.248", 358, "", flags (sp 6 :: one ["V6", "V4"]) :: v4v6 "IPv4 Address" "IPv6 Address"⟩,
+  whole "8.2.249" 359 "Operator-Configurable-UPF-Capability",
+  ⟨"8.2.250", 360, "", [flags (sp 5 :: one ["DPID", "MACD", "IPBD"])]⟩,
+  whole "8.2.251" 364 "Header Detection Reference",
+  whole "8.2.252" 365 "Header Detection Support Information",
+  plain "8.2.253" 366 "Reporting Endpoint ID" 1,
+  whole "8.2.254" 367 "Header Handling Control Reference",
+  ⟨"8.2.255", 368, "", [flags [sp 4, ("Action value", 4)]]⟩,
+  whole "8.2.256" 369 "Header Information",
+  whole "8.2.257" 370 "Header Value",
+  ⟨"8.2.258", 371, "", [flags [sp 4, ("Condition value", 4)]]⟩,
+  plain "8.2.259" 372 "Header Handling Control ID" 1,
+  plain "8.2.260" 373 "Header Handling Control Rule ID" 1,
+  ⟨"8.2.261", 374, "", [flags [sp 2, ("PN", 1), ("V6", 1), ("V4", 1), ("Signaling method", 3)], fd "Destination IPv4 (Connection) Address" (.octets 4) (.set "V4"),
+    fd "Destination IPv6 (Connection) Address" (.octets 16) (.set "V6"), fd "Port Number" (.octets 2) (.set "PN")]⟩,
+  ⟨"8.2.262", 375, "", [flags (sp 5 :: one ["IRE", "EVT", "PER"])]⟩,
+  plain "8.2.263" 376 "Failure cause" 1,
+  plain "8.2.264" 377 "N6 Delay Measurement Control Information ID" 2,
+  plain "8.2.265" 379 "Port Number value" 2,
+  ⟨"8.2.266", 380, "", [flags (sp 7 :: one ["OTRI"])]⟩,
+  ⟨"8.2.267", 382, "", [flags (sp 5 :: one ["MPSAI", "MPSSF", "MPSNR"])]⟩,
+  ⟨"8.2.268", 384, "", [flags (one ["PSI7", "PSI6", "PSI5", "PSI4", "PSI3", "PSI2", "PSI1", "PSI0"]), flags (one ["PSI15", "PSI14", "PSI13", "PSI12", "PSI11", "PSI10", "PSI9", "PSI8"])]⟩,
+  ⟨"8.2.269", 385, "", [flags (sp 6 :: one ["MQRAI", "MQREI"])]⟩,
+  ⟨"8.2.270", 387, "", flags (sp 6 :: one ["V4", "V6"]) :: v4v6 "IPv4 Address" "IPv6 Address"⟩,
+  ⟨"8.2.271", 388, "", [flags [sp 4, ("Transferring method", 4)]]⟩,
+  ⟨"8.2.272", 389, "", [flags (sp 7 :: one ["UELM"])]⟩,
+  ⟨"8.2.273", 390, "", [flags (sp 6 :: one ["CONP", "INTP"])]⟩,
+  whole "8.2.274" 391 "HMAC Key",
+  plain "8.2.275" 392 "Mode" 4,
+  ⟨"8.2.276", 393, "", [fd "Key ID" (.counted 1), fd "Shared Secret" (.counted 1)]⟩,
+  ⟨"8.2.277", 394, "", [flags [sp 4, ("Remaining Data Reporting Indication value", 4)]]⟩,
+  ⟨"8.2.278", 395, "", [flags (sp 6 :: one ["FALSE", "TRUE"])]⟩,
+  ⟨"8.2.279", 396, "", [flags (sp 7 :: one ["SRM"])]⟩,
+  ⟨"8.2.280", 398, "", [flags (sp 7 :: one ["TLMIP"])]⟩,
+  whole "8.2.281" 402 "Binding Indication",
+  ⟨"8.2.282", 403, "", [flags [sp 4, ("PSI value", 4)]]⟩]
 
 def layoutOf (type : Nat) (figure : String) : Option IeLayout := ieLayouts.find? fun l => l.type == type && l.figure == figure
 /-- The fields of an element as its figure lays them out, and the octets left after them; `none` when the octets do not follow the figure, or there is no figure. -/
