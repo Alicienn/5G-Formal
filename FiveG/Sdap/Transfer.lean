@@ -214,7 +214,7 @@ def noHeaderInGroupcast.watch : Watch noHeaderInGroupcast where read := survey S
 
 /-- The default DRB is always configured with UL SDAP header (sdap-HeaderUL). -/
 abbrev defaultHasUplinkHeader : Rule SdapConfig where
-  sources := [⟨"38.331", "6.3.2"⟩]
+  sources := [⟨"38.331", "SDAP-Config"⟩]
   strength := .must
   actors := ["RRC"]
   applies x := x.scope = .pduSession ∧ x.default ≠ none

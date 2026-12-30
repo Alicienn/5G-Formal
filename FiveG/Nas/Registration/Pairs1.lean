@@ -58,7 +58,6 @@ theorem noMicoOtherwise_or_noGapTimeOtherwise : Apart noMicoOtherwise noGapTimeO
 theorem noMicoOtherwise_or_ignoresFollowOnInGap : Apart noMicoOtherwise ignoresFollowOnInGap := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoOtherwise_or_heedsFollowOnInGap : Apart noMicoOtherwise heedsFollowOnInGap := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoOtherwise_or_givesCiotInAccept : Apart noMicoOtherwise givesCiotInAccept := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayDetailMico_or_timerOfTheAccess : Apart mayDetailMico timerOfTheAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayDetailMico_or_noTimerOfOtherAccess : Apart mayDetailMico noTimerOfOtherAccess := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayDetailMico_or_mayGiveGapTime : Apart mayDetailMico mayGiveGapTime := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayDetailMico_or_noGapTimeOtherwise : Apart mayDetailMico noGapTimeOtherwise := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -250,7 +249,7 @@ theorem givesPartialNssais_or_shouldRejectFullForArea : Apart givesPartialNssais
 theorem givesPartialNssais_or_shouldNotAllowFull : Apart givesPartialNssais shouldNotAllowFull := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesPartialNssais_or_answersSubjectSlices : Apart givesPartialNssais answersSubjectSlices := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesPartialNssais_or_answersWithDefaults : Apart givesPartialNssais answersWithDefaults := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def givesPartialNssais_with_mayPartlyRejectWithPending : Agree givesPartialNssais mayPartlyRejectWithPending := ⟨{ facts := [(takesPartialSlices, true), (partlyRefuses, true), (nssaaSaid, true), (askedSubjectSlice, true)], deed := putsPartlyRejected, done := true }, by decide +kernel⟩
+def givesPartialNssais_with_mayPartlyRejectWithPending : Agree givesPartialNssais mayPartlyRejectWithPending := ⟨{ facts := [(forUpdate, false), (takesPartialSlices, true), (partlyRefuses, true), (nssaaSaid, true), (askedSubjectSlice, true)], deed := putsPartlyRejected, done := true }, by decide +kernel⟩
 theorem givesPartialNssais_or_pendingIsComplete : Apart givesPartialNssais pendingIsComplete := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesPartialNssais_or_noNsacDefaults : Apart givesPartialNssais noNsacDefaults := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem givesPartialNssais_or_allowedShareNssrg : Apart givesPartialNssais allowedShareNssrg := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

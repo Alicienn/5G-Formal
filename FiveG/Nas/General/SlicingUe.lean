@@ -187,7 +187,7 @@ def pendingNotRequestedCases : List StepCase :=
 
 /-- The UE puts in the requested NSSAI no S-NSSAI of the pending NSSAI it stores, whatever the access. -/
 abbrev pendingNotRequested : Rule (Step ueRegistersSlices) where
-  sources := [⟨"24.501", "4.6.2.4"⟩]
+  sources := [⟨"24.501", "4.6.2.4"⟩, ⟨"24.501", "5.5.1.3.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase pendingNotRequestedCases

@@ -6,13 +6,13 @@ namespace FiveG.Nas
 
 def regAccepted0Scenario : List Event :=
   story 1000 "Accep0p0r0c0" (know [isUe] ++ on takesInitialAccept [resetsAttemptsAtAccept, ueEntersRegistered, setsUpdatedStatus] ++ ends)
-  ++ story 1100 "Accep0p0r1c0" (know [isUe] ++ lack [acceptFromSnpn, registeredForDisasterNow] ++ on takesAcceptCounters [resetsPlmnCounter, resetsPlmnN1Counter] ++ ends)
-  ++ story 1200 "Accep0p0r1c1" (know [isUe, over .gpp] ++ lack [acceptFromSnpn, registeredForDisasterNow] ++ on takesAcceptCounters [resetsInvalidGprs, resetsInvalidNonGprs] ++ ends)
-  ++ story 1300 "Accep0p0r1c2" (know [isUe, over .non] ++ lack [acceptFromSnpn, registeredForDisasterNow] ++ on takesAcceptCounters [resetsInvalidNon3gpp] ++ ends)
-  ++ story 1400 "Accep0p0r1c3" (know [isUe, registeredForDisasterNow] ++ lack [acceptFromSnpn] ++ on takesAcceptCounters [resetsDisasterCounter] ++ ends)
-  ++ story 1500 "Accep0p0r1c4" (know [isUe, acceptFromSnpn] ++ on takesAcceptCounters [resetsSnpnCounter] ++ ends)
-  ++ story 1600 "Accep0p0r1c5" (know [isUe, acceptFromSnpn, over .gpp] ++ on takesAcceptCounters [resetsInvalidEntry3gpp] ++ ends)
-  ++ story 1700 "Accep0p0r1c6" (know [isUe, acceptFromSnpn, over .non] ++ on takesAcceptCounters [resetsInvalidEntryNon3gpp] ++ ends)
+  ++ story 1100 "Accep0p0r1c0" (know [isUe] ++ lack [forUpdate, acceptFromSnpn, registeredForDisasterNow] ++ on takesAcceptCounters [resetsPlmnCounter, resetsPlmnN1Counter] ++ ends)
+  ++ story 1200 "Accep0p0r1c1" (know [isUe, over .gpp] ++ lack [forUpdate, acceptFromSnpn, registeredForDisasterNow] ++ on takesAcceptCounters [resetsInvalidGprs, resetsInvalidNonGprs] ++ ends)
+  ++ story 1300 "Accep0p0r1c2" (know [isUe, over .non] ++ lack [forUpdate, acceptFromSnpn, registeredForDisasterNow] ++ on takesAcceptCounters [resetsInvalidNon3gpp] ++ ends)
+  ++ story 1400 "Accep0p0r1c3" (know [isUe, registeredForDisasterNow] ++ lack [forUpdate, acceptFromSnpn] ++ on takesAcceptCounters [resetsDisasterCounter] ++ ends)
+  ++ story 1500 "Accep0p0r1c4" (know [isUe, acceptFromSnpn] ++ lack [forUpdate] ++ on takesAcceptCounters [resetsSnpnCounter] ++ ends)
+  ++ story 1600 "Accep0p0r1c5" (know [isUe, acceptFromSnpn, over .gpp] ++ lack [forUpdate] ++ on takesAcceptCounters [resetsInvalidEntry3gpp] ++ ends)
+  ++ story 1700 "Accep0p0r1c6" (know [isUe, acceptFromSnpn, over .non] ++ lack [forUpdate] ++ on takesAcceptCounters [resetsInvalidEntryNon3gpp] ++ ends)
   ++ story 1800 "Accep0p0r2c0" (know [isUe, acceptHas "the result 3GPP access"] ++ on takesAcceptResult [holdsRegistered3gpp] ++ ends)
   ++ story 1900 "Accep0p0r2c1" (know [isUe, acceptHas "the result 3GPP access", registeredOnOther, otherSameNetwork, over .gpp] ++ on takesAcceptResult [leavesNon3gpp] ++ ends)
   ++ story 2000 "Accep0p0r2c2" (know [isUe, acceptHas "the result non-3GPP access"] ++ on takesAcceptResult [holdsRegisteredNon3gpp] ++ ends)
@@ -29,21 +29,21 @@ def regAccepted0Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regAccepted1Scenario : List Event :=
-  story 1000 "Accep1p0r0c0" (know [isUe, acceptHas "a TAI list"] ++ lack [acceptHas "all the PLMN as registration area"] ++ on takesAcceptLists [replacesTaiList] ++ ends)
-  ++ story 1100 "Accep1p0r0c1" (know [isUe, acceptHas "all the PLMN as registration area"] ++ on takesAcceptLists [takesWholePlmn] ++ ends)
-  ++ story 1200 "Accep1p0r0c2" (know [isUe, acceptHas "service area restrictions"] ++ on takesAcceptLists [followsServiceArea] ++ ends)
-  ++ story 1300 "Accep1p0r1c0" (know [isUe, acceptHas "a list of equivalent PLMNs"] ++ lack [acceptFromSnpn] ++ on takesAcceptLists [takesEquivalentPlmns] ++ ends)
-  ++ story 1400 "Accep1p0r1c1" (know [isUe, acceptHas "a list of equivalent PLMNs"] ++ lack [acceptFromSnpn, registersForEmergency, registeredForDisasterNow] ++ on takesAcceptLists [leavesOutForbiddenPlmns] ++ ends)
-  ++ story 1500 "Accep1p0r1c2" (know [isUe] ++ lack [acceptFromSnpn, acceptHas "a list of equivalent PLMNs"] ++ on takesAcceptLists [deletesEquivalentPlmns] ++ ends)
-  ++ story 1600 "Accep1p0r1c3" (know [isUe, acceptFromSnpn, acceptHas "a list of equivalent SNPNs"] ++ on takesAcceptLists [takesEquivalentSnpns] ++ ends)
-  ++ story 1700 "Accep1p0r1c4" (know [isUe, acceptFromSnpn, acceptHas "a list of equivalent SNPNs"] ++ lack [registersForEmergency, registeringForOnboarding, localizedSnpn] ++ on takesAcceptLists [leavesOutForbiddenSnpns] ++ ends)
-  ++ story 1800 "Accep1p0r1c5" (know [isUe, acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn] ++ lack [registersForEmergency, registeringForOnboarding] ++ on takesAcceptLists [leavesOutForbiddenLocalized] ++ ends)
-  ++ story 1900 "Accep1p0r1c6" (know [isUe, acceptFromSnpn] ++ lack [acceptHas "a list of equivalent SNPNs"] ++ on takesAcceptLists [deletesEquivalentSnpns] ++ ends)
-  ++ story 2000 "Accep1p0r2c0" (know [isUe, plmnIsForbidden] ++ lack [acceptFromSnpn, registersForEmergency, registeredForDisasterNow] ++ on takesAcceptLists [unforbidsPlmn] ++ ends)
-  ++ story 2100 "Accep1p0r2c1" (know [isUe, registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", plmnIsForbidden] ++ on takesAcceptLists [unforbidsPlmn] ++ ends)
-  ++ story 2200 "Accep1p0r3c0" (know [isUe, acceptHas "LADN information"] ++ on takesAcceptLists [storesLadnInfo] ++ ends)
-  ++ story 2300 "Accep1p0r3c1" (know [isUe, acceptHas "extended LADN information"] ++ on takesAcceptLists [storesExtendedLadn] ++ ends)
-  ++ story 2400 "Accep1p0r3c2" (know [isUe, askedLadnMissing] ++ on takesAcceptLists [holdsLadnAway] ++ ends)
+  story 1000 "Accep1p0r0c0" (know [isUe, acceptHas "a TAI list"] ++ lack [forUpdate, acceptHas "all the PLMN as registration area"] ++ on takesAcceptLists [replacesTaiList] ++ ends)
+  ++ story 1100 "Accep1p0r0c1" (know [isUe, acceptHas "all the PLMN as registration area"] ++ lack [forUpdate] ++ on takesAcceptLists [takesWholePlmn] ++ ends)
+  ++ story 1200 "Accep1p0r0c2" (know [isUe, acceptHas "service area restrictions"] ++ lack [forUpdate] ++ on takesAcceptLists [followsServiceArea] ++ ends)
+  ++ story 1300 "Accep1p0r1c0" (know [isUe, acceptHas "a list of equivalent PLMNs"] ++ lack [forUpdate, acceptFromSnpn] ++ on takesAcceptLists [takesEquivalentPlmns] ++ ends)
+  ++ story 1400 "Accep1p0r1c1" (know [isUe, acceptHas "a list of equivalent PLMNs"] ++ lack [forUpdate, acceptFromSnpn, registersForEmergency, registeredForDisasterNow] ++ on takesAcceptLists [leavesOutForbiddenPlmns] ++ ends)
+  ++ story 1500 "Accep1p0r1c2" (know [isUe] ++ lack [forUpdate, acceptFromSnpn, acceptHas "a list of equivalent PLMNs"] ++ on takesAcceptLists [deletesEquivalentPlmns] ++ ends)
+  ++ story 1600 "Accep1p0r1c3" (know [isUe, acceptFromSnpn, acceptHas "a list of equivalent SNPNs"] ++ lack [forUpdate] ++ on takesAcceptLists [takesEquivalentSnpns] ++ ends)
+  ++ story 1700 "Accep1p0r1c4" (know [isUe, acceptFromSnpn, acceptHas "a list of equivalent SNPNs"] ++ lack [forUpdate, registersForEmergency, registeringForOnboarding, localizedSnpn] ++ on takesAcceptLists [leavesOutForbiddenSnpns] ++ ends)
+  ++ story 1800 "Accep1p0r1c5" (know [isUe, acceptFromSnpn, acceptHas "a list of equivalent SNPNs", localizedSnpn] ++ lack [forUpdate, registersForEmergency, registeringForOnboarding] ++ on takesAcceptLists [leavesOutForbiddenLocalized] ++ ends)
+  ++ story 1900 "Accep1p0r1c6" (know [isUe, acceptFromSnpn] ++ lack [forUpdate, acceptHas "a list of equivalent SNPNs"] ++ on takesAcceptLists [deletesEquivalentSnpns] ++ ends)
+  ++ story 2000 "Accep1p0r2c0" (know [isUe, plmnIsForbidden] ++ lack [forUpdate, acceptFromSnpn, registersForEmergency, registeredForDisasterNow] ++ on takesAcceptLists [unforbidsPlmn] ++ ends)
+  ++ story 2100 "Accep1p0r2c1" (know [isUe, registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", plmnIsForbidden] ++ lack [forUpdate] ++ on takesAcceptLists [unforbidsPlmn] ++ ends)
+  ++ story 2200 "Accep1p0r3c0" (know [isUe, acceptHas "LADN information"] ++ lack [forUpdate] ++ on takesAcceptLists [storesLadnInfo] ++ ends)
+  ++ story 2300 "Accep1p0r3c1" (know [isUe, acceptHas "extended LADN information"] ++ lack [forUpdate] ++ on takesAcceptLists [storesExtendedLadn] ++ ends)
+  ++ story 2400 "Accep1p0r3c2" (know [isUe, askedLadnMissing] ++ lack [forUpdate] ++ on takesAcceptLists [holdsLadnAway] ++ ends)
 
 def regAccepted1Subject : Subject where
   title := "Lists that the UE settles when its initial registration is accepted"
@@ -83,13 +83,13 @@ def regAccepted2Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regAccepted3Scenario : List Event :=
-  story 1000 "Accep3p0r0c0" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list"] ++ on takesAcceptCag [storesCagAsAnnexC] ++ ends)
-  ++ story 1100 "Accep3p0r0c1" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell] ++ lack [cellCagAuthorized, onlyViaCag] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
-  ++ story 1200 "Accep3p0r0c2" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag, someCagAuthorized] ++ lack [cellCagAuthorized] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
-  ++ story 1300 "Accep3p0r0c3" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag] ++ lack [cellCagAuthorized, someCagAuthorized, registersForEmergency, movesEmergencySession] ++ on takesAcceptCag [selectsPlmnForCag] ++ ends)
-  ++ story 1400 "Accep3p0r0c4" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag, someCagAuthorized] ++ lack [viaCagCell] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
-  ++ story 1500 "Accep3p0r0c5" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag] ++ lack [viaCagCell, someCagAuthorized, registersForEmergency, movesEmergencySession] ++ on takesAcceptCag [selectsPlmnForCag] ++ ends)
-  ++ story 1600 "Accep3p0r0c6" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", viaCagCell] ++ lack [entryForPlmn] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
+  story 1000 "Accep3p0r0c0" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list"] ++ lack [forUpdate] ++ on takesAcceptCag [storesCagAsAnnexC] ++ ends)
+  ++ story 1100 "Accep3p0r0c1" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell] ++ lack [forUpdate, cellCagAuthorized, onlyViaCag] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
+  ++ story 1200 "Accep3p0r0c2" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag, someCagAuthorized] ++ lack [forUpdate, cellCagAuthorized] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
+  ++ story 1300 "Accep3p0r0c3" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, viaCagCell, onlyViaCag] ++ lack [forUpdate, cellCagAuthorized, someCagAuthorized, registersForEmergency, movesEmergencySession] ++ on takesAcceptCag [selectsPlmnForCag] ++ ends)
+  ++ story 1400 "Accep3p0r0c4" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag, someCagAuthorized] ++ lack [forUpdate, viaCagCell] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
+  ++ story 1500 "Accep3p0r0c5" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", entryForPlmn, onlyViaCag] ++ lack [forUpdate, viaCagCell, someCagAuthorized, registersForEmergency, movesEmergencySession] ++ on takesAcceptCag [selectsPlmnForCag] ++ ends)
+  ++ story 1600 "Accep3p0r0c6" (know [isUe, registrationRequestHad "the CAG bit", acceptHas "a CAG information list", viaCagCell] ++ lack [forUpdate, entryForPlmn] ++ on takesAcceptCag [searchesCellForCag] ++ ends)
 
 def regAccepted3Subject : Subject where
   title := "CAG information in the acceptance of an initial registration"
@@ -115,13 +115,13 @@ def regAccepted4Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def regAccepted5Scenario : List Event :=
-  story 1000 "Accep5p0r0c0" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a list of PLMNs to be used in disaster condition"] ++ on takesAcceptDisaster [replacesDisasterPlmns] ++ ends)
-  ++ story 1100 "Accep5p0r0c1" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a disaster roaming wait range"] ++ on takesAcceptDisaster [takesRoamingRange] ++ ends)
-  ++ story 1200 "Accep5p0r0c2" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a disaster return wait range"] ++ on takesAcceptDisaster [takesReturnRange] ++ ends)
-  ++ story 1300 "Accep5p0r1c0" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a list of PLMNs to be used in disaster condition"] ++ on takesAcceptDisaster [storesDisasterPlmns] ++ ends)
-  ++ story 1400 "Accep5p0r2c0" (know [isUe, registeredForDisasterNow, acceptHas "the result without additional information on disaster roaming"] ++ on takesAcceptDisaster [holdsDisasterRegistration] ++ ends)
-  ++ story 1500 "Accep5p0r2c1" (know [isUe, registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming"] ++ on takesAcceptDisaster [holdsNormalRegistration] ++ ends)
-  ++ story 1600 "Accep5p0r2c2" (know [isUe, registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", supportsS1] ++ on takesAcceptDisaster [registersToSayS1] ++ ends)
+  story 1000 "Accep5p0r0c0" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a list of PLMNs to be used in disaster condition"] ++ lack [forUpdate] ++ on takesAcceptDisaster [replacesDisasterPlmns] ++ ends)
+  ++ story 1100 "Accep5p0r0c1" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a disaster roaming wait range"] ++ lack [forUpdate] ++ on takesAcceptDisaster [takesRoamingRange] ++ ends)
+  ++ story 1200 "Accep5p0r0c2" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a disaster return wait range"] ++ lack [forUpdate] ++ on takesAcceptDisaster [takesReturnRange] ++ ends)
+  ++ story 1300 "Accep5p0r1c0" (know [isUe, registrationRequestHad "support of MINT or MINT-EPS", acceptHas "a list of PLMNs to be used in disaster condition"] ++ lack [forUpdate] ++ on takesAcceptDisaster [storesDisasterPlmns] ++ ends)
+  ++ story 1400 "Accep5p0r2c0" (know [isUe, registeredForDisasterNow, acceptHas "the result without additional information on disaster roaming"] ++ lack [forUpdate] ++ on takesAcceptDisaster [holdsDisasterRegistration] ++ ends)
+  ++ story 1500 "Accep5p0r2c1" (know [isUe, registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming"] ++ lack [forUpdate] ++ on takesAcceptDisaster [holdsNormalRegistration] ++ ends)
+  ++ story 1600 "Accep5p0r2c2" (know [isUe, registeredForDisasterNow, acceptHas "the result that it is not for disaster roaming", supportsS1] ++ lack [forUpdate] ++ on takesAcceptDisaster [registersToSayS1] ++ ends)
 
 def regAccepted5Subject : Subject where
   title := "Disaster roaming in the acceptance of an initial registration, at the UE"

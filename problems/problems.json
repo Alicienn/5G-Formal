@@ -6898,6 +6898,134 @@
   "why": ""
  },
  {
+  "id": "24.501/243",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.1.3.8"
+  ],
+  "problem": "In the list of IEs that the REGISTRATION ACCEPT does not include, the first item, on the Negotiated PEIPS assistance information IE, deletes the old LP-WUSPS assistance information; the third item already does that for the LP-WUSPS IE. PEIPS assistance information was probably meant, and nothing then deletes an old PEIPS assistance information when the IE is absent.",
+  "quotes": [
+   [
+    "24.501 5.5.1.3.8",
+    "Negotiated PEIPS assistance information IE, then the AMF shall delete any old LP-WUSPS"
+   ]
+  ],
+  "reading": "The rule states the text as written: without the Negotiated PEIPS assistance information IE, the AMF deletes the old LP-WUSPS assistance information.",
+  "rules": [
+   "FiveG.Nas.dropsOldPagingValues"
+  ],
+  "found_by": "author, 24.501 5.5.1.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/244",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.3.8"
+  ],
+  "problem": "In item v) of the period after an incomplete update, the AMF stores \"LP-WUS disabled\" when the new LP-WUS status is \"LP-WUS disabled\", and the next sentence deletes it under the same condition. The second sentence probably meant a new status other than disabled.",
+  "quotes": [
+   [
+    "24.501 5.5.1.3.8",
+    "the AMF shall delete \"LP-WUS disabled\" in the 5GMM context of the UE, if any"
+   ]
+  ],
+  "reading": "The rule states only the storing; the deletion is not stated.",
+  "rules": [
+   "FiveG.Nas.takesNewOnNewGuti"
+  ],
+  "found_by": "author, 24.501 5.5.1.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/245",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.1.3.7"
+  ],
+  "problem": "Case e1) begins with \"Lower layer failure,\" and then names the suspension of the RRC connection without a cell change. Read as a list, a lower layer failure before the answer would be both case e), which aborts and counts the attempt, and case e1), which aborts and starts the update again at once.",
+  "quotes": [
+   [
+    "24.501 5.5.1.3.7",
+    "Lower layer failure, the lower layers indicate that the RRC connection has been suspended"
+   ]
+  ],
+  "reading": "Case e1) is read as the suspension of the RRC connection without a cell change only; a lower layer failure stays in case e).",
+  "rules": [
+   "FiveG.Nas.restartsOnSuspension",
+   "FiveG.Nas.abortsUpdateOnLayerLoss"
+  ],
+  "found_by": "author, 24.501 5.5.1.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/246",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.3.2"
+  ],
+  "problem": "A UE with always-on PDU sessions without user-plane resources includes them in the Uplink data status IE for every case but b); another paragraph sends the REGISTRATION REQUEST without an Uplink data status IE when an emergency services fallback is pending. Both cannot hold when both conditions do.",
+  "quotes": [
+   [
+    "24.501 5.5.1.3.2",
+    "the UE shall send a REGISTRATION REQUEST message without an Uplink data status IE"
+   ]
+  ],
+  "reading": "The pending fallback wins: the rule on always-on PDU sessions leaves it out.",
+  "rules": [
+   "FiveG.Nas.marksAlwaysOn",
+   "FiveG.Nas.noUplinkStatusHere"
+  ],
+  "found_by": "author, 24.501 5.5.1.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/247",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.3.2"
+  ],
+  "problem": "An update started for case zg) indicates \"disaster roaming mobility registration updating\", and one started for case zh) indicates \"mobility registration updating\". When both cases apply to the same update, the two demands on the 5GS registration type IE differ.",
+  "quotes": [
+   [
+    "24.501 5.5.1.3.2",
+    "For case zh the UE shall indicate \"mobility registration updating\""
+   ]
+  ],
+  "reading": "Both demands are stated as written; a UE in both cases cannot respect both.",
+  "rules": [
+   "FiveG.Nas.registrationTypeByPurpose"
+  ],
+  "found_by": "author, 24.501 5.5.1.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/248",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.1.3.2"
+  ],
+  "problem": "The list of cases makes the UE initiate the update in each case, zm1) included, while a later paragraph says that for zm1) it should initiate it only if it can determine that there is time to complete it before the unavailability period. The strength of the demand for zm1) is unclear.",
+  "quotes": [
+   [
+    "24.501 5.5.1.3.2",
+    "For case zm1, the UE should initiate the registration procedure"
+   ]
+  ],
+  "reading": "The update is due for zm1) when the UE judges there is time; when zm1) is its only case and it cannot judge so, it should not initiate it.",
+  "rules": [
+   "FiveG.Nas.shouldWaitForTime"
+  ],
+  "found_by": "author, 24.501 5.5.1.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

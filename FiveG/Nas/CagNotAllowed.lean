@@ -9,7 +9,7 @@ open FiveG.NrRlc (Octets)
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED, stores it and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noCagStatus : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter]
@@ -61,7 +61,7 @@ def noCagRemovesEntry.watch : Watch noCagRemovesEntry where read := fun es => on
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): without a "CAG information list" received, from a CAG cell, the UE deletes the CAG-IDs of the cell from the "allowed CAG list" for the current PLMN, if they are authorized based on it. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noCagForgetsCell : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ x.is cellCagAuthorized ∧ x.concerns [updatesCag cellIdsDeleted]
@@ -74,7 +74,7 @@ def noCagForgetsCell.watch : Watch noCagForgetsCell where read := fun es => only
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, without a "CAG information list" received, the UE stores in the entry for the current PLMN an "indication that the UE is only allowed to access 5GS via CAG cells". The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noCagStoresIndication : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.isNot cagCell ∧ x.concerns [updatesCag indicationStored]
@@ -87,7 +87,7 @@ def noCagStoresIndication.watch : Watch noCagStoresIndication where read := fun 
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): without a "CAG information list" received, from a non-CAG cell, if the stored "CAG information list" does not include an entry for the current PLMN, the UE adds it. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noCagAddsEntry : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.isNot cagCell ∧ x.isNot hasCagEntry ∧ x.concerns [updatesCag entryAdded]
@@ -100,7 +100,7 @@ def noCagAddsEntry.watch : Watch noCagAddsEntry where read := fun es => onlyAbou
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): without a "CAG information list" received, from a non-CAG cell, if the UE does not have a stored "CAG information list", it creates one. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noCagCreatesList : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.isNot cagCell ∧ x.isNot hasCagList ∧ x.concerns [updatesCag listCreated]
@@ -113,7 +113,7 @@ def noCagCreatesList.watch : Watch noCagCreatesList where read := fun es => only
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): if a "CAG information list" is received, the UE neither deletes the CAG-IDs of the cell nor stores the indication by itself. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noCagOnlyReplaces : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ x.concerns [updatesCag cellIdsDeleted, updatesCag indicationStored]
@@ -152,7 +152,7 @@ def noCagCellPlmn.watch : Watch noCagCellPlmn where read := fun es => onlyAbout 
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if one or more CAG-IDs are authorized based on the "allowed CAG list" for the current PLMN, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated CAG information. After a SERVICE REJECT, the search is the same, and the state another one. The same after a REGISTRATION REJECT. -/
 abbrev noCagNonCag : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot cagCell ∧ x.is someCagAuthorized ∧ x.exceptService [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
@@ -165,7 +165,7 @@ def noCagNonCag.watch : Watch noCagNonCag where read := fun es => onlyAbout [ent
 
 /-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if the "allowed CAG list" for the current PLMN authorizes no CAG-ID, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. The same after a REGISTRATION REJECT. -/
 abbrev noCagNonCagPlmn : Rule (Step (refused [76])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot cagCell ∧ x.isNot someCagAuthorized ∧ x.exceptService [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
@@ -181,7 +181,7 @@ abbrev noCagEps : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is singleRegistration ∧ x.exceptService [resets attachCounter, entersEmm emmDeregistered] ∧ x.concerns [setsEpsStatus epsRoamingNotAllowed, resets attachCounter, entersEmm emmDeregistered]
+  applies x := ¬ x.is forUpdate ∧ x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is singleRegistration ∧ x.exceptService [resets attachCounter, entersEmm emmDeregistered] ∧ x.concerns [setsEpsStatus epsRoamingNotAllowed, resets attachCounter, entersEmm emmDeregistered]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (singleRegistration, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := true }
   broken := { facts := [(over .gpp, true), (singleRegistration, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := false }

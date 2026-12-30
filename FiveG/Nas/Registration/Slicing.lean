@@ -4,50 +4,54 @@ import FiveG.Nas.Registration.Vocabulary
 namespace FiveG.Nas
 
 def givesAllowedToRequestCases : List StepCase :=
-  [([nssaiAsked, someAskedAllowed], [], [putsAllowedOfAsked]),
-   ([nssaiAsked, someAskedAllowed, mappedOfAllowedKnown], [], [putsMappedOfAllowed])]
+  [([nssaiAsked, someAskedAllowed], [forUpdate], [putsAllowedOfAsked]),
+   ([forUpdate, nssaiAsked, someAskedAllowed], [onlyPeriodic, nbN1], [putsAllowedOfAsked]),
+   ([nssaiAsked, someAskedAllowed, mappedOfAllowedKnown], [forUpdate], [putsMappedOfAllowed]),
+   ([forUpdate, nssaiAsked, someAskedAllowed, mappedOfAllowedKnown], [onlyPeriodic, nbN1], [putsMappedOfAllowed])]
 
 /-- When the AMF allows one or more S-NSSAIs of the requested NSSAI, it includes the allowed NSSAI and, if available, the mapped S-NSSAIs of it that the requested NSSAI contained. -/
 abbrev givesAllowedToRequest : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesAllowedToRequestCases
   demands x := x.done = true
-  respected := { facts := [(nssaiAsked, true), (someAskedAllowed, true)], deed := putsAllowedOfAsked, done := true }
-  broken := { facts := [(nssaiAsked, true), (someAskedAllowed, true)], deed := putsAllowedOfAsked, done := false }
+  respected := { facts := [(forUpdate, false), (nssaiAsked, true), (someAskedAllowed, true)], deed := putsAllowedOfAsked, done := true }
+  broken := { facts := [(forUpdate, false), (nssaiAsked, true), (someAskedAllowed, true)], deed := putsAllowedOfAsked, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def givesAllowedToRequest.watch : Watch givesAllowedToRequest where read := fun es => onlyAbout (givesAllowedToRequestCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
 def mayGiveRejectedNssaiCases : List StepCase :=
-  [([], [onboardingAsked], [putsRejectedInAccept])]
+  [([], [onboardingAsked, forUpdate], [putsRejectedInAccept]),
+   ([forUpdate], [registeredForOnboarding], [putsRejectedInAccept])]
 
 /-- The AMF may include a rejected NSSAI if the registration is not for onboarding services in SNPN. -/
 abbrev mayGiveRejectedNssai : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGiveRejectedNssaiCases
   demands x := x.done = true
-  respected := { facts := [(onboardingAsked, false)], deed := putsRejectedInAccept, done := true }
-  broken := { facts := [(onboardingAsked, false)], deed := putsRejectedInAccept, done := false }
+  respected := { facts := [(forUpdate, false), (onboardingAsked, false)], deed := putsRejectedInAccept, done := true }
+  broken := { facts := [(forUpdate, false), (onboardingAsked, false)], deed := putsRejectedInAccept, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayGiveRejectedNssai.watch : Watch mayGiveRejectedNssai where read := fun es => onlyAbout (mayGiveRejectedNssaiCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
 def noRejectedInOnboardingCases : List StepCase :=
-  [([onboardingAsked], [], [putsRejectedInAccept])]
+  [([onboardingAsked], [forUpdate], [putsRejectedInAccept]),
+   ([forUpdate, registeredForOnboarding], [], [putsRejectedInAccept])]
 
 /-- The AMF includes no rejected NSSAI in the acceptance of a registration for onboarding services in SNPN. -/
 abbrev noRejectedInOnboarding : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase noRejectedInOnboardingCases
   demands x := x.done = false
-  respected := { facts := [(onboardingAsked, true)], deed := putsRejectedInAccept, done := false }
-  broken := { facts := [(onboardingAsked, true)], deed := putsRejectedInAccept, done := true }
+  respected := { facts := [(forUpdate, false), (onboardingAsked, true)], deed := putsRejectedInAccept, done := false }
+  broken := { facts := [(forUpdate, false), (onboardingAsked, true)], deed := putsRejectedInAccept, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noRejectedInOnboarding.watch : Watch noRejectedInOnboarding where read := fun es => onlyAbout (noRejectedInOnboardingCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
@@ -59,7 +63,7 @@ def rejectedGoesInItsIeCases : List StepCase :=
 
 /-- The rejected NSSAI goes in the Extended rejected NSSAI IE if the UE set the ER-NSSAI bit, in the Rejected NSSAI IE otherwise; it has the requested S-NSSAIs that are rejected, with their causes. -/
 abbrev rejectedGoesInItsIe : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase rejectedGoesInItsIeCases
@@ -77,7 +81,7 @@ def rejectedNotInOtherIeCases : List StepCase :=
 
 /-- A rejected NSSAI for a UE that set the ER-NSSAI bit does not go in the Rejected NSSAI IE, nor one for another UE in the Extended rejected NSSAI IE. For a UE that did not set the ER-NSSAI bit, the rejected NSSAI for the PLMN or SNPN and that for the registration area leave out an S-NSSAI of which only some mapped S-NSSAIs are not allowed. -/
 abbrev rejectedNotInOtherIe : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase rejectedNotInOtherIeCases
@@ -94,7 +98,7 @@ def givesPartialNssaisCases : List StepCase :=
 
 /-- For a UE that supports partial network slice, the AMF includes the partially allowed and the partially rejected NSSAI when it determines that requested S-NSSAIs belong there. -/
 abbrev givesPartialNssais : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesPartialNssaisCases
@@ -110,7 +114,7 @@ def handlesFullSlicesCases : List StepCase :=
 
 /-- For a UE that supports the extended rejected NSSAI, requested S-NSSAIs that have reached the maximum number of UEs go in the Extended rejected NSSAI IE with this cause. -/
 abbrev handlesFullSlices : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase handlesFullSlicesCases
@@ -126,7 +130,7 @@ def mayGiveSliceBackOffCases : List StepCase :=
 
 /-- The AMF may add a back-off timer value for each S-NSSAI rejected so. -/
 abbrev mayGiveSliceBackOff : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGiveSliceBackOffCases
@@ -142,7 +146,7 @@ def shouldSpreadSliceBackOffsCases : List StepCase :=
 
 /-- The network should choose the back-off timer values of the S-NSSAIs rejected for the maximum number of UEs so that the timeouts of the UEs are not synchronised. -/
 abbrev shouldSpreadSliceBackOffs : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .should
   actors := ["AMF", "network"]
   applies x := x.inCase shouldSpreadSliceBackOffsCases
@@ -158,7 +162,7 @@ def shouldRejectFullForAreaCases : List StepCase :=
 
 /-- For a UE that does not indicate support for the extended rejected NSSAI, the AMF should reject the requested S-NSSAIs that have reached the maximum number of UEs as not available in the current registration area. -/
 abbrev shouldRejectFullForArea : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .should
   actors := ["AMF"]
   applies x := x.inCase shouldRejectFullForAreaCases
@@ -174,7 +178,7 @@ def shouldNotAllowFullCases : List StepCase :=
 
 /-- For a UE that does not indicate support for the extended rejected NSSAI, the AMF should not include in the allowed NSSAI the S-NSSAIs that have reached the maximum number of UEs. -/
 abbrev shouldNotAllowFull : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .should
   actors := ["AMF"]
   applies x := x.inCase shouldNotAllowFullCases
@@ -192,7 +196,7 @@ def answersSubjectSlicesCases : List StepCase :=
 
 /-- For a UE that supports network slice-specific authentication and authorization and requests S-NSSAIs subject to it, the AMF includes in the allowed or partially allowed NSSAI those not subject to it that are allowed and those for which it has succeeded, if any; in the pending NSSAI those for which it is to come or ongoing; and says that it will be performed if it gives no allowed NSSAI. -/
 abbrev answersSubjectSlices : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase answersSubjectSlicesCases
@@ -204,31 +208,36 @@ abbrev answersSubjectSlices : Rule (Step givesSlicesInAccept) where
 def answersSubjectSlices.watch : Watch answersSubjectSlices where read := fun es => onlyAbout (answersSubjectSlicesCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
 def answersWithDefaultsCases : List StepCase :=
-  [([nssaaSaid, noneAskedAllowed, allDefaultsSubject], [onboardingAsked], [saysNssaaToCome, putsPendingOfDefaults]),
-   ([nssaaSaid, noneAskedAllowed, someDefaultFree], [onboardingAsked], [allowsFreeDefaults]),
-   ([nssaaSaid, noneAskedAllowed, someDefaultFree, mappedNeeded], [onboardingAsked], [mapsFreeDefaults]),
-   ([nssaaSaid, noneAskedAllowed, someDefaultFree, nssaaDueForDefaults], [onboardingAsked], [putsPendingOfDefaults])]
+  [([nssaaSaid, noneAskedAllowed, allDefaultsSubject], [onboardingAsked, forUpdate], [saysNssaaToCome, putsPendingOfDefaults]),
+   ([forUpdate, nssaaSaid, noneAskedAllowed, allDefaultsSubject], [registeredForOnboarding, onlyPeriodic, nbN1], [saysNssaaToCome, putsPendingOfDefaults]),
+   ([nssaaSaid, noneAskedAllowed, someDefaultFree], [onboardingAsked, forUpdate], [allowsFreeDefaults]),
+   ([forUpdate, nssaaSaid, noneAskedAllowed, someDefaultFree], [registeredForOnboarding, onlyPeriodic, nbN1], [allowsFreeDefaults]),
+   ([nssaaSaid, noneAskedAllowed, someDefaultFree, mappedNeeded], [onboardingAsked, forUpdate], [mapsFreeDefaults]),
+   ([forUpdate, nssaaSaid, noneAskedAllowed, someDefaultFree, mappedNeeded], [registeredForOnboarding, onlyPeriodic, nbN1], [mapsFreeDefaults]),
+   ([nssaaSaid, noneAskedAllowed, someDefaultFree, nssaaDueForDefaults], [onboardingAsked, forUpdate], [putsPendingOfDefaults]),
+   ([forUpdate, nssaaSaid, noneAskedAllowed, someDefaultFree, nssaaDueForDefaults], [registeredForOnboarding, onlyPeriodic, nbN1], [putsPendingOfDefaults])]
 
 /-- For a UE that supports network slice-specific authentication and authorization, outside onboarding, when nothing requested is allowed or nothing was requested: if all default S-NSSAIs are subject to it and it has succeeded for none, the AMF says that it will be performed and gives them in the pending NSSAI; if some are free or have passed, the AMF gives these in the allowed NSSAI, also as mapped S-NSSAIs where these are required, and the others, if any, in the pending NSSAI. -/
 abbrev answersWithDefaults : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase answersWithDefaultsCases
   demands x := x.done = true
-  respected := { facts := [(nssaaSaid, true), (noneAskedAllowed, true), (allDefaultsSubject, true), (onboardingAsked, false)], deed := saysNssaaToCome, done := true }
-  broken := { facts := [(nssaaSaid, true), (noneAskedAllowed, true), (allDefaultsSubject, true), (onboardingAsked, false)], deed := saysNssaaToCome, done := false }
+  respected := { facts := [(forUpdate, false), (nssaaSaid, true), (noneAskedAllowed, true), (allDefaultsSubject, true), (onboardingAsked, false)], deed := saysNssaaToCome, done := true }
+  broken := { facts := [(forUpdate, false), (nssaaSaid, true), (noneAskedAllowed, true), (allDefaultsSubject, true), (onboardingAsked, false)], deed := saysNssaaToCome, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def answersWithDefaults.watch : Watch answersWithDefaults where read := fun es => onlyAbout (answersWithDefaultsCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
 def mayPartlyRejectWithPendingCases : List StepCase :=
   [([nssaaSaid, askedSubjectSlice], [], [putsPartlyRejected]),
-   ([nssaaSaid, noneAskedAllowed, allDefaultsSubject], [onboardingAsked], [putsPartlyRejected])]
+   ([nssaaSaid, noneAskedAllowed, allDefaultsSubject], [onboardingAsked, forUpdate], [putsPartlyRejected]),
+   ([forUpdate, nssaaSaid, noneAskedAllowed, allDefaultsSubject], [registeredForOnboarding], [putsPartlyRejected])]
 
 /-- For a UE that requests S-NSSAIs subject to it, or whose default S-NSSAIs are all subject to it while nothing requested is allowed, the AMF may also include the partially rejected NSSAI. -/
 abbrev mayPartlyRejectWithPending : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayPartlyRejectWithPendingCases
@@ -244,7 +253,7 @@ def pendingIsCompleteCases : List StepCase :=
 
 /-- A pending NSSAI has every S-NSSAI of the requested NSSAI, received over 3GPP access, non-3GPP access or both, whose slice-specific authentication and authorization, other than a repeated one, will be performed or is ongoing. -/
 abbrev pendingIsComplete : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase pendingIsCompleteCases
@@ -260,7 +269,7 @@ def noNsacDefaultsCases : List StepCase :=
 
 /-- When nothing requested is allowed or nothing was requested, the allowed NSSAI has no default S-NSSAI subject to NSAC. -/
 abbrev noNsacDefaults : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase noNsacDefaultsCases
@@ -276,7 +285,7 @@ def allowedShareNssrgCases : List StepCase :=
 
 /-- If the subscription information has NSSRG information, the S-NSSAIs of the allowed NSSAI have a common NSSRG value. -/
 abbrev allowedShareNssrg : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase allowedShareNssrgCases
@@ -297,7 +306,7 @@ def answersWithoutNssaaCases : List StepCase :=
 
 /-- For a UE that does not support slice-specific authentication and authorization, requested S-NSSAIs subject to it are rejected for the PLMN or SNPN, unless the UE did not set the ER-NSSAI bit and only some of the mapped S-NSSAIs are subject to it; the free ones requested are given as allowed or partially allowed, and the other ones rejected in the rejected NSSAI. -/
 abbrev answersWithoutNssaa : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase answersWithoutNssaaCases
@@ -313,7 +322,7 @@ def splitSubjectIsNotRejectedCases : List StepCase :=
 
 /-- For a UE without support for network slice-specific authentication and authorization nor for the extended rejected NSSAI, a requested S-NSSAI of which only some mapped S-NSSAIs are subject to it is not rejected for being subject to it. -/
 abbrev splitSubjectIsNotRejected : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase splitSubjectIsNotRejectedCases
@@ -327,12 +336,14 @@ def splitSubjectIsNotRejected.watch : Watch splitSubjectIsNotRejected where read
 def givesFreeDefaultsCases : List StepCase :=
   [([askedOnlySubject, freeDefaultThere], [nssaaSaid], [allowsFreeDefaults]),
    ([askedOnlySubject, freeDefaultThere, mappedNeeded], [nssaaSaid], [mapsFreeDefaults]),
-   ([noneAskedAllowed, freeDefaultThere], [nssaaSaid, onboardingAsked], [allowsFreeDefaults, fitsAreaToSlices]),
-   ([noneAskedAllowed, freeDefaultThere, mappedNeeded], [nssaaSaid, onboardingAsked], [mapsFreeDefaults])]
+   ([noneAskedAllowed, freeDefaultThere], [nssaaSaid, onboardingAsked, forUpdate], [allowsFreeDefaults, fitsAreaToSlices]),
+   ([forUpdate, noneAskedAllowed, freeDefaultThere], [nssaaSaid, registeredForOnboarding], [allowsFreeDefaults, fitsAreaToSlices]),
+   ([noneAskedAllowed, freeDefaultThere, mappedNeeded], [nssaaSaid, onboardingAsked, forUpdate], [mapsFreeDefaults]),
+   ([forUpdate, noneAskedAllowed, freeDefaultThere, mappedNeeded], [nssaaSaid, registeredForOnboarding], [mapsFreeDefaults])]
 
 /-- For a UE that does not support network slice-specific authentication and authorization, when only S-NSSAIs subject to it are requested, or outside onboarding when nothing requested is allowed or nothing was requested, and default S-NSSAIs not subject to it are available, the AMF gives these as allowed, also as mapped S-NSSAIs where these are required; in the second case, it chooses a registration area where all S-NSSAIs of the allowed NSSAI are available. -/
 abbrev givesFreeDefaults : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesFreeDefaultsCases
@@ -348,7 +359,7 @@ def givesNewConfiguredCases : List StepCase :=
 
 /-- The AMF includes a new configured NSSAI for the PLMN or SNPN if it has one. -/
 abbrev givesNewConfigured : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesNewConfiguredCases
@@ -360,22 +371,26 @@ abbrev givesNewConfigured : Rule (Step givesSlicesInAccept) where
 def givesNewConfigured.watch : Watch givesNewConfigured where read := fun es => onlyAbout (givesNewConfiguredCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
 def mayGiveNewConfiguredCases : List StepCase :=
-  [([], [nssaiAsked, onboardingAsked], [putsNewConfigured]),
+  [([], [nssaiAsked, onboardingAsked, forUpdate], [putsNewConfigured]),
+   ([forUpdate], [nssaiAsked, registeredForOnboarding], [putsNewConfigured]),
    ([nssaiAsked, askedInvalidHere], [], [putsNewConfigured]),
    ([nssaiAsked, askedWrongMapped], [], [putsNewConfigured]),
    ([askedFromDefault], [], [putsNewConfigured]),
    ([nssaiAsked, askedWithoutCommonNssrg], [gaveAllSubscribedSlices], [putsNewConfigured]),
-   ([nssaiAsked, splitNssrgOverAccesses], [], [putsNewConfigured])]
+   ([nssaiAsked, splitNssrgOverAccesses], [], [putsNewConfigured]),
+   ([forUpdate, registrationRequestHad "a mapped 5G-GUTI in the 5GS mobile identity IE"], [registrationRequestHad "an additional GUTI"], [putsNewConfigured]),
+   ([forUpdate, registrationRequestHad "an additional GUTI of another PLMN or SNPN"], [], [putsNewConfigured]),
+   ([forUpdate, registrationRequestHad "the Requested mapped NSSAI IE"], [], [putsNewConfigured])]
 
 /-- The AMF may include a new configured NSSAI when the request had no requested NSSAI, outside onboarding; when the requested NSSAI has an S-NSSAI that is not valid there, or incorrect mapped S-NSSAIs, or was created from the default configured NSSAI; or when its S-NSSAIs share no NSSRG value, unless the UE does not support NSSRG and has got all subscribed S-NSSAIs on an indication of the UDM, or share none with the allowed NSSAI of the other access. -/
 abbrev mayGiveNewConfigured : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGiveNewConfiguredCases
   demands x := x.done = true
-  respected := { facts := [(nssaiAsked, false), (onboardingAsked, false)], deed := putsNewConfigured, done := true }
-  broken := { facts := [(nssaiAsked, false), (onboardingAsked, false)], deed := putsNewConfigured, done := false }
+  respected := { facts := [(forUpdate, false), (nssaiAsked, false), (onboardingAsked, false)], deed := putsNewConfigured, done := true }
+  broken := { facts := [(forUpdate, false), (nssaiAsked, false), (onboardingAsked, false)], deed := putsNewConfigured, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayGiveNewConfigured.watch : Watch mayGiveNewConfigured where read := fun es => onlyAbout (mayGiveNewConfiguredCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
@@ -386,7 +401,7 @@ def fitsConfiguredToNssrgCases : List StepCase :=
 
 /-- With a new configured NSSAI and NSSRG information in the subscription, the AMF adds the NSSRG information for a UE that set the NSSRG bit; for another UE, the configured NSSAI has only S-NSSAIs with all the NSSRG values of the default S-NSSAIs or, on an indication of the UDM, all subscribed S-NSSAIs. -/
 abbrev fitsConfiguredToNssrg : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase fitsConfiguredToNssrgCases
@@ -406,7 +421,7 @@ def updatesSliceInformationCases : List StepCase :=
 
 /-- The AMF includes the NSSRG, time validity and location validity information that it needs to update, for a UE that supports it; the on-demand NSSAI that it determines to provide to a UE that supports network slice usage control; and the change of the slicing subscription, if the UDM indicated it. -/
 abbrev updatesSliceInformation : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase updatesSliceInformationCases
@@ -422,7 +437,7 @@ def mayGiveNsagInfoCases : List StepCase :=
 
 /-- The AMF may include the NSAG information for a UE that set the NSAG bit over 3GPP access. -/
 abbrev mayGiveNsagInfo : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayGiveNsagInfoCases
@@ -438,7 +453,7 @@ def limitsNsagTaiListsCases : List StepCase :=
 
 /-- At most four NSAG entries have a TAI list. -/
 abbrev limitsNsagTaiLists : Rule (Step givesSlicesInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase limitsNsagTaiListsCases

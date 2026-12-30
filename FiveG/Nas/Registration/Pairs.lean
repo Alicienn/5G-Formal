@@ -237,7 +237,7 @@ theorem capabilitiesV2xA2x_or_capabilitiesProse : Apart capabilitiesV2xA2x capab
 theorem capabilitiesV2xA2x_or_capabilitiesMultiHop : Apart capabilitiesV2xA2x capabilitiesMultiHop := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem capabilitiesV2xA2x_or_capabilitiesMusim : Apart capabilitiesV2xA2x capabilitiesMusim := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem capabilitiesV2xA2x_or_musimOnlyWhatItSupports : Apart capabilitiesV2xA2x musimOnlyWhatItSupports := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-def capabilitiesProse_with_capabilitiesMultiHop : Agree capabilitiesProse capabilitiesMultiHop := ⟨{ facts := [(supports "acting as 5G ProSe layer-2 UE-to-network relay UE", true), (supports "acting as 5G ProSe multi-hop layer-2 UE-to-network relay UE", true)], deed := setsCapability "5G ProSe-l2relay", done := true }, by decide +kernel⟩
+def capabilitiesProse_with_capabilitiesMultiHop : Agree capabilitiesProse capabilitiesMultiHop := ⟨{ facts := [(onlyPeriodic, false), (supports "acting as 5G ProSe layer-2 UE-to-network relay UE", true), (supports "acting as 5G ProSe multi-hop layer-2 UE-to-network relay UE", true)], deed := setsCapability "5G ProSe-l2relay", done := true }, by decide +kernel⟩
 theorem capabilitiesProse_or_capabilitiesMusim : Apart capabilitiesProse capabilitiesMusim := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem capabilitiesProse_or_musimOnlyWhatItSupports : Apart capabilitiesProse musimOnlyWhatItSupports := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem capabilitiesMultiHop_or_capabilitiesMusim : Apart capabilitiesMultiHop capabilitiesMusim := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

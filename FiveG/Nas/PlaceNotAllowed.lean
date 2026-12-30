@@ -9,7 +9,7 @@ open FiveG.NrRlc (Octets)
 
 /-- #11 (PLMN not allowed): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, deletes the list of equivalent PLMNs and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noPlmnStatus : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, deletes equivalentPlmns, resets registrationCounter]
@@ -22,7 +22,7 @@ def noPlmnStatus.watch : Watch noPlmnStatus where read := fun es => onlyAbout [s
 
 /-- #11 (PLMN not allowed): for 3GPP access, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs a PLMN selection. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, the access being the one over which it came. -/
 abbrev noPlmnSearch : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is (requestFor .gpp) ∧ x.concerns [(enters plmnSearch).over .gpp, performs plmnSelection]
@@ -35,7 +35,7 @@ def noPlmnSearch.watch : Watch noPlmnSearch where read := fun es => onlyAbout [(
 
 /-- #11 (PLMN not allowed): for non-3GPP access, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and performs network selection as 24.502 says. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, the access being the one over which it came. -/
 abbrev noPlmnSearchNon3gpp : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is (requestFor .non) ∧ x.concerns [(enters limitedService).over .non, performs networkSelection]
@@ -48,7 +48,7 @@ def noPlmnSearchNon3gpp.watch : Watch noPlmnSearchNon3gpp where read := fun es =
 
 /-- #11 (PLMN not allowed): the UE stores the PLMN identity in the forbidden PLMN list as 5.3.13A says. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noPlmnForbids : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.concerns [stores plmnForbidden]
@@ -61,7 +61,7 @@ def noPlmnForbids.watch : Watch noPlmnForbids where read := fun es => onlyAbout 
 
 /-- #11 (PLMN not allowed): if the UE is configured to use T3245, it starts T3245 and proceeds as 5.3.19A.1 says. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noPlmnT3245 : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is usesT3245 ∧ x.concerns [starts t3245, performs t3245Handling]
@@ -74,7 +74,7 @@ def noPlmnT3245.watch : Watch noPlmnT3245 where read := fun es => onlyAbout [sta
 
 /-- #11 (PLMN not allowed): if the UE is not configured to use T3245, it does not start it. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noPlmnNoT3245 : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot usesT3245 ∧ x.concerns [starts t3245]
@@ -100,7 +100,7 @@ def noPlmnEmm.watch : Watch noPlmnEmm where read := fun es => onlyAbout [asDetac
 
 /-- #11 (PLMN not allowed): a UE that also supports the registration procedure over the other access to the same PLMN handles in addition the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. The same after a REGISTRATION REJECT, if it was successfully integrity checked. -/
 abbrev noPlmnOtherAccess : Rule (Step (refused [11])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is supportsOtherAccessToSamePlmn ∧ x.checkedIfReject ∧ x.concerns [performs otherAccessLikewise]
@@ -141,7 +141,7 @@ def noPlmnNoWaitRange.watch : Watch noPlmnNoWaitRange where read := fun es => on
 
 /-- #12 (Tracking area not allowed): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noAreaStatus : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter]
@@ -154,7 +154,7 @@ def noAreaStatus.watch : Watch noAreaStatus where read := fun es => onlyAbout [s
 
 /-- #12 (Tracking area not allowed): the UE deletes last visited registered TAI and TAI list. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noAreaForgetsArea : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [deletes lastTai, deletes taiList]
@@ -167,7 +167,7 @@ def noAreaForgetsArea.watch : Watch noAreaForgetsArea where read := fun es => on
 
 /-- #12 (Tracking area not allowed): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noAreaForgetsIds : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot samePlmnOnBoth ∧ x.concerns [deletes guti5g, deletes ngKsi]
@@ -180,7 +180,7 @@ def noAreaForgetsIds.watch : Watch noAreaForgetsIds where read := fun es => only
 
 /-- #12 (Tracking area not allowed): if the UE is registering or has registered to the same PLMN over both accesses, it does not delete 5G-GUTI and ngKSI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noAreaKeepsIds : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is samePlmnOnBoth ∧ x.concerns [deletes guti5g, deletes ngKsi]
@@ -206,7 +206,7 @@ def noAreaLimited.watch : Watch noAreaLimited where read := fun es => onlyAbout 
 
 /-- #12 (Tracking area not allowed): a UE outside SNPN mode that gets no list of forbidden TAIs for regional service with the message adds the current TAI to the list of "5GS forbidden tracking areas for regional provision of service". After a SERVICE REJECT, it does so whether or not this IE is there. The same after a REGISTRATION REJECT. -/
 abbrev noAreaStoresTai : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot snpnMode ∧ (x.isNot (carries 0x1e) ∨ x.is serviceRefused) ∧ x.concerns [stores currentTaiRegional]
@@ -219,7 +219,7 @@ def noAreaStoresTai.watch : Watch noAreaStoresTai where read := fun es => onlyAb
 
 /-- #12 (Tracking area not allowed): otherwise, the current TAI is not stored in this list. After a SERVICE REJECT, only for a UE in SNPN access operation mode. The same after a REGISTRATION REJECT. -/
 abbrev noAreaLeavesTai : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is snpnMode ∨ (x.is (carries 0x1e) ∧ ¬ x.is serviceRefused)) ∧ x.concerns [stores currentTaiRegional]
@@ -232,7 +232,7 @@ def noAreaLeavesTai.watch : Watch noAreaLeavesTai where read := fun es => onlyAb
 
 /-- #12 (Tracking area not allowed): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for regional provision of service", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noAreaStoresTaiOfSnpn : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.concerns [stores currentTaiRegionalSnpn]
@@ -245,7 +245,7 @@ def noAreaStoresTaiOfSnpn.watch : Watch noAreaStoresTaiOfSnpn where read := fun 
 
 /-- #12 (Tracking area not allowed): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the current TAI there along with the GINs broadcast by the SNPN, if any. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noAreaStoresTaiWithGins : Rule (Step (refused [12])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is localizedSnpn ∧ x.exceptService [] ∧ x.concerns [stores currentTaiRegionalGin]
@@ -273,7 +273,7 @@ def noAreaEmm.watch : Watch noAreaEmm where read := fun es => onlyAbout [asDetac
 
 /-- #13 (Roaming not allowed in this tracking area): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingStatus : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter]
@@ -289,7 +289,7 @@ abbrev noRoamingForgetsArea : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.exceptService [] ∧ x.concerns [deletes lastTai, deletes taiList]
+  applies x := ¬ x.is forUpdate ∧ x.exceptService [] ∧ x.concerns [deletes lastTai, deletes taiList]
   demands x := x.done = true
   respected := { facts := [], deed := deletes lastTai, done := true }
   broken := { facts := [], deed := deletes lastTai, done := false }
@@ -302,7 +302,7 @@ abbrev noRoamingForgetsIds : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.isNot samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
+  applies x := ¬ x.is forUpdate ∧ x.isNot samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
   demands x := x.done = true
   respected := { facts := [(samePlmnOnBoth, false)], deed := deletes guti5g, done := true }
   broken := { facts := [(samePlmnOnBoth, false)], deed := deletes guti5g, done := false }
@@ -315,7 +315,7 @@ abbrev noRoamingKeepsIds : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
+  applies x := ¬ x.is forUpdate ∧ x.is samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
   demands x := x.done = false
   respected := { facts := [(samePlmnOnBoth, true)], deed := deletes guti5g, done := false }
   broken := { facts := [(samePlmnOnBoth, true)], deed := deletes guti5g, done := true }
@@ -325,7 +325,7 @@ def noRoamingKeepsIds.watch : Watch noRoamingKeepsIds where read := fun es => on
 
 /-- #13 (Roaming not allowed in this tracking area): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes the list of equivalent PLMNs, if available. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingForgetsPlmns : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot samePlmnOnBoth ∧ x.isNot snpnMode ∧ x.exceptService [] ∧ x.concerns [deletes equivalentPlmns]
@@ -338,7 +338,7 @@ def noRoamingForgetsPlmns.watch : Watch noRoamingForgetsPlmns where read := fun 
 
 /-- #13 (Roaming not allowed in this tracking area): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes the list of equivalent SNPNs, if available. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingForgetsSnpns : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot samePlmnOnBoth ∧ x.is snpnMode ∧ x.exceptService [] ∧ x.concerns [deletes equivalentSnpns]
@@ -351,7 +351,7 @@ def noRoamingForgetsSnpns.watch : Watch noRoamingForgetsSnpns where read := fun 
 
 /-- #13 (Roaming not allowed in this tracking area): otherwise it does not delete these lists. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingKeepsPlmns : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes equivalentPlmns, deletes equivalentSnpns]
@@ -390,7 +390,7 @@ def noRoamingSearchNon3gpp.watch : Watch noRoamingSearchNon3gpp where read := fu
 
 /-- #13 (Roaming not allowed in this tracking area): a UE outside SNPN mode that gets no list of forbidden TAIs for roaming with the message stores the current TAI in the list of "5GS forbidden tracking areas for roaming". After a SERVICE REJECT, it does so whether or not this IE is there. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingStoresTai : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.isNot snpnMode ∧ (x.isNot (carries 0x1d) ∨ x.is serviceRefused) ∧ x.concerns [stores currentTaiRoaming]
@@ -403,7 +403,7 @@ def noRoamingStoresTai.watch : Watch noRoamingStoresTai where read := fun es => 
 
 /-- #13 (Roaming not allowed in this tracking area): otherwise, the current TAI is not stored in this list. After a SERVICE REJECT, only for a UE in SNPN access operation mode. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingLeavesTai : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is snpnMode ∨ (x.is (carries 0x1d) ∧ ¬ x.is serviceRefused)) ∧ x.concerns [stores currentTaiRoaming]
@@ -416,7 +416,7 @@ def noRoamingLeavesTai.watch : Watch noRoamingLeavesTai where read := fun es => 
 
 /-- #13 (Roaming not allowed in this tracking area): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for roaming", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingStoresTaiOfSnpn : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is snpnMode ∧ x.concerns [stores currentTaiRoamingSnpn]
@@ -429,7 +429,7 @@ def noRoamingStoresTaiOfSnpn.watch : Watch noRoamingStoresTaiOfSnpn where read :
 
 /-- #13 (Roaming not allowed in this tracking area): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the current TAI there along with the GINs broadcast by the SNPN, if any. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev noRoamingStoresTaiWithGins : Rule (Step (refused [13])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is localizedSnpn ∧ x.exceptService [] ∧ x.concerns [stores currentTaiRoamingGin]
@@ -483,7 +483,7 @@ def noRoamingNoWaitRange.watch : Watch noRoamingNoWaitRange where read := fun es
 
 /-- #15 (No suitable cells in tracking area): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and resets the registration attempt counter. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT, the access being the one over which it came. -/
 abbrev noCellStatus : Rule (Step (refused [15])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.exceptService [] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter]
@@ -499,7 +499,7 @@ abbrev noCellForgetsArea : Rule (Step (refused [15])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.exceptService [] ∧ x.concerns [deletes lastTai, deletes taiList]
+  applies x := ¬ x.is forUpdate ∧ (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.exceptService [] ∧ x.concerns [deletes lastTai, deletes taiList]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true)], deed := deletes lastTai, done := true }
   broken := { facts := [(over .gpp, true)], deed := deletes lastTai, done := false }
@@ -512,7 +512,7 @@ abbrev noCellForgetsIds : Rule (Step (refused [15])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.isNot samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
+  applies x := ¬ x.is forUpdate ∧ (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.isNot samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (samePlmnOnBoth, false)], deed := deletes guti5g, done := true }
   broken := { facts := [(over .gpp, true), (samePlmnOnBoth, false)], deed := deletes guti5g, done := false }
@@ -525,7 +525,7 @@ abbrev noCellKeepsIds : Rule (Step (refused [15])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.is samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
+  applies x := ¬ x.is forUpdate ∧ (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.is samePlmnOnBoth ∧ x.exceptService [] ∧ x.concerns [deletes guti5g, deletes ngKsi]
   demands x := x.done = false
   respected := { facts := [(over .gpp, true), (samePlmnOnBoth, true)], deed := deletes guti5g, done := false }
   broken := { facts := [(over .gpp, true), (samePlmnOnBoth, true)], deed := deletes guti5g, done := true }
@@ -574,7 +574,7 @@ def noCellLeavesTai.watch : Watch noCellLeavesTai where read := fun es => onlyAb
 
 /-- #15 (No suitable cells in tracking area): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for roaming", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. The same after a REGISTRATION REJECT, the access being the one over which it came. -/
 abbrev noCellStoresTaiOfSnpn : Rule (Step (refused [15])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.is snpnMode ∧ x.concerns [stores currentTaiRoamingSnpn]
@@ -587,7 +587,7 @@ def noCellStoresTaiOfSnpn.watch : Watch noCellStoresTaiOfSnpn where read := fun 
 
 /-- #15 (No suitable cells in tracking area): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the current TAI there along with the GINs broadcast by the SNPN, if any. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT, the access being the one over which it came. -/
 abbrev noCellStoresTaiWithGins : Rule (Step (refused [15])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.is localizedSnpn ∧ x.exceptService [] ∧ x.concerns [stores currentTaiRoamingGin]
@@ -600,7 +600,7 @@ def noCellStoresTaiWithGins.watch : Watch noCellStoresTaiWithGins where read := 
 
 /-- #15 (No suitable cells in tracking area): if the Access technology utilization control IE is present, the UE stores, in the list of "PLMNs with associated access technology restrictions", the information received together with the PLMN identity of the current PLMN. The same after a SERVICE REJECT, if it was successfully integrity checked. The same after a REGISTRATION REJECT, if it was successfully integrity checked. -/
 abbrev noCellUtilization : Rule (Step (refused [15])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is (over .gpp) ∨ x.is (requestFor .gpp)) ∧ x.is (carries 0x63) ∧ x.checkedIfReject ∧ x.concerns [stores utilizationWithPlmn]
@@ -628,7 +628,7 @@ def noCellEmm.watch : Watch noCellEmm where read := fun es => onlyAbout [asDetac
 
 /-- #78 (PLMN not allowed to operate at the present UE location): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. The same after a REGISTRATION REJECT. -/
 abbrev notHereStatus : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.exceptService [resets registrationCounter] ∧ x.concerns [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter]
@@ -641,7 +641,7 @@ def notHereStatus.watch : Watch notHereStatus where read := fun es => onlyAbout 
 
 /-- #78 (PLMN not allowed to operate at the present UE location): the UE deletes last visited registered TAI and TAI list. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereForgetsArea : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.concerns [deletes lastTai, deletes taiList]
@@ -654,7 +654,7 @@ def notHereForgetsArea.watch : Watch notHereForgetsArea where read := fun es => 
 
 /-- #78 (PLMN not allowed to operate at the present UE location): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereForgetsIds : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.isNot samePlmnOnBoth ∧ x.concerns [deletes guti5g, deletes ngKsi]
@@ -667,7 +667,7 @@ def notHereForgetsIds.watch : Watch notHereForgetsIds where read := fun es => on
 
 /-- #78 (PLMN not allowed to operate at the present UE location): if the UE is registering or has registered to the same PLMN over both accesses, it does not delete 5G-GUTI and ngKSI. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereKeepsIds : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.is samePlmnOnBoth ∧ x.concerns [deletes guti5g, deletes ngKsi]
@@ -680,7 +680,7 @@ def notHereKeepsIds.watch : Watch notHereKeepsIds where read := fun es => onlyAb
 
 /-- #78 (PLMN not allowed to operate at the present UE location): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes the list of equivalent PLMNs. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereForgetsPlmns : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.isNot samePlmnOnBoth ∧ x.concerns [deletes equivalentPlmns]
@@ -693,7 +693,7 @@ def notHereForgetsPlmns.watch : Watch notHereForgetsPlmns where read := fun es =
 
 /-- #78 (PLMN not allowed to operate at the present UE location): otherwise it does not delete this list. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereKeepsPlmns : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.is samePlmnOnBoth ∧ x.concerns [deletes equivalentPlmns]
@@ -706,7 +706,7 @@ def notHereKeepsPlmns.watch : Watch notHereKeepsPlmns where read := fun es => on
 
 /-- #78 (PLMN not allowed to operate at the present UE location): for satellite NG-RAN access, the UE adds to the list of "PLMNs not allowed to operate at the present UE location" the PLMN identity and, if known, the current geographical location. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereSatellite : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.is satelliteAccess ∧ x.concerns [stores plmnAtLocation]
@@ -719,7 +719,7 @@ def notHereSatellite.watch : Watch notHereSatellite where read := fun es => only
 
 /-- #78 (PLMN not allowed to operate at the present UE location): for NG-RAN access, the UE adds to the list of "LSP PLMNs not allowed to operate at the present UE location" the PLMN/access technology combination and, if known, the current geographical location. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereTerrestrial : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.isNot satelliteAccess ∧ x.concerns [stores lspPlmnAtLocation]
@@ -732,7 +732,7 @@ def notHereTerrestrial.watch : Watch notHereTerrestrial where read := fun es => 
 
 /-- #78 (PLMN not allowed to operate at the present UE location): the UE starts a corresponding timer instance, enters 5GMM-DEREGISTERED.PLMN-SEARCH and performs a PLMN selection. The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
 abbrev notHereSearch : Rule (Step (refused [78])) where
-  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
+  sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
   applies x := (x.is satelliteFeatures ∨ x.is satelliteAccess) ∧ x.concerns [starts locationTimer, enters plmnSearch, performs plmnSelection]

@@ -161,3 +161,11 @@ Nothing is repaired yet. The author of 5.5.1.3, at work when the reading ended, 
 - **What to keep from it:** a contradiction with a capture is looked at from the text before the software is blamed.
 - One pair is contradictory on purpose, 8.2.7.54.1 against 8.2.7.54.2: see 24.501/231.
 - On a course of 30,000 events, a third of them requests, the slowest watch takes 19 seconds.
+
+# The registration for mobility and periodic update: 5.5.1.3
+
+2026-12-30, one author, 59,300 words: **$26.91**, $0.45 a thousand words. Launched on Opus 5.6, it ran on Opus 5.5 from its first answer. 471 rules cite the clause: 162 pairs of a new rule and a clause, 309 of a rule of 5.5.1.2 or of the general clauses that is extended to the update. 6 remarks on the text, 24.501/243 to 248, not checked yet.
+
+- The rules that it extends lose their reading, the initial registration's among them. This was expected: the two texts repeat each other, and a rule for both is read once.
+- The author had the reading of 5.5.1.2 while at work, and says that the rejects of an abnormal case are left out by the definition of `registrationRejected`. The repair of 5.5.1.2 has to settle it.
+- It names what it did not check again; the same repair takes these points.
