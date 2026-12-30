@@ -5880,6 +5880,4806 @@
   "line": 127,
   "rules": 705
  },
+ "FiveG.Mac.Act": {
+  "doc": "One thing that can be said of a MAC entity: a cause, a deed or a fact. `verb`: what it is; `name`: of what, in the words of the text; `value`: which one of several, such as `2-stepRA`; `about`: the cell, TAG, carrier, set of resources or configuration concerned; `numbers`: values, such as a counter or a threshold.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 56,
+  "rules": 87
+ },
+ "FiveG.Mac.Act.like": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 40,
+  "rules": 19
+ },
+ "FiveG.Mac.Act.num": {
+  "doc": "The first number, if any.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 68,
+  "rules": 87
+ },
+ "FiveG.Mac.Act.of": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 70,
+  "rules": 0
+ },
+ "FiveG.Mac.Act.payload": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 79,
+  "rules": 0
+ },
+ "FiveG.Mac.Act.read": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 100,
+  "rules": 87
+ },
+ "FiveG.Mac.Branch": {
+  "doc": "The branch of the selection in which the entity is, in the order of the text.",
+  "from": [
+   "38.321 5.1.2",
+   "38.321 5.1.2a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 52,
+  "rules": 6
+ },
+ "FiveG.Mac.Completion": {
+  "doc": "The completion of a procedure and what follows. `verdict`; `daps`, `ltm`: initiated for DAPS handover, for LTM cell switch. `discarded`, `keptBfr`: it discarded the explicitly signalled contention-free resources, and not those of 4-step RA type for beam failure recovery request; `flushed3`, `flushedA`; `indicated`: what it told upper layers of the completion.",
+  "from": [
+   "38.321 5.1.6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 181,
+  "rules": 2
+ },
+ "FiveG.Mac.CrCause": {
+  "doc": "What came while ra-ContentionResolutionTimer ran, or its expiry.",
+  "from": [
+   "38.321 5.1.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 54,
+  "rules": 4
+ },
+ "FiveG.Mac.CrEvent": {
+  "doc": "One event of contention resolution and what the entity did. `cRntiInMsg3`, `ccchInMsg3`, `ccchNumber`; `bfr`: for SpCell beam failure recovery of one or both BFD-RS sets; `order`: by a PDCCH order; `sdtBfr`; `selfOrRrc`: by the MAC entity itself or by RRC; `newUplink`; `identity`: the UE Contention Resolution Identity of the MAC PDU, if it has one; `si`; `eRedCap`; `ntn`; `retx`: a PDCCH to TEMPORARY_C-RNTI with a grant for a Msg3 retransmission came since the timer started; `tcValue`: TEMPORARY_C-RNTI. What it did: `success`, `stopped`, `tcDiscarded`, `completed`, `finished`, `ack`, `cRntiSet`, `pduDiscarded`.",
+  "from": [
+   "38.321 5.1.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 63,
+  "rules": 4
+ },
+ "FiveG.Mac.CrEvent.byCRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 93,
+  "rules": 1
+ },
+ "FiveG.Mac.CrEvent.matches": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 94,
+  "rules": 1
+ },
+ "FiveG.Mac.CrStart": {
+  "doc": "A Msg3 transmission and the start of ra-ContentionResolutionTimer.",
+  "from": [
+   "38.321 5.1.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 23,
+  "rules": 1
+ },
+ "FiveG.Mac.CrStart.expected": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 32,
+  "rules": 1
+ },
+ "FiveG.Mac.Failed": {
+  "doc": "What failed.",
+  "from": [
+   "38.321 5.1.3",
+   "38.321 5.1.3a",
+   "38.321 5.1.4",
+   "38.321 5.1.4a",
+   "38.321 5.1.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 8,
+  "rules": 10
+ },
+ "FiveG.Mac.Failure": {
+  "doc": "One failure. `kind`; `time`: when. `counter`: PREAMBLE_TRANSMISSION_COUNTER before, `counterAfter` after; `transMax`, `msgATransMax`, `roTransMax`, `repTransMax`: preambleTransMax, msgA-TransMax, preambleTransMaxRO-Type applied and preambleTransMax-Msg1-Repetition. `spCell`, `sCell`: where the attempt was. `si`, `sib1`: for SI, SIB1 request. `two`: RA_TYPE is 2-stepRA. `lbtConfig`: lbt-FailureRecoveryConfig is configured. What it did: `problem`, `unsuccessful`, `next4`, `next2` (5.1.2, 5.1.2a performed), `nextTime`: the time of the first of them; `delayed`; `cancelled`; `raTypeSet`; `typeInit` (5.1.1a performed); `msg3FromA`, `msg3Empty`; `flushedA`, `flushedMsg3`; `discarded2`; `notSuccessful`. RO type: `cfAny`, `siProvided`, `ro` (RO_TYPE before, 2 for 2nd-RO), `otherSets`: the sets with the same features, and with a repetition number not lower when repeated, for the other PRACH occasions; `roSet`: RO_TYPE set; `setChosen`; `dual`; `prevStep`: PREVIOUS_RO_TYPE_PREAMBLE_POWER_RAMPING_STEP set; `stepBefore`, `stepAfter`; `offsetRo`; `ramp`. Msg1 repetition: `repeated`, `current`: the set in use; `higher`: the sets with the same features and prach-ConfigurationIndex and a higher number. Backoff: `backoff` PREAMBLE_BACKOFF, `backoffTime` the time selected, `criteria` contention-free criteria met at the next selection, `noPusch`: an SCell whose carrier has no pusch-Config.",
+  "from": [
+   "38.321 5.1.3",
+   "38.321 5.1.3a",
+   "38.321 5.1.4",
+   "38.321 5.1.4a",
+   "38.321 5.1.5"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 27,
+  "rules": 10
+ },
+ "FiveG.Mac.Failure.atMax": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 87,
+  "rules": 7
+ },
+ "FiveG.Mac.Failure.count": {
+  "doc": "The counter after the increment.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 85,
+  "rules": 7
+ },
+ "FiveG.Mac.Failure.endsDue": {
+  "doc": "The procedure ends unsuccessfully at the maximum: for SI request (and SIB1 request after a response window, on the SpCell), and on an SCell after a preamble.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 90,
+  "rules": 6
+ },
+ "FiveG.Mac.Failure.isLbt": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 84,
+  "rules": 7
+ },
+ "FiveG.Mac.Failure.nextHigher": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 110,
+  "rules": 1
+ },
+ "FiveG.Mac.Failure.nextIsTwo": {
+  "doc": "The next selection: 5.1.2a for 2-step RA type without switch, 5.1.2 otherwise.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 114,
+  "rules": 1
+ },
+ "FiveG.Mac.Failure.otherChoice": {
+  "doc": "The set of the other RO type to select: the same repetition number, else the next higher.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 100,
+  "rules": 2
+ },
+ "FiveG.Mac.Failure.problemDue": {
+  "doc": "The problem is indicated at the maximum: only on the SpCell after a preamble, always after an MSGA or a contention resolution.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 88,
+  "rules": 1
+ },
+ "FiveG.Mac.Failure.stepsUp": {
+  "doc": "Msg1 repetition steps up: after a response window (without resources for SI request either) or a contention resolution in 4-step RA type, with repetitions and without contention-free resources, when the counter reaches once or twice preambleTransMax-Msg1-Repetition plus one and a higher set is available.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 106,
+  "rules": 1
+ },
+ "FiveG.Mac.Failure.switches": {
+  "doc": "The switch to 4-step RA type: from an MSGA, an MSGB window or a contention resolution in 2-step RA type, when msgA-TransMax is applied and the counter reaches it plus one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 93,
+  "rules": 3
+ },
+ "FiveG.Mac.Failure.switchesRo": {
+  "doc": "The RO type changes: after a response window (without resources for SI request either) or a contention resolution in 4-step RA type, with preambleTransMaxRO-Type applied and reached plus one, without contention-free resources, when a set fits on the other occasions.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 96,
+  "rules": 2
+ },
+ "FiveG.Mac.Initiation": {
+  "doc": "A Random Access procedure that the MAC entity initiates, as 5.1.1 sees it. `place`: where. `byOrder`: by a PDCCH order, with `orderIndex` its ra-PreambleIndex and `roIndicator` its RACH occasion indicator. `ltmOrder`: by a PDCCH order for an LTM candidate cell; `ltmInitial`: the order indicates initial transmission (else re-transmission); `otherCell`: the cell of the order is not the one of the last preamble transmission. `rampingBefore`: PREAMBLE_POWER_RAMPING_COUNTER before. What the entity did, `none` when the course does not say: `counter`, `ramping`, `backoff` (in ms), `offset2Step`, `offsetRoType`: the values it gave to PREAMBLE_TRANSMISSION_COUNTER, PREAMBLE_POWER_RAMPING_COUNTER, PREAMBLE_BACKOFF, POWER_OFFSET_2STEP_RA, POWER_OFFSET_RO_TYPE; `msg3Flushed`, `msgAFlushed`: whether it flushed the Msg3 and the MSGA buffers. Carrier: `signalled`, the carrier explicitly signalled, if one was; `withSul`: the serving cell is configured with supplementary uplink; `rsrp`: RSRP of the downlink pathloss reference; `sulThreshold`: rsrp-ThresholdSSB-SUL; `carrier`: the one selected; `pcmax`: the value given to PCMAX; `pcmaxOf`: PCMAX,f,c of each carrier. `bwp`: whether it performed the BWP operation of clause 5.15. RO type: `spCellBfr`, `bfrForBwp`: initiated for SpCell beam failure recovery, with contention-free resources for beam failure recovery request for 4-step RA type explicitly provided by RRC for the BWP selected; `occasionSbfd`: ra-OccasionType is sbfd; `reconfig`, `ltmRecovery`: initiated for reconfiguration with sync, for recovery using an LTM candidate configuration; `cfDedicated`, `cfDedicated2`: contention-free resources for 4-step, for 2-step RA type, explicitly provided in rach-ConfigDedicated for the BWP selected; `cfLtm`: contention-free resources provided in the (Enhanced) LTM Cell Switch Command MAC CE, `roField`: whose RO field is 1; `cfAny`: some contention-free resources were provided; `siProvided`: resources for SI request were provided; `single`, `dual`: sbfd-RACH-SingleConfig, sbfd-RACH-DualConfig is configured; `roTypeConfig`: sbfd-RO-Type, `sbfd` or `non-sbfd`; `roThreshold`, `roUsage`: sbfd-RSRP-ThresholdRO-Type, and sbfd-RSRP-ThresholdRO-TypeUsage, `below` or `above`. `ro`: the RO_TYPE it set. RA type: `siRequest`, `sib1Request`, `sib1Provided`: initiated for SI request, for SIB1 request, and its resources provided; `has2`, `has4`: the BWP has 2-step, 4-step resources in the set selected; `msgAThreshold`: msgA-RSRP-Threshold. `ra`: the RA_TYPE it set. The procedures that it went on with: `setSelection` (5.1.1b), `typeInit` (5.1.1a), `selection4` (5.1.2), `selection2` (5.1.2a).",
+  "from": [
+   "38.321 5.1.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 29,
+  "rules": 8
+ },
+ "FiveG.Mac.Initiation.dedicatedOrder": {
+  "doc": "The PDCCH order explicitly gives an ra-PreambleIndex other than 0b000000.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 97,
+  "rules": 3
+ },
+ "FiveG.Mac.Initiation.expectedCarrier": {
+  "doc": "The carrier to select: the signalled one; else SUL if the cell has it and the RSRP is below rsrp-ThresholdSSB-SUL; else NUL. `none` when what decides is unknown.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 104,
+  "rules": 3
+ },
+ "FiveG.Mac.Initiation.expectedRa": {
+  "doc": "The RA_TYPE to set, knowing the RO_TYPE set. `none` when what decides is unknown.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 125,
+  "rules": 1
+ },
+ "FiveG.Mac.Initiation.expectedRo": {
+  "doc": "The RO_TYPE to set. `none`: the text leaves it to the UE, or what decides is unknown.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 112,
+  "rules": 1
+ },
+ "FiveG.Mac.Initiation.resetsRamping": {
+  "doc": "PREAMBLE_POWER_RAMPING_COUNTER is set to 1: on a serving cell; for an LTM candidate cell, when the order indicates initial transmission, or re-transmission for a cell other than the one of the last preamble transmission.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 100,
+  "rules": 1
+ },
+ "FiveG.Mac.LinkDirection": {
+  "doc": "A link direction. `sidelinkTx`, `sidelinkRx`: the two sides of the sidelink, which Table 4.4-1 separates.",
+  "from": [
+   "38.321 4.4",
+   "38.321 4.5.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 19,
+  "rules": 0
+ },
+ "FiveG.Mac.MacEntityRole": {
+  "doc": "The MAC entities of a UE: one, or one for the MCG and one for the SCG, or, during DAPS handover, a source and a target one. Each one has its own timers, parameters, Serving Cells, C-RNTI and HARQ entities unless the text says otherwise.",
+  "from": [
+   "38.321 4.2.1",
+   "38.321 4.2.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 88,
+  "rules": 0
+ },
+ "FiveG.Mac.MacFunction": {
+  "doc": "A function of the MAC sublayer.",
+  "from": [
+   "38.321 4.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 35,
+  "rules": 0
+ },
+ "FiveG.Mac.MacFunction.directions": {
+  "doc": "The directions in which a function is relevant (Table 4.4-1). The table gives no row to the priority handling between overlapping resources of one UE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 48,
+  "rules": 0
+ },
+ "FiveG.Mac.MacService": {
+  "doc": "A service of the MAC sublayer to upper layers, or of the physical layer to the MAC sublayer.",
+  "from": [
+   "38.321 4.3.1",
+   "38.321 4.3.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 59,
+  "rules": 0
+ },
+ "FiveG.Mac.Memory": {
+  "doc": "What is known of a MAC entity. `facts`: what holds. `values`: the variables, by their last `sets`. `procedure`: what was selected, applied, considered and stored since the Random Access procedure began, the last first. `timers`: those that run, each with what it is about. `buffers`: those that hold a MAC PDU. `ongoing`: a Random Access procedure is ongoing, on `raCell`. `sent`: its transmissions, the last first. `rars`: how many Random Access Responses it considered successful in this procedure. `group`: the Random Access Preambles group selected in it, and `firstGroup` the one of the last transmission before the first successful Random Access Response, which gave the first Msg3. `tatPending`: the TAGs of the Timing Advance Commands that the entity processed from a Random Access Response or an MSGB after a contention-based preamble while their timeAlignmentTimer did not run, with NTA before, until the procedure is initiated again. `previous`: the last transmission of a preamble, in this procedure or an earlier one. `lastPdcch`: the last PDCCH received. `retxSinceCr`: a PDCCH addressed to TEMPORARY_C-RNTI with a UL grant for a Msg3 retransmission came since ra-ContentionResolutionTimer last started.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 422,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.above": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 45,
+  "rules": 6
+ },
+ "FiveG.Mac.Memory.afterCause": {
+  "doc": "What a cause does.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 482,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.afterDeed": {
+  "doc": "What a deed does.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 495,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.beam": {
+  "doc": "The SSB or CSI-RS selected last in the procedure.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 469,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.cellIs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 471,
+  "rules": 51
+ },
+ "FiveG.Mac.Memory.chosen": {
+  "doc": "The last thing of this kind selected, applied or considered in the procedure.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 463,
+  "rules": 36
+ },
+ "FiveG.Mac.Memory.config": {
+  "doc": "What RRC configured, if it did.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 451,
+  "rules": 76
+ },
+ "FiveG.Mac.Memory.considered": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 466,
+  "rules": 6
+ },
+ "FiveG.Mac.Memory.dedicatedFor": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 43,
+  "rules": 6
+ },
+ "FiveG.Mac.Memory.drop": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 476,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.get": {
+  "doc": "The fact with this name about this thing.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 447,
+  "rules": 80
+ },
+ "FiveG.Mac.Memory.has": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 453,
+  "rules": 67
+ },
+ "FiveG.Mac.Memory.hear": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 522,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.holds": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 468,
+  "rules": 28
+ },
+ "FiveG.Mac.Memory.is": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 449,
+  "rules": 84
+ },
+ "FiveG.Mac.Memory.isFor": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 450,
+  "rules": 81
+ },
+ "FiveG.Mac.Memory.isPtag": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 473,
+  "rules": 33
+ },
+ "FiveG.Mac.Memory.kindOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 16,
+  "rules": 8
+ },
+ "FiveG.Mac.Memory.knows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 455,
+  "rules": 43
+ },
+ "FiveG.Mac.Memory.lastSent": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 479,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.markLast": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 480,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.measures": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 41,
+  "rules": 6
+ },
+ "FiveG.Mac.Memory.number": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 461,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.ordered": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 456,
+  "rules": 26
+ },
+ "FiveG.Mac.Memory.param": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 454,
+  "rules": 56
+ },
+ "FiveG.Mac.Memory.prioritization": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 336,
+  "rules": 7
+ },
+ "FiveG.Mac.Memory.put": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 475,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.remember": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 478,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.runs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 467,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.selected": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 465,
+  "rules": 36
+ },
+ "FiveG.Mac.Memory.setTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 477,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.sets": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 38,
+  "rules": 23
+ },
+ "FiveG.Mac.Memory.tagsOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 472,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.took": {
+  "doc": "The values that a variable took in the procedure, the last first.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 457,
+  "rules": 13
+ },
+ "FiveG.Mac.Memory.value": {
+  "doc": "The last value of a variable.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 459,
+  "rules": 87
+ },
+ "FiveG.Mac.Memory.word": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 462,
+  "rules": 29
+ },
+ "FiveG.Mac.Prioritization": {
+  "doc": "A prioritization configured for the procedure: its powerRampingStepHighPriority and its scalingFactorBI, when they are there.",
+  "from": [
+   "38.321 5.1.1a",
+   "38.331 RA-Prioritization"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 322,
+  "rules": 7
+ },
+ "FiveG.Mac.RaCell": {
+  "doc": "Where a Random Access procedure runs: on the SpCell, on an SCell, or for an LTM candidate cell. `unknown`: the course does not say.",
+  "from": [
+   "38.321 5.1.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 7,
+  "rules": 8
+ },
+ "FiveG.Mac.RaSet": {
+  "doc": "A set of Random Access resources configured for the BWP selected, as its FeatureCombination describes it. `name`: how the course calls it. `redCap`, `eRedCap`, `smallData`, `msg3`, `msg1`: the indications of the set set to true; `combination`: it is configured with FeatureCombination; `repetition`: its Msg1 repetition number, 0 when none; `prachIndex`: its prach-ConfigurationIndex; `secondRo`: it belongs to the 2nd-RO type (sbfd); `nsags`: its NSAG-List; `additionalPci`: it corresponds to the additionalPCI associated with active TCI states; `earlyUl`: it is the one of EarlyUL-SyncConfig for the carrier and the cell of the PDCCH order.",
+  "from": [
+   "38.321 5.1.1b",
+   "38.321 5.1.1c",
+   "38.331 FeatureCombination"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 7,
+  "rules": 23
+ },
+ "FiveG.Mac.RaSet.features": {
+  "doc": "The features that a set indicates. Without FeatureCombination it is associated with none.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 47,
+  "rules": 12
+ },
+ "FiveG.Mac.RaSet.read": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 33,
+  "rules": 23
+ },
+ "FiveG.Mac.Reached": {
+  "doc": "What reached the entity while it waited for a response.",
+  "from": [
+   "38.321 5.1.4",
+   "38.321 5.1.4a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 103,
+  "rules": 12
+ },
+ "FiveG.Mac.Reception": {
+  "doc": "One response and what the entity did. `index`: PREAMBLE_INDEX transmitted; `cb`: chosen among the contention-based preambles; `pdus`: the subPDUs; `onCell`, `toCRnti`, `newUplink`: of the PDCCH; `bfr`: a contention-free preamble for beam failure recovery request was transmitted. `sib1`, `si`, `ccch`, `scaling`: SCALING_FACTOR_BI; `firstRar`: no Random Access Response was successful before in the procedure; `noPusch`: an SCell whose carrier has no pusch-Config; `sbfdGrant`; `single`, `singleTarget`, `dual`, `dualTarget`, `baseTarget`, `msgATarget`; `rampValue`: the ramping applied to the last preamble. `cRntiInMsg`, `spCellBfr`, `bothSets`, `sdtBfr`, `cbra`, `twoSets`, `ptagRunning`, `cgSdtRunning`, `ccchNumber`: the CCCH SDU sent, `msg3Empty`. What it did, `none` when the course does not say: `backoff`, `success`, `completed`, `ack`: what it acknowledged to upper layers, `processed`, `power`: what it indicated to lower layers, `grantIgnored`, `grantIndicated`, `tcRnti`, `cRntiSet`, `cRntiCe`, `bfrCe`, `enhancedCe`, `stored`, `msg3FromA`, `stopped`, `finished`, `fields`, `harq`: HARQ feedback sent.",
+  "from": [
+   "38.321 5.1.4",
+   "38.321 5.1.4a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 118,
+  "rules": 12
+ },
+ "FiveG.Mac.Reception.absoluteTac": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 184,
+  "rules": 1
+ },
+ "FiveG.Mac.Reception.bi": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 180,
+  "rules": 1
+ },
+ "FiveG.Mac.Reception.expectedBackoff": {
+  "doc": "PREAMBLE_BACKOFF the text gives: 0 for SIB1 request after a RAR, or without Backoff Indicator; else the value of the BI times SCALING_FACTOR_BI, in microseconds.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 186,
+  "rules": 12
+ },
+ "FiveG.Mac.Reception.expectedPower": {
+  "doc": "The power and ramping to indicate after a MAC RAR: in SBFD symbols, the sbfd single target if configured, else the base one, with sbfd-RACH-SingleConfig; the dual one with sbfd-RACH-DualConfig; else the base one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 194,
+  "rules": 3
+ },
+ "FiveG.Mac.Reception.matching": {
+  "doc": "The subPDU addressed to the preamble transmitted: RAPID only, MAC RAR or fallbackRAR.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 181,
+  "rules": 7
+ },
+ "FiveG.Mac.Reception.successRar": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 183,
+  "rules": 3
+ },
+ "FiveG.Mac.ResourceChoice": {
+  "doc": "A resource selection. `two`: for 2-step RA type. `branch`. `allowed`: the beams it may select (kind and index), `none` when any SSB will do. `chosen`: the beam selected. `preamble`: PREAMBLE_INDEX set, `marked`: set as contention-based; `dedicatedIndex`: the index that the branch gives for the beam chosen, if it gives one; `pool`: the preambles it may draw from, when known. Group: `groupSaid` the group selected, `groupExpected` the group the text gives (`none`: unknown or not asked). Occasion: `occasionSaid`, `occasionExpected` (beam kind, index, RO type, number of occasions). PUSCH for 2-step: `pusch` what the entity found of the PUSCH occasion, `delivered` whether it delivered the UL grant to the HARQ entity. `next`: whether it performed 5.1.3 (4-step) or 5.1.3a (2-step), `wrongNext` the other one.",
+  "from": [
+   "38.321 5.1.2",
+   "38.321 5.1.2a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 65,
+  "rules": 6
+ },
+ "FiveG.Mac.ResourceChoice.preambleRight": {
+  "doc": "The preamble is right for the branch.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 184,
+  "rules": 1
+ },
+ "FiveG.Mac.Retrigger": {
+  "doc": "A Random Access procedure is triggered while one is ongoing. `initiates`: the entity initiates a new one; `keeps`: it keeps the ongoing one.",
+  "from": [
+   "38.321 5.1.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 269,
+  "rules": 1
+ },
+ "FiveG.Mac.Sending": {
+  "doc": "One preamble, or MSGA, that the entity instructed the physical layer to transmit in the current procedure. `beam`: the SSB or CSI-RS selected then, as `selects` says it (`ssb` or `csiRs` with its index). `cell`: where. `index`: PREAMBLE_INDEX. `contentionBased`: the preamble was selected among the contention-based ones. `ramping`: PREAMBLE_POWER_RAMPING_COUNTER then. `lbtFailed`, `suspended`: lower layers notified an LBT failure for it, or the suspension of the power ramping counter, before the next one.",
+  "from": [
+   "38.321 5.1.3",
+   "38.321 5.1.3a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 406,
+  "rules": 87
+ },
+ "FiveG.Mac.SetAvailability": {
+  "doc": "A set that the entity considers available, and the procedure.",
+  "from": [
+   "38.321 5.1.1c"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 324,
+  "rules": 1
+ },
+ "FiveG.Mac.SetChoice": {
+  "doc": "What the entity decided of its set of Random Access resources, at the selection: `msg3Said`, `msg1Said`: what it assumed of Msg3 and Msg1 repetition; `chosen`: the set it selected; `adapt`: what it considered of the PRACH occasions of rach-ConfigAdapt, with `adaptOfRep` whether it was about the sets with Msg1 repetition only. `adaptOff`: initiated for SI request, SIB1 request, reconfiguration with sync, beam failure recovery, LTM cell switch, by a PDCCH order for an LTM candidate cell, or by a PDCCH order with the PRACH association indicator at 1.",
+  "from": [
+   "38.321 5.1.1b"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 200,
+  "rules": 5
+ },
+ "FiveG.Mac.SetContext": {
+  "doc": "What the course says of the procedure that decides the set: the features applicable, the RSRP, the parameters.",
+  "from": [
+   "38.321 5.1.1b",
+   "38.321 5.1.1c",
+   "38.321 5.1.1d"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 57,
+  "rules": 6
+ },
+ "FiveG.Mac.SetContext.available": {
+  "doc": "5.1.1c: a set is not available when one of its indications is for a feature that the procedure does not have, or when it is for Msg1 repetition with a number not applicable.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 135,
+  "rules": 3
+ },
+ "FiveG.Mac.SetContext.byPriority": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 160,
+  "rules": 1
+ },
+ "FiveG.Mac.SetContext.expectedFeatureSet": {
+  "doc": "The sets that the entity may select when it selects by the features of the procedure.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 189,
+  "rules": 1
+ },
+ "FiveG.Mac.SetContext.expectedMsg1": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 130,
+  "rules": 3
+ },
+ "FiveG.Mac.SetContext.expectedMsg3": {
+  "doc": "Msg3 repetition: applicable when the BWP has only sets with msg3-Repetitions, or both kinds and the RSRP is below rsrp-ThresholdMsg3; else not applicable. `none` when what decides is unknown.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 92,
+  "rules": 2
+ },
+ "FiveG.Mac.SetContext.expectedSet": {
+  "doc": "The sets that the entity may select. `none` when the text gives no answer, or what decides is unknown.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 165,
+  "rules": 1
+ },
+ "FiveG.Mac.SetContext.features": {
+  "doc": "The features applicable to the procedure.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 140,
+  "rules": 2
+ },
+ "FiveG.Mac.SetContext.msg1Rest": {
+  "doc": "Msg1 repetition: whether applicable, and the numbers applicable. `none`: the text says nothing, or what decides is unknown.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 105,
+  "rules": 3
+ },
+ "FiveG.Mac.SetContext.noFeature": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 163,
+  "rules": 2
+ },
+ "FiveG.Mac.SetContext.ofType": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 89,
+  "rules": 1
+ },
+ "FiveG.Mac.SetContext.repNumbers": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 90,
+  "rules": 1
+ },
+ "FiveG.Mac.SetContext.threshold": {
+  "doc": "The threshold that counts for a repetition number: for 2nd-RO with sbfd-RACH-SingleConfig, the sbfd one if configured, else the other; with sbfd-RACH-DualConfig, the sbfd one only; otherwise the other one only.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 99,
+  "rules": 1
+ },
+ "FiveG.Mac.SetParameter": {
+  "doc": "A parameter that the entity applies for the procedure, with the value configured by RRC for the set of Random Access resources selected.",
+  "from": [
+   "38.321 5.1.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 294,
+  "rules": 1
+ },
+ "FiveG.Mac.SiRepetition": {
+  "doc": "The criteria for Msg1 repetition for SI request as the entity judged them: met with a number, or not met.",
+  "from": [
+   "38.321 5.1.1e"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 354,
+  "rules": 1
+ },
+ "FiveG.Mac.SiRepetition.expected": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 363,
+  "rules": 1
+ },
+ "FiveG.Mac.Step": {
+  "doc": "One event about a MAC entity. `cause`: the cause in force, itself for a cause, and `causeTime` its time. `before`, `after`: what is known of the entity.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 539,
+  "rules": 87
+ },
+ "FiveG.Mac.Step.isDeed": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 552,
+  "rules": 70
+ },
+ "FiveG.Mac.TaCase": {
+  "doc": "One situation: its kind, what the entity did and omitted after it, and what the text asks there: `need` the deeds asked (outputs among them, `outputs`, must be written; the other ones must not be omitted), `forbid` the deeds it must not do.",
+  "from": [
+   "38.321 5.2",
+   "38.321 5.2a",
+   "38.321 5.2b"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 68,
+  "rules": 19
+ },
+ "FiveG.Mac.TaCase.fine": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 79,
+  "rules": 19
+ },
+ "FiveG.Mac.TaCase.said": {
+  "doc": "Something was said of what the text asks.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 81,
+  "rules": 19
+ },
+ "FiveG.Mac.TaKind": {
+  "doc": "What the entity received or found, and what follows.",
+  "from": [
+   "38.321 5.2",
+   "38.321 5.2a",
+   "38.321 5.2b"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 44,
+  "rules": 19
+ },
+ "FiveG.Mac.Transmission": {
+  "doc": "One transmission, from the start of 5.1.3 (or 5.1.3a, with `two`) to the instruction to the physical layer. `counter`: PREAMBLE_TRANSMISSION_COUNTER. `suspended`, `lbtBefore`: lower layers notified the suspension of the power ramping counter, or an LBT failure, for the last transmission. `beam`, `beamBefore`: the beam selected now and for the last transmission. `ltmOrder`, `ltmRetx`, `ltmSame`: initiated by a PDCCH order for an LTM candidate cell, as re-transmission, for the same cell and SSB as the last preamble transmission. `rampBefore`, `ramp`: PREAMBLE_POWER_RAMPING_COUNTER at the start and at the instruction. `delta`, `deltaTable`: DELTA_PREAMBLE as set, and as clause 7.3 gives it. `target`: PREAMBLE_RECEIVED_TARGET_POWER at the instruction; `secondOccasion`: the occasion is of the second PRACH occasions; `singleTarget`, `dual`, `dualTarget`, `baseTarget`, `msgATarget`: sbfd-RACH-SingleConfig-preambleReceivedTargetPower, sbfd-RACH-DualConfig configured and its preambleReceivedTargetPower, preambleReceivedTargetPower, msgA-PreambleReceivedTargetPower; `step`, `offset2`, `offsetRo`: PREAMBLE_POWER_RAMPING_STEP, POWER_OFFSET_2STEP_RA, POWER_OFFSET_RO_TYPE. `place`: s_id, t_id, f_id of the occasion; `carrierId`: 0 for NUL, 1 for SUL; `withoutRnti`: a contention-free preamble for beam failure recovery request or for a PDCCH order for an LTM candidate cell. The instruction: `instructed` its numbers, `occasionSaid` the occasion selected, `index` PREAMBLE_INDEX, `valid` the PUSCH occasion of the MSGA is valid. `ltmDone`: the procedure was considered completed after it. First MSGA: `firstMsgA`, `ccch`, `spCellBfr`, `cbra`, `bothSets`, `twoSets`; `cRntiCe`, `bfrCe`, `enhancedCe`: what it asked the Multiplexing and assembly entity to include; `stored`: it stored a MAC PDU from it in the MSGA buffer.",
+  "from": [
+   "38.321 5.1.3",
+   "38.321 5.1.3a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 25,
+  "rules": 6
+ },
+ "FiveG.Mac.Transmission.expectedInstruction": {
+  "doc": "What the instruction to the physical layer must carry, `none` where the course does not let us know.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 94,
+  "rules": 1
+ },
+ "FiveG.Mac.Transmission.expectedRntis": {
+  "doc": "The RA-RNTI and MSGB-RNTI the text gives; −1 when there is none.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 90,
+  "rules": 1
+ },
+ "FiveG.Mac.Transmission.expectedTarget": {
+  "doc": "The target power the text gives.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 82,
+  "rules": 2
+ },
+ "FiveG.Mac.Transmission.increments": {
+  "doc": "PREAMBLE_POWER_RAMPING_COUNTER goes up by one when PREAMBLE_TRANSMISSION_COUNTER is above one, no suspension nor LBT failure was notified for the last transmission, the beam is the same, and (4-step) not for a PDCCH order for an LTM candidate cell; and (4-step) for such an order as re-transmission for the same cell and SSB as the last preamble transmission.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 77,
+  "rules": 1
+ },
+ "FiveG.Mac.Transmission.instructionRight": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 107,
+  "rules": 1
+ },
+ "FiveG.Mac.TransportChannel": {
+  "doc": "A transport channel, between MAC and the physical layer.",
+  "from": [
+   "38.321 4.2.2",
+   "38.321 4.5.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 7,
+  "rules": 0
+ },
+ "FiveG.Mac.TransportChannel.directions": {
+  "doc": "The directions in which a transport channel runs (Table 4.5.2-1): a sidelink channel runs both ways of the sidelink.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 29,
+  "rules": 0
+ },
+ "FiveG.Mac.TypeInit": {
+  "doc": "The initialization of the variables of the RA type, as 5.1.1a sees it. `two`: RA_TYPE is 2-stepRA; `switched`: it was switched from 2-stepRA to 4-stepRA in this procedure. `spCellBfr`, `bfr`: initiated for SpCell beam failure recovery, for beam failure recovery of any cell; `reconfigOrScg`: for reconfiguration with sync not for recovery using an LTM candidate configuration, or for SCG activation. `bfrConfig`, `dedicatedConfig`, `cfraTwoStep`: beamFailureRecoveryConfig for the active UL BWP of the selected carrier, rach-ConfigDedicated, cfra-TwoStep for the selected carrier, are configured. `prioBfr`, `prioDedicated`: the prioritization of the RA type in beamFailureRecoveryConfig, in rach-ConfigDedicated; `prioSlicing`: the one for slicing for an NSAG-ID that upper layers provided; `prioAi`: the one for Access Identity; `aiBit`: upper layers provided Access Identity 1 or 2 and the bit of one of them in ra-PrioritizationForAI is one; `enableSlicing`: enableRA-PrioritizationForSlicing, if configured. `baseStep`: msgA-PreamblePowerRampingStep for 2-stepRA, powerRampingStep for 4-stepRA; `bfrStep`, `bfrTransMax`, `bfrTarget`: powerRampingStep, preambleTransMax, preambleReceivedTargetPower of beamFailureRecoveryConfig; `transMax`: preambleTransMax of RACH-ConfigGenericTwoStepRA for 2-stepRA, of RACH-ConfigGeneric for 4-stepRA; `msgACfra`, `msgACommon`: msgA-TransMax in cfra-TwoStep, in RACH-ConfigCommonTwoStepRA; `bfrTimer`: beamFailureRecoveryTimer is configured. `ramping`: PREAMBLE_POWER_RAMPING_COUNTER; `msgAStepBefore`: MSGA_PREAMBLE_POWER_RAMPING_STEP before. What the entity did, `none` when not said: `step`, `scaling`, `msgAStep`, `offset2Step`: the values given to PREAMBLE_POWER_RAMPING_STEP, SCALING_FACTOR_BI, MSGA_PREAMBLE_POWER_RAMPING_STEP, POWER_OFFSET_2STEP_RA; `transMaxApplied`: the preambleTransMax it applied; `msgAApplied`: the msgA-TransMax it applied, `some none` when it applied none; `timerStarted`: whether it started beamFailureRecoveryTimer; `targetApplied`: the preambleReceivedTargetPower it applied.",
+  "from": [
+   "38.321 5.1.1a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 340,
+  "rules": 7
+ },
+ "FiveG.Mac.TypeInit.base": {
+  "doc": "The step before any prioritization: msgA-PreamblePowerRampingStep for 2-stepRA; for 4-stepRA powerRampingStep, the one of beamFailureRecoveryConfig for SpCell beam failure recovery when it is configured.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 398,
+  "rules": 3
+ },
+ "FiveG.Mac.TypeInit.expectedMsgA": {
+  "doc": "For 2-stepRA, the msgA-TransMax to apply: for reconfiguration with sync or SCG activation with cfra-TwoStep, the one of cfra-TwoStep if it has one, and then none at all if it has not; else the one of RACH-ConfigCommonTwoStepRA if there is one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 415,
+  "rules": 1
+ },
+ "FiveG.Mac.TypeInit.expectedScaling": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 407,
+  "rules": 1
+ },
+ "FiveG.Mac.TypeInit.expectedStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 401,
+  "rules": 3
+ },
+ "FiveG.Mac.TypeInit.expectedTransMax": {
+  "doc": "The preambleTransMax to apply: that of beamFailureRecoveryConfig for 4-stepRA and SpCell beam failure recovery when it is configured, else that of the generic configuration of the RA type.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 412,
+  "rules": 1
+ },
+ "FiveG.Mac.TypeInit.prio": {
+  "doc": "The prioritization whose values apply, and whether its powerRampingStepHighPriority is set without condition. `some none`: none applies. `none`: the UE chooses, when both the one for slicing and the one for Access Identity would apply and enableRA-PrioritizationForSlicing is not configured.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 386,
+  "rules": 4
+ },
+ "FiveG.Mac.Uplink": {
+  "doc": "An uplink transmission of the entity, `transmits what cell tag`: `tag` is the TAG of the TCI state used, when it uses one; a PUSCH of the multi-panel SDM scheme is written once for each TCI state, with its TAG. `rach`: a Random Access Preamble or an MSGA. `report`: a UE Initiated Report Indication on PUCCH. `onSpCell`; `cellAligned`: a timeAlignmentTimer of a TAG of the cell runs; `ptagAligned`: that of a PTAG runs; `cgSdt`, `posSrs`: a CG-SDT procedure, a positioning SRS transmission in RRC_INACTIVE, is ongoing; `cgAligned`: cg-SDT-TimeAlignmentTimer runs; `posAligned`: inactivePosSRS-TimeAlignmentTimer or inactivePosSRS-ValidityAreaTAT runs; `tagAligned`: the timer of the TAG of the TCI state runs, if there is one; `lost`: upper layers indicated a loss of uplink synchronization for the cell, and no synchronization since.",
+  "from": [
+   "38.321 5.2",
+   "38.321 5.2a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 433,
+  "rules": 2
+ },
+ "FiveG.Mac.WindowStart": {
+  "doc": "A preamble or MSGA just transmitted, and what the entity did for its response. `two`; `bfr`: a contention-free preamble for beam failure recovery request; `ntn`: on a non-terrestrial network; `repeated`: with repetitions; `sib1`: for SIB1 request; `ltmOrder`. `started`: the window started, its configuration and occasion; `monitors`: what the entity monitors; `cRntiInMsgA`: a C-RNTI MAC CE was included in the MSGA.",
+  "from": [
+   "38.321 5.1.4",
+   "38.321 5.1.4a"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 45,
+  "rules": 1
+ },
+ "FiveG.Mac.WindowStart.expected": {
+  "doc": "The window, its configuration and its starting occasion that the text gives.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 61,
+  "rules": 1
+ },
+ "FiveG.Mac.WindowStart.toMonitor": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 70,
+  "rules": 1
+ },
+ "FiveG.Mac.absoluteTaCourse": {
+  "doc": "A 2-step procedure with a C-RNTI MAC CE and no time alignment: the answer is a MAC PDU for the C-RNTI with an Absolute Timing Advance Command.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 116,
+  "rules": 0
+ },
+ "FiveG.Mac.afterMsg3": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 15,
+  "rules": 1
+ },
+ "FiveG.Mac.afterMsg3Rtt": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 14,
+  "rules": 1
+ },
+ "FiveG.Mac.afterRepetitions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 13,
+  "rules": 1
+ },
+ "FiveG.Mac.afterRepetitionsRtt": {
+  "doc": "Where ra-ContentionResolutionTimer (re)starts, as `starts contentionResolutionTimer \"\" reference`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 11,
+  "rules": 1
+ },
+ "FiveG.Mac.alignmentCourse": {
+  "doc": "A life of time alignment without Random Access: Timing Advance Commands, rach-LessHO, timers from upper layers, LTM, CLTM candidate cells, expiries, a timing difference, and UL synchronization lost and found.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 245,
+  "rules": 0
+ },
+ "FiveG.Mac.allHarq": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 365,
+  "rules": 19
+ },
+ "FiveG.Mac.allRunningTats": {
+  "doc": "Other words of 5.2 and 5.2a.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 27,
+  "rules": 19
+ },
+ "FiveG.Mac.allowsUplink": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 323,
+  "rules": 19
+ },
+ "FiveG.Mac.applicable": {
+  "doc": "(e)RedCap is applicable: `redCap`, `eRedCap`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 203,
+  "rules": 10
+ },
+ "FiveG.Mac.applies": {
+  "doc": "It applies a parameter, with its value, from this configuration.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 291,
+  "rules": 0
+ },
+ "FiveG.Mac.appliesTa": {
+  "doc": "The entity applies a Timing Advance Command for a TAG: `appliesTa tag tac`; `appliesTa tag [] measuredTa` for the measured Timing Advance, `appliesTa tag [] storedTa` for the stored TA value of a CLTM candidate cell.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 9,
+  "rules": 19
+ },
+ "FiveG.Mac.assignmentsAndGrants": {
+  "doc": "What it clears.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 19,
+  "rules": 19
+ },
+ "FiveG.Mac.assignmentsOfTag": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 24,
+  "rules": 19
+ },
+ "FiveG.Mac.assumes": {
+  "doc": "What the entity assumes of a repetition: `considers \"Msg3 repetition\" \"applicable\"`, `considers \"Msg1 repetition\" \"applicable\" \"\" [8, 4]` with the numbers applicable, or \"not applicable\".",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 54,
+  "rules": 0
+ },
+ "FiveG.Mac.atAfterRepetitions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 16,
+  "rules": 1
+ },
+ "FiveG.Mac.atOccasion": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 14,
+  "rules": 1
+ },
+ "FiveG.Mac.availabilities": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 332,
+  "rules": 1
+ },
+ "FiveG.Mac.backoffTime": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 384,
+  "rules": 10
+ },
+ "FiveG.Mac.backoffValue": {
+  "doc": "Backoff Parameter values, in ms, by index (38.321 Table 7.2-1); `none` for the reserved ones.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 36,
+  "rules": 1
+ },
+ "FiveG.Mac.badTa": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 183,
+  "rules": 19
+ },
+ "FiveG.Mac.beamFailureRecoveryTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 370,
+  "rules": 13
+ },
+ "FiveG.Mac.beamKey": {
+  "doc": "A beam: `ssb` or `csiRs`, and its index.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 10,
+  "rules": 6
+ },
+ "FiveG.Mac.bfrCbra": {
+  "doc": "spCell-BFR-CBRA is configured with value true.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 17,
+  "rules": 18
+ },
+ "FiveG.Mac.bfrCe": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 13,
+  "rules": 18
+ },
+ "FiveG.Mac.bfrConfig": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 11,
+  "rules": 1
+ },
+ "FiveG.Mac.bfrResources": {
+  "doc": "The contention-free resources for beam failure recovery request were provided for the SSBs and CSI-RSs of candidateBeamRSList.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 190,
+  "rules": 25
+ },
+ "FiveG.Mac.bfrResourcesForBwp": {
+  "doc": "The contention-free resources for beam failure recovery request for 4-step RA type were explicitly provided by RRC for the BWP selected.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 192,
+  "rules": 8
+ },
+ "FiveG.Mac.byPdcch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 175,
+  "rules": 6
+ },
+ "FiveG.Mac.byPdcchOrder": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 151,
+  "rules": 18
+ },
+ "FiveG.Mac.byRrc": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 153,
+  "rules": 4
+ },
+ "FiveG.Mac.bySelf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 152,
+  "rules": 4
+ },
+ "FiveG.Mac.cRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 235,
+  "rules": 16
+ },
+ "FiveG.Mac.cRntiCe": {
+  "doc": "The MAC CEs that the entity asks the Multiplexing and assembly entity to include: `indicates mux cRntiCe`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 11,
+  "rules": 23
+ },
+ "FiveG.Mac.cRntiVariable": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 353,
+  "rules": 16
+ },
+ "FiveG.Mac.cancelPayload": {
+  "doc": "The instruction to cancel the MSGA payload on its PUSCH resource.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 24,
+  "rules": 10
+ },
+ "FiveG.Mac.carrier": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 378,
+  "rules": 36
+ },
+ "FiveG.Mac.cbPreamble": {
+  "doc": "PREAMBLE_INDEX takes this value; `contentionBased`: the MAC entity selected it among the contention-based Random Access Preambles.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 285,
+  "rules": 87
+ },
+ "FiveG.Mac.ccchCourse": {
+  "doc": "Contention resolution for the CCCH: a MAC PDU with the UE Contention Resolution Identity of the CCCH SDU; then, for an eRedCap UE, a PDSCH too wide, and a timer that expires.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 212,
+  "rules": 0
+ },
+ "FiveG.Mac.ccchSdu": {
+  "doc": "The CCCH SDU transmitted in Msg3 or in the MSGA, as a number.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 31,
+  "rules": 0
+ },
+ "FiveG.Mac.ceases": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 86,
+  "rules": 0
+ },
+ "FiveG.Mac.cell": {
+  "doc": "What a cell is to the entity: `spCell`, `sCell`, `ltmCandidate`. A CLTM candidate cell is an LTM candidate cell with the fact `cltmCandidate`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 121,
+  "rules": 51
+ },
+ "FiveG.Mac.cfBfrResources": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 19,
+  "rules": 2
+ },
+ "FiveG.Mac.cfCriteria": {
+  "doc": "The criteria of 5.1.2 or 5.1.2a for contention-free resources hold.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 22,
+  "rules": 10
+ },
+ "FiveG.Mac.cfResources": {
+  "doc": "What the entity discards at completion, and must keep.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 17,
+  "rules": 2
+ },
+ "FiveG.Mac.cfTwoStep": {
+  "doc": "The contention-free resources of 2-step RA type explicitly signalled: `discards cfTwoStep`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 20,
+  "rules": 10
+ },
+ "FiveG.Mac.cfraTwoStep": {
+  "doc": "cfra-TwoStep is configured for the selected carrier.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 183,
+  "rules": 7
+ },
+ "FiveG.Mac.cfreeCsiRss": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 181,
+  "rules": 6
+ },
+ "FiveG.Mac.cfreeSsbs": {
+  "doc": "Contention-free resources of rach-ConfigDedicated for 4-step RA type are associated with SSBs, or with CSI-RSs; those for 2-step RA type with SSBs.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 179,
+  "rules": 6
+ },
+ "FiveG.Mac.cfreeTwoStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 182,
+  "rules": 30
+ },
+ "FiveG.Mac.cgSdtAnswered": {
+  "doc": "A PDCCH addressed to the C-RNTI came after the initial transmission of the CG-SDT with CCCH message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 35,
+  "rules": 19
+ },
+ "FiveG.Mac.cgSdtExpiry": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 33,
+  "rules": 19
+ },
+ "FiveG.Mac.cgSdtOngoing": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 213,
+  "rules": 33
+ },
+ "FiveG.Mac.cgSdtProcedure": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 30,
+  "rules": 19
+ },
+ "FiveG.Mac.cgSdtTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 372,
+  "rules": 33
+ },
+ "FiveG.Mac.cgType1OfReport": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 23,
+  "rules": 19
+ },
+ "FiveG.Mac.channelsOf": {
+  "doc": "How many of DL-SCH, UL-SCH and RACH a cell has, as the least and the most: on the SpCell one of each, on an SCell one DL-SCH and zero or one UL-SCH and RACH, on an LTM candidate cell zero or one RACH.",
+  "from": [
+   "38.321 4.2.2"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 98,
+  "rules": 0
+ },
+ "FiveG.Mac.choiceOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 108,
+  "rules": 6
+ },
+ "FiveG.Mac.clears": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 319,
+  "rules": 19
+ },
+ "FiveG.Mac.cltmCandidate": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 126,
+  "rules": 0
+ },
+ "FiveG.Mac.cltmReleased": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 262,
+  "rules": 19
+ },
+ "FiveG.Mac.cltmSwitch": {
+  "doc": "A conditional LTM cell switch procedure is triggered for this CLTM candidate cell, or indicated by upper layers. `value`: the TAG of the selected SSB or CSI-RS when the cell has two.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 265,
+  "rules": 0
+ },
+ "FiveG.Mac.cltmTwoTags": {
+  "doc": "The CLTM candidate cell is configured with two TAGs; `tag2` names the TAG with ID tag2-Id.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 143,
+  "rules": 19
+ },
+ "FiveG.Mac.commandDeeds": {
+  "doc": "The deeds asked by a Timing Advance Command for a TAG with NTA maintained: applying it, restarting the positioning SRS timer when that transmission runs, and the cg-SDT-TimeAlignmentTimer during CG-SDT or else the timeAlignmentTimer.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 95,
+  "rules": 19
+ },
+ "FiveG.Mac.commonConfig": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 12,
+  "rules": 1
+ },
+ "FiveG.Mac.completed": {
+  "doc": "A verdict on the procedure: completed, neither successfully nor unsuccessfully (a PDCCH order for an LTM candidate cell).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 7,
+  "rules": 8
+ },
+ "FiveG.Mac.completions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 195,
+  "rules": 2
+ },
+ "FiveG.Mac.configured": {
+  "doc": "RRC configured this parameter, with these values when it has some. `about`: where, such as `BeamFailureRecoveryConfig`, a carrier or a set of Random Access resources; empty when there is only one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 114,
+  "rules": 0
+ },
+ "FiveG.Mac.configuredUplinkGrants": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 22,
+  "rules": 19
+ },
+ "FiveG.Mac.considers": {
+  "doc": "It considers something: a procedure completed, a reception successful, a set of resources not available...",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 293,
+  "rules": 19
+ },
+ "FiveG.Mac.considersExpired": {
+  "doc": "It considers a timer as expired.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 297,
+  "rules": 19
+ },
+ "FiveG.Mac.contentionFree": {
+  "doc": "Contention-free Random Access Resources were explicitly provided for the procedure, here: `byPdcch`, `inLtmSwitch`, `inDedicated`, `inBfrConfig`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 173,
+  "rules": 20
+ },
+ "FiveG.Mac.contentionResolution": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 395,
+  "rules": 33
+ },
+ "FiveG.Mac.contentionResolutionTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 369,
+  "rules": 87
+ },
+ "FiveG.Mac.contextOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 215,
+  "rules": 6
+ },
+ "FiveG.Mac.crEvents": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 96,
+  "rules": 4
+ },
+ "FiveG.Mac.crStarts": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 35,
+  "rules": 7
+ },
+ "FiveG.Mac.csiRs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 380,
+  "rules": 87
+ },
+ "FiveG.Mac.dapsDone": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 20,
+  "rules": 2
+ },
+ "FiveG.Mac.dedicated": {
+  "doc": "RRC explicitly provided this ra-PreambleIndex for this beam: `whereFor` is `forBfr`, `forDedicated` or `forTwoStep`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 14,
+  "rules": 0
+ },
+ "FiveG.Mac.deedsAfter": {
+  "doc": "The deeds that follow under the same cause: done (`true`) or omitted (`false`).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 583,
+  "rules": 62
+ },
+ "FiveG.Mac.delaysTransmission": {
+  "doc": "It delays the next Random Access transmission until a PDCCH order with the same ra-PreambleIndex, mask index and UL/SUL indicator.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 325,
+  "rules": 10
+ },
+ "FiveG.Mac.deliversGrant": {
+  "doc": "It delivers the UL grant and the associated HARQ information to the HARQ entity.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 316,
+  "rules": 6
+ },
+ "FiveG.Mac.deltaOfTable": {
+  "doc": "The value of DELTA_PREAMBLE that clause 7.3 gives for the preamble format and subcarrier spacing, when the course knows it: `known deltaOfTable v`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 9,
+  "rules": 6
+ },
+ "FiveG.Mac.deltaPreamble": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 352,
+  "rules": 6
+ },
+ "FiveG.Mac.didAfter": {
+  "doc": "An act with this verb and name follows under the same cause, done.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 592,
+  "rules": 13
+ },
+ "FiveG.Mac.differentialKoffset": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 34,
+  "rules": 19
+ },
+ "FiveG.Mac.discards": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 288,
+  "rules": 0
+ },
+ "FiveG.Mac.does": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 83,
+  "rules": 0
+ },
+ "FiveG.Mac.doneAfter": {
+  "doc": "Whether a deed that `p` recognizes follows under the same cause: `some true` done, `some false` omitted, `none` not said.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 586,
+  "rules": 57
+ },
+ "FiveG.Mac.eRedCap": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 206,
+  "rules": 20
+ },
+ "FiveG.Mac.enhancedBfrCe": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 14,
+  "rules": 18
+ },
+ "FiveG.Mac.entitiesOf": {
+  "doc": "The entities of a course of events: the nodes said to be MAC entities.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 566,
+  "rules": 87
+ },
+ "FiveG.Mac.expires": {
+  "doc": "A timer expires. `about`: the TAG, the cell or the configuration it belongs to.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 223,
+  "rules": 0
+ },
+ "FiveG.Mac.fact": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 110,
+  "rules": 87
+ },
+ "FiveG.Mac.failureOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 117,
+  "rules": 10
+ },
+ "FiveG.Mac.failures": {
+  "doc": "A response window that ends unanswered, or a contention resolution that fails, or an LBT failure: the situations where the shared course applies.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 142,
+  "rules": 10
+ },
+ "FiveG.Mac.fallbackCourse": {
+  "doc": "A 2-step procedure with a C-RNTI MAC CE answered by a fallbackRAR: the MAC PDU of the MSGA goes to the Msg3 buffer.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 295,
+  "rules": 0
+ },
+ "FiveG.Mac.featureERedCap": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 41,
+  "rules": 12
+ },
+ "FiveG.Mac.featureMsg1": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 45,
+  "rules": 22
+ },
+ "FiveG.Mac.featureMsg3": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 44,
+  "rules": 16
+ },
+ "FiveG.Mac.featureRedCap": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 40,
+  "rules": 16
+ },
+ "FiveG.Mac.featureSdt": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 42,
+  "rules": 16
+ },
+ "FiveG.Mac.featureSlicing": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 43,
+  "rules": 16
+ },
+ "FiveG.Mac.finishesDemultiplexing": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 324,
+  "rules": 16
+ },
+ "FiveG.Mac.firstAfterEnd": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 15,
+  "rules": 1
+ },
+ "FiveG.Mac.firstAfterRepetitions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 17,
+  "rules": 1
+ },
+ "FiveG.Mac.firstRo": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 357,
+  "rules": 9
+ },
+ "FiveG.Mac.fitsAll": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 102,
+  "rules": 6
+ },
+ "FiveG.Mac.flag": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 27,
+  "rules": 0
+ },
+ "FiveG.Mac.flushes": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 299,
+  "rules": 19
+ },
+ "FiveG.Mac.forBeamFailureRecovery": {
+  "doc": "Beam failure recovery of any serving cell.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 158,
+  "rules": 12
+ },
+ "FiveG.Mac.forBfr": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 16,
+  "rules": 6
+ },
+ "FiveG.Mac.forBothBfdSets": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 160,
+  "rules": 22
+ },
+ "FiveG.Mac.forCRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 22,
+  "rules": 1
+ },
+ "FiveG.Mac.forCcch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 168,
+  "rules": 28
+ },
+ "FiveG.Mac.forDapsHandover": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 167,
+  "rules": 2
+ },
+ "FiveG.Mac.forDedicated": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 17,
+  "rules": 6
+ },
+ "FiveG.Mac.forLtmCandidate": {
+  "doc": "A PDCCH order for an LTM candidate cell.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 170,
+  "rules": 21
+ },
+ "FiveG.Mac.forLtmCellSwitch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 166,
+  "rules": 7
+ },
+ "FiveG.Mac.forLtmRecovery": {
+  "doc": "Recovery using an LTM candidate configuration (38.331 5.3.7.3).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 163,
+  "rules": 21
+ },
+ "FiveG.Mac.forMoSdt": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 169,
+  "rules": 6
+ },
+ "FiveG.Mac.forMsgbRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.Mac.forPdcch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 16,
+  "rules": 1
+ },
+ "FiveG.Mac.forRaRnti": {
+  "doc": "What the entity monitors.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 18,
+  "rules": 1
+ },
+ "FiveG.Mac.forReconfigurationWithSync": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 162,
+  "rules": 20
+ },
+ "FiveG.Mac.forRecovery": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 20,
+  "rules": 1
+ },
+ "FiveG.Mac.forScgActivation": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 165,
+  "rules": 7
+ },
+ "FiveG.Mac.forSdtBfr": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 161,
+  "rules": 16
+ },
+ "FiveG.Mac.forSiRequest": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 154,
+  "rules": 64
+ },
+ "FiveG.Mac.forSib1Request": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 155,
+  "rules": 42
+ },
+ "FiveG.Mac.forSpCellBfr": {
+  "doc": "Beam failure recovery of the SpCell. `forBeamFailureRecovery` also holds for it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 156,
+  "rules": 49
+ },
+ "FiveG.Mac.forTwoStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 18,
+  "rules": 6
+ },
+ "FiveG.Mac.fourStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 356,
+  "rules": 9
+ },
+ "FiveG.Mac.fourStepCourse": {
+  "doc": "A contention-based Random Access procedure of 4-step RA type on the PCell, initiated by the MAC entity: one preamble, a Random Access Response, Msg3 and a contention resolution by the C-RNTI.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 9,
+  "rules": 0
+ },
+ "FiveG.Mac.fourStepStart": {
+  "doc": "The beginning of a 4-step procedure on the PCell, up to its first preamble; `tail` follows. `roMax`: preambleTransMaxRO-Type applied, if any.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 57,
+  "rules": 0
+ },
+ "FiveG.Mac.fromMsgABuffer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 303,
+  "rules": 22
+ },
+ "FiveG.Mac.fromMux": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 302,
+  "rules": 18
+ },
+ "FiveG.Mac.fromUpper": {
+  "doc": "Upper layers give an indication or an instruction, such as `startTimer timeAlignmentTimer`, about a TAG when it has one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 255,
+  "rules": 0
+ },
+ "FiveG.Mac.goodChoice": {
+  "doc": "A contention-based selection for 4-step RA type, right in every respect.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 197,
+  "rules": 6
+ },
+ "FiveG.Mac.goodCompletion": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 202,
+  "rules": 2
+ },
+ "FiveG.Mac.goodCr": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 121,
+  "rules": 4
+ },
+ "FiveG.Mac.goodFailure": {
+  "doc": "A Random Access Response window that ends without answer in 4-step RA type, early in the procedure: the counter goes up, the next selection comes after the backoff.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 156,
+  "rules": 10
+ },
+ "FiveG.Mac.goodFourStepInit": {
+  "doc": "A 4-stepRA initialization for SpCell beam failure recovery after a switch from 2-stepRA, without prioritization.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 442,
+  "rules": 2
+ },
+ "FiveG.Mac.goodInitiation": {
+  "doc": "An initiation on the SpCell where everything is said and right: the base of the examples.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 152,
+  "rules": 8
+ },
+ "FiveG.Mac.goodRar": {
+  "doc": "A Random Access Response with a MAC RAR for the contention-based preamble 5, the first of the procedure, and all that follows it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 247,
+  "rules": 12
+ },
+ "FiveG.Mac.goodSetChoice": {
+  "doc": "A selection without contention-free resources nor feature: the set without feature, nothing repeated.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 243,
+  "rules": 5
+ },
+ "FiveG.Mac.goodTa": {
+  "doc": "A situation of a kind where the entity did what is asked.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 181,
+  "rules": 19
+ },
+ "FiveG.Mac.goodTransmission": {
+  "doc": "A second preamble transmission on the same SSB, right in every respect.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 138,
+  "rules": 6
+ },
+ "FiveG.Mac.goodTwoStepInit": {
+  "doc": "A 2-stepRA initialization for SpCell beam failure recovery, with the prioritization of beamFailureRecoveryConfig and msgA-TransMax in the common configuration.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 438,
+  "rules": 5
+ },
+ "FiveG.Mac.goodWindow": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 84,
+  "rules": 1
+ },
+ "FiveG.Mac.grantsOfTag": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 25,
+  "rules": 19
+ },
+ "FiveG.Mac.groupA": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 23,
+  "rules": 6
+ },
+ "FiveG.Mac.groupB": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 24,
+  "rules": 6
+ },
+ "FiveG.Mac.groupBConfigured": {
+  "doc": "Group B is configured: `configured groupBConfigured`, and for 2-step RA type `configured groupBConfigured2`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 28,
+  "rules": 6
+ },
+ "FiveG.Mac.groupBConfigured2": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 30,
+  "rules": 6
+ },
+ "FiveG.Mac.groupBy": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 97,
+  "rules": 6
+ },
+ "FiveG.Mac.happens": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 82,
+  "rules": 0
+ },
+ "FiveG.Mac.highestRepetition": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 145,
+  "rules": 1
+ },
+ "FiveG.Mac.holds": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 85,
+  "rules": 0
+ },
+ "FiveG.Mac.ignores": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 318,
+  "rules": 19
+ },
+ "FiveG.Mac.inBfrConfig": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 178,
+  "rules": 6
+ },
+ "FiveG.Mac.inDedicated": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 177,
+  "rules": 14
+ },
+ "FiveG.Mac.inLtmSwitch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 176,
+  "rules": 20
+ },
+ "FiveG.Mac.inTag": {
+  "doc": "The cell belongs to this TAG. A cell configured with two TAGs belongs to two.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 135,
+  "rules": 0
+ },
+ "FiveG.Mac.indicates": {
+  "doc": "It indicates something to someone: `upper`, `lower`, `mux` (the Multiplexing and assembly entity, for the next uplink transmission), `rrc` (a notification to release something).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 308,
+  "rules": 19
+ },
+ "FiveG.Mac.initiates": {
+  "doc": "It initiates a Random Access procedure on this cell, or for this LTM candidate cell.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 277,
+  "rules": 19
+ },
+ "FiveG.Mac.initiationOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 132,
+  "rules": 15
+ },
+ "FiveG.Mac.instructs": {
+  "doc": "It instructs the physical layer.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 306,
+  "rules": 0
+ },
+ "FiveG.Mac.int4": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 78,
+  "rules": 0
+ },
+ "FiveG.Mac.invalidOccasion": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 37,
+  "rules": 1
+ },
+ "FiveG.Mac.isControl": {
+  "doc": "What a logical channel carries (Table 4.5.3-1): control or traffic. `none` for a channel that 38.321 does not name.",
+  "from": [
+   "38.321 4.5.3"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 70,
+  "rules": 0
+ },
+ "FiveG.Mac.isOutput": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 85,
+  "rules": 19
+ },
+ "FiveG.Mac.keepsOngoing": {
+  "doc": "It keeps the ongoing procedure and does not initialize another one for the trigger.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 279,
+  "rules": 0
+ },
+ "FiveG.Mac.known": {
+  "doc": "A value that the entity knows from below, or from another specification: the RSRP of the downlink pathloss reference, a pathloss, PCMAX,f,c of a carrier, a size.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 116,
+  "rules": 0
+ },
+ "FiveG.Mac.largeBandwidth": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 229,
+  "rules": 4
+ },
+ "FiveG.Mac.lbtFailure": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 228,
+  "rules": 87
+ },
+ "FiveG.Mac.look": {
+  "doc": "The same for every entity. All watches of NR MAC are written with it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 577,
+  "rules": 87
+ },
+ "FiveG.Mac.lostBySatellite": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 273,
+  "rules": 87
+ },
+ "FiveG.Mac.lower": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 311,
+  "rules": 31
+ },
+ "FiveG.Mac.ltmCandidate": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 125,
+  "rules": 8
+ },
+ "FiveG.Mac.ltmCandidateTa": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 253,
+  "rules": 19
+ },
+ "FiveG.Mac.ltmDone": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 21,
+  "rules": 2
+ },
+ "FiveG.Mac.ltmOrderCourse": {
+  "doc": "A PDCCH order for an LTM candidate cell: one preamble, without RA-RNTI, and the procedure is completed.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 180,
+  "rules": 0
+ },
+ "FiveG.Mac.ltmSwitch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 252,
+  "rules": 19
+ },
+ "FiveG.Mac.ltmTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 375,
+  "rules": 19
+ },
+ "FiveG.Mac.ltmTimerTag2": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 376,
+  "rules": 19
+ },
+ "FiveG.Mac.macEntity": {
+  "doc": "The node is a MAC entity of a UE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 111,
+  "rules": 87
+ },
+ "FiveG.Mac.maintainsNta": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 320,
+  "rules": 19
+ },
+ "FiveG.Mac.mappable": {
+  "doc": "The transport channels on which a logical channel can be mapped (Tables 4.5.4.2-1, 4.5.4.3-1 and 4.5.4.4-1). No logical channel is mapped on RACH.",
+  "from": [
+   "38.321 4.5.4.1",
+   "38.321 4.5.4.2",
+   "38.321 4.5.4.3",
+   "38.321 4.5.4.4"
+  ],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Structure.lean",
+  "line": 77,
+  "rules": 0
+ },
+ "FiveG.Mac.mayStopForTiming": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 217,
+  "rules": 0
+ },
+ "FiveG.Mac.measured": {
+  "doc": "The entity measured this SS-RSRP (for an SSB) or CSI-RSRP (for a CSI-RS), the latest unfiltered L1-RSRP, in hundredths of dBm.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 12,
+  "rules": 0
+ },
+ "FiveG.Mac.measuredTa": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 11,
+  "rules": 19
+ },
+ "FiveG.Mac.monitors": {
+  "doc": "It monitors the PDCCH: `name` says for what.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 314,
+  "rules": 0
+ },
+ "FiveG.Mac.msg3": {
+  "doc": "Msg3 as the entity transmits it: `transmits msg3 cell`, for an initial transmission or a HARQ retransmission.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 7,
+  "rules": 1
+ },
+ "FiveG.Mac.msg3Buffer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 360,
+  "rules": 36
+ },
+ "FiveG.Mac.msg3Harq": {
+  "doc": "The HARQ buffer used for the MAC PDU of the Msg3 buffer, or of the MSGA buffer; all HARQ buffers, of all serving cells or of one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 362,
+  "rules": 12
+ },
+ "FiveG.Mac.msgABuffer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 361,
+  "rules": 14
+ },
+ "FiveG.Mac.msgAHarq": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 364,
+  "rules": 12
+ },
+ "FiveG.Mac.msgARampingStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 348,
+  "rules": 7
+ },
+ "FiveG.Mac.msgASizeOfB": {
+  "doc": "The transport block size of the MSGA payload configured in rach-ConfigDedicated is that of group B.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 31,
+  "rules": 6
+ },
+ "FiveG.Mac.msgATx": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 387,
+  "rules": 2
+ },
+ "FiveG.Mac.msgBResponseWindow": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 368,
+  "rules": 23
+ },
+ "FiveG.Mac.msgbRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 237,
+  "rules": 12
+ },
+ "FiveG.Mac.mux": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 312,
+  "rules": 23
+ },
+ "FiveG.Mac.nonTerrestrial": {
+  "doc": "The cell belongs to a non-terrestrial network.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 127,
+  "rules": 6
+ },
+ "FiveG.Mac.notSuccessful": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 399,
+  "rules": 26
+ },
+ "FiveG.Mac.notified": {
+  "doc": "Lower layers notify something: `suspendRamping`, `lbtFailure` (for the last transmission of a preamble or of an MSGA preamble), `largeBandwidth` (an eRedCap UE cannot receive the PDSCH that the PDCCH schedules).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 225,
+  "rules": 14
+ },
+ "FiveG.Mac.nta": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 354,
+  "rules": 87
+ },
+ "FiveG.Mac.ntaMaintained": {
+  "doc": "An NTA is maintained with the TAG.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 141,
+  "rules": 19
+ },
+ "FiveG.Mac.nul": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 133,
+  "rules": 30
+ },
+ "FiveG.Mac.numberAfter": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 590,
+  "rules": 47
+ },
+ "FiveG.Mac.occasion": {
+  "doc": "A PRACH occasion as the entity selects it: `selects prachOccasion \"\" (occasion b i ro rep)`, for the SSB (`b` 0) or the CSI-RS (`b` 1) of index `i`, of RO type `ro` (1 or 2), a set of `rep` occasions for Msg1 repetition (1 when none).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 33,
+  "rules": 6
+ },
+ "FiveG.Mac.occasionAt": {
+  "doc": "The PRACH occasion selected, with its place for the RNTIs: `occasionAt b i ro rep s t f` adds to `occasion` the first OFDM symbol, the first slot in the system frame and the frequency index of the occasion (of the last valid one of a set for Msg1 repetition).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 19,
+  "rules": 0
+ },
+ "FiveG.Mac.occasionTypeSbfd": {
+  "doc": "Facts that only the initialization uses.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 19,
+  "rules": 8
+ },
+ "FiveG.Mac.omits": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 84,
+  "rules": 0
+ },
+ "FiveG.Mac.ongoingVerdict": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 32,
+  "rules": 19
+ },
+ "FiveG.Mac.orderCourse": {
+  "doc": "A PDCCH order on an SCell with ra-PreambleIndex 9 and SSB 1; the Random Access Response completes the procedure, and its Timing Advance Command is applied for the TAG of the SCell.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 142,
+  "rules": 0
+ },
+ "FiveG.Mac.orderSays": {
+  "doc": "What the PDCCH order of the procedure says: `ra-PreambleIndex`, `SSB`, `PRACH mask index`, `UL/SUL indicator` (0 NUL, 1 SUL), `RACH occasion indicator`, `PRACH association indicator`, and for an LTM candidate cell `initial transmission` (1 initial, 0 re-transmission). Each is `orderSays field n`. The cell of the order is the `about` of `initiates`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 197,
+  "rules": 0
+ },
+ "FiveG.Mac.pcmax": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 343,
+  "rules": 14
+ },
+ "FiveG.Mac.pdcch": {
+  "doc": "A PDCCH transmission is received, addressed to this RNTI (`cRnti`, `raRnti`, `msgbRnti`, `tcRnti`), on this cell. `space`: `recoverySpace` when it is on the search space of recoverySearchSpaceId. What it carries, as numbers: 1 if it has a UL grant for a new transmission, 1 if it is a downlink assignment that is valid and whose TB is decoded, 1 if it has a UL grant for a Msg3 retransmission.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 231,
+  "rules": 0
+ },
+ "FiveG.Mac.performs": {
+  "doc": "It performs a procedure that another clause describes, named by its clause: `performs \"5.1.2\"`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 304,
+  "rules": 0
+ },
+ "FiveG.Mac.plainSet": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 239,
+  "rules": 6
+ },
+ "FiveG.Mac.posSrsAreaTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 374,
+  "rules": 21
+ },
+ "FiveG.Mac.posSrsOngoing": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 214,
+  "rules": 21
+ },
+ "FiveG.Mac.posSrsTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 373,
+  "rules": 21
+ },
+ "FiveG.Mac.posSrsTimerOf": {
+  "doc": "The timer that a Timing Advance Command restarts when positioning SRS runs in RRC_INACTIVE: inactivePosSRS-ValidityAreaTAT with an SRS positioning validity area, inactivePosSRS-TimeAlignmentTimer otherwise.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 91,
+  "rules": 19
+ },
+ "FiveG.Mac.powerAndRamping": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 26,
+  "rules": 12
+ },
+ "FiveG.Mac.powerOffset2Step": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 347,
+  "rules": 33
+ },
+ "FiveG.Mac.powerOffsetRoType": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 350,
+  "rules": 36
+ },
+ "FiveG.Mac.prachOccasion": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 383,
+  "rules": 12
+ },
+ "FiveG.Mac.preambleBackoff": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 342,
+  "rules": 30
+ },
+ "FiveG.Mac.preambleGroup": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 382,
+  "rules": 87
+ },
+ "FiveG.Mac.preambleIndex": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 337,
+  "rules": 87
+ },
+ "FiveG.Mac.preambleTransmissionCounter": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 338,
+  "rules": 24
+ },
+ "FiveG.Mac.preambleTx": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 386,
+  "rules": 2
+ },
+ "FiveG.Mac.preamblesOf": {
+  "doc": "The preambles among which the entity draws for a beam: `pool` is the group (`groupA`, `groupB`), with `twoStepPool` before it for 2-step RA type, or `siPool`, `sib1Pool`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 21,
+  "rules": 0
+ },
+ "FiveG.Mac.previousRoTypeStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 351,
+  "rules": 10
+ },
+ "FiveG.Mac.prioritization": {
+  "doc": "The facts that say a prioritization: `kind` is `ra-Prioritization`, `ra-PrioritizationForSlicing` or `ra-PrioritizationForAccessIdentity`, and `where_` is `beamFailureRecoveryConfig`, `rach-ConfigDedicated`, `NSAG-ID n` or empty.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 331,
+  "rules": 0
+ },
+ "FiveG.Mac.prioritizationName": {
+  "doc": "The names of the prioritizations, for 2-step and for 4-step RA type: of beamFailureRecoveryConfig or rach-ConfigDedicated, for slicing, for Access Identity.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 329,
+  "rules": 7
+ },
+ "FiveG.Mac.prioritize": {
+  "doc": "5.1.1d, with the features not yet considered, the most prioritized first (a lower value of featurePriorities is a higher priority). The sets allowed; `none` when the text gives no answer.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 150,
+  "rules": 1
+ },
+ "FiveG.Mac.processes": {
+  "doc": "The entity processes a Timing Advance Command as clause 5.2 says: `processes tac`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 33,
+  "rules": 0
+ },
+ "FiveG.Mac.providedAccessIdentity": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 209,
+  "rules": 0
+ },
+ "FiveG.Mac.providedNsag": {
+  "doc": "Upper layers provided this NSAG-ID, this Access Identity.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 207,
+  "rules": 0
+ },
+ "FiveG.Mac.ptag": {
+  "doc": "The TAG is a PTAG, the TAG of the SpCell; otherwise an STAG.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 137,
+  "rules": 33
+ },
+ "FiveG.Mac.ptagOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 93,
+  "rules": 19
+ },
+ "FiveG.Mac.pucch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 389,
+  "rules": 2
+ },
+ "FiveG.Mac.pusch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 388,
+  "rules": 12
+ },
+ "FiveG.Mac.qcl": {
+  "doc": "The SSB quasi-colocated with a CSI-RS, in candidateBeamRSList.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 19,
+  "rules": 0
+ },
+ "FiveG.Mac.raFor": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 150,
+  "rules": 81
+ },
+ "FiveG.Mac.raProblem": {
+  "doc": "The thing that the entity says of a Random Access problem: `indicates upper raProblem`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Failure.lean",
+  "line": 18,
+  "rules": 10
+ },
+ "FiveG.Mac.raProcedure": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 393,
+  "rules": 87
+ },
+ "FiveG.Mac.raResponseWindow": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 367,
+  "rules": 23
+ },
+ "FiveG.Mac.raRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 236,
+  "rules": 12
+ },
+ "FiveG.Mac.raRntiOf": {
+  "doc": "RA-RNTI, and with `msgB` MSGB-RNTI, of an occasion on a carrier (0 for NUL, 1 for SUL).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 22,
+  "rules": 1
+ },
+ "FiveG.Mac.raSet": {
+  "doc": "The fact that the BWP selected has this set.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 29,
+  "rules": 0
+ },
+ "FiveG.Mac.raTriggered": {
+  "doc": "A Random Access procedure is triggered, for what the facts `raFor` say.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 221,
+  "rules": 1
+ },
+ "FiveG.Mac.raType": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 346,
+  "rules": 31
+ },
+ "FiveG.Mac.rachBasedCltm": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 29,
+  "rules": 19
+ },
+ "FiveG.Mac.rachLessCltmOngoing": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 216,
+  "rules": 19
+ },
+ "FiveG.Mac.rachLessHo": {
+  "doc": "The entity is configured with rach-LessHO, with this targetNTA.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 263,
+  "rules": 0
+ },
+ "FiveG.Mac.rampingCounter": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 339,
+  "rules": 87
+ },
+ "FiveG.Mac.rampingStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 340,
+  "rules": 35
+ },
+ "FiveG.Mac.rarReception": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 394,
+  "rules": 87
+ },
+ "FiveG.Mac.readInts": {
+  "doc": "`fuel` is any number not below the number of octets.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 95,
+  "rules": 87
+ },
+ "FiveG.Mac.readText": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 92,
+  "rules": 87
+ },
+ "FiveG.Mac.receivesCe": {
+  "doc": "A MAC CE received in a MAC PDU, with its values: `taCommand` (TAC, about the TAG), `ltmSwitch` (its Timing Advance Command; 4095 is FFF), `ltmCandidateTa` (TA, about the cell, value the TAG).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 249,
+  "rules": 0
+ },
+ "FiveG.Mac.receivesPdu": {
+  "doc": "A Random Access Response, an MSGB or a MAC PDU received after a PDCCH, as a list of MAC subPDUs. Each subPDU is four numbers: its kind, and three values. * `0, BI, 0, 0`: Backoff Indicator. `1, RAPID, 0, 0`: RAPID only. `2, RAPID, TEMPORARY_C-RNTI, TAC`: a MAC RAR. * `3, RAPID, TEMPORARY_C-RNTI, TAC`: a fallbackRAR. `4, identity, C-RNTI, TAC`: a successRAR, with its UE Contention Resolution Identity. * `5, identity, 0, 0`: a UE Contention Resolution Identity MAC CE. `6, TAC, PTAG, 0`: an Absolute Timing Advance Command MAC CE. `tag`: the TAG that a RAR or an MSGB indicates for its Timing Advance Command, when the cell has two TAGs. The identities and the CCCH SDUs (`ccchSdu`) are compared as numbers: any numbering of the CCCH SDUs will do.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 241,
+  "rules": 0
+ },
+ "FiveG.Mac.receptionOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 203,
+  "rules": 12
+ },
+ "FiveG.Mac.receptions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 231,
+  "rules": 12
+ },
+ "FiveG.Mac.recoveryCourse": {
+  "doc": "SpCell beam failure recovery with a contention-free preamble: a PDCCH on recoverySearchSpaceId for the C-RNTI ends it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 161,
+  "rules": 0
+ },
+ "FiveG.Mac.recoverySpace": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 239,
+  "rules": 12
+ },
+ "FiveG.Mac.redCap": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 205,
+  "rules": 16
+ },
+ "FiveG.Mac.redCapSet": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 240,
+  "rules": 3
+ },
+ "FiveG.Mac.releasePosSrs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 18,
+  "rules": 19
+ },
+ "FiveG.Mac.releasePucch": {
+  "doc": "What the entity asks RRC, as `indicates rrc what cells`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 15,
+  "rules": 19
+ },
+ "FiveG.Mac.releaseSrs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 17,
+  "rules": 19
+ },
+ "FiveG.Mac.releasesTa": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 329,
+  "rules": 19
+ },
+ "FiveG.Mac.remaining": {
+  "doc": "A timer started with the length of the remaining time of the ltm-TimeAlignmentTimer: `starts timeAlignmentTimer tag remaining`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 13,
+  "rules": 19
+ },
+ "FiveG.Mac.repSet": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 241,
+  "rules": 2
+ },
+ "FiveG.Mac.repetitionCourse": {
+  "doc": "Sets with Msg1 repetition 4 and 8: the RSRP gives number 4, the set with 4 is selected; an SI request would meet the criteria with 4; after a window without answer, at preambleTransMax-Msg1-Repetition + 1, the set with 8.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 195,
+  "rules": 0
+ },
+ "FiveG.Mac.repetitionTypeA": {
+  "doc": "The Msg3 transmission is scheduled with PUSCH repetition Type A.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Resolution.lean",
+  "line": 9,
+  "rules": 1
+ },
+ "FiveG.Mac.reportGrantAlone": {
+  "doc": "A CSI-ReportConfig for mode-B UE-initiated reporting of this SCell had its PUCCH resource released and indicates a configured grant Type 1 that no other one indicates.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 37,
+  "rules": 19
+ },
+ "FiveG.Mac.reportIndication": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 391,
+  "rules": 2
+ },
+ "FiveG.Mac.resourceChoices": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 192,
+  "rules": 6
+ },
+ "FiveG.Mac.resourceSet": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 381,
+  "rules": 24
+ },
+ "FiveG.Mac.resourcesFor": {
+  "doc": "The RA types for which the BWP selected has resources, within the set of Random Access resources selected: `twoStep`, `fourStep`, one fact for each.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 24,
+  "rules": 8
+ },
+ "FiveG.Mac.retriggers": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 276,
+  "rules": 1
+ },
+ "FiveG.Mac.roFieldSet": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 21,
+  "rules": 8
+ },
+ "FiveG.Mac.roType": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 349,
+  "rules": 30
+ },
+ "FiveG.Mac.rrc": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 313,
+  "rules": 19
+ },
+ "FiveG.Mac.sCell": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 124,
+  "rules": 49
+ },
+ "FiveG.Mac.saidAfter": {
+  "doc": "The same, done or omitted.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 594,
+  "rules": 50
+ },
+ "FiveG.Mac.sameCause": {
+  "doc": "The steps that follow under the same cause.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 580,
+  "rules": 83
+ },
+ "FiveG.Mac.sameProcedure": {
+  "doc": "It considers this Random Access procedure the same as the ongoing one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 332,
+  "rules": 0
+ },
+ "FiveG.Mac.say": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 81,
+  "rules": 0
+ },
+ "FiveG.Mac.sbfdDual": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 23,
+  "rules": 8
+ },
+ "FiveG.Mac.sbfdGrant": {
+  "doc": "The UL grant of the RAR puts the PUSCH in SBFD symbols.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 29,
+  "rules": 12
+ },
+ "FiveG.Mac.sbfdSingle": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 22,
+  "rules": 8
+ },
+ "FiveG.Mac.scalingFactorBi": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 344,
+  "rules": 19
+ },
+ "FiveG.Mac.scan": {
+  "doc": "The situations that `f` finds in each step, knowing the steps after it, with the number of the event.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 570,
+  "rules": 87
+ },
+ "FiveG.Mac.secondRo": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 358,
+  "rules": 24
+ },
+ "FiveG.Mac.selects": {
+  "doc": "It selects something: `carrier`, `ssb` or `csiRs` with its index, `resourceSet` with the name of the set, `preambleGroup`, `prachOccasion` with the name of the occasion, `backoffTime` in ms.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 289,
+  "rules": 6
+ },
+ "FiveG.Mac.sendsHarqFeedback": {
+  "doc": "It sends HARQ feedback for what it just received.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 330,
+  "rules": 12
+ },
+ "FiveG.Mac.setAfter": {
+  "doc": "The first value that a deed `sets` gives to a variable under the same cause.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 588,
+  "rules": 47
+ },
+ "FiveG.Mac.setChoices": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 230,
+  "rules": 5
+ },
+ "FiveG.Mac.setParameters": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 302,
+  "rules": 1
+ },
+ "FiveG.Mac.sets": {
+  "doc": "It gives a variable this value.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 281,
+  "rules": 19
+ },
+ "FiveG.Mac.setsIndex": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 287,
+  "rules": 0
+ },
+ "FiveG.Mac.setsTo": {
+  "doc": "It gives an enumerated variable this value: `setsTo raType twoStep`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 283,
+  "rules": 0
+ },
+ "FiveG.Mac.settles": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 87,
+  "rules": 0
+ },
+ "FiveG.Mac.siAck": {
+  "doc": "What the entity tells upper and lower layers.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 23,
+  "rules": 16
+ },
+ "FiveG.Mac.siPool": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 26,
+  "rules": 6
+ },
+ "FiveG.Mac.siRepetitionResources": {
+  "doc": "Random Access Resources associated with Msg1 repetition for SI request, with a Msg1 repetition number, were provided.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 188,
+  "rules": 6
+ },
+ "FiveG.Mac.siRepetitions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 366,
+  "rules": 1
+ },
+ "FiveG.Mac.siRequestCourse": {
+  "doc": "An SI request answered by a RAPID-only subPDU.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 280,
+  "rules": 0
+ },
+ "FiveG.Mac.siResources": {
+  "doc": "Random Access Resources for SI request, or for SIB1 request, were provided by RRC.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 185,
+  "rules": 30
+ },
+ "FiveG.Mac.sib1Ack": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 25,
+  "rules": 12
+ },
+ "FiveG.Mac.sib1Config": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 13,
+  "rules": 1
+ },
+ "FiveG.Mac.sib1Pool": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 27,
+  "rules": 6
+ },
+ "FiveG.Mac.sib1Resources": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 187,
+  "rules": 14
+ },
+ "FiveG.Mac.signalledCarrier": {
+  "doc": "The carrier to use was explicitly signalled; `value`: which.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 194,
+  "rules": 0
+ },
+ "FiveG.Mac.spCell": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 123,
+  "rules": 39
+ },
+ "FiveG.Mac.spCsiOfTag": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 26,
+  "rules": 19
+ },
+ "FiveG.Mac.spCsiPusch": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 21,
+  "rules": 19
+ },
+ "FiveG.Mac.srs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 390,
+  "rules": 0
+ },
+ "FiveG.Mac.srsValidityArea": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 215,
+  "rules": 19
+ },
+ "FiveG.Mac.ssb": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 379,
+  "rules": 87
+ },
+ "FiveG.Mac.ssbChoice": {
+  "doc": "Above the threshold, or any SSB when none is.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 89,
+  "rules": 6
+ },
+ "FiveG.Mac.startTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 257,
+  "rules": 19
+ },
+ "FiveG.Mac.starts": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 295,
+  "rules": 19
+ },
+ "FiveG.Mac.stepsFrom": {
+  "doc": "The steps of one entity, after its fact `macEntity`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 554,
+  "rules": 87
+ },
+ "FiveG.Mac.stopTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 258,
+  "rules": 19
+ },
+ "FiveG.Mac.stops": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 296,
+  "rules": 19
+ },
+ "FiveG.Mac.stopsForTiming": {
+  "doc": "The entity stops uplink transmissions of a cell, or of the STAG of a cell with two TAGs, because the maximum uplink transmission timing difference is exceeded.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 267,
+  "rules": 0
+ },
+ "FiveG.Mac.storedTa": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 12,
+  "rules": 19
+ },
+ "FiveG.Mac.stores": {
+  "doc": "It stores a MAC PDU in a buffer; `value`: where it comes from, `fromMux` or `fromMsgABuffer`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 300,
+  "rules": 0
+ },
+ "FiveG.Mac.storesTa": {
+  "doc": "It stores a TA value for a CLTM candidate cell (`value`: the TAG, if two), or releases the stored one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 327,
+  "rules": 19
+ },
+ "FiveG.Mac.story": {
+  "doc": "Several things said of one entity in a row, numbered from `first`. The time is the number.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 89,
+  "rules": 0
+ },
+ "FiveG.Mac.subPdus": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 39,
+  "rules": 35
+ },
+ "FiveG.Mac.successRarCourse": {
+  "doc": "A 2-step procedure for the CCCH logical channel: the MSGB brings a successRAR for its CCCH SDU.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 103,
+  "rules": 0
+ },
+ "FiveG.Mac.successRarFields": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 28,
+  "rules": 12
+ },
+ "FiveG.Mac.successful": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 398,
+  "rules": 87
+ },
+ "FiveG.Mac.successfully": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 396,
+  "rules": 87
+ },
+ "FiveG.Mac.sul": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 134,
+  "rules": 14
+ },
+ "FiveG.Mac.suspendRamping": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 227,
+  "rules": 87
+ },
+ "FiveG.Mac.switchCourse": {
+  "doc": "A 2-step procedure with lbt-FailureRecoveryConfig and msgA-TransMax 1: an LBT failure, a second MSGA, then an MSGB window without answer and the switch to 4-step RA type.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 127,
+  "rules": 0
+ },
+ "FiveG.Mac.syncLost": {
+  "doc": "What the entity remembers of the indications of upper layers about UL synchronization: lost on a Serving Cell, and lost by a satellite switch with re-synchronization.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 271,
+  "rules": 87
+ },
+ "FiveG.Mac.taCase": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 87,
+  "rules": 19
+ },
+ "FiveG.Mac.taCases": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 99,
+  "rules": 21
+ },
+ "FiveG.Mac.taCommand": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 251,
+  "rules": 19
+ },
+ "FiveG.Mac.taMeasured": {
+  "doc": "The entity measured the Timing Advance (38.321 5.18.35). A fact.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 269,
+  "rules": 19
+ },
+ "FiveG.Mac.targetPower": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 341,
+  "rules": 6
+ },
+ "FiveG.Mac.tcRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 238,
+  "rules": 87
+ },
+ "FiveG.Mac.temporaryCRnti": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 345,
+  "rules": 16
+ },
+ "FiveG.Mac.terminated": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 31,
+  "rules": 19
+ },
+ "FiveG.Mac.text": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 77,
+  "rules": 0
+ },
+ "FiveG.Mac.thresholdsOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Sets.lean",
+  "line": 213,
+  "rules": 7
+ },
+ "FiveG.Mac.timeAlignmentTimer": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 371,
+  "rules": 87
+ },
+ "FiveG.Mac.transmissionOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 109,
+  "rules": 6
+ },
+ "FiveG.Mac.transmissions": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 133,
+  "rules": 6
+ },
+ "FiveG.Mac.transmitMsgA": {
+  "doc": "The instruction to transmit an MSGA: RA-RNTI, MSGB-RNTI, PREAMBLE_INDEX, PREAMBLE_RECEIVED_TARGET_POWER, msgA-PreambleReceivedTargetPower, the power ramping applied, and 1 if the PUSCH resource is used.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 533,
+  "rules": 0
+ },
+ "FiveG.Mac.transmitMsgAName": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 402,
+  "rules": 87
+ },
+ "FiveG.Mac.transmitPreamble": {
+  "doc": "The instruction to transmit a Random Access Preamble: on this PRACH occasion, with RA-RNTI (−1 when there is none), PREAMBLE_INDEX and PREAMBLE_RECEIVED_TARGET_POWER.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 531,
+  "rules": 0
+ },
+ "FiveG.Mac.transmitPreambleName": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 401,
+  "rules": 87
+ },
+ "FiveG.Mac.transmits": {
+  "doc": "It performs an uplink transmission: `name` says what (`preambleTx`, `msgATx`, `pusch`, `pucch`, `srs`, `reportIndication`), `about` on which cell; `value` names the TAG of the TCI state used, if any.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 321,
+  "rules": 0
+ },
+ "FiveG.Mac.twoBfdSets": {
+  "doc": "At least one Serving Cell of the entity is configured with two BFD-RS sets.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Transmission.lean",
+  "line": 15,
+  "rules": 18
+ },
+ "FiveG.Mac.twoPtags": {
+  "doc": "The SpCell is configured with two PTAGs.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 139,
+  "rules": 19
+ },
+ "FiveG.Mac.twoStep": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 355,
+  "rules": 31
+ },
+ "FiveG.Mac.twoStepPool": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 25,
+  "rules": 6
+ },
+ "FiveG.Mac.twoStepStart": {
+  "doc": "The beginning of a 2-step procedure on the PCell up to its first MSGA. `ccch`: for the CCCH logical channel, else with a C-RNTI MAC CE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 88,
+  "rules": 0
+ },
+ "FiveG.Mac.twoTagCourse": {
+  "doc": "A Random Access Response for a PCell with two TAGs, after a contention-based preamble, starts the timer of the second TAG; contention resolution then fails and the timer stops.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 229,
+  "rules": 0
+ },
+ "FiveG.Mac.typeInits": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Initialization.lean",
+  "line": 418,
+  "rules": 7
+ },
+ "FiveG.Mac.ulGrant": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 27,
+  "rules": 12
+ },
+ "FiveG.Mac.ulSync": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 259,
+  "rules": 87
+ },
+ "FiveG.Mac.ulSyncLoss": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 260,
+  "rules": 87
+ },
+ "FiveG.Mac.ulSyncLossSatellite": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 261,
+  "rules": 87
+ },
+ "FiveG.Mac.unsuccessfully": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 397,
+  "rules": 87
+ },
+ "FiveG.Mac.uplinks": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Alignment.lean",
+  "line": 451,
+  "rules": 2
+ },
+ "FiveG.Mac.upper": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 310,
+  "rules": 37
+ },
+ "FiveG.Mac.validOccasion": {
+  "doc": "The PUSCH occasion of the MSGA as the entity selects it: `selects pusch validOccasion` when the preamble and PRACH occasion map to a valid PUSCH occasion, `invalidOccasion` when not.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Selection.lean",
+  "line": 35,
+  "rules": 7
+ },
+ "FiveG.Mac.windowAt": {
+  "doc": "Where a response window starts, as `starts window \"\" (windowAt config reference)`: the configuration it comes from, and the PDCCH occasion; msgB-ResponseWindow has only the occasion.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 9,
+  "rules": 1
+ },
+ "FiveG.Mac.windowFailureCourse": {
+  "doc": "Two Random Access Response windows end unanswered, with preambleTransMax 2 and preambleTransMaxRO-Type 1: the RO type changes after the first, a Random Access problem is indicated after the second; then another procedure is triggered and the entity keeps the ongoing one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Subjects.lean",
+  "line": 70,
+  "rules": 0
+ },
+ "FiveG.Mac.windowStarts": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Response.lean",
+  "line": 73,
+  "rules": 1
+ },
+ "FiveG.Mac.withPusch": {
+  "doc": "pusch-Config is configured for this carrier of the cell (`nul` or `sul`).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 131,
+  "rules": 22
+ },
+ "FiveG.Mac.withSul": {
+  "doc": "The cell is configured with supplementary uplink.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 129,
+  "rules": 8
+ },
+ "FiveG.Mac.wordAfter": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Mac/Events.lean",
+  "line": 591,
+  "rules": 18
+ },
  "FiveG.Nas.Access": {
   "doc": "The access of a UE to the 5GS: 3GPP access, or non-3GPP access. Wireline access counts as non-3GPP access.",
   "from": [
@@ -7112,7 +11912,7 @@
   "type": true,
   "file": "FiveG/Nas/Events.lean",
   "line": 95,
-  "rules": 2963
+  "rules": 3050
  },
  "FiveG.Nas.Saying.all": {
   "doc": "",
@@ -7121,7 +11921,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 106,
-  "rules": 2963
+  "rules": 3050
  },
  "FiveG.Nas.SentByNetwork": {
   "doc": "A DEREGISTRATION REQUEST that the network sends. `way`: the access over which it goes. `accesses`: its access type. `cause`: its 5GMM cause. `extended`: the S-NSSAIs of its Extended rejected NSSAI.",
@@ -53488,7 +58288,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 1039,
-  "rules": 3
+  "rules": 90
  },
  "FiveG.Nas.suciAsNai": {
   "doc": "",
@@ -59167,7 +63967,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 2363,
-  "rules": 1
+  "rules": 38
  },
  "FiveG.Nas.upuAckAsked": {
   "doc": "The UE parameters update header of a DL payload: ACK bit set; REG bit set.",
@@ -61255,7 +66055,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 113,
-  "rules": 2963
+  "rules": 3050
  },
  "FiveG.Nas.wrapsWithNullIntegrityCases": {
   "doc": "",
@@ -96052,7 +100852,7 @@
   "type": false,
   "file": "FiveG/NrIdle/Events.lean",
   "line": 1186,
-  "rules": 1
+  "rules": 7
  },
  "FiveG.NrIdle.inSidelinkCoverage": {
   "doc": "",
@@ -107089,7 +111889,7 @@
   "type": true,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 44,
-  "rules": 5319
+  "rules": 5406
  },
  "FiveG.NrRlc.Outgoing": {
   "doc": "The SDUs of an entity, each at a place, in the order in which it got them. `end_`: the next place. `ids`: the place of each SDU by its number in the course. `sns`: the places by SN, for the SNs that are fixed. `unsent`, `again`, `awaiting`: the places of the SDUs of which something was never submitted, of those with something to submit again, of those not positively acknowledged. `sentEnd`: after the last place of which something was submitted. `turned`: TX_Next or TX_Next_Ack was said to have a value that does not follow from the SDUs, so that their SNs may not be in order: then nothing may be left out because of its place. `fixedEnd`: after the last place of which the SN is fixed.",

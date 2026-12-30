@@ -12563,6 +12563,197 @@
   "why": "8.1 adds 'if SIB12 is available' only to the SL DRX sentence, after the SL-PreconfigurationNR alternative."
  },
  {
+  "id": "38.321/1",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.1.1b"
+  ],
+  "problem": "In the selection by features, the last branch explains itself as the case of sets that indicate only part of the features, but it is also reached when several sets indicate all features and Msg1 repetition does not apply.",
+  "quotes": [
+   [
+    "38.321 5.1.1b",
+    "there are one or more sets of Random Access resources available that are configured"
+   ]
+  ],
+  "reading": "The rule applies feature prioritization (5.1.1d) in that case too.",
+  "rules": [
+   "FiveG.Mac.featureSetSelection"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/2",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.1.1d"
+  ],
+  "problem": "Feature prioritization repeats with the remaining features, but nothing says which set to take when all applicable features have been considered and several sets, or none, remain.",
+  "quotes": [
+   [
+    "38.321 5.1.1d",
+    "except the features considered already"
+   ]
+  ],
+  "reading": "No rule judges the set selected then.",
+  "rules": [
+   "FiveG.Mac.featureSetSelection"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/3",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.1.1b"
+  ],
+  "problem": "With sets with and without Msg1 repetition, when the RSRP is below the threshold of a number that no set of the BWP has, and not below those of the numbers it has, neither applicability nor non-applicability of Msg1 repetition is assumed.",
+  "quotes": [
+   [
+    "38.321 5.1.1b",
+    "else if the RSRP of the downlink pathloss reference is not less than any configured"
+   ]
+  ],
+  "reading": "No rule judges what the entity assumes then.",
+  "rules": [
+   "FiveG.Mac.msg1RepetitionApplicable"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/4",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.1.1b",
+   "38.321 5.1.1c"
+  ],
+  "problem": "When contention-free resources are provided without a Msg1 repetition number, or when the BWP has no set with Msg1 repetition, nothing is assumed about Msg1 repetition, while 5.1.1c needs to know whether it applies.",
+  "quotes": [
+   [
+    "38.321 5.1.1b",
+    "contention free Random Access Resources have not been provided for this Random Access procedure"
+   ]
+  ],
+  "reading": "No rule judges the assumption then; availability treats an unknown answer as not applicable.",
+  "rules": [
+   "FiveG.Mac.msg1RepetitionApplicable",
+   "FiveG.Mac.setAvailability"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.1.1b"
+  ],
+  "problem": "With only sets with Msg1 repetition and no threshold, the number is the one configured for the BWP, in the singular, although the BWP may have sets with several numbers; the sentence also lacks a verb.",
+  "quotes": [
+   [
+    "38.321 5.1.1b",
+    "the Msg1 repetition number that configured for this BWP"
+   ]
+  ],
+  "reading": "The rule judges only when the BWP has a single number.",
+  "rules": [
+   "FiveG.Mac.msg1RepetitionApplicable"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/6",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.1.1b"
+  ],
+  "problem": "For SI request with Msg1 repetition resources on a BWP of initialUplinkBWP-RedCap, no set is selected when neither RedCap nor eRedCap applies.",
+  "quotes": [
+   [
+    "38.321 5.1.1b",
+    "if the BWP selected for Random Access procedure is indicated by initialUplinkBWP-RedCap"
+   ]
+  ],
+  "reading": "No rule judges the set selected then.",
+  "rules": [
+   "FiveG.Mac.setSelection"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.1.1a"
+  ],
+  "problem": "For SpCell beam failure recovery the text applies powerRampingStep of beamFailureRecoveryConfig after setting PREAMBLE_POWER_RAMPING_STEP from the common one, without saying that the variable takes it.",
+  "quotes": [
+   [
+    "38.321 5.1.1a",
+    "apply the parameters powerRampingStep, preambleReceivedTargetPower, and preambleTransMax configured in the beamFailureRecoveryConfig"
+   ]
+  ],
+  "reading": "The rule reads it as PREAMBLE_POWER_RAMPING_STEP taking the value of beamFailureRecoveryConfig, before any prioritization.",
+  "rules": [
+   "FiveG.Mac.typeRampingStep"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.2"
+  ],
+  "problem": "At a conditional LTM cell switch the branch for a measured Timing Advance is an else of the second condition only, so a candidate cell without two TAGs whose ltm-TimeAlignmentTimer does not run gets no Timing Advance even when one was measured.",
+  "quotes": [
+   [
+    "38.321 5.2",
+    "else if the UE has successfully measured the Timing Advance as in clause 5.18.35"
+   ]
+  ],
+  "reading": "The rule follows the words: the measured Timing Advance is asked only for a cell with two TAGs.",
+  "rules": [
+   "FiveG.Mac.cltmSwitchTa"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/9",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.1.5"
+  ],
+  "problem": "On a non-terrestrial network, when ra-ContentionResolutionTimer expires after a PDCCH with a grant for a Msg3 retransmission, nothing is said of TEMPORARY_C-RNTI nor of the contention resolution.",
+  "quotes": [
+   [
+    "38.321 5.1.5",
+    "if no PDCCH addressed to TC-RNTI indicating uplink grant for a Msg3 retransmission is received"
+   ]
+  ],
+  "reading": "No rule judges what the entity does then.",
+  "rules": [
+   "FiveG.Mac.contentionTimerExpiry"
+  ],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.322/1",
   "kind": "contradiction",
   "clauses": [
