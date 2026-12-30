@@ -92,10 +92,11 @@ def smServices1eScenario : List Event :=
   story 1000 "S0er0x0" (know [isNetwork, supportsPduSets] ++ on givesSessionParameters [givesProtocolDescription] ++ ends)
   ++   story 2000 "S0er1x0" (know [isNetwork] ++ lack [supportsPduSets] ++ on givesSessionParameters [] [givesProtocolDescription] ++ ends)
   ++   story 3000 "S0er2x0" (know [isUe] ++ on getsProtocolDescription [storesProtocolDescription, usesProtocolDescription] ++ ends)
+  ++   story 4000 "S0er3x0" (know [isUe] ++ on getsRateControl [appliesRatesToItsSession] ++ ends)
 
 def smServices1eSubject : Subject where
   title := "5GSM: rate controls and services, part 5"
-  members := [⟨mayGivePduSetDescription.watch⟩, ⟨noPduSetDescriptionOtherwise.watch⟩, ⟨mayUsePduSetDescription.watch⟩]
+  members := [⟨mayGivePduSetDescription.watch⟩, ⟨noPduSetDescriptionOtherwise.watch⟩, ⟨mayUsePduSetDescription.watch⟩, ⟨ratesHoldForTheirSession.watch⟩]
   scenario := smServices1eScenario
   together := Or.inr (by decide +kernel)
 

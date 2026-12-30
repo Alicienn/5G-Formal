@@ -101,12 +101,12 @@ def mc5Scenario : List Event :=
   ++   story 5000 "Mcer4x0" (know [isNetwork] ++ lack [relocatesSsc3] ++ on buildsModificationCommand [] [commandHas epcoIe "PDU session address lifetime"] ++ ends)
   ++   story 6000 "Mcer5x0" (know [isNetwork, cpCiotSession, ipCompressionAsked, smfIpCompression] ++ on buildsModificationCommand [commandHas "IP header compression configuration" ""] ++ ends)
   ++   story 6100 "Mcer5x1" (know [isNetwork, cpCiotSession, ethernetCompressionAsked, smfEthernetCompression] ++ on buildsModificationCommand [commandHas "Ethernet header compression configuration" ""] ++ ends)
-  ++   story 7000 "Mcer6x0" (know [isNetwork] ++ lack [cpCiotSession] ++ on buildsModificationCommand [commandHas "IP header compression configuration" ""] ++ ends)
-  ++   story 7100 "Mcer6x1" (know [isNetwork] ++ lack [ipCompressionAsked] ++ on buildsModificationCommand [commandHas "IP header compression configuration" ""] ++ ends)
-  ++   story 7200 "Mcer6x2" (know [isNetwork] ++ lack [smfIpCompression] ++ on buildsModificationCommand [commandHas "IP header compression configuration" ""] ++ ends)
-  ++   story 7300 "Mcer6x3" (know [isNetwork] ++ lack [cpCiotSession] ++ on buildsModificationCommand [commandHas "Ethernet header compression configuration" ""] ++ ends)
-  ++   story 7400 "Mcer6x4" (know [isNetwork] ++ lack [ethernetCompressionAsked] ++ on buildsModificationCommand [commandHas "Ethernet header compression configuration" ""] ++ ends)
-  ++   story 7500 "Mcer6x5" (know [isNetwork] ++ lack [smfEthernetCompression] ++ on buildsModificationCommand [commandHas "Ethernet header compression configuration" ""] ++ ends)
+  ++   story 7000 "Mcer6x0" (know [isNetwork] ++ lack [cpCiotSession] ++ on buildsModificationCommand [] [commandHas "IP header compression configuration" ""] ++ ends)
+  ++   story 7100 "Mcer6x1" (know [isNetwork] ++ lack [ipCompressionAsked] ++ on buildsModificationCommand [] [commandHas "IP header compression configuration" ""] ++ ends)
+  ++   story 7200 "Mcer6x2" (know [isNetwork] ++ lack [smfIpCompression] ++ on buildsModificationCommand [] [commandHas "IP header compression configuration" ""] ++ ends)
+  ++   story 7300 "Mcer6x3" (know [isNetwork] ++ lack [cpCiotSession] ++ on buildsModificationCommand [] [commandHas "Ethernet header compression configuration" ""] ++ ends)
+  ++   story 7400 "Mcer6x4" (know [isNetwork] ++ lack [ethernetCompressionAsked] ++ on buildsModificationCommand [] [commandHas "Ethernet header compression configuration" ""] ++ ends)
+  ++   story 7500 "Mcer6x5" (know [isNetwork] ++ lack [smfEthernetCompression] ++ on buildsModificationCommand [] [commandHas "Ethernet header compression configuration" ""] ++ ends)
 
 def mc5Subject : Subject where
   title := "5GSM: the network-requested modification command, part 5"

@@ -1253,5 +1253,6 @@ theorem mayCompressHeaders_or_noCompressionOfOtherKind : Apart mayCompressHeader
 theorem mayCompressHeaders_or_negotiatesCompressionPerSession : Apart mayCompressHeaders negotiatesCompressionPerSession := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noCompressionOfOtherKind_or_negotiatesCompressionPerSession : Apart noCompressionOfOtherKind negotiatesCompressionPerSession := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem deletesLadnWhenDeregistered_or_deregistrationResetsCounter : Apart deletesLadnWhenDeregistered deregistrationResetsCounter := ⟨fun _ h k => Step.notBoth (by decide +kernel) h.deeds k⟩
+theorem ratesHoldForTheirSession_or_givesSmallDataRatesUp : Apart ratesHoldForTheirSession givesSmallDataRatesUp := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 
 end FiveG.Nas

@@ -36,8 +36,9 @@ def skipsCheckCases : List StepCase :=
    ([multiHopForRemote], [], [performsAccessCheck]),
    ([ncrMt], [], [performsAccessCheck]),
    ([exceptedBy455], [], [performsAccessCheck]),
-   ([connected .gpp, timingStatusChange, storesOperatorDefinitions], [voiceOrVideoStarted, smsIpOrImsRegStarted, userPlaneAsked, suspendedDataPacket, smsOverNasAsked, sessionEstablishmentAsked, sessionModificationAsked, locationAsked, pcfTransactionAsked], [performsAccessCheck])]
-/-- No access control check for an IAB-node, a relay whose attempt a remote UE triggered, an NCR-MT node, an attempt that 4.5.5 lets go on, nor, with operator-defined definitions valid where the UE is, for the change of RAN timing synchronization status in 5GMM-CONNECTED mode. -/
+   ([connected .gpp, timingStatusChange, storesOperatorDefinitions], [voiceOrVideoStarted, smsIpOrImsRegStarted, userPlaneAsked, suspendedDataPacket, smsOverNasAsked, sessionEstablishmentAsked, sessionModificationAsked, locationAsked, pcfTransactionAsked], [performsAccessCheck]),
+   ([connected .gpp], [voiceOrVideoStarted, smsIpOrImsRegStarted, userPlaneAsked, suspendedDataPacket, smsOverNasAsked, sessionEstablishmentAsked, sessionModificationAsked, locationAsked, pcfTransactionAsked, timingStatusChange], [performsAccessCheck])]
+/-- No access control check for an IAB-node, a relay whose attempt a remote UE triggered, an NCR-MT node, an attempt that 4.5.5 lets go on, nor, with operator-defined definitions valid where the UE is, for the change of RAN timing synchronization status in 5GMM-CONNECTED mode. Nor in 5GMM-CONNECTED mode, with RRC inactive indication or not, for an attempt that is none of the events 1) to 9) of 4.5.1 b), such as a 5GMM specific procedure that the NAS starts there. -/
 abbrev skipsCheck : Rule (Step needsAccess) where
   sources := [⟨"24.501", "4.5.1"⟩, ⟨"24.501", "4.5.3"⟩, ⟨"24.501", "4.5.5"⟩]
   strength := .must

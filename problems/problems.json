@@ -5567,6 +5567,202 @@
   "why": "In case c) items A and B of both the S-NSSAI and the no-S-NSSAI PLMN lists are identical, whereas item ii of case a) is the timer for all PLMNs and both access types; item C of c) and item iii of b) read 'current access type or both', and c) 2) ends 'associated with no S-NSSAI' with no 'if running' nor 'The timer T3585 to be stopped includes'."
  },
  {
+  "id": "24.501/183",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 6.4.2.4.3"
+  ],
+  "problem": "The paragraph that starts the back-off timer of the modification lists the causes for which it does not apply, and #87 is not among them; a later paragraph of the same clause has the UE ignore the Back-off timer value IE for #87.",
+  "quotes": [
+   [
+    "24.501 6.4.2.4.3",
+    "and the Back-off timer value IE is included, the UE shall behave as follows"
+   ],
+   [
+    "24.501 6.4.2.4.3",
+    "If the 5GSM cause value is #87"
+   ]
+  ],
+  "reading": "Both demands are written as the text gives them, and a Clash proves that they cannot both be respected.",
+  "rules": [
+   "FiveG.Nas.takesRejectBackOff",
+   "FiveG.Nas.noBackOffWhenIgnored",
+   "FiveG.Nas.ignoresBackOffForSomeCauses"
+  ],
+  "found_by": "author, 24.501 6.4.2 and 6.4.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/184",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.4.2.4.3"
+  ],
+  "problem": "Item a), which gives #32 and #33 the configured SM Retry Timer value or 12 minutes as back-off timer value, sits under the paragraph whose condition is that the Back-off timer value IE is included; a value of the UE makes sense only when the network gave none.",
+  "quotes": [
+   [
+    "24.501 6.4.2.4.3",
+    "Additionally, if the 5GSM cause value is #32"
+   ]
+  ],
+  "reading": "The rules use the SM Retry Timer value, or 12 minutes, only when the reject has no Back-off timer value IE.",
+  "rules": [
+   "FiveG.Nas.retryTimerFor32And33"
+  ],
+  "found_by": "author, 24.501 6.4.2 and 6.4.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/185",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.4.2.4.3"
+  ],
+  "problem": "The list of what ends the deactivated back-off timer stops short: the selected entry of the list of subscriber data is named without saying what happens to it, where other places say that it is updated.",
+  "quotes": [
+   [
+    "24.501 6.4.2.4.3",
+    "until the UE is switched off, or the USIM is removed, or the selected entry"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 6.4.2 and 6.4.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/186",
+  "kind": "reference",
+  "clauses": [
+   "24.501 6.4.2.4.2"
+  ],
+  "problem": "In the handling of a PDU SESSION MODIFICATION REJECT, the lists of the T3585 to stop name the access over which a PDU SESSION RELEASE COMMAND, or a PDU SESSION AUTHENTICATION COMMAND, is received, copied from other clauses; in a PLMN two items of the same list say the same thing.",
+  "quotes": [
+   [
+    "24.501 6.4.2.4.2",
+    "for the access over which the PDU SESSION RELEASE COMMAND is received"
+   ]
+  ],
+  "reading": "The rules stop the T3585 that runs for what the PDU session was established with, whatever the message named there.",
+  "rules": [
+   "FiveG.Nas.takesCongestionBackOff",
+   "FiveG.Nas.takesUnforwardedBackOff"
+  ],
+  "found_by": "author, 24.501 6.4.2 and 6.4.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/187",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.4.2.4.2"
+  ],
+  "problem": "For #69 the ABO bit is described as applying the timer in all PLMNs or all SNPNs, where the same bit for #67, and the definition of the IE, speak of all equivalent SNPNs.",
+  "quotes": [
+   [
+    "24.501 6.4.2.4.2",
+    "The back-off timer is applied in all PLMNs or all SNPNs"
+   ]
+  ],
+  "reading": "The rule on the reach of T3585 reads all equivalent SNPNs.",
+  "rules": [
+   "FiveG.Nas.t3585Reach"
+  ],
+  "found_by": "author, 24.501 6.4.2 and 6.4.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/188",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.4.2.2"
+  ],
+  "problem": "The MBS operation for a join is called Join multicast MBS session, and the one for a leave Leave MBS session; the type of multicast MBS session ID is called Source specific IP multicast address in one sentence and is split by IP version in the next.",
+  "quotes": [
+   [
+    "24.501 6.4.2.2",
+    "shall set the MBS operation to"
+   ]
+  ],
+  "reading": "The rule keeps the names of the clause.",
+  "rules": [
+   "FiveG.Nas.mbsContainerInRequest"
+  ],
+  "found_by": "author, 24.501 6.4.2 and 6.4.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/189",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 4.6.2.3"
+  ],
+  "problem": "The body lets the UE NAS choose whether to give an NSSAI to the lower layers for an initial NAS message in 5GMM-IDLE mode, while the title of the table of inclusion modes says which NSSAI has to be given in each mode.",
+  "quotes": [
+   [
+    "24.501 4.6.2.3",
+    "The UE NAS layer may provide the lower layers with an NSSAI"
+   ],
+   [
+    "24.501 4.6.2.3",
+    "NSSAI which shall be provided to the lower layers"
+   ]
+  ],
+  "reading": "The rules follow the table: in each mode the NSSAI of the table is given; the general option is not written as a rule.",
+  "rules": [
+   "FiveG.Nas.nssaiByInclusionMode"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/190",
+  "kind": "gap",
+  "clauses": [
+   "24.501 4.23.2"
+  ],
+  "problem": "A sentence about the UE in 5GMM-DEREGISTERED.LIMITED-SERVICE lacks its verb: it does not say what happens to the entry of the lists before the UE selects a PLMN.",
+  "quotes": [
+   [
+    "24.501 4.23.2",
+    "LIMITED-SERVICE state and an entry from the lists, the UE shall perform PLMN selection"
+   ]
+  ],
+  "reading": "Read as an entry being removed from the lists: the UE in that state then performs PLMN selection.",
+  "rules": [
+   "FiveG.Nas.endsLocationEntry"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/191",
+  "kind": "wording",
+  "clauses": [
+   "24.501 4.23.2"
+  ],
+  "problem": "'technoloy' is a typing slip for technology.",
+  "quotes": [
+   [
+    "24.501 4.23.2",
+    "PLMN identity/access technoloy combination"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

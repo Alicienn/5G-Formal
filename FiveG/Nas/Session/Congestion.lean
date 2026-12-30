@@ -78,7 +78,7 @@ def t3396InSnpnCases : List StepCase :=
 
 /-- In an SNPN, T3396 holds for all the equivalent SNPNs for a UE that supports them, for the registered SNPN otherwise. -/
 abbrev t3396InSnpn : Rule (Step getsSmBackOff) where
-  sources := [⟨"24.501", "6.2.7"⟩]
+  sources := [⟨"24.501", "6.2.7"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase t3396InSnpnCases
@@ -176,7 +176,7 @@ def blockedByT3396Cases : List StepCase :=
 
 /-- While T3396 runs or is deactivated for the DNN of the procedure, or for no DNN, as 6.2.7 matches it in a PLMN or an SNPN, the UE starts neither a PDU session establishment, nor a modification, nor in a PLMN a NAS transport of CIoT user data; except a UE of high priority access there, or to report a change of its 3GPP PS data off UE status. -/
 abbrev blockedByT3396 : Rule (Step wantsSm) where
-  sources := [⟨"24.501", "6.2.7"⟩, ⟨"24.501", "6.3.3.3"⟩]
+  sources := [⟨"24.501", "6.2.7"⟩, ⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase blockedByT3396Cases
@@ -261,7 +261,7 @@ def t3584ReachCases : List StepCase :=
 
 /-- T3584 given with #67 and the ABO bit holds in all PLMNs or all equivalent SNPNs, otherwise in the registered PLMN or SNPN. Holding everywhere and started in a VPLMN or an unsubscribed SNPN for a PDU session with an S-NSSAI given, it is associated with the mapped S-NSSAI and DNN of the session. -/
 abbrev t3584Reach : Rule (Step getsSmBackOff) where
-  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩]
+  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase t3584ReachCases
@@ -299,7 +299,7 @@ def t3585ReachCases : List StepCase :=
 
 /-- T3585 given with #69 and the ABO bit holds in all PLMNs or all equivalent SNPNs, otherwise in the registered PLMN or SNPN. Holding everywhere and started in a VPLMN or an unsubscribed SNPN for a PDU session with an S-NSSAI given, it is associated with the mapped S-NSSAI of the session. -/
 abbrev t3585Reach : Rule (Step getsSmBackOff) where
-  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩]
+  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase t3585ReachCases
@@ -423,7 +423,7 @@ def blockedByT3584Cases : List StepCase :=
 
 /-- While T3584 runs or is deactivated for the S-NSSAI and DNN, or no DNN, of the procedure, the UE starts neither a PDU session establishment, nor a modification, nor a NAS transport of CIoT user data; except a UE of high priority access, or to report a change of its 3GPP PS data off UE status. -/
 abbrev blockedByT3584 : Rule (Step wantsSm) where
-  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩]
+  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase blockedByT3584Cases
@@ -476,7 +476,7 @@ def blockedByT3585Cases : List StepCase :=
 
 /-- While T3585 runs or is deactivated for the S-NSSAI of the procedure, the UE starts neither a PDU session establishment nor a modification; except a UE of high priority access, or to report a change of its 3GPP PS data off UE status. -/
 abbrev blockedByT3585 : Rule (Step wantsSm) where
-  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩]
+  sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase blockedByT3585Cases
@@ -614,17 +614,17 @@ abbrev mayGiveReattempt : Rule (Step rejectsSm) where
 def mayGiveReattempt.watch : Watch mayGiveReattempt where read := fun es => onlyAbout (mayGiveReattemptCases.flatMap (·.2.2)) (networkSteps rejectsSm .whole es)
 
 def noReattemptForSomeCausesCases : List StepCase :=
-  [([smCauseIs 26], [], [includesReattempt]),
-   ([smCauseIs 28], [], [includesReattempt]),
-   ([smCauseIs 39], [], [includesReattempt]),
-   ([smCauseIs 46], [], [includesReattempt]),
-   ([smCauseIs 54], [], [includesReattempt]),
-   ([smCauseIs 67], [], [includesReattempt]),
-   ([smCauseIs 68], [], [includesReattempt]),
-   ([smCauseIs 69], [], [includesReattempt]),
-   ([smCauseIs 86], [], [includesReattempt])]
+  [([smCauseIs 26], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 28], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 39], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 46], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 54], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 67], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 68], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 69], [], [includesReattempt, forEquivalents]),
+   ([smCauseIs 86], [], [includesReattempt, forEquivalents])]
 
-/-- It does not give it for those causes. -/
+/-- It does not give it for those causes, nor, since that is said in it, a back-off for the equivalent PLMNs or SNPNs. -/
 abbrev noReattemptForSomeCauses : Rule (Step rejectsSm) where
   sources := [⟨"24.501", "6.2.12"⟩]
   strength := .must
@@ -638,17 +638,17 @@ abbrev noReattemptForSomeCauses : Rule (Step rejectsSm) where
 def noReattemptForSomeCauses.watch : Watch noReattemptForSomeCauses where read := fun es => onlyAbout (noReattemptForSomeCausesCases.flatMap (·.2.2)) (networkSteps rejectsSm .whole es)
 
 def mayBackOffForEquivalentsCases : List StepCase :=
-  [([], [], [forEquivalents])]
+  [([], [smCauseIs 26, smCauseIs 28, smCauseIs 39, smCauseIs 46, smCauseIs 54, smCauseIs 67, smCauseIs 68, smCauseIs 69, smCauseIs 86], [forEquivalents])]
 
-/-- In the re-attempt indicator, the network may say that the back-off holds for each PLMN of the equivalent PLMN list, or each SNPN of the equivalent SNPN list, of the moment. -/
+/-- In the re-attempt indicator, so only for the causes where it may give one, the network may say that the back-off holds for each PLMN of the equivalent PLMN list, or each SNPN of the equivalent SNPN list, of the moment. -/
 abbrev mayBackOffForEquivalents : Rule (Step rejectsSm) where
   sources := [⟨"24.501", "6.2.12"⟩]
   strength := .may
   actors := ["SMF"]
   applies x := x.inCase mayBackOffForEquivalentsCases
   demands x := x.done = true
-  respected := { facts := [], deed := forEquivalents, done := true }
-  broken := { facts := [], deed := forEquivalents, done := false }
+  respected := { facts := [(smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 54, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false)], deed := forEquivalents, done := true }
+  broken := { facts := [(smCauseIs 26, false), (smCauseIs 28, false), (smCauseIs 39, false), (smCauseIs 46, false), (smCauseIs 54, false), (smCauseIs 67, false), (smCauseIs 68, false), (smCauseIs 69, false), (smCauseIs 86, false)], deed := forEquivalents, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayBackOffForEquivalents.watch : Watch mayBackOffForEquivalents where read := fun es => onlyAbout (mayBackOffForEquivalentsCases.flatMap (·.2.2)) (networkSteps rejectsSm .whole es)

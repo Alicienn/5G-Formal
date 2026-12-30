@@ -70,17 +70,17 @@ abbrev shouldDesynchroniseT3448 : Rule (Step fillsMessage) where
 def shouldDesynchroniseT3448.watch : Watch shouldDesynchroniseT3448 where read := fun es => onlyAbout (shouldDesynchroniseT3448Cases.flatMap (·.2.2)) (networkSteps fillsMessage .whole es)
 
 def startsT3448FromMessageCases : List StepCase :=
-  [([], [], [startsT3448Given])]
+  [([t3448Usable, integrityProtected], [], [startsT3448Given])]
 
-/-- The UE starts T3448 with the value received. -/
+/-- The UE starts T3448 with the value received, when this value is neither zero nor deactivated (5.5.1.3.4 and 5.6.1.4 have it ignored otherwise) and the message is integrity protected (an unprotected SERVICE REJECT gives a random value instead, 5.6.1.5). -/
 abbrev startsT3448FromMessage : Rule (Step getsT3448) where
   sources := [⟨"24.501", "5.3.19"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase startsT3448FromMessageCases
   demands x := x.done = true
-  respected := { facts := [], deed := startsT3448Given, done := true }
-  broken := { facts := [], deed := startsT3448Given, done := false }
+  respected := { facts := [(t3448Usable, true), (integrityProtected, true)], deed := startsT3448Given, done := true }
+  broken := { facts := [(t3448Usable, true), (integrityProtected, true)], deed := startsT3448Given, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def startsT3448FromMessage.watch : Watch startsT3448FromMessage where read := fun es => onlyAbout (startsT3448FromMessageCases.flatMap (·.2.2)) (ueSteps getsT3448 .whole es)
@@ -102,33 +102,34 @@ abbrev stopsT3448WithoutValue : Rule (Step stopsT3448ByAccept) where
 def stopsT3448WithoutValue.watch : Watch stopsT3448WithoutValue where read := fun es => onlyAbout (stopsT3448WithoutValueCases.flatMap (·.2.2)) (networkSteps stopsT3448ByAccept .whole es)
 
 def mayRejectCpDataCases : List StepCase :=
-  [([cpBackOffStored], [highPriority], [rejectsCpData])]
+  [([cpBackOffStored], [highPriority], [rejectsCpDataForBackOff]),
+   ([cpBackOffStored, highPriority], [policySparesHighPriority], [rejectsCpDataForBackOff])]
 
-/-- Based on the stored back-off time, the network may reject the transfer of user data via the control plane. -/
+/-- Based on the stored back-off time, the network may reject the transfer of user data via the control plane; for a UE configured for high priority access, only when its local policy does not spare such UEs. -/
 abbrev mayRejectCpData : Rule (Step getsCpData) where
   sources := [⟨"24.501", "5.3.19"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayRejectCpDataCases
   demands x := x.done = true
-  respected := { facts := [(cpBackOffStored, true), (highPriority, false)], deed := rejectsCpData, done := true }
-  broken := { facts := [(cpBackOffStored, true), (highPriority, false)], deed := rejectsCpData, done := false }
+  respected := { facts := [(cpBackOffStored, true), (highPriority, false)], deed := rejectsCpDataForBackOff, done := true }
+  broken := { facts := [(cpBackOffStored, true), (highPriority, false)], deed := rejectsCpDataForBackOff, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayRejectCpData.watch : Watch mayRejectCpData where read := fun es => onlyAbout (mayRejectCpDataCases.flatMap (·.2.2)) (networkSteps getsCpData .whole es)
 
 def sparesHighPriorityCpDataCases : List StepCase :=
-  [([highPriority], [], [rejectsCpData])]
+  [([highPriority, policySparesHighPriority], [], [rejectsCpDataForBackOff])]
 
-/-- Based on local policy, the network does not reject this transfer from a UE configured for high priority access. -/
+/-- When its local policy says so, the network does not reject this transfer from a UE configured for high priority access because of the stored back-off time; a rejection for another reason is not concerned. -/
 abbrev sparesHighPriorityCpData : Rule (Step getsCpData) where
   sources := [⟨"24.501", "5.3.19"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase sparesHighPriorityCpDataCases
   demands x := x.done = false
-  respected := { facts := [(highPriority, true)], deed := rejectsCpData, done := false }
-  broken := { facts := [(highPriority, true)], deed := rejectsCpData, done := true }
+  respected := { facts := [(highPriority, true), (policySparesHighPriority, true)], deed := rejectsCpDataForBackOff, done := false }
+  broken := { facts := [(highPriority, true), (policySparesHighPriority, true)], deed := rejectsCpDataForBackOff, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def sparesHighPriorityCpData.watch : Watch sparesHighPriorityCpData where read := fun es => onlyAbout (sparesHighPriorityCpDataCases.flatMap (·.2.2)) (networkSteps getsCpData .whole es)
@@ -265,5 +266,85 @@ abbrev startsT3245ForLocalized : Rule (Step forbidsLocalizedSnpn) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def startsT3245ForLocalized.watch : Watch startsT3245ForLocalized where read := fun es => onlyAbout (startsT3245ForLocalizedCases.flatMap (·.2.2)) (ueSteps forbidsLocalizedSnpn .whole es)
+
+def noT3448WithoutCongestionCases : List StepCase :=
+  [([inAcceptOrServiceAnswer], [cpCongestionActive], [putsT3448])]
+
+/-- Without this congestion control active for a UE that indicated control plane CIoT 5GS optimization, the network puts no T3448 value in a REGISTRATION ACCEPT, SERVICE ACCEPT or SERVICE REJECT: the value is given only in that case, and is left out when the control is deactivated. -/
+abbrev noT3448WithoutCongestion : Rule (Step fillsMessage) where
+  sources := [⟨"24.501", "5.3.19"⟩, ⟨"24.501", "5.5.1.3.4"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.inCase noT3448WithoutCongestionCases
+  demands x := x.done = false
+  respected := { facts := [(inAcceptOrServiceAnswer, true), (cpCongestionActive, false)], deed := putsT3448, done := false }
+  broken := { facts := [(inAcceptOrServiceAnswer, true), (cpCongestionActive, false)], deed := putsT3448, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noT3448WithoutCongestion.watch : Watch noT3448WithoutCongestion where read := fun es => onlyAbout (noT3448WithoutCongestionCases.flatMap (·.2.2)) (networkSteps fillsMessage .whole es)
+
+def t3245KeptRunningCases : List StepCase :=
+  [([usesT3245, runs t3245], [snpnMode], [starts t3245, startsT3245As4116])]
+
+/-- A running T3245 is not started again when the UE forbids a PLMN or invalidates the USIM: it starts only when it is not running. -/
+abbrev t3245KeptRunning : Rule (Step forbidsPlmnOrUsim) where
+  sources := [⟨"24.501", "5.3.19A.1"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase t3245KeptRunningCases
+  demands x := x.done = false
+  respected := { facts := [(usesT3245, true), ((runs t3245), true), (snpnMode, false)], deed := startsT3245As4116, done := false }
+  broken := { facts := [(usesT3245, true), ((runs t3245), true), (snpnMode, false)], deed := startsT3245As4116, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def t3245KeptRunning.watch : Watch t3245KeptRunning where read := fun es => onlyAbout (t3245KeptRunningCases.flatMap (·.2.2)) (ueSteps forbidsPlmnOrUsim .whole es)
+
+def t3245KeptRunningForSnpnCases : List StepCase :=
+  [([usesT3245, snpnMode, runs t3245], [], [starts t3245, startsT3245Random])]
+
+/-- In SNPN access operation mode, a running T3245 is not started again when an SNPN is forbidden or the selected entry or PLMN subscription is set invalid. -/
+abbrev t3245KeptRunningForSnpn : Rule (Step forbidsSnpnOrEntry) where
+  sources := [⟨"24.501", "5.3.19A.2"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase t3245KeptRunningForSnpnCases
+  demands x := x.done = false
+  respected := { facts := [(usesT3245, true), (snpnMode, true), ((runs t3245), true)], deed := startsT3245Random, done := false }
+  broken := { facts := [(usesT3245, true), (snpnMode, true), ((runs t3245), true)], deed := startsT3245Random, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def t3245KeptRunningForSnpn.watch : Watch t3245KeptRunningForSnpn where read := fun es => onlyAbout (t3245KeptRunningForSnpnCases.flatMap (·.2.2)) (ueSteps forbidsSnpnOrEntry .whole es)
+
+def t3245KeptRunningForLocalizedCases : List StepCase :=
+  [([usesT3245, snpnMode, runs t3245], [], [starts t3245, startsT3245Random, startsT3245InPeriod])]
+
+/-- Nor when an SNPN joins a list of forbidden SNPNs for access for localized services. -/
+abbrev t3245KeptRunningForLocalized : Rule (Step forbidsLocalizedSnpn) where
+  sources := [⟨"24.501", "5.3.19A.2"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase t3245KeptRunningForLocalizedCases
+  demands x := x.done = false
+  respected := { facts := [(usesT3245, true), (snpnMode, true), ((runs t3245), true)], deed := startsT3245InPeriod, done := false }
+  broken := { facts := [(usesT3245, true), (snpnMode, true), ((runs t3245), true)], deed := startsT3245InPeriod, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def t3245KeptRunningForLocalized.watch : Watch t3245KeptRunningForLocalized where read := fun es => onlyAbout (t3245KeptRunningForLocalizedCases.flatMap (·.2.2)) (ueSteps forbidsLocalizedSnpn .whole es)
+
+def t3245KeepsListsInDisasterCases : List StepCase :=
+  [([usesT3245, registeredForDisasterRoaming], [snpnMode], [erasesForbiddenPlmns])]
+
+/-- Out of SNPN access operation mode, a UE registered for disaster roaming services keeps the forbidden PLMN lists when T3245 expires; the note of 5.3.19A.1 lets it erase them later, once the disaster condition has ended. -/
+abbrev t3245KeepsListsInDisaster : Rule (Step (expires t3245)) where
+  sources := [⟨"24.501", "5.3.19A.1"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase t3245KeepsListsInDisasterCases
+  demands x := x.done = false
+  respected := { facts := [(usesT3245, true), (registeredForDisasterRoaming, true), (snpnMode, false)], deed := erasesForbiddenPlmns, done := false }
+  broken := { facts := [(usesT3245, true), (registeredForDisasterRoaming, true), (snpnMode, false)], deed := erasesForbiddenPlmns, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def t3245KeepsListsInDisaster.watch : Watch t3245KeepsListsInDisaster where read := fun es => onlyAbout (t3245KeepsListsInDisasterCases.flatMap (·.2.2)) (ueSteps (expires t3245) .whole es)
 
 end FiveG.Nas

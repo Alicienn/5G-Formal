@@ -94,3 +94,7 @@ The stored answers kept their value only where the old mark was the one of the s
 2026-12-30, a new reader of Opus 5.5, **$6.48**: 66 clauses, 53 of them in 4 and 5. Five rules refused, 10 demands missing, all 66 planted errors found. One of the refused rules, `absencesAreUnderstood`, is cited by six clauses. An author takes them with what the readings of idle mode left.
 
 **Repair**, 2026-12-30: one agent of Opus 5.5 took these points with those of idle mode and network selection, for **$18.37** in all: 5 rules corrected, 9 new ones, 5 points where the text excludes nothing. One new problem of the text, 29.500/68.
+
+# The NRF: 29.510 clause 5
+
+Protocol, written on 2026-12-30 before any rule: 29.510 clause 5 and annex D, about 22,900 words: management of the profiles, discovery, access tokens, bootstrapping. The tables of clause 6 come after. One agent of Opus 5.6, in a copy of the repository without the reserved specifications; it continues the vocabulary of `FiveG/Sbi/`. Expected: $15 to $22.

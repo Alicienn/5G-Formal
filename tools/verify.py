@@ -21,7 +21,7 @@ What was worked out for a file, a rule or a pair is kept in .cache/kept under th
 A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas, and without the names of a list of names
 that nothing else in it says (`meaning`): a word added to a vocabulary does not lapse the reviews of the rules that do not use it.
 """
-import collections, contextlib, functools, hashlib, inspect, json, os, re, subprocess, sys, tempfile, time, zlib
+import collections, contextlib, functools, hashlib, inspect, json, os, re, subprocess, sys, tempfile, threading, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import build
@@ -115,13 +115,19 @@ def kept(root, kind, keys, make):
     return out | new
 
 
+def extractor(once=threading.Lock(), done=[]):
+    """Build the program of Extract.lean, once: two threads that build it together replace it while one of them runs it."""
+    with once:
+        if not done: run(ROOT, "lake", "build", "extract"); done.append(True)
+
+
 def extracted(root, mods):
     """The lines of Extract.lean. They are kept for each file, under the hash of all that it depends on."""
     st = stamps(root, mods); how = hashlib.sha256((ROOT / "tools/Extract.lean").read_bytes()).hexdigest()
     def make(todo):
         n = SIDE if len(todo) > 20 else 1; out = {m: [] for m in todo}      # a few files are not worth more than one process
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:   # a command line cannot hold the names of all the files
-            run(ROOT, "lake", "build", "extract"); exe = ROOT / ".lake/build/bin" / ("extract" + ".exe" * (os.name == "nt"))      # interpreted, it takes three times the memory and the time
+            extractor(); exe = ROOT / ".lake/build/bin" / ("extract" + ".exe" * (os.name == "nt"))      # interpreted, it takes three times the memory and the time
             f = Path(t) / "modules"; f.write_text("\n".join(f"{int(m in out)} {m}" for m in mods), encoding="utf-8")
             for l in sum(side_by_side(lambda i: run(root, "lake", "env", exe, i, n, f).splitlines(), range(n)), []): r = json.loads(l); out[r.pop("in")].append(r)
         return out
