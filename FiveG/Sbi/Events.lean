@@ -37,7 +37,7 @@ A consumer is the client of a service request and the server of a notification o
 * A request: opens the exchange. If the number is already used, the new request replaces the old one, with its response and all that was found in it. With the fact `retryOf`, it counts as one more attempt of the first request of the row; the first request stays as it was. The first idempotency key that a client uses belongs to its request for ever, and to all the retries of it.
 * A final response: ends the exchange, and the exchange stays known. A second final response replaces the first. An interim response (1xx) changes nothing. When it is a 500 with the cause NF_FAILOVER, the target of the request counts as failed for the client, until `availableAgain`; with NF_SERVICE_FAILOVER, only the service instance, or the service, that the request was for. The target is the `"target instance"`, or the authority of the URI if the client does not know it; `availableAgain` names it in the same way, and forgets the failures of its services too.
 * `finds`: adds to what this node found in the exchange. Nothing is taken back.
-* `connects`: opens a connection, or replaces the one that has this number at the same node. If a new connection to this peer was due, it no longer is. `streamsExhausted`: the connection has no stream left, and a new one to the same peer is due. `goesAway`: says nothing more than itself. `closes`: the connection is gone; one that was exhausted no longer counts for its peer.
+* `connects`: opens a connection, or replaces the one that has this number at the same node. If a new connection to this peer was due, it no longer is. `streamsExhausted`: the connection has no stream left, and a new one to the same peer is due. `shutsDownGracefully`: says nothing more than itself. `closes`: the connection is gone; one that was exhausted no longer counts for its peer.
 * `receivesPing`: an acknowledgement is due on this connection. `acknowledgesPing`: one of those due is no longer due. `sendsPing`: the last PING of the connection is this one.
 * `notProcessed`: a retry of this exchange is due. It no longer is when a request says that it is `retryOf` it.
 * `allocatesGroup`: the group identifier is taken, for ever.
@@ -871,6 +871,7 @@ deriving DecidableEq
   `""absolute URI of the created resource"`: the Location received, resolved with the target URI of the request sent to the producer. `"URI of the new target"`: to which the request is redirected. `"access token obtained from the NRF"`: by the SCP, for this request.
   `""stored Binding Indication"`: the one that the sender keeps for the resource, subscription, callback or service of the request, as 3gpp-Sbi-Binding has it. `"Binding Indication of the source NF"`: the one that an intermediate NF received for the event notifications.
   `""clause of the callback"`: the specification and the clause that define the callback procedure, such as `"29.502 5.2.2.10"`. `"name built for the callback"`: the API name of the heading of the annex A.x of that specification, an underscore, and the name of the callback service operation in the OpenAPI file.
+  `"methods of the target resource"`: one for each HTTP method that the resource of the request supports, as the sender of the response knows them. `"service names of the producer"`: one for each NF service name that the NF type of the producer of the request offers.
 * `networkFromConfiguration`: the sender could not determine the source network uniquely, and took a configured value.
 * `retryOf exchange`: this request repeats that one. `toAlternative`: it goes to another server than that one did. `firstServerOverloaded other`: the server of that one is overloaded; `other`: there is an alternative server.
 * `updatesSeveral`: the Binding Indication replaces one that was given for several contexts. `exclusive`: the target resource was given with a Binding Indication that has `no-redundancy`. `receiverKnowsNoRedundancy b`: the receiver is known to support this parameter, or not. `updatedBinding`: the message is the occasion to tell a changed Binding Indication.
@@ -1418,7 +1419,7 @@ inductive SbiChoice where
   | followsFeatureNegotiation
   /-- It derives from 3gpp-Sbi-Callback that the request is a notification or callback request. -/
   | treatsRequestAsCallback
-  /-- It can tell whether the request failed at its next hop SCP or SEPP or at the HTTP server. -/
+  /-- It can tell where the request failed: at the SCP or SEPP that it was sent to, or at the server itself. -/
   | tellsWhichHopFailed
   /-- It sends the request again, or its next requests, through another SCP or SEPP if an SCP or SEPP rejected the request, or to another HTTP server if the server did. -/
   | sendsByAnotherPath
@@ -1764,7 +1765,7 @@ deriving DecidableEq
 
 /-- All that can be said about a node, beside the messages that it sends. An `exchange` names a message that the node received, or sent; a `connection` is a number of your choice for an HTTP/2 connection of this node.
 * `configured node`, `settled`: see "What is remembered".
-* Connections: `connects connection peer version`: it has a connection to this peer, a host and port; `version` is the version of HTTP, `"2"`. `streamsExhausted connection`: no stream identifier is left. `goesAway connection error`: it sends a GOAWAY frame with this error code to shut the connection down gracefully. `closes connection unfinished`: it closes the connection after a GOAWAY frame was sent or received; `unfinished`: how many streams, not above the last one that the frame allows, are still in progress.
+* Connections: `connects connection peer version`: it has a connection to this peer, a host and port; `version` is the version of HTTP, `"2"`. `streamsExhausted connection`: no stream identifier is left. `shutsDownGracefully connection error`: it sends a GOAWAY frame with this error code to shut the connection down gracefully. `closes connection unfinished`: it closes the connection after a GOAWAY frame was sent or received; `unfinished`: how many streams, not above the last one that the frame allows, are still in progress.
   `sendsPing`, `receivesPing`, `acknowledgesPing`. `connectionFails connection handled`: as a server, it detects the failure of the connection; `handled`: it follows the connection error handling of RFC 9113 5.4.1. `pushDisabled connection`: the client has set SETTINGS_ENABLE_PUSH to 0. `pushes connection`: as a server, it pushes a resource.
 * Messages received: `finds exchange finding`, `does exchange deed b`: it does this, or it does not. `understands exchange thing values`: what it takes a header to mean, with the things of the table `absences` of `FiveG/Sbi/Bindings.lean`; `["all"]`: everything of that kind; `[]`: nothing is said. `treatsAs exchange status recognized`: as a client, it treats the response as if it had this status code; `recognized`: it recognizes the code received.
 * Bindings and selection: `selects exchange selection`: an SCP chooses the target of the request. `rebinds exchange context b`: it uses the Binding Indication of the message from now on for this context. `reselects exchange chosen within backupSupported`: the preferred entity of the Binding Indication of the message is not reachable, and the node takes `chosen`; `within`: the identifiers of the sets or instances among which it looked for it; `backupSupported`: it supports the `backupnf` parameter.
@@ -1784,7 +1785,7 @@ inductive SbiAct where
   | settled
   | connects (connection : Nat) (peer version : String)
   | streamsExhausted (connection : Nat)
-  | goesAway (connection error : Nat)
+  | shutsDownGracefully (connection error : Nat)
   | closes (connection unfinished : Nat)
   | sendsPing (connection : Nat)
   | receivesPing (connection : Nat)
@@ -2108,7 +2109,7 @@ def SbiAct.words : SbiAct → String
   | .settled => "SBI settled"
   | .connects .. => "SBI connects"
   | .streamsExhausted _ => "SBI streams exhausted"
-  | .goesAway .. => "SBI goes away"
+  | .shutsDownGracefully .. => "SBI goes away"
   | .closes .. => "SBI closes"
   | .sendsPing _ => "SBI sends PING"
   | .receivesPing _ => "SBI receives PING"
@@ -2152,7 +2153,7 @@ def SbiAct.data : SbiAct → Octets
   | .settled => []
   | .connects c p v => join [pack c, pack p, pack v]
   | .streamsExhausted c | .sendsPing c | .receivesPing c | .acknowledgesPing c | .pushDisabled c | .pushes c | .notProcessed c => pack c
-  | .goesAway c n | .closes c n | .ranks c n => join [pack c, pack n]
+  | .shutsDownGracefully c n | .closes c n | .ranks c n => join [pack c, pack n]
   | .connectionFails c b | .callbackPrefix c b => join [pack c, pack b]
   | .finds e f => join [pack e, pack f]
   | .does e d b => join [pack e, pack d, pack b]
@@ -2194,7 +2195,7 @@ def SbiAct.ofWords (words : String) (o : Octets) : Option SbiAct :=
   | "SBI settled" => some .settled
   | "SBI connects" => let l := l (); some (.connects (part l 0) (part l 1) (part l 2))
   | "SBI streams exhausted" => some (.streamsExhausted (unpack o))
-  | "SBI goes away" => let l := l (); some (.goesAway (part l 0) (part l 1))
+  | "SBI goes away" => let l := l (); some (.shutsDownGracefully (part l 0) (part l 1))
   | "SBI closes" => let l := l (); some (.closes (part l 0) (part l 1))
   | "SBI sends PING" => some (.sendsPing (unpack o))
   | "SBI receives PING" => some (.receivesPing (unpack o))
@@ -2236,7 +2237,7 @@ def answers (number time : Nat) (server client : String) (exchange : Nat) (r : H
 
 /-! What is said is read back as it was said. -/
 
-example : ∀ a ∈ ([.configured { kind := .sepp, nfType := "SEPP", instanceId := "i", fqdn := "f", network := "123-45", represents := ["a", "b"], detectsDuplicates := true, judged := false }, .settled, .connects 1 "a:80" "2", .streamsExhausted 1, .goesAway 1 2, .closes 1 3,
+example : ∀ a ∈ ([.configured { kind := .sepp, nfType := "SEPP", instanceId := "i", fqdn := "f", network := "123-45", represents := ["a", "b"], detectsDuplicates := true, judged := false }, .settled, .connects 1 "a:80" "2", .streamsExhausted 1, .shutsDownGracefully 1 2, .closes 1 3,
     .sendsPing 1, .receivesPing 2, .acknowledgesPing 3, .connectionFails 1 true, .pushDisabled 1, .pushes 1, .understands 1 "é" ["a", ""], .treatsAs 1 400 true, .selects 1 ⟨⟨"a", "b", "c", "d"⟩, true, ["e"], false⟩, .rebinds 1 ⟨"a", ⟨"b", "", "", ""⟩, "c", "d"⟩ true,
     .reselects 1 "a" ["b"] true, .callbackPrefix 1 true, .identifiesPeer 1 "a", .availableAgain "a", .allocatesGroup "a", .assumesInstance 1 "a" "b", .requestsToken 1 "a", .notProcessed 1, .limitsRetries (some 3), .limitsRetries none, .serversOverloaded true,
     .writes .formBody ["a", "b"] "c", .readsUri "a" "b", .ranks 0 5, .defines "a" "b", .supports .peerCorrelation true, .metricChanges true 300 false, .reducesRequests 20 100 80, .takesPriority 1 true 24,

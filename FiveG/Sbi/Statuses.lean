@@ -604,7 +604,7 @@ def unsupportedPatchIsIgnored.watch : Watch unsupportedPatchIsIgnored where read
 
 /-! ## What a client does with a response -/
 
-/-- As which code a client treats a response. `recognized`: it recognizes the code, and this code is recommended.
+/-- As which code a client treats a response. `recognized`: the client says that it recognizes the code; whether the code is recommended is whether Table 5.2.7.1-1 lists it (`isListed`).
 From: 29.500 5.2.7.1, 29.500 5.2.7.3 -/
 structure CodeTreated where
   received : Nat
@@ -631,7 +631,7 @@ abbrev unrecognizedCodeIsTheClass : Rule CodeTreated where
   sources := [⟨"29.500", "5.2.7.3"⟩]
   strength := .should
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.recognized = false ∧ x.received / 100 ∈ [1, 3, 4, 5]
+  applies x := (x.recognized = false ∨ isListed x.received = false) ∧ x.received / 100 ∈ [1, 3, 4, 5]
   demands x := x.treatedAs = x.received / 100 * 100
   respected := ⟨418, true, false, 400⟩
   broken := ⟨418, true, false, 418⟩

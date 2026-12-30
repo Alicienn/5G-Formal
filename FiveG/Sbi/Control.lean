@@ -983,7 +983,7 @@ def reductionIsAskedInPercent.watch : Watch reductionIsAskedInPercent where read
 
 /-- A consumer that accepts Extend-Registration-Timer extends the registration timers of the UEs during the Period-of-Validity, and not after it. -/
 abbrev registrationTimersFollowTheValidity : Rule (Decided .extendsRegistrationTimers) where
-  sources := [⟨"29.500", "6.4.3.4.6"⟩]
+  sources := [⟨"29.500", "5.2.3.2.9"⟩, ⟨"29.500", "6.4.3.4.6"⟩]
   strength := .must
   actors := ["NF service consumer"]
   applies x := x.is .timerExtensionAccepted = true ∧ (x.is .withinPeriodOfValidity = true ∨ x.isNot .withinPeriodOfValidity = true)

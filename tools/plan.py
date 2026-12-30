@@ -3,7 +3,7 @@
     python tools/plan.py show            sizes, tests and progress of every package, in order
     python tools/plan.py show <id>       one package: its specifications, its tests, and the clauses they cite
     python tools/plan.py draw <id> <n>   the tests of a checkpoint, drawn with a fixed seed: fewer than n when there are fewer
-    python tools/plan.py left            the clauses with a "shall", "should" or "may" that no rule cites, in each specification that has rules
+    python tools/plan.py left            the clauses with a "shall", "should" or "may", or a table that says what is mandatory or optional, that no rule cites, in each specification that has rules
     python tools/plan.py check           fail unless every clause and every usable test is in exactly one package
 
 plan/packages.json, in order. `specs` and `tests` are patterns: `24.501` a whole specification, `24.501:6` a clause and those under it,
@@ -15,6 +15,7 @@ import find, status
 
 PLAN = status.ROOT / "plan/packages.json"
 CITED = re.compile(r"TS\s*(\d\d\.\d{3}(?:-\d)?)(?:\s*\[\d+\])?,?\s*(?:sub)?clauses?\s*([A-Z]?\d*(?:\.\d+[A-Za-z]*)+)")
+DEMAND = re.compile(r"\b(shall|should|may)\b|\t(M|O|C|TV|TLV|LV|TLV-E|LV-E)(?=\t|\n|$)")
 UE = ("38.523-1", "37.571-2", "34.229-5")
 
 
@@ -91,9 +92,9 @@ def draw(pid, n):
 
 
 def left():
-    """{ts: [clause]} for each specification that has rules: the clauses with a demand in their words that no rule cites."""
+    """{ts: [clause]} for each specification that has rules: the clauses with a demand in their words or in a table that no rule cites."""
     cited = collections.defaultdict(set); [cited[ts].add(c) for e in status.load(status.STATUS / "evidence.json", {}).values() for ts, c in e["sources"]]
-    return {ts: [c for c, x in status.tree(ts).items() if c not in cited[ts] and re.search(r"\b(shall|should|may)\b", text(x))] for ts in sorted(cited)}
+    return {ts: [c for c, x in status.tree(ts).items() if c not in cited[ts] and DEMAND.search(text(x))] for ts in sorted(cited)}
 
 
 def main():

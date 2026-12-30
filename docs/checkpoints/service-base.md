@@ -59,6 +59,8 @@ Done on 2026-12-29 for **$16.24** against $19 expected: 145 calls, 67 minutes, 1
 
 2026-12-30, two new sessions of Opus 5.5, 56 clauses in four packets, **$8.29**. All 56 planted errors were found, so all the answers count. 341 of 343 judgements accept the rule. Refused: `correlationValuesHaveTheirFormat` (a protection scheme of the SUCI goes to 255, not 999) and `shutdownIsWithoutError` (the clause does not forbid GOAWAY with an error code). 32 demands are said to be missing, most of one kind: nothing objects when a header is sent outside the messages that its clause names.
 
+The repair, by an agent of Opus 5.5 because the safeguards of Opus 5.6 stopped the first message: **$9.95**, 140 calls. 13 new rules, 2 corrected, 1 extended. For about half of the points the author found that the text only describes, and changed nothing. `shutdownIsWithoutError` stays as it is: its act is a graceful shutdown. The reader sees no comment, so the act is now called `shutsDownGracefully`. The clauses with a change are to be read again.
+
 # Real traffic
 
 2026-12-30, a session of Opus 5.5, **$12.06**. Three captures of UERANSIM against Open5GS, made by `tools/capture.py`: a session from the registration to the de-registration, a wrong key, an unknown data network. Rules seen in a capture: 185 instead of 92. Until then, NAS, NGAP, GTP-U and HTTP had none.
