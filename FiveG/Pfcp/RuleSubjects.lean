@@ -10,7 +10,7 @@ def packetDetectionRules : Subject where
     ⟨pdrMayHave.watch⟩, ⟨pdrOptionsNeedTheirCondition.watch⟩, ⟨rulesStayInTheirSession.watch⟩, ⟨ruleIdsAreUnique.watch⟩,
     ⟨noTwoPdrsWithTheSameMatch.watch⟩, ⟨pdrsMayShareMatchFields.watch⟩, ⟨sessionsDoNotOverlap.watch⟩, ⟨theseSessionsMayOverlap.watch⟩,
     ⟨wildcardPdrMayCatchTheRest.watch⟩, ⟨correlatedQersAreTheSame.watch⟩, ⟨correlationCoversAllPdrs.watch⟩, ⟨correlationIsForAnApn.watch⟩,
-    ⟨correlationMayComeBeforeAMove.watch⟩, ⟨pdiOptimizationShouldBeSupported.watch⟩, ⟨trafficEndpointMayHave.watch⟩, ⟨endpointParametersAreNotRepeated.watch⟩,
+    ⟨correlationMayComeBeforeAMove.watch⟩, ⟨pdiOptimizationShouldBeSupported.watch⟩, ⟨endpointNeedsTheOptimization.watch⟩, ⟨trafficEndpointMayHave.watch⟩, ⟨endpointParametersAreNotRepeated.watch⟩,
     ⟨trafficEndpointMayBeUpdated.watch⟩, ⟨returnedFteidIsStored.watch⟩, ⟨endpointShouldBeConfirmedFirst.watch⟩, ⟨flowDescriptionIsCopied.watch⟩,
     ⟨filterFromTheCpFunctionNamesItsEnds.watch⟩, ⟨macAddressesAreSetAsDownlink.watch⟩, ⟨bidirectionalFilterIsDefinedOnce.watch⟩, ⟨filterMayBeNamedByItsId.watch⟩]
   scenario := provisioningScenario
@@ -40,7 +40,7 @@ def usageReportingRules : Subject where
 def usageMeasured : Subject where
   title := "Measuring usage and enforcing quotas"
   members := [⟨limitIsReportedByItsTrigger.watch⟩, ⟨withoutQuotaForwardingStops.watch⟩, ⟨newQuotaReleasesTheBuffer.watch⟩, ⟨newLimitCountsWhatIsMeasured.watch⟩,
-    ⟨thresholdIsResetAtTheMonitoringTime.watch⟩, ⟨thresholdsApplyAfterEnforcement.watch⟩, ⟨timeMeteringStarts.watch⟩, ⟨timeIsMeteredByItsMechanism.watch⟩,
+    ⟨thresholdIsResetAtTheMonitoringTime.watch⟩, ⟨thresholdsApplyAfterEnforcement.watch⟩, ⟨timeMeteringStarts.watch⟩, ⟨reportsComeSoonAfterTheMonitoringTime.watch⟩, ⟨timeIsMeteredByItsMechanism.watch⟩,
     ⟨usageIsReportedWhenThereIsACause.watch⟩, ⟨reportNamesItsTrigger.watch⟩, ⟨endMarkerIsDiscarded.watch⟩, ⟨reportStartsTheCountAgain.watch⟩,
     ⟨reportIsTakenFromTheQuota.watch⟩, ⟨reportingGoesOn.watch⟩, ⟨urrIsStoppedKeptOrStored.watch⟩, ⟨queryUsesTheOldDefinition.watch⟩,
     ⟨numberOfReportsIsNotExceeded.watch⟩, ⟨poolUsageIsTheWeightedSum.watch⟩, ⟨poolLimitsAreEnforced.watch⟩, ⟨redundantPacketsAreCountedOnce.watch⟩]
@@ -63,9 +63,9 @@ def forwardingAndBuffering : Subject where
   title := "Forwarding, buffering and accepting a request in part"
   members := [⟨actionsHaveTheirParameters.watch⟩, ⟨parametersMayStay.watch⟩, ⟨farMayAsk.watch⟩, ⟨farOptionsNeedTheirFeature.watch⟩,
     ⟨actionsMayBeCombined.watch⟩, ⟨farsMayDiffer.watch⟩, ⟨headerShouldBeEnriched.watch⟩, ⟨packetsAreTreatedAsTheFarSays.watch⟩,
-    ⟨firstPacketIsNotified.watch⟩, ⟨downlinkReportNamesItsPdrs.watch⟩, ⟨packetSizesAreReported.watch⟩, ⟨barMayHave.watch⟩,
+    ⟨firstPacketIsNotified.watch⟩, ⟨downlinkReportNamesItsPdrs.watch⟩, ⟨packetSizesAreReported.watch⟩, ⟨oneServiceInformationForEachPdr.watch⟩, ⟨serviceInformationFollowsItsPdr.watch⟩, ⟨pagingPolicyCopiesTheDscp.watch⟩, ⟨barMayHave.watch⟩,
     ⟨barOptionsNeedTheirCondition.watch⟩, ⟨atMostOneBar.watch⟩, ⟨barMayServeAllFars.watch⟩, ⟨notificationWaitsForTheDelay.watch⟩,
-    ⟨bufferingEnds.watch⟩, ⟨cpMayKeepTheBufferingTime.watch⟩, ⟨partialAnswerNamesTheRules.watch⟩, ⟨failureIsRefusedWithoutTheFeature.watch⟩,
+    ⟨excessPacketsAreDiscarded.watch⟩, ⟨bufferingEnds.watch⟩, ⟨cpMayKeepTheBufferingTime.watch⟩, ⟨partialAnswerNamesTheRules.watch⟩, ⟨failureIsRefusedWithoutTheFeature.watch⟩,
     ⟨failedRulesAreFound.watch⟩]
   scenario := forwardingModelScenario
   together := Or.inr (by decide +kernel)
@@ -77,7 +77,7 @@ def qosAndSteering : Subject where
     ⟨reflectiveQosMayBeVerified.watch⟩, ⟨reflectiveQosIsStopped.watch⟩, ⟨verificationEndsAfterReflectiveQos.watch⟩, ⟨bothGatewaysAreSupported.watch⟩,
     ⟨oneSessionMayServeBothGateways.watch⟩, ⟨atsssNeedsTheMar.watch⟩, ⟨multiAccessPdrHasOneMar.watch⟩, ⟨marSaysHowToSteer.watch⟩,
     ⟨marMayHave.watch⟩, ⟨marOptionsNeedTheirCondition.watch⟩, ⟨severalMarsMayBeProvisioned.watch⟩, ⟨marsMayShareFars.watch⟩,
-    ⟨eachFunctionalityHasItsPdr.watch⟩, ⟨trafficIsDistributedByTheMar.watch⟩, ⟨upfMayChooseItsPercentages.watch⟩, ⟨ueMayTellItsSplit.watch⟩,
+    ⟨eachFunctionalityHasItsPdr.watch⟩, ⟨trafficIsDistributedByTheMar.watch⟩, ⟨upfMayChooseItsPercentages.watch⟩, ⟨weightsAreDefaultPercentages.watch⟩, ⟨ueMayTellItsSplit.watch⟩,
     ⟨srrMayAsk.watch⟩, ⟨srrNamesItsEvents.watch⟩, ⟨srrSaysWhereReportsGo.watch⟩, ⟨srrMayBeModified.watch⟩,
     ⟨eventsMayBeStopped.watch⟩, ⟨stoppedEventsAreNotReported.watch⟩, ⟨eventIsReportedToTheCpFunction.watch⟩]
   scenario := steeringScenario

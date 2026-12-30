@@ -389,6 +389,9 @@ structure PfcpNet where
   /-- What the sessions have, by the UP function and its SEID; and this key, by the CP function and its SEID. -/
   contents : Std.TreeMap Nat SessionContent := ∅
   contentKeys : Std.TreeMap Nat Nat := ∅
+  /-- The sessions whose deletion the CP function asked, by the CP function and its SEID, until this SEID serves again; and the pairs of a CP function and a UP function with such a request for a session that the course does not show. -/
+  deletions : Std.TreeMap Nat Unit := ∅
+  deletionsUnplaced : Std.TreeMap Nat Unit := ∅
 
 def keyOfOctets (o : Octets) : Nat := o.foldl (fun n x => n * 256 + x.toNat) 1
 def keyOfName (s : String) : Nat := s.toList.foldl (fun n c => n * 2 ^ 21 + c.toNat) 1
@@ -446,6 +449,9 @@ def PfcpNet.contentFor (s : PfcpNet) (q : Travelling) : Option SessionContent :=
 
 /-! ## What a message changes -/
 
+/-- Whether the CP function had asked for the deletion of the session with this SEID of its own; `none` when it asked this UP function to delete a session that the course does not show, since it may be this one. -/
+def PfcpNet.deletionAskedFor (s : PfcpNet) (cp up : String) (seid : Nat) : Option Bool :=
+  if (s.deletions.get? (contentKey cp seid)).isSome then some true else if (s.deletionsUnplaced.get? (oneWay cp up)).isSome then none else some false
 /-- The rules that a session has once this PFCP Session Establishment or Modification Request of its CP function is accepted: what the message alone says when the response has not come, what is remembered afterwards. -/
 def PfcpNet.contentAsked (s : PfcpNet) (m : Travelling) : Option SessionContent :=
   let waits := (s.waiting.get? (both (oneWay m.source m.target) (m.message.sequenceNumber.getD 0))).any fun q => q.2.number == m.number
@@ -581,8 +587,15 @@ def PfcpNet.passed (s : PfcpNet) (x : Travelling) : PfcpNet :=
     s.withNode x.source fun n => match m.seid.bind (n.sessionWith x.target .cp) with
       | some y => { n with reported := n.reported.insert y.id (), ending := match n.ending.get? y.id with | some old => n.ending.insert y.id (l :: old) | none => n.ending }
       | none => n
-  else if m.is .sessionDeletionRequest then s.withNode x.source fun n =>
-    match m.seid.bind (n.sessionWith x.target .up) with | some y => { n with deletionAsked := n.deletionAsked.insert y.id x.time } | none => n
+  else if m.is .sessionDeletionRequest then
+    let known := m.seid.bind ((s.node x.source).sessionWith x.target .up)
+    let s := match ((s.contentFor x).map (·.cpSeid)).or ((known.or (m.seid.bind ((s.node x.target).sessionWith x.source .up))).map (·.cpSeid)) with
+      | some seid => { s with deletions := s.deletions.insert (contentKey x.source seid) () }
+      | none => { s with deletionsUnplaced := s.deletionsUnplaced.insert (oneWay x.source x.target) () }
+    s.withNode x.source fun n => match known with | some y => { n with deletionAsked := n.deletionAsked.insert y.id x.time } | none => n
+  else if m.is .sessionEstablishmentRequest then match m.fseid with
+    | some seid => { s with deletions := s.deletions.erase (contentKey x.source seid) }
+    | none => s
   else if m.is .sessionSetModificationRequest then s.withNode x.target fun n => { n with changes := (l.contents 290).map elementsOf ++ n.changes }
   else if m.is .nodeReportRequest then s.withTold x.source x.target fun t =>
     { t with drift := (l.contents 205).foldl (fun d o => let e := elementsOf o; d.insert (keyOfOctets ((e.first 206).getD [])) (e ++ (d.get? (keyOfOctets ((e.first 206).getD []))).getD [])) t.drift }

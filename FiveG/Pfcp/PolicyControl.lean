@@ -190,7 +190,7 @@ def downlinkMarkingMayBeStopped.watch : Watch downlinkMarkingMayBeStopped where 
 abbrev downlinkIsMarkedWhileAsked : Rule (Handling [.marksTheDscp, .addsTheServiceClass]) where
   sources := [⟨"29.244", "5.4.5"⟩, ⟨"29.244", "5.4.12"⟩]
   strength := .must
-  actors := ["UP function"]
+  actors := ["UP function", "PGW-U", "TDF-U"]
   applies _ := True
   demands x := x.done = true ↔ .markingProvisioned ∈ x.known
   respected := ⟨.marksTheDscp, [.markingProvisioned], true⟩

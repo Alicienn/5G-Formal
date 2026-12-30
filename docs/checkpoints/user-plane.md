@@ -236,3 +236,10 @@ The repair of 23.501 5.8, by its author: **$4.92**. The three refused rules are 
 - The whole of 7.5 makes a packet of 1.9 MB, too much for one reader: 7.5.4 is left for later.
 
 One author repairs these points and writes the ten clauses that no rule cites, ports and addresses for the most part.
+
+The author, on Opus 5.6 from the first answer to the last: **$10.92**, 27 minutes. All 6 refused rules are corrected and the 21 missing demands are stated, six of them by a rule that existed. Two points are only partly followed: 5.4.11 implies a second exception to the identification of a session (29.244/166), and 5.4.12 was stated already without the PGW-U as an actor.
+
+- 13 new rules in `Transport.lean` for 4.1 to 4.4. The captures keep neither addresses nor ports, so all but one read events that a node declares; captures that keep the IP and UDP headers would let real traffic check them.
+- 5.3.4.1 only introduces others and C.2.1.1 is an example of an informative annex: no rule. A reader has to agree before they count as done.
+- A search for the same faults in the rest of PFCP found mixed actors in the notes of the tables, now split, and no other rule that reads what was filtered out. It looked at each rule, not at each row of the tables.
+- What the readings taught is in `docs/writing.md`, 31 to 34.

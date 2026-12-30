@@ -47,7 +47,7 @@ def takeoverRules : Subject where
   title := "PFCP: From one SMF of a set to another"
   members := [
     ⟨upfTurnsToAnotherEntity.watch⟩, ⟨alternativeIsChosenInOrder.watch⟩, ⟨otherAlternativeMayBeUsed.watch⟩, ⟨oldFseidComesAlong.watch⟩, ⟨moveHasItsReportType.watch⟩, ⟨reasonOfTheMoveMayBeGiven.watch⟩,
-    ⟨smfTakesTheSessionOver.watch⟩, ⟨requestMayGoToAnotherSmf.watch⟩, ⟨redirectionNamesTheNewEntity.watch⟩, ⟨newEntityGivesItsFseid.watch⟩, ⟨newEntityMayGiveItsTunnel.watch⟩]
+    ⟨smfTakesTheSessionOver.watch⟩, ⟨requestMayGoToAnotherSmf.watch⟩, ⟨redirectionNamesTheNewEntity.watch⟩, ⟨newEntityGivesItsFseid.watch⟩, ⟨newEntityMayGiveItsTunnel.watch⟩, ⟨newTunnelIsUsed.watch⟩]
   scenario := takeoverCourse
   together := Or.inr (by decide +kernel)
 
@@ -142,7 +142,7 @@ def deliveryRules : Subject where
 def pausesRules : Subject where
   title := "PFCP: Pause of Charging in the user plane"
   members := [
-    ⟨pauseMayBeNotified.watch⟩, ⟨pauseNotificationNeedsItsConditions.watch⟩, ⟨pauseIsPassedOnAndObeyed.watch⟩, ⟨newUrrStartsItsMeasurement.watch⟩, ⟨newUrrStaysInactive.watch⟩, ⟨inactiveFlagIsIgnoredWithoutCiam.watch⟩,
+    ⟨pauseMayBeNotified.watch⟩, ⟨pauseNotificationNeedsItsConditions.watch⟩, ⟨pauseIsPassedOnAndObeyed.watch⟩, ⟨newUrrStartsItsMeasurement.watch⟩, ⟨newUrrStaysInactive.watch⟩, ⟨measurementRunsWithoutInam.watch⟩, ⟨inactiveFlagIsIgnoredWithoutCiam.watch⟩,
     ⟨controlPlaneStillPauses.watch⟩]
   scenario := pausesCourse
   together := Or.inr (by decide +kernel)

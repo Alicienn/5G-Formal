@@ -123,7 +123,7 @@ def pauseNotificationNeedsItsConditions.watch : Watch pauseNotificationNeedsItsC
 def pauseIsPassedOnAndObeyedCases : List (ServiceDeed × List (List ServiceCircumstance)) := [(.sendsTheStartOfThePause, [[.droppedThresholdReached]]), (.stopsTheMeasurement, [[.obeysThePause, .pauseIndicated], [.obeysThePause, .sumpcReceived], [.obeysThePause, .updateWithInam, .ciamSet]]), (.resumesTheMeasurement, [[.obeysThePause, .rumucReceived], [.obeysThePause, .updateWithoutInam, .ciamSet]])]
 /-- The UP function sends a Start Pause of Charging indication upstream when the Dropped DL Traffic Threshold is reached for a URR with SSPOC. For the URRs with ASPOC, it stops the measurement when such an indication comes from downstream, and stops or resumes it with SUMPC or RUMUC, whatever the value of INAM; for a single one, it does as INAM says in an Update URR with CIAM. -/
 abbrev pauseIsPassedOnAndObeyed : Rule (Service [.sendsTheStartOfThePause, .stopsTheMeasurement, .resumesTheMeasurement]) where
-  sources := [⟨"29.244", "5.30"⟩, ⟨"29.244", "8.2.31"⟩, ⟨"29.244", "8.2.68"⟩]
+  sources := [⟨"29.244", "5.30"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "8.2.31"⟩, ⟨"29.244", "8.2.68"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.calledFor pauseIsPassedOnAndObeyedCases = true
@@ -159,6 +159,19 @@ abbrev newUrrStaysInactive : Rule (Service [.startsTheMeasurement]) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def newUrrStaysInactive.watch : Watch newUrrStaysInactive where read := observe (services [.startsTheMeasurement])
+
+/-- The UP function performs the measurement of a URR when INAM is 0 or there is no Measurement Information, in the Create URR or in the Update URR. The URRs with ASPOC have more to obey (5.30): a SUMPC that comes with their Create URR keeps the measurement stopped, and an Update URR counts for them only with CIAM, which the rules above judge. -/
+abbrev measurementRunsWithoutInam : Rule (Service [.startsTheMeasurement, .resumesTheMeasurement]) where
+  sources := [⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := x.calledFor [(.startsTheMeasurement, [[.urrCreated]]), (.resumesTheMeasurement, [[.updateWithoutInam], [.updateWithoutMeasurement]])] = true ∧ .createdWithInam ∉ x.known ∧ ¬ (.obeysThePause ∈ x.known ∧ (.sumpcReceived ∈ x.known ∨ x.deed = .resumesTheMeasurement))
+  demands x := x.done = true
+  respected := ⟨.resumesTheMeasurement, [.updateWithoutInam], true⟩
+  broken := ⟨.resumesTheMeasurement, [.updateWithoutInam], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def measurementRunsWithoutInam.watch : Watch measurementRunsWithoutInam where read := observe (services [.startsTheMeasurement, .resumesTheMeasurement])
 
 /-- For a URR with ASPOC, the UP function ignores INAM in a Measurement Information that has CIAM at 0. -/
 abbrev inactiveFlagIsIgnoredWithoutCiam : Rule (Service [.followsTheInactiveFlag]) where

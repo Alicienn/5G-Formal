@@ -17,9 +17,9 @@ abbrev actionsHaveTheirParameters : Rule (RuleAsked 3) where
   strength := .must
   actors := ["CP function", "SMF"]
   applies _ := True
-  demands x := (actionParameters.all fun t => !(x.given.rule.first 44).any (bitOf · t.1 t.2.1) || x.given.rule.has t.2.2) = true ∧ ((x.given.rule.first 44).any (bitOf · 2 1) = true → ∀ i ∈ x.given.sent.contents 108, ∀ p ∈ x.given.session, p.kind = 1 → p.elements.contents 108 = [i] → (detection x.given.session p).has 255 = true)
-  respected := ⟨{ sent := [(44, [2, 0]), (4, ie 42 [0])], rule := [(44, [2, 0]), (4, ie 42 [0])] }⟩
-  broken := ⟨{ sent := [(44, [16, 0])], rule := [(44, [16, 0])] }⟩
+  demands x := (actionParameters.all fun t => !(x.given.rule.first 44).any (bitOf · t.1 t.2.1) || x.given.rule.has t.2.2) = true ∧ ((x.given.rule.first 44).any (bitOf · 2 1) = true → ∀ p ∈ x.given.session, p.kind = 1 → (p.elements.contents 108).any (number · == x.given.id) = true → (detection x.given.session p).has 255 = true)
+  respected := ⟨{ sent := [(44, [2, 1]), (4, ie 42 [1])], rule := [(44, [2, 1]), (4, ie 42 [1])], session := [⟨1, 1, [(2, ie 20 [0] ++ group 255 [ie 21 [1, 0, 0, 0, 9, 10, 0, 1, 2]]), (108, [0, 0, 0, 1])]⟩], id := 1 }⟩
+  broken := ⟨{ sent := [(44, [2, 1]), (4, ie 42 [1])], rule := [(44, [2, 1]), (4, ie 42 [1])], session := [⟨1, 1, [(2, ie 20 [0]), (108, [0, 0, 0, 1])]⟩], id := 1 }⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def actionsHaveTheirParameters.watch : Watch actionsHaveTheirParameters where read := observe (rulesAsked 3)
@@ -202,13 +202,15 @@ abbrev firstPacketIsNotified : Rule DownlinkArrival where
   broken_ok := by decide +kernel
 def firstPacketIsNotified.watch : Watch firstPacketIsNotified where read := observe downlinkArrivals
 
-/-- A Downlink Data Report that a UP function sends. `reported`: the PDR IDs in it; `own`: those of the session. `sizeAsked`: a BAR of the session has RDSI set to 1 in the MT-EDT or MT-SDT Control Information. `size`: the report has the DL Data Packets Size, by itself or in a Downlink Data Service Information.
-From: 29.244 5.2.3.1, 29.244 5.2.4.1 -/
+/-- A Downlink Data Report that a UP function sends. `reported`: the PDR IDs in it; `own`: those of the session. `sizeAsked`: a BAR of the session has RDSI set to 1 in the MT-EDT or MT-SDT Control Information. `size`: the report has the DL Data Packets Size, by itself or in a Downlink Data Service Information. `sizePerFlow`: the one that asks is the MT-SDT Control Information. `services`: the Downlink Data Service Information of the report.
+From: 29.244 5.2.3.1, 29.244 5.2.4.1, 29.244 7.5.8.2 -/
 structure DownlinkReported where
   reported : List Nat
   own : List Nat
   sizeAsked : Bool := false
   size : Bool := false
+  sizePerFlow : Bool := false
+  services : List Octets := []
 deriving DecidableEq
 def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens with
   | .passes m _ => if !(m.message.is .sessionReportRequest) || !m.message.all.bit 39 1 then [] else
@@ -216,7 +218,8 @@ def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens w
       let r := m.message.all.inside 83
       { reported := (r.contents 56).map number, own := (pdrsIn c.rules).map (·.id)
         sizeAsked := c.rules.any fun b => b.kind == 85 && (b.elements.bit 249 1 || b.elements.bit 347 1)
-        size := r.has 250 || (r.contents 45).any (bitOf · 1 3) }
+        size := r.has 250 || (r.contents 45).any (bitOf · 1 3)
+        sizePerFlow := c.rules.any fun b => b.kind == 85 && b.elements.bit 347 1, services := r.contents 45 }
   | _ => []
 
 /-- The PFCP Session Report Request about a downlink packet has a Downlink Data Report that identifies the PDRs for which such packets were received. -/
@@ -232,18 +235,57 @@ abbrev downlinkReportNamesItsPdrs : Rule DownlinkReported where
   broken_ok := by decide +kernel
 def downlinkReportNamesItsPdrs.watch : Watch downlinkReportNamesItsPdrs where read := observe downlinkReported
 
-/-- When the BAR has an MT-EDT Control Information, or an MT-SDT Control Information, that asks for it, the UP function reports the sum of the DL Data Packets Size, for MT-SDT per QoS flow, in its Downlink Data Report. -/
+/-- When the BAR has an MT-EDT Control Information, or an MT-SDT Control Information, that asks for it, the UP function reports the sum of the DL Data Packets Size in its Downlink Data Report. For MT-SDT it reports one sum for each QoS flow: each Downlink Data Service Information has the QFI and the size for it. -/
 abbrev packetSizesAreReported : Rule DownlinkReported where
-  sources := [⟨"29.244", "5.2.4.1"⟩]
+  sources := [⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "7.5.8.2"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.sizeAsked = true
-  demands x := x.size = true
-  respected := { reported := [2], own := [1, 2], sizeAsked := true, size := true }
-  broken := { reported := [2], own := [1, 2], sizeAsked := true }
+  demands x := x.size = true ∧ (x.sizePerFlow = true → x.services ≠ [] ∧ x.services.all (fun o => bitOf o 1 2 && bitOf o 1 3) = true)
+  respected := { reported := [2], own := [1, 2], sizeAsked := true, size := true, sizePerFlow := true, services := [[6, 5, 4, 0]] }
+  broken := { reported := [2], own := [1, 2], sizeAsked := true, size := true, sizePerFlow := true, services := [[4, 4, 0]] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def packetSizesAreReported.watch : Watch packetSizesAreReported where read := observe downlinkReported
+
+/-- A Downlink Data Report with Downlink Data Service Information has as many of them as PDR IDs. -/
+abbrev oneServiceInformationForEachPdr : Rule DownlinkReported where
+  sources := [⟨"29.244", "7.5.8.2"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := x.services ≠ []
+  demands x := x.services.length = x.reported.length
+  respected := { reported := [2, 3], own := [1, 2, 3], services := [[2, 5], [2, 6]] }
+  broken := { reported := [2, 3], own := [1, 2, 3], services := [[2, 5]] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def oneServiceInformationForEachPdr.watch : Watch oneServiceInformationForEachPdr where read := observe downlinkReported
+
+/-- With several PDR IDs in a Downlink Data Report, the Downlink Data Service Information of each is at the same place in the order as its PDR ID. -/
+abbrev serviceInformationFollowsItsPdr : Rule (Handling [.ordersTheServiceInformation]) where
+  sources := [⟨"29.244", "7.5.8.2"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := .severalPdrsReported ∈ x.known
+  demands x := x.done = true
+  respected := ⟨.ordersTheServiceInformation, [.severalPdrsReported], true⟩
+  broken := ⟨.ordersTheServiceInformation, [.severalPdrsReported], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def serviceInformationFollowsItsPdr.watch : Watch serviceInformationFollowsItsPdr where read := observe (handlings [.ordersTheServiceInformation])
+
+/-- With Paging Policy Differentiation, for a session of an IP type, the UP function copies into the Paging Policy Indication, for each PDR and each packet that triggers a Downlink Data Notification, the DSCP that the inner IP packet has in its TOS or TC. -/
+abbrev pagingPolicyCopiesTheDscp : Rule (Handling [.copiesTheDscpIntoThePpi]) where
+  sources := [⟨"29.244", "7.5.8.2"⟩, ⟨"29.244", "8.2.27"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := .pagedByPolicy ∈ x.known
+  demands x := x.done = true
+  respected := ⟨.copiesTheDscpIntoThePpi, [.pagedByPolicy], true⟩
+  broken := ⟨.copiesTheDscpIntoThePpi, [.pagedByPolicy], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pagingPolicyCopiesTheDscp.watch : Watch pagingPolicyCopiesTheDscp where read := observe (handlings [.copiesTheDscpIntoThePpi])
 
 /-! ## Buffering -/
 
@@ -329,7 +371,7 @@ def notificationsDelayed (s : PfcpStep) : List NotificationDelayed := match s.ha
 
 /-- With a Downlink Data Notification Delay, the UP function sends the PFCP Session Report Request only after this delay from the downlink data packet. -/
 abbrev notificationWaitsForTheDelay : Rule NotificationDelayed where
-  sources := [⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "8.2.28"⟩]
+  sources := [⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "7.5.2.6"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.9.2"⟩, ⟨"29.244", "8.2.28"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -339,6 +381,19 @@ abbrev notificationWaitsForTheDelay : Rule NotificationDelayed where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def notificationWaitsForTheDelay.watch : Watch notificationWaitsForTheDelay where read := observe notificationsDelayed
+
+/-- When the BAR has a Suggested Buffering Packets Count, the UP function discards the packets that come beyond it. Nothing is asked here for the packets within it: their number is only suggested. -/
+abbrev excessPacketsAreDiscarded : Rule (Handling [.discardsBeyondTheSuggestedCount]) where
+  sources := [⟨"29.244", "7.5.2.6"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.9.2"⟩]
+  strength := .must
+  actors := ["UP function", "UPF"]
+  applies x := .moreThanTheSuggestedCount ∈ x.known
+  demands x := x.done = true
+  respected := ⟨.discardsBeyondTheSuggestedCount, [.moreThanTheSuggestedCount], true⟩
+  broken := ⟨.discardsBeyondTheSuggestedCount, [.moreThanTheSuggestedCount], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def excessPacketsAreDiscarded.watch : Watch excessPacketsAreDiscarded where read := observe (handlings [.discardsBeyondTheSuggestedCount])
 
 /-- When the UP function has these duties for buffering. -/
 def bufferingDuties : List (RuleDeed × List Circumstance) := [(.deletesTheBufferingParameters, [.extendedBufferingEnds]), (.stopsBuffering, [.newInstruction]), (.keepsTheBufferedPackets, [.newInstruction])]
@@ -684,6 +739,19 @@ abbrev upfMayChooseItsPercentages : Rule (Handling [.choosesItsPercentages]) whe
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def upfMayChooseItsPercentages.watch : Watch upfMayChooseItsPercentages where read := observe (handlings [.choosesItsPercentages])
+
+/-- With the autonomous load-balance flag, the UPF takes the Weights of the MAR as default percentages. -/
+abbrev weightsAreDefaultPercentages : Rule (Handling [.takesTheWeightsAsDefault]) where
+  sources := [⟨"29.244", "7.5.2.8"⟩]
+  strength := .must
+  actors := ["UPF", "UP function"]
+  applies x := .autonomousBalance ∈ x.known ∧ .weightsGiven ∈ x.known
+  demands x := x.done = true
+  respected := ⟨.takesTheWeightsAsDefault, [.autonomousBalance, .weightsGiven], true⟩
+  broken := ⟨.takesTheWeightsAsDefault, [.autonomousBalance, .weightsGiven], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def weightsAreDefaultPercentages.watch : Watch weightsAreDefaultPercentages where read := observe (handlings [.takesTheWeightsAsDefault])
 
 /-- With the UE-assistance flag, the UE may inform the UPF how it decided to distribute the uplink traffic of the matching SDF. -/
 abbrev ueMayTellItsSplit : Rule (Handling [.tellsItsSplit]) where

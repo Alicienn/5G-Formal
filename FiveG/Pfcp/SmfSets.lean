@@ -351,6 +351,19 @@ abbrev newEntityMayGiveItsTunnel : Rule (AimSeen [.answersInstead]) where
   broken_ok := by decide +kernel
 def newEntityMayGiveItsTunnel.watch : Watch newEntityMayGiveItsTunnel where read := observe (aimsSeen [.answersInstead])
 
+/-- When an accepted PFCP Session Report Response gives a new N4-u F-TEID, the UPF sends the data for the SMF there. -/
+abbrev newTunnelIsUsed : Rule (Handling [.sendsToTheNewTunnel]) where
+  sources := [⟨"29.244", "7.5.9.1"⟩]
+  strength := .must
+  actors := ["UPF", "UP function"]
+  applies x := .newTunnelToTheSmf ∈ x.known
+  demands x := x.done = true
+  respected := ⟨.sendsToTheNewTunnel, [.newTunnelToTheSmf], true⟩
+  broken := ⟨.sendsToTheNewTunnel, [.newTunnelToTheSmf], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def newTunnelIsUsed.watch : Watch newTunnelIsUsed where read := observe (handlings [.sendsToTheNewTunnel])
+
 
 /-! ## Restoration within a set of SMFs -/
 

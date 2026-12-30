@@ -99,7 +99,7 @@ def usageIs : List Octets := [ie 52 [0, 0, 0, 1], ie 53 [50], ie 268 [0, 0, 0, 1
 def controlScenario : List Event := course [
   does "smf" (.configured { smfConfig with features := cpFeaturesWithControl, loadControl := true, overloadControl := true }), does "upf" (.configured { upfConfig with loadControl := true, overloadControl := true }),
   does "upf2" (.configured { upfConfig with nodeId := nodeId 3, loadControl := true }), does "smf" (.associated "upf" (nodeId 2) cpFeaturesWithControl upFeatures),
-  does "smf" (.supports .lossAlgorithm true), does "smf" (.supports .setupByCp true), does "smf" (.supports .setupByUp true), does "upf" (.supports .loadMetric true), does "upf" (.supports .periodOfValidity true), does "upf2" (.supports .overloadControl false),
+  does "smf" (.supports .lossAlgorithm true), does "smf" (.supports .setupByCp true), does "smf" (.supports .setupByUp true), does "upf" (.supports .loadMetric true), does "upf" (.supports .periodOfValidity true), does "upf" (.supports .overloadControl true),
   does "upf" (.computes .load 20), does "upf" (.overloadIs .present), does "upf" (.computes .overload 30), does "upf" (.fact .overloadForNode true), does "upf" (.includesWhen .load .everyMessage),
   goes "upf" "smf" (sessionMessage .sessionReportRequest 7 1 [ie 39 [1], group 83 [ie 56 [0, 1]], group 51 (loadIs 7 20), group 54 (reductionIs 3 30)]),
   does "upf" (.sentOnlyToCarry .load false), does "upf" (.sentOnlyToCarry .overload false), does "upf" (.calculationCosts .overload false false), does "upf" (.generatedAt .load 7), does "upf" (.elementTrue 53 true),

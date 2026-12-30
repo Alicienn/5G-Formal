@@ -108,10 +108,10 @@ it sets AOCI when its overload information goes with its Node ID or comes in a r
 it neither copies nor processes a packet from a source that PRIUEAI, PRIN19I or PRIN6I excludes, and copies and processes the others; with DCARONI it goes on detecting in other sessions; with EPRI it deletes the session on an SMF failure;
 it allocates the resources of TCI, PMFI, CUDP, CIP and CETH; it gives both proxy or link-specific address families for an IPv4v6 session with MPQUIC-UDP or MPQUIC-IP; it reports the rate control status at release only with RCSR;
 it asks the LNS for what REUIA, REDSA and RENSA name; with UMN6RS it puts the mapped N6 address as source; with DUPL it reports over N4 too; the MB-UPF allocates a low layer SSM with PLLSSM and joins the tree with JMBSSM;
-it chooses a UDP tunnel with CH and a mapped N6 address with CHV4; it marks packets as the QER Indications ask, measures what the Traffic Parameter Measurement Indication asks, echoes DQFI,
+it chooses a UDP tunnel with CH and a mapped N6 address with CHV4; it marks packets as the QER Indications ask, measures what the Traffic Parameter Measurement Indication asks, puts DQFI in the QoS monitoring report of a QoS flow for which the SMF had set it,
 sends UE level measurements to the trace collection entity with UELM, and derives the outer DSCP from the incoming one with TLMIP. -/
 abbrev upFunctionActsOnElements : Rule (ElementTreated (deedsOf upRows)) where
-  sources := [⟨"29.244", "8.2.3"⟩, ⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.20"⟩, ⟨"29.244", "8.2.25"⟩, ⟨"29.244", "8.2.31"⟩, ⟨"29.244", "8.2.32"⟩, ⟨"29.244", "8.2.56"⟩, ⟨"29.244", "8.2.62"⟩, ⟨"29.244", "8.2.64"⟩,
+  sources := [⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "8.2.3"⟩, ⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.20"⟩, ⟨"29.244", "8.2.25"⟩, ⟨"29.244", "8.2.31"⟩, ⟨"29.244", "8.2.32"⟩, ⟨"29.244", "8.2.56"⟩, ⟨"29.244", "8.2.62"⟩, ⟨"29.244", "8.2.64"⟩,
     ⟨"29.244", "8.2.76"⟩, ⟨"29.244", "8.2.120"⟩, ⟨"29.244", "8.2.129"⟩, ⟨"29.244", "8.2.130"⟩, ⟨"29.244", "8.2.136"⟩, ⟨"29.244", "8.2.154"⟩, ⟨"29.244", "8.2.156"⟩, ⟨"29.244", "8.2.225"⟩,
     ⟨"29.244", "8.2.158"⟩, ⟨"29.244", "8.2.226"⟩, ⟨"29.244", "8.2.174"⟩, ⟨"29.244", "8.2.192"⟩, ⟨"29.244", "8.2.200"⟩, ⟨"29.244", "8.2.204"⟩, ⟨"29.244", "8.2.208"⟩, ⟨"29.244", "8.2.209"⟩,
     ⟨"29.244", "8.2.216"⟩, ⟨"29.244", "8.2.223"⟩, ⟨"29.244", "8.2.231"⟩, ⟨"29.244", "8.2.242"⟩, ⟨"29.244", "8.2.272"⟩, ⟨"29.244", "8.2.280"⟩]
@@ -227,22 +227,12 @@ def causesFollowTheirReason.watch : Watch causesFollowTheirReason where read := 
 /-! ## What is advised -/
 
 def adviceRows : List TreatmentRow := [
-  (.ordersAsTheTables, [], true),
-  (.buffersInTheUp, [], true),
-  (.supportsPdiOptimisation, [], true),
-  (.overlapsRtpInstances, [], false),
-  (.givesCause 86, [.restorationResourceMissing], true), (.givesCause 86, [.mbsRestorationResourceMissing], true),
-  (.usesTheSeparateRoamingValue, [.roamingSplitWanted], true),
-  (.includesBothAddressFamilies, [.mpquicE], true),
-  (.usesAuthenticatedStamp, [.intpSet], true), (.usesASecureTransport, [.conpSet], true)]
-/-- A sender should put the elements in the order of their table; downlink data should rather be buffered in the UP function; both functions should support the PDI optimisation;
-the instances of (S)RTP Multiplexed Media Identification Information of one SDF Filter should not overlap; a UP function or an MB-UPF that cannot restore a session because the resource given is not available should answer with cause 86;
-when roaming and non-roaming traffic are told apart, the interface types S5/S8-U, Gn/Gp-U and N9 should be kept for the non-roaming side and S8-U, Gp-U and N9 for roaming used for the other;
-the UPF should give both proxy or link-specific address families for MPQUIC-E, and should use authenticated STAMP with INTP and a secure transport with CONP. -/
+  (.ordersAsTheTables, [], true), (.supportsPdiOptimisation, [], true)]
+/-- A sender should put the elements in the order of their table; both functions should support the PDI optimisation. -/
 abbrev elementsShouldBeHandledAsAdvised : Rule (ElementTreated (deedsOf adviceRows)) where
-  sources := [⟨"29.244", "8.1.2"⟩, ⟨"29.244", "8.2.1"⟩, ⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.25"⟩, ⟨"29.244", "8.2.118"⟩, ⟨"29.244", "8.2.158"⟩, ⟨"29.244", "8.2.226"⟩, ⟨"29.244", "8.2.273"⟩]
+  sources := [⟨"29.244", "8.1.2"⟩, ⟨"29.244", "8.2.25"⟩]
   strength := .should
-  actors := ["sender", "CP function", "UP function", "MB-UPF"]
+  actors := ["sender", "CP function", "UP function"]
   applies x := (x.wanted adviceRows).isSome = true
   demands x := x.wanted adviceRows = some x.done
   respected := ⟨.ordersAsTheTables, [], true⟩
@@ -251,32 +241,56 @@ abbrev elementsShouldBeHandledAsAdvised : Rule (ElementTreated (deedsOf adviceRo
   broken_ok := by decide +kernel
 def elementsShouldBeHandledAsAdvised.watch : Watch elementsShouldBeHandledAsAdvised where read := observe (elementsTreated (deedsOf adviceRows))
 
+def cpAdviceRows : List TreatmentRow := [
+  (.buffersInTheUp, [], true), (.overlapsRtpInstances, [], false), (.usesTheSeparateRoamingValue, [.roamingSplitWanted], true)]
+/-- The CP function should rather have downlink data buffered in the UP function; the instances of (S)RTP Multiplexed Media Identification Information that it puts in one SDF Filter should not overlap;
+when roaming and non-roaming traffic are told apart, it should keep the interface types S5/S8-U, Gn/Gp-U and N9 for the non-roaming side and use S8-U, Gp-U and N9 for roaming for the other. -/
+abbrev cpShouldWriteElementsAsAdvised : Rule (ElementTreated (deedsOf cpAdviceRows)) where
+  sources := [⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.25"⟩, ⟨"29.244", "8.2.118"⟩]
+  strength := .should
+  actors := ["CP function", "SMF"]
+  applies x := (x.wanted cpAdviceRows).isSome = true
+  demands x := x.wanted cpAdviceRows = some x.done
+  respected := ⟨.buffersInTheUp, [], true⟩
+  broken := ⟨.buffersInTheUp, [], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def cpShouldWriteElementsAsAdvised.watch : Watch cpShouldWriteElementsAsAdvised where read := observe (elementsTreated (deedsOf cpAdviceRows))
+
+def upAdviceRows : List TreatmentRow := [
+  (.givesCause 86, [.restorationResourceMissing], true), (.givesCause 86, [.mbsRestorationResourceMissing], true), (.includesBothAddressFamilies, [.mpquicE], true),
+  (.usesAuthenticatedStamp, [.intpSet], true), (.usesASecureTransport, [.conpSet], true)]
+/-- A UP function or an MB-UPF that cannot restore a session because the resource given is not available should answer with cause 86;
+the UPF should give both proxy or link-specific address families for MPQUIC-E, and should use authenticated STAMP with INTP and a secure transport with CONP. -/
+abbrev upShouldHandleElementsAsAdvised : Rule (ElementTreated (deedsOf upAdviceRows)) where
+  sources := [⟨"29.244", "8.2.1"⟩, ⟨"29.244", "8.2.158"⟩, ⟨"29.244", "8.2.226"⟩, ⟨"29.244", "8.2.273"⟩]
+  strength := .should
+  actors := ["UP function", "UPF", "MB-UPF"]
+  applies x := (x.wanted upAdviceRows).isSome = true
+  demands x := x.wanted upAdviceRows = some x.done
+  respected := ⟨.givesCause 86, [.restorationResourceMissing], true⟩
+  broken := ⟨.givesCause 86, [.restorationResourceMissing], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def upShouldHandleElementsAsAdvised.watch : Watch upShouldHandleElementsAsAdvised where read := observe (elementsTreated (deedsOf upAdviceRows))
+
 /-! ## What is allowed -/
 
 def permissionRows : List TreatmentRow := [
-  (.buffersInTheCp, [.cpBufferingWanted], true),
-  (.usesAFilterOfThisKind, [.fiveTuplePattern], true), (.usesAFilterOfThisKind, [.destinationWithSpi], true), (.usesAFilterOfThisKind, [.destinationWithFlowLabel], true),
-  (.usesAFilterOfThisKind, [.deeperInspection], true), (.usesAFilterOfThisKind, [.multiplexedMedia], true),
-  (.splitsRtpAndRtcpByPrecedence, [.differentQosForRtpAndRtcp], true),
-  (.givesCause 75, [.ruleLacksResources], true), (.givesCause 78, [.otherSmfWanted], true), (.givesCause 79, [.addressesOccupied], true),
-  (.givesCause 80, [.unknownPredefinedRule], true), (.givesCause 81, [.unknownApplicationId], true), (.givesCause 84, [.l2tpTunnelReleased], true),
-  (.givesCause 85, [.l2tpSessionReleased], true), (.givesCause 90, [.pfdSyntaxError], true), (.givesCause 91, [.pfdSemanticError], true), (.givesCause 92, [.pfdApplicationUnknown], true),
-  (.usesThisValue, [.nonIpSgiTunnelling], true), (.usesThisValue, [.ethernetSessionOverN6], true), (.usesThisValue, [.n6RoutingGiven], true),
-  (.asksToModifyTheContainer, [.mbsDataOverN19mb], true),
-  (.usesTheRouterId, [.withoutTsn], true), (.refersToAPtpPort, [.bridgeInfoAsked], true), (.encodesAsAnNfInstanceId, [], true),
-  (.setsUmn6rs, [.uplinkFar], true), (.setsPduSetFlags, [.pduSetMarkingExtension], true),
-  (.provisionsDeepInspection, [.dpidAnnounced], true), (.usesUnauthenticatedStamp, [.intpUnset], true)]
+  (.buffersInTheCp, [.cpBufferingWanted], true), (.usesAFilterOfThisKind, [.fiveTuplePattern], true), (.usesAFilterOfThisKind, [.destinationWithSpi], true),
+  (.usesAFilterOfThisKind, [.destinationWithFlowLabel], true), (.usesAFilterOfThisKind, [.deeperInspection], true), (.usesAFilterOfThisKind, [.multiplexedMedia], true),
+  (.splitsRtpAndRtcpByPrecedence, [.differentQosForRtpAndRtcp], true), (.givesCause 78, [.otherSmfWanted], true), (.usesThisValue, [.nonIpSgiTunnelling], true),
+  (.usesThisValue, [.ethernetSessionOverN6], true), (.usesThisValue, [.n6RoutingGiven], true), (.asksToModifyTheContainer, [.mbsDataOverN19mb], true),
+  (.encodesAsAnNfInstanceId, [], true), (.setsUmn6rs, [.uplinkFar], true), (.setsPduSetFlags, [.pduSetMarkingExtension], true),
+  (.provisionsDeepInspection, [.dpidAnnounced], true)]
 /-- Downlink data may be buffered in the CP function, for example for UEs that save power; an SDF Filter may be a pattern on the 5 tuple, a destination with the SPI or the flow label, a deeper inspection predefined in the PGW-U, or match multiplexed media;
-the SMF may give RTP and RTCP of one source to PDRs of different precedence when they need different QoS; a function may name, by causes 75, 78 to 81, 84, 85 and 90 to 92, a rule without resources, another SMF to ask, addresses all taken,
-an unknown predefined rule or Application ID, a released L2TP tunnel or session, PFD contents with errors or an unknown Application ID;
+the SMF may give RTP and RTCP of one source to PDRs of different precedence when they need different QoS, and may name another SMF to ask with cause 78;
 the values of the Outer Header Creation and Removal for UDP/IP, IP and VLAN tags may be used for non-IP SGi tunnelling, Ethernet sessions over N6 and N6 routing; the PSA UPF may be asked to change the PDU Session Container that it keeps;
-without TSN a user plane node ID may be a router ID; for TSN a port number may be of a PTP port; a Group Id may be written as an NF Instance ID; UMN6RS may be set in an uplink FAR, PSSAI and NPDSI for the PDU Set marking extension;
-the SMF may provision deep packet inspection with a UPF that announced DPID; without INTP the UPF may use unauthenticated STAMP. -/
+a Group Id may be written as an NF Instance ID; UMN6RS may be set in an uplink FAR, PSSAI and NPDSI for the PDU Set marking extension; the SMF may provision deep packet inspection with a UPF that announced DPID. -/
 abbrev elementsMayBeHandledSo : Rule (ElementTreated (deedsOf permissionRows)) where
-  sources := [⟨"29.244", "8.2.1"⟩, ⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.25"⟩, ⟨"29.244", "8.2.56"⟩, ⟨"29.244", "8.2.64"⟩, ⟨"29.244", "8.2.141"⟩, ⟨"29.244", "8.2.142"⟩,
-    ⟨"29.244", "8.2.143"⟩, ⟨"29.244", "8.2.198"⟩, ⟨"29.244", "8.2.200"⟩, ⟨"29.244", "8.2.241"⟩, ⟨"29.244", "8.2.250"⟩, ⟨"29.244", "8.2.273"⟩]
+  sources := [⟨"29.244", "8.2.1"⟩, ⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.25"⟩, ⟨"29.244", "8.2.56"⟩, ⟨"29.244", "8.2.64"⟩, ⟨"29.244", "8.2.198"⟩, ⟨"29.244", "8.2.200"⟩, ⟨"29.244", "8.2.241"⟩, ⟨"29.244", "8.2.250"⟩]
   strength := .may
-  actors := ["CP function", "UP function", "SMF", "PGW-U", "UPF", "sender"]
+  actors := ["CP function", "SMF"]
   applies x := (x.wanted permissionRows).isSome = true
   demands x := x.wanted permissionRows = some x.done
   respected := ⟨.buffersInTheCp, [.cpBufferingWanted], true⟩
@@ -284,5 +298,39 @@ abbrev elementsMayBeHandledSo : Rule (ElementTreated (deedsOf permissionRows)) w
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def elementsMayBeHandledSo.watch : Watch elementsMayBeHandledSo where read := observe (elementsTreated (deedsOf permissionRows))
+
+def upPermissionRows : List TreatmentRow := [
+  (.givesCause 75, [.ruleLacksResources], true), (.givesCause 79, [.addressesOccupied], true), (.givesCause 80, [.unknownPredefinedRule], true),
+  (.givesCause 81, [.unknownApplicationId], true), (.givesCause 84, [.l2tpTunnelReleased], true), (.givesCause 85, [.l2tpSessionReleased], true),
+  (.givesCause 90, [.pfdSyntaxError], true), (.givesCause 91, [.pfdSemanticError], true), (.givesCause 92, [.pfdApplicationUnknown], true),
+  (.usesUnauthenticatedStamp, [.intpUnset], true)]
+/-- The UP function may name, by causes 75, 79 to 81, 84, 85 and 90 to 92, a rule without resources, addresses all taken, an unknown predefined rule or Application ID, a released L2TP tunnel or session, PFD contents with errors or an unknown Application ID;
+without INTP the UPF may use unauthenticated STAMP. -/
+abbrev upMayHandleElementsSo : Rule (ElementTreated (deedsOf upPermissionRows)) where
+  sources := [⟨"29.244", "8.2.1"⟩, ⟨"29.244", "8.2.273"⟩]
+  strength := .may
+  actors := ["UP function", "UPF"]
+  applies x := (x.wanted upPermissionRows).isSome = true
+  demands x := x.wanted upPermissionRows = some x.done
+  respected := ⟨.givesCause 75, [.ruleLacksResources], true⟩
+  broken := ⟨.givesCause 75, [.ruleLacksResources], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def upMayHandleElementsSo.watch : Watch upMayHandleElementsSo where read := observe (elementsTreated (deedsOf upPermissionRows))
+
+def numberPermissionRows : List TreatmentRow := [
+  (.usesTheRouterId, [.withoutTsn], true), (.refersToAPtpPort, [.bridgeInfoAsked], true)]
+/-- Without TSN a user plane node ID may be a router ID; for TSN a port number may be of a PTP port. The clauses do not say of which function: the elements go both ways. -/
+abbrev nodeAndPortNumbersMayBeSo : Rule (ElementTreated (deedsOf numberPermissionRows)) where
+  sources := [⟨"29.244", "8.2.141"⟩, ⟨"29.244", "8.2.142"⟩, ⟨"29.244", "8.2.143"⟩]
+  strength := .may
+  actors := ["CP function", "SMF", "UP function", "UPF"]
+  applies x := (x.wanted numberPermissionRows).isSome = true
+  demands x := x.wanted numberPermissionRows = some x.done
+  respected := ⟨.usesTheRouterId, [.withoutTsn], true⟩
+  broken := ⟨.usesTheRouterId, [.withoutTsn], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def nodeAndPortNumbersMayBeSo.watch : Watch nodeAndPortNumbersMayBeSo where read := observe (elementsTreated (deedsOf numberPermissionRows))
 
 end FiveG.Pfcp
