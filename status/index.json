@@ -4,7 +4,7 @@
   "proved": 5832,
   "seen": 193,
   "contradicted": 9,
-  "reader": 1177,
+  "reader": 1263,
   "confirmed": 61
  },
  "later": {
@@ -58628,8 +58628,8 @@
    "status": "in progress",
    "clauses": 191,
    "todo": 174,
-   "written": 17,
-   "checked": 0,
+   "written": 5,
+   "checked": 12,
    "confirmed": 0,
    "out": 0,
    "words": 179373,
@@ -58638,7 +58638,7 @@
    "work": [
     [
      "5.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.bwpAtInitiation",
@@ -58685,7 +58685,7 @@
     ],
     [
      "5.1.1a",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.typeBfrParameters",
@@ -58720,7 +58720,7 @@
     ],
     [
      "5.1.1b",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.configAdaptOccasions",
@@ -58747,7 +58747,7 @@
     ],
     [
      "5.1.1c",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.featureSetSelection",
@@ -58766,7 +58766,7 @@
     ],
     [
      "5.1.1d",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.featureSetSelection",
@@ -58777,7 +58777,7 @@
     ],
     [
      "5.1.1e",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.siMsg1Repetition",
@@ -58811,7 +58811,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For SI or SIB1 request with ra-AssociationPeriodIndex and si-RequestPeriod (or the SIB1 equivalents) configured, the PRACH occasion must be the next available one in that association period of the request period; the occasion rule only compares beam, RO type and repetition number."
+     ]
     ],
     [
      "5.1.2a",
@@ -58842,11 +58844,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For contention-free 2-step RA the PUSCH occasion must be the one in msgA-CFRA-PUSCH given by msgA-PUSCH-Resource-Index for the selected SSB; no item checks which PUSCH occasion is chosen."
+     ]
     ],
     [
      "5.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.deltaPreambleSelected",
@@ -58893,7 +58897,7 @@
     ],
     [
      "5.1.3a",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.deltaPreambleSelected",
@@ -59023,11 +59027,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values, and the RO type rule takes whatever step is set."
+     ]
     ],
     [
      "5.1.4a",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.backoffBeforeRetry",
@@ -59145,11 +59151,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values.",
+      "On ra-ContentionResolutionTimer expiry on a non-terrestrial network, the TEMPORARY_C-RNTI is discarded and Contention Resolution is not successful only if no PDCCH to the TC-RNTI granting a Msg3 retransmission came after the timer started; no item objects when this is done although such a PDCCH came."
+     ]
     ],
     [
      "5.1.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.completionCleanup",
@@ -59231,11 +59240,16 @@
        "checked"
       ]
      ],
-     []
+     [
+      "On expiry of the PTAG timeAlignmentTimer the NTA of all TAGs must be maintained; the case checks only the NTA of the expired TAG.",
+      "When a conditional LTM cell switch is triggered for a CLTM candidate cell without two TAGs whose ltm-TimeAlignmentTimer is not running, and the TA has been measured, the measured TA must be applied for the PTAG and its timer started; the case reader produces no case for this.",
+      "For a contention-based TAC with SI request, the timeAlignmentTimer is stopped only after HARQ feedback is sent for the MAC PDU with the UE Contention Resolution Identity MAC CE; no item checks this ordering.",
+      "For the multi-panel SDM scheme, no PUSCH may be sent on a Serving Cell if any TCI state used is associated with a TAG whose timeAlignmentTimer is not running; no item checks it."
+     ]
     ],
     [
      "5.2a",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.noUplinkWithoutSync",
@@ -59254,7 +59268,7 @@
     ],
     [
      "5.2b",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.candidateTaCommand",
