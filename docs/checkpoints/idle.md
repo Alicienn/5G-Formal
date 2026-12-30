@@ -128,3 +128,5 @@ Done on 2026-12-30 for **$10.13** against $13 to $20 expected: 100 calls, 37 min
 # First reading of 23.122
 
 2026-12-30, four new agents of Opus 5.5, all 85 clauses in four packets, **$11.91**. All 85 planted errors were found, so all the answers count. 887 of 899 judgements accept the rule. The 12 refusals concern 9 rules; 30 demands are said to be missing, mostly that nothing objects to what a condition excludes. The repair is given to one author.
+
+The repair, by an agent of Opus 5.5 because the safeguards of Opus 5.6 stopped the first message: **$8.00**, 110 calls. 8 of the 9 refused rules were wrong and are corrected. The ninth, `acknowledgesAtRegistration`, stays: the text both skips the acknowledgement and asks for it, 23.122/44. Of the missing demands, about a third were already stated, or are not in the text. The clauses with a change are to be read again.

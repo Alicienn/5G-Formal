@@ -142,6 +142,44 @@ def snpnProceduresSubject : Subject where
   scenario := snpnProceduresScenario
   together := Or.inr (by decide +kernel)
 
+/-! ## SNPN selection held back by an emergency -/
+
+/-- When an SNPN leaves a list of forbidden SNPNs, or one of those for localized services while this access is supported and enabled, and the phone in limited service state has an established emergency PDU session, it does not perform the SNPN selection that this brings about before the session is released. -/
+abbrev noSelectionBeforeRelease : Rule (IdleDeed [selectsAfterListChange]) where
+  sources := [⟨"23.122", "4.9.3.1.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is snpnMode ∧ x.is inLimitedService ∧ (x.is leftSnpnList ∨ (x.is leftLocalizedList ∧ x.is supportsLocalizedServices ∧ x.is localizedServicesEnabled)) ∧ x.is emergencyPduSession
+  demands x := x.done = false
+  respected := { deed := selectsAfterListChange, done := false, known := [snpnMode, inLimitedService, emergencyPduSession, leftSnpnList] }
+  broken := { deed := selectsAfterListChange, known := [snpnMode, inLimitedService, emergencyPduSession, leftSnpnList] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noSelectionBeforeRelease.watch : Watch noSelectionBeforeRelease where read := occasions [selectsAfterListChange]
+
+/-- A phone registered for emergency services, or with an established emergency PDU session, does not re-attempt the SNPN selection for access for localized services in SNPN. -/
+abbrev noLocalizedReattemptInEmergency : Rule (IdleDeed [localizedReattempt]) where
+  sources := [⟨"23.122", "4.9.3.1.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is registeredForEmergency ∨ x.is emergencyPduSession
+  demands x := x.done = false
+  respected := { deed := localizedReattempt, done := false, known := [supportsLocalizedServices, localizedServicesEnabled, noLocalizedSnpn, localizedEntryStillMet, emergencyPduSession] }
+  broken := { deed := localizedReattempt, known := [supportsLocalizedServices, localizedServicesEnabled, noLocalizedSnpn, localizedEntryStillMet, emergencyPduSession] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noLocalizedReattemptInEmergency.watch : Watch noLocalizedReattemptInEmergency where read := occasions [localizedReattempt]
+
+def emergencyHoldsScenario : List Event :=
+  story 1 "ue 1" [(.fact, isUe), (.fact, snpnMode), (.fact, inLimitedService), (.fact, emergencyPduSession), (.cause, leftSnpnList), (.omission, selectsAfterListChange)] ++
+  story 7 "ue 2" [(.fact, isUe), (.fact, registeredForEmergency), (.omission, localizedReattempt)]
+
+def emergencyHoldsSubject : Subject where
+  title := "23.122: SNPN selection held back by an emergency"
+  members := [⟨noSelectionBeforeRelease.watch⟩, ⟨noLocalizedReattemptInEmergency.watch⟩]
+  scenario := emergencyHoldsScenario
+  together := Or.inr (by decide +kernel)
+
 /-! ## Manual SNPN selection -/
 
 /-- The phone may indicate to the user whether the available SNPNs are in a list of "temporarily" or "permanently forbidden SNPNs". If it supports access to an SNPN providing access for localized services in SNPN, it may indicate whether an available SNPN is in a list of preferred SNPNs, or broadcasts a GIN of a list of preferred GINs, for these services and whether the validity information is met, and whether it is in a list of forbidden SNPNs for them. -/
@@ -300,6 +338,19 @@ abbrev localizedSelection : Rule (IdleDeed [localizedNewSelection]) where
   broken_ok := by decide +kernel
 def localizedSelection.watch : Watch localizedSelection where read := occasions [localizedNewSelection]
 
+/-- After such a change, a phone with an emergency PDU session, or registered for emergency services, does not perform this SNPN selection before the emergency PDU session is released. -/
+abbrev noLocalizedSelectionBeforeRelease : Rule (IdleDeed [localizedNewSelection]) where
+  sources := [⟨"23.122", "4.9.3.3"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is supportsLocalizedServices ∧ x.is automaticMode ∧ localizedChange x.known = true ∧ (x.is emergencyPduSession ∨ x.is registeredForEmergency) ∧ ¬ x.is emergencySessionReleased
+  demands x := x.done = false
+  respected := { deed := localizedNewSelection, done := false, known := [supportsLocalizedServices, automaticMode, emergencyPduSession, localizedSwitched] }
+  broken := { deed := localizedNewSelection, known := [supportsLocalizedServices, automaticMode, emergencyPduSession, localizedSwitched] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noLocalizedSelectionBeforeRelease.watch : Watch noLocalizedSelectionBeforeRelease where read := occasions [localizedNewSelection]
+
 /-- If it has an emergency PDU session or is registered for emergency services, and the validity information of the selected SNPN is no longer met, the phone performs a local release of all PDU sessions except the emergency PDU session. -/
 abbrev sessionsReleasedInEmergency : Rule (IdleDeed [releasesOtherSessions]) where
   sources := [⟨"23.122", "4.9.3.3"⟩]
@@ -329,11 +380,12 @@ def noSimStateReached.watch : Watch noSimStateReached where read := occasions [t
 def localizedAndNoSimScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, supportsLocalizedServices), (.fact, automaticMode), (.cause, localizedSwitched), (.deed, localizedNewSelection)] ++
   story 6 "ue 2" [(.fact, isUe), (.fact, supportsLocalizedServices), (.fact, automaticMode), (.fact, localizedServicesEnabled), (.fact, localizedSnpn), (.fact, emergencyPduSession), (.cause, validityOfSelectedEnds), (.deed, releasesOtherSessions)] ++
-  story 14 "ue 3" [(.fact, isUe), (.fact, snpnMode), (.fact, emptySubscriberList), (.deed, takesNoSimState)]
+  story 14 "ue 3" [(.fact, isUe), (.fact, snpnMode), (.fact, emptySubscriberList), (.deed, takesNoSimState)] ++
+  story 18 "ue 4" [(.fact, isUe), (.fact, supportsLocalizedServices), (.fact, automaticMode), (.fact, emergencyPduSession), (.cause, localizedSwitched), (.omission, localizedNewSelection)]
 
 def localizedAndNoSimSubject : Subject where
   title := "23.122: localized services in SNPN and the state No SIM"
-  members := [⟨localizedSelection.watch⟩, ⟨sessionsReleasedInEmergency.watch⟩, ⟨noSimStateReached.watch⟩]
+  members := [⟨localizedSelection.watch⟩, ⟨sessionsReleasedInEmergency.watch⟩, ⟨noSimStateReached.watch⟩, ⟨noLocalizedSelectionBeforeRelease.watch⟩]
   scenario := localizedAndNoSimScenario
   together := Or.inr (by decide +kernel)
 

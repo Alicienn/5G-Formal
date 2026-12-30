@@ -32,12 +32,12 @@ abbrev compactPlmnsIgnored : Rule Candidate where
   broken_ok := by decide +kernel
 def compactPlmnsIgnored.watch : Watch compactPlmnsIgnored where read := candidatesSeen
 
-/-- In automatic PLMN selection, a PLMN of one of the lists of PLMNs without a capability is no candidate for the access technologies of this list, unless no other PLMN is available: E-UTRAN where voice service was not possible in E-UTRAN or E-UTRAN is not allowed; satellite NG-RAN or satellite E-UTRAN where it is not allowed; NG-RAN and satellite NG-RAN where voice service was not possible in N1 mode or N1 mode is not allowed; satellite NG-RAN where voice service was not possible over it; E-UTRAN in NB-S1 mode where NB-IoT is not allowed. In other access technologies this does not prevent the selection. The rule is only judged when another allowable PLMN is available. Requirement r lifts the list "PLMNs with E-UTRAN not allowed" for disaster roaming. -/
+/-- In automatic PLMN selection, a PLMN of one of the lists of PLMNs without a capability is no candidate for the access technologies of this list, unless no other PLMN is available: E-UTRAN where voice service was not possible in E-UTRAN or E-UTRAN is not allowed; satellite NG-RAN or satellite E-UTRAN where it is not allowed; NG-RAN and satellite NG-RAN where voice service was not possible in N1 mode or N1 mode is not allowed; satellite NG-RAN where voice service was not possible over it; E-UTRAN in NB-S1 mode where NB-IoT is not allowed. In other access technologies this does not prevent the selection. The rule is judged whenever another PLMN is available, allowable or not. Requirement r lifts the list "PLMNs with E-UTRAN not allowed" for disaster roaming. -/
 abbrev noCapabilityNoCandidate : Rule Candidate where
   sources := [⟨"23.122", "3.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := (userReselection :: automaticProcedures).contains x.procedure = true ∧ x.view.me.lacksCapability x.offer.combination = true ∧ x.view.otherAllowable x.offer.network = true ∧ ¬ (x.procedure = disasterSelection ∧ x.view.offersDisaster x.offer = true)
+  applies x := (userReselection :: automaticProcedures).contains x.procedure = true ∧ x.view.me.lacksCapability x.offer.combination = true ∧ x.view.otherAvailable x.offer.network = true ∧ ¬ (x.procedure = disasterSelection ∧ x.view.offersDisaster x.offer = true)
   demands x := x.considered = false
   respected := { view := { sim := exampleSim, me := { listed := [(eutranNotAllowed, netA)] }, offers := [{ network := netB, technology := .ngran }] }, offer := { network := netA, technology := .eutran }, considered := false }
   broken := { view := { sim := exampleSim, me := { listed := [(eutranNotAllowed, netA)] }, offers := [{ network := netB, technology := .ngran }] }, offer := { network := netA, technology := .eutran }, considered := true }

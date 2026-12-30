@@ -68,18 +68,34 @@ abbrev nbIotMayBeListed : Rule (IdleDeed capabilityDeeds) where
   broken_ok := by decide +kernel
 def nbIotMayBeListed.watch : Watch nbIotMayBeListed where read := occasions capabilityDeeds
 
-/-- None of these timers is started by a new entry while it is already running. -/
+/-- The timers that the text starts only when they do not run yet: TD has no such condition. -/
+def CapabilityList.startsOnlyIdle (r : CapabilityList) : Bool := r.timer != timerTd
+
+/-- TE, TS and TL, which the phone must start on a new entry if they do not run yet, are not started again by a new entry while they run. For the other timers the condition is a recommendation (TF, TG, TW, TJ, TK) or part of a permission (TH), and TD has none. -/
 abbrev timerNotRestarted : Rule (IdleDeed capabilityDeeds) where
-  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
+  sources := [⟨"23.122", "3.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is timerAlreadyRuns ∧ capabilityLists.any (fun r => x.deed == starts r.timer && x.is r.disabled) = true
+  applies x := x.is timerAlreadyRuns ∧ capabilityLists.any (fun r => r.shall && x.deed == starts r.timer && x.is r.disabled) = true
   demands x := x.done = false
   respected := { deed := starts timerTe, done := false, known := [eutraDisabledNotAllowed, disablingEutra, timerAlreadyRuns] }
   broken := { deed := starts timerTe, known := [eutraDisabledNotAllowed, disablingEutra, timerAlreadyRuns] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def timerNotRestarted.watch : Watch timerNotRestarted where read := occasions capabilityDeeds
+
+/-- TF, TG and TW for PLMNs, TJ and TK for SNPNs, which the phone should start on a new entry if they do not run yet, should not be started again by a new entry while they run. TH, whose start is only allowed, and TD, which has no such condition, are left out. -/
+abbrev timerShouldNotBeRestarted : Rule (IdleDeed capabilityDeeds) where
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
+  strength := .should
+  actors := ["MS", "UE"]
+  applies x := x.is timerAlreadyRuns ∧ capabilityLists.any (fun r => r.should && r.startsOnlyIdle && x.deed == starts r.timer && x.is r.disabled) = true
+  demands x := x.done = false
+  respected := { deed := starts timerTg, done := false, known := [n1DisabledAfterCause27, timerAlreadyRuns] }
+  broken := { deed := starts timerTg, known := [n1DisabledAfterCause27, timerAlreadyRuns] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def timerShouldNotBeRestarted.watch : Watch timerShouldNotBeRestarted where read := occasions capabilityDeeds
 
 /-- A phone that supports the disabling of E-UTRA, satellite NG-RAN or satellite E-UTRAN for cause #15, and for which the corresponding parameter is present and enabled, maintains the list for it. One that supports access technology utilization control maintains the "PLMNs with associated access technology restrictions". -/
 abbrev listsKept : Rule (IdleDeed [maintains eutranNotAllowed, maintains satelliteNgranNotAllowed, maintains satelliteEutranNotAllowed, maintains restrictedTechnologies]) where
@@ -127,12 +143,13 @@ def capabilityListsScenario : List Event :=
   story 12 "ue 4" [(.fact, isUe), (.fact, disablingEutra), (.fact, timerAlreadyRuns), (.cause, eutraDisabledNotAllowed), (.omission, starts timerTe)] ++
   story 17 "ue 5" [(.fact, isUe), (.fact, disablingEutra), (.deed, maintains eutranNotAllowed)] ++
   story 20 "ue 6" [(.fact, isUe), (.deed, maintains noVoiceInN1)] ++
-  story 22 "ue 7" [(.fact, isUe), (.deed, supportsDisabling eutraName)]
+  story 22 "ue 7" [(.fact, isUe), (.deed, supportsDisabling eutraName)] ++
+  story 25 "ue 8" [(.fact, isUe), (.fact, timerAlreadyRuns), (.cause, n1DisabledAfterCause27), (.omission, starts timerTg)]
 
 def capabilityListsSubject : Subject where
   title := "23.122: lists of PLMNs without a capability"
   members := [⟨capabilityListed.watch⟩, ⟨capabilityShouldBeListed.watch⟩, ⟨nbIotMayBeListed.watch⟩, ⟨timerNotRestarted.watch⟩,
-    ⟨listsKept.watch⟩, ⟨listsShouldBeKept.watch⟩, ⟨optionsOfTheLists.watch⟩]
+    ⟨timerShouldNotBeRestarted.watch⟩, ⟨listsKept.watch⟩, ⟨listsShouldBeKept.watch⟩, ⟨optionsOfTheLists.watch⟩]
   scenario := capabilityListsScenario
   together := Or.inr (by decide +kernel)
 

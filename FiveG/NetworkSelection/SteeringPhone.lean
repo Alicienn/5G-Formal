@@ -121,7 +121,7 @@ abbrev laterStepsSkipped : Rule (IdleDeed [completesWithAcknowledgement]) where
   broken_ok := by decide +kernel
 def laterStepsSkipped.watch : Watch laterStepsSkipped where read := occasions [completesWithAcknowledgement]
 
-/-- If the UDM has requested an acknowledgement and the check is successful, the phone sends the REGISTRATION COMPLETE message with an SOR transparent container that includes the acknowledgement. This is not judged where step 7 skips this step and step 9 says nothing against it, that is without any SOR-CMCI. -/
+/-- If the UDM has requested an acknowledgement and the check is successful, the phone sends the REGISTRATION COMPLETE message with an SOR transparent container that includes the acknowledgement. This is not judged where step 7 skips this step and step 9 says nothing against it, that is without any SOR-CMCI. With an SOR-CMCI, step 7 skips the step too, while step 9 d) still expects it: the text contradicts itself there (problem 23.122/44), and the `Clash` with `laterStepsSkipped` shows it. -/
 abbrev acknowledgesAtRegistration : Rule (IdleDeed [completesWithAcknowledgement]) where
   sources := [⟨"23.122", "C.2"⟩, ⟨"23.122", "C.5"⟩]
   strength := .must
