@@ -4247,5 +4247,3078 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "5.5.1.2.1": {
+  "text": "efce2ebbfbdef320",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.noMusimFeaturesInEmergency": {
+    "digest": "7036369810d52cc8242f",
+    "match": true,
+    "observable": true,
+    "why": "The network must not set the N1 NAS signalling connection release, paging indication for voice services, reject paging request and paging restriction support in the REGISTRATION ACCEPT of a MUSIM UE that indicated emergency registration."
+   },
+   "FiveG.Nas.registrationTypeByPurpose": {
+    "digest": "d61d6e59cd970dd7e75f",
+    "match": true,
+    "observable": true,
+    "why": "Each of the four purposes is tied to its 5GS registration type value as the clause requires."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.2": {
+  "text": "7fc90095ea8b396f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.additionalGutiInOrder": {
+    "digest": "7e94f475f61ef54b988f",
+    "match": true,
+    "observable": true,
+    "why": "Only the first available 5G-GUTI in the order same, equivalent, other goes in the Additional GUTI IE."
+   },
+   "FiveG.Nas.addsRealGuti": {
+    "digest": "505235ac503195c2c3d2",
+    "match": true,
+    "observable": true,
+    "why": "In case a) a valid 5G-GUTI goes in the Additional GUTI IE in the order same, equivalent, other PLMN."
+   },
+   "FiveG.Nas.amfOpensContainer": {
+    "digest": "49a349a065e36e3901f3",
+    "match": false,
+    "observable": true,
+    "why": "The clause only asks the AMF to process the REGISTRATION REQUEST taken from the container, while the item adds deciphering and DEREGISTRATION REQUEST, SERVICE REQUEST and CONTROL PLANE SERVICE REQUEST cases this clause does not state."
+   },
+   "FiveG.Nas.asksKeysWhenNeeded": {
+    "digest": "964509e73f5612652251",
+    "match": true,
+    "observable": true,
+    "why": "The CipherKey request is included when ciphered broadcast assistance data is supported and new keys are needed."
+   },
+   "FiveG.Nas.aun3InRequest": {
+    "digest": "c3c699c4e993a6a38f10",
+    "match": true,
+    "observable": true,
+    "why": "The 5G-RG acting for an AUN3 device includes the AUN3 indication IE requesting AUN3 device registration."
+   },
+   "FiveG.Nas.capabilitiesCiot": {
+    "digest": "a692f221b14a352e1d5c",
+    "match": true,
+    "observable": true,
+    "why": "The CIoT, multiple user-plane resources, SGC and RestrictEC bits follow their conditions."
+   },
+   "FiveG.Nas.capabilitiesMultiHop": {
+    "digest": "2996f8bd8acbd2932be3",
+    "match": true,
+    "observable": true,
+    "why": "The multi-hop and intermediate relay bits are set together with 5G ProSe-MCI as listed."
+   },
+   "FiveG.Nas.capabilitiesMusim": {
+    "digest": "2aa94895e8821c8ace6b",
+    "match": true,
+    "observable": true,
+    "why": "The MUSIM bits are set when supported, the paging restriction bit only when reject paging request or N1 release is also set."
+   },
+   "FiveG.Nas.capabilitiesNetworks": {
+    "digest": "cf58903120d353688662",
+    "match": true,
+    "observable": true,
+    "why": "The CAG, Ex-CAG, ECI, MINT, MINT-EPS, ESI, UN-PER, RANtiming, MPSIU, MCSIU, OPHPAE, ATUC (3GPP access only) and NonSATLSP bits follow the support conditions of the clause."
+   },
+   "FiveG.Nas.capabilitiesPagingAssistance": {
+    "digest": "28586a3015902abbfd10",
+    "match": true,
+    "observable": true,
+    "why": "WUSA, NR-PSSI outside emergency registration, LP-WUSPSAI-SI, LWD and RCMP follow their conditions."
+   },
+   "FiveG.Nas.capabilitiesPositioning": {
+    "digest": "9238a8b422792fef4703",
+    "match": true,
+    "observable": true,
+    "why": "Each positioning and event notification capability bit is set when the matching feature is supported, MLCSUP together with LCS-UPP."
+   },
+   "FiveG.Nas.capabilitiesProse": {
+    "digest": "eb607ecc658e737a4a47",
+    "match": true,
+    "observable": true,
+    "why": "The ten ProSe capability bits are set when the matching role is supported."
+   },
+   "FiveG.Nas.capabilitiesRanging": {
+    "digest": "bb3137dcd042f3f846cf",
+    "match": true,
+    "observable": true,
+    "why": "The ranging and sidelink positioning bits are set under the clause's support conditions."
+   },
+   "FiveG.Nas.capabilitiesSlices": {
+    "digest": "5b0d15816623f116b8e7",
+    "match": true,
+    "observable": true,
+    "why": "ER-NSSAI is always set and each other slice-related bit is set when supported."
+   },
+   "FiveG.Nas.capabilitiesV2xA2x": {
+    "digest": "737581108b4fa568a589",
+    "match": true,
+    "observable": true,
+    "why": "The V2X, UAS and A2X bits are set when supported."
+   },
+   "FiveG.Nas.capabilitySorSnpn": {
+    "digest": "abd7e582b41681414697",
+    "match": true,
+    "observable": true,
+    "why": "SSNPNSI is set for credentials holder support in the home network or in a non-subscribed SNPN with equivalent SNPN support."
+   },
+   "FiveG.Nas.containerByContext": {
+    "digest": "d812ed91addf8c060edf",
+    "match": true,
+    "observable": true,
+    "why": "With a valid context and non-cleartext IEs to send, the REGISTRATION REQUEST includes the NAS message container IE."
+   },
+   "FiveG.Nas.containerCarriesNonCleartext": {
+    "digest": "403480964ef42eaebfca",
+    "match": false,
+    "observable": true,
+    "why": "Beyond the REGISTRATION REQUEST case that 5.5.1.2.2 imports from 4.4.6, the item also binds DEREGISTRATION REQUEST, SERVICE REQUEST and CONTROL PLANE SERVICE REQUEST, which this clause does not address."
+   },
+   "FiveG.Nas.disasterPlmnInRequest": {
+    "digest": "825dc2be4086f44e9289",
+    "match": true,
+    "observable": true,
+    "why": "The three cases cover a)1/b)1, a)2 and b)2 of the disaster PLMN condition."
+   },
+   "FiveG.Nas.drxInRequest": {
+    "digest": "3b8e60b7b43190f414da",
+    "match": true,
+    "observable": true,
+    "why": "The Requested DRX, NB-N1 DRX and extended DRX IEs are included under their conditions."
+   },
+   "FiveG.Nas.followOnWhenNeeded": {
+    "digest": "3eb5408a3f13181b8179",
+    "match": true,
+    "observable": true,
+    "why": "Follow-on request pending is set for emergency registration or when the connection must be prolonged."
+   },
+   "FiveG.Nas.givesItsGuti": {
+    "digest": "bb7032824009a5901596",
+    "match": true,
+    "observable": true,
+    "why": "Cases b) to d) give the GUTI of the same, equivalent or other PLMN/SNPN in order, after case a) and outside onboarding, with the NID for an equivalent or other SNPN."
+   },
+   "FiveG.Nas.givesSuciOrPei": {
+    "digest": "d8faac68ab33eb4fa1bf",
+    "match": true,
+    "observable": true,
+    "why": "The SUCI other than onboarding, the PEI for emergency without GUTI or SUCI, and the onboarding SUCI are given in their cases."
+   },
+   "FiveG.Nas.identityInOrder": {
+    "digest": "8c7558d9e14d4cf9fd3d",
+    "match": true,
+    "observable": true,
+    "why": "The ordered handling of the 5GS mobile identity IE excludes giving a later identity when an earlier case applies, the PEI outside emergency, and the onboarding SUCI outside onboarding."
+   },
+   "FiveG.Nas.initialRequestTimers": {
+    "digest": "029ebc20fd5711d99fcf",
+    "match": true,
+    "observable": true,
+    "why": "T3510 is started and T3502 and T3511 are stopped if running when the REGISTRATION REQUEST is sent."
+   },
+   "FiveG.Nas.initiatesInitialWhenNeeded": {
+    "digest": "833af79985da4bdbc89c",
+    "match": true,
+    "observable": true,
+    "why": "The seven cases a) to g) in which the deregistered UE initiates initial registration are rendered, with case d) conditions."
+   },
+   "FiveG.Nas.ladnInRequest": {
+    "digest": "5eafe7267fd0ffe9c028",
+    "match": true,
+    "observable": true,
+    "why": "The LADN indication IE carries the requested DNNs, or no DNN for a general request."
+   },
+   "FiveG.Nas.lastTaiInRequest": {
+    "digest": "f1734c1cff471a1d7d76",
+    "match": true,
+    "observable": true,
+    "why": "The last visited registered TAI is included when available."
+   },
+   "FiveG.Nas.mapsGutiFrom4g": {
+    "digest": "79cffa519a2571af6444",
+    "match": true,
+    "observable": true,
+    "why": "In case a) the UE gives the mapped 5G-GUTI, the UE status IE saying not EMM-REGISTERED and an ATTACH REQUEST in the EPS NAS message container IE."
+   },
+   "FiveG.Nas.mayAskT3512": {
+    "digest": "ee1a0c4f1a8cada8631c",
+    "match": true,
+    "observable": true,
+    "why": "With the T3324 IE included the UE may include the Requested T3512 IE."
+   },
+   "FiveG.Nas.mayGiveProbability": {
+    "digest": "9497203e394ad38bdee5",
+    "match": true,
+    "observable": true,
+    "why": "Paging probability information may be given when the matching bit is set, WUS only outside emergency."
+   },
+   "FiveG.Nas.mayRequestInsideArea": {
+    "digest": "356013c3202e488ff0cd",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAIs rejected for the registration area, or partially rejected in this TA, may be requested inside their NS-AoS."
+   },
+   "FiveG.Nas.mayRequestUngrouped": {
+    "digest": "9db65de1b808fa1f3a7e",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAIs added in S1 mode without NSSRG information may be requested."
+   },
+   "FiveG.Nas.micoInRequest": {
+    "digest": "32a1303d9c9fb64d0a2f",
+    "match": true,
+    "observable": true,
+    "why": "MICO indication, strictly periodic indication and active time are included under their conditions."
+   },
+   "FiveG.Nas.musimOnlyWhatItSupports": {
+    "digest": "20f25041ddcff61a57f8",
+    "match": true,
+    "observable": true,
+    "why": "A MUSIM UE must not set a MUSIM bit it does not support, nor the paging restriction bit without reject paging request or N1 release set."
+   },
+   "FiveG.Nas.n5gcInRequest": {
+    "digest": "f8733da10fffd6e7986e",
+    "match": true,
+    "observable": true,
+    "why": "The W-AGF acting for an N5GC device includes the N5GC indication IE."
+   },
+   "FiveG.Nas.networkIdFirst": {
+    "digest": "de01b120f52ae2f1e5d1",
+    "match": true,
+    "observable": true,
+    "why": "The manufacturer-assigned ID is given only when no network-assigned one applies."
+   },
+   "FiveG.Nas.noContainerInRequest": {
+    "digest": "21633a963ae94c1e7b78",
+    "match": true,
+    "observable": true,
+    "why": "No NAS message container IE without a valid security context or without non-cleartext IEs to send."
+   },
+   "FiveG.Nas.noContainerWithoutNeed": {
+    "digest": "a9420b9744d93474b245",
+    "match": false,
+    "observable": true,
+    "why": "The clause speaks of the REGISTRATION REQUEST only, while the item also binds DEREGISTRATION REQUEST, SERVICE REQUEST and CONTROL PLANE SERVICE REQUEST."
+   },
+   "FiveG.Nas.noNewSuciWhileT3519": {
+    "digest": "d4651c7de62f733ed01f",
+    "match": true,
+    "observable": true,
+    "why": "While T3519 runs the UE reuses the stored SUCI and does not restart T3519 with a new one."
+   },
+   "FiveG.Nas.noNssaiToRequest": {
+    "digest": "462cd3c860a03fd55cee",
+    "match": true,
+    "observable": true,
+    "why": "No requested NSSAI without any NSSAI or default NSSAI, when all intended slices are pending, or for onboarding."
+   },
+   "FiveG.Nas.noProbabilityOtherwise": {
+    "digest": "7dfb3a111f329a571ca6",
+    "match": true,
+    "observable": true,
+    "why": "The UE must not include paging probability information unless the matching bit was set, nor WUS probability in an emergency registration."
+   },
+   "FiveG.Nas.noRejectedSlice": {
+    "digest": "02fe83792a035c751a3f",
+    "match": true,
+    "observable": true,
+    "why": "Rejected or associated S-NSSAIs, and partially rejected ones rejected in the current TA, are excluded unless the UE is inside their NS-AoS where allowed."
+   },
+   "FiveG.Nas.noSecondEmergencyRegistration": {
+    "digest": "f4efbbdaece191f5e10d",
+    "match": true,
+    "observable": true,
+    "why": "No emergency registration here while registered for emergency on the other access unless for handover, and none over non-3GPP access when 3GPP access can serve it."
+   },
+   "FiveG.Nas.noT3512WithoutT3324": {
+    "digest": "c735d82a51c6934d0655",
+    "match": true,
+    "observable": true,
+    "why": "The Requested T3512 IE is allowed only together with the T3324 IE, so asking for it without the T3324 IE is excluded."
+   },
+   "FiveG.Nas.noUntimelySlice": {
+    "digest": "a04da27e10758e5debe1",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAIs that the time validity information marks as unavailable, on this or the other access in the same PLMN, are not requested."
+   },
+   "FiveG.Nas.policySectionsInRequest": {
+    "digest": "dc70cfa5cfc5623a0c10",
+    "match": true,
+    "observable": true,
+    "why": "The UE STATE INDICATION is included when policy sections for the HPLMN or selected network are stored, or when a UE policy container must be sent without them."
+   },
+   "FiveG.Nas.racsInInitialRequest": {
+    "digest": "fb69debfa930dd033430",
+    "match": true,
+    "observable": true,
+    "why": "Outside NB-N1 mode a RACS UE sets the RACS bit and gives the network-assigned ID, else the manufacturer-assigned ID."
+   },
+   "FiveG.Nas.registersAfterUnavailability": {
+    "digest": "0647cff1faadd30c71b8",
+    "match": true,
+    "observable": true,
+    "why": "Clause 5.3.26, among the sources, says that coming out of unavailability the UE activates the AS layer if deactivated and registers as in 5.5.1.2.2 and 5.5.1.3.2."
+   },
+   "FiveG.Nas.requestsDefaultSlices": {
+    "digest": "301f34108130312e565b",
+    "match": true,
+    "observable": true,
+    "why": "Without any NSSAI for the current network but with a default configured NSSAI, the UE requests from it and sets the Default configured NSSAI indication."
+   },
+   "FiveG.Nas.requestsFromItsLists": {
+    "digest": "02b3f3c5bd012eec03d1",
+    "match": true,
+    "observable": true,
+    "why": "With an allowed, partially allowed or configured NSSAI for the current network the requested NSSAI must be drawn from these."
+   },
+   "FiveG.Nas.requestsItsSlices": {
+    "digest": "d6b7967a11453fdd3bff",
+    "match": true,
+    "observable": true,
+    "why": "The UE includes the requested NSSAI with its intended slices and the mapped S-NSSAIs when provided, outside the pending and onboarding exceptions."
+   },
+   "FiveG.Nas.requestsSliceToReplace": {
+    "digest": "f321e68099a09e1872d6",
+    "match": true,
+    "observable": true,
+    "why": "The S-NSSAI to be replaced is requested when both it and its alternative are configured and the UE needs it."
+   },
+   "FiveG.Nas.requestsWithCommonNssrg": {
+    "digest": "fbe1a8713b91a68a285d",
+    "match": true,
+    "observable": true,
+    "why": "The requested S-NSSAIs must share an NSSRG value among themselves, with the other access's allowed NSSAI, across accesses in different PLMNs, and with the pending NSSAI still wanted."
+   },
+   "FiveG.Nas.returnsRequest": {
+    "digest": "5a8c0d67d0b7e1ca4365",
+    "match": false,
+    "observable": true,
+    "why": "Besides the REGISTRATION REQUEST without a prior context that this clause addresses, the item binds the RINMR retransmission for de-registration and service request procedures, which this clause does not say."
+   },
+   "FiveG.Nas.s1ModeInRequest": {
+    "digest": "a5bb6aa679c8fad4fb69",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting S1 mode without disabled E-UTRA and outside disaster roaming sets the S1 mode bit, includes the S1 UE network capability IE, and sets EPS-UPIP and HO attach when supported."
+   },
+   "FiveG.Nas.saysMovingFromEpc": {
+    "digest": "1a18c8fc902bd07e30f0",
+    "match": true,
+    "observable": true,
+    "why": "A dual-registration UE in EMM-REGISTERED includes the UE status IE saying EMM-REGISTERED."
+   },
+   "FiveG.Nas.smsOverNasBit": {
+    "digest": "65f20987dd1ca068a5e6",
+    "match": true,
+    "observable": true,
+    "why": "The SMS requested bit is set to supported when SMS over NAS is requested and to not supported when the IE is included for another reason."
+   },
+   "FiveG.Nas.srvccInRequest": {
+    "digest": "46863a053d85d01fdcbd",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting 5G-SRVCC to UTRAN sets the capability bit and includes the Mobile station classmark 2 and Supported codecs IEs."
+   },
+   "FiveG.Nas.suciSentOnce": {
+    "digest": "ddc1c139dc5e66900229",
+    "match": true,
+    "observable": true,
+    "why": "T3519 is started and the SUCI stored when a SUCI is sent and T3519 is not running, and the stored SUCI is reused while it runs."
+   },
+   "FiveG.Nas.uasInRequest": {
+    "digest": "490878fa92f82208e40c",
+    "match": true,
+    "observable": true,
+    "why": "An initial registration for UAS services carries the CAA-level UAV ID, and the USS address and payload with its type when the upper layers give them."
+   }
+  },
+  "missing": [
+   "Without a valid 5G NAS security context, the UE shall include the entire REGISTRATION REQUEST in the NAS message container IE of the SECURITY MODE COMPLETE message (item 52 adds cases from other procedures and is not accepted).",
+   "With a valid context and non-cleartext IEs, the NAS message container IE must carry the entire REGISTRATION REQUEST with its value part ciphered, the message itself carrying only the cleartext IEs, as clause 4.4.6 describes; item 40 only states that the container is included.",
+   "If the REGISTRATION REQUEST includes a NAS message container IE, the AMF shall process the REGISTRATION REQUEST obtained from the container (item 58 adds other messages and is not accepted).",
+   "The NR-PSSI bit is to be set only when the registration type is not emergency registration; no item objects to the UE setting it in an emergency registration.",
+   "The S1 mode bit and the S1 UE network capability IE are tied to a registration type other than disaster roaming initial registration; no item objects to them being given in a disaster roaming initial registration.",
+   "The RACS bit and UE radio capability ID are tied to the UE not being in NB-N1 mode, and ATUC to 3GPP access; no item objects to them being given in NB-N1 mode or over non-3GPP access."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.3": {
+  "text": "814cc76ecbb4f787",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.bothControlsInRegistration": {
+    "digest": "6c43580f9ed0657f4e4a",
+    "match": true,
+    "observable": true,
+    "why": "When two security mode control procedures are needed, both should be initiated within the ongoing registration."
+   },
+   "FiveG.Nas.maySkipAuthentication": {
+    "digest": "33da028b672b45e1e3c5",
+    "match": true,
+    "observable": true,
+    "why": "An AMF supporting emergency registration for unauthenticated SUCIs may skip authentication and go to security mode control."
+   },
+   "FiveG.Nas.mayStartCommonProcedures": {
+    "digest": "5fb709542ed9170acbb4",
+    "match": true,
+    "observable": true,
+    "why": "The network may initiate 5GMM common procedures during the registration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.4": {
+  "text": "e2d7a14534be02f6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.acceptsUeFeatures": {
+    "digest": "9fdaa4a0bd72307fd7a4",
+    "match": true,
+    "observable": true,
+    "why": "The N1 NAS signalling connection release, voice paging, reject paging, paging restriction and ranging bits follow the UE support and the network acceptance."
+   },
+   "FiveG.Nas.acceptsWithoutUas": {
+    "digest": "72a10afec0cb3fdefa4e",
+    "match": true,
+    "observable": true,
+    "why": "Without the UAV ID, when UUAA-MM is needed, the AMF accepts for other services and marks UAS services not allowed."
+   },
+   "FiveG.Nas.acknowledgesAccept": {
+    "digest": "1a930d6208a2b78d3b98",
+    "match": true,
+    "observable": true,
+    "why": "Each IE that the clause ties to a REGISTRATION COMPLETE, with its condition on the request where there is one, makes the UE send it."
+   },
+   "FiveG.Nas.actsWithIdentityGiven": {
+    "digest": "0e700152bcbb81e664ef",
+    "match": true,
+    "observable": true,
+    "why": "With the MPS or MCS indicator valid via the access concerned and in N1 mode, the UE acts with access identity 1 or 2."
+   },
+   "FiveG.Nas.actsWithIdentityNoLonger": {
+    "digest": "dc08b8decaf01c73da65",
+    "match": true,
+    "observable": true,
+    "why": "Once the indicator no longer holds and the UE is not configured for the access identity itself, or outside N1 mode, the UE no longer acts with access identity 1 or 2, as the validity limits of the clause say."
+   },
+   "FiveG.Nas.allAllowedWithoutList": {
+    "digest": "50cedce6054d27a2df44",
+    "match": true,
+    "observable": true,
+    "why": "Without the Service area list IE every tracking area of the registration area is considered allowed, as 5.3.5 describes."
+   },
+   "FiveG.Nas.allowedShareNssrg": {
+    "digest": "11d5cd39b9ec3ff73d28",
+    "match": true,
+    "observable": true,
+    "why": "With NSSRG information in the subscription the allowed S-NSSAIs share an NSSRG value."
+   },
+   "FiveG.Nas.answersDrx": {
+    "digest": "00087db441d9442a98d3",
+    "match": true,
+    "observable": true,
+    "why": "The negotiated DRX, NB-N1 DRX and extended DRX parameters are included as the clause says."
+   },
+   "FiveG.Nas.answersMobileIab": {
+    "digest": "4ad9cb5bddf187e95452",
+    "match": true,
+    "observable": true,
+    "why": "The MBSRAI field is set according to the MBSR authorization of a UE sending the mobile IAB-indication."
+   },
+   "FiveG.Nas.answersSubjectSlices": {
+    "digest": "0a79df27ea6013b32ec8",
+    "match": true,
+    "observable": true,
+    "why": "With NSSAA support the free or authenticated S-NSSAIs are allowed, the pending ones listed, and the indicator set without an allowed NSSAI."
+   },
+   "FiveG.Nas.answersWithDefaults": {
+    "digest": "8764c10649c5bb895f42",
+    "match": true,
+    "observable": true,
+    "why": "With NSSAA support and no requested S-NSSAI allowed, the default S-NSSAIs are handled as in the two lists of the clause."
+   },
+   "FiveG.Nas.answersWithoutNssaa": {
+    "digest": "19af268e43a8684dbe4f",
+    "match": true,
+    "observable": true,
+    "why": "Without NSSAA support the subject S-NSSAIs are rejected for the PLMN except the split mapped case, the free ones allowed, and others rejected with their causes."
+   },
+   "FiveG.Nas.appliesSteering": {
+    "digest": "9194c3f287ff078d5336",
+    "match": true,
+    "observable": true,
+    "why": "Each SOR container content that passes the integrity check leads to the action the clause gives."
+   },
+   "FiveG.Nas.assignsTaiList": {
+    "digest": "02a84b09be03784bb485",
+    "match": true,
+    "observable": true,
+    "why": "The AMF assigns and includes a TAI list unless the whole PLMN is allocated by MICO."
+   },
+   "FiveG.Nas.choosesRegistrationMode": {
+    "digest": "09e160773424ccf39ff6",
+    "match": true,
+    "observable": true,
+    "why": "The UE operates in single-registration mode when the IWK N26 bit or its own capability requires it, and stores the indicator."
+   },
+   "FiveG.Nas.determinesLadnDnns": {
+    "digest": "2a6bffdfb2a0b5df6ab9",
+    "match": true,
+    "observable": true,
+    "why": "The AMF determines the LADN DNNs in each case of the clause."
+   },
+   "FiveG.Nas.discardsBadSteering": {
+    "digest": "1de8dcc6128f35cedbad",
+    "match": true,
+    "observable": true,
+    "why": "A SOR container failing the integrity check is discarded."
+   },
+   "FiveG.Nas.doesNotUseRejectedForArea": {
+    "digest": "ec42f492c55ad51476c6",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the registration area is not used on the current access until switch-off, leaving the area, UICC removal, subscriber data update or removal."
+   },
+   "FiveG.Nas.doesNotUseRejectedForMaximum": {
+    "digest": "cb0e330d7705104b8755",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for maximum number of UEs is not used on the current access until switch-off, UICC removal, subscriber data update or removal."
+   },
+   "FiveG.Nas.doesNotUseRejectedForNssaa": {
+    "digest": "6d7819cffb507d5febf5",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for failed or revoked NSSAA is not used over any access until switch-off, UICC removal, subscriber data update or removal."
+   },
+   "FiveG.Nas.doesNotUseRejectedForPlmn": {
+    "digest": "26144e5499709d100106",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the current PLMN or SNPN is not used over any access until switch-off, UICC removal, subscriber data update or removal."
+   },
+   "FiveG.Nas.dropsAllowedForNssaa": {
+    "digest": "3ca825af7b56511156ce",
+    "match": true,
+    "observable": true,
+    "why": "With NSSAA to be performed, a pending NSSAI and neither allowed nor partially allowed NSSAI, the UE deletes its stored allowed NSSAI."
+   },
+   "FiveG.Nas.dropsReplacedOutsideAos": {
+    "digest": "637e2f143162944c98bb",
+    "match": false,
+    "observable": true,
+    "why": "The clause requires the updated allowed and partially allowed NSSAI in the REGISTRATION ACCEPT, while the item accepts a UE configuration update instead."
+   },
+   "FiveG.Nas.entersRegisteredAtAccept": {
+    "digest": "8e804a482145b1382856",
+    "match": true,
+    "observable": true,
+    "why": "On the REGISTRATION ACCEPT the UE resets the registration attempt counter, enters 5GMM-REGISTERED and sets 5U1 UPDATED."
+   },
+   "FiveG.Nas.findsDisasterPlmn": {
+    "digest": "c8d6e4905d37611bcc18",
+    "match": true,
+    "observable": true,
+    "why": "The six cases a) to d) by which the AMF determines the PLMN with disaster condition are rendered."
+   },
+   "FiveG.Nas.fitsConfiguredToNssrg": {
+    "digest": "dd927f6a16c99ef6c04b",
+    "match": true,
+    "observable": true,
+    "why": "With NSSRG in the subscription and a new configured NSSAI, the AMF gives NSSRG information or fits the configured NSSAI to the default S-NSSAIs."
+   },
+   "FiveG.Nas.givesAllowedToRequest": {
+    "digest": "1fcda8acd474d7f74bf8",
+    "match": true,
+    "observable": true,
+    "why": "With a requested NSSAI of which some S-NSSAIs are allowed, the AMF includes the allowed NSSAI and the mapped S-NSSAIs when available."
+   },
+   "FiveG.Nas.givesCagListWhenNeeded": {
+    "digest": "c6b5e6f1c05d80ddc8e0",
+    "match": true,
+    "observable": true,
+    "why": "The CAG information list is included when it needs updating for a UE that set the CAG bit."
+   },
+   "FiveG.Nas.givesCiotInAccept": {
+    "digest": "9a272067f16bf9933a4b",
+    "match": true,
+    "observable": true,
+    "why": "The control plane CIoT bit, the T3448 value and the truncated 5G-S-TMSI configuration are given in their conditions."
+   },
+   "FiveG.Nas.givesFacilityBit": {
+    "digest": "d338f0efdb47d8ac21c8",
+    "match": true,
+    "observable": true,
+    "why": "The network sets the EF5L bit when the UE set it and the network supports and accepts it."
+   },
+   "FiveG.Nas.givesFreeDefaults": {
+    "digest": "05c725087a7903ee76b8",
+    "match": true,
+    "observable": true,
+    "why": "Without NSSAA support, the free default S-NSSAIs are allowed (and mapped) in the two cases of the clause, with a registration area fitting them."
+   },
+   "FiveG.Nas.givesLadnInformation": {
+    "digest": "cfefd095214ebd5dc325",
+    "match": true,
+    "observable": true,
+    "why": "The LADN information and, for a UE with LADN-DS, the extended LADN information are included."
+   },
+   "FiveG.Nas.givesLpWusStatus": {
+    "digest": "7c89dd784974e5c6f662",
+    "match": true,
+    "observable": true,
+    "why": "The LP-WUS status IE says disabled or enabled in the two conditions of the clause."
+   },
+   "FiveG.Nas.givesLpWuspsAssistance": {
+    "digest": "44784fb6044707570931",
+    "match": true,
+    "observable": true,
+    "why": "The AMF determines the LP-WUSPS subgroup ID, stores it and includes it in the REGISTRATION ACCEPT."
+   },
+   "FiveG.Nas.givesMicoWhenAsked": {
+    "digest": "7ddd279b57505fb75b63",
+    "match": true,
+    "observable": true,
+    "why": "MICO indication, active time and the requested T3512 are handled when MICO is accepted."
+   },
+   "FiveG.Nas.givesNewConfigured": {
+    "digest": "6b925940f34df1339e4e",
+    "match": true,
+    "observable": true,
+    "why": "A new configured NSSAI for the current network is included."
+   },
+   "FiveG.Nas.givesPartialNssais": {
+    "digest": "450e47644d54a9a45541",
+    "match": true,
+    "observable": true,
+    "why": "For a UE supporting partial network slice, the partially allowed and partially rejected NSSAI are included when determined."
+   },
+   "FiveG.Nas.givesPeipsAssistance": {
+    "digest": "abe272282d094208b2b2",
+    "match": true,
+    "observable": true,
+    "why": "The AMF determines the paging subgroup ID, stores it and includes the PEIPS information in the accept or a CONFIGURATION UPDATE COMMAND."
+   },
+   "FiveG.Nas.givesPolicies": {
+    "digest": "43041e197de6674af6de",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAI inclusion mode by operator policy, the ciphering key data when requested and available, and the access technology utilization control over 3GPP access are included."
+   },
+   "FiveG.Nas.givesPositioningBits": {
+    "digest": "1e77489fc915ed74cf38",
+    "match": true,
+    "observable": true,
+    "why": "The LCS-UPP, SUPL and MLCSUP bits are set when supported and accepted."
+   },
+   "FiveG.Nas.givesRegistrationResult": {
+    "digest": "72866865b0d6b9c8dbf1",
+    "match": true,
+    "observable": true,
+    "why": "The AMF includes the 5GS registration result IE."
+   },
+   "FiveG.Nas.givesSatelliteForbiddenTais": {
+    "digest": "23ba6464343d91f06253",
+    "match": true,
+    "observable": true,
+    "why": "TAIs from the satellite NG-RAN that are partly forbidden are given in the forbidden TAI IEs."
+   },
+   "FiveG.Nas.givesUnavailabilityInAccept": {
+    "digest": "d23596869cbca9c0ffee",
+    "match": true,
+    "observable": true,
+    "why": "The UN-PER bit and the determined unavailability duration and start are given as the clause says."
+   },
+   "FiveG.Nas.givesWusAssistance": {
+    "digest": "6542f7df8e4b46328502",
+    "match": true,
+    "observable": true,
+    "why": "The AMF determines and stores the negotiated paging probability information, and includes it outside emergency registration."
+   },
+   "FiveG.Nas.handlesFullSlices": {
+    "digest": "c8c07881073378e6052e",
+    "match": true,
+    "observable": true,
+    "why": "With extended rejected NSSAI support, slices at maximum number of UEs go in the Extended rejected NSSAI IE with that cause."
+   },
+   "FiveG.Nas.handlesUnavailableSlice": {
+    "digest": "baf6f6f2b50d28f95d43",
+    "match": false,
+    "observable": true,
+    "why": "The last two cases, about an S-NSSAI already in the allowed NSSAI removed locally or by a CONFIGURATION UPDATE COMMAND, are not in this clause, which covers only a requested S-NSSAI in the REGISTRATION ACCEPT."
+   },
+   "FiveG.Nas.heedsFollowOnInGap": {
+    "digest": "2284630f26d358dca59a",
+    "match": true,
+    "observable": true,
+    "why": "For high priority access or emergency registration the AMF does not ignore the Follow-on request despite T3447."
+   },
+   "FiveG.Nas.ignoresFollowOnInGap": {
+    "digest": "91987ec9cf4b7b240d3b",
+    "match": true,
+    "observable": true,
+    "why": "With T3447 running the AMF ignores the Follow-on request pending except for high priority access or emergency registration."
+   },
+   "FiveG.Nas.ignoresForeignTais": {
+    "digest": "b0910cb42a97bea730be",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs not belonging to the serving or equivalent PLMNs are ignored."
+   },
+   "FiveG.Nas.ignoresOtherRegional": {
+    "digest": "a9925d56d07d69d05831",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs for regional provision of service of other PLMNs are not stored."
+   },
+   "FiveG.Nas.ignoresOtherRoaming": {
+    "digest": "84c29c54c0393bd5470a",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs for roaming of other PLMNs are not stored."
+   },
+   "FiveG.Nas.indicatesCeOutcome": {
+    "digest": "eba6a5a244eccaae7cfc",
+    "match": true,
+    "observable": true,
+    "why": "The RestrictEC bit reflects the CE restriction decided for WB-N1 or NB-N1 mode."
+   },
+   "FiveG.Nas.keepsCategories": {
+    "digest": "62e8c5b90a3b0a0e60f8",
+    "match": true,
+    "observable": true,
+    "why": "Without the Operator-defined access category definitions IE the UE must not delete its stored definitions."
+   },
+   "FiveG.Nas.keepsConnectionAfterSor": {
+    "digest": "484a91ce693c1ba6928b",
+    "match": true,
+    "observable": true,
+    "why": "After a valid SOR container the UE keeps the connection unless over 3GPP access and attempting another PLMN or SNPN."
+   },
+   "FiveG.Nas.keepsConnectionForUe": {
+    "digest": "fd498618c5871d9e7ccf",
+    "match": true,
+    "observable": true,
+    "why": "With Follow-on request pending or downlink signalling pending the AMF does not release the connection at once."
+   },
+   "FiveG.Nas.keepsOwnTechnology": {
+    "digest": "a128e842f9bf451a5b3a",
+    "match": true,
+    "observable": true,
+    "why": "The AMF does not indicate as restricted the access technology of the cell where the request came."
+   },
+   "FiveG.Nas.limitsNsagTaiLists": {
+    "digest": "c17aac0fb23a9b51c65e",
+    "match": true,
+    "observable": true,
+    "why": "At most four NSAG entries are associated with a TAI list."
+   },
+   "FiveG.Nas.limitsTaiList": {
+    "digest": "aada95d78800f6f6d1c4",
+    "match": true,
+    "observable": true,
+    "why": "No TAI list with whole-PLMN MICO, none mixing NB-N1 and other tracking areas, and a single TAI over non-3GPP access."
+   },
+   "FiveG.Nas.mayAddSubscribed": {
+    "digest": "1e69086d2db7f54dad18",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may add allowed subscribed S-NSSAIs to the allowed NSSAI."
+   },
+   "FiveG.Nas.mayAskReconnection": {
+    "digest": "f1e9938ec85b79cbb500",
+    "match": true,
+    "observable": true,
+    "why": "For a UE that set the RANtiming bit the AMF may request reconnection."
+   },
+   "FiveG.Nas.mayBaseDrx": {
+    "digest": "ea76af5acbe90bf9b1c5",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may base the negotiated DRX, NB-N1 DRX and eDRX parameters on the requested ones."
+   },
+   "FiveG.Nas.mayChooseUnavailability": {
+    "digest": "ba00c637e586cefe3184",
+    "match": true,
+    "observable": true,
+    "why": "The UE may ignore the Unavailability configuration IE if it does not implement the type, and may take or keep the duration and the start."
+   },
+   "FiveG.Nas.mayDetailMico": {
+    "digest": "844dd7974c0f753c5650",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may indicate all PLMN registration area and the strictly periodic timer in the MICO indication IE."
+   },
+   "FiveG.Nas.mayFitUpdateTimer": {
+    "digest": "2a51bdcd00152fa5bc51",
+    "match": true,
+    "observable": true,
+    "why": "An AMF accepting the unavailability period may set T3512 from the unavailability period or the discontinuous coverage offset."
+   },
+   "FiveG.Nas.mayGiveAreaLists": {
+    "digest": "16313a3769d1b2a0d046",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may include service area restrictions, equivalent PLMNs if not an SNPN, and equivalent SNPNs for an ESI UE outside onboarding."
+   },
+   "FiveG.Nas.mayGiveCapabilityId": {
+    "digest": "da474482f7067b14ceec",
+    "match": true,
+    "observable": true,
+    "why": "For a RACS UE outside NB-N1 mode the AMF may include a UE radio capability ID or its deletion indication."
+   },
+   "FiveG.Nas.mayGiveDisasterLists": {
+    "digest": "6644d12550184f0335a4",
+    "match": true,
+    "observable": true,
+    "why": "For a MINT UE the AMF may include the disaster PLMN list and the two wait ranges."
+   },
+   "FiveG.Nas.mayGiveGapTime": {
+    "digest": "da8978f62774dd495b82",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may include the T3447 value for a UE supporting service gap control when a gap time value is available."
+   },
+   "FiveG.Nas.mayGiveNewConfigured": {
+    "digest": "75f51472b20e8466ddd0",
+    "match": true,
+    "observable": true,
+    "why": "The six cases a) to f) in which the AMF may give a new configured NSSAI are rendered."
+   },
+   "FiveG.Nas.mayGiveNsagInfo": {
+    "digest": "4df1de57d79510d874dd",
+    "match": true,
+    "observable": true,
+    "why": "For a UE that set the NSAG bit over 3GPP access the AMF may include NSAG information."
+   },
+   "FiveG.Nas.mayGivePolicies": {
+    "digest": "b53e106f5adb776eac5d",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may include operator-defined access category definitions, the discontinuous coverage maximum time offset for a satellite UE supporting it, and the HPASE bit."
+   },
+   "FiveG.Nas.mayGiveRejectedNssai": {
+    "digest": "3b10a8971dae363c064d",
+    "match": true,
+    "observable": true,
+    "why": "Outside onboarding the AMF may include a rejected NSSAI."
+   },
+   "FiveG.Nas.mayGiveSliceBackOff": {
+    "digest": "93aa9eb9ea242becae96",
+    "match": true,
+    "observable": true,
+    "why": "With extended rejected NSSAI support the AMF may give a back-off value for each S-NSSAI at maximum number of UEs."
+   },
+   "FiveG.Nas.mayPartlyRejectWithPending": {
+    "digest": "0b57dc1f43b391301017",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may include the partially rejected NSSAI in the two NSSAA cases where the clause allows it."
+   },
+   "FiveG.Nas.mayReleaseForSteering": {
+    "digest": "0330b7e730b10327f58d",
+    "match": true,
+    "observable": true,
+    "why": "The UE may release after REGISTRATION COMPLETE when trying another network over 3GPP access, and may set SOR-SNPN-SI outside SNPN mode."
+   },
+   "FiveG.Nas.mayStoreDisasterList": {
+    "digest": "9e5f2d5f76588eeea32c",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting MINT may store the disaster PLMN list received."
+   },
+   "FiveG.Nas.mayTimeOnboarding": {
+    "digest": "962d39d16bc690c9dd8b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may start the onboarding services timer for onboarding registration or a subscription limited to SNPN configuration."
+   },
+   "FiveG.Nas.mayTurnExtendedLadn": {
+    "digest": "9a814ec80c62e080293d",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may give the extended LADN service area as LADN information in the three conditions of the clause."
+   },
+   "FiveG.Nas.mayWeighProbability": {
+    "digest": "769c4193714ca5511ae9",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may consider the paging probability information received for WUS, PEIPS and LP-WUSPS."
+   },
+   "FiveG.Nas.mayWorkDual": {
+    "digest": "2e0da7461621fa0c7449",
+    "match": true,
+    "observable": true,
+    "why": "With interworking without N26 supported, a dual-registration capable UE may operate in dual-registration mode."
+   },
+   "FiveG.Nas.movesForCag": {
+    "digest": "2cbcc9c8061dca1fb82a",
+    "match": true,
+    "observable": true,
+    "why": "The CAG list is stored as annex C says and the UE enters limited service or PLMN search in each case a), b) and the no-entry case."
+   },
+   "FiveG.Nas.noAcceptBeforeSmsf": {
+    "digest": "c078741e2fd258e4d102",
+    "match": true,
+    "observable": true,
+    "why": "With SMS requested and SMSF selected, the AMF does not send the REGISTRATION ACCEPT before the SMSF confirms activation."
+   },
+   "FiveG.Nas.noCagRemovesEntry": {
+    "digest": "abbe645e1fd27ce43cdd",
+    "match": false,
+    "observable": true,
+    "why": "The removal of the serving VPLMN's entry is tied in this clause to a UE that set the CAG bit, a condition the item does not have."
+   },
+   "FiveG.Nas.noCagReplaces": {
+    "digest": "d4603c43418edc2252ff",
+    "match": false,
+    "observable": true,
+    "why": "The clause ties the replacement of the CAG information list to a UE that set the CAG bit in its REGISTRATION REQUEST, a condition the item does not have."
+   },
+   "FiveG.Nas.noCagReplacesEntry": {
+    "digest": "0925bea3c70a7a776141",
+    "match": false,
+    "observable": true,
+    "why": "The replacement of the serving VPLMN's entry is tied in this clause to a UE that set the CAG bit, a condition the item does not have."
+   },
+   "FiveG.Nas.noChecksInEmergency": {
+    "digest": "bd45a6aaab66df7e174a",
+    "match": true,
+    "observable": true,
+    "why": "For emergency registration the AMF does not check the restrictions unless local regulations require it."
+   },
+   "FiveG.Nas.noDisasterListsWithoutMint": {
+    "digest": "2f9cd814762f9d29d0e9",
+    "match": true,
+    "observable": true,
+    "why": "The disaster lists and wait ranges are not given to a UE supporting neither MINT nor MINT-EPS."
+   },
+   "FiveG.Nas.noEdrxUnasked": {
+    "digest": "07d43dd55f45f9e38cd4",
+    "match": true,
+    "observable": true,
+    "why": "The Negotiated extended DRX parameters IE is included only if requested and accepted."
+   },
+   "FiveG.Nas.noExtendedCagWithoutSupport": {
+    "digest": "3b8470d96bad478b1118",
+    "match": true,
+    "observable": true,
+    "why": "The CAG list is not put in the Extended CAG information list IE for a UE not supporting it."
+   },
+   "FiveG.Nas.noGapTimeOtherwise": {
+    "digest": "b1736c813a38069dd577",
+    "match": true,
+    "observable": true,
+    "why": "The T3447 value is given only for a UE supporting service gap control with a gap time available."
+   },
+   "FiveG.Nas.noLadnWithoutInformation": {
+    "digest": "00fdf72af67233ea86cf",
+    "match": true,
+    "observable": true,
+    "why": "Without LADN-DS support and without any LADN information the AMF gives no LADN information."
+   },
+   "FiveG.Nas.noMicoOtherwise": {
+    "digest": "05d2fe6e4d2ab4bebf4c",
+    "match": true,
+    "observable": true,
+    "why": "The MICO indication IE is included only if it was requested and MICO is accepted."
+   },
+   "FiveG.Nas.noNsacDefaults": {
+    "digest": "0d0cea5a73f8d6cf4252",
+    "match": true,
+    "observable": true,
+    "why": "When no requested S-NSSAI is allowed, the allowed NSSAI has no default S-NSSAIs subject to NSAC."
+   },
+   "FiveG.Nas.noPathSwitching": {
+    "digest": "46b2a4f4c21bc55418f3",
+    "match": true,
+    "observable": true,
+    "why": "With NAPS not supported the UE does not register for non-3GPP access path switching."
+   },
+   "FiveG.Nas.noRejectedInOnboarding": {
+    "digest": "1663330b3f6295d0db24",
+    "match": true,
+    "observable": true,
+    "why": "No rejected NSSAI for an onboarding registration."
+   },
+   "FiveG.Nas.noT3526Otherwise": {
+    "digest": "55c39d0ac92f67a6ec2a",
+    "match": true,
+    "observable": true,
+    "why": "T3526 is started only with a received value that is neither zero nor deactivated or an own value when none was received, so a zero or deactivated value starts nothing."
+   },
+   "FiveG.Nas.noTimerOfOtherAccess": {
+    "digest": "fe05198df42ab554f096",
+    "match": true,
+    "observable": true,
+    "why": "No T3512 value IE over non-3GPP access and no non-3GPP de-registration timer over 3GPP access."
+   },
+   "FiveG.Nas.noUuaaMmOverNon3gpp": {
+    "digest": "308790e3b31091f437c9",
+    "match": true,
+    "observable": true,
+    "why": "The AMF does not initiate UUAA-MM for a request received over non-3GPP access."
+   },
+   "FiveG.Nas.noWrongEquivalents": {
+    "digest": "2f0718cc144afe16a422",
+    "match": true,
+    "observable": true,
+    "why": "No equivalent SNPNs from a PLMN, no equivalent PLMNs from an SNPN, no equivalent SNPNs without ESI or for onboarding."
+   },
+   "FiveG.Nas.oneCapabilityIe": {
+    "digest": "8ed663ccefcf0d175871",
+    "match": true,
+    "observable": true,
+    "why": "The AMF includes either the UE radio capability ID IE or the deletion indication, not both."
+   },
+   "FiveG.Nas.pendingIsComplete": {
+    "digest": "8de928441c12e4d05b6f",
+    "match": true,
+    "observable": true,
+    "why": "The pending NSSAI contains all S-NSSAIs requested over either access for which NSSAA will be performed or is ongoing."
+   },
+   "FiveG.Nas.readsDisasterResult": {
+    "digest": "863ae589b992b73f5259",
+    "match": true,
+    "observable": true,
+    "why": "The UE considers itself registered for disaster roaming or for normal service according to the result, and re-registers to indicate S1 mode when supported."
+   },
+   "FiveG.Nas.readsRegistrationResult": {
+    "digest": "3d98c62205f80cb614b2",
+    "match": false,
+    "observable": true,
+    "why": "For the result \"3GPP access and non-3GPP access\" the clause makes the UE consider itself registered to both accesses, but the last case makes it consider itself registered only to the access of the message when it is not registered on the other."
+   },
+   "FiveG.Nas.readsUasAnswer": {
+    "digest": "d3f24fb0ebc464be83ca",
+    "match": true,
+    "observable": true,
+    "why": "Without the pending indication the UE considers the UUAA-MM procedure not triggered."
+   },
+   "FiveG.Nas.rejectedGoesInItsIe": {
+    "digest": "9ed9b41f5992947f4f7f",
+    "match": true,
+    "observable": true,
+    "why": "The rejected NSSAI goes in the Extended or the plain IE according to the ER-NSSAI bit and holds requested S-NSSAIs with their causes."
+   },
+   "FiveG.Nas.rejectedNotInOtherIe": {
+    "digest": "16d5c77d5d9490b817f1",
+    "match": true,
+    "observable": true,
+    "why": "The rejected NSSAI goes only in the IE matching the ER-NSSAI bit, and without extended support it excludes S-NSSAIs whose mapped S-NSSAIs are partly not allowed."
+   },
+   "FiveG.Nas.releasesForSteering": {
+    "digest": "a0ca04f2bc1276e45408",
+    "match": true,
+    "observable": true,
+    "why": "The four SOR failure cases lead to local release, after REGISTRATION COMPLETE when a container was received."
+   },
+   "FiveG.Nas.removesAfterT3526": {
+    "digest": "6f3c92829efc33d194f4",
+    "match": true,
+    "observable": true,
+    "why": "At expiry of T3526 the S-NSSAI is removed from the rejected NSSAI for the maximum number of UEs reached."
+   },
+   "FiveG.Nas.renewsGuti": {
+    "digest": "6813ac7f6cc4fffb08e5",
+    "match": true,
+    "observable": true,
+    "why": "Unless already reallocated by a UE configuration update, the new 5G-GUTI goes in the REGISTRATION ACCEPT with the TAI list."
+   },
+   "FiveG.Nas.replacesSliceAsListed": {
+    "digest": "9320fc9c3bd079cbbe79",
+    "match": false,
+    "observable": true,
+    "why": "The NSAG case and the conditions on mapped S-NSSAIs for the alternative NSSAI come from other clauses; this clause asks only for the Alternative, Allowed or Partially allowed and Configured NSSAI IEs in the REGISTRATION ACCEPT."
+   },
+   "FiveG.Nas.resetsCountersAtAccept": {
+    "digest": "5ae84febd9c4df7628bf",
+    "match": true,
+    "observable": true,
+    "why": "The PLMN, N1 mode, SIM/USIM, disaster and SNPN counters are reset according to the network, access and disaster case."
+   },
+   "FiveG.Nas.saysUuaaResult": {
+    "digest": "bc5cb9dfd68b34999761",
+    "match": true,
+    "observable": true,
+    "why": "With a valid successful UUAA result the AMF includes a service-level-AA response saying success."
+   },
+   "FiveG.Nas.sendsAcceptWhenAccepted": {
+    "digest": "8e64ca429f652be284eb",
+    "match": true,
+    "observable": true,
+    "why": "When the initial registration is accepted the AMF sends the REGISTRATION ACCEPT."
+   },
+   "FiveG.Nas.settlesCategories": {
+    "digest": "8d82469ef4d55534441a",
+    "match": true,
+    "observable": true,
+    "why": "With the IE present the UE deletes its definitions for the RPLMN and stores the new ones when there are any."
+   },
+   "FiveG.Nas.settlesInclusionMode": {
+    "digest": "0ed6e5140a99bb4f10b5",
+    "match": true,
+    "observable": true,
+    "why": "The NSSAI inclusion mode follows the IE, else the stored mode, else D over 3GPP or trusted non-3GPP and B over untrusted non-3GPP."
+   },
+   "FiveG.Nas.settlesSmsAllowed": {
+    "digest": "48fb26247fe0b6c3be47",
+    "match": true,
+    "observable": true,
+    "why": "With SMS requested and the SMSF selected and activated, the AMF sends the accept after the SMSF, stores the SMSF data and sets SMS allowed when allowed."
+   },
+   "FiveG.Nas.settlesSmsRefused": {
+    "digest": "a3519971e749486f1c5a",
+    "match": true,
+    "observable": true,
+    "why": "Each of the five failure cases leads to SMS over NAS not allowed."
+   },
+   "FiveG.Nas.settlesWirelineMode": {
+    "digest": "cea4d3a96b2e260bc702",
+    "match": true,
+    "observable": true,
+    "why": "A 5G-RG over wireline access without received or stored inclusion mode uses mode B."
+   },
+   "FiveG.Nas.shouldKeepForPc5": {
+    "digest": "cefc037919ace0e1f4bc",
+    "match": true,
+    "observable": true,
+    "why": "The AMF should not release the connection at once for a UE authorized for V2X, A2X or ProSe over PC5."
+   },
+   "FiveG.Nas.shouldNotAllowFull": {
+    "digest": "7996cbc9a2b4ebff0604",
+    "match": true,
+    "observable": true,
+    "why": "Without extended rejected NSSAI support, slices at maximum number of UEs should not be in the allowed NSSAI."
+   },
+   "FiveG.Nas.shouldRejectFullForArea": {
+    "digest": "15fe5349b79df0a675c0",
+    "match": true,
+    "observable": true,
+    "why": "Without extended rejected NSSAI support, slices at maximum number of UEs should be rejected for the current registration area."
+   },
+   "FiveG.Nas.shouldSpreadSliceBackOffs": {
+    "digest": "dc7f11a91700243c260d",
+    "match": true,
+    "observable": true,
+    "why": "The network should spread the S-NSSAI back-off timer values."
+   },
+   "FiveG.Nas.smsAllowedForBoth": {
+    "digest": "d587c2688534c912927d",
+    "match": true,
+    "observable": true,
+    "why": "A UE registered over both accesses in the same PLMN applies the SMS allowed value to both."
+   },
+   "FiveG.Nas.splitSubjectIsNotRejected": {
+    "digest": "67b9cb60379b9f9df1ad",
+    "match": true,
+    "observable": true,
+    "why": "Without extended rejected NSSAI support, an S-NSSAI whose mapped S-NSSAIs are only partly subject to NSSAA is not rejected."
+   },
+   "FiveG.Nas.startsT3526AsReceived": {
+    "digest": "49c0b8efb77440394cc9",
+    "match": true,
+    "observable": true,
+    "why": "T3526 is started with a received back-off value that is neither zero nor deactivated."
+   },
+   "FiveG.Nas.startsT3526WithOwnValue": {
+    "digest": "38f23b34bb0dd20b14a4",
+    "match": true,
+    "observable": true,
+    "why": "Without a received back-off value, T3526 is started with an implementation specific value."
+   },
+   "FiveG.Nas.startsT3550WithContent": {
+    "digest": "0d5ca748469f94874562",
+    "match": true,
+    "observable": true,
+    "why": "Each content that the clause ties to T3550 makes the AMF start it and enter 5GMM-COMMON-PROCEDURE-INITIATED."
+   },
+   "FiveG.Nas.startsUuaaInRegistration": {
+    "digest": "e0601675021b41c195a7",
+    "match": true,
+    "observable": true,
+    "why": "The AMF initiates UUAA-MM, includes the pending indication and stores it, in the stated conditions and not over non-3GPP access."
+   },
+   "FiveG.Nas.stopsT3526": {
+    "digest": "17c78f3d529eca5dd7ec",
+    "match": true,
+    "observable": true,
+    "why": "T3526 of an S-NSSAI rejected for maximum number of UEs is stopped if running."
+   },
+   "FiveG.Nas.storesRegional": {
+    "digest": "3e787fea6fedd4cc076f",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs for regional provision of service belonging to the serving or equivalent PLMNs are stored if not already."
+   },
+   "FiveG.Nas.storesRejectedForArea": {
+    "digest": "7ae425331e2ca4697189",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the current registration area is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRejectedForMaximum": {
+    "digest": "6c7658b58a9e45080832",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for maximum number of UEs with a non-zero back-off value is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRejectedForNssaa": {
+    "digest": "a66b66e38bbef2a4086e",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for failed or revoked NSSAA is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRejectedForPlmn": {
+    "digest": "b85d81e937a52f0e0070",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the current PLMN or SNPN is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRoaming": {
+    "digest": "9631b3b9b937d07aa441",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs for roaming belonging to the serving or equivalent PLMNs are stored if not already."
+   },
+   "FiveG.Nas.storesSlicesGiven": {
+    "digest": "07c1cffb59294bc25b6d",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores the partially rejected, partially allowed, NSAG, alternative, allowed (per equivalent PLMN when needed) and configured NSSAI information received."
+   },
+   "FiveG.Nas.storesUeCapabilities": {
+    "digest": "d4cd64b8236e6e2b9497",
+    "match": true,
+    "observable": true,
+    "why": "The AMF stores the octets of the three capability IEs up to their maximum length."
+   },
+   "FiveG.Nas.takesAreaGiven": {
+    "digest": "3c249c82810a6b441487",
+    "match": true,
+    "observable": true,
+    "why": "The UE replaces its TAI list, takes the whole PLMN as registration area when so indicated, and acts on service area restrictions as in 5.3.5."
+   },
+   "FiveG.Nas.takesCompletion": {
+    "digest": "0e7a564a28cbbfc7204f",
+    "match": true,
+    "observable": true,
+    "why": "On REGISTRATION COMPLETE the AMF stops T3550, enters 5GMM-REGISTERED, considers the items sent valid and stores or deletes LP-WUS disabled."
+   },
+   "FiveG.Nas.takesCoverageInformation": {
+    "digest": "52beb8863d4d7d465d2b",
+    "match": true,
+    "observable": true,
+    "why": "The UE replaces the coverage offset, reads the unavailability type, and follows the reconnection request."
+   },
+   "FiveG.Nas.takesDisasterInformation": {
+    "digest": "9d678276c4b6ba266ce8",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting MINT replaces its disaster PLMN list and its two wait ranges with those received."
+   },
+   "FiveG.Nas.takesEquivalentNetworks": {
+    "digest": "61353c9937bdce1cd530",
+    "match": true,
+    "observable": true,
+    "why": "The UE takes, filters and deletes the lists of equivalent PLMNs and SNPNs as the clause says."
+   },
+   "FiveG.Nas.takesIdentifiersAtAccept": {
+    "digest": "de92dc18d3c54d93a7c3",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores the truncated 5G-S-TMSI configuration and the UE radio capability ID, or deletes its network-assigned IDs and re-registers."
+   },
+   "FiveG.Nas.takesLadn": {
+    "digest": "ef05d9d8b5f2e0e1b28c",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores the LADN and extended LADN information and considers missing requested DNNs unavailable."
+   },
+   "FiveG.Nas.takesNewGutiAtAccept": {
+    "digest": "48e2e0518b05e4270752",
+    "match": true,
+    "observable": true,
+    "why": "With a 5G-GUTI the UE stops T3519, deletes the stored SUCI and gives the GUTI to the 3GPP lower layer in the stated case."
+   },
+   "FiveG.Nas.takesPending": {
+    "digest": "0bbce1695597f49650ba",
+    "match": false,
+    "observable": true,
+    "why": "The clause ties storing the pending NSSAI to a UE that indicated NSSAA support, a condition the item lacks."
+   },
+   "FiveG.Nas.takesServiceGap": {
+    "digest": "ef867f75c011691cae10",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores the new T3447 value, or erases it and stops T3447 when the IE is absent."
+   },
+   "FiveG.Nas.takesSteering": {
+    "digest": "18a47b9f3da734e1f13e",
+    "match": true,
+    "observable": true,
+    "why": "After a valid SOR container the UE stores the SOR counter, follows annex C, sends REGISTRATION COMPLETE with the acknowledgement and indicators when asked."
+   },
+   "FiveG.Nas.takesSubscriptionNews": {
+    "digest": "b55c718d376b978f950d",
+    "match": true,
+    "observable": true,
+    "why": "On a slicing subscription change the UE deletes other networks' slicing information and the forbidden TAs added for area rejection."
+   },
+   "FiveG.Nas.takesT3448": {
+    "digest": "b2b9e7a40946183eb49d",
+    "match": true,
+    "observable": true,
+    "why": "T3448 is stopped and restarted with a usable value, or the IE is ignored when zero or deactivated under control plane CIoT."
+   },
+   "FiveG.Nas.takesTechnologyControl": {
+    "digest": "0d605e21c35b5aa76f0e",
+    "match": true,
+    "observable": true,
+    "why": "The UE stores the access technology utilization control received over 3GPP access, or deletes it when it asked and got none."
+   },
+   "FiveG.Nas.takesWithConfigured": {
+    "digest": "7a42b0ad639497daab66",
+    "match": true,
+    "observable": true,
+    "why": "With a new configured NSSAI the UE stores or deletes NSSRG, location validity, time validity and on-demand information, and stops the inactivity timer of deleted S-NSSAIs."
+   },
+   "FiveG.Nas.tellsAccessIdentities": {
+    "digest": "c7f94590c06ff4dda389",
+    "match": true,
+    "observable": true,
+    "why": "The MPS and MCS indicator bits are set by operator policy and the subscription."
+   },
+   "FiveG.Nas.tellsDisasterResult": {
+    "digest": "0c59ff7773db60b57764",
+    "match": true,
+    "observable": true,
+    "why": "The disaster roaming registration result value is set by the AMF's determination."
+   },
+   "FiveG.Nas.tellsFallback": {
+    "digest": "b81b09e78f7103e533ac",
+    "match": true,
+    "observable": true,
+    "why": "The EMF bit takes one of its four values according to the network's fallback support."
+   },
+   "FiveG.Nas.tellsInterworking": {
+    "digest": "433c79f3b1c7ac5f84b0",
+    "match": true,
+    "observable": true,
+    "why": "The IWK N26 bit is set according to the AMF's support of N26 for a UE that indicated S1 mode."
+   },
+   "FiveG.Nas.tellsLowerLayersAtAccept": {
+    "digest": "ac3c54cb2b452f721d77",
+    "match": true,
+    "observable": true,
+    "why": "The lower layers are told about paging indication for voice services, the LP-WUS status and the MBSR authorization as the clause says."
+   },
+   "FiveG.Nas.tellsNetworkFeatures": {
+    "digest": "440b12281ae0e98e4301",
+    "match": true,
+    "observable": true,
+    "why": "The network informs the UE of the support of the listed features in the 5GS network feature support IE."
+   },
+   "FiveG.Nas.tellsUpperLayersAtAccept": {
+    "digest": "f42c6d1db6d836aae24d",
+    "match": true,
+    "observable": true,
+    "why": "The upper layers get the IMS voice, emergency, LCS, ATSSS and path switching indications, and the MA PDU session is released locally when ATSSS is not supported."
+   },
+   "FiveG.Nas.timerOfTheAccess": {
+    "digest": "38ba6ee619069188ee5b",
+    "match": false,
+    "observable": true,
+    "why": "The clause says the T3512 value IE is included only if the request came over 3GPP access and the non-3GPP timer only if over non-3GPP, which restricts but does not oblige inclusion as the item demands."
+   },
+   "FiveG.Nas.unforbidsAcceptingPlmn": {
+    "digest": "9f9db27098f93eea35d1",
+    "match": true,
+    "observable": true,
+    "why": "The registered PLMN is removed from the forbidden lists outside emergency and disaster roaming, and when disaster roaming is accepted as normal registration."
+   },
+   "FiveG.Nas.updatesAltWhenBack": {
+    "digest": "d29e3d5424ad38bb6bb2",
+    "match": false,
+    "observable": true,
+    "why": "The cases where the alternative S-NSSAI becomes unavailable or is not subscribed come from other clauses; this clause only covers replaced S-NSSAIs becoming available again."
+   },
+   "FiveG.Nas.updatesSliceInformation": {
+    "digest": "7fd80f5dff2a3b86b65d",
+    "match": true,
+    "observable": true,
+    "why": "NSSRG, time validity, location validity, on-demand NSSAI and slicing subscription change are included in their conditions."
+   },
+   "FiveG.Nas.usesTimersGiven": {
+    "digest": "0f52fc62bcbe6c9ef11e",
+    "match": true,
+    "observable": true,
+    "why": "The UE uses the T3512, T3324 and non-3GPP de-registration timer values received."
+   },
+   "FiveG.Nas.waitsForSlices": {
+    "digest": "25690f1d7c7d59cc614e",
+    "match": true,
+    "observable": true,
+    "why": "While waiting for an allowed NSSAI the UE initiates no 5GSM, service request or NAS transport procedure except the listed ones."
+   },
+   "FiveG.Nas.waitsForUuaaEnd": {
+    "digest": "e88e1a2d5a100c0a818d",
+    "match": true,
+    "observable": true,
+    "why": "After the service-level-AA pending indication the UE attempts no other UAS registration before UUAA-MM completes, nor a USS or C2 PDU session before it succeeds."
+   },
+   "FiveG.Nas.wildcardIsNoLadn": {
+    "digest": "3ff1fddbb360bc612d3a",
+    "match": true,
+    "observable": true,
+    "why": "Without a LADN indication the wildcard DNN is not determined as a LADN DNN."
+   },
+   "FiveG.Nas.zeroBackOffNotRejected": {
+    "digest": "001caa235e7572de7f17",
+    "match": true,
+    "observable": true,
+    "why": "With a zero back-off value the S-NSSAI is not stored as rejected for maximum number of UEs."
+   }
+  },
+  "missing": [
+   "For a UE that set the CAG bit, the UE shall replace its CAG information list when received in the HPLMN or EHPLMN, replace the serving VPLMN's entry otherwise, or remove that entry when the received list lacks it (items 176, 223 and 227 drop the CAG bit condition).",
+   "The UE's handling of the 5GS registration result value: registered to 3GPP access, to non-3GPP access or to both, with the other access left in 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION when on the same network (item 73 contradicts case c)).",
+   "In scenarios where mapped S-NSSAIs are required, the AMF provides mapped S-NSSAIs for the configured, allowed, partially allowed, rejected (Extended IE), partially rejected, alternative and pending NSSAI and the NSSRG information it includes.",
+   "For a requested S-NSSAI unavailable by its time validity information, the AMF sends a configured NSSAI with the time validity information if it will become available again, a configured NSSAI without it otherwise, or rejects it for the current registration area when the UE did not set TempNS (item 72 adds other cases).",
+   "For network slice replacement the AMF shall include the Alternative NSSAI IE, the alternative S-NSSAI in the allowed or partially allowed NSSAI and in the configured NSSAI when missing, give an updated alternative NSSAI without replaced S-NSSAIs that are available again, or one of length 0 when all are (items 90 and 119 add other cases).",
+   "When the replaced S-NSSAI is not supported because the UE moved outside its NS-AoS while the alternative is available, the AMF provides in the REGISTRATION ACCEPT the allowed and partially allowed NSSAI without the replaced S-NSSAI (item 123 accepts a UE configuration update instead).",
+   "A UE that indicated NSSAA support stores the pending NSSAI received, for each equivalent PLMN of the registration area, and deletes the stored pending NSSAI when none is received and NSSAA is not to be performed (item 235 drops the NSSAA support condition).",
+   "The NSAG information IE may be given only to a UE that set the NSAG bit over 3GPP access; no item objects to it being given otherwise.",
+   "The RAN timing synchronization IE, the UE radio capability ID IEs (RACS bit, not NB-N1 mode), the discontinuous coverage maximum time offset IE (satellite UE supporting it) and the HPASE bit (UE supporting HPAEOP) are allowed only in their conditions; no item objects to them being given otherwise."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.5": {
+  "text": "8e47ddb2e49b6ba8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.choosesRejectCause": {
+    "digest": "0e979011640e1f85085f",
+    "match": true,
+    "observable": true,
+    "why": "The network sets #22 with T3346, #31, #62, #72, #76 and #78 in the conditions of the clause."
+   },
+   "FiveG.Nas.congestionMaySearch": {
+    "digest": "2b155fc508b3bb31150a",
+    "match": false,
+    "observable": true,
+    "why": "The item allows the onboarding SNPN selection for cause #22 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (no T3346 value, or a zero or deactivated one)."
+   },
+   "FiveG.Nas.congestionStartsRandom": {
+    "digest": "b37b5a424d73f2174ce2",
+    "match": false,
+    "observable": true,
+    "why": "The item demands a random T3346 start on an unprotected reject for cause #22 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (no T3346 value, or a zero or deactivated one)."
+   },
+   "FiveG.Nas.congestionStartsReceived": {
+    "digest": "c5c446ad332b9e9cd822",
+    "match": false,
+    "observable": true,
+    "why": "The item demands starting T3346 with the received value for cause #22 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (no T3346 value, or a zero or deactivated one)."
+   },
+   "FiveG.Nas.congestionStops": {
+    "digest": "fad56cc37f234eb007d0",
+    "match": true,
+    "observable": true,
+    "why": "With a usable T3346 value the UE stops a running T3346."
+   },
+   "FiveG.Nas.discardsUnprotectedReject": {
+    "digest": "d209e863caa26202bc29",
+    "match": true,
+    "observable": true,
+    "why": "An unprotected REGISTRATION REJECT with #76, #78, #81 or #82 is discarded, and #62 follows 5.3.20.2."
+   },
+   "FiveG.Nas.doesNotUseRejectedForArea": {
+    "digest": "ec42f492c55ad51476c6",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the registration area is not used on the current access until switch-off, leaving the area, UICC removal, entry update or removal."
+   },
+   "FiveG.Nas.doesNotUseRejectedForMaximum": {
+    "digest": "cb0e330d7705104b8755",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for maximum number of UEs is not used on the current access until switch-off, UICC removal, entry update or removal."
+   },
+   "FiveG.Nas.doesNotUseRejectedForNssaa": {
+    "digest": "6d7819cffb507d5febf5",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for failed or revoked NSSAA is not used until switch-off, UICC removal, entry update or removal."
+   },
+   "FiveG.Nas.doesNotUseRejectedForPlmn": {
+    "digest": "26144e5499709d100106",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the PLMN or SNPN is not used until switch-off, UICC removal, entry update or removal."
+   },
+   "FiveG.Nas.entryInvalid": {
+    "digest": "4d49fad544df7a74aca8",
+    "match": true,
+    "observable": true,
+    "why": "The entry stays invalid until switch-off, update of the entry or T3245 expiry."
+   },
+   "FiveG.Nas.entryInvalidFor3gpp": {
+    "digest": "8f33615b724221ef6a5a",
+    "match": true,
+    "observable": true,
+    "why": "The entry for 3GPP access stays invalid until switch-off, update of the entry or T3245 expiry."
+   },
+   "FiveG.Nas.fillsExtendedRejected": {
+    "digest": "c454c18ae9ace45b5ebf",
+    "match": true,
+    "observable": true,
+    "why": "With the Extended rejected NSSAI IE the AMF provides mapped S-NSSAIs when required and lists slices at maximum number of UEs."
+   },
+   "FiveG.Nas.fillsRejectedNssai": {
+    "digest": "0fd2de410c61ebc1b951",
+    "match": true,
+    "observable": true,
+    "why": "With #62 all requested S-NSSAIs go in the rejected NSSAI, in the IE chosen by the ER-NSSAI bit."
+   },
+   "FiveG.Nas.forgetsForNewGateway": {
+    "digest": "15e5dc618497eca10335",
+    "match": true,
+    "observable": true,
+    "why": "A UE that selects a new N3IWF or TNAN after #81 or #82 deletes 5G-GUTI, last visited TAI, TAI list and ngKSI."
+   },
+   "FiveG.Nas.givesForbiddenTaisInReject": {
+    "digest": "2066c11b792817813897",
+    "match": true,
+    "observable": true,
+    "why": "With all satellite TAIs forbidden the AMF gives them in the roaming or regional forbidden TAI IEs."
+   },
+   "FiveG.Nas.handlesEmmAsAttachReject": {
+    "digest": "c02b7fa8e992aacab368",
+    "match": false,
+    "observable": true,
+    "why": "The EMM handling is demanded for #11, #31, #36 and #78 without excluding their abnormal cases (SNPN cell, no CIoT or S1 support, non-IAB or non-3GPP, cell without satellite features)."
+   },
+   "FiveG.Nas.iabCounter": {
+    "digest": "4412c72999cc90e7a128",
+    "match": false,
+    "observable": true,
+    "why": "The item demands setting the attempt counters for cause #36 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (non-3GPP access or UE not an IAB-node)."
+   },
+   "FiveG.Nas.iabForgetsSnpns": {
+    "digest": "ac6a686b053007837e8e",
+    "match": false,
+    "observable": true,
+    "why": "The item demands deleting the equivalent SNPNs for cause #36 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (non-3GPP access or UE not an IAB-node)."
+   },
+   "FiveG.Nas.ignoresForeignTais": {
+    "digest": "b0910cb42a97bea730be",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs of PLMNs other than the serving or equivalent ones received in the REGISTRATION REJECT are ignored."
+   },
+   "FiveG.Nas.ignoresOtherRegional": {
+    "digest": "a9925d56d07d69d05831",
+    "match": true,
+    "observable": true,
+    "why": "Regional forbidden TAIs of other PLMNs are not stored."
+   },
+   "FiveG.Nas.ignoresOtherRoaming": {
+    "digest": "84c29c54c0393bd5470a",
+    "match": true,
+    "observable": true,
+    "why": "Roaming forbidden TAIs of other PLMNs are not stored."
+   },
+   "FiveG.Nas.ignoresUtilization": {
+    "digest": "46e9e278652f3bb1032c",
+    "match": true,
+    "observable": true,
+    "why": "An unprotected utilization control IE is ignored."
+   },
+   "FiveG.Nas.illegalEntry": {
+    "digest": "801351c59ab05640bc28",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 in SNPN, outside onboarding and without credentials holder or equivalent support, the entry is invalid."
+   },
+   "FiveG.Nas.illegalEntryFor3gpp": {
+    "digest": "098da0dddaa2b84f283c",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 outside onboarding, a UE with credentials holder or equivalent SNPN support considers the entry invalid for 3GPP access."
+   },
+   "FiveG.Nas.illegalNoSupi": {
+    "digest": "8c489800e9c82a880865",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 outside onboarding the UE enters NO-SUPI."
+   },
+   "FiveG.Nas.illegalNonEps": {
+    "digest": "068033a0255bcd496dea",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 over 3GPP in single-registration mode the USIM is invalid for non-EPS services."
+   },
+   "FiveG.Nas.illegalOnboarding": {
+    "digest": "1e38d77776eafaef2c90",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 during onboarding the UE resets the counter, stores the SNPN as permanently forbidden for onboarding, enters PLMN-SEARCH and selects."
+   },
+   "FiveG.Nas.illegalOtherAccess": {
+    "digest": "4613866b06f628f28cda",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 integrity checked, a UE supporting the other access handles it likewise."
+   },
+   "FiveG.Nas.illegalPlmns": {
+    "digest": "2936cab2b06607aa1474",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 outside onboarding and SNPN, the UE deletes its equivalent PLMN list."
+   },
+   "FiveG.Nas.illegalSnpns": {
+    "digest": "14032c8942316d481769",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 outside onboarding, the UE in SNPN mode deletes its equivalent SNPN list."
+   },
+   "FiveG.Nas.illegalStatus": {
+    "digest": "52aba596f26ae9a5bc32",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 the UE sets and stores 5U3 and deletes 5G-GUTI, last visited TAI, TAI list and ngKSI."
+   },
+   "FiveG.Nas.illegalUsim": {
+    "digest": "3c63ada2c50f413a8535",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 in a PLMN the USIM is invalid for 5GS services."
+   },
+   "FiveG.Nas.illegalUsimInSnpn": {
+    "digest": "59bc5db825ef66394833",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 in SNPN after AKA the USIM is invalid for the current SNPN."
+   },
+   "FiveG.Nas.invalidCounters": {
+    "digest": "f8ebc88790726db0db8f",
+    "match": true,
+    "observable": true,
+    "why": "With #3, #6 or #7 integrity checked outside onboarding, the USIM or entry counters are set to maximum."
+   },
+   "FiveG.Nas.mayGiveBackOffPerSlice": {
+    "digest": "916b14a2df29d19c6aa9",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may give a back-off value per S-NSSAI rejected for maximum number of UEs."
+   },
+   "FiveG.Nas.mayRejectForGateway": {
+    "digest": "d7bf780a041b2cc99784",
+    "match": true,
+    "observable": true,
+    "why": "Over non-3GPP access the AMF may reject with #81 or #82 and give a suitable N3IWF or TNAN."
+   },
+   "FiveG.Nas.mayRejectLocalized": {
+    "digest": "bf40f5f9989fa5858840",
+    "match": true,
+    "observable": true,
+    "why": "Under congestion control for an SNPN providing localized services the network may use a cause other than #22."
+   },
+   "FiveG.Nas.mayUseGivenGateway": {
+    "digest": "fd97df38440dcef3944f",
+    "match": true,
+    "observable": true,
+    "why": "After #81 or #82 with the identifier or TNAN information, a UE supporting slice-based selection may use it."
+   },
+   "FiveG.Nas.memorizesNoProtected": {
+    "digest": "fcfb1e4949399ce832f4",
+    "match": true,
+    "observable": true,
+    "why": "With integrity protection the UE does not memorize the TAI for a non-integrity protected reject."
+   },
+   "FiveG.Nas.memorizesTai": {
+    "digest": "0432375024a65fd347c0",
+    "match": true,
+    "observable": true,
+    "why": "Without integrity protection the UE memorizes the TAI it stored for #12, #13 or #15."
+   },
+   "FiveG.Nas.n1CounterNon3gppOnly": {
+    "digest": "e1d8fe36329192531dc5",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the non-3GPP N1 mode counter for cause #72 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (3GPP access)."
+   },
+   "FiveG.Nas.n1Counters": {
+    "digest": "1ee6535ab643ffd418db",
+    "match": true,
+    "observable": true,
+    "why": "With #27 integrity checked the N1 mode or SNPN counters for both accesses are set to maximum."
+   },
+   "FiveG.Nas.noAreaForgetsArea": {
+    "digest": "f742d0e12c9fbb455ade",
+    "match": true,
+    "observable": true,
+    "why": "With #12 the UE deletes last visited TAI and TAI list."
+   },
+   "FiveG.Nas.noAreaForgetsIds": {
+    "digest": "5eefdffd38090d8aadda",
+    "match": true,
+    "observable": true,
+    "why": "With #12 a UE not on the same PLMN over both accesses deletes 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noAreaKeepsIds": {
+    "digest": "91646eee598350442bcc",
+    "match": true,
+    "observable": true,
+    "why": "With #12 a UE on the same PLMN over both accesses keeps 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noAreaLeavesTai": {
+    "digest": "0c628950d4f088690574",
+    "match": true,
+    "observable": true,
+    "why": "The plain regional list is not used in SNPN mode or when the regional forbidden TAI IE is included."
+   },
+   "FiveG.Nas.noAreaLimits": {
+    "digest": "635396794bdd04385fe6",
+    "match": true,
+    "observable": true,
+    "why": "With #12 the UE enters LIMITED-SERVICE outside SNPN without the regional IE, and in SNPN mode."
+   },
+   "FiveG.Nas.noAreaStatus": {
+    "digest": "03b4059c09f985ef469f",
+    "match": true,
+    "observable": true,
+    "why": "With #12 the UE sets and stores 5U3 and resets the counter."
+   },
+   "FiveG.Nas.noAreaStoresTai": {
+    "digest": "9b86afce1305bafd3d87",
+    "match": true,
+    "observable": true,
+    "why": "With #12 outside SNPN without the regional IE the current TAI goes into the regional list."
+   },
+   "FiveG.Nas.noAreaStoresTaiOfSnpn": {
+    "digest": "5ff97e012da99e71cc2e",
+    "match": true,
+    "observable": true,
+    "why": "With #12 in SNPN mode the current TAI is stored in the regional provision list of the SNPN."
+   },
+   "FiveG.Nas.noAreaStoresTaiWithGins": {
+    "digest": "010a09d0da1f3f10d522",
+    "match": true,
+    "observable": true,
+    "why": "With #12 in an SNPN selected for localized services the TAI is stored with the GINs."
+   },
+   "FiveG.Nas.noAun3Behind": {
+    "digest": "4845b036434d7779ac22",
+    "match": true,
+    "observable": true,
+    "why": "The 5G-RG acting for an AUN3 device aborts, sets and stores 5U2, deletes identifiers, resets the counter and enters 5GMM-DEREGISTERED on #10."
+   },
+   "FiveG.Nas.noBackOffWithOtherCause": {
+    "digest": "9eefa2745d373adf2e7b",
+    "match": true,
+    "observable": true,
+    "why": "For an SNPN providing localized services with a cause other than #22, no T3346 value is assigned."
+   },
+   "FiveG.Nas.noCagAddsEntry": {
+    "digest": "6efdeefb2aeb71f5710d",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a non-CAG cell without an entry for the PLMN, the UE adds one."
+   },
+   "FiveG.Nas.noCagCell": {
+    "digest": "3832df2b0ad1b6efd7c8",
+    "match": false,
+    "observable": true,
+    "why": "In a CAG cell the clause ties LIMITED-SERVICE and cell search to the case where no CAG information list was received, a condition the item lacks."
+   },
+   "FiveG.Nas.noCagCellPlmn": {
+    "digest": "68058257c70c602c0fc0",
+    "match": false,
+    "observable": true,
+    "why": "In a CAG cell the clause ties PLMN-SEARCH to the case where no CAG information list was received, a condition the item lacks."
+   },
+   "FiveG.Nas.noCagCreatesList": {
+    "digest": "a658ba3b3838c17db71d",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a non-CAG cell without a stored list, the UE creates one."
+   },
+   "FiveG.Nas.noCagEps": {
+    "digest": "a622c5a05b24f4857857",
+    "match": true,
+    "observable": true,
+    "why": "With #76 over 3GPP in single-registration mode the UE sets EU3, resets the attach attempt counter and enters EMM-DEREGISTERED."
+   },
+   "FiveG.Nas.noCagForgetsCell": {
+    "digest": "4f718af47a8f64164901",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a CAG cell without a received list, authorized cell CAG-IDs are deleted from the allowed CAG list."
+   },
+   "FiveG.Nas.noCagNonCag": {
+    "digest": "de4880a1e064887469c6",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a non-CAG cell with an authorized CAG-ID, the UE enters LIMITED-SERVICE and searches with the updated list."
+   },
+   "FiveG.Nas.noCagNonCagPlmn": {
+    "digest": "044ca14f2f88626bf7cb",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a non-CAG cell with no authorized CAG-ID, the UE enters PLMN-SEARCH and selects with the updated list."
+   },
+   "FiveG.Nas.noCagOnlyReplaces": {
+    "digest": "a039d89d7837bc4f67db",
+    "match": true,
+    "observable": true,
+    "why": "With #76 and a CAG information list received, the UE neither deletes cell CAG-IDs nor stores the CAG-only indication, those being for the otherwise case."
+   },
+   "FiveG.Nas.noCagRemovesEntry": {
+    "digest": "abbe645e1fd27ce43cdd",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a VPLMN whose received list lacks its entry, the UE removes that entry."
+   },
+   "FiveG.Nas.noCagReplaces": {
+    "digest": "d4603c43418edc2252ff",
+    "match": true,
+    "observable": true,
+    "why": "With #76 and a CAG information list received in the HPLMN or EHPLMN, the stored list is replaced."
+   },
+   "FiveG.Nas.noCagReplacesEntry": {
+    "digest": "0925bea3c70a7a776141",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a VPLMN with its entry in the received list, the UE replaces that entry."
+   },
+   "FiveG.Nas.noCagStatus": {
+    "digest": "b9649a1d1b7d0df8d035",
+    "match": true,
+    "observable": true,
+    "why": "With #76 over 3GPP outside SNPN the UE sets and stores 5U3 and resets the counter."
+   },
+   "FiveG.Nas.noCagStoresIndication": {
+    "digest": "55c8ab0af42934b1c223",
+    "match": true,
+    "observable": true,
+    "why": "With #76 in a non-CAG cell without a received list, the UE stores the CAG-only indication."
+   },
+   "FiveG.Nas.noCellForgetsArea": {
+    "digest": "1fc4295d67dbf8f4ae49",
+    "match": true,
+    "observable": true,
+    "why": "With #15 over 3GPP access the UE deletes last visited TAI and TAI list."
+   },
+   "FiveG.Nas.noCellForgetsIds": {
+    "digest": "3376605ca85d2c2cc558",
+    "match": true,
+    "observable": true,
+    "why": "With #15 over 3GPP a UE not on the same PLMN over both accesses deletes 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noCellKeepsIds": {
+    "digest": "9a89163b63c6ae01bacc",
+    "match": true,
+    "observable": true,
+    "why": "With #15 a UE on the same PLMN over both accesses keeps its 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noCellKeepsSatellite": {
+    "digest": "2551c3baf094c9fb5bd4",
+    "match": true,
+    "observable": true,
+    "why": "Satellite NG-RAN capability is not disabled without integrity protection or the configuration."
+   },
+   "FiveG.Nas.noCellLimits": {
+    "digest": "4960d6a4d03614c82361",
+    "match": false,
+    "observable": true,
+    "why": "The item demands storing the TAI and entering LIMITED-SERVICE for cause #15 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (non-3GPP access)."
+   },
+   "FiveG.Nas.noCellSearches": {
+    "digest": "03b7b41e7ae58d7f2592",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the cell search for cause #15 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (non-3GPP access)."
+   },
+   "FiveG.Nas.noCellStatus": {
+    "digest": "fe5020e013835835c3b5",
+    "match": true,
+    "observable": true,
+    "why": "With #15 over 3GPP access the UE sets and stores 5U3 and resets the registration attempt counter."
+   },
+   "FiveG.Nas.noCellStoresTaiOfSnpn": {
+    "digest": "f19f41a97bffc0b3ccef",
+    "match": true,
+    "observable": true,
+    "why": "With #15 in SNPN mode the TAI is stored in the roaming list of the SNPN."
+   },
+   "FiveG.Nas.noCellStoresTaiWithGins": {
+    "digest": "94895376fea3fc081fb4",
+    "match": true,
+    "observable": true,
+    "why": "With #15 over 3GPP in an SNPN selected for localized services the TAI is stored with the GINs."
+   },
+   "FiveG.Nas.noCellUtilization": {
+    "digest": "ac012f708c0a3f0e95ff",
+    "match": true,
+    "observable": true,
+    "why": "An integrity checked utilization control IE of type current PLMN is stored with the PLMN identity."
+   },
+   "FiveG.Nas.noCounterUnprotected": {
+    "digest": "7d42633519e9bf8b749e",
+    "match": true,
+    "observable": true,
+    "why": "Without a successful integrity check the attempt counters are not set to their maximum."
+   },
+   "FiveG.Nas.noExtendedCagUnsupported": {
+    "digest": "8606f7e0f7eb816d5598",
+    "match": true,
+    "observable": true,
+    "why": "Without extended CAG support the list is not put in the Extended CAG information list IE."
+   },
+   "FiveG.Nas.noIabForbids": {
+    "digest": "4887d5dec8f451588a05",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node outside SNPN stores the PLMN in the forbidden PLMN list on #36."
+   },
+   "FiveG.Nas.noIabList": {
+    "digest": "44e0ce379ee7217dd8f2",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node with credentials holder or equivalent support stores the SNPN in the temporarily forbidden SNPNs of the entry."
+   },
+   "FiveG.Nas.noIabListLocalized": {
+    "digest": "82bc5525d59a587874ec",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node in an SNPN selected for localized services stores it in the localized list on #36."
+   },
+   "FiveG.Nas.noIabListLocalizedWithGins": {
+    "digest": "791495882330eca66ac1",
+    "match": true,
+    "observable": true,
+    "why": "With localized access enabled, an IAB-node stores the SNPN in the localized list with GINs."
+   },
+   "FiveG.Nas.noIabListOnboarding": {
+    "digest": "0eacb01092e42a8339ba",
+    "match": true,
+    "observable": true,
+    "why": "An onboarding IAB-node stores the SNPN in the temporarily forbidden onboarding list on #36."
+   },
+   "FiveG.Nas.noIabListPlain": {
+    "digest": "ab4c2df26e4ad9958254",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node in SNPN access operation mode refused with #36, outside localized and onboarding cases, stores the SNPN in the temporarily forbidden SNPNs list for 3GPP access."
+   },
+   "FiveG.Nas.noIabListWithGins": {
+    "digest": "520ca1c14de77b477c15",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node supporting credentials holder access stores the SNPN with GINs on #36."
+   },
+   "FiveG.Nas.noIabNoT3245": {
+    "digest": "81d2b77a71a92996290f",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node not configured for T3245 does not start it on #36."
+   },
+   "FiveG.Nas.noIabSearch": {
+    "digest": "79ecfa9e6bba69a56dec",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node outside SNPN mode deletes equivalent PLMNs, enters PLMN-SEARCH and selects on #36."
+   },
+   "FiveG.Nas.noIabSearchSnpn": {
+    "digest": "a420a14ca96862938faa",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node in SNPN mode refused with #36 enters PLMN-SEARCH and performs SNPN selection."
+   },
+   "FiveG.Nas.noIabStatus": {
+    "digest": "a71a8c910ce1ce47f164",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node over 3GPP sets and stores 5U3, deletes identifiers and resets the counter on #36."
+   },
+   "FiveG.Nas.noIabT3245": {
+    "digest": "af26cee32fe3c4217dc8",
+    "match": true,
+    "observable": true,
+    "why": "An IAB-node outside SNPN mode configured for T3245 starts it and proceeds as 5.3.19A.1 says on #36."
+   },
+   "FiveG.Nas.noN1Disables": {
+    "digest": "87ad09af917840836d9e",
+    "match": true,
+    "observable": true,
+    "why": "With #27 N1 mode is disabled for the access of the message, and for the other access when integrity checked."
+   },
+   "FiveG.Nas.noN1Eps": {
+    "digest": "839c303c4c98be60b0a7",
+    "match": true,
+    "observable": true,
+    "why": "With #27 over 3GPP in single-registration mode the UE sets EU3, deletes the EPS identifiers, resets the attach counter and enters EMM-DEREGISTERED."
+   },
+   "FiveG.Nas.noN1Status": {
+    "digest": "3fa15077da0815288cf5",
+    "match": true,
+    "observable": true,
+    "why": "With #27 the UE sets and stores 5U3, deletes identifiers, resets the counter and enters LIMITED-SERVICE."
+   },
+   "FiveG.Nas.noNon3gppKeepsIds": {
+    "digest": "f1db700b8e5e563dd7ee",
+    "match": true,
+    "observable": true,
+    "why": "With #72 a UE on the same PLMN over 3GPP access keeps 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noNon3gppMaySearch": {
+    "digest": "2a78b293a1ed2c91f037",
+    "match": false,
+    "observable": true,
+    "why": "The item allows PLMN-SEARCH for cause #72 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (3GPP access)."
+   },
+   "FiveG.Nas.noPlmnForbids": {
+    "digest": "f692e80d50359f6ef7c4",
+    "match": true,
+    "observable": true,
+    "why": "With #11 outside SNPN the PLMN goes into the forbidden PLMN list."
+   },
+   "FiveG.Nas.noPlmnNoT3245": {
+    "digest": "43bda2feaa2c056b115d",
+    "match": true,
+    "observable": true,
+    "why": "With #11 a UE not configured for T3245 does not start it."
+   },
+   "FiveG.Nas.noPlmnOtherAccess": {
+    "digest": "bd4fbf4904e698e97a32",
+    "match": true,
+    "observable": true,
+    "why": "With #11 integrity checked, a UE supporting the other access to the same PLMN handles it likewise."
+   },
+   "FiveG.Nas.noPlmnSearch": {
+    "digest": "ea36820a20118ec1b807",
+    "match": true,
+    "observable": true,
+    "why": "With #11 over 3GPP access the UE enters PLMN-SEARCH and performs PLMN selection."
+   },
+   "FiveG.Nas.noPlmnSearchNon3gpp": {
+    "digest": "bddc55a91781527aac00",
+    "match": true,
+    "observable": true,
+    "why": "With #11 over non-3GPP access the UE enters LIMITED-SERVICE and performs network selection."
+   },
+   "FiveG.Nas.noPlmnStatus": {
+    "digest": "1e8ff69864bbf9ba4bf8",
+    "match": true,
+    "observable": true,
+    "why": "With #11 outside SNPN the UE sets and stores 5U3, deletes identifiers and equivalent PLMNs and resets the counter."
+   },
+   "FiveG.Nas.noPlmnT3245": {
+    "digest": "5ef1dd1fb9b4e0cf1b0e",
+    "match": true,
+    "observable": true,
+    "why": "With #11 outside SNPN a UE configured for T3245 starts it."
+   },
+   "FiveG.Nas.noRoamingForgetsArea": {
+    "digest": "72e7566b73082fe4a1d3",
+    "match": true,
+    "observable": true,
+    "why": "With #13 the UE deletes last visited TAI and TAI list."
+   },
+   "FiveG.Nas.noRoamingForgetsIds": {
+    "digest": "71ae9bce18d667760515",
+    "match": true,
+    "observable": true,
+    "why": "With #13 a UE not on the same PLMN over both accesses deletes 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noRoamingForgetsPlmns": {
+    "digest": "9d329a05f695252982bc",
+    "match": true,
+    "observable": true,
+    "why": "With #13 such a UE outside SNPN mode deletes its equivalent PLMN list."
+   },
+   "FiveG.Nas.noRoamingForgetsSnpns": {
+    "digest": "10eacf0cb704a3c77d44",
+    "match": true,
+    "observable": true,
+    "why": "With #13 a UE not on the same SNPN over both accesses deletes its equivalent SNPN list."
+   },
+   "FiveG.Nas.noRoamingKeepsIds": {
+    "digest": "62099745b9afded59a0b",
+    "match": true,
+    "observable": true,
+    "why": "With #13 a UE on the same PLMN over both accesses keeps 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.noRoamingKeepsPlmns": {
+    "digest": "ee56101a156dad870668",
+    "match": true,
+    "observable": true,
+    "why": "A UE registering or registered in the same PLMN over both accesses keeps its equivalent PLMN or SNPN list on #13, the deletion being only for the other case."
+   },
+   "FiveG.Nas.noRoamingLeavesTai": {
+    "digest": "b70e74095b6c462b7c00",
+    "match": true,
+    "observable": true,
+    "why": "The plain roaming list is not used in SNPN mode or when the roaming forbidden TAI IE is included."
+   },
+   "FiveG.Nas.noRoamingLimits": {
+    "digest": "184c1bdf16ddf764a541",
+    "match": true,
+    "observable": true,
+    "why": "With #13 the UE enters LIMITED-SERVICE or PLMN-SEARCH and selects the network as the clause says."
+   },
+   "FiveG.Nas.noRoamingStatus": {
+    "digest": "ec2b86c71302368aaaaf",
+    "match": true,
+    "observable": true,
+    "why": "With #13 the UE sets and stores 5U3 and resets the counter."
+   },
+   "FiveG.Nas.noRoamingStoresTai": {
+    "digest": "d697c0c4f7e9c455cb40",
+    "match": true,
+    "observable": true,
+    "why": "With #13 outside SNPN without the roaming IE the current TAI goes into the roaming list."
+   },
+   "FiveG.Nas.noRoamingStoresTaiOfSnpn": {
+    "digest": "3f424fb41229480d2cd8",
+    "match": true,
+    "observable": true,
+    "why": "With #13 in SNPN mode the TAI goes into the roaming list of the SNPN."
+   },
+   "FiveG.Nas.noRoamingStoresTaiWithGins": {
+    "digest": "7fedf197de1e977cb1b0",
+    "match": true,
+    "observable": true,
+    "why": "With #13 in an SNPN selected for localized services the TAI is stored with the GINs."
+   },
+   "FiveG.Nas.noServicesEntry": {
+    "digest": "749e9fb03cfb024ce512",
+    "match": true,
+    "observable": true,
+    "why": "With #7 in SNPN, outside onboarding and without credentials holder or equivalent SNPN support, the selected entry is invalid."
+   },
+   "FiveG.Nas.noServicesEntryFor3gpp": {
+    "digest": "40d399affe26016ef160",
+    "match": true,
+    "observable": true,
+    "why": "With #7 in SNPN outside onboarding, a UE with credentials holder or equivalent support considers the entry invalid for 3GPP access."
+   },
+   "FiveG.Nas.noServicesNoSupi": {
+    "digest": "c342ac87b88db5eb4f76",
+    "match": true,
+    "observable": true,
+    "why": "With #7 outside onboarding the UE enters NO-SUPI."
+   },
+   "FiveG.Nas.noServicesOnboarding": {
+    "digest": "f235cf28885c09bdf02c",
+    "match": true,
+    "observable": true,
+    "why": "With #7 during onboarding the UE resets the counter, stores the SNPN as permanently forbidden for onboarding, enters PLMN-SEARCH and selects."
+   },
+   "FiveG.Nas.noServicesOtherAccess": {
+    "digest": "1be9a8da8bb574761ae1",
+    "match": true,
+    "observable": true,
+    "why": "With #7 integrity checked, a UE supporting the other access handles it likewise."
+   },
+   "FiveG.Nas.noServicesStatus": {
+    "digest": "bf40e4e6fbd122b045c7",
+    "match": true,
+    "observable": true,
+    "why": "With #7 the UE sets and stores 5U3 and deletes the identifiers."
+   },
+   "FiveG.Nas.noServicesUsim": {
+    "digest": "1570ccd00048dbce00e7",
+    "match": true,
+    "observable": true,
+    "why": "With #7 in a PLMN the USIM is invalid for 5GS services."
+   },
+   "FiveG.Nas.noServicesUsimInSnpn": {
+    "digest": "a4ded6a6425d708b202a",
+    "match": true,
+    "observable": true,
+    "why": "With #7 in SNPN after EAP-AKA' or 5G AKA in that SNPN, the USIM is invalid for the current SNPN."
+   },
+   "FiveG.Nas.noSlicesAborts": {
+    "digest": "bf1598f213861f80e134",
+    "match": true,
+    "observable": true,
+    "why": "With #62 the UE aborts and enters ATTEMPTING-REGISTRATION or PLMN-SEARCH."
+   },
+   "FiveG.Nas.noSlicesDefaultDisablesN1": {
+    "digest": "92c9ed2acbca343887f9",
+    "match": true,
+    "observable": true,
+    "why": "With every default S-NSSAI rejected for the PLMN or for NSSAA, the UE may disable N1 mode for the PLMN or SNPN."
+   },
+   "FiveG.Nas.noSlicesDefaultSelection": {
+    "digest": "cfce35d99ed218e854ba",
+    "match": true,
+    "observable": true,
+    "why": "With every default S-NSSAI rejected and none for the area, the UE may select another PLMN or SNPN."
+   },
+   "FiveG.Nas.noSlicesDefaultSlices": {
+    "digest": "fce94ce5680210043a46",
+    "match": true,
+    "observable": true,
+    "why": "Without allowed or configured NSSAI and with a default S-NSSAI not rejected, the UE may stay and register with the default configured NSSAI."
+   },
+   "FiveG.Nas.noSlicesEps": {
+    "digest": "60d2be85126aec96bfbb",
+    "match": true,
+    "observable": true,
+    "why": "With #62 over 3GPP in single-registration mode the UE sets EU2, resets the attach counter and enters EMM-DEREGISTERED."
+   },
+   "FiveG.Nas.noSlicesInArea": {
+    "digest": "a2098d0c1b9cde8019a4",
+    "match": true,
+    "observable": true,
+    "why": "With all slices rejected and one rejected for the area, an integrity protected reject makes the UE store the TAI, memorize it when the clause says so, enter LIMITED-SERVICE and search."
+   },
+   "FiveG.Nas.noSlicesKeepsN1": {
+    "digest": "0976000f392bf34af573",
+    "match": true,
+    "observable": true,
+    "why": "The UE does not disable N1 mode for the PLMN when it has an allowed NSSAI or some slice was not rejected for the PLMN or NSSAA."
+   },
+   "FiveG.Nas.noSlicesOtherSlices": {
+    "digest": "ef760f7c3e9a64475169",
+    "match": true,
+    "observable": true,
+    "why": "With an S-NSSAI not rejected the UE may stay and register with it."
+   },
+   "FiveG.Nas.noSlicesStatus": {
+    "digest": "21911b77e24d1d899c5f",
+    "match": true,
+    "observable": true,
+    "why": "With #62 the UE sets 5U2 and resets the counter."
+   },
+   "FiveG.Nas.noSlicesWaitsForRoom": {
+    "digest": "f91519cddf950d338e23",
+    "match": true,
+    "observable": true,
+    "why": "With all S-NSSAIs rejected and some rejected for maximum number of UEs, the UE may stay and use them after their removal."
+   },
+   "FiveG.Nas.noT3526Otherwise": {
+    "digest": "55c39d0ac92f67a6ec2a",
+    "match": true,
+    "observable": true,
+    "why": "T3526 is not started for a zero or deactivated back-off value."
+   },
+   "FiveG.Nas.noUasEps": {
+    "digest": "4023c4e518821aaa0b0e",
+    "match": false,
+    "observable": true,
+    "why": "The #79 handling is conditioned on supporting UAS rather than on having included the CAA-level UAV ID, so a #79 the clause treats as abnormal still triggers the EPS handling."
+   },
+   "FiveG.Nas.noUasStatus": {
+    "digest": "7bc455a7789e9d1ddc08",
+    "match": false,
+    "observable": true,
+    "why": "The #79 status handling is conditioned on supporting UAS rather than on having included the CAA-level UAV ID, so a #79 the clause treats as abnormal still triggers it."
+   },
+   "FiveG.Nas.noUnprotectedValue": {
+    "digest": "d006c63c2f921d0e7f79",
+    "match": true,
+    "observable": true,
+    "why": "An unprotected #22 does not start T3346 with the received value."
+   },
+   "FiveG.Nas.noWirelineStatus": {
+    "digest": "78325fd236cd55076b6b",
+    "match": true,
+    "observable": true,
+    "why": "With #77 over wireline the 5G-RG or W-AGF for an FN-CRG sets and stores 5U3, deletes identifiers, resets the counter, enters 5GMM-DEREGISTERED and acts per 5.3.23."
+   },
+   "FiveG.Nas.nonEpsCounter": {
+    "digest": "0755f848349dbf3906bd",
+    "match": true,
+    "observable": true,
+    "why": "With #3 or #6 integrity checked over 3GPP in single-registration mode, the non-GPRS counter is set to maximum."
+   },
+   "FiveG.Nas.notHereForgetsArea": {
+    "digest": "a1013ce63dc04cc3410f",
+    "match": true,
+    "observable": true,
+    "why": "With #78 the UE deletes last visited TAI and TAI list."
+   },
+   "FiveG.Nas.notHereForgetsIds": {
+    "digest": "8bed1b64a1fcaca67e86",
+    "match": true,
+    "observable": true,
+    "why": "With #78 a UE not on the same PLMN over non-3GPP access deletes 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.notHereForgetsPlmns": {
+    "digest": "8f5addc2f733b6019820",
+    "match": true,
+    "observable": true,
+    "why": "With #78 a UE not on the same PLMN over non-3GPP access deletes its equivalent PLMN list."
+   },
+   "FiveG.Nas.notHereKeepsIds": {
+    "digest": "10a81b61c899dac94d8a",
+    "match": true,
+    "observable": true,
+    "why": "With #78 a UE on the same PLMN over non-3GPP access keeps 5G-GUTI and ngKSI."
+   },
+   "FiveG.Nas.notHereKeepsPlmns": {
+    "digest": "b9a61c1bb94c242fb19b",
+    "match": true,
+    "observable": true,
+    "why": "With #78 a UE on the same PLMN over non-3GPP access keeps its equivalent PLMN list."
+   },
+   "FiveG.Nas.notHereSatellite": {
+    "digest": "480acf599f113808240d",
+    "match": true,
+    "observable": true,
+    "why": "With #78 on satellite NG-RAN the PLMN goes into the list of PLMNs not allowed at the location."
+   },
+   "FiveG.Nas.notHereSearch": {
+    "digest": "74ace5572c31bd7aedbc",
+    "match": true,
+    "observable": true,
+    "why": "With #78 the UE starts the timer instance, enters PLMN-SEARCH and performs PLMN selection."
+   },
+   "FiveG.Nas.notHereStatus": {
+    "digest": "3ce92db4b1151c1cd50c",
+    "match": true,
+    "observable": true,
+    "why": "With #78 the UE sets and stores 5U3 and resets the counter."
+   },
+   "FiveG.Nas.notHereTerrestrial": {
+    "digest": "dc4ee9b4c57580c340ba",
+    "match": true,
+    "observable": true,
+    "why": "With #78 on non-satellite NG-RAN the PLMN and access technology go into the LSP list."
+   },
+   "FiveG.Nas.onboardingCounter": {
+    "digest": "bab7942ee8c7acf8f9ad",
+    "match": true,
+    "observable": true,
+    "why": "With #3, #6 or #7 integrity checked during onboarding the SNPN-specific attempt counter is set to maximum."
+   },
+   "FiveG.Nas.plmnCounters": {
+    "digest": "96d8c3e872a367c97c8c",
+    "match": false,
+    "observable": true,
+    "why": "The PLMN-specific counters are demanded for #11 and #73 without excluding a cell of an SNPN in SNPN mode, where the clause treats these causes as abnormal."
+   },
+   "FiveG.Nas.redirectsToEpc": {
+    "digest": "a18a33dee14907a899ef",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the redirection to EPC handling for cause #31 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (UE without CIoT or S1 mode support, non-3GPP access, or SNPN)."
+   },
+   "FiveG.Nas.refusedByCongestion": {
+    "digest": "987f600d767da17f16e2",
+    "match": false,
+    "observable": true,
+    "why": "The item demands abort, 5U2, counter reset and ATTEMPTING-REGISTRATION for cause #22 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (no T3346 value, or a zero or deactivated one)."
+   },
+   "FiveG.Nas.refusedLeavesTai": {
+    "digest": "7adad9f2899750332210",
+    "match": true,
+    "observable": true,
+    "why": "With #15 the TAI is not stored when the roaming IE, or an integrity protected satellite cause or utilization IE, is included."
+   },
+   "FiveG.Nas.refusedNon3gppStatus": {
+    "digest": "78a90eebb4235165cef1",
+    "match": false,
+    "observable": true,
+    "why": "The #72 status, deletion, state and N1 mode handling is demanded without the condition that the reject came over non-3GPP access, while over 3GPP access the clause treats #72 as abnormal."
+   },
+   "FiveG.Nas.refusedSlicesSelection": {
+    "digest": "0b8f560c1c533fdc422d",
+    "match": true,
+    "observable": true,
+    "why": "Otherwise the UE may select another PLMN or SNPN and may disable N1 mode in the stated case."
+   },
+   "FiveG.Nas.registersAfterCongestion": {
+    "digest": "1a5c4ed15ef23d46800b",
+    "match": true,
+    "observable": true,
+    "why": "The initial registration is started, if still needed, when T3346 expires or is stopped."
+   },
+   "FiveG.Nas.rejectsForServices": {
+    "digest": "4adfbfe322c6c1a4324d",
+    "match": true,
+    "observable": true,
+    "why": "The AMF rejects with #79 for UAS not allowed and with #80 for disaster roaming not supported."
+   },
+   "FiveG.Nas.rejectsForUtilization": {
+    "digest": "a207d5773369da9031e6",
+    "match": true,
+    "observable": true,
+    "why": "The AMF sends the integrity protected #15 reject with the utilization control IE of type current PLMN in the three conditions."
+   },
+   "FiveG.Nas.rejectsInitialRequest": {
+    "digest": "9b541f3fd35fce5d0f59",
+    "match": true,
+    "observable": true,
+    "why": "A refused initial registration gets a REGISTRATION REJECT with an appropriate cause."
+   },
+   "FiveG.Nas.rejectsWithoutCag": {
+    "digest": "25f964cee2091437e467",
+    "match": true,
+    "observable": true,
+    "why": "A UE not supporting CAG refused for CAG restrictions is rejected with a cause other than #76, as bullet j) of 5.5.1.2.8 says."
+   },
+   "FiveG.Nas.removesAfterT3526": {
+    "digest": "6f3c92829efc33d194f4",
+    "match": true,
+    "observable": true,
+    "why": "At T3526 expiry the S-NSSAI is removed from the rejected NSSAI for maximum number of UEs."
+   },
+   "FiveG.Nas.servicesAbort": {
+    "digest": "c984a32b8eeab72f045f",
+    "match": false,
+    "observable": true,
+    "why": "The abort and state handling for #79, #80, #81 and #82 is demanded without excluding the cases the clause treats as abnormal (no CAA-level UAV ID, non-3GPP or SNPN or no disaster request for #80, no N3IWF or TNGF or no slice-based selection support for #81 and #82)."
+   },
+   "FiveG.Nas.shouldGiveCagInReject": {
+    "digest": "525f5be236e0c59b4a3e",
+    "match": true,
+    "observable": true,
+    "why": "The network should include the CAG information list when it rejects a CAG-supporting UE for CAG restrictions."
+   },
+   "FiveG.Nas.snpnCounters": {
+    "digest": "f4b3b9dcc30c9f10b538",
+    "match": false,
+    "observable": true,
+    "why": "The item demands setting the SNPN counters for cause #74 or #75 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell not of an SNPN, or for #75 non-globally-unique SNPN)."
+   },
+   "FiveG.Nas.snpnForGoodList": {
+    "digest": "ecabedd03213c01fda33",
+    "match": true,
+    "observable": true,
+    "why": "With #75 outside localized and onboarding cases the SNPN goes into the permanently forbidden SNPNs of the entry."
+   },
+   "FiveG.Nas.snpnForGoodListLocalized": {
+    "digest": "f2f32d3c94476266b015",
+    "match": true,
+    "observable": true,
+    "why": "With #75 in an SNPN selected for localized services, outside onboarding, it goes into the permanently forbidden localized list."
+   },
+   "FiveG.Nas.snpnForGoodListLocalizedWithGins": {
+    "digest": "38b6b31b99e3d6ad61a6",
+    "match": true,
+    "observable": true,
+    "why": "With localized access enabled, #75 stores the SNPN in the permanently forbidden localized list with GINs."
+   },
+   "FiveG.Nas.snpnForGoodListOnboarding": {
+    "digest": "1cee9f23b472720c3e8a",
+    "match": true,
+    "observable": true,
+    "why": "With #75 during onboarding the SNPN goes into the permanently forbidden SNPNs for onboarding services list."
+   },
+   "FiveG.Nas.snpnForGoodListWithGins": {
+    "digest": "9bc5df1b348b3cffa1b5",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting credentials holder access stores the SNPN refused with #75 in the permanently forbidden SNPNs list with the GINs."
+   },
+   "FiveG.Nas.snpnForGoodSelectionAny": {
+    "digest": "3de5e2295f305ac6be39",
+    "match": true,
+    "observable": true,
+    "why": "With #75 during onboarding the UE performs SNPN selection or SNPN selection for onboarding services."
+   },
+   "FiveG.Nas.snpnForGoodStatus": {
+    "digest": "4255e2529a0923696833",
+    "match": true,
+    "observable": true,
+    "why": "With #75 the UE sets and stores 5U3, deletes the identifiers and equivalent SNPNs and resets the counter."
+   },
+   "FiveG.Nas.snpnForNowList": {
+    "digest": "fe1a2e2de2c105320558",
+    "match": true,
+    "observable": true,
+    "why": "With #74 outside onboarding and localized cases the SNPN goes into the temporarily forbidden SNPNs of the entry."
+   },
+   "FiveG.Nas.snpnForNowListLocalized": {
+    "digest": "218cf74c33127f738a44",
+    "match": true,
+    "observable": true,
+    "why": "With #74 in an SNPN selected for localized services, outside onboarding, it goes into the temporarily forbidden localized list."
+   },
+   "FiveG.Nas.snpnForNowListLocalizedWithGins": {
+    "digest": "ed4dfd2c514a6c5dc5ee",
+    "match": true,
+    "observable": true,
+    "why": "With localized access enabled, #74 in an SNPN selected for localized services stores it in the localized list with GINs."
+   },
+   "FiveG.Nas.snpnForNowListOnboarding": {
+    "digest": "11b0e0c6ca63ad227765",
+    "match": true,
+    "observable": true,
+    "why": "With #74 during onboarding the SNPN goes into the temporarily forbidden SNPNs for onboarding services list."
+   },
+   "FiveG.Nas.snpnForNowListWithGins": {
+    "digest": "c52b0f2cb94d5abb2d84",
+    "match": true,
+    "observable": true,
+    "why": "A UE supporting credentials holder access stores the SNPN refused with #74 in the temporarily forbidden SNPNs with GINs."
+   },
+   "FiveG.Nas.snpnForNowSelectionAny": {
+    "digest": "ff765fb5e34eed85a3f4",
+    "match": true,
+    "observable": true,
+    "why": "With #74 during onboarding the UE performs SNPN selection or SNPN selection for onboarding services."
+   },
+   "FiveG.Nas.snpnForNowStatus": {
+    "digest": "bb51fbd37abda4f18b7c",
+    "match": true,
+    "observable": true,
+    "why": "With #74 in an SNPN cell the UE sets and stores 5U3, deletes identifiers and equivalent SNPNs and resets the counter."
+   },
+   "FiveG.Nas.snpnSearches": {
+    "digest": "f61bdd4929fe99cdd78d",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the selection and other-access handling for cause #74 or #75 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell not of an SNPN, or for #75 non-globally-unique SNPN)."
+   },
+   "FiveG.Nas.startsT3526AsReceived": {
+    "digest": "49c0b8efb77440394cc9",
+    "match": true,
+    "observable": true,
+    "why": "T3526 starts with a received back-off value that is neither zero nor deactivated."
+   },
+   "FiveG.Nas.startsT3526WithOwnValue": {
+    "digest": "38f23b34bb0dd20b14a4",
+    "match": true,
+    "observable": true,
+    "why": "Without a back-off value T3526 starts with an implementation specific value."
+   },
+   "FiveG.Nas.stopsT3526": {
+    "digest": "17c78f3d529eca5dd7ec",
+    "match": true,
+    "observable": true,
+    "why": "A running T3526 is stopped for an S-NSSAI rejected for maximum number of UEs."
+   },
+   "FiveG.Nas.storesNoUnprotectedUtilization": {
+    "digest": "4dbf2d64cbccedf3b7fb",
+    "match": true,
+    "observable": true,
+    "why": "An unprotected utilization control IE is not stored."
+   },
+   "FiveG.Nas.storesRegional": {
+    "digest": "3e787fea6fedd4cc076f",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs for regional provision of the serving or equivalent PLMNs are stored if not already."
+   },
+   "FiveG.Nas.storesRejectedForArea": {
+    "digest": "7ae425331e2ca4697189",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the registration area is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRejectedForMaximum": {
+    "digest": "6c7658b58a9e45080832",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for maximum number of UEs with a non-zero back-off is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRejectedForNssaa": {
+    "digest": "a66b66e38bbef2a4086e",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for failed or revoked NSSAA is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRejectedForPlmn": {
+    "digest": "b85d81e937a52f0e0070",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI rejected for the current PLMN or SNPN is stored in that rejected NSSAI."
+   },
+   "FiveG.Nas.storesRoaming": {
+    "digest": "9631b3b9b937d07aa441",
+    "match": true,
+    "observable": true,
+    "why": "Forbidden TAIs for roaming of the serving or equivalent PLMNs are stored when no Access technology utilization control IE is included."
+   },
+   "FiveG.Nas.takesT3346FromReject": {
+    "digest": "645a9fe189dab6614c02",
+    "match": true,
+    "observable": true,
+    "why": "#22 with a usable T3346 value is not treated as abnormal."
+   },
+   "FiveG.Nas.treatsCongestionAsAbnormal": {
+    "digest": "4808119929930f312d29",
+    "match": true,
+    "observable": true,
+    "why": "#22 without a usable T3346 value is treated as an abnormal case."
+   },
+   "FiveG.Nas.treatsRejectAsAbnormal": {
+    "digest": "c18d8fadc228e6ed32f3",
+    "match": true,
+    "observable": true,
+    "why": "Each cause the clause names as abnormal in its stated conditions is treated per 5.5.1.2.7."
+   },
+   "FiveG.Nas.unauthorizedEps": {
+    "digest": "5b0c11985ab72ce244f2",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the EPS handling for cause #73 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell of an SNPN in SNPN mode)."
+   },
+   "FiveG.Nas.unauthorizedResets": {
+    "digest": "fd1ee259eedb5f0e6f71",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the counter reset and selection for cause #73 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell of an SNPN in SNPN mode)."
+   },
+   "FiveG.Nas.unauthorizedSearch": {
+    "digest": "184dcd6a07aa0809cea6",
+    "match": false,
+    "observable": true,
+    "why": "The item demands PLMN-SEARCH for cause #73 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell of an SNPN in SNPN mode)."
+   },
+   "FiveG.Nas.unauthorizedSearchNon3gpp": {
+    "digest": "db9d2583eb1c6c143018",
+    "match": false,
+    "observable": true,
+    "why": "The item demands LIMITED-SERVICE and network selection over non-3GPP access for cause #73 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell of an SNPN in SNPN mode)."
+   },
+   "FiveG.Nas.unauthorizedStatus": {
+    "digest": "1b08abc1a642c9bb3e64",
+    "match": false,
+    "observable": true,
+    "why": "The item demands the status, deletions and forbidden PLMN storage for cause #73 without excluding the cases the clause sends to 5.5.1.2.7 as abnormal (cell of an SNPN in SNPN mode)."
+   },
+   "FiveG.Nas.usimInvalidFor5gs": {
+    "digest": "9c784e9142218d50578c",
+    "match": true,
+    "observable": true,
+    "why": "The USIM stays invalid for 5GS services until switch-off, UICC removal or T3245 expiry."
+   },
+   "FiveG.Nas.usimInvalidForNonEps": {
+    "digest": "aa5d93e907cf83f46613",
+    "match": true,
+    "observable": true,
+    "why": "The USIM stays invalid for non-EPS services until switch-off, UICC removal or T3245 expiry."
+   },
+   "FiveG.Nas.usimInvalidForSnpn": {
+    "digest": "339c022627e31827e6b6",
+    "match": true,
+    "observable": true,
+    "why": "The USIM stays invalid for the SNPN until switch-off, UICC removal or T3245 expiry."
+   },
+   "FiveG.Nas.utilizationInstead": {
+    "digest": "64a86f69853f35ea7b66",
+    "match": true,
+    "observable": true,
+    "why": "With the Access technology utilization control IE the forbidden TAIs for roaming are not stored."
+   },
+   "FiveG.Nas.waitsAfterDisasterReject": {
+    "digest": "8d10a613636ec2a13fe4",
+    "match": true,
+    "observable": true,
+    "why": "After #80 the UE does not register for disaster roaming on this PLMN within 12 to 24 hours for the same PLMN with disaster condition, nor within 3 to 10 minutes."
+   },
+   "FiveG.Nas.withoutUavIdAgain": {
+    "digest": "fa9a719ed1fc9cf655ff",
+    "match": true,
+    "observable": true,
+    "why": "After #79 the UE does not include the CAA-level UAV ID again unless UAS services are enabled by a CONFIGURATION UPDATE COMMAND."
+   },
+   "FiveG.Nas.zeroBackOffNotRejected": {
+    "digest": "001caa235e7572de7f17",
+    "match": true,
+    "observable": true,
+    "why": "An S-NSSAI with a zero back-off value is not stored as rejected for maximum number of UEs."
+   }
+  },
+  "missing": [
+   "#15 over 3GPP access: store the current TAI and enter LIMITED-SERVICE in the stated conditions, and search for a suitable cell in another tracking area (items 262 and 406 lack the 3GPP access condition).",
+   "#22 with a usable T3346 value: abort, set 5U2, reset the counter, enter ATTEMPTING-REGISTRATION, start T3346 with the received value when integrity protected or a random value otherwise, and handle EPS parameters in single-registration mode (items 253, 398 and 403 lack the usable T3346 condition).",
+   "#31 for a UE that indicated CIoT and S1 mode support over 3GPP access outside SNPN: set and store 5U3, delete identifiers, reset the counter, enable E-UTRA, disable N1 mode for 3GPP access and enter NO-CELL-AVAILABLE (item 241 lacks the conditions).",
+   "Single-registration EMM handling as for a rejected attach for #3, #6, #7, #11, #12, #13, #15, #31, #36 and #78 only outside their abnormal cases (item 338 lacks the exclusions).",
+   "#36 for an IAB-node over 3GPP access in SNPN mode: delete the equivalent SNPN list, and set the PLMN or SNPN attempt counter to maximum when integrity checked (items 335 and 360 lack the IAB and 3GPP conditions).",
+   "#72 over non-3GPP access: set and store 5U3, delete last visited TAI and TAI list (and 5G-GUTI and ngKSI when not on the same PLMN over 3GPP access), reset the counter, enter 5GMM-DEREGISTERED, set the non-3GPP N1 mode or SNPN counter to maximum when integrity checked, disable N1 mode for non-3GPP access, and optionally enter PLMN-SEARCH (items 320, 385 and 438 lack the non-3GPP condition).",
+   "#73 outside an SNPN cell in SNPN mode: set and store 5U3, delete identifiers and equivalent PLMNs, reset the counter, store the PLMN as forbidden, enter PLMN-SEARCH over 3GPP or LIMITED-SERVICE with network selection over non-3GPP, set the PLMN-specific counters when integrity checked, and handle EPS parameters in single-registration mode (items 328, 351, 387, 402, 404 and 430 lack the exclusion).",
+   "#74 and #75 in a cell of an SNPN (globally-unique for #75): set the SNPN-specific counters when integrity checked, enter PLMN-SEARCH or LIMITED-SERVICE with the selection for the access, and handle the other access to the same SNPN (items 347 and 443 lack the SNPN cell conditions).",
+   "#76 in a CAG cell without a received CAG information list: enter LIMITED-SERVICE and search, or PLMN-SEARCH and PLMN selection, according to the CAG-only indication and authorized CAG-IDs (items 319 and 326 lack the no-list condition).",
+   "#79 when the UE included the CAA-level UAV ID: abort, set 5U2, enter ATTEMPTING-REGISTRATION or PLMN-SEARCH, reset the counter, and set EU2, reset the attach counter and enter EMM-DEREGISTERED in single-registration mode over 3GPP (items 243, 296 and 424 condition on UAS support or lack the exclusion).",
+   "#80, #81 and #82 outside their abnormal cases: abort, set 5U2, reset the counter, enter the stated states, delete identifiers and handle the PLMN counter and TAI lists for #80, ignore the N3IWF identifier or TNAN information without slice-based selection support (item 296 lacks the exclusions)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.6": {
+  "text": "4d9064ba905ba178",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.notTwiceForEmergency": {
+    "digest": "cfee638fe74ab2baa72b",
+    "match": true,
+    "observable": true,
+    "why": "No new emergency registration is initiated with a selected network where one was already attempted."
+   },
+   "FiveG.Nas.takesPeiRefused": {
+    "digest": "2d09a6b5a03ab2e40313",
+    "match": true,
+    "observable": true,
+    "why": "With #5 the UE enters NO-SUPI and handles the other access over 3GPP, or over non-3GPP when integrity protected."
+   },
+   "FiveG.Nas.tellsEmergencyFailed": {
+    "digest": "006cf5a47a99e568bb77",
+    "match": true,
+    "observable": true,
+    "why": "An abnormal failure leads to the 5.5.1.2.7 actions and informing the upper layers, or in a shared network to informing them or selecting there."
+   },
+   "FiveG.Nas.tellsEmergencyRefused": {
+    "digest": "df17a71873212a19d258",
+    "match": true,
+    "observable": true,
+    "why": "A non-#5 reject leads to the 5.5.1.2.5 actions and informing the upper layers, or in a shared network to informing them or selecting there."
+   },
+   "FiveG.Nas.triesPickedNetwork": {
+    "digest": "962a618b5ff092b58fe6",
+    "match": true,
+    "observable": true,
+    "why": "Without a previous attempt the UE initiates the emergency registration with the selected network, after another selection when it is not equivalent for an existing emergency PDU session."
+   }
+  },
+  "missing": [
+   "In a shared network, a REGISTRATION REJECT with #5 also requires informing the upper layers or selecting a PLMN or SNPN in the shared network, since the clause says this upon any REGISTRATION REJECT (item 445 limits the shared case to other causes)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.6A": {
+  "text": "b3a8c6ef32843665",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.settlesEmergencySession": {
+    "digest": "5f38a9de4b8b4cb7ec06",
+    "match": true,
+    "observable": true,
+    "why": "Each failure leads to the 5.5.1.2.5, 5.4.1 or 5.5.1.2.7 actions, then informing the upper layers or re-registering for emergency in the same network, or re-registering for emergency in the same or an equivalent network for a handed-over PDN connection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.7": {
+  "text": "ffd2cb9f424b4e96",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.abortsOnFailure": {
+    "digest": "be42f48d08b1de879f65",
+    "match": true,
+    "observable": true,
+    "why": "At T3510 expiry the UE aborts and, outside emergency cases, releases the NAS signalling connection locally."
+   },
+   "FiveG.Nas.abortsOnLayerFailure": {
+    "digest": "0f0afd4cfa1851aab34f",
+    "match": true,
+    "observable": true,
+    "why": "A lower layer failure or release before the answer aborts the initial registration."
+   },
+   "FiveG.Nas.actsOnWideBarring": {
+    "digest": "2ee39768133f60f1a891",
+    "match": true,
+    "observable": true,
+    "why": "Wide barring before the request is sent is handled as case b), and after as case e)."
+   },
+   "FiveG.Nas.countsFailure": {
+    "digest": "bfc6f768cf77f84c452a",
+    "match": true,
+    "observable": true,
+    "why": "T3510 is stopped and the counter incremented for cases c), d) and e) outside emergency cases and unless already 5."
+   },
+   "FiveG.Nas.countsNoFurther": {
+    "digest": "cd020266c6a2df884826",
+    "match": true,
+    "observable": true,
+    "why": "An attempt counter already at 5 is not incremented."
+   },
+   "FiveG.Nas.followsTaiChange": {
+    "digest": "3ebf9a9d6bb1bb07db2e",
+    "match": true,
+    "observable": true,
+    "why": "A TAI change before completion restarts the initial registration, and after the accept it leads to the REGISTRATION COMPLETE or a mobility registration update, with the allocated 5G-GUTI."
+   },
+   "FiveG.Nas.givesUpForNow": {
+    "digest": "9f9eb6a232562563da4e",
+    "match": true,
+    "observable": true,
+    "why": "At five failures the UE deletes TAI list and last visited TAI, sets 5U2, enters ATTEMPTING-REGISTRATION or PLMN-SEARCH, handles T3502, and deletes identifiers when not on the same PLMN over both accesses."
+   },
+   "FiveG.Nas.keepsForOtherAccess": {
+    "digest": "8328b4cd7af1bcd2273f",
+    "match": true,
+    "observable": true,
+    "why": "At five failures a UE on the same PLMN over both accesses keeps its identifiers, and T3502 is not started for a zero value."
+   },
+   "FiveG.Nas.leavesDuringInitial": {
+    "digest": "b37e907ec2f309dc8b00",
+    "match": true,
+    "observable": true,
+    "why": "A required UE initiated de-registration aborts the initial registration and uses the same UE identity."
+   },
+   "FiveG.Nas.leavesLocalizedSnpn": {
+    "digest": "3ae14fdc5b4c6a755c31",
+    "match": true,
+    "observable": true,
+    "why": "When localized access ends, outside emergency cases, the UE resets the counter, stops T3510, aborts, releases locally and enters LIMITED-SERVICE or PLMN-SEARCH."
+   },
+   "FiveG.Nas.mayDisableForFailure": {
+    "digest": "8070c6ebdb64a0c11223",
+    "match": true,
+    "observable": true,
+    "why": "At five failures in single-registration mode the UE may disable N1 mode, or over satellite may select other access and disable satellite capability."
+   },
+   "FiveG.Nas.mayLeaveLocally": {
+    "digest": "9aca770a3ff32da319dd",
+    "match": true,
+    "observable": true,
+    "why": "For USIM removal without T3519 running the UE may de-register locally."
+   },
+   "FiveG.Nas.notInT3346": {
+    "digest": "fd9c9800464b216d209a",
+    "match": true,
+    "observable": true,
+    "why": "While T3346 runs the UE does not start an initial registration outside the five exceptions."
+   },
+   "FiveG.Nas.notInT3447": {
+    "digest": "3f18864c10a61ff8b06a",
+    "match": true,
+    "observable": true,
+    "why": "While T3447 runs the UE does not start an initial registration with follow-on request pending outside the three exceptions."
+   },
+   "FiveG.Nas.notRegisteredToBoth": {
+    "digest": "4a9f49b999ea2e4f41cb",
+    "match": true,
+    "observable": true,
+    "why": "A UE not registered on the other access does not consider itself registered to both accesses."
+   },
+   "FiveG.Nas.notWhenBarred": {
+    "digest": "0ebf67ce471256184416",
+    "match": true,
+    "observable": true,
+    "why": "When barred the UE neither starts the initial registration nor selects another core network type."
+   },
+   "FiveG.Nas.prefersRegistration": {
+    "digest": "c69ccba6844a1681e8a9",
+    "match": true,
+    "observable": true,
+    "why": "A network DEREGISTRATION REQUEST in REGISTERED-INITIATED aborts the de-registration and the initial registration goes on."
+   },
+   "FiveG.Nas.readsRegistrationResult": {
+    "digest": "3d98c62205f80cb614b2",
+    "match": false,
+    "observable": true,
+    "why": "Besides case m), the item carries the result handling of 5.5.1.2.4, which this clause does not state."
+   },
+   "FiveG.Nas.repeatsComplete": {
+    "digest": "9e1c787a9698681935ee",
+    "match": true,
+    "observable": true,
+    "why": "After a failed REGISTRATION COMPLETE with a TAI change, the UE resends it in its TAI list or else starts a mobility registration update."
+   },
+   "FiveG.Nas.repeatsRequest": {
+    "digest": "00491455c8edf2260d30",
+    "match": true,
+    "observable": true,
+    "why": "A failed REGISTRATION REQUEST transmission aborts and restarts the initial registration at once."
+   },
+   "FiveG.Nas.restartsAfterT3511": {
+    "digest": "7ae4e6886f3967f80fa3",
+    "match": true,
+    "observable": true,
+    "why": "At T3511 expiry the initial registration is restarted if still required."
+   },
+   "FiveG.Nas.retriesAsConfigured": {
+    "digest": "53e339709c7f9f1eda75",
+    "match": true,
+    "observable": true,
+    "why": "With CustomLLFailureRetry5G in the stated conditions the UE counts lower layer failures and times T3511 or T3502 as configured."
+   },
+   "FiveG.Nas.shouldStopTrying": {
+    "digest": "ebc9d908189cf7704874",
+    "match": true,
+    "observable": true,
+    "why": "Outside emergency cases the UE should set the counter to 5 on #95, #96, #97, #99 and #111."
+   },
+   "FiveG.Nas.startsAfterBarring": {
+    "digest": "b6d5b180290678189f83",
+    "match": true,
+    "observable": true,
+    "why": "The initial registration is started, if still needed, when the barring is alleviated."
+   },
+   "FiveG.Nas.startsAfterT3447": {
+    "digest": "028a2cd2dbd4b237faf8",
+    "match": true,
+    "observable": true,
+    "why": "The initial registration is started, if still necessary, when T3447 expires or is stopped."
+   },
+   "FiveG.Nas.treatsOtherCause": {
+    "digest": "613c46e46c10e41286da",
+    "match": true,
+    "observable": true,
+    "why": "A cause 5.5.1.2.5 does not treat is handled as an abnormal case."
+   },
+   "FiveG.Nas.triesAgainSoon": {
+    "digest": "8676fa3faa1377828cd1",
+    "match": true,
+    "observable": true,
+    "why": "Below five failures, outside emergency, the UE starts T3511 and enters ATTEMPTING-REGISTRATION."
+   },
+   "FiveG.Nas.turnsToEpc": {
+    "digest": "37bd1afc5be5f968b645",
+    "match": true,
+    "observable": true,
+    "why": "At five failures in single-registration mode the UE handles the EMM parameters as for a failed attach and, over non-satellite cells, selects E-UTRAN."
+   },
+   "FiveG.Nas.waitsInCellForT3346": {
+    "digest": "2df80c02bbd27145406c",
+    "match": true,
+    "observable": true,
+    "why": "While T3346 runs the UE stays in the cell and applies normal cell reselection."
+   },
+   "FiveG.Nas.waitsInCellForT3447": {
+    "digest": "b2c0abe4030fa806878e",
+    "match": true,
+    "observable": true,
+    "why": "While T3447 holds back the registration the UE stays in the cell and applies normal cell reselection."
+   },
+   "FiveG.Nas.waitsInCellWhenBarred": {
+    "digest": "8d1c69416f2c7a8a87cb",
+    "match": true,
+    "observable": true,
+    "why": "When barred the UE stays in the cell and applies normal cell reselection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.5.1.2.8": {
+  "text": "8e72413a930301e6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.countsNoRetransmission": {
+    "digest": "e9a0e755795a5b7cd376",
+    "match": true,
+    "observable": true,
+    "why": "Resending the accept for an identical request does not increment the T3550 counter."
+   },
+   "FiveG.Nas.endsOnLayerFailure": {
+    "digest": "aff28753a47f471aeeb1",
+    "match": true,
+    "observable": true,
+    "why": "On lower layer failure with T3550 running the AMF aborts locally, enters 5GMM-REGISTERED and keeps both 5G-GUTIs valid as stated."
+   },
+   "FiveG.Nas.handlesDeregistrationBeforeComplete": {
+    "digest": "f263adc14c3ee0f50132",
+    "match": true,
+    "observable": true,
+    "why": "A DEREGISTRATION REQUEST before the complete aborts the initial registration and progresses the de-registration."
+   },
+   "FiveG.Nas.handlesRegisteredUe": {
+    "digest": "5dbc0d354d539f874621",
+    "match": true,
+    "observable": true,
+    "why": "For a genuine already registered UE the network deletes the context and progresses the new request."
+   },
+   "FiveG.Nas.handlesRequestAfterAccept": {
+    "digest": "d80095d00dfd84e65913",
+    "match": true,
+    "observable": true,
+    "why": "A request after the accept aborts the previous procedure when it differs, or else the accept is resent and T3550 restarted."
+   },
+   "FiveG.Nas.handlesSecondRequest": {
+    "digest": "4a2fda5185654b019ace",
+    "match": true,
+    "observable": true,
+    "why": "A second request before the answer replaces the first when it differs, or else is ignored."
+   },
+   "FiveG.Nas.handlesT3550Expiry": {
+    "digest": "f8252fe56903579e387c",
+    "match": true,
+    "observable": true,
+    "why": "T3550 expiry resends the accept until the fifth, which aborts, enters 5GMM-REGISTERED and keeps both 5G-GUTIs valid."
+   },
+   "FiveG.Nas.handlesUpdateBeforeComplete": {
+    "digest": "0356f4ee6beadf15ae34",
+    "match": true,
+    "observable": true,
+    "why": "A mobility or periodic request before the complete stops T3550, keeps the allocated 5G-GUTI and progresses the update."
+   },
+   "FiveG.Nas.keepsContextOfOther": {
+    "digest": "a97aee6052c562c9b28c",
+    "match": true,
+    "observable": true,
+    "why": "For a request not from the genuine UE the network keeps the 5GMM context unchanged."
+   },
+   "FiveG.Nas.mayCheckRegisteredUe": {
+    "digest": "aa63cd7d3ccd2c7b35cf",
+    "match": true,
+    "observable": true,
+    "why": "For an initial registration in 5GMM-REGISTERED the network may initiate 5GMM common procedures."
+   },
+   "FiveG.Nas.mayIdentifyOldGuti": {
+    "digest": "2e16e1a59216f765a4d3",
+    "match": true,
+    "observable": true,
+    "why": "While both 5G-GUTIs are valid the network may use identification and a generic UE configuration update when the old one is used."
+   },
+   "FiveG.Nas.noAcceptAfterFailure": {
+    "digest": "8ecd7a71f78895916bf9",
+    "match": true,
+    "observable": true,
+    "why": "After the lower layer failure the AMF does not resend the REGISTRATION ACCEPT."
+   },
+   "FiveG.Nas.noCagCauseWithoutCag": {
+    "digest": "4e5a9633f23e653644e8",
+    "match": true,
+    "observable": true,
+    "why": "A UE not supporting CAG refused for CAG restrictions is not rejected with #76."
+   },
+   "FiveG.Nas.rejectsBadRequest": {
+    "digest": "0729ac2eccbdb86b809d",
+    "match": true,
+    "observable": true,
+    "why": "A protocol error leads to a reject with #96, #99, #100 or #111, and unacceptable security capabilities to a reject."
+   },
+   "FiveG.Nas.rejectsWithoutCag": {
+    "digest": "25f964cee2091437e467",
+    "match": true,
+    "observable": true,
+    "why": "A UE not supporting CAG refused for CAG restrictions is rejected with another cause than #76."
+   },
+   "FiveG.Nas.stopsAtFifthExpiry": {
+    "digest": "35316241299c6eca868b",
+    "match": true,
+    "observable": true,
+    "why": "Before the fifth expiry the AMF does not abort, and at the fifth it does not resend the accept."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

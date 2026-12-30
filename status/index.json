@@ -4,7 +4,7 @@
   "proved": 7650,
   "seen": 210,
   "contradicted": 10,
-  "reader": 1549,
+  "reader": 1827,
   "confirmed": 76
  },
  "later": {
@@ -6188,8 +6188,8 @@
    "status": "in progress",
    "clauses": 882,
    "todo": 347,
-   "written": 514,
-   "checked": 21,
+   "written": 510,
+   "checked": 25,
    "confirmed": 0,
    "out": 0,
    "words": 744757,
@@ -14599,7 +14599,7 @@
     ],
     [
      "5.5.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.noMusimFeaturesInEmergency",
@@ -14861,11 +14861,18 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Without a valid 5G NAS security context, the UE shall include the entire REGISTRATION REQUEST in the NAS message container IE of the SECURITY MODE COMPLETE message (item 52 adds cases from other procedures and is not accepted).",
+      "With a valid context and non-cleartext IEs, the NAS message container IE must carry the entire REGISTRATION REQUEST with its value part ciphered, the message itself carrying only the cleartext IEs, as clause 4.4.6 describes; item 40 only states that the container is included.",
+      "If the REGISTRATION REQUEST includes a NAS message container IE, the AMF shall process the REGISTRATION REQUEST obtained from the container (item 58 adds other messages and is not accepted).",
+      "The NR-PSSI bit is to be set only when the registration type is not emergency registration; no item objects to the UE setting it in an emergency registration.",
+      "The S1 mode bit and the S1 UE network capability IE are tied to a registration type other than disaster roaming initial registration; no item objects to them being given in a disaster roaming initial registration.",
+      "The RACS bit and UE radio capability ID are tied to the UE not being in NB-N1 mode, and ATUC to 3GPP access; no item objects to them being given in NB-N1 mode or over non-3GPP access."
+     ]
     ],
     [
      "5.5.1.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.bothControlsInRegistration",
@@ -15559,7 +15566,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For a UE that set the CAG bit, the UE shall replace its CAG information list when received in the HPLMN or EHPLMN, replace the serving VPLMN's entry otherwise, or remove that entry when the received list lacks it (items 176, 223 and 227 drop the CAG bit condition).",
+      "The UE's handling of the 5GS registration result value: registered to 3GPP access, to non-3GPP access or to both, with the other access left in 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION when on the same network (item 73 contradicts case c)).",
+      "In scenarios where mapped S-NSSAIs are required, the AMF provides mapped S-NSSAIs for the configured, allowed, partially allowed, rejected (Extended IE), partially rejected, alternative and pending NSSAI and the NSSRG information it includes.",
+      "For a requested S-NSSAI unavailable by its time validity information, the AMF sends a configured NSSAI with the time validity information if it will become available again, a configured NSSAI without it otherwise, or rejects it for the current registration area when the UE did not set TempNS (item 72 adds other cases).",
+      "For network slice replacement the AMF shall include the Alternative NSSAI IE, the alternative S-NSSAI in the allowed or partially allowed NSSAI and in the configured NSSAI when missing, give an updated alternative NSSAI without replaced S-NSSAIs that are available again, or one of length 0 when all are (items 90 and 119 add other cases).",
+      "When the replaced S-NSSAI is not supported because the UE moved outside its NS-AoS while the alternative is available, the AMF provides in the REGISTRATION ACCEPT the allowed and partially allowed NSSAI without the replaced S-NSSAI (item 123 accepts a UE configuration update instead).",
+      "A UE that indicated NSSAA support stores the pending NSSAI received, for each equivalent PLMN of the registration area, and deletes the stored pending NSSAI when none is received and NSSAA is not to be performed (item 235 drops the NSSAA support condition).",
+      "The NSAG information IE may be given only to a UE that set the NSAG bit over 3GPP access; no item objects to it being given otherwise.",
+      "The RAN timing synchronization IE, the UE radio capability ID IEs (RACS bit, not NB-N1 mode), the discontinuous coverage maximum time offset IE (satellite UE supporting it) and the HPASE bit (UE supporting HPAEOP) are allowed only in their conditions; no item objects to them being given otherwise."
+     ]
     ],
     [
      "5.5.1.2.5",
@@ -16386,7 +16403,19 @@
        "checked"
       ]
      ],
-     []
+     [
+      "#15 over 3GPP access: store the current TAI and enter LIMITED-SERVICE in the stated conditions, and search for a suitable cell in another tracking area (items 262 and 406 lack the 3GPP access condition).",
+      "#22 with a usable T3346 value: abort, set 5U2, reset the counter, enter ATTEMPTING-REGISTRATION, start T3346 with the received value when integrity protected or a random value otherwise, and handle EPS parameters in single-registration mode (items 253, 398 and 403 lack the usable T3346 condition).",
+      "#31 for a UE that indicated CIoT and S1 mode support over 3GPP access outside SNPN: set and store 5U3, delete identifiers, reset the counter, enable E-UTRA, disable N1 mode for 3GPP access and enter NO-CELL-AVAILABLE (item 241 lacks the conditions).",
+      "Single-registration EMM handling as for a rejected attach for #3, #6, #7, #11, #12, #13, #15, #31, #36 and #78 only outside their abnormal cases (item 338 lacks the exclusions).",
+      "#36 for an IAB-node over 3GPP access in SNPN mode: delete the equivalent SNPN list, and set the PLMN or SNPN attempt counter to maximum when integrity checked (items 335 and 360 lack the IAB and 3GPP conditions).",
+      "#72 over non-3GPP access: set and store 5U3, delete last visited TAI and TAI list (and 5G-GUTI and ngKSI when not on the same PLMN over 3GPP access), reset the counter, enter 5GMM-DEREGISTERED, set the non-3GPP N1 mode or SNPN counter to maximum when integrity checked, disable N1 mode for non-3GPP access, and optionally enter PLMN-SEARCH (items 320, 385 and 438 lack the non-3GPP condition).",
+      "#73 outside an SNPN cell in SNPN mode: set and store 5U3, delete identifiers and equivalent PLMNs, reset the counter, store the PLMN as forbidden, enter PLMN-SEARCH over 3GPP or LIMITED-SERVICE with network selection over non-3GPP, set the PLMN-specific counters when integrity checked, and handle EPS parameters in single-registration mode (items 328, 351, 387, 402, 404 and 430 lack the exclusion).",
+      "#74 and #75 in a cell of an SNPN (globally-unique for #75): set the SNPN-specific counters when integrity checked, enter PLMN-SEARCH or LIMITED-SERVICE with the selection for the access, and handle the other access to the same SNPN (items 347 and 443 lack the SNPN cell conditions).",
+      "#76 in a CAG cell without a received CAG information list: enter LIMITED-SERVICE and search, or PLMN-SEARCH and PLMN selection, according to the CAG-only indication and authorized CAG-IDs (items 319 and 326 lack the no-list condition).",
+      "#79 when the UE included the CAA-level UAV ID: abort, set 5U2, enter ATTEMPTING-REGISTRATION or PLMN-SEARCH, reset the counter, and set EU2, reset the attach counter and enter EMM-DEREGISTERED in single-registration mode over 3GPP (items 243, 296 and 424 condition on UAS support or lack the exclusion).",
+      "#80, #81 and #82 outside their abnormal cases: abort, set 5U2, reset the counter, enter the stated states, delete identifiers and handle the PLMN counter and TAI lists for #80, ignore the N3IWF identifier or TNAN information without slice-based selection support (item 296 lacks the exclusions)."
+     ]
     ],
     [
      "5.5.1.2.6",
@@ -16413,11 +16442,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "In a shared network, a REGISTRATION REJECT with #5 also requires informing the upper layers or selecting a PLMN or SNPN in the shared network, since the clause says this upon any REGISTRATION REJECT (item 445 limits the shared case to other causes)."
+     ]
     ],
     [
      "5.5.1.2.6A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.settlesEmergencySession",
@@ -16559,7 +16590,7 @@
     ],
     [
      "5.5.1.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.countsNoRetransmission",
