@@ -44,3 +44,4 @@ From the first readings of PFCP, the same day:
 32. **When an optional part is absent, look at what the comparison does.** A filter without a mask compared no bit at all, so it accepted every value; the text asks for the same value.
 33. **One table, several senders.** The rows of a table of elements often belong to messages that go both ways. Split the rule by who sends, so that the actor is right in every row.
 34. **A permission is to do the thing.** "May support X" allows the support: `demands` says that X is supported, not that it is missing.
+35. **When you repair, leave the shared definitions as they are if you can.** A reading holds while a rule and all that it and its watch rest on stay the same. Two fields added to the state of the PFCP network, for one rule, made the readings of 281 rules lapse. What one rule needs goes in a definition of its own, next to it, folded by its own watch. Change a shared definition only when it is wrong for the others too.
