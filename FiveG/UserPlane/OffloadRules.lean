@@ -49,21 +49,6 @@ abbrev anchorMayBeNamed : Rule (Conduct AnnexDeed AnnexCase [.namesAnchorInFar])
 def anchorMayBeNamed.watch : Watch anchorMayBeNamed where read := annexConducts [.namesAnchorInFar]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def smfLeavesTheTunnelsOut.table : List (Line AnnexDeed AnnexCase) := [(.givesTunnelInUplinkEndpoint, [.requestForUlCl], []), (.givesTunnelInUplinkEndpoint, [.requestForPsa2], []), (.givesTunnelInDownlinkEndpoint, [.requestForUlCl], []), (.givesHeaderRemoval, [.requestForUlCl], []), (.givesHeaderRemoval, [.requestForPsa2], []), (.givesHeaderCreation, [.requestForUlCl], []), (.givesHeaderCreation, [.requestForPsa2], [])]
-/-- The traffic endpoints have no Network Instance and no Local F-TEID, except the downlink one of the local anchor, which is on N6. The UL PDRs have no Outer Header Removal, and the DL FARs no Outer Header Creation. -/
-abbrev smfLeavesTheTunnelsOut : Rule (Conduct AnnexDeed AnnexCase [.givesTunnelInUplinkEndpoint, .givesTunnelInDownlinkEndpoint, .givesHeaderRemoval, .givesHeaderCreation]) where
-  sources := [⟨"29.244", "D.2.1"⟩]
-  strength := .must
-  actors := ["SMF"]
-  applies x := x.called smfLeavesTheTunnelsOut.table = true
-  demands x := x.done = false
-  respected := ⟨.givesTunnelInUplinkEndpoint, [.requestForUlCl], false⟩
-  broken := ⟨.givesTunnelInUplinkEndpoint, [.requestForUlCl], true⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def smfLeavesTheTunnelsOut.watch : Watch smfLeavesTheTunnelsOut where read := annexConducts [.givesTunnelInUplinkEndpoint, .givesTunnelInDownlinkEndpoint, .givesHeaderRemoval, .givesHeaderCreation]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def iSmfCompletesTheRules.table : List (Line AnnexDeed AnnexCase) := [(.mapsEndpoints, [.instructionsReceived], []), (.updatesAnchorEndpoint, [.instructionsReceived, .endpointNeedsUpdate], []), (.addsHeaderRemoval, [.instructionsReceived], []), (.addsHeaderCreation, [.instructionsReceived], []), (.addsNetworkInstance, [.instructionsReceived, .networkInstanceNeeded], []), (.addsN9Information, [.instructionsReceived, .separateUpfs], []), (.findsAnchorByDnai, [.instructionsReceived, .severalAnchors], []), (.overwritesApplyAction, [.instructionsReceived], [])]
 /-- The I-SMF maps the traffic endpoints to its own, and updates the downlink one of the local anchor if necessary. It adds the Outer Header Removal to the UL PDR of the UL CL, and the Outer Header Creation towards the 5G-AN to its downlink, with a Network Instance if needed; the N9 information if the two UPFs are different. With several anchors it finds the one meant by the DNAI. It overwrites the Apply Action of the DL FAR by the state of the user plane connection. -/
 abbrev iSmfCompletesTheRules : Rule (Conduct AnnexDeed AnnexCase [.mapsEndpoints, .updatesAnchorEndpoint, .addsHeaderRemoval, .addsHeaderCreation, .addsNetworkInstance, .addsN9Information, .findsAnchorByDnai, .overwritesApplyAction]) where
@@ -82,7 +67,7 @@ def iSmfCompletesTheRules.watch : Watch iSmfCompletesTheRules where read := anne
 def iSmfAnswersForTheUpfs.table : List (Line AnnexDeed AnnexCase) := [(.answersForBothUpfs, [.instructionsReceived], []), (.answersDeletions, [.deletionsReceived], []), (.answersEachChange, [.changeRequestsReceived], []), (.reportsUsage, [.usageAsked], []), (.answersModification, [.modificationReceived], [])]
 /-- The I-SMF returns to the SMF a PFCP response for each request: for the establishment and the deletion of both UPFs, for each request of a change of the offload, and for a modification. It reports the usage as 29.244 says elsewhere. -/
 abbrev iSmfAnswersForTheUpfs : Rule (Conduct AnnexDeed AnnexCase [.answersForBothUpfs, .answersDeletions, .answersEachChange, .reportsUsage, .answersModification]) where
-  sources := [⟨"29.244", "D.2.1"⟩, ⟨"29.244", "D.2.2"⟩, ⟨"29.244", "D.2.3"⟩, ⟨"29.244", "D.2.4"⟩, ⟨"29.244", "D.2.5"⟩]
+  sources := [⟨"29.244", "D.2.1"⟩, ⟨"29.244", "D.2.2"⟩, ⟨"29.244", "D.2.3"⟩, ⟨"29.244", "D.2.4"⟩, ⟨"29.244", "D.2.5"⟩, ⟨"29.244", "D.2.7"⟩, ⟨"29.244", "D.2.8"⟩]
   strength := .must
   actors := ["I-SMF"]
   applies x := x.called iSmfAnswersForTheUpfs.table = true
@@ -107,21 +92,6 @@ abbrev upfIdentityMayBePassedOn : Rule (Conduct AnnexDeed AnnexCase [.passesNode
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def upfIdentityMayBePassedOn.watch : Watch upfIdentityMayBePassedOn where read := annexConducts [.passesNodeIdAndSeid]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def createdItemsAreNotGiven.table : List (Line AnnexDeed AnnexCase) := [(.givesCreatedItems, [.instructionsReceived], [])]
-/-- These responses have no Created PDR and no Created Traffic Endpoint. -/
-abbrev createdItemsAreNotGiven : Rule (Conduct AnnexDeed AnnexCase [.givesCreatedItems]) where
-  sources := [⟨"29.244", "D.2.1"⟩]
-  strength := .must
-  actors := ["I-SMF"]
-  applies x := x.called createdItemsAreNotGiven.table = true
-  demands x := x.done = false
-  respected := ⟨.givesCreatedItems, [.instructionsReceived], false⟩
-  broken := ⟨.givesCreatedItems, [.instructionsReceived], true⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def createdItemsAreNotGiven.watch : Watch createdItemsAreNotGiven where read := annexConducts [.givesCreatedItems]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def smfFollowsTheChanges.table : List (Line AnnexDeed AnnexCase) := [(.deletesForBothUpfs, [.removalIndicated], []), (.establishesForNewDnai, [.offloadChangeIndicated], []), (.deletesForOldDnai, [.offloadChangeIndicated], []), (.modifiesUlCl, [.offloadChangeIndicated, .ulClChangeNeeded], [])]
@@ -197,5 +167,95 @@ abbrev smfCompletesTheRelease : Rule (Conduct AnnexDeed AnnexCase [.answersInRel
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def smfCompletesTheRelease.watch : Watch smfCompletesTheRelease where read := annexConducts [.answersInRelease, .takesSessionsAsDeleted, .answersInUpdate, .deletesInUpdate, .answersMoreReports, .tellsReleaseAtTheEnd]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def insertionIsIndicated.table : List (Line AnnexDeed AnnexCase) := [(.indicatesInsertion, [.newUpfsReady], [])]
+/-- Once their PFCP sessions are established, the I-SMF tells the SMF that it inserted a UL CL and a local anchor. -/
+abbrev insertionIsIndicated : Rule (Conduct AnnexDeed AnnexCase [.indicatesInsertion]) where
+  sources := [⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["I-SMF"]
+  applies x := x.called insertionIsIndicated.table = true
+  demands x := x.done = true
+  respected := ⟨.indicatesInsertion, [.newUpfsReady], true⟩
+  broken := ⟨.indicatesInsertion, [.newUpfsReady], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def insertionIsIndicated.watch : Watch insertionIsIndicated where read := annexConducts [.indicatesInsertion]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def offloadRulesHaveTheirInterfaces.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.uplinkPdr, [.requestForUlCl], [], [.equals .sourceInterface [0], .copies .endpointId .uplinkEndpointId]), (.downlinkPdr, [.requestForUlCl], [], [.equals .sourceInterface [1], .copies .endpointId .downlinkEndpointId]), (.uplinkFar, [.requestForUlCl], [], [.equals .destinationInterface [1], .has .applyAction, .atMost .applyAction 2]), (.downlinkFar, [.requestForUlCl], [], [.equals .destinationInterface [0], .has .applyAction, .atMost .applyAction 2]), (.uplinkPdr, [.requestForPsa2], [], [.equals .sourceInterface [0], .copies .endpointId .uplinkEndpointId]), (.downlinkPdr, [.requestForPsa2], [], [.equals .sourceInterface [1], .copies .endpointId .downlinkEndpointId]), (.uplinkFar, [.requestForPsa2], [], [.equals .destinationInterface [1], .has .applyAction, .atMost .applyAction 2]), (.downlinkFar, [.requestForPsa2], [], [.equals .destinationInterface [0], .has .applyAction, .atMost .applyAction 2]), (.uplinkFar, [.requestForUlCl, .severalAnchors], [], [.copies .dnaiIe .anchorDnai])]
+/-- In both requests of the SMF, the UL PDRs have the Source Interface Access and the uplink traffic endpoint, the DL PDRs the Source Interface Core and the downlink one. The UL FAR has the Destination Interface Core, the DL FAR Access, and each forwards or drops. With several local anchors, the UL FAR for the UL CL has the DNAI of the one meant. -/
+abbrev offloadRulesHaveTheirInterfaces : Rule (Writing AnnexMessage AnnexItem AnnexCase [.uplinkPdr, .downlinkPdr, .uplinkFar, .downlinkFar]) where
+  sources := [⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called offloadRulesHaveTheirInterfaces.table = true ∧ x.sent = true
+  demands x := x.fits offloadRulesHaveTheirInterfaces.table = true
+  respected := ⟨.uplinkPdr, [.requestForUlCl], [(.uplinkEndpointId, [21])], [(.sourceInterface, [0]), (.endpointId, [21])], true⟩
+  broken := ⟨.uplinkPdr, [.requestForUlCl], [(.uplinkEndpointId, [21])], [(.sourceInterface, [1]), (.endpointId, [21])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def offloadRulesHaveTheirInterfaces.watch : Watch offloadRulesHaveTheirInterfaces where read := annexWritings [.uplinkPdr, .downlinkPdr, .uplinkFar, .downlinkFar]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def smfLeavesTheTunnelsOut.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.uplinkEndpoint, [.requestForUlCl], [], [.has .endpointId, .lacks .networkInstance, .lacks .localFteid]), (.uplinkEndpoint, [.requestForPsa2], [], [.has .endpointId, .lacks .networkInstance, .lacks .localFteid]), (.downlinkEndpoint, [.requestForUlCl], [], [.has .endpointId, .lacks .networkInstance, .lacks .localFteid]), (.downlinkEndpoint, [.requestForPsa2], [], [.has .endpointId]), (.uplinkPdr, [.requestForUlCl], [], [.lacks .headerRemoval]), (.downlinkFar, [.requestForUlCl], [], [.lacks .headerCreation]), (.uplinkPdr, [.requestForPsa2], [], [.lacks .headerRemoval]), (.downlinkFar, [.requestForPsa2], [], [.lacks .headerCreation])]
+/-- The traffic endpoints have an ID, and no Network Instance and no Local F-TEID, except the downlink one of the local anchor, which is on N6. The UL PDRs have no Outer Header Removal, and the DL FARs no Outer Header Creation. -/
+abbrev smfLeavesTheTunnelsOut : Rule (Writing AnnexMessage AnnexItem AnnexCase [.uplinkEndpoint, .downlinkEndpoint, .uplinkPdr, .downlinkFar]) where
+  sources := [⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called smfLeavesTheTunnelsOut.table = true ∧ x.sent = true
+  demands x := x.fits smfLeavesTheTunnelsOut.table = true
+  respected := ⟨.uplinkEndpoint, [.requestForUlCl], [], [(.endpointId, [21])], true⟩
+  broken := ⟨.uplinkEndpoint, [.requestForUlCl], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfLeavesTheTunnelsOut.watch : Watch smfLeavesTheTunnelsOut where read := annexWritings [.uplinkEndpoint, .downlinkEndpoint, .uplinkPdr, .downlinkFar]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def ulClSendsToTheAn.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.ulClDownlink, [.instructionsReceived], [], [.copies .headerCreation .anFteid]), (.anchorChoice, [.instructionsReceived, .severalAnchors], [], [.copies .anchorDnai .dnaiReceived])]
+/-- The downlink of the UL CL goes to the F-TEID of the 5G-AN. With several local anchors, the uplink goes to the one whose DNAI the UL FAR of the SMF has. -/
+abbrev ulClSendsToTheAn : Rule (Writing AnnexMessage AnnexItem AnnexCase [.ulClDownlink, .anchorChoice]) where
+  sources := [⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["I-SMF"]
+  applies x := x.called ulClSendsToTheAn.table = true ∧ x.sent = true
+  demands x := x.fits ulClSendsToTheAn.table = true
+  respected := ⟨.ulClDownlink, [.instructionsReceived], [(.anFteid, [39])], [(.headerCreation, [39])], true⟩
+  broken := ⟨.ulClDownlink, [.instructionsReceived], [(.anFteid, [39])], [(.headerCreation, [40])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def ulClSendsToTheAn.watch : Watch ulClSendsToTheAn where read := annexWritings [.ulClDownlink, .anchorChoice]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def createdItemsAreNotGiven.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.responseForUpf, [.instructionsReceived], [], [.lacks .createdPdr, .lacks .createdEndpoint])]
+/-- The establishment responses of the I-SMF have no Created PDR and no Created Traffic Endpoint. -/
+abbrev createdItemsAreNotGiven : Rule (Writing AnnexMessage AnnexItem AnnexCase [.responseForUpf]) where
+  sources := [⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["I-SMF"]
+  applies x := x.called createdItemsAreNotGiven.table = true ∧ x.sent = true
+  demands x := x.fits createdItemsAreNotGiven.table = true
+  respected := ⟨.responseForUpf, [.instructionsReceived], [], [], true⟩
+  broken := ⟨.responseForUpf, [.instructionsReceived], [], [(.createdPdr, [1])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def createdItemsAreNotGiven.watch : Watch createdItemsAreNotGiven where read := annexWritings [.responseForUpf]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def anchorRequestsNameTheDnai.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.newAnchorRequest, [.offloadChangeIndicated], [], [.copies .dnaiIe .newDnai]), (.newAnchorRequest, [.changeOfBothIndicated], [], [.copies .dnaiIe .newDnai]), (.newAnchorRequest, [.insertionOfNewIndicated], [], [.copies .dnaiIe .newDnai]), (.newAnchorRequest, [.targetInsertionIndicated], [], [.copies .dnaiIe .newDnai]), (.oldAnchorDeletion, [.offloadChangeIndicated], [], [.copies .dnaiIe .oldDnai]), (.oldAnchorDeletion, [.changeOfBothIndicated], [], [.copies .dnaiIe .oldDnai]), (.oldAnchorDeletion, [.insertionOfNewIndicated], [], [.copies .dnaiIe .oldDnai]), (.oldAnchorDeletion, [.removalOfOldIndicated], [], [.copies .dnaiIe .oldDnai]), (.oldAnchorDeletion, [.removalBySourceIndicated], [], [.copies .dnaiIe .oldDnai])]
+/-- The establishment request for the new local anchor has the new DNAI, and the deletion request for the old one the old DNAI. -/
+abbrev anchorRequestsNameTheDnai : Rule (Writing AnnexMessage AnnexItem AnnexCase [.newAnchorRequest, .oldAnchorDeletion]) where
+  sources := [⟨"29.244", "D.2.3"⟩, ⟨"29.244", "D.2.7"⟩, ⟨"29.244", "D.2.8"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called anchorRequestsNameTheDnai.table = true ∧ x.sent = true
+  demands x := x.fits anchorRequestsNameTheDnai.table = true
+  respected := ⟨.newAnchorRequest, [.offloadChangeIndicated], [(.newDnai, [19])], [(.dnaiIe, [19])], true⟩
+  broken := ⟨.newAnchorRequest, [.offloadChangeIndicated], [(.newDnai, [19])], [(.dnaiIe, [20])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def anchorRequestsNameTheDnai.watch : Watch anchorRequestsNameTheDnai where read := annexWritings [.newAnchorRequest, .oldAnchorDeletion]
 
 end FiveG.UserPlane

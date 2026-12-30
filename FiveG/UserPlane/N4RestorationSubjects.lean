@@ -85,24 +85,45 @@ def n4RestorationCourse3 : List Event := [
   restoringSays 11 "smf" .namesSessionsByCsid [.partialFailureSupported, .givingFqCsid] true,
   restoringSays 12 "smf" .mapsCsidToResources [.partialFailureSupported] true,
   restoringSays 13 "smf" .signalsFailedCsids [.partialFailureSupported, .resourcesFailed] true,
-  restoringSays 14 "smf" .hasUniqueNodeIdentifier [.partialFailureSupported, .givingFqCsid] true,
-  restoringSays 15 "smf" .storesPeerFqCsid [.partialFailureSupported, .fqCsidReceived] true,
-  restoringSays 16 "smf" .assignsSeveralFqCsids [.partialFailureSupported] false,
-  restoringSays 17 "smf" .givesOtherThanOneCsid [.partialFailureSupported, .givingFqCsid] false,
-  restoringSays 18 "smf" .sendsSetDeletion [.partialFailureFound, .peerKnownToSupport] true,
-  restoringSays 19 "smf" .findsSessionsOfCsids [.setDeletionReceived] true,
-  restoringSays 20 "smf" .restoresAsAfterFailure [.setDeletionReceived] true,
-  restoringSays 21 "smf" .sendsSetDeletion [.partialFailureFound, .peerNotKnownToSupport] false,
-  restoringSays 22 "smf" .allocatesGroupId [.belongsToSmfSet, .establishingPfcpSession] true,
-  restoringSays 23 "smf" .updatesGroupId [.belongsToSmfSet, .modifyingPfcpSession] true,
-  restoringSays 24 "smf" .assignsFqCsid [.belongsToSmfSet, .partialFailureSupported, .establishingPfcpSession] true,
-  restoringSays 25 "smf" .startsRestorationOfTheGroup [.belongsToSmfSet, .groupFailure] true
+  restoringSays 14 "smf" .storesPeerFqCsid [.partialFailureSupported, .fqCsidReceived] true,
+  restoringSays 15 "smf" .assignsSeveralFqCsids [.partialFailureSupported] false,
+  restoringSays 16 "smf" .givesOtherThanOneCsid [.partialFailureSupported, .givingFqCsid] false,
+  restoringSays 17 "smf" .sendsSetDeletion [.partialFailureFound, .peerKnownToSupport] true,
+  restoringSays 18 "smf" .findsSessionsOfCsids [.setDeletionReceived] true,
+  restoringSays 19 "smf" .restoresAsAfterFailure [.setDeletionReceived] true,
+  restoringSays 20 "smf" .sendsSetDeletion [.partialFailureFound, .peerNotKnownToSupport] false,
+  restoringSays 21 "smf" .allocatesGroupId [.belongsToSmfSet, .establishingPfcpSession] true,
+  restoringSays 22 "smf" .updatesGroupId [.belongsToSmfSet, .modifyingPfcpSession] true,
+  restoringSays 23 "smf" .assignsFqCsid [.belongsToSmfSet, .partialFailureSupported, .establishingPfcpSession] true,
+  restoringSays 24 "smf" .startsRestorationOfTheGroup [.belongsToSmfSet, .groupFailure] true,
+  restoringSays 25 "smf" .indicatesRestoration [.establishingPfcpSession, .newPfcpSession] false,
+  restoringWrites 26 "smf" .smfErrorIndication [.gpduOfWildcardTunnel, .noActiveSession] [(.sourceOfGpdu, [13]), (.intermediateUpf, [11])] [(.targetAddress, [13]), (.recipient, [11])] true,
+  restoringWrites 27 "upf" .passedErrorIndication [.errorIndicationFromTheSmf] [(.messageReceived, [19])] [(.wholeMessage, [19])] true,
+  restoringWrites 28 "smf" .wildcardRule [.intermediateUpfRestarted, .reactiveSupported] [(.endpointsInUse, [5025])] [(.ownEndpoint, [23])] true
 ]
 
 def n4RestorationSubject3 : Subject where
   title := "23.527: restoration over N4 (3)"
-  members := [⟨moveRequestSaysWhatItIs.watch⟩, ⟨n4PathFailureIsANodeFailure.watch⟩, ⟨partialFailureHandlingIsOptional.watch⟩, ⟨csidsAreManaged.watch⟩, ⟨oneFqCsidWithOneCsid.watch⟩, ⟨partialFailureIsReported.watch⟩, ⟨setDeletionNeedsASupportingPeer.watch⟩, ⟨groupsMayBeFormed.watch⟩]
+  members := [⟨moveRequestSaysWhatItIs.watch⟩, ⟨n4PathFailureIsANodeFailure.watch⟩, ⟨partialFailureHandlingIsOptional.watch⟩, ⟨csidsAreManaged.watch⟩, ⟨oneFqCsidWithOneCsid.watch⟩, ⟨partialFailureIsReported.watch⟩, ⟨setDeletionNeedsASupportingPeer.watch⟩, ⟨groupsMayBeFormed.watch⟩, ⟨newSessionsAreNotRestorations.watch⟩, ⟨smfErrorIndicationGoesToTheSource.watch⟩, ⟨intermediateUpfChangesNothing.watch⟩, ⟨wildcardTunnelHasItsOwnEndpoint.watch⟩]
   scenario := n4RestorationCourse3
+  together := Or.inr (by decide +kernel)
+
+/-- Each rule of the subject below meets each of its cases once, and is followed. -/
+def n4RestorationCourse4 : List Event := [
+  restoringWrites 1 "upf" .restorationAnswer [.restorationAsked, .oldResourceAvailable] [(.resourceAsked, [27])] [(.resourceGiven, [27])] true,
+  restoringWrites 2 "upf" .restorationAnswer [.restorationAsked, .oldResourceGone] [] [(.cause, [86])] true,
+  restoringWrites 3 "smf" .takeoverAnswer [.reportRequestReceived, .takesTheSessionOver] [(.ownAddress, [33])] [(.fseidAddress, [33])] true,
+  restoringWrites 4 "upf" .heartbeat [.justRestarted] [(.ownStartTime, [37])] [(.startTime, [37])] true,
+  restoringWrites 5 "smf" .heartbeat [.smfOfSetRestarted, .setProceduresUsed] [(.startTimeBefore, [37])] [(.startTime, [37])] true,
+  restoringWrites 6 "smf" .setDeletion [.partialFailureFound, .peerKnownToSupport] [(.failedCsids, [43, 1043])] [(.csids, [43, 1043])] true,
+  restoringWrites 7 "smf" .fqCsid [.partialFailureSupported, .givingFqCsid] [(.otherNodeIdentifiers, [5049])] [(.nodeIdentifier, [47])] true,
+  restoringWrites 8 "smf" .groupId [.belongsToSmfSet, .allocatingGroupId] [(.otherGroupIds, [5053])] [(.groupIdValue, [51])] true
+]
+
+def n4RestorationSubject4 : Subject where
+  title := "23.527: restoration over N4 (4)"
+  members := [⟨restorationAnswerHasTheOldAddress.watch⟩, ⟨newSmfGivesItsAddress.watch⟩, ⟨heartbeatHasTheOwnStartTime.watch⟩, ⟨heartbeatOfASetKeepsItsTime.watch⟩, ⟨setDeletionNamesEveryCsid.watch⟩, ⟨csidNodeIdentifierIsUnique.watch⟩, ⟨allocatedGroupIdIsUnique.watch⟩]
+  scenario := n4RestorationCourse4
   together := Or.inr (by decide +kernel)
 
 end FiveG.UserPlane

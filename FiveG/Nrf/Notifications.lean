@@ -167,7 +167,7 @@ def isOccasion (x : NrfDecided .notifies) : Bool := !isNoOccasion x && [.newlyRe
 
 /-- The NRF notifies its subscribers when an NF instance registers or deregisters, when the attributes that they monitor change, when its status changes, to SUSPENDED for a missing heart-beat too, and when it begins or ceases to match the condition of their subscription, or to be accessible to them because its authorization attributes changed. -/
 abbrev changesAreNotified : Rule (NrfDecided .notifies) where
-  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "D"⟩, ⟨"29.510", "6.1.5.2.1"⟩]
+  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "D"⟩, ⟨"29.510", "6.1.5.2.1"⟩, ⟨"23.527", "6.2.2"⟩, ⟨"23.527", "6.2.3"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.byNrf = true ∧ isOccasion x = true

@@ -288,4 +288,49 @@ abbrev scpMayKnowMoreOfTheConsumer : Rule (Conduct RestoringDeed RestoringCase [
   broken_ok := by decide +kernel
 def scpMayKnowMoreOfTheConsumer.watch : Watch scpMayKnowMoreOfTheConsumer where read := restoringConducts [.givesMoreConsumerFactors]
 
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def requestsReachTheNewInstance.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.movedRequest, [.noBindingAvailable, .anotherInstanceTaken], [], [.copies .recipient .newInstanceAddress])]
+/-- After the selection of another instance, the request, notification or callback has the address of this one. -/
+abbrev requestsReachTheNewInstance : Rule (Writing RestoringMessage RestoringItem RestoringCase [.movedRequest]) where
+  sources := [⟨"23.527", "6.5.3"⟩, ⟨"23.527", "6.6.3"⟩]
+  strength := .must
+  actors := ["NF service consumer", "NF service producer", "SCP"]
+  applies x := x.called requestsReachTheNewInstance.table = true ∧ x.sent = true
+  demands x := x.fits requestsReachTheNewInstance.table = true
+  respected := ⟨.movedRequest, [.noBindingAvailable, .anotherInstanceTaken], [(.newInstanceAddress, [11])], [(.recipient, [11])], true⟩
+  broken := ⟨.movedRequest, [.noBindingAvailable, .anotherInstanceTaken], [(.newInstanceAddress, [11])], [(.recipient, [12])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def requestsReachTheNewInstance.watch : Watch requestsReachTheNewInstance where read := restoringWritings [.movedRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def notificationUriHasTheNewPrefix.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.notificationUri, [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix], [.newInstanceLacksPrefix], [.copies .uriPrefix .newPrefix]), (.notificationUri, [.noBindingAvailable, .sendingToNewConsumer, .newInstanceLacksPrefix], [.newInstanceHasPrefix], [.lacks .uriPrefix])]
+/-- The notification URI for another consumer service instance has the callback URI prefix of this one, and none if it has none. -/
+abbrev notificationUriHasTheNewPrefix : Rule (Writing RestoringMessage RestoringItem RestoringCase [.notificationUri]) where
+  sources := [⟨"23.527", "6.6.3"⟩]
+  strength := .must
+  actors := ["NF service producer", "SCP"]
+  applies x := x.called notificationUriHasTheNewPrefix.table = true ∧ x.sent = true
+  demands x := x.fits notificationUriHasTheNewPrefix.table = true
+  respected := ⟨.notificationUri, [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix], [(.newPrefix, [125])], [(.uriPrefix, [125])], true⟩
+  broken := ⟨.notificationUri, [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix], [(.newPrefix, [125])], [(.uriPrefix, [126])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def notificationUriHasTheNewPrefix.watch : Watch notificationUriHasTheNewPrefix where read := restoringWritings [.notificationUri]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def knownScpIsNamed.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.betweenScps, [.indirectBetweenPlmns, .reselectionDelegated, .targetScpKnown], [], [.copies .targetScp .knownTargetScp])]
+/-- The address of the SCP of the target PLMN in the forwarded request is the one that the source PLMN has. -/
+abbrev knownScpIsNamed : Rule (Writing RestoringMessage RestoringItem RestoringCase [.betweenScps]) where
+  sources := [⟨"23.527", "6.5.1"⟩, ⟨"23.527", "6.6.1"⟩]
+  strength := .must
+  actors := ["SCP"]
+  applies x := x.called knownScpIsNamed.table = true ∧ x.sent = true
+  demands x := x.fits knownScpIsNamed.table = true
+  respected := ⟨.betweenScps, [.indirectBetweenPlmns, .reselectionDelegated, .targetScpKnown], [(.knownTargetScp, [129])], [(.targetScp, [129])], true⟩
+  broken := ⟨.betweenScps, [.indirectBetweenPlmns, .reselectionDelegated, .targetScpKnown], [(.knownTargetScp, [129])], [(.targetScp, [130])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def knownScpIsNamed.watch : Watch knownScpIsNamed where read := restoringWritings [.betweenScps]
+
 end FiveG.UserPlane

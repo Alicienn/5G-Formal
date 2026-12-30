@@ -64,8 +64,8 @@ abbrev suspendedPeerMayBeCleanedUp : Rule (Conduct RestoringDeed RestoringCase [
 def suspendedPeerMayBeCleanedUp.watch : Watch suspendedPeerMayBeCleanedUp where read := restoringConducts [.cleansUpAfterFailure]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def reachablePeerIsNotCleanedUp.table : List (Line RestoringDeed RestoringCase) := [(.cleansUpAfterFailure, [.peerReportedSuspended, .canReachPeer], [.cannotReachPeer])]
-/-- It does not for this reason while it can still communicate with the peer. -/
+def reachablePeerIsNotCleanedUp.table : List (Line RestoringDeed RestoringCase) := [(.cleansUpAfterFailure, [.peerReportedSuspended, .canReachPeer], [.cannotReachPeer]), (.cleansUpAfterFailure, [.peerServiceReportedSuspended, .canReachPeer], [.cannotReachPeer])]
+/-- It does not for this reason while it can still communicate with the peer, or with the service that is suspended. -/
 abbrev reachablePeerIsNotCleanedUp : Rule (Conduct RestoringDeed RestoringCase [.cleansUpAfterFailure]) where
   sources := [⟨"23.527", "6.2.2"⟩]
   strength := .must
@@ -154,9 +154,9 @@ abbrev producerMayGiveItsStamp : Rule (Conduct RestoringDeed RestoringCase [.put
 def producerMayGiveItsStamp.watch : Watch producerMayGiveItsStamp where read := restoringConducts [.putsStampInBinding, .givesLastStamp, .startsCleanUpByStamp]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def consumerIdentifiesItself.table : List (Line RestoringDeed RestoringCase) := [(.givesConsumerIdAndStamp, [.consumerDetectionUsed, .creatingAResource], []), (.givesConsumerIdAndStamp, [.consumerDetectionUsed, .consumerRestarted], []), (.hasUniqueConsumerId, [.consumerDetectionUsed], []), (.putsStampInCallbackBinding, [.consumerDetectionUsed, .consumerRestarted, .callbackBindingGiven], [])]
-/-- A consumer that implements the detection gives a globally unique Consumer Id and its last recovery timestamp when it asks to create a resource, and in its requests after a restart. After a restart, its Binding Indication for callbacks has the new timestamp. -/
-abbrev consumerIdentifiesItself : Rule (Conduct RestoringDeed RestoringCase [.givesConsumerIdAndStamp, .hasUniqueConsumerId, .putsStampInCallbackBinding]) where
+def consumerIdentifiesItself.table : List (Line RestoringDeed RestoringCase) := [(.givesConsumerIdAndStamp, [.consumerDetectionUsed, .creatingAResource], []), (.givesConsumerIdAndStamp, [.consumerDetectionUsed, .consumerRestarted], []), (.putsStampInCallbackBinding, [.consumerDetectionUsed, .consumerRestarted, .callbackBindingGiven], [])]
+/-- A consumer that implements the detection gives a Consumer Id and its last recovery timestamp when it asks to create a resource, and in its requests after a restart. After a restart, its Binding Indication for callbacks has the new timestamp. -/
+abbrev consumerIdentifiesItself : Rule (Conduct RestoringDeed RestoringCase [.givesConsumerIdAndStamp, .putsStampInCallbackBinding]) where
   sources := [⟨"23.527", "6.4.2"⟩]
   strength := .must
   actors := ["NF service consumer"]
@@ -166,7 +166,7 @@ abbrev consumerIdentifiesItself : Rule (Conduct RestoringDeed RestoringCase [.gi
   broken := ⟨.givesConsumerIdAndStamp, [.consumerDetectionUsed, .creatingAResource], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def consumerIdentifiesItself.watch : Watch consumerIdentifiesItself where read := restoringConducts [.givesConsumerIdAndStamp, .hasUniqueConsumerId, .putsStampInCallbackBinding]
+def consumerIdentifiesItself.watch : Watch consumerIdentifiesItself where read := restoringConducts [.givesConsumerIdAndStamp, .putsStampInCallbackBinding]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def consumerIdDoesNotChange.table : List (Line RestoringDeed RestoringCase) := [(.changesConsumerId, [.consumerDetectionUsed], [])]
@@ -227,5 +227,140 @@ abbrev consumerRestartMayBeSeen : Rule (Conduct RestoringDeed RestoringCase [.co
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def consumerRestartMayBeSeen.watch : Watch consumerRestartMayBeSeen where read := restoringConducts [.comparesStamps, .takesConsumerContextsAsLost, .usesOtherServiceBinding]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def suspendedServiceIsCleanedUp.table : List (Line RestoringDeed RestoringCase) := [(.cleansUpAfterFailure, [.peerServiceReportedSuspended, .cannotReachPeer], [])]
+/-- An NF that cannot communicate with a service of a peer that is suspended starts its restoration or clean-up. -/
+abbrev suspendedServiceIsCleanedUp : Rule (Conduct RestoringDeed RestoringCase [.cleansUpAfterFailure]) where
+  sources := [⟨"23.527", "6.2.2"⟩]
+  strength := .must
+  actors := ["NF"]
+  applies x := x.called suspendedServiceIsCleanedUp.table = true
+  demands x := x.done = true
+  respected := ⟨.cleansUpAfterFailure, [.peerServiceReportedSuspended, .cannotReachPeer], true⟩
+  broken := ⟨.cleansUpAfterFailure, [.peerServiceReportedSuspended, .cannotReachPeer], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def suspendedServiceIsCleanedUp.watch : Watch suspendedServiceIsCleanedUp where read := restoringConducts [.cleansUpAfterFailure]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def lossLeadsToRestoration.table : List (Line RestoringDeed RestoringCase) := [(.startsRestorationForLoss, [.takenAsLost], [])]
+/-- An NF that considers its contexts in a peer that restarted as lost then starts its restoration or clean-up. -/
+abbrev lossLeadsToRestoration : Rule (Conduct RestoringDeed RestoringCase [.startsRestorationForLoss]) where
+  sources := [⟨"23.527", "6.2.3"⟩, ⟨"23.527", "6.4.2"⟩]
+  strength := .must
+  actors := ["NF", "NF service producer"]
+  applies x := x.called lossLeadsToRestoration.table = true
+  demands x := x.done = true
+  respected := ⟨.startsRestorationForLoss, [.takenAsLost], true⟩
+  broken := ⟨.startsRestorationForLoss, [.takenAsLost], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def lossLeadsToRestoration.watch : Watch lossLeadsToRestoration where read := restoringConducts [.startsRestorationForLoss]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def failedServiceIsSetSuspended.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.suspensionUpdate, [.ownServiceFailed], [], [.copies .suspendedOne .failedOne])]
+/-- When a service of an NF fails and the NF still works, the NF, or the OA&M for it, sets the status of this service to SUSPENDED in the NRF. -/
+abbrev failedServiceIsSetSuspended : Rule (Writing RestoringMessage RestoringItem RestoringCase [.suspensionUpdate]) where
+  sources := [⟨"23.527", "6.2.2"⟩]
+  strength := .must
+  actors := ["NF", "OA&M"]
+  applies x := x.called failedServiceIsSetSuspended.table = true
+  demands x := x.sent = true ∧ x.fits failedServiceIsSetSuspended.table = true
+  respected := ⟨.suspensionUpdate, [.ownServiceFailed], [(.failedOne, [89])], [(.suspendedOne, [89])], true⟩
+  broken := ⟨.suspensionUpdate, [.ownServiceFailed], [(.failedOne, [89])], [(.suspendedOne, [90])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def failedServiceIsSetSuspended.watch : Watch failedServiceIsSetSuspended where read := restoringWritings [.suspensionUpdate]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def recoveryTimeIsUpdated.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.recoveryUpdate, [.restartLostContexts], [], [.copies .recoveryTime .restartTime]), (.recoveryUpdate, [.entityRestarted, .entityTimeRegistered], [], [.copies .entityRecoveryTime .entityRestartTime])]
+/-- When a restart lost contexts, the NF, or the OA&M for it, updates the recoveryTime of the NF or of the service in the NRF. When the whole set or instance restarted, it is the time registered for this one. -/
+abbrev recoveryTimeIsUpdated : Rule (Writing RestoringMessage RestoringItem RestoringCase [.recoveryUpdate]) where
+  sources := [⟨"23.527", "6.2.3"⟩]
+  strength := .must
+  actors := ["NF", "OA&M"]
+  applies x := x.called recoveryTimeIsUpdated.table = true
+  demands x := x.sent = true ∧ x.fits recoveryTimeIsUpdated.table = true
+  respected := ⟨.recoveryUpdate, [.restartLostContexts], [(.restartTime, [93])], [(.recoveryTime, [93])], true⟩
+  broken := ⟨.recoveryUpdate, [.restartLostContexts], [(.restartTime, [93])], [(.recoveryTime, [94])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def recoveryTimeIsUpdated.watch : Watch recoveryTimeIsUpdated where read := restoringWritings [.recoveryUpdate]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def subscribersLearnOfTheFailure.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.statusNotice, [.subscribedPeerSuspended], [], [.copies .suspendedOne .failedOne]), (.recoveryNotice, [.subscribedTimeUpdated], [], [.copies .recoveryTime .updatedTime])]
+/-- The NRF tells the subscribers to the profile which NF or service is suspended, and the recoveryTime that was updated. -/
+abbrev subscribersLearnOfTheFailure : Rule (Writing RestoringMessage RestoringItem RestoringCase [.statusNotice, .recoveryNotice]) where
+  sources := [⟨"23.527", "6.2.2"⟩, ⟨"23.527", "6.2.3"⟩]
+  strength := .must
+  actors := ["NRF"]
+  applies x := x.called subscribersLearnOfTheFailure.table = true
+  demands x := x.sent = true ∧ x.fits subscribersLearnOfTheFailure.table = true
+  respected := ⟨.statusNotice, [.subscribedPeerSuspended], [(.failedOne, [89])], [(.suspendedOne, [89])], true⟩
+  broken := ⟨.statusNotice, [.subscribedPeerSuspended], [(.failedOne, [89])], [(.suspendedOne, [90])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def subscribersLearnOfTheFailure.watch : Watch subscribersLearnOfTheFailure where read := restoringWritings [.statusNotice, .recoveryNotice]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def producerNamesItsInstance.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.creationAnswer, [.producerDetectionUsed, .creationAccepted], [], [.copies .serviceInstanceId .ownInstanceId])]
+/-- The response to the creation of a resource has the ID of the service instance of the producer. -/
+abbrev producerNamesItsInstance : Rule (Writing RestoringMessage RestoringItem RestoringCase [.creationAnswer]) where
+  sources := [⟨"23.527", "6.3.2"⟩]
+  strength := .must
+  actors := ["NF service producer"]
+  applies x := x.called producerNamesItsInstance.table = true
+  demands x := x.sent = true ∧ x.fits producerNamesItsInstance.table = true
+  respected := ⟨.creationAnswer, [.producerDetectionUsed, .creationAccepted], [(.ownInstanceId, [103])], [(.serviceInstanceId, [103])], true⟩
+  broken := ⟨.creationAnswer, [.producerDetectionUsed, .creationAccepted], [(.ownInstanceId, [103])], [(.serviceInstanceId, [104])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def producerNamesItsInstance.watch : Watch producerNamesItsInstance where read := restoringWritings [.creationAnswer]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def consumerRecordsTheProducer.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.producerBinding, [.producerDetectionUsed, .creationAccepted, .noBindingReceived], [.stampReceivedWithBinding], [.copies .boundTo .instanceReceived]), (.producerBinding, [.producerDetectionUsed, .creationAccepted, .stampReceivedWithBinding], [.noBindingReceived], [.copies .boundTo .bindingEntity, .copies .recoveryTime .timeReceived])]
+/-- The consumer associates the resource with the service instance received if there is no Binding Indication, and with the binding entity and the recovery timestamp received otherwise. -/
+abbrev consumerRecordsTheProducer : Rule (Writing RestoringMessage RestoringItem RestoringCase [.producerBinding]) where
+  sources := [⟨"23.527", "6.3.2"⟩]
+  strength := .must
+  actors := ["NF service consumer"]
+  applies x := x.called consumerRecordsTheProducer.table = true
+  demands x := x.sent = true ∧ x.fits consumerRecordsTheProducer.table = true
+  respected := ⟨.producerBinding, [.producerDetectionUsed, .creationAccepted, .noBindingReceived], [(.instanceReceived, [107])], [(.boundTo, [107])], true⟩
+  broken := ⟨.producerBinding, [.producerDetectionUsed, .creationAccepted, .noBindingReceived], [(.instanceReceived, [107])], [(.boundTo, [108])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def consumerRecordsTheProducer.watch : Watch consumerRecordsTheProducer where read := restoringWritings [.producerBinding]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def consumerGivesItsOwnId.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.creationRequest, [.consumerDetectionUsed, .creatingAResource], [], [.copies .consumerId .ownConsumerId, .avoids .consumerId .otherConsumerIds, .copies .recoveryTime .restartTime]), (.restartedRequest, [.consumerDetectionUsed, .consumerRestarted], [], [.copies .consumerId .ownConsumerId, .avoids .consumerId .otherConsumerIds, .copies .recoveryTime .restartTime])]
+/-- The requests of the consumer have the Consumer Id that it uses for the service, before and after a restart, which no other consumer has, and the time of its last restart. -/
+abbrev consumerGivesItsOwnId : Rule (Writing RestoringMessage RestoringItem RestoringCase [.creationRequest, .restartedRequest]) where
+  sources := [⟨"23.527", "6.4.2"⟩]
+  strength := .must
+  actors := ["NF service consumer"]
+  applies x := x.called consumerGivesItsOwnId.table = true ∧ x.sent = true
+  demands x := x.fits consumerGivesItsOwnId.table = true
+  respected := ⟨.creationRequest, [.consumerDetectionUsed, .creatingAResource], [(.ownConsumerId, [115]), (.restartTime, [93]), (.otherConsumerIds, [5119])], [(.consumerId, [115]), (.recoveryTime, [93])], true⟩
+  broken := ⟨.creationRequest, [.consumerDetectionUsed, .creatingAResource], [(.ownConsumerId, [115]), (.restartTime, [93]), (.otherConsumerIds, [5119])], [(.consumerId, [116]), (.recoveryTime, [93])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def consumerGivesItsOwnId.watch : Watch consumerGivesItsOwnId where read := restoringWritings [.creationRequest, .restartedRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def producerRecordsTheConsumer.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.consumerBinding, [.consumerDetectionUsed, .creationAccepted, .consumerIdReceived], [], [.copies .consumerId .consumerIdGiven, .copies .recoveryTime .timeReceived]), (.consumerBinding, [.consumerDetectionUsed, .newConsumerSeen, .consumerIdReceived], [], [.copies .consumerId .consumerIdGiven, .copies .recoveryTime .timeReceived])]
+/-- The producer stores the very Consumer Id and recovery timestamp received, also when another consumer took the resource over. -/
+abbrev producerRecordsTheConsumer : Rule (Writing RestoringMessage RestoringItem RestoringCase [.consumerBinding]) where
+  sources := [⟨"23.527", "6.4.2"⟩]
+  strength := .must
+  actors := ["NF service producer"]
+  applies x := x.called producerRecordsTheConsumer.table = true
+  demands x := x.sent = true ∧ x.fits producerRecordsTheConsumer.table = true
+  respected := ⟨.consumerBinding, [.consumerDetectionUsed, .creationAccepted, .consumerIdReceived], [(.consumerIdGiven, [115]), (.timeReceived, [93])], [(.consumerId, [115]), (.recoveryTime, [93])], true⟩
+  broken := ⟨.consumerBinding, [.consumerDetectionUsed, .creationAccepted, .consumerIdReceived], [(.consumerIdGiven, [115]), (.timeReceived, [93])], [(.consumerId, [116]), (.recoveryTime, [93])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def producerRecordsTheConsumer.watch : Watch producerRecordsTheConsumer where read := restoringWritings [.consumerBinding]
 
 end FiveG.UserPlane

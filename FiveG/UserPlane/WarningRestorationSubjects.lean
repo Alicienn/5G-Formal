@@ -17,12 +17,16 @@ def warningRestorationCourse1 : List Event := [
   restoringSays 10 "cbc" .namesRanInWarning [.resendingWarnings] true,
   restoringSays 11 "cbc" .actsOnRestartIndication [.restartIndicationAtCbc, .duplicateIndication] false,
   restoringSays 12 "cbc" .limitsAreaToReload [.resendingWarnings] true,
-  restoringSays 13 "cbc" .changesNumberOfBroadcasts [.resendingWarnings, .updateNeeded] true
+  restoringSays 13 "cbc" .changesNumberOfBroadcasts [.resendingWarnings, .updateNeeded] true,
+  restoringWrites 14 "ng-ran" .pwsRestart [.ranRestarted, .warningServiceOperational] [(.restartedCells, [177, 1177]), (.taisOfTheCells, [181, 1181]), (.emergencyAreasOfTheCells, [185, 1185]), (.ownRanIdentity, [173])] [(.cells, [177, 1177]), (.tais, [181, 1181]), (.emergencyAreas, [185, 1185]), (.ranIdentity, [173])] true,
+  restoringWrites 15 "ng-ran" .pwsRestart [.ranMustReload] [(.restartedCells, [177, 1177]), (.taisOfTheCells, [181, 1181]), (.emergencyAreasOfTheCells, [185, 1185]), (.ownRanIdentity, [173])] [(.cells, [177, 1177]), (.tais, [181, 1181]), (.emergencyAreas, [185, 1185]), (.ranIdentity, [173])] true,
+  restoringWrites 16 "cbc" .reloadedWarning [.resendingWarnings] [(.firstMessageIdentifier, [189]), (.firstSerialNumber, [193]), (.ranIdentityReceived, [173]), (.relevantCells, [199])] [(.messageIdentifier, [189]), (.serialNumber, [193]), (.ranIdentity, [173]), (.warningArea, [199])] true,
+  restoringWrites 17 "cbc" .reloadedWarning [.resendingWarnings] [(.firstMessageIdentifier, [189]), (.firstSerialNumber, [193]), (.ranIdentityReceived, [173]), (.relevantCells, [199])] [(.messageIdentifier, [189]), (.serialNumber, [193]), (.ranIdentity, [173]), (.warningArea, [199])] true
 ]
 
 def warningRestorationSubject1 : Subject where
   title := "23.527: warning system"
-  members := [⟨ranReportsPwsTrouble.watch⟩, ⟨pwsRestartShouldGoTwice.watch⟩, ⟨pwsRestartReachesEveryCbc.watch⟩, ⟨cbcReloadsWarnings.watch⟩, ⟨cbcIgnoresDuplicates.watch⟩, ⟨reloadShouldNameTheCells.watch⟩, ⟨reloadMayChangeTheNumber.watch⟩]
+  members := [⟨ranReportsPwsTrouble.watch⟩, ⟨pwsRestartShouldGoTwice.watch⟩, ⟨pwsRestartReachesEveryCbc.watch⟩, ⟨cbcReloadsWarnings.watch⟩, ⟨cbcIgnoresDuplicates.watch⟩, ⟨reloadShouldNameTheCells.watch⟩, ⟨reloadMayChangeTheNumber.watch⟩, ⟨pwsRestartDescribesTheCells.watch⟩, ⟨reloadedWarningIsTheSame.watch⟩, ⟨warningAreaIsTheReloadedCells.watch⟩]
   scenario := warningRestorationCourse1
   together := Or.inr (by decide +kernel)
 

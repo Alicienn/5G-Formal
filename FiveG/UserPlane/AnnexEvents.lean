@@ -1,8 +1,8 @@
-import FiveG.UserPlane.Conduct
+import FiveG.UserPlane.Writing
 
 /-! The selection of the CP and UP functions in EPC (29.244 annex B), PFCP over N16a for an I-SMF that offloads traffic (29.244 annex D), and the data link layer of 38.414.
 
-Every act of this vocabulary is told with `annexSays`; it changes no state, and is judged only on what it says itself (`Conduct.lean`). -/
+Every act of this vocabulary is told with `annexSays`; it changes no state, and is judged only on what it says itself (`Conduct.lean`). The values that a node writes are told with `annexWrites` (`Writing.lean`). -/
 namespace FiveG.UserPlane
 open FiveG.Gtpu (Packs)
 
@@ -49,18 +49,11 @@ open FiveG.Gtpu (Packs)
 * `exchangesOffloadRules`: the N4 information over N16a has the rules for the traffic offloaded by PSA2
 * `exchangesOtherRules`: the N4 information over N16a has rules for the traffic that goes by PSA1
 * `makesPsa1Rules`: the I-SMF makes by itself the N4 rules for the traffic between the AN and PSA1, and sends them to the UL CL with those that come from the SMF
-* `keepsIdsApart`: the PDR, FAR, URR and QER IDs of the I-SMF differ from those of the SMF
-* `keepsPrecedencesApart`: the Precedence values of the I-SMF differ from those of the SMF
 * `sendsNodeMessage`: the node sends a PFCP node related message over N16a
 * `givesLoadOrOverload`: the node gives PFCP load or overload control information over N16a
 * `forwardsDataOverN16a`: the node uses the data forwarding procedures of 29.244 5.3 over N16a
 * `sendsInBinaryPart`: the PFCP session related message is in a binary body part of an HTTP multipart message of Nsmf_PDUSession
 * `saysWhichUpf`: the JSON body part says whether the message is about the UL CL or about PSA2
-* `givesDnai`: the JSON body part has the DNAI IE for the message
-* `usesLowIds`: the I-SMF allocates PDR, FAR, URR and QER IDs of at most 255
-* `usesLowPriority`: the I-SMF sets Precedence values of at least 65536
-* `usesHighIds`: the SMF allocates PDR, FAR, URR and QER IDs from 256 on
-* `usesHighPriority`: the SMF sets Precedence values of at most 65535
 * `establishesWithNewUpfs`: the I-SMF establishes PFCP sessions with the new UPFs that it selected, the UL CL, PSA2 or both
 * `ulClUplinkRules`: the I-SMF creates in the UL CL at least a UL PDR for the traffic from the AN and a UL FAR that forwards it to PSA1
 * `ulClDownlinkRules`: the I-SMF creates in the UL CL a DL PDR for the traffic from PSA1 and a DL FAR that forwards it to the AN
@@ -75,10 +68,6 @@ open FiveG.Gtpu (Packs)
 * `givesDownlinkFar`: the request has one DL FAR that forwards or drops the traffic, with the Destination Interface Access
 * `givesQersAndUrrs`: the request has the QERs and URRs that apply
 * `namesAnchorInFar`: the UL FAR for the UL CL has the Data Network Access Identifier of the local anchor to which the traffic goes
-* `givesTunnelInUplinkEndpoint`: the Create Traffic Endpoint IE for the uplink has a Network Instance or a Local F-TEID
-* `givesTunnelInDownlinkEndpoint`: the Create Traffic Endpoint IE for the downlink has a Network Instance or a Local F-TEID
-* `givesHeaderRemoval`: a UL PDR has the Outer Header Removal IE
-* `givesHeaderCreation`: the DL FAR has the Outer Header Creation IE
 * `mapsEndpoints`: the I-SMF maps the traffic endpoints that the SMF asks for to those that it created in the UL CL and in PSA2
 * `updatesAnchorEndpoint`: the I-SMF updates the downlink traffic endpoint in PSA2
 * `addsHeaderRemoval`: the I-SMF adds the Outer Header Removal IE to the UL PDR of the UL CL
@@ -89,7 +78,6 @@ open FiveG.Gtpu (Packs)
 * `overwritesApplyAction`: the I-SMF overwrites the Apply Action of the DL FAR of the SMF by the state of the user plane connection of the PDU session
 * `answersForBothUpfs`: the I-SMF returns two PFCP Session Establishment Responses, for the UL CL and for PSA2
 * `passesNodeIdAndSeid`: the I-SMF sets the Node ID and the UP F-SEID of the responses to those that the UL CL and PSA2 gave
-* `givesCreatedItems`: a response has a Created PDR or a Created Traffic Endpoint
 * `deletesForBothUpfs`: the SMF sends the I-SMF two PFCP Session Deletion Requests, for the UL CL and for the local anchor
 * `answersDeletions`: the I-SMF returns a PFCP Session Deletion Response for each, with the usage reports if there are any
 * `establishesForNewDnai`: the SMF sends the I-SMF a PFCP Session Establishment Request for the new DNAI
@@ -118,10 +106,7 @@ open FiveG.Gtpu (Packs)
 * `answersForAllUpfs`: the I-SMF returns two PFCP Session Establishment Responses and two PFCP Session Deletion Responses
 * `givesForwardingPdr`: the request for the new UL CL has UL PDRs for the traffic that goes to the old UL CL, with the Source Interface Access, the uplink Traffic Endpoint, any other detection information needed, and the IDs that apply
 * `givesForwardingFar`: the request for the new UL CL has one UL FAR that forwards this traffic to the old UL CL, with the Destination Interface Core
-* `ranksForwardingFirst`: these UL PDRs have a higher precedence than the UL PDR for the traffic offloaded to PSA2
 * `givesForwardingInUpdate`: the Update Request says that an N9 forwarding tunnel is required, and has the Rule IDs of these UL PDRs and the timer that detects the end of the activity on the tunnel
-* `removesHeaderInForwarding`: a UL PDR of the SMF for the traffic that goes to the old UL CL has the Outer Header Removal IE
-* `createsHeaderInForwarding`: the UL FAR of the SMF for the traffic that goes to the old UL CL has the Outer Header Creation IE
 * `addsRemovalToForwarding`: the I-SMF adds the Outer Header Removal IE to these UL PDRs for the new UL CL
 * `pointsForwardingToOldTunnel`: the I-SMF adds to this UL FAR for the new UL CL an Outer Header Creation IE with the old N3 UL F-TEID of the old UL CL
 * `receivesForwardedDownlink`: the I-SMF gives the new UL CL a DL PDR for the traffic from the old one and a DL FAR that forwards it to the NG-RAN
@@ -143,6 +128,9 @@ open FiveG.Gtpu (Packs)
 * `releasesForwardingRules`: the target I-SMF releases in the new UL CL the UL PDRs for the traffic to the old one and the DL PDRs for the traffic from it
 * `deletesAtTheSource`: the SMF sends the source I-SMF a PFCP Session Deletion Request for the old DNAI and one for the old UL CL
 * `removesOldSessions`: the source I-SMF removes the PFCP sessions in the old UL CL and the old anchor
+* `indicatesInsertion`: the I-SMF tells the SMF that it inserted a UL CL and PSA
+* `indicatesBothChanged`: the I-SMF tells the SMF of a change of the UL CL and PSA
+* `indicatesRemoval`: the I-SMF tells the SMF that it removes the old UL CL and PSA
 From: 29.244 B.1, 29.244 B.2, 29.244 D.1, 29.244 D.2, 38.414 4 -/
 inductive AnnexDeed where
   | usesDataLinkProtocol
@@ -187,18 +175,11 @@ inductive AnnexDeed where
   | exchangesOffloadRules
   | exchangesOtherRules
   | makesPsa1Rules
-  | keepsIdsApart
-  | keepsPrecedencesApart
   | sendsNodeMessage
   | givesLoadOrOverload
   | forwardsDataOverN16a
   | sendsInBinaryPart
   | saysWhichUpf
-  | givesDnai
-  | usesLowIds
-  | usesLowPriority
-  | usesHighIds
-  | usesHighPriority
   | establishesWithNewUpfs
   | ulClUplinkRules
   | ulClDownlinkRules
@@ -213,10 +194,6 @@ inductive AnnexDeed where
   | givesDownlinkFar
   | givesQersAndUrrs
   | namesAnchorInFar
-  | givesTunnelInUplinkEndpoint
-  | givesTunnelInDownlinkEndpoint
-  | givesHeaderRemoval
-  | givesHeaderCreation
   | mapsEndpoints
   | updatesAnchorEndpoint
   | addsHeaderRemoval
@@ -227,7 +204,6 @@ inductive AnnexDeed where
   | overwritesApplyAction
   | answersForBothUpfs
   | passesNodeIdAndSeid
-  | givesCreatedItems
   | deletesForBothUpfs
   | answersDeletions
   | establishesForNewDnai
@@ -256,10 +232,7 @@ inductive AnnexDeed where
   | answersForAllUpfs
   | givesForwardingPdr
   | givesForwardingFar
-  | ranksForwardingFirst
   | givesForwardingInUpdate
-  | removesHeaderInForwarding
-  | createsHeaderInForwarding
   | addsRemovalToForwarding
   | pointsForwardingToOldTunnel
   | receivesForwardedDownlink
@@ -281,9 +254,12 @@ inductive AnnexDeed where
   | releasesForwardingRules
   | deletesAtTheSource
   | removesOldSessions
+  | indicatesInsertion
+  | indicatesBothChanged
+  | indicatesRemoval
 deriving DecidableEq
 
-def AnnexDeed.all : List AnnexDeed := [.usesDataLinkProtocol, .selectsAsWithoutSplit, .selectsSecondSgwC, .alignsServiceAreas, .meshesWithRadio, .loadCountsBothPlanes, .declaresDedicated, .provisionsCommonUsageTypes, .canSelectForNr, .combinesNrGateways, .selectsItsUpFunction, .takesOtherSgwUForOtherPdn, .canWeighSgwU, .canWeighPgwU, .listsSgwUByLocation, .listsPgwUByApn, .selectsCapableUpFunction, .selectsIncapableUpFunction, .keepsThePgwU, .selectsPgwUForAddress, .canSelectCombinedUp, .selectsBestCouple, .selectsPartsAlone, .canSelectTdfU, .supportsDnsSelection, .capacityInDns, .usesCanonicalNodeId, .fetchesSgwUFromDns, .fetchesPgwUFromDns, .triesCollocatedSgwU, .prefersCollocation, .givesSgwUNodeId, .exchangesSessionMessages, .supportsAllSessionMessages, .appliesSessionRequirements, .showsUpfLayout, .assumesTwoUpfs, .translatesForUpfs, .mergesForOneUpf, .exchangesOffloadRules, .exchangesOtherRules, .makesPsa1Rules, .keepsIdsApart, .keepsPrecedencesApart, .sendsNodeMessage, .givesLoadOrOverload, .forwardsDataOverN16a, .sendsInBinaryPart, .saysWhichUpf, .givesDnai, .usesLowIds, .usesLowPriority, .usesHighIds, .usesHighPriority, .establishesWithNewUpfs, .ulClUplinkRules, .ulClDownlinkRules, .psa2UplinkRules, .psa2DownlinkRules, .asksForBothUpfs, .givesUplinkEndpoint, .givesDownlinkEndpoint, .givesUplinkPdr, .givesDownlinkPdr, .givesUplinkFar, .givesDownlinkFar, .givesQersAndUrrs, .namesAnchorInFar, .givesTunnelInUplinkEndpoint, .givesTunnelInDownlinkEndpoint, .givesHeaderRemoval, .givesHeaderCreation, .mapsEndpoints, .updatesAnchorEndpoint, .addsHeaderRemoval, .addsHeaderCreation, .addsNetworkInstance, .addsN9Information, .findsAnchorByDnai, .overwritesApplyAction, .answersForBothUpfs, .passesNodeIdAndSeid, .givesCreatedItems, .deletesForBothUpfs, .answersDeletions, .establishesForNewDnai, .deletesForOldDnai, .modifiesUlCl, .answersEachChange, .asksForUsage, .reportsUsage, .sendsUpdatedRules, .answersModification, .deletesInUpfsFirst, .reportsInRelease, .answersInRelease, .updatesBeforeRelease, .takesSessionsAsDeleted, .reportsInUpdate, .answersInUpdate, .deletesInUpdate, .answersDeletionInUpdate, .announcesMoreReports, .sendsMoreReports, .answersMoreReports, .tellsReleaseAtTheEnd, .asksForNewUpfs, .deletesForOldUpfs, .answersForAllUpfs, .givesForwardingPdr, .givesForwardingFar, .ranksForwardingFirst, .givesForwardingInUpdate, .removesHeaderInForwarding, .createsHeaderInForwarding, .addsRemovalToForwarding, .pointsForwardingToOldTunnel, .receivesForwardedDownlink, .assignsForwardingTunnel, .turnsOldDownlink, .updatesOldUplinkPdrs, .watchesOldTunnel, .pointsForwardingToNewTunnel, .addsInstanceToForwarding, .removesForwardingAndOldUpfs, .asksTargetForContinuity, .watchesNewTunnel, .mapsTheForwardingRules, .asksSourceForTunnel, .answersWithTunnel, .reusesOldUplinkTunnel, .givesNewUplinkTunnel, .updatesForwardingFar, .releasesForwardingRules, .deletesAtTheSource, .removesOldSessions]
+def AnnexDeed.all : List AnnexDeed := [.usesDataLinkProtocol, .selectsAsWithoutSplit, .selectsSecondSgwC, .alignsServiceAreas, .meshesWithRadio, .loadCountsBothPlanes, .declaresDedicated, .provisionsCommonUsageTypes, .canSelectForNr, .combinesNrGateways, .selectsItsUpFunction, .takesOtherSgwUForOtherPdn, .canWeighSgwU, .canWeighPgwU, .listsSgwUByLocation, .listsPgwUByApn, .selectsCapableUpFunction, .selectsIncapableUpFunction, .keepsThePgwU, .selectsPgwUForAddress, .canSelectCombinedUp, .selectsBestCouple, .selectsPartsAlone, .canSelectTdfU, .supportsDnsSelection, .capacityInDns, .usesCanonicalNodeId, .fetchesSgwUFromDns, .fetchesPgwUFromDns, .triesCollocatedSgwU, .prefersCollocation, .givesSgwUNodeId, .exchangesSessionMessages, .supportsAllSessionMessages, .appliesSessionRequirements, .showsUpfLayout, .assumesTwoUpfs, .translatesForUpfs, .mergesForOneUpf, .exchangesOffloadRules, .exchangesOtherRules, .makesPsa1Rules, .sendsNodeMessage, .givesLoadOrOverload, .forwardsDataOverN16a, .sendsInBinaryPart, .saysWhichUpf, .establishesWithNewUpfs, .ulClUplinkRules, .ulClDownlinkRules, .psa2UplinkRules, .psa2DownlinkRules, .asksForBothUpfs, .givesUplinkEndpoint, .givesDownlinkEndpoint, .givesUplinkPdr, .givesDownlinkPdr, .givesUplinkFar, .givesDownlinkFar, .givesQersAndUrrs, .namesAnchorInFar, .mapsEndpoints, .updatesAnchorEndpoint, .addsHeaderRemoval, .addsHeaderCreation, .addsNetworkInstance, .addsN9Information, .findsAnchorByDnai, .overwritesApplyAction, .answersForBothUpfs, .passesNodeIdAndSeid, .deletesForBothUpfs, .answersDeletions, .establishesForNewDnai, .deletesForOldDnai, .modifiesUlCl, .answersEachChange, .asksForUsage, .reportsUsage, .sendsUpdatedRules, .answersModification, .deletesInUpfsFirst, .reportsInRelease, .answersInRelease, .updatesBeforeRelease, .takesSessionsAsDeleted, .reportsInUpdate, .answersInUpdate, .deletesInUpdate, .answersDeletionInUpdate, .announcesMoreReports, .sendsMoreReports, .answersMoreReports, .tellsReleaseAtTheEnd, .asksForNewUpfs, .deletesForOldUpfs, .answersForAllUpfs, .givesForwardingPdr, .givesForwardingFar, .givesForwardingInUpdate, .addsRemovalToForwarding, .pointsForwardingToOldTunnel, .receivesForwardedDownlink, .assignsForwardingTunnel, .turnsOldDownlink, .updatesOldUplinkPdrs, .watchesOldTunnel, .pointsForwardingToNewTunnel, .addsInstanceToForwarding, .removesForwardingAndOldUpfs, .asksTargetForContinuity, .watchesNewTunnel, .mapsTheForwardingRules, .asksSourceForTunnel, .answersWithTunnel, .reusesOldUplinkTunnel, .givesNewUplinkTunnel, .updatesForwardingFar, .releasesForwardingRules, .deletesAtTheSource, .removesOldSessions, .indicatesInsertion, .indicatesBothChanged, .indicatesRemoval]
 instance : Packs AnnexDeed := packsInTwo AnnexDeed.all .usesDataLinkProtocol
 
 /-- What holds when a node acts, in the annexes B and D of 29.244 and in 38.414 4. The UL CL stands for the uplink classifier or the branching point, PSA2 for the local PDU session anchor.
@@ -365,6 +341,11 @@ instance : Packs AnnexDeed := packsInTwo AnnexDeed.all .usesDataLinkProtocol
 * `sourceAnswered`: the target I-SMF received the answer of the source I-SMF
 * `inactivityOfNew`: the new UL CL reported that the N9 forwarding tunnel is inactive
 * `removalBySourceIndicated`: the source I-SMF told the SMF that it removes the old UL CL and PSA
+* `newUpfsReady`: the PFCP sessions with the UL CL and PSA2 that the I-SMF adds to the PDU session are established
+* `replacementReady`: the I-SMF established the PFCP sessions with a new UL CL and PSA in the place of others that it controls
+* `oneLacksN9fsc`: the I-SMF or the SMF does not support N9FSC
+* `targetReady`: the target I-SMF established the PFCP sessions with the new UL CL and PSA
+* `inactivityOfOld`: the old UL CL reported that the N9 forwarding tunnel is inactive
 From: 29.244 B.1, 29.244 B.2, 29.244 D.1, 29.244 D.2, 38.414 4 -/
 inductive AnnexCase where
   | meetsUpperLayer
@@ -445,10 +426,156 @@ inductive AnnexCase where
   | sourceAnswered
   | inactivityOfNew
   | removalBySourceIndicated
+  | newUpfsReady
+  | replacementReady
+  | oneLacksN9fsc
+  | targetReady
+  | inactivityOfOld
 deriving DecidableEq
 
-def AnnexCase.all : List AnnexCase := [.meetsUpperLayer, .failsUpperLayer, .selectingGatewayC, .userHasSgwC, .reportingGatewayLoad, .cpIsDedicated, .allItsUpAreDedicated, .selectingSgwU, .selectingPgwU, .selectingUp, .locationRequired, .candidateLacksCapability, .pgwUForTheApn, .addressRequested, .noAddressRequested, .combinedCp, .dnsUsed, .notRoamingOrLbo, .pgwUSelectedBefore, .nearNodePreferred, .sessionOffloaded, .oneUpfForBoth, .pfcpMessageOverN16a, .aboutPsa2, .aboutUlCl, .allocatingIds, .settingPrecedence, .selectsNewUpfs, .ulClEstablished, .psa2Established, .insertionIndicated, .requestForUlCl, .requestForPsa2, .rulesApply, .severalAnchors, .oneAnchor, .instructionsReceived, .endpointNeedsUpdate, .networkInstanceNeeded, .separateUpfs, .removalIndicated, .deletionsReceived, .offloadChangeIndicated, .ulClChangeNeeded, .changeRequestsReceived, .usageAsked, .modificationReceived, .releaseByRequest, .usageToReport, .moreUsageToReport, .releaseRequestReceived, .reportsInTheRequest, .releaseByUpdate, .updateRequestReceived, .releaseTriggeredBySmf, .releaseUpdateReceived, .moreReportsAnnounced, .moreReportsReceived, .lastReportReceived, .oneISmf, .twoISmfs, .changeOfBothIndicated, .insertionOfNewIndicated, .targetInsertionIndicated, .continuityRequired, .continuityNotRequired, .bothSupportN9fsc, .sameDetection, .allFourRequestsReceived, .forwardingRulesReceived, .oldTunnelReusable, .oldUlClAssignsTunnel, .removalOfOldIndicated, .oldRemovalReceived, .continuityAskedOfSource, .sourceAnswered, .inactivityOfNew, .removalBySourceIndicated]
+def AnnexCase.all : List AnnexCase := [.meetsUpperLayer, .failsUpperLayer, .selectingGatewayC, .userHasSgwC, .reportingGatewayLoad, .cpIsDedicated, .allItsUpAreDedicated, .selectingSgwU, .selectingPgwU, .selectingUp, .locationRequired, .candidateLacksCapability, .pgwUForTheApn, .addressRequested, .noAddressRequested, .combinedCp, .dnsUsed, .notRoamingOrLbo, .pgwUSelectedBefore, .nearNodePreferred, .sessionOffloaded, .oneUpfForBoth, .pfcpMessageOverN16a, .aboutPsa2, .aboutUlCl, .allocatingIds, .settingPrecedence, .selectsNewUpfs, .ulClEstablished, .psa2Established, .insertionIndicated, .requestForUlCl, .requestForPsa2, .rulesApply, .severalAnchors, .oneAnchor, .instructionsReceived, .endpointNeedsUpdate, .networkInstanceNeeded, .separateUpfs, .removalIndicated, .deletionsReceived, .offloadChangeIndicated, .ulClChangeNeeded, .changeRequestsReceived, .usageAsked, .modificationReceived, .releaseByRequest, .usageToReport, .moreUsageToReport, .releaseRequestReceived, .reportsInTheRequest, .releaseByUpdate, .updateRequestReceived, .releaseTriggeredBySmf, .releaseUpdateReceived, .moreReportsAnnounced, .moreReportsReceived, .lastReportReceived, .oneISmf, .twoISmfs, .changeOfBothIndicated, .insertionOfNewIndicated, .targetInsertionIndicated, .continuityRequired, .continuityNotRequired, .bothSupportN9fsc, .sameDetection, .allFourRequestsReceived, .forwardingRulesReceived, .oldTunnelReusable, .oldUlClAssignsTunnel, .removalOfOldIndicated, .oldRemovalReceived, .continuityAskedOfSource, .sourceAnswered, .inactivityOfNew, .removalBySourceIndicated, .newUpfsReady, .replacementReady, .oneLacksN9fsc, .targetReady, .inactivityOfOld]
 instance : Packs AnnexCase := packsInTwo AnnexCase.all .meetsUpperLayer
+
+/-- What the SMF or an I-SMF sends, sets or chooses for the traffic that a UPF of the I-SMF offloads, when annex D of 29.244 says which values it has.
+* `idsOfISmf`: the PDR, FAR, URR and QER IDs that the I-SMF allocates
+* `idsOfSmf`: those that the SMF allocates
+* `precedenceOfISmf`: the Precedence of the PDRs that the I-SMF sets
+* `precedenceOfSmf`: the Precedence of the PDRs that the SMF sets
+* `n16aMessage`: the message that carries a PFCP session related message over N16a
+* `uplinkEndpoint`: the Create Traffic Endpoint IE of the SMF for the uplink
+* `downlinkEndpoint`: the Create Traffic Endpoint IE of the SMF for the downlink
+* `uplinkPdr`: a UL PDR of the SMF for the traffic offloaded
+* `downlinkPdr`: a DL PDR of the SMF for the traffic offloaded
+* `uplinkFar`: the UL FAR of the SMF for the traffic offloaded
+* `downlinkFar`: the DL FAR of the SMF for the traffic offloaded
+* `ulClDownlink`: the DL FAR for the traffic offloaded that the I-SMF gives the UL CL
+* `anchorChoice`: the local anchor to which the I-SMF sends the uplink traffic
+* `responseForUpf`: a PFCP Session Establishment Response of the I-SMF
+* `newAnchorRequest`: the PFCP Session Establishment Request of the SMF for the new local anchor
+* `oldAnchorDeletion`: the PFCP Session Deletion Request of the SMF for the old local anchor
+* `forwardingPdr`: a UL PDR of the SMF for the traffic that goes to the old UL CL
+* `forwardingFar`: the UL FAR of the SMF for this traffic
+* `forwardingRequest`: the Update Request of the SMF that asks for the N9 forwarding
+* `remoteAnchorTunnel`: the tunnel information that the SMF gives PSA1 for the downlink
+* `newUlClForwarding`: the UL FAR of the new UL CL for the traffic that goes to the old one
+* `oldUlClForwarding`: the DL FAR of the old UL CL for the traffic that goes to the new one
+* `oldUlClTimer`: the User Plane Inactivity Timer that the old UL CL gets for the forwarding tunnel
+* `newUlClTimer`: the one that the new UL CL gets
+* `requestToSource`: the Nsmf_PDUSession_UpdateSMContext Request of the target I-SMF to the source I-SMF
+* `forwardingRemoval`: the removal of UL PDRs from the new UL CL after the forwarding
+From: 29.244 B.1, 29.244 B.2, 29.244 D.1, 29.244 D.2, 38.414 4 -/
+inductive AnnexMessage where
+  | idsOfISmf
+  | idsOfSmf
+  | precedenceOfISmf
+  | precedenceOfSmf
+  | n16aMessage
+  | uplinkEndpoint
+  | downlinkEndpoint
+  | uplinkPdr
+  | downlinkPdr
+  | uplinkFar
+  | downlinkFar
+  | ulClDownlink
+  | anchorChoice
+  | responseForUpf
+  | newAnchorRequest
+  | oldAnchorDeletion
+  | forwardingPdr
+  | forwardingFar
+  | forwardingRequest
+  | remoteAnchorTunnel
+  | newUlClForwarding
+  | oldUlClForwarding
+  | oldUlClTimer
+  | newUlClTimer
+  | requestToSource
+  | forwardingRemoval
+deriving DecidableEq
+
+def AnnexMessage.all : List AnnexMessage := [.idsOfISmf, .idsOfSmf, .precedenceOfISmf, .precedenceOfSmf, .n16aMessage, .uplinkEndpoint, .downlinkEndpoint, .uplinkPdr, .downlinkPdr, .uplinkFar, .downlinkFar, .ulClDownlink, .anchorChoice, .responseForUpf, .newAnchorRequest, .oldAnchorDeletion, .forwardingPdr, .forwardingFar, .forwardingRequest, .remoteAnchorTunnel, .newUlClForwarding, .oldUlClForwarding, .oldUlClTimer, .newUlClTimer, .requestToSource, .forwardingRemoval]
+instance : Packs AnnexMessage := packsInTwo AnnexMessage.all .idsOfISmf
+
+/-- A value that the SMF or an I-SMF writes, or that it had to go by, in annex D of 29.244. One that ends in `Mark` is only there or not.
+* `ruleIds`: the rule IDs
+* `otherRuleIds`: the rule IDs of the other of the two, SMF or I-SMF, for the same PDU session
+* `precedence`: the Precedence value; the smaller one goes first
+* `otherPrecedences`: the Precedence values of the other of the two for the same PDU session
+* `dnaiIe`: the DNAI IE
+* `endpointId`: the Traffic Endpoint ID
+* `networkInstance`: the Network Instance IE
+* `localFteid`: the Local F-TEID IE
+* `sourceInterface`: the Source Interface: 0 Access, 1 Core
+* `destinationInterface`: the Destination Interface: 0 Access, 1 Core
+* `uplinkEndpointId`: the ID of the uplink traffic endpoint
+* `downlinkEndpointId`: the ID of the downlink traffic endpoint
+* `applyAction`: the flag set in the Apply Action, by its bit: 1 DROP, 2 FORW
+* `headerRemoval`: the Outer Header Removal IE
+* `headerCreation`: the F-TEID in the Outer Header Creation IE
+* `anchorDnai`: the DNAI of the local anchor to which the traffic is to go
+* `dnaiReceived`: the DNAI in the UL FAR of the SMF
+* `anFteid`: the F-TEID of the 5G-AN
+* `createdPdr`: the Created PDR IE
+* `createdEndpoint`: the Created Traffic Endpoint IE
+* `newDnai`: the new DNAI
+* `oldDnai`: the old DNAI
+* `offloadPrecedence`: the Precedence of the UL PDR for the traffic offloaded to PSA2
+* `forwardingMark`: the statement that an N9 forwarding tunnel between the UL CLs is required
+* `forwardingRuleIds`: the Rule IDs of the UL PDRs for the forwarding
+* `timer`: the timer that detects the end of the activity on the forwarding tunnel
+* `timerReceived`: the timer received
+* `tunnel`: the tunnel information in the message
+* `newUlClDownlinkTunnel`: the DL tunnel information of the new UL CL for PSA1
+* `oldUplinkFteid`: the old N3 UL F-TEID of the old UL CL
+* `newUplinkFteid`: the new N9 UL F-TEID that the old UL CL assigned
+* `fteidOfTheSource`: the F-TEID received from the source I-SMF
+* `forwardingFteid`: the F-TEID that the new UL CL assigned for the traffic from the old one
+From: 29.244 B.1, 29.244 B.2, 29.244 D.1, 29.244 D.2, 38.414 4 -/
+inductive AnnexItem where
+  | ruleIds
+  | otherRuleIds
+  | precedence
+  | otherPrecedences
+  | dnaiIe
+  | endpointId
+  | networkInstance
+  | localFteid
+  | sourceInterface
+  | destinationInterface
+  | uplinkEndpointId
+  | downlinkEndpointId
+  | applyAction
+  | headerRemoval
+  | headerCreation
+  | anchorDnai
+  | dnaiReceived
+  | anFteid
+  | createdPdr
+  | createdEndpoint
+  | newDnai
+  | oldDnai
+  | offloadPrecedence
+  | forwardingMark
+  | forwardingRuleIds
+  | timer
+  | timerReceived
+  | tunnel
+  | newUlClDownlinkTunnel
+  | oldUplinkFteid
+  | newUplinkFteid
+  | fteidOfTheSource
+  | forwardingFteid
+deriving DecidableEq
+
+def AnnexItem.all : List AnnexItem := [.ruleIds, .otherRuleIds, .precedence, .otherPrecedences, .dnaiIe, .endpointId, .networkInstance, .localFteid, .sourceInterface, .destinationInterface, .uplinkEndpointId, .downlinkEndpointId, .applyAction, .headerRemoval, .headerCreation, .anchorDnai, .dnaiReceived, .anFteid, .createdPdr, .createdEndpoint, .newDnai, .oldDnai, .offloadPrecedence, .forwardingMark, .forwardingRuleIds, .timer, .timerReceived, .tunnel, .newUlClDownlinkTunnel, .oldUplinkFteid, .newUplinkFteid, .fteidOfTheSource, .forwardingFteid]
+instance : Packs AnnexItem := packsInTwo AnnexItem.all .ruleIds
+
+/-- The words under which the values that a node writes are told. -/
+def annexPapers : String := "5G UP selection and offload: values"
+/-- The event in which `node` writes `m` while the circumstances `k` hold, with the values that it had to go by and those that it wrote. -/
+def annexWrites (n : Nat) (node : String) (m : AnnexMessage) (k : List AnnexCase) (g h : List (AnnexItem × List Nat)) (b : Bool) : Event := written annexPapers n node m k g h b
+/-- The writings of this vocabulary of one of `kinds`. -/
+def annexWritings (kinds : List AnnexMessage) (es : List Event) : List (Nat × Writing AnnexMessage AnnexItem AnnexCase kinds) := writings annexPapers kinds es
 
 /-- The words of the acts of this vocabulary. -/
 def annexWords : String := "5G UP selection and offload"

@@ -108,4 +108,49 @@ abbrev reloadMayChangeTheNumber : Rule (Conduct RestoringDeed RestoringCase [.ch
   broken_ok := by decide +kernel
 def reloadMayChangeTheNumber.watch : Watch reloadMayChangeTheNumber where read := restoringConducts [.changesNumberOfBroadcasts]
 
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def pwsRestartDescribesTheCells.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.pwsRestart, [.ranRestarted, .warningServiceOperational], [], [.copies .ranIdentity .ownRanIdentity, .covers .cells .restartedCells, .covers .tais .taisOfTheCells, .covers .emergencyAreas .emergencyAreasOfTheCells]), (.pwsRestart, [.ranMustReload], [], [.copies .ranIdentity .ownRanIdentity, .covers .cells .restartedCells, .covers .tais .taisOfTheCells, .covers .emergencyAreas .emergencyAreasOfTheCells])]
+/-- The PWS Restart Indication has the identity of the NG-RAN, those of all the cells that restarted, and all the TAIs and Emergency Area IDs with which these are configured, after a restart of the NG-RAN and when it reloads for another reason. -/
+abbrev pwsRestartDescribesTheCells : Rule (Writing RestoringMessage RestoringItem RestoringCase [.pwsRestart]) where
+  sources := [⟨"23.527", "7.3"⟩]
+  strength := .must
+  actors := ["NG-RAN"]
+  applies x := x.called pwsRestartDescribesTheCells.table = true
+  demands x := x.sent = true ∧ x.fits pwsRestartDescribesTheCells.table = true
+  respected := ⟨.pwsRestart, [.ranRestarted, .warningServiceOperational], [(.restartedCells, [177, 1177]), (.taisOfTheCells, [181, 1181]), (.emergencyAreasOfTheCells, [185, 1185]), (.ownRanIdentity, [173])], [(.cells, [177, 1177]), (.tais, [181, 1181]), (.emergencyAreas, [185, 1185]), (.ranIdentity, [173])], true⟩
+  broken := ⟨.pwsRestart, [.ranRestarted, .warningServiceOperational], [(.restartedCells, [177, 1177]), (.taisOfTheCells, [181, 1181]), (.emergencyAreasOfTheCells, [185, 1185]), (.ownRanIdentity, [173])], [(.cells, [177, 1177]), (.tais, [181, 1181]), (.emergencyAreas, [185, 1185]), (.ranIdentity, [174])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pwsRestartDescribesTheCells.watch : Watch pwsRestartDescribesTheCells where read := restoringWritings [.pwsRestart]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def reloadedWarningIsTheSame.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.reloadedWarning, [.resendingWarnings], [], [.copies .messageIdentifier .firstMessageIdentifier, .copies .serialNumber .firstSerialNumber, .copies .ranIdentity .ranIdentityReceived])]
+/-- A warning that the CBC sends again has the message identifier and the serial number that it had, and names the NG-RAN by the identity received in the PWS Restart Indication. -/
+abbrev reloadedWarningIsTheSame : Rule (Writing RestoringMessage RestoringItem RestoringCase [.reloadedWarning]) where
+  sources := [⟨"23.527", "7.3"⟩]
+  strength := .must
+  actors := ["CBC"]
+  applies x := x.called reloadedWarningIsTheSame.table = true ∧ x.sent = true
+  demands x := x.fits reloadedWarningIsTheSame.table = true
+  respected := ⟨.reloadedWarning, [.resendingWarnings], [(.firstMessageIdentifier, [189]), (.firstSerialNumber, [193]), (.ranIdentityReceived, [173]), (.relevantCells, [199])], [(.messageIdentifier, [189]), (.serialNumber, [193]), (.ranIdentity, [173]), (.warningArea, [199])], true⟩
+  broken := ⟨.reloadedWarning, [.resendingWarnings], [(.firstMessageIdentifier, [189]), (.firstSerialNumber, [193]), (.ranIdentityReceived, [173]), (.relevantCells, [199])], [(.messageIdentifier, [190]), (.serialNumber, [193]), (.ranIdentity, [173]), (.warningArea, [199])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def reloadedWarningIsTheSame.watch : Watch reloadedWarningIsTheSame where read := restoringWritings [.reloadedWarning]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def warningAreaIsTheReloadedCells.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.reloadedWarning, [.resendingWarnings], [], [.copies .warningArea .relevantCells])]
+/-- Its warning area list has the cells to reload that matter for it, and no others. -/
+abbrev warningAreaIsTheReloadedCells : Rule (Writing RestoringMessage RestoringItem RestoringCase [.reloadedWarning]) where
+  sources := [⟨"23.527", "7.3"⟩]
+  strength := .should
+  actors := ["CBC"]
+  applies x := x.called warningAreaIsTheReloadedCells.table = true ∧ x.sent = true
+  demands x := x.fits warningAreaIsTheReloadedCells.table = true
+  respected := ⟨.reloadedWarning, [.resendingWarnings], [(.firstMessageIdentifier, [189]), (.firstSerialNumber, [193]), (.ranIdentityReceived, [173]), (.relevantCells, [199])], [(.messageIdentifier, [189]), (.serialNumber, [193]), (.ranIdentity, [173]), (.warningArea, [199])], true⟩
+  broken := ⟨.reloadedWarning, [.resendingWarnings], [(.firstMessageIdentifier, [189]), (.firstSerialNumber, [193]), (.ranIdentityReceived, [173]), (.relevantCells, [199])], [(.messageIdentifier, [189]), (.serialNumber, [193]), (.ranIdentity, [173]), (.warningArea, [200])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def warningAreaIsTheReloadedCells.watch : Watch warningAreaIsTheReloadedCells where read := restoringWritings [.reloadedWarning]
+
 end FiveG.UserPlane

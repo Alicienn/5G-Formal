@@ -408,4 +408,214 @@ abbrev smfResynchronizesThen : Rule (Conduct RestoringDeed RestoringCase [.resyn
   broken_ok := by decide +kernel
 def smfResynchronizesThen.watch : Watch smfResynchronizesThen where read := restoringConducts [.resynchronizesTheUe]
 
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def inconsistencyIsNotified.table : List (Line RestoringDeed RestoringCase) := [(.notifiesOfInconsistency, [.inconsistencyFound], []), (.discoversSuitableConsumer, [.inconsistencyFound, .noAffectedConsumerKnown], []), (.forwardsNoticeToConsumers, [.restorationNotified], []), (.subscribesConsumerToNotices, [.identityGivenToUdr], []), (.subscribesConsumerToNotices, [.registeringInUdm, .callbackGiven], [])]
+/-- The UDR notifies its consumers when temporary data may be inconsistent, and one suitable consumer if none affected gave its identity. The UDM forwards the notification to its own consumers. Each keeps the consumers that gave their identity or callback URI as subscribed. -/
+abbrev inconsistencyIsNotified : Rule (Conduct RestoringDeed RestoringCase [.notifiesOfInconsistency, .discoversSuitableConsumer, .forwardsNoticeToConsumers, .subscribesConsumerToNotices]) where
+  sources := [⟨"23.527", "6.7.1"⟩, ⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDR", "UDM"]
+  applies x := x.called inconsistencyIsNotified.table = true
+  demands x := x.done = true
+  respected := ⟨.notifiesOfInconsistency, [.inconsistencyFound], true⟩
+  broken := ⟨.notifiesOfInconsistency, [.inconsistencyFound], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def inconsistencyIsNotified.watch : Watch inconsistencyIsNotified where read := restoringConducts [.notifiesOfInconsistency, .discoversSuitableConsumer, .forwardsNoticeToConsumers, .subscribesConsumerToNotices]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def oneNotificationForEachConsumer.table : List (Line RestoringDeed RestoringCase) := [(.splitsTheNotification, [.sendingNotification], [])]
+/-- Each consumer gets one single notification for all the data that it has to synchronize again, never several for its parts. -/
+abbrev oneNotificationForEachConsumer : Rule (Conduct RestoringDeed RestoringCase [.splitsTheNotification]) where
+  sources := [⟨"23.527", "6.7.1"⟩]
+  strength := .must
+  actors := ["UDR", "UDM"]
+  applies x := x.called oneNotificationForEachConsumer.table = true
+  demands x := x.done = false
+  respected := ⟨.splitsTheNotification, [.sendingNotification], false⟩
+  broken := ⟨.splitsTheNotification, [.sendingNotification], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def oneNotificationForEachConsumer.watch : Watch oneNotificationForEachConsumer where read := restoringConducts [.splitsTheNotification]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def consumersResynchronize.table : List (Line RestoringDeed RestoringCase) := [(.registersAgainInUdm, [.resynchronizing, .affectedProfileFound, .registersInUdmType], []), (.subscribesAgainToData, [.resynchronizing, .affectedProfileFound, .subscribesDataType], []), (.confirmsAuthenticationAgain, [.resynchronizing, .affectedProfileFound, .isAusf], []), (.subscribesAgainToEvents, [.resynchronizing, .affectedProfileFound, .exposureSubscriber], []), (.writesAgainInUdr, [.resynchronizing, .affectedProfileFound, .usesUdrDirectly], [])]
+/-- For what is affected, a consumer that registers in the UDM registers again, one that had subscribed to subscription data subscribes again, the AUSF confirms the authentication again, and the NEF subscribes to the exposure events again. A consumer of the UDR itself writes its resources there again. -/
+abbrev consumersResynchronize : Rule (Conduct RestoringDeed RestoringCase [.registersAgainInUdm, .subscribesAgainToData, .confirmsAuthenticationAgain, .subscribesAgainToEvents, .writesAgainInUdr]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["PCF", "NEF", "AMF", "SMF", "SMSF", "AUSF"]
+  applies x := x.called consumersResynchronize.table = true
+  demands x := x.done = true
+  respected := ⟨.registersAgainInUdm, [.resynchronizing, .affectedProfileFound, .registersInUdmType], true⟩
+  broken := ⟨.registersAgainInUdm, [.resynchronizing, .affectedProfileFound, .registersInUdmType], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def consumersResynchronize.watch : Watch consumersResynchronize where read := restoringConducts [.registersAgainInUdm, .subscribesAgainToData, .confirmsAuthenticationAgain, .subscribesAgainToEvents, .writesAgainInUdr]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def udmWritesWhatIsRestored.table : List (Line RestoringDeed RestoringCase) := [(.writesProfileInUdr, [.flaggedRegistration, .timeNotReceived], [.synchronizationTimeReceived]), (.writesProfileInUdr, [.flaggedRegistration, .synchronizationTimeReceived, .receivedTimeIsNotOlder], [.receivedTimeIsOlder]), (.passesResynchronizationToUdr, [.flaggedOtherRequest], []), (.overwritesOrCreatesProfile, [.flaggedRequestAtUdr], []), (.restoresAmfSmfExposure, [.exposureToRestore, .eventsForAmfOrSmf, .exposureInfoMissing], []), (.restoresAmfSmfExposure, [.exposureRestored, .eventsForAmfOrSmf], [])]
+/-- The UDM writes a registration with udrRestartInd over the profile in the UDR, or creates it, unless the time received is older than the one stored. For the other requests with this flag, it sends the UDR the corresponding one, and the UDR overwrites or creates the profile. The UDM also restores what the UDR had of the Event Exposure of the AMF and SMF. -/
+abbrev udmWritesWhatIsRestored : Rule (Conduct RestoringDeed RestoringCase [.writesProfileInUdr, .passesResynchronizationToUdr, .overwritesOrCreatesProfile, .restoresAmfSmfExposure]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDM", "UDR"]
+  applies x := x.called udmWritesWhatIsRestored.table = true
+  demands x := x.done = true
+  respected := ⟨.writesProfileInUdr, [.flaggedRegistration, .timeNotReceived], true⟩
+  broken := ⟨.writesProfileInUdr, [.flaggedRegistration, .timeNotReceived], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udmWritesWhatIsRestored.watch : Watch udmWritesWhatIsRestored where read := restoringConducts [.writesProfileInUdr, .passesResynchronizationToUdr, .overwritesOrCreatesProfile, .restoresAmfSmfExposure]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def noticeGoesToTheCallback.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.restorationNotice, [.sendingNotification], [], [.copies .recipient .callbackOfConsumer])]
+/-- The notification goes to the dataRestorationCallbackUri of the consumer. -/
+abbrev noticeGoesToTheCallback : Rule (Writing RestoringMessage RestoringItem RestoringCase [.restorationNotice]) where
+  sources := [⟨"23.527", "6.7.1"⟩, ⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDR", "UDM"]
+  applies x := x.called noticeGoesToTheCallback.table = true ∧ x.sent = true
+  demands x := x.fits noticeGoesToTheCallback.table = true
+  respected := ⟨.restorationNotice, [.sendingNotification], [(.callbackOfConsumer, [11])], [(.recipient, [11])], true⟩
+  broken := ⟨.restorationNotice, [.sendingNotification], [(.callbackOfConsumer, [11])], [(.recipient, [12])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noticeGoesToTheCallback.watch : Watch noticeGoesToTheCallback where read := restoringWritings [.restorationNotice]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def consumersRegisterTheirCallback.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.nrfProfile, [.restorationSupported], [], [.has .callbackUri])]
+/-- A UDR or UDM consumer that supports the restoration has a dataRestorationCallbackUri in its NF profile. -/
+abbrev consumersRegisterTheirCallback : Rule (Writing RestoringMessage RestoringItem RestoringCase [.nrfProfile]) where
+  sources := [⟨"23.527", "6.7.1"⟩, ⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDM", "PCF", "NEF", "AMF", "SMF", "SMSF", "AUSF"]
+  applies x := x.called consumersRegisterTheirCallback.table = true ∧ x.sent = true
+  demands x := x.fits consumersRegisterTheirCallback.table = true
+  respected := ⟨.nrfProfile, [.restorationSupported], [], [(.callbackUri, [135])], true⟩
+  broken := ⟨.nrfProfile, [.restorationSupported], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def consumersRegisterTheirCallback.watch : Watch consumersRegisterTheirCallback where read := restoringWritings [.nrfProfile]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def consumersAreRemembered.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.consumerRecord, [.identityGivenToUdr], [], [.copies .consumerIdentity .identityReceived]), (.consumerRecord, [.registeringInUdm, .callbackGiven], [], [.copies .callbackUri .callbackReceived])]
+/-- The UDR stores the identity that a consumer gave, and the UDM the callback URI that a consumer gave. -/
+abbrev consumersAreRemembered : Rule (Writing RestoringMessage RestoringItem RestoringCase [.consumerRecord]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDR", "UDM"]
+  applies x := x.called consumersAreRemembered.table = true
+  demands x := x.sent = true ∧ x.fits consumersAreRemembered.table = true
+  respected := ⟨.consumerRecord, [.identityGivenToUdr], [(.identityReceived, [139])], [(.consumerIdentity, [139])], true⟩
+  broken := ⟨.consumerRecord, [.identityGivenToUdr], [(.identityReceived, [139])], [(.consumerIdentity, [140])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def consumersAreRemembered.watch : Watch consumersAreRemembered where read := restoringWritings [.consumerRecord]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def resetIdIsPassedOn.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.answerWithResetId, [.resetIdFromUdr], [], [.copies .resetId .resetIdReceived])]
+/-- The UDM gives its consumer the Reset-ID that it received from the UDR. -/
+abbrev resetIdIsPassedOn : Rule (Writing RestoringMessage RestoringItem RestoringCase [.answerWithResetId]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDM"]
+  applies x := x.called resetIdIsPassedOn.table = true
+  demands x := x.sent = true ∧ x.fits resetIdIsPassedOn.table = true
+  respected := ⟨.answerWithResetId, [.resetIdFromUdr], [(.resetIdReceived, [143])], [(.resetId, [143])], true⟩
+  broken := ⟨.answerWithResetId, [.resetIdFromUdr], [(.resetIdReceived, [143])], [(.resetId, [144])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def resetIdIsPassedOn.watch : Watch resetIdIsPassedOn where read := restoringWritings [.answerWithResetId]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def synchronizationIsRecorded.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.synchronizedProfile, [.writesDataInUdr], [], [.copies .synchronizationTime .timeOfWriting]), (.synchronizedProfile, [.resetIdAtConsumer], [], [.copies .resetId .resetIdReceived])]
+/-- An NF other than the UDM records in the profile the time when it created or updated data in the UDR, and the Reset-ID if it received one. -/
+abbrev synchronizationIsRecorded : Rule (Writing RestoringMessage RestoringItem RestoringCase [.synchronizedProfile]) where
+  sources := [⟨"23.527", "6.7.2"⟩, ⟨"23.527", "6.7.1"⟩]
+  strength := .must
+  actors := ["PCF", "NEF", "AMF", "SMF", "SMSF", "AUSF"]
+  applies x := x.called synchronizationIsRecorded.table = true
+  demands x := x.sent = true ∧ x.fits synchronizationIsRecorded.table = true
+  respected := ⟨.synchronizedProfile, [.writesDataInUdr], [(.timeOfWriting, [147])], [(.synchronizationTime, [147])], true⟩
+  broken := ⟨.synchronizedProfile, [.writesDataInUdr], [(.timeOfWriting, [147])], [(.synchronizationTime, [148])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def synchronizationIsRecorded.watch : Watch synchronizationIsRecorded where read := restoringWritings [.synchronizedProfile]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def ausfGivesItsTime.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.ausfConfirmation, [.resynchronizing, .isAusf], [], [.copies .synchronizationTime .storedSynchronizationTime])]
+/-- The confirmation of the AUSF has the time of the last synchronization of the authentication that it stored. -/
+abbrev ausfGivesItsTime : Rule (Writing RestoringMessage RestoringItem RestoringCase [.ausfConfirmation]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["AUSF"]
+  applies x := x.called ausfGivesItsTime.table = true ∧ x.sent = true
+  demands x := x.fits ausfGivesItsTime.table = true
+  respected := ⟨.ausfConfirmation, [.resynchronizing, .isAusf], [(.storedSynchronizationTime, [147])], [(.synchronizationTime, [147])], true⟩
+  broken := ⟨.ausfConfirmation, [.resynchronizing, .isAusf], [(.storedSynchronizationTime, [147])], [(.synchronizationTime, [148])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def ausfGivesItsTime.watch : Watch ausfGivesItsTime where read := restoringWritings [.ausfConfirmation]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def nefKeepsTheNewSubscription.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.nefSubscription, [.newSubscriptionIdReceived], [], [.copies .subscriptionId .subscriptionIdReceived])]
+/-- The NEF replaces the subscription ID that it stored by the one received in the answer. -/
+abbrev nefKeepsTheNewSubscription : Rule (Writing RestoringMessage RestoringItem RestoringCase [.nefSubscription]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["NEF"]
+  applies x := x.called nefKeepsTheNewSubscription.table = true
+  demands x := x.sent = true ∧ x.fits nefKeepsTheNewSubscription.table = true
+  respected := ⟨.nefSubscription, [.newSubscriptionIdReceived], [(.subscriptionIdReceived, [153])], [(.subscriptionId, [153])], true⟩
+  broken := ⟨.nefSubscription, [.newSubscriptionIdReceived], [(.subscriptionIdReceived, [153])], [(.subscriptionId, [154])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def nefKeepsTheNewSubscription.watch : Watch nefKeepsTheNewSubscription where read := restoringWritings [.nefSubscription]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def udmSubscribesAgainAtAmfOrSmf.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.exposureRequest, [.exposureToRestore, .eventsForAmfOrSmf, .exposureInfoMissing], [], [.has .udrRestartMark]), (.exposureRequest, [.exposureRestored, .eventsForAmfOrSmf], [], [.has .udrRestartMark])]
+/-- When the exposure events to restore, or restored, are for the AMF or the SMF, the UDM sends these an Event Exposure subscription request with udrRestartInd; in the first case if the UDR has nothing stored about them. -/
+abbrev udmSubscribesAgainAtAmfOrSmf : Rule (Writing RestoringMessage RestoringItem RestoringCase [.exposureRequest]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDM"]
+  applies x := x.called udmSubscribesAgainAtAmfOrSmf.table = true
+  demands x := x.sent = true ∧ x.fits udmSubscribesAgainAtAmfOrSmf.table = true
+  respected := ⟨.exposureRequest, [.exposureToRestore, .eventsForAmfOrSmf, .exposureInfoMissing], [], [(.udrRestartMark, [1])], true⟩
+  broken := ⟨.exposureRequest, [.exposureToRestore, .eventsForAmfOrSmf, .exposureInfoMissing], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udmSubscribesAgainAtAmfOrSmf.watch : Watch udmSubscribesAgainAtAmfOrSmf where read := restoringWritings [.exposureRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def restoredRegistrationIsDatedNow.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.registrationRecord, [.synchronizationTimeReceived, .registrationWritten], [], [.copies .registrationTime .currentTime])]
+/-- The registration that the UDM writes for a request with a lastSynchronizationTime has the current time as registration time. -/
+abbrev restoredRegistrationIsDatedNow : Rule (Writing RestoringMessage RestoringItem RestoringCase [.registrationRecord]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDM"]
+  applies x := x.called restoredRegistrationIsDatedNow.table = true ∧ x.sent = true
+  demands x := x.fits restoredRegistrationIsDatedNow.table = true
+  respected := ⟨.registrationRecord, [.synchronizationTimeReceived, .registrationWritten], [(.currentTime, [159])], [(.registrationTime, [159])], true⟩
+  broken := ⟨.registrationRecord, [.synchronizationTimeReceived, .registrationWritten], [(.currentTime, [159])], [(.registrationTime, [160])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def restoredRegistrationIsDatedNow.watch : Watch restoredRegistrationIsDatedNow where read := restoringWritings [.registrationRecord]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def ausfChangeIsDescribed.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.ausfNotice, [.ausfReallocated, .sendingNotification], [], [.copies .userRanges .movedUsers, .copies .plmnOfNotice .plmnOfAusf, .has .ausfRediscoveryMark])]
+/-- The notification to the AMF for UEs moved to another AUSF has their SUPI or GPSI ranges, the PLMN ID of the AUSF and the AUSF rediscovery indication. -/
+abbrev ausfChangeIsDescribed : Rule (Writing RestoringMessage RestoringItem RestoringCase [.ausfNotice]) where
+  sources := [⟨"23.527", "6.7.3.1"⟩]
+  strength := .must
+  actors := ["UDM"]
+  applies x := x.called ausfChangeIsDescribed.table = true ∧ x.sent = true
+  demands x := x.fits ausfChangeIsDescribed.table = true
+  respected := ⟨.ausfNotice, [.ausfReallocated, .sendingNotification], [(.movedUsers, [163]), (.plmnOfAusf, [167])], [(.userRanges, [163]), (.plmnOfNotice, [167]), (.ausfRediscoveryMark, [1])], true⟩
+  broken := ⟨.ausfNotice, [.ausfReallocated, .sendingNotification], [(.movedUsers, [163]), (.plmnOfAusf, [167])], [(.userRanges, [164]), (.plmnOfNotice, [167]), (.ausfRediscoveryMark, [1])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def ausfChangeIsDescribed.watch : Watch ausfChangeIsDescribed where read := restoringWritings [.ausfNotice]
+
 end FiveG.UserPlane

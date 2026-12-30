@@ -70,13 +70,40 @@ def pathRestorationCourse2 : List Event := [
   restoringSays 23 "upf" .saysSessionsAreModified [.restartOfPeerSeen, .cpSupportsRestartReporting, .peerIs5gAn] true,
   restoringSays 24 "upf" .dropsTunnelsOfPeer [.restartOfPeerSeen, .cpSupportsRestartReporting, .peerIs5gAn] true,
   restoringSays 25 "upf" .acknowledgesRestartReport [.restartReportReceived] true,
-  restoringSays 26 "upf" .reportsRestartOfPeer [.restartOfPeerSeen, .cpWithoutRestartReporting] false
+  restoringSays 26 "upf" .reportsRestartOfPeer [.restartOfPeerSeen, .cpWithoutRestartReporting] false,
+  restoringSays 27 "smf" .startsServiceRequest [.anReleasedTheSession] true,
+  restoringSays 28 "smf" .sendsModifyIndication [.modifyWithFailureReceived, .anMovedTheFlows] true,
+  restoringSays 29 "smf" .notifiesTunnelRelease [.modifyWithFailureReceived, .anReleasedTheTunnel] true,
+  restoringSays 30 "smf" .passesAnMessageOn [.anMessageAtAmf] true,
+  restoringSays 31 "smf" .confirmsModification [.modifyIndicationSent] true,
+  restoringSays 32 "smf" .reestablishesAnResources [.keptTowardsAn, .downlinkDataNotified] true,
+  restoringSays 33 "smf" .reestablishesAnResources [.keptTowardsAn, .ueRequestsService] true
 ]
 
 def pathRestorationSubject2 : Subject where
   title := "23.527: user plane restoration (2)"
-  members := [⟨smfMayRestoreAfterAnRelease.watch⟩, ⟨smfRestoresOnlyItsUpfs.watch⟩, ⟨smfHandlesErrorOfUpf.watch⟩, ⟨pathChangesShouldReachOam.watch⟩, ⟨smfChoosesForAFailedPath.watch⟩, ⟨smfEndsAFailedPath.watch⟩, ⟨unlimitedKeepingIsForAnPaths.watch⟩, ⟨restartReportingIsOptional.watch⟩, ⟨restartOfAPeerIsReported.watch⟩, ⟨restartReportNeedsSupport.watch⟩]
+  members := [⟨smfMayRestoreAfterAnRelease.watch⟩, ⟨smfRestoresOnlyItsUpfs.watch⟩, ⟨smfHandlesErrorOfUpf.watch⟩, ⟨pathChangesShouldReachOam.watch⟩, ⟨smfChoosesForAFailedPath.watch⟩, ⟨smfEndsAFailedPath.watch⟩, ⟨unlimitedKeepingIsForAnPaths.watch⟩, ⟨restartReportingIsOptional.watch⟩, ⟨restartOfAPeerIsReported.watch⟩, ⟨restartReportNeedsSupport.watch⟩, ⟨tunnelRepairIsCompleted.watch⟩, ⟨keptSessionsAreReactivated.watch⟩]
   scenario := pathRestorationCourse2
+  together := Or.inr (by decide +kernel)
+
+/-- Each rule of the subject below meets each of its cases once, and is followed. -/
+def pathRestorationCourse3 : List Event := [
+  restoringWrites 1 "smf" .anModifyRequest [.modifyForFailedTunnel] [(.tunnelOfTheReport, [59])] [(.failedTunnel, [59]), (.errorIndicationMark, [1])] true,
+  restoringWrites 2 "smf" .anModifyRequest [.tellingTheMaster] [(.tunnelOfThePath, [59])] [(.failedTunnel, [59]), (.pathFailureMark, [1])] true,
+  restoringWrites 3 "5g-an" .anModifyResponse [.modifyWithFailureReceived, .anAllocatedATunnel] [(.tunnelAllocated, [65])] [(.dlTunnel, [65]), (.newTunnelMark, [1])] true,
+  restoringWrites 4 "5g-an" .anModifyResponse [.modifyWithFailureReceived, .anMovedTheFlows] [] [(.flowsMovedMark, [1])] true,
+  restoringWrites 5 "5g-an" .anModifyResponse [.modifyWithFailureReceived, .anReleasedTheTunnel] [] [(.tunnelReleasedMark, [1])] true,
+  restoringWrites 6 "smf" .farAfterRepair [.newAnTunnelReported] [(.newAnTunnel, [75])] [(.applyAction, [2]), (.tunnelOfTheFar, [75])] true,
+  restoringWrites 7 "smf" .farAfterRepair [.flowsMovedReported] [(.farOfTheOtherTunnel, [81])] [(.farOfTheFlows, [81])] true,
+  restoringWrites 8 "smf" .farOfKeptSession [.keptTowardsAn] [] [(.applyAction, [3, 4])] true,
+  restoringWrites 9 "upf" .restartReport [.restartOfPeerSeen, .cpSupportsRestartReporting] [(.restartedPeer, [85])] [(.remotePeer, [85])] true,
+  restoringWrites 10 "upf" .farOfRestartedPeer [.restartOfPeerSeen, .cpSupportsRestartReporting, .peerIs5gAn] [] [(.applyAction, [3, 4])] true
+]
+
+def pathRestorationSubject3 : Subject where
+  title := "23.527: user plane restoration (3)"
+  members := [⟨anLearnsWhichTunnelFailed.watch⟩, ⟨anReportsItsChoice.watch⟩, ⟨upfFollowsTheRepair.watch⟩, ⟨keptSessionsBufferAndNotify.watch⟩, ⟨restartReportNamesThePeer.watch⟩]
+  scenario := pathRestorationCourse3
   together := Or.inr (by decide +kernel)
 
 end FiveG.UserPlane

@@ -4,21 +4,6 @@ import FiveG.UserPlane.N4Events
 namespace FiveG.UserPlane
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def establishmentShouldNameTheSlice.table : List (Line N4Deed N4Case) := [(.givesDnnAndSnssai, [.establishingN4Session, .upfSupportsExposure], [])]
-/-- When the UPF supports the Nupf_EventExposure service, the SMF gives it the DNN and the S-NSSAI in the N4 Session Establishment. -/
-abbrev establishmentShouldNameTheSlice : Rule (Conduct N4Deed N4Case [.givesDnnAndSnssai]) where
-  sources := [⟨"23.502", "4.4.1.2"⟩]
-  strength := .should
-  actors := ["SMF"]
-  applies x := x.called establishmentShouldNameTheSlice.table = true
-  demands x := x.done = true
-  respected := ⟨.givesDnnAndSnssai, [.establishingN4Session, .upfSupportsExposure], true⟩
-  broken := ⟨.givesDnnAndSnssai, [.establishingN4Session, .upfSupportsExposure], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def establishmentShouldNameTheSlice.watch : Watch establishmentShouldNameTheSlice where read := n4Conducts [.givesDnnAndSnssai]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def sessionEventsAreReportedWhenAsked.table : List (Line N4Deed N4Case) := [(.reportsTrafficStart, [.detectionRequested, .trafficStarts], []), (.reportsTrafficStop, [.detectionRequested, .trafficStops], []), (.reportsFirstDownlinkOfFlow, [.firstDownlinkOfFlow, .noDownlinkTunnel, .upfBuffers], []), (.reportsTheDscp, [.firstDownlinkOfFlow, .noDownlinkTunnel, .upfBuffers, .ipSession], []), (.reportsInactivity, [.inactivityTimerGiven, .noTransferDuringTimer], []), (.givesTscInformation, [.tscInformationAvailable], []), (.reportsDiscardedDownlink, [.discardDetectionRequested, .firstDiscardAfterBuffering], []), (.reportsBufferedDownlink, [.bufferedDetectionRequested, .firstBuffered], []), (.reportsN6Parameters, [.n6MeasurementRequested], [])]
 /-- The UPF reports to the SMF, as the SMF asked: the start and the stop of traffic of a PDR with its rule ID; the first downlink packet of a QoS flow without a downlink tunnel while it buffers, with the flow and, for an IP session, the DSCP; the inactivity of the session for the period of the Inactivity Timer given; the TSC management information available; the first downlink packet of a PDR discarded after buffering, or buffered, with the rule ID; the N6 traffic parameters of a QoS flow. -/
 abbrev sessionEventsAreReportedWhenAsked : Rule (Conduct N4Deed N4Case [.reportsTrafficStart, .reportsTrafficStop, .reportsFirstDownlinkOfFlow, .reportsTheDscp, .reportsInactivity, .givesTscInformation, .reportsDiscardedDownlink, .reportsBufferedDownlink, .reportsN6Parameters]) where
@@ -109,8 +94,8 @@ abbrev pfdsFollowNewPccRules : Rule (Conduct N4Deed N4Case [.givesPfdsForNewRule
 def pfdsFollowNewPccRules.watch : Watch pfdsFollowNewPccRules where read := n4Conducts [.givesPfdsForNewRule]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def chargingIsPausedAndResumed.table : List (Line N4Deed N4Case) := [(.pausesCharging, [.pauseTriggerMet], []), (.stopsChargingCollection, [.pausing, .usageReportingConfigured], []), (.stopsChargingOnStartPause, [.startPauseReceived], []), (.resumesCharging, [.stopPauseReceived], []), (.triggersDataNotification, [.downlinkPacketsArrive], []), (.unpausesCharging, [.chargingPaused, .updateOrReachability], [])]
-/-- When the trigger is met under operator policies, the SMF pauses the charging, changing the URRs in the UPFs with Usage Reporting so that collection for charging stops. The H-SMF stops charging and usage monitoring on a Start Pause of Charging indication, and resumes on a Stop one. Downlink packets at the UPF without an N3 tunnel lead to Data Notifications in any case, and an SMF that paused takes the charging as unpaused on an UpdateSMContext request or a reachability notification. -/
+def chargingIsPausedAndResumed.table : List (Line N4Deed N4Case) := [(.pausesCharging, [.pauseTriggerMet], []), (.stopsChargingCollection, [.pausing, .usageReportingConfigured], []), (.stopsChargingOnStartPause, [.startPauseReceived], []), (.stopsChargingCollection, [.startPauseReceived, .usageReportingConfigured], []), (.resumesCharging, [.stopPauseReceived], []), (.triggersDataNotification, [.downlinkPacketsArrive], []), (.unpausesCharging, [.chargingPaused, .updateOrReachability], [])]
+/-- When the trigger is met under operator policies, the SMF pauses the charging, changing the URRs in the UPFs with Usage Reporting so that collection for charging stops. The H-SMF stops charging and usage monitoring on a Start Pause of Charging indication, has its UPF stop the collection too, and resumes on a Stop one. Downlink packets at the UPF without an N3 tunnel lead to Data Notifications in any case, and an SMF that paused takes the charging as unpaused on an UpdateSMContext request or a reachability notification. -/
 abbrev chargingIsPausedAndResumed : Rule (Conduct N4Deed N4Case [.pausesCharging, .stopsChargingCollection, .stopsChargingOnStartPause, .resumesCharging, .triggersDataNotification, .unpausesCharging]) where
   sources := [⟨"23.502", "4.4.4"⟩]
   strength := .must
@@ -137,5 +122,35 @@ abbrev pauseOptions : Rule (Conduct N4Deed N4Case [.limitsDownlinkRate, .enables
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def pauseOptions.watch : Watch pauseOptions where read := n4Conducts [.limitsDownlinkRate, .enablesPauseForVsmf]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def smfRunsTheN4Procedures.table : List (Line N4Deed N4Case) := [(.establishesN4Session, [.sessionNeeded], []), (.modifiesN4Session, [.sessionParametersChange], []), (.releasesN4Session, [.contextToRemove], []), (.turnsToTheTrigger, [.n4ProcedureDone], []), (.acknowledgesSessionReport, [.sessionReportReceived], []), (.passesQosReports, [.qosReportReceived], []), (.setsAssociationUp, [.firstSessionOnUpf], []), (.acknowledgesNodeReport, [.nodeReportReceived], []), (.removesPfds, [.cachingTimerExpired, .noActiveRule], []), (.passesPfdUpdate, [.pfdUpdateReceived, .activeRuleInUpf], [])]
+/-- The SMF assigns an N4 Session ID and establishes the N4 session for a new PDU session or UPF, modifies it when its parameters change, releases it when the context is to go, and then turns to the function that asked. It acknowledges session and node reports, applies what they say, and passes the QoS monitoring reports to their target. It sets up an association before its first N4 session on a UPF. It has the PFDs of an Application Identifier removed when their caching timer expired without an active PCC rule, and passes on their updates while there is one. -/
+abbrev smfRunsTheN4Procedures : Rule (Conduct N4Deed N4Case [.establishesN4Session, .modifiesN4Session, .releasesN4Session, .turnsToTheTrigger, .acknowledgesSessionReport, .passesQosReports, .setsAssociationUp, .acknowledgesNodeReport, .removesPfds, .passesPfdUpdate]) where
+  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.2.2"⟩, ⟨"23.502", "4.4.3.1"⟩, ⟨"23.502", "4.4.3.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called smfRunsTheN4Procedures.table = true
+  demands x := x.done = true
+  respected := ⟨.establishesN4Session, [.sessionNeeded], true⟩
+  broken := ⟨.establishesN4Session, [.sessionNeeded], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfRunsTheN4Procedures.watch : Watch smfRunsTheN4Procedures where read := n4Conducts [.establishesN4Session, .modifiesN4Session, .releasesN4Session, .turnsToTheTrigger, .acknowledgesSessionReport, .passesQosReports, .setsAssociationUp, .acknowledgesNodeReport, .removesPfds, .passesPfdUpdate]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def upfFollowsTheN4Requests.table : List (Line N4Deed N4Case) := [(.answersSessionRequest, [.sessionRequestReceived], []), (.updatesN4Context, [.modificationRequestReceived], []), (.removesN4Context, [.releaseRequestReceived], []), (.appliesPfds, [.pfdRequestReceived], [])]
+/-- The UPF answers each N4 session request, after it has updated or removed the N4 session context as asked. It updates its PFDs as a PFD management request says, and answers it. -/
+abbrev upfFollowsTheN4Requests : Rule (Conduct N4Deed N4Case [.answersSessionRequest, .updatesN4Context, .removesN4Context, .appliesPfds]) where
+  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called upfFollowsTheN4Requests.table = true
+  demands x := x.done = true
+  respected := ⟨.answersSessionRequest, [.sessionRequestReceived], true⟩
+  broken := ⟨.answersSessionRequest, [.sessionRequestReceived], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def upfFollowsTheN4Requests.watch : Watch upfFollowsTheN4Requests where read := n4Conducts [.answersSessionRequest, .updatesN4Context, .removesN4Context, .appliesPfds]
 
 end FiveG.UserPlane

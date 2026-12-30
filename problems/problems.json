@@ -1710,8 +1710,89 @@
     "If UDM receives Nudm_EE_ModifySubscription request containing"
    ]
   ],
-  "reading": "",
-  "rules": [],
+  "reading": "Each step is stated with the request that it names: the NEF subscribes again, and the UDM passes on the modification requests.",
+  "rules": [
+   "FiveG.UserPlane.consumersResynchronize",
+   "FiveG.UserPlane.udmWritesWhatIsRestored"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.527 6.2.2"
+  ],
+  "problem": "For the failure of an NF, the peer that cannot communicate with it may start a restoration or clean-up; for the failure of one of its services, the same last step is told in the plain present. It is not said whether the difference is meant.",
+  "quotes": [
+   [
+    "23.527 6.2.2",
+    "NF A may trigger appropriate restoration or clean-up actions"
+   ],
+   [
+    "23.527 6.2.2",
+    "NF A triggers appropriate restoration or clean-up actions"
+   ]
+  ],
+  "reading": "An option after the failure of the NF, a duty after that of a service.",
+  "rules": [
+   "FiveG.UserPlane.suspendedPeerMayBeCleanedUp",
+   "FiveG.UserPlane.suspendedServiceIsCleanedUp"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/7",
+  "kind": "contradiction",
+  "clauses": [
+   "23.527 6.7.1",
+   "23.527 6.7.2"
+  ],
+  "problem": "The general clause says that the Reset-ID is provided in the response to the request that created temporary data in the UDR; the procedure says that the UDR may provide it, if it assigned one.",
+  "quotes": [
+   [
+    "23.527 6.7.1",
+    "The Reset-ID is provided to UDR consumers and UDM consumers in the response"
+   ],
+   [
+    "23.527 6.7.2",
+    "The UDR may provide to the UDR consumer the Reset-ID"
+   ]
+  ],
+  "reading": "An option for the UDR, as the procedure says; a Reset-ID that the UDM received is passed on.",
+  "rules": [
+   "FiveG.UserPlane.resetIdIsPassedOn"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/8",
+  "kind": "contradiction",
+  "clauses": [
+   "23.527 6.7.1",
+   "23.527 6.7.2"
+  ],
+  "problem": "The general clause says that the UDM may notify its consumers in its PLMN; the procedure says that it forwards the notification to them, and leaves open only how it finds those of other PLMNs.",
+  "quotes": [
+   [
+    "23.527 6.7.1",
+    "The UDM may notify UDM consumers within its PLMN"
+   ],
+   [
+    "23.527 6.7.2",
+    "the UDM forwards the notification to UDM consumers"
+   ]
+  ],
+  "reading": "The forwarding is a duty once the procedure is supported; the option is about the way to find the consumers.",
+  "rules": [
+   "FiveG.UserPlane.inconsistencyIsNotified"
+  ],
   "found_by": "author, user-plane",
   "check": "reported",
   "why": ""
@@ -11639,8 +11720,10 @@
     "the SMF updates the remote PSA (PSA1) via N4"
    ]
   ],
-  "reading": "No rule: it is left to 23.502 4.23.9.",
-  "rules": [],
+  "reading": "The step is stated as D.2.7 tells it in its own words; the rest is left to 23.502 4.23.9.",
+  "rules": [
+   "FiveG.UserPlane.forwardingRequestIsComplete"
+  ],
   "found_by": "author, user-plane",
   "check": "reported",
   "why": ""
@@ -11665,6 +11748,28 @@
   "reading": "Taken as one F-TEID, for the uplink traffic.",
   "rules": [
    "FiveG.UserPlane.iSmfSetsTheForwardingUp"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/165",
+  "kind": "reference",
+  "clauses": [
+   "29.244 D.2.8",
+   "29.244 D.2.7"
+  ],
+  "problem": "The target I-SMF is told to behave as in steps 5 and 6 of D.2.7, but step 5 there is an action of the SMF, the update of PSA1.",
+  "quotes": [
+   [
+    "29.244 D.2.8",
+    "shall behave as described in step 5 and 6 of clause D.2.7"
+   ]
+  ],
+  "reading": "The target I-SMF does what step 6 says; step 5 is left to the SMF.",
+  "rules": [
+   "FiveG.UserPlane.targetISmfForwards"
   ],
   "found_by": "author, user-plane",
   "check": "reported",
