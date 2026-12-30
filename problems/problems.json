@@ -15589,6 +15589,289 @@
   "why": "5.14.3 and B.1 let a UDC packet carry the original SDU with FU = 0 under no stated condition, while the NOTE of B.1 grants that freedom only at high data rates; the two readings differ on whether a UE may skip compression at will."
  },
  {
+  "id": "38.331/1",
+  "kind": "contradiction",
+  "clauses": [
+   "38.331 5.3.7.7",
+   "38.331 5.3.7.2"
+  ],
+  "problem": "A NotificationMessageSidelink with relayUE-HO or relayUE-CellReselection that a Remote UE receives while T301 runs sends it to RRC_IDLE by 5.3.7.7, while 5.3.7.2 makes any NotificationMessageSidelink with indicationType a trigger of re-establishment in RRC_CONNECTED, with no condition on T301 (unlike the trigger on PC5 link release).",
+  "quotes": [
+   [
+    "38.331 5.3.7.7",
+    "upon reception of NotificationMessageSidelink indicating relayUE-HO or relayUE-CellReselection"
+   ],
+   [
+    "38.331 5.3.7.2",
+    "upon reception of NotificationMessageSidelink including indicationType by L2 U2N Remote UE"
+   ]
+  ],
+  "reading": "The rules state both as written; a course with such a message while T301 runs meets both.",
+  "rules": [
+   "FiveG.NrRrc.reestEndsInIdle",
+   "FiveG.NrRrc.reestInitiatesOnTrigger"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/2",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.3.14.2"
+  ],
+  "problem": "While T302 runs, an access attempt of Access Category 2, or of category 0 not for a multicast resumption, enters the branch of T302 but none of its cases: the text says neither barred nor allowed, and the steps for SIB1 parameters are in the other branch.",
+  "quotes": [
+   [
+    "38.331 5.3.14.2",
+    "if the Access Category is neither '2' nor '0'; or"
+   ]
+  ],
+  "reading": "The rule takes such an attempt as not barred.",
+  "rules": [
+   "FiveG.NrRrc.uacOutcome"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.14.2"
+  ],
+  "problem": "When no UAC-BarringPerPLMN entry is selected and SIB1 has no uac-BarringForCommon, the attempt is considered allowed, but the next steps on uac-ACBarringListType are not said to be skipped, so a later step could still select a barring set.",
+  "quotes": [
+   [
+    "38.331 5.3.14.2",
+    "in the remainder of this procedure use the uac-BarringForCommon"
+   ]
+  ],
+  "reading": "The rule stops at the first outcome reached.",
+  "rules": [
+   "FiveG.NrRrc.uacOutcome",
+   "FiveG.NrRrc.uacSelectsSet"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.14.4"
+  ],
+  "problem": "The branches for the end of T302 and the end of T390 are chained with else if: when both end together, the alleviation of the categories whose T390 ended is not said; and 'each Access Category' on the end of T302 can mean all categories or only those that were barred.",
+  "quotes": [
+   [
+    "38.331 5.3.14.4",
+    "for each Access Category for which T390 is not running"
+   ]
+  ],
+  "reading": "The rules judge each category that the course names, one branch at a time.",
+  "rules": [
+   "FiveG.NrRrc.uacAlleviation"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.2.3"
+  ],
+  "problem": "An RRC_INACTIVE UE paged for joined MBS sessions whose record matches the identity of upper layers forwards 'the TMGI(s)' to upper layers, without saying whether all TMGIs of the pagingGroupList or only those of joined sessions.",
+  "quotes": [
+   [
+    "38.331 5.3.2.3",
+    "forward the TMGI(s) to the upper layers;"
+   ]
+  ],
+  "reading": "The rule asks for the joined ones and refuses TMGIs outside the list; listed TMGIs not joined are left open.",
+  "rules": [
+   "FiveG.NrRrc.pagingForwardsTmgis"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/6",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.3.2.3"
+  ],
+  "problem": "A step of the relay UE is spelt 'inititate'.",
+  "quotes": [
+   [
+    "38.331 5.3.2.3",
+    "inititate the Uu Message transfer in sidelink to that UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.8.3"
+  ],
+  "problem": "On an RRCRelease with suspendConfig in answer to a resume request, the stored nextHopChainingCount is first replaced with the value of the message, then a further step replaces 'the nextHopChainingCount' with the value of the current KgNB, without saying which stored value the second step changes.",
+  "quotes": [
+   [
+    "38.331 5.3.8.3",
+    "replace the nextHopChainingCount with the value associated with the current KgNB;"
+   ]
+  ],
+  "reading": "The rules ask for both steps as written, by name.",
+  "rules": [
+   "FiveG.NrRrc.releaseContext"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/8",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.3.8.3",
+   "38.331 5.3.11"
+  ],
+  "problem": "On suspension, an NCR-MT is told what to do with NCR-Fwd only when ncr-FwdConfig is configured; without it nothing is said, while on going to RRC_IDLE every NCR-MT tells NCR-Fwd to cease forwarding.",
+  "quotes": [
+   [
+    "38.331 5.3.8.3",
+    "if the UE is NCR-MT and if ncr-FwdConfig is configured:"
+   ]
+  ],
+  "reading": "No rule asks anything of an NCR-MT without ncr-FwdConfig on suspension.",
+  "rules": [
+   "FiveG.NrRrc.releaseForwarding",
+   "FiveG.NrRrc.releaseForwardingNotOther"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/9",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.3.7"
+  ],
+  "problem": "numberOfConnFail is reset when the RPLMN is 'not equal to plmn-identity ... stored in any entry' of VarConnEstFailReportList: this can mean that no entry has the RPLMN, or that some entry has another network.",
+  "quotes": [
+   [
+    "38.331 5.3.3.7",
+    "not equal to plmn-identity in networkIdentity stored in any entry of VarConnEstFailReportList"
+   ]
+  ],
+  "reading": "The rule reads it as: no entry has the RPLMN, given as one fact.",
+  "rules": [
+   "FiveG.NrRrc.establishmentClearsForeignList"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/10",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.3.3.7"
+  ],
+  "problem": "The third case that resets numberOfConnFail compares the current cell with the cell stored in measResultFailedCell, without requiring that VarConnEstFailReport holds a failure, so the comparison has nothing to compare with when the variable is empty.",
+  "quotes": [
+   [
+    "38.331 5.3.3.7",
+    "if the cell identity of current cell is not equal to the cell identity stored"
+   ]
+  ],
+  "reading": "The rule applies the reset when the course says the cell differs.",
+  "rules": [
+   "FiveG.NrRrc.establishmentResetsCount"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/11",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.7.3",
+   "38.331 5.3.7.2"
+  ],
+  "problem": "When the UE configured with attemptCondReconfig or attemptLTM-Switch sends a re-establishment request after cell selection, it suspends RBs and BH RLC channels but not the Uu Relay RLC channels that 5.3.7.2 suspends for a relay UE in the same situation without those configurations.",
+  "quotes": [
+   [
+    "38.331 5.3.7.3",
+    "suspend all RBs, and BH RLC channels for the IAB-MT, except SRB0 and broadcast MRBs;"
+   ]
+  ],
+  "reading": "The rule asks for what 5.3.7.3 lists.",
+  "rules": [
+   "FiveG.NrRrc.reestCellRequestSteps"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/12",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.7.6",
+   "38.331 5.3.7.4"
+  ],
+  "problem": "5.3.7.6 sets noSuitableCellFound when the procedure began with 'handover failure', a term that 5.3.7.4 does not use (it names reconfiguration with sync failure and mobility from NR failure), and it is not said whether a reconfiguration with sync failure for an LTM cell switch counts as one.",
+  "quotes": [
+   [
+    "38.331 5.3.7.6",
+    "if the procedure was initiated due to radio link failure or handover failure"
+   ]
+  ],
+  "reading": "The rule counts reconfiguration with sync failure, mobility from NR failure and the LTM case.",
+  "rules": [
+   "FiveG.NrRrc.reestT311NoCell"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.1.2"
+  ],
+  "problem": "nia0 is used only for SRBs and for the UE in limited service mode: this can be read as one condition (SRBs of a UE in limited service mode) or as two cases.",
+  "quotes": [
+   [
+    "38.331 5.3.1.2",
+    "is used only for SRBs and for the UE in limited service mode"
+   ]
+  ],
+  "reading": "The rule allows nia0 only in limited service mode, with nea0, and integrity protection disabled for DRBs.",
+  "rules": [
+   "FiveG.NrRrc.generalNia0Limited",
+   "FiveG.NrRrc.generalNoDrbIntegrityWithNia0"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.413/1",
   "kind": "contradiction",
   "clauses": [

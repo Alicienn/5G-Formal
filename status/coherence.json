@@ -12962,6 +12962,567 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrRrc.establishmentDetailsSubject": {
+   "title": "RRC connection establishment: NSAG, TA report, waiting for the answer, relays, reject and fallback by the network",
+   "rules": [
+    "FiveG.NrRrc.setupAppliesNsag",
+    "FiveG.NrRrc.setupTaReport",
+    "FiveG.NrRrc.setupKeepsMeasuring",
+    "FiveG.NrRrc.setupRedCapMayReselect",
+    "FiveG.NrRrc.setupReselectsWhenDue",
+    "FiveG.NrRrc.setupForRelays",
+    "FiveG.NrRrc.setupAsFallback",
+    "FiveG.NrRrc.establishmentRejected"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.establishmentFailureSubject": {
+   "title": "RRC connection establishment that fails",
+   "rules": [
+    "FiveG.NrRrc.setupInitialSteps",
+    "FiveG.NrRrc.establishmentDropsOnNewCell",
+    "FiveG.NrRrc.establishmentLowerLayersReset",
+    "FiveG.NrRrc.establishmentResetsCount",
+    "FiveG.NrRrc.establishmentStoresFailure",
+    "FiveG.NrRrc.establishmentStoresNetwork",
+    "FiveG.NrRrc.establishmentAbortSteps"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.establishmentFallbackSubject": {
+   "title": "RRCSetup in answer to a resumption: the fallback, the timers, the application layer measurements, the failure report and segmentation",
+   "rules": [
+    "FiveG.NrRrc.setupFallbackSteps",
+    "FiveG.NrRrc.setupStopsRunningTimers",
+    "FiveG.NrRrc.setupAppLayerOutsidePlmn",
+    "FiveG.NrRrc.setupReconnectCellId",
+    "FiveG.NrRrc.setupTimeUntilReconnection",
+    "FiveG.NrRrc.setupMaySegment"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.establishmentRefusalSubject": {
+   "title": "RRC connection establishment that must not start or go on",
+   "rules": [
+    "FiveG.NrRrc.setupOnlyIdleWithSi",
+    "FiveG.NrRrc.setupEndsWhenBarred",
+    "FiveG.NrRrc.setupOneBranch",
+    "FiveG.NrRrc.setupSlCommunicationOnly",
+    "FiveG.NrRrc.setupSlDiscoveryOnly",
+    "FiveG.NrRrc.setupV2xOnly"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.establishmentReportsSubject": {
+   "title": "RRC connection establishment: the failure reports kept after T300, the temporary offset, and barring ended by a new cell",
+   "rules": [
+    "FiveG.NrRrc.establishmentAppendsReport",
+    "FiveG.NrRrc.establishmentClearsForeignList",
+    "FiveG.NrRrc.establishmentStoresAvailable",
+    "FiveG.NrRrc.establishmentTemporaryOffset",
+    "FiveG.NrRrc.establishmentMayDiscardOld",
+    "FiveG.NrRrc.establishmentAlleviatesOnNewCell"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.establishmentSuccessSubject": {
+   "title": "RRC connection establishment that succeeds",
+   "rules": [
+    "FiveG.NrRrc.setupOnRequest",
+    "FiveG.NrRrc.setupChecksAccess",
+    "FiveG.NrRrc.setupInitialSteps",
+    "FiveG.NrRrc.setupRequestIdentity",
+    "FiveG.NrRrc.setupRequestCause",
+    "FiveG.NrRrc.setupOnEverySetup",
+    "FiveG.NrRrc.setupEntersConnected",
+    "FiveG.NrRrc.setupCompleteTmsi",
+    "FiveG.NrRrc.setupCompleteNetwork",
+    "FiveG.NrRrc.setupCompleteNodeFields",
+    "FiveG.NrRrc.setupCompleteAvailability",
+    "FiveG.NrRrc.setupCompleteMobilityState",
+    "FiveG.NrRrc.setupCompleteLogs",
+    "FiveG.NrRrc.setupCompleteReports",
+    "FiveG.NrRrc.setupCompleteFlightAndMusim"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 20,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalBearersSubject": {
+   "title": "Signalling and data radio bearers that the network configures",
+   "rules": [
+    "FiveG.NrRrc.generalSrb4And6AfterSecurity",
+    "FiveG.NrRrc.generalSrb5BySn",
+    "FiveG.NrRrc.generalSrb3InDc",
+    "FiveG.NrRrc.generalSrb2AfterSecurity",
+    "FiveG.NrRrc.generalNoSplitOfOthers",
+    "FiveG.NrRrc.generalSrb2WithBearer",
+    "FiveG.NrRrc.generalKeepsABearer",
+    "FiveG.NrRrc.generalAlgorithmsWithSync",
+    "FiveG.NrRrc.generalNoDrbIntegrityWithNia0",
+    "FiveG.NrRrc.generalMayGiveSkCounter"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 55,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalNetworkSubject": {
+   "title": "What the network does around AS security activation and resume",
+   "rules": [
+    "FiveG.NrRrc.generalDownlinkPiggyback",
+    "FiveG.NrRrc.generalMaySetUpBeforeConfirmation",
+    "FiveG.NrRrc.generalReleaseOnFailure",
+    "FiveG.NrRrc.generalResumeAnswers",
+    "FiveG.NrRrc.generalNia0Limited"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 13,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalProtectionSubject": {
+   "title": "Protection of RRC messages before and after AS security",
+   "rules": [
+    "FiveG.NrRrc.generalProtectedOnceActive",
+    "FiveG.NrRrc.generalActivationIntegrityOnly",
+    "FiveG.NrRrc.generalSrb0Unprotected",
+    "FiveG.NrRrc.generalNetworkProtectsSetup",
+    "FiveG.NrRrc.generalCapcOne",
+    "FiveG.NrRrc.generalBearerIsSrbIdentity",
+    "FiveG.NrRrc.generalNeverDeactivated",
+    "FiveG.NrRrc.generalCipheringWithIntegrity",
+    "FiveG.NrRrc.generalReportsAfterSecurity",
+    "FiveG.NrRrc.generalSyncNeedsSecurity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalReceptionSubject": {
+   "title": "How a UE takes in a message of the network",
+   "rules": [
+    "FiveG.NrRrc.generalEchoesTransaction",
+    "FiveG.NrRrc.generalAppliesSetup",
+    "FiveG.NrRrc.generalClearsRelease",
+    "FiveG.NrRrc.generalCombinesLists",
+    "FiveG.NrRrc.generalUplinkPiggyback",
+    "FiveG.NrRrc.generalKeysChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalStatesSubject": {
+   "title": "What a UE monitors and logs in each RRC state",
+   "rules": [
+    "FiveG.NrRrc.generalMonitorsShortMessages",
+    "FiveG.NrRrc.generalMonitorsPaging",
+    "FiveG.NrRrc.generalMonitorsTmgiPaging",
+    "FiveG.NrRrc.generalMonitorsData",
+    "FiveG.NrRrc.generalNoSiRequestInSdt",
+    "FiveG.NrRrc.generalLogsWhenConfigured",
+    "FiveG.NrRrc.generalNoLoggingInSdt",
+    "FiveG.NrRrc.generalDcModes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.pagingNetworkSubject": {
+   "title": "Paging sent by the network",
+   "rules": [
+    "FiveG.NrRrc.pagingAtOccasion",
+    "FiveG.NrRrc.pagingSeveralUes",
+    "FiveG.NrRrc.pagingWithTmgis"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.pagingUeSubject": {
+   "title": "Paging received by the UE",
+   "rules": [
+    "FiveG.NrRrc.pagingForwardsRecord",
+    "FiveG.NrRrc.pagingCauseOnlyIfSupported",
+    "FiveG.NrRrc.pagingResumesWithCause",
+    "FiveG.NrRrc.pagingIdleOnCorePaging",
+    "FiveG.NrRrc.pagingForwardsTmgis",
+    "FiveG.NrRrc.pagingMulticastInactive",
+    "FiveG.NrRrc.pagingRelaysToRemote"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestAnswerSubject": {
+   "title": "RRCReestablishment and RRCReestablishmentComplete",
+   "rules": [
+    "FiveG.NrRrc.reestMessageFirstSteps",
+    "FiveG.NrRrc.reestCheckPassedSteps",
+    "FiveG.NrRrc.reestSubmitsComplete",
+    "FiveG.NrRrc.reestNoCompleteOnFailedCheck",
+    "FiveG.NrRrc.reestCompleteFields",
+    "FiveG.NrRrc.reestMbsInterestAgain"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestEndSubject": {
+   "title": "How the re-establishment ends otherwise",
+   "rules": [
+    "FiveG.NrRrc.reestEndsInIdle",
+    "FiveG.NrRrc.reestT311NoCell",
+    "FiveG.NrRrc.reestFallbackToSetup"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestInitiationSubject": {
+   "title": "Whether the UE initiates the re-establishment",
+   "rules": [
+    "FiveG.NrRrc.reestInitiatesOnTrigger",
+    "FiveG.NrRrc.reestOnlyOnTriggers",
+    "FiveG.NrRrc.reestNotUnready",
+    "FiveG.NrRrc.reestIdleInstead"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestRequestSubject": {
+   "title": "RRCReestablishmentRequest",
+   "rules": [
+    "FiveG.NrRrc.reestRequestCellId",
+    "FiveG.NrRrc.reestRequestSteps",
+    "FiveG.NrRrc.reestSubmitsRequest",
+    "FiveG.NrRrc.reestRequestContent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestSearchSubject": {
+   "title": "Where the UE looks for a cell or a relay",
+   "rules": [
+    "FiveG.NrRrc.reestRemoteReleasing",
+    "FiveG.NrRrc.reestRemoteKeeping",
+    "FiveG.NrRrc.reestCapableSelects",
+    "FiveG.NrRrc.reestOthersSelectCell"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestSelectionSubject": {
+   "title": "What the UE does with the cell or relay it selects",
+   "rules": [
+    "FiveG.NrRrc.reestSelectionSteps",
+    "FiveG.NrRrc.reestChoRecovery",
+    "FiveG.NrRrc.reestLtmRecovery",
+    "FiveG.NrRrc.reestEitherRecovery",
+    "FiveG.NrRrc.reestCellRequestSteps",
+    "FiveG.NrRrc.reestRelayRequestSteps"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reestUponInitiationSubject": {
+   "title": "What the UE releases when it initiates the re-establishment",
+   "rules": [
+    "FiveG.NrRrc.reestInitiationTimersRule",
+    "FiveG.NrRrc.reestReleasesConfigurations",
+    "FiveG.NrRrc.reestSuspendsAtInitiation",
+    "FiveG.NrRrc.reestReleasesOnInitiation",
+    "FiveG.NrRrc.reestDapsSource"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.rejectResumeSubject": {
+   "title": "Reject of a resumption",
+   "rules": [
+    "FiveG.NrRrc.rejectEndsSdt",
+    "FiveG.NrRrc.rejectTellsFailure",
+    "FiveG.NrRrc.rejectSetsPendingRna",
+    "FiveG.NrRrc.rejectDiscardsKeys",
+    "FiveG.NrRrc.rejectSdtSteps",
+    "FiveG.NrRrc.rejectSuspendsBearers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.rejectSetupSubject": {
+   "title": "Reject of a setup",
+   "rules": [
+    "FiveG.NrRrc.rejectStopsTimers",
+    "FiveG.NrRrc.rejectResetsMac",
+    "FiveG.NrRrc.rejectStartsT302",
+    "FiveG.NrRrc.rejectTellsBarring",
+    "FiveG.NrRrc.rejectRelayTells",
+    "FiveG.NrRrc.rejectKeepsPaging"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseDelaySubject": {
+   "title": "RRCRelease: the network, the delay, and the steps before suspendConfig without AS security",
+   "rules": [
+    "FiveG.NrRrc.releaseSuspendNeedsBearers",
+    "FiveG.NrRrc.releaseMayRedirect",
+    "FiveG.NrRrc.releaseWaits",
+    "FiveG.NrRrc.releaseInTime",
+    "FiveG.NrRrc.releaseMayActOnAck",
+    "FiveG.NrRrc.releaseStopsTimers",
+    "FiveG.NrRrc.releaseT316Report",
+    "FiveG.NrRrc.releaseT316NotOther",
+    "FiveG.NrRrc.releaseIgnoresWithoutSecurity",
+    "FiveG.NrRrc.releaseNothingElseWithoutSecurity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseEntrySubject": {
+   "title": "Entering RRC_INACTIVE or RRC_IDLE, selecting a cell or a relay, and the priorities afterwards",
+   "rules": [
+    "FiveG.NrRrc.releaseEntersInactive",
+    "FiveG.NrRrc.idleEntersIdle",
+    "FiveG.NrRrc.releaseSelectsCell",
+    "FiveG.NrRrc.releaseMaySelect",
+    "FiveG.NrRrc.idleStaysWhenExcepted",
+    "FiveG.NrRrc.idleKeepsPriorities",
+    "FiveG.NrRrc.releaseT320Expiry",
+    "FiveG.NrRrc.releaseInactivityOnlyConnected"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 20,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseIdleFieldsSubject": {
+   "title": "RRCRelease to RRC_IDLE with AS security: redirection, priorities, deprioritisation, idle measurements",
+   "rules": [
+    "FiveG.NrRrc.releaseGoesIdle",
+    "FiveG.NrRrc.releaseRedirectToEutra",
+    "FiveG.NrRrc.releasePriorities",
+    "FiveG.NrRrc.releasePrioritiesNotOther",
+    "FiveG.NrRrc.releaseDeprioritisation",
+    "FiveG.NrRrc.releaseNoDeprioritisation",
+    "FiveG.NrRrc.releaseStopsT331",
+    "FiveG.NrRrc.releaseIdleMeasurementSetup",
+    "FiveG.NrRrc.releaseRedirectNotOther",
+    "FiveG.NrRrc.releaseIdleMeasurementNotOther"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseIdleSubject": {
+   "title": "UE actions upon going to RRC_IDLE",
+   "rules": [
+    "FiveG.NrRrc.idleStopsTimers",
+    "FiveG.NrRrc.idleKeepsTimers",
+    "FiveG.NrRrc.idleStopsT302",
+    "FiveG.NrRrc.idleStopsT320",
+    "FiveG.NrRrc.idleFirstSteps",
+    "FiveG.NrRrc.idleLeavesInactive",
+    "FiveG.NrRrc.idleClears",
+    "FiveG.NrRrc.idleTellsUpper",
+    "FiveG.NrRrc.idleAppLayer",
+    "FiveG.NrRrc.releaseInactivityIdle"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseSharedSubject": {
+   "title": "Steps that the suspension and the actions upon going to RRC_IDLE share",
+   "rules": [
+    "FiveG.NrRrc.releaseCommonSteps",
+    "FiveG.NrRrc.releaseForwarding",
+    "FiveG.NrRrc.releaseForwardingNotOther",
+    "FiveG.NrRrc.releaseRanVisible",
+    "FiveG.NrRrc.releaseIndirectPaths",
+    "FiveG.NrRrc.releaseWaitTime",
+    "FiveG.NrRrc.releaseStopsT390",
+    "FiveG.NrRrc.idleAlleviatesT302",
+    "FiveG.NrRrc.releaseMayStopT430",
+    "FiveG.NrRrc.releaseT346gIdle"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseSuspendLimitsSubject": {
+   "title": "RRCRelease with suspendConfig: what the UE leaves out",
+   "rules": [
+    "FiveG.NrRrc.releaseSdtNotOther",
+    "FiveG.NrRrc.releaseSrsNotOther",
+    "FiveG.NrRrc.releaseSrb1NotOther",
+    "FiveG.NrRrc.releaseContextNotOther",
+    "FiveG.NrRrc.releaseSuspendLastNotOther",
+    "FiveG.NrRrc.releaseNotIdleWhenSuspended",
+    "FiveG.NrRrc.releaseNoWaitTime",
+    "FiveG.NrRrc.releaseNoRelaySelection"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseSuspendSubject": {
+   "title": "RRCRelease with suspendConfig: configuration, SRB1, context, bearers and last steps",
+   "rules": [
+    "FiveG.NrRrc.releaseSuspendFirst",
+    "FiveG.NrRrc.releaseSdtConfig",
+    "FiveG.NrRrc.releaseSrsPositioning",
+    "FiveG.NrRrc.releaseSrb1",
+    "FiveG.NrRrc.releaseContext",
+    "FiveG.NrRrc.releaseSuspendsBearers",
+    "FiveG.NrRrc.releaseSuspendLast"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.securitySubject": {
+   "title": "Initial AS security activation and counter check",
+   "rules": [
+    "FiveG.NrRrc.securityCommandFirstSteps",
+    "FiveG.NrRrc.securityCommandPasses",
+    "FiveG.NrRrc.securityCommandFails",
+    "FiveG.NrRrc.noSecurityOnFailedCheck",
+    "FiveG.NrRrc.noFailureOnPassedCheck",
+    "FiveG.NrRrc.commandOnlyOverSrb1",
+    "FiveG.NrRrc.answersCounterCheck"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.uacAlleviationSubject": {
+   "title": "Barring alleviation",
+   "rules": [
+    "FiveG.NrRrc.uacAlleviation",
+    "FiveG.NrRrc.uacTellsAlleviation",
+    "FiveG.NrRrc.uacMulticastResumes",
+    "FiveG.NrRrc.uacAfterTwoOrEight"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.uacCheckSubject": {
+   "title": "Access barring check",
+   "rules": [
+    "FiveG.NrRrc.uacNotForThese",
+    "FiveG.NrRrc.uacOutcome",
+    "FiveG.NrRrc.uacRunsCheck",
+    "FiveG.NrRrc.uacSelectsEntry",
+    "FiveG.NrRrc.uacUsesParameters",
+    "FiveG.NrRrc.uacSelectsSet",
+    "FiveG.NrRrc.uacTellsUpper",
+    "FiveG.NrRrc.uacStartsT390",
+    "FiveG.NrRrc.uacT390Value"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.upperSubject": {
+   "title": "Release asked by upper layers, and PUCCH and SRS release asked by lower layers",
+   "rules": [
+    "FiveG.NrRrc.upperInitiatesOnRequest",
+    "FiveG.NrRrc.upperOnlyOnRequest",
+    "FiveG.NrRrc.upperNotForPowerSaving",
+    "FiveG.NrRrc.upperBarsPCell",
+    "FiveG.NrRrc.upperGoesToIdle",
+    "FiveG.NrRrc.upperReleasesPucch",
+    "FiveG.NrRrc.upperReleasesSrs"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nrf.NRFSetsSubject": {
    "title": "5G NRF: NRF sets",
    "rules": [
@@ -16232,7 +16793,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 29383,
+ "pairs": 29545,
  "skipped": [
   [
    "5G-RG",
