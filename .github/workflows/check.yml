@@ -1,6 +1,9 @@
 name: Check
 on: {push: {branches: [main]}, pull_request: {}, workflow_dispatch: {}}
 permissions: {contents: read}
+# A pull request must be up to date with main to be merged, so what lands on main is exactly what its check has seen.
+# After the merge, only what serves later is done: the build, which the next pull requests start from, and the page.
+env: {MERGED: "${{ github.event_name == 'push' }}"}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -10,18 +13,29 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - run: pip install -r requirements.txt
-      - run: python tests/test_tools.py
-      - run: python tests/test_plan.py
-      - run: python tests/test_problems.py
-      - run: python tests/test_capture.py
+      - if: env.MERGED != 'true'
+        run: python tests/test_tools.py
+      - if: env.MERGED != 'true'
+        run: python tests/test_plan.py
+      - if: env.MERGED != 'true'
+        run: python tests/test_problems.py
+      - if: env.MERGED != 'true'
+        run: python tests/test_capture.py
       - uses: leanprover/lean-action@v1
-      - run: python tests/test_evidence.py
-      - run: python tests/test_find.py
-      - run: python tests/test_checkpoint.py
-      - run: python tools/checkpoint.py check
-      - run: python tools/verify.py --check
-      - run: python tools/status.py check
-      - run: python tools/problems.py check
+      - if: env.MERGED != 'true'
+        run: python tests/test_evidence.py
+      - if: env.MERGED != 'true'
+        run: python tests/test_find.py
+      - if: env.MERGED != 'true'
+        run: python tests/test_checkpoint.py
+      - if: env.MERGED != 'true'
+        run: python tools/checkpoint.py check
+      - if: env.MERGED != 'true'
+        run: python tools/verify.py --check
+      - if: env.MERGED != 'true'
+        run: python tools/status.py check
+      - if: env.MERGED != 'true'
+        run: python tools/problems.py check
       - run: python tools/dashboard.py --check
       - run: python tools/dashboard.py --public _site/index.html --commit ${{ github.sha }} --date "$(git log -1 --format=%cs)"
       - if: github.ref == 'refs/heads/main'
