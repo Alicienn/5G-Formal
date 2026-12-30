@@ -296,5 +296,4764 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "5.2.1": {
+  "text": "3ece9b6cb185d593",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.correlatedQersAreTheSame": {
+    "digest": "9dd366fd81613a84ceab",
+    "match": true,
+    "observable": true,
+    "why": "QERs with the same QER Correlation ID in several sessions shall be provisioned with the same contents."
+   },
+   "FiveG.Pfcp.correlationCoversAllPdrs": {
+    "digest": "0005c47c8aa9c7fb6116",
+    "match": true,
+    "observable": true,
+    "why": "The clause requires the same QER Correlation ID on the QERs of all PDRs of the non-GBR bearers of the UE's PDN connections to the APN when enforcing APN-AMBR; the rule asks that every concerned PDR be linked."
+   },
+   "FiveG.Pfcp.correlationIsForAnApn": {
+    "digest": "3934ede24160a2c0433b",
+    "match": true,
+    "observable": true,
+    "why": "The QER Correlation ID shall be used only to enforce the APN-AMBR (and APN rate control per 5.4.15.3) when the UE is in EPC, or be given for a PDU session that may move to EPC."
+   },
+   "FiveG.Pfcp.correlationMayComeBeforeAMove": {
+    "digest": "94cf63fada2386103815",
+    "match": true,
+    "observable": true,
+    "why": "The QER Correlation ID may be provided over N4 for a PDU session that may move to EPC later."
+   },
+   "FiveG.Pfcp.deletionLeavesNothing": {
+    "digest": "67956366def577ea93b5",
+    "match": true,
+    "observable": true,
+    "why": "At the deletion of a PFCP session the UP function shall delete the session context and all its non-preconfigured rules."
+   },
+   "FiveG.Pfcp.highestPrecedenceIsTaken": {
+    "digest": "143d0501401eecb81a9c",
+    "match": true,
+    "observable": true,
+    "why": "The UP function identifies the session first, then selects only the matching PDR with the highest precedence (lowest value) and stops there."
+   },
+   "FiveG.Pfcp.lookupGoesOnOnlyForReplication": {
+    "digest": "51d0c00180447b1d0d91",
+    "match": true,
+    "observable": true,
+    "why": "The UP function proceeds with the lookup in other sessions with the Carry-On indication, an IP multicast address or the same MBS Session Identifier, and otherwise identifies one PDR in one session."
+   },
+   "FiveG.Pfcp.noTwoPdrsWithTheSameMatch": {
+    "digest": "bde63918fe8e5f26b116",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall not provision two PDRs of a session with the same set of match fields and values; the rule objects to any two such PDRs."
+   },
+   "FiveG.Pfcp.packetMatchesAPredefinedPdr": {
+    "digest": "4f1454b1551d1f525529",
+    "match": true,
+    "observable": true,
+    "why": "Clause 5.19, cited with this clause, says the packet matches the PDR if it matches the traffic endpoint, the QFI if provisioned and one activated pre-defined PDR."
+   },
+   "FiveG.Pfcp.packetMatchesEveryField": {
+    "digest": "c93d5e661d41a2c86aad",
+    "match": false,
+    "observable": true,
+    "why": "fitsInstance compares only the bits of the mask, so an instance without a mask (empty mask) matches any header value, while the clause requires a field without a mask to have the same value."
+   },
+   "FiveG.Pfcp.packetRateHasItsQer": {
+    "digest": "0b85943754031e58f383",
+    "match": true,
+    "observable": true,
+    "why": "Packet rate enforcement uses QERs with the Packet Rate IE: the serving PLMN DL rate without RCSR, one QER with RCSR on all PDRs for small data rate control, plus the QER Correlation ID of 5.2.1 for APN rate control."
+   },
+   "FiveG.Pfcp.packetsAreTreatedAsTheFarSays": {
+    "digest": "86bd09e550c7706e2ec0",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall forward, duplicate, drop or buffer as the Apply Action says and use the forwarding, buffering and duplicating parameters only when the action asks for them."
+   },
+   "FiveG.Pfcp.parametersMayStay": {
+    "digest": "43ec6be252922d4ce265",
+    "match": true,
+    "observable": true,
+    "why": "Forwarding, buffering and duplicating parameters may remain configured in the FAR whatever the Apply Action value."
+   },
+   "FiveG.Pfcp.pdrHasItsPdi": {
+    "digest": "6b239ce888aace4f5a47",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall provide the PDI with the source interface of the incoming packets (5.2.1A.1), which the rule checks."
+   },
+   "FiveG.Pfcp.pdrHasOneFar": {
+    "digest": "76e7e733bca4a528e331",
+    "match": true,
+    "observable": true,
+    "why": "Clause 5.2.3.1 requires one and only one FAR per PDR, a MAR standing for the FARs of an MA PDU session and a pre-defined rule able to bring one; the rule asks at most one FAR ID, at most one MAR ID and one of these."
+   },
+   "FiveG.Pfcp.pdrIdentifiesItsSession": {
+    "digest": "8a72ebd8cd223f772e26",
+    "match": false,
+    "observable": true,
+    "why": "The clause says every PDR shall identify its session with the only exception of the wildcard PDR; the rule also exempts PDRs with Carry-On information and EPC PDRs with an Application ID."
+   },
+   "FiveG.Pfcp.pdrMayHave": {
+    "digest": "53cba6c4440b7524ee59",
+    "match": true,
+    "observable": true,
+    "why": "The clauses allow a PDI to combine its match fields and a PDR to have QERs, URRs and a MAR within their conditions."
+   },
+   "FiveG.Pfcp.pdrOptionsNeedTheirCondition": {
+    "digest": "a64915bef0db78366118",
+    "match": true,
+    "observable": true,
+    "why": "QFI, Ethernet filters and DNS filters only for 5GC, MAR and Ethernet PDU Session Information only for 5GC downlink PDRs, Traffic Endpoints only with PDI Optimization and several of them only with MTE follow the clauses cited."
+   },
+   "FiveG.Pfcp.pdrsMayShareMatchFields": {
+    "digest": "088b6dd1e44eea9263aa",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may provision PDRs with the same value for a subset of the match fields."
+   },
+   "FiveG.Pfcp.ruleIdsAreKeptApart": {
+    "digest": "38ae9e968341555cfe7a",
+    "match": true,
+    "observable": true,
+    "why": "A UP function controlled by several CP functions shall handle their Rule IDs independently."
+   },
+   "FiveG.Pfcp.ruleIdsAreUnique": {
+    "digest": "97e2551588d56aee9f03",
+    "match": true,
+    "observable": true,
+    "why": "A Rule ID uniquely identifies a rule of its type within a session, and the Traffic Endpoint ID shall be unique within a session."
+   },
+   "FiveG.Pfcp.rulesStayInTheirSession": {
+    "digest": "13746dd0cbd46980388c",
+    "match": true,
+    "observable": true,
+    "why": "A FAR, QER, URR or MAR shall only be associated to PDRs of the same session and the BAR is created at session level, so every rule a PDR or FAR names must exist in that session."
+   },
+   "FiveG.Pfcp.sessionMayCorrespondTo": {
+    "digest": "1a74b11a885c294dd2db",
+    "match": true,
+    "observable": true,
+    "why": "The clause lists what a PFCP session context may correspond to for EPC and for 5GC, as the rule does."
+   },
+   "FiveG.Pfcp.sessionsDoNotOverlap": {
+    "digest": "31b8386e67e0b70b6994",
+    "match": true,
+    "observable": true,
+    "why": "PDRs of different sessions without Carry-On, multicast address, MBS Session Identifier or the wildcard exception shall not overlap."
+   },
+   "FiveG.Pfcp.theseSessionsMayOverlap": {
+    "digest": "356cb2a38194501e82af",
+    "match": true,
+    "observable": true,
+    "why": "PDRs of different sessions with Carry-On information, an IP multicast address, an MBS Session Identifier, or the wildcard PDR, may overlap."
+   },
+   "FiveG.Pfcp.translationComesBeforeTheFar": {
+    "digest": "cf30ad5d09af1c741a92",
+    "match": true,
+    "observable": true,
+    "why": "For an MA PDU session, address translation for MPTCP traffic shall be performed before applying the FAR."
+   },
+   "FiveG.Pfcp.unmatchedPacketsShouldBeDropped": {
+    "digest": "1649de10301a2e7b15f1",
+    "match": true,
+    "observable": true,
+    "why": "The UP function should drop packets unmatched by any PDR."
+   },
+   "FiveG.Pfcp.wildcardPdrComesLast": {
+    "digest": "e35293000a7a5ddeda74",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall grant the lowest precedence to the wildcard PDR."
+   },
+   "FiveG.Pfcp.wildcardPdrMayCatchTheRest": {
+    "digest": "008c8537d41a3ff26ad8",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may provision a separate session with a PDR with all match fields wildcarded whose FAR sends the packets to the CP function or drops them."
+   }
+  },
+  "missing": [
+   "Every PDR shall carry IEs identifying the traffic of its session (e.g. Local F-TEID, UE IP address, Framed-Route), except the wildcard PDR; no accepted item states it.",
+   "The packet matching rules (every provisioned match field must match, an absent field matches all, a field without mask needs the same value and one with a mask the same masked bits) are not stated by an accepted item, since item 14 is rejected."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1A.1": {
+  "text": "4dd85ca2c125d94e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.pdrHasItsPdi": {
+    "digest": "6b239ce888aace4f5a47",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall provide the PDI with the source interface."
+   },
+   "FiveG.Pfcp.pdrMayHave": {
+    "digest": "53cba6c4440b7524ee59",
+    "match": true,
+    "observable": true,
+    "why": "The PDI may combine Local F-TEID, Network Instance, UE IP address, SDF filters, Application ID and, for 5GC, QFI, Ethernet filters and DNS filters, or a Traffic Endpoint with PDI Optimization."
+   },
+   "FiveG.Pfcp.pdrOptionsNeedTheirCondition": {
+    "digest": "a64915bef0db78366118",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 12: the options of a PDI and PDR are used only under the conditions of the clauses."
+   },
+   "FiveG.Pfcp.trafficEndpointMayHave": {
+    "digest": "bf77fb99ca4c78c1f60a",
+    "match": true,
+    "observable": true,
+    "why": "A Traffic Endpoint may include a Local F-TEID, Network Instance, UE IP address and, for 5GC, Ethernet PDU Session Information."
+   }
+  },
+  "missing": [
+   "A Traffic Endpoint may be created only when the UP function supports the PDI Optimization feature; no item objects to a Create Traffic Endpoint sent to a UP function that does not support it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1A.2": {
+  "text": "a42f958564e9e41f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.endpointParametersAreNotRepeated": {
+    "digest": "dc8c4db9fd41e7b7508c",
+    "match": true,
+    "observable": true,
+    "why": "When a PDI refers to a Traffic Endpoint, the parameters in the Traffic Endpoint shall not be provided again in the PDI."
+   },
+   "FiveG.Pfcp.endpointShouldBeConfirmedFirst": {
+    "digest": "c99635166fa2745f6f8a",
+    "match": true,
+    "observable": true,
+    "why": "The CP function should use a Traffic Endpoint ID created in another message only after its creation is confirmed."
+   },
+   "FiveG.Pfcp.pdiOptimizationShouldBeSupported": {
+    "digest": "f584b8efb3c13c259694",
+    "match": true,
+    "observable": true,
+    "why": "The PDI Optimization feature should be supported by CP and UP functions of this release."
+   },
+   "FiveG.Pfcp.pdrMayHave": {
+    "digest": "53cba6c4440b7524ee59",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 19."
+   },
+   "FiveG.Pfcp.pdrOptionsNeedTheirCondition": {
+    "digest": "a64915bef0db78366118",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 12."
+   },
+   "FiveG.Pfcp.requestedRulesAreStored": {
+    "digest": "e11fa1da284c30d66c75",
+    "match": true,
+    "observable": true,
+    "why": "The UP function stores the rules as the request leaves them, which includes deleting all the PDRs that refer to a deleted Traffic Endpoint."
+   },
+   "FiveG.Pfcp.returnedFteidIsStored": {
+    "digest": "b55e4283f41c3ec134be",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall update the Traffic Endpoint it stores with the F-TEID received from the UP function."
+   },
+   "FiveG.Pfcp.ruleIdsAreUnique": {
+    "digest": "97e2551588d56aee9f03",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 30: the Traffic Endpoint ID shall be unique within a session."
+   },
+   "FiveG.Pfcp.trafficEndpointMayBeUpdated": {
+    "digest": "91193267644d65300a9b",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may update the Traffic Endpoint at any time."
+   },
+   "FiveG.Pfcp.whatWasAllocatedIsReturned": {
+    "digest": "16bac9b6b777f8d3b896",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall allocate the F-TEID (and UE address) it is asked to choose and provide it in the response."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1A.2A": {
+  "text": "529406b5818324f8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.filterFromTheCpFunctionNamesItsEnds": {
+    "digest": "de9fa02057f923a1c403",
+    "match": true,
+    "observable": true,
+    "why": "For traffic from the CP function or SGi-LAN, the source parameters correspond to that origin and the destination parameters to the UE or PDN it goes to."
+   },
+   "FiveG.Pfcp.filterIsSwappedForTheUplink": {
+    "digest": "d1675122e5b84d10fc62",
+    "match": true,
+    "observable": true,
+    "why": "The UP function swaps source and destination only when the Source Interface is ACCESS, and uses the Flow Description as is for CORE, CP-function and SGi-LAN."
+   },
+   "FiveG.Pfcp.flowDescriptionIsCopied": {
+    "digest": "623afbed39871552e941",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall copy the Flow Description received from the PCRF or PCF in the PDI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1A.3": {
+  "text": "1dfbb1edad580a14",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.bidirectionalFilterIsDefinedOnce": {
+    "digest": "38a2b8a30b3631e3e9dd",
+    "match": true,
+    "observable": true,
+    "why": "The first provisioning of a bidirectional filter gives the definition with an ID unique in the session and, for an Ethernet filter, sets the BIDE flag."
+   },
+   "FiveG.Pfcp.filterFromTheCpFunctionNamesItsEnds": {
+    "digest": "de9fa02057f923a1c403",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 47."
+   },
+   "FiveG.Pfcp.filterIsSwappedForTheUplink": {
+    "digest": "d1675122e5b84d10fc62",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 48."
+   },
+   "FiveG.Pfcp.filterMayBeNamedByItsId": {
+    "digest": "258a3b38065d2d19b124",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may then provision the filter for the opposite direction by its ID only, without the definition or the Ethernet Filter Properties."
+   },
+   "FiveG.Pfcp.flowDescriptionIsCopied": {
+    "digest": "623afbed39871552e941",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 50."
+   },
+   "FiveG.Pfcp.sharedFilterServesAllItsPdrs": {
+    "digest": "6123c6ed902ab2686eae",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall apply a modification of a bidirectional filter to all its PDRs and keep applying it to the others when one PDR is deleted."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1A.4": {
+  "text": "",
+  "reader": "",
+  "date": "2026-12-30",
+  "rules": {},
+  "missing": [],
+  "out": null,
+  "failed": 1
+ },
+ "5.2.2.1": {
+  "text": "02e7d43a348f44d6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.usageIsMeasuredByUrrs": {
+    "digest": "bb6bfb7150196f2fb0f5",
+    "match": true,
+    "observable": true,
+    "why": "The CP function provisions URRs with the Measurement Method and Reporting Triggers (type 37) to have usage measured and reported."
+   },
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause": {
+    "digest": "d45c5deef76b41d64f29",
+    "match": true,
+    "observable": true,
+    "why": "The UP function sends a usage report when a provisioned reporting trigger occurs or an immediate report is asked, and not otherwise; an inactive URR reports only for the causes clause 5.2.2.3.1 lists."
+   },
+   "FiveG.Pfcp.whatIsRelatedToASessionIsReported": {
+    "digest": "ef9f85885e3d82495db9",
+    "match": true,
+    "observable": true,
+    "why": "What the UP function has to report for a session (usage, downlink data, error indication, inactivity) is sent in a Session Report Request with the related information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.1": {
+  "text": "02f9f4a5cbd91868",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.chargingMayBePaused": {
+    "digest": "3db596b6b3138b1885fe",
+    "match": true,
+    "observable": true,
+    "why": "When NSPOC is supported, the CP function may use SUMPC and RUMUC in the PFCPSMReq-Flags and SUMPC in the PFCPSEReq-Flags."
+   },
+   "FiveG.Pfcp.envelopeHasItsTrigger": {
+    "digest": "19be1d04da422add9083",
+    "match": true,
+    "observable": true,
+    "why": "For EPC envelope reporting with time-based measurement, the CP function shall set the Envelope Closure trigger."
+   },
+   "FiveG.Pfcp.envelopeMayHoldMoreThanTime": {
+    "digest": "aba8d90b4abb992a8b6c",
+    "match": true,
+    "observable": true,
+    "why": "For envelope reporting the CP function may ask for time, time and volume, time and events, or all three."
+   },
+   "FiveG.Pfcp.inactiveUrrMayBeResumed": {
+    "digest": "297aa7fdc7f13e6be7ab",
+    "match": true,
+    "observable": true,
+    "why": "An inactive URR is resumed with the Inactive Measurement flag, a new Number of Reports, the CIAM flag or new PDRs according to why it became inactive."
+   },
+   "FiveG.Pfcp.limitIsReportedByItsTrigger": {
+    "digest": "bd35d09239ac779d726a",
+    "match": true,
+    "observable": true,
+    "why": "With threshold and quota and only the threshold trigger, reaching the quota sends no report; a limit with its trigger set is reported."
+   },
+   "FiveG.Pfcp.limitsMayHaveTheirTriggers": {
+    "digest": "375bebe2a5f6f144bbae",
+    "match": true,
+    "observable": true,
+    "why": "With a threshold and/or quota the CP function may set the matching VOLTH/TIMTH/EVETH or VOLQU/TIMQU/EVEQU triggers."
+   },
+   "FiveG.Pfcp.modificationBringsWhatIsWanted": {
+    "digest": "c35fbe3bcd21325c2f0c",
+    "match": true,
+    "observable": true,
+    "why": "The modification provisions the rules the CP function wants, which includes giving the complete list of reporting triggers when changing them."
+   },
+   "FiveG.Pfcp.numberOfReportsIsNotExceeded": {
+    "digest": "ed853ccca54f75b35a3a",
+    "match": true,
+    "observable": true,
+    "why": "The UP function generates no more usage reports than the Number of Reports (except those required by a Monitoring Time or MBQE) and the URR becomes inactive once they are reported."
+   },
+   "FiveG.Pfcp.pauseFlagsNeedTheFeature": {
+    "digest": "80f450597e7c2fd2c683",
+    "match": true,
+    "observable": true,
+    "why": "The SUMPC and RUMUC flags may be used only when the NSPOC feature is supported, so the rule objects to them otherwise."
+   },
+   "FiveG.Pfcp.thresholdIsResetAtTheMonitoringTime": {
+    "digest": "f6985fbd25d16e6ab3fd",
+    "match": true,
+    "observable": true,
+    "why": "At the Monitoring Time the threshold is reset to the Subsequent Threshold if provisioned or else to the remaining value of the threshold."
+   },
+   "FiveG.Pfcp.timeIsMeteredByItsMechanism": {
+    "digest": "1a11f5806a267f132b28",
+    "match": true,
+    "observable": true,
+    "why": "Time is metered continuously, by Inactivity Detection Time, or by CTP/DTP base time intervals as the clause describes."
+   },
+   "FiveG.Pfcp.timeMeteringStarts": {
+    "digest": "8ddf2c9b363bec4da11c",
+    "match": true,
+    "observable": true,
+    "why": "With the Immediate Start Time Metering flag time metering starts at once, otherwise when the first packet is received."
+   },
+   "FiveG.Pfcp.unlimitedReportsNeedANullLength": {
+    "digest": "50f87751424649bb6744",
+    "match": true,
+    "observable": true,
+    "why": "To remove the limit on the number of reports the CP function shall provide the Number of Reports IE in the Update URR with a null length."
+   },
+   "FiveG.Pfcp.urrGivesItsTriggers": {
+    "digest": "9bad972137d8d46509fa",
+    "match": true,
+    "observable": true,
+    "why": "When provisioning a URR the CP function shall provide the Reporting Triggers IE."
+   },
+   "FiveG.Pfcp.urrMayHave": {
+    "digest": "cb36c297cdbe4e1fc848",
+    "match": true,
+    "observable": true,
+    "why": "The URR parameters are allowed under the measurement methods and UP features the clause ties them to."
+   },
+   "FiveG.Pfcp.urrOptionsNeedTheirCondition": {
+    "digest": "34c0e9f8326b55117076",
+    "match": true,
+    "observable": true,
+    "why": "The URR parameters are provisioned only under their measurement method and UP feature conditions."
+   },
+   "FiveG.Pfcp.usageIsDividedByTheMonitoringTime": {
+    "digest": "d67b94871317a9253223",
+    "match": true,
+    "observable": true,
+    "why": "Usage before and after the Monitoring Time is reported in separate Usage Reports of the same URR marked BEF and AFT, with one AFT report (two when usage before QoS enforcement is also reported)."
+   },
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause": {
+    "digest": "d45c5deef76b41d64f29",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 64."
+   },
+   "FiveG.Pfcp.volumeHasAllItsCounters": {
+    "digest": "44a90db66dd5094dad71",
+    "match": true,
+    "observable": true,
+    "why": "The Volume Measurement includes Total, Uplink and Downlink counters and, with MNOP requested and supported, the packet counts."
+   },
+   "FiveG.Pfcp.withoutQuotaForwardingStops": {
+    "digest": "958256625db21a755079",
+    "match": true,
+    "observable": true,
+    "why": "At quota exhaustion forwarding stops or is limited, or the FAR for Quota Action applies; exempted traffic keeps its normal FAR; a quota of zero likewise."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2.2": {
+  "text": "9fb30c889e8dbf8d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.creditPoolHasItsUrr": {
+    "digest": "6af076b7b605d1a5967d",
+    "match": true,
+    "observable": true,
+    "why": "The pool URR has one Aggregated URR ID (URR ID and multiplier) per sharing URR, a Time or Volume Threshold or Quota, and each sharing URR a Linked URR ID to it."
+   },
+   "FiveG.Pfcp.creditPoolMayReportAtItsLimits": {
+    "digest": "d3b3dfac710d87a056eb",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may arm the threshold or quota triggers of the pool URR and set its Measurement Method according to the URRs in the pool."
+   },
+   "FiveG.Pfcp.poolLimitIsTheWeightedSum": {
+    "digest": "6b34ac0296634fa19596",
+    "match": true,
+    "observable": true,
+    "why": "The pool threshold or quota is the sum of each Rating Group quota times its multiplier (RFC 4006, Note 1)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.3.1": {
+  "text": "6441029d0047f710",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.additionalReportsAreAnnounced": {
+    "digest": "7529fb22eeb9d2de5018",
+    "match": true,
+    "observable": true,
+    "why": "When reports remain, the response carries the Additional Usage Reports Information with AURI or the total, and a deletion response the cause More Usage Report to send."
+   },
+   "FiveG.Pfcp.additionalReportsMayBeSupported": {
+    "digest": "e603d3cf6a1ff89bc824",
+    "match": true,
+    "observable": true,
+    "why": "A CP function may indicate support of Additional Usage Reports in deletion by the ARDR flag."
+   },
+   "FiveG.Pfcp.cpShouldWaitForUnansweredReports": {
+    "digest": "b07e9ac927bb9f2c4e44",
+    "match": true,
+    "observable": true,
+    "why": "With PURU set the CP function should wait for some time before deleting the session."
+   },
+   "FiveG.Pfcp.eventReportsHaveNoMeasurement": {
+    "digest": "586554859e0902134bc6",
+    "match": true,
+    "observable": true,
+    "why": "A report triggered only by DROTH, START, MACAR or IPMJL carries no measurement, or zero measurement."
+   },
+   "FiveG.Pfcp.lastReportIsNotMarkedAsFollowed": {
+    "digest": "50e1b748b11fd4bc7aff",
+    "match": true,
+    "observable": true,
+    "why": "AURI may be set in every additional report but the last, and PSDBU is set in the last report after a deletion."
+   },
+   "FiveG.Pfcp.limitIsReportedByItsTrigger": {
+    "digest": "bd35d09239ac779d726a",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 80."
+   },
+   "FiveG.Pfcp.moreReportsMayBeMarked": {
+    "digest": "379698864818e35687db",
+    "match": true,
+    "observable": true,
+    "why": "The UP function may set AURI in every additional Session Report Request but the last one."
+   },
+   "FiveG.Pfcp.newLimitCountsWhatIsMeasured": {
+    "digest": "d0c27706c6fb05c5d7da",
+    "match": true,
+    "observable": true,
+    "why": "With a new threshold or quota the ongoing counts are deducted from it to decide the next report."
+   },
+   "FiveG.Pfcp.newQuotaReleasesTheBuffer": {
+    "digest": "d9421f119f6e5662cac5",
+    "match": true,
+    "observable": true,
+    "why": "With a new non-zero quota, the normal FAR is applied to the traffic buffered by the FAR for Quota Action."
+   },
+   "FiveG.Pfcp.numberOfReportsIsNotExceeded": {
+    "digest": "ed853ccca54f75b35a3a",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 73."
+   },
+   "FiveG.Pfcp.pendingUsageComesWithTheDeletion": {
+    "digest": "eaa1d56de603a1879e1c",
+    "match": true,
+    "observable": true,
+    "why": "At session termination the Session Deletion Response gives the usage consumed since the last report."
+   },
+   "FiveG.Pfcp.queryReferenceComesBack": {
+    "digest": "eb7c04ea8699aa63e3d5",
+    "match": true,
+    "observable": true,
+    "why": "Usage reports sent in response to a query with a Query URR Reference carry the same Query URR Reference."
+   },
+   "FiveG.Pfcp.queryUsesTheOldDefinition": {
+    "digest": "ab8f2782aafd42f094db",
+    "match": true,
+    "observable": true,
+    "why": "Usage reports for a query are generated with the URR definition before any update in the request."
+   },
+   "FiveG.Pfcp.reportHasATrigger": {
+    "digest": "97fa375dfb436d267e71",
+    "match": true,
+    "observable": true,
+    "why": "Every usage report indicates its trigger in the Usage Report Trigger IE."
+   },
+   "FiveG.Pfcp.reportIsTakenFromTheQuota": {
+    "digest": "535629f92e669150046d",
+    "match": true,
+    "observable": true,
+    "why": "The quota is reduced by the reported usage, and taken as zero after a QUHTI or QUVTI report."
+   },
+   "FiveG.Pfcp.reportNamesItsTrigger": {
+    "digest": "5f5544f90e282ebc1bef",
+    "match": true,
+    "observable": true,
+    "why": "The UP function indicates the trigger that caused the usage report in the Usage Report Trigger IE."
+   },
+   "FiveG.Pfcp.reportStartsTheCountAgain": {
+    "digest": "0a4a2d49ef8e8693f82f",
+    "match": true,
+    "observable": true,
+    "why": "Upon a report the counts are reset and the thresholds re-applied after a threshold report, otherwise reduced by the reported usage, or set to the threshold received with a query."
+   },
+   "FiveG.Pfcp.reportingGoesOn": {
+    "digest": "7dd2f73bc4f3005164e7",
+    "match": true,
+    "observable": true,
+    "why": "After a report the UP function continues to apply the remaining parameters and measurements until further instruction."
+   },
+   "FiveG.Pfcp.reportsAreNumbered": {
+    "digest": "9d5f8635590315698ca6",
+    "match": true,
+    "observable": true,
+    "why": "UR-SEQN starts at 0 and is incremented for each usage report of the URR."
+   },
+   "FiveG.Pfcp.sessionWaitsForItsReports": {
+    "digest": "64e18b900976ba3be0be",
+    "match": true,
+    "observable": true,
+    "why": "After More Usage Report to send, the CP function shall not delete the session before the PSDBU report, all announced reports, or a timer."
+   },
+   "FiveG.Pfcp.severalUsagesBeforeMayBeReported": {
+    "digest": "fce32746d6fbf58d4ae7",
+    "match": true,
+    "observable": true,
+    "why": "With several Monitoring Times the UP function may send several BEF reports with one AFT report."
+   },
+   "FiveG.Pfcp.thresholdsApplyAfterEnforcement": {
+    "digest": "bc39b5b27caa1a3f460d",
+    "match": true,
+    "observable": true,
+    "why": "Thresholds apply to the traffic usage after any QoS enforcement."
+   },
+   "FiveG.Pfcp.totalOfReportsIsTold": {
+    "digest": "39ca33cff0737e187165",
+    "match": true,
+    "observable": true,
+    "why": "When AURI announced more reports, one additional Session Report Request gives the total number of additional reports."
+   },
+   "FiveG.Pfcp.unansweredReportsAreTold": {
+    "digest": "d6d82740a08f4a9abdd0",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall set PURU in the Session Deletion Response if Session Report Requests are still unacknowledged."
+   },
+   "FiveG.Pfcp.urrIsStoppedKeptOrStored": {
+    "digest": "af737834ab73d5bbefd0",
+    "match": true,
+    "observable": true,
+    "why": "Removing a URR or its last PDR, or deactivating it, stops the measurement; removing the last PDR keeps the URR and resets it; deactivation stores the counts; a report resets them."
+   },
+   "FiveG.Pfcp.usageIsDividedByTheMonitoringTime": {
+    "digest": "d67b94871317a9253223",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 71."
+   },
+   "FiveG.Pfcp.usageIsReportedOnBothSidesOfEnforcement": {
+    "digest": "7936e4026d024b65fd62",
+    "match": true,
+    "observable": true,
+    "why": "With Measurement Before QoS Enforcement the usage is reported in two reports marked after and before enforcement; without it, no before-enforcement report."
+   },
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause": {
+    "digest": "d45c5deef76b41d64f29",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 64."
+   },
+   "FiveG.Pfcp.usageMayBeQueried": {
+    "digest": "42c91bdf9df9d9f2a2bc",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may ask in a Session Modification Request for the ongoing measurement of one or all URRs."
+   },
+   "FiveG.Pfcp.usageMayLeadToAModification": {
+    "digest": "82c466b9a9a6b77b2df2",
+    "match": true,
+    "observable": true,
+    "why": "Upon a usage report the CP function may initiate a Session Modification."
+   },
+   "FiveG.Pfcp.volumeHasAllItsCounters": {
+    "digest": "44a90db66dd5094dad71",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 86."
+   },
+   "FiveG.Pfcp.whatIsRelatedToASessionIsReported": {
+    "digest": "ef9f85885e3d82495db9",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65."
+   },
+   "FiveG.Pfcp.withoutQuotaForwardingStops": {
+    "digest": "958256625db21a755079",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 72."
+   }
+  },
+  "missing": [
+   "The UP function shall send the Usage Reports soon after the Monitoring Time occurs; no item checks when they are sent."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.3.2": {
+  "text": "d3995ef57ad82d1d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.poolLimitsAreEnforced": {
+    "digest": "0844bb0e4eec29d838c0",
+    "match": true,
+    "observable": true,
+    "why": "The UP function reports when the pool usage exceeds the threshold, or the quota when no threshold is given, and stops forwarding for all aggregated URRs when the quota is exceeded."
+   },
+   "FiveG.Pfcp.poolUsageIsTheWeightedSum": {
+    "digest": "a5f65c0cf620ed7ca1bc",
+    "match": true,
+    "observable": true,
+    "why": "The usage of the pool URR is the sum of the usage of each aggregated URR times its multiplier."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.3.3": {
+  "text": "39fba230c0cafb62",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.quotaIsWithoutRedundantTraffic": {
+    "digest": "10cbce78deb63824a11d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall provide the quota for the non-redundant transmission, not counting redundant traffic."
+   },
+   "FiveG.Pfcp.redundantPacketsAreCountedOnce": {
+    "digest": "3dbf3364dd4232745693",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall not count redundant packets in usage reports."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.4": {
+  "text": "5a356a98df904522",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.linkedReportHasTriggerAndUrr": {
+    "digest": "5aa7a4c56606a833d300",
+    "match": true,
+    "observable": true,
+    "why": "URR X has the Linked Usage Reporting trigger (LIUSA) and the Linked URR ID of URR Y."
+   },
+   "FiveG.Pfcp.reportNamesItsTrigger": {
+    "digest": "5f5544f90e282ebc1bef",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 108; the linked report carries the LIUSA trigger."
+   },
+   "FiveG.Pfcp.severalUrrsMayBeLinked": {
+    "digest": "adefa827fa7bc79c6e35",
+    "match": true,
+    "observable": true,
+    "why": "URR Y may be linked to several URRs and URR X may link to several URRs."
+   },
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause": {
+    "digest": "d45c5deef76b41d64f29",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 64; a report of URR Y causes a report of the linked URR X."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.5": {
+  "text": "be5c3c51302c002b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.bufferedDataIsSentAfterTheMarker": {
+    "digest": "5520ae750d352d8bea59",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall change the FAR of PDR-1/PDR-3 from BUFF to FORW in a Session Modification Request."
+   },
+   "FiveG.Pfcp.endMarkerIsAskedInACreateUrr": {
+    "digest": "0d366f61f5c027f7a95a",
+    "match": true,
+    "observable": true,
+    "why": "The URR of PDR-2 (new I-UPF, in an Establishment Request) or PDR-4 (PSA UPF, in a Modification Request) is created with REEMR set."
+   },
+   "FiveG.Pfcp.endMarkerIsDiscarded": {
+    "digest": "bc01197c0e564e688417",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall discard the End Marker packet after reporting its reception."
+   },
+   "FiveG.Pfcp.endMarkerMayNeedTwoPdrs": {
+    "digest": "6efe1565e525fd793d4f",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may provide a PDR whose FAR buffers and a PDR whose FAR forwards the data from the old I-UPF."
+   },
+   "FiveG.Pfcp.reportNamesItsTrigger": {
+    "digest": "5f5544f90e282ebc1bef",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 108; the report on End Marker reception has EMRRE set."
+   },
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause": {
+    "digest": "d45c5deef76b41d64f29",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 64."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.1": {
+  "text": "576e7f2ef961a887",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.actionsHaveTheirParameters": {
+    "digest": "f31bae7182b8df90ae93",
+    "match": false,
+    "observable": true,
+    "why": "The FAR ID is removed from the elements the rule reads (ruleOf drops the ID type), so the check that EDRT comes with Redundant Transmission Detection Parameters in the PDRs never applies."
+   },
+   "FiveG.Pfcp.actionsMayBeCombined": {
+    "digest": "aba7ddb74e03b25083a5",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may duplicate packets that are dropped, forwarded or buffered, and forward together with DFRT or EDRT."
+   },
+   "FiveG.Pfcp.downlinkReportNamesItsPdrs": {
+    "digest": "e7b58365bac77655e8a3",
+    "match": true,
+    "observable": true,
+    "why": "The Downlink Data Report identifies the PDR(s) of the session for which downlink packets were received."
+   },
+   "FiveG.Pfcp.farMayAsk": {
+    "digest": "085cebb3d7be05161a39",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may set the Apply Action flags and FAR parameters, DDPN/BDPN with DDDS, header enrichment with HEEU, header handling with USHPH, the Linked Traffic Endpoint with PDI optimisation."
+   },
+   "FiveG.Pfcp.farOptionsNeedTheirFeature": {
+    "digest": "229269ae15d949854093",
+    "match": true,
+    "observable": true,
+    "why": "DDPN and BDPN need DDDS, Header Enrichment needs HEEU, Header Handling needs USHPH and the Linked Traffic Endpoint ID needs PDI optimisation."
+   },
+   "FiveG.Pfcp.farsMayDiffer": {
+    "digest": "5a91d2149ab3f2c450c5",
+    "match": true,
+    "observable": true,
+    "why": "Different FARs of a session may have different Apply Action flags."
+   },
+   "FiveG.Pfcp.firstPacketIsNotified": {
+    "digest": "9e4f9cd753eca2b345c9",
+    "match": true,
+    "observable": true,
+    "why": "NOCP notifies the first DL packet per FAR (EPC) or per QoS flow and FAR (5GC), DDPN and BDPN the first per service data flow, and during extended buffering only with EDBN."
+   },
+   "FiveG.Pfcp.headerShouldBeEnriched": {
+    "digest": "1d06d8be2baf64a35bbf",
+    "match": true,
+    "observable": true,
+    "why": "With header enrichment information the UP function should enrich the header of the uplink traffic."
+   },
+   "FiveG.Pfcp.packetsAreTreatedAsTheFarSays": {
+    "digest": "86bd09e550c7706e2ec0",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 27."
+   },
+   "FiveG.Pfcp.pdrHasOneFar": {
+    "digest": "76e7e733bca4a528e331",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 9: one and only one FAR per PDR."
+   }
+  },
+  "missing": [
+   "Each Apply Action flag comes with its parameters: FORW with Forwarding Parameters, DUPL with Duplicating Parameters, DFRT with Redundant Transmission Forwarding Parameters, EDRT with Redundant Transmission Detection Parameters, FSSM with MBS Multicast Parameters and MBSU with MBS Unicast Parameters; the only item stating it is rejected."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.4.1": {
+  "text": "b186ec315c0eafff",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.atMostOneBar": {
+    "digest": "9a6a5dc3896ee125904f",
+    "match": true,
+    "observable": true,
+    "why": "At most one BAR may be created per PFCP session."
+   },
+   "FiveG.Pfcp.barMayHave": {
+    "digest": "245654a0b551c7f20f76",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may provide each BAR parameter under its condition."
+   },
+   "FiveG.Pfcp.barMayServeAllFars": {
+    "digest": "63302c52d76c307951d9",
+    "match": true,
+    "observable": true,
+    "why": "The same BAR may be associated with all the FARs of the session."
+   },
+   "FiveG.Pfcp.barOptionsNeedTheirCondition": {
+    "digest": "86d20ec8c5efd732ad60",
+    "match": true,
+    "observable": true,
+    "why": "The BAR parameters are used only with their features and messages: DDN Delay for EPC with DDND, DL Buffering Duration with DLBD/DBDM, Suggested Packet Count in Report Response or with DBDM, UDBC, MT-EDT, MT-SDT, EDBNC with a buffering duration."
+   },
+   "FiveG.Pfcp.farMayAsk": {
+    "digest": "085cebb3d7be05161a39",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 145."
+   },
+   "FiveG.Pfcp.firstPacketIsNotified": {
+    "digest": "9e4f9cd753eca2b345c9",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 155."
+   },
+   "FiveG.Pfcp.packetSizesAreReported": {
+    "digest": "c5480cf3c31d5a473bb5",
+    "match": true,
+    "observable": true,
+    "why": "With MT-EDT or MT-SDT Control Information, the Downlink Data Report gives the sum of the DL data packet sizes."
+   },
+   "FiveG.Pfcp.supportIsAnnounced": {
+    "digest": "2facf8befd7b85d0519f",
+    "match": true,
+    "observable": true,
+    "why": "A UP function supporting one of these features shall set its flag in the UP Function Features, for instance EDBNC."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.4.2": {
+  "text": "c474623d4fd77f12",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.barMayHave": {
+    "digest": "245654a0b551c7f20f76",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 159."
+   },
+   "FiveG.Pfcp.barOptionsNeedTheirCondition": {
+    "digest": "86d20ec8c5efd732ad60",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 156."
+   },
+   "FiveG.Pfcp.bufferingEnds": {
+    "digest": "ff1542cf659591add89f",
+    "match": true,
+    "observable": true,
+    "why": "When extended buffering ends the UP function deletes the DL Buffering Duration and Suggested Packet Count; at a new instruction it stops buffering and drops or forwards the buffered packets."
+   },
+   "FiveG.Pfcp.firstPacketIsNotified": {
+    "digest": "9e4f9cd753eca2b345c9",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 155."
+   },
+   "FiveG.Pfcp.notificationWaitsForTheDelay": {
+    "digest": "f10802c62bed8a61186e",
+    "match": true,
+    "observable": true,
+    "why": "With a DDN Delay the UP function waits that delay between the DL packet and the notification."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.4.3": {
+  "text": "19d98e7dc1d9d1e9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.cpMayKeepTheBufferingTime": {
+    "digest": "3be4ce35746d02bd11ed",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may keep the Extended Buffering time with NOCP set and, if the user plane is still not connected at its expiry, set DROBU."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.5.1": {
+  "text": "9a45a2bd883fbc84",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.qosNeedsAQer": {
+    "digest": "cc0f0822d2ad98fc7f6e",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall provision QERs to have QoS enforced."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.5.2": {
+  "text": "862963b0e0992c13",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.qerMayAsk": {
+    "digest": "478dc8b272d36f6f311e",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may request gating, MBR, GBR, packet rate, flow marking, SCI and reflective QoS under their conditions."
+   },
+   "FiveG.Pfcp.qerOptionsNeedTheirCondition": {
+    "digest": "0ff0cf15f042f7bb54de",
+    "match": true,
+    "observable": true,
+    "why": "The QER actions are used under their conditions: reflective QoS for 5GC, SCI marking for EPC, packet rate for 5GC or Sxb."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.5.3": {
+  "text": "",
+  "reader": "",
+  "date": "2026-12-30",
+  "rules": {},
+  "missing": [],
+  "out": null,
+  "failed": 1
+ },
+ "5.2.6": {
+  "text": "494417fd5f3ce399",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.bothGatewaysAreSupported": {
+    "digest": "52b157f38d45f35fccbe",
+    "match": true,
+    "observable": true,
+    "why": "All the Sxa and Sxb functionalities shall be supported over a combined Sxa/Sxb association."
+   },
+   "FiveG.Pfcp.oneSessionMayServeBothGateways": {
+    "digest": "1689bfaa2a27dbdcc5fd",
+    "match": true,
+    "observable": true,
+    "why": "A single PFCP session may support both SGW-U and PGW-U functionalities over a combined Sxa/Sxb."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.7.1": {
+  "text": "0617398ee86c2770",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.atsssNeedsTheMar": {
+    "digest": "cd5b5457db1cb5423b18",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall support the MAR if it supports ATSSS."
+   },
+   "FiveG.Pfcp.eachFunctionalityHasItsPdr": {
+    "digest": "177a98774e2a01244f70",
+    "match": true,
+    "observable": true,
+    "why": "Packet flows under different steering functionalities get separate downlink PDRs with different MARs, ATSSS-LL for the traffic not under MPTCP/MPQUIC."
+   },
+   "FiveG.Pfcp.marMayHave": {
+    "digest": "a055f14608818f1a984b",
+    "match": true,
+    "observable": true,
+    "why": "Thresholds, Primary/Secondary priorities, the autonomous load-balance and UE-assistance flags and per-access URRs may be provisioned under the steering modes the clause names."
+   },
+   "FiveG.Pfcp.marOptionsNeedTheirCondition": {
+    "digest": "426311f2316fa183cc6a",
+    "match": true,
+    "observable": true,
+    "why": "Redundant mode needs a functionality other than ATSSS-LL and REDSM; thresholds, Primary/Secondary and the steering mode indicator flags are used only in the steering modes the clause allows."
+   },
+   "FiveG.Pfcp.marSaysHowToSteer": {
+    "digest": "e5e8aff057831cee238f",
+    "match": true,
+    "observable": true,
+    "why": "In a MAR the SMF shall give the steering functionality, the steering mode and, per access, a FAR ID, a Weight for load balancing and a Priority for Active-Standby or Priority-based."
+   },
+   "FiveG.Pfcp.marsMayShareFars": {
+    "digest": "583c23fbdc2df2160c3b",
+    "match": true,
+    "observable": true,
+    "why": "Different MARs of a session may be associated with the same FARs."
+   },
+   "FiveG.Pfcp.multiAccessPdrHasOneMar": {
+    "digest": "23a65c1c18e8d099cd84",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall provision one and only one MAR for every concerned downlink PDR of an MA PDU session."
+   },
+   "FiveG.Pfcp.severalMarsMayBeProvisioned": {
+    "digest": "5f80ef4ebbba82729cd4",
+    "match": true,
+    "observable": true,
+    "why": "Different MARs of a session may have different steering functionalities or modes."
+   },
+   "FiveG.Pfcp.trafficIsDistributedByTheMar": {
+    "digest": "f9a6634ea146adc5aeaa",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall distribute the downlink traffic across the two accesses according to the MAR and the UE feedback."
+   },
+   "FiveG.Pfcp.ueMayTellItsSplit": {
+    "digest": "a1370692b19b1994f389",
+    "match": true,
+    "observable": true,
+    "why": "With UE-assistance set, the UE may inform the UPF of how it distributes the UL traffic."
+   },
+   "FiveG.Pfcp.upfMayChooseItsPercentages": {
+    "digest": "2dfad18c36c3f3237dcc",
+    "match": true,
+    "observable": true,
+    "why": "With autonomous load-balance the UPF may determine its own split percentages."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.8.1": {
+  "text": "9a84c97472bab107",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.srrMayAsk": {
+    "digest": "e0c471d91d16610b8b9f",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may provision SRRs to detect and report access availability, QoS monitoring or traffic parameters."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.8.2.1": {
+  "text": "4acb1e954b9bb85f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.eventsMayBeStopped": {
+    "digest": "b03b8a99ea7a1333599e",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may stop events by removing the SRR or updating it with the control information IE at null length."
+   },
+   "FiveG.Pfcp.measurementsGetTheirSrr": {
+    "digest": "f1cf8edc589749873c55",
+    "match": true,
+    "observable": true,
+    "why": "For UE level measurements one SRR with Reporting Control Information and QoS monitoring with QFIs, the requested delays, periodic reporting and a period not above the measurement period (5.15A.1)."
+   },
+   "FiveG.Pfcp.srrMayBeModified": {
+    "digest": "67fefa6a446a4804c5b1",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may modify an SRR in a Session Modification Request."
+   },
+   "FiveG.Pfcp.srrNamesItsEvents": {
+    "digest": "97eb2b446c99d3909226",
+    "match": true,
+    "observable": true,
+    "why": "When provisioning an SRR the CP function shall provide the control information identifying the events."
+   },
+   "FiveG.Pfcp.srrSaysWhereReportsGo": {
+    "digest": "a9e51ab0d93fa2e09f3b",
+    "match": true,
+    "observable": true,
+    "why": "The SRR carries Direct Reporting Information when direct reporting is required and Reporting Control Information for UE level measurements."
+   },
+   "FiveG.Pfcp.stoppedEventsAreNotReported": {
+    "digest": "b5621ce51d6f2822bd75",
+    "match": true,
+    "observable": true,
+    "why": "When instructed to stop, the UP function shall stop detecting and reporting the corresponding events."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.8.3.1": {
+  "text": "c850fe3fc89c1fd0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.eventIsReportedToTheCpFunction": {
+    "digest": "d78cd95184a71ee94e24",
+    "match": true,
+    "observable": true,
+    "why": "Without direct reporting or reporting to the trace collection entity, the UP function reports the event to the CP function in a Session Report."
+   },
+   "FiveG.Pfcp.reportingGoesOn": {
+    "digest": "7dd2f73bc4f3005164e7",
+    "match": true,
+    "observable": true,
+    "why": "After a report the UP function shall continue to apply the provisioned rules until further instruction."
+   },
+   "FiveG.Pfcp.whatIsRelatedToASessionIsReported": {
+    "digest": "ef9f85885e3d82495db9",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.9": {
+  "text": "0b5647e59f20319c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.failedRulesAreFound": {
+    "digest": "88d492403989fe98d3cf",
+    "match": true,
+    "observable": true,
+    "why": "The CP function determines which rules failed from the Partial Failure Information."
+   },
+   "FiveG.Pfcp.failureIsRefusedWithoutTheFeature": {
+    "digest": "ddbc7b9f8eb95b13140c",
+    "match": true,
+    "observable": true,
+    "why": "If the CP function does not support PSUCC, the UP function shall reject a request in which a rule fails."
+   },
+   "FiveG.Pfcp.partialAcceptanceNeedsTheFeature": {
+    "digest": "d0eaa2dfc9941ee196a7",
+    "match": true,
+    "observable": true,
+    "why": "Request partially accepted (cause 3) may be used only when the CP function supports PSUCC."
+   },
+   "FiveG.Pfcp.partialAnswerNamesTheRules": {
+    "digest": "1e9a80d299af98ceba7e",
+    "match": true,
+    "observable": true,
+    "why": "A partial acceptance carries Partial Failure Information identifying each rule that failed and the cause."
+   },
+   "FiveG.Pfcp.partialSuccessHasItsClause": {
+    "digest": "ab0680bc2d5c9e017739",
+    "match": true,
+    "observable": true,
+    "why": "Upon Request partially accepted, the CP function shall consider that not all rules were activated."
+   },
+   "FiveG.Pfcp.partialSuccessIsAnnounced": {
+    "digest": "39f44bcd1b227db81aae",
+    "match": true,
+    "observable": true,
+    "why": "A CP function supporting Partial Success shall indicate PSUCC in the association procedures."
+   },
+   "FiveG.Pfcp.requestShouldBeAcceptedInPart": {
+    "digest": "6d8b2e08bc51c963e3b8",
+    "match": true,
+    "observable": true,
+    "why": "With PSUCC on both sides the UP function should partially accept when possible, with cause Request partially accepted (3)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.1": {
+  "text": "6a4d9d773ae5a5ee",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataMayBeForwarded": {
+    "digest": "8eea8a480aa68bba5f09",
+    "match": true,
+    "observable": true,
+    "why": "Scenarios 1 to 3 go both ways, scenario 4 only from CP to UP function, scenario 5 only in 5GC."
+   },
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "User plane packets between CP and UP functions are GTP-U encapsulated, towards the F-TEID assigned for the tunnel."
+   },
+   "FiveG.Pfcp.farTowardsTheCpFunction": {
+    "digest": "2e4b75898b8bf88cb32c",
+    "match": true,
+    "observable": true,
+    "why": "For data to the CP function, PDRs with a FAR forwarding to the CP-function side with GTP-U Outer Header Creation towards the CP F-TEID, unique per session and PDR unless the tunnel is shared."
+   },
+   "FiveG.Pfcp.fromTheCpFunctionMayBeMeasured": {
+    "digest": "e3bac7bbf8a9da88ccc2",
+    "match": true,
+    "observable": true,
+    "why": "URRs and QERs may also be configured for data from the CP function."
+   },
+   "FiveG.Pfcp.fteidIdentifies": {
+    "digest": "5a73a471aab09748ff9a",
+    "match": true,
+    "observable": true,
+    "why": "The CP function identifies the PDN connection and bearer by the F-TEID in the encapsulating GTP-U header."
+   },
+   "FiveG.Pfcp.pdrFromTheCpFunction": {
+    "digest": "3a904f347f7ee60e0298",
+    "match": true,
+    "observable": true,
+    "why": "For data from the CP function, PDRs with Source Interface CP-function, a Local F-TEID assigned per PDR, Outer Header Removal of GTP-U and a FAR forwarding the packets."
+   },
+   "FiveG.Pfcp.pdrTowardsTheCpFunctionMatchesItsDirection": {
+    "digest": "0565d433fa28fdf589cc",
+    "match": true,
+    "observable": true,
+    "why": "PDRs for packets to the CP function match uplink packets from Access for UE packets and downlink packets otherwise."
+   },
+   "FiveG.Pfcp.tunnelsMayBePer": {
+    "digest": "7bb4eb74b3855433fab5",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may set up one tunnel per bearer (EPC, scenarios 1 and 3), per PDU session (5GC, 1, 3, 5), or per UP function or PDN/DN (1, 2, 4)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.2": {
+  "text": "6ec8dde10ed1a598",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.eachPurposeHasItsProcedure": {
+    "digest": "d70665fe1715b16b7d97",
+    "match": true,
+    "observable": true,
+    "why": "Asking for End Markers is done by a Session Modification Request, and the other purposes by their procedures."
+   },
+   "FiveG.Pfcp.endMarkerGoesAfterTheSwitch": {
+    "digest": "f03c5dd3fbab292db468",
+    "match": true,
+    "observable": true,
+    "why": "The CP function sends the End Markers GTP-U encapsulated to the F-TEID of the UP function after the response telling that it switched."
+   },
+   "FiveG.Pfcp.endMarkerHasTheOldFteid": {
+    "digest": "0c94df000320b731c758",
+    "match": true,
+    "observable": true,
+    "why": "The End Marker has the destination and TEID of the old F-TEID and the source address of the UP function F-TEID."
+   },
+   "FiveG.Pfcp.endMarkersAreAskedWithTheNewFteid": {
+    "digest": "fbf93a920b9c598d8b15",
+    "match": true,
+    "observable": true,
+    "why": "End Markers are requested by a Session Modification Request with a FAR carrying the new downstream F-TEID and SNDEM."
+   },
+   "FiveG.Pfcp.endMarkersAreBuiltWhereConfigured": {
+    "digest": "84af4cc5c55f6709fc5b",
+    "match": true,
+    "observable": true,
+    "why": "End Markers are built in the CP or the UP function as the network configuration says."
+   },
+   "FiveG.Pfcp.endMarkersAreForwardedUnchanged": {
+    "digest": "6ace82c026e7d5d1ec03",
+    "match": true,
+    "observable": true,
+    "why": "The standalone session forwards the decapsulated End Markers without further change, so no Outer Header Creation."
+   },
+   "FiveG.Pfcp.mandatoryCapabilitiesSupported": {
+    "digest": "6087235c7a23f2494875",
+    "match": true,
+    "observable": true,
+    "why": "A UP function of this release shall support building End Markers, and the other listed capabilities are mandatory in their clauses."
+   },
+   "FiveG.Pfcp.mandatoryFlagsAreSet": {
+    "digest": "08c9b73ef24b26d6a84d",
+    "match": true,
+    "observable": true,
+    "why": "A UP function of this release sets EMPU (and FTUP, per 5.5.1) in the UP Function Features."
+   },
+   "FiveG.Pfcp.oneStandaloneSessionForEndMarkers": {
+    "digest": "b5b6588eef85718506c2",
+    "match": true,
+    "observable": true,
+    "why": "The CP function establishes once one standalone session, not tied to any PDN connection, per UP function for End Markers."
+   },
+   "FiveG.Pfcp.pdrFromTheCpFunction": {
+    "digest": "3a904f347f7ee60e0298",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 221; it also covers the standalone session that forwards End Markers."
+   },
+   "FiveG.Pfcp.responseComesAfterTheSwitch": {
+    "digest": "aa17d56a2d3c456bdba8",
+    "match": true,
+    "observable": true,
+    "why": "When the F-TEID of an Outer Header Creation is modified, the UP function answers only after switching."
+   },
+   "FiveG.Pfcp.upShouldBuildEndMarkers": {
+    "digest": "f21defcbcb8ed639e04e",
+    "match": true,
+    "observable": true,
+    "why": "A CP function of this release should request the UP function to construct End Markers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.1": {
+  "text": "8b4c14bd6859e0ca",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.oneTunnelPerBearerOrSession": {
+    "digest": "a3315b9c1d40f8a6021a",
+    "match": true,
+    "observable": true,
+    "why": "For scenario 3 the tunnel is per bearer (EPC) or per PDU session (5GC), and for scenario 5 per PDU session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.2": {
+  "text": "cf89aefdabcc0436",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 220."
+   },
+   "FiveG.Pfcp.extensionHeadersAreKept": {
+    "digest": "e3aaff098b35ab36608b",
+    "match": true,
+    "observable": true,
+    "why": "G-PDUs to and from the CP function, and towards the RAN, keep the GTP-U extension headers received or created."
+   },
+   "FiveG.Pfcp.farTowardsTheCpFunction": {
+    "digest": "2e4b75898b8bf88cb32c",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 226."
+   },
+   "FiveG.Pfcp.headerRemovalTowardsTheCpFunction": {
+    "digest": "7db9ec244265aaa4e825",
+    "match": true,
+    "observable": true,
+    "why": "Outer Header Removal 0/1 for packets received in GTP-U and sent to the CP function, absent when the whole G-PDU is forwarded."
+   },
+   "FiveG.Pfcp.onlyTheTunnelHeaderIsAdded": {
+    "digest": "80ce0faf9c8f18f46c8c",
+    "match": true,
+    "observable": true,
+    "why": "In scenarios 3 and 5 the packets are sent as G-PDUs with only the tunnel GTP-U header, not a nested G-PDU."
+   },
+   "FiveG.Pfcp.pdrTowardsTheCpFunctionMatchesItsDirection": {
+    "digest": "0565d433fa28fdf589cc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 224."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.3": {
+  "text": "487bcc447dab5bca",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 220."
+   },
+   "FiveG.Pfcp.extensionHeadersAreKept": {
+    "digest": "e3aaff098b35ab36608b",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 248."
+   },
+   "FiveG.Pfcp.farTowardsTheRan": {
+    "digest": "99447d40ced306948a58",
+    "match": true,
+    "observable": true,
+    "why": "The FAR forwards the buffered data from the CP function towards the RAN with GTP-U Outer Header Creation."
+   },
+   "FiveG.Pfcp.onlyTheTunnelHeaderIsAdded": {
+    "digest": "80ce0faf9c8f18f46c8c",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 247."
+   },
+   "FiveG.Pfcp.pdrFromTheCpFunction": {
+    "digest": "3a904f347f7ee60e0298",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 221."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.4.2": {
+  "text": "560364466ff9195d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 220."
+   },
+   "FiveG.Pfcp.farTowardsTheCpFunction": {
+    "digest": "2e4b75898b8bf88cb32c",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 226."
+   },
+   "FiveG.Pfcp.headerRemovalTowardsTheCpFunction": {
+    "digest": "7db9ec244265aaa4e825",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 244."
+   },
+   "FiveG.Pfcp.pdrTowardsTheCpFunctionMatchesItsDirection": {
+    "digest": "0565d433fa28fdf589cc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 224."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.4.3": {
+  "text": "eda0136da2f7e357",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 220."
+   },
+   "FiveG.Pfcp.pdrFromTheCpFunction": {
+    "digest": "3a904f347f7ee60e0298",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 221."
+   },
+   "FiveG.Pfcp.whatTheSharedTunnelCarries": {
+    "digest": "9c3a972bfc437985d8c4",
+    "match": true,
+    "observable": true,
+    "why": "Over the shared tunnel, traffic towards SGi/N6 is sent as T-PDUs, and traffic towards the UE as G-PDUs with the inner header set to the F-TEID of the downstream peer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.5.1": {
+  "text": "bdea0a5d5e8a1ace",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.oneTunnelPerBearerOrSession": {
+    "digest": "a3315b9c1d40f8a6021a",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 243: one N4-u tunnel per PDU session for scenario 5."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.5.2": {
+  "text": "61ed218bdc4529b6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 220."
+   },
+   "FiveG.Pfcp.extensionHeadersAreKept": {
+    "digest": "e3aaff098b35ab36608b",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 248."
+   },
+   "FiveG.Pfcp.farTowardsTheCpFunction": {
+    "digest": "2e4b75898b8bf88cb32c",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 226; for scenario 5 a FAR forwarding downlink data to the CP function with GTP-U encapsulation."
+   },
+   "FiveG.Pfcp.headerRemovalTowardsTheCpFunction": {
+    "digest": "7db9ec244265aaa4e825",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 244; Outer Header Removal 0/1 for traffic received from N9."
+   },
+   "FiveG.Pfcp.onlyTheTunnelHeaderIsAdded": {
+    "digest": "80ce0faf9c8f18f46c8c",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 247."
+   },
+   "FiveG.Pfcp.pdrTowardsTheCpFunctionMatchesItsDirection": {
+    "digest": "0565d433fa28fdf589cc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 224."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.5.3": {
+  "text": "c377950922e775fc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.dataTravelsInGtp": {
+    "digest": "752b34483b0f25a33967",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 220."
+   },
+   "FiveG.Pfcp.onlyTheTunnelHeaderIsAdded": {
+    "digest": "80ce0faf9c8f18f46c8c",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 247."
+   },
+   "FiveG.Pfcp.pdrFromTheCpFunction": {
+    "digest": "3a904f347f7ee60e0298",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 221."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.2": {
+  "text": "c5d03276a579557e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.downlinkIsMappedByItsFar": {
+    "digest": "070a2361ecbea4e6022b",
+    "match": true,
+    "observable": true,
+    "why": "DL mapping uses FARs forwarding to the downstream tunnel and, for 5GC, QERs with the QFI of the QoS flow."
+   },
+   "FiveG.Pfcp.serviceIsDetectedByThePdi": {
+    "digest": "cfdb5e912acc909d52f5",
+    "match": true,
+    "observable": true,
+    "why": "Service detection is controlled by the Packet Detection Information of the PDRs."
+   },
+   "FiveG.Pfcp.unmatchedPacketsAreDropped": {
+    "digest": "7a43ccdec4d3a94681fd",
+    "match": true,
+    "observable": true,
+    "why": "Uplink packets not matching the SDF filters or application filter (and QFI) of the uplink PDRs are discarded."
+   },
+   "FiveG.Pfcp.uplinkBindingIsVerified": {
+    "digest": "a728388f98f096c42d85",
+    "match": true,
+    "observable": true,
+    "why": "UL binding verification uses uplink PDRs whose PDI has the local F-TEID, the UE IP address, SDF filters or Application ID and, for 5GC, the QFI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.3": {
+  "text": "62e3cd217c86d291",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.closedGateDiscards": {
+    "digest": "3a3e60e7d3533cdcc274",
+    "match": true,
+    "observable": true,
+    "why": "UL and DL are told apart by Source/Destination Interface, and packets are discarded when a QER of the PDR has the gate closed in that direction."
+   },
+   "FiveG.Pfcp.gatingNeedsAGateStatus": {
+    "digest": "82db1ad4f06d42a93dcd",
+    "match": true,
+    "observable": true,
+    "why": "Gating is controlled by QERs with the Gate Status IE associated with the PDRs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.4": {
+  "text": "2bdcee6ba6056d39",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.oneQerServesTheWholeAggregate": {
+    "digest": "d22ae07a2c270181a97b",
+    "match": true,
+    "observable": true,
+    "why": "The session-level or aggregate QER is associated with all the PDRs that share it."
+   },
+   "FiveG.Pfcp.precedenceFollowsThePccRule": {
+    "digest": "69196c1852513651a787",
+    "match": true,
+    "observable": true,
+    "why": "The CP function maps PCC rule precedence to PDR precedence, keeping the order."
+   },
+   "FiveG.Pfcp.qerMayServeBothDirections": {
+    "digest": "a35a065f65ad62eab52a",
+    "match": true,
+    "observable": true,
+    "why": "The same QER may be associated with UL and DL PDRs."
+   },
+   "FiveG.Pfcp.rateOfTheDirectionIsEnforced": {
+    "digest": "7016decdff5dc518013b",
+    "match": true,
+    "observable": true,
+    "why": "The UP function enforces the QoS of the direction identified by Source/Destination Interface."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.5": {
+  "text": "75e3c3b873ac9528",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.downlinkIsMarkedWhileAsked": {
+    "digest": "c57ee9ce5433449ec3ae",
+    "match": true,
+    "observable": true,
+    "why": "The TDF-U marks while the marking is provisioned and stops once it is removed."
+   },
+   "FiveG.Pfcp.downlinkMarkingHasItsQer": {
+    "digest": "c2d4654881df2ffc151d",
+    "match": true,
+    "observable": true,
+    "why": "DL DSCP marking is controlled by a QER with the ToS/Traffic Class in the DL Flow Level Marking IE."
+   },
+   "FiveG.Pfcp.downlinkMarkingMayBeStopped": {
+    "digest": "69505e31324e9eb689cc",
+    "match": true,
+    "observable": true,
+    "why": "The TDF-C may stop the marking by removing the QER or the DL Flow Level Marking IE."
+   },
+   "FiveG.Pfcp.dscpIsInTheInnerHeader": {
+    "digest": "bd24ee5add1ee859a2cf",
+    "match": true,
+    "observable": true,
+    "why": "With a tunnel between TDF-U and PGW-U, the DSCP value is carried in the inner IP header."
+   },
+   "FiveG.Pfcp.markedTrafficIsFoundByItsDscp": {
+    "digest": "58b81d83f144dded2360",
+    "match": true,
+    "observable": true,
+    "why": "The PGW-C configures a PDR whose SDF Filter has the DSCP value for the application detected by the TDF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.6": {
+  "text": "14f4a2fcedcbfd61",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.eachKeyHasAUrr": {
+    "digest": "179837278c1434700c01",
+    "match": true,
+    "observable": true,
+    "why": "One URR per Monitoring key: the same key never has two URRs."
+   },
+   "FiveG.Pfcp.keyHasItsUrrOnAllItsPdrs": {
+    "digest": "dfdafdc8b04a47fea01a",
+    "match": true,
+    "observable": true,
+    "why": "The URR of the Monitoring key is associated with all the PDRs it monitors."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.7": {
+  "text": "94140d2b0064e3d7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.otherRedirectionMayGoToCore": {
+    "digest": "e41d04f12e9499c8f502",
+    "match": true,
+    "observable": true,
+    "why": "For non-HTTP redirection the Destination Interface may be set to Core."
+   },
+   "FiveG.Pfcp.redirectionHasItsFar": {
+    "digest": "5626c52679fdda3ce676",
+    "match": true,
+    "observable": true,
+    "why": "The FAR has the Redirect Information (URL and Destination Access for HTTP) or the Forwarding Policy for a destination preconfigured in the UP function."
+   },
+   "FiveG.Pfcp.redirectionIsEnforced": {
+    "digest": "cda90f0457ee90a34717",
+    "match": true,
+    "observable": true,
+    "why": "Redirection shall be enforced in the UP function, supported when its traffic may need it, with a CP-provided destination prevailing."
+   },
+   "FiveG.Pfcp.supportIsAnnounced": {
+    "digest": "2facf8befd7b85d0519f",
+    "match": true,
+    "observable": true,
+    "why": "The UP function reports its support of traffic redirection (and the other listed features) in the UP Function Features."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.8": {
+  "text": "b555785a205b8311",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.serviceLanTrafficHasItsSource": {
+    "digest": "8dc16e3a208a44870960",
+    "match": true,
+    "observable": true,
+    "why": "Traffic received from the (S)Gi-LAN/N6-LAN is handled by PDRs with Source Interface SGi-LAN/N6-LAN."
+   },
+   "FiveG.Pfcp.steeringHasItsFar": {
+    "digest": "4d928fb0236b8550888f",
+    "match": true,
+    "observable": true,
+    "why": "Steering uses a FAR with the Forwarding Policy identifier, or on N4 an Outer Header Creation with the destination IP address."
+   },
+   "FiveG.Pfcp.steeringIsEnforced": {
+    "digest": "afa07c3474041576469a",
+    "match": true,
+    "observable": true,
+    "why": "The UP function enforces the referenced forwarding policy and tells (S)Gi-LAN/N6-LAN packets apart by local configuration."
+   },
+   "FiveG.Pfcp.supportIsAnnounced": {
+    "digest": "2facf8befd7b85d0519f",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 303; TRST and AFSFC are announced when supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.9": {
+  "text": "c98667ad2fd5de97",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.namedRulesAreTurnedOffByName": {
+    "digest": "5271d8c3e3d8cc30a878",
+    "match": true,
+    "observable": true,
+    "why": "Rules activated by name are deactivated with the Deactivate Predefined Rules IE in Update PDR of a Modification Request."
+   },
+   "FiveG.Pfcp.numberedRulesMayBeRemoved": {
+    "digest": "e13f8f47349e8cb8cdba",
+    "match": true,
+    "observable": true,
+    "why": "Predefined FARs/URRs/QERs activated by ID may be removed with Remove FAR/URR/QER IEs in a Modification Request."
+   },
+   "FiveG.Pfcp.predefinedIdsAreNotProvisioned": {
+    "digest": "4ce5f589dc6bf0f6ebc9",
+    "match": true,
+    "observable": true,
+    "why": "A Create/Update FAR/URR/QER sharing the ID of a predefined rule activated by ID shall not be present."
+   },
+   "FiveG.Pfcp.predefinedMayBeNamedByTheirIds": {
+    "digest": "3633764f672e477cb68b",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may activate predefined rules by including predefined FAR/URR/QER IDs in Create/Update PDR."
+   },
+   "FiveG.Pfcp.predefinedPccRuleMayBeEnforced": {
+    "digest": "669523dfb255fedafec4",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may enforce an activated predefined PCC/ADC rule with PDRs, a FAR and URRs for each key."
+   },
+   "FiveG.Pfcp.predefinedPdrsMayBeActivated": {
+    "digest": "86bbb720f2199b1e3563",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may activate the predefined traffic handling policies configured in the UP function."
+   },
+   "FiveG.Pfcp.predefinedReportsAreHandled": {
+    "digest": "5d3ce689cb14ff3f0df2",
+    "match": true,
+    "observable": true,
+    "why": "The CP function shall be able to handle usage reports from predefined rules."
+   },
+   "FiveG.Pfcp.predefinedRulesAreEnforced": {
+    "digest": "a3f05aca133fdcbe90f0",
+    "match": true,
+    "observable": true,
+    "why": "For traffic matching PDRs with activated predefined rules the UP function enforces them."
+   },
+   "FiveG.Pfcp.reportMayHaveAPredefinedUrr": {
+    "digest": "d8ba412567eaac3e360c",
+    "match": true,
+    "observable": true,
+    "why": "The URR ID in a usage report may be a predefined URR ID."
+   },
+   "FiveG.Pfcp.twoActivationsAreMergedOrRefused": {
+    "digest": "8d0111d27c4fa3647031",
+    "match": true,
+    "observable": true,
+    "why": "With both Activate Predefined Rules and a predefined ID, the UPF overwrites (accepting) or rejects with Rule creation/modification Failure (73) and the Failed Rule ID."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.10": {
+  "text": "0ead967cb18d96ee",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.chargingRequirementsAreKept": {
+    "digest": "a8436eabd2d3e0a16a9a",
+    "match": true,
+    "observable": true,
+    "why": "The charging requirements of TS 32.251 are preserved with the split architecture."
+   },
+   "FiveG.Pfcp.eachKeyHasAUrr": {
+    "digest": "179837278c1434700c01",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 299, for Charging Keys."
+   },
+   "FiveG.Pfcp.finalQuotaRedirects": {
+    "digest": "23b30becded871c7d58f",
+    "match": true,
+    "observable": true,
+    "why": "When notified that the final quota is reached with redirection requested, the CP function redirects the traffic."
+   },
+   "FiveG.Pfcp.httpPacketShouldBeKept": {
+    "digest": "cefbf80bac553801871a",
+    "match": true,
+    "observable": true,
+    "why": "To permit HTTP redirection, the UP function should keep at least one HTTP packet."
+   },
+   "FiveG.Pfcp.keyHasItsUrrOnAllItsPdrs": {
+    "digest": "dfdafdc8b04a47fea01a",
+    "match": true,
+    "observable": true,
+    "why": "The URR of each Charging Key is associated with the relevant PDRs."
+   },
+   "FiveG.Pfcp.quotaIsProvisioned": {
+    "digest": "7ef0b3d283c0c0f8efa7",
+    "match": true,
+    "observable": true,
+    "why": "For quota-based charging the URR has the Volume/Time Quota, and the Volume/Time Threshold when the OCS gave a quota threshold."
+   },
+   "FiveG.Pfcp.tariffChangeMayUseTheMonitoringTime": {
+    "digest": "4e33702f464f4bfca63c",
+    "match": true,
+    "observable": true,
+    "why": "At tariff change the CP function may set the Monitoring Time (or Additional Monitoring Time) of the URR to the time of change."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.11": {
+  "text": "7ba5a531565bf110",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.applicationMayWaitForItsQuota": {
+    "digest": "f02ebb3c503aa8996a88",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may include a zero quota with a FAR ID for Quota Action in the URR."
+   },
+   "FiveG.Pfcp.applicationReportSaysWhatWasDetected": {
+    "digest": "196325b6dd29538747f8",
+    "match": true,
+    "observable": true,
+    "why": "The report has Start/Stop of Traffic and the Application ID, plus Flow Information, Instance ID, UE address and Network Instance as the clause says, or only the Application ID when reduced."
+   },
+   "FiveG.Pfcp.applicationReportingHasItsTriggers": {
+    "digest": "a48a7bf968dfa3c61b92",
+    "match": true,
+    "observable": true,
+    "why": "Application reporting uses PDRs with the Application ID and a URR with the START and/or STOPT reporting triggers."
+   },
+   "FiveG.Pfcp.quotaActionFollowsTheSdfHandling": {
+    "digest": "4ea84d2e2c522cd05625",
+    "match": true,
+    "observable": true,
+    "why": "The FAR for Quota Action is provisioned per the sdfHandl instruction or local policy."
+   },
+   "FiveG.Pfcp.reportNamesItsTrigger": {
+    "digest": "5f5544f90e282ebc1bef",
+    "match": true,
+    "observable": true,
+    "why": "The Usage Report Trigger is set to the cause, e.g. Start or Stop of Traffic."
+   },
+   "FiveG.Pfcp.unsolicitedReportingHasNoUeAddress": {
+    "digest": "f8da2d804c0ef7c8c579",
+    "match": true,
+    "observable": true,
+    "why": "Unsolicited reporting is EPC only and its PDRs detect the application without a UE IP address."
+   },
+   "FiveG.Pfcp.unsolicitedReportingMayHaveItsSession": {
+    "digest": "023730ec7757e29a16e3",
+    "match": true,
+    "observable": true,
+    "why": "For unsolicited reporting a PFCP session not linked to a TDF session may be established."
+   },
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause": {
+    "digest": "d45c5deef76b41d64f29",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 65: a usage report is sent when, and only when, a reporting cause occurs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.12": {
+  "text": "0e90df4b74fbe48f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.downlinkIsMarkedWhileAsked": {
+    "digest": "c57ee9ce5433449ec3ae",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 297; the PGW-U stops marking once the marking is removed."
+   },
+   "FiveG.Pfcp.downlinkMarkingHasItsQer": {
+    "digest": "c2d4654881df2ffc151d",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 294; SCI marking uses a QER with the SCI in the DL Flow Level Marking IE."
+   },
+   "FiveG.Pfcp.downlinkMarkingMayBeStopped": {
+    "digest": "69505e31324e9eb689cc",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 296; the PGW-C may stop SCI marking."
+   }
+  },
+  "missing": [
+   "The PGW-U sends the SCI-marked packet with the GTP-U Service Class Indicator extension header downstream; no accepted item states the extension header."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.13": {
+  "text": "e03d4ab468c7fac6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.farMayAskForMarking": {
+    "digest": "1c0b2f01e5770e23bb01",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may provide the marking options (Extended Transport Level Marking, TLMIP, a local DSCP) under their conditions."
+   },
+   "FiveG.Pfcp.importanceMarkingNeedsItsFeatures": {
+    "digest": "d1a39152d45557eee56c",
+    "match": true,
+    "observable": true,
+    "why": "PDU Set Importance marking needs PDUSM and PSITLM and a QoS flow for PDU Set based handling; the other options need their conditions."
+   },
+   "FiveG.Pfcp.incomingMarkingMayBeReused": {
+    "digest": "6d5d03e3229e682e7521",
+    "match": true,
+    "observable": true,
+    "why": "With that indication the I-SMF/V-SMF may set TLMIP in the DL and UL FARs."
+   },
+   "FiveG.Pfcp.incomingMarkingNeedsTheAnchor": {
+    "digest": "9b4039d220df4dd922fe",
+    "match": true,
+    "observable": true,
+    "why": "The I-SMF/V-SMF asks for marking derived from the incoming packets only after the anchor SMF indicates that marking is applied."
+   },
+   "FiveG.Pfcp.transportIsMarked": {
+    "digest": "174dcd6fb18296cc0438",
+    "match": true,
+    "observable": true,
+    "why": "The UP function marks the detected traffic as instructed, or by its pre-configured logic without instruction."
+   },
+   "FiveG.Pfcp.transportMarkingIsInTheFar": {
+    "digest": "b4307138e67fb9c0a5d5",
+    "match": true,
+    "observable": true,
+    "why": "Transport level marking is given by the Transport Level Marking IE in the FAR associated with the PDR."
+   },
+   "FiveG.Pfcp.transportMarkingMayChange": {
+    "digest": "a6ed15f1cea86003368e",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may change transport level marking by changing the IE in the FAR."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.14": {
+  "text": "73f83c72dfa65de8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.deferredRuleHasItsTimes": {
+    "digest": "0ef760e5f47bb4e07cf3",
+    "match": true,
+    "observable": true,
+    "why": "A deferred PCC rule is provisioned with the PDR carrying the Activation and/or Deactivation Time."
+   },
+   "FiveG.Pfcp.deferredTimesNeedTheFeature": {
+    "digest": "df8f5ffe608bd11c8461",
+    "match": true,
+    "observable": true,
+    "why": "Activation/Deactivation Time are used only when DPDRA is supported by both functions."
+   },
+   "FiveG.Pfcp.featuresAreOptional": {
+    "digest": "33243caa0d7b4db753e4",
+    "match": false,
+    "observable": true,
+    "why": "The clause says the functions may support DPDRA (and the listed features); the rule makes the permission one of not supporting them, as in item 181."
+   },
+   "FiveG.Pfcp.inactivePdrIsKeptButNotUsed": {
+    "digest": "305ed256442f94d7810f",
+    "match": true,
+    "observable": true,
+    "why": "An inactive PDR is kept stored with its FAR, URRs and QERs but treated as deleted."
+   },
+   "FiveG.Pfcp.pdrIsActiveByItsTimes": {
+    "digest": "262b9853e2a43c0a0e71",
+    "match": true,
+    "observable": true,
+    "why": "The PDR is active or inactive as its Activation and Deactivation Times dictate, cases 1 to 6."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.15.1": {
+  "text": "07f9d19fd8223a45",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.packetRateHasItsQer": {
+    "digest": "0b85943754031e58f383",
+    "match": true,
+    "observable": true,
+    "why": "Packet rate enforcement shall be used for APN rate control, small data rate control and serving PLMN rate control."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.15.2": {
+  "text": "96f1f1eb75598f17",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.packetRateHasItsQer": {
+    "digest": "0b85943754031e58f383",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 358."
+   },
+   "FiveG.Pfcp.packetRateMayHave": {
+    "digest": "7d2a74221f046f6be0e3",
+    "match": true,
+    "observable": true,
+    "why": "The Packet Rate IE may carry the additional maximum rates."
+   },
+   "FiveG.Pfcp.packetsBeyondTheRateWait": {
+    "digest": "a6cee9927d42449f591d",
+    "match": true,
+    "observable": true,
+    "why": "The UP function counts the packets per time unit and discards or delays those beyond the maximum, plus the additional rate when given."
+   },
+   "FiveG.Pfcp.qerMayAsk": {
+    "digest": "478dc8b272d36f6f311e",
+    "match": true,
+    "observable": true,
+    "why": "The QER may contain Packet Rate Status or the RCSR flag (and the other QER options) under their conditions."
+   },
+   "FiveG.Pfcp.qerOptionsNeedTheirCondition": {
+    "digest": "0ff0cf15f042f7bb54de",
+    "match": true,
+    "observable": true,
+    "why": "QER options are used only under their conditions."
+   },
+   "FiveG.Pfcp.rateStatusComesFirst": {
+    "digest": "2a788221b21119dc125c",
+    "match": true,
+    "observable": true,
+    "why": "Given Packet Rate Status is enforced first, until its limits are reached or its validity ends."
+   },
+   "FiveG.Pfcp.rateStatusIsReportedAtRelease": {
+    "digest": "48c1f7bcf2e631a6ac10",
+    "match": true,
+    "observable": true,
+    "why": "At release the UP function sends Packet Rate Status exactly for the QERs whose RCSR asked for it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.15.3": {
+  "text": "61499b0bbeda9378",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.bothRatesMayBeControlled": {
+    "digest": "0ef4450b6588dad0ee08",
+    "match": true,
+    "observable": true,
+    "why": "With both controls, one QER for small data/APN rate control, or two QERs with the DL PDRs associated with both."
+   },
+   "FiveG.Pfcp.correlationCoversAllPdrs": {
+    "digest": "0005c47c8aa9c7fb6116",
+    "match": true,
+    "observable": true,
+    "why": "For APN rate control (and APN-AMBR) the correlated QER is associated with all the PDRs of all the PDN connections to the APN."
+   },
+   "FiveG.Pfcp.correlationIsForAnApn": {
+    "digest": "3934ede24160a2c0433b",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 21: the correlation ID is for APN-AMBR or APN rate control, in EPC or for a session that may move there."
+   },
+   "FiveG.Pfcp.interworkingTunnelsAreNotLimited": {
+    "digest": "76e8b1e1ae27d980bf26",
+    "match": true,
+    "observable": true,
+    "why": "PDRs for S5/S8 tunnels are not associated with the QER of small data rate control."
+   },
+   "FiveG.Pfcp.packetRateHasItsQer": {
+    "digest": "0b85943754031e58f383",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 358."
+   },
+   "FiveG.Pfcp.rateControlFollowsTheMove": {
+    "digest": "0927682657c6eaf3a21e",
+    "match": true,
+    "observable": true,
+    "why": "Upon mobility the SMF/PGW-C starts APN rate control and stops small data rate control, and vice versa."
+   },
+   "FiveG.Pfcp.rateStatusIsQueriedAtTheMove": {
+    "digest": "7aafa52316ca42521fde",
+    "match": true,
+    "observable": true,
+    "why": "With the same QER across the move, the SMF/PGW-C includes Query Packet Rate Status in a Session Modification Request."
+   },
+   "FiveG.Pfcp.rateStatusIsReportedAtRelease": {
+    "digest": "48c1f7bcf2e631a6ac10",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 361; with distinct QERs the status is given for every QER that asked for it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.16.1": {
+  "text": "ba33b8ccd6436604",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.childSaMayHaveItsQer": {
+    "digest": "f1a82202182d9719fb78",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may provide a QER for the DL traffic when the QoS flow exists, otherwise a URR to report the detected traffic."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.16.2": {
+  "text": "c93fec4736141909",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.childSaHasItsPdr": {
+    "digest": "3139530d1f0b75b5bbeb",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall provide PDRs detecting the DL traffic of the IPsec child SAs."
+   },
+   "FiveG.Pfcp.childSaMayBeAnApplication": {
+    "digest": "a8a59eda7368f0e98f9e",
+    "match": true,
+    "observable": true,
+    "why": "The PDR may include an Application ID to detect the packets with the DSCP and N3IWF IP address."
+   },
+   "FiveG.Pfcp.childSaMayBeMarked": {
+    "digest": "fadb35f202fd103e141e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may provide the DSCP in the Transport Level Marking IE of the FAR."
+   },
+   "FiveG.Pfcp.childSaMayBeReportedAtItsStart": {
+    "digest": "80cb3fade6a6f490bc1e",
+    "match": true,
+    "observable": true,
+    "why": "The URR may include the Start of Traffic reporting trigger."
+   },
+   "FiveG.Pfcp.childSaMayHaveItsQer": {
+    "digest": "f1a82202182d9719fb78",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 377."
+   },
+   "FiveG.Pfcp.transportIsMarked": {
+    "digest": "174dcd6fb18296cc0438",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 343; the UPF re-marks the DSCP of the detected traffic towards NG-RAN."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.16.3": {
+  "text": "f500a33b0c9f3412",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.childSaHasItsPdr": {
+    "digest": "3139530d1f0b75b5bbeb",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 381."
+   },
+   "FiveG.Pfcp.childSaMayBeAnApplication": {
+    "digest": "a8a59eda7368f0e98f9e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 382."
+   },
+   "FiveG.Pfcp.childSaMayBeMarked": {
+    "digest": "fadb35f202fd103e141e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 383."
+   },
+   "FiveG.Pfcp.childSaMayBeReportedAtItsStart": {
+    "digest": "80cb3fade6a6f490bc1e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 379."
+   },
+   "FiveG.Pfcp.childSaMayHaveItsQer": {
+    "digest": "f1a82202182d9719fb78",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 377."
+   },
+   "FiveG.Pfcp.transportIsMarked": {
+    "digest": "174dcd6fb18296cc0438",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 380."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4.17": {
+  "text": "6beb57c256817db1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.childSaHasItsPdr": {
+    "digest": "3139530d1f0b75b5bbeb",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 381."
+   },
+   "FiveG.Pfcp.childSaMayBeAnApplication": {
+    "digest": "a8a59eda7368f0e98f9e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 382."
+   },
+   "FiveG.Pfcp.childSaMayBeMarked": {
+    "digest": "fadb35f202fd103e141e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 383."
+   },
+   "FiveG.Pfcp.childSaMayBeReportedAtItsStart": {
+    "digest": "80cb3fade6a6f490bc1e",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 379."
+   },
+   "FiveG.Pfcp.childSaMayHaveItsQer": {
+    "digest": "f1a82202182d9719fb78",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 377."
+   },
+   "FiveG.Pfcp.transportIsMarked": {
+    "digest": "174dcd6fb18296cc0438",
+    "match": true,
+    "observable": true,
+    "why": "Same as item 380, applied to UEs behind an RG."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.1": {
+  "text": "4c1bd2eedde65ddb",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.chargingMayBePaused": {
+    "digest": "3db596b6b3138b1885fe",
+    "match": true,
+    "observable": true,
+    "why": "The CP function may ask to pause the charging of ASPOC URRs, as 5.30 and the table allow."
+   },
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.flagsSetWhenDue": {
+    "digest": "515d1da6c213de0033fa",
+    "match": true,
+    "observable": true,
+    "why": "It requires a flag to be set when its condition holds, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.mbsFlagsMayBeSet": {
+    "digest": "3df4e1759804758f9859",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may set JMBSSM, PLLSSM, FSSM and MBSU as 5.34.2.1A allows, with the bits read correctly."
+   },
+   "FiveG.Pfcp.mbsSessionIsIdentified": {
+    "digest": "0e59b092acf70fe3526c",
+    "match": true,
+    "observable": true,
+    "why": "The MBS session is identified as 5.34.2.2 and the table say."
+   },
+   "FiveG.Pfcp.messagesGoTheirWay": {
+    "digest": "6188e1e6a61eeefe5c39",
+    "match": true,
+    "observable": true,
+    "why": "It requires the message to be sent by the side and over the interfaces the clause names."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noFlagOutsideItsCondition": {
+    "digest": "42bdb81f303bac2d101b",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag outside the condition the table gives for it."
+   },
+   "FiveG.Pfcp.noFlagWhereNotApplicable": {
+    "digest": "212829292e214bb78bad",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag on an interface where the table does not apply it."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.recommendedElementsPresent": {
+    "digest": "2e313344e1566e0d775e",
+    "match": false,
+    "observable": true,
+    "why": "The recommended rows of this clause are sent by the CP function, but the rule binds the UPF or UP function, so the actor is wrong."
+   },
+   "FiveG.Pfcp.resourcesFollowTheSlice": {
+    "digest": "9f864493671f44d7bf18",
+    "match": true,
+    "observable": true,
+    "why": "Resources are allocated per network slice when slices are in force and per instance otherwise, as 5.35.1 says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   },
+   "FiveG.Pfcp.tableOptionsMayBeTaken": {
+    "digest": "48548c875a80da8d3cfe",
+    "match": true,
+    "observable": true,
+    "why": "It lets the entity take the options the table allows, as a may."
+   }
+  },
+  "missing": [
+   "The CP function shall set SUMPC when the usage measurement of the ASPOC URRs is to be stopped; only a may rule covers it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.2": {
+  "text": "3400256cbdf04d11",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.allocationByUpIsAskedWithItsPool": {
+    "digest": "44fd1787e6ab18dbd957",
+    "match": true,
+    "observable": true,
+    "why": "Allocation by the UP function is asked with its pool, as the clause says."
+   },
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.fteidIsAskedOfTheUpFunction": {
+    "digest": "5902c2498a5ed413b3f5",
+    "match": true,
+    "observable": true,
+    "why": "The CP function asks the UP function for the F-TEID with the CH flag, as the clause says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.packetMatchesEveryField": {
+    "digest": "c93d5e661d41a2c86aad",
+    "match": true,
+    "observable": true,
+    "why": "A packet matches the PDI only if it matches every field, as the clause says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableAdviceIsFollowed": {
+    "digest": "a35b2e3b6bbe670abebc",
+    "match": true,
+    "observable": true,
+    "why": "The advice the table gives is followed as a should, matching the clause."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   },
+   "FiveG.Pfcp.tableOptionsMayBeTaken": {
+    "digest": "48548c875a80da8d3cfe",
+    "match": true,
+    "observable": true,
+    "why": "It lets the entity take the options the table allows, as a may."
+   },
+   "FiveG.Pfcp.twoActivationsAreMergedOrRefused": {
+    "digest": "8d0111d27c4fa3647031",
+    "match": true,
+    "observable": true,
+    "why": "Two activations are merged or refused as 5.4.9 says."
+   }
+  },
+  "missing": [
+   "The V-SMF shall set CHV4 in the Mapped N6 IP Address when the UPF supports UMN6IP and it asks the UPF to allocate a mapped N6 address."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.3": {
+  "text": "79291e9636866633",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.flagsSetWhenDue": {
+    "digest": "515d1da6c213de0033fa",
+    "match": true,
+    "observable": true,
+    "why": "It requires a flag to be set when its condition holds, as the table says."
+   },
+   "FiveG.Pfcp.incomingMarkingMayBeReused": {
+    "digest": "6d5d03e3229e682e7521",
+    "match": true,
+    "observable": true,
+    "why": "The incoming marking may be reused, as the clause allows."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noFlagOutsideItsCondition": {
+    "digest": "42bdb81f303bac2d101b",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag outside the condition the table gives for it."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.recommendedElementsPresent": {
+    "digest": "2e313344e1566e0d775e",
+    "match": false,
+    "observable": true,
+    "why": "The recommended rows of this clause are sent by the CP function, but the rule binds the UPF or UP function, so the actor is wrong."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.4": {
+  "text": "576357a22f8ffbdb",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.flagsSetWhenDue": {
+    "digest": "515d1da6c213de0033fa",
+    "match": true,
+    "observable": true,
+    "why": "It requires a flag to be set when its condition holds, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noFlagOutsideItsCondition": {
+    "digest": "42bdb81f303bac2d101b",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag outside the condition the table gives for it."
+   },
+   "FiveG.Pfcp.noFlagWhereNotApplicable": {
+    "digest": "212829292e214bb78bad",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag on an interface where the table does not apply it."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.pauseMayBeNotified": {
+    "digest": "5d9448b21951c7952a5b",
+    "match": true,
+    "observable": true,
+    "why": "The UP function may notify the pause, as the clause allows."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   },
+   "FiveG.Pfcp.tableOptionsMayBeTaken": {
+    "digest": "48548c875a80da8d3cfe",
+    "match": true,
+    "observable": true,
+    "why": "It lets the entity take the options the table allows, as a may."
+   },
+   "FiveG.Pfcp.urrIsStoppedKeptOrStored": {
+    "digest": "af737834ab73d5bbefd0",
+    "match": true,
+    "observable": true,
+    "why": "The URR is stopped, kept or stored as the clause says."
+   },
+   "FiveG.Pfcp.urrMayHave": {
+    "digest": "cb36c297cdbe4e1fc848",
+    "match": true,
+    "observable": true,
+    "why": "A URR may carry the optional parts the table allows."
+   },
+   "FiveG.Pfcp.urrOptionsNeedTheirCondition": {
+    "digest": "34c0e9f8326b55117076",
+    "match": true,
+    "observable": true,
+    "why": "URR options are used only under their condition, as the table says."
+   }
+  },
+  "missing": [
+   "The UP function shall stop measuring an ASPOC URR on receiving Start Pause of Charging; measurement is active when INAM is 0 or Measurement Information is absent."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.5": {
+  "text": "fe3a7beb3cd1f04f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.markingIsAskedInTheQer": {
+    "digest": "566873a49b02687d2068",
+    "match": true,
+    "observable": true,
+    "why": "The marking bits asked in the QER match 8.2.216 (EDBMI, EML4S, PDUSM, DBSMI, TNBMI)."
+   },
+   "FiveG.Pfcp.mbsFlowIsMarked": {
+    "digest": "ee98a215eb7a12d02ecb",
+    "match": true,
+    "observable": true,
+    "why": "IQFISN goes with the QFI as 5.34.2.2 says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.qerMayAsk": {
+    "digest": "478dc8b272d36f6f311e",
+    "match": true,
+    "observable": true,
+    "why": "The QER may ask for the options the table allows."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   }
+  },
+  "missing": [
+   "The UP function shall enforce the Packet Rate Status before the Packet Rate.",
+   "The UPF shall use the received PDU Set Importance for PDUs not marked on N6, in place of its preconfigured value."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.6": {
+  "text": "df438d3d769c688e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   }
+  },
+  "missing": [
+   "The UP function shall discard the buffered packets beyond the Suggested Buffering Packets Count."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.7": {
+  "text": "bbdb95fa7f02c034",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.allocationByUpIsAskedWithItsPool": {
+    "digest": "44fd1787e6ab18dbd957",
+    "match": true,
+    "observable": true,
+    "why": "Allocation by the UP function is asked with its pool, as the clause says."
+   },
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.fteidIsAskedOfTheUpFunction": {
+    "digest": "5902c2498a5ed413b3f5",
+    "match": true,
+    "observable": true,
+    "why": "The CP function asks the UP function for the F-TEID with the CH flag, as the clause says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   }
+  },
+  "missing": [
+   "The V-SMF shall set CHV4 in the Mapped N6 IP Address when the UPF supports UMN6IP and it asks the UPF to allocate a mapped N6 address."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.8": {
+  "text": "46fd23c6e82176ec",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.flagsSetWhenDue": {
+    "digest": "515d1da6c213de0033fa",
+    "match": true,
+    "observable": true,
+    "why": "It requires a flag to be set when its condition holds, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noFlagOutsideItsCondition": {
+    "digest": "42bdb81f303bac2d101b",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag outside the condition the table gives for it."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   },
+   "FiveG.Pfcp.upfMayChooseItsPercentages": {
+    "digest": "2dfad18c36c3f3237dcc",
+    "match": true,
+    "observable": true,
+    "why": "With autonomous load balancing the UPF may choose its own percentages, as the clause allows."
+   }
+  },
+  "missing": [
+   "When autonomous load balancing is allowed, the UPF shall treat the given weights as default percentages."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.9": {
+  "text": "ec95267ec70973f7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.directReportsNameTheirConsumer": {
+    "digest": "4ed2d74008d9012d2bda",
+    "match": true,
+    "observable": true,
+    "why": "Direct reports name their consumer by URI and the wishes read from octet 1, as the clause says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.flagsSetWhenDue": {
+    "digest": "515d1da6c213de0033fa",
+    "match": true,
+    "observable": true,
+    "why": "It requires a flag to be set when its condition holds, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noFlagOutsideItsCondition": {
+    "digest": "42bdb81f303bac2d101b",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag outside the condition the table gives for it."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.recommendedElementsPresent": {
+    "digest": "2e313344e1566e0d775e",
+    "match": false,
+    "observable": true,
+    "why": "The recommended rows of this clause are sent by the CP function, but the rule binds the UPF or UP function, so the actor is wrong."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   }
+  },
+  "missing": [
+   "When DQFI is set, the UPF shall include the same indication in the QoS monitoring report."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.10": {
+  "text": "3f277d4c00217eab",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.2.11": {
+  "text": "fb02a3ade04b901f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.1": {
+  "text": "5573b3cd3713bc6d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.mbsFlagsTellTheTunnel": {
+    "digest": "2e935731f14377bc7bba",
+    "match": true,
+    "observable": true,
+    "why": "The UPF sets NN19DT, JMTI and N19DTR exactly when the tunnel is new, joined or the last session, as the MBS response flags say."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.2": {
+  "text": "8c993389f5355abd",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.3": {
+  "text": "9bcdf7ac4cb7bf4c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.4": {
+  "text": "3af26a30c2ba368a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.5": {
+  "text": "b31df032903e7ce3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.6": {
+  "text": "ec1e0eca627e4bc3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.3.7": {
+  "text": "b5569282cc020b71",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.5.1": {
+  "text": "742f3c8519f1313b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.additionalReportsAreAnnounced": {
+    "digest": "7529fb22eeb9d2de5018",
+    "match": true,
+    "observable": true,
+    "why": "When reports are left it requires the AURI flag or the number of reports, and the cause More Usage Report to send in a Deletion Response, as 5.2.2.3.1 says."
+   },
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.5.2": {
+  "text": "d2f50f4503099ee8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.5.3": {
+  "text": "fb2b0d5e4df9d78c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.5.4": {
+  "text": "cd59d6939af75419",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.5.5": {
+  "text": "49be1fcd9d2ff6d2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.6": {
+  "text": "6f9d026029db6437",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.seidProvidedByPeer": {
+    "digest": "a799a471b268e020c66b",
+    "match": true,
+    "observable": true,
+    "why": "The header SEID is the one the peer gave for the session, as the clause and 6.3.4.2 say."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.7.1": {
+  "text": "721614e905410872",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.additionalReportsAreAnnounced": {
+    "digest": "7529fb22eeb9d2de5018",
+    "match": true,
+    "observable": true,
+    "why": "When reports are left it requires the AURI flag or the number of reports, and the cause More Usage Report to send in a Deletion Response, as 5.2.2.3.1 says."
+   },
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.unansweredReportsAreTold": {
+    "digest": "d6d82740a08f4a9abdd0",
+    "match": true,
+    "observable": true,
+    "why": "PURU is set when report requests are still unacknowledged at deletion, as the PFCPSDRsp-Flags row says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.7.2": {
+  "text": "8ca067ef74b751a7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.7.3": {
+  "text": "2d59bae39b569b69",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.8.1": {
+  "text": "a720feaacdfc46d5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.deletionByUpNeedsTheFeature": {
+    "digest": "a387e01de23946f3c96b",
+    "match": false,
+    "observable": true,
+    "why": "It forbids PSDBU unless both sides support EPFAR, but the clause also requires PSDBU in the last report after a Deletion Request, with or without EPFAR."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.lastReportIsNotMarkedAsFollowed": {
+    "digest": "50e1b748b11fd4bc7aff",
+    "match": true,
+    "observable": true,
+    "why": "The last additional report does not announce more, and after a deletion only the last carries PSDBU."
+   },
+   "FiveG.Pfcp.lastReportSaysThatTheSessionIsDeleted": {
+    "digest": "53f0d18b902ee11e67c0",
+    "match": true,
+    "observable": true,
+    "why": "When the UP function ends a session, its last report carries PSDBU and the earlier ones do not."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.messagesGoTheirWay": {
+    "digest": "6188e1e6a61eeefe5c39",
+    "match": true,
+    "observable": true,
+    "why": "It requires the message to be sent by the side and over the interfaces the clause names."
+   },
+   "FiveG.Pfcp.moreReportsMayBeMarked": {
+    "digest": "379698864818e35687db",
+    "match": true,
+    "observable": true,
+    "why": "The UP function may set AURI in every additional report but the last, as a may."
+   },
+   "FiveG.Pfcp.moveHasItsReportType": {
+    "digest": "43fe12ce37fdd99ce319",
+    "match": true,
+    "observable": true,
+    "why": "UISR is used when there is no other report or UL packets are pending, and PPPCP goes with pending packets, as 5.22.3 and the table say."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.totalOfReportsIsTold": {
+    "digest": "39ca33cff0737e187165",
+    "match": true,
+    "observable": true,
+    "why": "After AURI announced more reports, one additional report request gives the total number, as the clause says."
+   },
+   "FiveG.Pfcp.upMayDeleteASession": {
+    "digest": "886dd183f49858ed8c42",
+    "match": true,
+    "observable": true,
+    "why": "With EPFAR on both sides the UP function may set PSDBU, as the clause permits."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.8.2": {
+  "text": "3d16cdd332dc3193",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [
+   "One Downlink Data Service Information shall be included per reported PDR ID, in the order of the PDR ID IEs.",
+   "The UP function shall copy the DSCP (TOS or TC) of the triggering packet into the Paging Policy Indication.",
+   "The UPF shall report the sum of the DL data packet sizes per QFI when it supports MT-SDT and the SMF asked for it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.8.3": {
+  "text": "7e18f50341ca7a46",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.8.4": {
+  "text": "88cb032dd14fe138",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.8.5": {
+  "text": "90891eeb495e0c40",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.8.6": {
+  "text": "317c2d5edddb6e5a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.9.1": {
+  "text": "92c46dab0563d149",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.flagsSetWhenDue": {
+    "digest": "515d1da6c213de0033fa",
+    "match": true,
+    "observable": true,
+    "why": "It requires a flag to be set when its condition holds, as the table says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.messagesGoTheirWay": {
+    "digest": "6188e1e6a61eeefe5c39",
+    "match": true,
+    "observable": true,
+    "why": "It requires the message to be sent by the side and over the interfaces the clause names."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noFlagOutsideItsCondition": {
+    "digest": "42bdb81f303bac2d101b",
+    "match": true,
+    "observable": true,
+    "why": "It forbids a flag outside the condition the table gives for it."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   },
+   "FiveG.Pfcp.recommendedElementsPresent": {
+    "digest": "2e313344e1566e0d775e",
+    "match": false,
+    "observable": true,
+    "why": "The recommended Node ID of the Report Response is sent by the SMF or MB-SMF, but the rule binds the UPF or UP function, so the actor is wrong."
+   },
+   "FiveG.Pfcp.severalElementsAllowed": {
+    "digest": "775e4b9ef8e37707bcf8",
+    "match": true,
+    "observable": true,
+    "why": "It allows two or more instances of a row whose comment allows several, as the table says."
+   },
+   "FiveG.Pfcp.tableNotesAreFollowed": {
+    "digest": "04bda3cc16b618920b70",
+    "match": true,
+    "observable": true,
+    "why": "It requires the behaviours the table notes demand when they are due, as the clause says."
+   },
+   "FiveG.Pfcp.tableOptionsMayBeTaken": {
+    "digest": "48548c875a80da8d3cfe",
+    "match": true,
+    "observable": true,
+    "why": "It lets the entity take the options the table allows, as a may."
+   }
+  },
+  "missing": [
+   "When the SMF gives a new N4-u F-TEID, the UPF shall use it for data forwarding towards the SMF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "7.5.9.2": {
+  "text": "9ffcc3549978aefc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.conditionalElementsPresent": {
+    "digest": "1ed501c2edcf5e1f6ec4",
+    "match": true,
+    "observable": true,
+    "why": "It requires each conditional element when its condition holds on an applicable interface, as the table says."
+   },
+   "FiveG.Pfcp.elementsSayWhatTheTableWants": {
+    "digest": "b1c945741f50ff2b7db2",
+    "match": true,
+    "observable": true,
+    "why": "It requires each element to carry what its row says, as the table says."
+   },
+   "FiveG.Pfcp.firstPacketIsNotified": {
+    "digest": "9e4f9cd753eca2b345c9",
+    "match": true,
+    "observable": true,
+    "why": "The first buffered downlink packet is notified unless the DL Buffering Duration runs, and with EDBN once per QoS flow, as NOTE 1 says."
+   },
+   "FiveG.Pfcp.mandatoryElementsPresent": {
+    "digest": "4754c093520c34a5f25d",
+    "match": true,
+    "observable": true,
+    "why": "It requires each mandatory element of the applicable rows unless the message is a rejection, as the table says."
+   },
+   "FiveG.Pfcp.noElementOutsideItsCondition": {
+    "digest": "5f22e03fb1b0ecdde1e3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element whose presence the table limits to a condition when that condition does not hold."
+   },
+   "FiveG.Pfcp.noElementWhereNotApplicable": {
+    "digest": "0da68be77295da2a7db3",
+    "match": true,
+    "observable": true,
+    "why": "It forbids an element on an interface where the table marks its row as not applicable."
+   },
+   "FiveG.Pfcp.noMoreElementsThanAllowed": {
+    "digest": "71e7e51910d01b4db8ca",
+    "match": true,
+    "observable": true,
+    "why": "It forbids more instances than the row allows (one unless several are allowed, and any stated cap)."
+   },
+   "FiveG.Pfcp.optionalElementsPresent": {
+    "digest": "55f415e580bd89a71c80",
+    "match": true,
+    "observable": true,
+    "why": "It lets the sender include an optional element where the row is applicable, as the table says."
+   }
+  },
+  "missing": [
+   "The UP function shall discard the packets beyond the Suggested Buffering Packets Count.",
+   "The UP function shall apply the given Downlink Data Notification Delay between a buffered downlink packet and notifying the CP function."
+  ],
+  "out": null,
+  "failed": 0
  }
 }

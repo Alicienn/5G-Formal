@@ -220,3 +220,19 @@ The repair of 23.501 5.8, by its author: **$4.92**. The three refused rules are 
 - 23.501 asks for a last usage report in every case, 29.244 only when there is something to report (23.501/5).
 - Many rules of PFCP have a new source: their reviews under the clauses of 29.244 are to be compared with `status.py`.
 - The whole package, written, read once and repaired, has cost **$31.97** for 23.501 5.8, 23.502 4.4, 23.527 and the annexes of 29.244.
+
+# The first readings of 29.244
+
+2026-12-30, two agents on Opus 5.5, $13.51 for 92 clauses: 0.15 a clause, three times the price of a clause of 23.527 or 24.501 9.11.4, because the clauses are long and their tables come with them.
+
+| Part | Clauses | Without a remark | Rules refused | Demands missing | Cost |
+|---|---|---|---|---|---|
+| 5.2 to 5.4, how packets are handled | 57 | 49 | 4 | 6 | $5.75 |
+| 7.5 without 7.5.4, the messages of a session | 35 | 22 | 2 | 15 | $7.76 |
+
+- 5.2.1A.4 and 5.2.5.3 are lost: the reader accepted an altered rule there. Another reader has to take them.
+- Two rules were true for the wrong reason, which no proof shows: `actionsHaveTheirParameters` read elements from which the one it needs had been filtered out, and `packetMatchesEveryField` accepted any value when a filter has no mask.
+- `recommendedElementsPresent` names one actor for tables whose messages go both ways; it is refused in four clauses for this alone.
+- The whole of 7.5 makes a packet of 1.9 MB, too much for one reader: 7.5.4 is left for later.
+
+One author repairs these points and writes the ten clauses that no rule cites, ports and addresses for the most part.
