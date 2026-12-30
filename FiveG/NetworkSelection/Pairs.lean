@@ -126,7 +126,7 @@ theorem procedureAfterManualLsp_never_procedureOfUserReselection : Apart procedu
 theorem procedureOfUserReselection_never_procedureRepeated : Apart procedureOfUserReselection procedureRepeated := ⟨fun _ h k => absurd (h.1.symm.trans k.1) (by decide +kernel)⟩
 theorem noRegistrationInECallInactive_never_registersAfterReturn : Apart noRegistrationInECallInactive registersAfterReturn := ⟨fun _ h k => k.2.2.2 h⟩
 theorem noRegistrationInECallInactive_never_registersOnPlmn : Apart noRegistrationInECallInactive registersOnPlmn := ⟨fun _ h k => k.2.2 h⟩
-theorem noAttemptsIfToldSo_never_periodicAttemptsMade : Apart noAttemptsIfToldSo periodicAttemptsMade := ⟨fun _ h k => k.2.2.2.2 h.1⟩
+theorem noAttemptsIfToldSo_never_periodicAttemptsMade : Apart noAttemptsIfToldSo periodicAttemptsMade := ⟨fun _ h k => k.2.2.2.2.1 h.1⟩
 theorem investigationMandatory_never_investigationOptional : Apart investigationMandatory investigationOptional := ⟨fun _ h k => k h⟩
 theorem ignoresDisasterPlmn_never_selectsRegisteredPlmn : Apart ignoresDisasterPlmn selectsRegisteredPlmn := ⟨fun _ h k => absurd (h.symm.trans k.2.2.2.2) (by decide)⟩
 theorem determinedByTheIndication_never_determinedByTheLists : Apart determinedByTheIndication determinedByTheLists := ⟨fun _ h k => absurd (h.1.symm.trans k.1) (by decide)⟩

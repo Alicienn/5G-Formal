@@ -121,12 +121,13 @@ def abnormalSubject : Subject where
 
 /-! ## Steering of roaming by USAT REFRESH -/
 
-/-- On a USAT REFRESH command of type "Steering of Roaming", the phone replaces the highest priority entries of the Operator Controlled PLMN Selector stored in the ME with the list provided, if any, and the SOR-CMCI in the ME with the one provided, if any. -/
+/-- On a USAT REFRESH command of type "Steering of Roaming", the phone replaces the highest priority entries of the Operator Controlled PLMN Selector stored in the ME with the list provided, if any, and the SOR-CMCI in the ME with the one provided, if any. So it does with a list of preferred PLMN/access technology combinations received in plain text over NAS, once the security check is successful, and with an SOR-CMCI so received if it is told to store it. For an SOR-CMCI without any rule, see `emptyCmciDeletes`. -/
 abbrev refreshReplaces : Rule (IdleDeed [replacesOperatorEntries, replacesCmci]) where
-  sources := [⟨"23.122", "4.4.6"⟩]
+  sources := [⟨"23.122", "4.4.6"⟩, ⟨"23.122", "C.2"⟩, ⟨"23.122", "C.3"⟩, ⟨"23.122", "C.4.1"⟩, ⟨"23.122", "C.4.3"⟩, ⟨"23.122", "C.8"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is steeringRefresh ∧ ((x.deed = replacesOperatorEntries ∧ x.is refreshHasList) ∨ (x.deed = replacesCmci ∧ x.is refreshHasCmci))
+  applies x := (x.is steeringRefresh ∧ ((x.deed = replacesOperatorEntries ∧ x.is refreshHasList) ∨ (x.deed = replacesCmci ∧ x.is refreshHasCmci ∧ ¬ x.is cmciIsEmpty))) ∨
+    (x.is steeringVerified ∧ ((x.deed = replacesOperatorEntries ∧ x.is (steeringHas preferredList)) ∨ (x.deed = replacesCmci ∧ x.is cmciReceived ∧ x.is cmciToBeStored ∧ ¬ x.is cmciIsEmpty)))
   demands x := x.done = true
   respected := { deed := replacesOperatorEntries, known := [steeringRefresh, refreshHasList] }
   broken := { deed := replacesOperatorEntries, done := false, known := [steeringRefresh, refreshHasList] }
@@ -134,12 +135,12 @@ abbrev refreshReplaces : Rule (IdleDeed [replacesOperatorEntries, replacesCmci])
   broken_ok := by decide +kernel
 def refreshReplaces.watch : Watch refreshReplaces where read := occasions [replacesOperatorEntries, replacesCmci]
 
-/-- It deletes the PLMNs of this list from the "forbidden PLMNs" and the "forbidden PLMNs for GPRS service", in the SIM and in the memory of the ME, and from the "PLMNs with associated access technology restrictions". -/
+/-- It deletes the PLMNs of this list from the "forbidden PLMNs" and the "forbidden PLMNs for GPRS service", in the SIM and in the memory of the ME, and from the "PLMNs with associated access technology restrictions". So it does with the PLMNs of such a list received in plain text over NAS, once the security check is successful; the text then does not name the extension of the forbidden PLMNs in the memory of the ME. -/
 abbrev refreshCleansLists : Rule (IdleDeed [removesFrom forbiddenPlmns, removesFrom forbiddenForGprs, removesFrom restrictedTechnologies, removesFrom forbiddenExtension]) where
-  sources := [⟨"23.122", "4.4.6"⟩]
+  sources := [⟨"23.122", "4.4.6"⟩, ⟨"23.122", "C.2"⟩, ⟨"23.122", "C.3"⟩, ⟨"23.122", "C.8"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is steeringRefresh ∧ x.is refreshHasList ∧ x.is presentInList
+  applies x := x.is presentInList ∧ ((x.is steeringRefresh ∧ x.is refreshHasList) ∨ (x.is steeringVerified ∧ x.is (steeringHas preferredList) ∧ x.deed ≠ removesFrom forbiddenExtension))
   demands x := x.done = true
   respected := { deed := removesFrom forbiddenPlmns, known := [steeringRefresh, refreshHasList, presentInList] }
   broken := { deed := removesFrom forbiddenPlmns, done := false, known := [steeringRefresh, refreshHasList, presentInList] }
@@ -147,12 +148,12 @@ abbrev refreshCleansLists : Rule (IdleDeed [removesFrom forbiddenPlmns, removesF
   broken_ok := by decide +kernel
 def refreshCleansLists.watch : Watch refreshCleansLists where read := occasions [removesFrom forbiddenPlmns, removesFrom forbiddenForGprs, removesFrom restrictedTechnologies, removesFrom forbiddenExtension]
 
-/-- It takes the new information into account in subsequent attempts to access a higher priority PLMN, and attempts to obtain service on one as if timer T had expired. -/
+/-- It takes the new information into account in subsequent attempts to access a higher priority PLMN, and attempts to obtain service on one as if timer T had expired. After a secured packet received over NAS, annex C only asks for the first of the two, and `steeredPhoneGoesOn` says when the attempt comes. -/
 abbrev refreshActs : Rule (IdleDeed [usesSteeringInformation, periodicSearchNow]) where
-  sources := [⟨"23.122", "4.4.6"⟩]
+  sources := [⟨"23.122", "4.4.6"⟩, ⟨"23.122", "C.2"⟩, ⟨"23.122", "C.3"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is steeringRefresh
+  applies x := x.is steeringRefresh ∧ (x.deed = usesSteeringInformation ∨ ¬ x.is refreshFromPacket)
   demands x := x.done = true
   respected := { deed := usesSteeringInformation, known := [steeringRefresh] }
   broken := { deed := usesSteeringInformation, done := false, known := [steeringRefresh] }

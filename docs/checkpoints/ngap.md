@@ -99,3 +99,5 @@ Done on 2026-12-29 for **$18.68** against $25 to $30 expected: 106 calls, 86 min
 - Not expressed: how a quantity is rounded to its unit, and the value of reserved bits, on which the text is silent. The errors of clause 10 are declared by the node, since they depend on the version that it knows.
 - Seventeen sentences of the table of meanings were reworded at import, because they kept 16 words or more of the text in a row. The program that looks for this had not read new files until now; run on all the rules, it finds short pieces of 16 to 25 words, and no passage.
 - Of NGAP, 9.3.2 to 9.3.6 are left.
+
+Done on 2026-12-30 by a session of Opus 5.5, because the safeguards of Opus 5.6 stopped the first message: **$14.47**, 149 calls. The 147 elements are read by the rules that exist, over their tables; 5 rules are new. No forbidden source was opened. 6 new problems of the text, 38.413/100 to 105, not checked by anyone else yet. 38.413 now has rules for all its elements.

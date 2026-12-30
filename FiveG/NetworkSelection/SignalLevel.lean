@@ -45,7 +45,7 @@ def newThresholdsUsed.watch : Watch newThresholdsUsed where read := occasions [u
 
 /-- The home operator may support signal level enhanced network selection; the HPLMN may configure the thresholds in the USIM, and may update them by steering of roaming. -/
 abbrev homeMayUseSense : Rule (IdleDeed [senseSupportOfOperator, configuresThresholds, steersThresholds]) where
-  sources := [⟨"23.122", "3.11"⟩]
+  sources := [⟨"23.122", "3.11"⟩, ⟨"23.122", "C.1.1"⟩]
   strength := .may
   actors := ["HPLMN"]
   applies _ := True

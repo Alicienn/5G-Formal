@@ -762,6 +762,130 @@
     ]
    ]
   },
+  "FiveG.Nas.authenticationNetworkSubject": {
+   "title": "NAS: primary authentication, what the AMF does",
+   "rules": [
+    "FiveG.Nas.transportsEap",
+    "FiveG.Nas.transportsEapOnlySo",
+    "FiveG.Nas.shouldTransportFailure",
+    "FiveG.Nas.mayTransportFailureOtherwise",
+    "FiveG.Nas.fillsAuthentication",
+    "FiveG.Nas.fillsAuthenticationOnlySo",
+    "FiveG.Nas.selectsAnotherKsi",
+    "FiveG.Nas.handlesResponse",
+    "FiveG.Nas.shouldRefuseResponse",
+    "FiveG.Nas.mayContinueForEmergency",
+    "FiveG.Nas.shouldRestartWithSuci",
+    "FiveG.Nas.mayCheckMapping",
+    "FiveG.Nas.mayAuthenticateAnyTime",
+    "FiveG.Nas.handlesFailure",
+    "FiveG.Nas.mayAnswerFailure",
+    "FiveG.Nas.maySpareEmergency",
+    "FiveG.Nas.releasesOthersInFailure",
+    "FiveG.Nas.waitsToReleaseOthers",
+    "FiveG.Nas.shouldFollowMapping",
+    "FiveG.Nas.authenticatesAfterSynchronisation"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 24,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.authenticationOutcomeSubject": {
+   "title": "NAS: primary authentication, its outcome in the UE",
+   "rules": [
+    "FiveG.Nas.handlesOutcome",
+    "FiveG.Nas.derivesKeysAtSuccess",
+    "FiveG.Nas.derivesKeysAtSuccessOnlySo",
+    "FiveG.Nas.doesNotVerifyEarly",
+    "FiveG.Nas.forgetsChallenge",
+    "FiveG.Nas.failsNetwork",
+    "FiveG.Nas.judgesAtExpiry",
+    "FiveG.Nas.sparesNetworkAtExpiry",
+    "FiveG.Nas.releasesAfterEstablishment",
+    "FiveG.Nas.passesAtCommand",
+    "FiveG.Nas.mayDropAnswer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 19,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.authenticationRejectSubject": {
+   "title": "NAS: primary authentication, the AUTHENTICATION REJECT in the UE",
+   "rules": [
+    "FiveG.Nas.endsAfterReject",
+    "FiveG.Nas.discardsReject",
+    "FiveG.Nas.doesNotActOnDiscarded",
+    "FiveG.Nas.mayBarAtDiscard",
+    "FiveG.Nas.forgetsAtReject",
+    "FiveG.Nas.invalidatesAtReject",
+    "FiveG.Nas.countsAtReject",
+    "FiveG.Nas.leavesOnboardingSnpn",
+    "FiveG.Nas.excludesAtReject",
+    "FiveG.Nas.delaysAfterReject",
+    "FiveG.Nas.forgetsForAccess",
+    "FiveG.Nas.invalidatesForAccess",
+    "FiveG.Nas.keepsOtherAccess",
+    "FiveG.Nas.staysInvalidAfterReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 83,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.authenticationServerSubject": {
+   "title": "NAS: primary authentication, what the nodes support and what an EAP server does",
+   "rules": [
+    "FiveG.Nas.supportsAuthentication",
+    "FiveG.Nas.maySupportMethods",
+    "FiveG.Nas.holdsSpecificSupi",
+    "FiveG.Nas.hasNoMskIndication",
+    "FiveG.Nas.startsInEap",
+    "FiveG.Nas.mayAskForResult",
+    "FiveG.Nas.serverAnswers",
+    "FiveG.Nas.serverAnswersOnlySo",
+    "FiveG.Nas.serverGenerates"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.authenticationUeSubject": {
+   "title": "NAS: primary authentication, what the UE does with a challenge",
+   "rules": [
+    "FiveG.Nas.checksChallenge",
+    "FiveG.Nas.handlesRequest",
+    "FiveG.Nas.keepsFromUsimOrDevice",
+    "FiveG.Nas.usesIdentityOfNetwork",
+    "FiveG.Nas.usesNoOtherIdentity",
+    "FiveG.Nas.answersChallenge",
+    "FiveG.Nas.answersInEap",
+    "FiveG.Nas.answersChallengeOnlySo",
+    "FiveG.Nas.derivesKeys",
+    "FiveG.Nas.derivesNoOtherKeys",
+    "FiveG.Nas.mayDeriveKausfEarly",
+    "FiveG.Nas.completesEarlyKeys",
+    "FiveG.Nas.handlesTimersOfChallenge",
+    "FiveG.Nas.startsTimerOnlySo",
+    "FiveG.Nas.abandonsAfterThree",
+    "FiveG.Nas.toleratesOneFailure",
+    "FiveG.Nas.fallsBackAfterRefusal",
+    "FiveG.Nas.fillsAnswer",
+    "FiveG.Nas.fillsAnswerOnlySo",
+    "FiveG.Nas.mayEchoResultInd"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 139,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.commonExpirySubject": {
    "title": "NAS: common procedures, T3560, T3570 and T3575 expire",
    "rules": [
@@ -809,7 +933,7 @@
    ],
    "level": "conflict",
    "captures": [],
-   "pairs": 16,
+   "pairs": 17,
    "open": [],
    "conflicts": [
     [
@@ -1259,7 +1383,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 139,
+   "pairs": 144,
    "open": [],
    "conflicts": []
   },
@@ -1786,7 +1910,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 107,
+   "pairs": 122,
    "open": [],
    "conflicts": []
   },
@@ -2905,6 +3029,26 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NetworkSelection.csgListsSubject": {
+   "title": "23.122: CSG lists and modes of CSG selection",
+   "rules": [
+    "FiveG.NetworkSelection.csgListsProvisioned",
+    "FiveG.NetworkSelection.csgListsRetrieved",
+    "FiveG.NetworkSelection.automaticCsgCamping",
+    "FiveG.NetworkSelection.automaticCsgAtSwitchOn",
+    "FiveG.NetworkSelection.campsOnChosenCsg",
+    "FiveG.NetworkSelection.mayRegisterOnChosenCsg",
+    "FiveG.NetworkSelection.permittedCsgsProvided",
+    "FiveG.NetworkSelection.permittedCsgsContent",
+    "FiveG.NetworkSelection.excludedCsgNotIndicated",
+    "FiveG.NetworkSelection.csgExclusionEnds"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NetworkSelection.csgSecondSubject": {
    "title": "23.122: CSG in the registered PLMN and in another one",
    "rules": [
@@ -2923,7 +3067,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -3506,6 +3650,26 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NetworkSelection.sidelinkSubject": {
+   "title": "23.122: PLMN selection triggered by ProSe, V2X and A2X communication",
+   "rules": [
+    "FiveG.NetworkSelection.sidelinkDuplicatesStored",
+    "FiveG.NetworkSelection.sidelinkEntersAutomaticMode",
+    "FiveG.NetworkSelection.sidelinkPlmnConditions",
+    "FiveG.NetworkSelection.registersForSidelink",
+    "FiveG.NetworkSelection.sidelinkPlmnRestored",
+    "FiveG.NetworkSelection.sidelinkRefusalListed",
+    "FiveG.NetworkSelection.sidelinkPhoneGoesOn",
+    "FiveG.NetworkSelection.noSearchDuringSidelink",
+    "FiveG.NetworkSelection.sidelinkAfterSwitchOn",
+    "FiveG.NetworkSelection.noPeriodicDuringSidelink"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NetworkSelection.signalLevelSubject": {
    "title": "23.122: signal level enhanced network selection",
    "rules": [
@@ -3569,6 +3733,185 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringAcknowledgementSubject": {
+   "title": "23.122: acknowledgement of the steering information by the phone",
+   "rules": [
+    "FiveG.NetworkSelection.completesWithoutAcknowledgement",
+    "FiveG.NetworkSelection.laterStepsSkipped",
+    "FiveG.NetworkSelection.acknowledgesAtRegistration",
+    "FiveG.NetworkSelection.acknowledgesInTransport",
+    "FiveG.NetworkSelection.supportsSet",
+    "FiveG.NetworkSelection.snpnSiMayBeSet"
+   ],
+   "level": "conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": [
+    [
+     "FiveG.NetworkSelection.acknowledgesAtRegistration",
+     "FiveG.NetworkSelection.laterStepsSkipped",
+     "FiveG.NetworkSelection.acknowledgesAtRegistration_against_laterStepsSkipped"
+    ]
+   ]
+  },
+  "FiveG.NetworkSelection.steeringCheckSubject": {
+   "title": "23.122: check of the steering information and the lists that it changes",
+   "rules": [
+    "FiveG.NetworkSelection.steeringChecked",
+    "FiveG.NetworkSelection.packetUploaded",
+    "FiveG.NetworkSelection.holderListsReplaced",
+    "FiveG.NetworkSelection.snpnListsAreCleaned",
+    "FiveG.NetworkSelection.abortedNetworkListed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringContentSubject": {
+   "title": "23.122: what the SOR-AF and the UDM put in the steering information",
+   "rules": [
+    "FiveG.NetworkSelection.sorAfMayAnswer",
+    "FiveG.NetworkSelection.sorAfGivesWhatIsSupported",
+    "FiveG.NetworkSelection.sorAfMayAdd",
+    "FiveG.NetworkSelection.cmciInPacketOnlyIf",
+    "FiveG.NetworkSelection.noListInPacketSaid",
+    "FiveG.NetworkSelection.udmObtainsWhatIsSupported",
+    "FiveG.NetworkSelection.udmMayAskToStore",
+    "FiveG.NetworkSelection.notStoringSaid",
+    "FiveG.NetworkSelection.obtainedIsIncluded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringDeliverySubject": {
+   "title": "23.122: delivery and acknowledgement of the steering information, the networks",
+   "rules": [
+    "FiveG.NetworkSelection.acknowledgementRequested",
+    "FiveG.NetworkSelection.acknowledgementMayBeRequested",
+    "FiveG.NetworkSelection.sorAfAsksForUpdate",
+    "FiveG.NetworkSelection.udmNotifies",
+    "FiveG.NetworkSelection.amfDelivers",
+    "FiveG.NetworkSelection.containerPassedOn",
+    "FiveG.NetworkSelection.acknowledgementIsVerified",
+    "FiveG.NetworkSelection.supportsUpdated",
+    "FiveG.NetworkSelection.snpnSiSupportStored",
+    "FiveG.NetworkSelection.sorAfInformed",
+    "FiveG.NetworkSelection.deliveryNoticeContent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringNetworksSubject": {
+   "title": "23.122: steering of roaming over the control plane, what the networks do",
+   "rules": [
+    "FiveG.NetworkSelection.homeMayExpectSteering",
+    "FiveG.NetworkSelection.expectationIsMarked",
+    "FiveG.NetworkSelection.homeSteersThisWay",
+    "FiveG.NetworkSelection.homeMayUpdate",
+    "FiveG.NetworkSelection.homeSteersAfterRegistrationOnly",
+    "FiveG.NetworkSelection.steeringRelayed",
+    "FiveG.NetworkSelection.homeMayUseCmci",
+    "FiveG.NetworkSelection.usimCmciMayBeWithdrawn",
+    "FiveG.NetworkSelection.udmMayObtain",
+    "FiveG.NetworkSelection.sorAfPolicyNeedsSupport",
+    "FiveG.NetworkSelection.unforwardedDiscarded",
+    "FiveG.NetworkSelection.amfInformsUdm",
+    "FiveG.NetworkSelection.snpnSiSupportAtSubscribed",
+    "FiveG.NetworkSelection.snpnSiNotGiven",
+    "FiveG.NetworkSelection.snpnSiMayBeGiven"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringRegistrationSubject": {
+   "title": "23.122: steering during a registration, the networks",
+   "rules": [
+    "FiveG.NetworkSelection.registrationTypeGiven",
+    "FiveG.NetworkSelection.supportsResetAtRegistration",
+    "FiveG.NetworkSelection.amfAsksForSteering",
+    "FiveG.NetworkSelection.steeredWhenMarked",
+    "FiveG.NetworkSelection.maySteerOtherwise",
+    "FiveG.NetworkSelection.steeringObtainedFrom",
+    "FiveG.NetworkSelection.sorAfRequestContent",
+    "FiveG.NetworkSelection.steeringFormed",
+    "FiveG.NetworkSelection.udmAnswersWithSteering",
+    "FiveG.NetworkSelection.changesSubscribed",
+    "FiveG.NetworkSelection.emergencyMayBeSteered"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringReleaseSubject": {
+   "title": "23.122: release of the connection and last step of steering at a registration",
+   "rules": [
+    "FiveG.NetworkSelection.noReleaseInEmergency",
+    "FiveG.NetworkSelection.releasesAfterEmergency",
+    "FiveG.NetworkSelection.mayReleaseInTheEnd",
+    "FiveG.NetworkSelection.sessionMessagesSuspended",
+    "FiveG.NetworkSelection.noNewConnectionMeanwhile",
+    "FiveG.NetworkSelection.disablesN1AfterAttempt",
+    "FiveG.NetworkSelection.attemptsInTheEnd",
+    "FiveG.NetworkSelection.mayAttemptInTheEnd"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringStorageSubject": {
+   "title": "23.122: steering of roaming over the control plane, what the phone supports and stores",
+   "rules": [
+    "FiveG.NetworkSelection.steeringSupported",
+    "FiveG.NetworkSelection.tamperingDetected",
+    "FiveG.NetworkSelection.supportIndicated",
+    "FiveG.NetworkSelection.leavesAbortedList",
+    "FiveG.NetworkSelection.abortedPlmnMayGo",
+    "FiveG.NetworkSelection.abortedListsDeleted",
+    "FiveG.NetworkSelection.steeringDataKept",
+    "FiveG.NetworkSelection.steeringDataWithSupi",
+    "FiveG.NetworkSelection.steeringSnpnsDeleted",
+    "FiveG.NetworkSelection.steeringWithCmci",
+    "FiveG.NetworkSelection.cmciPrecedence",
+    "FiveG.NetworkSelection.cmciNotOverwritten",
+    "FiveG.NetworkSelection.emptyCmciDeletes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.steeringWaysSubject": {
+   "title": "23.122: what a phone does once steering information is checked",
+   "rules": [
+    "FiveG.NetworkSelection.steeredPhoneGoesOn",
+    "FiveG.NetworkSelection.currentIsLowest",
+    "FiveG.NetworkSelection.steeredAttempt",
+    "FiveG.NetworkSelection.mayAttemptAfterEmergency",
+    "FiveG.NetworkSelection.mayDecideOnSelection"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -3686,6 +4029,69 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NetworkSelection.tsorEndSubject": {
+   "title": "23.122: what follows from the SOR-CMCI",
+   "rules": [
+    "FiveG.NetworkSelection.cmciRulesFollowed",
+    "FiveG.NetworkSelection.exemptServicesKept",
+    "FiveG.NetworkSelection.deregistersWhenTimersEnd",
+    "FiveG.NetworkSelection.attemptAfterTimers",
+    "FiveG.NetworkSelection.nothingOnOtherTechnology",
+    "FiveG.NetworkSelection.mayStayOutOfIdle"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.tsorTimersSubject": {
+   "title": "23.122: start and stop of the timers Tsor-cm",
+   "rules": [
+    "FiveG.NetworkSelection.cmciRulesSupported",
+    "FiveG.NetworkSelection.unsupportedRuleIgnored",
+    "FiveG.NetworkSelection.timersInAutomaticModeOnly",
+    "FiveG.NetworkSelection.securityCriterionUsed",
+    "FiveG.NetworkSelection.noOtherTimerMeanwhile",
+    "FiveG.NetworkSelection.securityTimerStops",
+    "FiveG.NetworkSelection.itemTimerStops",
+    "FiveG.NetworkSelection.steeringTimersStop"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NetworkSelection.tsorValuesSubject": {
+   "title": "23.122: SOR-CMCI rules and the values of the timers Tsor-cm",
+   "rules": [
+    "FiveG.NetworkSelection.cmciHasItsForm",
+    "FiveG.NetworkSelection.timerAtSteering",
+    "FiveG.NetworkSelection.timerOfNewItem",
+    "FiveG.NetworkSelection.timerAtNewCmci"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.codingSubject": {
+   "title": "NGAP: codings and limits of the elements of the transport and NAS layers, and of the transfers",
+   "rules": [
+    "FiveG.Ngap.registrationTimerGivesItsTime",
+    "FiveG.Ngap.plmnDigitsAreDecimal",
+    "FiveG.Ngap.identityIndexIsTmsiRemainder",
+    "FiveG.Ngap.cagListForLoggedMdt",
+    "FiveG.Ngap.followsTheOrderOfTheUpf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Ngap.contextSubject": {
    "title": "NGAP: Initial Context Setup",
    "rules": [
@@ -3761,11 +4167,12 @@
     "FiveG.Ngap.nodeIdStartsItsCells",
     "FiveG.Ngap.passesTransparentIes",
     "FiveG.Ngap.keepsSecurityCapabilitiesWhole",
-    "FiveG.Ngap.readsNothingInAssociatedSession"
+    "FiveG.Ngap.interpretsNoOpaqueContent",
+    "FiveG.Ngap.leavesAddressesToTransportLayer"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 7,
+   "pairs": 8,
    "open": [],
    "conflicts": []
   },
@@ -6317,6 +6724,40 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.bordersRules": {
+   "title": "PFCP: IPUPS between PLMNs",
+   "rules": [
+    "FiveG.Pfcp.ipupsIsActivated",
+    "FiveG.Pfcp.ipupsForwardsBetweenTunnels"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.bridgesRules": {
+   "title": "PFCP: 5GS bridges and routers",
+   "rules": [
+    "FiveG.Pfcp.bridgeFeaturesAreNeeded",
+    "FiveG.Pfcp.localSwitchingMayServeTsc",
+    "FiveG.Pfcp.timeSensitiveSessionIsSetUp",
+    "FiveG.Pfcp.nameOfTheNetworkMayBeGiven",
+    "FiveG.Pfcp.bridgeInformationIsReturned",
+    "FiveG.Pfcp.routerIdMayBeGiven",
+    "FiveG.Pfcp.identitiesMayBeConfigured",
+    "FiveG.Pfcp.managementHasItsContainers",
+    "FiveG.Pfcp.managementMayUseAnySession",
+    "FiveG.Pfcp.managementStaysWithItsNwTt",
+    "FiveG.Pfcp.directReportingHasItsAddress",
+    "FiveG.Pfcp.managementEventsGoWhereAsked"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.chargingAndPredefinedRules": {
    "title": "Pre-defined rules, charging, application reporting and deferred rules",
    "rules": [
@@ -6355,6 +6796,22 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 45,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.clocksRules": {
+   "title": "PFCP: Clock drift",
+   "rules": [
+    "FiveG.Pfcp.clockDriftMayBeAsked",
+    "FiveG.Pfcp.clockDriftControlIsComplete",
+    "FiveG.Pfcp.timeDomainsMayBeNamed",
+    "FiveG.Pfcp.clockDriftIsReported",
+    "FiveG.Pfcp.driftReportHasItsDomain",
+    "FiveG.Pfcp.driftReportNamesItsNetwork"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -6451,6 +6908,41 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.delaysRules": {
+   "title": "PFCP: Monitoring the delay of QoS flows",
+   "rules": [
+    "FiveG.Pfcp.delayMonitoringIsControlled",
+    "FiveG.Pfcp.delayMonitoringMayBeAsked",
+    "FiveG.Pfcp.delayMonitoringNeedsTheFeature",
+    "FiveG.Pfcp.monitoringPacketsAreMarked",
+    "FiveG.Pfcp.delayIsReported",
+    "FiveG.Pfcp.nextDelayReportMayFollow",
+    "FiveG.Pfcp.nextDelayReportWaits",
+    "FiveG.Pfcp.delayReportHasItsValues",
+    "FiveG.Pfcp.delayReportsMayComeTogether"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.deliveryRules": {
+   "title": "PFCP: Downlink data delivery status and Reliable Data Service",
+   "rules": [
+    "FiveG.Pfcp.deliveryStatusHasItsFlags",
+    "FiveG.Pfcp.statusReportSaysWhy",
+    "FiveG.Pfcp.reliableDataMayBeUsed",
+    "FiveG.Pfcp.reliableDataNeedsBothSides",
+    "FiveG.Pfcp.reliableDataShouldBeConfirmed",
+    "FiveG.Pfcp.ueShouldBeToldOfReliableData"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.ethernetTraffic": {
    "title": "Ethernet PDU sessions",
    "rules": [
@@ -6539,6 +7031,56 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.groupsRules": {
+   "title": "PFCP: 5G VN groups and IPTV",
+   "rules": [
+    "FiveG.Pfcp.groupTrafficTakesTwoSteps",
+    "FiveG.Pfcp.groupForwardingNeedsTheFeature",
+    "FiveG.Pfcp.groupTrafficMayBeForwarded",
+    "FiveG.Pfcp.learningIsAskedInThePdr",
+    "FiveG.Pfcp.pinMayUseGroupCommunication",
+    "FiveG.Pfcp.memberSessionKeepsTrafficApart",
+    "FiveG.Pfcp.onlyGroupTrafficIsInternal",
+    "FiveG.Pfcp.groupLevelSessionDoesNotUseN6",
+    "FiveG.Pfcp.upfServesIptv",
+    "FiveG.Pfcp.multicastRequestsAreControlled",
+    "FiveG.Pfcp.multicastRequestsMayBeNarrowed",
+    "FiveG.Pfcp.joinsMayBeReported",
+    "FiveG.Pfcp.multicastDeliveryIsProvisioned",
+    "FiveG.Pfcp.multicastMayHaveItsQos",
+    "FiveG.Pfcp.replicationTreeFollowsTheUe",
+    "FiveG.Pfcp.joinReportNamesTheFlow"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.l2tpRules": {
+   "title": "PFCP: L2TP",
+   "rules": [
+    "FiveG.Pfcp.l2tpSessionIsAsked",
+    "FiveG.Pfcp.l2tpParametersMayBeGiven",
+    "FiveG.Pfcp.l2tpNeedsItsFeature",
+    "FiveG.Pfcp.createdL2tpSessionIsReturned",
+    "FiveG.Pfcp.serversOfTheLnsMayBeReturned",
+    "FiveG.Pfcp.l2tpFailureMayBeNamed",
+    "FiveG.Pfcp.l2tpMayBeAsked",
+    "FiveG.Pfcp.l2tpTunnelMayBeShared",
+    "FiveG.Pfcp.sharingNeedsTheSameParameters",
+    "FiveG.Pfcp.upFunctionIsTheLac",
+    "FiveG.Pfcp.l2tpSessionsEndTogether",
+    "FiveG.Pfcp.emptyL2tpTunnelMayBeReleased",
+    "FiveG.Pfcp.usedL2tpTunnelIsKept",
+    "FiveG.Pfcp.endOfL2tpHasItsCause"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.packetDetectionRules": {
    "title": "Provisioning PDRs, Traffic Endpoints and SDF filters",
    "rules": [
@@ -6617,6 +7159,71 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.pathsRules": {
+   "title": "PFCP: Monitoring the delay of GTP-U paths",
+   "rules": [
+    "FiveG.Pfcp.pathMonitoringMayBeAsked",
+    "FiveG.Pfcp.pathMonitoringIsDescribed",
+    "FiveG.Pfcp.pathsAreMeasured",
+    "FiveG.Pfcp.nextPathReportWaits",
+    "FiveG.Pfcp.pathDelayIsHalfTheRoundTrip",
+    "FiveG.Pfcp.pathReportIsANodeReport",
+    "FiveG.Pfcp.pathBasedMonitoringIsAsked",
+    "FiveG.Pfcp.delayMayBeMonitoredByPaths",
+    "FiveG.Pfcp.transportDelaysAddUp"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.pausesRules": {
+   "title": "PFCP: Pause of Charging in the user plane",
+   "rules": [
+    "FiveG.Pfcp.pauseMayBeNotified",
+    "FiveG.Pfcp.pauseNotificationNeedsItsConditions",
+    "FiveG.Pfcp.pauseIsPassedOnAndObeyed",
+    "FiveG.Pfcp.newUrrStartsItsMeasurement",
+    "FiveG.Pfcp.newUrrStaysInactive",
+    "FiveG.Pfcp.inactiveFlagIsIgnoredWithoutCiam",
+    "FiveG.Pfcp.controlPlaneStillPauses"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.performanceRules": {
+   "title": "PFCP: Access performance and access availability",
+   "rules": [
+    "FiveG.Pfcp.pmfControlSaysWhatToMeasure",
+    "FiveG.Pfcp.rttWithoutPmfShouldBeAsked",
+    "FiveG.Pfcp.pmfAddressesAreReturned",
+    "FiveG.Pfcp.otherGbrTrafficHasNoMar",
+    "FiveG.Pfcp.accessChangeIsReported",
+    "FiveG.Pfcp.marFollowsTheAccesses",
+    "FiveG.Pfcp.transientLossIsNotified",
+    "FiveG.Pfcp.returnShouldBeNotified",
+    "FiveG.Pfcp.removedAccessGetsNoTraffic",
+    "FiveG.Pfcp.lostAccessShouldGetNoTraffic",
+    "FiveG.Pfcp.pmfProceduresMayBeStarted",
+    "FiveG.Pfcp.pmfProceduresComeFromTheRightSide",
+    "FiveG.Pfcp.pmfpUsesItsFlow",
+    "FiveG.Pfcp.pmfpMessagesAreHandled",
+    "FiveG.Pfcp.splitOfTheUeMayBeApplied",
+    "FiveG.Pfcp.splitOfTheUeNeedsItsMode",
+    "FiveG.Pfcp.originalSplitIsKept",
+    "FiveG.Pfcp.duplicationMayBeSuspended",
+    "FiveG.Pfcp.suspensionNeedsRedundantSteering"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
    "open": [],
    "conflicts": []
   },
@@ -6708,6 +7315,31 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.proxiesRules": {
+   "title": "PFCP: Steering functionalities and multipath proxies",
+   "rules": [
+    "FiveG.Pfcp.neededSteeringIsActivated",
+    "FiveG.Pfcp.mpquicNeedsItsFeature",
+    "FiveG.Pfcp.steeringMayBeCombined",
+    "FiveG.Pfcp.atsssControlMayBeUpdated",
+    "FiveG.Pfcp.atsssParametersAreReturned",
+    "FiveG.Pfcp.uplinkPdrSaysMultipath",
+    "FiveG.Pfcp.multipathTrafficGoesThroughTheProxy",
+    "FiveG.Pfcp.proxyStoresItsEntry",
+    "FiveG.Pfcp.routableAddressMayBeUsed",
+    "FiveG.Pfcp.multipathTrafficMayBeDetected",
+    "FiveG.Pfcp.proxyTypeSaysWhatItServes",
+    "FiveG.Pfcp.proxyAddressesMayBeCommon",
+    "FiveG.Pfcp.dualStackGetsBothFamilies",
+    "FiveG.Pfcp.ethernetShouldGetBothFamilies",
+    "FiveG.Pfcp.mpquicProxyRelays"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.qosAndSteering": {
    "title": "QoS, Reflective QoS, multi-access and session reporting rules",
    "rules": [
@@ -6762,6 +7394,24 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 16,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.redundancyRules": {
+   "title": "PFCP: Redundant transmission",
+   "rules": [
+    "FiveG.Pfcp.uplinkGetsTwoTunnels",
+    "FiveG.Pfcp.tunnelsMayUseTwoNetworkInstances",
+    "FiveG.Pfcp.downlinkIsDuplicated",
+    "FiveG.Pfcp.secondTunnelMayComeLater",
+    "FiveG.Pfcp.secondTunnelIsRemoved",
+    "FiveG.Pfcp.redundancyStops",
+    "FiveG.Pfcp.copyFollowsTheParameters",
+    "FiveG.Pfcp.upfMayBeSelectedForRedundantTransport"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -6823,6 +7473,25 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 33,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.restorationRules": {
+   "title": "PFCP: Restoration within a set of SMFs",
+   "rules": [
+    "FiveG.Pfcp.heartbeatFailureStartsRestoration",
+    "FiveG.Pfcp.sessionsMoveToTheSet",
+    "FiveG.Pfcp.failedPeerLosesItsAssociation",
+    "FiveG.Pfcp.setIdMayBeUpdated",
+    "FiveG.Pfcp.newSetIdIsUsed",
+    "FiveG.Pfcp.restorationIdMayBeGiven",
+    "FiveG.Pfcp.oneGroupIdAtMost",
+    "FiveG.Pfcp.groupIdIsStored",
+    "FiveG.Pfcp.sessionsMayBeMovedTogether"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -6913,6 +7582,51 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.setsRules": {
+   "title": "PFCP: UPFs controlled by a set of SMFs",
+   "rules": [
+    "FiveG.Pfcp.severalAssociationsAreSupported",
+    "FiveG.Pfcp.oneAssociationMayBeSupported",
+    "FiveG.Pfcp.oneAssociationStandsForTheSet",
+    "FiveG.Pfcp.associationOfTheSetIsSingle",
+    "FiveG.Pfcp.eachSmfNamesItsSet",
+    "FiveG.Pfcp.eachSmfHasItsAssociation",
+    "FiveG.Pfcp.alternativesMayBeGiven",
+    "FiveG.Pfcp.fseidIsUniqueInTheSet",
+    "FiveG.Pfcp.seidMayRepeatInTheSet",
+    "FiveG.Pfcp.anySmfMayAsk",
+    "FiveG.Pfcp.otherSmfIsAllowed",
+    "FiveG.Pfcp.newSmfGivesItsNodeId",
+    "FiveG.Pfcp.fseidMayBeUpdated"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.steeringRules": {
+   "title": "PFCP: MA PDU sessions and their tunnels",
+   "rules": [
+    "FiveG.Pfcp.accessesMayBeCombined",
+    "FiveG.Pfcp.combinationNeedsTheUe",
+    "FiveG.Pfcp.nonThreeGppAccessMayBeOfAnyKind",
+    "FiveG.Pfcp.eachFlowHasOneFunctionality",
+    "FiveG.Pfcp.proxyMaySpeakWithTheUe",
+    "FiveG.Pfcp.anchorSupportsTheSteering",
+    "FiveG.Pfcp.steeringFitsTheSession",
+    "FiveG.Pfcp.eachAccessHasItsTunnel",
+    "FiveG.Pfcp.tunnelFitsItsCore",
+    "FiveG.Pfcp.dedicatedBearersMayHaveTheirTunnels",
+    "FiveG.Pfcp.marLeadsToTheBearerOfItsFlow",
+    "FiveG.Pfcp.flowsOfOneBearerMayShareTheFar"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.tableNotes": {
    "title": "The notes under the tables of the node related messages, and the mandatory features",
    "rules": [
@@ -6929,7 +7643,41 @@
    ],
    "level": "no conflict",
    "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.takeoverRules": {
+   "title": "PFCP: From one SMF of a set to another",
+   "rules": [
+    "FiveG.Pfcp.upfTurnsToAnotherEntity",
+    "FiveG.Pfcp.alternativeIsChosenInOrder",
+    "FiveG.Pfcp.otherAlternativeMayBeUsed",
+    "FiveG.Pfcp.oldFseidComesAlong",
+    "FiveG.Pfcp.moveHasItsReportType",
+    "FiveG.Pfcp.reasonOfTheMoveMayBeGiven",
+    "FiveG.Pfcp.smfTakesTheSessionOver",
+    "FiveG.Pfcp.requestMayGoToAnotherSmf",
+    "FiveG.Pfcp.redirectionNamesTheNewEntity",
+    "FiveG.Pfcp.newEntityGivesItsFseid",
+    "FiveG.Pfcp.newEntityMayGiveItsTunnel"
+   ],
+   "level": "no conflict",
+   "captures": [],
    "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.talkersRules": {
+   "title": "PFCP: The TSN talker and listener of a UPF",
+   "rules": [
+    "FiveG.Pfcp.talkerMayBeAddressed",
+    "FiveG.Pfcp.talkerContainersAreSent",
+    "FiveG.Pfcp.talkerContainersAreAnswered"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -8322,7 +9070,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 10505,
+ "pairs": 10843,
  "skipped": [
   [
    "AIMLE client",
@@ -8453,8 +9201,8 @@
   [
    "CP function, SMF",
    "UP function, UPF",
-   2,
-   "FiveG.Pfcp.measurementOrFailure",
+   3,
+   "FiveG.Pfcp.driftReportNamesItsNetwork",
    "FiveG.Pfcp.pathControlNamesItsPaths"
   ],
   [
@@ -8711,5 +9459,5 @@
   ]
  ],
  "open": 0,
- "conflicts": 6
+ "conflicts": 7
 }

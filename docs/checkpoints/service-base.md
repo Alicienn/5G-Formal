@@ -54,3 +54,19 @@ Done on 2026-12-29 for **$16.24** against $19 expected: 145 calls, 67 minutes, 1
 - 17 new problems of the text, 29.500/44 to 60, not checked by anyone else yet. An eighteenth, the two grammars of the scope of a consumer, had been found the same day by the session that checked the earlier problems: 29.500/43 has thus been found twice, by two agents that did not know of each other.
 - Procedures of other specifications are said to be applied, without their content. Decisions that no message shows are said by the node.
 - To stop a test of its own, the agent ended every Lean process of the computer. The other authors were told to run again what had failed, and the prompts now forbid it.
+
+# First reading of 29.500: clauses 4 and 5
+
+2026-12-30, two new sessions of Opus 5.5, 56 clauses in four packets, **$8.29**. All 56 planted errors were found, so all the answers count. 341 of 343 judgements accept the rule. Refused: `correlationValuesHaveTheirFormat` (a protection scheme of the SUCI goes to 255, not 999) and `shutdownIsWithoutError` (the clause does not forbid GOAWAY with an error code). 32 demands are said to be missing, most of one kind: nothing objects when a header is sent outside the messages that its clause names.
+
+# Real traffic
+
+2026-12-30, a session of Opus 5.5, **$12.06**. Three captures of UERANSIM against Open5GS, made by `tools/capture.py`: a session from the registration to the de-registration, a wrong key, an unknown data network. Rules seen in a capture: 185 instead of 92. Until then, NAS, NGAP, GTP-U and HTTP had none.
+
+What the traffic said against the rules, each time settled by the text:
+
+- `Nas.returnsRequest`: the watch was wrong. The whole message that the phone sends again has more elements than the first one.
+- `Sbi.serverNamesAKnownType`: too broad. The table speaks of the NF type when the header gives one.
+- `Nas.answersChallengeOnlySo`: the reading was wrong. It took the silence of a capture on what the phone finds for the acceptance of the challenge. A capture now says that this is not known.
+- `Sbi.requiredStandardHeadersAreThere`: Open5GS is wrong, its 401 has no WWW-Authenticate.
+- `Sbi.requestHasItsPriority`: kept. The text contradicts itself, 29.500/62.

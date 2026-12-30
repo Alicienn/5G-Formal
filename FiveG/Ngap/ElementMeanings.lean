@@ -16,7 +16,7 @@ inductive Written where
   | whole
 deriving DecidableEq
 
-/-- What something written in an element means: `fact`, a sentence, is so, or with `so := false` is not. `under`: a row that the IE is in, or "" if its name is enough.
+/-- What something written in an element means: `fact`, a sentence, is so, or with `so := false` is not. `under`: a row that the IE is in, "." for an IE at the top of its element, or "" if its name is enough.
 From: 38.413 9.3.1 -/
 structure Meaning where
   ie : String
@@ -485,7 +485,7 @@ def meanings3 : List (String × List Meaning) := [
   ("RAN Status Transfer Transparent Container", all [
     whole "it is for an intra 5GC NG-based handover",
     given "UL COUNT Value" "it is the PDCP-SN and HFN of the first missing UL PDCP SDU, with the PDCP-SN length of the alternative that it is in",
-    given "Receive Status of UL PDCP SDUs" "its bit N is 1 if the UL PDCP SDU in position (N + First Missing SDU Number) modulo (1 + the maximum value of the PDCP-SN) has been received correctly, and 0 if not",
+    given "Receive Status of UL PDCP SDUs" "its bit N tells whether an UL PDCP SDU has arrived well (1) or not (0): the one at First Missing SDU Number + N, modulo the largest PDCP-SN plus 1",
     given "DL COUNT Value" "it is the PDCP-SN and HFN that the target NG-RAN node should assign for the next DL PDCP SDU without an SN, with the PDCP-SN length of the alternative that it is in",
     given "Old Associated QoS Flow List - UL End Marker Expected" "the source NG-RAN node has initiated the re-mapping of the QoS flows in it and has not yet received their SDAP end markers, as TS 38.300 describes"]),
   ("COUNT Value for PDCP SN Length 12", all [

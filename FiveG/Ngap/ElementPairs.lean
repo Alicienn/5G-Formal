@@ -50,6 +50,14 @@ theorem mayBePresent_or_presentOnItsCondition : Apart mayBePresent presentOnItsC
   simp only [PresenceCase.covers, Bool.and_eq_true, beq_iff_eq] at h k
   simp [h.1.1.1, h.1.1.2, h.1.2, h.2, k.1.1.1, k.1.1.2, k.1.2, k.2] at this⟩
 
+/-- No IE kept whole by a kind of node is the Transport Layer Address. -/
+theorem interpretsNoOpaqueContent_or_leavesAddressesToTransportLayer : Apart interpretsNoOpaqueContent leavesAddressesToTransportLayer := ⟨fun x h k => by
+  have d : (opaqueContents.all fun c => c.2.1 != "Transport Layer Address") = true := by decide +kernel
+  simp only [List.any_eq_true, List.all_eq_true] at h k d
+  obtain ⟨⟨kind, ie, clause⟩, hc, e⟩ := h
+  have := d _ hc
+  simp_all⟩
+
 /-- A rejected message whose failure message has more than the least. -/
 def rejectedWithMore : ErrorsHandled := mayReportMore.respected
 /-- The failure message was sent, although the node could not determine to whom an ERROR INDICATION would go: it handles the error locally too. -/

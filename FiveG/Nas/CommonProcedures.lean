@@ -1,6 +1,6 @@
 import FiveG.Nas.CommonReading
 
-/-! What the security mode control, the identification and the network slice-specific authentication and authorization have in common (24.501 5.4.2, 5.4.3, 5.4.7): their start, their timers, what overtakes them, their failures. The expiry of T3560, T3570 and T3575 is in `NetworkCompletion`, with that of the other timers of the network. -/
+/-! What the primary authentication, the security mode control, the identification and the network slice-specific authentication and authorization have in common (24.501 5.4.1, 5.4.2, 5.4.3, 5.4.7): their start, their timers, what overtakes them, their failures. The expiry of T3560, T3570 and T3575 is in `NetworkCompletion`, with that of the other timers of the network. -/
 namespace FiveG.Nas
 
 /-! ## Start and end in the network -/
@@ -8,11 +8,12 @@ namespace FiveG.Nas
 /-- The procedure and its first message. -/
 def initiatesCommonCases : List StepCase :=
   [([toInitiate securityModeControl], [], [comesToSend securityCommandName]),
-   ([toInitiate identificationProcedure], [], [comesToSend identityRequestName])]
+   ([toInitiate identificationProcedure], [], [comesToSend identityRequestName]),
+   ([toInitiate primaryAuthentication], [], [comesToSend authenticationRequestName])]
 
-/-- The AMF initiates the security mode control procedure by sending a SECURITY MODE COMMAND, the identification procedure by sending an IDENTITY REQUEST. -/
+/-- The AMF initiates the security mode control procedure by sending a SECURITY MODE COMMAND, the identification procedure by sending an IDENTITY REQUEST, the primary authentication and key agreement procedure, EAP based or 5G AKA based, by sending an AUTHENTICATION REQUEST. -/
 abbrev initiatesCommon : Rule (Step initiation) where
-  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "5.4.3.2"⟩]
+  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "5.4.3.2"⟩, ⟨"24.501", "5.4.1.2.4.1"⟩, ⟨"24.501", "5.4.1.3.1"⟩, ⟨"24.501", "5.4.1.3.2"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase initiatesCommonCases
@@ -27,11 +28,12 @@ def initiatesCommon.watch : Watch initiatesCommon where read := commonAbout (ini
 def startsGuardTimerCases : List StepCase :=
   [([messageIs securityCommandName], [], [starts t3560]),
    ([messageIs identityRequestName], [], [starts t3570]),
-   ([messageIs nssaaCommandName], [], [starts t3575])]
+   ([messageIs nssaaCommandName], [], [starts t3575]),
+   ([messageIs authenticationRequestName], [], [starts t3560])]
 
-/-- With the SECURITY MODE COMMAND the AMF starts T3560, with the IDENTITY REQUEST T3570, with the NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND T3575 for the S-NSSAI. -/
+/-- With the SECURITY MODE COMMAND and the AUTHENTICATION REQUEST the AMF starts T3560, with the IDENTITY REQUEST T3570, with the NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND T3575 for the S-NSSAI. -/
 abbrev startsGuardTimer : Rule (Step sendsCommonRequest) where
-  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "5.4.3.2"⟩, ⟨"24.501", "5.4.7.2.1"⟩]
+  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "5.4.3.2"⟩, ⟨"24.501", "5.4.7.2.1"⟩, ⟨"24.501", "5.4.1.2.4.2"⟩, ⟨"24.501", "5.4.1.3.2"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase startsGuardTimerCases
@@ -47,11 +49,13 @@ def stopsGuardTimerCases : List StepCase :=
   [([messageIs securityCompleteName], [], [stops t3560]),
    ([messageIs securityRejectName], [], [stops t3560]),
    ([messageIs identityResponseName], [], [stops t3570]),
-   ([messageIs nssaaCompleteName], [], [stops t3575])]
+   ([messageIs nssaaCompleteName], [], [stops t3575]),
+   ([messageIs authenticationResponseName], [], [stops t3560]),
+   ([messageIs authenticationFailureName, byMethod fiveGAka], [], [stops t3560])]
 
-/-- Upon receipt of the SECURITY MODE COMPLETE or SECURITY MODE REJECT the AMF stops T3560, of the IDENTITY RESPONSE T3570, of the NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE T3575. -/
+/-- Upon receipt of the SECURITY MODE COMPLETE or SECURITY MODE REJECT, of the AUTHENTICATION RESPONSE and, in 5G AKA, of the AUTHENTICATION FAILURE, the AMF stops T3560, of the IDENTITY RESPONSE T3570, of the NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE T3575. -/
 abbrev stopsGuardTimer : Rule (Step getsCommonAnswer) where
-  sources := [⟨"24.501", "5.4.2.4"⟩, ⟨"24.501", "5.4.2.5"⟩, ⟨"24.501", "5.4.3.4"⟩, ⟨"24.501", "5.4.7.2.2"⟩]
+  sources := [⟨"24.501", "5.4.2.4"⟩, ⟨"24.501", "5.4.2.5"⟩, ⟨"24.501", "5.4.3.4"⟩, ⟨"24.501", "5.4.7.2.2"⟩, ⟨"24.501", "5.4.1.2.4.3"⟩, ⟨"24.501", "5.4.1.3.4"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase stopsGuardTimerCases
@@ -67,11 +71,12 @@ def stopsGuardTimer.watch : Watch stopsGuardTimer where read := commonAbout (sto
 /-- The common procedure, and what is aborted. -/
 def abortsAtFailureCases : List StepCase :=
   [([ongoing securityModeControl], [], [aborts securityModeControl]),
-   ([ongoing identificationProcedure], [], [aborts anyProcedure])]
+   ([ongoing identificationProcedure], [], [aborts anyProcedure]),
+   ([ongoing primaryAuthentication, byMethod fiveGAka], [], [aborts primaryAuthentication])]
 
-/-- Upon a lower layer failure before the answer comes, the network aborts the security mode control procedure; during an identification, it aborts any ongoing 5GMM procedure. -/
+/-- Upon a lower layer failure before the answer comes, the network aborts the security mode control procedure or the 5G AKA based primary authentication and key agreement procedure; during an identification, it aborts any ongoing 5GMM procedure. -/
 abbrev abortsAtFailure : Rule (Step losesCommon) where
-  sources := [⟨"24.501", "5.4.2.7"⟩, ⟨"24.501", "5.4.3.6"⟩]
+  sources := [⟨"24.501", "5.4.2.7"⟩, ⟨"24.501", "5.4.3.6"⟩, ⟨"24.501", "5.4.1.3.7"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase abortsAtFailureCases
@@ -87,11 +92,13 @@ def retransmitsAfterHandoverCases : List StepCase :=
   [([ongoing securityModeControl, undelivered securityCommandName, handoverSucceeded, targetInTaiList], [], [comesToSend securityCommandName]),
    ([ongoing securityModeControl, undelivered securityCommandName, connectionExists], [handoverSucceeded], [comesToSend securityCommandName]),
    ([ongoing nssaaProcedure, undelivered nssaaCommandName, handoverSucceeded, targetInTaiList], [], [comesToSend nssaaCommandName]),
-   ([ongoing nssaaProcedure, undelivered nssaaCommandName, connectionExists], [handoverSucceeded], [comesToSend nssaaCommandName])]
+   ([ongoing nssaaProcedure, undelivered nssaaCommandName, connectionExists], [handoverSucceeded], [comesToSend nssaaCommandName]),
+   ([ongoing primaryAuthentication, undelivered authenticationRequestName, handoverSucceeded, targetInTaiList], [], [comesToSend authenticationRequestName]),
+   ([ongoing primaryAuthentication, undelivered authenticationRequestName, connectionExists], [handoverSucceeded], [comesToSend authenticationRequestName])]
 
-/-- If a SECURITY MODE COMMAND or NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND could not be delivered due to an intra AMF handover, the AMF retransmits it once the handover is successfully completed, if the target tracking area is in the TAI list, or once a failure of the handover is reported, if the N1 NAS signalling connection exists. -/
+/-- If a SECURITY MODE COMMAND, NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND or AUTHENTICATION REQUEST could not be delivered due to an intra AMF handover, the AMF retransmits it once the handover is successfully completed, if the target tracking area is in the TAI list, or once a failure of the handover is reported, if the N1 NAS signalling connection exists. -/
 abbrev retransmitsAfterHandover : Rule (Step handoverEnds) where
-  sources := [⟨"24.501", "5.4.2.7"⟩, ⟨"24.501", "5.4.7.2.3"⟩]
+  sources := [⟨"24.501", "5.4.2.7"⟩, ⟨"24.501", "5.4.7.2.3"⟩, ⟨"24.501", "5.4.1.2.4.4"⟩, ⟨"24.501", "5.4.1.3.7"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase retransmitsAfterHandoverCases
@@ -111,11 +118,15 @@ def recoversLostAnswerCases : List StepCase :=
    ([ongoing identificationProcedure, triggeredBy aRegistration], [], [comesToSend registrationRequestName]),
    ([ongoing nssaaProcedure, taiChanged], [inTaiList], [aborts nssaaProcedure]),
    ([ongoing nssaaProcedure, taiChanged, stillRegistered], [inTaiList], [mobility (comesToSend registrationRequestName)]),
-   ([ongoing nssaaProcedure, taiChanged], [inTaiList, stillRegistered], [initial (comesToSend registrationRequestName)])]
+   ([ongoing nssaaProcedure, taiChanged], [inTaiList, stillRegistered], [initial (comesToSend registrationRequestName)]),
+   ([ongoing primaryAuthentication, triggeredBy aRegistration], [], [comesToSend registrationRequestName]),
+   ([ongoing primaryAuthentication, triggeredBy aRegistration, runs t3520], [], [stops t3520]),
+   ([ongoing primaryAuthentication, triggeredBy aService, runs t3520], [], [stops t3520]),
+   ([ongoing primaryAuthentication, triggeredBy aService, taiChanged], [inTaiList], [aborts primaryAuthentication, updating (comesToSend registrationRequestName)])]
 
-/-- After a transmission failure of its answer to a security mode control, the UE aborts this procedure; it initiates a registration if a registration had triggered it or if, for a service request, the current TAI changed and is not in the TAI list. After that of the IDENTITY RESPONSE in a registration, it initiates the registration again. After that of the NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE with a change to a TAI out of the list, it aborts the NSSAA and registers: for mobility registration updating in 5GMM-REGISTERED, otherwise for initial registration. -/
+/-- After a transmission failure of its answer to a security mode control, the UE aborts this procedure; it initiates a registration if a registration had triggered it or if, for a service request, the current TAI changed and is not in the TAI list. After that of the IDENTITY RESPONSE in a registration, it initiates the registration again. After that of the NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE with a change to a TAI out of the list, it aborts the NSSAA and registers: for mobility registration updating in 5GMM-REGISTERED, otherwise for initial registration. After that of the AUTHENTICATION RESPONSE or AUTHENTICATION FAILURE, it stops T3520 if running; in a registration, it initiates the registration again; in a service request, with a change to a TAI out of the list, it aborts the primary authentication and initiates a registration for mobility and periodic registration update. -/
 abbrev recoversLostAnswer : Rule (Step answerLost) where
-  sources := [⟨"24.501", "5.4.2.6"⟩, ⟨"24.501", "5.4.3.5"⟩, ⟨"24.501", "5.4.7.2.4"⟩]
+  sources := [⟨"24.501", "5.4.2.6"⟩, ⟨"24.501", "5.4.3.5"⟩, ⟨"24.501", "5.4.7.2.4"⟩, ⟨"24.501", "5.4.1.2.4.5"⟩, ⟨"24.501", "5.4.1.3.7"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase recoversLostAnswerCases
@@ -130,11 +141,13 @@ def recoversLostAnswer.watch : Watch recoversLostAnswer where read := commonAbou
 def mayRerunTriggerCases : List StepCase :=
   [([ongoing securityModeControl, triggeredBy aService, taiChanged, inTaiList], [], [rerunsTrigger]),
    ([ongoing securityModeControl, triggeredBy aService], [taiChanged], [rerunsTrigger]),
-   ([ongoing nssaaProcedure], [taiChanged], [rerunsTrigger])]
+   ([ongoing nssaaProcedure], [taiChanged], [rerunsTrigger]),
+   ([ongoing primaryAuthentication, triggeredBy aService, taiChanged, inTaiList], [], [rerunsTrigger]),
+   ([ongoing primaryAuthentication, triggeredBy aService], [taiChanged], [rerunsTrigger])]
 
-/-- In the other cases of a transmission failure, during a service request with the current TAI unchanged or still in the TAI list, or of the NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE without a change in the current TAI, it is up to the UE how to run the triggering procedure again. -/
+/-- In the other cases of a transmission failure, of the answer to a security mode control or primary authentication during a service request with the current TAI unchanged or still in the TAI list, or of the NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE without a change in the current TAI, it is up to the UE how to run the triggering procedure again. -/
 abbrev mayRerunTrigger : Rule (Step answerLost) where
-  sources := [⟨"24.501", "5.4.2.6"⟩, ⟨"24.501", "5.4.7.2.4"⟩]
+  sources := [⟨"24.501", "5.4.2.6"⟩, ⟨"24.501", "5.4.7.2.4"⟩, ⟨"24.501", "5.4.1.2.4.5"⟩, ⟨"24.501", "5.4.1.3.7"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayRerunTriggerCases

@@ -1,6 +1,6 @@
-import FiveG.Ngap.ElementTables
+import FiveG.Ngap.TransferTables
 
-/-! The elements of the radio network layer in the messages (38.413 9.3.1): that each one has what its table asks for, how often, with which values and under which criticality.
+/-! The elements of the messages (38.413 9.3.1 to 9.3.6: the radio network layer, the transport network layer, NAS, and the containers exchanged with the SMF, the MB-SMF and the AIOTF): that each one has what its table asks for, how often, with which values and under which criticality.
 An element is judged wherever it is in a message, in another element or in a transfer. What is written with a value of another kind than its table gives, or without any of its parts, is a stand-in (see the vocabulary) and is not judged. -/
 namespace FiveG.Ngap
 
@@ -74,10 +74,12 @@ structure Placed where
 /-- The IEs whose element depends on the list they are in: the list, the IE and the element. -/
 def namesInLists : List (String × String × String) := [("QoS Flow Notify List", "Current QoS Parameters Set Index", "Alternative QoS Parameters Set Notify Index"), ("QoS Flow Add or Modify Response List", "Current QoS Parameters Set Index", "Alternative QoS Parameters Set Index"),
   ("QoS Flow Accepted List", "Current QoS Parameters Set Index", "Alternative QoS Parameters Set Index"), ("QoS Flow Setup Response List", "Current QoS Parameters Set Index", "Alternative QoS Parameters Set Index")]
-def elementNamed (title : String) : Option ElementTable := elements.find? (·.title == title)
+def elementNamed (title : String) : Option ElementTable := everyElement.find? (·.title == title)
+/-- The element that a clause defines, for a row of 9.3.1 whose type is written as the clause of 9.3.2 to 9.3.6 that defines it. -/
+def elementOfClause (clause : String) : Option ElementTable := everyElement.find? (·.clause == clause)
 /-- The element that an IE is, where it is in no other element. -/
 def elementOf (list name : String) : Option ElementTable :=
-  (elementNamed name).orElse fun _ => (((namesInLists.find? fun (l, n, _) => l == list && n == name).map (·.2.2)).orElse fun _ => otherNames.lookup name).bind elementNamed
+  (elementNamed name).orElse fun _ => (((namesInLists.find? fun (l, n, _) => l == list && n == name).map (·.2.2)).orElse fun _ => (otherNames ++ moreOtherNames).lookup name).bind elementNamed
 
 mutual
 /-- The elements in an IE, itself included. `inside`: the element that it is in, and its place there; `outer`: the names of all the IEs that it is in, the nearest one first. -/
@@ -86,7 +88,7 @@ def Ie.placed (inside : Option (ElementTable × List String)) (outer : List Stri
     if name == "Item" then placedAll inside outer ((numberIn parts "PDU Session ID").orElse fun _ => session) ((numberIn parts "QoS Flow Identifier").orElse fun _ => flow) parts else
     let row := inside.bind fun (e, p) => e.rows.find? fun r => r.name == e.nameOf name parts && r.place == p
     let element := match inside, row with
-      | some _, some r => (match r.type with | .element t => elementNamed t | _ => none)
+      | some _, some r => (match r.type with | .element t => elementNamed t | .elsewhere c => elementOfClause c | _ => none)
       | _, _ => elementOf (outer.headD "") name
     match element with
     | some e => let c := e.contentOf (.mk name value parts); (if c.isEmpty then [] else [⟨name, outer, ⟨e.title, c⟩, session, flow⟩]) ++ placedAll (some (e, if e.once then [e.title] else [])) (name :: outer) session flow parts
@@ -106,7 +108,7 @@ def RowOfElement.names (r : RowOfElement) : List String := match r.type with | .
 /-- How many times the row is in these IEs. -/
 def RowOfElement.countIn (r : RowOfElement) (l : List Ie) : Nat := l.countP fun i => r.names.contains i.name
 /-- The clauses of the elements that have a row like this. -/
-def clausesWith (p : RowOfElement → Bool) : List Source := (elements.filter (·.rows.any p)).map fun e => ⟨"38.413", e.clause⟩
+def clausesWith (p : RowOfElement → Bool) : List Source := (everyElement.filter (·.rows.any p)).map fun e => ⟨"38.413", e.clause⟩
 def tableOf (x : ElementSent) : List RowOfElement := ((elementNamed x.element).map (·.rows)).getD []
 
 /-! ## What the tables ask for -/
@@ -117,7 +119,7 @@ def exampleCount : ElementSent := ⟨"COUNT Value for PDCP SN Length 12", [num "
 abbrev hasMandatoryParts : Rule ElementSent where
   sources := clausesWith (·.need == .mandatory)
   strength := .must
-  actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
+  actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf x, r.need = .mandatory
   demands x := ∀ r ∈ tableOf x, r.need = .mandatory → ∀ k ∈ insideAt r.place x.content, 1 ≤ r.countIn k
   respected := exampleCount
@@ -130,7 +132,7 @@ def hasMandatoryParts.watch : Watch hasMandatoryParts where read := observe elem
 abbrev partsWithinRange : Rule ElementSent where
   sources := clausesWith fun _ => true
   strength := .must
-  actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
+  actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf x, ∃ k ∈ insideAt r.place x.content, 1 ≤ r.countIn k
   demands x := ∀ r ∈ tableOf x, ∀ k ∈ insideAt r.place x.content, r.countIn k ≤ 1 ∧ ∀ c ∈ r.copies, ∀ i ∈ k, i.name = r.name → i.parts ≠ [] → c.1 ≤ i.parts.length ∧ i.parts.length ≤ c.2
   respected := ⟨"NR CGI", [num "PLMN Identity" 20895, num "NR Cell Identity" 1]⟩
@@ -143,7 +145,7 @@ def partsWithinRange.watch : Watch partsWithinRange where read := observe elemen
 abbrev valuesWithinType : Rule ElementSent where
   sources := clausesWith fun r => match r.type with | .integer _ | .words _ | .bits .. | .octets (some _) | .text .. => true | _ => false
   strength := .must
-  actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
+  actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf x, ∃ k ∈ insideAt r.place x.content, ∃ i ∈ k, i.name = r.name ∧ r.type.admits i.value ≠ none
   demands x := ∀ r ∈ tableOf x, ∀ k ∈ insideAt r.place x.content, ∀ i ∈ k, i.name = r.name → r.type.admits i.value ≠ some false
   respected := exampleCount
@@ -164,7 +166,7 @@ deriving DecidableEq
 abbrev elementCriticalityAsAssigned : Rule CriticalitySent where
   sources := clausesWith (·.criticality != none)
   strength := .must
-  actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
+  actors := ["AMF", "AIOTF", "MB-SMF", "NG-RAN node", "SMF"]
   applies x := ∃ r ∈ tableOf ⟨x.element, []⟩, r.name = x.ie ∧ r.criticality ≠ none
   demands x := ∃ r ∈ tableOf ⟨x.element, []⟩, r.name = x.ie ∧ r.criticality = some x.criticality
   respected := ⟨"Mobility Restriction List", "NPN Mobility Information", .reject⟩

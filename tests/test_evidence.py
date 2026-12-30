@@ -128,7 +128,8 @@ class Evidence(unittest.TestCase):
             with self.subTest(k): self.assertIsInstance(self.got[k], str, "accepted"); self.assertIn(words, self.got[k])
     def test_good(self):
         g = self.ok("good"); self.assertEqual({r.split(".")[-1]: e["proved"] for r, e in g.items()}, {"lengthMultiple": True, "neverSession": True, "unproved": False})
-        self.assertEqual(g[R]["captures"], {"open5gs_probe.tsv": [21, []], "open5gs_session.tsv": [32, []]})             # the 50 packets of our probe are not judged
+        seen = g[R]["captures"]; self.assertEqual({f: x for f, x in seen.items() if f.startswith("open5gs_")}, {"open5gs_probe.tsv": [21, []], "open5gs_session.tsv": [32, []]})  # the 50 packets of our probe are not judged
+        self.assertEqual({f: x[1] for f, x in seen.items() if x[1]}, {})
         self.assertIn(7, g["FiveG.Trial.neverSession"]["captures"]["open5gs_session.tsv"][1])
         self.assertNotIn("COMMENT", g[R]["own"] + verify.strip(GOOD))
     def test_digest_follows_meaning(self):

@@ -82,12 +82,12 @@ def TimerValue.bounds (t : TimerValue) : Option (Nat × Option Nat) :=
   else if t.timer = averagingWindow then some (0, some (t.limit - 1))
   else if t.timer = areaPeriod then some (43200, some (86400))
   else if t.timer = emergencyListKept then some (0, some (60))
-  else if t.timer = snpnForbiddenTimer then some (3600, none)
+  else if [snpnForbiddenTimer, csgExclusionTimer].contains t.timer then some (3600, none)
   else none
 
-/-- TD, TE, TF, TG and TH do not exceed the maximum possible value of the background scanning timer T: 8 hours, or 240 hours for a phone supporting EC-GSM-IoT, Category M1 or Category NB1. TS and TL do not exceed 24 hours. TSENSE is at least 2 minutes and at most the value applicable for T, and the averaging window is shorter than TSENSE. The lists of forbidden areas are deleted with a period of 12 to 24 hours, and the list of emergency call failures at the latest 60 seconds after the emergency call is no longer needed or is terminated. The timer of the entries of the lists of temporarily forbidden SNPNs is not shorter than 60 minutes. -/
+/-- TD, TE, TF, TG and TH do not exceed the maximum possible value of the background scanning timer T: 8 hours, or 240 hours for a phone supporting EC-GSM-IoT, Category M1 or Category NB1. TS and TL do not exceed 24 hours. TSENSE is at least 2 minutes and at most the value applicable for T, and the averaging window is shorter than TSENSE. The lists of forbidden areas are deleted with a period of 12 to 24 hours, and the list of emergency call failures at the latest 60 seconds after the emergency call is no longer needed or is terminated. The timer of the entries of the lists of temporarily forbidden SNPNs is not shorter than 60 minutes, nor is the time for which a CSG of the Operator CSG list refused with cause #25 is kept out of the permitted CSG list. -/
 abbrev timerBounds : Rule TimerValue where
-  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.4.3.5"⟩, ⟨"23.122", "4.4.4.2"⟩, ⟨"23.122", "3.2"⟩, ⟨"23.122", "4.9.3.0"⟩]
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.4.3.5"⟩, ⟨"23.122", "4.4.4.2"⟩, ⟨"23.122", "3.2"⟩, ⟨"23.122", "4.9.3.0"⟩, ⟨"23.122", "3.1A"⟩]
   strength := .must
   actors := ["MS", "UE"]
   applies x := x.bounds.isSome = true

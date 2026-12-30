@@ -77,7 +77,7 @@ def farOptions : PfcpStep → List (OptionTaken FarOption) := optionsTaken 3 Far
 
 /-- With the flags of the Apply Action, the CP function may ask the UP function to drop, forward or buffer packets, to forward MBS session data by multicast or unicast transport, to notify it about the first downlink packet buffered, or, if DDDS is supported, about the first one discarded or buffered for each service data flow, to duplicate packets, to accept or deny requests to join an IP multicast group, to duplicate packets for redundant transmission and to eliminate such duplicates. The FAR may name a BAR; it may have header enrichment information if the UP function supports HEEU, Header Handling Control Rules if it supports USHPH, and a Linked Traffic Endpoint ID if it supports the PDI Optimization. -/
 abbrev farMayAsk : Rule (OptionTaken FarOption) where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -90,7 +90,7 @@ def farMayAsk.watch : Watch farMayAsk where read := observe farOptions
 
 /-- The CP function sets DDPN or BDPN only if the UP function supports the DDDS feature, and gives header enrichment information, a Header Handling Control Rule or a Linked Traffic Endpoint ID only if it supports HEEU, USHPH or the PDI Optimization. -/
 abbrev farOptionsNeedTheirFeature : Rule (OptionTaken FarOption) where
-  sources := [⟨"29.244", "5.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.taken = true
@@ -171,7 +171,7 @@ def PacketTreated.follows (x : PacketTreated) : Bool :=
 
 /-- The UP function treats a packet as the Apply Action of the FAR says: forward, duplicate, drop, buffer, accept or deny a request to join an IP multicast group, forward or replicate MBS session data, duplicate for redundant transmission or eliminate such duplicates. It uses the forwarding, buffering or duplicating parameters when the Apply Action asks to forward, buffer or duplicate, whatever parameters the FAR still has. -/
 abbrev packetsAreTreatedAsTheFarSays : Rule PacketTreated where
-  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.13.1"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.13.1"⟩, ⟨"29.244", "5.24.2.3"⟩, ⟨"29.244", "5.24.2.4"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -191,7 +191,7 @@ def DownlinkArrival.calls (x : DownlinkArrival) : Bool :=
 
 /-- With NOCP, the UP function notifies the CP function about the first downlink packet for a FAR in EPC, and about the first one for each QoS flow of a FAR in 5GC; with DDPN and BDPN, about the first one discarded or buffered for each service data flow. While a DL Buffering Duration runs, it sends no further notification for NOCP, unless the BAR has EDBN set to 1: then it notifies the first packet buffered for each QoS flow of the FAR. -/
 abbrev firstPacketIsNotified : Rule DownlinkArrival where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.flag = .nocp ∨ x.durationRuns = false
@@ -221,7 +221,7 @@ def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens w
 
 /-- The PFCP Session Report Request about a downlink packet has a Downlink Data Report that identifies the PDRs for which such packets were received. -/
 abbrev downlinkReportNamesItsPdrs : Rule DownlinkReported where
-  sources := [⟨"29.244", "5.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -273,7 +273,7 @@ def barOptions : PfcpStep → List (OptionTaken BarOption) := optionsTaken 85 Ba
 
 /-- The CP function may give and change in a BAR: for EPC, a Downlink Data Notification Delay, if the UP function supports it; the DL Buffering Duration, in a PFCP Session Report Response with DLBD, in a Modification Request with DBDM, and with it an Extended DL Buffering Notification Policy if EDBNC is supported; the DL Buffering Suggested Packet Count, in a Report Response, and in a Modification Request with DBDM; the Suggested Buffering Packets Count with UDBC, when the BAR is created, modified, or in a Report Response; the MT-EDT Control Information for an SGW-U with MT-EDT, and the MT-SDT Control Information for a UPF with MT-SDT, when it is created and modified. -/
 abbrev barMayHave : Rule (OptionTaken BarOption) where
-  sources := [⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩]
+  sources := [⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -533,7 +533,7 @@ def atsssNeedsTheMar.watch : Watch atsssNeedsTheMar where read := observe (handl
 
 /-- For an MA PDU session, the SMF provisions in a PDU Session Anchor with the ATSSS feature one and only one MAR for every downlink PDR for non-GBR traffic, and for every downlink PDR for GBR traffic if the Steering Mode is "Redundant". -/
 abbrev multiAccessPdrHasOneMar : Rule (GoalSeen [.multiAccess]) where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "5.20.1"⟩, ⟨"29.244", "5.20.4.1"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True
@@ -604,7 +604,7 @@ def marMayHave.watch : Watch marMayHave where read := observe marOptions
 
 /-- The SMF sets the Steering Mode "Redundant" only if the functionality is not ATSSS-LL and the UPF supports REDSM. It gives Thresholds only for Load Balancing with fixed percentages, Priority-based and Redundant, with not both values for the last one; the Priority "Primary" or "Secondary" only for Redundant; and the flags of the Steering Mode Indicator only for Load Balancing. -/
 abbrev marOptionsNeedTheirCondition : Rule (OptionTaken MarOption) where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "5.20.3.1"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies x := x.taken = true
@@ -619,7 +619,7 @@ def marsIn (rules : List SessionRule) : List SessionRule := rules.filter (·.kin
 
 /-- A PFCP session may have several MARs, for different PDRs, with a different steering functionality or steering mode or both. -/
 abbrev severalMarsMayBeProvisioned : Rule SessionAsked where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "5.20.1"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies x := marsIn x.after ≠ []
@@ -635,7 +635,7 @@ def farsOfMar (mar : SessionRule) : List Octets := (accessesOf mar.elements).fla
 
 /-- Different MARs of one PFCP session may be associated with the same FARs. -/
 abbrev marsMayShareFars : Rule SessionAsked where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "5.20.1"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies x := 2 ≤ (marsIn x.after).length
@@ -648,7 +648,7 @@ def marsMayShareFars.watch : Watch marsMayShareFars where read := observe sessio
 
 /-- When different steering functionalities serve different packet flows of a PDU session, the SMF provisions a separate downlink PDR for the packet flows of each of them, each with a MAR of its own that has this functionality: ATSSS-LL for traffic that is not subject to MPTCP or MPQUIC steering. -/
 abbrev eachFunctionalityHasItsPdr : Rule (GoalSeen [.separateSteering]) where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "5.20.1"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True
@@ -661,7 +661,7 @@ def eachFunctionalityHasItsPdr.watch : Watch eachFunctionalityHasItsPdr where re
 
 /-- The UPF distributes the downlink traffic over the two accesses by the instructions of the MAR and the feedback that it receives from the UE in the user plane. -/
 abbrev trafficIsDistributedByTheMar : Rule (Handling [.distributesByTheMar]) where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "5.20.2.1"⟩, ⟨"29.244", "5.20.2A.1"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies _ := True
@@ -711,7 +711,7 @@ def SrrOption.taken (o : SrrOption) (g : RuleGiven) : Bool := g.sent.any fun e =
 
 /-- The CP function may provision SRRs to have the UP function detect and report events that are not tied to specific PDRs or to the measurement of traffic usage: the change of the availability of an access for an MA PDU session, QoS monitoring per QoS flow, also for UE level measurements, and traffic parameter measurement per QoS flow. -/
 abbrev srrMayAsk : Rule (OptionTaken SrrOption) where
-  sources := [⟨"29.244", "5.2.8.1"⟩]
+  sources := [⟨"29.244", "5.2.8.1"⟩, ⟨"29.244", "5.20.4.2"⟩, ⟨"29.244", "5.24.4.1"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies _ := True

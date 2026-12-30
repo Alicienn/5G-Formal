@@ -390,12 +390,12 @@ abbrev unmatchedPacketsShouldBeDropped : Rule (Handling [.dropsTheUnmatched]) wh
   broken_ok := by decide +kernel
 def unmatchedPacketsShouldBeDropped.watch : Watch unmatchedPacketsShouldBeDropped where read := observe (handlings [.dropsTheUnmatched])
 
-/-- Ethernet packets that match no PDR are dropped, and so are uplink packets on a bearer or in a tunnel for which the binding is verified, when they match neither the SDF filters nor the application, nor in 5GC the QFI, of its uplink PDRs. -/
+/-- Ethernet packets that match no PDR are dropped, and so are packets between PLMNs in a UPF that provides IPUPS, and uplink packets on a bearer or in a tunnel for which the binding is verified, when they match neither the SDF filters nor the application, nor in 5GC the QFI, of its uplink PDRs. -/
 abbrev unmatchedPacketsAreDropped : Rule (Handling [.dropsTheUnmatched]) where
-  sources := [⟨"29.244", "5.4.2"⟩, ⟨"29.244", "5.13.7"⟩]
+  sources := [⟨"29.244", "5.4.2"⟩, ⟨"29.244", "5.13.7"⟩, ⟨"29.244", "5.27"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
-  applies x := .ethernetSession ∈ x.known ∨ .verified ∈ x.known
+  applies x := .ethernetSession ∈ x.known ∨ .betweenPlmns ∈ x.known ∨ .verified ∈ x.known
   demands x := x.done = true
   respected := ⟨.dropsTheUnmatched, [.ethernetSession], true⟩
   broken := ⟨.dropsTheUnmatched, [.verified], false⟩

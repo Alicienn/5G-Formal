@@ -70,7 +70,7 @@ def DirectTransfer.redirected (t : DirectTransfer) : Bool :=
 def aims (es : List Event) (x : Http.Exchange) : Bool :=
   x.request.path.contains "request-direct"
   || (x.request.path.contains "aimlec-task-transfer" && x.request.path.getLast? != some "request")
-  || (Http.notesBefore es x).any (·.what == "requests direct AI/ML task transfer")
+  || (Http.notes es).any (·.what == "requests direct AI/ML task transfer") && (Http.notesBefore es x).any (·.what == "requests direct AI/ML task transfer")
 
 def transferOf (es : List Event) (x : Http.Exchange) : DirectTransfer :=
   let before := Http.notesBefore es x

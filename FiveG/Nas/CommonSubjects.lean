@@ -395,8 +395,10 @@ def sliceAuthenticationSubject : Subject where
 
 /-- Each message of these procedures, and two protected ones, one of them with a Test Mode Control message. -/
 def commonMessagesScenario : List Event :=
-  story 1000 "UE1" ((.fact, isUe) :: [securityComplete (tlvE 0x77 imeisvExample), securityReject 24, identityResponse suciExample, mmStatus 97, nssaaComplete [1] (eapMessage 2), [0x7e, 0x02, 1, 2, 3, 4, 0] ++ securityComplete].map fun m => (.deed, sends .gpp m))
-  ++ story 2000 "AMF1" ((.fact, isNetwork) :: [identityRequest 1, securityCommand 0x11 1 ([0xe1] ++ [0x57, 0x11] ++ tlv 0x36 [2] ++ tlvE 0x78 (eapMessage 3) ++ tlv 0x38 [0, 0] ++ tlv 0x19 [0xe0, 0xe0] ++ tlv 0x55 (List.replicate 64 1)), mmStatus 97, nssaaCommand [1] (eapMessage 1), nssaaResult [1, 1, 2, 3] (eapMessage 3), [0x7e, 0x02, 1, 2, 3, 4, 0, 0x0f, 0]].map fun m => (.deed, sends .gpp m))
+  story 1000 "UE1" ((.fact, isUe) :: [securityComplete (tlvE 0x77 imeisvExample), securityReject 24, identityResponse suciExample, mmStatus 97, nssaaComplete [1] (eapMessage 2), [0x7e, 0x02, 1, 2, 3, 4, 0] ++ securityComplete,
+      authenticationResponse (tlv 0x2d (List.replicate 16 7)), authenticationResponse (tlvE 0x78 (eapMessage 2)), authenticationFailure 21 (tlv 0x30 (List.replicate 14 9))].map fun m => (.deed, sends .gpp m))
+  ++ story 2000 "AMF1" ((.fact, isNetwork) :: [identityRequest 1, securityCommand 0x11 1 ([0xe1] ++ [0x57, 0x11] ++ tlv 0x36 [2] ++ tlvE 0x78 (eapMessage 3) ++ tlv 0x38 [0, 0] ++ tlv 0x19 [0xe0, 0xe0] ++ tlv 0x55 (List.replicate 64 1)), mmStatus 97, nssaaCommand [1] (eapMessage 1), nssaaResult [1, 1, 2, 3] (eapMessage 3), [0x7e, 0x02, 1, 2, 3, 4, 0, 0x0f, 0],
+      authenticationRequest 1 (0x21 :: List.replicate 16 5 ++ tlv 0x20 (List.replicate 16 6)), authenticationRequest 1 (tlvE 0x78 (eapMessage 1)), authenticationResult 1 (eapMessage 3) (tlv 0x38 [0, 0] ++ tlv 0x55 (List.replicate 64 1)), authenticationReject (tlvE 0x78 (eapMessage 4))].map fun m => (.deed, sends .gpp m))
 
 def commonMessagesSubject : Subject where
   title := "NAS: the messages of the common procedures"

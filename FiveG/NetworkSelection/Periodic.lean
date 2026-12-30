@@ -23,12 +23,12 @@ def postponements (deed : Act) : List Act :=
 /-- The phone may make a periodic attempt: automatic mode, no emergency services, idle mode or 5GMM-CONNECTED mode with RRC inactive indication. -/
 def permitsPeriodic (known : List Act) (deed : Act) : Bool := known.contains automaticMode && !emergencyStops known deed && (known.contains rrcIdle || known.contains rrcInactive)
 
-/-- When its timer expires, the phone attempts to obtain service on a better PLMN: on a higher priority one, if it is in a VPLMN and not registered or attached for disaster roaming services; on an allowable PLMN, if it is; on a combination with a signal at or above the threshold, if signal level enhanced network selection is applicable and the averaged signal of the registered PLMN is below the threshold. -/
+/-- When its timer expires, the phone attempts to obtain service on a better PLMN: on a higher priority one, if it is in a VPLMN and not registered or attached for disaster roaming services; on an allowable PLMN, if it is; on a combination with a signal at or above the threshold, if signal level enhanced network selection is applicable and the averaged signal of the registered PLMN is below the threshold. Clauses 3.1B to 3.1D make an exception for higher priority PLMNs during ProSe, V2X or A2X communication. -/
 abbrev periodicAttemptsMade : Rule (IdleDeed periodicDeeds) where
   sources := [⟨"23.122", "4.4.3.3.1.1"⟩, ⟨"23.122", "4.4.3.3.1.2"⟩, ⟨"23.122", "4.4.3.5"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is periodicTimerExpires ∧ asksPeriodic x.known x.deed = true ∧ permitsPeriodic x.known x.deed = true ∧ (postponements x.deed).all (fun p => !x.is p) = true ∧ ¬ x.is noPeriodicAttempts
+  applies x := x.is periodicTimerExpires ∧ asksPeriodic x.known x.deed = true ∧ permitsPeriodic x.known x.deed = true ∧ (postponements x.deed).all (fun p => !x.is p) = true ∧ ¬ x.is noPeriodicAttempts ∧ ¬ (x.deed = periodicHigherPriority ∧ x.is sidelinkGoesOn)
   demands x := x.done = true
   respected := { deed := periodicHigherPriority, known := [periodicTimerExpires, onVplmn, automaticMode, rrcIdle] }
   broken := { deed := periodicHigherPriority, done := false, known := [periodicTimerExpires, onVplmn, automaticMode, rrcIdle] }

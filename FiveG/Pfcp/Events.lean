@@ -2,7 +2,7 @@ import FiveG.Gtpu.Events
 import FiveG.Pfcp.Seid
 
 /-! What can happen to the nodes that speak PFCP (29.244), CP functions and UP functions, and how to write it down.
-The rules of the node related procedures (6.2, 7.4) and of the PFCP sessions (5.3 to 5.21, 6.3) read their situations from this vocabulary. The rules of the header (`Header.lean`, `Seid.lean`) read only the messages.
+The rules of the node related procedures (6.2, 7.4) and of the PFCP sessions (5.3 to 5.31, 6.3) read their situations from this vocabulary. The rules of the header (`Header.lean`, `Seid.lean`) read only the messages.
 
 ## Writing a course of events
 
@@ -23,9 +23,9 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 
 * Start with `configured` for each node that you judge, then what exists already: `associated`, `sessionSet`, `holdsPfds`.
 * **What decides a message is written before it**: `fact`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `finds`, `handled`, `couldAcceptPart`, `couldNotApply`, `wantsRules`, `hasAssigned`, `suspends`, `losesBearer`, `wantsMeasurements`, `sliceTimerIs`, `mustReport`, `pathChanges`, `endsSession`, `leavesReports`.
-* **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`, `wants`, `sessionStandsFor`, `writesFilter`, `resumesUrr`.
+* **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`, `wants`, `sessionStandsFor`, `writesFilter`, `resumesUrr`, `pursues`.
 * **What a node does with a message that it received is written after it**, before the next message that it receives: `handled`, `holdsInformation`, `takesAsChanged`, `discards`, `linksTo`, `usesParameters`, `actsOn`, `believesDone`, `treatsAsPartial`, `holdsElement`, `storesIdentifier`, `sessionsHeld`, `associationHeld`, `measures`, `appliesPriority`, `holdsRules`, `did`, `measuresUe`, `learnsInspection`. `holdsRules` comes after the response, since this says what was accepted. `holdsPfds` is also the result of a PFD Management Request when it comes after `handled`.
-* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`. Each says by itself all that it is judged on.
+* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`, then `serves` and those from `storesProxyEntry` to `addsAPathDelay`. Each says by itself all that it is judged on.
 * **Say `settled` when the node has had all the time that it needs**: a request that it did not answer, a report or a release that it owes and did not send, will not come any more. Without it, an answer is missed only when this node sends something else more than ten seconds after the request, or when a minute has passed.
 
 ## What the nodes remember, and what changes it
@@ -57,6 +57,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **A Session Set Modification Request** gives an alternative address to the sessions that it names; a later one for the same sessions replaces it.
 * **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
 * **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. The last UR-SEQN of each URR is remembered with them, from the usage reports that pass; a URR removed is forgotten. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
+* `serves`, `pursues` and the acts from `storesProxyEntry` to `addsAPathDelay` change nothing: a state that they speak of, such as an access that is lost or a tunnel that is removed, is said again in the circumstances of each act.
 * No other act changes anything: it is judged with what the nodes remember, and forgotten.
 
 ## What is not written
@@ -116,7 +117,8 @@ instance : Packs Scope := packsIn [.nodeId, .sessionAddress] .nodeId
 /-- What a node may have to support. `sequenceNumber`, `loadMetric`, `reductionMetric`, `periodOfValidity`: the parameters. `lossAlgorithm`: message throttling with the algorithm Loss. `pfdManagement`: the PFCP PFD Management procedure. `setupByCp`, `setupByUp`: the PFCP Association Setup initiated by that function. The three controls stand for the features.
 `endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing.
 `pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success.
-From: 29.244 5.2.1A.2, 29.244 5.2.1A.4, 29.244 5.2.4.1, 29.244 5.2.5.3, 29.244 5.2.9, 29.244 5.3.2, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.4.14, 29.244 5.5.1, 29.244 5.13.1, 29.244 5.13.6, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1 -/
+`atsss`: Access Traffic Steering, Switching and Splitting; `mptcpSteering`: the MPTCP steering functionality; `lowLayerSteering`: the ATSSS-LL steering functionality; `mpquicUdpSteering`: the MPQUIC-UDP steering functionality; `mpquicIpSteering`: the MPQUIC-IP one; `mpquicEthernetSteering`: the MPQUIC-E one; `sessionRestoration`: the restoration of the PFCP sessions of an FQ-CSID, a Group Id or an address of the CP function; `groupCommunication`: 5G VN Group Communication; `lowLatency`: Ultra Reliable Low Latency Communication; `redundantTransport`: redundant transmission at the transport layer; `flowMonitoring`: QoS monitoring of the packet delay per QoS flow per UE; `pathMonitoring`: QoS monitoring per GTP-U path; `iptv`: IPTV; `timeSensitiveNetwork`: integration with a Time Sensitive Network; `timeSensitiveCommunication`: time synchronization and time sensitive communication asked by an AF; `deterministicNetwork`: integration in a Deterministic Network; `directTscReporting`: direct reporting of TSC management information events; `tsnTalker`: the TSN talker and listener functionality; `deliveryStatus`: the downlink data delivery status with buffering in the UPF; `pauseOfCharging`: the notification of the start of the Pause of Charging in the user plane; `l2tp`: L2TP.
+From: 29.244 5.2.1A.2, 29.244 5.2.1A.4, 29.244 5.2.4.1, 29.244 5.2.5.3, 29.244 5.2.9, 29.244 5.3.2, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.4.14, 29.244 5.5.1, 29.244 5.13.1, 29.244 5.13.6, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1, 29.244 5.20.1, 29.244 5.22.4, 29.244 5.23.1, 29.244 5.24.1, 29.244 5.24.3, 29.244 5.24.4.1, 29.244 5.24.5.1, 29.244 5.25, 29.244 5.26.1, 29.244 5.26.3.2, 29.244 5.26A.1, 29.244 5.28.1, 29.244 5.30, 29.244 5.31.1 -/
 inductive Capability where
   | loadControl
   | overloadControl
@@ -150,8 +152,29 @@ inductive Capability where
   | extendedNotification
   | anchorRelocation
   | partialSuccess
+  | atsss
+  | mptcpSteering
+  | lowLayerSteering
+  | mpquicUdpSteering
+  | mpquicIpSteering
+  | mpquicEthernetSteering
+  | sessionRestoration
+  | groupCommunication
+  | lowLatency
+  | redundantTransport
+  | flowMonitoring
+  | pathMonitoring
+  | iptv
+  | timeSensitiveNetwork
+  | timeSensitiveCommunication
+  | deterministicNetwork
+  | directTscReporting
+  | tsnTalker
+  | deliveryStatus
+  | pauseOfCharging
+  | l2tp
 deriving DecidableEq
-instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess] .loadControl
+instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess, .atsss, .mptcpSteering, .lowLayerSteering, .mpquicUdpSteering, .mpquicIpSteering, .mpquicEthernetSteering, .sessionRestoration, .groupCommunication, .lowLatency, .redundantTransport, .flowMonitoring, .pathMonitoring, .iptv, .timeSensitiveNetwork, .timeSensitiveCommunication, .deterministicNetwork, .directTscReporting, .tsnTalker, .deliveryStatus, .pauseOfCharging, .l2tp] .loadControl
 
 /-- Why a node starts a procedure. `establishSession`, `modifySession`, `deleteSession`: for a PFCP session. `reportSession`: to report what is related to one PFCP session. `requestEndMarkers`: to make the UP function construct and send End Marker packets.
 From: 29.244 5.3.2, 29.244 6.3.2.1, 29.244 6.3.3.1, 29.244 6.3.4.1, 29.244 6.3.5.1, 29.244 6.2.6.1, 29.244 6.2.7.1, 29.244 6.2.8.1, 29.244 6.2.9.1, 29.244 7.4.6.1, 29.244 7.4.7.1 -/
@@ -880,7 +903,8 @@ instance : Packs RuleDeed := packsIn [.storesTheFteid, .namesAnUnconfirmedEndpoi
 * `redirectedToSmf`: the SMF has asked to forward this traffic to itself.
 * `leftToUpf`: the SMF has asked the UPF to respond to this traffic.
 * `combinedSxaSxb`: the association is a combined Sxa/Sxb one, between a combined SGW/PGW-C and SGW/PGW-U.
-From: 29.244 5.2, 29.244 5.4, 29.244 5.13
+* `betweenPlmns`: the UPF provides IPUPS for this user plane traffic, received over N9 between PLMNs.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13, 29.244 5.27
 Differs: FiveG.Ngap.Circumstance, conditions on the elements of NGAP messages -/
 inductive Circumstance where
   | carryOn
@@ -933,8 +957,9 @@ inductive Circumstance where
   | redirectedToSmf
   | leftToUpf
   | combinedSxaSxb
+  | betweenPlmns
 deriving DecidableEq
-instance : Packs Circumstance := packsIn [.carryOn, .ipMulticast, .sameMbsSession, .ethernetSession, .verified, .immediateStart, .firstPacket, .urrRemoved, .lastPdrRemoved, .madeInactive, .urrReported, .srrReported, .moreToCome, .lastReportSeen, .allReportsSeen, .timerExpired, .pendingTold, .nonZeroQuota, .bufferedByQuotaFar, .extendedBufferingEnds, .newInstruction, .upBuffersForLong, .longBufferingAsked, .wantsFurtherReports, .keptTheTime, .stillNoConnection, .atsssSupported, .autonomousBalance, .ueAssistance, .directReporting, .toTheCollector, .markingProvisioned, .tunnelled, .noMarkingInstruction, .redirectionNeeded, .finalQuotaReached, .httpAtTheQuota, .anchorMarks, .movedToEpc, .movedTo5gc, .apnControlRequired, .apnControlRan, .smallDataControlRequired, .smallDataControlRan, .askedWithKnown, .newAddress, .addressGone, .redirectedToSmf, .leftToUpf, .combinedSxaSxb] .carryOn
+instance : Packs Circumstance := packsIn [.carryOn, .ipMulticast, .sameMbsSession, .ethernetSession, .verified, .immediateStart, .firstPacket, .urrRemoved, .lastPdrRemoved, .madeInactive, .urrReported, .srrReported, .moreToCome, .lastReportSeen, .allReportsSeen, .timerExpired, .pendingTold, .nonZeroQuota, .bufferedByQuotaFar, .extendedBufferingEnds, .newInstruction, .upBuffersForLong, .longBufferingAsked, .wantsFurtherReports, .keptTheTime, .stillNoConnection, .atsssSupported, .autonomousBalance, .ueAssistance, .directReporting, .toTheCollector, .markingProvisioned, .tunnelled, .noMarkingInstruction, .redirectionNeeded, .finalQuotaReached, .httpAtTheQuota, .anchorMarks, .movedToEpc, .movedTo5gc, .apnControlRequired, .apnControlRan, .smallDataControlRequired, .smallDataControlRan, .askedWithKnown, .newAddress, .addressGone, .redirectedToSmf, .leftToUpf, .combinedSxaSxb, .betweenPlmns] .carryOn
 
 /-- What a CP function wants to obtain with the rules of its last request, for `wants`. `ids`: the PDRs concerned, all of them, unless another meaning is written; `value`: what is written here, otherwise `[]`.
 * `unmatchedPackets`: to control what is done with the packets that no other PDR matches.
@@ -1645,6 +1670,768 @@ instance : Packs TagAllowed where
   pack x := join [pack x.allowed, pack x.outer, pack x.passed]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
 
+/-! ## The services of clauses 5.20 to 5.31 -/
+
+/-- Something that a function does or not for one of the services of 5.20 to 5.31, for `serves`.
+* `servesBothAccesses`: an MA PDU session uses a 3GPP access and a non-3GPP access.
+* `usesTheNonThreeGppAccess`: an MA PDU session uses a non-3GPP access network connected to 5GC.
+* `steersAFlowInTwoWays`: a packet flow of an MA PDU session is steered by more than one steering functionality.
+* `speaksTheMultipathProtocol`: the UE and the proxy in the UPF communicate with a multipath protocol, MPTCP or QUIC.
+* `usesThisTunnel`: the user plane of one access of an MA PDU session goes through a GTP-U tunnel.
+* `addsTunnelsForBearers`: several GTP-U tunnels are established over S5-U, S8-U or S2b-U for the dedicated bearers of an access in EPC.
+* `addsPdrsAndFarsForBearers`: the SMF provisions more than two uplink PDRs and downlink FARs for these bearers.
+* `changesTheAtsssControl`: the SMF sends MPTCP, MPQUIC, ATSSS-LL or PMF Control Information with an updated value in a PFCP Session Modification Request.
+* `proxiesTheConnection`: the proxy in the UPF stands between the UE and the remote host, for the establishment of the connection and the exchange of data.
+* `usesTheSessionEntry`: the proxy handles a packet with what it stored in the session entry: it translates the addresses and ports for MPTCP, and forwards the packet for MPQUIC.
+* `handsToTheProxy`: the UPF forwards the traffic internally to the MPTCP Proxy.
+* `translatesWithARoutableAddress`: the UPF uses an N6 routable IP address, instead of the address of the UE in the MA PDU session, for the IP translation.
+* `detectsMultipathByThePdr`: the UPF recognizes uplink MPTCP or MPQUIC traffic by the Multipath Applicable Indication of the PDR that it matches.
+* `detectsMultipathByItsAddresses`: the UPF recognizes this uplink traffic by its source or destination address, after the GTP-U header is removed: a link-specific address, and the address of the proxy.
+* `detectsMultipathByTheMar`: the UPF recognizes downlink traffic for MPTCP or MPQUIC by the steering functionality of the MAR.
+* `detectsMultipathByItsDestination`: the UPF recognizes this downlink traffic by its destination address.
+* `sendsTheUnwrappedPayload`: the MPQUIC proxy takes the UDP payload, the IP packet or the Ethernet frame out of the HTTP datagram that comes from the link-specific addresses, and sends it over N6, a UDP payload with a UDP/IP header from the PDU session address to the target host and port.
+* `wrapsThePayload`: the MPQUIC proxy does the reverse with what comes from N6.
+* `usesTheFamilyOfTheConnection`: in the UDP/IP header that it adds, the UPF puts the address of the PDU session of the IP version with which the multipath QUIC connection was established.
+* `usesTheConnectionOfTheFlow`: the proxy sends downlink traffic through the multipath QUIC connection of its QoS flow.
+* `sendsOnTheRemovedAccess`: the UPF sends traffic of an MA PDU session on an access.
+* `sendsOnTheLostAccess`: the UPF sends downlink traffic of an MA PDU session on an access that it was told about.
+* `measuresTheRtt`: an RTT measurement procedure of the PMF is started, for the whole session or for a QoS flow.
+* `measuresTheLoss`: a Packet Loss Rate measurement procedure of the PMF is started, for the whole session or for a QoS flow.
+* `reportsAnAccess`: an access available or unavailable report of the PMF is sent.
+* `givesAssistanceData`: the UE Assistance Data provisioning procedure of the PMF is started.
+* `asksAboutDuplication`: the procedure of the PMF to suspend or resume traffic duplication is started.
+* `usesAnotherFlowForPmfp`: a PMFP message goes between the UE and the UPF through a QoS flow that is neither the default one nor a dedicated one for it.
+* `learnsTheFlowOfThePmf`: the UPF learns the QFI of the QoS flow through which the PMFP messages of the UE come.
+* `sendsPmfpOnTheLearntFlow`: the UPF sends a downlink PMFP message through the QoS flow that it learnt.
+* `handsToThePmf`: the UPF forwards the PMFP message internally to its PMF functionality.
+* `learnsTheAddressOfThePmf`: the PMF of the UPF learns where the PMF of the UE is: its IP address and UDP port, or its MAC address for Ethernet.
+* `usesTheAddressOfThePmf`: the source and destination addresses of a PMFP message to the UE are set by what was learnt.
+* `appliesTheSplitOfTheUe`: the UPF applies the split percentages of the UE Assistance Data to the downlink traffic for which the SMF enabled the UE assistance.
+* `keepsTheOriginalSplit`: the UPF stores the split percentages that the SMF provisioned, the Weights of the MAR.
+* `returnsToTheOriginalSplit`: the UPF applies the stored percentages again.
+* `suspendsDuplication`: the UPF sends a PMFP TDS REQUEST, to have the traffic duplication over an access suspended.
+* `resumesDuplication`: the UPF sends a PMFP TDR REQUEST, to have the traffic duplication resumed.
+* `supportsSeveralAssociations`: the UPF supports the procedures with one association for each SMF of the set, the feature MPAS.
+* `supportsOneAssociation`: the UPF supports the procedures with one association for the whole set, the feature SSET.
+* `setsUpASecondAssociation`: an SMF of the set sets up one more PFCP association with the UPF.
+* `setsUpItsAssociation`: an SMF sets up its own association with the UPF.
+* `releasesItsAssociation`: an SMF releases its association with the UPF.
+* `changesTheSessionOfAnother`: an SMF modifies or deletes a PFCP session that another SMF of its set established.
+* `changesTheAssociationOfTheSet`: an SMF updates or releases the association that another SMF of its set established.
+* `allowsTheOtherSmf`: the UPF accepts that a request for a PFCP session, or for the association of the whole set, comes from another SMF than before, or from the association of another one.
+* `turnsToAnotherEntity`: the UPF sends the requests for a PFCP session, such as a PFCP Session Report Request, to another PFCP entity of the same SMF or to another SMF of the set.
+* `takesTheSessionOver`: an SMF takes over the control of the PFCP session from the previous SMF of its set.
+* `redirectsTheRequest`: the SMF rejects the request with the cause "Redirection Requested", to have it sent to another PFCP entity of the same SMF or to another SMF of the set.
+* `forwardsTheRequest`: the SMF forwards the request to another PFCP entity of the same SMF or to another SMF of the set, which answers to the UPF.
+* `startsTheSmfRestoration`: the UPF starts the restoration procedures for an SMF of a set, those of 4.4 of TS 23.527, for a PFCP session that several SMFs of the set can control.
+* `movesItsSessions`: the PFCP sessions that an SMF served go on, and the UPF moves them to other SMFs of the set.
+* `removesTheAssociation`: a function removes a PFCP association locally.
+* `updatesItsSetId`: an SMF gives a new SMF Set ID in a PFCP Association Update.
+* `keepsTheSessionsOfTheSmf`: the UPF maintains the PFCP sessions that the SMF serves.
+* `usesTheNewSetId`: when it has to select another SMF for these sessions, the UPF goes by the new SMF Set ID.
+* `storesTheGroupId`: the UP function stores the Group Id that a PFCP session was given.
+* `asksToMoveSessions`: an SMF, the one that serves the sessions or another one of the set, sends a PFCP Session Set Modification Request with an Alternative SMF IP Address, to have the later PFCP Session Report Requests for these sessions sent there.
+* `forwardsGroupUnicast`: the SMF instructs the UPF to forward unicast traffic within a 5G VN group.
+* `forwardsGroupBroadcast`: the SMF instructs it to forward broadcast traffic within the group, with PDRs for the group-level N4 session and for the N4 session of each member.
+* `correlatesTheGroupSessions`: the SMF correlates all the PDU sessions of the members to generate the PDRs and FARs of the group-level N4 session.
+* `givesTheMacAddresses`: the SMF puts in the downlink PDRs the MAC addresses that the UPF detected.
+* `reliesOnMacLearning`: the SMF relies on the MAC address learning of the UPF.
+* `usesTheGroupForAPin`: 5G VN group communication is used for a PIN.
+* `switchesPinTrafficLocally`: the local switching of the UPF is applied to the indirect communication of a PIN.
+* `forwardsPinTrafficOverN6`: N6-based forwarding is applied for a PIN.
+* `handlesOtherTrafficInternally`: the interface "5G VN Internal" of the UPF gets other traffic than the one between the UEs of the group.
+* `terminatesIgmpAndMld`: the UPF terminates and manages the IGMP and MLD messages of the UE.
+* `actsAsAMulticastRouter`: the UPF acts as a multicast router, by RFC 2236 and RFC 9776.
+* `replicatesToTheMembers`: the UPF replicates IP multicast traffic from N6 over each PDU session that has joined the IP multicast group.
+* `notifiesJoinsAndLeaves`: the UPF notifies the SMF that a PDU session has joined or left a multicast group.
+* `addsTheSessionToTheTree`: the UPF adds the PDU session to the downlink replication tree of an IP multicast flow.
+* `removesTheSessionFromTheTree`: the UPF takes the PDU session out of this tree.
+* `freesTheSecondTunnel`: the UPF removes the local F-TEID and the remote F-TEID for redundant transmission.
+* `stopsRedundancy`: the UPF stops to duplicate the downlink packets, and to detect and eliminate uplink duplicates.
+* `selectsForRedundantTransport`: the CP function selects for a PDU session a UPF for its redundant transmission at the transport layer.
+* `asksForDelayMonitoring`: the SMF asks the UPF, when it establishes or modifies a PFCP session, to monitor the packet delay per QoS flow per UE.
+* `measuresTheDelay`: the UPF computes the packet delay from the time stamps and the delays in the PDU Session Container of an uplink packet.
+* `reportsTheDelay`: the UPF generates a QoS monitoring report for the QoS flow, to the SMF, or directly to the local NEF or the AF when direct reporting applies.
+* `reportsTheMissingDelay`: the UPF generates such a report, which says that the measurement of the packet delay failed.
+* `comparesWithTheNewLimits`: the UPF judges its measurement under way by the new values, to decide when its next report is due.
+* `reportsADelayAgain`: the UPF sends one more event triggered report of a delay above its threshold.
+* `asksForPathMonitoring`: the SMF asks the UPF, when it sets up or updates the PFCP association, to measure the packet delay of the transport paths towards remote GTP-U peers.
+* `sendsEchoRequests`: the UPF measures the round-trip time of the path with GTP-U Echo Requests, with each DSCP asked for, from the sending of the request to its response.
+* `reportsThePathDelay`: the UPF reports the packet delay of the path to the SMF.
+* `monitorsEveryMatchingPath`: the UPF monitors all the GTP-U paths of all the PFCP sessions that have a FAR with a matching Destination Interface Type.
+* `reportsAThresholdAgain`: the UPF sends an event triggered report for a kind of measurement and a remote GTP-U peer for which it has already sent one.
+* `monitorsByPaths`: the SMF has the packet delay of several QoS flows of a PDU session, or of one, monitored on the basis of GTP-U path monitoring.
+* `asksForLocalSwitching`: the SMF configures the UPF to forward an uplink stream of one PDU session as a downlink stream of another one, by the procedures for Ethernet traffic or for 5G VN groups.
+* `givesTheRouterId`: the UPF puts the Router ID in the User Plane Node ID value that it returns.
+* `usesConfiguredIdentities`: the UPF takes the identities of the 5GS user plane node and of the UPF or NW-TT ports from its configuration.
+* `sendsManagementInformation`: a function sends a PMIC, a UMIC or port numbers for the NW-TT in a message of a PFCP session: the SMF in a PFCP Session Modification Request, the UPF in its response or in a PFCP Session Report Request.
+* `reportsEventsDirectly`: the UPF sends the management information of nodes and ports to the TSN AF or TSCTSF, with the UPF Event Exposure service and the notification URI that it was given.
+* `reportsEventsToTheSmf`: the UPF sends this information to the SMF over PFCP.
+* `asksForTheClockDrift`: the SMF asks the UPF, in a PFCP Association Setup or Update Request, to measure and report the clock drift between the 5GS time and one or more external time domains.
+* `measuresEveryTimeDomain`: the UPF reports the clock drift for all the time domains that it is connected to.
+* `measuresTheConfiguredDomain`: the UPF measures and reports the clock drift for the Time Domain Number configured in its NW-TTs.
+* `reportsTheClockDrift`: the UPF sends a PFCP Node Report Request with one or more Clock Drift Reports.
+* `speaksWithTheTalker`: the SMF/CUC communicates with the TSN talker and listener of the UPF, the CN-TL, by TL-Containers, to learn its capabilities or to configure TSN features.
+* `appliesIpups`: the IPUPS functionality is active for user plane traffic.
+* `usesReliableData`: the Reliable Data Service is used between the UE and the UP function.
+* `asksForReliableData`: the CP function asks the UP function to apply the Reliable Data Service, with a Provide RDS Configuration Information in the PFCP Session Establishment Request.
+* `confirmsReliableData`: the UP function sets the flag RDS in the RDS Configuration Information of the PFCP Session Establishment Response.
+* `wrapsInReliableData`: the UP function places the downlink data from N6 or SGi in the payload of the RDS protocol, and this in the GTP-U payload, and does the reverse for the uplink.
+* `tellsTheUeOfReliableData`: the CP function tells the UE in the Protocol Configuration Options that the service is used.
+* `asksToSendThePause`: the SGW-C, or the I-SMF or V-SMF, sets SSPOC in a URR.
+* `asksToObeyThePause`: the PGW-C, or the SMF or H-SMF, sets ASPOC in a URR.
+* `sendsTheStartOfThePause`: the UP function sends a Start Pause of Charging indication to the upstream GTP-U entities in GTP-U Tunnel Status messages.
+* `stopsTheMeasurement`: the UP function stops the usage measurement of the URR.
+* `resumesTheMeasurement`: the UP function resumes the usage measurement of the URR.
+* `startsTheMeasurement`: the UP function starts the usage measurement of the URR.
+* `followsTheInactiveFlag`: the UP function takes INAM into account.
+* `instructsTheDroppedReport`: the SGW-C or I/V-SMF asks its UP function for a usage report at the Dropped DL Traffic Threshold.
+* `asksThePeerToPause`: the SGW-C or I/V-SMF asks the PGW-C or H-SMF to start or stop the pause of charging.
+* `setsTheMeasurement`: the PGW-C or H-SMF instructs the UP function to inactivate or activate the measurement of the URRs for charging.
+* `actsAsTheLac`: the UP function is the L2TP Access Concentrator.
+* `asksForAnL2tpSession`: the CP function asks the UP function to set up an L2TP session with the LNS in the data network.
+* `sharesTheL2tpTunnel`: several PDN connections or PDU sessions, created by the same CP function or by different ones, use one L2TP tunnel.
+* `setsUpTheL2tpSessionOnly`: the UP function sets up a new L2TP session in the tunnel, and no new tunnel.
+* `setsUpTunnelAndSession`: the UP function sets up the L2TP tunnel and the L2TP session.
+* `forwardsThroughTheL2tpTunnel`: the UP function forwards the uplink packet through the L2TP tunnel towards the LNS.
+* `releasesTheL2tpSession`: the UP function releases the L2TP session of the PFCP session.
+* `releasesTheL2tpTunnel`: the UP function releases an L2TP tunnel by itself.
+* `endsTheAffectedSessions`: the UP function terminates the PFCP sessions affected, and tells this to each CP function that controls one, with a PFCP Session Report Request for each session.
+From: 29.244 5.20.1, 29.244 5.20.2.2, 29.244 5.20.2A.2, 29.244 5.20.3.1, 29.244 5.20.2.3, 29.244 5.20.2.4, 29.244 5.20.2A.3, 29.244 5.20.2A.4, 29.244 5.20.5, 29.244 5.20.6, 29.244 5.22.1, 29.244 5.22.2, 29.244 5.22.3, 29.244 5.22.4, 29.244 5.23.1, 29.244 5.23.2, 29.244 5.25, 29.244 5.24.2.2, 29.244 5.24.3, 29.244 5.24.4.1, 29.244 5.24.4.3, 29.244 5.24.5.2, 29.244 5.24.5.3, 29.244 5.26.1, 29.244 5.26.2, 29.244 5.26.3.1, 29.244 5.26.3.2, 29.244 5.26.4, 29.244 5.26A.1, 29.244 5.27, 29.244 5.29, 29.244 5.30, 29.244 5.31.1, 29.244 5.31.2, 29.244 5.31.3 -/
+inductive ServiceDeed where
+  | servesBothAccesses
+  | usesTheNonThreeGppAccess
+  | steersAFlowInTwoWays
+  | speaksTheMultipathProtocol
+  | usesThisTunnel
+  | addsTunnelsForBearers
+  | addsPdrsAndFarsForBearers
+  | changesTheAtsssControl
+  | proxiesTheConnection
+  | usesTheSessionEntry
+  | handsToTheProxy
+  | translatesWithARoutableAddress
+  | detectsMultipathByThePdr
+  | detectsMultipathByItsAddresses
+  | detectsMultipathByTheMar
+  | detectsMultipathByItsDestination
+  | sendsTheUnwrappedPayload
+  | wrapsThePayload
+  | usesTheFamilyOfTheConnection
+  | usesTheConnectionOfTheFlow
+  | sendsOnTheRemovedAccess
+  | sendsOnTheLostAccess
+  | measuresTheRtt
+  | measuresTheLoss
+  | reportsAnAccess
+  | givesAssistanceData
+  | asksAboutDuplication
+  | usesAnotherFlowForPmfp
+  | learnsTheFlowOfThePmf
+  | sendsPmfpOnTheLearntFlow
+  | handsToThePmf
+  | learnsTheAddressOfThePmf
+  | usesTheAddressOfThePmf
+  | appliesTheSplitOfTheUe
+  | keepsTheOriginalSplit
+  | returnsToTheOriginalSplit
+  | suspendsDuplication
+  | resumesDuplication
+  | supportsSeveralAssociations
+  | supportsOneAssociation
+  | setsUpASecondAssociation
+  | setsUpItsAssociation
+  | releasesItsAssociation
+  | changesTheSessionOfAnother
+  | changesTheAssociationOfTheSet
+  | allowsTheOtherSmf
+  | turnsToAnotherEntity
+  | takesTheSessionOver
+  | redirectsTheRequest
+  | forwardsTheRequest
+  | startsTheSmfRestoration
+  | movesItsSessions
+  | removesTheAssociation
+  | updatesItsSetId
+  | keepsTheSessionsOfTheSmf
+  | usesTheNewSetId
+  | storesTheGroupId
+  | asksToMoveSessions
+  | forwardsGroupUnicast
+  | forwardsGroupBroadcast
+  | correlatesTheGroupSessions
+  | givesTheMacAddresses
+  | reliesOnMacLearning
+  | usesTheGroupForAPin
+  | switchesPinTrafficLocally
+  | forwardsPinTrafficOverN6
+  | handlesOtherTrafficInternally
+  | terminatesIgmpAndMld
+  | actsAsAMulticastRouter
+  | replicatesToTheMembers
+  | notifiesJoinsAndLeaves
+  | addsTheSessionToTheTree
+  | removesTheSessionFromTheTree
+  | freesTheSecondTunnel
+  | stopsRedundancy
+  | selectsForRedundantTransport
+  | asksForDelayMonitoring
+  | measuresTheDelay
+  | reportsTheDelay
+  | reportsTheMissingDelay
+  | comparesWithTheNewLimits
+  | reportsADelayAgain
+  | asksForPathMonitoring
+  | sendsEchoRequests
+  | reportsThePathDelay
+  | monitorsEveryMatchingPath
+  | reportsAThresholdAgain
+  | monitorsByPaths
+  | asksForLocalSwitching
+  | givesTheRouterId
+  | usesConfiguredIdentities
+  | sendsManagementInformation
+  | reportsEventsDirectly
+  | reportsEventsToTheSmf
+  | asksForTheClockDrift
+  | measuresEveryTimeDomain
+  | measuresTheConfiguredDomain
+  | reportsTheClockDrift
+  | speaksWithTheTalker
+  | appliesIpups
+  | usesReliableData
+  | asksForReliableData
+  | confirmsReliableData
+  | wrapsInReliableData
+  | tellsTheUeOfReliableData
+  | asksToSendThePause
+  | asksToObeyThePause
+  | sendsTheStartOfThePause
+  | stopsTheMeasurement
+  | resumesTheMeasurement
+  | startsTheMeasurement
+  | followsTheInactiveFlag
+  | instructsTheDroppedReport
+  | asksThePeerToPause
+  | setsTheMeasurement
+  | actsAsTheLac
+  | asksForAnL2tpSession
+  | sharesTheL2tpTunnel
+  | setsUpTheL2tpSessionOnly
+  | setsUpTunnelAndSession
+  | forwardsThroughTheL2tpTunnel
+  | releasesTheL2tpSession
+  | releasesTheL2tpTunnel
+  | endsTheAffectedSessions
+deriving DecidableEq
+instance : Packs ServiceDeed := packsIn [.servesBothAccesses, .usesTheNonThreeGppAccess, .steersAFlowInTwoWays, .speaksTheMultipathProtocol, .usesThisTunnel, .addsTunnelsForBearers, .addsPdrsAndFarsForBearers, .changesTheAtsssControl, .proxiesTheConnection, .usesTheSessionEntry, .handsToTheProxy, .translatesWithARoutableAddress, .detectsMultipathByThePdr, .detectsMultipathByItsAddresses, .detectsMultipathByTheMar, .detectsMultipathByItsDestination, .sendsTheUnwrappedPayload, .wrapsThePayload, .usesTheFamilyOfTheConnection, .usesTheConnectionOfTheFlow, .sendsOnTheRemovedAccess, .sendsOnTheLostAccess, .measuresTheRtt, .measuresTheLoss, .reportsAnAccess, .givesAssistanceData, .asksAboutDuplication, .usesAnotherFlowForPmfp, .learnsTheFlowOfThePmf, .sendsPmfpOnTheLearntFlow, .handsToThePmf, .learnsTheAddressOfThePmf, .usesTheAddressOfThePmf, .appliesTheSplitOfTheUe, .keepsTheOriginalSplit, .returnsToTheOriginalSplit, .suspendsDuplication, .resumesDuplication, .supportsSeveralAssociations, .supportsOneAssociation, .setsUpASecondAssociation, .setsUpItsAssociation, .releasesItsAssociation, .changesTheSessionOfAnother, .changesTheAssociationOfTheSet, .allowsTheOtherSmf, .turnsToAnotherEntity, .takesTheSessionOver, .redirectsTheRequest, .forwardsTheRequest, .startsTheSmfRestoration, .movesItsSessions, .removesTheAssociation, .updatesItsSetId, .keepsTheSessionsOfTheSmf, .usesTheNewSetId, .storesTheGroupId, .asksToMoveSessions, .forwardsGroupUnicast, .forwardsGroupBroadcast, .correlatesTheGroupSessions, .givesTheMacAddresses, .reliesOnMacLearning, .usesTheGroupForAPin, .switchesPinTrafficLocally, .forwardsPinTrafficOverN6, .handlesOtherTrafficInternally, .terminatesIgmpAndMld, .actsAsAMulticastRouter, .replicatesToTheMembers, .notifiesJoinsAndLeaves, .addsTheSessionToTheTree, .removesTheSessionFromTheTree, .freesTheSecondTunnel, .stopsRedundancy, .selectsForRedundantTransport, .asksForDelayMonitoring, .measuresTheDelay, .reportsTheDelay, .reportsTheMissingDelay, .comparesWithTheNewLimits, .reportsADelayAgain, .asksForPathMonitoring, .sendsEchoRequests, .reportsThePathDelay, .monitorsEveryMatchingPath, .reportsAThresholdAgain, .monitorsByPaths, .asksForLocalSwitching, .givesTheRouterId, .usesConfiguredIdentities, .sendsManagementInformation, .reportsEventsDirectly, .reportsEventsToTheSmf, .asksForTheClockDrift, .measuresEveryTimeDomain, .measuresTheConfiguredDomain, .reportsTheClockDrift, .speaksWithTheTalker, .appliesIpups, .usesReliableData, .asksForReliableData, .confirmsReliableData, .wrapsInReliableData, .tellsTheUeOfReliableData, .asksToSendThePause, .asksToObeyThePause, .sendsTheStartOfThePause, .stopsTheMeasurement, .resumesTheMeasurement, .startsTheMeasurement, .followsTheInactiveFlag, .instructsTheDroppedReport, .asksThePeerToPause, .setsTheMeasurement, .actsAsTheLac, .asksForAnL2tpSession, .sharesTheL2tpTunnel, .setsUpTheL2tpSessionOnly, .setsUpTunnelAndSession, .forwardsThroughTheL2tpTunnel, .releasesTheL2tpSession, .releasesTheL2tpTunnel, .endsTheAffectedSessions] .servesBothAccesses
+
+/-- What is true when a function has the occasion for a `ServiceDeed`.
+* `bothInFiveG`: both accesses are connected to 5GC.
+* `threeGppInEpc`: the 3GPP access is connected to EPC and the non-3GPP access to 5GC.
+* `nonThreeGppInEpc`: the non-3GPP access is connected to an ePDG and EPC, and the 3GPP access to 5GC.
+* `ueSupportsTheCombination`: the UE supports this combination of accesses.
+* `untrustedAccess`: the non-3GPP access network is untrusted.
+* `trustedAccess`: it is trusted.
+* `wirelineAccess`: it is a wireline 5G access network.
+* `flowOfAnMaSession`: the packet flow belongs to an MA PDU session.
+* `mptcpUsed`: the MPTCP steering functionality is used.
+* `mpquicUsed`: an MPQUIC-based steering functionality is used.
+* `accessInFiveG`: the access is connected to 5GC.
+* `accessInEpc`: the access is connected to EPC.
+* `overN3OrN9`: the tunnel is over N3 or N9.
+* `overS5S8`: the tunnel is over S5-U or S8-U.
+* `overS2b`: the tunnel is over S2b-U.
+* `steeringRulesUpdated`: the SMF has new values for it, for example from ATSSS rules that the PCF updated.
+* `mptcpTraffic`: traffic to which MPTCP applies is detected.
+* `mpquicTraffic`: uplink MPQUIC traffic is received, or downlink MPQUIC traffic is to be sent.
+* `uplinkMultipath`: the traffic is uplink, and MPTCP or an MPQUIC-based functionality applies to it.
+* `downlinkMultipath`: the traffic is downlink, and MPTCP or an MPQUIC-based functionality applies to it.
+* `mpquicUplink`: an MPQUIC proxy receives uplink HTTP datagrams.
+* `mpquicDownlink`: traffic from N6 matches a downlink PDR whose MAR has an MPQUIC-based functionality.
+* `udpInADualStackSession`: MPQUIC-UDP serves an MA PDU session of type IPv4v6.
+* `accessRemoved`: the SMF removed the forwarding action information for this access from the MAR.
+* `toldUnavailable`: the last thing that the UPF was told of this access, by the SMF or by the UE, is that it is unavailable for a time.
+* `byTheUe`: the UE does it.
+* `byTheUpf`: the UPF that is the PDU session anchor does it.
+* `pmfpExchanged`: the UE and the UPF exchange PMFP messages.
+* `pmfpReceived`: the UPF received an uplink PMFP message.
+* `pmfpToSend`: the UPF sends a downlink PMFP message.
+* `balancedWithAssistance`: the steering mode is Load Balancing with the UE Assistance Indicator set.
+* `assistanceDataReceived`: the UPF received UE Assistance Data, and the UE has not ended the assistance since.
+* `splitOfTheUeApplied`: the UPF applies split percentages of the UE.
+* `assistanceEnded`: a PMF message says that the UE assistance is terminated.
+* `redundantSteering`: the steering mode is Redundant.
+* `duplicationSuspended`: the UPF had the duplication suspended.
+* `controlledBySmfSets`: the UPF supports being controlled by an SMF set.
+* `oneAssociationForTheSet`: the UPF has one association for the whole SMF set, as SSET has it.
+* `associationForEachSmf`: each SMF of the set has its association with the UPF, as MPAS has it.
+* `inTheSet`: the SMF belongs to a set with one association for each SMF, or is added to it.
+* `leftTheSet`: the SMF is removed from such a set.
+* `otherSmfOfTheSetAsks`: such a request comes from another SMF of the same set.
+* `smfDoesNotRespond`: the address in the CP F-SEID of the session does not respond.
+* `errorFromTheSmf`: the UPF received a GTP-U Error Indication from the SMF for the N4-u tunnel of the session.
+* `heartbeatFailed`: a heartbeat failure is detected towards the address in the CP F-SEID.
+* `askedWithTheOldFseid`: the SMF received a request of the UPF with a SEID of zero and the CP F-SEID of a previous SMF of the set.
+* `otherSmfNeeded`: the request has to go to another SMF of the set, for example because of a high load, or because this one has taken over the session.
+* `sessionRequestOfTheUpf`: the SMF received a PFCP session related request of a UPF.
+* `associationReleased`: the association with this SMF was released.
+* `failedPeerRemoved`: the association with this SMF was removed after a failure.
+* `anotherAssociationRemains`: the UPF still has an association with another SMF of the set.
+* `peerFailed`: it detects that the SMF or the UPF at the other end of the association has failed.
+* `movesToAnotherSet`: the SMF moves to another SMF set together with its PFCP sessions.
+* `newSetIdReceived`: the UPF received a new SMF Set ID in a PFCP Association Update Request.
+* `groupIdReceived`: a request, or a response, gave the PFCP session a Group Id.
+* `byFqCsid`: it names the sessions by one or more FQ-CSIDs.
+* `byGroupId`: by one or more Group Ids.
+* `byCpAddress`: by one or more IP addresses of the CP function in their CP F-SEID.
+* `groupForwardingAnnounced`: the UPF announced GCOM.
+* `overN19`: traffic of the group is forwarded over N19.
+* `ethernetGroupUnicast`: the traffic is Ethernet unicast traffic of the group.
+* `severalPegcs`: the PIN has more than one PEGC.
+* `pegcsOnOneUpf`: PDU sessions for the PIN from different PEGCs are connected to the same UPF.
+* `pinToTheDn`: the communication is between the PIN and the DN.
+* `groupOfUesOnly`: the group communication is among the UEs of the 5G VN group only.
+* `iptvSupported`: the UPF supports IPTV.
+* `joinReportsAsked`: the SMF asked for reports about the joins and leaves.
+* `sessionJoined`: the PDU session has joined the IP multicast group and has a downlink PDR for this traffic.
+* `joinAccepted`: a request of the UE to join the flow is accepted.
+* `leaveRequested`: the UE asks to leave the flow.
+* `redundancyRemoved`: the SMF removed the redundant tunnel and set DFRT and EDRT to 0.
+* `redundantTransportAnnounced`: this UPF announced RTTL.
+* `sessionBeingEstablished`: a PDU session is being established at the request of the UE.
+* `flowMonitoringAnnounced`: the UPF announced QFQM.
+* `monitoredUplinkPacket`: an uplink packet of a monitored QoS flow comes with time stamps.
+* `delayBeyondItsThreshold`: a packet delay is above its threshold, and the minimum waiting time since the last report, if there is one, is over.
+* `eventReportingAsked`: event triggered reporting is required.
+* `periodicReportingAsked`: periodic reporting is required.
+* `measurementPeriodOver`: the Measurement Period is over, and a delay was measured.
+* `monitoringStopped`: the SMF stops the monitoring under way.
+* `noTimeStampForAPeriod`: no time stamp came in an uplink packet for longer than the Measurement Period.
+* `newMonitoringLimits`: the SMF gives a new threshold, minimum waiting time or measurement period for a measurement under way.
+* `waitingTimeOver`: the minimum waiting time since the last such report is over, or the SMF gave none.
+* `pathMonitoringKnown`: the UPF is known to support GPQM.
+* `pathMonitoringAsked`: the SMF asked for the monitoring of the GTP-U path.
+* `pathsNamedByInterface`: the SMF named the paths by their interface types, N3 or N9.
+* `immediateReportAsked`: the SMF asks for an immediate report.
+* `pathPeriodOver`: the period of a periodic report is over.
+* `pathThresholdExceeded`: the average, minimum or maximum packet delay exceeds its threshold, and event triggered reports are asked for.
+* `firstPathReport`: there was no report yet for this kind of measurement and this remote GTP-U peer.
+* `pathWaitingTimeOver`: the minimum waiting time since the last report for this kind of measurement and this peer is over.
+* `delayWanted`: the SMF wants the uplink, downlink or round-trip delay of these QoS flows.
+* `ueToUeTsc`: the time sensitive communication is between two UEs.
+* `forADeterministicNetwork`: it was asked for router information, for an IETF Deterministic Network.
+* `identitiesConfigured`: they were configured in the UPF beforehand, for this deployment.
+* `fromTheSmf`: the SMF does it.
+* `fromTheUpf`: the UPF does it.
+* `sessionOfTheNwTt`: the PFCP session is one of those associated with this NW-TT.
+* `noDirectReports`: the UPF has received no Direct Reporting Information in the TSC Management Information.
+* `directReportsAsked`: it has received one.
+* `managementEvent`: the UPF has management information of a user plane node or port to report.
+* `timeFeatures`: the UPF supports TSN or TSCTS.
+* `noTimeDomainNamed`: the Clock Drift Control Information has neither a Time Domain Number nor the Configured Time Domain.
+* `configuredDomainAsked`: it has the Configured Time Domain with CTDI set.
+* `driftBeyondItsThreshold`: a time offset or a cumulative rateRatio exceeds the threshold given.
+* `talkerAnnounced`: the UPF announced CN-TL.
+* `overN9BetweenPlmns`: the traffic comes over N9 from another PLMN.
+* `policyAsksForIpups`: the policy of the operator asks for IPUPS.
+* `unstructuredSession`: the PDU session is of the type Unstructured, in 5GS.
+* `nonIpConnection`: the PDN connection is of the type Non-IP, in EPS.
+* `ueSaidReliableData`: the UE said in the Protocol Configuration Options that it supports the service.
+* `reliableDataAnnounced`: the UP function announced RDS.
+* `reliableDataAccepted`: the UP function supports the service and accepts the request for it.
+* `reliableDataConfigured`: the service is enabled in the configuration of the DNN and NSSAI, in 5GS, or of the APN, in EPS.
+* `bothPause`: the CP function and the UP function both support NSPOC.
+* `peersPause`: the peer CP function and the peer UP function are known to support it.
+* `droppedThresholdGiven`: the Dropped DL Traffic Threshold is provisioned.
+* `chargingUrr`: the URR is intended for charging.
+* `droppedThresholdReached`: the Dropped DL Traffic Threshold is reached for a URR with SSPOC.
+* `pauseIndicated`: a GTP-U Tunnel Status message from the downstream GTP-U entity has the Start Pause of Charging indication set.
+* `obeysThePause`: the URR has ASPOC.
+* `sumpcReceived`: a request has the flag SUMPC.
+* `rumucReceived`: a request has the flag RUMUC.
+* `updateWithInam`: an Update URR has the Measurement Information with INAM set.
+* `updateWithoutInam`: an Update URR has the Measurement Information with INAM at 0.
+* `ciamSet`: the Measurement Information received has CIAM set.
+* `ciamCleared`: it has CIAM at 0.
+* `urrCreated`: the URR is provisioned in a Create URR.
+* `createdWithInam`: this Create URR has INAM set.
+* `pauseOfChargingUsed`: the Pause of Charging applies, with or without NSPOC.
+* `pauseStartsOrStops`: the pause has to start or to stop.
+* `l2tpUsed`: L2TP is used for a PDN connection or PDU session.
+* `l2tpWanted`: a PDN connection or PDU session is to use L2TP, and both functions support it.
+* `sameInstanceAndParameters`: they use the same Network Instance for N6 or SGi, and the same L2TP parameters.
+* `existingL2tpTunnelTaken`: an L2TP session is asked for, and the UP function decides to use an appropriate tunnel that is established already.
+* `noExistingL2tpTunnelTaken`: an L2TP session is asked for, and the UP function uses no tunnel established already.
+* `uplinkOfAnL2tpSession`: uplink traffic of a PFCP session with an L2TP session comes.
+* `l2tpSessionDeleted`: the CP function asks to delete the PFCP session.
+* `noL2tpSessionLeft`: no other L2TP session uses the tunnel.
+* `lnsEndsTheSession`: the LNS terminates the L2TP session of the PFCP session.
+* `lnsEndsTheTunnel`: the LNS terminates the L2TP tunnel that the PFCP sessions use.
+* `lnsIsLost`: the UP function detects that the connectivity with the LNS is lost.
+From: 29.244 5.20.1, 29.244 5.20.2.2, 29.244 5.20.2A.2, 29.244 5.20.3.1, 29.244 5.20.2.3, 29.244 5.20.2.4, 29.244 5.20.2A.3, 29.244 5.20.2A.4, 29.244 5.20.5, 29.244 5.20.6, 29.244 5.22.1, 29.244 5.22.2, 29.244 5.22.3, 29.244 5.22.4, 29.244 5.23.1, 29.244 5.23.2, 29.244 5.25, 29.244 5.24.2.2, 29.244 5.24.3, 29.244 5.24.4.1, 29.244 5.24.4.3, 29.244 5.24.5.2, 29.244 5.24.5.3, 29.244 5.26.1, 29.244 5.26.2, 29.244 5.26.3.1, 29.244 5.26.3.2, 29.244 5.26.4, 29.244 5.26A.1, 29.244 5.27, 29.244 5.29, 29.244 5.30, 29.244 5.31.1, 29.244 5.31.2, 29.244 5.31.3 -/
+inductive ServiceCircumstance where
+  | bothInFiveG
+  | threeGppInEpc
+  | nonThreeGppInEpc
+  | ueSupportsTheCombination
+  | untrustedAccess
+  | trustedAccess
+  | wirelineAccess
+  | flowOfAnMaSession
+  | mptcpUsed
+  | mpquicUsed
+  | accessInFiveG
+  | accessInEpc
+  | overN3OrN9
+  | overS5S8
+  | overS2b
+  | steeringRulesUpdated
+  | mptcpTraffic
+  | mpquicTraffic
+  | uplinkMultipath
+  | downlinkMultipath
+  | mpquicUplink
+  | mpquicDownlink
+  | udpInADualStackSession
+  | accessRemoved
+  | toldUnavailable
+  | byTheUe
+  | byTheUpf
+  | pmfpExchanged
+  | pmfpReceived
+  | pmfpToSend
+  | balancedWithAssistance
+  | assistanceDataReceived
+  | splitOfTheUeApplied
+  | assistanceEnded
+  | redundantSteering
+  | duplicationSuspended
+  | controlledBySmfSets
+  | oneAssociationForTheSet
+  | associationForEachSmf
+  | inTheSet
+  | leftTheSet
+  | otherSmfOfTheSetAsks
+  | smfDoesNotRespond
+  | errorFromTheSmf
+  | heartbeatFailed
+  | askedWithTheOldFseid
+  | otherSmfNeeded
+  | sessionRequestOfTheUpf
+  | associationReleased
+  | failedPeerRemoved
+  | anotherAssociationRemains
+  | peerFailed
+  | movesToAnotherSet
+  | newSetIdReceived
+  | groupIdReceived
+  | byFqCsid
+  | byGroupId
+  | byCpAddress
+  | groupForwardingAnnounced
+  | overN19
+  | ethernetGroupUnicast
+  | severalPegcs
+  | pegcsOnOneUpf
+  | pinToTheDn
+  | groupOfUesOnly
+  | iptvSupported
+  | joinReportsAsked
+  | sessionJoined
+  | joinAccepted
+  | leaveRequested
+  | redundancyRemoved
+  | redundantTransportAnnounced
+  | sessionBeingEstablished
+  | flowMonitoringAnnounced
+  | monitoredUplinkPacket
+  | delayBeyondItsThreshold
+  | eventReportingAsked
+  | periodicReportingAsked
+  | measurementPeriodOver
+  | monitoringStopped
+  | noTimeStampForAPeriod
+  | newMonitoringLimits
+  | waitingTimeOver
+  | pathMonitoringKnown
+  | pathMonitoringAsked
+  | pathsNamedByInterface
+  | immediateReportAsked
+  | pathPeriodOver
+  | pathThresholdExceeded
+  | firstPathReport
+  | pathWaitingTimeOver
+  | delayWanted
+  | ueToUeTsc
+  | forADeterministicNetwork
+  | identitiesConfigured
+  | fromTheSmf
+  | fromTheUpf
+  | sessionOfTheNwTt
+  | noDirectReports
+  | directReportsAsked
+  | managementEvent
+  | timeFeatures
+  | noTimeDomainNamed
+  | configuredDomainAsked
+  | driftBeyondItsThreshold
+  | talkerAnnounced
+  | overN9BetweenPlmns
+  | policyAsksForIpups
+  | unstructuredSession
+  | nonIpConnection
+  | ueSaidReliableData
+  | reliableDataAnnounced
+  | reliableDataAccepted
+  | reliableDataConfigured
+  | bothPause
+  | peersPause
+  | droppedThresholdGiven
+  | chargingUrr
+  | droppedThresholdReached
+  | pauseIndicated
+  | obeysThePause
+  | sumpcReceived
+  | rumucReceived
+  | updateWithInam
+  | updateWithoutInam
+  | ciamSet
+  | ciamCleared
+  | urrCreated
+  | createdWithInam
+  | pauseOfChargingUsed
+  | pauseStartsOrStops
+  | l2tpUsed
+  | l2tpWanted
+  | sameInstanceAndParameters
+  | existingL2tpTunnelTaken
+  | noExistingL2tpTunnelTaken
+  | uplinkOfAnL2tpSession
+  | l2tpSessionDeleted
+  | noL2tpSessionLeft
+  | lnsEndsTheSession
+  | lnsEndsTheTunnel
+  | lnsIsLost
+deriving DecidableEq
+instance : Packs ServiceCircumstance := packsIn [.bothInFiveG, .threeGppInEpc, .nonThreeGppInEpc, .ueSupportsTheCombination, .untrustedAccess, .trustedAccess, .wirelineAccess, .flowOfAnMaSession, .mptcpUsed, .mpquicUsed, .accessInFiveG, .accessInEpc, .overN3OrN9, .overS5S8, .overS2b, .steeringRulesUpdated, .mptcpTraffic, .mpquicTraffic, .uplinkMultipath, .downlinkMultipath, .mpquicUplink, .mpquicDownlink, .udpInADualStackSession, .accessRemoved, .toldUnavailable, .byTheUe, .byTheUpf, .pmfpExchanged, .pmfpReceived, .pmfpToSend, .balancedWithAssistance, .assistanceDataReceived, .splitOfTheUeApplied, .assistanceEnded, .redundantSteering, .duplicationSuspended, .controlledBySmfSets, .oneAssociationForTheSet, .associationForEachSmf, .inTheSet, .leftTheSet, .otherSmfOfTheSetAsks, .smfDoesNotRespond, .errorFromTheSmf, .heartbeatFailed, .askedWithTheOldFseid, .otherSmfNeeded, .sessionRequestOfTheUpf, .associationReleased, .failedPeerRemoved, .anotherAssociationRemains, .peerFailed, .movesToAnotherSet, .newSetIdReceived, .groupIdReceived, .byFqCsid, .byGroupId, .byCpAddress, .groupForwardingAnnounced, .overN19, .ethernetGroupUnicast, .severalPegcs, .pegcsOnOneUpf, .pinToTheDn, .groupOfUesOnly, .iptvSupported, .joinReportsAsked, .sessionJoined, .joinAccepted, .leaveRequested, .redundancyRemoved, .redundantTransportAnnounced, .sessionBeingEstablished, .flowMonitoringAnnounced, .monitoredUplinkPacket, .delayBeyondItsThreshold, .eventReportingAsked, .periodicReportingAsked, .measurementPeriodOver, .monitoringStopped, .noTimeStampForAPeriod, .newMonitoringLimits, .waitingTimeOver, .pathMonitoringKnown, .pathMonitoringAsked, .pathsNamedByInterface, .immediateReportAsked, .pathPeriodOver, .pathThresholdExceeded, .firstPathReport, .pathWaitingTimeOver, .delayWanted, .ueToUeTsc, .forADeterministicNetwork, .identitiesConfigured, .fromTheSmf, .fromTheUpf, .sessionOfTheNwTt, .noDirectReports, .directReportsAsked, .managementEvent, .timeFeatures, .noTimeDomainNamed, .configuredDomainAsked, .driftBeyondItsThreshold, .talkerAnnounced, .overN9BetweenPlmns, .policyAsksForIpups, .unstructuredSession, .nonIpConnection, .ueSaidReliableData, .reliableDataAnnounced, .reliableDataAccepted, .reliableDataConfigured, .bothPause, .peersPause, .droppedThresholdGiven, .chargingUrr, .droppedThresholdReached, .pauseIndicated, .obeysThePause, .sumpcReceived, .rumucReceived, .updateWithInam, .updateWithoutInam, .ciamSet, .ciamCleared, .urrCreated, .createdWithInam, .pauseOfChargingUsed, .pauseStartsOrStops, .l2tpUsed, .l2tpWanted, .sameInstanceAndParameters, .existingL2tpTunnelTaken, .noExistingL2tpTunnelTaken, .uplinkOfAnL2tpSession, .l2tpSessionDeleted, .noL2tpSessionLeft, .lnsEndsTheSession, .lnsEndsTheTunnel, .lnsIsLost] .bothInFiveG
+
+/-- What a function wants to obtain, or to tell, with the last message that it sent, for `pursues`. `ids` and `value`: what is written here, else empty. A PDR is named by its ID.
+* `multiAccessSession`: a session is established for an MA PDU session. `value`: one octet, 1 when the steering mode "Redundant" is needed, else 0.
+* `eachAccessAnchored`: the two accesses of an MA PDU session get their own tunnels to the anchor, both being in 5GC. `ids`: the uplink PDR for the 3GPP access, the one for the non-3GPP access, and a downlink PDR.
+* `oneAccessInEpc`: the same, with one access in EPC. `ids`: as for `eachAccessAnchored`, the PDRs of the bearer of the downlink PDR for the access in EPC.
+* `flowsOnBearers`: downlink PDRs of an MA PDU session with an access in EPC. `ids`: these PDRs; `value`: which access is in EPC, 1 the 3GPP one and 2 the other, then for each PDR a number that stands for the EPS bearer to which its QoS flow is mapped.
+* `steeringNeeded`: an MA PDU session is established that needs some steering functionalities. `value`: these: 0 ATSSS-LL, 1 MPTCP, 2 MPQUIC-UDP, 3 MPQUIC-IP, 4 MPQUIC-E.
+* `multipathUplink`: uplink PDRs are provisioned for traffic of multipath protocols. `ids`: these PDRs; `value`: one octet: bit 1 MPTCP applies to it, bit 2 MPQUIC does.
+* `performanceMeasured`: the PMF functionality is activated for an MA PDU session. `value`: 1 when access performance is also measured for single QoS flows, else 0; then the QFIs of these flows.
+* `smallestDelayWithoutPmf`: the UPF is to steer by the smallest delay, for a UE that does not support RTT measurements with the PMF.
+* `guaranteedWithoutRedundancy`: downlink PDRs for GBR traffic of an MA PDU session that does not use the steering mode "Redundant". `ids`: these PDRs.
+* `accessChangeDetected`: the UPF detects that an access of an MA PDU session became available or unavailable. `value`: the access, 0 the 3GPP one and 1 the other; then 1 if it is now available, else 0.
+* `accessGone`: an access of an MA PDU session became unavailable for good. `value`: the access, 0 the 3GPP one and 1 the other. `ids`: the MARs of the session that have it.
+* `accessAdded`: a new access became available for an MA PDU session. `value`, `ids`: as for `accessGone`.
+* `accessLost`: an access of an MA PDU session became unavailable for a time. `value`: the access, as for `accessGone`.
+* `accessBack`: this access is available again. `value`: the access.
+* `setWideAssociation`: an SMF sets up the association of the whole SMF set with a UPF, as SSET has it. `value`: the FQDN that stands for the set.
+* `ownAssociation`: an SMF of a set sets up, or accepts from the UPF, its own association, as MPAS has it. `value`: the FQDN that stands for the set.
+* `takesControl`: an SMF takes over the control of a PFCP session from another one of its set, with one association for each SMF. `value`: the content of its own Node ID.
+* `movesTheSession`: an SMF gives a PFCP session a new CP F-SEID: the address of a new SMF, a new SEID of this SMF, or both.
+* `towardsAnotherEntity`: the UPF sends a PFCP Session Report Request to another PFCP entity of the SMF, or to another SMF, than the one of the CP F-SEID of the session, by its own choice or after a redirection. `value`: the content of this CP F-SEID.
+* `sessionTurnedAway`: the UPF sends a PFCP Session Report Request to move a PFCP session towards an alternative SMF. `value`: one octet: bit 1 it has another report to send, bit 2 uplink payload packets wait for a new N4-u tunnel.
+* `answersInstead`: a PFCP entity, or an SMF, answers to the UPF a request that another one forwarded to it. `value`: its IP address, four octets or sixteen.
+* `groupMember`: the traffic of a member of a 5G VN group, or of a PIN handled in this way, is forwarded within the group. `ids`: the PDR that detects packets from the member, over its session, N6 or N19, and the PDR that detects packets for the member; `value`: the Network Instance that stands for the group if the UPF serves more than one group, else empty.
+* `learnsMacsOfTheGroup`: the SMF relies on the UPF to learn the MAC addresses of a 5G VN group. `ids`: the downlink PDRs at the interface "5G VN Internal".
+* `memberWithoutN6`: a PFCP session of a UE in a 5G VN group whose traffic is not forwarded over N6. `ids`: the uplink PDR for the traffic of the group, the uplink PDR for other traffic, the PDR for the traffic of the group towards the UE, and the PDR for other traffic from the DN.
+* `groupLevelSession`: the group-level N4 session of a 5G VN group with N19-based forwarding.
+* `multicastControl`: the SMF controls the uplink IGMP or MLD traffic of a PDU session for IPTV. `ids`: the PDRs; `value`: one octet: 1 IGMP, 2 MLD; then one: 1 the requests to join are accepted, 0 they are denied.
+* `multicastDelivery`: the SMF controls the downlink IP multicast traffic of a PDU session for IPTV. `ids`: the PDRs.
+* `joinReport`: the UPF reports that the PDU session was added to the downlink replication tree of an IP multicast flow, or taken out of it. `ids`: 1 added, 0 taken out; `value`: the IPv4 address of the flow, then, if it is available, the source specific one.
+* `redundantUplink`: uplink packets of QoS flows get redundant transmission over N3 or N9. `ids`: the uplink PDRs.
+* `redundantDownlink`: downlink packets of a QoS flow get redundant transmission over N3 or N9. `ids`: the downlink PDRs; `value`: the Network Instance of the second tunnel if it is not that of the first one, else empty.
+* `redundancyEnds`: the redundant transmission over N3 or N9 is no longer needed. `ids`: the uplink PDRs, then the downlink ones; `value`: one octet, how many are uplink.
+* `delayMonitored`: the SMF has the packet delay of QoS flows monitored. `value`: one octet with the delays wanted, bit 1 downlink, bit 2 uplink, bit 3 round trip; one with the reporting, bit 1 triggered by events, bit 2 periodic; then the QFIs.
+* `delayReported`: the UPF reports the packet delays of QoS flows to the SMF. `value`: one octet with the delays measured, bit 1 downlink, bit 2 uplink, bit 3 round trip, bit 4 the measurement failed; then the QFIs.
+* `pathsMonitored`: the SMF has the packet delay of GTP-U paths measured. `ids`: 1 when the Network Instances by which the remote GTP-U peers that it names are reached are available, else empty; `value`: one octet with the reports wanted, bit 1 periodic, bit 2 when a threshold is exceeded, bit 3 immediate; then the DSCPs to measure with, as octets of a ToS or Traffic Class.
+* `pathDelayReported`: the UPF reports the packet delay of a GTP-U path. `value`: the content of the Remote GTP-U Peer.
+* `delayMonitoredByPaths`: the SMF has the packet delay of QoS flows monitored on the basis of GTP-U path monitoring. `ids`: the uplink PDRs of these flows in the UPF; `value`: one octet, 1 for the anchor and 0 for an intermediate UPF; then, for the anchor, the QFIs.
+* `timeSensitiveSession`: the SMF establishes the PFCP session of a PDU session for time sensitive communication. `value`: one octet: 1 for TSN or TSCTS, 2 for DetNet.
+* `managementTransferred`: the SMF, or the UPF, transfers management information of 5GS user plane nodes and ports for the NW-TT. `ids`: the ports for which there is port management information; `value`: one octet, 1 when there is also some for the user plane node, else 0.
+* `directManagementReports`: the SMF has the events of TSC management information go from the UPF straight to a TSN AF or TSCTSF. `value`: the Notification Correlation ID, if one is available.
+* `driftReported`: the UPF reports a clock drift. `value`: the content of the Time Domain Number.
+* `trafficBetweenPlmns`: the SMF provisions a UPF for IPUPS. `ids`: the uplink and downlink PDRs.
+* `deliveryStatus`: the CP function wants notifications about downlink data. `ids`: the downlink PDRs; `value`: one octet: 1 the first packet buffered, 2 the first one discarded, 3 both, 4 the packets are dropped at once, with a notification.
+* `statusReported`: the UP function reports the first downlink packet buffered or discarded for a service data flow, for BDPN or DDPN. `ids`: the PDR; `value`: one octet: 1 discarded, 2 buffered, 0 dropped at once as the CP function asked.
+* `l2tpSession`: the CP function needs an L2TP session for a PDN connection or PDU session. `value`: one octet: bit 1 the LNS allocates the address of the UE, bit 2 it gives DNS servers, bit 3 it gives NBNS servers, bit 4 the CP function has parameters for the L2TP tunnel.
+* `endedWithL2tp`: the UP function reports the end of a PFCP session, because the LNS terminated the L2TP session or tunnel, or is lost.
+From: 29.244 5.20.1, 29.244 5.20.2.1, 29.244 5.20.2.2, 29.244 5.20.2A.1, 29.244 5.20.2A.2, 29.244 5.20.3.1, 29.244 5.20.4.1, 29.244 5.20.4.2, 29.244 5.20.5, 29.244 5.22.2, 29.244 5.22.3, 29.244 5.23.1, 29.244 5.23.2, 29.244 5.25, 29.244 5.24.2.1, 29.244 5.24.2.2, 29.244 5.24.2.4, 29.244 5.24.2.3, 29.244 5.24.4.1, 29.244 5.24.4.2, 29.244 5.24.4.3, 29.244 5.24.5.2, 29.244 5.24.5.3, 29.244 5.26.2, 29.244 5.26.3.1, 29.244 5.26.3.2, 29.244 5.26.4, 29.244 5.27, 29.244 5.28.1, 29.244 5.31.2, 29.244 5.31.3 -/
+inductive ServiceAim where
+  | multiAccessSession
+  | eachAccessAnchored
+  | oneAccessInEpc
+  | flowsOnBearers
+  | steeringNeeded
+  | multipathUplink
+  | performanceMeasured
+  | smallestDelayWithoutPmf
+  | guaranteedWithoutRedundancy
+  | accessChangeDetected
+  | accessGone
+  | accessAdded
+  | accessLost
+  | accessBack
+  | setWideAssociation
+  | ownAssociation
+  | takesControl
+  | movesTheSession
+  | towardsAnotherEntity
+  | sessionTurnedAway
+  | answersInstead
+  | groupMember
+  | learnsMacsOfTheGroup
+  | memberWithoutN6
+  | groupLevelSession
+  | multicastControl
+  | multicastDelivery
+  | joinReport
+  | redundantUplink
+  | redundantDownlink
+  | redundancyEnds
+  | delayMonitored
+  | delayReported
+  | pathsMonitored
+  | pathDelayReported
+  | delayMonitoredByPaths
+  | timeSensitiveSession
+  | managementTransferred
+  | directManagementReports
+  | driftReported
+  | trafficBetweenPlmns
+  | deliveryStatus
+  | statusReported
+  | l2tpSession
+  | endedWithL2tp
+deriving DecidableEq
+instance : Packs ServiceAim := packsIn [.multiAccessSession, .eachAccessAnchored, .oneAccessInEpc, .flowsOnBearers, .steeringNeeded, .multipathUplink, .performanceMeasured, .smallestDelayWithoutPmf, .guaranteedWithoutRedundancy, .accessChangeDetected, .accessGone, .accessAdded, .accessLost, .accessBack, .setWideAssociation, .ownAssociation, .takesControl, .movesTheSession, .towardsAnotherEntity, .sessionTurnedAway, .answersInstead, .groupMember, .learnsMacsOfTheGroup, .memberWithoutN6, .groupLevelSession, .multicastControl, .multicastDelivery, .joinReport, .redundantUplink, .redundantDownlink, .redundancyEnds, .delayMonitored, .delayReported, .pathsMonitored, .pathDelayReported, .delayMonitoredByPaths, .timeSensitiveSession, .managementTransferred, .directManagementReports, .driftReported, .trafficBetweenPlmns, .deliveryStatus, .statusReported, .l2tpSession, .endedWithL2tp] .multiAccessSession
+
+/-- The protocol of a multipath proxy in the UPF.
+From: 29.244 5.20.2.3, 29.244 5.20.2A.3 -/
+inductive ProxyProtocol where
+  | mptcp
+  | mpquicUdp
+  | mpquicIp
+  | mpquicEthernet
+deriving DecidableEq
+instance : Packs ProxyProtocol := packsIn [.mptcp, .mpquicUdp, .mpquicIp, .mpquicEthernet] .mptcp
+/-- What a proxy stores of a connection. `linkAddresses`: the link-specific multipath addresses with their ports, for both accesses. `proxyAddress`: the address and port of the proxy. `ueAddress`: the address of the UE in the MA PDU session; `routableAddress`: an N6 routable address used instead of it; `sourcePort`: the port used with the one of the two that is the source towards the remote host. `remoteHost`: its address and port. `flowId`: the QFI of the multipath QUIC connection.
+From: 29.244 5.20.2.3, 29.244 5.20.2A.3 -/
+inductive ProxyItem where
+  | linkAddresses
+  | proxyAddress
+  | ueAddress
+  | routableAddress
+  | sourcePort
+  | remoteHost
+  | flowId
+deriving DecidableEq
+instance : Packs ProxyItem := packsIn [.linkAddresses, .proxyAddress, .ueAddress, .routableAddress, .sourcePort, .remoteHost, .flowId] .linkAddresses
+/-- The session entry that a proxy stores once a multipath connection is set up. `routable`: the proxy uses an N6 routable address towards the remote host, not the address of the UE.
+From: 29.244 5.20.2.3, 29.244 5.20.2A.3 -/
+structure ProxyEntry where
+  protocol : ProxyProtocol
+  routable : Bool
+  stored : List ProxyItem
+deriving DecidableEq
+instance : Packs ProxyEntry where
+  pack x := join [pack x.protocol, pack x.routable, pack x.stored]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- A CP F-SEID that an SMF of a set assigns when it establishes a PFCP session, and those of the other PFCP sessions of the SMFs of the set: the contents of the IE.
+From: 29.244 5.22.2, 29.244 5.22.3 -/
+structure FseidAssigned where
+  fseid : Octets
+  others : List Octets
+deriving DecidableEq
+instance : Packs FseidAssigned where
+  pack x := join [pack x.fseid, pack x.others]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+
+/-- How a UPF finds the PFCP entity to which it turns. `preferred`: an Alternative SMF IP Address with the PPE flag; `other`: one without it; `foundByTheName`: by the FQDN of the SMF set in the Node ID, for example with the DNS or the NRF; `associatedSmf`: an SMF with which the UPF has an association for the same SMF Set ID.
+From: 29.244 5.22.2, 29.244 5.22.3 -/
+inductive AlternativeWay where
+  | preferred
+  | other
+  | foundByTheName
+  | associatedSmf
+deriving DecidableEq
+instance : Packs AlternativeWay := packsIn [.preferred, .other, .foundByTheName, .associatedSmf] .preferred
+/-- A UPF turns to another PFCP entity for a PFCP session. `single`: the SMF set has one association with the UPF. `preferredUsable`, `otherUsable`: there is an Alternative SMF IP Address with the PPE flag, or one without it, that can be used.
+From: 29.244 5.22.2, 29.244 5.22.3 -/
+structure AlternativeChosen where
+  single : Bool
+  preferredUsable : Bool
+  otherUsable : Bool
+  way : AlternativeWay
+deriving DecidableEq
+instance : Packs AlternativeChosen where
+  pack x := join [pack x.single, pack x.preferredUsable, pack x.otherUsable, pack x.way]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3⟩
+
+/-- Pairs of an IE type and a content. -/
+instance : Packs (Nat × Octets) where
+  pack x := join [pack x.1, pack x.2]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
+/-- A downlink packet and its duplicate for redundant transmission. `sequence`, `copySequence`: the sequence number in the PDU Session Container of each. `forwarding`, `redundant`: the elements of the Forwarding Parameters and of the Redundant Transmission Forwarding Parameters; `used`: those by which the duplicate was made.
+From: 29.244 5.24.2.3 -/
+structure RedundantCopy where
+  sequence : Nat
+  copySequence : Nat
+  forwarding : List (Nat × Octets)
+  redundant : List (Nat × Octets)
+  used : List (Nat × Octets)
+deriving DecidableEq
+instance : Packs RedundantCopy where
+  pack x := join [pack x.sequence, pack x.copySequence, pack x.forwarding, pack x.redundant, pack x.used]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- A downlink GTP-U packet that a UPF sends to monitor the delay of a QoS flow. `payloadAvailable`: there was a downlink payload packet of the flow; `payloadUsed`: it is one, not a dummy packet. `marked`: the flag QMP is 1. `timeStamp`: it has a time stamp. `qfi`: the QFI in its PDU Session Container. `monitored`: the QoS flows to monitor. `byPath`: the monitoring is based on GTP-U path monitoring.
+From: 29.244 5.24.4.3, 29.244 5.24.5.4 -/
+structure MonitoringPacket where
+  payloadAvailable : Bool
+  payloadUsed : Bool
+  timeStamp : Bool
+  marked : Bool
+  qfi : Nat
+  monitored : List Nat
+  byPath : Bool
+deriving DecidableEq
+instance : Packs MonitoringPacket where
+  pack x := join [pack x.payloadAvailable, pack x.payloadUsed, pack x.timeStamp, pack x.marked, pack x.qfi, pack x.monitored, pack x.byPath]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6⟩
+
+/-- The packet delay of a GTP-U path that a UPF computes, all in one unit of time: the round-trip time from an Echo Request to its response, the internal processing time, and the delay.
+From: 29.244 5.24.5.2 -/
+structure PathDelay where
+  roundTrip : Nat
+  processing : Nat
+  delay : Nat
+deriving DecidableEq
+instance : Packs PathDelay where
+  pack x := join [pack x.roundTrip, pack x.processing, pack x.delay]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2⟩
+
+/-- A UPF that was asked for it adds a transport delay for an uplink packet whose PDU Session Container has the uplink or downlink delay of the RAN, all in one unit of time. `received`: the N3/N9 delay in the packet, 0 without one; `path`: the delay of the GTP-U path from the preceding uplink entity. `sum`: the N3/N9 delay that an intermediate UPF writes in the packet that it forwards, or with which the anchor goes on. `intermediate`: it is an intermediate UPF. `ran`, `measured`: for the anchor, the uplink or downlink delay of the RAN and the one that it measures for the flow.
+From: 29.244 5.24.5.3, 29.244 5.24.5.4 -/
+structure TransportDelay where
+  received : Nat
+  path : Nat
+  sum : Nat
+  intermediate : Bool
+  ran : Option Nat := none
+  measured : Option Nat := none
+deriving DecidableEq
+instance : Packs TransportDelay where
+  pack x := join [pack x.received, pack x.path, pack x.sum, pack x.intermediate, pack x.ran, pack x.measured]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
+
 /-- What can happen in a node that speaks PFCP, and what it notes about the messages that it sends and receives. The header of this file says what each act changes.
 From: none, it gathers what clauses 5 to 7 of 29.244 say of a CP function and a UP function -/
 inductive PfcpAct where
@@ -1914,6 +2701,24 @@ inductive PfcpAct where
   | checksTag (x : TagAllowed)
   /-- How many usage reports do not fit in the response to the last request. -/
   | leavesReports (n : Nat)
+  /-- The function had the occasion for `d`, and did it or not. `known`: all the circumstances that hold, of those that `ServiceCircumstance` has for this deed. -/
+  | serves (d : ServiceDeed) (known : List ServiceCircumstance) (done : Bool)
+  /-- What the function wants to obtain, or to tell, with the last message that it sent. If it sent none for it, say this when the message should have come: the last one is then judged, and does not do it. -/
+  | pursues (a : ServiceAim) (ids : List Nat) (value : Octets)
+  /-- The multipath proxy of the UPF stores a session entry. -/
+  | storesProxyEntry (x : ProxyEntry)
+  /-- An SMF of a set assigns a CP F-SEID. -/
+  | assignsFseid (x : FseidAssigned)
+  /-- The UPF turns to another PFCP entity. -/
+  | choosesAlternative (x : AlternativeChosen)
+  /-- The UPF duplicates a downlink packet for redundant transmission. -/
+  | makesARedundantCopy (x : RedundantCopy)
+  /-- The UPF sends a downlink packet to monitor a delay. -/
+  | sendsAMonitoringPacket (x : MonitoringPacket)
+  /-- The UPF computes the packet delay of a GTP-U path. -/
+  | computesAPathDelay (x : PathDelay)
+  /-- The UPF adds the delay of a GTP-U path for an uplink packet. -/
+  | addsAPathDelay (x : TransportDelay)
 deriving DecidableEq
 
 instance : Said PfcpAct where
@@ -2051,6 +2856,15 @@ instance : Said PfcpAct where
     | .comparesTag .. => "PFCP compares a VLAN tag"
     | .checksTag .. => "PFCP checks an allowed tag"
     | .leavesReports .. => "PFCP has more usage reports than fit"
+    | .serves .. => "PFCP serves this way"
+    | .pursues .. => "PFCP pursues this with its message"
+    | .storesProxyEntry .. => "PFCP stores a proxy entry"
+    | .assignsFseid .. => "PFCP assigns an F-SEID in a set"
+    | .choosesAlternative .. => "PFCP chooses another entity"
+    | .makesARedundantCopy .. => "PFCP makes a redundant copy"
+    | .sendsAMonitoringPacket .. => "PFCP sends a monitoring packet"
+    | .computesAPathDelay .. => "PFCP computes a path delay"
+    | .addsAPathDelay .. => "PFCP adds a path delay"
   data
     | .configured c => join [pack c]
     | .restarted startTime => join [pack startTime]
@@ -2185,6 +2999,15 @@ instance : Said PfcpAct where
     | .comparesTag x => join [pack x]
     | .checksTag x => join [pack x]
     | .leavesReports n => join [pack n]
+    | .serves d known done => join [pack d, pack known, pack done]
+    | .pursues a ids value => join [pack a, pack ids, pack value]
+    | .storesProxyEntry x => join [pack x]
+    | .assignsFseid x => join [pack x]
+    | .choosesAlternative x => join [pack x]
+    | .makesARedundantCopy x => join [pack x]
+    | .sendsAMonitoringPacket x => join [pack x]
+    | .computesAPathDelay x => join [pack x]
+    | .addsAPathDelay x => join [pack x]
   ofWords w o :=
     let l := partsOf o
     match w with
@@ -2321,6 +3144,15 @@ instance : Said PfcpAct where
     | "PFCP compares a VLAN tag" => some (.comparesTag (part l 0))
     | "PFCP checks an allowed tag" => some (.checksTag (part l 0))
     | "PFCP has more usage reports than fit" => some (.leavesReports (part l 0))
+    | "PFCP serves this way" => some (.serves (part l 0) (part l 1) (part l 2))
+    | "PFCP pursues this with its message" => some (.pursues (part l 0) (part l 1) (part l 2))
+    | "PFCP stores a proxy entry" => some (.storesProxyEntry (part l 0))
+    | "PFCP assigns an F-SEID in a set" => some (.assignsFseid (part l 0))
+    | "PFCP chooses another entity" => some (.choosesAlternative (part l 0))
+    | "PFCP makes a redundant copy" => some (.makesARedundantCopy (part l 0))
+    | "PFCP sends a monitoring packet" => some (.sendsAMonitoringPacket (part l 0))
+    | "PFCP computes a path delay" => some (.computesAPathDelay (part l 0))
+    | "PFCP adds a path delay" => some (.addsAPathDelay (part l 0))
     | _ => none
 
 /-! ## Writing messages -/

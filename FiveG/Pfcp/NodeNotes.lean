@@ -52,7 +52,7 @@ def groupsSent (s : PfcpStep) : List GroupSent := match s.happens with
 
 /--  -/
 abbrev pathControlNamesItsPaths : Rule GroupSent where
-  sources := [⟨"29.244", "7.4.4.1.3"⟩]
+  sources := [⟨"29.244", "7.4.4.1.3"⟩, ⟨"29.244", "5.24.5.2"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.type = 238

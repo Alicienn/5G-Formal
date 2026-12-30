@@ -5,9 +5,9 @@ namespace FiveG.Nas
 
 /-! ## The IDENTITY RESPONSE -/
 
-/-- Upon receipt of an IDENTITY REQUEST, at any time in 5GMM-CONNECTED mode, the UE sends an IDENTITY RESPONSE. -/
+/-- Upon receipt of an IDENTITY REQUEST, at any time in 5GMM-CONNECTED mode, the UE sends an IDENTITY RESPONSE. This is so too after an AUTHENTICATION FAILURE of 5G AKA. -/
 abbrev answersIdentityRequest : Rule (Step (gets identityRequestName)) where
-  sources := [⟨"24.501", "5.4.3.3"⟩]
+  sources := [⟨"24.501", "5.4.3.3"⟩, ⟨"24.501", "5.4.1.3.7"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [comesToSend identityResponseName]

@@ -1,6 +1,6 @@
 import FiveG.Nas.Reading
 
-/-! How a course of events is read for the security mode control, the identification, the 5GMM status, the network slice-specific authentication and authorization, and the faulty messages (24.501 5.4.2, 5.4.3, 5.4.6, 5.4.7, 7). `Reading.lean` keeps what is known of a node; this file adds what these procedures need. -/
+/-! How a course of events is read for the primary authentication, the security mode control, the identification, the 5GMM status, the network slice-specific authentication and authorization, and the faulty messages (24.501 5.4.1, 5.4.2, 5.4.3, 5.4.6, 5.4.7, 7). `Reading.lean` keeps what is known of a node; this file adds what these procedures need. -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets)
 
@@ -15,10 +15,18 @@ def nssaaCommandName := "NETWORK SLICE-SPECIFIC AUTHENTICATION COMMAND"
 def nssaaCompleteName := "NETWORK SLICE-SPECIFIC AUTHENTICATION COMPLETE"
 def nssaaResultName := "NETWORK SLICE-SPECIFIC AUTHENTICATION RESULT"
 def mmStatusName := "5GMM STATUS"
+def authenticationRequestName := "AUTHENTICATION REQUEST"
+def authenticationResponseName := "AUTHENTICATION RESPONSE"
+/-- The name of the message.
+Differs: FiveG.Nas.byAuthentication, one of the ways in which a service request fails -/
+def authenticationRejectName := "AUTHENTICATION REJECT"
+def authenticationFailureName := "AUTHENTICATION FAILURE"
+def authenticationResultName := "AUTHENTICATION RESULT"
 /-- A SECURITY MODE COMMAND with this IE. -/
 def epsCommandName := "SECURITY MODE COMMAND with the Selected EPS NAS security algorithms IE"
 def commonNames : List (Nat × String) :=
-  [(0x5b, identityRequestName), (0x5c, identityResponseName), (0x5d, securityCommandName), (0x5e, securityCompleteName), (0x5f, securityRejectName), (0x64, mmStatusName), (0x50, nssaaCommandName), (0x51, nssaaCompleteName), (0x52, nssaaResultName)]
+  [(0x5b, identityRequestName), (0x5c, identityResponseName), (0x5d, securityCommandName), (0x5e, securityCompleteName), (0x5f, securityRejectName), (0x64, mmStatusName), (0x50, nssaaCommandName), (0x51, nssaaCompleteName), (0x52, nssaaResultName),
+    (0x56, authenticationRequestName), (0x57, authenticationResponseName), (0x58, authenticationRejectName), (0x59, authenticationFailureName), (0x5a, authenticationResultName)]
 def Message.commonName (m : Message) : Option String := m.type.bind (commonNames.lookup ·)
 
 /-! ## What a message says -/
@@ -34,12 +42,15 @@ def iesWith (fixed : List (Nat × Nat)) : Nat → Octets → List (Nat × Octets
     else match fixed.lookup i.toNat with
       | some n => take 0 n
       | none => if i ≥ 0x70 then if r.length < 2 then [(256, i :: r)] else take 2 (octetAt r 0 * 256 + octetAt r 1) else if r.length < 1 then [(256, i :: r)] else take 1 (octetAt r 0)
-/-- The optional IEs of SECURITY MODE COMMAND and COMPLETE, UL and DL NAS TRANSPORT. The others of these procedures have none. -/
+/-- The optional IEs of SECURITY MODE COMMAND and COMPLETE, UL and DL NAS TRANSPORT, and the five messages of the primary authentication. The others of these procedures have none. -/
 def Message.commonIes (m : Message) : List (Nat × Octets) :=
   let of (fixed : List (Nat × Nat)) (r : Octets) := iesWith fixed r.length r
   match m.type with
   | some 0x5d => of [(0x57, 1)] (m.drop (6 + octetAt m 5))
-  | some 0x5e => of [] (m.drop 3)
+  | some 0x5e | some 0x57 | some 0x58 => of [] (m.drop 3)
+  | some 0x56 => of [(0x21, 16)] (m.drop (5 + octetAt m 4))
+  | some 0x59 => of [] (m.drop 4)
+  | some 0x5a => of [] (m.drop (6 + octetAt m 4 * 256 + octetAt m 5))
   | some 0x67 | some 0x68 => of [(0x12, 1), (0x59, 1), (0x58, 1)] (m.drop (6 + octetAt m 4 * 256 + octetAt m 5))
   | _ => []
 
@@ -48,6 +59,39 @@ def Message.nssaaSlice (m : Message) : Octets := (m.drop 4).take (octetAt m 3)
 def Message.nssaaEap (m : Message) : Octets := let r := m.drop (4 + octetAt m 3); (r.drop 2).take (octetAt r 0 * 256 + octetAt r 1)
 def eapKinds : List String := [eapRequest, eapResponse, eapSuccess, eapFailure]
 def eapKind (o : Octets) : String := if octetAt o 0 = 0 then "" else eapKinds.getD (octetAt o 0 - 1) ""
+
+/-! ### EAP messages -/
+
+/-- EAP messages of the primary authentication, more exactly than `eapKinds`. The types and subtypes are those of RFC 3748 5 and RFC 4187 11. -/
+def akaChallenge := "EAP-request/AKA'-challenge message"
+def akaNotification := "EAP-request/AKA'-notification message"
+def identityOfEap := "EAP-Request/Identity message"
+def identityOfAka := "EAP-Request/AKA'-Identity message"
+def challengeResponse := "EAP-response/AKA'-challenge message"
+def authenticationRefusal := "EAP-response/AKA'-authentication-reject message"
+def synchronizationFailure := "EAP-response/AKA'-synchronization-failure message"
+def clientError := "EAP-response/AKA'-client-error message"
+def akaNotificationResponse := "EAP-response/AKA'-notification message"
+def identityResponseOfEap := "EAP-Response/Identity message"
+def identityResponseOfAka := "EAP-Response/AKA'-Identity message"
+/-- Code, type, subtype (0: none), name. -/
+def eapNames : List ((Nat × Nat × Nat) × String) :=
+  [((1, 50, 1), akaChallenge), ((1, 50, 12), akaNotification), ((1, 1, 0), identityOfEap), ((1, 50, 5), identityOfAka), ((2, 50, 1), challengeResponse), ((2, 50, 2), authenticationRefusal), ((2, 50, 4), synchronizationFailure), ((2, 50, 14), clientError),
+    ((2, 50, 12), akaNotificationResponse), ((2, 1, 0), identityResponseOfEap), ((2, 50, 5), identityResponseOfAka)]
+/-- The exact name, `""` for a message that has none. -/
+def eapName (o : Octets) : String := let t := octetAt o 4; (eapNames.lookup (octetAt o 0, t, if t = 50 then octetAt o 5 else 0)).getD ""
+/-- The attributes of an EAP-AKA' message: type, and value without type and length (RFC 4187 8.1). -/
+def attributesFrom : Nat → Octets → List (Nat × Octets)
+  | fuel + 1, t :: l :: r => let n := 4 * l.toNat - 2; (t.toNat, r.take n) :: attributesFrom fuel (r.drop n)
+  | _, _ => []
+def eapAttributes (o : Octets) : List (Nat × Octets) := if octetAt o 4 = 50 then attributesFrom o.length (o.drop 8) else []
+/-- The EAP message of a NAS message. -/
+def Message.eap (m : Message) : Option Octets := if m.type == some 0x5a then some ((m.drop 6).take (octetAt m 4 * 256 + octetAt m 5)) else match m.commonName with | some _ => m.commonIes.lookup 0x78 | none => m.ie 0x78
+/-- The same message, more exactly: with this value. An AUTHENTICATION FAILURE with a cause, another message with an EAP message of this kind. -/
+def telling (a : Act) (what : String) : Act := { a with value := what }
+def causeValue (n : Nat) : String := "#" ++ toString n
+
+/-! ### Security mode control -/
 
 /-- What a SECURITY MODE COMMAND gives: a deed of the AMF that sends it, a fact when it comes. -/
 def commandGives (what : String) : Act := { verb := "gives in the SECURITY MODE COMMAND", value := what }
@@ -91,11 +135,13 @@ def containerHolds (kind : String) : Act := { verb := "NAS message container hol
 def containedS1 : Act := { verb := "REGISTRATION REQUEST of the container indicates S1 mode supported" }
 def requestNames : List (Nat × String) := [(0x41, registrationRequestName), (0x45, ueRequestName), (0x4c, serviceRequestName), (0x4f, controlPlaneRequestName)]
 def Message.s1Mode (m : Message) : Option Bool := (m.ie 0x10).map (bitOf · 1)
+/-- `m` is the whole message of which the UE had sent `a`, perhaps with its cleartext IEs only (24.501 4.4.6): the same mandatory part, and each IE of `a` among its own. -/
+def Message.completed (a m : Message) : Bool := m.take (a.length - a.optional.length) == a.take (a.length - a.optional.length) && a.ies.all m.ies.contains
 /-- `asked`: the initial NAS message of the UE. A CONTROL PLANE SERVICE REQUEST comes back without its non-cleartext IEs. -/
 def Message.completes (m : Message) (asked : Option Message) : List (Act × Bool) :=
   let ies := m.commonIes; let pei (i n : Nat) := (ies.lookup i).any (octetAt · 0 % 8 == n); let held : Option Message := ies.lookup 0x71
   [(itsImeisv, pei 0x77 5), (itsEui64, pei 0x78 7), (itsMac, pei 0x78 6)].map (fun (s, b) => (completeGives s, b)) ++ (match asked with
-    | some a => [(completeGives entireRequest, held.any fun h => if a.type == some 0x4f then h.take 4 == a.take 4 else h == a.entire)]
+    | some a => [(completeGives entireRequest, held.any fun h => if a.type == some 0x4f then h.take 4 == a.take 4 else a.entire.completed h)]
     | none => []) ++ match held with
       | some h => if h.type != some 0x4f then [] else [(completeGives uplinkStatusIe, h.ies.any (·.1 == 0x40)), (completeGives otherIes, h.ies.any (·.1 != 0x40))]
       | none => []
@@ -125,6 +171,7 @@ structure Running where
 
 /-- What the reader remembers beside `Knowledge`. `asked`: the REGISTRATION, DEREGISTRATION or SERVICE REQUEST of the UE that waits for its answer, over each access. `ksi`: the ngKSI last sent over each access. `secured`: the last security mode control was completed; false: it was rejected. `since`: one was completed since the last request of the UE.
 `suci`: the SUCI last sent or stored. `eap`: the EAP message last given for an S-NSSAI. `facts`: what a REGISTRATION REQUEST said.
+For the primary authentication: `method`, 0 for 5G AKA, the EAP type of the last EAP-request, 256 if it does not say the method. At the UE, `rand`: the RAND stored; `waiting`: T3520 runs; `consecutive`: it did when the last challenge came; `answering`: this challenge is the last cause; `failures`: how many consecutive challenges failed; `stopped`: the timers stopped at a failure. `repeated`: the last challenge had the RAND stored; `resStar`: the RES* last sent. At the network, `selected`: the ngKSI selected for the EAP based procedure under way; `handed`: the EAP message last given to transport; `refusals`: how many AUTHENTICATION FAILURE came in this procedure. At an EAP server, `indicated`: its last challenge had AT_RESULT_IND.
 From: none, it is the memory of the reader of a course of events -/
 structure CommonMemory where
   asked : List (Access × Message) := []
@@ -135,19 +182,32 @@ structure CommonMemory where
   suci : Option Octets := none
   eap : Option (Octets × String) := none
   facts : Facts := []
+  method : Option Nat := none
+  rand : Option Octets := none
+  waiting : Bool := false
+  consecutive : Bool := false
+  answering : Bool := false
+  failures : Nat := 0
+  stopped : List String := []
+  selected : Option Nat := none
+  indicated : Bool := false
+  handed : Option Octets := none
+  repeated : Bool := false
+  resStar : Option Octets := none
+  refusals : Nat := 0
 
 /-- The common procedures: message type of the request, procedure, timer of the network. -/
-def commonProcedures : List (Nat × String × String) := [(0x5d, securityModeControl, t3560), (0x5b, identificationProcedure, t3570), (0x50, nssaaProcedure, t3575)]
+def commonProcedures : List (Nat × String × String) := [(0x56, primaryAuthentication, t3560), (0x5d, securityModeControl, t3560), (0x5b, identificationProcedure, t3570), (0x50, nssaaProcedure, t3575)]
 def Running.timer (r : Running) : String := ((commonProcedures.find? (·.2.1 == r.kind)).map (·.2.2)).getD ""
 
 def releaseAsked (m : Message) : Bool := m.entire.requestType == 1
 /-- The Unavailability information IE is there; it gives the start of the unavailability period (24.301 9.9.3.69). -/
 def Message.unavailable (m : Message) : Bool := (m.entire.ie 0x3c).isSome
 def Message.unavailableLater (m : Message) : Bool := (m.entire.ie 0x3c).any (octetAt · 0 / 16 % 2 == 1)
-/-- What the network then aborts, as 5.4.2.7, 5.4.3.6 and 5.4.7.2.3 say. -/
+/-- What the network then aborts; nothing is said for a primary authentication. As 5.4.2.7, 5.4.3.6 and 5.4.7.2.3 say. -/
 def Running.endsWith (r : Running) (x : Access) (m : Message) : Bool :=
   let off := m.type == some 0x45 && m.switchOff
-  if r.kind == securityModeControl then r.access == x && !off else if r.kind == identificationProcedure then r.access == x && off
+  if r.kind == primaryAuthentication then false else if r.kind == securityModeControl then r.access == x && !off else if r.kind == identificationProcedure then r.access == x && off
   else match m.type with
     | some 0x45 => m.accesses.contains r.access
     | some 0x41 => (m.unavailable && !m.unavailableLater) || releaseAsked m
@@ -165,7 +225,49 @@ def CommonMemory.answer (c : CommonMemory) (x : Access) : CommonMemory := { c wi
 def CommonMemory.finish (c : CommonMemory) (kind : String) (x : Access) : CommonMemory := c.without fun r => r.kind == kind && r.access == x
 def isInitial (t : Option Nat) : Bool := t == some 0x41 || t == some 0x45 || t == some 0x4c || t == some 0x4f
 
+/-- The timers of a request of the UE that it stops when a challenge fails. -/
+def requestTimers : List String := [t3510, t3517, t3521]
+/-- An EAP-response that says that the UE did not accept the network. -/
+def refusesNetwork (o : Octets) : Bool := [authenticationRefusal, synchronizationFailure, clientError].contains (eapName o)
+def methodOf (o : Option Octets) (before : Option Nat) : Option Nat := match o with
+  | none => some 0
+  | some o => if octetAt o 0 != 1 then before else if [1, 2, 3].contains (octetAt o 4) then (if before.any fun n => n != 0 then before else some 256) else some (octetAt o 4)
+/-- What an AUTHENTICATION REQUEST, or the end of a procedure, changes in what is remembered of the primary authentication. -/
+def CommonMemory.challenged (c : CommonMemory) (network : Bool) (m : Message) : CommonMemory :=
+  let c := { c with method := methodOf m.eap c.method }
+  if network then { c with selected := if m.eap.isSome then some (octetAt m 3 % 16) else none } else { c with consecutive := c.waiting, answering := true, repeated := c.rand.isSome && c.rand == m.commonIes.lookup 0x21, rand := if m.eap.isSome then c.rand else m.commonIes.lookup 0x21 }
+def CommonMemory.failed (c : CommonMemory) : CommonMemory := { c with failures := if c.consecutive then c.failures + 1 else 1, rand := none }
+def CommonMemory.authenticationAfterCause (c : CommonMemory) (network : Bool) (a : Act) : CommonMemory :=
+  let c := { c with answering := false }
+  match a.verb with
+  | "receives" => let m : Message := a.about; match m.type with
+    | some 0x56 => if network then c else c.challenged false m
+    | some 0x59 => if network then { c with refusals := c.refusals + 1, selected := if octetAt m 3 == 71 then none else c.selected } else c
+    | some 0x57 => if network then { c with refusals := 0 } else c
+    | some 0x5d | some 0x58 => if network then c else { c with rand := none }
+    | some 0x42 | some 0x44 | some 0x4d | some 0x4e => if network then c else { c with rand := none, stopped := [] }
+    | _ => c
+  | "expires" => if a.name == t3516 then { c with rand := none } else if a.name == t3520 then { c with waiting := false } else c
+  | "is told" => if [lowerLayerFailure, n1Released, becomesIdle].contains a then { c with rand := none, selected := none, waiting := false } else c
+  | "is to initiate" => { c with selected := none, refusals := 0 }
+  | "is given the EAP message" => { c with handed := some a.about }
+  | _ => c
+def CommonMemory.authenticationAfterDeed (c : CommonMemory) (network : Bool) (a : Act) : CommonMemory :=
+  match a.verb with
+  | "sends" => let m : Message := a.about; match m.type with
+    | some 0x56 => if network then c.challenged true m else c
+    | some 0x5a | some 0x58 | some 0x5d => if network then { c with selected := none } else c
+    | some 0x59 => if network then c else c.failed
+    | some 0x57 => if network then c else if m.eap.any refusesNetwork then c.failed else { c with resStar := m.commonIes.lookup 0x2d, failures := 0 }
+    | _ => c
+  | "sends the EAP message" => { c with method := methodOf (some a.about) c.method, indicated := if eapName a.about == akaChallenge then (eapAttributes a.about).any (·.1 == 135) else c.indicated }
+  | "starts" => if a.name == t3520 then { c with waiting := true } else { c with stopped := c.stopped.filter (· != a.name) }
+  | "stops" => if a.name == t3520 then { c with waiting := false } else if c.answering && requestTimers.contains a.name && !c.stopped.contains a.name then { c with stopped := a.name :: c.stopped } else c
+  | "enters the state" => if isSubstate a.value || a.value == deregistered || a.value == nullState then { c with rand := none } else c
+  | _ => c
+
 def CommonMemory.afterCause (c : CommonMemory) (network : Bool) (a : Act) : CommonMemory :=
+  let c := c.authenticationAfterCause network a
   match a.verb with
   | "receives" =>
     let x := a.access.getD .gpp; let m : Message := a.about; let t := m.type
@@ -177,6 +279,7 @@ def CommonMemory.afterCause (c : CommonMemory) (network : Bool) (a : Act) : Comm
         | some 0x5e => { c.finish securityModeControl x with secured := some true, since := true }
         | some 0x5f => { (c.finish securityModeControl x).answer x with secured := some false }
         | some 0x5c => c.finish identificationProcedure x
+        | some 0x57 | some 0x59 => c.finish primaryAuthentication x
         | some 0x51 => c.without fun r => r.kind == nssaaProcedure && r.slice == m.nssaaSlice
         | _ => c
     else match t with
@@ -190,6 +293,7 @@ def CommonMemory.afterCause (c : CommonMemory) (network : Bool) (a : Act) : Comm
   | _ => c
 
 def CommonMemory.afterDeed (c : CommonMemory) (network : Bool) (a : Act) : CommonMemory :=
+  let c := c.authenticationAfterDeed network a
   match a.verb with
   | "sends" =>
     let x := a.access.getD .gpp; let m : Message := a.about; let t := m.type
@@ -232,6 +336,26 @@ def securedSince : Act := { verb := "security mode control completed since the l
 /-- The node is in 5GMM-CONNECTED mode over the access that is not the current one. False: 5GMM-IDLE mode. -/
 def connectedElsewhere : Act := { verb := "5GMM-CONNECTED mode over the non-current access" }
 
+/-- The method of the primary authentication, one of these. For an N5GC device or an AUN3 device, only that it is for such a device. -/
+def byMethod (name : String) : Act := { verb := "authentication method is", value := name }
+def fiveGAka := "5G AKA"
+def eapTls := "EAP-TLS"
+def otherMethod := "an EAP method other than EAP-AKA' and EAP-TLS"
+def n5gcMethod := "an EAP method for an N5GC device"
+def aun3Method := "an EAP method for an AUN3 device"
+def ueMethods : List String := [eapAkaPrime, eapTls, otherMethod]
+def deviceMethods : List String := [n5gcMethod, aun3Method]
+def methods : List String := fiveGAka :: (ueMethods ++ deviceMethods)
+def CommonMemory.methodIs (c : CommonMemory) (k : Knowledge) : Facts :=
+  let one (m : String) := methods.map fun n => (byMethod n, n == m)
+  if k.is actsForN5gc || k.is servesN5gc then one n5gcMethod else if k.is actsForAun3 || k.is servesAun3 then one aun3Method else match c.method with
+    | some 0 => one fiveGAka
+    | some 50 => one eapAkaPrime
+    | some 13 => one eapTls
+    | some 256 => [(byMethod fiveGAka, false)]
+    | some _ => one otherMethod
+    | none => []
+
 /-- What is known, for an access; a fact about the S-NSSAI `slice` counts as one about the common procedure for it. -/
 def CommonMemory.now (c : CommonMemory) (k : Knowledge) (x : Option Access) (slice : Octets := []) : Facts :=
   let ms := c.asked.filterMap fun (y, m) => if x == none || x == some y then some m else none
@@ -242,7 +366,7 @@ def CommonMemory.now (c : CommonMemory) (k : Knowledge) (x : Option Access) (sli
     (during aControlPlaneService, any (·.type == some 0x4f)), (during aFallbackService, any fun m => m.isServiceRequest && let e := m.entire; if e.type == some 0x4f then e.serviceType == 3 else e.serviceType == 4), (authenticatedBefore, authenticated), (securedSince, c.since)]
   ++ (if is newFrom5gAka || is newFromEap || is needsMapped || is needsNative || is forOtherContext then [(bringsNew, true)] else [])
   ++ (match x.bind fun x => k.facts.lookup (connected x.other) with | some b => [(connectedElsewhere, b)] | none => [])
-  ++ (if slice == [] then [] else k.facts.filterMap fun (a, b) => if a.about == slice then some ({ a with about := [] }, b) else none) ++ c.facts ++ k.all ++ usuallyCommon
+  ++ (if slice == [] then [] else k.facts.filterMap fun (a, b) => if a.about == slice then some ({ a with about := [] }, b) else none) ++ c.methodIs k ++ c.facts ++ k.all ++ usuallyCommon ++ [t3247, t3516, t3520].map fun t => (runs t, false)
 
 /-! ## Causes -/
 
@@ -298,6 +422,73 @@ def isNssaaCommand : Act := { verb := "message is NETWORK SLICE-SPECIFIC AUTHENT
 def commandIgnored : Act := { verb := "COMMAND received during a procedure of the UE for which it is ignored" }
 /-- Whatever happens, for what a node does at any time. -/
 def anyTime : Act := { verb := "at any time" }
+
+/-! ### Primary authentication -/
+
+/-- An EAP server starts something, or gets an EAP message; the AMF gets one to transport. -/
+def startsEap : Act := { verb := "is to start something in EAP" }
+def toStart (what : String) : Act := { verb := "starts in EAP the", value := what }
+def serverGets : Act := { verb := "gets as an EAP server the EAP message" }
+def eapReaches : Act := { verb := "gets as the AMF the EAP message to transport to the UE" }
+/-- The AMF sends an AUTHENTICATION REQUEST, RESULT or REJECT, or a SECURITY MODE COMMAND with an EAP-success message; the UE sends an AUTHENTICATION RESPONSE or FAILURE. -/
+def sendsAuthentication : Act := { verb := "sends a message of the primary authentication" }
+def sendsAuthenticationAnswer : Act := { verb := "sends AUTHENTICATION RESPONSE or AUTHENTICATION FAILURE" }
+/-- The UE gets an EAP-success or EAP-failure message in any message. -/
+def getsEapOutcome : Act := { verb := "gets an EAP-success or EAP-failure message" }
+/-- One of the six messages of 5.4.1.3.3 a) comes, T3516 expires, the UE enters 5GMM-DEREGISTERED, 5GMM-NULL or 5GMM-IDLE mode. -/
+def endsChallenge : Act := { verb := "gets what ends the use of the stored RAND" }
+def goesIdle : Act := { verb := "enters 5GMM-IDLE mode with this" }
+/-- The EAP message has this attribute; the last challenge of the server had AT_RESULT_IND; the request that the UE answers had it. -/
+def eapHas (what : String) : Act := { verb := "EAP message has", value := what }
+def resultInd := "AT_RESULT_IND"
+def permanentReq := "AT_PERMANENT_REQ"
+def kdfOne := "AT_KDF of value 1"
+def askedForResult : Act := { verb := "challenge of the EAP server had AT_RESULT_IND" }
+def requestHadResultInd : Act := { verb := "EAP-request to answer had AT_RESULT_IND" }
+/-- What the UE makes of the challenge: it finds nothing wrong, and has the USIM that 5G AKA and EAP-AKA' need; it finds something wrong, or has no USIM for an EAP-request/AKA'-challenge. -/
+def challengeAccepted : Act := { verb := "challenge is accepted" }
+def challengeRefused : Act := { verb := "challenge is refused" }
+/-- Two consecutive challenges failed before this one, which came while T3520 was running. -/
+def thirdInARow : Act := { verb := "challenge is the third consecutive one, and the first two failed" }
+/-- The EAP-request results in the generation of MSK or EMSK: an EAP-request/AKA'-challenge that is accepted, or as `generatesKeys` says. -/
+def yieldsKeys : Act := { verb := "EAP-request results in the generation of MSK or EMSK" }
+def sameRand : Act := { verb := "RAND is the stored one" }
+def holdsRand : Act := { verb := "holds a stored RAND" }
+/-- The UE stopped this timer when it received a failed challenge, and nothing completed the procedure since. -/
+def stoppedBefore (timer : String) : Act := { verb := "stopped at a failed challenge", name := timer }
+/-- An emergency service is started or ongoing; the UE is registered or registering for onboarding services in SNPN. -/
+def inEmergency : Act := { verb := "emergency service started or ongoing" }
+def inOnboarding : Act := { verb := "registered or performing initial registration for onboarding services in SNPN" }
+/-- The identity in the initial NAS message of the UE. -/
+def usedGuti : Act := { verb := "UE used the 5G-GUTI in the initial NAS message" }
+def usedSuci : Act := { verb := "UE used the SUCI in the initial NAS message" }
+/-- The 5GMM cause of an AUTHENTICATION FAILURE; another one came before in this procedure; an IDENTITY RESPONSE has a SUCI. -/
+def failureIs (n : Nat) : Act := { verb := "cause of the AUTHENTICATION FAILURE is", value := causeValue n }
+def failureCauses : List Nat := [20, 21, 26, 71]
+def refusedBefore : Act := { verb := "received an AUTHENTICATION FAILURE before in this procedure" }
+def bringsSuci : Act := { verb := "IDENTITY RESPONSE has a SUCI" }
+/-- What an authentication message gives: deeds read in it. -/
+def givesIn (what : String) : Act := { verb := "gives in the authentication message", value := what }
+def theSelectedKsi := "the ngKSI selected"
+def anotherKsi := "another ngKSI than the initial NAS message"
+def notStoredKsi := "another ngKSI than the one stored"
+def zeroAbba := "an ABBA of 2 octets with the value 0000H"
+def randIe := "the Authentication parameter RAND IE"
+def autnIe := "the Authentication parameter AUTN IE"
+def resStarIe := "the Authentication response parameter IE"
+def storedResStar := "the stored RES*"
+def autsIe := "the Authentication failure parameter IE with AUTS"
+def theHandedEap := "the EAP message to be sent to the UE"
+def snnInput := "the SNN in AT_KDF_INPUT"
+/-- An EAP server sends a message of this name. -/
+def comesToSendEap (what : String) : Act := { verb := "comes to send the EAP message", value := what }
+def akaFailureNotification := "EAP-request/AKA'-notification message that implies failure"
+def eitherIdentity := "EAP-Request/Identity or EAP-Request/AKA'-Identity message"
+def unableToProcess := "EAP-response/AKA'-client-error message with the error code unable to process packet"
+/-- The AMF transports an EAP-failure message in one of the ways of 5.4.1.2.1. -/
+def transportsFailure : Act := { verb := "transports the EAP-failure message in an AUTHENTICATION RESULT, an AUTHENTICATION REJECT or a response of the initial 5GMM procedure" }
+/-- The AMF sends the challenge again with another ngKSI. -/
+def sendsSameChallenge : Act := { verb := "sends the same challenge with another ngKSI" }
 
 /-! ### Faulty messages -/
 
@@ -383,9 +574,13 @@ def Message.anyCause (m : Message) : Nat :=
 /-- The answers that clause 7 asks for: they are said to be omitted once `settles` comes without them. -/
 def answersOfClause7 : List Act :=
   [(0xd6, [43, 47, 81, 95, 96, 97, 98, 100]), (0xcc, [0]), (0xcd, [0]), (0xd4, [0, 96]), (0xca, [43, 96]), (0xd2, [43, 96]), (0xd1, [96]), (0xc3, [96])].flatMap (fun (t, l) => l.map (comesToAnswer (smName t))) ++ [95, 96, 97, 98, 100].map (comesToAnswer mmStatusName) ++ [comesToAnswer dlTransportName 90]
+/-- An AUTHENTICATION FAILURE with its cause, an AUTHENTICATION RESPONSE, RESULT or REJECT with its EAP message. -/
+def answersOfAuthentication : List Act :=
+  [20, 21, 26, 71].map (fun n => telling (comesToSend authenticationFailureName) (causeValue n)) ++ (eapNames.filter (·.1.1 == 2)).map (fun x => telling (comesToSend authenticationResponseName) x.2) ++ [eapSuccess, eapFailure].map (telling (comesToSend authenticationResultName))
+    ++ [telling (comesToSend authenticationRejectName) eapFailure, telling (comesToSend securityCommandName) eapSuccess, telling (comesToSend securityCommandName) nullProtection, telling (comesToSend authenticationRequestName) eapRequest, telling (comesToSend authenticationResponseName) eapResponse, telling (comesToSend authenticationResponseName) unableToProcess]
 def commonExpected : List Act :=
   let r := comesToSend registrationRequestName
-  [r, initial r, mobility r, updating r] ++ (epsCommandName :: commonNames.map (·.2)).map comesToSend ++ answersOfClause7
+  answersOfAuthentication ++ (eapSuccess :: eapFailure :: akaFailureNotification :: eitherIdentity :: (eapNames.filter (·.1.1 == 1)).map (·.2)).map comesToSendEap ++ [r, initial r, mobility r, updating r] ++ (epsCommandName :: commonNames.map (·.2)).map comesToSend ++ answersOfClause7
 
 /-! ## From a course of events to situations -/
 
@@ -397,8 +592,15 @@ def comesAs (x : Option Access) (m : Message) : List Act :=
   match m.commonName with
   | some n =>
     let slice := if m.type == some 0x50 || m.type == some 0x51 || m.type == some 0x52 then m.nssaaSlice else []
-    let one := (comesToSend n).of slice; [one] ++ (match x with | some x => [one.over x] | none => []) ++ if m.type == some 0x5d && m.commonIes.any (·.1 == 0x57) then [comesToSend epsCommandName] else []
+    let one := (comesToSend n).of slice
+    let more := if m.type == some 0x59 then [telling one (causeValue (octetAt m 3))] else if [some 0x56, some 0x57, some 0x58, some 0x5a, some 0x5d].contains m.type then (if m.type == some 0x5d && m.gives.any (· == (commandGives nullProtection, true)) then [telling one nullProtection] else []) ++ match m.eap with | some o => [eapName o, eapKind o, if eapName o == clientError && (eapAttributes o).any (fun (t, v) => t == 22 && octetAt v 0 == 0 && octetAt v 1 == 0) then unableToProcess else ""].filterMap fun e => if e == "" then none else some (telling one e) | none => [] else []
+    [one] ++ more ++ (match x with | some x => [one.over x] | none => []) ++ if m.type == some 0x5d && m.commonIes.any (·.1 == 0x57) then [comesToSend epsCommandName] else []
   | none => if m.type == some 0x41 then (kindsSent {} none m).map fun a => { a with verb := (comesToSend "").verb } else []
+
+/-- What an EAP server sends, when it is awaited. -/
+def eapComesAs (o : Octets) : List Act :=
+  let n := eapName o
+  ([n, eapKind o, if n == akaNotification && (eapAttributes o).any (fun (t, v) => t == 12 && octetAt v 0 < 128) then akaFailureNotification else "", if n == identityOfEap || n == identityOfAka then eitherIdentity else ""].filter (· != "")).map comesToSendEap
 
 /-- The AMF sends another SECURITY MODE COMMAND before it answers the registration. -/
 def secondDuringRegistration : Act := { verb := "initiates the other security mode control as part of the 5GMM common procedures of the ongoing registration procedure" }
@@ -410,13 +612,20 @@ structure Ahead where
   closed : Bool := false
   second : Option Bool := none
 
+/-- What is sent after this cause answers it, not what came before it: a new AUTHENTICATION REQUEST at the UE, an answer of the UE at the AMF, a new EAP message at an EAP server or, for what a message has in it, at the AMF. -/
+def answersLater (cause sent : Act) : Bool :=
+  let answers := [authenticationResponseName, authenticationFailureName].contains sent.name
+  let requests := [authenticationRequestName, authenticationResultName, authenticationRejectName].contains sent.name
+  if cause.verb == "receives" then let t := Message.type cause.about; if t == some 0x56 then answers else (t == some 0x57 || t == some 0x59) && (requests || (sent.name == securityCommandName && sent.value != ""))
+  else (cause.verb == (isGivenEapMessage []).verb || cause.verb == (startsMethod "").verb) && (sent.verb == (comesToSendEap "").verb || ((requests || sent.name == securityCommandName) && sent.value != ""))
+
 def aheadOf (l : List Said) : List (Said × Ahead) :=
   (l.foldr (init := (([] : List (Said × Ahead)), ({} : Ahead))) fun e (done, now) =>
     let (_, _, s, a) := e; let done := (e, now) :: done
     match s with
     | .settled => (done, { closed := true })
-    | .cause => (done, { now with closed := now.closed && a.verb != "receives" && a.verb != "is told" })
-    | .deed => if a.verb != "sends" then (done, now) else
+    | .cause => (done, { now with sent := now.sent.filter fun b => !answersLater a b, closed := now.closed && a.verb != "receives" && a.verb != "is told" && a.verb != (isGivenEapMessage []).verb && a.verb != (startsMethod "").verb })
+    | .deed => if a.verb == (sendsEap []).verb then (done, { now with sent := eapComesAs a.about ++ now.sent }) else if a.verb != "sends" then (done, now) else
       let t := Message.type a.about
       (done, { now with sent := (comesAs a.access a.about).foldl (fun l b => if b ∈ l then l else b :: l) now.sent, second := if t == some 0x5d then some true else if t == some 0x42 || t == some 0x44 then some false else now.second })
     | _ => (done, now)).1
@@ -470,9 +679,11 @@ def CommonPiece.deedsOf (p : CommonPiece) (awaited : List Act) (x : Option Acces
       | none => some { a with about := [] }
       | some y => if x.any (· != y) then some (comesElsewhere a.name) else none
   let missing := if p.ahead.closed then (awaited.filter fun a => !ahead.contains a && (slice != [] || !isSliced a)) ++ (if ahead.contains (comesElsewhere securityCommandName) then [] else [comesElsewhere securityCommandName]) else []
+  let failure := own.any (fun (_, d, v) => v && d == performs eapInResponse) || [authenticationResultName, authenticationRejectName].any fun n => ahead.contains (telling (comesToSend n) eapFailure)
   let answered := ahead.contains (comesToSend securityCompleteName) || ahead.contains (comesToSend securityRejectName)
   own ++ either passesEapOn (tellsUpper eapAndSlice) providesToServer ++ either treatsOrIgnores triesToTreat (ignores theMessage) ++ headers ++ ahead.map (p.number, ·, true) ++ missing.map (p.number, ·, false)
     ++ (if answered then [(p.number, processesCommand, true)] else if p.ahead.closed || own.any fun (_, d, v) => v && d == ignores theMessage then [(p.number, processesCommand, false)] else [])
+    ++ (if failure then [(p.number, transportsFailure, true)] else if p.ahead.closed then [(p.number, transportsFailure, false)] else [])
     ++ match p.ahead.second with | some b => [(p.number, secondDuringRegistration, b)] | none => if p.ahead.closed then [(p.number, secondDuringRegistration, false)] else []
 
 /-- What a message of these procedures contains, compared with what is known. -/
@@ -494,7 +705,7 @@ def contentOfCommon (k : Knowledge) (c : CommonMemory) (x : Access) (m : Message
 /-- One of several, for facts: this one is so, the others are not. -/
 def oneOf {α : Type} [BEq α] (f : α → Act) (l : List α) (x : α) : Facts := l.map fun y => (f y, y == x)
 def procedureNames : List String := commonProcedures.map (·.2.1)
-def requestOf (kind : String) : String := if kind == securityModeControl then securityCommandName else if kind == identificationProcedure then identityRequestName else nssaaCommandName
+def requestOf (kind : String) : String := if kind == securityModeControl then securityCommandName else if kind == identificationProcedure then identityRequestName else if kind == primaryAuthentication then authenticationRequestName else nssaaCommandName
 
 /-- What a message received while a common procedure is under way says of the collision. -/
 def factsOfCollision (r : Running) (pending : Option Message) (m : Message) : Facts :=
@@ -503,6 +714,47 @@ def factsOfCollision (r : Running) (pending : Option Message) (m : Message) : Fa
     (otherMessageOfUe, !isInitial t)].map (fun (s, b) => (collidesWith s, b))
   ++ (if t == some 0x45 then [(forSameAccess, m.accesses.contains r.access)] else []) ++ [(wantsRelease, isInitial t && t != some 0x45 && releaseAsked m), (givesUnavailability, t == some 0x41 && m.unavailable), (givesItsStart, t == some 0x41 && m.unavailableLater),
     (anyRegistrationPending, pending.any (·.type == some 0x41)), (registrationPending, pending.any fun (p : Message) => p.type == some 0x41 && (octetAt p 3 % 8 == 1 || octetAt p 3 % 8 == 4)), (differsFromPrevious, pending.any fun p => p.entire != m.entire)]
+
+/-- What an EAP message says; `none`: there is none. -/
+def factsOfEap (o : Option Octets) : Facts := match o with
+  | none => eapKinds.map fun e => (eapIs e, false)
+  | some o => oneOf eapIs eapKinds (eapKind o) ++ oneOf eapIs (eapNames.map (·.2)) (eapName o) ++ let l := eapAttributes o; [(eapHas resultInd, l.any (·.1 == 135)), (eapHas permanentReq, l.any (·.1 == 10))] ++ if l.any (·.1 == 24) then [(eapHas kdfOne, l.any fun (t, v) => t == 24 && octetAt v 0 == 0 && octetAt v 1 == 1)] else []
+/-- What is known in a primary authentication beside the rest. `f`: the rest. -/
+def CommonMemory.factsOfAuthentication (c : CommonMemory) (f : Facts) (x : Option Access) : Facts :=
+  let is (a : Act) : Bool := f.lookup a == some true
+  let initial : Option Message := match x with | some x => c.asked.lookup x | none => c.asked.head?.map fun (_, m) => m
+  let identity := initial.map fun (m : Message) => if m.isServiceRequest then 4 else octetAt m.entire.identity 0 % 8
+  [(inEmergency, is hasEmergency || is establishingEmergency || is emergencyOngoing || is (during emergencyRegistration) || is (during aFallbackService) || (is (during anUpdate) && is updateForFallback)), (inOnboarding, is registeredForOnboarding || is registeringForOnboarding), (refusedBefore, decide (c.refusals ≥ 1)), (holdsRand, c.rand.isSome)]
+  ++ requestTimers.map (fun t => (stoppedBefore t, c.stopped.contains t)) ++ (match identity with | some n => [(usedGuti, n == 2 || n == 4), (usedSuci, n == 1)] | none => []) ++ (match x with | some x => Access.all.map fun y => (over y, y == x) | none => [])
+/-- What a message of the primary authentication says to the node that receives it, compared with what it knows. -/
+def factsOfReceived (network : Bool) (k : Knowledge) (c : CommonMemory) (x : Option Access) (m : Message) : Facts :=
+  let t := m.type
+  if t == some 0x5c then let f := c.now k x; (bringsSuci, octetAt m 5 % 8 == 1) :: c.factsOfAuthentication f x else
+  if !([some 0x56, some 0x57, some 0x58, some 0x59, some 0x5a].contains t) then [] else
+  let eap := m.eap; let c' := if t == some 0x56 then c.challenged network m else if t == some 0x58 && eap.isNone then { c with method := some 0 } else c
+  let f := c'.methodIs k ++ factsOfEap eap ++ c.now k x; let is (a : Act) : Bool := f.lookup a == some true
+  let more := if t == some 0x59 then failureCauses.map fun n => (failureIs n, octetAt m 3 == n) else if t != some 0x56 then [] else
+    let wrong := challengeFaults.any (is <| finds ·); let without := f.lookup hasUsim == some false; let challenge := is (eapIs akaChallenge) && is (byMethod eapAkaPrime)
+    let judged := if is hidesItsFindings && !wrong && !without then [] else [(challengeAccepted, !wrong && !(without && (is (byMethod fiveGAka) || challenge))), (challengeRefused, wrong || (without && challenge))]
+    (sameRand, c'.repeated) :: judged ++ [(thirdInARow, c.waiting && c.failures ≥ 2)]
+  let yields := (yieldsKeys, is generatesKeys || more.contains (challengeAccepted, true) && is (eapIs akaChallenge) && is (byMethod eapAkaPrime))
+  yields :: more ++ c'.methodIs k ++ factsOfEap eap ++ (if eap.isSome then [(byMethod fiveGAka, false)] else []) ++ c.factsOfAuthentication f x
+/-- What the messages of the primary authentication give, compared with what is known: those of the AMF, those of the UE. -/
+def contentOfAuthentication (k : Knowledge) (c : CommonMemory) (x : Access) (m : Message) : List (Act × Bool) :=
+  let t := m.type; let ies := m.commonIes; let has (i : Nat) := ies.any (·.1 == i)
+  let eap := match m.eap with | some o => eapKinds.map (fun e => (givesEap e, eapKind o == e)) ++ [(givesIn resultInd, (eapAttributes o).any (·.1 == 135))] | none => eapKinds.map fun e => (givesEap e, false)
+  match t with
+  | some 0x57 => eap ++ [(givesIn resStarIe, has 0x2d)] ++ if c.repeated then [(givesIn storedResStar, c.resStar.isSome && ies.lookup 0x2d == c.resStar)] else []
+  | some 0x59 => [(givesIn autsIe, has 0x30)]
+  | _ =>
+    let ksi := octetAt m (if t == some 0x5d then 4 else 3) % 16
+    let initial : List Nat := match c.asked.lookup x with | some a => let n := (if a.type == some 0x4c then octetAt a 3 % 16 else octetAt a 3 / 16) % 8; if n = 7 then [] else [n] | none => []
+    let stored : List Octets := k.facts.filterMap fun (a, b) => if b && a.name == (nativeKsiIs 0).name then some a.about else none
+    eap ++ (match m.eap, c.handed with | some o, some h => [(givesIn theHandedEap, o == h)] | _, _ => [])
+    ++ (if m.eap.isSome && t != some 0x58 then match c.selected with | some n => [(givesIn theSelectedKsi, ksi == n)] | none => [] else [])
+    ++ (if t != some 0x56 then [] else [(givesIn zeroAbba, (m.drop 4).take 3 == [2, 0, 0]), (givesIn randIe, has 0x21), (givesIn autnIe, has 0x20)] ++ (if c.selected.isNone then initial.map fun n => (givesIn anotherKsi, ksi != n) else [])
+        ++ (if m.eap.isNone then stored.map fun o => (givesIn notStoredKsi, ksi != octetAt o 0) else []))
+    ++ if t == some 0x5a || t == some 0x5d then [(givesIn abbaIe, has 0x38), (givesIn aun3KeyIe, has 0x55)] else []
 
 /-- The situations of a piece for the cause `c`: what is known, the access, the S-NSSAI, and deeds that are read in the message. -/
 def CommonPiece.happening (c : Act) (p : CommonPiece) : List (Facts × Option Access × Octets × List (Nat × Act × Bool)) :=
@@ -525,11 +777,14 @@ def CommonPiece.happening (c : Act) (p : CommonPiece) : List (Facts × Option Ac
   if c == reasonToSecure then if a.verb == reasonToSecure.verb then as (oneOf reasonIs [changeOfAlgorithms, changeOfUplinkCount, provisionOfEps] a.name) x [] else []
   else if c == initiation then if a.verb == (isToInitiate "").verb then as (oneOf toInitiate procedureNames a.name) x a.about else []
   else if c == eapGiven then if a.verb == (isGivenEap "").verb then as (oneOf eapIs eapKinds a.name) x a.about else []
-  else if c == getsCommonAnswer then if network && [some 0x5e, some 0x5f, some 0x5c, some 0x51].contains t then as (oneOf messageIs [securityCompleteName, securityRejectName, identityResponseName, nssaaCompleteName] (m.commonName.getD "")) x slice else []
+  else if c == getsCommonAnswer then if network && [some 0x5e, some 0x5f, some 0x5c, some 0x51, some 0x57, some 0x59].contains t then as (oneOf messageIs [securityCompleteName, securityRejectName, identityResponseName, nssaaCompleteName, authenticationResponseName, authenticationFailureName] (m.commonName.getD "")) x slice else []
   else if c.verb == (gets "").verb then match m.commonName with
     | some n => if c != gets n then [] else
       let held : Option Message := if t == some 0x5e then m.commonIes.lookup 0x71 else none
-      as ((if t == some 0x5d then m.gives else if t == some 0x5b then [(asksSuci, m.asksIdentity == 1)] else []) ++ (if t != some 0x5e then [] else requestNames.map (fun (u, n) => (containerHolds n, held.any (·.type == some u))) ++ [(containedS1, held.any (·.s1Mode == some true))])) x slice
+      let again := if t != some 0x59 || !network then [] else match p.deeds.find? fun d => d.done && d.act.verb == "sends" && Message.type d.act.about == some 0x56 with
+        | some d => let n : Message := d.act.about; [(d.number, sendsSameChallenge, memory.running.any fun r => r.kind == primaryAuthentication && (Message.commonIes r.message) == n.commonIes && octetAt r.message 3 != octetAt n 3)]
+        | none => if p.ahead.closed then [(p.number, sendsSameChallenge, false)] else []
+      (fun l => l.map fun (f, x, s, d) => (factsOfReceived network k memory x m ++ f, x, s, again ++ d)) <| as ((if t == some 0x5d then m.gives else if t == some 0x5b then [(asksSuci, m.asksIdentity == 1)] else []) ++ (if t != some 0x5e then [] else requestNames.map (fun (u, n) => (containerHolds n, held.any (·.type == some u))) ++ [(containedS1, held.any (·.s1Mode == some true))])) x slice
     | none => []
   else if c == getsNssaa then if (!network && (t == some 0x50 || t == some 0x52)) || (network && t == some 0x51) then as (oneOf messageIs [nssaaCommandName, nssaaCompleteName, nssaaResultName] (m.commonName.getD "") ++ [(commandIgnored, t == some 0x50 && ignored)]) x slice else []
   else if c == getsKnownRegistration then if network && t == some 0x41 && k.is hasIndicatedContext then as (match m.entire.s1Mode with | some b => [(ueS1Mode, b)] | none => []) x [] else []
@@ -544,10 +799,10 @@ def CommonPiece.happening (c : Act) (p : CommonPiece) : List (Facts × Option Ac
   else if c == losesCommon then if network && a == lowerLayerFailure then memory.running.flatMap fun r => as (oneOf ongoing procedureNames r.kind) (some r.access) r.slice else []
   else if c == handoverEnds then if !network || !(a == handoverCompleted || a == handoverFailed) then [] else memory.running.flatMap fun r => as ((handoverSucceeded, a == handoverCompleted) :: oneOf ongoing procedureNames r.kind) (some r.access) r.slice
   else if c == guardExpires then if !network || a.verb != (expires "").verb then [] else
-    (memory.running.filter fun r => r.timer == a.name && (a.about == [] || r.slice == a.about) && (x == none || x == some r.access)).flatMap fun r => [((fifthExpiry, decide (r.expiries ≥ 4)) :: (failedBefore, false) :: oneOf guards [t3522, t3555, t3565, t3560, t3570, t3575] a.name ++ memory.now k (some r.access) r.slice, some r.access, r.slice,
+    (memory.running.filter fun r => r.timer == a.name && (a.about == [] || r.slice == a.about) && (x == none || x == some r.access)).flatMap fun r => [((fifthExpiry, decide (r.expiries ≥ 4)) :: (failedBefore, false) :: oneOf ongoing procedureNames r.kind ++ oneOf guards [t3522, t3555, t3565, t3560, t3570, t3575] a.name ++ memory.now k (some r.access) r.slice, some r.access, r.slice,
       match p.deeds.find? fun d => d.done && d.act.verb == "sends" && d.act.about == r.message with | some d => [(d.number, sendsAgain (requestOf r.kind), true)] | none => [])]
   else if c == answerLost then
-    let kind := if a == securityAnswerLost then securityModeControl else if a == identityAnswerLost then identificationProcedure else if a == nssaaAnswerLost then nssaaProcedure else ""
+    let kind := if a == securityAnswerLost then securityModeControl else if a == identityAnswerLost then identificationProcedure else if a == nssaaAnswerLost then nssaaProcedure else if a == authenticationAnswerLost then primaryAuthentication else ""
     if network || kind == "" then [] else match memory.running.find? (·.kind == kind) with
       | some r => as (oneOf ongoing procedureNames kind ++ [(triggeredBy aRegistration, r.trigger.any (·.type == some 0x41)), (triggeredBy aService, r.trigger.any (·.isServiceRequest))]) (some r.access) r.slice
       | none => as (oneOf ongoing procedureNames kind) none []
@@ -564,14 +819,36 @@ def CommonPiece.happening (c : Act) (p : CommonPiece) : List (Facts × Option Ac
       let same := match id with | some n => p.ahead.sent.contains (givesReceivedSession.of [n.toUInt8]) | none => false
       let chosen := match p.deeds.find? fun d => d.act == ignores theMessage || (d.done && d.act == triesToTreat) with | some d => [(choseToIgnore, d.done && d.act == ignores theMessage)] | none => []
       some (faults ++ f ++ chosen ++ now, x, [], if same then [(p.number, givesReceivedSession, true)] else if p.ahead.closed then [(p.number, givesReceivedSession, false)] else [])
-  else if c == sendsCommonRequest then sent [0x5d, 0x5b, 0x50] fun d x m => if d.memory.running.any fun r => r.access == x && r.message == m then none else some (oneOf messageIs [securityCommandName, identityRequestName, nssaaCommandName] (m.commonName.getD ""))
+  else if c == sendsCommonRequest then sent [0x5d, 0x5b, 0x50, 0x56] fun d x m => if d.memory.running.any fun r => r.access == x && r.message == m then none else some (oneOf messageIs [securityCommandName, identityRequestName, nssaaCommandName, authenticationRequestName] (m.commonName.getD ""))
   else if c == sendsNssaa then sent [0x50, 0x51, 0x52] fun _ _ m => some (oneOf messageIs [nssaaCommandName, nssaaCompleteName, nssaaResultName] (m.commonName.getD ""))
   else if c == sendsAfterSecurity then sent [] fun d _ m => if m.type == some 0x5f then some [(securityWasCompleted, false)] else d.memory.secured.map fun b => [(securityWasCompleted, b)]
   else if c.verb == (sendsKind "").verb then match commonNames.find? fun (_, n) => c == sendsKind n with
     | some (t, _) => sent [t] fun d x m => if t == 0x5d then if d.memory.running.any fun r => r.access == x && r.message == m then none else some m.gives else if t == 0x5e then some (lastCommand d.memory x) else if t == 0x5c then
         some (match d.memory.running.find? (·.kind == identificationProcedure) with | some r => [(asksSuci, r.message.asksIdentity == 1)] | none => []) else some []
     | none => []
-  else if a == c then as [] x a.about else []
+  else if c == startsEap then if a.verb != (startsMethod "").verb then [] else
+    let snn := k.facts.findSome? fun (b, v) => if v && b.name == (snnIs []).name then some b.about else none
+    let content := match p.deeds.find? fun d => d.done && d.act.verb == (sendsEap []).verb with
+      | some d => let l := eapAttributes d.act.about; (d.number, givesIn resultInd, l.any (·.1 == 135)) :: match snn with | some s => [(d.number, givesIn snnInput, l.any fun (t, v) => t == 23 && (v.drop 2).take (octetAt v 0 * 256 + octetAt v 1) == s)] | none => []
+      | none => []
+    [(oneOf toStart [eapAkaPrime, eapIdentification] a.name ++ memory.now k none, none, [], content)]
+  else if c == serverGets then if network || k.is isUe || a.verb != (isGivenEapMessage []).verb then [] else [(factsOfEap (some a.about) ++ (askedForResult, memory.indicated) :: memory.now k none, none, [], [])]
+  else if c == eapReaches then if !network || a.verb != (isGivenEapMessage []).verb then [] else let f := memory.now k x; [(factsOfEap (some a.about) ++ memory.factsOfAuthentication f x ++ f, x, [], [])]
+  else if c == sendsAuthentication || c == sendsAuthenticationAnswer then if network != (c == sendsAuthentication) then [] else
+    match p.deeds.find? fun d => d.done && d.act.verb == "sends" && let m : Message := d.act.about; if network then [some 0x56, some 0x5a, some 0x58].contains m.type || (m.type == some 0x5d && (m.eap.map eapKind) == some eapSuccess) else m.type == some 0x57 || m.type == some 0x59 with
+    | some d =>
+      let x := d.act.access.getD .gpp; let m : Message := d.act.about; let c := if network then { d.memory with method := methodOf m.eap d.memory.method } else d.memory; let f := c.now d.known (some x)
+      let asked := match c.running.find? (·.kind == primaryAuthentication) with | some r => ((Message.eap r.message).map factsOfEap).getD [] | none => []
+      [(oneOf messageIs [authenticationRequestName, authenticationResultName, authenticationRejectName, securityCommandName, authenticationResponseName, authenticationFailureName] (m.commonName.getD "") ++ (if m.type == some 0x59 then failureCauses.map fun n => (failureIs n, octetAt m 3 == n) else [])
+        ++ factsOfEap m.eap ++ (requestHadResultInd, asked.any (· == (eapHas resultInd, true))) :: (sameRand, c.repeated) :: c.factsOfAuthentication f (some x) ++ f, some x, [], (contentOfAuthentication d.known c x m).map fun (e, b) => (d.number, e, b))]
+    | none => []
+  else if c == getsEapOutcome then if network || a.verb != "receives" then [] else match m.eap with
+    | some o => if octetAt o 0 != 3 && octetAt o 0 != 4 then [] else let f := memory.now k x; [((commandGives aun3KeyIe, m.commonIes.any (·.1 == 0x55)) :: factsOfEap (some o) ++ memory.factsOfAuthentication f x ++ f, x, [], [])]
+    | none => []
+  else if c == endsChallenge then
+    let idle := [lowerLayerFailure, n1Released, becomesIdle].contains a
+    if network || !(idle || a == expires t3516 || [some 0x5d, some 0x4d, some 0x44, some 0x42, some 0x58, some 0x4e].contains t || p.deeds.any fun d => d.done && d.act.verb == (enters "").verb && (isSubstate d.act.value || d.act.value == deregistered || d.act.value == nullState)) then [] else as [(goesIdle, idle), (holdsRand, memory.rand.isSome)] x []
+  else if a == c then let f := memory.now k x a.about; [(memory.factsOfAuthentication f x ++ f, x, a.about, [])] else []
 
 /-- The watches of the rules of these procedures: one situation for each deed after the cause that is one of `about`, whatever its access; `[]` stands for all deeds. -/
 def commonAbout (about : List Act) (side : Act) (c : Act) (es : List Event) : List (Nat × Step c) :=
@@ -581,6 +858,9 @@ def commonAbout (about : List Act) (side : Act) (c : Act) (es : List Event) : Li
 def commonSteps := commonAbout []
 /-- The same at the UE and at the network. -/
 def commonOnBoth (l : List Act) (c : Act) (es : List Event) : List (Nat × Step c) := commonAbout l isUe c es ++ commonAbout l isNetwork c es
+/-- The same at the EAP servers; at every node. -/
+def onServers (l : List Act) (c : Act) (es : List Event) : List (Nat × Step c) := commonAbout l isAusf c es ++ commonAbout l isAaaServer c es
+def onAllNodes (l : List Act) (c : Act) (es : List Event) : List (Nat × Step c) := commonOnBoth l c es ++ onServers l c es
 
 /-- The situation is none of these cases: in each of them, something that has to be so is known not to be, or the contrary. -/
 abbrev Step.outside {c : Act} {p : Part} (x : Step c p) (cases : List (List Act × List Act)) : Prop := ∀ r ∈ cases, (∃ a ∈ r.1, x.isNot a) ∨ ∃ a ∈ r.2, x.is a

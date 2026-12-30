@@ -15,7 +15,7 @@ def schedule : Ie := group "UE Differentiation Information" [group "Scheduled Co
 /-- The QoS parameters of a Non-GBR QoS flow, with a budget of 300 ms. -/
 def nonGbrQos : Ie := group flowQos [group "Dynamic 5QI" [group "Dynamic 5QI Descriptor" [num "Priority Level" 5, num "Packet Delay Budget" 600, group "Packet Error Rate" [num "Scalar" 1, num "Exponent" 3], num "Extended Packet Delay Budget" 30000]],
   group "Allocation and Retention Priority" [num "Priority Level" 8, word "Pre-emption Capability" "shall not trigger pre-emption", word "Pre-emption Vulnerability" "pre-emptable"], word "Reflective QoS Attribute" "subject to"]
-def securedSession : List Ie := [group "Security Indication" [word "Integrity Protection Indication" "required", word "Confidentiality Protection Indication" "preferred", word "Maximum Integrity Protected Data Rate Uplink" "64kbps"], list "QoS Flow Setup Request List" [[num "QoS Flow Identifier" 1, nonGbrQos]]]
+def securedSession : List Ie := [num "UL NG-U UP TNL Information" 100, word "PDU Session Type" "ipv4", group "Security Indication" [word "Integrity Protection Indication" "required", word "Confidentiality Protection Indication" "preferred", word "Maximum Integrity Protected Data Rate Uplink" "64kbps"], list "QoS Flow Setup Request List" [[num "QoS Flow Identifier" 1, nonGbrQos]]]
 def gnbId : Ie := bits "gNB ID" "1010000000000000000001"
 def cgi (last : String) : Ie := group "NG-RAN CGI" [group "NR" [group "NR CGI" [num "PLMN Identity" 20895, bits "NR Cell Identity" ("10100000000000000000010000000000000" ++ last)]]]
 def sourceToTarget : String := "Source to Target Transparent Container"
@@ -34,7 +34,7 @@ def elementScenario : List Event := inOrder (
   [toRan contextSetup.request [num "GUAMI" 3, list "PDU Session Resource Setup Request List" [sessionItem 5 setup.transfer securedSession [slice1]], num "Allowed NSSAI" 1, algorithms 224, raw "Security Key" (List.replicate 32 1), restrictions, schedule, num "NR UE Sidelink Aggregate Maximum Bit Rate" 1000]
     [("NPN Mobility Information", .reject), ("RAT Restriction Information", .reject)]] ++
   ran [.understands "Pre-emption Vulnerability" "the QoS flow may be pre-empted by other QoS flows, for its entire duration unless modified" true (some 5) (some 1), .considersError "NR UE Sidelink Aggregate Maximum Bit Rate" false, .holds (algorithms 224),
-    .usesNot "Packet Delay Budget" "resource allocation" (some 5) (some 1), .prefers "Priority Level" 5 8, .interprets "Associated Session ID" false] ++
+    .usesNot "Packet Delay Budget" "resource allocation" (some 5) (some 1), .prefers "Priority Level" 5 8, .interprets "Associated Session ID" false, .interprets "Transport Layer Address" false] ++
   [toAmf contextSetup.response []] ++
   ran [.means sourceToTarget "it carries the Source NG-RAN Node to Target NG-RAN Node Transparent Container IE"] ++
   [toAmf handoverRequired [word "Handover Type" "Intra5GS", word "Cause" "Handover desirable for radio reasons", num "Target ID" 2, container],

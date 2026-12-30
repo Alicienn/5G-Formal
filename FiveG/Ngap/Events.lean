@@ -491,6 +491,15 @@ def nasCapabilities (ie : Ie) : Act := { what := "NAS security capabilities", ie
 /-- NG-RAN node: it considers the value received in this IE as a logical error, or does not. -/
 def considersError (ie : String) (b : Bool := true) : Act := { what := "considers a logical error", detail := ie, yes := b }
 
+/-! ### The elements of 9.3.2 to 9.3.6
+
+Added with these clauses: two acts that say what a message cannot show. -/
+
+/-- AMF: the 5G-TMSI that it has allocated to the UE, which the UE has now; a number, its 32 bits. -/
+def hasTmsi (tmsi : Nat) : Act := { what := "has the 5G-TMSI", numbers := [tmsi] }
+/-- Target NG-RAN node, before the HANDOVER REQUEST ACKNOWLEDGE: for this PDU session, its endpoint `dl` of an additional NG-U transport bearer is the one that goes with the additional endpoint `ul` of the UPF that the HANDOVER REQUEST gave. One act for each pair. -/
+def answersEndpoint (session dl ul : Nat) : Act := { what := "answers the endpoint", session := some session, detail := toString dl, numbers := [dl, ul] }
+
 /-! ### Errors in a message (10) -/
 
 /-- The node finds this error, one of `findings`, in the last message that it received. `id`: the IE ID of the IE that it is about, 0 if none. `criticality`: the one received for what is not comprehended, an IE or the Procedure Code; the one specified for an IE that is missing. Several errors: one act for each. -/

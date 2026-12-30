@@ -1,0 +1,2383 @@
+{
+ "4.1": {
+  "text": "5a8ad2f282d4afb9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.controlPlaneIsServiceBased": {
+    "digest": "a1bd7ed4661fbc87d18e",
+    "match": true,
+    "observable": true,
+    "why": "Control plane NFs shall be based on the service based architecture."
+   },
+   "FiveG.Sbi.nfMayOfferSeveralServices": {
+    "digest": "b27b70f50e776ffe27af",
+    "match": true,
+    "observable": true,
+    "why": "Network Functions may offer different NF services."
+   },
+   "FiveG.Sbi.serviceMayHaveSeveralOperations": {
+    "digest": "272aafd7697dd4df1570",
+    "match": true,
+    "observable": true,
+    "why": "A NF service may support one or more service operations."
+   },
+   "FiveG.Sbi.servicesAreIndependent": {
+    "digest": "7c3f4cf4bbdeca45dcb5",
+    "match": true,
+    "observable": false,
+    "why": "Each NF service shall be self-contained, acted upon and managed independently; an architectural property no capture can show."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.1": {
+  "text": "0b2307b2f0b9318e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.configurationChoosesTheWay": {
+    "digest": "f3f91f1af0b16b60b2fa",
+    "match": true,
+    "observable": true,
+    "why": "Whether a NF uses direct or indirect communication is based on its configuration."
+   },
+   "FiveG.Sbi.requiredFeaturesAreSupported": {
+    "digest": "d51634a5d50b80247376",
+    "match": true,
+    "observable": true,
+    "why": "The SBA shall support the NF Service Framework mechanisms (registration, discovery, authorization, inter-service communication), here required of NFs."
+   }
+  },
+  "missing": [
+   "No item allows NF service consumers and producers to communicate either directly or indirectly via an SCP."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.2": {
+  "text": "bc079921620397ec",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.advertisedUriMayBeUsed": {
+    "digest": "5f3a0b2a4c3ce86f0701",
+    "match": true,
+    "observable": true,
+    "why": "The producer may use received advertisement URIs to discover the consumer's services, based on operator policy."
+   },
+   "FiveG.Sbi.advertisementHasItsConditions": {
+    "digest": "dc44ca9b8630212c3f41",
+    "match": true,
+    "observable": true,
+    "why": "Advertisement URIs are only given in PUT/POST/PATCH requests, under operator policy and when the consumer expects the producer to consume its services; the clause excludes other cases."
+   },
+   "FiveG.Sbi.advertisementIsInTheBody": {
+    "digest": "20cc4ff3c1f84200accb",
+    "match": true,
+    "observable": true,
+    "why": "When applicable the advertisement URIs shall be carried in the message body, and they identify nfInstance resources in the NRF."
+   },
+   "FiveG.Sbi.advertisementMayBeGiven": {
+    "digest": "f68a5c7473ffbd506803",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may provide advertisement URIs in PUT/POST/PATCH requests under operator policy when it expects the producer to consume its services."
+   }
+  },
+  "missing": [
+   "The producer may use advertisement URIs only based on operator policy, and no item objects when it uses them against operator policy."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.1": {
+  "text": "5a9f67439cd04dcc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.http2IsUsed": {
+    "digest": "8c9ac3031eb6cdc3efae",
+    "match": true,
+    "observable": true,
+    "why": "Service based interfaces use HTTP/2."
+   },
+   "FiveG.Sbi.requiredFeaturesAreSupported": {
+    "digest": "d51634a5d50b80247376",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 6; for 5.1 it requires NFs to support TLS and JSON."
+   },
+   "FiveG.Sbi.tlsProtectsThePlmn": {
+    "digest": "bb7d4835e0b15c4c004d",
+    "match": true,
+    "observable": true,
+    "why": "TLS shall be used within a PLMN if network security is not provided by other means."
+   }
+  },
+  "missing": [
+   "All 3GPP NFs, SCP and SEPP included, shall support TLS, while the items require TLS support of NFs only."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1": {
+  "text": "c4ecb87f6b7bcd04",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.http2IsUsed": {
+    "digest": "8c9ac3031eb6cdc3efae",
+    "match": true,
+    "observable": true,
+    "why": "HTTP/2 shall be used in service based interfaces."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.1": {
+  "text": "beb2948a4f05d1d7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.mandatoryHeadersAreProcessed": {
+    "digest": "db2a1d636ceac50247b6",
+    "match": true,
+    "observable": true,
+    "why": "NFs shall support processing the mandatory HTTP standard headers (and mandatory custom headers)."
+   },
+   "FiveG.Sbi.otherHeadersMayBeProcessed": {
+    "digest": "d93646008db08c4af3a9",
+    "match": true,
+    "observable": true,
+    "why": "Other HTTP headers may be supported by an NF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2.2": {
+  "text": "d8fe3705a1bc6b46",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.ageIsForCachedResponses": {
+    "digest": "6fba73d2f0833b313e84",
+    "match": true,
+    "observable": true,
+    "why": "Age is only for responses returned from a cache (or relayed with it), as the table ties it to cached responses."
+   },
+   "FiveG.Sbi.cacheDirectivesAreSupported": {
+    "digest": "ba0ae47818e02c36ff56",
+    "match": true,
+    "observable": true,
+    "why": "The cache directives no-cache, no-store, max-age and must-revalidate shall be supported."
+   },
+   "FiveG.Sbi.mandatoryHeadersAreProcessed": {
+    "digest": "db2a1d636ceac50247b6",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 21: mandatory headers shall be supported."
+   },
+   "FiveG.Sbi.recommendedStandardHeadersAreThere": {
+    "digest": "f938e32eaa5efc420c13",
+    "match": true,
+    "observable": true,
+    "why": "User-Agent should be in every request and Server should be inserted by the originator of an error response."
+   },
+   "FiveG.Sbi.relaysInsertVia": {
+    "digest": "c6924b8403a1a591329d",
+    "match": true,
+    "observable": true,
+    "why": "HTTP proxies shall insert Via, and SCPs and SEPPs shall insert it when relaying requests and error responses."
+   },
+   "FiveG.Sbi.requiredStandardHeadersAreThere": {
+    "digest": "ce53549dce265ce47088",
+    "match": true,
+    "observable": true,
+    "why": "User-Agent in indirect requests with selection at the SCP, Authorization with OAuth tokens, Content-Type with content and WWW-Authenticate on 401 shall be present."
+   },
+   "FiveG.Sbi.scpForwardsUserAgent": {
+    "digest": "4dcb2f42e18b33d31342",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall forward the User-Agent header received in the incoming request."
+   },
+   "FiveG.Sbi.serverHasTheFormat": {
+    "digest": "283933f456b01851edea",
+    "match": true,
+    "observable": true,
+    "why": "The Server header should have the form SCP-<FQDN>, SEPP-<FQDN> or <NFType>-<NF Instance ID>."
+   },
+   "FiveG.Sbi.serverNamesAKnownType": {
+    "digest": "813023e3477832c34b69",
+    "match": true,
+    "observable": true,
+    "why": "The NF type in the Server header shall be one of the enumerated NF types."
+   },
+   "FiveG.Sbi.standardHeadersMayBeUsed": {
+    "digest": "a1205ce3f1574c66e52c",
+    "match": true,
+    "observable": true,
+    "why": "The standard headers the table says may be used, in the messages it names."
+   },
+   "FiveG.Sbi.userAgentStartsWithTheType": {
+    "digest": "6ed60034d7dc583daf9e",
+    "match": true,
+    "observable": true,
+    "why": "The User-Agent content should start with the NF type or SCP, followed by a hyphen."
+   },
+   "FiveG.Sbi.userAgentTellsTheType": {
+    "digest": "2dd6878eba37db18394d",
+    "match": true,
+    "observable": true,
+    "why": "User-Agent shall identify the NF type (a valid enumerated type) of the client, or the SCP for SCP-originated requests."
+   },
+   "FiveG.Sbi.viaNamesTheRelay": {
+    "digest": "9830bf898c36db57512a",
+    "match": true,
+    "observable": true,
+    "why": "Via inserted by an SCP or SEPP should read HTTP/2.0 or 2.0 followed by SCP-<FQDN> or SEPP-<FQDN>."
+   }
+  },
+  "missing": [
+   "The Allow header shall be used to indicate the methods supported by the target resource, and no item requires it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.1": {
+  "text": "8abc2ab6dfa3133c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customValuesHaveNoOuterSpace": {
+    "digest": "9044c1776b1fc076a18f",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values shall not start or end with white space."
+   },
+   "FiveG.Sbi.definedNamesAreWellFormed": {
+    "digest": "78d18e07c31ffab677ab",
+    "match": true,
+    "observable": false,
+    "why": "Header names shall be prefixed 3gpp-Sbi- and ABNF rule names start with a letter followed by letters, digits or hyphens."
+   },
+   "FiveG.Sbi.percentEncodingIsForOthers": {
+    "digest": "836707958bcbc754c1fe",
+    "match": true,
+    "observable": true,
+    "why": "Percent encoding shall not be used for characters in the token or tchar set (the literal % excepted)."
+   },
+   "FiveG.Sbi.ruleNamesHaveTheUsualForm": {
+    "digest": "2aad4b53db43a4c9a951",
+    "match": true,
+    "observable": false,
+    "why": "SBI custom header rule names should start with Sbi- and end with -Header."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.1": {
+  "text": "509149e22b6b05f3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.configuredNetworkIsSaid": {
+    "digest": "46f73b337c177e578833",
+    "match": true,
+    "observable": true,
+    "why": "srcinfo appears only when an SCP or SEPP derived the value from configuration, and a SEPP doing so shall indicate it."
+   },
+   "FiveG.Sbi.consumerNrfMayHaveManagement": {
+    "digest": "68bbfb384f46cf9ecc79",
+    "match": true,
+    "observable": true,
+    "why": "3gpp-Sbi-Nrf-Uri-Callback may include the NRF NFManagement URI, if available."
+   },
+   "FiveG.Sbi.discoveryHeadersMayBeInAnyMessage": {
+    "digest": "1a5f4d9bbc0d38076a0b",
+    "match": true,
+    "observable": true,
+    "why": "3gpp-Sbi-Discovery-* headers may be included in any SBI message."
+   },
+   "FiveG.Sbi.mandatoryCustomHeadersMayBeUsed": {
+    "digest": "82105776988159b908f4",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory custom headers the table says may be (or are) used, in the messages it names."
+   },
+   "FiveG.Sbi.mandatoryHeadersAreProcessed": {
+    "digest": "db2a1d636ceac50247b6",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 21: mandatory custom headers shall be supported."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The mandatory custom headers shall carry the values that their definitions say they indicate."
+   },
+   "FiveG.Sbi.networkIdIsNotInsertedTwice": {
+    "digest": "5b56af87c06d5d6a6afd",
+    "match": true,
+    "observable": true,
+    "why": "SCP and SEPP insert the originating network ID only if it is not already present, so a received value is kept."
+   },
+   "FiveG.Sbi.producerGivesTheNrfOfTheConsumer": {
+    "digest": "3aca81d9290469ec6bcb",
+    "match": true,
+    "observable": true,
+    "why": "A producer delegating consumer reselection to the SCP should put the NRF URI received in 3gpp-Sbi-Nrf-Uri-Callback into 3gpp-Sbi-Nrf-Uri of notifications."
+   },
+   "FiveG.Sbi.recommendedCustomHeadersAreThere": {
+    "digest": "f9b71f80a99dbf743d67",
+    "match": true,
+    "observable": true,
+    "why": "Callback in direct event notifications, NF-Peer-Info by senders and relays, and originating network ID by an SCP towards the SEPP are recommended."
+   },
+   "FiveG.Sbi.relaysMayUpdatePeers": {
+    "digest": "8c935529c8a732078b35",
+    "match": true,
+    "observable": true,
+    "why": "Intermediaries may update the destination on (re)selection and the SCP/SEPP source and destination parameters of NF-Peer-Info."
+   },
+   "FiveG.Sbi.requiredCustomHeadersAreThere": {
+    "digest": "614bd9b305f697378812",
+    "match": true,
+    "observable": true,
+    "why": "Message priority when conveyed, Callback in POST callbacks via SEPP or indirect and when relayed, and originating network ID by NFs towards another network and by SEPPs shall be included."
+   },
+   "FiveG.Sbi.seppRejectsAnotherNetwork": {
+    "digest": "b5aceee51b5b1d6f004b",
+    "match": true,
+    "observable": true,
+    "why": "A network ID matching none of the PLMNs the sending SEPP represents shall be rejected with ORIGINATING_NETWORK_ID_MISMATCH (403 in 5.2.7.4)."
+   },
+   "FiveG.Sbi.seppVerifiesTheNetwork": {
+    "digest": "7af84f1cf346f5c3e81a",
+    "match": true,
+    "observable": true,
+    "why": "The value of the originating network ID header shall be verified by the sending and receiving SEPP."
+   }
+  },
+  "missing": [
+   "Intermediaries may update only the destination (on reselection) and the SCP/SEPP parameters of 3gpp-Sbi-NF-Peer-Info, and no item objects when they change other parameters while forwarding it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.2": {
+  "text": "6c50d860794fb6f4",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here 0 to 31 for message priority."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 54: the priority header carries the message priority."
+   },
+   "FiveG.Sbi.zeroIsTheHighestPriority": {
+    "digest": "e92beb9665b0c44e1f78",
+    "match": true,
+    "observable": true,
+    "why": "A message with priority 0 has the highest priority."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.3": {
+  "text": "bd0c970a24100684",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.callbackHasTheVersion": {
+    "digest": "e1718343cac6b32032cd",
+    "match": true,
+    "observable": true,
+    "why": "The apiversion parameter should be present if the major version is higher than 1."
+   },
+   "FiveG.Sbi.callbackNamesTheOperation": {
+    "digest": "0e79df5b4ad25e0c9561",
+    "match": true,
+    "observable": true,
+    "why": "The callback type identifies the callback, the notify operation name from Annex B."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Same grammar rule as item 56, here for 3gpp-Sbi-Callback."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.4": {
+  "text": "5261decd0029ade1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Same grammar rule as item 56, here for 3gpp-Sbi-Target-apiRoot."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 54: the header carries the target apiRoot."
+   }
+  },
+  "missing": [
+   "The header belongs in requests to an SCP, SEPP or between SEPPs and in SCP responses after (re)selection without a Location header, and no item objects when it appears elsewhere, e.g. in a response carrying a Location header."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.5": {
+  "text": "1fff537825fcd5a6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.backupAmfIsWithoutSet": {
+    "digest": "4744fca2393384e65dca",
+    "match": true,
+    "observable": true,
+    "why": "backupamfinst only at nf-instance, nfservice-instance or nfservice-set level, and never with an NF set binding entity."
+   },
+   "FiveG.Sbi.backupNfIsUsed": {
+    "digest": "93eb3681e22b8bc0427f",
+    "match": true,
+    "observable": true,
+    "why": "The backup NF shall be used when the preferred binding entity is not reachable, if supported."
+   },
+   "FiveG.Sbi.bindingsMayHaveMore": {
+    "digest": "ff2a6416e429fcdb968d",
+    "match": true,
+    "observable": true,
+    "why": "The optional parameters the text allows: nfset at other levels, backupamfinst, servname in callbacks, two scopes, several servname and uribase, group update, no-redundancy."
+   },
+   "FiveG.Sbi.bindingsTellTheTruth": {
+    "digest": "cb15436472fe7e290645",
+    "match": true,
+    "observable": true,
+    "why": "Binding parameters shall indicate the binding entities, level and service they are defined to indicate."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Same grammar rule as item 56, here for 3gpp-Sbi-Routing-Binding."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "nfinst and backupamfinst carry NF Instance IDs as defined in TS 29.510, which are UUIDs."
+   },
+   "FiveG.Sbi.levelHasItsEntity": {
+    "digest": "210307f2ef996510d4cd",
+    "match": true,
+    "observable": true,
+    "why": "Each binding level shall carry its binding entity, and nfservice-instance also nfserviceset or nfinst."
+   },
+   "FiveG.Sbi.serviceSetOfTheInstance": {
+    "digest": "7fd12f866c9a6604e981",
+    "match": true,
+    "observable": true,
+    "why": "nfserviceset shall be present at nfservice-instance level when the service instance is part of an NF service set."
+   }
+  },
+  "missing": [
+   "servname may be present in a Routing Binding Indication of a notification or callback request, and no item objects when it is in a routing binding of another request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.6": {
+  "text": "65a12f5a7b950eb1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.absencesAreUnderstood": {
+    "digest": "ead7e2e81f030272a4b8",
+    "match": true,
+    "observable": true,
+    "why": "Absent scope shall be read as callback, and absent servname with scope other-service as all services."
+   },
+   "FiveG.Sbi.backupAmfIsWithoutSet": {
+    "digest": "4744fca2393384e65dca",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 67."
+   },
+   "FiveG.Sbi.backupNfIsUsed": {
+    "digest": "93eb3681e22b8bc0427f",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 71."
+   },
+   "FiveG.Sbi.bindingsMayHaveMore": {
+    "digest": "ff2a6416e429fcdb968d",
+    "match": true,
+    "observable": true,
+    "why": "Same permission as item 72."
+   },
+   "FiveG.Sbi.bindingsTellTheTruth": {
+    "digest": "cb15436472fe7e290645",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 69."
+   },
+   "FiveG.Sbi.correlationIsInTheEndpoint": {
+    "digest": "e1e67eed93f51db6b2cd",
+    "match": true,
+    "observable": true,
+    "why": "If the notification URI does not contain the correlationID in its path, it shall be added as the fragment."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Same grammar rule as item 56, here for 3gpp-Sbi-Binding."
+   },
+   "FiveG.Sbi.exclusiveBindingIsNoChoice": {
+    "digest": "6a5d526143b49d94e991",
+    "match": true,
+    "observable": true,
+    "why": "With no-redundancy, nfserviceset or nfinst shall not be considered as binding entity for reselection."
+   },
+   "FiveG.Sbi.exclusiveBindingIsToAnInstance": {
+    "digest": "bbf35f2db009c957e6ef",
+    "match": true,
+    "observable": true,
+    "why": "With no-redundancy, blvalue shall be nfservice-instance with nfservinst and nfserviceset or nfinst."
+   },
+   "FiveG.Sbi.exclusiveBindingIsUnderstood": {
+    "digest": "3cf80976c8384f37707e",
+    "match": true,
+    "observable": true,
+    "why": "no-redundancy shall only be signalled if the receiver is known to support it."
+   },
+   "FiveG.Sbi.exclusiveTargetHasNoRoutingBinding": {
+    "digest": "250f9060c376135a7148",
+    "match": true,
+    "observable": true,
+    "why": "Requests targeting a resource with no-redundancy shall not include any routing binding indication."
+   },
+   "FiveG.Sbi.groupIdIsUnique": {
+    "digest": "4db0f9b80fe8ca7b8922",
+    "match": true,
+    "observable": true,
+    "why": "The groupid is globally unique."
+   },
+   "FiveG.Sbi.groupIdMayBeAUuid": {
+    "digest": "bbff50c046d42c5a7566",
+    "match": true,
+    "observable": true,
+    "why": "The groupid may be encoded like an NfInstanceId, a UUID."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 70."
+   },
+   "FiveG.Sbi.levelHasItsEntity": {
+    "digest": "210307f2ef996510d4cd",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 74."
+   },
+   "FiveG.Sbi.oldGroupHasItsSuccessor": {
+    "digest": "d137829b70bd39a17bee",
+    "match": true,
+    "observable": true,
+    "why": "oldgroupid only when updating several contexts, and groupid shall then also be present."
+   },
+   "FiveG.Sbi.prefixIdentifiesOneInstance": {
+    "digest": "0277b1b65b7daef34e9d",
+    "match": true,
+    "observable": true,
+    "why": "The authority and callback-uri-prefix in the Callback URI shall uniquely identify a consumer service instance."
+   },
+   "FiveG.Sbi.prefixIsInTheCallbackUri": {
+    "digest": "4c3ad263fc9e111291c7",
+    "match": true,
+    "observable": true,
+    "why": "callback-uri-prefix shall be a path-absolute that is the first path segment(s) of the Callback URI."
+   },
+   "FiveG.Sbi.prefixMayBeGiven": {
+    "digest": "9391b8fe7022514b8dcb",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may include callback-uri-prefix when its Callback URI contains a prefix."
+   },
+   "FiveG.Sbi.scopeHasDefinedValues": {
+    "digest": "f5557384265e32e55953",
+    "match": true,
+    "observable": true,
+    "why": "scope takes one of the three defined values, or callback and other-service together."
+   },
+   "FiveG.Sbi.serviceSetOfTheInstance": {
+    "digest": "7fd12f866c9a6604e981",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 75."
+   },
+   "FiveG.Sbi.updateAppliesToAllContexts": {
+    "digest": "0ccd8f5dde606e3d9b5b",
+    "match": true,
+    "observable": true,
+    "why": "Contexts matching uribase, oldnfinst, oldservset, oldservinst, guami or oldgroupid use the updated Binding Indication."
+   },
+   "FiveG.Sbi.uriBaseIsForGroups": {
+    "digest": "d34d303606ee6c082a3e",
+    "match": true,
+    "observable": true,
+    "why": "uribase may only be present when updating a Binding Indication for multiple contexts with group set to true."
+   }
+  },
+  "missing": [
+   "scope applies in service requests other than notification requests and in notification or callback responses, and no item objects to scope in a notification request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.7": {
+  "text": "8e750f099ed77a32",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF; discovery headers have no ABNF, so the rule leaves them free."
+   },
+   "FiveG.Sbi.factorsAreConveyed": {
+    "digest": "d7066523feb39360f8c2",
+    "match": true,
+    "observable": true,
+    "why": "The discovery factors shall be conveyed to the SCP in 3gpp-Sbi-Discovery-* headers in indirect communication."
+   },
+   "FiveG.Sbi.factorsAreWrittenAsParameters": {
+    "digest": "b7c98d55a38dd24a8d76",
+    "match": true,
+    "observable": true,
+    "why": "Each discovery header names a TS 29.510 discovery parameter and is encoded like that parameter."
+   },
+   "FiveG.Sbi.mandatoryFactorsAreThere": {
+    "digest": "df8f188a2bbed61849b9",
+    "match": true,
+    "observable": true,
+    "why": "Discovery headers shall be included for the mandatory discovery parameters target-nf-type and requester-nf-type."
+   },
+   "FiveG.Sbi.scpCombinesTheCriteria": {
+    "digest": "130e5509a7328d0a4512",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall use the discovery headers it receives to select or reselect the target."
+   }
+  },
+  "missing": [
+   "Discovery headers shall comply with the conditional presence rules of TS 29.510 Table 6.2.3.2.3.1-1, while the items only require the two mandatory parameters."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.8": {
+  "text": "2d8034475d4fd124",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here nfinst a UUID followed by optional token parameters."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "NF Instance IDs as defined in TS 29.510 are UUIDs."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The Producer-Id parameters indicate the producer NF instance, service instance, set and service set."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.9": {
+  "text": "98e26bba1db98d74",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.controlScopeFitsTheSender": {
+    "digest": "95010111c2f4f2040fa3",
+    "match": true,
+    "observable": true,
+    "why": "The scope shall be NF-Instance, NF-Set, NF-Service-Instance or NF-Service-Set, Callback-Uri for consumers, SCP-FQDN for an SCP and SEPP-FQDN for a SEPP."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here the OCI list with mandatory timestamp, validity, metric 0-100 and scope."
+   },
+   "FiveG.Sbi.extensionMayBeIgnored": {
+    "digest": "38af2d4dd30d16818514",
+    "match": true,
+    "observable": false,
+    "why": "Other NFs than the IMS ones may ignore Extend-Registration-Timer; ignoring it leaves nothing in traffic."
+   },
+   "FiveG.Sbi.lastKnownInstanceIsAssumed": {
+    "digest": "b33f14cfa6c45bde398f",
+    "match": true,
+    "observable": true,
+    "why": "Without NF-Inst, the receiving NF should assume the last known NF instance ID, if available."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The OCI parameters shall indicate what they are defined to indicate."
+   },
+   "FiveG.Sbi.overloadInfoExpires": {
+    "digest": "3d7e5642a30161a27619",
+    "match": true,
+    "observable": true,
+    "why": "Once the period of validity expires, the OCI becomes invalid and is no longer applied."
+   },
+   "FiveG.Sbi.registrationTimersMayBeExtended": {
+    "digest": "abd1956ebe3bf76fba60",
+    "match": true,
+    "observable": true,
+    "why": "Extend-Registration-Timer is an optional component of the OCI."
+   },
+   "FiveG.Sbi.serviceInstanceHasItsNf": {
+    "digest": "17b658b9ea9e977cd108",
+    "match": true,
+    "observable": true,
+    "why": "When signalling overload or load information of an NF service instance, NF-Inst shall be present."
+   },
+   "FiveG.Sbi.sliceIsAnObject": {
+    "digest": "8f4fb411e69d124a2afe",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAI shall be encoded in object format, not as the string pattern."
+   },
+   "FiveG.Sbi.smfMayControlBySlice": {
+    "digest": "71c4887e733d22986dae",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAI and DNN (which the ABNF ties together) are used by an SMF for slice-based control."
+   }
+  },
+  "missing": [
+   "When Extend-Registration-Timer is true, the receiving IMS entity (I-CSCF, S-CSCF) is to extend the registration timers, and no item requires it.",
+   "S-NSSAI and DNN are for S-NSSAI/DNN based overload control by an SMF, and no item objects when another NF includes them."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.10": {
+  "text": "05a01cc89473642a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.capacityMayBeGiven": {
+    "digest": "5af8a25188b9e0652b9a",
+    "match": true,
+    "observable": true,
+    "why": "Relative-Capacity is an optional parameter for S-NSSAI/DNN based load control by an SMF."
+   },
+   "FiveG.Sbi.controlScopeFitsTheSender": {
+    "digest": "95010111c2f4f2040fa3",
+    "match": true,
+    "observable": true,
+    "why": "The load control scope shall be an NF scope for producers, SCP-FQDN for an SCP or SEPP-FQDN for a SEPP."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here the LCI list with timestamp, load metric 0-100 and scope."
+   },
+   "FiveG.Sbi.lastKnownInstanceIsAssumed": {
+    "digest": "b33f14cfa6c45bde398f",
+    "match": true,
+    "observable": true,
+    "why": "Without NF-Inst, the receiving NF should assume the last known NF instance ID of the producer."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The LCI parameters shall indicate what they are defined to indicate."
+   },
+   "FiveG.Sbi.serviceInstanceHasItsNf": {
+    "digest": "17b658b9ea9e977cd108",
+    "match": true,
+    "observable": true,
+    "why": "When signalling load information of an NF service instance, NF-Inst shall be present."
+   },
+   "FiveG.Sbi.sliceIsAnObject": {
+    "digest": "8f4fb411e69d124a2afe",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAI shall be encoded in object format, not as the string pattern."
+   },
+   "FiveG.Sbi.smfMayControlBySlice": {
+    "digest": "71c4887e733d22986dae",
+    "match": true,
+    "observable": true,
+    "why": "S-NSSAI and DNN are used by an SMF for slice-based load control."
+   }
+  },
+  "missing": [
+   "S-NSSAI, DNN and Relative-Capacity are for S-NSSAI/DNN based load control by an SMF, and no item objects when another NF includes them."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.11": {
+  "text": "70830b82fb3941f0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.assertionHasItsClaims": {
+    "digest": "b3bb9ef8590fe56da4c0",
+    "match": true,
+    "observable": true,
+    "why": "The assertion is a JWT with x5u or x5c and the claims sub (NF instance ID), iat, exp and a non-empty aud array."
+   },
+   "FiveG.Sbi.assertionTellsTheTruth": {
+    "digest": "6f0818ee0b64da39e40d",
+    "match": true,
+    "observable": true,
+    "why": "sub shall be the consumer's NF instance ID, iat the issue time, exp the expiry and aud the producer NF type and/or NRF."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here the three base64url parts of the JWT."
+   }
+  },
+  "missing": [
+   "The assertion shall be digitally signed using JWS, and no item checks the signature or objects to an unsigned token."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.12": {
+  "text": "1f29f0e6ed867d5c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.absencesAreUnderstood": {
+    "digest": "ead7e2e81f030272a4b8",
+    "match": true,
+    "observable": true,
+    "why": "The absence of oauth2-requested-services means no indication about OAuth2 usage."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here the NRF URI parameter list."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The NRF URI parameters shall indicate the URIs and services they are defined for."
+   },
+   "FiveG.Sbi.tokenIsAskedThere": {
+    "digest": "92eb2aed29e51bd08c3e",
+    "match": true,
+    "observable": true,
+    "why": "nnrf-oauth2 shall be used to request access tokens for the NRF services."
+   },
+   "FiveG.Sbi.tokenServiceIsGiven": {
+    "digest": "7f1ba9f3382ff4c9e739",
+    "match": true,
+    "observable": true,
+    "why": "If OAuth2 authorization is required for NRF services, the nnrf-oauth2 parameter shall be present."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.13": {
+  "text": "c2bf7fca211fc42b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here nfinst and optional nfservinst."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The header contains the target NF (service) instance ID of the redirection."
+   }
+  },
+  "missing": [
+   "The header belongs in 307/308 responses, and no item objects when it appears in another message."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.14": {
+  "text": "6a7dd982c5d9c54d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here 0 to 99 hops with nodetype=scp."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The header carries the maximum number of allowed SCP hops."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.15": {
+  "text": "d4fc8d8f213f69f9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.configuredNetworkIsSaid": {
+    "digest": "46f73b337c177e578833",
+    "match": true,
+    "observable": true,
+    "why": "srcinfo shall only be present when an SCP or SEPP derived the value from configuration, and a SEPP doing so shall indicate it."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here MCC-MNC, optional NID and optional srcinfo."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The header contains the PLMN ID or SNPN ID of the source network."
+   },
+   "FiveG.Sbi.srcNamesTheInserter": {
+    "digest": "63aeef4e17a7018bfa51",
+    "match": true,
+    "observable": true,
+    "why": "srcfqdn shall indicate the FQDN of the SCP or SEPP that inserted the header."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.16": {
+  "text": "eeabdd63fc1958ee",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here space-delimited NQCHAR scope tokens."
+   },
+   "FiveG.Sbi.scopeNamesTheService": {
+    "digest": "a507ae0ebc841098c991",
+    "match": true,
+    "observable": true,
+    "why": "The scope shall contain the NF service name of the request and the resource/operation-level scope if defined."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.17": {
+  "text": "5f586f4ac350ee9c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here credentials encoded as for Authorization."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The header carries the access token for further requests."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.19": {
+  "text": "0c5b72b3f0cfef72",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here nfgid with a quoted token."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The header carries the NF Group ID of the producer."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.20": {
+  "text": "737f130c3ac03b5d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.consumerNrfHasDiscovery": {
+    "digest": "632b45a9b14f853446f9",
+    "match": true,
+    "observable": true,
+    "why": "The header contains the NRF API URI of the NF discovery service."
+   },
+   "FiveG.Sbi.consumerNrfMayHaveManagement": {
+    "digest": "68bbfb384f46cf9ecc79",
+    "match": true,
+    "observable": true,
+    "why": "The header may contain the NRF API URI of the NF management service."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here quoted URIs named nnrf-disc, nnrf-nfm or a token."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The parameters carry the NRF discovery and management URIs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.21": {
+  "text": "ef373c405a203777",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here peertype=token pairs."
+   },
+   "FiveG.Sbi.destinationIsNamed": {
+    "digest": "9f69067cb00bdc1ce01c",
+    "match": true,
+    "observable": true,
+    "why": "The header should contain the destination peer information if available."
+   },
+   "FiveG.Sbi.fqdnsAreForTheirMessages": {
+    "digest": "084f072e3339924c9d2d",
+    "match": true,
+    "observable": true,
+    "why": "dstfqdn only in requests by a client knowing the destination FQDN but not its instance ID, srcfqdn only in responses originated by an NF to a request with dstfqdn."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "srcinst and dstinst carry NF Instance IDs, which are UUIDs."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The peer parameters shall indicate the source and destination they are defined for."
+   },
+   "FiveG.Sbi.nextRelayIsNamed": {
+    "digest": "7cbf43209a797caf50b9",
+    "match": true,
+    "observable": true,
+    "why": "dstscp shall name the next-hop SCP, and dstsepp shall be included by SCPs and NFs sending to a SEPP."
+   },
+   "FiveG.Sbi.peerNamesHaveTheirFormat": {
+    "digest": "952f88f015f3f890074d",
+    "match": true,
+    "observable": true,
+    "why": "srcscp/dstscp have the format SCP-<FQDN>, srcsepp/dstsepp SEPP-<FQDN>, srcfqdn/dstfqdn an FQDN."
+   },
+   "FiveG.Sbi.relayParametersAreOfTheirRelay": {
+    "digest": "8d0fc0be0736b3179c31",
+    "match": true,
+    "observable": true,
+    "why": "srcscp shall only be included by an SCP and srcsepp only by a SEPP."
+   },
+   "FiveG.Sbi.seppMayNameTheNextSepp": {
+    "digest": "f36bba373c13ff4038aa",
+    "match": true,
+    "observable": true,
+    "why": "dstsepp may also be included by a SEPP, based on operator policy."
+   },
+   "FiveG.Sbi.serviceInstanceComesWithItsNf": {
+    "digest": "616d67d9b02bd7df0f8d",
+    "match": true,
+    "observable": true,
+    "why": "If srcservinst or dstservinst is present, srcinst or dstinst shall also be present."
+   },
+   "FiveG.Sbi.sourceIsNamed": {
+    "digest": "e3f09fc9ebbf9d7fb59c",
+    "match": true,
+    "observable": true,
+    "why": "The header shall contain the source peer information."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.22": {
+  "text": "46c25ce9ef5c265b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.assertionHasItsClaims": {
+    "digest": "b3bb9ef8590fe56da4c0",
+    "match": true,
+    "observable": true,
+    "why": "The source assertion is a JWT as in 5.2.3.2.11 with x5u or x5c and the claims sub, iat, exp and aud."
+   },
+   "FiveG.Sbi.assertionTellsTheTruth": {
+    "digest": "6f0818ee0b64da39e40d",
+    "match": true,
+    "observable": true,
+    "why": "The source assertion's sub shall identify the source NF instance, with the other claims as in 5.2.3.2.11."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Custom header values follow their ABNF, here the JWT."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.2.23": {
+  "text": "95ae2ac2a455e984",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "The apiRoot grammar (http/https, authority with optional port, optional path-absolute prefix) is the ABNF of the clause."
+   },
+   "FiveG.Sbi.mandatoryHeadersTellTheTruth": {
+    "digest": "3926eb574d8332cb7edf",
+    "match": true,
+    "observable": true,
+    "why": "The header must carry the real apiRoot of the SCP in the target PLMN, which the mandatory-meanings truth check states."
+   }
+  },
+  "missing": [
+   "No item requires the source PLMN to include 3gpp-Sbi-Scp-apiRoot in a request sent towards the target PLMN under indirect communication with possible NF selection at the target PLMN when the target SCP's apiRoot is known.",
+   "No item objects when 3gpp-Sbi-Scp-apiRoot is sent outside such an inter-PLMN request (in a response or a request inside one PLMN)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.1": {
+  "text": "29d07d10b9187fe4",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.noRetriesMeansOnce": {
+    "digest": "79beba0ed58931ec8391",
+    "match": true,
+    "observable": true,
+    "why": "A request carrying 3gpp-Sbi-Retry-Info must be sent once and never retried, as the table and clause 5.2.3.3.13 say."
+   },
+   "FiveG.Sbi.noRetryAtAlternatives": {
+    "digest": "4c440fdf8cf1c091cb8d",
+    "match": true,
+    "observable": true,
+    "why": "After a response with no-retry=true the failed request must not be retried at an alternative instance."
+   },
+   "FiveG.Sbi.optionalCustomHeadersMayBeUsed": {
+    "digest": "800512ae0aae7bb672cb",
+    "match": true,
+    "observable": true,
+    "why": "Each optional custom header may be used in the kind of message the table names for it."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The optional headers must carry the values that the table describes, which the truth check states."
+   },
+   "FiveG.Sbi.otherHeadersMayBeProcessed": {
+    "digest": "d93646008db08c4af3a9",
+    "match": true,
+    "observable": true,
+    "why": "NFs may support the optional custom headers of Table 5.2.3.3-1 (and other non-mandatory headers per 5.2.2.1)."
+   },
+   "FiveG.Sbi.otherScopesAreOthers": {
+    "digest": "4afb8642c4c9172fa759",
+    "match": true,
+    "observable": true,
+    "why": "Other access scopes must be scopes in addition to, so not contained in, those of 3gpp-Sbi-Access-Scope."
+   },
+   "FiveG.Sbi.purposeIsTheIntendedOne": {
+    "digest": "3085b23d59b0c3a7ffcb",
+    "match": true,
+    "observable": true,
+    "why": "If the client includes 3gpp-Sbi-Interplmn-Purpose it shall set the intended purpose of the request."
+   },
+   "FiveG.Sbi.restrictedNotificationHasNoBinding": {
+    "digest": "91c6930a0a83c0985c06",
+    "match": true,
+    "observable": true,
+    "why": "After a restricting subscription request, an updated binding indication must not be sent in the matching notifications."
+   },
+   "FiveG.Sbi.seppEvaluatesThePurpose": {
+    "digest": "db76b15fe048a688d357",
+    "match": true,
+    "observable": false,
+    "why": "The SEPP shall evaluate the received purpose against local policy, an internal evaluation that traffic cannot show."
+   }
+  },
+  "missing": [
+   "No item objects when 3gpp-Sbi-Selection-Info or 3gpp-Sbi-Retry-Info is sent in a request that is not for indirect communication.",
+   "No item objects when 3gpp-Sbi-Other-Access-Scopes is sent outside a service request for indirect communication with delegated discovery.",
+   "No item objects when 3gpp-Sbi-Interplmn-Purpose is sent though the target NF is in the same PLMN.",
+   "No item objects when 3gpp-Sbi-Binding-Indication-Notify-Restricted is sent outside a subscription creation request inserted by an intermediate NF.",
+   "No item objects when 3gpp-Sbi-Max-Rsp-Time or 3gpp-Sbi-Request-Info is sent in a response, or 3gpp-Sbi-Response-Info in a request."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.2": {
+  "text": "7b8e4f99a1695664",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "The grammar day-name, date1, time-of-day, three-digit milliseconds and GMT is the clause's ABNF."
+   },
+   "FiveG.Sbi.timestampIsTheBestKnown": {
+    "digest": "fd324aa2f5afb5fe45af",
+    "match": true,
+    "observable": true,
+    "why": "The sender should set the timestamp to the best available approximation of the time of generation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.3": {
+  "text": "2d85e2a08f57aa63",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "1 to 5 digits is the ABNF of 3gpp-Sbi-Max-Rsp-Time."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The header must give the milliseconds the client waits for a response."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.4": {
+  "text": "6d943f023115b817",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.correlationValuesHaveTheirFormat": {
+    "digest": "03ff132ad8b68d6a860f",
+    "match": false,
+    "observable": true,
+    "why": "The SUCI format of SupiOrSuci limits the protection scheme ID to 1-255, but the item accepts any 1 to 3 digit number up to 999, so it is weaker."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "ctype as tchar without hyphen, a hyphen, then 1*(tchar / @), separated by ';' OWS, is the clause's ABNF."
+   }
+  },
+  "missing": [
+   "No item checks that the correlation information really identifies the UE (or other subject) the request or response relates to.",
+   "With item 22 rejected, no item checks that each cvalue has the format of Table 5.2.3.3.4-1 for its ctype."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.5": {
+  "text": "133cecaa7bd1fcc6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "nfinst as a UUID followed by ';' OWS primary or secondary is the clause's ABNF."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The header must name the real other CHF instance and its primary or secondary role."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.6": {
+  "text": "70d6c7267b9287bf",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "The grammar is the Accept-Encoding syntax of RFC 9110 clause 12.5.3 the clause refers to."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The header must list the content encodings really supported for notifications."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.7": {
+  "text": "623f1c346bd8cee3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.consumerInfoMayHaveMore": {
+    "digest": "d60518a1344cdd76b658",
+    "match": true,
+    "observable": true,
+    "why": "The optional parameters of a consumer-info element may be included."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "The grammar follows the Sbi-Consumer-Info-Header ABNF in parameter order and values."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The consumer information (service, versions, features, encodings, callback roots, intermediate-nf) must be true."
+   },
+   "FiveG.Sbi.prefixIdentifiesOneInstance": {
+    "digest": "0277b1b65b7daef34e9d",
+    "match": true,
+    "observable": true,
+    "why": "The authority and callback-uri-prefix shall uniquely identify a consumer service instance."
+   },
+   "FiveG.Sbi.prefixIsInTheCallbackUri": {
+    "digest": "4c3ad263fc9e111291c7",
+    "match": true,
+    "observable": true,
+    "why": "When present the callback-uri-prefix shall be a path-absolute that is part of the Callback URI provided."
+   },
+   "FiveG.Sbi.prefixMayBeGiven": {
+    "digest": "9391b8fe7022514b8dcb",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may give a callback-uri-prefix when it provides a Callback URI with a prefix."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.8": {
+  "text": "9401cbdca12c2bf7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.contextIsFollowed": {
+    "digest": "55093544aba5cdc28bd3",
+    "match": true,
+    "observable": true,
+    "why": "With context-transferred=true subsequent requests towards the context shall be sent to the instance that sent the response."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "param-name '=' OWS token, separated by ';' OWS, is the clause's ABNF."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "nfinst values shall be encoded as NF Instance IDs, i.e. UUIDs, as in clause 5.2.3.2.5."
+   },
+   "FiveG.Sbi.noRetryAtAlternatives": {
+    "digest": "4c440fdf8cf1c091cb8d",
+    "match": true,
+    "observable": true,
+    "why": "After a response with no-retry=true the failed request must not be retried at an alternative instance."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The response information parameters must say what really happened."
+   },
+   "FiveG.Sbi.responseInfoIsTrueOrFalse": {
+    "digest": "70d8c92f001e35d190c8",
+    "match": true,
+    "observable": true,
+    "why": "request-retransmitted, context-transferred and no-retry shall be set to true or false when present."
+   },
+   "FiveG.Sbi.triedServersMayBeNamed": {
+    "digest": "eb6779037a8207f5eb62",
+    "match": true,
+    "observable": true,
+    "why": "In an error response with request-retransmitted=true, nfinst, nfset, nfservinst or nfserviceset may be present."
+   },
+   "FiveG.Sbi.triedServersNeedARetransmission": {
+    "digest": "54689c1e334e032c4230",
+    "match": true,
+    "observable": true,
+    "why": "The tried-server parameters may only be present in an error response with request-retransmitted set to true."
+   }
+  },
+  "missing": [
+   "No item objects when request-retransmitted, context-transferred or no-retry is sent in a response that is not an error response."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.10": {
+  "text": "60558b7a3c3ce79a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.absencesAreUnderstood": {
+    "digest": "ead7e2e81f030272a4b8",
+    "match": true,
+    "observable": true,
+    "why": "An absent reselection parameter means false by default (and likewise for the other absences of its sources)."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "The grammar is the clause's ABNF for selection-info elements."
+   },
+   "FiveG.Sbi.excludedInstanceIsIdentified": {
+    "digest": "5854442a9b14375cb990",
+    "match": true,
+    "observable": true,
+    "why": "When not-select-nfservinst is present, not-select-nfserviceset or not-select-nfinst shall be present too."
+   },
+   "FiveG.Sbi.excludedSetMayBeNamed": {
+    "digest": "1987483ba080b9b3dd45",
+    "match": true,
+    "observable": true,
+    "why": "not-select-nfset may be present when the sender knows an NF set shall not be selected."
+   },
+   "FiveG.Sbi.excludedTargetsAreNamed": {
+    "digest": "3ac15480ec69aa340eb9",
+    "match": true,
+    "observable": true,
+    "why": "Known excluded service instances, service sets and NF instances shall be named, without not-select-nfservinst for the set and instance cases."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "not-select-nfinst indicates an NF Instance ID, which is a UUID."
+   },
+   "FiveG.Sbi.reselectionIsTheSameEverywhere": {
+    "digest": "343db59e774b896c40cb",
+    "match": true,
+    "observable": true,
+    "why": "When reselection occurs several times all occurrences shall have the same value."
+   },
+   "FiveG.Sbi.scpAvoidsTheExcluded": {
+    "digest": "9a3a6ab663839cb0a874",
+    "match": true,
+    "observable": true,
+    "why": "When it reselects, the SCP shall use the selection criteria and so not choose an excluded target."
+   },
+   "FiveG.Sbi.scpCombinesTheCriteria": {
+    "digest": "130e5509a7328d0a4512",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall use the selection criteria together with Routing-Binding or Discovery headers when it (re)selects."
+   },
+   "FiveG.Sbi.scpReselectsWhenAsked": {
+    "digest": "2005e3657d528dee4f9a",
+    "match": true,
+    "observable": true,
+    "why": "An SCP that supports the header shall perform a reselection when reselection is true."
+   }
+  },
+  "missing": [
+   "No item objects when 3gpp-Sbi-Selection-Info is sent in a request that is not for indirect communication."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.11": {
+  "text": "54b04e3a1b653ac1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "N32Purpose (any token) ':' OWS additional-info token is the clause's ABNF."
+   },
+   "FiveG.Sbi.purposeIsTheIntendedOne": {
+    "digest": "3085b23d59b0c3a7ffcb",
+    "match": true,
+    "observable": true,
+    "why": "The header contains the intended purpose of the inter-PLMN signalling."
+   }
+  },
+  "missing": [
+   "No item checks that N32Purpose takes one of the values of TS 29.573 clause 6.1.5.3.9."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.12": {
+  "text": "0823cf1c00a3920d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.causesFollowTheReason": {
+    "digest": "0349a7a69fd0a0723cd9",
+    "match": true,
+    "observable": true,
+    "why": "receivedrejectioncause needs retrans=true and reason temporary-rejection-cause, redirection-cause needs 3xx-redirect, nfinst/nfservinst need a reason."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "req-param-name '=' OWS token, with the quoted callback-uri-prefix, is the clause's ABNF."
+   },
+   "FiveG.Sbi.idempotencyKeyMayBeAUuid": {
+    "digest": "ab96bb118279c6bf627a",
+    "match": true,
+    "observable": true,
+    "why": "The idempotency-key may be encoded as a UUID."
+   },
+   "FiveG.Sbi.instanceIdsAreUuids": {
+    "digest": "0de71b86a42357af689a",
+    "match": true,
+    "observable": true,
+    "why": "nfinst is an NF Instance ID, so a UUID."
+   },
+   "FiveG.Sbi.optionalHeadersTellTheTruth": {
+    "digest": "f94c7706106ae3d581b2",
+    "match": true,
+    "observable": true,
+    "why": "The request information parameters must say what really happened."
+   },
+   "FiveG.Sbi.prefixIsInTheCallbackUri": {
+    "digest": "4c3ad263fc9e111291c7",
+    "match": true,
+    "observable": true,
+    "why": "The callback-uri-prefix is a path-absolute that is part of the Callback URI."
+   },
+   "FiveG.Sbi.previousNfMayBeNamed": {
+    "digest": "71a045882d3312485ebd",
+    "match": true,
+    "observable": true,
+    "why": "nfinst or nfservinst may be present if the reason parameter is present."
+   },
+   "FiveG.Sbi.reasonIsDefined": {
+    "digest": "558ff82b48359a2035db",
+    "match": true,
+    "observable": true,
+    "why": "reason takes one of unreachable, overloaded, 3xx-redirect or temporary-rejection-cause."
+   },
+   "FiveG.Sbi.redirectionIsSaid": {
+    "digest": "ba9c379527b9f2a36808",
+    "match": true,
+    "observable": true,
+    "why": "redirect shall be set to true to indicate a redirection to an alternative NF."
+   },
+   "FiveG.Sbi.requestInfoMayBeUsed": {
+    "digest": "c126b408f5c6e452ebed",
+    "match": true,
+    "observable": false,
+    "why": "The receiving NF may use the header to decide on the request, an internal use that traffic cannot show."
+   },
+   "FiveG.Sbi.retransmissionIsSaid": {
+    "digest": "66c0fe92b071e76b0b7f",
+    "match": true,
+    "observable": true,
+    "why": "retrans shall be true for a retransmission and otherwise absent."
+   }
+  },
+  "missing": [
+   "No item objects when an idempotency-key is included in an idempotent request or by an SCP instead of the NF acting as HTTP client."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.13": {
+  "text": "77ec486b92cd1e83",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "The only value is no-retries."
+   },
+   "FiveG.Sbi.noRetriesMeansOnce": {
+    "digest": "79beba0ed58931ec8391",
+    "match": true,
+    "observable": true,
+    "why": "A request with no-retries shall be sent once and not retried anywhere."
+   }
+  },
+  "missing": [
+   "No item objects when 3gpp-Sbi-Retry-Info is sent in a request that is not for indirect communication."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.14": {
+  "text": "63840ce63bf36836",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "Space-delimited NQCHAR scope tokens is the clause's ABNF."
+   },
+   "FiveG.Sbi.otherScopesAreOthers": {
+    "digest": "4afb8642c4c9172fa759",
+    "match": true,
+    "observable": true,
+    "why": "Every other access scope shall not already be contained in 3gpp-Sbi-Access-Scope."
+   }
+  },
+  "missing": [
+   "No item checks that the other access scopes are NF service names of the NF service producer or resource/operation-level scopes of these APIs."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.3.3.15": {
+  "text": "206fe140721eec1e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.absencesAreUnderstood": {
+    "digest": "ead7e2e81f030272a4b8",
+    "match": true,
+    "observable": true,
+    "why": "Without callback-root and callback-uri-prefix all notifications of the subscription are restricted."
+   },
+   "FiveG.Sbi.customHeadersFollowTheirGrammar": {
+    "digest": "3bc4b5556a33bfeb8f67",
+    "match": true,
+    "observable": true,
+    "why": "true, then optional callback-root and callback-uri-prefix, is the clause's ABNF."
+   },
+   "FiveG.Sbi.restrictedNotificationHasNoBinding": {
+    "digest": "91c6930a0a83c0985c06",
+    "match": true,
+    "observable": true,
+    "why": "Restricted notifications shall not carry the updated binding indication."
+   },
+   "FiveG.Sbi.restrictionMayNameTheCallback": {
+    "digest": "92e03f23c7926f9e2696",
+    "match": true,
+    "observable": true,
+    "why": "callback-root or callback-uri-prefix may be provided when the subscription gives several callback URIs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.4": {
+  "text": "089a48584f6e6aae",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.connectionsAreSupported": {
+    "digest": "35cfc323be68f6ab05c7",
+    "match": true,
+    "observable": true,
+    "why": "HTTP/2 connection and stream errors (and the connection capabilities of 5.2.6) shall be supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.5": {
+  "text": "710b651fa620d480",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.consumerMayDisablePush": {
+    "digest": "2dc465bf01371677a8f3",
+    "match": true,
+    "observable": true,
+    "why": "A consumer may disable server push by SETTINGS_ENABLE_PUSH = 0."
+   },
+   "FiveG.Sbi.producerMayPush": {
+    "digest": "5f81a380cb24bc2bc43c",
+    "match": true,
+    "observable": true,
+    "why": "A producer may push resources to a consumer."
+   },
+   "FiveG.Sbi.pushAndServerTestsAreOptional": {
+    "digest": "dc50c652a1358c7bb4ee",
+    "match": true,
+    "observable": true,
+    "why": "Server push may be supported, and an HTTP/2 server may test connections with PING."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.6": {
+  "text": "226d6398ca060ec3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.connectionsAreSupported": {
+    "digest": "35cfc323be68f6ab05c7",
+    "match": true,
+    "observable": true,
+    "why": "Request/response, multiple connections, graceful shutdown, client PING and configurable PING shall be supported."
+   },
+   "FiveG.Sbi.exhaustedConnectionIsReplaced": {
+    "digest": "36b1452eecc25c8f8578",
+    "match": true,
+    "observable": true,
+    "why": "When stream IDs are exhausted the endpoint shall establish another connection to that peer."
+   },
+   "FiveG.Sbi.failureIsHandledAsAnError": {
+    "digest": "41d13ae7a7c8aa845ac4",
+    "match": true,
+    "observable": true,
+    "why": "On a connection failure the connection error handling of RFC 9113 clause 5.4.1 shall be followed."
+   },
+   "FiveG.Sbi.notAllConnectionsAreExhausted": {
+    "digest": "9afc193d947906b2d3d0",
+    "match": true,
+    "observable": true,
+    "why": "The NF shall avoid stream ID exhaustion on all connections towards a peer at once."
+   },
+   "FiveG.Sbi.peerIsAHostAndAPort": {
+    "digest": "b95bb1ba30042d947c96",
+    "match": true,
+    "observable": true,
+    "why": "The peer HTTP/2 endpoint is identified by a host and port pair."
+   },
+   "FiveG.Sbi.pingEverySixtySeconds": {
+    "digest": "7dc5bd1963bc6b0c9c24",
+    "match": true,
+    "observable": true,
+    "why": "A PING frame shall not be sent more often than every 60 s on each path."
+   },
+   "FiveG.Sbi.pingIsAcknowledged": {
+    "digest": "44e0b1d9acffc1a97611",
+    "match": true,
+    "observable": true,
+    "why": "Clients and servers shall respond to received PING frames."
+   },
+   "FiveG.Sbi.pushAndServerTestsAreOptional": {
+    "digest": "dc50c652a1358c7bb4ee",
+    "match": true,
+    "observable": true,
+    "why": "Server push may be supported, and an HTTP/2 server may test connections with PING."
+   },
+   "FiveG.Sbi.shutdownIsWithoutError": {
+    "digest": "2e61d8f52c405ef9edab",
+    "match": false,
+    "observable": true,
+    "why": "The clause asks to support graceful shutdown by GOAWAY with NO_ERROR, it does not forbid GOAWAY with an error code, which its own connection error handling uses."
+   },
+   "FiveG.Sbi.streamsInProgressAreFinished": {
+    "digest": "c194ca4227e4c2da5d2d",
+    "match": true,
+    "observable": true,
+    "why": "The connection should stay open until the in-progress streams are completed."
+   }
+  },
+  "missing": [
+   "With item 89 rejected, no item checks that a GOAWAY sent for a graceful shutdown carries the error code NO_ERROR (0x0)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.7.1": {
+  "text": "73bda14742f128f3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.notApplicableCodesAreNotUsed": {
+    "digest": "2aeaabcece6375dc499b",
+    "match": true,
+    "observable": true,
+    "why": "A status code marked N/A for a method shall not be used for that method."
+   },
+   "FiveG.Sbi.okHasABody": {
+    "digest": "52d43d0bd5cc14488949",
+    "match": true,
+    "observable": true,
+    "why": "A 200 OK response used on SBI shall contain a body."
+   },
+   "FiveG.Sbi.problemDetailsAreProcessed": {
+    "digest": "988a77cbfe0365643eac",
+    "match": true,
+    "observable": true,
+    "why": "NFs shall support ProblemDetails handling for mandatory 4xx/5xx codes without another API body, and for 504 when the client supports indirect communication (NOTE 4)."
+   },
+   "FiveG.Sbi.statusCodesAreProcessed": {
+    "digest": "a3de5a5115f3a87055fe",
+    "match": true,
+    "observable": true,
+    "why": "NFs shall support processing M codes, and SS codes where the API or NOTE 3/NOTE 4 requires them."
+   },
+   "FiveG.Sbi.unlistedSuccessIsTreatedAs200Or204": {
+    "digest": "c1157217f1ed35233171",
+    "match": true,
+    "observable": true,
+    "why": "An unlisted 2xx shall be treated as 200 OK with a body and as 204 No Content without one."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.7.2": {
+  "text": "c7dc7f5f916c795a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.causeGoesWithItsCode": {
+    "digest": "4351668d4737c7e118b9",
+    "match": true,
+    "observable": true,
+    "why": "Each cause of the tables goes with its HTTP status code."
+   },
+   "FiveG.Sbi.congestedConsumerIsIdentified": {
+    "digest": "01aff56a30a428885b38",
+    "match": true,
+    "observable": false,
+    "why": "On congestion or failover causes to a notification, the producer shall identify the consumer by the callback authority, with the callback-uri-prefix if given; this identification is internal."
+   },
+   "FiveG.Sbi.congestionMayHaveRetryAfter": {
+    "digest": "a3d0ae8fcfb76a3fd404",
+    "match": true,
+    "observable": true,
+    "why": "On NF_CONGESTION or NF_SERVICE_CONGESTION 503 the sender may add Retry-After (NOTE 4)."
+   },
+   "FiveG.Sbi.failedNfIsLeftAlone": {
+    "digest": "1406d87d051a125c1459",
+    "match": true,
+    "observable": true,
+    "why": "After NF_FAILOVER or NF_SERVICE_FAILOVER the requester should stop sending requests to the failed NF (service) instance."
+   },
+   "FiveG.Sbi.failoverMayReselect": {
+    "digest": "6b5fd5aec31cce6a7deb",
+    "match": true,
+    "observable": true,
+    "why": "After NF_FAILOVER, NF_SERVICE_FAILOVER or (for a consumer) TARGET_NF_NOT_REACHABLE the requester may reselect an alternative."
+   },
+   "FiveG.Sbi.failureIsTold": {
+    "digest": "5a1ed682c897827e05f6",
+    "match": true,
+    "observable": true,
+    "why": "For the listed protocol and application errors the response shall carry the cause with its status code."
+   },
+   "FiveG.Sbi.invalidParametersAreListed": {
+    "digest": "de4890d1f35cd572a505",
+    "match": true,
+    "observable": true,
+    "why": "For the causes marked NOTE 1, invalidParams shall be included and list the wrong IEs or query parameters."
+   },
+   "FiveG.Sbi.nfRejectsWithTheRightCode": {
+    "digest": "b18c787bd5de104c2c92",
+    "match": true,
+    "observable": true,
+    "why": "501, 404, 405 with Allow, 415 (with Accept-Patch), 413 and 303 with Location are required in their cases."
+   },
+   "FiveG.Sbi.nonCompliantRequestIsRejected": {
+    "digest": "23dacfcca0c05f058519",
+    "match": true,
+    "observable": true,
+    "why": "A request not compliant with the OpenAPI schema should be rejected with an appropriate 4xx error."
+   },
+   "FiveG.Sbi.patchResultMayBeGiven": {
+    "digest": "c64c7e46e6cb95a379d9",
+    "match": true,
+    "observable": true,
+    "why": "The NF may report the PATCH execution with a PatchResult, whose attribute is report."
+   },
+   "FiveG.Sbi.restIsProcessed": {
+    "digest": "a0c761d0842e7dce1baa",
+    "match": true,
+    "observable": true,
+    "why": "Unknown IEs aside, the rest of a schema-compliant message shall be processed."
+   },
+   "FiveG.Sbi.serversGenerateStatusCodes": {
+    "digest": "974ad9887f86ad615e3c",
+    "match": true,
+    "observable": true,
+    "why": "An HTTP server NF shall be able to generate the status codes of Table 5.2.7.1-1 per method."
+   },
+   "FiveG.Sbi.statusIsOfTheTables": {
+    "digest": "5f5613bc1363b5f93794",
+    "match": true,
+    "observable": true,
+    "why": "Error codes should be the most similar of the tables, else 400 for client-side and 500 for server-side errors."
+   },
+   "FiveG.Sbi.unknownAttributesOfAPatch": {
+    "digest": "bf938c3e0c5859557697",
+    "match": true,
+    "observable": true,
+    "why": "Known modifications shall be applied, unknown ones applied only if the API explicitly specifies so and otherwise discarded."
+   },
+   "FiveG.Sbi.unknownElementsMayBeDiscarded": {
+    "digest": "1f79f07935b080ca79f7",
+    "match": true,
+    "observable": true,
+    "why": "Unknown IEs may be discarded."
+   },
+   "FiveG.Sbi.unsupportedPatchIsIgnored": {
+    "digest": "bbc2898e859bf54983dc",
+    "match": true,
+    "observable": true,
+    "why": "With both patch documents and only one supported, the NF shall ignore the unsupported one."
+   },
+   "FiveG.Sbi.wrongFixedPathMayBeBare": {
+    "digest": "8de153f23044943e8113",
+    "match": true,
+    "observable": true,
+    "why": "A 404 for an error before the first variable part may be sent without ProblemDetails (NOTE 5)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.7.3": {
+  "text": "664f40fe33849c72",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.clientMayFollowTheGuidelines": {
+    "digest": "fd006a6fafcd975a54fc",
+    "match": true,
+    "observable": true,
+    "why": "The client may follow the per-class guidelines for 100, 200/204, 300, 400 and 500."
+   },
+   "FiveG.Sbi.clientsHandleTheOtherClasses": {
+    "digest": "4678ed3d878c75eecfa8",
+    "match": true,
+    "observable": true,
+    "why": "A client should support handling of the 1xx, 3xx, 4xx and 5xx codes of Table 5.2.7.1-1."
+   },
+   "FiveG.Sbi.newOptionalElementsAreSafe": {
+    "digest": "f5ad3fe69a423a586a77",
+    "match": true,
+    "observable": true,
+    "why": "A sending entity shall be able to include a new optional IE safely."
+   },
+   "FiveG.Sbi.nonCompliantResponseStops": {
+    "digest": "f2413b9a82655b45d07d",
+    "match": true,
+    "observable": true,
+    "why": "A response not compliant with its schema shall stop processing and go to error handling."
+   },
+   "FiveG.Sbi.restIsProcessed": {
+    "digest": "a0c761d0842e7dce1baa",
+    "match": true,
+    "observable": true,
+    "why": "The rest of a compliant response with unknown IEs shall be processed."
+   },
+   "FiveG.Sbi.unknownElementsMayBeDiscarded": {
+    "digest": "1f79f07935b080ca79f7",
+    "match": true,
+    "observable": true,
+    "why": "Unknown IEs may be discarded."
+   },
+   "FiveG.Sbi.unrecognizedCodeIsTheClass": {
+    "digest": "bdb1067a0cb9c06892ee",
+    "match": true,
+    "observable": true,
+    "why": "An unrecognized 1xx, 3xx, 4xx or 5xx code should be treated as the x00 code of its class."
+   }
+  },
+  "missing": [
+   "No item covers treating a received status code that is recognized but not recommended as the x00 code of its class."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.7.4": {
+  "text": "2336f5e91dc7514b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.causeGoesWithItsCode": {
+    "digest": "4351668d4737c7e118b9",
+    "match": true,
+    "observable": true,
+    "why": "Each cause of the SCP/SEPP tables goes with its status code."
+   },
+   "FiveG.Sbi.congestionMayHaveRetryAfter": {
+    "digest": "a3d0ae8fcfb76a3fd404",
+    "match": true,
+    "observable": true,
+    "why": "With NF_CONGESTION the SCP/SEPP may add Retry-After (NOTE 4)."
+   },
+   "FiveG.Sbi.excessiveTrafficIsRejected": {
+    "digest": "85d6ee5690aa0a4c6dbf",
+    "match": true,
+    "observable": true,
+    "why": "An SCP or SEPP detecting excessive traffic from a consumer sends 429 NF_CONGESTION_RISK."
+   },
+   "FiveG.Sbi.failoverMayReselect": {
+    "digest": "6b5fd5aec31cce6a7deb",
+    "match": true,
+    "observable": true,
+    "why": "After NF_FAILOVER or NF_SERVICE_FAILOVER the requester may reselect an alternative."
+   },
+   "FiveG.Sbi.failureIsTold": {
+    "digest": "5a1ed682c897827e05f6",
+    "match": true,
+    "observable": true,
+    "why": "SCP and SEPP errors of Table 5.2.7.4-1 shall be told with their cause and status code."
+   },
+   "FiveG.Sbi.invalidParametersAreListed": {
+    "digest": "de4890d1f35cd572a505",
+    "match": true,
+    "observable": true,
+    "why": "For the causes marked NOTE 1, invalidParams shall be included."
+   },
+   "FiveG.Sbi.loopIsRejected": {
+    "digest": "522df9c887f08eddda03",
+    "match": true,
+    "observable": true,
+    "why": "On a detected loop the SCP or SEPP should reject with 400 MSG_LOOP_DETECTED."
+   },
+   "FiveG.Sbi.relayForwardsStatusCodes": {
+    "digest": "b708dd005eb27fea4fc6",
+    "match": true,
+    "observable": true,
+    "why": "The SCP or SEPP shall be able to forward the status codes of the tables."
+   },
+   "FiveG.Sbi.relayGeneratesStatusCodes": {
+    "digest": "d09949fab2196f8bca59",
+    "match": true,
+    "observable": true,
+    "why": "The SCP or SEPP shall be able to generate the codes of Tables 5.2.7.4-1 and 5.2.7.4-2."
+   },
+   "FiveG.Sbi.relayMayRedirect": {
+    "digest": "2ec80c4f69722978b74f",
+    "match": true,
+    "observable": true,
+    "why": "Redirecting to another SCP or SEPP may use 307 or 308 with SCP_REDIRECTION or SEPP_REDIRECTION."
+   },
+   "FiveG.Sbi.relayRejectsTooLarge": {
+    "digest": "803fabec581d5bb7e2e3",
+    "match": true,
+    "observable": true,
+    "why": "Content larger than the SCP or SEPP can process shall be rejected with 413."
+   },
+   "FiveG.Sbi.seppRejectsAnotherNetwork": {
+    "digest": "b5aceee51b5b1d6f004b",
+    "match": true,
+    "observable": true,
+    "why": "A SEPP rejects with 403 ORIGINATING_NETWORK_ID_MISMATCH a network ID that matches none of the PLMNs represented."
+   },
+   "FiveG.Sbi.statusIsOfTheTables": {
+    "digest": "5f5613bc1363b5f93794",
+    "match": true,
+    "observable": true,
+    "why": "SCP/SEPP errors should map to the codes of Tables 5.2.7.4-1/-2, else 400 or 500."
+   }
+  },
+  "missing": [
+   "No item objects when an SCP or SEPP sends 429 NF_CONGESTION_RISK without having detected excessive traffic from that NF service consumer."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.8": {
+  "text": "6e3690b058f09c58",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.alternativeServerIsPreferred": {
+    "digest": "5f9de82d97f7d051588d",
+    "match": true,
+    "observable": true,
+    "why": "A client should retry at an alternative server when the initial one is overloaded."
+   },
+   "FiveG.Sbi.conditionalRequestsMayProtect": {
+    "digest": "e1d720ad417f1119de48",
+    "match": true,
+    "observable": true,
+    "why": "HTTP conditional requests may be used for non-idempotent requests."
+   },
+   "FiveG.Sbi.duplicatesMayBeDetected": {
+    "digest": "e53e0ec59785d884777d",
+    "match": true,
+    "observable": true,
+    "why": "Detection of duplicated requests is optional."
+   },
+   "FiveG.Sbi.idempotentRequestsMayBeRetried": {
+    "digest": "d3de6eb988e4c908c8f3",
+    "match": true,
+    "observable": true,
+    "why": "A client may retry an idempotent request any time."
+   },
+   "FiveG.Sbi.keyIsNotReused": {
+    "digest": "340ee46957bd08d0ccc5",
+    "match": true,
+    "observable": true,
+    "why": "An idempotency key shall not be reused for another request than a retransmission of the same one."
+   },
+   "FiveG.Sbi.keyStaysTheSame": {
+    "digest": "33bb8a55850421a03bd4",
+    "match": true,
+    "observable": true,
+    "why": "A retry of the same request shall carry the same idempotency key."
+   },
+   "FiveG.Sbi.nonIdempotentRequestHasAKey": {
+    "digest": "27c914c9fc395126827c",
+    "match": true,
+    "observable": true,
+    "why": "A client supporting duplicate detection shall include an idempotency key in non-idempotent requests."
+   },
+   "FiveG.Sbi.retriesAreLimited": {
+    "digest": "a35e64cde0adb686dc71",
+    "match": true,
+    "observable": true,
+    "why": "The number of retries shall be limited."
+   },
+   "FiveG.Sbi.retriesStopInGeneralOverload": {
+    "digest": "499996e9e5ab6f6761d1",
+    "match": true,
+    "observable": true,
+    "why": "In general overload of all servers, retries should be disabled."
+   },
+   "FiveG.Sbi.scpForwardsTheKey": {
+    "digest": "9b0a77961d7766a87f5f",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall forward the idempotency key unmodified."
+   },
+   "FiveG.Sbi.serverMayUseTheKey": {
+    "digest": "df87351e2ff547c7336b",
+    "match": true,
+    "observable": true,
+    "why": "A server may use the key to detect duplicates, answer from the current state, and expire the key."
+   },
+   "FiveG.Sbi.stateMayBeReconciled": {
+    "digest": "7e3a6d451c57dc84609a",
+    "match": true,
+    "observable": true,
+    "why": "API-specific mechanisms may be used to reconcile state after a retry over a new connection."
+   },
+   "FiveG.Sbi.unprocessedRequestIsRetried": {
+    "digest": "637deef20fb69c2c2d8e",
+    "match": true,
+    "observable": true,
+    "why": "A non-idempotent request that was not processed should be retried."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.9": {
+  "text": "6ff0a684ca40502b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.unsupportedQueryIsHandled": {
+    "digest": "326a8550cdb28e43fbd8",
+    "match": true,
+    "observable": true,
+    "why": "Non-safe requests shall be rejected with 400 INVALID_QUERY_PARAM, invalidParams and supportedFeatures; safe ones are ignored or rejected that way."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.10.1": {
+  "text": "af4b31ee19dcf83a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.formBodiesAreEncoded": {
+    "digest": "29c7f543781955775da9",
+    "match": true,
+    "observable": true,
+    "why": "Form-urlencoded bodies shall escape reserved and unsafe characters."
+   },
+   "FiveG.Sbi.reservedCharactersStayDelimiters": {
+    "digest": "b25dbce3f6b288d20356",
+    "match": true,
+    "observable": true,
+    "why": "Reserved characters should not appear unescaped in URI fields carrying generic data."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.10.2": {
+  "text": "5b41e96577136cab",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.otherCharactersMayBeEncoded": {
+    "digest": "c5f4b7352845640b1723",
+    "match": true,
+    "observable": true,
+    "why": "Implementations may percent-encode other characters."
+   },
+   "FiveG.Sbi.receivedUriIsDecoded": {
+    "digest": "8cffff58a7c359707102",
+    "match": true,
+    "observable": true,
+    "why": "The receiver shall percent-decode the received URI."
+   },
+   "FiveG.Sbi.uriComponentsAreEncoded": {
+    "digest": "a19256275e9894b20f4d",
+    "match": true,
+    "observable": true,
+    "why": "URI components shall percent-encode the listed characters, and space as %20 or +."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.10.3": {
+  "text": "dfdb44841cf30d33",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Sbi.formBodiesAreEncoded": {
+    "digest": "29c7f543781955775da9",
+    "match": true,
+    "observable": true,
+    "why": "Form bodies shall percent-encode the RFC 1738 reserved and listed characters, with space as +."
+   },
+   "FiveG.Sbi.otherCharactersMayBeEncoded": {
+    "digest": "c5f4b7352845640b1723",
+    "match": true,
+    "observable": true,
+    "why": "Form bodies may also percent-encode the characters of clause 5.2.10.2."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

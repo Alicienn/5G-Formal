@@ -1,64 +1,9 @@
-import FiveG.Ngap.Elements
+import FiveG.Ngap.TransferConditions
 
-/-! When an IE of an element of the radio network layer is there, and when its receiver ignores it (38.413 9.3.1): the conditions of presence C, and what the semantics descriptions say of the presence of an IE and of its use. -/
+/-! When an IE of an element is there, and when its receiver ignores it (38.413 9.3.1 to 9.3.6; the cases of 9.3.2 to 9.3.6 are in `TransferConditions.lean`): the conditions of presence C, and what the semantics descriptions say of the presence of an IE and of its use. -/
 namespace FiveG.Ngap
 
-/-- What the presence, or the use, of an IE of an element depends on.
-`value`: the IE with this name in the same place has one of these values; `bit`: this bit of it is set, the first one being 1; `beside`: it is there; `within`: there is something at this path in the element; `around`: the message has an IE with this name; `inMessages`: it is in one of these messages; `inIe`: it is somewhere in an IE with this name.
-`gbr`: the QoS flow is a GBR QoS flow; `so`: this is said to be so, one of the `facts`; `both`, `either`, `not`: of others; `always`.
-From: 38.413 9.3.1
-Differs: FiveG.Ngap.Condition, which is about a message and the IEs at its paths, not about the place of an IE in an element, its bits or its QoS flow -/
-inductive Given where
-  | value (name : String) (values : List String)
-  | bit (name : String) (n : Nat)
-  | beside (name : String)
-  | within (path : List String)
-  | around (name : String)
-  | inMessages (names : List String)
-  | inIe (name : String)
-  | gbr
-  | so (fact : String)
-  | both (a b : Given)
-  | either (a b : Given)
-  | not (a : Given)
-  | always
-deriving DecidableEq
-
-/-- Whether it holds, if it is known, for an IE that is in the place `near` of this element. -/
-def Given.holds (u : UeView) (s : SentMessage) (p : Placed) (near : List Ie) : Given → Option Bool
-  | .value n l => match get near n with | none => some false | some i => i.word?.map fun w => l.any (sameWord w)
-  | .bit n k => match get near n with | none => some false | some i => i.value.bits?.map fun b => b.getD (k - 1) false
-  | .beside n => some (has near n)
-  | .within path => some ((insideAt path.dropLast p.sent.content).any (has · (path.getLastD "")))
-  | .around n => some (has s.message.ies n)
-  | .inMessages l => some (l.contains s.message.name)
-  | .inIe n => some (p.outer.contains n)
-  | .gbr => ((u.act "is a GBR QoS flow" p.session p.flow).map (·.2.yes)).orElse fun _ => some (has p.sent.content "GBR QoS Flow Information")
-  | .so f => ((u.act "is so" p.session p.flow f).orElse fun _ => u.act "is so" none none f).map (·.2.yes)
-  | .both a b => match a.holds u s p near, b.holds u s p near with | some true, some true => some true | some false, _ | _, some false => some false | _, _ => none
-  | .either a b => match a.holds u s p near, b.holds u s p near with | some false, some false => some false | some true, _ | _, some true => some true | _, _ => none
-  | .not a => (a.holds u s p near).map (!·)
-  | .always => some true
-
 /-! ## When an IE is there -/
-
-/-- What the text makes of the condition: the IE is there when it holds and not otherwise; it is there when it holds; it is there only when it holds.
-From: 38.413 9.1, 38.413 9.3.1 -/
-inductive Tie where
-  | exactly
-  | whenever
-  | onlyIf
-deriving DecidableEq
-
-/-- An IE of an element whose presence depends on something.
-From: 38.413 9.3.1 -/
-structure PresenceCase where
-  element : String
-  place : List String
-  ie : String
-  given : Given
-  tie : Tie
-deriving DecidableEq
 
 def flowQos : String := "QoS Flow Level QoS Parameters"
 def dynamic : List String := ["Dynamic 5QI", "Dynamic 5QI Descriptor"]
@@ -75,7 +20,8 @@ def pairRequests : List String := [setup.request, contextSetup.request, handover
 /-- What stands for the bits of the MDT Location Information that have no meaning yet. -/
 def reservedLocationBits : String := "MDT Location Information, bits 2 to 8"
 
-def presenceCases : List PresenceCase := [
+/-- The cases of 9.3.1. -/
+def elementPresenceCases : List PresenceCase := [
   -- 9.3.1.3
   ⟨"Criticality Diagnostics", [], "Procedure Code", .inMessages ["ERROR INDICATION"], .onlyIf⟩, ⟨"Criticality Diagnostics", [], "Triggering Message", .inMessages ["ERROR INDICATION"], .onlyIf⟩,
   -- 9.3.1.10
@@ -118,6 +64,9 @@ def presenceCases : List PresenceCase := [
   -- 9.3.1.258
   ⟨"TSC Feedback Information", [], "Adjusted Periodicity", .not (.so "the RAN feedback is reactive"), .onlyIf⟩]
 
+/-- The cases of 9.3.1 to 9.3.6. -/
+def presenceCases : List PresenceCase := elementPresenceCases ++ transferPresenceCases
+
 /-- An IE of an element, in one place of a message: whether what its presence depends on holds, and whether it is there.
 From: 38.413 9.3.1 -/
 structure Presence where
@@ -133,7 +82,7 @@ def PresenceCase.covers (c : PresenceCase) (x : Presence) : Bool := c.element ==
 
 /-- An IE with a condition of presence is there when the condition holds, and only then: that is what C says. The semantics descriptions tie others in the same way, or in one direction only: an IE that is to be there in some case, or one that applies only in some case. -/
 abbrev presentOnItsCondition : Rule Presence where
-  sources := (["9.3.1.3", "9.3.1.10", "9.3.1.12", "9.3.1.18", "9.3.1.25", "9.3.1.27", "9.3.1.29", "9.3.1.65", "9.3.1.83", "9.3.1.123", "9.3.1.124", "9.3.1.151", "9.3.1.169", "9.3.1.171", "9.3.1.177", "9.3.1.178", "9.3.1.220", "9.3.1.224", "9.3.1.235", "9.3.1.237", "9.3.1.258", "10.3.3"]).map fun c => ⟨"38.413", c⟩
+  sources := (["9.3.1.3", "9.3.1.10", "9.3.1.12", "9.3.1.18", "9.3.1.25", "9.3.1.27", "9.3.1.29", "9.3.1.65", "9.3.1.83", "9.3.1.123", "9.3.1.124", "9.3.1.151", "9.3.1.169", "9.3.1.171", "9.3.1.177", "9.3.1.178", "9.3.1.220", "9.3.1.224", "9.3.1.235", "9.3.1.237", "9.3.1.258", "10.3.3"] ++ transferPresenceClauses).map fun c => ⟨"38.413", c⟩
   strength := .must
   actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := ∃ c ∈ presenceCases, c.covers x = true ∧ (c.tie = .exactly ∨ x.holds = decide (c.tie = .whenever))
@@ -142,14 +91,16 @@ abbrev presentOnItsCondition : Rule Presence where
   broken := ⟨"Time Synchronisation Assistance Information", [], "Uu Time Synchronisation Error Budget", .value "Time Distribution Indication" ["enabled"], false, true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
+/-- The same element, for what is at one place of it: an item of a list of QoS flows is about the flow of its QoS Flow Identifier. -/
+def Placed.at (p : Placed) (k : List Ie) : Placed := { p with flow := (numberIn k "QoS Flow Identifier").orElse fun _ => p.flow }
 /-- Each place of the message where one of these IEs can be, if it is known whether its condition holds. -/
 def presencesOf (cases : List PresenceCase) (m : Moment) : List Presence := match m.anySending with
   | none => []
-  | some s => s.message.placed.flatMap fun p => (cases.filter (·.element == p.sent.element)).flatMap fun c => (insideAt c.place p.sent.content).filterMap fun k => (c.given.holds m.was s p k).map fun b => ⟨c.element, c.place, c.ie, c.given, b, has k c.ie⟩
+  | some s => s.message.placed.flatMap fun p => (cases.filter (·.element == p.sent.element)).flatMap fun c => (insideAt c.place p.sent.content).filterMap fun k => (c.given.holds m.was s (p.at k) k).map fun b => ⟨c.element, c.place, c.ie, c.given, b, has k c.ie⟩
 def presentOnItsCondition.watch : Watch presentOnItsCondition where read := observe (presencesOf presenceCases)
 
 /-- What the text allows in some case, and has ignored in the others: see `ignoredCases`. -/
-def permittedParts : List PresenceCase := [
+def elementPermittedParts : List PresenceCase := [
   ⟨flowQos, [], "Reflective QoS Attribute", .not .gbr, .whenever⟩, ⟨flowQos, [], "Additional QoS Flow Information", .not .gbr, .whenever⟩,
   ⟨flowQos, dynamic, "CN Packet Delay Budget Downlink", .gbr, .whenever⟩, ⟨flowQos, dynamic, "CN Packet Delay Budget Uplink", .gbr, .whenever⟩,
   ⟨flowQos, ["Non-dynamic 5QI", "Non Dynamic 5QI Descriptor"], "CN Packet Delay Budget Downlink", .gbr, .whenever⟩, ⟨flowQos, ["Non-dynamic 5QI", "Non Dynamic 5QI Descriptor"], "CN Packet Delay Budget Uplink", .gbr, .whenever⟩,
@@ -157,12 +108,16 @@ def permittedParts : List PresenceCase := [
   ⟨"Redundant PDU Session Information", [], "PDU Session Pair ID", .inMessages pairRequests, .whenever⟩,
   ⟨flowQos, alternativeSets, "Maximum Data Burst Volume", .within (dynamic ++ ["Delay Critical"]), .whenever⟩]
 
+/-- The cases of 9.3.1 to 9.3.6. -/
+def permittedParts : List PresenceCase := elementPermittedParts ++ transferPermittedParts
+
 /-- Some IEs may be there in the case that the text names: for a Non-GBR QoS flow, the Reflective QoS Attribute and the Additional QoS Flow Information; for a GBR one, the CN Packet Delay Budgets; the Expected UE Behaviour of the parameters tuning when the message does not have the Core Network Assistance Information for RRC INACTIVE;
-the PDU Session Pair ID in a request; the Maximum Data Burst Volume of an alternative set, for a delay critical flow. -/
+the PDU Session Pair ID in a request; the Maximum Data Burst Volume of an alternative set, for a delay critical flow; the Data Forwarding Accepted of a QoS flow forwarded over a DRB forwarding tunnel;
+the Data Forwarding Not Possible and the Direct Forwarding Path Availability of a PDU Session Resource Setup Request Transfer in a HANDOVER REQUEST. -/
 abbrev mayBePresent : Rule Presence where
-  sources := (["9.3.1.12", "9.3.1.18", "9.3.1.28", "9.3.1.119", "9.3.1.136", "9.3.1.151"]).map fun c => ⟨"38.413", c⟩
+  sources := (["9.3.1.12", "9.3.1.18", "9.3.1.28", "9.3.1.119", "9.3.1.136", "9.3.1.151"] ++ transferPermittedClauses).map fun c => ⟨"38.413", c⟩
   strength := .may
-  actors := ["AMF", "SMF"]
+  actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := x.holds = true ∧ ∃ c ∈ permittedParts, c.covers x = true
   demands x := x.present = true
   respected := ⟨flowQos, [], "Reflective QoS Attribute", .not .gbr, true, true⟩
@@ -172,15 +127,6 @@ abbrev mayBePresent : Rule Presence where
 def mayBePresent.watch : Watch mayBePresent where read := observe (presencesOf permittedParts)
 
 /-! ## What the receiver ignores -/
-
-/-- An IE of an element that its receiver ignores when something holds.
-From: 38.413 9.3.1 -/
-structure IgnoredCase where
-  element : String
-  place : List String
-  ie : String
-  given : Given
-deriving DecidableEq
 
 def nrLocation : List String := ["NR user location information"]
 def forGbr : String := "the sidelink QoS flows are GBR QoS flows"
@@ -192,7 +138,7 @@ def sidelinkQos : List (String × String × String × String × String) := [("PC
   ("RSPP Transport QoS Parameters", "RSPP Transport QoS Flow List", "RSPP Transport Bit Rates", "Range", "RSPP Transport Link Aggregate Bit Rates")]
 def notCritical : Given := .not (.within (dynamic ++ ["Delay Critical"]))
 
-def ignoredCases : List IgnoredCase := [
+def elementIgnoredCases : List IgnoredCase := [
   -- 9.3.1.12, 9.3.1.18, 9.3.1.28, 9.3.1.82, 9.3.1.83
   ⟨flowQos, [], "GBR QoS Flow Information", .not .gbr⟩, ⟨flowQos, [], "Reflective QoS Attribute", .gbr⟩, ⟨flowQos, [], "Additional QoS Flow Information", .gbr⟩,
   ⟨"Dynamic 5QI Descriptor", [], "Packet Delay Budget", .beside "Extended Packet Delay Budget"⟩, ⟨"Dynamic 5QI Descriptor", [], "Maximum Data Burst Volume", .not (.value "Delay Critical" ["delay critical"])⟩,
@@ -216,6 +162,9 @@ def ignoredCases : List IgnoredCase := [
   -- 9.3.1.150, 9.3.1.234, 9.3.1.249, 9.3.1.270
   sidelinkQos.flatMap fun (e, flows, rates, range, aggregate) => [⟨e, [flows], rates, .not (.so forGbr)⟩, ⟨e, [flows], range, .not (.so forGroupcast)⟩, ⟨e, [], aggregate, .so forGbr⟩]
 
+/-- The cases of 9.3.1 to 9.3.6. -/
+def ignoredCases : List IgnoredCase := elementIgnoredCases ++ transferIgnoredCases
+
 /-- What a receiver does with an IE of an element that it received. `holds`: what the text has it depend on is so. `used`: the node makes some use of it.
 From: 38.413 9.3.1 -/
 structure PartUsed where
@@ -227,9 +176,10 @@ structure PartUsed where
   used : Bool
 deriving DecidableEq
 
-/-- The receiver ignores an IE of an element in the cases where the semantics description says so: another IE is there that says the same thing more fully, the QoS flow, the message or the UE is of a kind to which the IE does not apply, or it is never used. -/
+/-- The receiver ignores an IE of an element in the cases where the semantics description says so: another IE is there that says the same thing more fully, the QoS flow, the message or the UE is of a kind to which the IE does not apply, or it is never used.
+So with the IEs of 9.3.3 and 9.3.4 that the text has ignored: the NR CGI of a SON reply, a Requested TNL Information that is not asked for, the Mobility Information of a handover report, the PDU Session Aggregate Maximum Bit Rate where no Non-GBR flow is set up, and the like. -/
 abbrev ignoresParts : Rule PartUsed where
-  sources := (["9.3.1.12", "9.3.1.14", "9.3.1.15", "9.3.1.16", "9.3.1.18", "9.3.1.25", "9.3.1.28", "9.3.1.82", "9.3.1.83", "9.3.1.85", "9.3.1.119", "9.3.1.123", "9.3.1.136", "9.3.1.150", "9.3.1.151", "9.3.1.169", "9.3.1.171", "9.3.1.176", "9.3.1.181", "9.3.1.234", "9.3.1.249", "9.3.1.269", "9.3.1.270"]).map fun c => ⟨"38.413", c⟩
+  sources := (["9.3.1.12", "9.3.1.14", "9.3.1.15", "9.3.1.16", "9.3.1.18", "9.3.1.25", "9.3.1.28", "9.3.1.82", "9.3.1.83", "9.3.1.85", "9.3.1.119", "9.3.1.123", "9.3.1.136", "9.3.1.150", "9.3.1.151", "9.3.1.169", "9.3.1.171", "9.3.1.176", "9.3.1.181", "9.3.1.234", "9.3.1.249", "9.3.1.269", "9.3.1.270"] ++ transferIgnoredClauses).map fun c => ⟨"38.413", c⟩
   strength := .must
   actors := ["AMF", "NG-RAN node", "SMF"]
   applies x := x.holds = true ∧ ⟨x.element, x.place, x.ie, x.given⟩ ∈ ignoredCases
@@ -247,27 +197,22 @@ def ignoresParts.watch : Watch ignoresParts where
       if cases.isEmpty then [] else
       let mine (p : Placed) := (a.session.isNone || p.session == a.session) && (a.flow.isNone || p.flow == a.flow)
       let found := (m.was.last.filter (·.2.target == n)).map fun (_, s) => (s.number, (s.message.placed.filter mine).flatMap fun p => (cases.filter (·.element == p.sent.element)).flatMap fun c =>
-        ((insideAt c.place p.sent.content).filter fun k => has k name || name == reservedLocationBits).filterMap fun k => (c.given.holds m.was s p k).map fun b => (⟨c.element, c.place, c.ie, c.given, b, a.yes⟩ : PartUsed))
+        ((insideAt c.place p.sent.content).filter fun k => has k name || name == reservedLocationBits).filterMap fun k => (c.given.holds m.was s (p.at k) k).map fun b => (⟨c.element, c.place, c.ie, c.given, b, a.yes⟩ : PartUsed))
       (found.foldl (fun b x => if !x.2.isEmpty && b.1 < x.1 then x else b) (0, [])).2
 
 /-! ## What is not sent, or not valid -/
 
-/-- A value of an IE of an element that a message has.
-From: 38.413 9.3.1 -/
-structure PartValue where
-  element : String
-  place : List String
-  ie : String
-  value : IeValue
-deriving DecidableEq
-
 /-- The values that a type allows and that the text leaves without use. -/
-def unusedValues : List PartValue := [⟨"Criticality Diagnostics", ["Information Element Criticality Diagnostics"], "IE Criticality", .word "ignore"⟩, ⟨"M1 Configuration", ["M1 Periodic Reporting"], "Report Interval", .word "min60"⟩,
+def elementUnusedValues : List PartValue := [⟨"Criticality Diagnostics", ["Information Element Criticality Diagnostics"], "IE Criticality", .word "ignore"⟩, ⟨"M1 Configuration", ["M1 Periodic Reporting"], "Report Interval", .word "min60"⟩,
   ⟨"NR UE Sidelink Aggregate Maximum Bit Rate", [], "NR UE Sidelink Aggregate Maximum Bit Rate", .number 0⟩, ⟨"LTE UE Sidelink Aggregate Maximum Bit Rate", [], "LTE UE Sidelink Aggregate Maximum Bit Rate", .number 0⟩]
 
-/-- Four values that the types allow are not sent: "ignore" as the IE Criticality of an IE that is reported, "min60" as the Report Interval of M1, and 0 as one of the sidelink aggregate maximum bit rates, where it is not valid. -/
+/-- The values of 9.3.1 to 9.3.6. -/
+def unusedValues : List PartValue := elementUnusedValues ++ transferUnusedValues
+
+/-- Values that the types allow are not sent: "ignore" as the IE Criticality of an IE that is reported, "min60" as the Report Interval of M1, 0 as one of the sidelink aggregate maximum bit rates, where it is not valid,
+and the two location area codes that are not allowed, 0000 and FFFE. -/
 abbrev leavesOutUnusedValues : Rule PartValue where
-  sources := [⟨"38.413", "9.3.1.3"⟩, ⟨"38.413", "9.3.1.148"⟩, ⟨"38.413", "9.3.1.149"⟩, ⟨"38.413", "9.3.1.171"⟩]
+  sources := [⟨"38.413", "9.3.1.3"⟩, ⟨"38.413", "9.3.1.148"⟩, ⟨"38.413", "9.3.1.149"⟩, ⟨"38.413", "9.3.1.171"⟩, ⟨"38.413", "9.3.3.30"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node", "SMF"]
   applies x := ∃ v ∈ unusedValues, v.element = x.element ∧ v.place = x.place ∧ v.ie = x.ie

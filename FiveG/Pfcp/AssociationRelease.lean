@@ -326,7 +326,7 @@ def sessionsAtRelease (s : PfcpStep) : List SessionsAtRelease := match s.happens
 
 /-- Each function deletes locally all the PFCP sessions related to the association released, unless the MPAS feature is used and another association remains between the UPF and an SMF of the SMF set: then they are not released. -/
 abbrev sessionsEndWithTheAssociation : Rule SessionsAtRelease where
-  sources := [⟨"29.244", "6.2.8.1"⟩, ⟨"29.244", "6.2.8.2"⟩, ⟨"29.244", "6.2.8.3"⟩]
+  sources := [⟨"29.244", "6.2.8.1"⟩, ⟨"29.244", "6.2.8.2"⟩, ⟨"29.244", "6.2.8.3"⟩, ⟨"29.244", "5.22.3"⟩]
   strength := .must
   actors := ["CP function", "UP function", "SMF", "UPF"]
   applies _ := True
