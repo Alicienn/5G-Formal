@@ -10,6 +10,7 @@ The nodes, the six sayings and their order are those of `Events.lean`. Most caus
 * **Each PDU session at an inter-system change.** For `changesToS1`, `epsRegistrationDone`, `changesToNbN1`, `srvccToUtran` and the SMF's `movesIntoNbN1`, the facts and the deeds of a PDU session are written with `.of (session n)`, beside the fact `(sessionOn x).of (session n)` that makes it known, as the service request does.
 * **A deed as a cause.** Some rules start from a deed: `starts t3396`, `initiates proc`, `removesDerivedRule`. Write this deed with `does`, then the other deeds of the same moment.
 * **Values.** A value set in a message or a context is a deed with its value: `setsSm field value`. The other values of the same field are not understood as omitted: say `omits` where it matters.
+* **Additions.** `FiveG/Nas/Session/EstablishmentVocabulary.lean` adds the words of the UE-requested PDU session establishment of 6.4.1; it changes none of these.
 
 What the network does is said of the node `isNetwork`: the SMF, the AMF, or the MME and PGW of EPS where the text says "the network". -/
 namespace FiveG.Nas

@@ -5763,6 +5763,224 @@
   "why": ""
  },
  {
+  "id": "24.501/192",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 6.4.1.4.3",
+   "24.501 6.4.1.4.1"
+  ],
+  "problem": "Without a Back-off timer value IE the UE must ignore any Re-attempt indicator IE, yet 6.4.1.4.1 lets the network send that IE without back-off timer for #50, #51, #57, #58 and #61, and 6.4.1.4.3 then uses it to decide when the UE may ask another PDU session type in an equivalent PLMN or SNPN.",
+  "quotes": [
+   [
+    "24.501 6.4.1.4.3",
+    "the UE shall ignore the Re-attempt indicator IE provided by the network"
+   ],
+   [
+    "24.501 6.4.1.4.1",
+    "the network may include the Re-attempt indicator IE without Back-off timer value IE"
+   ]
+  ],
+  "reading": "The rule that ignores the Re-attempt indicator without back-off timer leaves out #50, #51, #57, #58 and #61, for which the specific text applies.",
+  "rules": [
+   "FiveG.Nas.ignoresTimersForSomeCauses"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/193",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.4.1.2"
+  ],
+  "problem": "Read word for word, item 2) i) forbids a handover from non-3GPP access to 3GPP access whenever the S-NSSAI is not in the partially allowed NSSAI, even when it is in the allowed NSSAI for 3GPP access, which item 1) already permits; the intent is probably an S-NSSAI in neither list.",
+  "quotes": [
+   [
+    "24.501 6.4.1.2",
+    "if the S-NSSAI is not in the partially allowed NSSAI for 3GPP access"
+   ]
+  ],
+  "reading": "The rule follows the words: no handover to 3GPP access for an S-NSSAI outside the partially allowed NSSAI.",
+  "rules": [
+   "FiveG.Nas.noHandoverOutsideAllowedSlice"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/194",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.4.1.2",
+   "24.501 6.4.1.3"
+  ],
+  "problem": "The MBS operation and the container have different names in the two clauses: Join multicast MBS session and Join MBS session; Requested MBS container and Requested multicast MBS container.",
+  "quotes": [
+   [
+    "24.501 6.4.1.2",
+    "the UE shall set the MBS operation to \"Join multicast MBS session\""
+   ],
+   [
+    "24.501 6.4.1.3",
+    "with the MBS operation set to \"Join MBS session\""
+   ]
+  ],
+  "reading": "Both names are read as the join operation of the Requested MBS container IE.",
+  "rules": [
+   "FiveG.Nas.fillsMbsJoin",
+   "FiveG.Nas.answersMbsJoinInAccept"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/195",
+  "kind": "reference",
+  "clauses": [
+   "24.501 6.4.1.4.2"
+  ],
+  "problem": "In the lists of the T3585 timers to stop, the SNPN items name the access of a PDU SESSION AUTHENTICATION COMMAND and item c) names a PDU SESSION RELEASE COMMAND, while the message received is the PDU SESSION ESTABLISHMENT REJECT; in c) i) the items A) and B) are identical, and the last SNPN item says registered PLMN.",
+  "quotes": [
+   [
+    "24.501 6.4.1.4.2",
+    "for the access over which the PDU SESSION RELEASE COMMAND is received"
+   ]
+  ],
+  "reading": "The rules stop the T3585 that holds back what the UE gave at the establishment, whatever its reach, as for the reject.",
+  "rules": [
+   "FiveG.Nas.takesCongestionBackOffAtReject"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/196",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.4.1.4.2"
+  ],
+  "problem": "In the lifting conditions of a deactivated T3584, item b) 2) names an authentication command for the [S-NSSAI, DNN] combination instead of [S-NSSAI, no DNN], item b) 3) one for [no S-NSSAI, no DNN] instead of [no S-NSSAI, DNN], b) 4) names none, and b) 3) lacks the credentials-holder case for the update of the entry; c) 3) says no NSSAI for no S-NSSAI.",
+  "quotes": [
+   [
+    "24.501 6.4.1.4.2",
+    "if no NSSAI was provided during the PDU session establishment"
+   ]
+  ],
+  "reading": "The lifting conditions are part of the reading of a held back timer; the rules do not depend on these slips.",
+  "rules": [],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/197",
+  "kind": "gap",
+  "clauses": [
+   "24.501 6.4.1.4.2"
+  ],
+  "problem": "For T3584 without the ABO bit the clause applies the timer for the registered PLMN only, saying nothing of an SNPN, while the same sentence for T3585 says registered PLMN or registered SNPN.",
+  "quotes": [
+   [
+    "24.501 6.4.1.4.2",
+    "Otherwise, the UE shall apply the timer T3584 for the registered PLMN."
+   ]
+  ],
+  "reading": "The existing rule t3584Reach, extended to this clause, applies it for the registered PLMN or SNPN.",
+  "rules": [
+   "FiveG.Nas.t3584Reach"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/198",
+  "kind": "wording",
+  "clauses": [
+   "24.501 6.4.1.4.3"
+  ],
+  "problem": "Several SNPN items of the back-off handling say current PLMN for the current SNPN, and the list of conditions after a DNN refused in a slice numbers two items iii).",
+  "quotes": [
+   [
+    "24.501 6.4.1.4.3",
+    "combination in the current PLMN using the selected entry"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/199",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.4.1.6"
+  ],
+  "problem": "For a handover of a non-emergency PDU session, the sentence that keeps the PDU session on the source access comes after the fifth expiry of T3580 without saying whether it applies at that expiry only or at each one; and the restart of T3580 is asked only if still needed, without saying when it is not.",
+  "quotes": [
+   [
+    "24.501 6.4.1.6",
+    "shall reset and start timer T3580, if still needed"
+   ]
+  ],
+  "reading": "The PDU session stays associated with the source access at the fifth expiry; T3580 is started again at each of the first four.",
+  "rules": [
+   "FiveG.Nas.keepsSourceAccessAtExpiry",
+   "FiveG.Nas.retransmitsAtExpiry"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/200",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.4.1.6"
+  ],
+  "problem": "Items e) and f) can both describe an MA PDU session with a PDN connection as user-plane resource that receives an accept over non-3GPP access, and they ask different registrations: over both accesses, or over non-3GPP access with a tracking area update.",
+  "quotes": [
+   [
+    "24.501 6.4.1.6",
+    "For an MA PDU session established on a single access"
+   ]
+  ],
+  "reading": "Item e) is read for MA PDU sessions without a PDN connection as user-plane resource.",
+  "rules": [
+   "FiveG.Nas.releasesOnMismatchOverOtherAccess"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/201",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.4.1.3"
+  ],
+  "problem": "In the list of answers to semantic errors in QoS operations, the condition on a non-default QoS rule after case 4, case 5, or case 7 can qualify the three cases or only case 7; the release asked in the other cases depends on the reading.",
+  "quotes": [
+   [
+    "24.501 6.4.1.3",
+    "case 7 if the rule operation is for a non-default QoS rule"
+   ]
+  ],
+  "reading": "The rule asks the deletion with #83 for a non-default QoS rule in the three cases, and the release otherwise.",
+  "rules": [
+   "FiveG.Nas.answersSemanticQosInAccept"
+  ],
+  "found_by": "author, 24.501 6.4.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

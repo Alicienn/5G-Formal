@@ -25,3 +25,7 @@ Protocol, written on 2026-12-30 before any rule: 24.501 6.4.1, the establishment
 **First reading of a part of 6.2**, 2026-12-30: 6.2.6 to 6.2.13, 8 clauses, one new agent of Opus 5.5, **$1.62**: every planted error found, 93 of 95 rules accepted, 5 demands missing. The eight rules turned the right way are accepted. One more was still inverted: `ladnHoldsNowhereElse`.
 
 6.4.2 and 6.4.3 done on 2026-12-30 for **$17.04**, $0.79 a thousand words: 111 new rules in 23 subjects, 15 older ones that now cite these clauses, 1,554 pairs settled. The text contradicts itself in 6.4.2.4.3, where the list of causes without back-off timer forgets #87: proved as a `Clash`. 6 problems of the text, 24.501/183 to 188.
+
+6.4.1 done on 2026-12-30 for **$27.72**, by an agent of Opus 5.5: 237 new rules in 13 files, 18 older ones that now cite these clauses, 4,826 pairs settled. 10 problems of the text, 24.501/192 to 201. With it, clause 6 is written, but for what the readings will ask. Six words that this slice and the one of 6.4.2 had both defined became one; seven that differed got another name.
+
+To look at in the next repair: `releasesAtCommand` (6.3.3.3) asks for an answer to a release command that 6.4.1.6 c) iii) tells the UE to ignore while an establishment is under way, and the same for the modification command. The two sides use different deeds, so no pair shows it.

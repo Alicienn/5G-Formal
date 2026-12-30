@@ -540,7 +540,7 @@ def noRefusedJoinCases : List StepCase :=
 
 /-- The UE does not ask again to join a multicast MBS session refused as outside the local MBS service area while neither its TAI nor its cell is in the area received; nor one of the TMGI, or its source or destination address, of a running T3587; nor, after a deactivated MBS back-off timer, one of this TMGI until switch off, removal of the USIM or update of its entry of the list of subscriber data. -/
 abbrev noRefusedJoin : Rule (Step wantsMbsJoin) where
-  sources := [⟨"24.501", "6.3.2.3"⟩]
+  sources := [⟨"24.501", "6.3.2.3"⟩, ⟨"24.501", "6.4.1.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noRefusedJoinCases
@@ -572,7 +572,7 @@ def mayRestartT3587Cases : List StepCase :=
 
 /-- Switched on with the same USIM after a switch off while T3587 ran, the UE may restart it with what was left minus the time switched off, when this is more than nothing; otherwise it need not restart it. -/
 abbrev mayRestartT3587 : Rule (Step switchedOnT3587) where
-  sources := [⟨"24.501", "6.3.2.3"⟩]
+  sources := [⟨"24.501", "6.3.2.3"⟩, ⟨"24.501", "6.4.1.3"⟩]
   strength := .may
   actors := ["UE"]
   applies x := x.inCase mayRestartT3587Cases

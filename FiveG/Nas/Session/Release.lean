@@ -464,7 +464,7 @@ def keepsBackOffAcrossChangesCases : List StepCase :=
 
 /-- A change of PLMN or SNPN, an inter-system change, or a registration over the other access stops no back-off timer: T3396, T3584 and T3585 go on running, or stay deactivated, and so does the back-off timer of #29. -/
 abbrev keepsBackOffAcrossChanges : Rule (Step changesNetwork) where
-  sources := [⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
+  sources := [⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.1.4.2"⟩, ⟨"24.501", "6.4.1.4.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase keepsBackOffAcrossChangesCases
@@ -482,7 +482,7 @@ def keepsBackOffWhenDeregisteredCases : List StepCase :=
 
 /-- Entering 5GMM-DEREGISTERED, still switched on with the same USIM and entry of the list of subscriber data, the UE lets a running T3396, T3584 or T3585 run until it expires or is stopped. -/
 abbrev keepsBackOffWhenDeregistered : Rule (Step deregisteredKeepingUsim) where
-  sources := [⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
+  sources := [⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.1.4.2"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase keepsBackOffWhenDeregisteredCases
@@ -503,7 +503,7 @@ def restartsBackOffAfterSwitchOnCases : List StepCase :=
 
 /-- Switched on again with the same USIM and entry after a switch off while T3396, T3584 or T3585 ran, the UE restarts it with the time it had left less the time switched off, if positive; with the time it had left, if it cannot tell the time switched off. -/
 abbrev restartsBackOffAfterSwitchOn : Rule (Step switchedOnWithTimer) where
-  sources := [⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
+  sources := [⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.1.4.2"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase restartsBackOffAfterSwitchOnCases
