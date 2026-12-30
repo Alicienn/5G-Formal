@@ -382,7 +382,7 @@ def notOutsideTheSlice.watch : Watch notOutsideTheSlice where read := fun es => 
 
 /-- A UE outside the LADN service area of a PDU session for LADN does not indicate it in the Uplink data status IE, and does not send CIoT user data for it via the control plane. -/
 abbrev notOutsideLadn : Rule (Step (sendsEither []) .session) where
-  sources := [⟨"24.501", "5.6.1.1"⟩, ⟨"24.501", "5.6.1.2.1"⟩, ⟨"24.501", "5.6.1.2.2"⟩]
+  sources := [⟨"24.501", "5.6.1.1"⟩, ⟨"24.501", "5.6.1.2.1"⟩, ⟨"24.501", "5.6.1.2.2"⟩, ⟨"24.501", "6.4.1.4.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.is outsideLadn ∧ x.concerns [asksUserPlane, sendsCiotData]

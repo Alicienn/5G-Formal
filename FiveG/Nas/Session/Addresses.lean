@@ -249,7 +249,7 @@ def addressOfSelectedTypeCases : List StepCase :=
 
 /-- The PDU address IE has an IPv4 address for a selected type IPv4, the interface identifier of the link local address for IPv6, both for IPv4v6. -/
 abbrev addressOfSelectedType : Rule (Step getsEstablishmentRequest) where
-  sources := [⟨"24.501", "6.2.4.2"⟩]
+  sources := [⟨"24.501", "6.2.4.2"⟩, ⟨"24.501", "6.4.1.3"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase addressOfSelectedTypeCases

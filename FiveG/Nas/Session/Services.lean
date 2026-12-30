@@ -547,7 +547,7 @@ def indicatesEdgeSupportCases : List StepCase :=
 
 /-- A UE that supports ECS address provisioning over NAS says so in the Extended protocol configuration options of the establishment; one that supports EDC, in those of the establishment or a modification. -/
 abbrev indicatesEdgeSupport : Rule (Step buildsSmRequest) where
-  sources := [⟨"24.501", "6.2.17"⟩]
+  sources := [⟨"24.501", "6.2.17"⟩, ⟨"24.501", "6.4.1.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase indicatesEdgeSupportCases
@@ -613,7 +613,7 @@ def handlesRedundancyAs23501Cases : List StepCase :=
 
 /-- An SMF that receives them acts as 23.501 5.33.2 says. -/
 abbrev handlesRedundancyAs23501 : Rule (Step getsRedundancyIds) where
-  sources := [⟨"24.501", "6.2.18"⟩]
+  sources := [⟨"24.501", "6.2.18"⟩, ⟨"24.501", "6.4.1.2"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase handlesRedundancyAs23501Cases

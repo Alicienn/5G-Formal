@@ -59,7 +59,7 @@ def carriesEapOutcomeCases : List StepCase :=
 
 /-- The end of the DN authentication reaches the UE: during the establishment, the EAP-success in the PDU SESSION ESTABLISHMENT ACCEPT, the EAP-failure in the PDU SESSION ESTABLISHMENT REJECT; after it, the EAP-success in a PDU SESSION AUTHENTICATION RESULT of the PDU EAP result message transport procedure, the EAP-failure in the PDU SESSION RELEASE COMMAND of a network-requested release. -/
 abbrev carriesEapOutcome : Rule (Step dnAuthEnds) where
-  sources := [⟨"24.501", "6.3.1.1"⟩, ⟨"24.501", "6.3.1.3.1"⟩]
+  sources := [⟨"24.501", "6.3.1.1"⟩, ⟨"24.501", "6.3.1.3.1"⟩, ⟨"24.501", "6.4.1.3"⟩, ⟨"24.501", "6.4.1.4.1"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase carriesEapOutcomeCases

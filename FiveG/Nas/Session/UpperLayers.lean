@@ -97,7 +97,7 @@ def givesDataOffStatusInRequestsCases : List StepCase :=
 
 /-- A UE that supports 3GPP PS data off gives its status in the Extended protocol configuration options of a PDU session establishment or modification request, whatever the access; for an establishment that moves a PDU session from non-3GPP access to 3GPP access, or adds user plane resources on the other access of an MA PDU session, only if the status changed since it last gave it. -/
 abbrev givesDataOffStatusInRequests : Rule (Step buildsSmRequest) where
-  sources := [⟨"24.501", "6.2.10"⟩]
+  sources := [⟨"24.501", "6.2.10"⟩, ⟨"24.501", "6.4.1.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase givesDataOffStatusInRequestsCases
@@ -245,7 +245,7 @@ def indicatesMultiHomingCases : List StepCase :=
 
 /-- Such a UE indicates this support when it establishes an IPv6 or IPv4v6 PDU session, and in the modification after a change from S1 mode to N1 mode of such a PDU session of a PDN connection made in S1 mode, in single-registration mode with N26, unless an earlier successful modification already gave it. -/
 abbrev indicatesMultiHoming : Rule (Step buildsSmRequest) where
-  sources := [⟨"24.501", "6.2.11"⟩]
+  sources := [⟨"24.501", "6.2.11"⟩, ⟨"24.501", "6.4.1.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase indicatesMultiHomingCases
