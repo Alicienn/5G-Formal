@@ -6019,6 +6019,617 @@
   "why": "Table 9.11.4.21 gives value 1 of ABO as 'all PLMNs or all equivalent SNPNs', while 6.2.8 (#67) and 6.4.1.4.2 (#69) quote it without 'all' and then say 'all the equivalent SNPNs' in the same sentence; the #69 sentence of 6.2.8 and the #67 sentence of 6.4.1.4.2 quote it correctly."
  },
  {
+  "id": "24.501/203",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.1",
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "The list of rejections that reset the registration attempt counter leaves out causes whose own text resets it: #10, #22, #36, #79, #80, #81 and #82.",
+  "quotes": [
+   [
+    "24.501 5.5.1.1",
+    "a registration procedure is rejected with cause #11, #12, #13, #15, #27, #31, #62"
+   ]
+  ],
+  "reading": "The rules of 5.5.1.1 state its list; those of 5.5.1.2.5 reset the counter for the other causes too.",
+  "rules": [
+   "FiveG.Nas.resetsAttemptCounter",
+   "FiveG.Nas.refusedByCongestion",
+   "FiveG.Nas.noAun3Behind",
+   "FiveG.Nas.servicesAbort"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/204",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.1"
+  ],
+  "problem": "The sentence that introduces the resets of the counter for lower layer failure has no verb for the definition and an \"and\" too many.",
+  "quotes": [
+   [
+    "24.501 5.5.1.1",
+    "case d1) and shall be reset when"
+   ]
+  ],
+  "reading": "Read as: this counter is reset when one of the events listed happens.",
+  "rules": [
+   "FiveG.Nas.resetsLowerLayerCounter"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/205",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.1"
+  ],
+  "problem": "Among the events that reset the counter for lower layer failure, the one about S1 mode goes on to reset the registration attempt counter, copied from the other list.",
+  "quotes": [
+   [
+    "24.501 5.5.1.1",
+    "In this case, the UE shall reset the registration attempt counter for 3GPP access; or"
+   ]
+  ],
+  "reading": "The event resets both counters.",
+  "rules": [
+   "FiveG.Nas.resetsAfterS1Success",
+   "FiveG.Nas.resetsLowerLayerCounter"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/206",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.1.2.2",
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "The bit by which the UE says that it acknowledges the PEIPS assistance information is RCMP when the UE sets it and RCMAP when the AMF and the UE read it.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.2",
+    "the UE shall set the RCMP bit to \"Sending of REGISTRATION COMPLETE message"
+   ],
+   [
+    "24.501 5.5.1.2.4",
+    "If the UE has set the RCMAP bit to"
+   ]
+  ],
+  "reading": "One bit, under the name RCMAP where it is read.",
+  "rules": [
+   "FiveG.Nas.startsT3550WithContent",
+   "FiveG.Nas.acknowledgesAccept"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/207",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "Two different notes of the clause have the number 5A: one about paging subgroups, one about LADN service areas.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "If the LADN service area is configured per DNN and S-NSSAI, in order to serve"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/208",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "The AMF shall include a TAI list in the REGISTRATION ACCEPT, without exception, yet shall not when it says that all the PLMN is the registration area.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "The AMF shall assign and include a TAI list as a registration area"
+   ],
+   [
+    "24.501 5.5.1.2.4",
+    "the AMF shall not assign and include the TAI list"
+   ]
+  ],
+  "reading": "The second, more special, sentence limits the first.",
+  "rules": [
+   "FiveG.Nas.takesAreaGiven"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/209",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "For an S-NSSAI rejected for the current registration area, the word access is missing after \"the current\".",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "in the current registration area over the current until switching off the UE"
+   ]
+  ],
+  "reading": "Read as the current access, as 5.5.1.2.5 says.",
+  "rules": [
+   "FiveG.Nas.doesNotUseRejectedForArea"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/210",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "For the subscription of a UE that uses A2X communication, 23.256 is cited with the number of the reference to 23.287.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "as defined in 3GPP TS 23.256 [6C]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/211",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "The UE answers with REGISTRATION COMPLETE to a new configured NSSAI and to an updated slice deregistration inactivity timer value, but for these alone the AMF is not told to start T3550 and to wait for this answer.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "to acknowledge the successful update of the network slicing information"
+   ]
+  ],
+  "reading": "The rule on T3550 lists only what the text gives it for; the rule on the UE has these two as well.",
+  "rules": [
+   "FiveG.Nas.startsT3550WithContent",
+   "FiveG.Nas.acknowledgesAccept"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/212",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "If an SMSF is selected, the AMF sends the REGISTRATION ACCEPT after the SMSF has confirmed that the activation succeeded; but the activation can fail, and the same clause says what the REGISTRATION ACCEPT then has.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "after the SMSF has confirmed that the activation of the SMS service was successful"
+   ],
+   [
+    "24.501 5.5.1.2.4",
+    "the SMS activation via the SMSF is not successful"
+   ]
+  ],
+  "reading": "The AMF waits for the answer of the SMSF; if it is negative, the message says that SMS over NAS is not allowed.",
+  "rules": [
+   "FiveG.Nas.settlesSmsAllowed",
+   "FiveG.Nas.settlesSmsRefused",
+   "FiveG.Nas.noAcceptBeforeSmsf"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/213",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.4"
+  ],
+  "problem": "The value of the disaster roaming registration result is written with services by the AMF and with service by the UE.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.4",
+    "\"request for registration for disaster roaming service accepted as registration not for disaster roaming service\""
+   ]
+  ],
+  "reading": "One value.",
+  "rules": [
+   "FiveG.Nas.tellsDisasterResult",
+   "FiveG.Nas.readsDisasterResult"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/214",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.2.4",
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "Forbidden tracking areas for roaming that come with the Access technology utilization control IE are not stored after a REGISTRATION REJECT; for the REGISTRATION ACCEPT, which can carry both IEs too, no such exception is made.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "the Access technology utilization control IE is not included in the REGISTRATION REJECT message"
+   ],
+   [
+    "24.501 5.5.1.2.4",
+    "If the UE receives the forbidden TAI(s) for the list of"
+   ]
+  ],
+  "reading": "Each message as its clause says.",
+  "rules": [
+   "FiveG.Nas.storesRoaming",
+   "FiveG.Nas.utilizationInstead"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/215",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #62 without protection, \"without integrity protected\" is written for without integrity protection.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "was received without integrity protected, the behaviour of the UE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/216",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "The conditions for #62 keep three void items, one before the first real one and two after the end of the sentence.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "the network shall set the 5GMM cause value of the REGISTRATION REJECT message to #62"
+   ]
+  ],
+  "reading": "The void items ask for nothing.",
+  "rules": [
+   "FiveG.Nas.choosesRejectCause"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/217",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #62, the UE enters ATTEMPTING-REGISTRATION or PLMN-SEARCH; further on, if all its S-NSSAIs are rejected and one of them for the registration area, it enters LIMITED-SERVICE.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "The UE receiving the rejected NSSAI in the REGISTRATION REJECT message takes the following actions"
+   ]
+  ],
+  "reading": "Both are asked: the first state, then the other one in this case.",
+  "rules": [
+   "FiveG.Nas.noSlicesAborts",
+   "FiveG.Nas.noSlicesInArea"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/218",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #62, if all the S-NSSAIs of the allowed and configured NSSAI are rejected and one for the registration area, nothing is said when the message is not integrity protected or, outside SNPN access operation mode, when it has forbidden TAIs for roaming; \"otherwise\" can be read to include these cases or not.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "otherwise, the UE may perform a PLMN selection or SNPN selection according to"
+   ]
+  ],
+  "reading": "The option of a selection is stated only when no S-NSSAI is rejected for the registration area.",
+  "rules": [
+   "FiveG.Nas.noSlicesInArea",
+   "FiveG.Nas.refusedSlicesSelection"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/219",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #36, \"or the selected PLMN subscription\" is written twice in a row.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "or the selected PLMN subscription or the selected PLMN subscription or in the"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/220",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #36, T3245 is said to be handled as in clause 5.3.19a.1, which is written 5.3.19A.1 everywhere else.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "proceed as described in clause 5.3.19a.1"
+   ]
+  ],
+  "reading": "5.3.19A.1.",
+  "rules": [
+   "FiveG.Nas.noIabT3245"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/221",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #75, the sentence on the maximum value of the counters is cut and the next paragraph follows on the same line.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "for the current SNPN to the UE implementation-specific maximum val"
+   ]
+  ],
+  "reading": "Read as for #74.",
+  "rules": [
+   "FiveG.Nas.snpnCounters"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/222",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "#12 and #13, outside SNPN access operation mode: the state that the UE enters is only given when no list of forbidden TAIs came with the message. If one came, no substate is given, though the TAIs are stored.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "the UE shall store the current TAI in the list of \"5GS forbidden tracking areas"
+   ]
+  ],
+  "reading": "No state is asked for in this case. The same holds for #15.",
+  "rules": [
+   "FiveG.Nas.noAreaLimits",
+   "FiveG.Nas.noRoamingLimits",
+   "FiveG.Nas.noCellLimits"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/223",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "#74 is abnormal when received from a cell that is not of an SNPN, and applicable only in SNPN access operation mode; for a UE outside this mode in a cell of an SNPN, nothing says how to treat it. The same for #75.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "received from a cell not belonging to an SNPN is considered as an abnormal case"
+   ]
+  ],
+  "reading": "Only the case that the text calls abnormal is.",
+  "rules": [
+   "FiveG.Nas.treatsRejectAsAbnormal"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/224",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #80, the UE waits 12 to 24 hours before a new attempt for the same PLMN with disaster condition, and 3 to 10 minutes before any attempt on this PLMN; when the shorter period applies to another PLMN with disaster condition is not said.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "on this PLMN for a period in the range of 3 to 10 minutes"
+   ]
+  ],
+  "reading": "The long period holds for the same PLMN with disaster condition, the short one for all.",
+  "rules": [
+   "FiveG.Nas.waitsAfterDisasterReject"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/225",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.1.2.5"
+  ],
+  "problem": "For #78, the lists are given for \"satellite NG-RAN access\" and for \"NG-RAN access\", though the first is one of the second.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.5",
+    "for NG-RAN access, the PLMN/access technology combination and, if it is known"
+   ]
+  ],
+  "reading": "The second is read as NG-RAN access with selected satellite features that is not satellite access.",
+  "rules": [
+   "FiveG.Nas.notHereTerrestrial"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/226",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.5.1.2.6"
+  ],
+  "problem": "In a shared network, the two cases of a selected network, equivalent and not equivalent, are joined by \"and\", though they exclude each other.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.6",
+    "the selected PLMN is an equivalent PLMN or the selected SNPN is an equivalent SNPN"
+   ]
+  ],
+  "reading": "Two alternatives.",
+  "rules": [
+   "FiveG.Nas.triesPickedNetwork"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/227",
+  "kind": "reference",
+  "clauses": [
+   "24.501 5.5.1.2.7"
+  ],
+  "problem": "24.368 is cited as [15A] for case d1) and as [17] for cases a) and l).",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.7",
+    "CustomLLFailureRetry5G leaf is present as specified in 3GPP TS 24.368 [15A]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/228",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.1.2.7"
+  ],
+  "problem": "In case d1), the counter for lower layer failure is compared with MaxMinRetry when it is less and when it is equal; when it is greater, no timer value is given.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.7",
+    "attempt counter for lower layer failure is equal to the value of MaxMinRetry, the UE"
+   ]
+  ],
+  "reading": "Nothing is asked for a greater value.",
+  "rules": [
+   "FiveG.Nas.retriesAsConfigured"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/229",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.5.1.2.7"
+  ],
+  "problem": "On the expiry of T3510, the condition about emergency services can bear on the release of the connection only, or on the abort of the procedure as well.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.7",
+    "The UE shall abort the registration procedure for initial registration and the NAS signalling connection"
+   ]
+  ],
+  "reading": "The procedure is aborted in any case; the condition bears on the release.",
+  "rules": [
+   "FiveG.Nas.abortsOnFailure"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/230",
+  "kind": "gap",
+  "clauses": [
+   "24.501 5.5.1.2.7"
+  ],
+  "problem": "After a failed initial registration for emergency services with the registration attempt counter less than 5, neither a timer nor a state is given.",
+  "quotes": [
+   [
+    "24.501 5.5.1.2.7",
+    "if the initial registration request is not for emergency services, timer T3511 is started"
+   ]
+  ],
+  "reading": "Nothing is asked in this case.",
+  "rules": [
+   "FiveG.Nas.triesAgainSoon"
+  ],
+  "found_by": "author, 24.501 5.5.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

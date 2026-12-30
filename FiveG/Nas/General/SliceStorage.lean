@@ -446,7 +446,7 @@ def takesPendingCases : List StepCase :=
 
 /-- A pending NSSAI in the REGISTRATION ACCEPT replaces the stored one of the PLMN or SNPN, and of each equivalent PLMN of the registration area; without one and without the indication that NSSAA is to be performed, the stored pending NSSAI is deleted. -/
 abbrev takesPending : Rule (Step ueGetsPendingAnswer) where
-  sources := [⟨"24.501", "4.6.2.2"⟩]
+  sources := [⟨"24.501", "4.6.2.2"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase takesPendingCases

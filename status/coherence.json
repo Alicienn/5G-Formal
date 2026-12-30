@@ -2655,6 +2655,22 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.forbiddenAreasSubject": {
+   "title": "Forbidden tracking areas in a REGISTRATION ACCEPT or REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.storesRoaming",
+    "FiveG.Nas.ignoresOtherRoaming",
+    "FiveG.Nas.utilizationInstead",
+    "FiveG.Nas.storesRegional",
+    "FiveG.Nas.ignoresOtherRegional",
+    "FiveG.Nas.ignoresForeignTais"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.genAdditions0Subject": {
    "title": "Additions to the rules of NAS security and unified access control, part 1",
    "rules": [
@@ -5486,6 +5502,1091 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 105,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted0Subject": {
+   "title": "State and counters of the UE when its initial registration is accepted",
+   "rules": [
+    "FiveG.Nas.entersRegisteredAtAccept",
+    "FiveG.Nas.resetsCountersAtAccept",
+    "FiveG.Nas.readsRegistrationResult",
+    "FiveG.Nas.notRegisteredToBoth",
+    "FiveG.Nas.smsAllowedForBoth"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted1Subject": {
+   "title": "Lists that the UE settles when its initial registration is accepted",
+   "rules": [
+    "FiveG.Nas.takesAreaGiven",
+    "FiveG.Nas.takesEquivalentNetworks",
+    "FiveG.Nas.unforbidsAcceptingPlmn",
+    "FiveG.Nas.takesLadn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted2Subject": {
+   "title": "The acknowledgement of the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.acknowledgesAccept",
+    "FiveG.Nas.takesNewGutiAtAccept"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted3Subject": {
+   "title": "CAG information in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.movesForCag"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted4Subject": {
+   "title": "Timers in the acceptance of an initial registration, at the UE",
+   "rules": [
+    "FiveG.Nas.usesTimersGiven",
+    "FiveG.Nas.takesServiceGap",
+    "FiveG.Nas.takesT3448"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted5Subject": {
+   "title": "Disaster roaming in the acceptance of an initial registration, at the UE",
+   "rules": [
+    "FiveG.Nas.takesDisasterInformation",
+    "FiveG.Nas.mayStoreDisasterList",
+    "FiveG.Nas.readsDisasterResult"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepted6Subject": {
+   "title": "Other features in the acceptance of an initial registration, at the UE",
+   "rules": [
+    "FiveG.Nas.tellsLowerLayersAtAccept",
+    "FiveG.Nas.takesIdentifiersAtAccept",
+    "FiveG.Nas.takesCoverageInformation",
+    "FiveG.Nas.mayChooseUnavailability",
+    "FiveG.Nas.takesTechnologyControl",
+    "FiveG.Nas.readsUasAnswer",
+    "FiveG.Nas.waitsForUuaaEnd"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepting0Subject": {
+   "title": "The acceptance of an initial registration, its area and lists of networks",
+   "rules": [
+    "FiveG.Nas.noChecksInEmergency",
+    "FiveG.Nas.sendsAcceptWhenAccepted",
+    "FiveG.Nas.storesUeCapabilities",
+    "FiveG.Nas.assignsTaiList",
+    "FiveG.Nas.limitsTaiList",
+    "FiveG.Nas.mayGiveAreaLists",
+    "FiveG.Nas.noWrongEquivalents",
+    "FiveG.Nas.renewsGuti",
+    "FiveG.Nas.givesCagListWhenNeeded",
+    "FiveG.Nas.noExtendedCagWithoutSupport"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 22,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepting1Subject": {
+   "title": "LADN in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.determinesLadnDnns",
+    "FiveG.Nas.wildcardIsNoLadn",
+    "FiveG.Nas.givesLadnInformation",
+    "FiveG.Nas.mayTurnExtendedLadn",
+    "FiveG.Nas.noLadnWithoutInformation"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepting2Subject": {
+   "title": "Assistance and unavailability information in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.givesWusAssistance",
+    "FiveG.Nas.givesPeipsAssistance",
+    "FiveG.Nas.givesLpWuspsAssistance",
+    "FiveG.Nas.mayWeighProbability",
+    "FiveG.Nas.givesLpWusStatus",
+    "FiveG.Nas.givesUnavailabilityInAccept",
+    "FiveG.Nas.mayFitUpdateTimer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 21,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepting3Subject": {
+   "title": "MICO, timers and CIoT in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.givesMicoWhenAsked",
+    "FiveG.Nas.noMicoOtherwise",
+    "FiveG.Nas.mayDetailMico",
+    "FiveG.Nas.timerOfTheAccess",
+    "FiveG.Nas.noTimerOfOtherAccess",
+    "FiveG.Nas.mayGiveGapTime",
+    "FiveG.Nas.noGapTimeOtherwise",
+    "FiveG.Nas.ignoresFollowOnInGap",
+    "FiveG.Nas.heedsFollowOnInGap",
+    "FiveG.Nas.givesCiotInAccept"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 45,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepting4Subject": {
+   "title": "Other features in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.mayGiveCapabilityId",
+    "FiveG.Nas.oneCapabilityIe",
+    "FiveG.Nas.mayGiveDisasterLists",
+    "FiveG.Nas.noDisasterListsWithoutMint",
+    "FiveG.Nas.givesSatelliteForbiddenTais",
+    "FiveG.Nas.mayAskReconnection",
+    "FiveG.Nas.answersMobileIab",
+    "FiveG.Nas.givesPositioningBits",
+    "FiveG.Nas.givesFacilityBit"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 36,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regAccepting5Subject": {
+   "title": "UAS services in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.startsUuaaInRegistration",
+    "FiveG.Nas.noUuaaMmOverNon3gpp",
+    "FiveG.Nas.saysUuaaResult",
+    "FiveG.Nas.acceptsWithoutUas"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regApplying0Subject": {
+   "title": "Slicing information that the UE takes from the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.storesSlicesGiven",
+    "FiveG.Nas.takesWithConfigured",
+    "FiveG.Nas.takesSubscriptionNews",
+    "FiveG.Nas.dropsAllowedForNssaa",
+    "FiveG.Nas.waitsForSlices",
+    "FiveG.Nas.settlesInclusionMode",
+    "FiveG.Nas.settlesWirelineMode",
+    "FiveG.Nas.settlesCategories",
+    "FiveG.Nas.keepsCategories"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regApplying1Subject": {
+   "title": "Interworking and features that the UE takes from the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.choosesRegistrationMode",
+    "FiveG.Nas.mayWorkDual",
+    "FiveG.Nas.tellsUpperLayersAtAccept",
+    "FiveG.Nas.noPathSwitching"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regApplying2Subject": {
+   "title": "Steering of roaming in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.releasesForSteering",
+    "FiveG.Nas.takesSteering",
+    "FiveG.Nas.mayReleaseForSteering",
+    "FiveG.Nas.keepsConnectionAfterSor",
+    "FiveG.Nas.appliesSteering",
+    "FiveG.Nas.discardsBadSteering"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regCapabilities0p0Subject": {
+   "title": "The capabilities that the UE indicates, part 1",
+   "rules": [
+    "FiveG.Nas.capabilitiesPositioning",
+    "FiveG.Nas.capabilitiesRanging",
+    "FiveG.Nas.capabilitiesCiot"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 30,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regCapabilities0p1Subject": {
+   "title": "The capabilities that the UE indicates, part 2",
+   "rules": [
+    "FiveG.Nas.capabilitiesSlices",
+    "FiveG.Nas.capabilitiesNetworks",
+    "FiveG.Nas.capabilitySorSnpn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 30,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regCapabilities0p2Subject": {
+   "title": "The capabilities that the UE indicates, part 3",
+   "rules": [
+    "FiveG.Nas.capabilitiesPagingAssistance",
+    "FiveG.Nas.capabilitiesV2xA2x",
+    "FiveG.Nas.capabilitiesProse",
+    "FiveG.Nas.capabilitiesMultiHop"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 38,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regCapabilities0p3Subject": {
+   "title": "The capabilities that the UE indicates, part 4",
+   "rules": [
+    "FiveG.Nas.capabilitiesMusim",
+    "FiveG.Nas.musimOnlyWhatItSupports"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 21,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regCapabilities1Subject": {
+   "title": "The common procedures during a registration",
+   "rules": [
+    "FiveG.Nas.mayStartCommonProcedures",
+    "FiveG.Nas.bothControlsInRegistration",
+    "FiveG.Nas.maySkipAuthentication"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regFailing0Subject": {
+   "title": "An initial registration held back by a timer or by access barring",
+   "rules": [
+    "FiveG.Nas.notInT3346",
+    "FiveG.Nas.notInT3447",
+    "FiveG.Nas.waitsInCellForT3346",
+    "FiveG.Nas.waitsInCellForT3447",
+    "FiveG.Nas.startsAfterT3447",
+    "FiveG.Nas.notWhenBarred",
+    "FiveG.Nas.waitsInCellWhenBarred",
+    "FiveG.Nas.actsOnWideBarring",
+    "FiveG.Nas.startsAfterBarring"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regFailing1Subject": {
+   "title": "How an initial registration fails in the UE",
+   "rules": [
+    "FiveG.Nas.abortsOnFailure",
+    "FiveG.Nas.treatsOtherCause",
+    "FiveG.Nas.shouldStopTrying",
+    "FiveG.Nas.retriesAsConfigured",
+    "FiveG.Nas.abortsOnLayerFailure"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regFailing2Subject": {
+   "title": "What the UE does once its initial registration has failed",
+   "rules": [
+    "FiveG.Nas.countsFailure",
+    "FiveG.Nas.countsNoFurther",
+    "FiveG.Nas.triesAgainSoon",
+    "FiveG.Nas.restartsAfterT3511",
+    "FiveG.Nas.givesUpForNow",
+    "FiveG.Nas.keepsForOtherAccess",
+    "FiveG.Nas.turnsToEpc",
+    "FiveG.Nas.mayDisableForFailure"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 21,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regFailing3Subject": {
+   "title": "An initial registration that meets another event in the UE",
+   "rules": [
+    "FiveG.Nas.leavesDuringInitial",
+    "FiveG.Nas.mayLeaveLocally",
+    "FiveG.Nas.prefersRegistration",
+    "FiveG.Nas.followsTaiChange",
+    "FiveG.Nas.repeatsComplete",
+    "FiveG.Nas.repeatsRequest",
+    "FiveG.Nas.leavesLocalizedSnpn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGeneral0p0Subject": {
+   "title": "Registration in general, and its counters, part 1",
+   "rules": [
+    "FiveG.Nas.onlyUeInitiatesRegistration",
+    "FiveG.Nas.oneRegistrationAtATime",
+    "FiveG.Nas.ueKeepsNon3gppRegistration",
+    "FiveG.Nas.amfKeepsNon3gppRegistration"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGeneral0p1Subject": {
+   "title": "Registration in general, and its counters, part 2",
+   "rules": [
+    "FiveG.Nas.resetsAttemptCounter"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGeneral0p2Subject": {
+   "title": "Registration in general, and its counters, part 3",
+   "rules": [
+    "FiveG.Nas.resetsAfterS1Success",
+    "FiveG.Nas.resetsLowerLayerCounter",
+    "FiveG.Nas.resetForgetsSuci",
+    "FiveG.Nas.resetsRetryCountersToo",
+    "FiveG.Nas.lowerLayersTellEmergency",
+    "FiveG.Nas.weighsEmergencyIndication"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGeneral1Subject": {
+   "title": "The start of the initial registration",
+   "rules": [
+    "FiveG.Nas.registrationTypeByPurpose",
+    "FiveG.Nas.noMusimFeaturesInEmergency",
+    "FiveG.Nas.initiatesInitialWhenNeeded",
+    "FiveG.Nas.noSecondEmergencyRegistration",
+    "FiveG.Nas.initialRequestTimers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGranting0p0Subject": {
+   "title": "T3550 and the completion of an initial registration in the AMF, part 1",
+   "rules": [
+    "FiveG.Nas.startsT3550WithContent",
+    "FiveG.Nas.takesCompletion",
+    "FiveG.Nas.keepsConnectionForUe"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGranting0p1Subject": {
+   "title": "T3550 and the completion of an initial registration in the AMF, part 2",
+   "rules": [
+    "FiveG.Nas.shouldKeepForPc5",
+    "FiveG.Nas.mayTimeOnboarding"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGranting1Subject": {
+   "title": "SMS over NAS and the registration result in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.settlesSmsAllowed",
+    "FiveG.Nas.settlesSmsRefused",
+    "FiveG.Nas.noAcceptBeforeSmsf",
+    "FiveG.Nas.givesRegistrationResult"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGranting2Subject": {
+   "title": "Features of the network told in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.tellsInterworking",
+    "FiveG.Nas.tellsFallback",
+    "FiveG.Nas.tellsAccessIdentities",
+    "FiveG.Nas.tellsNetworkFeatures",
+    "FiveG.Nas.acceptsUeFeatures"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGranting3Subject": {
+   "title": "DRX and policies in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.answersDrx",
+    "FiveG.Nas.noEdrxUnasked",
+    "FiveG.Nas.mayBaseDrx",
+    "FiveG.Nas.givesPolicies",
+    "FiveG.Nas.keepsOwnTechnology",
+    "FiveG.Nas.mayGivePolicies"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regGranting4Subject": {
+   "title": "Disaster roaming in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.findsDisasterPlmn",
+    "FiveG.Nas.tellsDisasterResult"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused0p0Subject": {
+   "title": "How the UE treats a REGISTRATION REJECT by its cause and its protection, part 1",
+   "rules": [
+    "FiveG.Nas.discardsUnprotectedReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused0p1Subject": {
+   "title": "How the UE treats a REGISTRATION REJECT by its cause and its protection, part 2",
+   "rules": [
+    "FiveG.Nas.treatsRejectAsAbnormal",
+    "FiveG.Nas.treatsCongestionAsAbnormal",
+    "FiveG.Nas.takesT3346FromReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused0p2Subject": {
+   "title": "How the UE treats a REGISTRATION REJECT by its cause and its protection, part 3",
+   "rules": [
+    "FiveG.Nas.handlesEmmAsAttachReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused1Subject": {
+   "title": "A tracking area not allowed, and no suitable cell, in a REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.noAreaLimits",
+    "FiveG.Nas.noRoamingLimits",
+    "FiveG.Nas.noCellLimits",
+    "FiveG.Nas.refusedLeavesTai",
+    "FiveG.Nas.noCellSearches",
+    "FiveG.Nas.noCellKeepsSatellite"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused2Subject": {
+   "title": "Congestion and redirection to EPC in a REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.refusedByCongestion",
+    "FiveG.Nas.congestionMaySearch",
+    "FiveG.Nas.registersAfterCongestion",
+    "FiveG.Nas.redirectsToEpc",
+    "FiveG.Nas.noAun3Behind",
+    "FiveG.Nas.iabForgetsSnpns"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused3Subject": {
+   "title": "No network slices available in a REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.noSlicesAborts",
+    "FiveG.Nas.noSlicesInArea",
+    "FiveG.Nas.refusedSlicesSelection"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused4Subject": {
+   "title": "An access or a network not authorized in a REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.refusedNon3gppStatus",
+    "FiveG.Nas.noNon3gppKeepsIds",
+    "FiveG.Nas.noNon3gppMaySearch",
+    "FiveG.Nas.unauthorizedResets",
+    "FiveG.Nas.snpnSearches"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused5Subject": {
+   "title": "UAS services, disaster roaming and the gateway in a REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.servicesAbort",
+    "FiveG.Nas.mayUseGivenGateway",
+    "FiveG.Nas.forgetsForNewGateway",
+    "FiveG.Nas.withoutUavIdAgain",
+    "FiveG.Nas.waitsAfterDisasterReject"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefused6Subject": {
+   "title": "Emergency services refused in an initial registration",
+   "rules": [
+    "FiveG.Nas.takesPeiRefused",
+    "FiveG.Nas.tellsEmergencyRefused",
+    "FiveG.Nas.tellsEmergencyFailed",
+    "FiveG.Nas.triesPickedNetwork",
+    "FiveG.Nas.notTwiceForEmergency",
+    "FiveG.Nas.settlesEmergencySession"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefusing0Subject": {
+   "title": "The 5GMM cause with which the network rejects an initial registration",
+   "rules": [
+    "FiveG.Nas.rejectsInitialRequest",
+    "FiveG.Nas.choosesRejectCause",
+    "FiveG.Nas.mayRejectLocalized",
+    "FiveG.Nas.noBackOffWithOtherCause",
+    "FiveG.Nas.rejectsForServices",
+    "FiveG.Nas.rejectsForUtilization",
+    "FiveG.Nas.mayRejectForGateway",
+    "FiveG.Nas.rejectsWithoutCag",
+    "FiveG.Nas.noCagCauseWithoutCag",
+    "FiveG.Nas.rejectsBadRequest"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 45,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefusing1Subject": {
+   "title": "What the network puts in the rejection of an initial registration",
+   "rules": [
+    "FiveG.Nas.shouldGiveCagInReject",
+    "FiveG.Nas.noExtendedCagUnsupported",
+    "FiveG.Nas.givesForbiddenTaisInReject",
+    "FiveG.Nas.fillsRejectedNssai",
+    "FiveG.Nas.fillsExtendedRejected",
+    "FiveG.Nas.mayGiveBackOffPerSlice"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRefusing2Subject": {
+   "title": "Abnormal cases of the initial registration in the AMF",
+   "rules": [
+    "FiveG.Nas.endsOnLayerFailure",
+    "FiveG.Nas.noAcceptAfterFailure",
+    "FiveG.Nas.handlesT3550Expiry",
+    "FiveG.Nas.stopsAtFifthExpiry",
+    "FiveG.Nas.mayIdentifyOldGuti",
+    "FiveG.Nas.handlesRequestAfterAccept",
+    "FiveG.Nas.countsNoRetransmission",
+    "FiveG.Nas.handlesSecondRequest",
+    "FiveG.Nas.mayCheckRegisteredUe",
+    "FiveG.Nas.handlesRegisteredUe",
+    "FiveG.Nas.keepsContextOfOther",
+    "FiveG.Nas.handlesUpdateBeforeComplete",
+    "FiveG.Nas.handlesDeregistrationBeforeComplete"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRequest0Subject": {
+   "title": "The identity in the REGISTRATION REQUEST of an initial registration",
+   "rules": [
+    "FiveG.Nas.mapsGutiFrom4g",
+    "FiveG.Nas.addsRealGuti",
+    "FiveG.Nas.additionalGutiInOrder",
+    "FiveG.Nas.givesItsGuti",
+    "FiveG.Nas.givesSuciOrPei",
+    "FiveG.Nas.identityInOrder",
+    "FiveG.Nas.suciSentOnce",
+    "FiveG.Nas.noNewSuciWhileT3519",
+    "FiveG.Nas.saysMovingFromEpc",
+    "FiveG.Nas.lastTaiInRequest"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 45,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRequest1Subject": {
+   "title": "What the UE asks to use in an initial registration",
+   "rules": [
+    "FiveG.Nas.smsOverNasBit",
+    "FiveG.Nas.micoInRequest",
+    "FiveG.Nas.mayAskT3512",
+    "FiveG.Nas.noT3512WithoutT3324",
+    "FiveG.Nas.drxInRequest",
+    "FiveG.Nas.ladnInRequest"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRequest2Subject": {
+   "title": "The requested NSSAI of an initial registration",
+   "rules": [
+    "FiveG.Nas.requestsItsSlices",
+    "FiveG.Nas.requestsFromItsLists",
+    "FiveG.Nas.requestsSliceToReplace",
+    "FiveG.Nas.noUntimelySlice",
+    "FiveG.Nas.requestsDefaultSlices",
+    "FiveG.Nas.noNssaiToRequest",
+    "FiveG.Nas.requestsWithCommonNssrg",
+    "FiveG.Nas.mayRequestUngrouped",
+    "FiveG.Nas.noRejectedSlice",
+    "FiveG.Nas.mayRequestInsideArea"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 29,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRequest3p0Subject": {
+   "title": "The other elements of the REGISTRATION REQUEST of an initial registration, part 1",
+   "rules": [
+    "FiveG.Nas.followOnWhenNeeded",
+    "FiveG.Nas.s1ModeInRequest",
+    "FiveG.Nas.srvccInRequest",
+    "FiveG.Nas.racsInInitialRequest",
+    "FiveG.Nas.networkIdFirst",
+    "FiveG.Nas.policySectionsInRequest",
+    "FiveG.Nas.containerByContext",
+    "FiveG.Nas.noContainerInRequest",
+    "FiveG.Nas.asksKeysWhenNeeded",
+    "FiveG.Nas.mayGiveProbability",
+    "FiveG.Nas.noProbabilityOtherwise",
+    "FiveG.Nas.n5gcInRequest",
+    "FiveG.Nas.aun3InRequest",
+    "FiveG.Nas.uasInRequest"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 78,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regRequest3p1Subject": {
+   "title": "The other elements of the REGISTRATION REQUEST of an initial registration, part 2",
+   "rules": [
+    "FiveG.Nas.disasterPlmnInRequest"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 12,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regSlicing0Subject": {
+   "title": "Allowed and rejected NSSAI in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.givesAllowedToRequest",
+    "FiveG.Nas.mayGiveRejectedNssai",
+    "FiveG.Nas.noRejectedInOnboarding",
+    "FiveG.Nas.rejectedGoesInItsIe",
+    "FiveG.Nas.rejectedNotInOtherIe",
+    "FiveG.Nas.givesPartialNssais",
+    "FiveG.Nas.handlesFullSlices",
+    "FiveG.Nas.mayGiveSliceBackOff",
+    "FiveG.Nas.shouldSpreadSliceBackOffs",
+    "FiveG.Nas.shouldRejectFullForArea",
+    "FiveG.Nas.shouldNotAllowFull"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 220,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regSlicing1Subject": {
+   "title": "Slice-specific authentication in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.answersSubjectSlices",
+    "FiveG.Nas.answersWithDefaults",
+    "FiveG.Nas.mayPartlyRejectWithPending",
+    "FiveG.Nas.pendingIsComplete",
+    "FiveG.Nas.noNsacDefaults",
+    "FiveG.Nas.allowedShareNssrg",
+    "FiveG.Nas.answersWithoutNssaa",
+    "FiveG.Nas.splitSubjectIsNotRejected",
+    "FiveG.Nas.givesFreeDefaults"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 189,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.regSlicing2Subject": {
+   "title": "Configured NSSAI and information about slices in the acceptance of an initial registration",
+   "rules": [
+    "FiveG.Nas.givesNewConfigured",
+    "FiveG.Nas.mayGiveNewConfigured",
+    "FiveG.Nas.fitsConfiguredToNssrg",
+    "FiveG.Nas.updatesSliceInformation",
+    "FiveG.Nas.mayGiveNsagInfo",
+    "FiveG.Nas.limitsNsagTaiLists"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 135,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedCagNotAllowedSubject": {
+   "title": "A REGISTRATION REJECT for CAG restrictions",
+   "rules": [
+    "FiveG.Nas.noCagStatus",
+    "FiveG.Nas.noCagForgetsCell",
+    "FiveG.Nas.noCagStoresIndication",
+    "FiveG.Nas.noCagAddsEntry",
+    "FiveG.Nas.noCagCreatesList",
+    "FiveG.Nas.noCagOnlyReplaces",
+    "FiveG.Nas.noCagCell",
+    "FiveG.Nas.noCagCellPlmn",
+    "FiveG.Nas.noCagNonCag",
+    "FiveG.Nas.noCagNonCagPlmn",
+    "FiveG.Nas.noCagEps"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 55,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedIllegalSubject": {
+   "title": "A REGISTRATION REJECT for an illegal UE or ME, and 5GS services not allowed",
+   "rules": [
+    "FiveG.Nas.illegalStatus",
+    "FiveG.Nas.illegalUsim",
+    "FiveG.Nas.illegalEntry",
+    "FiveG.Nas.illegalEntryFor3gpp",
+    "FiveG.Nas.illegalUsimInSnpn",
+    "FiveG.Nas.illegalPlmns",
+    "FiveG.Nas.illegalSnpns",
+    "FiveG.Nas.illegalNoSupi",
+    "FiveG.Nas.illegalNonEps",
+    "FiveG.Nas.illegalOnboarding",
+    "FiveG.Nas.illegalOtherAccess",
+    "FiveG.Nas.noServicesStatus",
+    "FiveG.Nas.noServicesUsim",
+    "FiveG.Nas.noServicesEntry",
+    "FiveG.Nas.noServicesEntryFor3gpp",
+    "FiveG.Nas.noServicesUsimInSnpn",
+    "FiveG.Nas.noServicesNoSupi",
+    "FiveG.Nas.noServicesOnboarding",
+    "FiveG.Nas.noServicesOtherAccess"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 102,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedPlaceNotAllowed0Subject": {
+   "title": "A REGISTRATION REJECT for a place, a PLMN or an area not allowed, part 1",
+   "rules": [
+    "FiveG.Nas.noPlmnStatus",
+    "FiveG.Nas.noPlmnSearch",
+    "FiveG.Nas.noPlmnSearchNon3gpp",
+    "FiveG.Nas.noPlmnForbids",
+    "FiveG.Nas.noPlmnT3245",
+    "FiveG.Nas.noPlmnNoT3245",
+    "FiveG.Nas.noPlmnOtherAccess",
+    "FiveG.Nas.noAreaStatus",
+    "FiveG.Nas.noAreaForgetsArea",
+    "FiveG.Nas.noAreaForgetsIds",
+    "FiveG.Nas.noAreaKeepsIds",
+    "FiveG.Nas.noAreaStoresTai",
+    "FiveG.Nas.noAreaLeavesTai",
+    "FiveG.Nas.noAreaStoresTaiOfSnpn",
+    "FiveG.Nas.noAreaStoresTaiWithGins",
+    "FiveG.Nas.noRoamingStatus",
+    "FiveG.Nas.noRoamingForgetsArea",
+    "FiveG.Nas.noRoamingForgetsIds",
+    "FiveG.Nas.noRoamingKeepsIds",
+    "FiveG.Nas.noRoamingForgetsPlmns",
+    "FiveG.Nas.noRoamingForgetsSnpns",
+    "FiveG.Nas.noRoamingKeepsPlmns",
+    "FiveG.Nas.noRoamingStoresTai",
+    "FiveG.Nas.noRoamingLeavesTai"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 185,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedPlaceNotAllowed1Subject": {
+   "title": "A REGISTRATION REJECT for a place, a PLMN or an area not allowed, part 2",
+   "rules": [
+    "FiveG.Nas.noRoamingStoresTaiOfSnpn",
+    "FiveG.Nas.noRoamingStoresTaiWithGins",
+    "FiveG.Nas.noCellStatus",
+    "FiveG.Nas.noCellForgetsArea",
+    "FiveG.Nas.noCellForgetsIds",
+    "FiveG.Nas.noCellKeepsIds",
+    "FiveG.Nas.noCellStoresTaiOfSnpn",
+    "FiveG.Nas.noCellStoresTaiWithGins",
+    "FiveG.Nas.noCellUtilization",
+    "FiveG.Nas.notHereStatus",
+    "FiveG.Nas.notHereForgetsArea",
+    "FiveG.Nas.notHereForgetsIds",
+    "FiveG.Nas.notHereKeepsIds",
+    "FiveG.Nas.notHereForgetsPlmns",
+    "FiveG.Nas.notHereKeepsPlmns",
+    "FiveG.Nas.notHereSatellite",
+    "FiveG.Nas.notHereTerrestrial",
+    "FiveG.Nas.notHereSearch"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 123,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedServiceNotAllowedSubject": {
+   "title": "A REGISTRATION REJECT for N1 mode, slices, wireline access or UAS services not allowed",
+   "rules": [
+    "FiveG.Nas.congestionStops",
+    "FiveG.Nas.noN1Status",
+    "FiveG.Nas.noN1Disables",
+    "FiveG.Nas.noN1Eps",
+    "FiveG.Nas.noSlicesStatus",
+    "FiveG.Nas.noSlicesOtherSlices",
+    "FiveG.Nas.noSlicesKeepsN1",
+    "FiveG.Nas.noSlicesDefaultSlices",
+    "FiveG.Nas.noSlicesDefaultSelection",
+    "FiveG.Nas.noSlicesDefaultDisablesN1",
+    "FiveG.Nas.noSlicesWaitsForRoom",
+    "FiveG.Nas.noSlicesEps",
+    "FiveG.Nas.noWirelineStatus",
+    "FiveG.Nas.noUasStatus",
+    "FiveG.Nas.noUasEps"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 100,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedServiceRejectSubject": {
+   "title": "A REGISTRATION REJECT for the counters, and what integrity protection changes",
+   "rules": [
+    "FiveG.Nas.invalidCounters",
+    "FiveG.Nas.nonEpsCounter",
+    "FiveG.Nas.onboardingCounter",
+    "FiveG.Nas.plmnCounters",
+    "FiveG.Nas.n1Counters",
+    "FiveG.Nas.n1CounterNon3gppOnly",
+    "FiveG.Nas.iabCounter",
+    "FiveG.Nas.snpnCounters",
+    "FiveG.Nas.noCounterUnprotected",
+    "FiveG.Nas.unauthorizedStatus",
+    "FiveG.Nas.unauthorizedSearch",
+    "FiveG.Nas.unauthorizedSearchNon3gpp",
+    "FiveG.Nas.unauthorizedEps",
+    "FiveG.Nas.memorizesTai",
+    "FiveG.Nas.memorizesNoProtected",
+    "FiveG.Nas.ignoresUtilization",
+    "FiveG.Nas.storesNoUnprotectedUtilization",
+    "FiveG.Nas.congestionStartsReceived",
+    "FiveG.Nas.congestionStartsRandom",
+    "FiveG.Nas.noUnprotectedValue"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 35,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedSlicesSubject": {
+   "title": "A rejected S-NSSAI in a REGISTRATION ACCEPT or REGISTRATION REJECT",
+   "rules": [
+    "FiveG.Nas.storesRejectedForPlmn",
+    "FiveG.Nas.storesRejectedForArea",
+    "FiveG.Nas.storesRejectedForNssaa",
+    "FiveG.Nas.storesRejectedForMaximum",
+    "FiveG.Nas.zeroBackOffNotRejected",
+    "FiveG.Nas.stopsT3526",
+    "FiveG.Nas.startsT3526AsReceived",
+    "FiveG.Nas.startsT3526WithOwnValue",
+    "FiveG.Nas.noT3526Otherwise"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 36,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedSnpnNotAllowed0Subject": {
+   "title": "A REGISTRATION REJECT for an SNPN or IAB-node operation not authorized, part 1",
+   "rules": [
+    "FiveG.Nas.noIabStatus",
+    "FiveG.Nas.noIabSearch",
+    "FiveG.Nas.noIabForbids",
+    "FiveG.Nas.noIabT3245",
+    "FiveG.Nas.noIabNoT3245",
+    "FiveG.Nas.noIabSearchSnpn",
+    "FiveG.Nas.noIabListPlain",
+    "FiveG.Nas.noIabList",
+    "FiveG.Nas.noIabListLocalized",
+    "FiveG.Nas.noIabListOnboarding",
+    "FiveG.Nas.noIabListWithGins",
+    "FiveG.Nas.noIabListLocalizedWithGins",
+    "FiveG.Nas.snpnForNowStatus",
+    "FiveG.Nas.snpnForNowList",
+    "FiveG.Nas.snpnForNowListLocalized",
+    "FiveG.Nas.snpnForNowListOnboarding",
+    "FiveG.Nas.snpnForNowListWithGins",
+    "FiveG.Nas.snpnForNowListLocalizedWithGins",
+    "FiveG.Nas.snpnForNowSelectionAny",
+    "FiveG.Nas.snpnForGoodStatus",
+    "FiveG.Nas.snpnForGoodList",
+    "FiveG.Nas.snpnForGoodListLocalized",
+    "FiveG.Nas.snpnForGoodListOnboarding",
+    "FiveG.Nas.snpnForGoodListWithGins"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 143,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.rejectedSnpnNotAllowed1Subject": {
+   "title": "A REGISTRATION REJECT for an SNPN or IAB-node operation not authorized, part 2",
+   "rules": [
+    "FiveG.Nas.snpnForGoodListLocalizedWithGins",
+    "FiveG.Nas.snpnForGoodSelectionAny"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
    "open": [],
    "conflicts": []
   },
@@ -15131,19 +16232,19 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 28502,
+ "pairs": 29383,
  "skipped": [
   [
    "5G-RG",
    "UE",
-   82,
+   96,
    "FiveG.Nas.alwaysOnAsTold",
    "FiveG.Nas.rgPassesAcs"
   ],
   [
    "5G-RG",
    "W-AGF",
-   3,
+   4,
    "FiveG.Nas.rgUsesNullSchemeForAun3",
    "FiveG.Nas.wagfUsesNullScheme"
   ],
@@ -15255,7 +16356,7 @@
   [
    "AMF",
    "UE",
-   156,
+   157,
    "FiveG.Nas.amfProcessesDespiteMac",
    "FiveG.Nas.failedCommandAsIn"
   ],
@@ -15549,7 +16650,7 @@
   [
    "UE",
    "W-AGF",
-   115,
+   128,
    "FiveG.Nas.allocatesNewSessionId",
    "FiveG.Nas.wagfMaySuggestIid"
   ],

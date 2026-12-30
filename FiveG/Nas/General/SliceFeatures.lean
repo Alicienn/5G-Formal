@@ -13,7 +13,7 @@ def replacesSliceAsListedCases : List StepCase :=
 
 /-- When both support network slice replacement and an allowed or partially allowed S-NSSAI is to be replaced, the AMF gives the alternative S-NSSAI in the allowed or partially allowed NSSAI, the configured NSSAI and, if the UE supports NSAG, the NSAG information, where missing, and the alternative NSSAI with the mapping between the S-NSSAI to be replaced (a serving network S-NSSAI, or the mapped HPLMN one when mapped S-NSSAIs are given) and its alternative. -/
 abbrev replacesSliceAsListed : Rule (Step nwReplacesSlice) where
-  sources := [⟨"24.501", "4.6.2.7"⟩]
+  sources := [⟨"24.501", "4.6.2.7"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase replacesSliceAsListedCases
@@ -99,7 +99,7 @@ def updatesAltWhenBackCases : List StepCase :=
 
 /-- When replaced S-NSSAIs are available again, the AMF gives the alternative NSSAI without them and their alternatives, or of zero length when all are; when the alternative is unavailable while the replaced one is not yet back, it gives the alternative NSSAI without the pair; when a replaced S-NSSAI is back and its alternative is not subscribed, it gives the allowed or partially allowed NSSAI without the alternative, and the configured NSSAI without it if the other access does not allow it. -/
 abbrev updatesAltWhenBack : Rule (Step nwReplacedBack) where
-  sources := [⟨"24.501", "4.6.2.7"⟩]
+  sources := [⟨"24.501", "4.6.2.7"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase updatesAltWhenBackCases
@@ -147,7 +147,7 @@ def dropsReplacedOutsideAosCases : List StepCase :=
 
 /-- Outside the NS-AoS of the replaced S-NSSAI but inside that of the alternative, the AMF gives the allowed and partially allowed NSSAI without the replaced S-NSSAI. -/
 abbrev dropsReplacedOutsideAos : Rule (Step nwUeLeavesReplacedAos) where
-  sources := [⟨"24.501", "4.6.2.7"⟩]
+  sources := [⟨"24.501", "4.6.2.7"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase dropsReplacedOutsideAosCases
@@ -233,7 +233,7 @@ def handlesUnavailableSliceCases : List StepCase :=
 
 /-- For an S-NSSAI unavailable by its time validity: requested by a UE supporting time validity, the AMF gives a configured NSSAI with it and its time validity if it will come back, else without it; requested by another UE, it rejects it for the current registration area. Allowed to a UE supporting time validity, the AMF removes it locally with its alternative NSSAI entry; allowed to another UE, it removes it and rejects it for the registration area in a CONFIGURATION UPDATE COMMAND. -/
 abbrev handlesUnavailableSlice : Rule (Step nwMeetsUnavailableSlice) where
-  sources := [⟨"24.501", "4.6.2.8"⟩]
+  sources := [⟨"24.501", "4.6.2.8"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase handlesUnavailableSliceCases

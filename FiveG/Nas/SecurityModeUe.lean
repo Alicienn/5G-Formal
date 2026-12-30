@@ -325,7 +325,7 @@ def returnsRequestCases : List StepCase :=
 
 /-- If, during a registration, de-registration or service request, the SECURITY MODE COMMAND requests the retransmission of the initial NAS message, or if the UE had sent the REGISTRATION REQUEST without a valid context, the UE includes the entire initial NAS message in the NAS message container IE of the SECURITY MODE COMPLETE. -/
 abbrev returnsRequest : Rule (Step (sendsKind securityCompleteName)) where
-  sources := [⟨"24.501", "5.4.2.3"⟩, ⟨"24.501", "8.2.26.3"⟩, ⟨"24.501", "4.4.6"⟩]
+  sources := [⟨"24.501", "5.4.2.3"⟩, ⟨"24.501", "8.2.26.3"⟩, ⟨"24.501", "4.4.6"⟩, ⟨"24.501", "5.5.1.2.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase returnsRequestCases

@@ -106,7 +106,7 @@ def containerCarriesNonCleartextCases : List StepCase :=
    ([hasValidContext, needsNonCleartext, messageIs controlPlaneRequestName], [onlySmallData], [containsNonCleartext, ciphersValueOf messageContainer, sendsCleartextWith messageContainer])]
 /-- A UE with a valid context that needs to send non-cleartext IEs in a REGISTRATION REQUEST, DEREGISTRATION REQUEST or SERVICE REQUEST puts the entire message in the NAS message container IE, ciphers its value part and sends the cleartext IEs with it; in a CONTROL PLANE SERVICE REQUEST, it ciphers the value part of the CIoT small data container IE if this is the only non-cleartext IE, and sends the cleartext IEs with it, otherwise it puts the non-cleartext IEs in the NAS message container IE, ciphers its value part, and sends the cleartext IEs with it. -/
 abbrev containerCarriesNonCleartext : Rule (Step sendsInitialMessage) where
-  sources := [⟨"24.501", "4.4.6"⟩]
+  sources := [⟨"24.501", "4.4.6"⟩, ⟨"24.501", "5.5.1.2.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase containerCarriesNonCleartextCases
@@ -124,7 +124,7 @@ def noContainerWithoutNeedCases : List StepCase :=
    ([hasValidContext, messageIs controlPlaneRequestName], [needsNonCleartext], [omitsBothContainers])]
 /-- A UE with a valid context and no non-cleartext IE to send sends the REGISTRATION REQUEST, DEREGISTRATION REQUEST or SERVICE REQUEST without NAS message container IE, and the CONTROL PLANE SERVICE REQUEST without it and without CIoT small data container IE. -/
 abbrev noContainerWithoutNeed : Rule (Step sendsInitialMessage) where
-  sources := [⟨"24.501", "4.4.6"⟩]
+  sources := [⟨"24.501", "4.4.6"⟩, ⟨"24.501", "5.5.1.2.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase noContainerWithoutNeedCases
@@ -158,7 +158,7 @@ def amfOpensContainerCases : List StepCase :=
    ([withSmallData, messageIs controlPlaneRequestName], [], [deciphersValueOf smallDataContainer, handlesAsIn "5.6.1.4.2"])]
 /-- The AMF deciphers the value part of the NAS message container IE of an integrity protected initial NAS message; for REGISTRATION REQUEST, DEREGISTRATION REQUEST and SERVICE REQUEST it takes the message inside as the initial NAS message that triggered the procedure. It deciphers the value part of the CIoT small data container IE of a CONTROL PLANE SERVICE REQUEST and handles the message as 5.6.1.4.2 says. -/
 abbrev amfOpensContainer : Rule (Step getsInitialMessage) where
-  sources := [⟨"24.501", "4.4.6"⟩]
+  sources := [⟨"24.501", "4.4.6"⟩, ⟨"24.501", "5.5.1.2.2"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase amfOpensContainerCases

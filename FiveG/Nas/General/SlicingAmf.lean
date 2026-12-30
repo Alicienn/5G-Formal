@@ -24,7 +24,7 @@ def mayAddSubscribedCases : List StepCase :=
 
 /-- The AMF may put allowed subscribed S-NSSAIs in the allowed NSSAI of the REGISTRATION ACCEPT. -/
 abbrev mayAddSubscribed : Rule (Step nwGetsRequested) where
-  sources := [⟨"24.501", "4.6.2.1"⟩]
+  sources := [⟨"24.501", "4.6.2.1"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .may
   actors := ["AMF"]
   applies x := x.inCase mayAddSubscribedCases
