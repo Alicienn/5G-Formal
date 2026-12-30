@@ -29,8 +29,8 @@ The file goes clause by clause. For each item, decide whether the clause above i
 Then compare each clause with all the items you accept, whatever clause they are under, and list every demand of the clause that none of them states. A clause that says when to do something may exclude, by this, doing it at another time or to something else: for each action that it ties to a condition, look for an item that objects when the action is done without it. If the text excludes this and no item objects, list it. Notes and examples ask for nothing.
 
 Write your answers as JSON in `{answers}`:
-{{"items": {{"A": {{"match": true or false, "observable": true or false, "why": "one sentence"}}, ...}}, "missing": {{"<clause>": ["one sentence for each demand left out"], ...}}}}
-`missing` has every clause of this file, with an empty list when nothing is left out.
+{{"items": {{"1": {{"match": true or false, "observable": true or false, "why": "one sentence"}}, ...}}, "missing": {{"<clause>": ["one sentence for each demand left out"], ...}}}}
+`items` has the number of every item, `missing` every clause of this file, with an empty list when nothing is left out.
 `observable` is false only if no captured traffic could ever show the rule at work."""
 ASK_OUT = """You check a decision about a specification. Read this whole file. You may also run, from the repository, `python tools/spec.py read <spec> <clause>` for any clause of any specification: read the ones that the text or an item relies on, rather than judge a value from memory. Open nothing else.
 
@@ -130,8 +130,9 @@ def packet(ts, cids, why=None, ev=None):
 
 def submit(pid, reader, today=None):
     """One line for each clause. The clauses whose planted error was accepted are thrown away, the others are kept."""
-    k, a = status.load(KEYS / f"{pid}.json"), status.load(DIR / f"{pid}.answers.json"); f = status.STATUS / f"reviews/{k['ts']}.json"; d = status.load(f, {}); said = []; bad = []
+    k, file = status.load(KEYS / f"{pid}.json"), DIR / f"{pid}.answers.json"
     if k.get("used"): raise verify.Fail("these answers were already taken")
+    a = status.load(file); f = status.STATUS / f"reviews/{k['ts']}.json"; d = status.load(f, {}); said = []; bad = []
     blank = lambda c: {"text": k["clauses"][c], "reader": reader, "date": today or datetime.date.today().isoformat(), "rules": {}, "missing": [], "out": None, "failed": d.get(c, {}).get("failed", 0)}
     if k["out"]:
         if not isinstance(a.get("out"), bool): raise verify.Fail("the answers must say out: true or false")
@@ -147,7 +148,7 @@ def submit(pid, reader, today=None):
                 old = d.get(c) or {**new, "text": "", "reader": ""}; d[c] = {**old, "failed": new["failed"] + 1}; bad.append(f"{c}: the reader accepted the planted error (item {planted}), reading thrown away, ask another reader"); continue
             new["rules"] = {r: {"digest": dg, "match": it[n]["match"], "observable": it[n]["observable"], "why": it[n]["why"]} for n, (r, dg) in sorted(mine.items(), key=lambda x: str(x[1][0])) if r}
             new["missing"] = missing[c]; d[c] = new; said.append(f"{c}: {sum(x['match'] for x in new['rules'].values())} of {len(new['rules'])} rules accepted, {len(missing[c])} demands missing")
-    status.save(f, d); status.save(KEYS / f"{pid}.json", {**k, "used": True})
+    status.save(f, d); status.save(KEYS / f"{pid}.json", {**k, "used": True}); file.replace(KEYS / file.name)      # a later reader must not find what this one said: one once did, and its reading was thrown away
     if bad: raise verify.Fail("\n".join(bad + said))
     return "\n".join(said)
 
