@@ -186,7 +186,7 @@ def feedbackTimerRuns (m : Memory) : Bool :=
 /-- A downlink assignment for the CS-RNTI or a G-CS-RNTI with NDI 0 whose PDCCH contents indicate SPS deactivation clears the configured downlink assignment of the cell; a positive acknowledgement for the deactivation is indicated to the physical layer
 exactly when the timeAlignmentTimer that matters for the HARQ feedback runs: that of the TAG of the cell of the feedback when this cell has one TAG, that of the TAG of the TCI states of the feedback when it has two. -/
 abbrev spsDeactivated : Rule (Reaction .dlAssignment) where
-  sources := [⟨"38.321", "5.3.1"⟩]
+  sources := [⟨"38.321", "5.3.1"⟩, ⟨"38.321", "5.8.1"⟩, ⟨"38.321", "5.8.1a"⟩]
   strength := .must
   actors := ["MAC entity"]
   applies x := csDl x.rnti = true ∧ x.ndiOf = 0 ∧ x.act.flagged 1 dlFlags spsDeactivation = true
@@ -202,7 +202,7 @@ def spsDeactivated.watch : Watch spsDeactivated where read := readDl
 /-- A downlink assignment for the CS-RNTI or a G-CS-RNTI with NDI 0 whose PDCCH contents indicate SPS activation, and not deactivation, is stored with its HARQ information as the configured downlink assignment of the cell,
 which is initialised or re-initialised to start in its PDSCH duration and to recur as clause 5.8.1 or 5.8.1a says. -/
 abbrev spsActivated : Rule (Reaction .dlAssignment) where
-  sources := [⟨"38.321", "5.3.1"⟩]
+  sources := [⟨"38.321", "5.3.1"⟩, ⟨"38.321", "5.8.1"⟩, ⟨"38.321", "5.8.1a"⟩]
   strength := .must
   actors := ["MAC entity"]
   applies x := csDl x.rnti = true ∧ x.ndiOf = 0 ∧ x.act.flagged 1 dlFlags spsActivation = true ∧ x.act.flagged 1 dlFlags spsDeactivation = false

@@ -14515,6 +14515,182 @@
   "why": ""
  },
  {
+  "id": "38.321/18",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.7"
+  ],
+  "problem": "In the start of the on-duration for a Short DRX cycle that is not a whole number of ms, no operator stands between the subframe number and drx-StartOffset in the formula as we have it. Comparing with 0, the formula only makes sense if the offset is subtracted, so that the cycle begins at the offset as in the other three formulas; the sign may have been lost in our copy of the text.",
+  "quotes": [
+   [
+    "38.321 5.7",
+    "subframe number drx-StartOffset] modulo (drx-NonIntegerShortCycle)) = 0"
+   ]
+  ],
+  "reading": "The rule subtracts drx-StartOffset.",
+  "rules": [
+   "FiveG.Mac.drxOnDuration"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/19",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.7b"
+  ],
+  "problem": "A DRX Command received for a configured downlink multicast assignment stops the timers of the DRX of the corresponding G-CS-RNTI, but the clause never says which G-CS-RNTI corresponds to an assignment; we take the one that RRC gives to its configuration.",
+  "quotes": [
+   [
+    "38.321 5.7b",
+    "or the corresponding G-CS-RNTI"
+   ]
+  ],
+  "reading": "The rule stops the timers of the G-CS-RNTI written for the assignment.",
+  "rules": [
+   "FiveG.Mac.drxPtmCommandStops"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/20",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.18.30"
+  ],
+  "problem": "The step that cancels a Case-6 Timing Request query after its MAC CE is generated calls it a range query, a word left over from the PSD range query of 5.18.28; nothing else in the clause speaks of a range.",
+  "quotes": [
+   [
+    "38.321 5.18.30",
+    "cancel this Case-6 Timing Request range query"
+   ]
+  ],
+  "reading": "The rule cancels the Case-6 Timing Request query.",
+  "rules": [
+   "FiveG.Mac.iabQuerySent"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/21",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.18.41",
+   "38.321 6.1.3.87"
+  ],
+  "problem": "The clause first names the MAC CE SP CLI Resource Set Activation/Deactivation and then, in its steps, SP CLI Measurement Resource Set Activation/Deactivation, for the same MAC CE of 6.1.3.87.",
+  "quotes": [
+   [
+    "38.321 5.18.41",
+    "SP CLI Resource Set Activation/Deactivation MAC CE"
+   ],
+   [
+    "38.321 5.18.41",
+    "receives an SP CLI Measurement Resource Set Activation/Deactivation MAC CE"
+   ]
+  ],
+  "reading": "One MAC CE.",
+  "rules": [
+   "FiveG.Mac.ceToLowerLayers"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/22",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.18.10"
+  ],
+  "problem": "A triggered Recommended bit rate query is sent only when bitRateQueryProhibitTimer of its logical channel and direction is configured and not running. When this timer is not configured, the query stays triggered and is never sent nor cancelled, although the query itself does not require the timer.",
+  "quotes": [
+   [
+    "38.321 5.18.10",
+    "of this Recommended bit rate query is configured, and it is not running"
+   ]
+  ],
+  "reading": "The rule asks for the MAC CE only when the timer is configured and not running.",
+  "rules": [
+   "FiveG.Mac.bitRateQuerySent"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/23",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.18.40"
+  ],
+  "problem": "Pending bit rate queries are put in the list of pending bit rate queries of the entity, but nothing takes them out of this list: a query sent and cancelled stays in it, and could be sent again at the next transmission while its prohibit timer runs.",
+  "quotes": [
+   [
+    "38.321 5.18.40",
+    "include the QoS flow and its preferred bit rate in the MAC entity's list"
+   ]
+  ],
+  "reading": "The rules take the list as the queries pending now, without their prohibit timer running.",
+  "rules": [
+   "FiveG.Mac.ulRateQueryDone"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/24",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.12",
+   "38.321 5.29"
+  ],
+  "problem": "In the reset, the branch for SCG deactivation with bfd-and-RLM true keeps only beamFailureDetectionTimer of the PSCell and the timeAlignmentTimers, so the DRX timers of MBS broadcast stop, while both other branches keep them running. It is not clear whether this difference is meant.",
+  "quotes": [
+   [
+    "38.321 5.12",
+    "all timers except beamFailureDetectionTimer associated with PSCell and timeAlignmentTimers"
+   ]
+  ],
+  "reading": "The rule stops the DRX timers of MBS broadcast in this branch, as the text says.",
+  "rules": [
+   "FiveG.Mac.resetTimers"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.321/25",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.14",
+   "38.321 5.7"
+  ],
+  "problem": "In a measurement gap the PDCCH is monitored as 5.1.4, 5.1.4a, 5.1.5 and 5.7 say while a Random Access window or timer runs or a RACH-less cell switch is ongoing. Since 5.7 has the entity monitor every RNTI of DRX in Active Time, which these timers make, it is unclear whether only the RNTIs of the Random Access procedure are monitored in the gap or all of them.",
+  "quotes": [
+   [
+    "38.321 5.14",
+    "monitor the PDCCH as specified in clauses 5.1.4, 5.1.4a, 5.1.5, and 5.7"
+   ]
+  ],
+  "reading": "The rule asks for the RA-RNTI and MSGB-RNTI in their windows, TEMPORARY_C-RNTI and C-RNTI during contention resolution, and C-RNTI in a RACH-less cell switch or handover, and allows the others.",
+  "rules": [
+   "FiveG.Mac.gapListening",
+   "FiveG.Mac.gapSilence"
+  ],
+  "found_by": "author, 38.321",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.322/1",
   "kind": "contradiction",
   "clauses": [

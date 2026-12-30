@@ -310,12 +310,18 @@ def raStopMay.watch : Watch raStopMay where read := readPduSent
 def isRaStop (s : Step) : Bool := s.saying == .deed && s.act.verb == "stops" && s.act.name == raProcedure
 def readRaStop := look (reacting .raStopped isRaStop)
 
-/-- The MAC entity stops a Random Access procedure ongoing for a pending SR without valid PUCCH resource only when one of the conditions of 5.4.4 for its kind holds at the event that leads to the stop. -/
+/-- A stop that another clause asks for: the reset of the MAC entity (5.12), or the deactivation of the SCell of the procedure by a MAC CE or by the expiry of its sCellDeactivationTimer (5.9). -/
+def stopElsewhere (m : Memory) (cause : Act) : Bool :=
+  (cause.verb == "is told by upper layers" && cause.name == "reset of the MAC entity")
+  || (cause.verb == "receives the MAC CE" && (cause.name == "SCell Activation/Deactivation" || cause.name == "Enhanced SCell Activation/Deactivation") && cause.numbers.head? == some 0 && cause.about == m.raCell)
+  || (cause.verb == "expires" && cause.name == "sCellDeactivationTimer" && cause.about == m.raCell)
+
+/-- The MAC entity stops a Random Access procedure ongoing for a pending SR without valid PUCCH resource only when one of the conditions of 5.4.4 for its kind holds at the event that leads to the stop. A stop that the reset of the entity or the deactivation of the SCell asks for is not judged here. -/
 abbrev raStopOnlyIf : Rule (Reaction .raStopped) where
   sources := [⟨"38.321", "5.4.4"⟩]
   strength := .must
   actors := ["MAC entity"]
-  applies x := raSources x.m ≠ []
+  applies x := raSources x.m ≠ [] ∧ stopElsewhere x.m x.cause = false
   demands x := ((raSources x.m).any fun s => raStopReason x.m x.cause s) = true
   respected := { m := { ongoing := true, facts := [raForSr "BSR" "LCH1"] }, act := stopsRa, cause := pduSent cRnti [bsrItem "Short BSR"], did := [stopsRa] }
   broken := { m := { ongoing := true, facts := [raForSr "BSR" "LCH1"] }, act := stopsRa, cause := pduSent macRarGrant [bsrItem "Short BSR"], did := [stopsRa] }

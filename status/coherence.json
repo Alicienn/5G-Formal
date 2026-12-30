@@ -720,6 +720,42 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.beamFailureSetsSubject": {
+   "title": "Beam failure detection and recovery with two BFD-RS sets",
+   "rules": [
+    "FiveG.Mac.bfdCounts",
+    "FiveG.Mac.bfdMaxTwoSets",
+    "FiveG.Mac.bfdCounterReset",
+    "FiveG.Mac.bfrCeOrSr",
+    "FiveG.Mac.bfrCancelledBySending",
+    "FiveG.Mac.bfrDoneByGrant",
+    "FiveG.Mac.bfrDoneByRa"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.beamFailureSubject": {
+   "title": "Beam failure detection and recovery without two BFD-RS sets",
+   "rules": [
+    "FiveG.Mac.bfdCounts",
+    "FiveG.Mac.bfdMaxOneSet",
+    "FiveG.Mac.bfdCounterReset",
+    "FiveG.Mac.bfrCeOrSr",
+    "FiveG.Mac.bfrCancelledBySending",
+    "FiveG.Mac.bfrDoneByGrant",
+    "FiveG.Mac.bfrDoneByDeactivation",
+    "FiveG.Mac.bfrConfigRestart",
+    "FiveG.Mac.bfrDoneByRa"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.broadcastSubject": {
    "title": "Broadcast reception, PCH, BCH and multicast demultiplexing",
    "rules": [
@@ -762,6 +798,48 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.bwpRaSubject": {
+   "title": "Bandwidth parts of a Random Access procedure",
+   "rules": [
+    "FiveG.Mac.raBwpSwitch",
+    "FiveG.Mac.raStopsInactivity",
+    "FiveG.Mac.raOnActiveBwps",
+    "FiveG.Mac.redCapRaBwps",
+    "FiveG.Mac.switchDuringRa",
+    "FiveG.Mac.switchChoiceFollowed",
+    "FiveG.Mac.bwpSwitchReasons"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.bwpSubject": {
+   "title": "Switching of bandwidth parts and bwp-InactivityTimer",
+   "rules": [
+    "FiveG.Mac.bwpSwitchReasons",
+    "FiveG.Mac.bwpFirstActive",
+    "FiveG.Mac.bwpSwitchCommon",
+    "FiveG.Mac.hoppingBwpActive",
+    "FiveG.Mac.activeBwpUse",
+    "FiveG.Mac.inactiveBwpUse",
+    "FiveG.Mac.bwpActivated",
+    "FiveG.Mac.bwpDeactivated",
+    "FiveG.Mac.noReportWithoutGrant",
+    "FiveG.Mac.pdcchSwitchesBwp",
+    "FiveG.Mac.rrcSwitchEffects",
+    "FiveG.Mac.inactivityRestart",
+    "FiveG.Mac.inactivityExpiry",
+    "FiveG.Mac.inactivityAfterSwitch",
+    "FiveG.Mac.raBwpSwitch"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.ccchSubject": {
    "title": "Contention resolution for the CCCH",
    "rules": [
@@ -769,6 +847,64 @@
     "FiveG.Mac.resolvedByIdentity",
     "FiveG.Mac.tooWidePdsch",
     "FiveG.Mac.contentionTimerExpiry"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.ceActivationSubject": {
+   "title": "MAC CEs for lower layers, what they activate, and what is deactivated without them",
+   "rules": [
+    "FiveG.Mac.ceToLowerLayers",
+    "FiveG.Mac.networkMaySendCe",
+    "FiveG.Mac.onDemandSsbToUpper",
+    "FiveG.Mac.pathlossOffsetKeepsRrc",
+    "FiveG.Mac.subConfigurationsMay",
+    "FiveG.Mac.predictionMay",
+    "FiveG.Mac.initiallyDeactivated",
+    "FiveG.Mac.candidateDeactivation",
+    "FiveG.Mac.candidateTciLeftOut",
+    "FiveG.Mac.gapCommands",
+    "FiveG.Mac.gapCommandNeedsConfiguration",
+    "FiveG.Mac.ppwInitiallyDeactivated",
+    "FiveG.Mac.psiDiscardToUpper"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.ceLtmSubject": {
+   "title": "The LTM Cell Switch Command MAC CEs",
+   "rules": [
+    "FiveG.Mac.networkMayCommandLtm",
+    "FiveG.Mac.enhancedLtmCommand",
+    "FiveG.Mac.ltmSwitchToUpper",
+    "FiveG.Mac.ltmWaitsForReset",
+    "FiveG.Mac.ltmRachLess",
+    "FiveG.Mac.ltmSrConfiguration",
+    "FiveG.Mac.ltmTciToLower"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.ceRateSubject": {
+   "title": "Recommended bit rates and bit rate queries",
+   "rules": [
+    "FiveG.Mac.recommendedRateToUpper",
+    "FiveG.Mac.networkMayRecommendRate",
+    "FiveG.Mac.rateQueryTriggered",
+    "FiveG.Mac.rateQueryOnRequestOnly",
+    "FiveG.Mac.bitRateQuerySent",
+    "FiveG.Mac.ulRateListing",
+    "FiveG.Mac.ulRateControlSent",
+    "FiveG.Mac.ulRateQueryDone"
    ],
    "level": "no conflict",
    "captures": [],
@@ -793,6 +929,43 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.configuredGrantLife": {
+   "title": "Configured grants: configuration, times, activation, confirmation and release",
+   "rules": [
+    "FiveG.Mac.cgTypeOneStored",
+    "FiveG.Mac.cgTimeReference",
+    "FiveG.Mac.cgPurposeTypes",
+    "FiveG.Mac.cgTypesTogether",
+    "FiveG.Mac.cgOccurrence",
+    "FiveG.Mac.cgAdditionalAllocations",
+    "FiveG.Mac.activationPerCell",
+    "FiveG.Mac.severalActive",
+    "FiveG.Mac.cgType2",
+    "FiveG.Mac.cgNotClearedBefore",
+    "FiveG.Mac.cgConfirmationSent",
+    "FiveG.Mac.cgClearedOnceConfirmed",
+    "FiveG.Mac.configuredReleased"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.configuredGrantSsb": {
+   "title": "The SSB of configured grants for CG-SDT, RACH-less LTM cell switch and RACH-less handover",
+   "rules": [
+    "FiveG.Mac.sdtGrantSsb",
+    "FiveG.Mac.ltmGrantSsb",
+    "FiveG.Mac.hoGrantSsb",
+    "FiveG.Mac.noSsbRandomAccess"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.configuredGrantSubject": {
    "title": "Configured uplink grants and their HARQ processes",
    "rules": [
@@ -806,6 +979,23 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 11,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.configuredGrantUse": {
+   "title": "Configured grants in use: availability, unused occasions, retransmission, mode-B reports",
+   "rules": [
+    "FiveG.Mac.cgAvailable",
+    "FiveG.Mac.cgUnavailableLeftOut",
+    "FiveG.Mac.utoIndicated",
+    "FiveG.Mac.utoBasis",
+    "FiveG.Mac.cgRetxWaits",
+    "FiveG.Mac.cgRetxMeans",
+    "FiveG.Mac.modeBNoPdu"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -823,6 +1013,40 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 23,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.deactivatedScgSubject": {
+   "title": "Bandwidth part and beam failure of the PSCell of a deactivated SCG",
+   "rules": [
+    "FiveG.Mac.bwpDeactivated",
+    "FiveG.Mac.inactiveBwpUse",
+    "FiveG.Mac.bfdOnDeactivatedScg",
+    "FiveG.Mac.bfdCounts",
+    "FiveG.Mac.bfdMaxOneSet"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.dormancySubject": {
+   "title": "Dormant bandwidth part of an SCell",
+   "rules": [
+    "FiveG.Mac.dormantOnlyOnSCells",
+    "FiveG.Mac.bwpFirstActive",
+    "FiveG.Mac.pdcchSwitchesBwp",
+    "FiveG.Mac.dormantEntered",
+    "FiveG.Mac.dormantBwpUse",
+    "FiveG.Mac.activeBwpUse",
+    "FiveG.Mac.bwpActivated",
+    "FiveG.Mac.bwpDeactivated",
+    "FiveG.Mac.bwpSwitchReasons"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -852,6 +1076,93 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.drxMbsSubject": {
+   "title": "Discontinuous reception of MBS broadcast and multicast",
+   "rules": [
+    "FiveG.Mac.drxPtmSleep",
+    "FiveG.Mac.drxPtmOnDuration",
+    "FiveG.Mac.drxPtmMonitoring",
+    "FiveG.Mac.drxMonitoring",
+    "FiveG.Mac.drxPtmNewTransmission",
+    "FiveG.Mac.drxMulticastReceived",
+    "FiveG.Mac.drxRoundTripExpiry",
+    "FiveG.Mac.drxUnicastWithoutDrx",
+    "FiveG.Mac.drxPtmCommandStops"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.drxMixedSubject": {
+   "title": "Multicast without a DRX of its own, beside unicast DRX",
+   "rules": [
+    "FiveG.Mac.drxMulticastWithoutDrx",
+    "FiveG.Mac.drxRoundTripExpiry",
+    "FiveG.Mac.drxMonitoring",
+    "FiveG.Mac.drxPtmMonitoring"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.drxSubject": {
+   "title": "Discontinuous reception: Active Time, timers and cycles",
+   "rules": [
+    "FiveG.Mac.drxMonitoring",
+    "FiveG.Mac.drxSleep",
+    "FiveG.Mac.drxOnDuration",
+    "FiveG.Mac.drxPdcchDownlink",
+    "FiveG.Mac.drxPdcchUplink",
+    "FiveG.Mac.drxNewTransmission",
+    "FiveG.Mac.drxRoundTripExpiry",
+    "FiveG.Mac.drxDownlinkFeedback",
+    "FiveG.Mac.drxSpsReceived",
+    "FiveG.Mac.drxCgTransmitted",
+    "FiveG.Mac.drxSidelinkGrant",
+    "FiveG.Mac.drxCommandStops",
+    "FiveG.Mac.drxCycleChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.drxWakeSubject": {
+   "title": "Discontinuous reception: LP-WUS, counter of hyper frames, and uplink outside Active Time",
+   "rules": [
+    "FiveG.Mac.drxSfnCounting",
+    "FiveG.Mac.drxLpwusStarts",
+    "FiveG.Mac.drxMonitoring",
+    "FiveG.Mac.drxSleep",
+    "FiveG.Mac.drxOnDuration",
+    "FiveG.Mac.drxQuietOutside",
+    "FiveG.Mac.drxCsiMasking",
+    "FiveG.Mac.drxNeverSilent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.duplicationSubject": {
+   "title": "Activation and deactivation of PDCP duplication",
+   "rules": [
+    "FiveG.Mac.duplicationByCe",
+    "FiveG.Mac.duplicationForAll",
+    "FiveG.Mac.networkMayDuplicate"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.dynamicGrantSubject": {
    "title": "Uplink grants on the PDCCH and in a Random Access Response",
    "rules": [
@@ -869,6 +1180,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.erroneousSubject": {
+   "title": "Unknown, unforeseen and erroneous data",
+   "rules": [
+    "FiveG.Mac.unknownLcidDiscard",
+    "FiveG.Mac.unconfiguredLcidDiscard"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.fallbackSubject": {
    "title": "2-step Random Access falling back to Msg3",
    "rules": [
@@ -883,6 +1206,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.gapSubject": {
+   "title": "Measurement gaps",
+   "rules": [
+    "FiveG.Mac.gapSilence",
+    "FiveG.Mac.gapListening"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.grantPrioritySubject": {
    "title": "Prioritization between overlapping uplink grants",
    "rules": [
@@ -894,6 +1229,34 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 10,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.iabCeSubject": {
+   "title": "MAC CEs of an IAB node",
+   "rules": [
+    "FiveG.Mac.iabTimingOffset",
+    "FiveG.Mac.iabSlots",
+    "FiveG.Mac.guardSymbolsToLower",
+    "FiveG.Mac.iabQueryMay",
+    "FiveG.Mac.iabQueryNotTwice",
+    "FiveG.Mac.iabQuerySent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.inactivitySubject": {
+   "title": "Data inactivity monitoring",
+   "rules": [
+    "FiveG.Mac.dataInactivityRestart",
+    "FiveG.Mac.dataInactivityExpiry"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -961,6 +1324,30 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 40,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.ncrCeSubject": {
+   "title": "MAC CEs of a network-controlled repeater",
+   "rules": [
+    "FiveG.Mac.ncrBackhaulBeam",
+    "FiveG.Mac.ncrAccessLinkBeam"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.occasionSubject": {
+   "title": "PRACH occasion of a request in its association period, and PUSCH occasion of a contention-free MSGA",
+   "rules": [
+    "FiveG.Mac.occasionInPeriod",
+    "FiveG.Mac.cfraPuschOccasion"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -1040,6 +1427,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.reconfigurationSubject": {
+   "title": "Reconfiguration of the MAC entity",
+   "rules": [
+    "FiveG.Mac.harqEntityOfScell",
+    "FiveG.Mac.reconfiguredValues"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.recoverySubject": {
    "title": "Beam failure recovery by a contention-free preamble",
    "rules": [
@@ -1078,6 +1477,62 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.resetSubject": {
+   "title": "Reset of the MAC entity",
+   "rules": [
+    "FiveG.Mac.resetUponResumeOnly",
+    "FiveG.Mac.resetBj",
+    "FiveG.Mac.resetTimers",
+    "FiveG.Mac.resetCommon",
+    "FiveG.Mac.resetBfi"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.roReinitSubject": {
+   "title": "Variables after a change of RO type",
+   "rules": [
+    "FiveG.Mac.roTypeReinit",
+    "FiveG.Mac.roTypeChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.sCellSubject": {
+   "title": "Activation and deactivation of an SCell",
+   "rules": [
+    "FiveG.Mac.sCellActivated",
+    "FiveG.Mac.sCellStartsDeactivated",
+    "FiveG.Mac.sCellDeactivation",
+    "FiveG.Mac.sCellTimerRestart",
+    "FiveG.Mac.nothingOnDeactivated",
+    "FiveG.Mac.feedbackDespiteInterruption",
+    "FiveG.Mac.networkMayActivate"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.sdmSubject": {
+   "title": "PUSCH of the multi-panel SDM scheme",
+   "rules": [
+    "FiveG.Mac.sdmNeedsAlignment",
+    "FiveG.Mac.uplinkNeedsAlignment"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.selectionSubject": {
    "title": "Set and resources of a 4-step Random Access procedure",
    "rules": [
@@ -1109,6 +1564,35 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 47,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.siStopSubject": {
+   "title": "Stop of the timeAlignmentTimer after an SI request",
+   "rules": [
+    "FiveG.Mac.tatStopAfterFeedback",
+    "FiveG.Mac.taAfterContention"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 18,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.spsSubject": {
+   "title": "Semi-persistent scheduling, for unicast and for multicast",
+   "rules": [
+    "FiveG.Mac.spsOccurrence",
+    "FiveG.Mac.mbsSpsOneCell",
+    "FiveG.Mac.mbsSpsConnectedOnly",
+    "FiveG.Mac.activationPerCell",
+    "FiveG.Mac.severalActive",
+    "FiveG.Mac.configuredReleased",
+    "FiveG.Mac.spsActivated"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
    "open": [],
    "conflicts": []
   },
@@ -1150,6 +1634,20 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 74,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.supplementaryUplink": {
+   "title": "The supplementary uplink carrier",
+   "rules": [
+    "FiveG.Mac.sulGrantIgnored",
+    "FiveG.Mac.sulSwitchMeans",
+    "FiveG.Mac.sulOneTag",
+    "FiveG.Mac.ulDelivery"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 7,
    "open": [],
    "conflicts": []
   },
@@ -16793,7 +17291,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 29545,
+ "pairs": 29570,
  "skipped": [
   [
    "5G-RG",
@@ -17007,10 +17505,38 @@
   ],
   [
    "MAC entity",
+   "RRC",
+   2,
+   "FiveG.Mac.cgPurposeTypes",
+   "FiveG.Mac.cgTypeOneStored"
+  ],
+  [
+   "MAC entity",
    "UE",
    66,
    "FiveG.Mac.additionalPriorityUse",
    "FiveG.Mac.fullSegment"
+  ],
+  [
+   "MAC entity",
+   "gNB, network",
+   1,
+   "FiveG.Mac.networkMayRecommendRate",
+   "FiveG.Mac.recommendedRateToUpper"
+  ],
+  [
+   "MAC entity",
+   "network",
+   6,
+   "FiveG.Mac.ceToLowerLayers",
+   "FiveG.Mac.networkMaySendCe"
+  ],
+  [
+   "MAC entity, UE",
+   "RRC",
+   2,
+   "FiveG.Mac.cgPurposeTypes",
+   "FiveG.Mac.cgTimeReference"
   ],
   [
    "MB-SMF",

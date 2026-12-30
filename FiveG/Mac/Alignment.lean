@@ -90,6 +90,9 @@ def taCase (kind : TaKind) (r : List Step) (need forbid : List Act) : TaCase :=
 
 /-- The timer that a Timing Advance Command restarts when positioning SRS runs in RRC_INACTIVE: inactivePosSRS-ValidityAreaTAT with an SRS positioning validity area, inactivePosSRS-TimeAlignmentTimer otherwise. -/
 def posSrsTimerOf (m : Memory) : String := if m.is srsValidityArea then posSrsAreaTimer else posSrsTimer
+/-- All the TAGs that the entity knows: those of its cells, its PTAGs, and this one. -/
+def allTags (m : Memory) (tag : String) : List String :=
+  (tag :: (m.facts.filterMap fun f => if f.verb == "is" && f.name == "in the TAG" then some f.value else if f.verb == "is" && f.name == "a PTAG" then some f.about else none)).eraseDups
 def ptagOf (m : Memory) : String := ((m.facts.filter fun f => f.verb == "is" && f.name == "a PTAG").map (·.about)).headD ""
 
 /-- The deeds asked by a Timing Advance Command for a TAG with NTA maintained: applying it, restarting the positioning SRS timer when that transmission runs, and the cg-SDT-TimeAlignmentTimer during CG-SDT or else the timeAlignmentTimer. -/
@@ -139,10 +142,10 @@ def taCases (s : Step) (r : List Step) : List TaCase :=
     else [taCase .ltmSwitch r [] [appliesTa p]]
   else if s.saying == .cause && a.verb == "is triggered" && a.name == "conditional LTM cell switch" then
     let p := ptagOf m; let c := a.about
-    if !m.is (cltmTwoTags c) && m.runs ltmTimer c then [taCase .cltmSwitch r [appliesTa p [] storedTa, starts timeAlignmentTimer p remaining] []]
-    else if m.is (cltmTwoTags c) && (m.runs (if a.value == "tag2" then ltmTimerTag2 else ltmTimer) c) then [taCase .cltmSwitch r [appliesTa p [] storedTa, starts timeAlignmentTimer p remaining] []]
-    else if m.is (cltmTwoTags c) && m.is taMeasured then [taCase .cltmSwitch r [appliesTa p [] measuredTa, starts timeAlignmentTimer p] []]
-    else []
+    (if !m.is (cltmTwoTags c) && m.runs ltmTimer c then [taCase .cltmSwitch r [appliesTa p [] storedTa, starts timeAlignmentTimer p remaining] []] else []) ++
+    (if m.is (cltmTwoTags c) && (m.runs (if a.value == "tag2" then ltmTimerTag2 else ltmTimer) c) then [taCase .cltmSwitch r [appliesTa p [] storedTa, starts timeAlignmentTimer p remaining] []]
+    else []) ++
+    (if !(m.is (cltmTwoTags c) && (m.runs (if a.value == "tag2" then ltmTimerTag2 else ltmTimer) c)) && m.is taMeasured then [taCase .cltmSwitch r [appliesTa p [] measuredTa, starts timeAlignmentTimer p] []] else [])
   else if s.saying == .cause && a.verb == "expires" && a.name == timeAlignmentTimer then
     let tag := a.about
     let cellsOf := (m.facts.filter fun f => f.name == "in the TAG" && f.value == tag).map (·.about)
@@ -150,7 +153,7 @@ def taCases (s : Step) (r : List Step) : List TaCase :=
       if m.is rachLessCltmOngoing then
         let sp := ((m.facts.filter fun f => f.name == "a cell" && f.value == spCell).map (·.about)).headD ""
         [taCase .ptagExpiry r [initiates sp, considers rachBasedCltm ongoingVerdict] []]
-      else [taCase .ptagExpiry r ([flushes allHarq, clears assignmentsAndGrants, clears spCsiPusch, considersExpired allRunningTats, maintainsNta tag]
+      else [taCase .ptagExpiry r ([flushes allHarq, clears assignmentsAndGrants, clears spCsiPusch, considersExpired allRunningTats] ++ (allTags m tag).map maintainsNta
           ++ (if m.has "PUCCH" then [indicates rrc releasePucch] else []) ++ (if m.has "SRS" then [indicates rrc releaseSrs] else [])) []]
     else
       let sCells := cellsOf.filter fun c => m.cellIs sCell c && ((m.tagsOf c).length == 1 || !(m.timers.any fun (t, o) => t == timeAlignmentTimer && o != tag && (m.tagsOf c).contains o))
@@ -286,7 +289,8 @@ abbrev ltmSwitchTa : Rule TaCase where
   broken_ok := by decide +kernel
 def ltmSwitchTa.watch : Watch ltmSwitchTa where read := look taCases
 
-/-- When a conditional LTM cell switch is triggered or indicated for a CLTM candidate cell: without two TAGs and with its ltm-TimeAlignmentTimer running, its stored TA value is applied for the PTAG and the timeAlignmentTimer of the PTAG starts or restarts with the remaining time of that timer; with two TAGs and the timer of the TAG of the selected beam running, likewise with the TA value of that TAG; with two TAGs otherwise, when the Timing Advance was measured, the measured one is applied for the PTAG and the timer starts or restarts. -/
+/-- When a conditional LTM cell switch is triggered or indicated for a CLTM candidate cell: without two TAGs and with its ltm-TimeAlignmentTimer running, its stored TA value is applied for the PTAG and the timeAlignmentTimer of the PTAG starts or restarts with the remaining time of that timer; with two TAGs and the timer of the TAG of the selected beam running, likewise with the TA value of that TAG.
+The last alternative of the text answers only the second of these: unless the cell has two TAGs with the timer of the TAG of the selected beam running, when the Timing Advance was measured, the measured one is applied for the PTAG and the timer starts or restarts, whether the cell has two TAGs or not, and so also after the stored value of a cell without two TAGs. -/
 abbrev cltmSwitchTa : Rule TaCase where
   sources := [⟨"38.321", "5.2"⟩]
   strength := .must
@@ -299,7 +303,7 @@ abbrev cltmSwitchTa : Rule TaCase where
   broken_ok := by decide +kernel
 def cltmSwitchTa.watch : Watch cltmSwitchTa where read := look taCases
 
-/-- When the timeAlignmentTimer of a PTAG expires, without two PTAGs or with the timer of the other PTAG not running: during a RACH-less CLTM cell switch, a Random Access procedure is initiated on the SpCell and the RACH-based CLTM cell switch is considered ongoing; otherwise all HARQ buffers are flushed, RRC is told to release PUCCH and SRS of all Serving Cells where configured, configured downlink assignments and uplink grants and the PUSCH resources for semi-persistent CSI reporting are cleared, all running timeAlignmentTimers are considered as expired, and NTA of all TAGs is maintained. -/
+/-- When the timeAlignmentTimer of a PTAG expires, without two PTAGs or with the timer of the other PTAG not running: during a RACH-less CLTM cell switch, a Random Access procedure is initiated on the SpCell and the RACH-based CLTM cell switch is considered ongoing; otherwise all HARQ buffers are flushed, RRC is told to release PUCCH and SRS of all Serving Cells where configured, configured downlink assignments and uplink grants and the PUSCH resources for semi-persistent CSI reporting are cleared, all running timeAlignmentTimers are considered as expired, and NTA of every TAG of the entity is maintained, not only that of the PTAG. -/
 abbrev ptagTimerExpiry : Rule TaCase where
   sources := [⟨"38.321", "5.2"⟩]
   strength := .must
