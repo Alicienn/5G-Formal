@@ -40,7 +40,7 @@ def elementsHandled : List Event := course (pair "smf" "upf" .n4 1 ++ [
   does "smf" (.treatsElement .asksBothGtpuFamilies [.peerGaveOneFamily] false),
   does "upf" (.treatsElement (.givesCause 70) [.unknownForwardingPolicy] true),
   does "smf" (.treatsElement .ordersAsTheTables [] true),
-  does "upf" (.treatsElement .buffersInTheUp [] true),
+  does "smf" (.treatsElement .buffersInTheUp [] true),
   does "smf" (.treatsElement .buffersInTheCp [.cpBufferingWanted] true),
   does "upf" (.treatsElement .usesTheField [.fieldNotFlagged] false),
   does "upf" (.treatsElement .replicatesThePacket [.fromAnExcludedSource] false),
@@ -48,12 +48,15 @@ def elementsHandled : List Event := course (pair "smf" "upf" .n4 1 ++ [
   does "smf" (.treatsElement .fillsTheMncWithOnes [.twoDigitMnc] true),
   does "upf" (.treatsElement .roundsUpTheBitRate [.rateInKbps] true),
   does "upf" (.treatsElement .usesAuthenticatedStamp [.intpSet] true),
-  does "smf" (.treatsElement .setsUmn6rs [.uplinkFar] true)])
+  does "smf" (.treatsElement .setsUmn6rs [.uplinkFar] true),
+  does "upf" (.treatsElement (.givesCause 80) [.unknownPredefinedRule] true),
+  does "upf" (.treatsElement .refersToAPtpPort [.bridgeInfoAsked] true)])
 
 def elementHandling : Subject where
   title := "What nodes do with elements"
   members := [⟨receiversReadElementsAsTold.watch⟩, ⟨upFunctionActsOnElements.watch⟩, ⟨cpFunctionWritesElements.watch⟩, ⟨causesFollowTheirReason.watch⟩,
-    ⟨sendersWriteElementsAsTold.watch⟩, ⟨elementsShouldBeHandledAsAdvised.watch⟩, ⟨elementsMayBeHandledSo.watch⟩]
+    ⟨sendersWriteElementsAsTold.watch⟩, ⟨elementsShouldBeHandledAsAdvised.watch⟩, ⟨cpShouldWriteElementsAsAdvised.watch⟩, ⟨upShouldHandleElementsAsAdvised.watch⟩,
+    ⟨elementsMayBeHandledSo.watch⟩, ⟨upMayHandleElementsSo.watch⟩, ⟨nodeAndPortNumbersMayBeSo.watch⟩]
   scenario := elementsHandled
   together := Or.inr (by decide +kernel)
 

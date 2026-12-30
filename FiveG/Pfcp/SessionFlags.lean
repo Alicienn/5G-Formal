@@ -1,6 +1,6 @@
 import FiveG.Pfcp.NodeElements
 
-/-! The flags that the tables of the session related messages ask to set (29.244 7.5), stated once over the table `sessionFlags`, as `NodeElements.lean` does for the elements. A flag that another rule already covers is not in it: SUMPC, RUMUC, DETEID, SNDEM, TLMIP, PLLSSM, JMBSSM, IQFISN, the markings of the QER Indications, RADI, ISTM, MNOP, SSPOC, ASPOC, RCSR, DUPL, NN19DT, JMTI, N19DTR, PSDBU, PPPCP, PURU and AURI. -/
+/-! The flags that the tables of the session related messages ask to set (29.244 7.5), stated once over the table `sessionFlags`, as `NodeElements.lean` does for the elements. A flag that another rule already covers is not in it: DETEID, SNDEM, TLMIP, PLLSSM, JMBSSM, IQFISN, the markings of the QER Indications, RADI, ISTM, MNOP, SSPOC, ASPOC, RCSR, DUPL, NN19DT, JMTI, N19DTR, PSDBU, PPPCP, PURU and AURI. -/
 namespace FiveG.Pfcp
 
 /-- One flag of a table. `container`: the table; `type`, `octet`, `bit`: the element and the place of the flag in its content. `need`: `.conditional` when the sender sets it if `when` is met, `.optional` when it may. `on`: the reference points for which the table has an X for this flag. `only`: the condition without which it is not set.
@@ -19,10 +19,13 @@ deriving DecidableEq
 
 def hrSboMode : String := "a V-SMF that supports HR-SBO sends to a V-UPF that is a local PSA of a PDU session in HR-SBO mode"
 def dropAsked : String := "the CP function asks the UP function to drop the packets buffered for the session"
+def pauseAsked : String := "the CP function has the UP function stop the measurement of the URRs with ASPOC"
+def resumeAsked : String := "the CP function has the UP function resume the measurement of the URRs with ASPOC"
+def mappedAddressAsked : String := "a V-SMF asks the UP function to assign the mapped N6 IP address"
 
 /-- The flags of the tables. -/
 def sessionFlags : List FlagRow := [
-  -- 7.5.2.1: PFCPSEReq-Flags (8.2.120) and MBSN4mbReq-Flags (8.2.226)
+  -- 7.5.2.1: PFCPSEReq-Flags (8.2.136) and MBSN4mbReq-Flags
   { name := "RESTI", container := .message .sessionEstablishmentRequest, type := 186, bit := 1, on := [.sxa, .sxb, .n4],
     when := [[.holds "the CP function re-establishes an existing session whose F-TEIDs or UE IP addresses the UP function allocates"]],
     only := [[.holds "the CP function re-establishes an existing session whose F-TEIDs or UE IP addresses the UP function allocates"]] },
@@ -33,14 +36,14 @@ def sessionFlags : List FlagRow := [
     only := [[.holds "both functions support SSET or MPAS and the session is to stay out of the restoration after a failure of the SMF"]] },
   { name := "MBS RESTI", container := .group 300, type := 307, bit := 3, on := [.n4mb],
     when := [[.holds "the MB-SMF re-establishes an existing session"]], only := [[.holds "the MB-SMF re-establishes an existing session"]] },
-  -- 7.5.4.1: PFCPSMReq-Flags (8.2.59)
+  -- 7.5.4.1: PFCPSMReq-Flags (8.2.31)
   { name := "DROBU", container := .message .sessionModificationRequest, type := 49, bit := 1, on := [.sxa, .n4],
     when := [[.holds dropAsked]], only := [[.holds dropAsked]] },
   { name := "QAURR", container := .message .sessionModificationRequest, type := 49, bit := 3, on := allInterfaces,
     when := [[.holds "the CP function asks for immediate usage reports of all the URRs of the session"]], only := [[.holds "the CP function asks for immediate usage reports of all the URRs of the session"]] },
   { name := "HRSBOM", container := .message .sessionModificationRequest, type := 49, bit := 7, on := [.n4],
     when := [[.holds hrSboMode]], only := [[.holds hrSboMode]] },
-  -- 7.5.9.1: PFCPSRRsp-Flags (8.2.60)
+  -- 7.5.9.1: PFCPSRRsp-Flags (8.2.32)
   { name := "DROBU", container := .message .sessionReportResponse, type := 50, bit := 1, on := [.sxa, .n4],
     when := [[.holds dropAsked]], only := [[.holds dropAsked]] },
   -- 7.5.2.3: Header Handling Reporting Indication (8.2.232)
@@ -76,7 +79,19 @@ def sessionFlags : List FlagRow := [
   { name := "INAM", container := .group 13, type := 100, bit := 2, on := [.sxb, .n4],
     when := [[.holds "the measurement of the URR is to be paused"]], only := [[.holds "the measurement of the URR is to be paused"]] },
   { name := "CIAM", container := .group 13, type := 100, bit := 8, on := [.sxb, .n4],
-    when := [[.holds "the CP function asks the UP function to stop or resume by INAM the measurement of a URR with ASPOC"]], only := [[.holds "the CP function asks the UP function to stop or resume by INAM the measurement of a URR with ASPOC"]] }]
+    when := [[.holds "the CP function asks the UP function to stop or resume by INAM the measurement of a URR with ASPOC"]], only := [[.holds "the CP function asks the UP function to stop or resume by INAM the measurement of a URR with ASPOC"]] },
+  -- 7.5.2.1 and 7.5.4.1, for the Pause of Charging: PFCPSEReq-Flags and PFCPSMReq-Flags
+  { name := "SUMPC", container := .message .sessionEstablishmentRequest, type := 186, bit := 2, on := [.sxb, .n4],
+    when := [[.holds pauseAsked]], only := [[.holds pauseAsked]] },
+  { name := "SUMPC", container := .message .sessionModificationRequest, type := 49, bit := 4, on := [.sxb, .n4],
+    when := [[.holds pauseAsked]], only := [[.holds pauseAsked]] },
+  { name := "RUMUC", container := .message .sessionModificationRequest, type := 49, bit := 5, on := [.sxb, .n4],
+    when := [[.holds resumeAsked]], only := [[.holds resumeAsked]] },
+  -- 7.5.2.2 and 7.5.2.7: Mapped N6 IP Address (8.2.242)
+  { name := "CHV4", container := .group 2, type := 350, bit := 1, on := [.n4],
+    when := [[.alongside 350], [.upAnnounces .mappedAddresses], [.holds mappedAddressAsked]], only := [[.holds mappedAddressAsked]] },
+  { name := "CHV4", container := .group 127, type := 350, bit := 1, on := [.n4],
+    when := [[.alongside 350], [.upAnnounces .mappedAddresses], [.holds mappedAddressAsked]], only := [[.holds mappedAddressAsked]] }]
 
 /-- One flag of the table, held against a message or a grouped element that a node sends. `place`: which flag of `sessionFlags`. `set`: the flag is 1; an element that is not there has it at 0.
 From: 29.244 7.5.1 -/
@@ -102,7 +117,7 @@ def sentFlags (s : PfcpStep) : List FlagUse := match s.happens with
 
 /-- The sender sets a flag when the table asks it to. -/
 abbrev flagsSetWhenDue : Rule FlagUse where
-  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.2.8"⟩, ⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.16"⟩, ⟨"29.244", "7.5.9.1"⟩]
+  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"29.244", "7.5.2.8"⟩, ⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.16"⟩, ⟨"29.244", "7.5.9.1"⟩]
   strength := .must
   actors := ["CP function", "SMF", "MB-SMF", "V-SMF"]
   applies x := ∃ f ∈ x.flag, f.need = .conditional ∧ x.applicable f = true ∧ x.meets f.when = some true
@@ -115,7 +130,7 @@ def flagsSetWhenDue.watch : Watch flagsSetWhenDue where read := observe sentFlag
 
 /-- A flag is not set outside the occasion that the table gives it. -/
 abbrev noFlagOutsideItsCondition : Rule FlagUse where
-  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.2.8"⟩, ⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.16"⟩, ⟨"29.244", "7.5.9.1"⟩]
+  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"29.244", "7.5.2.8"⟩, ⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.16"⟩, ⟨"29.244", "7.5.9.1"⟩]
   strength := .must
   actors := ["CP function", "SMF", "MB-SMF", "V-SMF"]
   applies x := ∃ f ∈ x.flag, f.only ≠ [] ∧ x.set = true ∧ (x.meets f.only).isSome = true
@@ -128,7 +143,7 @@ def noFlagOutsideItsCondition.watch : Watch noFlagOutsideItsCondition where read
 
 /-- A flag is not set over a reference point for which the table has no X for it. -/
 abbrev noFlagWhereNotApplicable : Rule FlagUse where
-  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.4"⟩]
+  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.4"⟩]
   strength := .must
   actors := ["CP function", "SMF", "MB-SMF", "V-SMF"]
   applies x := x.interfaces ≠ [] ∧ x.set = true ∧ x.flag.isSome = true

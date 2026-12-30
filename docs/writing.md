@@ -37,3 +37,10 @@ From the readings of 2026-12-30. Nearly every rule refused or missing that day f
 28. **An act bound to one occasion needs its prohibition.** An indication that says "this is a restoration" must not come with a new session. For each flag or indication, ask what a node would do wrong by sending it at another time.
 29. **When a capture contradicts your rule, look at the text again first**, the general clauses included: what may be sent in clear, before security, or by an older release. A rule that asked for protected elements in a clear request was wrong, not the software.
 30. **Before you finish, take each clause sentence by sentence** and name the rule that states it, or the reason why it asks for nothing. This is what the reader does next, and what you find yourself costs far less than a repair.
+
+From the first readings of PFCP, the same day:
+
+31. **A rule must be able to object to a real message.** One rule checked that an action comes with its parameters, but the function that hands it the elements had dropped the one that it looked for: it never applied to what it was written for, and its own two examples hid this. For each case and each row of its table, follow one message from the watch to the demand.
+32. **When an optional part is absent, look at what the comparison does.** A filter without a mask compared no bit at all, so it accepted every value; the text asks for the same value.
+33. **One table, several senders.** The rows of a table of elements often belong to messages that go both ways. Split the rule by who sends, so that the actor is right in every row.
+34. **A permission is to do the thing.** "May support X" allows the support: `demands` says that X is supported, not that it is missing.

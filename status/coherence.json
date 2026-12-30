@@ -15585,7 +15585,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 34,
+   "pairs": 41,
    "open": [],
    "conflicts": []
   },
@@ -15728,7 +15728,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 57,
+   "pairs": 68,
    "open": [],
    "conflicts": []
   },
@@ -15856,7 +15856,11 @@
     "FiveG.Pfcp.causesFollowTheirReason",
     "FiveG.Pfcp.sendersWriteElementsAsTold",
     "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
-    "FiveG.Pfcp.elementsMayBeHandledSo"
+    "FiveG.Pfcp.cpShouldWriteElementsAsAdvised",
+    "FiveG.Pfcp.upShouldHandleElementsAsAdvised",
+    "FiveG.Pfcp.elementsMayBeHandledSo",
+    "FiveG.Pfcp.upMayHandleElementsSo",
+    "FiveG.Pfcp.nodeAndPortNumbersMayBeSo"
    ],
    "level": "no conflict",
    "captures": [],
@@ -15948,7 +15952,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 25,
+   "pairs": 27,
    "open": [],
    "conflicts": []
   },
@@ -16008,11 +16012,15 @@
     "FiveG.Pfcp.firstPacketIsNotified",
     "FiveG.Pfcp.downlinkReportNamesItsPdrs",
     "FiveG.Pfcp.packetSizesAreReported",
+    "FiveG.Pfcp.oneServiceInformationForEachPdr",
+    "FiveG.Pfcp.serviceInformationFollowsItsPdr",
+    "FiveG.Pfcp.pagingPolicyCopiesTheDscp",
     "FiveG.Pfcp.barMayHave",
     "FiveG.Pfcp.barOptionsNeedTheirCondition",
     "FiveG.Pfcp.atMostOneBar",
     "FiveG.Pfcp.barMayServeAllFars",
     "FiveG.Pfcp.notificationWaitsForTheDelay",
+    "FiveG.Pfcp.excessPacketsAreDiscarded",
     "FiveG.Pfcp.bufferingEnds",
     "FiveG.Pfcp.cpMayKeepTheBufferingTime",
     "FiveG.Pfcp.partialAnswerNamesTheRules",
@@ -16021,7 +16029,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 50,
+   "pairs": 52,
    "open": [],
    "conflicts": []
   },
@@ -16167,6 +16175,7 @@
     "FiveG.Pfcp.correlationIsForAnApn",
     "FiveG.Pfcp.correlationMayComeBeforeAMove",
     "FiveG.Pfcp.pdiOptimizationShouldBeSupported",
+    "FiveG.Pfcp.endpointNeedsTheOptimization",
     "FiveG.Pfcp.trafficEndpointMayHave",
     "FiveG.Pfcp.endpointParametersAreNotRepeated",
     "FiveG.Pfcp.trafficEndpointMayBeUpdated",
@@ -16180,7 +16189,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 91,
+   "pairs": 92,
    "open": [],
    "conflicts": []
   },
@@ -16254,6 +16263,7 @@
     "FiveG.Pfcp.pauseIsPassedOnAndObeyed",
     "FiveG.Pfcp.newUrrStartsItsMeasurement",
     "FiveG.Pfcp.newUrrStaysInactive",
+    "FiveG.Pfcp.measurementRunsWithoutInam",
     "FiveG.Pfcp.inactiveFlagIsIgnoredWithoutCiam",
     "FiveG.Pfcp.controlPlaneStillPauses"
    ],
@@ -16340,7 +16350,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 40,
+   "pairs": 47,
    "open": [],
    "conflicts": []
   },
@@ -16466,6 +16476,7 @@
     "FiveG.Pfcp.eachFunctionalityHasItsPdr",
     "FiveG.Pfcp.trafficIsDistributedByTheMar",
     "FiveG.Pfcp.upfMayChooseItsPercentages",
+    "FiveG.Pfcp.weightsAreDefaultPercentages",
     "FiveG.Pfcp.ueMayTellItsSplit",
     "FiveG.Pfcp.srrMayAsk",
     "FiveG.Pfcp.srrNamesItsEvents",
@@ -16578,7 +16589,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 36,
+   "pairs": 39,
    "open": [],
    "conflicts": []
   },
@@ -16627,7 +16638,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 33,
+   "pairs": 40,
    "open": [],
    "conflicts": []
   },
@@ -16647,6 +16658,18 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.sessionElementsSubject": {
+   "title": "PFCP sessions: the elements that the tables ask for and recommend",
+   "rules": [
+    "FiveG.Pfcp.mandatoryElementsPresent",
+    "FiveG.Pfcp.cpRecommendedElementsPresent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
    "open": [],
    "conflicts": []
   },
@@ -16841,8 +16864,11 @@
    "title": "PFCP sessions: what the notes of the tables ask",
    "rules": [
     "FiveG.Pfcp.tableNotesAreFollowed",
+    "FiveG.Pfcp.cpFollowsTheTableNotes",
     "FiveG.Pfcp.tableAdviceIsFollowed",
-    "FiveG.Pfcp.tableOptionsMayBeTaken"
+    "FiveG.Pfcp.cpFollowsTheTableAdvice",
+    "FiveG.Pfcp.tableOptionsMayBeTaken",
+    "FiveG.Pfcp.cpMayTakeTheTableOptions"
    ],
    "level": "no conflict",
    "captures": [],
@@ -16863,7 +16889,8 @@
     "FiveG.Pfcp.requestMayGoToAnotherSmf",
     "FiveG.Pfcp.redirectionNamesTheNewEntity",
     "FiveG.Pfcp.newEntityGivesItsFseid",
-    "FiveG.Pfcp.newEntityMayGiveItsTunnel"
+    "FiveG.Pfcp.newEntityMayGiveItsTunnel",
+    "FiveG.Pfcp.newTunnelIsUsed"
    ],
    "level": "no conflict",
    "captures": [],
@@ -16916,6 +16943,29 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.transportSubject": {
+   "title": "PFCP: protocols, addresses and ports",
+   "rules": [
+    "FiveG.Pfcp.controlPlaneStack",
+    "FiveG.Pfcp.userPlaneStack",
+    "FiveG.Pfcp.ethernetIsUsual",
+    "FiveG.Pfcp.operatorMayUseAnotherLayer2",
+    "FiveG.Pfcp.bothIpVersionsAreSupported",
+    "FiveG.Pfcp.requestGoesToThePort",
+    "FiveG.Pfcp.requestLeavesFromALocalPort",
+    "FiveG.Pfcp.responseSwapsThePorts",
+    "FiveG.Pfcp.requestGoesBetweenTheTwoEntities",
+    "FiveG.Pfcp.requestGoesWhereItIsExpected",
+    "FiveG.Pfcp.responseSwapsTheAddresses",
+    "FiveG.Pfcp.sessionAddressIsTold",
+    "FiveG.Pfcp.sessionAddressMayChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 28,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.usageMeasured": {
    "title": "Measuring usage and enforcing quotas",
    "rules": [
@@ -16926,6 +16976,7 @@
     "FiveG.Pfcp.thresholdIsResetAtTheMonitoringTime",
     "FiveG.Pfcp.thresholdsApplyAfterEnforcement",
     "FiveG.Pfcp.timeMeteringStarts",
+    "FiveG.Pfcp.reportsComeSoonAfterTheMonitoringTime",
     "FiveG.Pfcp.timeIsMeteredByItsMechanism",
     "FiveG.Pfcp.usageIsReportedWhenThereIsACause",
     "FiveG.Pfcp.reportNamesItsTrigger",
@@ -19412,7 +19463,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 30927,
+ "pairs": 30964,
  "skipped": [
   [
    "5G-RG",
@@ -19630,6 +19681,13 @@
    1,
    "FiveG.Pfcp.silentUpfMayInspect",
    "FiveG.Pfcp.untoldInspectionIsConfiguredOrAssumed"
+  ],
+  [
+   "CP function, MB-SMF, SMF, V-SMF",
+   "UP function, UPF",
+   1,
+   "FiveG.Pfcp.cpRecommendedElementsPresent",
+   "FiveG.Pfcp.recommendedElementsPresent"
   ],
   [
    "CP function, SMF",

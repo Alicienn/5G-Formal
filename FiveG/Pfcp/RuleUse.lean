@@ -561,7 +561,7 @@ def rateStatusesUsed (s : PfcpStep) : List RateStatusUsed := match s.happens wit
 
 /-- When the CP function gave a Packet Rate Status, the UP function first enforces it, until its limits are reached or its validity time expires, and only then the Packet Rate. -/
 abbrev rateStatusComesFirst : Rule RateStatusUsed where
-  sources := [⟨"29.244", "5.4.15.2"⟩]
+  sources := [⟨"29.244", "5.4.15.2"⟩, ⟨"29.244", "7.5.2.5"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

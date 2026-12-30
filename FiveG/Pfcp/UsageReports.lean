@@ -339,6 +339,19 @@ abbrev usageIsDividedByTheMonitoringTime : Rule ReportsTogether where
   broken_ok := by decide +kernel
 def usageIsDividedByTheMonitoringTime.watch : Watch usageIsDividedByTheMonitoringTime where read := observe reportsTogether
 
+/-- The UP function sends the usage reports soon after the Monitoring Time occurs. How soon is not said, so the node says whether it was. -/
+abbrev reportsComeSoonAfterTheMonitoringTime : Rule (Handling [.reportsSoonAfterTheMonitoringTime]) where
+  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  strength := .must
+  actors := ["UP function"]
+  applies x := .monitoringTimePassed ∈ x.known
+  demands x := x.done = true
+  respected := ⟨.reportsSoonAfterTheMonitoringTime, [.monitoringTimePassed], true⟩
+  broken := ⟨.reportsSoonAfterTheMonitoringTime, [.monitoringTimePassed], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def reportsComeSoonAfterTheMonitoringTime.watch : Watch reportsComeSoonAfterTheMonitoringTime where read := observe (handlings [.reportsSoonAfterTheMonitoringTime])
+
 /-- When several Monitoring Times have passed, the UP function may send several usage reports for the usage before, together with one for the usage after. -/
 abbrev severalUsagesBeforeMayBeReported : Rule ReportsTogether where
   sources := [⟨"29.244", "5.2.2.3.1"⟩]

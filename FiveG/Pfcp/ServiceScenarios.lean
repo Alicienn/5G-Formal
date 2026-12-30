@@ -115,7 +115,7 @@ def takeoverCourse : List Event := course (pair "smf" "upf" .n4 1 ++ [
   does "smf" (.serves .takesTheSessionOver [.askedWithTheOldFseid] true), does "smf" (.serves .redirectsTheRequest [.sessionRequestOfTheUpf] true), does "smf" (.serves .forwardsTheRequest [.sessionRequestOfTheUpf] true),
   establish 8 108 [group 1 [ie 56 [0, 1], group 2 [ie 20 [1]], ie 108 [0, 0, 0, 1]], group 3 [ie 108 [0, 0, 0, 1], ie 44 [2, 0], group 4 [ie 42 [0], ie 84 [1, 0, 0, 0, 0, 1, 10, 0, 1, 1]]]], established 8 108 508,
   report 9 108 [ie 39 [64]], goes "smf" "upf" (sessionMessage .sessionReportResponse 508 9 [ie 19 [1], ie 57 [2, 0, 0, 0, 0, 0, 0, 0, 70, 10, 0, 0, 3], ie 21 [1, 0, 0, 0, 9, 10, 0, 0, 3]]),
-  does "smf" (.pursues .answersInstead [] [10, 0, 0, 3]), does "smf" (.pursues .answersInstead [] [10, 0, 0, 3])])
+  does "smf" (.pursues .answersInstead [] [10, 0, 0, 3]), does "smf" (.pursues .answersInstead [] [10, 0, 0, 3]), does "upf" (.handles .sendsToTheNewTunnel [.newTunnelToTheSmf] true)])
 
 /-- Restoration within a set of SMFs: every occasion of these rules. -/
 def restorationCourse : List Event := course (pair "smf" "upf" .n4 1 ++ [
@@ -250,7 +250,7 @@ def pausesCourse : List Event := course (pair "smf" "upf" .n4 1 ++ [
   does "upf" (.serves .sendsTheStartOfThePause [.droppedThresholdReached] true), does "upf" (.serves .stopsTheMeasurement [.obeysThePause, .pauseIndicated] true),
   does "upf" (.serves .stopsTheMeasurement [.obeysThePause, .sumpcReceived] true), does "upf" (.serves .stopsTheMeasurement [.obeysThePause, .updateWithInam, .ciamSet] true),
   does "upf" (.serves .resumesTheMeasurement [.obeysThePause, .rumucReceived] true), does "upf" (.serves .resumesTheMeasurement [.obeysThePause, .updateWithoutInam, .ciamSet] true),
-  does "upf" (.serves .startsTheMeasurement [.urrCreated, .obeysThePause] true), does "upf" (.serves .startsTheMeasurement [.urrCreated, .obeysThePause, .ciamSet, .createdWithInam] false),
+  does "upf" (.serves .startsTheMeasurement [.urrCreated, .obeysThePause] true), does "upf" (.serves .startsTheMeasurement [.urrCreated] true), does "upf" (.serves .resumesTheMeasurement [.updateWithoutInam] true), does "upf" (.serves .resumesTheMeasurement [.updateWithoutMeasurement] true), does "upf" (.serves .startsTheMeasurement [.urrCreated, .obeysThePause, .ciamSet, .createdWithInam] false),
   does "upf" (.serves .startsTheMeasurement [.urrCreated, .obeysThePause, .sumpcReceived] false), does "upf" (.serves .followsTheInactiveFlag [.obeysThePause, .ciamCleared] false),
   does "smf" (.serves .instructsTheDroppedReport [.pauseOfChargingUsed] true), does "smf" (.serves .asksThePeerToPause [.pauseOfChargingUsed, .pauseStartsOrStops] true),
   does "smf" (.serves .setsTheMeasurement [.pauseOfChargingUsed, .pauseStartsOrStops] true)])

@@ -57,15 +57,15 @@ abbrev pdrHasOneFar : Rule (RuleAsked 1) where
   broken_ok := by decide +kernel
 def pdrHasOneFar.watch : Watch pdrHasOneFar where read := observe (rulesAsked 1)
 
-/-- The elements by which a PDI identifies its PFCP session: Local F-TEID, UE IP Address, Traffic Endpoint ID, Framed-Route, Framed-IPv6-Route, Ethernet PDU Session Information, MBS Session Identifier. -/
-def identifyingTypes : List Nat := [21, 93, 131, 153, 155, 142, 305]
+/-- The elements by which a PDI identifies its PFCP session: Local F-TEID, UE IP Address, Traffic Endpoint ID, Framed-Route, Framed-IPv6-Route, Ethernet PDU Session Information, MBS Session Identifier, Local Ingress Tunnel, Mapped N6 IP Address. The text names a few and leaves the list open: the others are those that one session alone has. -/
+def identifyingTypes : List Nat := [21, 93, 131, 153, 155, 142, 305, 308, 350]
 
-/-- The PDI of every PDR identifies the PFCP session, by a Traffic Endpoint ID or equivalent information such as the UE IP address, the Local F-TEID or a Framed-Route. This is not asked of a PDR with all its match fields wildcarded, of one that is there to report applications without a UE IP address in EPC, nor of one with the Packet Replication and Detection Carry-On Information. -/
+/-- The PDI of every PDR identifies the PFCP session, by a Traffic Endpoint ID or equivalent information such as the UE IP address, the Local F-TEID or a Framed-Route. The exception is the PDR with all its match fields wildcarded. For unsolicited application reporting (5.4.11), a TDF has a session tied to no TDF session, whose PDIs have an Application ID and no UE IP address: over Sxc, such a PDR has nothing to identify, and is not judged here. -/
 abbrev pdrIdentifiesItsSession : Rule (RuleAsked 1) where
-  sources := [⟨"29.244", "5.2.1"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.4.11"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
-  applies x := x.given.pdi.any (fun e => e.1 != 20) = true ∧ x.given.rule.has 179 = false ∧ ¬(x.given.epc = true ∧ x.given.pdi.has 24 = true)
+  applies x := x.given.pdi.any (fun e => e.1 != 20) = true ∧ ¬(x.given.on.contains .sxc = true ∧ x.given.pdi.has 24 = true)
   demands x := x.given.pdi.any (fun e => identifyingTypes.contains e.1) = true
   respected := ⟨{ sent := [(29, [0, 0, 0, 1]), (2, ie 20 [1] ++ ie 93 [2, 10, 45, 0, 2]), (108, [0, 0, 0, 1])], rule := [(29, [0, 0, 0, 1]), (2, ie 20 [1] ++ ie 93 [2, 10, 45, 0, 2]), (108, [0, 0, 0, 1])] }⟩
   broken := ⟨{ sent := [(29, [0, 0, 0, 1]), (2, ie 20 [1] ++ ie 22 [97]), (108, [0, 0, 0, 1])], rule := [(29, [0, 0, 0, 1]), (2, ie 20 [1] ++ ie 22 [97]), (108, [0, 0, 0, 1])] }⟩
@@ -358,11 +358,12 @@ def wildcardPdrComesLast.watch : Watch wildcardPdrComesLast where read := observ
 def packetsCompared (s : PfcpStep) : List PacketCompared := match s.happens with
   | .acts _ (.comparesPacket x) => [x]
   | _ => []
-/-- The header has the value of the IE in the bits that the mask sets. -/
+/-- Without mask, the header has the value of the IE; with one, it has it in the bits that the mask sets. -/
 def fitsInstance (header : Octets) (instance' : List Octets) : Bool :=
+  let value := instance'.getD 0 []
   let mask := instance'.getD 1 []
   let part (o : Octets) := o.zipWith (· &&& ·) mask
-  part (instance'.getD 0 []) == part header
+  if mask.isEmpty then value == header else value.length == header.length && mask.length == header.length && part value == part header
 
 /-- A packet matches a PDR if it matches every match field, of a different IE type, that the PDI has: a field that is not there matches any value; one with several instances is matched if one of them is; an instance is matched if the packet has the same value, or, with a mask, the same value in the bits set in the mask. -/
 abbrev packetMatchesEveryField : Rule PacketCompared where
@@ -371,8 +372,8 @@ abbrev packetMatchesEveryField : Rule PacketCompared where
   actors := ["UP function", "UPF"]
   applies _ := True
   demands x := x.matched = x.fields.all fun f => f.instances.any (fitsInstance f.header)
-  respected := ⟨[⟨[[[10, 45, 0, 0], [255, 255, 0, 0]], [[10, 46, 0, 1], [255, 255, 255, 255]]], [10, 45, 0, 7]⟩, ⟨[[[17], [255]]], [17]⟩], true⟩
-  broken := ⟨[⟨[[[10, 45, 0, 0], [255, 255, 0, 0]]], [10, 45, 0, 7]⟩, ⟨[[[17], [255]]], [6]⟩], true⟩
+  respected := ⟨[⟨[[[10, 45, 0, 0], [255, 255, 0, 0]], [[10, 46, 0, 1], [255, 255, 255, 255]]], [10, 45, 0, 7]⟩, ⟨[[[17]]], [17]⟩], true⟩
+  broken := ⟨[⟨[[[10, 45, 0, 0], [255, 255, 0, 0]]], [10, 45, 0, 7]⟩, ⟨[[[17]]], [6]⟩], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def packetMatchesEveryField.watch : Watch packetMatchesEveryField where read := observe packetsCompared
@@ -443,6 +444,19 @@ abbrev pdiOptimizationShouldBeSupported : Rule CapabilitySupport where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def pdiOptimizationShouldBeSupported.watch : Watch pdiOptimizationShouldBeSupported where read := observe capabilitySupports
+
+/-- The CP function creates a Traffic Endpoint only if the UP function supports the PDI Optimization. -/
+abbrev endpointNeedsTheOptimization : Rule (RuleAsked 127) where
+  sources := [⟨"29.244", "5.2.1A.1"⟩, ⟨"29.244", "7.5.2.1"⟩]
+  strength := .must
+  actors := ["CP function", "SMF"]
+  applies x := x.given.created = true
+  demands x := x.given.supports .pdiOptimization = true
+  respected := ⟨{ up := some [0, 2], sent := [(21, [5, 1])], rule := [(21, [5, 1])], id := 4 }⟩
+  broken := ⟨{ up := some [0, 0], sent := [(21, [5, 1])], rule := [(21, [5, 1])], id := 4 }⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def endpointNeedsTheOptimization.watch : Watch endpointNeedsTheOptimization where read := observe (rulesAsked 127)
 
 /-- What a Traffic Endpoint may have.
 From: 29.244 5.2.1A.1 -/

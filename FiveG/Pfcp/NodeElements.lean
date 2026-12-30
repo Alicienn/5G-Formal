@@ -182,16 +182,33 @@ def recommendedElementsPresent.kept : RowUse := { container := .message .associa
 def recommendedElementsPresent.lost : RowUse := { container := .message .associationUpdateRequest, place := 13, truths := [(.sentBy .up, true), (.told .n6ProtocolsChanged, true)] }
 /-- The UPF tells the N6 delay measurement protocols that it supports when it sets up the association, if it announces the feature, and when they change. -/
 abbrev recommendedElementsPresent : Rule RowUse where
-  sources := [⟨"29.244", "7.4.4.1.1"⟩, ⟨"29.244", "7.4.4.2"⟩, ⟨"29.244", "7.4.4.3"⟩, ⟨"29.244", "5.33.8.1"⟩, ⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.9.1"⟩]
+  sources := [⟨"29.244", "7.4.4.1.1"⟩, ⟨"29.244", "7.4.4.2"⟩, ⟨"29.244", "7.4.4.3"⟩, ⟨"29.244", "5.33.8.1"⟩]
   strength := .should
   actors := ["UPF", "UP function"]
-  applies x := x.rejects = false ∧ ∃ r ∈ x.row, r.need = .recommended ∧ x.applicable r = true ∧ x.meets r.when = some true
+  applies x := x.rejects = false ∧ ∃ r ∈ x.row, r.need = .recommended ∧ r.when.contains [.sentBy .up] = true ∧ x.applicable r = true ∧ x.meets r.when = some true
   demands x := ∃ r ∈ x.row, x.has r = true
   respected := recommendedElementsPresent.kept
   broken := recommendedElementsPresent.lost
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def recommendedElementsPresent.watch : Watch recommendedElementsPresent where read := observe sentRows
+
+/-- A RowUse that respects the rule below. -/
+def cpRecommendedElementsPresent.kept : RowUse := { container := .message .sessionModificationRequest, place := 43, elements := [(257, [1])], truths := [(.holds "the S-NSSAI of the PDU session given before to the UP function has changed", true)] }
+/-- A RowUse that breaks it. -/
+def cpRecommendedElementsPresent.lost : RowUse := { container := .message .sessionModificationRequest, place := 43, truths := [(.holds "the S-NSSAI of the PDU session given before to the UP function has changed", true)] }
+/-- The CP function puts in its session related messages the elements that the tables recommend, when their condition is met: the DNN and the S-NSSAI, of the PDU session or of the HPLMN, for a PSA UPF whose events can be subscribed to or that does NAT for HR-SBO, or when they change; what is known of the delay that an event report may have; and, in a PFCP Session Report Response, the Node ID of the SMF or MB-SMF that gives a new CP F-SEID. -/
+abbrev cpRecommendedElementsPresent : Rule RowUse where
+  sources := [⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.2.3"⟩, ⟨"29.244", "7.5.2.9"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.9.1"⟩]
+  strength := .should
+  actors := ["CP function", "SMF", "MB-SMF", "V-SMF"]
+  applies x := x.rejects = false ∧ ∃ r ∈ x.row, r.need = .recommended ∧ r.when.contains [.sentBy .up] = false ∧ x.applicable r = true ∧ x.meets r.when = some true
+  demands x := ∃ r ∈ x.row, x.has r = true
+  respected := cpRecommendedElementsPresent.kept
+  broken := cpRecommendedElementsPresent.lost
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def cpRecommendedElementsPresent.watch : Watch cpRecommendedElementsPresent where read := observe sentRows
 
 /-- A RowUse that respects the rule below. -/
 def optionalElementsPresent.kept : RowUse := { container := .message .pfdManagementRequest, place := 1, elements := [(60, [0, 10, 0, 0, 1])] }

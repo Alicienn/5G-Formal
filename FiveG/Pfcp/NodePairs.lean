@@ -23,6 +23,10 @@ def says_outside : Agree elementsSayWhatTheTableWants noElementOutsideItsConditi
 def says_optional : Agree elementsSayWhatTheTableWants optionalElementsPresent := ⟨poolsTold, by decide +kernel⟩
 def says_several : Agree elementsSayWhatTheTableWants severalElementsAllowed := ⟨peersTold, by decide +kernel⟩
 def says_recommended : Agree elementsSayWhatTheTableWants recommendedElementsPresent := ⟨protocolsTold, by decide +kernel⟩
+def says_cpRecommended : Agree elementsSayWhatTheTableWants cpRecommendedElementsPresent := ⟨{ cpRecommendedElementsPresent.kept with asSaid := some true }, by decide +kernel⟩
+/-- The answer to a report, by an SMF that took the session over and gives its F-SEID (57) and its Node ID. -/
+def takenOver : RowUse := { container := .message .sessionReportResponse, place := 9, elements := [(57, [2]), (60, [0, 10, 0, 0, 1])], truths := [(.alongside 57, true)] }
+def outside_cpRecommended : Agree noElementOutsideItsCondition cpRecommendedElementsPresent := ⟨takenOver, by decide +kernel⟩
 def outside_optional : Agree noElementOutsideItsCondition optionalElementsPresent := ⟨poolsTold, by decide +kernel⟩
 def outside_several : Agree noElementOutsideItsCondition severalElementsAllowed := ⟨poolsTold, by decide +kernel⟩
 def optional_several : Agree optionalElementsPresent severalElementsAllowed := ⟨poolsTold, by decide +kernel⟩
@@ -36,6 +40,12 @@ theorem conditional_recommended : Apart conditionalElementsPresent recommendedEl
 theorem mandatory_optional : Apart mandatoryElementsPresent optionalElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
 theorem mandatory_recommended : Apart mandatoryElementsPresent recommendedElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
 theorem optional_recommended : Apart optionalElementsPresent recommendedElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
+theorem conditional_cpRecommended : Apart conditionalElementsPresent cpRecommendedElementsPresent := ⟨fun _ h k => one_need h k.2 (by decide)⟩
+theorem mandatory_cpRecommended : Apart mandatoryElementsPresent cpRecommendedElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
+theorem optional_cpRecommended : Apart optionalElementsPresent cpRecommendedElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
+theorem recommended_cpRecommended : Apart recommendedElementsPresent cpRecommendedElementsPresent := ⟨fun x h k => by
+  obtain ⟨_, r, hr, _, e, _⟩ := h; obtain ⟨_, s, hs, _, o, _⟩ := k
+  rw [Option.mem_def] at hr hs; rw [hr] at hs; cases hs; exact no_bool e o⟩
 
 /-- No mandatory element has a condition, and no recommended one may be there several times. -/
 def plainRow (r : ElementRow) : Bool := (r.need != .mandatory || r.only.isEmpty) && (r.need != .recommended || !r.several)
@@ -61,6 +71,11 @@ theorem mandatory_outside : Apart mandatoryElementsPresent noElementOutsideItsCo
   rw [Option.mem_def] at hr hs; rw [hr] at hs; cases hs
   simp [e] at p; exact o p⟩
 theorem recommended_several : Apart recommendedElementsPresent severalElementsAllowed := ⟨fun x h k => by
+  obtain ⟨_, r, hr, e, _⟩ := h; obtain ⟨s, hs, o, _⟩ := k
+  have p := List.all_eq_true.mp (plain_rows x.container) r (row_mem hr)
+  rw [Option.mem_def] at hr hs; rw [hr] at hs; cases hs
+  simp [e, o] at p⟩
+theorem cpRecommended_several : Apart cpRecommendedElementsPresent severalElementsAllowed := ⟨fun x h k => by
   obtain ⟨_, r, hr, e, _⟩ := h; obtain ⟨s, hs, o, _⟩ := k
   have p := List.all_eq_true.mp (plain_rows x.container) r (row_mem hr)
   rw [Option.mem_def] at hr hs; rw [hr] at hs; cases hs

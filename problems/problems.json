@@ -11803,6 +11803,81 @@
   "why": ""
  },
  {
+  "id": "29.244/166",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 5.2.1",
+   "29.244 5.4.11"
+  ],
+  "problem": "In 5.2.1, a PDI identifies the PFCP session of a packet, with one exception, the PDR whose match fields are all wildcards. In 5.4.11, a session for unsolicited application reporting is not tied to a TDF session and its PDI has no UE IP address, so that only an Application ID is left.",
+  "quotes": [
+   [
+    "29.244 5.2.1",
+    "As an exception to the previous principle"
+   ],
+   [
+    "29.244 5.4.11",
+    "the PDI in the PDR(s) does not contain any UE IP address"
+   ]
+  ],
+  "reading": "Over Sxc, a PDI with an Application ID is not asked for an element that identifies the session.",
+  "rules": [
+   "FiveG.Pfcp.pdrIdentifiesItsSession"
+  ],
+  "found_by": "author, repair of PFCP",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/167",
+  "kind": "gap",
+  "clauses": [
+   "29.244 4.3.2",
+   "29.244 7.5.5.1"
+  ],
+  "problem": "Both functions may change, in a Session Modification procedure, the IP address at which they expect the requests of the session. The request can carry a new F-SEID of the CP function, but the response has no F-SEID of the UP function: nothing says how the UP function gives its new address.",
+  "quotes": [
+   [
+    "29.244 4.3.2",
+    "The CP and the UP functions may change this IP address subsequently"
+   ]
+  ],
+  "reading": "Both functions may change their address, and the new one has to be told; how is left open.",
+  "rules": [
+   "FiveG.Pfcp.sessionAddressMayChange",
+   "FiveG.Pfcp.sessionAddressIsTold"
+  ],
+  "found_by": "author, repair of PFCP",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/168",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.5.4.4",
+   "29.244 6.3.3.2"
+  ],
+  "problem": "An Update URR has only what changes, but one without Measurement Information is also said to mean that the measurement is active. An update of a paused URR that changes something else would then resume the measurement, or leave it paused.",
+  "quotes": [
+   [
+    "29.244 7.5.4.4",
+    "if the Measurement Information IE is not present in the Update URR IE"
+   ],
+   [
+    "29.244 6.3.3.2",
+    "shall contain only the information which are changed, added and/or deleted"
+   ]
+  ],
+  "reading": "An Update URR without Measurement Information makes the measurement active, as the table says.",
+  "rules": [
+   "FiveG.Pfcp.measurementRunsWithoutInam"
+  ],
+  "found_by": "author, repair of PFCP",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.281/1",
   "kind": "contradiction",
   "clauses": [

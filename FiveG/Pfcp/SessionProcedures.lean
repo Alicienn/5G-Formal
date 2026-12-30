@@ -376,33 +376,34 @@ abbrev whatIsRelatedToASessionIsReported : Rule ReportOwed where
   broken_ok := by decide +kernel
 def whatIsRelatedToASessionIsReported.watch : Watch whatIsRelatedToASessionIsReported where read := observe reportsOwed
 
-/-- A PFCP Session Report Request, or what the CP function makes of it. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `flag`: PSDBU is 1. `kept`: whether the CP function considers that the session still exists in the UP function.
+/-- A PFCP Session Report Request, or what the CP function makes of it. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `flag`: PSDBU is 1. `kept`: whether the CP function considers that the session still exists in the UP function. `deletionAsked`: the CP function had sent a PFCP Session Deletion Request for this session before; `none` when it is not known, or when PSDBU is 0.
 From: 29.244 6.3.5.2, 29.244 6.3.5.3 -/
 structure DeletionTold where
   cpSupports : Bool
   upSupports : Bool
   flag : Bool
   kept : Option Bool := none
+  deletionAsked : Option Bool := some false
 deriving DecidableEq
 def deletionsTold (s : PfcpStep) : List DeletionTold :=
   let of (m : Travelling) (kept : Option Bool) : List DeletionTold := if !m.message.is .sessionReportRequest then [] else
     match s.before.cpAnnounces m.source m.target .enhancedRelease, s.before.upAnnounces m.source m.target .enhancedRelease with
-    | some c, some u => [⟨c, u, m.message.all.bit 161 1, kept⟩]
+    | some c, some u => let flag := m.message.all.bit 161 1; [⟨c, u, flag, kept, if flag then m.message.seid.bind (s.before.deletionAskedFor m.target m.source) else none⟩]
     | _, _ => []
   match s.happens with
   | .passes m _ => of m none
   | .acts n (.did .keepsSession b) => ((s.before.node n).lastReceived.map (of · (some b))).getD []
   | _ => []
 
-/-- The UP function sets PSDBU, to say that it is deleting the PFCP session, only if both functions support the Enhanced PFCP Association Release. -/
+/-- The UP function sets PSDBU on its own, to say that it is deleting the PFCP session, only if both functions support the Enhanced PFCP Association Release. After a PFCP Session Deletion Request it sets this flag in its last report with or without the feature, so that such a report is not judged here. -/
 abbrev deletionByUpNeedsTheFeature : Rule DeletionTold where
   sources := [⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "5.18.1"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UP function"]
-  applies x := x.kept = none ∧ x.flag = true
+  applies x := x.kept = none ∧ x.flag = true ∧ x.deletionAsked = some false
   demands x := x.cpSupports = true ∧ x.upSupports = true
-  respected := ⟨true, true, true, none⟩
-  broken := ⟨false, true, true, none⟩
+  respected := ⟨true, true, true, none, some false⟩
+  broken := ⟨false, true, true, none, some false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def deletionByUpNeedsTheFeature.watch : Watch deletionByUpNeedsTheFeature where read := observe deletionsTold
@@ -414,8 +415,8 @@ abbrev upMayDeleteASession : Rule DeletionTold where
   actors := ["UP function"]
   applies x := x.kept = none ∧ x.cpSupports = true ∧ x.upSupports = true
   demands x := x.flag = true
-  respected := ⟨true, true, true, none⟩
-  broken := ⟨true, true, false, none⟩
+  respected := ⟨true, true, true, none, some false⟩
+  broken := ⟨true, true, false, none, some false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def upMayDeleteASession.watch : Watch upMayDeleteASession where read := observe deletionsTold
@@ -427,8 +428,8 @@ abbrev sessionDeletedByUpIsGone : Rule DeletionTold where
   actors := ["CP function"]
   applies x := x.kept.isSome = true ∧ x.flag = true ∧ x.cpSupports = true ∧ x.upSupports = true
   demands x := x.kept = some false
-  respected := ⟨true, true, true, some false⟩
-  broken := ⟨true, true, true, some true⟩
+  respected := ⟨true, true, true, some false, some false⟩
+  broken := ⟨true, true, true, some true, some false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def sessionDeletedByUpIsGone.watch : Watch sessionDeletedByUpIsGone where read := observe deletionsTold

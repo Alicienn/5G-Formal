@@ -1,8 +1,8 @@
 {
  "rules": {
-  "written": 8412,
-  "proved": 8412,
-  "seen": 228,
+  "written": 8442,
+  "proved": 8442,
+  "seen": 230,
   "contradicted": 10,
   "reader": 2079,
   "confirmed": 85
@@ -7322,8 +7322,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 36,
-   "checked": 28,
+   "written": 39,
+   "checked": 25,
    "confirmed": 0,
    "out": 0,
    "words": 26127,
@@ -7332,7 +7332,7 @@
    "work": [
     [
      "4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Pfcp.startTimeOfASetupIsIgnored",
@@ -7719,7 +7719,7 @@
     ],
     [
      "4.7.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.Pfcp.reportsGoToTheAlternative",
@@ -8687,7 +8687,7 @@
     ],
     [
      "8.1A",
-     "checked",
+     "written",
      [
       [
        "FiveG.Pfcp.startTimeOfASetupIsIgnored",
@@ -41153,8 +41153,8 @@
    "area": "5G core",
    "status": "in progress",
    "clauses": 664,
-   "todo": 10,
-   "written": 653,
+   "todo": 2,
+   "written": 661,
    "checked": 1,
    "confirmed": 0,
    "out": 0,
@@ -41162,6 +41162,122 @@
    "tables": 487,
    "figures": 16,
    "work": [
+    [
+     "4.1",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.bothIpVersionsAreSupported",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.controlPlaneStack",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.userPlaneStack",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.2.1",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.controlPlaneStack",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.2.2",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.requestGoesToThePort",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.requestLeavesFromALocalPort",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.2.3",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.responseSwapsThePorts",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.3.1",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.bothIpVersionsAreSupported",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.3.2",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.requestGoesBetweenTheTwoEntities",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.requestGoesWhereItIsExpected",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sessionAddressIsTold",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.sessionAddressMayChange",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.3.3",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.responseSwapsTheAddresses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.4",
+     "written",
+     [
+      [
+       "FiveG.Pfcp.ethernetIsUsual",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.operatorMayUseAnotherLayer2",
+       "checked"
+      ]
+     ],
+     []
+    ],
     [
      "5.2.1",
      "written",
@@ -41283,12 +41399,19 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Every PDR shall carry IEs identifying the traffic of its session (e.g. Local F-TEID, UE IP address, Framed-Route), except the wildcard PDR; no accepted item states it.",
+      "The packet matching rules (every provisioned match field must match, an absent field matches all, a field without mask needs the same value and one with a mask the same masked bits) are not stated by an accepted item, since item 14 is rejected."
+     ]
     ],
     [
      "5.2.1A.1",
      "written",
      [
+      [
+       "FiveG.Pfcp.endpointNeedsTheOptimization",
+       "checked"
+      ],
       [
        "FiveG.Pfcp.pdrHasItsPdi",
        "checked"
@@ -41306,7 +41429,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A Traffic Endpoint may be created only when the UP function supports the PDI Optimization feature; no item objects to a Create Traffic Endpoint sent to a UP function that does not support it."
+     ]
     ],
     [
      "5.2.1A.2",
@@ -41638,6 +41763,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.reportsComeSoonAfterTheMonitoringTime",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.sessionWaitsForItsReports",
        "checked"
       ],
@@ -41694,7 +41823,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UP function shall send the Usage Reports soon after the Monitoring Time occurs; no item checks when they are sent."
+     ]
     ],
     [
      "5.2.2.3.2",
@@ -41825,7 +41956,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Each Apply Action flag comes with its parameters: FORW with Forwarding Parameters, DUPL with Duplicating Parameters, DFRT with Redundant Transmission Forwarding Parameters, EDRT with Redundant Transmission Detection Parameters, FSSM with MBS Multicast Parameters and MBSU with MBS Unicast Parameters; the only item stating it is rejected."
+     ]
     ],
     [
      "5.2.4.1",
@@ -42633,6 +42766,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.pdrIdentifiesItsSession",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.quotaActionFollowsTheSdfHandling",
        "checked"
       ],
@@ -42672,7 +42809,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The PGW-U sends the SCI-marked packet with the GTP-U Service Class Indicator extension header downstream; no accepted item states the extension header."
+     ]
     ],
     [
      "5.4.13",
@@ -49863,7 +50002,19 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpMayTakeTheTableOptions",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpRecommendedElementsPresent",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.endpointNeedsTheOptimization",
        "checked"
       ],
       [
@@ -49911,10 +50062,6 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.recommendedElementsPresent",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.resourcesFollowTheSlice",
        "checked"
       ],
@@ -49925,13 +50072,11 @@
       [
        "FiveG.Pfcp.tableNotesAreFollowed",
        "checked"
-      ],
-      [
-       "FiveG.Pfcp.tableOptionsMayBeTaken",
-       "checked"
       ]
      ],
-     []
+     [
+      "The CP function shall set SUMPC when the usage measurement of the ASPOC URRs is to be stopped; only a may rule covers it."
+     ]
     ],
     [
      "7.5.2.2",
@@ -49946,7 +50091,19 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpFollowsTheTableAdvice",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpFollowsTheTableNotes",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.flagsSetWhenDue",
        "checked"
       ],
       [
@@ -49963,6 +50120,14 @@
       ],
       [
        "FiveG.Pfcp.noElementWhereNotApplicable",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.noFlagOutsideItsCondition",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.noFlagWhereNotApplicable",
        "checked"
       ],
       [
@@ -49998,7 +50163,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The V-SMF shall set CHV4 in the Mapped N6 IP Address when the UPF supports UMN6IP and it asks the UPF to allocate a mapped N6 address."
+     ]
     ],
     [
      "7.5.2.3",
@@ -50006,6 +50173,10 @@
      [
       [
        "FiveG.Pfcp.conditionalElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpRecommendedElementsPresent",
        "checked"
       ],
       [
@@ -50045,10 +50216,6 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.recommendedElementsPresent",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.severalElementsAllowed",
        "checked"
       ],
@@ -50068,6 +50235,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpMayTakeTheTableOptions",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
        "checked"
       ],
@@ -50077,6 +50248,10 @@
       ],
       [
        "FiveG.Pfcp.mandatoryElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.measurementRunsWithoutInam",
        "checked"
       ],
       [
@@ -50104,6 +50279,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.pauseIsPassedOnAndObeyed",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.pauseMayBeNotified",
        "checked"
       ],
@@ -50113,10 +50292,6 @@
       ],
       [
        "FiveG.Pfcp.tableNotesAreFollowed",
-       "checked"
-      ],
-      [
-       "FiveG.Pfcp.tableOptionsMayBeTaken",
        "checked"
       ],
       [
@@ -50132,7 +50307,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UP function shall stop measuring an ASPOC URR on receiving Start Pause of Charging; measurement is active when INAM is 0 or Measurement Information is absent."
+     ]
     ],
     [
      "7.5.2.5",
@@ -50179,11 +50356,22 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.rateStatusComesFirst",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.tableNotesAreFollowed",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upfMarksAndMeasures",
        "checked"
       ]
      ],
-     []
+     [
+      "The UP function shall enforce the Packet Rate Status before the Packet Rate.",
+      "The UPF shall use the received PDU Set Importance for PDUs not marked on N6, in place of its preconfigured value."
+     ]
     ],
     [
      "7.5.2.6",
@@ -50195,6 +50383,10 @@
       ],
       [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.excessPacketsAreDiscarded",
        "checked"
       ],
       [
@@ -50214,11 +50406,17 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.notificationWaitsForTheDelay",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.optionalElementsPresent",
        "checked"
       ]
      ],
-     []
+     [
+      "The UP function shall discard the buffered packets beyond the Suggested Buffering Packets Count."
+     ]
     ],
     [
      "7.5.2.7",
@@ -50233,7 +50431,15 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpFollowsTheTableNotes",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.flagsSetWhenDue",
        "checked"
       ],
       [
@@ -50253,6 +50459,14 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.noFlagOutsideItsCondition",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.noFlagWhereNotApplicable",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.noMoreElementsThanAllowed",
        "checked"
       ],
@@ -50263,13 +50477,11 @@
       [
        "FiveG.Pfcp.severalElementsAllowed",
        "checked"
-      ],
-      [
-       "FiveG.Pfcp.tableNotesAreFollowed",
-       "checked"
       ]
      ],
-     []
+     [
+      "The V-SMF shall set CHV4 in the Mapped N6 IP Address when the UPF supports UMN6IP and it asks the UPF to allocate a mapped N6 address."
+     ]
     ],
     [
      "7.5.2.8",
@@ -50277,6 +50489,10 @@
      [
       [
        "FiveG.Pfcp.conditionalElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpFollowsTheTableNotes",
        "checked"
       ],
       [
@@ -50322,9 +50538,15 @@
       [
        "FiveG.Pfcp.upfMayChooseItsPercentages",
        "checked"
+      ],
+      [
+       "FiveG.Pfcp.weightsAreDefaultPercentages",
+       "checked"
       ]
      ],
-     []
+     [
+      "When autonomous load balancing is allowed, the UPF shall treat the given weights as default percentages."
+     ]
     ],
     [
      "7.5.2.9",
@@ -50332,6 +50554,10 @@
      [
       [
        "FiveG.Pfcp.conditionalElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpRecommendedElementsPresent",
        "checked"
       ],
       [
@@ -50371,19 +50597,21 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.recommendedElementsPresent",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.severalElementsAllowed",
        "checked"
       ],
       [
        "FiveG.Pfcp.tableNotesAreFollowed",
        "checked"
+      ],
+      [
+       "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
       ]
      ],
-     []
+     [
+      "When DQFI is set, the UPF shall include the same indication in the QoS monitoring report."
+     ]
     ],
     [
      "7.5.2.10",
@@ -50661,7 +50889,15 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpFollowsTheTableNotes",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.cpMayKeepTheBufferingTime",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpRecommendedElementsPresent",
        "checked"
       ],
       [
@@ -50706,10 +50942,6 @@
       ],
       [
        "FiveG.Pfcp.optionalElementsPresent",
-       "checked"
-      ],
-      [
-       "FiveG.Pfcp.recommendedElementsPresent",
        "checked"
       ],
       [
@@ -50870,6 +51102,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.measurementRunsWithoutInam",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.modificationBringsWhatIsWanted",
        "checked"
       ],
@@ -50895,6 +51131,10 @@
       ],
       [
        "FiveG.Pfcp.optionalElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.pauseIsPassedOnAndObeyed",
        "checked"
       ],
       [
@@ -51083,6 +51323,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.excessPacketsAreDiscarded",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.firstPacketIsNotified",
        "checked"
       ],
@@ -51104,6 +51348,10 @@
       ],
       [
        "FiveG.Pfcp.noMoreElementsThanAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.notificationWaitsForTheDelay",
        "checked"
       ],
       [
@@ -51679,7 +51927,7 @@
       ],
       [
        "FiveG.Pfcp.seidProvidedByPeer",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Pfcp.severalElementsAllowed",
@@ -51901,7 +52149,23 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.oneServiceInformationForEachPdr",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.optionalElementsPresent",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.packetSizesAreReported",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.pagingPolicyCopiesTheDscp",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.serviceInformationFollowsItsPdr",
        "checked"
       ],
       [
@@ -51909,7 +52173,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "One Downlink Data Service Information shall be included per reported PDR ID, in the order of the PDR ID IEs.",
+      "The UP function shall copy the DSCP (TOS or TC) of the triggering packet into the Paging Policy Indication.",
+      "The UPF shall report the sum of the DL data packet sizes per QFI when it supports MT-SDT and the SMF asked for it."
+     ]
     ],
     [
      "7.5.8.3",
@@ -52056,6 +52324,14 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpMayTakeTheTableOptions",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.cpRecommendedElementsPresent",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
        "checked"
       ],
@@ -52069,6 +52345,10 @@
       ],
       [
        "FiveG.Pfcp.messagesGoTheirWay",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.newTunnelIsUsed",
        "checked"
       ],
       [
@@ -52092,23 +52372,17 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.recommendedElementsPresent",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.severalElementsAllowed",
        "checked"
       ],
       [
        "FiveG.Pfcp.tableNotesAreFollowed",
        "checked"
-      ],
-      [
-       "FiveG.Pfcp.tableOptionsMayBeTaken",
-       "checked"
       ]
      ],
-     []
+     [
+      "When the SMF gives a new N4-u F-TEID, the UPF shall use it for data forwarding towards the SMF."
+     ]
     ],
     [
      "7.5.9.2",
@@ -52120,6 +52394,10 @@
       ],
       [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.excessPacketsAreDiscarded",
        "checked"
       ],
       [
@@ -52143,11 +52421,18 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.notificationWaitsForTheDelay",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.optionalElementsPresent",
        "checked"
       ]
      ],
-     []
+     [
+      "The UP function shall discard the packets beyond the Suggested Buffering Packets Count.",
+      "The UP function shall apply the given Downlink Data Notification Delay between a buffered downlink packet and notifying the CP function."
+     ]
     ],
     [
      "7.6.1",
@@ -52414,10 +52699,6 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.faultyRequestsAreRefused",
        "checked"
       ],
@@ -52439,6 +52720,14 @@
       ],
       [
        "FiveG.Pfcp.unknownSessionAnswer",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upMayHandleElementsSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upShouldHandleElementsAsAdvised",
        "checked"
       ],
       [
@@ -52534,6 +52823,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.cpShouldWriteElementsAsAdvised",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsFollowTheirFigure",
        "checked"
       ],
@@ -52543,10 +52836,6 @@
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
-       "checked"
-      ],
-      [
-       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
        "checked"
       ],
       [
@@ -52970,6 +53259,10 @@
      "written",
      [
       [
+       "FiveG.Pfcp.cpShouldWriteElementsAsAdvised",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsFollowTheirFigure",
        "checked"
       ],
@@ -53053,6 +53346,10 @@
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.pagingPolicyCopiesTheDscp",
        "checked"
       ],
       [
@@ -54886,15 +55183,15 @@
      "written",
      [
       [
+       "FiveG.Pfcp.cpShouldWriteElementsAsAdvised",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.elementsFollowTheirFigure",
        "checked"
       ],
       [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
-       "checked"
-      ],
-      [
-       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
        "checked"
       ],
       [
@@ -55383,11 +55680,11 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "FiveG.Pfcp.nodeAndPortNumbersMayBeSo",
        "checked"
       ],
       [
@@ -55406,11 +55703,11 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "FiveG.Pfcp.nodeAndPortNumbersMayBeSo",
        "checked"
       ],
       [
@@ -55429,11 +55726,11 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMayBeHandledSo",
+       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMeanWhatTheTextSays",
+       "FiveG.Pfcp.nodeAndPortNumbersMayBeSo",
        "checked"
       ],
       [
@@ -55722,15 +56019,15 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
        "checked"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upShouldHandleElementsAsAdvised",
        "checked"
       ]
      ],
@@ -57038,15 +57335,15 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
        "checked"
       ],
       [
        "FiveG.Pfcp.upFunctionActsOnElements",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upShouldHandleElementsAsAdvised",
        "checked"
       ]
      ],
@@ -57940,19 +58237,19 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsMayBeHandledSo",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.elementsMeanWhatTheTextSays",
        "checked"
       ],
       [
-       "FiveG.Pfcp.elementsShouldBeHandledAsAdvised",
+       "FiveG.Pfcp.spareBitsOfElementsAreZero",
        "checked"
       ],
       [
-       "FiveG.Pfcp.spareBitsOfElementsAreZero",
+       "FiveG.Pfcp.upMayHandleElementsSo",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.upShouldHandleElementsAsAdvised",
        "checked"
       ]
      ],
