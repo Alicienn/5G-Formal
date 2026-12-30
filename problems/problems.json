@@ -5547,11 +5547,15 @@
   "clauses": [
    "24.501 6.3.3.3"
   ],
-  "problem": "Under cause #69 with a timer value of zero, both PLMN lists of T3585 timers to stop give the same item twice (A and B: all PLMNs, over the access of the message), so the timer for all PLMNs and both access types is missing, unlike the lists of the non-zero and deactivated cases. Item C there also says 'current access type or both' instead of the access of the message, and the no-S-NSSAI item lacks its 'if running' and the lead-in of its list.",
+  "problem": "Under cause #69 with a back-off timer value of zero, both PLMN lists of T3585 timers to stop give the same item twice (all PLMNs, over the access of the message), so the timer applied for all PLMNs and both access types drops out of the list, unlike case a). Item C says 'current access type or both' where case a) names the access of the message, the same slip as item iii of the deactivated case. The no-S-NSSAI item also lacks 'if running' and the lead-in of its list, and one item ends in a stray ',;'.",
   "quotes": [
    [
     "24.501 6.3.3.3",
-    "for current access type or both 3GPP access type and non-3GPP access type, if running;"
+    "the timer T3585 applied for all the PLMNs and for the access over which"
+   ],
+   [
+    "24.501 6.3.3.3",
+    "registered PLMN and for current access type or both 3GPP access type"
    ]
   ],
   "reading": "Rules stop the T3585 that runs for the PDU session in any reach, over the access of the message actually received.",
@@ -5559,8 +5563,8 @@
    "FiveG.Nas.takesReleaseBackOff"
   ],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In case c) items A and B of both the S-NSSAI and the no-S-NSSAI PLMN lists are identical, whereas item ii of case a) is the timer for all PLMNs and both access types; item C of c) and item iii of b) read 'current access type or both', and c) 2) ends 'associated with no S-NSSAI' with no 'if running' nor 'The timer T3585 to be stopped includes'."
  },
  {
   "id": "24.560/1",
@@ -12564,11 +12568,12 @@
  },
  {
   "id": "38.321/1",
-  "kind": "ambiguity",
+  "kind": "wording",
   "clauses": [
-   "38.321 5.1.1b"
+   "38.321 5.1.1b",
+   "38.331 FeatureCombinationPreambles"
   ],
-  "problem": "In the selection by features, the last branch explains itself as the case of sets that indicate only part of the features, but it is also reached when several sets indicate all features and Msg1 repetition does not apply.",
+  "problem": "In the selection of a set of Random Access resources by features, the last branch says in parentheses that it is the case of sets that indicate only part of the triggering features. It is also reached when two or more available sets indicate all of them and Msg1 repetition does not apply, so the explanation is false there, although the branch itself still sends the case to feature prioritization.",
   "quotes": [
    [
     "38.321 5.1.1b",
@@ -12580,8 +12585,8 @@
    "FiveG.Mac.featureSetSelection"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "38.331 FeatureCombinationPreambles allows one set per feature combination and Msg1 repetition number, and two combinations that differ only by NSAG lists both containing the triggering NSAG are both available and both indicate every triggering feature (5.1.1c), so the final else of 5.1.1b is reached with its 'i.e.' untrue; the else still leads unambiguously to 5.1.1d."
  },
  {
   "id": "38.321/2",
@@ -12589,7 +12594,7 @@
   "clauses": [
    "38.321 5.1.1d"
   ],
-  "problem": "Feature prioritization repeats with the remaining features, but nothing says which set to take when all applicable features have been considered and several sets, or none, remain.",
+  "problem": "Feature prioritization keeps repeating with the next feature by priority, but says nothing for the moment when every applicable feature has been considered and several sets are still identified. Such sets exist, for example two sets with the same features whose NSAG lists both contain the triggering NSAG, without Msg1 repetition.",
   "quotes": [
    [
     "38.321 5.1.1d",
@@ -12601,16 +12606,17 @@
    "FiveG.Mac.featureSetSelection"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.1.1d ends a pass only on a single identified set or on sets that all have Msg1 repetition and the same featureCombination; two sets carrying the same applicable features are identified at every pass until no feature is left, and no stopping rule follows (the case 'none remain' cannot arise at the end, since the branch is entered only when some available set carries an applicable feature)."
  },
  {
   "id": "38.321/3",
   "kind": "gap",
   "clauses": [
-   "38.321 5.1.1b"
+   "38.321 5.1.1b",
+   "38.331 BWP-UplinkCommon"
   ],
-  "problem": "With sets with and without Msg1 repetition, when the RSRP is below the threshold of a number that no set of the BWP has, and not below those of the numbers it has, neither applicability nor non-applicability of Msg1 repetition is assumed.",
+  "problem": "With sets with and without Msg1 repetition, the report says that an RSRP below the threshold of a repetition number that no set of the BWP has, and not below those of the numbers it has, leaves Msg1 repetition neither applicable nor not applicable.",
   "quotes": [
    [
     "38.321 5.1.1b",
@@ -12622,8 +12628,8 @@
    "FiveG.Mac.msg1RepetitionApplicable"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "38.331 BWP-UplinkCommon makes rsrp-ThresholdMsg1-RepetitionNumX (and the sbfd thresholds likewise) mandatory when the BWP has sets with number X and sets without Msg1 repetition, and absent otherwise, so no threshold exists for a number without sets and the case cannot arise."
  },
  {
   "id": "38.321/4",
@@ -12632,29 +12638,31 @@
    "38.321 5.1.1b",
    "38.321 5.1.1c"
   ],
-  "problem": "When contention-free resources are provided without a Msg1 repetition number, or when the BWP has no set with Msg1 repetition, nothing is assumed about Msg1 repetition, while 5.1.1c needs to know whether it applies.",
+  "problem": "The clause decides whether Msg1 repetition applies only in four cases. When contention-free resources are provided without a Msg1 repetition number on a BWP with both kinds of sets, or when the BWP has no set with Msg1 repetition, nothing is assumed, unlike Msg3 repetition which has an else. The same clause then tests whether Msg1 repetition applies to decide on the PRACH occasions of rach-ConfigAdapt, for instance for a PDCCH order.",
   "quotes": [
    [
     "38.321 5.1.1b",
-    "contention free Random Access Resources have not been provided for this Random Access procedure"
+    "else if Msg1 repetition is applicable for the current Random Access procedure"
    ]
   ],
   "reading": "No rule judges the assumption then; availability treats an unknown answer as not applicable.",
   "rules": [
    "FiveG.Mac.msg1RepetitionApplicable",
-   "FiveG.Mac.setAvailability"
+   "FiveG.Mac.setAvailability",
+   "FiveG.Mac.configAdaptOccasions"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The Msg1 part of 5.1.1b has branches only for the LTM MAC CE number, the rach-ConfigDedicated number, no contention-free resources with both kinds of sets, and only Msg1 sets, with no final else, while the rach-ConfigAdapt branch and 5.1.1c depend on the answer; nothing elsewhere in 5.1.1 sets a default."
  },
  {
   "id": "38.321/5",
   "kind": "ambiguity",
   "clauses": [
-   "38.321 5.1.1b"
+   "38.321 5.1.1b",
+   "38.331 BWP-UplinkCommon"
   ],
-  "problem": "With only sets with Msg1 repetition and no threshold, the number is the one configured for the BWP, in the singular, although the BWP may have sets with several numbers; the sentence also lacks a verb.",
+  "problem": "With only sets with Msg1 repetition and no threshold configured, the number applicable is 'the' number configured for the BWP, in the singular, although the report says the BWP may have sets with several numbers.",
   "quotes": [
    [
     "38.321 5.1.1b",
@@ -12666,16 +12674,18 @@
    "FiveG.Mac.msg1RepetitionApplicable"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "38.331 BWP-UplinkCommon makes the threshold of a repetition number mandatory when sets with that number and sets with a lower number are configured, so a BWP with several numbers always has a threshold and the branch without any threshold is reached only with a single number; the missing verb is entered as 38.321/10."
  },
  {
   "id": "38.321/6",
   "kind": "gap",
   "clauses": [
-   "38.321 5.1.1b"
+   "38.321 5.1.1b",
+   "38.331 5.2.2.3.3",
+   "38.331 FeatureCombination"
   ],
-  "problem": "For SI request with Msg1 repetition resources on a BWP of initialUplinkBWP-RedCap, no set is selected when neither RedCap nor eRedCap applies.",
+  "problem": "For an SI request with Msg1 repetition resources on the RedCap initial uplink BWP, the clause selects a set only when RedCap or eRedCap applies; the report says nothing is selected when neither does.",
   "quotes": [
    [
     "38.321 5.1.1b",
@@ -12687,8 +12697,8 @@
    "FiveG.Mac.setSelection"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "38.331 lets only (e)RedCap UEs use initialUplinkBWP-RedCap, and 5.2.2.3.3 starts an SI request there only for an (e)RedCap UE, while the FeatureCombination field eRedCap makes RedCap applicable for an eRedCap UE when no set has eRedCap, so one of the two always applies there."
  },
  {
   "id": "38.321/7",
@@ -12696,11 +12706,11 @@
   "clauses": [
    "38.321 5.1.1a"
   ],
-  "problem": "For SpCell beam failure recovery the text applies powerRampingStep of beamFailureRecoveryConfig after setting PREAMBLE_POWER_RAMPING_STEP from the common one, without saying that the variable takes it.",
+  "problem": "For 4-step random access for SpCell beam failure recovery, the clause first sets PREAMBLE_POWER_RAMPING_STEP from the common powerRampingStep, then says to apply the powerRampingStep of beamFailureRecoveryConfig, without saying that the variable takes this value. Since the parameter is used nowhere else than to set the variable, read in order the second value has no effect; the intended reading is surely that the variable takes it.",
   "quotes": [
    [
     "38.321 5.1.1a",
-    "apply the parameters powerRampingStep, preambleReceivedTargetPower, and preambleTransMax configured in the beamFailureRecoveryConfig"
+    "apply the parameters powerRampingStep, preambleReceivedTargetPower, and preambleTransMax"
    ]
   ],
   "reading": "The rule reads it as PREAMBLE_POWER_RAMPING_STEP taking the value of beamFailureRecoveryConfig, before any prioritization.",
@@ -12708,8 +12718,8 @@
    "FiveG.Mac.typeRampingStep"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In 5.1.1a the 4-step branch sets PREAMBLE_POWER_RAMPING_STEP to powerRampingStep and only afterwards applies the beamFailureRecoveryConfig parameters, and 5.1.3, 5.1.4 and 5.1.5 use only the variable, so whether the step of beamFailureRecoveryConfig reaches the preamble power depends on how 'apply' is read."
  },
  {
   "id": "38.321/8",
@@ -12717,20 +12727,20 @@
   "clauses": [
    "38.321 5.2"
   ],
-  "problem": "At a conditional LTM cell switch the branch for a measured Timing Advance is an else of the second condition only, so a candidate cell without two TAGs whose ltm-TimeAlignmentTimer does not run gets no Timing Advance even when one was measured.",
+  "problem": "The report says that at a conditional LTM cell switch, because the branch for a measured Timing Advance is an else of the two-TAG condition only, a candidate cell without two TAGs whose ltm-TimeAlignmentTimer is not running gets no Timing Advance even when one was measured.",
   "quotes": [
    [
     "38.321 5.2",
     "else if the UE has successfully measured the Timing Advance as in clause 5.18.35"
    ]
   ],
-  "reading": "The rule follows the words: the measured Timing Advance is asked only for a cell with two TAGs.",
+  "reading": "The rule asks for the measured Timing Advance only for a cell with two TAGs, which is an error of our rule.",
   "rules": [
    "FiveG.Mac.cltmSwitchTa"
   ],
   "found_by": "author, 38.321 MAC slice 1",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The else if follows the condition 'configured with two TAGs', which is false for a cell without two TAGs, so for such a cell the measured Timing Advance branch is taken and the reported outcome does not follow; the real trouble of this structure is entered as 38.321/11."
  },
  {
   "id": "38.321/9",
@@ -12738,7 +12748,7 @@
   "clauses": [
    "38.321 5.1.5"
   ],
-  "problem": "On a non-terrestrial network, when ra-ContentionResolutionTimer expires after a PDCCH with a grant for a Msg3 retransmission, nothing is said of TEMPORARY_C-RNTI nor of the contention resolution.",
+  "problem": "On a non-terrestrial network, when ra-ContentionResolutionTimer expires after a PDCCH with a grant for a Msg3 retransmission was received, the clause says nothing of TEMPORARY_C-RNTI nor of the contention resolution.",
   "quotes": [
    [
     "38.321 5.1.5",
@@ -12750,6 +12760,56 @@
    "FiveG.Mac.contentionTimerExpiry"
   ],
   "found_by": "author, 38.321 MAC slice 1",
+  "check": "rejected",
+  "why": "The silence is the rule: on that expiry the TEMPORARY_C-RNTI is not discarded and contention resolution is not failed, and the Msg3 retransmission on the grant restarts the timer under the opening lines of 5.1.5, which cover 'initial transmission or HARQ retransmission' on a non-terrestrial network."
+ },
+ {
+  "id": "38.321/10",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.1.1b",
+   "38.321 5.1.1d"
+  ],
+  "problem": "Several relative clauses of the set selection lack their verb or have it out of place: the number 'that configured' for the BWP (three times), the set 'that associated with' the highest repetition number, and the set 'that not is associated' with any feature. None changes the meaning.",
+  "quotes": [
+   [
+    "38.321 5.1.1b",
+    "the Msg1 repetition number that configured for this BWP"
+   ],
+   [
+    "38.321 5.1.1b",
+    "select the set of Random Access resources that not is associated"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.321 MAC slice 1",
+  "check": "confirmed",
+  "why": "5.1.1b has 'that configured for this BWP' in the three no-threshold branches, 'that associated with highest repetition number' in the feature branch and 'that not is associated' in the eRedCap branch of rach-ConfigDedicated, and 5.1.1d repeats 'that associated with highest Msg1 repetition number'."
+ },
+ {
+  "id": "38.321/11",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.321 5.2",
+   "38.321 5.18.35"
+  ],
+  "problem": "At a conditional LTM cell switch to a candidate cell without two TAGs whose ltm-TimeAlignmentTimer is running, the first branch applies the stored TA value and starts the timer with the remaining time. Because the measured-TA branch is an else of the following two-TAG condition only, it is also taken when a Timing Advance was measured, so the measured value replaces the stored one and the timer restarts in full. Most likely the measured value was meant only when no stored value is valid.",
+  "quotes": [
+   [
+    "38.321 5.2",
+    "if the CLTM candidate cell is not configured with two TAGs"
+   ],
+   [
+    "38.321 5.2",
+    "else if the UE has successfully measured the Timing Advance as in clause 5.18.35"
+   ]
+  ],
+  "reading": "The rule applies only the stored TA value in that case.",
+  "rules": [
+   "FiveG.Mac.cltmSwitchTa"
+  ],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },
