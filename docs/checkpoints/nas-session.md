@@ -21,3 +21,5 @@ The author found that seven rules of the first slice, those that hold a procedur
 # Third and fourth slices: 6.4
 
 Protocol, written on 2026-12-30 before any rule: 24.501 6.4.1, the establishment that the UE asks for (10 clauses with text, 41,500 words), and 6.4.2 with 6.4.3, modification and release (14 clauses, 21,600 words). Two agents of Opus 5.5 at the same time, under the conditions of the second slice, with two more instructions: build through `tools/build.py`, and read the list of `tools/opposites.py` before the end. Expected at $0.5 to $0.8 a thousand words.
+
+**First reading of a part of 6.2**, 2026-12-30: 6.2.6 to 6.2.13, 8 clauses, one new agent of Opus 5.5, **$1.62**: every planted error found, 93 of 95 rules accepted, 5 demands missing. The eight rules turned the right way are accepted. One more was still inverted: `ladnHoldsNowhereElse`.

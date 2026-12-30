@@ -9,3 +9,7 @@ Protocol, written on 2026-12-30 before any rule. It comes before packages 8 to 1
 Done on 2026-12-30 for **$22.21** against $20 to $30 expected: 87 rules in 18 subjects, 240 pairs settled by proofs, $1.02 a thousand words. Clause 4 asks for nothing and gives the vocabulary. 9 problems of the text, 38.321/1 to 9. Not in the rules, since one course of events cannot show them: the random draws, the uniform backoff, the next available occasion, and the options tied to measurement gaps.
 
 The author searched `specs/` once too widely and saw a few ASN.1 lines of 37.579-5, a conformance test. It is about mission critical services, not about the MAC layer, and was not used. The copies given to authors now leave out every specification of tests, 36.5xx, 37.5xx and 38.5xx.
+
+# Second slice: transfer of data
+
+Protocol, written on 2026-12-30 before any rule: 38.321 5.3 to 5.6, about 21,200 words: HARQ, logical channel prioritization, scheduling requests, buffer status, power headroom and the other reports. One agent of Opus 5.5, under the conditions of the first slice; it continues the vocabulary of `FiveG/Mac/Events.lean`. Expected: $15 to $22.
