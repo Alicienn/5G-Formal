@@ -1,0 +1,1127 @@
+{
+ "5.8.1": {
+  "text": "67bdeb6f481e18f4",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfMaySteerByDetection": {
+    "digest": "0c4a6e2e3b72ff7d42e1",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may use UPF traffic detection to control detection, reporting, QoS enforcement and routing."
+   },
+   "FiveG.UserPlane.ulClKeepsOneAddress": {
+    "digest": "c8cdb6192299ef54b5a5",
+    "match": true,
+    "observable": true,
+    "why": "With several anchors inserted by UL CL on a single-address session, no other IPv4 address or IPv6 prefix is allocated."
+   },
+   "FiveG.UserPlane.upfShouldAnswerResolution": {
+    "digest": "414284f54051c7167f7f",
+    "match": true,
+    "observable": true,
+    "why": "When the SMF asked the UPF to proxy ARP/IPv6 NS for an Ethernet DNN, the UPF should answer the request itself."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.2.1": {
+  "text": "c54fecd6b6c21147",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.addressMayComeFromSeveralPlaces": {
+    "digest": "1770927d1086d7f4f896",
+    "match": true,
+    "observable": true,
+    "why": "Without static addresses the address may come from the anchor pool, the UPF or the DN, may be chosen by IP index, and a pool ID may be sent to the DN server."
+   },
+   "FiveG.UserPlane.addressesFollowTheType": {
+    "digest": "403f6041e6080370cfeb",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall base address management on the selected type, allocate IPv4 and/or IPv6 accordingly, and process the UE address messages."
+   },
+   "FiveG.UserPlane.addressesStayInTheType": {
+    "digest": "fbe035da8da1011d3910",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall base address management on the selected type, so no IPv6 prefix for an IPv4 session and no IPv4 address for an IPv6 session."
+   },
+   "FiveG.UserPlane.allocationFromElsewhereNeedsNoStatic": {
+    "digest": "4d8274dad5e782bbc0b5",
+    "match": true,
+    "observable": true,
+    "why": "The pool and UPF allocation mechanisms are listed only for the case where static addresses are not used."
+   },
+   "FiveG.UserPlane.autoconfigurationIsSupported": {
+    "digest": "bfbf1f2ee2349fd0fb39",
+    "match": true,
+    "observable": true,
+    "why": "/64 prefix allocation via IPv6 stateless autoconfiguration shall be supported if IPv6 is supported."
+   },
+   "FiveG.UserPlane.dhcpv6MayBeSupported": {
+    "digest": "84cd6b14a2da28696853",
+    "match": true,
+    "observable": true,
+    "why": "Stateless DHCPv6 configuration and DHCPv6 prefix delegation may be supported."
+   },
+   "FiveG.UserPlane.dnsInformationOnlyIfConfigured": {
+    "digest": "ebf87101a214e73b649b",
+    "match": true,
+    "observable": true,
+    "why": "The UPF provides DNS server information only if it is locally configured with it."
+   },
+   "FiveG.UserPlane.ipIndexMayBeGiven": {
+    "digest": "d4f02b1f0e74210e14ec",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may receive the IP index from the UDM at establishment and from the PCF when the address was not yet provided to the PCF."
+   },
+   "FiveG.UserPlane.networkMayGiveNullIpv4": {
+    "digest": "1079e1381f88cc645289",
+    "match": true,
+    "observable": true,
+    "why": "When the UE asked for DHCPv4 and the network allows it, the network may set the allocated IPv4 address to 0.0.0.0."
+   },
+   "FiveG.UserPlane.pcfIndexOnlyWithoutAddress": {
+    "digest": "e6343e73b0edde6f273b",
+    "match": true,
+    "observable": true,
+    "why": "The PCF provides an IP index only when the address was not already allocated and provided to it, which excludes giving it otherwise."
+   },
+   "FiveG.UserPlane.pcfIndexWins": {
+    "digest": "b0b63d4d3e5110e9b30b",
+    "match": true,
+    "observable": true,
+    "why": "If the SMF got an IP index from both UDM and PCF it shall apply the one from the PCF."
+   },
+   "FiveG.UserPlane.smfAllocatesOnlyIfConfigured": {
+    "digest": "1aebfa226e8041166c57",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may allocate the UE address itself when no fitting UPF supports it only if configured to do so, which excludes doing it otherwise."
+   },
+   "FiveG.UserPlane.smfFollowsTheAllocator": {
+    "digest": "e81a4258c0933c5dd1f8",
+    "match": true,
+    "observable": true,
+    "why": "When the address comes from the UPF the SMF shall interact over N4, and when it comes from the DN it shall send the allocation, renewal and release requests there."
+   },
+   "FiveG.UserPlane.smfMayListRefusedTypes": {
+    "digest": "69b7f5d68fdd401b7ff5",
+    "match": true,
+    "observable": true,
+    "why": "In its answer to the UE the SMF may indicate the PDU Session Types not allowed."
+   },
+   "FiveG.UserPlane.smfMayPickUpfByAllocation": {
+    "digest": "cc3e4df8acdcbf9e5f0d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may select a UPF by support of address allocation and may allocate itself, if configured, when no fitting UPF supports it."
+   },
+   "FiveG.UserPlane.smfServesDhcpAndInformsPcf": {
+    "digest": "5b6f94b35fa2a12ce480",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall inform the PCF of IPv4 allocation/release under dynamic policy, act as DHCP server towards the UE and as DHCP client towards an external server."
+   },
+   "FiveG.UserPlane.staticAddressesMayBeUsed": {
+    "digest": "abd269389d0d81b0add7",
+    "match": true,
+    "observable": true,
+    "why": "5GC may allocate static addresses from subscription or configuration, may provision them via NEF, and the SMF may release the session for re-establishment when the static address changes."
+   },
+   "FiveG.UserPlane.ueAvoidsRefusedTypes": {
+    "digest": "e5bf946c8778e87a6788",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall not request another PDU Session for a PDU Session Type the network named as not allowed for that (DNN, S-NSSAI)."
+   },
+   "FiveG.UserPlane.ueMayAskTheOtherVersion": {
+    "digest": "68ed469225eaa5ebff10",
+    "match": true,
+    "observable": true,
+    "why": "Needing another single IP version, the UE may establish a second PDU Session of that type to the same (DNN, S-NSSAI), unless that type was refused."
+   },
+   "FiveG.UserPlane.ueMayChooseIpv4Way": {
+    "digest": "a7d57baa02e6b6402834",
+    "match": true,
+    "observable": true,
+    "why": "The UE may indicate in PCO that it wants the IPv4 address during establishment or later by DHCPv4."
+   },
+   "FiveG.UserPlane.ueRequestsTheType": {
+    "digest": "0e08f4e6035cdd0635bd",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall set the requested type from the matching URSP rule or local configuration, else the match-all rule, else from its IP stack as listed."
+   },
+   "FiveG.UserPlane.ueShouldTakeGivenIpv4": {
+    "digest": "8156e1466687aafc6216",
+    "match": true,
+    "observable": true,
+    "why": "If the UE asked for DHCPv4 but the network gives an IPv4 address in establishment, the UE should accept it."
+   },
+   "FiveG.UserPlane.upfMayGiveDnsAndNat": {
+    "digest": "a82311f452f0f57a27ed",
+    "match": true,
+    "observable": true,
+    "why": "The UPF may give DNS server information when allocating an address if locally configured, and may use NAT."
+   }
+  },
+  "missing": [
+   "When the request is for IPv4 or IPv6 and the DNN supports that version, the SMF selects the requested PDU Session Type; no item states it.",
+   "In home routed roaming the V-SMF forwards the requested PDU Session Type to the H-SMF without interpreting it and returns the type the H-SMF selected; no item states it.",
+   "When the address is obtained from the UPF, the SMF provides the UPF with the information needed to derive it (e.g. the network instance); no item states it.",
+   "The SMF instructs the PSA UPF (or a UPF with N6 for an external server) to forward DHCP packets between UE, SMF and external server over the user plane; no item states it.",
+   "If the static address/prefix is stored in the UDM, the SMF retrieves it from the UDM during establishment, otherwise from the DHCP/DN-AAA server; no item states it.",
+   "The IP address/prefix is released by the SMF at PDU Session release, and the UPF treats addresses it allocated in an N4 session as released when that N4 session is released; no item states it.",
+   "A given IP address pool is controlled by a single entity (SMF, UPF or external server); no item objects when two entities allocate from the same pool."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.2.3": {
+  "text": "089434b4d1cf8af9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.noIdentifierForNewAnchor": {
+    "digest": "606568543a5f06c3f768",
+    "match": true,
+    "observable": true,
+    "why": "In a multi-homed session the SMF shall not allocate an interface identifier for the prefix of a new anchor."
+   },
+   "FiveG.UserPlane.smfAdvertisesThePrefix": {
+    "digest": "99e7713a61567b175150",
+    "match": true,
+    "observable": true,
+    "why": "RAs shall carry the prefix, the SMF shall give an interface identifier (not for later anchors' prefixes), record SUPI and prefix, and answer NS from the UE."
+   },
+   "FiveG.UserPlane.ueAvoidsItsIdentities": {
+    "digest": "09c17dca5ca91f8aa583",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall not base the interface identifier on identifiers defined in TS 23.003."
+   },
+   "FiveG.UserPlane.ueMaySolicitAndProbe": {
+    "digest": "7bdd3eae59a67e1b937f",
+    "match": true,
+    "observable": true,
+    "why": "The UE may send an RS after establishment with SLAAC, may change the interface identifier for privacy, and may use NS for unreachability detection."
+   },
+   "FiveG.UserPlane.ueUsesTheGivenIdentifier": {
+    "digest": "908621a0f8a3d50854c5",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall use the interface identifier given by the SMF to configure its link-local address."
+   }
+  },
+  "missing": [
+   "With the Control Plane CIoT 5GS Optimisation the RS/RA/NS/NA messages go between SMF and UE via the AMF after establishment, otherwise via the UPF; no item states the path."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.2.4": {
+  "text": "2b42f74ec9093735",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.delegationIsAggregatedAndExcluded": {
+    "digest": "8cc2e70fc098ee45a950",
+    "match": true,
+    "observable": true,
+    "why": "The space shall be aggregatable, the SMF shall use RFC 6603 exclusion when the UE supports it and the delegated prefix includes the /64, the UE shall indicate support in ORO, and exclusion shall follow RFC 6603."
+   },
+   "FiveG.UserPlane.shorterPrefixMayBeDelegated": {
+    "digest": "a0b3e313f9ac75fb723a",
+    "match": true,
+    "observable": true,
+    "why": "A prefix shorter than /64 may be assigned, its remaining space delegated, and the UE optionally includes RAPID_COMMIT."
+   }
+  },
+  "missing": [
+   "Depending on configuration, the SMF may obtain the delegated prefix from a local pool, from the PSA UPF or from the external DN; no item states this permission.",
+   "The delegation pool excludes the prefix allocated at establishment; no item objects when the SMF delegates that /64 as an ordinary prefix.",
+   "The /64 default prefix is allocated from the shorter network prefix when one is assigned; no item states it.",
+   "The UE uses DHCPv6 prefix delegation only after completing stateless autoconfiguration; no item objects to a Solicit sent before that.",
+   "The DHCPv6 Reply carries one or more IA_PD prefixes for every IA_PD option the UE sent; no item demands it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.3.1": {
+  "text": "12eb51d375102bb3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfAsksForTunnelInfo": {
+    "digest": "f631b22aa14d0b26a398",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall request the UPF to allocate CN Tunnel Info when needed and to release it at session release or UPF removal."
+   }
+  },
+  "missing": [
+   "CN Tunnel Info allocation and release is performed by the UPF; no item objects when the SMF allocates CN Tunnel Info itself."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.3.3": {
+  "text": "9c86da793bdc03b1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfAsksForTunnelInfo": {
+    "digest": "f631b22aa14d0b26a398",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall request allocation over N4 when new CN Tunnel Info is needed and release at session release or UPF removal."
+   },
+   "FiveG.UserPlane.upfManagesTunnelSpace": {
+    "digest": "99763b669ee02f7cdf1f",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall manage the CN Tunnel Info space."
+   }
+  },
+  "missing": [
+   "In response to the allocation request the UPF provides the CN Tunnel Info to the SMF; no item demands it.",
+   "When the N4 Session is released the UPF releases the associated CN Tunnel Info; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.4.1": {
+  "text": "91e99663875a98e3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.matchedPacketIsTreated": {
+    "digest": "e55dd721b53155f3d898",
+    "match": true,
+    "observable": true,
+    "why": "The UP function shall treat a packet matching the detection information as the PDR's other parameters describe."
+   }
+  },
+  "missing": [
+   "The SMF instructs the UPF how to detect user traffic belonging to a PDR; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.5.1": {
+  "text": "7f005d13a2266666",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.upfForwardingFunctions": {
+    "digest": "f92fb45da1deacce6c4d",
+    "match": true,
+    "observable": true,
+    "why": "The UPF is required to support tunnel handling, forwarding to/from SMF, DN Request Container, local steering, 5G VN group forwarding and EASDF forwarding."
+   }
+  },
+  "missing": [
+   "For traffic detected by a PDR the SMF provides a FAR with forwarding operation and forwarding target information; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.5.3": {
+  "text": "0a8ac53be6909f54",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.framesDoNotGoBack": {
+    "digest": "59aca8210b4050d203c2",
+    "match": true,
+    "observable": true,
+    "why": "Traffic is never replicated on the incoming session or N6 interface, nor sent across VLANs unless the VLAN ID is removed."
+   },
+   "FiveG.UserPlane.groupFramesShouldBeFlooded": {
+    "digest": "447e7545bf51759bda2a",
+    "match": true,
+    "observable": true,
+    "why": "The UPF should flood broadcast/multicast and unknown unicast as described."
+   },
+   "FiveG.UserPlane.loopingFrameIsDropped": {
+    "digest": "1802c2f7e10f2292ec65",
+    "match": true,
+    "observable": true,
+    "why": "A frame whose destination is the incoming port shall be dropped, and an SMF request to answer or redirect ARP/NS overrules the forwarding rules."
+   },
+   "FiveG.UserPlane.smfMayAskMacForwarding": {
+    "digest": "ff18024f2dcd44e740c7",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may ask MAC-based forwarding at an Ethernet PSA, ask MAC notifications, set Ethernet PDU Session Information per session, or give MAC forwarding rules for unicast."
+   }
+  },
+  "missing": [
+   "When instructed, the UPF learns MAC addresses from the source MAC of DL traffic on N6 and of UL traffic on each PDU Session; no item states it.",
+   "The UPF forwards known-destination DL unicast on the PDU Session whose UL used that source MAC, and UL unicast on the port where the MAC was learned; no item states it.",
+   "A MAC address is no longer associated with a session after it has not been seen as source for a pre-defined time or is seen under another interface; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.6.1": {
+  "text": "47f91f16851d5208",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfAsksOnlyUsage": {
+    "digest": "a736dbc5911444036f01",
+    "match": true,
+    "observable": true,
+    "why": "Only usage information is requested from the UPF, so the SMF does not ask it for more for charging or policy."
+   },
+   "FiveG.UserPlane.smfHandlesUsageReporting": {
+    "digest": "24dcd81fd40b3379ccd9",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall support CHF/PCF interfaces, provide URRs, request monitoring and charging reports, generate URRs per key, provide triggers, decide thresholds and give a default threshold for non-blocking."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.6.2": {
+  "text": "f5fcfba26b384d89",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfHandlesUsageReporting": {
+    "digest": "24dcd81fd40b3379ccd9",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall provide URRs, request monitoring and charging reports, generate URRs per key, provide triggers, decide thresholds and give a default threshold for non-blocking."
+   },
+   "FiveG.UserPlane.triggersAreSupported": {
+    "digest": "bd3519950a7c0b8e1c6d",
+    "match": true,
+    "observable": true,
+    "why": "Reporting triggers shall be supported at PDU Session level and at rule level."
+   },
+   "FiveG.UserPlane.urrsMayBeShared": {
+    "digest": "ec3e9d567028ba90c00e",
+    "match": true,
+    "observable": true,
+    "why": "Multiple URRs may be linked to the same PDR and triggers may be volume, time or event."
+   }
+  },
+  "missing": [
+   "The SMF shall keep the mapping between each Monitoring key or Charging key (and Sponsor Identity) and its URR; no item demands it.",
+   "Each URR for usage monitoring or charging is associated with the PDR(s) whose traffic is to be accounted under it; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.6.3": {
+  "text": "b8701ee979dbaadf",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.usageIsCollectedAndReported": {
+    "digest": "f52fa041c8711c22e31b",
+    "match": true,
+    "observable": true,
+    "why": "Usage information shall be collected in the UPF and reported to the SMF per the URRs."
+   },
+   "FiveG.UserPlane.usageIsReportedAndCombined": {
+    "digest": "b75e50dcb1176b19740e",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall support periodic, threshold and on-demand triggers, and the SMF shall meet the aggregation levels and combine reports for monitoring and charging."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.7": {
+  "text": "7ed84335bbac4d02",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.policingOptions": {
+    "digest": "2c968664dbf1093e15d1",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may weigh PDU Set importance when configured, the I-SMF may ask to copy the marking, the SMF may give the averaging window and may activate L4S on 3GPP access."
+   },
+   "FiveG.UserPlane.policingOptionsAreBounded": {
+    "digest": "edf38b7c9ccfd50cbe47",
+    "match": true,
+    "observable": true,
+    "why": "Importance-based marking, copying the marking, the averaging window and L4S marking are excluded outside the conditions under which the text allows them."
+   },
+   "FiveG.UserPlane.smfGivesFlowPolicing": {
+    "digest": "4049e6449b52ef158fcf",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall give transport marking per flow, Session-AMBR, GFBR/MFBR for GBR flows and the L4S indicator once activated, and the UPF shall mark by the importance list."
+   }
+  },
+  "missing": [
+   "The transport level marking value is determined from the 5QI, the Priority Level if signalled and optionally the ARP priority level; no item states this basis."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.8.1": {
+  "text": "ce36b61b2167cb4c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.pccRulesReachTheUpf": {
+    "digest": "628027cd6d4cc6c49848",
+    "match": true,
+    "observable": true,
+    "why": "For predefined and dynamic PCC rules the SMF shall provide app ID, steering IDs, SDF filters or activate handling policies as listed, and keep the PCC to PDR mapping."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.8.2": {
+  "text": "de74a4aed45220c9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.pccRulesReachTheUpf": {
+    "digest": "628027cd6d4cc6c49848",
+    "match": true,
+    "observable": true,
+    "why": "For dynamic PCC rules the SMF shall provide the filter or the app ID with handling parameters, and keep the PCC to PDR mapping."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.8.3": {
+  "text": "58de7f5d999ade89",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.redirectionIsArranged": {
+    "digest": "add3b8f09c2006ccdb6f",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall decide what to give, give the redirect destination when the UPF redirects with a destination from the rule or SMF, and have traffic forwarded to the SMF when the SMF redirects."
+   },
+   "FiveG.UserPlane.redirectionMayBeAnywhere": {
+    "digest": "575a37d13337160ba4ff",
+    "match": true,
+    "observable": true,
+    "why": "Redirection may be enforced either in the SMF or in the UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.8.4": {
+  "text": "9c6c1b04f6070aad",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.lostApplicationIsReported": {
+    "digest": "65c94405fa9887054344",
+    "match": true,
+    "observable": true,
+    "why": "When a PFD in use is removed/modified after the application start was reported and the stop can then no longer be detected, the UPF shall report the application stop."
+   },
+   "FiveG.UserPlane.localPfdsAreNotRetrieved": {
+    "digest": "ad207f8227d002bfa495",
+    "match": true,
+    "observable": true,
+    "why": "If PFDs are managed by local O&M, PFD retrieval is not used."
+   },
+   "FiveG.UserPlane.pfdAnalyticsMayBeUsed": {
+    "digest": "348adf9feaa6469139b0",
+    "match": true,
+    "observable": true,
+    "why": "The NEF (PFDF) may use NWDAF PFD analytics and decide to change PFDs based on them."
+   },
+   "FiveG.UserPlane.pfdsAreDistributed": {
+    "digest": "3b2cc8cff50b1de132fd",
+    "match": true,
+    "observable": true,
+    "why": "NEF gives PFDs to the SMF in pull/push mode, the SMF gives PFDs and updates to UPFs with matching PDRs, gives NEF or preconfigured PFDs, and the UPF overwrites with the latest."
+   }
+  },
+  "missing": [
+   "When the caching timer expires and no active PCC rule refers to the application identifier, the SMF tells the UPF to remove those PFDs; no item states it.",
+   "When a PDR needs PFDs and none are cached, the SMF retrieves them from the NEF (PFDF); no item states it.",
+   "PFDs from the NEF override pre-configured ones, which are used only once all NEF PFDs for the application are removed; no item objects when the SMF gives pre-configured PFDs while NEF PFDs exist."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.9.1": {
+  "text": "0e777ddabb4d27c7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.upfBuildsEndMarkersOnRequest": {
+    "digest": "2331820d019022f11056",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall request the path switch with an end marker indication, the UPF shall build end markers after the last PDU, and the source UPF shall relay them."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.9.2": {
+  "text": "58bc1e609f58da40",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfBuildsEndMarkersAfterSwitch": {
+    "digest": "b12c458655568f1c1a6b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall request the N3 or N9 path switch, and the UPF shall replace the tunnel info after sending the last PDU on the old path."
+   }
+  },
+  "missing": [
+   "After the path switch the SMF constructs the end marker packets and sends them to the UPF (or PSA UPF); no item states it.",
+   "The UPF forwards the SMF-built end markers to the source NG-RAN, and the PSA UPF to the source UPF; no item states it.",
+   "The UPF answers the path switch with an N4 Session Modification Response acknowledging success; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.10": {
+  "text": "c23c6bf8237cfc57",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.intermediateUpfMayChange": {
+    "digest": "fca49f1da9aca953f137",
+    "match": true,
+    "observable": true,
+    "why": "With the UP connection deactivated the SMF may release the N3 UPF, and on leaving the I-UPF area may keep, remove or reallocate the inter-UPF tunnel."
+   },
+   "FiveG.UserPlane.sessionsAreTunnelled": {
+    "digest": "cd9f8fd55e6624983a0c",
+    "match": true,
+    "observable": true,
+    "why": "5GC shall support per PDU Session tunnelling on N3 and N9."
+   }
+  },
+  "missing": [
+   "Tunnels between UPFs of a PDU Session remain established when the UE enters CM-IDLE; no item objects to releasing them then.",
+   "When the N3 UPF is released the UPF connecting to it buffers DL packets, otherwise the N3 UPF does; no item states it.",
+   "When the UP connection is activated by DL data with a new N3 UPF, a forwarding tunnel carries the buffered packets from the old UPF to the new one; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.13.0": {
+  "text": "2944620e8fe442f6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.groupForwardingMayBeMixed": {
+    "digest": "de38639dd72722623e5e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may mix forwarding methods for a VN group, operators may connect UPFs across SMF sets, and the SMF may rely on MAC learning on the internal PDR when one PSA serves the group or there is no N19."
+   },
+   "FiveG.UserPlane.groupsAreKeptApart": {
+    "digest": "caacc6b4e45189ffa8e1",
+    "match": true,
+    "observable": true,
+    "why": "With more than one VN group the internal FARs and PDRs shall carry the Network Instance of the group."
+   }
+  },
+  "missing": [
+   "When N19-based forwarding is applied the SMF creates a group-level N4 Session with each involved UPF; no item states it.",
+   "Local switching relying on MAC learning without SMF involvement is not specified when the group's PSAs are connected over N19; no item objects when the SMF sets the Ethernet PDU Session Information on the internal PDR in that case.",
+   "When the SMF configures DL PDRs with reported MAC addresses it sets up loop-free forwarding rules and reacts to topology changes; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.13.1": {
+  "text": "f7f63e39045ca6c0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.unicastRulesAreGiven": {
+    "digest": "ace3c5a19127aba52702",
+    "match": true,
+    "observable": true,
+    "why": "The SMF provides the member, N19 and N6 rules, shall update group rules for a moved UE, and the unknown-destination rule goes to N6 or drops per configuration."
+   },
+   "FiveG.UserPlane.unknownDestinationsMayBeCaught": {
+    "digest": "2bebbc18aa11ecc2e15b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may configure rules for unknown destination addresses on the group-level N4 Session."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.13.3.2": {
+  "text": "9f9b096539cb9379",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.broadcastDoesNotLoop": {
+    "digest": "75f69d40f7a6302bb19f",
+    "match": true,
+    "observable": true,
+    "why": "The UPF does not send broadcast back to the source and does not process a copy when the skip information matches."
+   },
+   "FiveG.UserPlane.broadcastIsReplicated": {
+    "digest": "2f5955675499b74b1170",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall distribute broadcast from N19/N6 to local members and from a UE to the others, tag N19/N6 ingress, and process a copy when the skip information does not match."
+   },
+   "FiveG.UserPlane.broadcastRulesAreGiven": {
+    "digest": "f9adfed8b3a69a348a94",
+    "match": true,
+    "observable": true,
+    "why": "The SMF provides broadcast rules for members and the group session, N19 and N6 rules, multicast rules, IGMP/MLD detection, and adjusts PDRs on join/leave."
+   }
+  },
+  "missing": [
+   "A PDR matching a broadcast packet with the carry on indication makes the UPF continue the lookup of the other PDRs at the internal interface; no item demands it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.14": {
+  "text": "a175b700abd450e9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.ipupsForwardsOnlyValidPackets": {
+    "digest": "d1e7d607a3ea03a9ca02",
+    "match": true,
+    "observable": true,
+    "why": "IPUPS does not forward N9 packets of no active session or malformed ones."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.17": {
+  "text": "925e6e52b83352e8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.consumerElseGoesThroughSmf": {
+    "digest": "e6c28900de79dd20d2c5",
+    "match": false,
+    "observable": true,
+    "why": "The text scopes the obligation to subscribe via SMF to User Data Usage events, but the cases carry no event type, so the item also applies to other events."
+   },
+   "FiveG.UserPlane.consumerShouldSubscribeDirectly": {
+    "digest": "5dc9bf2b82cff4ca4ed8",
+    "match": false,
+    "observable": true,
+    "why": "The text scopes this recommendation to User Data Usage events, but the cases carry no event type, so the item also applies to other events."
+   },
+   "FiveG.UserPlane.exposureOptions": {
+    "digest": "d849eca7c7b371ad1f4b",
+    "match": true,
+    "observable": true,
+    "why": "The UPF may expose events, register exposure in NRF, receive reporting suggestion, and give private or public addresses under NAPT/NAT."
+   },
+   "FiveG.UserPlane.remainingDataMayBeSent": {
+    "digest": "cc95234045c42ac30616",
+    "match": true,
+    "observable": true,
+    "why": "At N4 release the UPF may send collected data not yet sent per the indication or local configuration."
+   },
+   "FiveG.UserPlane.upfEndsSubscriptionsAtRelease": {
+    "digest": "ec7ba03870ea1053e614",
+    "match": true,
+    "observable": true,
+    "why": "At N4 release with the termination indication the UPF shall notify termination, and for delay tolerant reports shall report before the window ends."
+   }
+  },
+  "missing": [
+   "On N4 Session release the UPF implicitly terminates the UE subscriptions tied to it; no item objects to notifications sent afterwards.",
+   "The UPF may concatenate several reports of the same event to the same endpoint only if the Reporting suggestion information allows it; no item states the permission or objects to concatenating without it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.18": {
+  "text": "f68f9b670bc9d231",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.qosIsReportedAsSet": {
+    "digest": "8b41b84da5fc7c71da87",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall report failures, each period, on reaching the threshold and after the waiting time, to the target and/or SMF as set, forward the default flow indication, and use the right report mechanism."
+   },
+   "FiveG.UserPlane.qosReportsShouldWait": {
+    "digest": "49c009246b5658b19689",
+    "match": true,
+    "observable": true,
+    "why": "Subsequent reports should not be sent during the Minimum waiting time."
+   },
+   "FiveG.UserPlane.qosReportsStayWithinBounds": {
+    "digest": "bbce89b5bebc7d2af3c1",
+    "match": true,
+    "observable": true,
+    "why": "No failure report for parameters where it is not applicable, and no report to the SMF when a target is given without duplicated notification."
+   },
+   "FiveG.UserPlane.remainingDataMayBeSent": {
+    "digest": "cc95234045c42ac30616",
+    "match": true,
+    "observable": true,
+    "why": "At N4 release the UPF may send data not yet sent per the remaining data indication and/or local configuration."
+   },
+   "FiveG.UserPlane.smfMayMonitorQos": {
+    "digest": "59c6d0a542e67de32d1b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may configure QoS monitoring in the UPF via SRR."
+   }
+  },
+  "missing": [
+   "The SMF includes Reporting suggestion information and the Remaining data reporting indication in the SRR when it received them in a consumer subscription via the SMF; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.19.2": {
+  "text": "d03ee28ce4af1343",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.smfMayTuneBuffering": {
+    "digest": "5dca5deb9190d954b5ab",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may ask for the DL data size with the arrival report, stop buffering after long deactivation, and control uplink buffering for a PCC rule's application."
+   },
+   "FiveG.UserPlane.smfStartsBuffering": {
+    "digest": "2209f713fb2647127263",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall start buffering when decided, ask the arrival report together with the SDF discard report, check the first report for the flow and then proceed as 5.4.3.1."
+   },
+   "FiveG.UserPlane.upfReportsBufferingEvents": {
+    "digest": "4ce8c0407676bbfeb2a8",
+    "match": true,
+    "observable": true,
+    "why": "After buffering starts the UPF shall report the first arrival and first discard when set up to, and flush buffered uplink before new uplink."
+   },
+   "FiveG.UserPlane.upfReportsOnlyWhenAsked": {
+    "digest": "cb7e318cca80e5dda25c",
+    "match": true,
+    "observable": true,
+    "why": "The UPF informs the SMF only if it is set up to report, which excludes reporting otherwise."
+   }
+  },
+  "missing": [
+   "The Downlink Data Report indicates the PDR on which the downlink packet was received or discarded; no item demands it.",
+   "Only the first downlink packet (and the first discarded one in a configured period) is reported, until buffering is terminated and re-activated; no item objects to further reports.",
+   "At UP activation the SMF updates the UPF's buffering state and the UPF forwards buffered downlink packets to the (R)AN; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.19.3": {
+  "text": "2383b37a7b646e1c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.expiredPacketsStay": {
+    "digest": "b4b75fc610106b11c6a9",
+    "match": true,
+    "observable": true,
+    "why": "Only buffered packets whose buffering duration has not expired are forwarded, so expired ones are not."
+   },
+   "FiveG.UserPlane.smfBuffersItself": {
+    "digest": "c0cf6d447c1b39666420",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall have downlink sent to it when it buffers, and forward still-valid buffered packets to the UPF at UP activation."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.2.22": {
+  "text": "fd1c432664860a6b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.headerEventsNeedReporting": {
+    "digest": "0ff259f9769b01884990",
+    "match": true,
+    "observable": true,
+    "why": "Notifications are tied to Header Handling Reporting being included, which excludes notifying without it."
+   },
+   "FiveG.UserPlane.smfShapesHeaderHandling": {
+    "digest": "6666c0950df317d84d0b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall overwrite a Header Value that refers to SMF information, and shall add itself as an endpoint with target address and correlation ID when it wants notifications."
+   },
+   "FiveG.UserPlane.upfMayNotifyHeaderEvents": {
+    "digest": "3a3d6da0c67fe481fe7c",
+    "match": true,
+    "observable": true,
+    "why": "When the rule includes Header Handling Reporting the UPF may notify header handling events."
+   }
+  },
+  "missing": [
+   "The SMF forwards Header Handling Control information from the PCC rule to the UPF, the UL part in the FAR of the UL PDR and the DL part in the FAR of the DL PDR; no item states it.",
+   "With One-time-report indicated, only the first occurrence of the action per packet flow is reported; no item objects to further reports."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.1": {
+  "text": "93c8814db05e3300",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.traceAndAccessOptions": {
+    "digest": "b1949e340c1577aa142b",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may activate trace if supported, may deactivate it, may add an access tunnel or ask access availability for MA sessions, and may exchange containers after establishment."
+   },
+   "FiveG.UserPlane.traceIsBounded": {
+    "digest": "d0d0e0333b04e08d7c9a",
+    "match": true,
+    "observable": true,
+    "why": "The SMF activates trace only if the UPF indicated support, and at most one trace session per N4 Session."
+   }
+  },
+  "missing": [
+   "The N4 Session ID is assigned by the SMF and uniquely identifies an N4 session; no item states it.",
+   "When an N4 Session for bridge/router management is established, the UPF allocates a port number for the PDU Session and provides the port number and user-plane node ID to the SMF; no item states it.",
+   "N4 Session Release removes all control parameters of the N4 session; no item states it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.3": {
+  "text": "cf6b6bf0d4de1cc7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.broadcastDoesNotLoop": {
+    "digest": "75f69d40f7a6302bb19f",
+    "match": true,
+    "observable": true,
+    "why": "Same no-loop rule, backed by the skip information of the PDR table."
+   },
+   "FiveG.UserPlane.broadcastIsReplicated": {
+    "digest": "2f5955675499b74b1170",
+    "match": true,
+    "observable": true,
+    "why": "Same broadcast replication rule, also backed by the skip information of the PDR table."
+   },
+   "FiveG.UserPlane.headersAndMarkingsAreKept": {
+    "digest": "a8d3a1597c2b14fc7154",
+    "match": true,
+    "observable": true,
+    "why": "The SMF gives the prefix length with an IPv6 prefix request, and the UPF stores extension headers on removal, adds them back on creation, and stores the incoming marking when derivation is asked."
+   },
+   "FiveG.UserPlane.pdrContentIsBounded": {
+    "digest": "c5575c15beb7a0552e1c",
+    "match": true,
+    "observable": true,
+    "why": "Not both FAR and MAR, no expedited indication unless the source is core side, no matching on Protocol Description, and no FQDN matching on ciphered or non-DNS traffic."
+   },
+   "FiveG.UserPlane.pdrOptions": {
+    "digest": "b92932e0acbca27682f2",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may ask the UPF to allocate an address, and may give the Protocol Description for unencrypted marked or encrypted traffic."
+   }
+  },
+  "missing": [
+   "The detection information of all rules is applied in the order given by Precedence; no item states it.",
+   "A PDR with the carry on indication makes the UP function continue the lookup of the other PDRs; no item demands it in general."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.4": {
+  "text": "c9bac06b22fbb288",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.policingOptionsAreBounded": {
+    "digest": "edf38b7c9ccfd50cbe47",
+    "match": true,
+    "observable": true,
+    "why": "The L4S indicator is not applicable to non-3GPP access and the other options are excluded outside their conditions."
+   },
+   "FiveG.UserPlane.qerFieldsAreBounded": {
+    "digest": "a3fa7649d2859d554909",
+    "match": true,
+    "observable": true,
+    "why": "EPC-only QER fields are not used without EPC interworking, and PPI applies only to DL."
+   }
+  },
+  "missing": [
+   "The UPF inserts the QFI in the tunnel header of outgoing packets, and the PPI in the outer header of outgoing DL PDUs; no item demands it.",
+   "All PDRs that refer to the same QER share the same QoS resources (e.g. MFBR); no item states it.",
+   "Gate status closed blocks the flow; no item objects when packets of a closed gate pass."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.5": {
+  "text": "253b6eeb9d3cff71",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.inactivityStopsTimeMeasurement": {
+    "digest": "588f2693e2ab0500181d",
+    "match": true,
+    "observable": true,
+    "why": "Time measurement shall stop when no packets are received for the inactivity detection time."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.6": {
+  "text": "e4f5c4f066fafb53",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.farAdviceIsFollowed": {
+    "digest": "23df6a33f706e1228d99",
+    "match": true,
+    "observable": true,
+    "why": "Time stamps should be added with outer header creation when delay monitoring is on, and end marker sending should come with the new CN tunnel outer header creation."
+   },
+   "FiveG.UserPlane.farContentIsBounded": {
+    "digest": "703fe40efbcaaa5b104f",
+    "match": false,
+    "observable": true,
+    "why": "Notes 2 and 3 say these attributes are required for forwarding (or duplicating), which demands them in that case rather than banning them otherwise, so the item is stronger than the text and misses the presence demand."
+   },
+   "FiveG.UserPlane.farIsApplied": {
+    "digest": "1f6aa0dcd2794c12e86b",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall proxy ARP/NS when requested and apply the forwarding policy before outer header creation, and the SMF gives a Buffering Action Rule for buffering and a Header Value for Replace."
+   },
+   "FiveG.UserPlane.headersAndMarkingsAreKept": {
+    "digest": "a8d3a1597c2b14fc7154",
+    "match": true,
+    "observable": true,
+    "why": "Same rule on prefix length, extension headers and stored marking, backed by the FAR table."
+   }
+  },
+  "missing": [
+   "For FAR action forwarding the attributes of Note 2 are required, and for forwarding or duplicating those of Note 3 (destination interface, outer header creation, transport level marking, forwarding policy); no item demands them.",
+   "A FAR carries at most one list of PDU Set Importance based marking values and it is not forwarded to the I-SMF over N16a; no accepted item objects.",
+   "The container for header enrichment is only relevant for uplink; no accepted item objects to enriching downlink."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.7": {
+  "text": "cb525a8fa5eb746b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.usageReportFieldsExcluded": {
+    "digest": "d3d29a32111fdc15d04f",
+    "match": true,
+    "observable": true,
+    "why": "No PDR for other triggers and no start/end time for start/stop reports."
+   },
+   "FiveG.UserPlane.usageReportNamesTheRightRule": {
+    "digest": "d2daa4c830d630a6339f",
+    "match": true,
+    "observable": true,
+    "why": "The Usage Report names the PDR for start/stop of traffic detection and the URR for all other triggers."
+   }
+  },
+  "missing": [
+   "A final Usage Report is sent for a URR when it is no longer active (removed or no longer referenced by any PDR); no item demands it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.8": {
+  "text": "a0caa878dd301dd3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.marContentIsBounded": {
+    "digest": "aaa8181f0f18d4d27c12",
+    "match": true,
+    "observable": true,
+    "why": "Transport Mode only for MPQUIC, thresholds only for the listed modes, not both RTT and loss for Redundant, not indicator with thresholds, not ATSSS-LL with Redundant."
+   },
+   "FiveG.UserPlane.marThresholdsMayBeGiven": {
+    "digest": "057b7b6ca67ebb5a46f9",
+    "match": true,
+    "observable": true,
+    "why": "Threshold values may be given for Priority-based, fixed Load-Balancing or Redundant."
+   },
+   "FiveG.UserPlane.marWeightsAddUp": {
+    "digest": "f36a7bce902da6b53405",
+    "match": true,
+    "observable": true,
+    "why": "For Load Balancing the FAR weights need to sum to 100."
+   }
+  },
+  "missing": [
+   "The Steering Mode Indicator applies only when the steering mode is Load Balancing; no item objects to giving it in another mode."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.8.5.11": {
+  "text": "48dde631ed221d6c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.sessionEventsAreReported": {
+    "digest": "5bbfac8d2743ea5400f1",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall report the SRR events: QoS monitoring, access availability and N6 measurement."
+   },
+   "FiveG.UserPlane.srrOptions": {
+    "digest": "4723cbf3266ce4c9c621",
+    "match": true,
+    "observable": true,
+    "why": "The SRR may carry a notification target for QoS monitoring and a DL periodicity for N6 measurement."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}
