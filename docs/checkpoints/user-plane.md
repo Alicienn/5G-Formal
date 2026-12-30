@@ -263,3 +263,12 @@ In 23.501 5.8.2.13.1, "the lowest precedence value" is a trap: in 29.244 8.2.11 
 Two refusals (8.2.118 and 8.2.263) come from our instruction to readers, which said that notes ask for nothing. A note inside a table is part of the table. The instruction now says so, and another reader must take these two clauses.
 
 A packet now shows, for a rule that cites many clauses, only the clause that it is read under and the number of the others. The rules of the first packet of clause 8 went from 2.1 MB to 0.18 MB.
+
+The same day, two more readers took what was left of 29.244 clause 5, the procedures of N4:
+
+| Part | Clauses | Without remark | Cost |
+|---|---|---|---|
+| 5.2.1 to 5.22.3 | 70 | 69 | $5.16 |
+| 5.22.4 to 5.43 | 86 | 84 | $5.47 |
+
+No rule was refused; three demands are missing (5.2.1, 5.28.1, 5.42). Two clauses that an earlier reader had lost by accepting a planted error, 5.2.1A.4 and 5.2.5.3, are now read.
