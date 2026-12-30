@@ -72,7 +72,7 @@ def changesSomething (old new : Elements) (e : Nat × Octets) : Bool :=
 
 /--  -/
 abbrev modificationBringsWhatIsWanted : Rule ModificationSent where
-  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "7.5.4.2"⟩, ⟨"29.244", "5.2.2.2.1"⟩]
+  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "7.5.4.2"⟩, ⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.3"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.5"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.4.13"⟩, ⟨"29.244", "7.5.4.16"⟩, ⟨"29.244", "7.5.4.20"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := x.wanted.isSome = true
@@ -85,7 +85,7 @@ def modificationBringsWhatIsWanted.watch : Watch modificationBringsWhatIsWanted 
 
 /-- In an updated rule there is only what is changed, added or deleted compared with what was provisioned before. -/
 abbrev updatesHaveOnlyChanges : Rule ModificationSent where
-  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.3.2"⟩]
+  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.2"⟩, ⟨"29.244", "7.5.4.3"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.5"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.4.13"⟩, ⟨"29.244", "7.5.4.16"⟩, ⟨"29.244", "7.5.4.20"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := ∃ u ∈ rulesBy (·.update) x.elements, ∃ r ∈ x.before, r.kind = u.kind ∧ r.id = u.id
@@ -141,7 +141,7 @@ def rulesHeld (s : PfcpStep) : List RulesHeld := match s.happens with
 
 /-- When it accepts all the rules of a request, the UP function stores and applies them. A new session has the rules received. In an existing one, it adds, updates and removes what the request says: a rule removed goes, and its Rule ID goes from the PDRs that referred to it; an IE with a null length removes all those of its type; everything that is neither modified nor removed stays as it was. With a Traffic Endpoint that is removed go the PDRs that refer to it, and one that is updated holds for all of them. -/
 abbrev requestedRulesAreStored : Rule RulesHeld where
-  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.2.1"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "5.2.1A.2"⟩]
+  sources := [⟨"29.244", "5.6.3"⟩, ⟨"29.244", "6.3.2.1"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "5.2.1A.2"⟩, ⟨"29.244", "7.5.4.1"⟩, ⟨"29.244", "7.5.4.2"⟩, ⟨"29.244", "7.5.4.3"⟩, ⟨"29.244", "7.5.4.4"⟩, ⟨"29.244", "7.5.4.5"⟩, ⟨"29.244", "7.5.4.13"⟩, ⟨"29.244", "7.5.4.20"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.side = .up ∧ x.accepted = true ∧ x.request ∈ [.sessionEstablishmentRequest, .sessionModificationRequest]
@@ -396,7 +396,7 @@ def deletionsTold (s : PfcpStep) : List DeletionTold :=
 
 /-- The UP function sets PSDBU, to say that it is deleting the PFCP session, only if both functions support the Enhanced PFCP Association Release. -/
 abbrev deletionByUpNeedsTheFeature : Rule DeletionTold where
-  sources := [⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "5.18.1"⟩]
+  sources := [⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "5.18.1"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.kept = none ∧ x.flag = true
@@ -409,7 +409,7 @@ def deletionByUpNeedsTheFeature.watch : Watch deletionByUpNeedsTheFeature where 
 
 /-- When both functions support the Enhanced PFCP Association Release, the UP function may say with PSDBU, in a PFCP Session Report Request, that it is deleting the PFCP session. -/
 abbrev upMayDeleteASession : Rule DeletionTold where
-  sources := [⟨"29.244", "6.3.5.2"⟩]
+  sources := [⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .may
   actors := ["UP function"]
   applies x := x.kept = none ∧ x.cpSupports = true ∧ x.upSupports = true

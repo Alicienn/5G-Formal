@@ -252,7 +252,7 @@ def oldFseidComesAlong.watch : Watch oldFseidComesAlong where read := observe (a
 
 /-- In the PFCP Session Report Request that moves a session towards an alternative SMF, the UPF sets UISR in the Report Type when it has no other report to send, or when uplink payload packets wait for a new N4-u tunnel; in this last case it also sets the flag PPPCP. Otherwise the Report Type is that of the other report. -/
 abbrev moveHasItsReportType : Rule (AimSeen [.sessionTurnedAway]) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UPF", "UP function", "MB-UPF"]
   applies _ := True

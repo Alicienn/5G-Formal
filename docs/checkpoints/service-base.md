@@ -72,3 +72,9 @@ What the traffic said against the rules, each time settled by the text:
 - `Nas.answersChallengeOnlySo`: the reading was wrong. It took the silence of a capture on what the phone finds for the acceptance of the challenge. A capture now says that this is not known.
 - `Sbi.requiredStandardHeadersAreThere`: Open5GS is wrong, its 401 has no WWW-Authenticate.
 - `Sbi.requestHasItsPriority`: kept. The text contradicts itself, 29.500/62.
+
+# First reading of 29.500: clause 6 and the annexes
+
+2026-12-30, a reader of Opus 5.5, **$3.52**: 76 clauses. Two entries refused, both in 6.5.3.2, where a should was written as a must, and one demand missing there. One planted error was accepted, so the reading of 6.4.3.4.4 does not count.
+
+A second reader of Opus 5.5 read 6.10 to 6.14 and the annexes, **$4.84**: 59 clauses, 2 rules refused, 4 demands missing, every planted error found. In clause 6, more than 99 of 100 entries are accepted, as in clauses 4 and 5; but a reader finds 5 demands missing in 135 clauses, instead of 32 in 56. The repair goes to one author.

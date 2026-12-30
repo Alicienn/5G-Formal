@@ -150,7 +150,7 @@ def mbsFlagIsNotSet : List (RuleDeed × List Circumstance) := [(.setsNn19dt, [.t
 
 /-- The UPF says in its response, with NN19DT, that the N19mb tunnel is new; with JMTI, that it has joined the multicast tree; and with N19DTR, in a Modification or Deletion Response, that the tunnel is to be removed because its last PFCP session has gone. It leaves the flag at 0 when the tunnel existed before, when it has not joined the tree, or while the tunnel still serves another session. -/
 abbrev mbsFlagsTellTheTunnel : Rule (Handling [.setsNn19dt, .setsJmti, .setsN19dtr]) where
-  sources := [⟨"29.244", "5.34.3.2"⟩]
+  sources := [⟨"29.244", "5.34.3.2"⟩, ⟨"29.244", "7.5.3.1"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := x.due mbsFlagIsSet = true ∨ x.due mbsFlagIsNotSet = true

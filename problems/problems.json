@@ -7379,6 +7379,420 @@
   "why": ""
  },
  {
+  "id": "29.244/95",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.5.1"
+  ],
+  "problem": "The general clause of the session related messages names only Sxa, Sxb and Sxc, while the messages and their tables also cover N4 and N4mb.",
+  "quotes": [
+   [
+    "29.244 7.5.1",
+    "used over the Sxa, Sxb and Sxc reference points"
+   ]
+  ],
+  "reading": "Rules follow the interface columns of the tables.",
+  "rules": [
+   "FiveG.Pfcp.noElementWhereNotApplicable"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/96",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.5.3.1",
+   "29.244 7.5.5.1",
+   "29.244 7.5.6",
+   "29.244 7.5.7.1"
+  ],
+  "problem": "The first sentence of the Establishment Response, Modification Response, Deletion Request and Deletion Response leaves N4mb out, while their tables have an N4mb column marked, the session is set up over N4mb and the Report messages name N4mb.",
+  "quotes": [
+   [
+    "29.244 7.5.3.1",
+    "sent over the Sxa, Sxb, Sxc and N4 interface by the UP function"
+   ],
+   [
+    "29.244 7.5.6",
+    "sent over the Sxa, Sxb, Sxc and N4 interface by the CP function"
+   ]
+  ],
+  "reading": "These messages are allowed on all five reference points; the rule on the routes of the messages cites only the clauses that agree.",
+  "rules": [
+   "FiveG.Pfcp.messagesGoTheirWay"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/97",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.5.2.3"
+  ],
+  "problem": "In the Create FAR, the Redundant Transmission Forwarding Parameters row has no reference point marked, and in the Forwarding Parameters the Data Network Access Identifier none either; the first is used for redundant transmission on N3 and N9, the second only over N16a.",
+  "quotes": [
+   [
+    "29.244 7.5.2.3",
+    "shall be present when the Apply Action requests the packets to be duplicated"
+   ]
+  ],
+  "reading": "The redundant transmission row is read as N4; the DNAI row as no PFCP reference point at all, so that it is never sent.",
+  "rules": [
+   "FiveG.Pfcp.noElementWhereNotApplicable"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/98",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.5.2.3"
+  ],
+  "problem": "The Notification Correlation ID of the Header Handling Reporting Information is marked mandatory, yet its cell asks for it only when it is available.",
+  "quotes": [
+   [
+    "29.244 7.5.2.3",
+    "It shall be present if it is available"
+   ]
+  ],
+  "reading": "The rows take it as mandatory, as the table marks it.",
+  "rules": [
+   "FiveG.Pfcp.mandatoryElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/99",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.5.2.2"
+  ],
+  "problem": "The Local Ingress Tunnel of the PDI is conditional with no condition for its presence: the cell only says when it is absent.",
+  "quotes": [
+   [
+    "29.244 7.5.2.2",
+    "This IE shall not be present if Traffic Endpoint ID is present"
+   ]
+  ],
+  "reading": "The row is optional, and absent with a Traffic Endpoint ID.",
+  "rules": [
+   "FiveG.Pfcp.optionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/100",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.5.2.2"
+  ],
+  "problem": "The RTP Payload Information cell allows several instances, but the note under the same table allows only one in this release.",
+  "quotes": [
+   [
+    "29.244 7.5.2.2",
+    "only one RTP Payload Information IE may be provisioned"
+   ]
+  ],
+  "reading": "The row allows one instance only.",
+  "rules": [
+   "FiveG.Pfcp.noMoreElementsThanAllowed"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/101",
+  "kind": "reference",
+  "clauses": [
+   "29.244 7.5.2.4"
+  ],
+  "problem": "The table of the Additional Monitoring Time gives the Subsequent Event Threshold and Subsequent Event Quota the IE types of the Event Threshold and Event Quota.",
+  "quotes": [
+   [
+    "29.244 7.5.2.4",
+    "the number of events after which the UP function shall report"
+   ]
+  ],
+  "reading": "The rows use the types that the table gives.",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/102",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.5.2.5"
+  ],
+  "problem": "The cells of the Maximum Bitrate, Guaranteed Bitrate and Packet Rate of the Create QER speak of this PDR, in a table of a QER.",
+  "quotes": [
+   [
+    "29.244 7.5.2.5",
+    "MBR enforcement action shall be applied to packets matching this PDR"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/103",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.5.2.6"
+  ],
+  "problem": "The DL Buffering Duration row of the Create BAR, a table of the Establishment Request, sets a condition on the Modification Request; and the support of the notification delay refers to 8.2.28, the IE, instead of the feature list of 8.2.25 that 7.5.9.2 cites.",
+  "quotes": [
+   [
+    "29.244 7.5.2.6",
+    "when the Create BAR is included in the PFCP Session Modification Request message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/104",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.5.2.1"
+  ],
+  "problem": "Several rows are marked conditional while their cells only say may or should: the Create Traffic Endpoint and HPLMN S-NSSAI of the Establishment Request, and likewise the Suggested Buffering Packets Count, the Packet Rate Status and the Linked Traffic Endpoint ID elsewhere in 7.5.",
+  "quotes": [
+   [
+    "29.244 7.5.2.1",
+    "This IE may be present if the UP function has indicated support of PDI optimization"
+   ]
+  ],
+  "reading": "A conditional row that says may is optional, one that says should is recommended; the condition still excludes.",
+  "rules": [
+   "FiveG.Pfcp.optionalElementsPresent",
+   "FiveG.Pfcp.recommendedElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/105",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.5.4.1"
+  ],
+  "problem": "The Remove PDR, FAR, URR, QER, BAR, Traffic Endpoint, MAR and SRR rows are conditional but give no condition, only what the element contains when present; their tables are cited as Table 7.5.4-6-1 and the like, which do not exist.",
+  "quotes": [
+   [
+    "29.244 7.5.4.1",
+    "See Table 7.5.4-6-1"
+   ]
+  ],
+  "reading": "The rows are optional.",
+  "rules": [
+   "FiveG.Pfcp.optionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/106",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.5.4.1"
+  ],
+  "problem": "The RAT Type row of the Modification Request has no presence marked, and the DNN row no IE type.",
+  "quotes": [
+   [
+    "29.244 7.5.4.1",
+    "if the PFCP session is not established for a MA PDU session"
+   ]
+  ],
+  "reading": "RAT Type is read as conditional, DNN as the APN/DNN IE.",
+  "rules": [
+   "FiveG.Pfcp.conditionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/107",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.5.4.2"
+  ],
+  "problem": "The Deactivate Predefined Rules cell calls its several instances Activate Predefined Rules names.",
+  "quotes": [
+   [
+    "29.244 7.5.4.2",
+    "Several IEs with the same IE type may be present to represent multiple"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/108",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.5.4.4"
+  ],
+  "problem": "In the Update URR, the Subsequent Event Threshold, Subsequent Event Quota and Additional Monitoring Time are marked optional while their cells say shall be present if they need to be modified.",
+  "quotes": [
+   [
+    "29.244 7.5.4.4",
+    "This IE shall be present if the Subsequent Event Threshold needs to be modified"
+   ]
+  ],
+  "reading": "They are conditional on a change, like the other rows of the update.",
+  "rules": [
+   "FiveG.Pfcp.modificationBringsWhatIsWanted"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/109",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.5.6"
+  ],
+  "problem": "The CP F-SEID of the Deletion Request is said to contail the identifier.",
+  "quotes": [
+   [
+    "29.244 7.5.6",
+    "it shall contail the unique identifier allocated by the CP function"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/110",
+  "kind": "reference",
+  "clauses": [
+   "29.244 7.5.4.3"
+  ],
+  "problem": "The Remove MBS Unicast Parameters cell lacks a verb, and its grouped IE refers elsewhere to a type 304 that the IE type table must confirm; the Update SRR cites Table 7.5.2.9-4 for the Traffic Parameter Measurement Control Information, which is Table 7.5.2.9-5.",
+  "quotes": [
+   [
+    "29.244 7.5.4.3",
+    "This IE shall be present when the MB-SMF to request the MB-UPF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/111",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.5.9.1"
+  ],
+  "problem": "The Report Response has two Alternative SMF IP Address rows, one optional on N4 and N4mb with the cause Redirection Requested, one optional on N4 with no condition; and the Group Id is conditional while its cell says may.",
+  "quotes": [
+   [
+    "29.244 7.5.9.1",
+    "When present, this IE shall contain the Alternative SMF IP Address"
+   ]
+  ],
+  "reading": "Both rows are kept; the second sets no condition.",
+  "rules": [
+   "FiveG.Pfcp.noElementOutsideItsCondition"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/112",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 7.5.2.9"
+  ],
+  "problem": "The note under the Traffic Parameter Measurement Control Information asks for either a Measurement Period or a Traffic Parameter Threshold; whether both together are excluded is not said.",
+  "quotes": [
+   [
+    "29.244 7.5.2.9",
+    "Either a Measurement Period or a Traffic Parameter Threshold shall be present"
+   ]
+  ],
+  "reading": "At least one is asked; both together are not refused.",
+  "rules": [
+   "FiveG.Pfcp.conditionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/113",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.5.2.7"
+  ],
+  "problem": "The N6 Routing Information of the Create Traffic Endpoint speaks of a DL PDR, in the table of a Traffic Endpoint.",
+  "quotes": [
+   [
+    "29.244 7.5.2.7",
+    "This IE may be present in a DL PDR when using distinct N6 tunnels"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/114",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.5.2.8"
+  ],
+  "problem": "The URR ID of the forwarding action information of an access is conditional with no condition.",
+  "quotes": [
+   [
+    "29.244 7.5.2.8",
+    "This enables the SMF to request separate usage reports for different FARs"
+   ]
+  ],
+  "reading": "The row is optional.",
+  "rules": [
+   "FiveG.Pfcp.optionalElementsPresent"
+  ],
+  "found_by": "writer of rules, 29.244 7.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.281/1",
   "kind": "contradiction",
   "clauses": [

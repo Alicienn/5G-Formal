@@ -1,0 +1,226 @@
+import FiveG.Pfcp.NodeTables
+
+/-! The tables of the Create FAR and of the grouped elements in it (29.244 7.5.2.3), in the form of `NodeTables.lean`. The Create FAR has the same table in a PFCP Session Modification Request (7.5.4.17). The bits of the Apply Action (8.2.26): FORW is bit 2 of octet 1, DUPL bit 5, DFRT bit 8; FSSM is bit 4 of octet 2, MBSU bit 5. -/
+namespace FiveG.Pfcp
+
+def markingWanted : String := "the UP function is to mark the IP header with a DSCP, as RFC 2474 says"
+def outerHeaderWanted : String := "the UP function is to add outer headers to the outgoing packets"
+def policyWanted : String := "a specific forwarding policy applies to the packets"
+
+/-- The rows of the tables of 29.244 7.5.2.3. -/
+def Container.forwardingRows : Container → List ElementRow
+  -- Table 7.5.2.3-1: Create FAR
+  | .group 3 => [
+    { name := "FAR ID", type := 108, need := .mandatory, on := allInterfaces,
+      says := "an identifier of the FAR, unique among the FARs of the session" },
+    { name := "Apply Action", type := 44, need := .mandatory, on := allInterfaces,
+      says := "what to do with the packets, as 5.2.1 and 5.2.3 say" },
+    { name := "Forwarding Parameters", type := 4, need := .conditional, on := [.sxa, .sxb, .sxc, .n4],
+      when := [[.flag 44 2]],
+      says := "how the UP function forwards the packets when the Apply Action says to forward them" },
+    { name := "Forwarding Parameters", type := 4, need := .optional, on := [.sxa, .sxb, .sxc, .n4],
+      says := "how the UP function forwards the packets when the Apply Action says to forward them" },
+    { name := "Duplicating Parameters", type := 5, need := .conditional, on := [.sxa, .sxb], several := true,
+      when := [[.flag 44 5]],
+      says := "where the UP function sends a copy of the packets when the Apply Action says to duplicate them, one element for each destination" },
+    { name := "Duplicating Parameters", type := 5, need := .optional, on := [.sxa, .sxb], several := true,
+      says := "where the UP function sends a copy of the packets when the Apply Action says to duplicate them, one element for each destination" },
+    { name := "BAR ID", type := 88, need := .optional, on := [.sxa, .n4],
+      says := "the BAR whose buffering instructions apply when the Apply Action says to buffer" },
+    { name := "Redundant Transmission Forwarding Parameters", type := 270, need := .conditional, on := [.n4],
+      when := [[.flag 44 8], [.alongside 4]],
+      says := "how the copies for redundant transmission are forwarded; in the rest, they follow the Forwarding Parameters" },
+    { name := "Redundant Transmission Forwarding Parameters", type := 270, need := .optional, on := [.n4],
+      says := "how the copies for redundant transmission are forwarded; in the rest, they follow the Forwarding Parameters" },
+    { name := "MBS Multicast Parameters", type := 301, need := .conditional, on := [.n4mb],
+      when := [[.flagAt 44 2 4]], only := [[.flagAt 44 2 4]],
+      says := "how the MB-UPF forwards the data of the MBS session to a low layer SSM" },
+    { name := "Add MBS Unicast Parameters", type := 302, need := .conditional, on := [.n4mb], several := true,
+      when := [[.flagAt 44 2 5]], only := [[.flagAt 44 2 5]],
+      says := "a remote GTP-U peer to which the MB-UPF forwards the data of the MBS session by unicast, one element for each" }]
+  -- Table 7.5.2.3-2: Forwarding Parameters
+  | .group 4 => [
+    { name := "Destination Interface", type := 42, need := .mandatory, on := [.sxa, .sxb, .sxc, .n4],
+      says := "the interface to which the packet goes" },
+    { name := "Network Instance", type := 22, need := .optional, on := [.sxa, .sxb, .sxc, .n4],
+      says := "the network instance to which the packet goes" },
+    { name := "Redirect Information", type := 38, need := .conditional, on := [.sxb, .sxc, .n4],
+      when := [[.holds "the UP function is to redirect the traffic to a destination that the CP function gives"]], only := [[.holds "the UP function is to redirect the traffic to a destination that the CP function gives"]],
+      says := "where the traffic is redirected" },
+    { name := "Outer Header Creation", type := 84, need := .conditional, on := [.sxa, .sxb, .n4],
+      when := [[.holds outerHeaderWanted]], only := [[.holds outerHeaderWanted]],
+      says := "the F-TEID of the remote GTP-U peer, or the destination address or port for a UDP/IP or IP header, or the C-TAG and S-TAG in 5GC" },
+    { name := "Transport Level Marking", type := 30, need := .conditional, on := [.sxa, .sxb, .n4],
+      when := [[.holds markingWanted], [.without 383]], only := [[.holds markingWanted], [.without 383]],
+      says := "the DSCP, from the QCI and possibly the ARP priority level of the EPS bearer in EPC (23.214 5.10), or from the 5QI, the priority level if signalled and possibly the ARP priority level of the QoS flow in 5GC (23.501 5.8.2.7)" },
+    { name := "Extended Transport Level Marking", type := 383, need := .conditional, on := [.n4], several := true,
+      when := [[.holds "the SMF asks the UPF to mark the DSCP after the PDU set importance of the PDUs of a QoS flow"], [.upAnnounces .importanceMarking]],
+      only := [[.holds "the SMF asks the UPF to mark the DSCP after the PDU set importance of the PDUs of a QoS flow"], [.upAnnounces .importanceMarking]],
+      says := "a DSCP for the outer IP header and the PDU set importance values to which it applies, one element for each" },
+    { name := "Transport Level Marking Indications", type := 398, need := .conditional, on := [.n4],
+      when := [[.someBitSet 398]], only := [[.someBitSet 398]],
+      says := "the flags of the marking, at least one of them at 1" },
+    { name := "Forwarding Policy", type := 41, need := .conditional, on := [.sxb, .sxc, .n4],
+      when := [[.holds policyWanted, .valueIs 42 2]],
+      says := "the identifier of a forwarding policy configured in the UP function" },
+    { name := "Forwarding Policy", type := 41, need := .optional, on := [.sxb, .sxc, .n4],
+      when := [[.valueIs 42 0, .valueIs 42 1, .valueIs 42 3]],
+      says := "the identifier of a forwarding policy configured in the UP function" },
+    { name := "Metadata", type := 322, need := .optional, on := [.n4],
+      says := "metadata of the AF that the UPF adds to traffic sent over a service function chain" },
+    { name := "Header Enrichment", type := 98, need := .optional, on := [.sxb, .sxc, .n4],
+      when := [[.upAnnounces .headerEnrichment]], only := [[.upAnnounces .headerEnrichment]],
+      says := "how to enrich the headers" },
+    { name := "Linked Traffic Endpoint ID", type := 131, need := .optional, on := [.sxa, .sxb, .n4],
+      when := [[.holds "a traffic endpoint of the session receives the traffic in the reverse direction"], [.upAnnounces .pdiOptimization]],
+      only := [[.holds "a traffic endpoint of the session receives the traffic in the reverse direction"], [.upAnnounces .pdiOptimization]],
+      says := "the traffic endpoint of the session that receives the traffic in the reverse direction" },
+    { name := "Proxying", type := 137, need := .conditional, on := [.n4],
+      when := [[.holds "the UP function is to answer ARP or IPv6 neighbour solicitations from its cache"]], only := [[.holds "the UP function is to answer ARP or IPv6 neighbour solicitations from its cache"]],
+      says := "that the UPF answers ARP or IPv6 neighbour solicitations for the Ethernet PDUs from its cache" },
+    { name := "Destination Interface Type", type := 160, need := .conditional, on := [.sxa, .sxb, .n4],
+      when := [[.holds "a MAR refers to the FAR", .holds "the FAR is for a downlink data forwarding tunnel"]],
+      says := "the 3GPP interface type of the destination interface" },
+    { name := "Destination Interface Type", type := 160, need := .optional, on := [.sxa, .sxb, .n4],
+      when := [[.holds "functions of the UP function need the destination interface type"]],
+      says := "the 3GPP interface type of the destination interface" },
+    { name := "Data Network Access Identifier", type := 232, need := .conditional, on := [],
+      when := [[.holds "the uplink FAR of an UL CL or BP leads to one of several local PSAs that an I-SMF inserted"]],
+      says := "the DNAI of the local PSA to which the uplink traffic goes; only over N16a, never over N4" },
+    { name := "IP Address and Port Number Replacement", type := 293, need := .conditional, on := [.n4],
+      when := [[.holds "the source or destination IP address or port of the inner packet is to be changed", .holds "the destination IP address or port of the inner packet is to be changed", .holds "the source IP address of the inner packet is to be changed"],
+        [.upAnnounces .addressReplacement, .holds "the destination IP address or port of the inner packet is to be changed", .holds "the source IP address of the inner packet is to be changed"]],
+      says := "the new addresses and ports of the inner IP packet, which adds no outer header" },
+    { name := "N6 Routing Information", type := 351, need := .optional, on := [.n4],
+      when := [[.holds "the FAR is for the uplink"], [.holds "distinct N6 tunnels from the V-UPF to the V-EASDF tell apart HR-SBO PDU sessions whose private UE IP addresses overlap"]],
+      only := [[.holds "the FAR is for the uplink"], [.holds "distinct N6 tunnels from the V-UPF to the V-EASDF tell apart HR-SBO PDU sessions whose private UE IP addresses overlap"]],
+      says := "the N6 tunnel towards the V-EASDF" },
+    { name := "Header Handling Control Rule", type := 361, need := .conditional, on := [.n4], several := true,
+      when := [[.holds "the SMF instructs the UPF to handle payload headers"], [.upAnnounces .headerHandling]], only := [[.holds "the SMF instructs the UPF to handle payload headers"], [.upAnnounces .headerHandling]],
+      says := "an instruction for the handling of payload headers, one element for each" },
+    { name := "On-path N6 Connection Information", type := 374, need := .optional, on := [.n4],
+      when := [[.upAnnounces .connectUdp, .upAnnounces .udpOption]], only := [[.upAnnounces .connectUdp, .upAnnounces .udpOption]],
+      says := "the connection that the UPF sets up towards an AS proxy to get media information" }]
+  -- Table 7.5.2.3-3: Duplicating Parameters
+  | .group 5 => [
+    { name := "Destination Interface", type := 42, need := .mandatory, on := [.sxa, .sxb],
+      says := "the interface to which the copy goes" },
+    { name := "Outer Header Creation", type := 84, need := .conditional, on := [.sxa, .sxb],
+      when := [[.holds outerHeaderWanted]], only := [[.holds outerHeaderWanted]],
+      says := "the F-TEID of the remote GTP-U peer" },
+    { name := "Transport Level marking", type := 30, need := .conditional, on := [.sxa, .sxb],
+      when := [[.holds markingWanted]], only := [[.holds markingWanted]],
+      says := "the DSCP" },
+    { name := "Forwarding Policy", type := 41, need := .conditional, on := [.sxa, .sxb],
+      when := [[.holds policyWanted]], only := [[.holds policyWanted]],
+      says := "the identifier of a forwarding policy configured in the UP function" }]
+  -- Table 7.5.2.3-4: Redundant Transmission Forwarding Parameters
+  | .group 270 => [
+    { name := "Outer Header Creation", type := 84, need := .mandatory, on := [.n4],
+      says := "the F-TEID of the remote GTP-U peer for redundant transmission" },
+    { name := "Network Instance for Redundant Transmission", type := 22, need := .conditional, on := [.n4],
+      when := [[.holds "the redundant GTP-U tunnel uses another network instance than the primary one"]], only := [[.holds "the redundant GTP-U tunnel uses another network instance than the primary one"]],
+      says := "the network instance of the redundant tunnel" }]
+  -- Table 7.5.2.3-5: MBS Multicast Parameters
+  | .group 301 => [
+    { name := "Destination Interface", type := 42, need := .mandatory, on := [.n4mb],
+      says := "the interface to which the packet goes" },
+    { name := "Network Instance", type := 22, need := .optional, on := [.n4mb],
+      says := "the network instance to which the packet goes" },
+    { name := "Outer Header Creation", type := 84, need := .mandatory, on := [.n4mb],
+      says := "a GTP-U header with the low layer SSM and the C-TEID of the MBS session" },
+    { name := "Transport Level marking", type := 30, need := .conditional, on := [.n4mb],
+      when := [[.holds markingWanted]], only := [[.holds markingWanted]],
+      says := "the DSCP" },
+    { name := "Destination Interface Type", type := 160, need := .optional, on := [.n4mb], several := true,
+      when := [[.holds "functions of the UP function need the destination interface type"]], only := [[.holds "functions of the UP function need the destination interface type"]],
+      says := "a 3GPP interface type of the destination, one element for each" }]
+  -- Table 7.5.2.3-6: Add MBS Unicast Parameters
+  | .group 302 => [
+    { name := "Destination Interface", type := 42, need := .mandatory, on := [.n4mb],
+      says := "the interface to which the packet goes" },
+    { name := "MBS Unicast Parameters ID", type := 309, need := .mandatory, on := [.n4mb],
+      says := "the identifier of these unicast parameters" },
+    { name := "Network Instance", type := 22, need := .optional, on := [.n4mb],
+      says := "the network instance to which the packet goes" },
+    { name := "Outer Header Creation", type := 84, need := .mandatory, on := [.n4mb],
+      says := "one outer header, with the F-TEID of the remote GTP-U peer for a GTP-U/UDP/IP header" },
+    { name := "Transport Level marking", type := 30, need := .conditional, on := [.n4mb],
+      when := [[.holds markingWanted]], only := [[.holds markingWanted]],
+      says := "the DSCP" },
+    { name := "Destination Interface Type", type := 160, need := .optional, on := [.n4mb],
+      when := [[.holds "functions of the UP function need the destination interface type"]], only := [[.holds "functions of the UP function need the destination interface type"]],
+      says := "the 3GPP interface type of the destination" }]
+  -- Table 7.5.2.3-7: Header Handling Control Rule
+  | .group 361 => [
+    { name := "Header Handling Control Rule ID", type := 373, need := .mandatory, on := [.n4],
+      says := "this instance of the rule" },
+    { name := "Header Detection Reference", type := 364, need := .mandatory, on := [.n4],
+      says := "a configuration of the UPF that says how to detect the protocol or message whose headers are handled" },
+    { name := "Header Detection Support Information", type := 365, need := .optional, on := [.n4],
+      says := "dynamic information of the consumer, in a format of the operator" },
+    { name := "Header Handling Reporting Control Info", type := 362, need := .optional, on := [.n4], several := true,
+      says := "how the UPF reports the handling of headers to one receiver, one element for each" },
+    { name := "Header Handling Control information", type := 363, need := .mandatory, on := [.n4], several := true,
+      says := "a header handling action, one element for each" }]
+  -- Table 7.5.2.3-8: Header Handling Reporting Control Info
+  | .group 362 => [
+    { name := "Reporting Endpoint ID", type := 366, need := .mandatory, on := [.n4],
+      says := "an identifier of this reporting control, unique in the rule" },
+    { name := "Minimum Wait Time", type := 246, need := .conditional, on := [.n4],
+      when := [[.holds "the minimum wait time between two reports is available"]], only := [[.holds "the minimum wait time between two reports is available"]],
+      says := "the least time between two reports of header handling events" },
+    { name := "Reporting Suggestion Info", type := 335, need := .recommended, on := [.n4],
+      when := [[.holds "the event report is delay tolerant"]],
+      says := "how long the report may be delayed" },
+    { name := "Reporting Suggestion Info", type := 335, need := .optional, on := [.n4],
+      says := "how long the report may be delayed" },
+    { name := "Event Notification URI", type := 296, need := .mandatory, on := [.n4],
+      says := "the URI to which the UPF sends its event notifications" },
+    { name := "Notification Binding Indication", type := 402, need := .conditional, on := [.n4],
+      when := [[.holds "the binding indication of the notification URI is available"]], only := [[.holds "the binding indication of the notification URI is available"]],
+      says := "the binding indication of the notification URI" },
+    { name := "Notification Correlation ID", type := 297, need := .mandatory, on := [.n4],
+      says := "the correlation ID that the UPF puts in its event notifications" },
+    { name := "Header Handling Reporting Indication", type := 380, need := .conditional, on := [.n4],
+      when := [[.someBitSet 380]], only := [[.someBitSet 380]],
+      says := "the flags of the reporting, at least one of them at 1" }]
+  -- Table 7.5.2.3-9: Header Handling Control information
+  | .group 363 => [
+    { name := "Header Handling Control ID", type := 372, need := .mandatory, on := [.n4],
+      says := "this instance of the information" },
+    { name := "Header Handling Control Reference", type := 367, need := .conditional, on := [.n4],
+      when := [[.holds "a header handling action configured in the UPF applies"]], only := [[.holds "a header handling action configured in the UPF applies"]],
+      says := "a header handling action configured in the UPF" },
+    { name := "Header Handling Action", type := 368, need := .conditional, on := [.n4],
+      when := [[.without 367]],
+      says := "the action on a header field" },
+    { name := "Header Handling Action", type := 368, need := .optional, on := [.n4],
+      says := "the action on a header field" },
+    { name := "Header Information", type := 369, need := .conditional, on := [.n4],
+      when := [[.without 367]],
+      says := "a configuration of the UPF that says how to find or build the header field" },
+    { name := "Header Information", type := 369, need := .optional, on := [.n4],
+      says := "a configuration of the UPF that says how to find or build the header field" },
+    { name := "Header Value", type := 370, need := .conditional, on := [.n4],
+      when := [[.without 367]],
+      says := "the value of the header field" },
+    { name := "Header Value", type := 370, need := .optional, on := [.n4],
+      says := "the value of the header field" },
+    { name := "Header Handling Condition", type := 371, need := .conditional, on := [.n4],
+      when := [[.without 367]],
+      says := "when the action applies" },
+    { name := "Header Handling Condition", type := 371, need := .optional, on := [.n4],
+      says := "when the action applies" },
+    { name := "Header Handling Reporting", type := 366, need := .conditional, on := [.n4], several := true,
+      when := [[.holds "the handling of headers is to be reported"]], only := [[.holds "the handling of headers is to be reported"]],
+      says := "a reporting endpoint to which notifications go, one element for each" }]
+  -- Table 7.5.2.3-10: Extended Transport Level Marking
+  | .group 383 => [
+    { name := "Transport Level Marking", type := 30, need := .mandatory, on := [.n4],
+      says := "the DSCP to set in the outer IP header" },
+    { name := "Associated PDU Set Importance values", type := 384, need := .mandatory, on := [.n4],
+      says := "one or more PDU set importance values" }]
+  | _ => []
+
+end FiveG.Pfcp

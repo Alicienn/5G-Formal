@@ -106,7 +106,7 @@ def urrOptions : PfcpStep → List (OptionTaken UrrOption) := optionsTaken 6 Urr
 
 /-- A URR may have: by volume, a threshold, a quota, a Dropped DL Traffic Threshold, the measurement before QoS enforcement, and, with the MNOP feature, the number of packets; by time, a threshold, a quota, the immediate start, an Inactivity Detection Time, and for EPC a Time Quota Mechanism and the trigger Envelope Closure; by events, a threshold and a quota; for all, a Quota Holding Time, a Measurement Period, a User Plane Inactivity Timer, the flags for reduced application detection and for an inactive measurement, and, with VTIME, a Quota Validity Time; a Monitoring Time, with it Additional Monitoring Times and subsequent thresholds and quotas for its methods; with a quota, the FAR ID for Quota Action if QUOAC is supported and exempted Application IDs and SDF Filters if QUASF is; with NSPOC, the flags SSPOC, ASPOC, and CIAM where ASPOC is set; with NORP, a Number of Reports. -/
 abbrev urrMayHave : Rule (OptionTaken UrrOption) where
-  sources := [⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.30"⟩]
+  sources := [⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.30"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -119,7 +119,7 @@ def urrMayHave.watch : Watch urrMayHave where read := observe urrOptions
 
 /-- A URR has a threshold or a quota of volume, time or events only if it measures by this method, and other parameters of one method only with it; what needs a feature only if the UP function supports it: the number of packets (MNOP); the Quota Validity Time (VTIME); the FAR ID for Quota Action (QUOAC) and the exemptions from it (QUASF), these two also only with a quota; the flags for the pause of charging (NSPOC), CIAM only with ASPOC; the Number of Reports (NORP). It has subsequent limits and Additional Monitoring Times only with a Monitoring Time, a Time Quota Mechanism and the trigger Envelope Closure only for EPC. -/
 abbrev urrOptionsNeedTheirCondition : Rule (OptionTaken UrrOption) where
-  sources := [⟨"29.244", "5.2.2.2.1"⟩]
+  sources := [⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.taken = true ∧ x.option ≠ .droppedThreshold
@@ -255,7 +255,7 @@ def requestOptions (options : List RequestOption) (s : PfcpStep) : List (Request
 
 /-- When the NSPOC feature is supported, the CP function may set the flag SUMPC in a PFCP Session Establishment or Modification Request to stop the measurement for all the URRs with ASPOC, and RUMUC in a Modification Request to resume it. -/
 abbrev chargingMayBePaused : Rule (RequestOptionTaken [.stopsForPause, .resumesAfterPause]) where
-  sources := [⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.30"⟩]
+  sources := [⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.30"⟩, ⟨"29.244", "7.5.2.1"⟩, ⟨"29.244", "7.5.4.1"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.session.up.any (upHas · .pauseOfCharging) = true ∧ (x.option = .resumesAfterPause → x.session.establishes = false)

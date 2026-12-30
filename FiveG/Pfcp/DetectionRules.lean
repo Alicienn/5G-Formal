@@ -366,7 +366,7 @@ def fitsInstance (header : Octets) (instance' : List Octets) : Bool :=
 
 /-- A packet matches a PDR if it matches every match field, of a different IE type, that the PDI has: a field that is not there matches any value; one with several instances is matched if one of them is; an instance is matched if the packet has the same value, or, with a mask, the same value in the bits set in the mask. -/
 abbrev packetMatchesEveryField : Rule PacketCompared where
-  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.13.1"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.13.1"⟩, ⟨"29.244", "7.5.2.2"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies _ := True

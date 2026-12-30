@@ -12,7 +12,7 @@ def GoalSeen.mbsActionsFit {goals : List RuleGoal} (x : GoalSeen goals) : Bool :
 
 /-- For a new MBS session, the MB-SMF sends a PFCP Session Establishment Request whose MBS Session N4mb Control Information has the MBS Session Identifier; the Area Session ID for a location dependent service; JMBSSM when multicast transport is used over N6mb; and PLLSSM when it is used over N3mb or N19mb, but not in the restoration after a restart of the MB-UPF. -/
 abbrev mbsSessionIsIdentified : Rule (GoalSeen [.mbsDelivery]) where
-  sources := [⟨"29.244", "5.34.2.1A"⟩, ⟨"29.244", "5.34.2.2"⟩]
+  sources := [⟨"29.244", "5.34.2.1A"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "7.5.2.1"⟩]
   strength := .must
   actors := ["MB-SMF", "CP function"]
   applies _ := True
@@ -38,7 +38,7 @@ def mbsDataHasItsEntry.watch : Watch mbsDataHasItsEntry where read := observe (g
 
 /-- Each of these PDRs has a QER with the QFI of the MBS QoS flow and with IQFISN, so that the MB-UPF inserts the QFI and the DL MBS QFI Sequence Number. -/
 abbrev mbsFlowIsMarked : Rule (GoalSeen [.mbsDelivery]) where
-  sources := [⟨"29.244", "5.34.2.2"⟩]
+  sources := [⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "7.5.2.5"⟩]
   strength := .must
   actors := ["MB-SMF", "CP function"]
   applies _ := True
@@ -64,7 +64,7 @@ def mbsDataIsForwarded.watch : Watch mbsDataIsForwarded where read := observe (g
 
 /-- With multicast transport, the MB-SMF may set JMBSSM and PLLSSM in the MBS Session N4mb Control Information, and FSSM in a FAR; with unicast transport towards known tunnels, it may set MBSU in a FAR. The FAR may come at the establishment or in a modification of the PFCP session. -/
 abbrev mbsFlagsMayBeSet : Rule (GoalSeen [.mbsDelivery, .mbsForwarding]) where
-  sources := [⟨"29.244", "5.34.2.1A"⟩]
+  sources := [⟨"29.244", "5.34.2.1A"⟩, ⟨"29.244", "7.5.2.1"⟩]
   strength := .may
   actors := ["MB-SMF", "CP function"]
   applies x := x.wishes 1 = true ∨ x.wishes 2 = true ∨ x.wishes 3 = true
@@ -163,7 +163,7 @@ def mbsDeactivationStopsForwarding.watch : Watch mbsDeactivationStopsForwarding 
 
 /-- At the deactivation, an MB-SMF that stores the tunnels may have the MB-UPF delete them all, with DETEID. -/
 abbrev mbsTunnelsMayBeDeleted : Rule (GoalSeen [.mbsTunnelsDropped]) where
-  sources := [⟨"29.244", "5.34.2.4"⟩]
+  sources := [⟨"29.244", "5.34.2.4"⟩, ⟨"29.244", "7.5.4.1"⟩]
   strength := .may
   actors := ["MB-SMF", "CP function"]
   applies _ := True

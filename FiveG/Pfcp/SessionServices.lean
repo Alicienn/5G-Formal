@@ -95,7 +95,7 @@ def ueShouldBeToldOfReliableData.watch : Watch ueShouldBeToldOfReliableData wher
 def pauseMayBeNotifiedCases : List (ServiceDeed × List (List ServiceCircumstance)) := [(.asksToSendThePause, [[.bothPause, .peersPause, .droppedThresholdGiven]]), (.asksToObeyThePause, [[.bothPause, .chargingUrr]])]
 /-- With NSPOC supported by both functions, the SGW-C or I/V-SMF may set SSPOC in a URR with a Dropped DL Traffic Threshold, if its peer CP and UP functions are known to support NSPOC too; and the PGW-C or H-SMF may set ASPOC in a URR for charging. -/
 abbrev pauseMayBeNotified : Rule (Service [.asksToSendThePause, .asksToObeyThePause]) where
-  sources := [⟨"29.244", "5.30"⟩]
+  sources := [⟨"29.244", "5.30"⟩, ⟨"29.244", "7.5.2.4"⟩, ⟨"29.244", "7.5.4.4"⟩]
   strength := .may
   actors := ["CP function", "SMF", "SGW-C", "PGW-C"]
   applies x := x.calledFor pauseMayBeNotifiedCases = true

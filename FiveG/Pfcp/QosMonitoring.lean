@@ -129,7 +129,7 @@ def monitoringIsAskedInAnSrr.watch : Watch monitoringIsAskedInAnSrr where read :
 
 /-- When the reports go to another NF than the SMF, the Direct Reporting Information of the SRR has the notification URI of this NF and, if it is available, the Notification Correlation ID; it has DUPL when, and only when, the SMF is to have the reports too. -/
 abbrev directReportsNameTheirConsumer : Rule (GoalSeen [.directlyReported, .correlatedReports]) where
-  sources := [⟨"29.244", "5.33.5"⟩, ⟨"29.244", "5.39.2"⟩, ⟨"29.244", "5.39.3.5"⟩]
+  sources := [⟨"29.244", "5.33.5"⟩, ⟨"29.244", "5.39.2"⟩, ⟨"29.244", "5.39.3.5"⟩, ⟨"29.244", "7.5.2.9"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True

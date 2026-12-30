@@ -26,7 +26,6 @@ def says_recommended : Agree elementsSayWhatTheTableWants recommendedElementsPre
 def outside_optional : Agree noElementOutsideItsCondition optionalElementsPresent := ⟨poolsTold, by decide +kernel⟩
 def outside_several : Agree noElementOutsideItsCondition severalElementsAllowed := ⟨poolsTold, by decide +kernel⟩
 def optional_several : Agree optionalElementsPresent severalElementsAllowed := ⟨poolsTold, by decide +kernel⟩
-
 /-- A row has one presence requirement. -/
 theorem one_need {x : RowUse} {a b : Need} {P Q : ElementRow → Prop} (h : ∃ r ∈ x.row, r.need = a ∧ P r) (k : ∃ r ∈ x.row, r.need = b ∧ Q r) (ab : a ≠ b) : False := by
   obtain ⟨r, hr, e, _⟩ := h; obtain ⟨s, hs, f, _⟩ := k
@@ -38,9 +37,23 @@ theorem mandatory_optional : Apart mandatoryElementsPresent optionalElementsPres
 theorem mandatory_recommended : Apart mandatoryElementsPresent recommendedElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
 theorem optional_recommended : Apart optionalElementsPresent recommendedElementsPresent := ⟨fun _ h k => one_need h.2 k.2 (by decide)⟩
 
+/-- No mandatory element has a condition, and no recommended one may be there several times. -/
+def plainRow (r : ElementRow) : Bool := (r.need != .mandatory || r.only.isEmpty) && (r.need != .recommended || !r.several)
+theorem plain_node (c : Container) : c.nodeRows.all plainRow = true := by unfold Container.nodeRows; split <;> decide
+theorem plain_establishment (c : Container) : c.establishmentRows.all plainRow = true := by unfold Container.establishmentRows; split <;> decide
+theorem plain_detection (c : Container) : c.detectionRows.all plainRow = true := by unfold Container.detectionRows; split <;> decide
+theorem plain_forwarding (c : Container) : c.forwardingRows.all plainRow = true := by unfold Container.forwardingRows; split <;> decide
+theorem plain_rule (c : Container) : c.ruleRows.all plainRow = true := by unfold Container.ruleRows; split <;> decide
+theorem plain_established (c : Container) : c.establishedRows.all plainRow = true := by unfold Container.establishedRows; split <;> decide
+theorem plain_modification (c : Container) : c.modificationRows.all plainRow = true := by unfold Container.modificationRows; split <;> decide
+theorem plain_update (c : Container) : c.updateRows.all plainRow = true := by unfold Container.updateRows; split <;> decide
+theorem plain_report (c : Container) : c.reportRows.all plainRow = true := by unfold Container.reportRows; split <;> decide
 /-- In the tables, no mandatory element has a condition, and no recommended one may be there several times. -/
 theorem plain_rows (c : Container) : c.rows.all (fun r => (r.need != .mandatory || r.only.isEmpty) && (r.need != .recommended || !r.several)) = true := by
-  unfold Container.rows; split <;> decide
+  have h : c.rows.all plainRow = true := by
+    unfold Container.rows
+    simp only [List.all_append, plain_node, plain_establishment, plain_detection, plain_forwarding, plain_rule, plain_established, plain_modification, plain_update, plain_report, Bool.and_self]
+  exact h
 theorem row_mem {x : RowUse} {r : ElementRow} (h : r ∈ x.row) : r ∈ x.container.rows := List.mem_of_getElem? h
 theorem mandatory_outside : Apart mandatoryElementsPresent noElementOutsideItsCondition := ⟨fun x h k => by
   obtain ⟨_, r, hr, e, _⟩ := h; obtain ⟨s, hs, o, _⟩ := k
