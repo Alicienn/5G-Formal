@@ -317,9 +317,14 @@ def hyphenated : Nat → Abnf → Abnf
   | n + 1, a => a ++ "-" ++ hyphenated n a
 def anything : Abnf := .run 1 none fun _ => true
 def someDigits (least most : Nat) : Abnf := .run least (some most) Char.isDigit
-/-- A SUCI after "suci-": an IMSI or another SUPI, a routing indicator, a protection scheme, a home network public key and the output of the scheme. -/
-def suciFormat : Abnf := (("0-" ++ someDigits 3 3 ++ "-" ++ someDigits 2 3) / (exactly 1 (fun c => '1' ≤ c && c ≤ '7') ++ "-" ++ some1 fun c => c != '-') / (exactly 1 (fun c => '1' ≤ c && c ≤ '7') ++ "-" ++ anything)) ++ "-" ++ someDigits 1 4 ++ "-"
-  ++ (("0-0-" ++ .run 0 none fun _ => true) / (exactly 1 (fun c => isHex c && c != '0') ++ "-" ++ (exactly 1 (fun c => c.isDigit && c != '0') ++ someDigits 0 2) ++ "-" ++ some1 isHex))
+/-- One character or more, whatever they are; unlike `anything`, it can leave some of them to what follows. -/
+def anyChars : Abnf := exactly 1 (fun _ => true) ++ .star (exactly 1 fun _ => true)
+/-- A number from 1 to 255, written without leading zero. -/
+def keyIdentifier : Abnf := exactly 1 (fun c => c.isDigit && c != '0') / (exactly 1 (fun c => c.isDigit && c != '0') ++ someDigits 1 1) / ("1" ++ someDigits 2 2)
+  / ("2" ++ exactly 1 (fun c => '0' ≤ c && c ≤ '4') ++ someDigits 1 1) / ("25" ++ exactly 1 (fun c => '0' ≤ c && c ≤ '5'))
+/-- A SUCI after "suci-": an IMSI or another SUPI, a routing indicator, a protection scheme, a home network public key identifier from 1 to 255 and the output of the scheme. -/
+def suciFormat : Abnf := (("0-" ++ someDigits 3 3 ++ "-" ++ someDigits 2 3) / (exactly 1 (fun c => '1' ≤ c && c ≤ '7') ++ "-" ++ anyChars)) ++ "-" ++ someDigits 1 4 ++ "-"
+  ++ (("0-0-" ++ .run 0 none fun _ => true) / (exactly 1 (fun c => isHex c && c != '0') ++ "-" ++ keyIdentifier ++ "-" ++ some1 isHex))
 /-- `sip:user@domain`. -/
 def sipIdentity : Abnf :=
   let label := exactly 1 (fun c => isLetter c || c.isDigit) ++ some1 (fun c => isLetter c || c.isDigit || c == '-') ++ "."

@@ -165,7 +165,7 @@ def connectionScenario : List Event :=
   let peer := "udm1.example.com:443"
   let post := { aPost with headers := ("host", "udm1.example.com") :: ("content-type", "application/json") :: usual anAmf "" ++ [("3gpp-sbi-request-info", "idempotency-key=k1"), ("if-match", "\"1\"")] }
   [say 1 0 "AMF" itsAmf, say 2 0 "UDM" itsUdm, say 3 0 "SCP" (SbiAct.configured anScp)]
-  ++ story 11 "AMF" ([.can (.connectionsToPeer 2) true, .can .serverPush true, .connects 1 peer "2", .connects 2 peer "2", .streamsExhausted 1, .connects 3 peer "2", .pushDisabled 3, .sendsPing 3, .receivesPing 2, .acknowledgesPing 2, .goesAway 1 0, .closes 1 0, .limitsRetries (some 3), .serversOverloaded true, .ranks 0 5] : List SbiAct)
+  ++ story 11 "AMF" ([.can (.connectionsToPeer 2) true, .can .serverPush true, .connects 1 peer "2", .connects 2 peer "2", .streamsExhausted 1, .connects 3 peer "2", .pushDisabled 3, .sendsPing 3, .receivesPing 2, .acknowledgesPing 2, .shutsDownGracefully 1 0, .closes 1 0, .limitsRetries (some 3), .serversOverloaded true, .ranks 0 5] : List SbiAct)
   ++ story 31 "UDM" ([.connects 1 "amf1.example.com:443" "2", .pushes 1, .connectionFails 1 true] : List SbiAct)
   ++ [say 41 60000018 "AMF" (SbiAct.sendsPing 3),
    asks 51 60000051 "AMF" "UDM" 1 post [.communication .direct], say 52 60000052 "AMF" (SbiAct.notProcessed 1),

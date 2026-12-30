@@ -140,11 +140,11 @@ abbrev failureIsHandledAsAnError : Rule OccasionTaken where
   broken_ok := by decide +kernel
 def failureIsHandledAsAnError.watch : Watch failureIsHandledAsAnError where read := inActs fun _ a => match a with | .connectionFails _ b => [⟨b⟩] | _ => []
 
-/-- When the end of a connection is judged. `exhausted`: it has no stream identifier left; the number is that of the other connections to this peer that have some. `goesAway`: it is shut down gracefully; the number is the error code of the GOAWAY frame. `closed`: it is closed after a GOAWAY frame; the number is that of the streams, not above its Last-Stream-Id, that are not completed.
+/-- When the end of a connection is judged. `exhausted`: it has no stream identifier left; the number is that of the other connections to this peer that have some. `shutsDownGracefully`: it is shut down gracefully; the number is the error code of the GOAWAY frame. `closed`: it is closed after a GOAWAY frame; the number is that of the streams, not above its Last-Stream-Id, that are not completed.
 From: 29.500 5.2.6 -/
 inductive ConnectionEnd where
   | exhausted
-  | goesAway
+  | shutsDownGracefully
   | closed
 deriving DecidableEq
 /-- The end of a connection, with the number that this moment has.
@@ -171,13 +171,13 @@ abbrev shutdownIsWithoutError : Rule ConnectionCount where
   sources := [⟨"29.500", "5.2.6"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.moment = .goesAway
+  applies x := x.moment = .shutsDownGracefully
   demands x := x.count = 0
-  respected := ⟨.goesAway, 0⟩
-  broken := ⟨.goesAway, 2⟩
+  respected := ⟨.shutsDownGracefully, 0⟩
+  broken := ⟨.shutsDownGracefully, 2⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def shutdownIsWithoutError.watch : Watch shutdownIsWithoutError where read := inActs fun _ a => match a with | .goesAway _ n => [⟨.goesAway, n⟩] | _ => []
+def shutdownIsWithoutError.watch : Watch shutdownIsWithoutError where read := inActs fun _ a => match a with | .shutsDownGracefully _ n => [⟨.shutsDownGracefully, n⟩] | _ => []
 
 /-- After a GOAWAY frame, its sender and its receiver leave the connection open until all the streams in progress that are not above its Last-Stream-Id are completed. -/
 abbrev streamsInProgressAreFinished : Rule ConnectionCount where
