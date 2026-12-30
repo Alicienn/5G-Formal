@@ -210,8 +210,8 @@ def catalogue(root, rows, clauses=None):
     return out
 
 
-def evidence(root=ROOT, clauses=None, objs=None, coh=None):
-    """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing. `objs` receives the catalogue."""
+def evidence(root=ROOT, clauses=None, objs=None, coh=None, judged=True):
+    """{rule: {...}}; `clauses(ts)` gives the clauses that exist, to refuse a citation of nothing. `objs` receives the catalogue. `judged=False` leaves the captures out: a reader does not see them."""
     objs = {} if objs is None else objs; extra = []
     lint(root); warned(run(root, "lake", "build")); mods = [module(root, p) for p in library(root)]; caps = captures(root)
     if not mods:
@@ -234,7 +234,7 @@ def evidence(root=ROOT, clauses=None, objs=None, coh=None):
         out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": hashlib.sha256((frame + meaning(text)).encode()).hexdigest()[:20], "proved": set(f["axioms"]) <= AXIOMS,
                           "unobservable": f["unobservable"], "watched": f["watched"], "captures": {}, "own": own, "base": [r[1:] for r in f["ranges"] if not r[0]]}
     if coh is not None: extra.append((rows, mods, caps))
-    for r, v in judge(root, mods, [r for r, e in out.items() if e["watched"] and e["proved"]], caps).items(): out[r]["captures"] = v
+    for r, v in ({} if not judged else judge(root, mods, [r for r, e in out.items() if e["watched"] and e["proved"]], caps)).items(): out[r]["captures"] = v
     if extra: import coherence; coh.update(coherence.compute(root, out, *extra[0]))
     return out
 

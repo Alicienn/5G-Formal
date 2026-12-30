@@ -110,7 +110,7 @@ def packet(ts, cids, why=None, ev=None):
     if not status.has_text(): raise verify.Fail("a reader needs the text of the specifications: see `Rebuild everything` in README.md")
     cids = [cids] if isinstance(cids, str) else list(dict.fromkeys(cids)); t = status.tree(ts)
     if lost := [c for c in cids if c not in t]: raise verify.Fail(f"no clause {', '.join(lost)} in {ts}")
-    ev = verify.evidence(clauses=status.tree) if ev is None else ev; by = status.rules_of(ev).get(ts, {}); pid = secrets.token_hex(4)
+    ev = verify.evidence(clauses=status.tree, judged=False) if ev is None else ev; by = status.rules_of(ev).get(ts, {}); pid = secrets.token_hex(4)
     if why and len(cids) > 1: raise verify.Fail("--out takes one clause at a time")
     for c in cids:
         if bool(why) == bool(by.get(c)): raise verify.Fail(f"{c} has rules: --out does not apply" if why else f"no rule cites {c}")
