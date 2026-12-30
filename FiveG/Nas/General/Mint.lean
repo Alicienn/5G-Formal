@@ -152,21 +152,21 @@ abbrev mayPinShare : Rule (Step pegcSetsUpPin) where
   broken_ok := by decide +kernel
 def mayPinShare.watch : Watch mayPinShare where read := fun es => onlyAbout (mayPinShareCases.flatMap (·.2.2)) (ueSteps pegcSetsUpPin .whole es)
 
-def mayGiveDelayBudgetCases : List StepCase :=
+def mayGivePegcDelayBudgetCases : List StepCase :=
   [([], [], [givesDelayBudget])]
 
 /-- Such a UE may give the non-3GPP delay budget of QoS flows of the PIN sessions. -/
-abbrev mayGiveDelayBudget : Rule (Step pegcGivesDelay) where
+abbrev mayGivePegcDelayBudget : Rule (Step pegcGivesDelay) where
   sources := [⟨"24.501", "4.26"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := x.inCase mayGiveDelayBudgetCases
+  applies x := x.inCase mayGivePegcDelayBudgetCases
   demands x := x.done = true
   respected := { facts := [], deed := givesDelayBudget, done := true }
   broken := { facts := [], deed := givesDelayBudget, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def mayGiveDelayBudget.watch : Watch mayGiveDelayBudget where read := fun es => onlyAbout (mayGiveDelayBudgetCases.flatMap (·.2.2)) (ueSteps pegcGivesDelay .whole es)
+def mayGivePegcDelayBudget.watch : Watch mayGivePegcDelayBudget where read := fun es => onlyAbout (mayGivePegcDelayBudgetCases.flatMap (·.2.2)) (ueSteps pegcGivesDelay .whole es)
 
 def authorizesMbsrCases : List StepCase :=
   [([], [], [authorizesMbsrBySubscription])]

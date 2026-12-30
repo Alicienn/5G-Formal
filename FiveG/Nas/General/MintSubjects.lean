@@ -39,7 +39,7 @@ def genMint1Scenario : List Event :=
 
 def genMint1Subject : Subject where
   title := "MUSIM, PIN, MBSR, MWAB, indirect network sharing and non-3GPP device identifiers, part 2"
-  members := [⟨mayPinShare.watch⟩, ⟨mayGiveDelayBudget.watch⟩, ⟨authorizesMbsr.watch⟩, ⟨mayTellMbsr.watch⟩, ⟨mwabSessions.watch⟩, ⟨hostingMapsSlices.watch⟩, ⟨hostingSmfSlice.watch⟩, ⟨bindsDeviceIdentifier.watch⟩]
+  members := [⟨mayPinShare.watch⟩, ⟨mayGivePegcDelayBudget.watch⟩, ⟨authorizesMbsr.watch⟩, ⟨mayTellMbsr.watch⟩, ⟨mwabSessions.watch⟩, ⟨hostingMapsSlices.watch⟩, ⟨hostingSmfSlice.watch⟩, ⟨bindsDeviceIdentifier.watch⟩]
   scenario := genMint1Scenario
   together := Or.inr (by decide +kernel)
 
