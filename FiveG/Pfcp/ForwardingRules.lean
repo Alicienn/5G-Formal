@@ -73,14 +73,23 @@ def FarOption.isOpen (o : FarOption) (g : RuleGiven) : Bool := match o with
   | .headerHandling => g.supports .headerHandling
   | .linkedEndpoint => g.supports .pdiOptimization
   | _ => true
+/-- The other actions with which an action may be asked for: NOCP and BDPN with BUFF, DFRT and EDRT with FORW, DDPN with DROP or BUFF, DUPL with DROP, FORW, BUFF or NOCP. -/
+def FarOption.fits (o : FarOption) (g : RuleGiven) : Bool :=
+  let flag (b : Nat) := (g.sent.first 44).any (bitOf · 1 b)
+  match o with
+  | .notifyFirst | .notifyBuffered => flag 3
+  | .redundantCopies | .noRedundantCopies => flag 2
+  | .notifyDiscarded => flag 1 || flag 3
+  | .duplicate => flag 1 || flag 2 || flag 3 || flag 4
+  | _ => true
 def farOptions : PfcpStep → List (OptionTaken FarOption) := optionsTaken 3 FarOption.all FarOption.taken
 
-/-- With the flags of the Apply Action, the CP function may ask the UP function to drop, forward or buffer packets, to forward MBS session data by multicast or unicast transport, to notify it about the first downlink packet buffered, or, if DDDS is supported, about the first one discarded or buffered for each service data flow, to duplicate packets, to accept or deny requests to join an IP multicast group, to duplicate packets for redundant transmission and to eliminate such duplicates. The FAR may name a BAR; it may have header enrichment information if the UP function supports HEEU, Header Handling Control Rules if it supports USHPH, and a Linked Traffic Endpoint ID if it supports the PDI Optimization. -/
+/-- With the flags of the Apply Action, the CP function may ask the UP function to drop, forward or buffer packets, to forward MBS session data by multicast or unicast transport, to notify it about the first downlink packet buffered, or, if DDDS is supported, about the first one discarded or buffered for each service data flow, to duplicate packets, to accept or deny requests to join an IP multicast group, to duplicate packets for redundant transmission and to eliminate such duplicates. It may ask for a notification of the first packet buffered only when it asks to buffer, for redundant transmission or elimination only when it asks to forward, for a notification of the first packet discarded with dropping or buffering, and for duplication with dropping, forwarding, buffering or a notification. The FAR may name a BAR; it may have header enrichment information if the UP function supports HEEU, Header Handling Control Rules if it supports USHPH, and a Linked Traffic Endpoint ID if it supports the PDI Optimization. -/
 abbrev farMayAsk : Rule (OptionTaken FarOption) where
   sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "5.41.1"⟩, ⟨"29.244", "8.2.26"⟩, ⟨"23.501", "5.8.2.19.2"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
-  applies x := x.option.isOpen x.given = true
+  applies x := x.option.isOpen x.given = true ∧ x.option.fits x.given = true
   demands x := x.taken = true
   respected := ⟨.buffer, true, { sent := [(44, [4, 0])], rule := [(44, [4, 0])] }⟩
   broken := ⟨.notifyFirst, false, { sent := [(44, [4, 0])], rule := [(44, [4, 0])] }⟩

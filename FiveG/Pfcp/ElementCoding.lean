@@ -237,8 +237,7 @@ def ieMayRows : List IeValueRow := [
   { clause := "8.2.26", type := 44, holds := .and (.set "DDPN") (someOf ["DROP", "BUFF"]) },
   -- a metric from 0 to 100
   { clause := "8.2.34", type := 53, holds := .atMost "Metric" 100 },
-  -- GTP-U over IPv4 and over IPv6 at once; C-TAG, S-TAG or both
-  { clause := "8.2.56", type := 84, holds := .and (.set "5/1") (.set "5/2") },
+  -- C-TAG, S-TAG or both
   { clause := "8.2.56", type := 84, holds := .or (.set "5/7") (.set "5/8") }]
 
 /-- What the text demands of the values of the elements of 8.2.76 to 8.2.282. -/
@@ -374,8 +373,7 @@ def ieMayRowsNext : List IeValueRow := [
   { clause := "8.2.270", type := 387, holds := .and (.set "V4") (.set "V6") },
   -- a range of multicast addresses
   { clause := "8.2.137", type := 191, holds := .and (.set "R") (someOf ["V4", "V6"]) },
-  -- a weight and a loss rate as percentages
-  { clause := "8.2.126", type := 173, holds := .atMost "Weight Value" 100 },
+  -- a loss rate as a percentage
   { clause := "8.2.196", type := 288, given := .set "PLR", holds := .atMost "Packet Loss Rate value" 100 },
   -- No Standby
   { clause := "8.2.127", type := 174, holds := .is "Priority Value" 2 }]
@@ -414,11 +412,11 @@ abbrev valuesShouldBeAsAdvised : Rule (IeChecked .should) where
 def valuesShouldBeAsAdvised.watch : Watch valuesShouldBeAsAdvised where read := observe (checkedBy .should ieShouldRows)
 
 /-- A sender may write a Network Instance in labels; set both V4 and V6 in an F-TEID or an F-SEID; give an SDF Filter a mask for the DSCP, the ECN bits or both; set several flags where the text allows it;
-redirect to a port with a UP function that announced it; combine FSSM with MBSU, DUPL with DROP, FORW, BUFF or NOCP, EDRT with FORW, DDPN with DROP or BUFF; send a metric from 0 to 100;
-ask for GTP-U over IPv4 and IPv6 at once, and for a C-TAG, an S-TAG or both. -/
+redirect to a port with a UP function that announced it; combine FSSM with MBSU, DUPL with DROP, FORW, BUFF or NOCP, EDRT with FORW, DDPN with DROP or BUFF; send a metric from 0 to 100; ask for a C-TAG, an S-TAG or both.
+GTP-U over IPv4 and IPv6 at once has its own condition, in `bothGtpuFamiliesMayBeAsked`; the range of a weight is a duty, in `furtherValuesAreAsTheTextWants`. -/
 abbrev valuesMayBeSo : Rule (IeChecked .may) where
   sources := [⟨"29.244", "8.2.4"⟩, ⟨"29.244", "8.2.3"⟩, ⟨"29.244", "8.2.37"⟩, ⟨"29.244", "8.2.5"⟩, ⟨"29.244", "8.2.13"⟩, ⟨"29.244", "8.2.16"⟩, ⟨"29.244", "8.2.19"⟩, ⟨"29.244", "8.2.21"⟩, ⟨"29.244", "8.2.40"⟩, ⟨"29.244", "8.2.41"⟩, ⟨"29.244", "8.2.44"⟩, ⟨"29.244", "8.2.50"⟩, ⟨"29.244", "8.2.63"⟩, ⟨"29.244", "8.2.68"⟩, ⟨"29.244", "8.2.69"⟩, ⟨"29.244", "8.2.20"⟩, ⟨"29.244", "8.2.26"⟩, ⟨"29.244", "8.2.34"⟩, ⟨"29.244", "8.2.56"⟩,
-    ⟨"29.244", "8.2.86"⟩, ⟨"29.244", "8.2.94"⟩, ⟨"29.244", "8.2.95"⟩, ⟨"29.244", "8.2.101"⟩, ⟨"29.244", "8.2.126"⟩, ⟨"29.244", "8.2.127"⟩, ⟨"29.244", "8.2.129"⟩, ⟨"29.244", "8.2.135"⟩, ⟨"29.244", "8.2.137"⟩, ⟨"29.244", "8.2.145"⟩, ⟨"29.244", "8.2.167"⟩, ⟨"29.244", "8.2.168"⟩, ⟨"29.244", "8.2.169"⟩, ⟨"29.244", "8.2.171"⟩, ⟨"29.244", "8.2.177"⟩, ⟨"29.244", "8.2.196"⟩, ⟨"29.244", "8.2.199"⟩, ⟨"29.244", "8.2.225"⟩, ⟨"29.244", "8.2.240"⟩, ⟨"29.244", "8.2.246"⟩, ⟨"29.244", "8.2.250"⟩, ⟨"29.244", "8.2.262"⟩, ⟨"29.244", "8.2.268"⟩, ⟨"29.244", "8.2.270"⟩]
+    ⟨"29.244", "8.2.86"⟩, ⟨"29.244", "8.2.94"⟩, ⟨"29.244", "8.2.95"⟩, ⟨"29.244", "8.2.101"⟩, ⟨"29.244", "8.2.127"⟩, ⟨"29.244", "8.2.129"⟩, ⟨"29.244", "8.2.135"⟩, ⟨"29.244", "8.2.137"⟩, ⟨"29.244", "8.2.145"⟩, ⟨"29.244", "8.2.167"⟩, ⟨"29.244", "8.2.168"⟩, ⟨"29.244", "8.2.169"⟩, ⟨"29.244", "8.2.171"⟩, ⟨"29.244", "8.2.177"⟩, ⟨"29.244", "8.2.196"⟩, ⟨"29.244", "8.2.199"⟩, ⟨"29.244", "8.2.225"⟩, ⟨"29.244", "8.2.240"⟩, ⟨"29.244", "8.2.246"⟩, ⟨"29.244", "8.2.250"⟩, ⟨"29.244", "8.2.262"⟩, ⟨"29.244", "8.2.268"⟩, ⟨"29.244", "8.2.270"⟩]
   strength := .may
   actors := ["sender"]
   applies x := x.row ∈ allMayRows ∧ x.given = true

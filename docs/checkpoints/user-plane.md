@@ -272,3 +272,7 @@ The same day, two more readers took what was left of 29.244 clause 5, the proced
 | 5.22.4 to 5.43 | 86 | 84 | $5.47 |
 
 No rule was refused; three demands are missing (5.2.1, 5.28.1, 5.42). Two clauses that an earlier reader had lost by accepting a planted error, 5.2.1A.4 and 5.2.5.3, are now read.
+
+**Repair of the 43 clauses with remarks**, by one author on Opus 5.6, for **$9.00**: 40 clauses of 29.244 clause 8 and 23.501 5.8, and three of 29.244 clause 5. One new rule, `fieldsNeedTheirFlag`, answers the demand that came back under 18 clauses: no octets after the last field that a flag announces, unless the sender follows a later release. The general definitions stayed as they were, so 57 readings of a rule lapsed out of 2,889, each for a correction. One refusal was turned down (`dhcpv4TakesTheAddressOut`), and another reader must decide.
+
+Two captures contradict a new rule, `assignedFteidHasTheAddressesAsked` (8.2.3): the SMF asks for an IPv4 and an IPv6 address and the UPF gives IPv4 alone. The rule stays at the letter of the text, and problem 29.244/169 says why the text may mean something else.

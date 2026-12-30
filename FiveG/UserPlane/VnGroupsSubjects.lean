@@ -40,7 +40,7 @@ def vnGroupsCourse1 : List Event := [
   planeWrites 33 "smf" .n6InFar [.memberViaN6] [] [(.destinationInterface, [5])] true,
   planeWrites 34 "smf" .n6OutPdr [.memberOrDeviceViaN6] [(.reachedAddresses, [209])] [(.sourceInterface, [4]), (.destinationAddress, [209])] true,
   planeWrites 35 "smf" .n6OutFar [.memberOrDeviceViaN6] [] [(.destinationInterface, [1])] true,
-  planeWrites 36 "smf" .unknownPdr [.unknownDestinationRuleGiven] [(.otherPrecedences, [1223])] [(.sourceInterface, [4]), (.precedence, [223]), (.matchAllMark, [1])] true
+  planeWrites 36 "smf" .unknownPdr [.unknownDestinationRuleGiven] [(.otherPrecedences, [223])] [(.sourceInterface, [4]), (.precedence, [1223]), (.matchAllMark, [1])] true
 ]
 
 def vnGroupsSubject1 : Subject where

@@ -154,21 +154,6 @@ abbrev otherEventsGoEitherWay : Rule (Conduct PlaneDeed PlaneCase [.subscribesDi
 def otherEventsGoEitherWay.watch : Watch otherEventsGoEitherWay where read := planeConducts [.subscribesDirectly, .subscribesThroughSmf]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def endedSubscriptionsAreSilent.table : List (Line PlaneDeed PlaneCase) := [(.notifiesOfEndedSubscription, [.n4SessionReleased], [])]
-/-- After the release of the N4 session, the UPF sends no more event notifications for the subscriptions that ended with it, but the notification of their end and the data not yet sent. -/
-abbrev endedSubscriptionsAreSilent : Rule (Conduct PlaneDeed PlaneCase [.notifiesOfEndedSubscription]) where
-  sources := [⟨"23.501", "5.8.2.17"⟩]
-  strength := .must
-  actors := ["UPF"]
-  applies x := x.called endedSubscriptionsAreSilent.table = true
-  demands x := x.done = false
-  respected := ⟨.notifiesOfEndedSubscription, [.n4SessionReleased], false⟩
-  broken := ⟨.notifiesOfEndedSubscription, [.n4SessionReleased], true⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def endedSubscriptionsAreSilent.watch : Watch endedSubscriptionsAreSilent where read := planeConducts [.notifiesOfEndedSubscription]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def reportsMayBeJoined.table : List (Line PlaneDeed PlaneCase) := [(.joinsReports, [.severalReports, .concatenationAllowed], [.concatenationNotAllowed])]
 /-- The UPF may put several reports of one event to one endpoint in the same message when the Reporting suggestion information allows it. -/
 abbrev reportsMayBeJoined : Rule (Conduct PlaneDeed PlaneCase [.joinsReports]) where

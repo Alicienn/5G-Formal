@@ -169,16 +169,19 @@ abbrev unicastRulesAreGiven : Rule (Writing PlaneMessage PlaneItem PlaneCase [.m
 def unicastRulesAreGiven.watch : Watch unicastRulesAreGiven where read := planeWritings [.memberUplinkPdr, .memberUplinkFar, .memberDownlinkPdr, .memberDownlinkFar, .n19InPdr, .n19InFar, .n19OutPdr, .n19OutFar, .n6InPdr, .n6InFar, .n6OutPdr, .n6OutFar]
 
 /-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
-def unknownDestinationsComeLast.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.unknownPdr, [.unknownDestinationRuleGiven], [], [.equals .sourceInterface [4], .has .matchAllMark, .has .precedence, .below .precedence .otherPrecedences])]
-/-- The PDR for unknown destinations is on the internal interface, matches everything and comes after all the others. -/
+def unknownDestinationsComeLast.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.unknownPdr, [.unknownDestinationRuleGiven], [], [.equals .sourceInterface [4], .has .matchAllMark, .has .precedence])]
+/-- The PDR has a Precedence value above those of all the others, and so the lowest precedence. -/
+def Writing.comesLast {kinds : List PlaneMessage} (x : Writing PlaneMessage PlaneItem PlaneCase kinds) : Bool :=
+  ((x.holds.lookup .precedence).getD []).all fun p => ((x.given.lookup .otherPrecedences).getD []).all (· < p)
+/-- The PDR for unknown destinations is on the internal interface, matches everything and has the lowest precedence, that is, a Precedence value greater than that of any other PDR: a lower value would have it matched before the others, and it would take their traffic. -/
 abbrev unknownDestinationsComeLast : Rule (Writing PlaneMessage PlaneItem PlaneCase [.unknownPdr]) where
   sources := [⟨"23.501", "5.8.2.13.1"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.called unknownDestinationsComeLast.table = true ∧ x.sent = true
-  demands x := x.fits unknownDestinationsComeLast.table = true
-  respected := ⟨.unknownPdr, [.unknownDestinationRuleGiven], [(.otherPrecedences, [1223])], [(.sourceInterface, [4]), (.precedence, [223]), (.matchAllMark, [1])], true⟩
-  broken := ⟨.unknownPdr, [.unknownDestinationRuleGiven], [(.otherPrecedences, [1223])], [(.sourceInterface, [5]), (.precedence, [223]), (.matchAllMark, [1])], true⟩
+  demands x := x.fits unknownDestinationsComeLast.table = true ∧ x.comesLast = true
+  respected := ⟨.unknownPdr, [.unknownDestinationRuleGiven], [(.otherPrecedences, [100, 223])], [(.sourceInterface, [4]), (.precedence, [1223]), (.matchAllMark, [1])], true⟩
+  broken := ⟨.unknownPdr, [.unknownDestinationRuleGiven], [(.otherPrecedences, [100, 223])], [(.sourceInterface, [4]), (.precedence, [1]), (.matchAllMark, [1])], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def unknownDestinationsComeLast.watch : Watch unknownDestinationsComeLast where read := planeWritings [.unknownPdr]

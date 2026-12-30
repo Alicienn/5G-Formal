@@ -334,16 +334,16 @@ abbrev inactivityTimerStartsAgain : Rule (Conduct PlaneDeed PlaneCase [.restarts
 def inactivityTimerStartsAgain.watch : Watch inactivityTimerStartsAgain where read := planeConducts [.restartsInactivityTimer]
 
 /-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
-def farHasItsAttributes.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.forwardingAttributes, [.farForwards], [], [.has .interfaceOfFar, .has .headerCreationOfFar, .has .markingOfFar, .has .policyOfFar, .has .instanceOfFar, .has .endMarkerAttribute, .has .enrichmentContainer]), (.forwardingAttributes, [.farDuplicates], [], [.has .interfaceOfFar, .has .headerCreationOfFar, .has .markingOfFar, .has .policyOfFar])]
-/-- A FAR that forwards or duplicates has the attributes that the notes of its table require: the Destination interface, the Outer header creation, the Transport level marking and the Forwarding policy; and, when it forwards, also the Network instance, the attribute on end markers and the container for header enrichment. -/
+def farHasItsAttributes.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.forwardingAttributes, [.farForwards], [], [.has .interfaceOfFar, .copies .headerCreationOfFar .headerCreationOfFar, .copies .markingOfFar .markingOfFar, .copies .policyOfFar .policyOfFar, .copies .instanceOfFar .instanceOfFar, .copies .endMarkerAttribute .endMarkerAttribute, .copies .enrichmentContainer .enrichmentContainer]), (.forwardingAttributes, [.farDuplicates], [], [.has .interfaceOfFar, .copies .headerCreationOfFar .headerCreationOfFar, .copies .markingOfFar .markingOfFar, .copies .policyOfFar .policyOfFar])]
+/-- A FAR that forwards or duplicates has the Destination interface, and each of the attributes Outer header creation, Transport level marking and Forwarding policy that the treatment of its packets calls for; one that forwards has also the Network instance, the attribute on end markers and the container for header enrichment when it calls for them. The event gives, among the values that the SMF had to go by, those of the attributes that are called for: end markers are for a path that is switched, and header enrichment is for the uplink. A FAR with another action may keep such attributes: the table does not refuse them. -/
 abbrev farHasItsAttributes : Rule (Writing PlaneMessage PlaneItem PlaneCase [.forwardingAttributes]) where
   sources := [⟨"23.501", "5.8.5.6"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.called farHasItsAttributes.table = true ∧ x.sent = true
   demands x := x.fits farHasItsAttributes.table = true
-  respected := ⟨.forwardingAttributes, [.farForwards], [], [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])], true⟩
-  broken := ⟨.forwardingAttributes, [.farForwards], [], [(.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])], true⟩
+  respected := ⟨.forwardingAttributes, [.farForwards], [(.headerCreationOfFar, [301]), (.instanceOfFar, [293])], [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.instanceOfFar, [293])], true⟩
+  broken := ⟨.forwardingAttributes, [.farForwards], [(.headerCreationOfFar, [301]), (.instanceOfFar, [293])], [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301])], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def farHasItsAttributes.watch : Watch farHasItsAttributes where read := planeWritings [.forwardingAttributes]

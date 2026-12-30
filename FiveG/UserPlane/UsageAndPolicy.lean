@@ -469,7 +469,7 @@ abbrev smfMayTurnHeaderReportingOn : Rule (Conduct PlaneDeed PlaneCase [.turnsRe
 def smfMayTurnHeaderReportingOn.watch : Watch smfMayTurnHeaderReportingOn where read := planeConducts [.turnsReportingOn]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def headerActionsAreReported.table : List (Line PlaneDeed PlaneCase) := [(.reportsExecutedActions, [.actionExecuted], []), (.followsTheSuggestion, [.suggestionReceived], [])]
+def headerActionsAreReported.table : List (Line PlaneDeed PlaneCase) := [(.reportsExecutedActions, [.headerReportingGiven, .actionExecuted], []), (.followsTheSuggestion, [.suggestionReceived], [])]
 /-- The UPF reports the header handling actions that it executed when this was requested, and follows the Reporting suggestion information that it received for them. -/
 abbrev headerActionsAreReported : Rule (Conduct PlaneDeed PlaneCase [.reportsExecutedActions, .followsTheSuggestion]) where
   sources := [⟨"23.501", "5.8.2.22"⟩]
@@ -477,8 +477,8 @@ abbrev headerActionsAreReported : Rule (Conduct PlaneDeed PlaneCase [.reportsExe
   actors := ["UPF"]
   applies x := x.called headerActionsAreReported.table = true
   demands x := x.done = true
-  respected := ⟨.reportsExecutedActions, [.actionExecuted], true⟩
-  broken := ⟨.reportsExecutedActions, [.actionExecuted], false⟩
+  respected := ⟨.reportsExecutedActions, [.headerReportingGiven, .actionExecuted], true⟩
+  broken := ⟨.reportsExecutedActions, [.headerReportingGiven, .actionExecuted], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def headerActionsAreReported.watch : Watch headerActionsAreReported where read := planeConducts [.reportsExecutedActions, .followsTheSuggestion]
