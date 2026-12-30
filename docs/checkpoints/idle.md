@@ -134,3 +134,5 @@ The repair, by an agent of Opus 5.5 because the safeguards of Opus 5.6 stopped t
 # Second reading of the repaired clauses
 
 2026-12-30, two new readers of Opus 5.5. 13 clauses of 38.304, **$1.68**: every rule accepted, the 13 planted errors found, 6 demands missing. 23 clauses of 23.122, **$5.34**: 3 rules refused, the 23 planted errors found, 9 demands missing. Most of the missing demands are of one kind: a rule says when to act, and none objects to acting at another time.
+
+The three refusals were right in substance and are corrected: the lift for disaster roaming holds for one list, not for all; the search over all access technologies is that of a PLMN, not of an SNPN; and the rule on limited service now cites 3.1B to 3.1D, where its exception is. The missing demands go to one author, with the priorities that a course does not state.

@@ -38,12 +38,12 @@ abbrev ignoresDisasterPlmn : Rule (IdleDeed [registeredSelection]) where
   broken_ok := by decide +kernel
 def ignoresDisasterPlmn.watch : Watch ignoresDisasterPlmn where read := occasions [registeredSelection]
 
-/-- When signal level enhanced network selection is not applicable, or the phone has stopped applying it, it looks for the registered or equivalent PLMN with all the access technologies of which it is capable, and does not consider the thresholds stored in the USIM. -/
+/-- At switch-on, at recovery from lack of coverage, or when the phone stops operating in SNPN access operation mode, and it is not in this mode: when signal level enhanced network selection is not applicable, or the phone has stopped applying it, it looks for the registered or equivalent PLMN with all the access technologies of which it is capable, and does not consider the thresholds stored in the USIM. -/
 abbrev allTechnologiesForRegistered : Rule (IdleDeed [allTechnologiesSearch, thresholdUse]) where
   sources := [⟨"23.122", "4.4.3.1.0"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := returnOccasion x.known = true ∧ (¬ x.is senseApplicable ∨ x.is senseStopped)
+  applies x := returnOccasion x.known = true ∧ ¬ x.is snpnModeStarts ∧ ¬ x.is snpnMode ∧ (¬ x.is senseApplicable ∨ x.is senseStopped)
   demands x := x.done = decide (x.deed = allTechnologiesSearch)
   respected := { deed := allTechnologiesSearch, known := [switchedOn] }
   broken := { deed := allTechnologiesSearch, done := false, known := [switchedOn] }

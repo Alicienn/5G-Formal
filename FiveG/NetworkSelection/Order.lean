@@ -144,6 +144,10 @@ def MeLists.barredHere (m : MeLists) (c : Combination) : Bool := m.placed.any fu
 def View.compactBars (v : View) (o : Offer) : Bool := v.is voiceCapable && !v.is investigationScan && v.availableIn o.network [.gsmCompact]
 /-- The combination is restricted, and requirement r does not lift this for disaster roaming on an allowable PLMN. -/
 def View.restrictionBars (v : View) (procedure : String) (o : Offer) : Bool := v.me.restricted.contains o.combination && !(procedure == disasterSelection && v.allowable o.combination && v.offersDisaster o)
+/-- A list of PLMNs without a capability bars the combination. For disaster roaming, "PLMNs with E-UTRAN not allowed" does not bar a PLMN whose cell offers it. -/
+def View.capabilityBars (v : View) (procedure : String) (o : Offer) : Bool :=
+  let me := if procedure == disasterSelection && v.offersDisaster o then { v.me with listed := v.me.listed.filter (·.1 != eutranNotAllowed) } else v.me
+  me.lacksCapability o.combination
 
 def sorComesLast (v : View) (procedure : String) : Bool := procedure == higherPrioritySearch || (v.is usesAlternative && v.is registeredAbortedBySor)
 def View.place (v : View) (procedure : String) (o : Offer) : Place := if procedure = disasterSelection then v.disasterPlace o else v.ordinaryPlace (sorComesLast v procedure) o
@@ -157,7 +161,7 @@ def View.thresholdBars (v : View) (procedure : String) (o : Offer) : Bool := v.t
 /-- The combination is a sure candidate in this procedure: nothing bars it, nor could bar it in another reading of "no other PLMN is available". -/
 def View.eligible (v : View) (procedure : String) (o : Offer) : Bool :=
   (if procedure = disasterSelection then v.offersDisaster o else v.allowable o.combination) && !v.lacksFeature procedure o && !v.cagBars o && !v.me.barredHere o.combination && !v.compactBars o &&
-  !v.restrictionBars procedure o && !v.thresholdBars procedure o && !(v.otherAvailable o.network && ((v.me.lacksCapability o.combination && !(procedure == disasterSelection && v.offersDisaster o)) || v.voiceless o))
+  !v.restrictionBars procedure o && !v.thresholdBars procedure o && !(v.otherAvailable o.network && (v.capabilityBars procedure o || v.voiceless o))
 
 /-! ## Periodic attempts -/
 
