@@ -77,7 +77,7 @@ def farOptions : PfcpStep → List (OptionTaken FarOption) := optionsTaken 3 Far
 
 /-- With the flags of the Apply Action, the CP function may ask the UP function to drop, forward or buffer packets, to forward MBS session data by multicast or unicast transport, to notify it about the first downlink packet buffered, or, if DDDS is supported, about the first one discarded or buffered for each service data flow, to duplicate packets, to accept or deny requests to join an IP multicast group, to duplicate packets for redundant transmission and to eliminate such duplicates. The FAR may name a BAR; it may have header enrichment information if the UP function supports HEEU, Header Handling Control Rules if it supports USHPH, and a Linked Traffic Endpoint ID if it supports the PDI Optimization. -/
 abbrev farMayAsk : Rule (OptionTaken FarOption) where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "5.41.1"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -90,7 +90,7 @@ def farMayAsk.watch : Watch farMayAsk where read := observe farOptions
 
 /-- The CP function sets DDPN or BDPN only if the UP function supports the DDDS feature, and gives header enrichment information, a Header Handling Control Rule or a Linked Traffic Endpoint ID only if it supports HEEU, USHPH or the PDI Optimization. -/
 abbrev farOptionsNeedTheirFeature : Rule (OptionTaken FarOption) where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.41.1"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.taken = true
@@ -191,7 +191,7 @@ def DownlinkArrival.calls (x : DownlinkArrival) : Bool :=
 
 /-- With NOCP, the UP function notifies the CP function about the first downlink packet for a FAR in EPC, and about the first one for each QoS flow of a FAR in 5GC; with DDPN and BDPN, about the first one discarded or buffered for each service data flow. While a DL Buffering Duration runs, it sends no further notification for NOCP, unless the BAR has EDBN set to 1: then it notifies the first packet buffered for each QoS flow of the FAR. -/
 abbrev firstPacketIsNotified : Rule DownlinkArrival where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.flag = .nocp ∨ x.durationRuns = false
@@ -221,7 +221,7 @@ def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens w
 
 /-- The PFCP Session Report Request about a downlink packet has a Downlink Data Report that identifies the PDRs for which such packets were received. -/
 abbrev downlinkReportNamesItsPdrs : Rule DownlinkReported where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -711,7 +711,7 @@ def SrrOption.taken (o : SrrOption) (g : RuleGiven) : Bool := g.sent.any fun e =
 
 /-- The CP function may provision SRRs to have the UP function detect and report events that are not tied to specific PDRs or to the measurement of traffic usage: the change of the availability of an access for an MA PDU session, QoS monitoring per QoS flow, also for UE level measurements, and traffic parameter measurement per QoS flow. -/
 abbrev srrMayAsk : Rule (OptionTaken SrrOption) where
-  sources := [⟨"29.244", "5.2.8.1"⟩, ⟨"29.244", "5.20.4.2"⟩, ⟨"29.244", "5.24.4.1"⟩]
+  sources := [⟨"29.244", "5.2.8.1"⟩, ⟨"29.244", "5.20.4.2"⟩, ⟨"29.244", "5.24.4.1"⟩, ⟨"29.244", "5.37.2"⟩, ⟨"29.244", "5.39.2"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies _ := True
@@ -724,7 +724,7 @@ def srrMayAsk.watch : Watch srrMayAsk where read := observe (optionsTaken 212 [.
 
 /-- An SRR has control information that identifies the events that the UPF is to detect and report. -/
 abbrev srrNamesItsEvents : Rule (RuleAsked 212) where
-  sources := [⟨"29.244", "5.2.8.2.1"⟩]
+  sources := [⟨"29.244", "5.2.8.2.1"⟩, ⟨"29.244", "5.37.2"⟩, ⟨"29.244", "5.39.2"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies x := x.given.created = true
@@ -737,7 +737,7 @@ def srrNamesItsEvents.watch : Watch srrNamesItsEvents where read := observe (rul
 
 /-- When QoS monitoring events are to be reported directly to a consumer, the SRR has the Direct Reporting Information; for UE level measurements, it has the Reporting Control Information, so that the measurements go to the trace collection entity. -/
 abbrev srrSaysWhereReportsGo : Rule (GoalSeen [.directReporting, .collectedMeasurements]) where
-  sources := [⟨"29.244", "5.2.8.2.1"⟩]
+  sources := [⟨"29.244", "5.2.8.2.1"⟩, ⟨"29.244", "5.33.5"⟩, ⟨"29.244", "5.39.2"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True
@@ -750,7 +750,7 @@ def srrSaysWhereReportsGo.watch : Watch srrSaysWhereReportsGo where read := obse
 
 /-- The CP function may modify an SRR in a PFCP Session Modification Request. -/
 abbrev srrMayBeModified : Rule (RequestOptionTaken [.changesSrr]) where
-  sources := [⟨"29.244", "5.2.8.2.1"⟩]
+  sources := [⟨"29.244", "5.2.8.2.1"⟩, ⟨"29.244", "5.37.2"⟩, ⟨"29.244", "5.39.2"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies x := x.session.before.any (·.kind == 212) = true
@@ -763,7 +763,7 @@ def srrMayBeModified.watch : Watch srrMayBeModified where read := observe (reque
 
 /-- To stop the detection and reporting of events, the CP function may remove the SRR, or, if the SRR controls different types of events, update it with the control information for the events to stop with a null length. -/
 abbrev eventsMayBeStopped : Rule (GoalSeen [.eventsStopped]) where
-  sources := [⟨"29.244", "5.2.8.2.1"⟩]
+  sources := [⟨"29.244", "5.2.8.2.1"⟩, ⟨"29.244", "5.39.2"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies _ := True
@@ -776,7 +776,7 @@ def eventsMayBeStopped.watch : Watch eventsMayBeStopped where read := observe (g
 
 /-- When the CP function has asked so, the UP function stops detecting and reporting the corresponding events. -/
 abbrev stoppedEventsAreNotReported : Rule (Handling [.detectsAStoppedEvent]) where
-  sources := [⟨"29.244", "5.2.8.2.1"⟩]
+  sources := [⟨"29.244", "5.2.8.2.1"⟩, ⟨"29.244", "5.37.2"⟩, ⟨"29.244", "5.39.2"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies _ := True
@@ -789,7 +789,7 @@ def stoppedEventsAreNotReported.watch : Watch stoppedEventsAreNotReported where 
 
 /-- When a provisioned event occurs, the UP function generates a Session Report for the SRR and sends it to the CP function with the PFCP Session Report procedure, unless Direct Reporting to a consumer applies, or the Reporting Control Information sends the reports to the trace collection entity. -/
 abbrev eventIsReportedToTheCpFunction : Rule (Handling [.reportsToTheCpFunction]) where
-  sources := [⟨"29.244", "5.2.8.3.1"⟩]
+  sources := [⟨"29.244", "5.2.8.3.1"⟩, ⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.39.4"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := .directReporting ∉ x.known ∧ .toTheCollector ∉ x.known

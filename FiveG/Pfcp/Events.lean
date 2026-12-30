@@ -2,7 +2,7 @@ import FiveG.Gtpu.Events
 import FiveG.Pfcp.Seid
 
 /-! What can happen to the nodes that speak PFCP (29.244), CP functions and UP functions, and how to write it down.
-The rules of the node related procedures (6.2, 7.4) and of the PFCP sessions (5.3 to 5.31, 6.3) read their situations from this vocabulary. The rules of the header (`Header.lean`, `Seid.lean`) read only the messages.
+The rules of the node related procedures (6.2, 7.4) and of the PFCP sessions (5.3 to 5.31, 5.32 to 5.43, 6.3), of the delivery of messages (6.4, 6.5) and of errors (7.6) read their situations from this vocabulary. The rules of the header (`Header.lean`, `Seid.lean`) read only the messages.
 
 ## Writing a course of events
 
@@ -25,7 +25,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **What decides a message is written before it**: `fact`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `finds`, `handled`, `couldAcceptPart`, `couldNotApply`, `wantsRules`, `hasAssigned`, `suspends`, `losesBearer`, `wantsMeasurements`, `sliceTimerIs`, `mustReport`, `pathChanges`, `endsSession`, `leavesReports`.
 * **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`, `wants`, `sessionStandsFor`, `writesFilter`, `resumesUrr`, `pursues`.
 * **What a node does with a message that it received is written after it**, before the next message that it receives: `handled`, `holdsInformation`, `takesAsChanged`, `discards`, `linksTo`, `usesParameters`, `actsOn`, `believesDone`, `treatsAsPartial`, `holdsElement`, `storesIdentifier`, `sessionsHeld`, `associationHeld`, `measures`, `appliesPriority`, `holdsRules`, `did`, `measuresUe`, `learnsInspection`. `holdsRules` comes after the response, since this says what was accepted. `holdsPfds` is also the result of a PFD Management Request when it comes after `handled`.
-* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`, then `serves` and those from `storesProxyEntry` to `addsAPathDelay`. Each says by itself all that it is judged on.
+* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, `updatesInstances`, `writesField`, `takesPresence`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`, then `serves` and those from `storesProxyEntry` to `addsAPathDelay`. Each says by itself all that it is judged on.
 * **Say `settled` when the node has had all the time that it needs**: a request that it did not answer, a report or a release that it owes and did not send, will not come any more. Without it, an answer is missed only when this node sends something else more than ten seconds after the request, or when a minute has passed.
 
 ## What the nodes remember, and what changes it
@@ -58,6 +58,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
 * **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. The last UR-SEQN of each URR is remembered with them, from the usage reports that pass; a URR removed is forgotten. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
 * `serves`, `pursues` and the acts from `storesProxyEntry` to `addsAPathDelay` change nothing: a state that they speak of, such as an access that is lost or a tunnel that is removed, is said again in the circumstances of each act.
+* `updatesInstances` says by itself what the UPF held before and holds after, and is not remembered; `writesField` and `takesPresence` are not either.
 * No other act changes anything: it is judged with what the nodes remember, and forgotten.
 
 ## What is not written
@@ -116,9 +117,9 @@ instance : Packs Scope := packsIn [.nodeId, .sessionAddress] .nodeId
 
 /-- What a node may have to support. `sequenceNumber`, `loadMetric`, `reductionMetric`, `periodOfValidity`: the parameters. `lossAlgorithm`: message throttling with the algorithm Loss. `pfdManagement`: the PFCP PFD Management procedure. `setupByCp`, `setupByUp`: the PFCP Association Setup initiated by that function. The three controls stand for the features.
 `endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing.
-`pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success.
+`pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success. `relocationBuffering`: buffering uplink packets while an edge application server is relocated. `addressReplacement`: replacing the IP addresses and ports of the inner packet. `dnsSteering`: steering DNS traffic by the domain that a query asks for. `directReporting`: reporting QoS monitoring events directly to a consumer. `n6DelayMeasurement`: measuring and reporting the N6 delay. `mbsCharging`: MBS charging. `perSliceResources`: allocating resources by Network Instance and S-NSSAI, when the operator has also configured the UP function to do so. `l4sMarking`: ECN marking for L4S. `pduSetMarking`: PDU Set based Handling. `dynamicTraffic`: dynamically changing traffic characteristics. `multiplexedMedia`: telling multiplexed media flows apart. `moqRelay`: the MoQ relay. `connectUdp`: media related information over N6 with connect-UDP. `udpOption`: media related information over N6 in UDP options. `congestionMonitoring`: monitoring the congestion of a QoS flow. `rateMonitoring`: monitoring the data rate of a QoS flow. `bitrateMonitoring`: monitoring the available bitrate of a QoS flow. `eventSubscription`: subscription to its events over its service based interface. `pagingPolicyControl`: the Enhanced Provisioning of the Paging Policy Indicator. `multicastDelivery`: multicast MBS data over N4. `jitterMeasurement`: the N6 jitter and the End of Data Burst marking. `headerActions`: the Handling of Payload Headers. `bundling`: bundling messages in one packet. `partialPfds`: the PFD Management procedure with partial success.
 `atsss`: Access Traffic Steering, Switching and Splitting; `mptcpSteering`: the MPTCP steering functionality; `lowLayerSteering`: the ATSSS-LL steering functionality; `mpquicUdpSteering`: the MPQUIC-UDP steering functionality; `mpquicIpSteering`: the MPQUIC-IP one; `mpquicEthernetSteering`: the MPQUIC-E one; `sessionRestoration`: the restoration of the PFCP sessions of an FQ-CSID, a Group Id or an address of the CP function; `groupCommunication`: 5G VN Group Communication; `lowLatency`: Ultra Reliable Low Latency Communication; `redundantTransport`: redundant transmission at the transport layer; `flowMonitoring`: QoS monitoring of the packet delay per QoS flow per UE; `pathMonitoring`: QoS monitoring per GTP-U path; `iptv`: IPTV; `timeSensitiveNetwork`: integration with a Time Sensitive Network; `timeSensitiveCommunication`: time synchronization and time sensitive communication asked by an AF; `deterministicNetwork`: integration in a Deterministic Network; `directTscReporting`: direct reporting of TSC management information events; `tsnTalker`: the TSN talker and listener functionality; `deliveryStatus`: the downlink data delivery status with buffering in the UPF; `pauseOfCharging`: the notification of the start of the Pause of Charging in the user plane; `l2tp`: L2TP.
-From: 29.244 5.2.1A.2, 29.244 5.2.1A.4, 29.244 5.2.4.1, 29.244 5.2.5.3, 29.244 5.2.9, 29.244 5.3.2, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.4.14, 29.244 5.5.1, 29.244 5.13.1, 29.244 5.13.6, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1, 29.244 5.20.1, 29.244 5.22.4, 29.244 5.23.1, 29.244 5.24.1, 29.244 5.24.3, 29.244 5.24.4.1, 29.244 5.24.5.1, 29.244 5.25, 29.244 5.26.1, 29.244 5.26.3.2, 29.244 5.26A.1, 29.244 5.28.1, 29.244 5.30, 29.244 5.31.1 -/
+From: 29.244 5.2.1A.2, 29.244 5.2.1A.4, 29.244 5.2.4.1, 29.244 5.2.5.3, 29.244 5.2.9, 29.244 5.3.2, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.4.14, 29.244 5.5.1, 29.244 5.13.1, 29.244 5.13.6, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1, 29.244 5.20.1, 29.244 5.22.4, 29.244 5.23.1, 29.244 5.24.1, 29.244 5.24.3, 29.244 5.24.4.1, 29.244 5.24.5.1, 29.244 5.25, 29.244 5.26.1, 29.244 5.26.3.2, 29.244 5.26A.1, 29.244 5.28.1, 29.244 5.30, 29.244 5.31.1, 29.244 5.32.3, 29.244 5.33.3, 29.244 5.33.4, 29.244 5.33.5, 29.244 5.33.8.1, 29.244 5.34.2.5, 29.244 5.35.1, 29.244 5.38.1, 29.244 5.38.3, 29.244 5.38.5.1, 29.244 5.38.6, 29.244 5.38.7.2, 29.244 5.38.7.3, 29.244 5.38.7.4, 29.244 5.39.3.3, 29.244 5.39.3.4, 29.244 5.39.3.5, 29.244 5.40, 29.244 5.36.2, 29.244 5.34.3.1, 29.244 5.38.4.1, 29.244 5.41.1, 29.244 6.5, 29.244 5.42 -/
 inductive Capability where
   | loadControl
   | overloadControl
@@ -173,8 +174,32 @@ inductive Capability where
   | deliveryStatus
   | pauseOfCharging
   | l2tp
+  | relocationBuffering
+  | addressReplacement
+  | dnsSteering
+  | directReporting
+  | n6DelayMeasurement
+  | mbsCharging
+  | perSliceResources
+  | l4sMarking
+  | pduSetMarking
+  | dynamicTraffic
+  | multiplexedMedia
+  | moqRelay
+  | connectUdp
+  | udpOption
+  | congestionMonitoring
+  | rateMonitoring
+  | bitrateMonitoring
+  | eventSubscription
+  | pagingPolicyControl
+  | multicastDelivery
+  | jitterMeasurement
+  | headerActions
+  | bundling
+  | partialPfds
 deriving DecidableEq
-instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess, .atsss, .mptcpSteering, .lowLayerSteering, .mpquicUdpSteering, .mpquicIpSteering, .mpquicEthernetSteering, .sessionRestoration, .groupCommunication, .lowLatency, .redundantTransport, .flowMonitoring, .pathMonitoring, .iptv, .timeSensitiveNetwork, .timeSensitiveCommunication, .deterministicNetwork, .directTscReporting, .tsnTalker, .deliveryStatus, .pauseOfCharging, .l2tp] .loadControl
+instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess, .atsss, .mptcpSteering, .lowLayerSteering, .mpquicUdpSteering, .mpquicIpSteering, .mpquicEthernetSteering, .sessionRestoration, .groupCommunication, .lowLatency, .redundantTransport, .flowMonitoring, .pathMonitoring, .iptv, .timeSensitiveNetwork, .timeSensitiveCommunication, .deterministicNetwork, .directTscReporting, .tsnTalker, .deliveryStatus, .pauseOfCharging, .l2tp, .relocationBuffering, .addressReplacement, .dnsSteering, .directReporting, .n6DelayMeasurement, .mbsCharging, .perSliceResources, .l4sMarking, .pduSetMarking, .dynamicTraffic, .multiplexedMedia, .moqRelay, .connectUdp, .udpOption, .congestionMonitoring, .rateMonitoring, .bitrateMonitoring, .eventSubscription, .pagingPolicyControl, .multicastDelivery, .jitterMeasurement, .headerActions, .bundling, .partialPfds] .loadControl
 
 /-- Why a node starts a procedure. `establishSession`, `modifySession`, `deleteSession`: for a PFCP session. `reportSession`: to report what is related to one PFCP session. `requestEndMarkers`: to make the UP function construct and send End Marker packets.
 From: 29.244 5.3.2, 29.244 6.3.2.1, 29.244 6.3.3.1, 29.244 6.3.4.1, 29.244 6.3.5.1, 29.244 6.2.6.1, 29.244 6.2.7.1, 29.244 6.2.8.1, 29.244 6.2.9.1, 29.244 7.4.6.1, 29.244 7.4.7.1 -/
@@ -779,7 +804,131 @@ instance : Packs PredefinedUse where
 * `answersAddressResolution`: it responds to ARP or IPv6 Neighbour Solicitation from its cache.
 * `supportsBothGateways`: it supports all the functionalities of Sxa and all those of Sxb over the association.
 * `tellsItsSplit`: a UE informs the UPF how it distributes the uplink traffic.
-From: 29.244 5.2, 29.244 5.4, 29.244 5.13 -/
+* `buffersTheUplink`: it buffers the uplink packets of the traffic concerned.
+* `buffersTheCountGiven`: it buffers as many packets, uplink and downlink ones together, as the Suggested Buffering Packets Count says, until new instructions come.
+* `replacesTheAddresses`: it replaces the source or destination IP address, the port number or both of the inner packet, as the FAR says.
+* `sharesTheN6Tunnel`: it uses one N6 tunnel for several HR-SBO PDU sessions.
+* `takesTheTunnelFromTheProfile`: it selects the addresses, and the ports for UDP, of the N6 tunnel by the NF profiles of the V-EASDF and the V-UPF that the NRF gave.
+* `matchesTheTunnelFirst`: it first matches a packet with the addresses of the N6 tunnel, then with the IP address of the terminal, to find the PFCP session.
+* `assignsAMappedAddress`: it assigns a mapped N6 IP address.
+* `replacesByTheMapping`: it replaces the source address of the uplink packets, the private one of the terminal, by the mapped address, and the destination address of the downlink packets as the FAR says.
+* `measuresTheN6Delay`: it performs the measurements towards the endpoints named, with one of the protocols that the SMF says that they support.
+* `takesOwampRoles`: it supports the roles Control-Client, Fetch-Client and Session-Sender of OWAMP.
+* `takesTwampRoles`: it supports the roles Control-Client and Session-Sender of TWAMP.
+* `takesTheStampRole`: it supports the role Session-Sender of STAMP.
+* `reportsOneWayDelays`: the packet delays that it reports are those of one way.
+* `sendsNodeReports`: it sends its N6 Delay Measurement Reports to the SMF in PFCP Node Report Requests.
+* `reportsTheDelayFailure`: it reports, in a PFCP Node Report Request, that it cannot perform the measurements towards this endpoint.
+* `goesOnMeasuringTheN6Delay`: it performs measurements of the N6 delay for an instance.
+* `triesAgain`: it attempts again to perform the measurements.
+* `reportsResults`: it sends a report with the results of the measurement.
+* `reportsTheLastResults`: it sends at once a report with the most recent results.
+* `allocatesPerSlice`: it allocates its resources by the Network Instance and, if there is one, the S-NSSAI.
+* `allocatesPerInstance`: it allocates its resources by the Network Instance, without the S-NSSAI.
+* `servesSeveralSlices`: it serves PDU sessions of different network slices.
+* `knowsThatPfdsFailed`: it considers that the PFDs of some applications were not installed in the UP function.
+* `storesTheFailedApplications`: it derives the applications that failed, and stores them.
+* `logsTheError`: it logs the error.
+* `provisionsFailedPfds`: it provisions the PFDs of the application.
+* `countsForTheEnergy`: it takes the traffic into account in the information on the energy consumption.
+* `keepsASessionForEachArea`: it establishes one PFCP session for each MBS session and MBS Session Area.
+* `takesAnMbUpf`: it selects an MB-UPF, and requests it to allocate the resources by a new PFCP session.
+* `filtersTheInnerLayer`: it takes the SDF Filters for the IP layer inside the tunnel.
+* `joinsTheSourceTree`: it joins the multicast tree towards the source specific multicast address of the MBS session.
+* `assignsOneIngressTunnel`: it assigns one ingress tunnel address, whatever the number of MBS QoS flows.
+* `sendsToTheLowLayerAddress`: it forwards the MBS session data with the low layer multicast address and the C-TEID that it allocated.
+* `replicatesToTheTunnels`: it forwards and replicates the MBS session data towards each of the tunnels given.
+* `keepsTheMbsTunnels`: it keeps the unicast tunnels of the MBS session.
+* `dropsTheMbsTunnels`: it deletes the unicast tunnels of the MBS session.
+* `supportsSessionCharging`: it supports MBS session charging.
+* `allocatesOneMbsTunnel`: it allocates one N19mb tunnel only for the MBS session, and the area if the service is location dependent.
+* `joinsTheMulticastGroup`: it joins the multicast group of the low layer address.
+* `givesTheTunnelItHas`: it returns the N19mb tunnel that it already has.
+* `distributesToTheSessions`: it replicates the packet to all the PFCP sessions associated with the MBS session, and with the area if the service is location dependent.
+* `keepsTheMbsSequence`: it leaves the DL MBS QFI Sequence Number of the packets as it received it.
+* `leavesTheOldGroup`: it leaves the multicast address that was in use.
+* `forgetsTheMbsSession`: it considers the PFCP session no longer associated with the MBS session, and deletes the MBS Session N4 Control Information.
+* `setsNn19dt`: it sets NN19DT in its response.
+* `setsJmti`: it sets JMTI in its response.
+* `setsN19dtr`: it sets N19DTR in its PFCP Session Modification or Deletion Response.
+* `takesTheTunnelAsOld`: it assumes that the UPF had already allocated the N19mb tunnel before the request.
+* `hasTheCopiesStopped`: it requests the MB-SMF to have the MB-UPF stop sending MBS data to the N19mb tunnel.
+* `hasTheCopiesStarted`: it requests the MB-SMF, or does so itself when it is combined with it, to instruct the MB-UPF to forward the MBS data to the N19mb tunnel.
+* `findsItsMbsSession`: it determines that it serves the MBS session as its MB-UPF, by the PFCP session established for it.
+* `choosesTunnelOrGroup`: it chooses between an N19mb tunnel, possibly an internal one, and telling that it has joined the multicast group.
+* `actsAsIfApart`: it instructs, or responds, as if the UPF and the MB-UPF were not combined.
+* `measuresTheTraffic`: it measures the traffic parameters that the indication names, for the QoS flow.
+* `usesTheGivenPeriodicity`: it measures the N6 jitter with the DL Periodicity that it received.
+* `usesTheMeasuredPeriodicity`: it measures the N6 jitter with the downlink periodicity that it has measured itself.
+* `asksForPduSets`: it instructs the UPF to identify and mark PDU Sets.
+* `stopsPduSets`: it instructs the UPF to stop identifying and marking PDU Sets.
+* `asksForL4s`: it sets the indicator of the ECN marking for L4S to 1 in a QER.
+* `stopsL4s`: it instructs the UPF to stop the ECN marking for L4S, by a PFCP Session Modification Request with this indicator set to 0.
+* `readsTheCongestion`: it monitors the congestion that the NG-RAN gives in the PDU Session Containers of GTP-U packets.
+* `marksForL4s`: it marks the ECN bits for L4S, in each direction asked for, of the percentage of the IP packets that this congestion gives.
+* `identifiesPduSets`: it identifies the PDU Sets, with the Protocol Description if there is one, or by its own means.
+* `sendsPduSetInformation`: with each downlink PDU of the QoS flow, it sends the PDU Set information that it has: the QFI, the number of the PDU Set, the number of the PDU in it, whether it is the last one, the importance of the PDU Set and its size in octets.
+* `givesTheUnmarkedImportance`: it sets the PDU Set Importance to the value that the SMF gave for PDUs that are not marked over N6.
+* `marksTheEndOfABurst`: it identifies the last PDU of each data burst, and marks the End of Data Burst in its GTP-U packet.
+* `sendsTheBurstSize`: it finds the size of a data burst in its first downlink packets, and sends it to the NG-RAN with the first PDUs of the burst.
+* `sendsTheNextBurst`: it finds the time to the next data burst in the downlink packets, and sends it to the NG-RAN.
+* `detectsTheExpedited`: it detects the Expedited Transfer Indication of the downlink packets, and processes each by the one of the two PDRs that fits.
+* `findsUplinkByTheRelay`: it identifies the uplink traffic by the IP address of its MoQ relay, and handles it as a MoQ relay.
+* `takesMoqMetadata`: it finds the PDU Sets from the MoQ metadata that its relay extracts from the downlink packets.
+* `actsAsAnHttp3Client`: it acts as an HTTP/3 client that uses a UDP proxy, and establishes the connection to it with connect-UDP.
+* `keepsTheProxyMapping`: it stores what it needs to map the traffic received over N6 to the PDU session and to write the IP header of the downlink packets.
+* `takesMediaInformationFromN6`: it gets the media related information by an on-path signalling method over N6.
+* `separatesTheRequests`: it creates a separate SRR, with its own parameters, for each request, even for the same QoS flow.
+* `monitorsTheFlow`: it performs the QoS monitoring for the QoS flow.
+* `reportsTheAverageRate`: it measures the data rate over the last averaging window of the Measurement Period, and reports the average throughput.
+* `takesTheFlowWindow`: its window for the data rate is the averaging window of the GBR and MBR of the QoS flow.
+* `takesTheSessionWindow`: its window for the data rate is the averaging window of the Session-AMBR.
+* `takesTwoSeconds`: its averaging window is 2000 ms.
+* `sendsTheBitrate`: it sends an event report with the available bitrate to the target NF.
+* `reportsToTheConsumer`: it reports the QoS monitoring directly to the NF of the notification URI, with the UPF Event Exposure service.
+* `reportsToTheSmf`: it reports the QoS monitoring to the SMF, with QoS Monitoring Report elements in a PFCP Session Report Request.
+* `canReportCongestion`: it supports to report the congestion to the target NF or to the SMF.
+* `canReportTheRate`: it supports to report the data rate to the target NF or to the SMF.
+* `reportsTheRest`: it reports the results that were not reported yet.
+* `concatenatesReports`: it sends several QoS monitoring reports of the PFCP session in one PFCP Session Report Request, or in one event notification to the same endpoint.
+* `keepsTheActionOrder`: it detects first, then removes, then replaces, then inserts.
+* `prefersTheDataGiven`: the data given take the place of what is configured in it for this reference.
+* `reportsHeaderActions`: it reports the actions applied to the payload headers to the notification URI, with the UPF Event Exposure service.
+* `reportsTheLastHeaderActions`: it reports the header handling actions that it had not reported yet.
+* `queuesForEachPeer`: it has a queue of requests to send for each combination of local IP address, local UDP port and IP address of the peer.
+* `holdsTheRequest`: it holds the request in the queue.
+* `startsT1`: it starts the timer T1.
+* `takesTheRequestAsLost`: it considers that the request was lost.
+* `sendsItAgain`: it retransmits the request.
+* `matchesTheResponse`: it finds the request of the response by the sequence number, the IP address and the UDP port.
+* `discardsTheResponse`: it discards the response.
+* `hasOthersWaiting`: it sends other requests, so that several wait for a response.
+* `choosesT1AndN1`: it sets T1 and N1 by its own implementation.
+* `tellsTheApplicationLayer`: it informs the PFCP application layer of the unsuccessful transfer.
+* `answersAgain`: it sends another response to this request.
+* `putsThemTogether`: it bundles the messages in one UDP packet.
+* `treatsItAsAlone`: it applies the procedures to the message as if it were alone in its packet.
+* `givesConditionalOptional`: it includes the conditional-optional element.
+* `abortsTheProcedure`: it finds the error and aborts the procedure.
+* `takesItAsAnError`: it handles the absence as an error.
+* `leavesOutTheOthers`: it gives in the grouped element nothing but the Cause.
+* `discardsSilently`: it discards the message without further processing.
+* `logsTheFault`: it logs the error.
+* `countsTheFault`: it includes the error in a statistical counter.
+* `dropsTheElement`: it discards this element, or treats it as absent.
+* `processesTheRest`: it goes on processing the message.
+* `takesItAsInvalid`: it treats the element as invalid.
+* `takesOnlyTheFirst`: it handles only the first of these elements, and ignores the others.
+* `takesTheNumberSpecified`: it handles only as many of these elements as are specified, and ignores the others.
+* `checksTheMandatory`: it checks that all the mandatory elements are there.
+* `checksTheConditional`: it checks that the conditional elements are there, if it has the information for it.
+* `stopsRepeating`: it stops the retransmissions of the request.
+* `notifiesTheUpperLayer`: it notifies the PFCP application layer, or the upper layer, of the error or the response.
+* `answersConditionalMissing`: it sends a response with the cause "Conditional IE missing", 67, and the type of the missing element.
+* `discardsTheRequest`: it discards the request.
+* `answersIncorrect`: it sends a response with the cause "Mandatory IE incorrect", 69, and the type and instance of the element.
+* `checksTheSpare`: it checks the content of the field.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13, 29.244 5.32, 29.244 5.33, 29.244 5.34, 29.244 5.35, 29.244 5.36, 29.244 5.37, 29.244 5.38, 29.244 5.39, 29.244 5.40, 29.244 5.41, 29.244 5.42, 29.244 5.43, 29.244 6.4, 29.244 6.5, 29.244 7.2.3.2, 29.244 7.6 -/
 inductive RuleDeed where
   | storesTheFteid
   | namesAnUnconfirmedEndpoint
@@ -849,8 +998,132 @@ inductive RuleDeed where
   | answersAddressResolution
   | supportsBothGateways
   | tellsItsSplit
+  | buffersTheUplink
+  | buffersTheCountGiven
+  | replacesTheAddresses
+  | sharesTheN6Tunnel
+  | takesTheTunnelFromTheProfile
+  | matchesTheTunnelFirst
+  | assignsAMappedAddress
+  | replacesByTheMapping
+  | measuresTheN6Delay
+  | takesOwampRoles
+  | takesTwampRoles
+  | takesTheStampRole
+  | reportsOneWayDelays
+  | sendsNodeReports
+  | reportsTheDelayFailure
+  | goesOnMeasuringTheN6Delay
+  | triesAgain
+  | reportsResults
+  | reportsTheLastResults
+  | allocatesPerSlice
+  | allocatesPerInstance
+  | servesSeveralSlices
+  | knowsThatPfdsFailed
+  | storesTheFailedApplications
+  | logsTheError
+  | provisionsFailedPfds
+  | countsForTheEnergy
+  | keepsASessionForEachArea
+  | takesAnMbUpf
+  | filtersTheInnerLayer
+  | joinsTheSourceTree
+  | assignsOneIngressTunnel
+  | sendsToTheLowLayerAddress
+  | replicatesToTheTunnels
+  | keepsTheMbsTunnels
+  | dropsTheMbsTunnels
+  | supportsSessionCharging
+  | allocatesOneMbsTunnel
+  | joinsTheMulticastGroup
+  | givesTheTunnelItHas
+  | distributesToTheSessions
+  | keepsTheMbsSequence
+  | leavesTheOldGroup
+  | forgetsTheMbsSession
+  | setsNn19dt
+  | setsJmti
+  | setsN19dtr
+  | takesTheTunnelAsOld
+  | hasTheCopiesStopped
+  | hasTheCopiesStarted
+  | findsItsMbsSession
+  | choosesTunnelOrGroup
+  | actsAsIfApart
+  | measuresTheTraffic
+  | usesTheGivenPeriodicity
+  | usesTheMeasuredPeriodicity
+  | asksForPduSets
+  | stopsPduSets
+  | asksForL4s
+  | stopsL4s
+  | readsTheCongestion
+  | marksForL4s
+  | identifiesPduSets
+  | sendsPduSetInformation
+  | givesTheUnmarkedImportance
+  | marksTheEndOfABurst
+  | sendsTheBurstSize
+  | sendsTheNextBurst
+  | detectsTheExpedited
+  | findsUplinkByTheRelay
+  | takesMoqMetadata
+  | actsAsAnHttp3Client
+  | keepsTheProxyMapping
+  | takesMediaInformationFromN6
+  | separatesTheRequests
+  | monitorsTheFlow
+  | reportsTheAverageRate
+  | takesTheFlowWindow
+  | takesTheSessionWindow
+  | takesTwoSeconds
+  | sendsTheBitrate
+  | reportsToTheConsumer
+  | reportsToTheSmf
+  | canReportCongestion
+  | canReportTheRate
+  | reportsTheRest
+  | concatenatesReports
+  | keepsTheActionOrder
+  | prefersTheDataGiven
+  | reportsHeaderActions
+  | reportsTheLastHeaderActions
+  | queuesForEachPeer
+  | holdsTheRequest
+  | startsT1
+  | takesTheRequestAsLost
+  | sendsItAgain
+  | matchesTheResponse
+  | discardsTheResponse
+  | hasOthersWaiting
+  | choosesT1AndN1
+  | tellsTheApplicationLayer
+  | answersAgain
+  | putsThemTogether
+  | treatsItAsAlone
+  | givesConditionalOptional
+  | abortsTheProcedure
+  | takesItAsAnError
+  | leavesOutTheOthers
+  | discardsSilently
+  | logsTheFault
+  | countsTheFault
+  | dropsTheElement
+  | processesTheRest
+  | takesItAsInvalid
+  | takesOnlyTheFirst
+  | takesTheNumberSpecified
+  | checksTheMandatory
+  | checksTheConditional
+  | stopsRepeating
+  | notifiesTheUpperLayer
+  | answersConditionalMissing
+  | discardsTheRequest
+  | answersIncorrect
+  | checksTheSpare
 deriving DecidableEq
-instance : Packs RuleDeed := packsIn [.storesTheFteid, .namesAnUnconfirmedEndpoint, .deletesTheSession, .waitsBeforeDeleting, .modifiesAfterTheReport, .findsTheFailedRules, .keepsTheBufferingTime, .asksToDropTheBuffer, .takesTheReport, .redirectsTheTraffic, .keepsTheChargingRequirements, .followsTheSdfHandling, .countsRedundantInTheQuota, .asksForTheIncomingMarking, .startsApnControl, .stopsApnControl, .startsSmallDataControl, .stopsSmallDataControl, .answersForTheCache, .servesBothGateways, .ranksTheWildcardLast, .looksFurther, .dropsTheUnmatched, .keepsRuleIdsApart, .translatesBeforeTheFar, .appliesTheFilterChange, .keepsTheSharedFilter, .startsTimeMetering, .stopsMeasuring, .keepsTheUrr, .resetsTheCounts, .storesTheCounts, .continues, .comparesAfterEnforcement, .usesTheOldDefinition, .countsRedundantPackets, .appliesTheNormalFar, .discardsTheEndMarker, .enrichesTheHeader, .deletesTheBufferingParameters, .stopsBuffering, .keepsTheBufferedPackets, .supportsTheMar, .distributesByTheMar, .choosesItsPercentages, .reportsToTheCpFunction, .detectsAStoppedEvent, .marksTheDscp, .addsTheServiceClass, .marksTheInnerHeader, .takesTheGivenDestination, .enforcesTheRedirection, .supportsTheRedirection, .enforcesThePolicy, .tellsTheServiceLanTraffic, .enforcesThePredefined, .keepsAnHttpPacket, .marksTheTransport, .marksByItsOwnLogic, .keepsTheInactivePdr, .appliesTheInactivePdr, .reportsMacAddresses, .associatesTheAddresses, .updatesTheSwitches, .forwardsAddressResolution, .answersAddressResolution, .supportsBothGateways, .tellsItsSplit] .storesTheFteid
+instance : Packs RuleDeed := packsIn [.storesTheFteid, .namesAnUnconfirmedEndpoint, .deletesTheSession, .waitsBeforeDeleting, .modifiesAfterTheReport, .findsTheFailedRules, .keepsTheBufferingTime, .asksToDropTheBuffer, .takesTheReport, .redirectsTheTraffic, .keepsTheChargingRequirements, .followsTheSdfHandling, .countsRedundantInTheQuota, .asksForTheIncomingMarking, .startsApnControl, .stopsApnControl, .startsSmallDataControl, .stopsSmallDataControl, .answersForTheCache, .servesBothGateways, .ranksTheWildcardLast, .looksFurther, .dropsTheUnmatched, .keepsRuleIdsApart, .translatesBeforeTheFar, .appliesTheFilterChange, .keepsTheSharedFilter, .startsTimeMetering, .stopsMeasuring, .keepsTheUrr, .resetsTheCounts, .storesTheCounts, .continues, .comparesAfterEnforcement, .usesTheOldDefinition, .countsRedundantPackets, .appliesTheNormalFar, .discardsTheEndMarker, .enrichesTheHeader, .deletesTheBufferingParameters, .stopsBuffering, .keepsTheBufferedPackets, .supportsTheMar, .distributesByTheMar, .choosesItsPercentages, .reportsToTheCpFunction, .detectsAStoppedEvent, .marksTheDscp, .addsTheServiceClass, .marksTheInnerHeader, .takesTheGivenDestination, .enforcesTheRedirection, .supportsTheRedirection, .enforcesThePolicy, .tellsTheServiceLanTraffic, .enforcesThePredefined, .keepsAnHttpPacket, .marksTheTransport, .marksByItsOwnLogic, .keepsTheInactivePdr, .appliesTheInactivePdr, .reportsMacAddresses, .associatesTheAddresses, .updatesTheSwitches, .forwardsAddressResolution, .answersAddressResolution, .supportsBothGateways, .tellsItsSplit, .buffersTheUplink, .buffersTheCountGiven, .replacesTheAddresses, .sharesTheN6Tunnel, .takesTheTunnelFromTheProfile, .matchesTheTunnelFirst, .assignsAMappedAddress, .replacesByTheMapping, .measuresTheN6Delay, .takesOwampRoles, .takesTwampRoles, .takesTheStampRole, .reportsOneWayDelays, .sendsNodeReports, .reportsTheDelayFailure, .goesOnMeasuringTheN6Delay, .triesAgain, .reportsResults, .reportsTheLastResults, .allocatesPerSlice, .allocatesPerInstance, .servesSeveralSlices, .knowsThatPfdsFailed, .storesTheFailedApplications, .logsTheError, .provisionsFailedPfds, .countsForTheEnergy, .keepsASessionForEachArea, .takesAnMbUpf, .filtersTheInnerLayer, .joinsTheSourceTree, .assignsOneIngressTunnel, .sendsToTheLowLayerAddress, .replicatesToTheTunnels, .keepsTheMbsTunnels, .dropsTheMbsTunnels, .supportsSessionCharging, .allocatesOneMbsTunnel, .joinsTheMulticastGroup, .givesTheTunnelItHas, .distributesToTheSessions, .keepsTheMbsSequence, .leavesTheOldGroup, .forgetsTheMbsSession, .setsNn19dt, .setsJmti, .setsN19dtr, .takesTheTunnelAsOld, .hasTheCopiesStopped, .hasTheCopiesStarted, .findsItsMbsSession, .choosesTunnelOrGroup, .actsAsIfApart, .measuresTheTraffic, .usesTheGivenPeriodicity, .usesTheMeasuredPeriodicity, .asksForPduSets, .stopsPduSets, .asksForL4s, .stopsL4s, .readsTheCongestion, .marksForL4s, .identifiesPduSets, .sendsPduSetInformation, .givesTheUnmarkedImportance, .marksTheEndOfABurst, .sendsTheBurstSize, .sendsTheNextBurst, .detectsTheExpedited, .findsUplinkByTheRelay, .takesMoqMetadata, .actsAsAnHttp3Client, .keepsTheProxyMapping, .takesMediaInformationFromN6, .separatesTheRequests, .monitorsTheFlow, .reportsTheAverageRate, .takesTheFlowWindow, .takesTheSessionWindow, .takesTwoSeconds, .sendsTheBitrate, .reportsToTheConsumer, .reportsToTheSmf, .canReportCongestion, .canReportTheRate, .reportsTheRest, .concatenatesReports, .keepsTheActionOrder, .prefersTheDataGiven, .reportsHeaderActions, .reportsTheLastHeaderActions, .queuesForEachPeer, .holdsTheRequest, .startsT1, .takesTheRequestAsLost, .sendsItAgain, .matchesTheResponse, .discardsTheResponse, .hasOthersWaiting, .choosesT1AndN1, .tellsTheApplicationLayer, .answersAgain, .putsThemTogether, .treatsItAsAlone, .givesConditionalOptional, .abortsTheProcedure, .takesItAsAnError, .leavesOutTheOthers, .discardsSilently, .logsTheFault, .countsTheFault, .dropsTheElement, .processesTheRest, .takesItAsInvalid, .takesOnlyTheFirst, .takesTheNumberSpecified, .checksTheMandatory, .checksTheConditional, .stopsRepeating, .notifiesTheUpperLayer, .answersConditionalMissing, .discardsTheRequest, .answersIncorrect, .checksTheSpare] .storesTheFteid
 
 /-- What is true when a function has the occasion for a `RuleDeed`:
 * `carryOn`: the PDR that matched is in a session with a Packet Replication and Detection Carry-On Information.
@@ -904,7 +1177,147 @@ instance : Packs RuleDeed := packsIn [.storesTheFteid, .namesAnUnconfirmedEndpoi
 * `leftToUpf`: the SMF has asked the UPF to respond to this traffic.
 * `combinedSxaSxb`: the association is a combined Sxa/Sxb one, between a combined SGW/PGW-C and SGW/PGW-U.
 * `betweenPlmns`: the UPF provides IPUPS for this user plane traffic, received over N9 between PLMNs.
-From: 29.244 5.2, 29.244 5.4, 29.244 5.13, 29.244 5.27
+* `quotaActionAnnounced`: the UP function announced the Quota Action, QUOAC.
+* `quotaFarBuffers`: the FAR for Quota Action has the application traffic buffered when no quota is left.
+* `zeroQuota`: the quota provisioned is zero.
+* `quotaExhausted`: the quota is used up.
+* `packetCountGiven`: the UP function announced UDBC, and the BAR has a Suggested Buffering Packets Count.
+* `replacementAsked`: the FAR has an IP Address and Port Number Replacement.
+* `overlappingAddresses`: the PDU sessions, of different home networks, slices or DNNs, use private addresses that overlap.
+* `encapsulatingN6Tunnel`: the N6 tunnel is of the kind IP in IP or UDP over IP.
+* `n6TunnelProvisioned`: the downlink PDR has an N6 Routing Information, or its Traffic Endpoint has one.
+* `mappingAsked`: the V-SMF has asked for a mapped N6 IP address.
+* `delayAsked`: measurements of the N6 delay towards an endpoint are asked for.
+* `delayStopped`: the SMF has asked to stop these measurements of the N6 delay.
+* `owampUsed`: OWAMP is the protocol of the N6 delay measurement.
+* `twampUsed`: TWAMP is the protocol of the N6 delay measurement.
+* `stampUsed`: STAMP is the protocol of the N6 delay measurement.
+* `endpointUnreachable`: the measurements towards the endpoint cannot be performed.
+* `measuresAgain`: measurements towards an endpoint for which a failure was reported can be performed again, and are.
+* `delayMeasured`: it has results of the N6 delay to report.
+* `failureReported`: the failure to measure towards the endpoint was reported, and the SMF has not asked to stop.
+* `immediateReport`: an immediate report was asked for, and the first measurement of the N6 delay is done.
+* `periodOver`: periodic reports were asked for, and the Measurement Period is over.
+* `thresholdMet`: event triggered reports were asked for, no Minimum Wait Time runs, and a result matches or exceeds its threshold; for a traffic parameter, it exceeds it.
+* `waitOver`: the Minimum Wait Time that followed a report is over.
+* `metDuringTheWait`: results that match or exceed the threshold came during this time.
+* `waitRunning`: the Minimum Wait Time after a report, for the same endpoint and type of measurement if it is about the N6 delay, is still running.
+* `slicesInForce`: the UP function supports the allocation of resources by Network Instance and S-NSSAI, and the operator has configured it so.
+* `slicesNotInForce`: the UP function does not support this allocation, or is not configured for it.
+* `pfdsPartlyAccepted`: a PFCP PFD Management Response has just said that the request was accepted in part.
+* `upWithoutPartialPfds`: the application is one whose PFDs failed, and the UP function did not announce PAPFD.
+* `notIn3gppAccess`: the traffic is not over 3GPP access in 5GS.
+* `locationDependent`: the MBS service is location dependent.
+* `mbsSessionAsked`: the MB-SMF has received a request to create an MBS session.
+* `tunnelledOverN6mb`: unicast transport is used over N6mb or Nmb9, and the PDR has SDF Filters.
+* `joinAsked`: JMBSSM is set.
+* `ingressTunnelAsked`: a Local Ingress Tunnel with CHOOSE is asked for.
+* `lowLayerDelivery`: the FAR has FSSM.
+* `unicastDelivery`: the FAR has MBSU.
+* `tunnelsToDelete`: the MBS session was deactivated with DETEID.
+* `tunnelsToKeep`: the MBS session was deactivated without DETEID.
+* `mbsChargingSupported`: the MB-SMF supports MBS charging.
+* `n19mbUnicast`: unicast transport applies over N19mb, and the SMF asks for a tunnel.
+* `n19mbMulticast`: multicast transport applies over N19mb, and the UPF does not receive the data yet.
+* `tunnelExists`: the UPF has an N19mb tunnel for this MBS session, and the area if the service is location dependent.
+* `mbsDataArrives`: a packet of an MBS session comes, by the N19mb tunnel of the session or by its low layer multicast address.
+* `multicastPdrsGone`: all the downlink PDRs that received the data of the MBS session have been removed from the PFCP session.
+* `newTransport`: the SMF has given the transport address of a new MB-UPF.
+* `tunnelNew`: the N19mb tunnel that it returns is newly allocated.
+* `tunnelOld`: the N19mb tunnel that it returns had already been allocated.
+* `joinedWithTransport`: the request had the Multicast Transport Information, and the UPF has joined the multicast tree.
+* `notJoined`: the UPF has not joined the multicast tree.
+* `lastSessionOfTheTunnel`: the PDRs for the MBS session were removed from the last PFCP session associated with the N19mb tunnel, or this session was deleted.
+* `otherSessionsOfTheTunnel`: other PFCP sessions are still associated with the N19mb tunnel.
+* `nn19dtMissing`: unicast transport is used over N19mb, and the response of the UPF has no NN19DT.
+* `removalTold`: the response of the UPF has N19DTR.
+* `combinedTellsNewTunnel`: a combined UPF and MB-UPF has returned an N19mb tunnel with NN19DT.
+* `combinedMbUpf`: the UPF and the MB-UPF of the MBS session are combined.
+* `trafficAsked`: it has a Traffic Parameter Measurement Control Information for the QoS flow.
+* `trafficStopped`: the SMF has stopped the measurement of traffic parameters for the QoS flow.
+* `jitterAsked`: the measurement of the N6 jitter is asked for.
+* `periodicityGiven`: the SMF has given the DL Periodicity.
+* `periodicityNotGiven`: the SMF has not given the DL Periodicity.
+* `accessWithoutPduSets`: the 5G-AN has not indicated that it supports PDU Set based Handling.
+* `handoverLosesPduSets`: a handover is complete, from an NG-RAN that supports PDU Set based Handling to one that does not.
+* `handoverGainsPduSets`: a handover is complete, from an NG-RAN that does not support PDU Set based Handling to one that does.
+* `outside3gppAccess`: the QoS flow is not over 3GPP access.
+* `ranDoesNotReport`: the NG-RAN says at the establishment of the PDU session that its reporting for the ECN marking at the UPF is not active, and this marking was asked for.
+* `targetDoesNotReport`: the source NG-RAN of a handover reports for the ECN marking at the UPF, and the target does not support it.
+* `l4sAsked`: the ECN marking for L4S is asked for.
+* `pduSetsAsked`: the marking of PDU Sets is asked for.
+* `outsidePduSets`: the PDU does not belong to a PDU Set by the Protocol Description, and the QER has the PDU Set Importance for PDUs that are not marked over N6.
+* `burstEndAsked`: the marking of the end of data bursts is asked for.
+* `burstSizeAsked`: the marking of the size of data bursts is asked for.
+* `nextBurstAsked`: the marking of the time to the next data burst is asked for.
+* `expeditedPdrs`: it has PDRs with the Expedited Transfer Indication.
+* `moqEnabled`: the MoQ relay is enabled for the PFCP session.
+* `proxyAsked`: the FAR asks for a connection to a proxy with connect-UDP.
+* `l4sStopped`: the SMF has the ECN marking for L4S stopped.
+* `pduSetsStopped`: the SMF has the marking of PDU Sets stopped.
+* `encryptedMedia`: the downlink traffic is encrypted from end to end.
+* `severalRequesters`: several network functions ask at the same time for QoS monitoring and reporting of the same PDU session.
+* `newMonitoring`: an Update SRR has brought new QoS Monitoring control information.
+* `monitoringOn`: an SRR with QoS monitoring is provisioned, and no other instruction came.
+* `monitoringOff`: the SMF has removed the SRR, or its QoS monitoring control information.
+* `ratesAsked`: the monitoring of the data rate is asked for.
+* `guaranteedFlow`: the QoS flow has a guaranteed bitrate.
+* `otherFlow`: the QoS flow has no guaranteed bitrate.
+* `noWindowSet`: no averaging window is provisioned or configured.
+* `bitrateReceived`: the NG-RAN has given the available bitrate of a QoS flow whose monitoring is asked for.
+* `directConsumer`: the SRR has a Direct Reporting Information.
+* `directAndSmf`: the SRR has a Direct Reporting Information with DUPL.
+* `noDirectConsumer`: the SRR has no Direct Reporting Information, and the measurements do not go to a trace collection entity.
+* `bothDirectAndCongestion`: it announced DRQOS and QMCON.
+* `bothDirectAndRate`: it announced DRQOS and QMDRM.
+* `restIsWanted`: the N4 session is released, and the Remaining Data Reporting Indication, the local configuration or both ask to send the data not yet reported.
+* `directOnly`: the SRR has a Direct Reporting Information without DUPL.
+* `delayTolerant`: the Reporting Suggestion Info allows to delay the reports, and several reports of the PFCP session are ready.
+* `severalHeaderActions`: several header handling actions are asked for on the traffic.
+* `referenceAndData`: a Header Handling Control Information has a Header Handling Control Reference and other elements.
+* `headerEventsWanted`: the Header Handling Control Rule has a Header Handling Reporting Control Info.
+* `sessionReleased`: the N4 session is released, and the local configuration is so.
+* `requestToSend`: it has a request to send to a peer.
+* `requestWaits`: a request was sent, and neither has a response come nor has it given up.
+* `requestJustSent`: it has just sent a request, for the first time or again.
+* `t1Expired`: T1 has expired for a request, and no response to it has come.
+* `triesLeft`: the number of retries is lower than N1.
+* `noTriesLeft`: the number of retries has reached N1.
+* `responseComes`: a response comes.
+* `responseTwice`: another response to the same request has come before.
+* `noSuchRequest`: the response matches no request that waits.
+* `transferFailed`: it detects that a request could not be transferred.
+* `requestAnswered`: it has sent a response to a request, and what it sends now is not the same response again.
+* `differentPeers`: the messages are for different peer PFCP entities, whose F-SEIDs have different IP addresses.
+* `messageBundled`: the message came bundled with others.
+* `conditionMet`: the condition for a conditional-optional element is met, and the sender complies with the version of the specification that has this element.
+* `mandatoryMissing`: a mandatory element is not in the request.
+* `conditionalMissing`: a conditional element that it needs is not there, and it has enough information to tell.
+* `conditionalOptionalAbsent`: a conditional-optional element is not there.
+* `optionalAbsent`: an optional element is not there.
+* `groupRefused`: the Cause in a grouped element says that this one was not handled correctly.
+* `unsupportedVersion`: the message has a PFCP version that it does not support.
+* `tooShort`: the message is too short for its PFCP header.
+* `unknownMessageType`: the Message Type of the message is unknown.
+* `unexpectedRequest`: the request is not defined for this interface, or not in this direction.
+* `unknownElement`: an element of the message has a type that it does not know.
+* `unexpectedElement`: an element has a known type, which is not defined for this message.
+* `wrongOptional`: the value of an optional element is out of its range or semantically incorrect.
+* `reservedValue`: the value of an element is a reserved one.
+* `spareValue`: the value of an element is a spare one.
+* `repeatedUnforeseen`: an element comes several times in a message or a grouped element that does not provide for a repetition.
+* `repeatedTooOften`: an element comes more often than the number of repetitions specified.
+* `requestReceived`: a request comes.
+* `acceptanceReceived`: a response comes whose cause does not refuse the request.
+* `wrongReply`: a response to a request that waits is erroneous: its length does not fit the packet, a mandatory element is missing in a response that does not refuse, or a conditional one that it can check, or it has another protocol error.
+* `incorrectReply`: a mandatory element, or a conditional one that it can verify, has a semantically invalid value in a response.
+* `missingToldByPeer`: a response says "Mandatory IE missing".
+* `conditionalMissingInRequest`: a conditional element whose condition it can check is not in the request.
+* `incorrectInRequest`: a mandatory element, or a conditional one that it can verify, has a semantically invalid or a reserved value in a request other than an Echo Request.
+* `spareField`: a field of an element is defined as spare.
+* `protocolErrorFound`: it has detected a protocol error.
+* `unexpectedResponse`: a response comes for which no request waits.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13, 29.244 5.27, 29.244 5.32, 29.244 5.33, 29.244 5.34, 29.244 5.35, 29.244 5.36, 29.244 5.37, 29.244 5.38, 29.244 5.39, 29.244 5.40, 29.244 5.41, 29.244 5.42, 29.244 5.43, 29.244 6.4, 29.244 6.5, 29.244 7.2.3.2, 29.244 7.6
 Differs: FiveG.Ngap.Circumstance, conditions on the elements of NGAP messages -/
 inductive Circumstance where
   | carryOn
@@ -958,8 +1371,148 @@ inductive Circumstance where
   | leftToUpf
   | combinedSxaSxb
   | betweenPlmns
+  | quotaActionAnnounced
+  | quotaFarBuffers
+  | zeroQuota
+  | quotaExhausted
+  | packetCountGiven
+  | replacementAsked
+  | overlappingAddresses
+  | encapsulatingN6Tunnel
+  | n6TunnelProvisioned
+  | mappingAsked
+  | delayAsked
+  | delayStopped
+  | owampUsed
+  | twampUsed
+  | stampUsed
+  | endpointUnreachable
+  | measuresAgain
+  | delayMeasured
+  | failureReported
+  | immediateReport
+  | periodOver
+  | thresholdMet
+  | waitOver
+  | metDuringTheWait
+  | waitRunning
+  | slicesInForce
+  | slicesNotInForce
+  | pfdsPartlyAccepted
+  | upWithoutPartialPfds
+  | notIn3gppAccess
+  | locationDependent
+  | mbsSessionAsked
+  | tunnelledOverN6mb
+  | joinAsked
+  | ingressTunnelAsked
+  | lowLayerDelivery
+  | unicastDelivery
+  | tunnelsToDelete
+  | tunnelsToKeep
+  | mbsChargingSupported
+  | n19mbUnicast
+  | n19mbMulticast
+  | tunnelExists
+  | mbsDataArrives
+  | multicastPdrsGone
+  | newTransport
+  | tunnelNew
+  | tunnelOld
+  | joinedWithTransport
+  | notJoined
+  | lastSessionOfTheTunnel
+  | otherSessionsOfTheTunnel
+  | nn19dtMissing
+  | removalTold
+  | combinedTellsNewTunnel
+  | combinedMbUpf
+  | trafficAsked
+  | trafficStopped
+  | jitterAsked
+  | periodicityGiven
+  | periodicityNotGiven
+  | accessWithoutPduSets
+  | handoverLosesPduSets
+  | handoverGainsPduSets
+  | outside3gppAccess
+  | ranDoesNotReport
+  | targetDoesNotReport
+  | l4sAsked
+  | pduSetsAsked
+  | outsidePduSets
+  | burstEndAsked
+  | burstSizeAsked
+  | nextBurstAsked
+  | expeditedPdrs
+  | moqEnabled
+  | proxyAsked
+  | l4sStopped
+  | pduSetsStopped
+  | encryptedMedia
+  | severalRequesters
+  | newMonitoring
+  | monitoringOn
+  | monitoringOff
+  | ratesAsked
+  | guaranteedFlow
+  | otherFlow
+  | noWindowSet
+  | bitrateReceived
+  | directConsumer
+  | directAndSmf
+  | noDirectConsumer
+  | bothDirectAndCongestion
+  | bothDirectAndRate
+  | restIsWanted
+  | directOnly
+  | delayTolerant
+  | severalHeaderActions
+  | referenceAndData
+  | headerEventsWanted
+  | sessionReleased
+  | requestToSend
+  | requestWaits
+  | requestJustSent
+  | t1Expired
+  | triesLeft
+  | noTriesLeft
+  | responseComes
+  | responseTwice
+  | noSuchRequest
+  | transferFailed
+  | requestAnswered
+  | differentPeers
+  | messageBundled
+  | conditionMet
+  | mandatoryMissing
+  | conditionalMissing
+  | conditionalOptionalAbsent
+  | optionalAbsent
+  | groupRefused
+  | unsupportedVersion
+  | tooShort
+  | unknownMessageType
+  | unexpectedRequest
+  | unknownElement
+  | unexpectedElement
+  | wrongOptional
+  | reservedValue
+  | spareValue
+  | repeatedUnforeseen
+  | repeatedTooOften
+  | requestReceived
+  | acceptanceReceived
+  | wrongReply
+  | incorrectReply
+  | missingToldByPeer
+  | conditionalMissingInRequest
+  | incorrectInRequest
+  | spareField
+  | protocolErrorFound
+  | unexpectedResponse
 deriving DecidableEq
-instance : Packs Circumstance := packsIn [.carryOn, .ipMulticast, .sameMbsSession, .ethernetSession, .verified, .immediateStart, .firstPacket, .urrRemoved, .lastPdrRemoved, .madeInactive, .urrReported, .srrReported, .moreToCome, .lastReportSeen, .allReportsSeen, .timerExpired, .pendingTold, .nonZeroQuota, .bufferedByQuotaFar, .extendedBufferingEnds, .newInstruction, .upBuffersForLong, .longBufferingAsked, .wantsFurtherReports, .keptTheTime, .stillNoConnection, .atsssSupported, .autonomousBalance, .ueAssistance, .directReporting, .toTheCollector, .markingProvisioned, .tunnelled, .noMarkingInstruction, .redirectionNeeded, .finalQuotaReached, .httpAtTheQuota, .anchorMarks, .movedToEpc, .movedTo5gc, .apnControlRequired, .apnControlRan, .smallDataControlRequired, .smallDataControlRan, .askedWithKnown, .newAddress, .addressGone, .redirectedToSmf, .leftToUpf, .combinedSxaSxb, .betweenPlmns] .carryOn
+instance : Packs Circumstance := packsIn [.carryOn, .ipMulticast, .sameMbsSession, .ethernetSession, .verified, .immediateStart, .firstPacket, .urrRemoved, .lastPdrRemoved, .madeInactive, .urrReported, .srrReported, .moreToCome, .lastReportSeen, .allReportsSeen, .timerExpired, .pendingTold, .nonZeroQuota, .bufferedByQuotaFar, .extendedBufferingEnds, .newInstruction, .upBuffersForLong, .longBufferingAsked, .wantsFurtherReports, .keptTheTime, .stillNoConnection, .atsssSupported, .autonomousBalance, .ueAssistance, .directReporting, .toTheCollector, .markingProvisioned, .tunnelled, .noMarkingInstruction, .redirectionNeeded, .finalQuotaReached, .httpAtTheQuota, .anchorMarks, .movedToEpc, .movedTo5gc, .apnControlRequired, .apnControlRan, .smallDataControlRequired, .smallDataControlRan, .askedWithKnown, .newAddress, .addressGone, .redirectedToSmf, .leftToUpf, .combinedSxaSxb, .betweenPlmns, .quotaActionAnnounced, .quotaFarBuffers, .zeroQuota, .quotaExhausted, .packetCountGiven, .replacementAsked, .overlappingAddresses, .encapsulatingN6Tunnel, .n6TunnelProvisioned, .mappingAsked, .delayAsked, .delayStopped, .owampUsed, .twampUsed, .stampUsed, .endpointUnreachable, .measuresAgain, .delayMeasured, .failureReported, .immediateReport, .periodOver, .thresholdMet, .waitOver, .metDuringTheWait, .waitRunning, .slicesInForce, .slicesNotInForce, .pfdsPartlyAccepted, .upWithoutPartialPfds, .notIn3gppAccess, .locationDependent, .mbsSessionAsked, .tunnelledOverN6mb, .joinAsked, .ingressTunnelAsked, .lowLayerDelivery, .unicastDelivery, .tunnelsToDelete, .tunnelsToKeep, .mbsChargingSupported, .n19mbUnicast, .n19mbMulticast, .tunnelExists, .mbsDataArrives, .multicastPdrsGone, .newTransport, .tunnelNew, .tunnelOld, .joinedWithTransport, .notJoined, .lastSessionOfTheTunnel, .otherSessionsOfTheTunnel, .nn19dtMissing, .removalTold, .combinedTellsNewTunnel, .combinedMbUpf, .trafficAsked, .trafficStopped, .jitterAsked, .periodicityGiven, .periodicityNotGiven, .accessWithoutPduSets, .handoverLosesPduSets, .handoverGainsPduSets, .outside3gppAccess, .ranDoesNotReport, .targetDoesNotReport, .l4sAsked, .pduSetsAsked, .outsidePduSets, .burstEndAsked, .burstSizeAsked, .nextBurstAsked, .expeditedPdrs, .moqEnabled, .proxyAsked, .l4sStopped, .pduSetsStopped, .encryptedMedia, .severalRequesters, .newMonitoring, .monitoringOn, .monitoringOff, .ratesAsked, .guaranteedFlow, .otherFlow, .noWindowSet, .bitrateReceived, .directConsumer, .directAndSmf, .noDirectConsumer, .bothDirectAndCongestion, .bothDirectAndRate, .restIsWanted, .directOnly, .delayTolerant, .severalHeaderActions, .referenceAndData, .headerEventsWanted, .sessionReleased, .requestToSend, .requestWaits, .requestJustSent, .t1Expired, .triesLeft, .noTriesLeft, .responseComes, .responseTwice, .noSuchRequest, .transferFailed, .requestAnswered, .differentPeers, .messageBundled, .conditionMet, .mandatoryMissing, .conditionalMissing, .conditionalOptionalAbsent, .optionalAbsent, .groupRefused, .unsupportedVersion, .tooShort, .unknownMessageType, .unexpectedRequest, .unknownElement, .unexpectedElement, .wrongOptional, .reservedValue, .spareValue, .repeatedUnforeseen, .repeatedTooOften, .requestReceived, .acceptanceReceived, .wrongReply, .incorrectReply, .missingToldByPeer, .conditionalMissingInRequest, .incorrectInRequest, .spareField, .protocolErrorFound, .unexpectedResponse] .carryOn
 
 /-- What a CP function wants to obtain with the rules of its last request, for `wants`. `ids`: the PDRs concerned, all of them, unless another meaning is written; `value`: what is written here, otherwise `[]`.
 * `unmatchedPackets`: to control what is done with the packets that no other PDR matches.
@@ -1026,7 +1579,70 @@ instance : Packs Circumstance := packsIn [.carryOn, .ipMulticast, .sameMbsSessio
 * `allowedTags`: only allowed VLAN tags. `value`: one octet: 1 when they are C-TAGs, 2 when they are S-TAGs, 3 for both.
 * `vlanHandling`: VLAN handling. `ids`: the uplink PDR and the downlink PDR; `value`: one octet: bit 1 a C-TAG, bit 2 an S-TAG is inserted and removed.
 * `vlanHandlingAndTags`: a list of allowed VLAN tags and VLAN handling together. `ids`: the downlink PDR.
-From: 29.244 5.2, 29.244 5.4, 29.244 5.13 -/
+* `relocationBuffering`: the PSA buffers the uplink packets of service data flows for a new edge application server, while the application is relocated.
+* `relocationDone`: the relocation is over: these uplink packets are forwarded.
+* `targetServer`: the uplink traffic goes to the target edge application server. `value`: its IP address, its port, or both, as they stand in an IP Address and Port Number Replacement.
+* `sourceServer`: the downlink traffic seems to come from the source edge application server. `value`: as for `targetServer`.
+* `visitedResolver`: the UPF of the visited network sends the DNS queries for some names to the V-EASDF. `value`: the address, port or both of the V-EASDF, as for `targetServer`.
+* `homeResolver`: the UPF of the visited network makes the DNS responses for some names seem to come from the DNS server of the home network. `value`: its address, port or both, as for `targetServer`.
+* `localTrafficToTheAnchor`: the uplink classifier or branching point routes the traffic for the local data network, DNS queries included, to the local PSA.
+* `dnsToTheAnchor`: the uplink classifier routes the DNS queries for some names to the local PSA.
+* `dnsToTheLocalServer`: the local PSA sends the DNS queries for some names to the local DNS server.
+* `dnsIntoN6Tunnel`: the visited UPF sends the DNS traffic to be offloaded locally into an N6 tunnel. `value`: the addresses and ports as in an N6 Routing Information without its first octet: the end of the UPF as the source, the one of the V-EASDF as the destination.
+* `dnsFromN6Tunnel`: the visited UPF receives the DNS traffic of the V-EASDF from this tunnel. `value`: as for `dnsIntoN6Tunnel`, with the end of the V-EASDF as the source and the one of the UPF as the destination.
+* `mappedDownlink`: the visited UPF allocates a mapped N6 IP address for these downlink PDRs, and replaces it by the private address of the terminal. `value`: this private IPv4 address.
+* `mappedUplink`: the visited UPF replaces the private address of the terminal, in the DNS traffic to be offloaded locally, by the mapped N6 IP address.
+* `oneMappedAddress`: the visited UPF allocates the same mapped N6 IP address to all these downlink PDRs.
+* `pagingPolicy`: the UPF inserts a Paging Policy Indicator in the downlink packets with some code points. `ids`: the PDR for this indicator; `value`: the indicator, then each octet TOS or Traffic Class that is mapped to it.
+* `subscribableSession`: the session is with a PSA to which consumers can subscribe directly for events.
+* `energyVolumes`: the uplink and downlink data volumes of these PDRs are collected for the energy consumption.
+* `volumesAtPathChange`: the user plane path of a PDU session whose volumes are collected for the energy consumption has changed. `ids`: the URRs.
+* `energyNoLonger`: the PDU session is no longer in 5GS over 3GPP access. `ids`: the URRs for the energy consumption.
+* `mbsDelivery`: the MB-UPF allocates the resources of a new MBS session and delivers its data. `ids`: a downlink PDR for each MBS QoS flow; `value`: one octet: bit 1 multicast transport over N6mb, bit 2 multicast transport over N3mb or N19mb, bit 3 unicast transport over N3mb or N19mb towards tunnels that are known, bit 4 a location dependent service, bit 5 a restoration after a restart of the MB-UPF.
+* `mbsForwarding`: the MB-UPF delivers the data of an MBS session that exists in another way than before: tunnels have become known, or a multicast MBS session is activated again. `ids`, `value`: as for `mbsDelivery`; bit 6: the MB-UPF has deleted the tunnels at the deactivation.
+* `mbsActivityWatched`: the MB-UPF reports when the MBS session has no more user plane traffic, or has some again. `ids`: its PDRs; `value`: one octet: 1 for the inactivity, 2 for the activity.
+* `mbsDeactivated`: a multicast MBS session is deactivated. `ids`: its PDRs; `value`: one octet: 1 when the data that arrive are to trigger the activation, 2 when the AF asked for the deactivation.
+* `mbsTunnelsDropped`: at the deactivation of a multicast MBS session, the MB-UPF deletes the unicast tunnels that the MB-SMF itself stores.
+* `mbsInactivityTriggers`: a multicast MBS session is activated, and a report of its inactivity is to trigger its next deactivation.
+* `mbsUsage`: the volume of the MBS data is measured for the charging, over N4mb or, for the multicast data sent to a PDU session, over N4. `ids`: the downlink PDRs.
+* `multicastUsage`: an SMF that supports MBS charging decides on the measurement of the multicast MBS data sent to a PDU session. `ids`: the downlink PDRs that receive them.
+* `multicastAssociated`: a PDU session is associated with a multicast MBS session, for the first time or when the MBS session is activated again and the PDRs had been removed. `ids`: the new downlink PDRs; `value`: one octet: bit 1 multicast transport over N19mb, bit 2 the first PDU session of the MBS session in this UPF, bit 3 a location dependent service, bit 4 the SMF knows the N19mb tunnel of the UPF.
+* `multicastToTerminal`: the multicast MBS data received for a PDU session are forwarded to the terminal over its tunnel. `ids`: the downlink PDRs.
+* `multicastSuspended`: the UPF goes on receiving the MBS data, and the delivery to this PDU session is suspended. `ids`: the downlink PDRs.
+* `multicastFlows`: the QoS flows of a multicast MBS session get a different treatment. `ids`: a downlink PDR for each.
+* `multicastFlowRenamed`: the packets of a multicast QoS flow get the QFI of the associated QoS flow. `ids`: the PDR; `value`: the QFI of the multicast QoS flow, then the one of the associated flow.
+* `multicastLeft`: a PDU session is no longer to be associated with an MBS session, or this one is deactivated. `ids`: the downlink PDRs that receive its data; `value`: one octet, 1 when the UPF is to go on receiving the data, otherwise 0.
+* `multicastResumed`: an MBS session is activated again, and the PDRs had been kept with a FAR that drops the packets. `ids`: these PDRs.
+* `multicastSourceReplaced`: another MB-UPF takes the place of one that failed, and multicast transport is used over N19mb. `value`: a first octet 1 for a location dependent service, otherwise 0, then the content of the new Multicast Transport Information.
+* `trafficMeasured`: the UPF measures traffic parameters of QoS flows. `ids`: the QFIs; `value`: two octets: 1 for periodic reports or 0 for reports beyond a threshold, then the parameters as in a Traffic Parameter Measurement Indication.
+* `trafficNoLongerMeasured`: the measurement of traffic parameters for these QoS flows stops. `ids`: the QFIs.
+* `jitterMeasured`: the UPF measures the N6 jitter of QoS flows. `ids`: the QFIs; `value`: a first octet, bit 1 when the PCF did not give the downlink periodicity, bit 2 when it did not give the uplink one, and then the DL Periodicity if it is available.
+* `l4sMarking`: the UPF does the ECN marking for L4S of a QoS flow, in the uplink, the downlink or both, or stops it. `ids`: the PDRs of the flow; `value`: one octet, 1 to start, 0 to stop.
+* `pduSetMarking`: the UPF identifies the PDU Sets of a QoS flow and marks them, or stops it. `ids`: the PDRs of the flow; `value`: one octet, 1 to start, 0 to stop.
+* `burstEndMarking`: the UPF marks the last PDU of each data burst of a QoS flow. `ids`: the PDRs of the flow; `value`: one octet, 1 to start, 0 to stop.
+* `burstSizeMarking`: the UPF marks the size of the data bursts of a QoS flow. `ids`: the PDRs of the flow; `value`: one octet, 1 to start, 0 to stop.
+* `nextBurstMarking`: the UPF marks the time to the next data burst of a QoS flow. `ids`: the PDRs of the flow; `value`: one octet, 1 to start, 0 to stop.
+* `unmarkedImportance`: the PCC rule has a PDU Set Importance for the PDUs that are not marked over N6, in a QoS flow with PDU Set marking. `ids`: the PDRs; `value`: this importance, as in the element of a QER.
+* `assistedDetection`: the UPF gets a Protocol Description that helps it to find PDU Sets, the end and the size of the data bursts, the time to the next one, or the packets to expedite. `ids`: the downlink PDRs.
+* `expeditedData`: the downlink packets with an Expedited Transfer Indication of a service data flow that has no guaranteed bitrate are expedited. `ids`: the PDR for these packets, then the PDR for the others.
+* `moqRelaying`: the MoQ relay of the UPF serves the PFCP session. `ids`: the downlink PDRs of a QoS flow whose PDU Sets are to be marked, `[]` for none; `value`: one octet, 1 when the SMF wants the address of the relay, otherwise 0.
+* `proxiedMedia`: the UPF connects to the proxy of the application server with connect-UDP. `ids`: the uplink PDR, then the downlink PDR of the UDP flows; `value`: one octet, 1 when the information comes in UDP options, otherwise 0.
+* `flowsMonitored`: the CP function is asked for the QoS monitoring of QoS flows. `ids`: the QFIs; `value`: the parameters, as in a Requested QoS Monitoring.
+* `directlyReported`: events of the QoS monitoring go directly to a consumer. `ids`: the SRR; `value`: one octet, 1 when the SMF is to have them too, otherwise 0; then the notification URI.
+* `correlatedReports`: the Notification Correlation ID of a consumer to which the UPF reports directly is known. `ids`: the SRR; `value`: this ID.
+* `remainingData`: the consumer has said what becomes of the data not yet reported when the N4 session is released. `ids`: the SRR; `value`: this, as in a Remaining Data Reporting Indication.
+* `parametersTogether`: several QoS parameters of a QoS flow are measured with the same instructions. `ids`: the QFI.
+* `parametersApart`: several QoS parameters of a QoS flow are measured with different instructions. `ids`: the QFI.
+* `monitoringChanged`: other QoS parameters than before are measured by an SRR that exists. `ids`: the SRR; `value`: all the control information that is to hold, one element after the other.
+* `monitoringEnds`: an on-going QoS monitoring is no longer wanted. `ids`: the SRR.
+* `headerHandling`: the headers of the payload of these PDRs are handled, as the PCC rule says. `ids`: the PDRs.
+* `headerReports`: events of the handling of payload headers are reported to a consumer, which may be the SMF by its own configuration. `ids`: the PDRs; `value`: the notification URI.
+* `headerReportPause`: a Minimum Wait Time between two notifications is available. `ids`: the PDRs; `value`: it.
+* `headerRuleDeleted`: a Header Handling Control Rule is deleted. `ids`: the FAR; `value`: the ID of the rule.
+* `headerRulesAllDeleted`: all the Header Handling Control Rules of a FAR are deleted. `ids`: the FAR.
+* `headerRuleChanged`: a Header Handling Control Rule that the FAR has is changed. `ids`: the FAR; `value`: its ID.
+* `headerRuleAdded`: a FAR that exists gets one more Header Handling Control Rule. `ids`: the FAR; `value`: its ID.
+From: 29.244 5.2, 29.244 5.4, 29.244 5.13, 29.244 5.32, 29.244 5.33, 29.244 5.34, 29.244 5.35, 29.244 5.36, 29.244 5.37, 29.244 5.38, 29.244 5.39, 29.244 5.40, 29.244 5.41, 29.244 5.42, 29.244 5.43 -/
 inductive RuleGoal where
   | unmatchedPackets
   | usageMeasured
@@ -1092,8 +1708,71 @@ inductive RuleGoal where
   | allowedTags
   | vlanHandling
   | vlanHandlingAndTags
+  | relocationBuffering
+  | relocationDone
+  | targetServer
+  | sourceServer
+  | visitedResolver
+  | homeResolver
+  | localTrafficToTheAnchor
+  | dnsToTheAnchor
+  | dnsToTheLocalServer
+  | dnsIntoN6Tunnel
+  | dnsFromN6Tunnel
+  | mappedDownlink
+  | mappedUplink
+  | oneMappedAddress
+  | pagingPolicy
+  | subscribableSession
+  | energyVolumes
+  | volumesAtPathChange
+  | energyNoLonger
+  | mbsDelivery
+  | mbsForwarding
+  | mbsActivityWatched
+  | mbsDeactivated
+  | mbsTunnelsDropped
+  | mbsInactivityTriggers
+  | mbsUsage
+  | multicastUsage
+  | multicastAssociated
+  | multicastToTerminal
+  | multicastSuspended
+  | multicastFlows
+  | multicastFlowRenamed
+  | multicastLeft
+  | multicastResumed
+  | multicastSourceReplaced
+  | trafficMeasured
+  | trafficNoLongerMeasured
+  | jitterMeasured
+  | l4sMarking
+  | pduSetMarking
+  | burstEndMarking
+  | burstSizeMarking
+  | nextBurstMarking
+  | unmarkedImportance
+  | assistedDetection
+  | expeditedData
+  | moqRelaying
+  | proxiedMedia
+  | flowsMonitored
+  | directlyReported
+  | correlatedReports
+  | remainingData
+  | parametersTogether
+  | parametersApart
+  | monitoringChanged
+  | monitoringEnds
+  | headerHandling
+  | headerReports
+  | headerReportPause
+  | headerRuleDeleted
+  | headerRulesAllDeleted
+  | headerRuleChanged
+  | headerRuleAdded
 deriving DecidableEq
-instance : Packs RuleGoal := packsIn [.unmatchedPackets, .usageMeasured, .envelopeReporting, .unlimitedReports, .creditPool, .linkedReport, .endMarkerAtNewUpf, .endMarkerAtAnchor, .bufferedDataSent, .qosEnforced, .reflectiveQos, .noReflectiveQos, .noVerification, .multiAccess, .separateSteering, .directReporting, .collectedMeasurements, .eventsStopped, .serviceDetection, .bearerMapping, .flowMapping, .bearerVerified, .flowVerified, .gating, .sessionQos, .sharedQos, .applicationMarking, .serviceClassMarking, .noFlowMarking, .markedTraffic, .usagePerKey, .httpRedirection, .otherRedirection, .configuredRedirection, .steeringByPolicy, .steeringByAddress, .fromServiceLan, .predefinedPccRule, .namedRulesOff, .numberedRulesOff, .quotaCharging, .tariffChange, .applicationReporting, .unsolicitedReporting, .transportMarking, .deferredRule, .packetRate, .servingPlmnRate, .smallDataRate, .apnRate, .bothRates, .sameQerAfterMove, .interworkingTunnels, .ipsecTraffic, .ethernetSession, .arpToSmf, .neighbourToSmf, .arpByUpf, .neighbourByUpf, .macReporting, .macReportingOff, .allowedTags, .vlanHandling, .vlanHandlingAndTags] .unmatchedPackets
+instance : Packs RuleGoal := packsIn [.unmatchedPackets, .usageMeasured, .envelopeReporting, .unlimitedReports, .creditPool, .linkedReport, .endMarkerAtNewUpf, .endMarkerAtAnchor, .bufferedDataSent, .qosEnforced, .reflectiveQos, .noReflectiveQos, .noVerification, .multiAccess, .separateSteering, .directReporting, .collectedMeasurements, .eventsStopped, .serviceDetection, .bearerMapping, .flowMapping, .bearerVerified, .flowVerified, .gating, .sessionQos, .sharedQos, .applicationMarking, .serviceClassMarking, .noFlowMarking, .markedTraffic, .usagePerKey, .httpRedirection, .otherRedirection, .configuredRedirection, .steeringByPolicy, .steeringByAddress, .fromServiceLan, .predefinedPccRule, .namedRulesOff, .numberedRulesOff, .quotaCharging, .tariffChange, .applicationReporting, .unsolicitedReporting, .transportMarking, .deferredRule, .packetRate, .servingPlmnRate, .smallDataRate, .apnRate, .bothRates, .sameQerAfterMove, .interworkingTunnels, .ipsecTraffic, .ethernetSession, .arpToSmf, .neighbourToSmf, .arpByUpf, .neighbourByUpf, .macReporting, .macReportingOff, .allowedTags, .vlanHandling, .vlanHandlingAndTags, .relocationBuffering, .relocationDone, .targetServer, .sourceServer, .visitedResolver, .homeResolver, .localTrafficToTheAnchor, .dnsToTheAnchor, .dnsToTheLocalServer, .dnsIntoN6Tunnel, .dnsFromN6Tunnel, .mappedDownlink, .mappedUplink, .oneMappedAddress, .pagingPolicy, .subscribableSession, .energyVolumes, .volumesAtPathChange, .energyNoLonger, .mbsDelivery, .mbsForwarding, .mbsActivityWatched, .mbsDeactivated, .mbsTunnelsDropped, .mbsInactivityTriggers, .mbsUsage, .multicastUsage, .multicastAssociated, .multicastToTerminal, .multicastSuspended, .multicastFlows, .multicastFlowRenamed, .multicastLeft, .multicastResumed, .multicastSourceReplaced, .trafficMeasured, .trafficNoLongerMeasured, .jitterMeasured, .l4sMarking, .pduSetMarking, .burstEndMarking, .burstSizeMarking, .nextBurstMarking, .unmarkedImportance, .assistedDetection, .expeditedData, .moqRelaying, .proxiedMedia, .flowsMonitored, .directlyReported, .correlatedReports, .remainingData, .parametersTogether, .parametersApart, .monitoringChanged, .monitoringEnds, .headerHandling, .headerReports, .headerReportPause, .headerRuleDeleted, .headerRulesAllDeleted, .headerRuleChanged, .headerRuleAdded] .unmatchedPackets
 
 /-- To what a PFCP session corresponds. `standalone`: it is not tied to any PDN connection, TDF session or PDU session.
 From: 29.244 5.2.1 -/
@@ -2432,6 +3111,44 @@ instance : Packs TransportDelay where
   pack x := join [pack x.received, pack x.path, pack x.sum, pack x.intermediate, pack x.ran, pack x.measured]
   unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5⟩
 
+/-- Two values together. -/
+instance {α β : Type} [Packs α] [Packs β] : Packs (α × β) := ⟨fun p => join [pack p.1, pack p.2], fun o => let l := partsOf o; (part l 0, part l 1)⟩
+
+/-- Of what a UPF holds several instances, each with an ID, that a message can change one by one: N6 Delay Measurement Control Information; Header Handling Control Rules, and in them the control information and the reporting control information; and QoS Monitoring per QoS flow Control Information in an SRR.
+From: 29.244 5.33.8.2, 29.244 5.39.2, 29.244 5.41.2 -/
+inductive InstanceKind where
+  | n6Delay
+  | headerRule
+  | headerControl
+  | headerReporting
+  | qosMonitoring
+deriving DecidableEq
+instance : Packs InstanceKind := packsIn [.n6Delay, .headerRule, .headerControl, .headerReporting, .qosMonitoring] .n6Delay
+
+/-- The instances that a UPF holds, before and after a message that changes some. Each has its ID and the content of its element without the ID. `received`: the instances in the message; `[]` in the place of the content when there is only the ID. `allDeleted`: the message has the element with a null length, for all the instances.
+From: 29.244 5.33.8.2, 29.244 5.39.2, 29.244 5.41.2 -/
+structure InstanceUpdate where
+  kind : InstanceKind
+  before : List (Nat × Octets)
+  received : List (Nat × Octets)
+  after : List (Nat × Octets)
+  allDeleted : Bool := false
+deriving DecidableEq
+instance : Packs InstanceUpdate where
+  pack x := join [pack x.kind, pack x.before, pack x.received, pack x.after, pack x.allDeleted]
+  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
+
+/-- What the presence of an element means for a receiver.
+From: 29.244 7.2.3.2
+Differs: FiveG.Pfcp.Need, which is what a table of the node related messages asks of a sender; FiveG.Ngap.Presence, the presence in the tables of NGAP -/
+inductive Presence where
+  | mandatory
+  | conditional
+  | conditionalOptional
+  | optional
+deriving DecidableEq
+instance : Packs Presence := packsIn [.mandatory, .conditional, .conditionalOptional, .optional] .mandatory
+
 /-- What can happen in a node that speaks PFCP, and what it notes about the messages that it sends and receives. The header of this file says what each act changes.
 From: none, it gathers what clauses 5 to 7 of 29.244 say of a CP function and a UP function -/
 inductive PfcpAct where
@@ -2719,6 +3436,12 @@ inductive PfcpAct where
   | computesAPathDelay (x : PathDelay)
   /-- The UPF adds the delay of a GTP-U path for an uplink packet. -/
   | addsAPathDelay (x : TransportDelay)
+  /-- A UPF has changed the instances that it holds, as a message says. -/
+  | updatesInstances (x : InstanceUpdate)
+  /-- The node has written this value in a field of a message, with these octets, the first one sent first. -/
+  | writesField (value : Nat) (written : Octets)
+  /-- The node takes the presence of an element inside a grouped one: `outer`, `inner`: what the tables say for the group and for the element; `taken`: what it is for the node. -/
+  | takesPresence (outer : Presence) (inner : Presence) (taken : Presence)
 deriving DecidableEq
 
 instance : Said PfcpAct where
@@ -2839,6 +3562,9 @@ instance : Said PfcpAct where
     | .takesLimit .. => "PFCP takes a new limit"
     | .findsUsage .. => "PFCP finds a reason to report usage"
     | .sentRemaining .. => "PFCP sent the remaining usage reports"
+    | .updatesInstances .. => "PFCP updates its instances"
+    | .writesField .. => "PFCP writes a field"
+    | .takesPresence .. => "PFCP takes a presence"
     | .countsPool .. => "PFCP counts a credit pool"
     | .resumesUrr .. => "PFCP resumes a measurement"
     | .givesPoolQuota .. => "PFCP gives a pool quota"
@@ -2982,6 +3708,9 @@ instance : Said PfcpAct where
     | .takesLimit x => join [pack x]
     | .findsUsage x => join [pack x]
     | .sentRemaining x => join [pack x]
+    | .updatesInstances x => join [pack x]
+    | .writesField a b => join [pack a, pack b]
+    | .takesPresence a b c => join [pack a, pack b, pack c]
     | .countsPool x => join [pack x]
     | .resumesUrr x => join [pack x]
     | .givesPoolQuota x => join [pack x]
@@ -3127,6 +3856,9 @@ instance : Said PfcpAct where
     | "PFCP takes a new limit" => some (.takesLimit (part l 0))
     | "PFCP finds a reason to report usage" => some (.findsUsage (part l 0))
     | "PFCP sent the remaining usage reports" => some (.sentRemaining (part l 0))
+    | "PFCP updates its instances" => some (.updatesInstances (part l 0))
+    | "PFCP writes a field" => some (.writesField (part l 0) (part l 1))
+    | "PFCP takes a presence" => some (.takesPresence (part l 0) (part l 1) (part l 2))
     | "PFCP counts a credit pool" => some (.countsPool (part l 0))
     | "PFCP resumes a measurement" => some (.resumesUrr (part l 0))
     | "PFCP gives a pool quota" => some (.givesPoolQuota (part l 0))

@@ -42,10 +42,11 @@ structure FeatureFlag where
   supported : Bool
   announced : Bool
 deriving DecidableEq
-/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC and ETHAR; MPTCP, ATSSS-LL, MPQUIC-UDP, MPQUIC-IP, MPQUIC-E, RESPS, RTTL, QFQM, GPQM, DRTSC, CN-TL and DDDS. -/
+/-- The capabilities that the text ties to a flag: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC and ETHAR; MPTCP, ATSSS-LL, MPQUIC-UDP, MPQUIC-IP, MPQUIC-E, RESPS, RTTL, QFQM, GPQM, DRTSC, CN-TL and DDDS; UPBER, IPREP, DNSTS, DRQOS, UN6DM, MBSCH, PSUPRM, EML4S, PDUSM, DYNTR, MUXMF, MOQ, CONUDP, UDPOPT, QMCON, QMDRM, QMABR, UPSBIES. -/
 def announcedCapabilities : List (Capability × UpFeature) := [(.pfdManagement, .pfdManagement), (.trace, .trace), (.ueMeasurements, .ueMeasurements), (.addressesByUp, .addressAllocation),
   (.extendedNotification, .extendedNotification), (.redirectionByUp, .redirection), (.trafficSteering, .trafficSteering), (.steeringMetadata, .serviceChaining), (.anchorRelocation, .anchorRelocation),
-  (.mptcpSteering, .mptcp), (.lowLayerSteering, .lowLayerSteering), (.mpquicUdpSteering, .mpquicUdp), (.mpquicIpSteering, .mpquicIp), (.mpquicEthernetSteering, .mpquicEthernet), (.sessionRestoration, .sessionRestoration), (.redundantTransport, .redundantTransport), (.flowMonitoring, .qosFlowMonitoring), (.pathMonitoring, .pathMonitoring), (.directTscReporting, .directTscReporting), (.tsnTalker, .tsnTalker), (.deliveryStatus, .dropNotification)]
+  (.mptcpSteering, .mptcp), (.lowLayerSteering, .lowLayerSteering), (.mpquicUdpSteering, .mpquicUdp), (.mpquicIpSteering, .mpquicIp), (.mpquicEthernetSteering, .mpquicEthernet), (.sessionRestoration, .sessionRestoration), (.redundantTransport, .redundantTransport), (.flowMonitoring, .qosFlowMonitoring), (.pathMonitoring, .pathMonitoring), (.directTscReporting, .directTscReporting), (.tsnTalker, .tsnTalker), (.deliveryStatus, .dropNotification),
+  (.relocationBuffering, .relocationBuffering), (.addressReplacement, .addressReplacement), (.dnsSteering, .dnsSteering), (.directReporting, .directReporting), (.n6DelayMeasurement, .n6DelayMeasurement), (.mbsCharging, .mbsCharging), (.perSliceResources, .perSliceResources), (.l4sMarking, .l4sMarking), (.pduSetMarking, .pduSets), (.dynamicTraffic, .dynamicTraffic), (.multiplexedMedia, .multiplexedMedia), (.moqRelay, .moqRelay), (.connectUdp, .connectUdp), (.udpOption, .udpOption), (.congestionMonitoring, .congestionMonitoring), (.rateMonitoring, .rateMonitoring), (.bitrateMonitoring, .bitrateMonitoring), (.eventSubscription, .eventSubscription)]
 /-- The UP Function Features of a message that sets up an association. -/
 def featuresToldBy (s : PfcpNet) (m : Travelling) : Option Octets :=
   if s.side m.source m.target != some .up || !(m.message.is .associationSetupRequest || m.message.is .associationSetupResponse && m.message.accepts) then none else some ((m.message.element 43).getD [])
@@ -55,9 +56,9 @@ def featureFlags (s : PfcpStep) : List FeatureFlag := match s.happens with
     | none => []
   | _ => []
 
-/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, the allocation of UE IP addresses, the Extended DL Buffering Notification Control, the enforcement of traffic redirection, Traffic Steering, Traffic Steering with Metadata, the relocation of the Ethernet PDU session anchor, a steering functionality of ATSSS, the restoration of the sessions of an FQ-CSID, a Group Id or an address, redundant transmission at the transport layer, the monitoring of the packet delay per QoS flow or per GTP-U path, the direct reporting of TSC management information events, the TSN talker and listener, or the downlink data delivery status sets the flag for it: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC, ETHAR, MPTCP, ATSSS-LL, MPQUIC-UDP, MPQUIC-IP, MPQUIC-E, RESPS, RTTL, QFQM, GPQM, DRTSC, CN-TL, DDDS; one that does not leaves it at 0. -/
+/-- A UP function that supports the PFD Management procedure, Trace, UE level measurements, the allocation of UE IP addresses, the Extended DL Buffering Notification Control, the enforcement of traffic redirection, Traffic Steering, Traffic Steering with Metadata, the relocation of the Ethernet PDU session anchor, a steering functionality of ATSSS, the restoration of the sessions of an FQ-CSID, a Group Id or an address, redundant transmission at the transport layer, the monitoring of the packet delay per QoS flow or per GTP-U path, the direct reporting of TSC management information events, the TSN talker and listener, or the downlink data delivery status sets the flag for it: PFDM, TRACE, ULM, UEIP, EDBNC, TREU, TRST, AFSFC, ETHAR, MPTCP, ATSSS-LL, MPQUIC-UDP, MPQUIC-IP, MPQUIC-E, RESPS, RTTL, QFQM, GPQM, DRTSC, CN-TL, DDDS. The same holds for buffering uplink packets while an edge application server is relocated, UPBER; replacing the IP addresses and ports of the inner packet, IPREP; steering DNS traffic by the domain that a query asks for, DNSTS; reporting QoS monitoring events directly to a consumer, DRQOS; measuring and reporting the N6 delay, UN6DM; MBS charging, MBSCH; allocating resources by Network Instance and S-NSSAI, when the operator has also configured the UP function to do so, PSUPRM; ECN marking for L4S, EML4S; PDU Set based Handling, PDUSM; dynamically changing traffic characteristics, DYNTR; telling multiplexed media flows apart, MUXMF; the MoQ relay, MOQ; media related information over N6 with connect-UDP, CONUDP; media related information over N6 in UDP options, UDPOPT; monitoring the congestion of a QoS flow, QMCON; monitoring the data rate of a QoS flow, QMDRM; monitoring the available bitrate of a QoS flow, QMABR; subscription to its events over its service based interface, UPSBIES. One that does not support the feature leaves the flag at 0. -/
 abbrev supportIsAnnounced : Rule FeatureFlag where
-  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.4.7"⟩, ⟨"29.244", "5.4.8"⟩, ⟨"29.244", "5.13.6"⟩, ⟨"29.244", "5.20.1"⟩, ⟨"29.244", "5.22.4"⟩, ⟨"29.244", "5.24.3"⟩, ⟨"29.244", "5.24.4.1"⟩, ⟨"29.244", "5.24.5.1"⟩, ⟨"29.244", "5.26.3.2"⟩, ⟨"29.244", "5.26A.1"⟩, ⟨"29.244", "5.28.1"⟩]
+  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "5.15"⟩, ⟨"29.244", "5.15A.1"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.4.7"⟩, ⟨"29.244", "5.4.8"⟩, ⟨"29.244", "5.13.6"⟩, ⟨"29.244", "5.20.1"⟩, ⟨"29.244", "5.22.4"⟩, ⟨"29.244", "5.24.3"⟩, ⟨"29.244", "5.24.4.1"⟩, ⟨"29.244", "5.24.5.1"⟩, ⟨"29.244", "5.26.3.2"⟩, ⟨"29.244", "5.26A.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.32.3"⟩, ⟨"29.244", "5.33.3"⟩, ⟨"29.244", "5.33.4"⟩, ⟨"29.244", "5.33.5"⟩, ⟨"29.244", "5.33.8.1"⟩, ⟨"29.244", "5.34.2.5"⟩, ⟨"29.244", "5.35.1"⟩, ⟨"29.244", "5.38.1"⟩, ⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.5.1"⟩, ⟨"29.244", "5.38.6"⟩, ⟨"29.244", "5.38.7.2"⟩, ⟨"29.244", "5.38.7.3"⟩, ⟨"29.244", "5.38.7.4"⟩, ⟨"29.244", "5.39.3.3"⟩, ⟨"29.244", "5.39.3.4"⟩, ⟨"29.244", "5.39.3.5"⟩, ⟨"29.244", "5.40"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.feature ∈ announcedCapabilities.map (·.2)
@@ -146,7 +147,7 @@ def pfdsAreReplaced.watch : Watch pfdsAreReplaced where read := observe pfdUpdat
 
 /-- When some PFDs could not be stored or applied, and one of the two functions does not support the PAPFD feature, the response has an error cause and an Offending IE for the Application ID's PFDs, 58. -/
 abbrev failedPfdsAreRefused : Rule PfdUpdate where
-  sources := [⟨"29.244", "6.2.5.3"⟩]
+  sources := [⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "5.42"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.done = false ∧ x.partialAcceptance = false ∧ x.cause.isSome = true
@@ -159,7 +160,7 @@ def failedPfdsAreRefused.watch : Watch failedPfdsAreRefused where read := observ
 
 /-- The UP function then discards all that it received, as if there had been no request. -/
 abbrev refusedPfdsAreDiscarded : Rule PfdUpdate where
-  sources := [⟨"29.244", "6.2.5.3"⟩]
+  sources := [⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "5.42"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.done = false ∧ x.partialAcceptance = false ∧ x.after.isSome = true
@@ -172,7 +173,7 @@ def refusedPfdsAreDiscarded.watch : Watch refusedPfdsAreDiscarded where read := 
 
 /-- When both functions support the PAPFD feature, the UP function should accept the request partially, if possible, with the cause "Request partially accepted", 3. -/
 abbrev pfdsShouldBeAcceptedInPart : Rule PfdUpdate where
-  sources := [⟨"29.244", "6.2.5.3"⟩]
+  sources := [⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "5.42"⟩]
   strength := .should
   actors := ["UP function"]
   applies x := x.done = false ∧ x.partialAcceptance = true ∧ x.partPossible = true ∧ x.cause.isSome = true

@@ -643,7 +643,7 @@ def usageComesInAssociationUpdates.watch : Watch usageComesInAssociationUpdates 
 
 /-- If the Per Slice UP Resource management is supported and enabled in the UP function, each UE IP Address Usage Information also indicates the S-NSSAI. -/
 abbrev usageNamesItsSlice : Rule UsageMessage where
-  sources := [⟨"29.244", "5.21.3.2"⟩]
+  sources := [⟨"29.244", "5.21.3.2"⟩, ⟨"29.244", "5.35.1"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.perSlice = true

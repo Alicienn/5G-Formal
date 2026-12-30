@@ -848,7 +848,7 @@
   "clauses": [
    "23.122 3.10.3"
   ],
-  "problem": "Item f) of the conditions for the end of a disaster condition in EPS has a typing slip, 'sucessfully' for 'successfully'.",
+  "problem": "Item f) of the conditions that end a disaster condition for an MS with 5G-only national roaming misspells 'successfully'.",
   "quotes": [
    [
     "23.122 3.10.3",
@@ -858,8 +858,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "3.10.3 item f) reads 'sucessfully'."
  },
  {
   "id": "23.122/38",
@@ -867,7 +867,7 @@
   "clauses": [
    "23.122 4.9.3.1.4"
   ],
-  "problem": "In the last sentence of manual SNPN selection for onboarding services, the closing quotation mark of the list of permanently forbidden SNPNs for onboarding services is misplaced, so the name of the list is cut in two.",
+  "problem": "In the last sentence of manual SNPN selection for onboarding services, a closing quotation mark is placed too early, so the name of the list of permanently forbidden SNPNs for onboarding services is split in two.",
   "quotes": [
    [
     "23.122 4.9.3.1.4",
@@ -877,8 +877,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The last sentence of 4.9.3.1.4 closes the quotation after 'permanently forbidden SNPNs' and again after 'in SNPN'."
  },
  {
   "id": "23.122/39",
@@ -886,7 +886,7 @@
   "clauses": [
    "23.122 4.9.3.2.1"
   ],
-  "problem": "The user reselection procedure for SNPNs says that the MS 'selects an SNPNs', mixing singular and plural.",
+  "problem": "The order of automatic SNPN selection at user reselection is introduced by 'selects an SNPNs', which mixes singular and plural.",
   "quotes": [
    [
     "23.122 4.9.3.2.1",
@@ -896,8 +896,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "4.9.3.2.1 reads 'The MS selects an SNPNs, if available and allowable'."
  },
  {
   "id": "23.122/40",
@@ -906,7 +906,7 @@
    "23.122 3.1C",
    "23.122 3.1D"
   ],
-  "problem": "The two alternative conditions on the PLMN do not say, unlike those for ProSe, that one is for the E-UTRA cell and the other for the NR cell. A PLMN where E-UTRAN is not allowed then meets the second one even if only an E-UTRA cell advertises it.",
+  "problem": "In PLMN selection for V2X and A2X over PC5, the two alternative sets of conditions do not say which cell advertises the PLMN, unlike the ProSe clause where the first is for an E-UTRA cell and the second for an NR cell. Read literally, a PLMN on the list of PLMNs with E-UTRAN not allowed still meets the second set when only an E-UTRA cell advertises it.",
   "quotes": [
    [
     "23.122 3.1C",
@@ -922,8 +922,8 @@
    "FiveG.NetworkSelection.sidelinkPlmnConditions"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "3.1B ties condition 1) to the E-UTRA cell and 2) to the NR cell; 3.1C and 3.1D iii) list the same split of forbidden lists but no cell, so the E-UTRAN restriction can be bypassed through condition 2)."
  },
  {
   "id": "23.122/41",
@@ -933,7 +933,7 @@
    "23.122 3.1C",
    "23.122 3.1D"
   ],
-  "problem": "For a phone switched off on the PLMN selected for the communication and switched on again, nothing says what becomes of the stored PLMN selection mode; for a CSG, 4.4.3.1.3.3 does.",
+  "problem": "For an MS switched off and on again on the PLMN selected for ProSe, V2X or A2X, the reporter says nothing tells which PLMN selection mode is used or what becomes of the stored duplicate mode, whereas the CSG case says it.",
   "quotes": [
    [
     "23.122 3.1B",
@@ -945,8 +945,8 @@
    "FiveG.NetworkSelection.sidelinkAfterSwitchOn"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "Item viii) of 3.1B to 3.1D sends the MS to 4.4.3.1, whose general clause 4.4.3.1.0 says that at switch on the MS uses the PLMN selection mode used before switching off (automatic, per item ii)); the duplicate stays stored for item x)."
  },
  {
   "id": "23.122/42",
@@ -955,7 +955,7 @@
    "23.122 3.1A",
    "23.122 4.4.3.1.3.1"
   ],
-  "problem": "After cause #25, the phone must not show that the CSG is in the Operator CSG list; with the restriction of the HPLMN, 4.4.3.1.3.1 makes it say so of each CSG that it shows.",
+  "problem": "After an integrity protected cause #25 for a CSG of the Operator CSG list, the MS must not show the user that this CSG is in that list. When the HPLMN restricts manual CSG selection to the Operator CSG list, 4.4.3.1.3.1 makes the MS list the available CSGs of that list, each with the indication that it is in it, so the barred CSG cannot be shown without breaking one of the two.",
   "quotes": [
    [
     "23.122 3.1A",
@@ -968,8 +968,8 @@
    "FiveG.NetworkSelection.csgInformation"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "3.1A b) forbids the indication for the barred CSG, while 4.4.3.1.3.1 requires, for restricted PLMNs, every listed CSG to carry the Operator CSG List indication and names no exception."
  },
  {
   "id": "23.122/43",
@@ -979,7 +979,7 @@
    "23.122 C.4.3",
    "23.122 C.7"
   ],
-  "problem": "The definition of the steering information makes the indications that no change is needed alternatives to the SOR-CMCI and the SOR-SNPN-SI in plain text, but C.4.3 and C.7 make the UDM send them together.",
+  "problem": "The definition of steering of roaming information makes the 'no change of the list' indications alternatives to a set made of the preferred PLMN list, SOR-CMCI, SOR-SNPN-SI and SOR-SNPN-SI-LS. C.4.3 and C.7 make the UDM send an SOR-CMCI or an SOR-SNPN-SI together with one of these indications.",
   "quotes": [
    [
     "23.122 C.4.3",
@@ -996,8 +996,8 @@
    "FiveG.NetworkSelection.obtainedIsIncluded"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "1.2 b) says 'one of the following' between 1) the set with SOR-CMCI and SOR-SNPN-SI and 3) or 4) the no-change indications; C.4.3 step 2 and C.7 step 2 combine them in one message."
  },
  {
   "id": "23.122/44",
@@ -1006,7 +1006,7 @@
    "23.122 C.2",
    "23.122 C.5"
   ],
-  "problem": "With an SOR-CMCI available, step 7 makes the phone apply C.4 and skip steps 8 to 11, while step 9, the acknowledgement, foresees exactly this case and only skips step 11.",
+  "problem": "During registration, when the UDM asked for an acknowledgement and the UE has an SOR-CMCI, step 7 c) A) makes the UE apply C.4 and skip steps 8 to 11, which include the acknowledgement of step 9. Step 9 d) treats exactly this case and only skips step 11. The same holds in the SNPN flow.",
   "quotes": [
    [
     "23.122 C.2",
@@ -1023,17 +1023,17 @@
    "FiveG.NetworkSelection.acknowledgesAtRegistration"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.2 step 7 c) A) and C.5 step 7 b) A) skip steps 8 to 11 without the condition 'if the UDM has not requested an acknowledgement' that 7 b) has, while C.2 9 d) and C.5 9 c) 1) expect the acknowledgement in that case."
  },
  {
   "id": "23.122/45",
-  "kind": "gap",
+  "kind": "contradiction",
   "clauses": [
    "23.122 C.2",
    "23.122 C.5"
   ],
-  "problem": "Without an SOR-CMCI, a phone that acts at once on the list or on its decision skips step 9, so an acknowledgement that the UDM requested is never sent.",
+  "problem": "During registration without an SOR-CMCI, when the UE releases the connection to look for a higher priority network it skips steps 8 to 11, and when it keeps the connection it skips steps 8 to 10. Both skip step 9, so an acknowledgement the UDM asked for, and must verify in step 10, is never sent.",
   "quotes": [
    [
     "23.122 C.2",
@@ -1046,8 +1046,8 @@
    "FiveG.NetworkSelection.acknowledgesAtRegistration"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.2 step 7 c) B) i) and ii), and C.5 step 7 b) B) i) and ii), skip step 9 whatever the acknowledgement request, while step 9 sends the acknowledgement whenever it was requested and the check passed."
  },
  {
   "id": "23.122/46",
@@ -1056,7 +1056,7 @@
    "23.122 C.2",
    "23.122 1.2"
   ],
-  "problem": "The indicator not to store the SOR-CMCI is included even when no SOR-CMCI is sent, while 1.2 only has it along with an SOR-CMCI in plain text.",
+  "problem": "The reporter says the UDM includes the 'do not store SOR-CMCI' indicator even when it sends no SOR-CMCI, while the definition only has it along with an SOR-CMCI in plain text.",
   "quotes": [
    [
     "23.122 C.2",
@@ -1068,8 +1068,8 @@
    "FiveG.NetworkSelection.notStoringSaid"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The relative clause in 1.2 describes the SOR-CMCI the indicator concerns, not a ban on sending it alone; in 24.501 9.11.3.51 the SSCMI bit sits in an octet always present in the list, and 'do not store' without an SOR-CMCI has no effect."
  },
  {
   "id": "23.122/47",
@@ -1077,7 +1077,7 @@
   "clauses": [
    "23.122 C.3"
   ],
-  "problem": "After a failed check, the bullets for a phone with a stored SOR-CMCI are three alternatives joined by \"or\" whose first one has no condition on ongoing sessions; the one that releases the connection has none at all and does not repeat that the current PLMN is of lowest priority.",
+  "problem": "After a failed security check, the bullets for a UE with a stored SOR-CMCI are three alternatives joined by 'or': the first applies C.4 with no condition, the second applies C.4 with ongoing sessions, the third releases the connection with no condition and without making the current PLMN lowest priority. Which one applies, and whether the current PLMN is lowest priority after the release, is open.",
   "quotes": [
    [
     "23.122 C.3",
@@ -1090,8 +1090,8 @@
    "FiveG.NetworkSelection.currentIsLowest"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.3 step 4, second dash, nests two unconditioned alternatives under a first bullet that already decides, unlike the parallel lists of C.6, C.7 and C.8, which split on ongoing sessions and make the current network lowest in both."
  },
  {
   "id": "23.122/48",
@@ -1100,7 +1100,7 @@
    "23.122 C.3",
    "23.122 C.6"
   ],
-  "problem": "After a successful check, the wait is the second alternative after the case of an available SOR-CMCI, without the word \"otherwise\".",
+  "problem": "After a successful check, the wait for idle mode is offered as the second of two alternatives joined by 'or', without the word 'otherwise'; it is meant for a UE without any SOR-CMCI.",
   "quotes": [
    [
     "23.122 C.3",
@@ -1112,8 +1112,8 @@
    "FiveG.NetworkSelection.steeredPhoneGoesOn"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.3 step 4 (and C.6 step 4 c)) put the wait after 'or' with no condition, where the other flows say 'otherwise'."
  },
  {
   "id": "23.122/49",
@@ -1122,7 +1122,7 @@
    "23.122 C.3",
    "23.122 C.6"
   ],
-  "problem": "Step 5 refers to step 1 for the decision to request the acknowledgement; it is in step 2.",
+  "problem": "In the flows after registration, step 5 places in step 1 the decision of the HPLMN or subscribed SNPN to ask for an acknowledgement; that decision is taken in step 2.",
   "quotes": [
    [
     "23.122 C.3",
@@ -1138,8 +1138,8 @@
    "FiveG.NetworkSelection.acknowledgementIsVerified"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In C.3 and C.6, step 2 carries 'If the HPLMN decided that the UE is to acknowledge'; step 1 is the SOR-AF request. C.4.3 and C.7 say step 2."
  },
  {
   "id": "23.122/50",
@@ -1147,7 +1147,7 @@
   "clauses": [
    "23.122 C.6"
   ],
-  "problem": "Without a request for an acknowledgement, item e) of step 4 says that step 4 is skipped; it can only be step 5.",
+  "problem": "Without a request for an acknowledgement, item e) of step 4 says 'steps 4 is skipped'; the step to skip is step 5, the transfer of the acknowledgement to the UDM.",
   "quotes": [
    [
     "23.122 C.6",
@@ -1159,8 +1159,8 @@
    "FiveG.NetworkSelection.acknowledgesInTransport"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.6 step 4 i) e) is inside step 4; the parallel flows (C.3, C.4.3, C.7, C.8) say 'step 5 is skipped'."
  },
  {
   "id": "23.122/51",
@@ -1168,7 +1168,7 @@
   "clauses": [
    "23.122 C.5"
   ],
-  "problem": "Step 8, in the flow for a non-subscribed SNPN, speaks of a phone that performs initial registration in a VPLMN.",
+  "problem": "Step 8 of the registration flow in a non-subscribed SNPN speaks of a UE that performs initial registration in a VPLMN.",
   "quotes": [
    [
     "23.122 C.5",
@@ -1181,8 +1181,8 @@
    "FiveG.NetworkSelection.abortedNetworkListed"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.5 step 8 is about the ME indication for registration in a non-subscribed SNPN, yet ends its first condition with 'in a VPLMN'."
  },
  {
   "id": "23.122/52",
@@ -1191,7 +1191,7 @@
    "23.122 C.5",
    "23.122 C.6"
   ],
-  "problem": "The last paragraph lacks the word for the network on which the phone remembers that it is registered.",
+  "problem": "In the paragraph on a UE that leaves manual mode, a word is missing: the UE remembers it is still registered 'on the where' the check failed.",
   "quotes": [
    [
     "23.122 C.5",
@@ -1207,8 +1207,8 @@
    "FiveG.NetworkSelection.steeredPhoneGoesOn"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The last paragraph of C.5 and the one before the notes of C.6 both read 'registered on the where'."
  },
  {
   "id": "23.122/53",
@@ -1216,7 +1216,7 @@
   "clauses": [
    "23.122 C.7"
   ],
-  "problem": "In the flow in a PLMN, the phone without ongoing sessions attempts to obtain service on a higher priority PLMN by the clause for SNPNs, 4.9.3; the other branch names 4.4.3.3.",
+  "problem": "In the flow giving SOR-SNPN-SI in a PLMN, a UE without ongoing sessions looks for a higher priority PLMN 'as specified in clause 4.9.3', which is SNPN selection; the other branches name 4.4.3.3.",
   "quotes": [
    [
     "23.122 C.7",
@@ -1228,8 +1228,8 @@
    "FiveG.NetworkSelection.steeredAttempt"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.7 step 4 b) cites 4.9.3 twice, for the PLMN case with and without a stored SOR-CMCI."
  },
  {
   "id": "23.122/54",
@@ -1238,7 +1238,7 @@
    "23.122 C.7",
    "23.122 C.4.3"
   ],
-  "problem": "In C.7 step 4 the phone is not told to set the ME support of SOR-CMCI, but step 5 makes the UDM delete the stored indicator when it is not set. The support would be lost by each such steering. In C.4.3 the same can happen to that of SOR-SNPN-SI, which the phone only may set.",
+  "problem": "The reporter says that in C.7 the UE is not told to set the ME support of SOR-CMCI in its acknowledgement while step 5 makes the UDM delete the stored support when it is not set, and that in C.4.3 the same may happen to the support of SOR-SNPN-SI.",
   "quotes": [
    [
     "23.122 C.7",
@@ -1251,8 +1251,8 @@
    "FiveG.NetworkSelection.supportsUpdated"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "24.501 5.4.5.3.3 makes the UE set the ME support of SOR-CMCI in every SOR acknowledgement; the SOR-SNPN-SI support is the UE's optional report, so deleting it when not reported is consistent."
  },
  {
   "id": "23.122/55",
@@ -1260,7 +1260,7 @@
   "clauses": [
    "23.122 C.8"
   ],
-  "problem": "Step 4 makes every phone set the ME support of SOR-SNPN-SI to supported, while step 5 foresees a phone whose ME does not support it.",
+  "problem": "In the flow giving a preferred PLMN list in an SNPN, step 4 makes every acknowledging UE report support of SOR-SNPN-SI, while step 5 lets the UDM skip storing it when the ME does not support SOR-SNPN-SI. The UDM cannot learn that case from the acknowledgement.",
   "quotes": [
    [
     "23.122 C.8",
@@ -1273,8 +1273,8 @@
    "FiveG.NetworkSelection.snpnSiSupportStored"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.8 step 4 a) sets the indicator to 'supported' unconditionally and step 5 stores it 'except if ... the ME does not support SOR-SNPN-SI', a case the UE never reports here."
  },
  {
   "id": "23.122/56",
@@ -1282,7 +1282,7 @@
   "clauses": [
    "23.122 C.4.3"
   ],
-  "problem": "For a phone registered in the subscribed SNPN whose support of SOR-SNPN-SI was not reported, nothing says what the UDM includes with an SOR-CMCI in plain text.",
+  "problem": "When the UDM receives an SOR-CMCI in plain text for a UE registered in its subscribed SNPN whose support of SOR-SNPN-SI the AMF has not reported, none of the three cases of step 2 applies, so nothing says what the UDM sends.",
   "quotes": [
    [
     "23.122 C.4.3",
@@ -1294,8 +1294,8 @@
    "FiveG.NetworkSelection.obtainedIsIncluded"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.4.3 step 2 covers HPLMN or VPLMN, non-subscribed SNPN, and subscribed SNPN with reported support only, though the title and introduction include the subscribed SNPN."
  },
  {
   "id": "23.122/57",
@@ -1303,7 +1303,7 @@
   "clauses": [
    "23.122 C.4.3"
   ],
-  "problem": "With a stored SOR-CMCI, only the current PLMN is named as of lowest priority, although the item is also for a non-subscribed SNPN.",
+  "problem": "After a failed check with a stored SOR-CMCI, only the current PLMN is said to be lowest priority, although the item also covers a non-subscribed SNPN.",
   "quotes": [
    [
     "23.122 C.4.3",
@@ -1315,8 +1315,8 @@
    "FiveG.NetworkSelection.currentIsLowest"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.4.3 step 4 b) opens with 'a VPLMN or a non-subscribed SNPN' but its first dash names only the current PLMN."
  },
  {
   "id": "23.122/58",
@@ -1325,7 +1325,7 @@
    "23.122 C.2",
    "23.122 C.5"
   ],
-  "problem": "Step 11 obliges the phone to attempt to obtain service on a higher priority PLMN, but only allows it for an SNPN, in the same words otherwise.",
+  "problem": "The reporter says step 11 obliges the UE to look for a higher priority PLMN in the VPLMN flow but only allows it in the SNPN flow, in otherwise the same words.",
   "quotes": [
    [
     "23.122 C.5",
@@ -1338,8 +1338,8 @@
    "FiveG.NetworkSelection.mayAttemptInTheEnd"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "C.2 and C.5 are different procedures, and C.5 consistently leaves SNPN selection optional (step 7 b) 'the UE may perform SNPN selection'), so 'may' in its step 11 contradicts nothing."
  },
  {
   "id": "23.122/59",
@@ -1347,11 +1347,11 @@
   "clauses": [
    "23.122 C.5"
   ],
-  "problem": "The prohibition of a new N1 NAS signalling connection during the attempts is missing after a failed check, and has no exception for an emergency services fallback, unlike C.2.",
+  "problem": "In the SNPN registration flow, after a missing or failed steering information, the UE releases the connection and looks for a higher priority SNPN, but nothing forbids it to set up a new N1 connection while doing so, unlike the same step of the VPLMN flow and step 7 of the SNPN flow.",
   "quotes": [
    [
     "23.122 C.5",
-    "initiating a registration procedure for emergency services or establishing an emergency PDU session"
+    "release the current N1 NAS signalling connection locally and attempt to obtain service on"
    ]
   ],
   "reading": "The prohibition is stated only after a successful check, without this exception.",
@@ -1359,8 +1359,8 @@
    "FiveG.NetworkSelection.noNewConnectionMeanwhile"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.5 step 8 b) has no sentence on new N1 NAS signalling connections, while C.2 step 8 b) ii) and C.5 step 7 b) B) i) forbid them except for emergency."
  },
  {
   "id": "23.122/60",
@@ -1368,7 +1368,7 @@
   "clauses": [
    "23.122 C.2"
   ],
-  "problem": "For a phone with an emergency PDU session, the last words \"otherwise the UE shall not take any further actions\" can answer to the condition on the NG-RAN cell or to the emergency PDU session.",
+  "problem": "The reporter asks whether 'otherwise the UE shall not take any further actions' answers the condition of being camped on an NG-RAN cell or the condition of having an emergency PDU session.",
   "quotes": [
    [
     "23.122 C.2",
@@ -1380,8 +1380,8 @@
    "FiveG.NetworkSelection.releasesAfterEmergency"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "In C.2 step 7, the first sentence of item i) already requires the release without an emergency session, so the 'otherwise' can only be the case of a UE not camped on an NG-RAN cell."
  },
  {
   "id": "23.122/61",
@@ -1389,7 +1389,7 @@
   "clauses": [
    "23.122 C.4.2"
   ],
-  "problem": "With a new SOR-CMCI that gives a finite value for an ongoing session whose timer does not run, the text only says that running timers are unchanged. The value zero is also smaller than the current one, so that two bullets apply.",
+  "problem": "When a new SOR-CMCI gives the value zero for a running Tsor-cm timer, zero is both 'other than infinity and smaller than the current value', which replaces the value without stopping the timer, and 'zero', which stops it. A replaced value of zero makes the timer expire, which triggers the move to another network, while a stop does not.",
   "quotes": [
    [
     "23.122 C.4.2",
@@ -1401,8 +1401,8 @@
    "FiveG.NetworkSelection.timerAtNewCmci"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.4.2 lists both bullets without precedence; the further point of the report (a finite value for a session without a running timer) is answered by 'for all other cases', which starts nothing."
  },
  {
   "id": "23.122/62",
@@ -1411,7 +1411,7 @@
    "23.122 C.7",
    "23.122 C.8"
   ],
-  "problem": "After a failed check, the first case is a phone with a stored SOR-CMCI, the second one without an SOR-CMCI in the memory of the ME. A phone that has one only in the USIM is in both.",
+  "problem": "After a failed check, the first case is a UE with a stored SOR-CMCI and the second a UE without an SOR-CMCI in the non-volatile memory of the ME. A UE whose SOR-CMCI is only in the USIM is in both, and with ongoing sessions the two cases prescribe different actions.",
   "quotes": [
    [
     "23.122 C.7",
@@ -1423,8 +1423,8 @@
    "FiveG.NetworkSelection.steeredPhoneGoesOn"
   ],
   "found_by": "author, 23.122",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "C.4.1 calls the USIM copy 'stored in the USIM', so 'has a stored SOR-CMCI' covers it, while the second case of C.7 and C.8 step 4 b) is defined by the ME memory alone."
  },
  {
   "id": "23.122/63",
@@ -1432,7 +1432,7 @@
   "clauses": [
    "23.122 C.6"
   ],
-  "problem": "After a successful check, item c) makes the phone wait for idle mode or RRC inactive, while item d) lets it attempt SNPN selection once the emergency PDU session is released, without this condition. C.4.3, C.7 and C.8 name both conditions, C.2, C.3, C.5 and C.6 only the release.",
+  "problem": "With an emergency PDU session, several flows say the UE attempts network selection after the emergency session is released, without repeating that it must also wait for idle mode or RRC inactive, which the sentence before demands. Others name both conditions. Whether the release alone allows the attempt is open.",
   "quotes": [
    [
     "23.122 C.6",
@@ -1445,6 +1445,67 @@
    "FiveG.NetworkSelection.steeredAttempt"
   ],
   "found_by": "author, 23.122",
+  "check": "confirmed",
+  "why": "C.4.3, C.7 and C.8 say 'after the emergency PDU session is released and after the UE enters idle mode'; C.2, C.3, C.5 and C.6 (step 4 d)) name only the release."
+ },
+ {
+  "id": "23.122/64",
+  "kind": "wording",
+  "clauses": [
+   "23.122 C.4.3"
+  ],
+  "problem": "The flow providing SOR-CMCI after registration has several slips: 'subcribed' twice, a missing 'or' in 'registered on the PLMN the non-subscribed SNPN', and 'attempting to obtained service'.",
+  "quotes": [
+   [
+    "23.122 C.4.3",
+    "if the UE is registered in a non-subcribed SNPN"
+   ],
+   [
+    "23.122 C.4.3",
+    "still registered on the PLMN the non-subscribed SNPN"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/65",
+  "kind": "wording",
+  "clauses": [
+   "23.122 C.2"
+  ],
+  "problem": "In step 7 c) B) i) of the VPLMN registration flow, 'the UE' is written 'he UE'.",
+  "quotes": [
+   [
+    "23.122 C.2",
+    "If camped on a NG-RAN cell, he UE shall release"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.122/66",
+  "kind": "wording",
+  "clauses": [
+   "23.122 C.7"
+  ],
+  "problem": "Step 4 b) of the flow giving SOR-SNPN-SI in a PLMN says 'in automatic network', leaving out 'selection mode'.",
+  "quotes": [
+   [
+    "23.122 C.7",
+    "the security check is not successful and the UE is in automatic network, then"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },
@@ -4132,7 +4193,7 @@
    "24.501 5.4.1.2.5.2",
    "24.501 8.2.5.1"
   ],
-  "problem": "The AMF is told to set the ngKSI IE of the AUTHENTICATION REJECT message, which has no ngKSI IE.",
+  "problem": "The EAP result clause tells the AMF to set the ngKSI IE of the AUTHENTICATION REJECT message, and the UE to handle the ABBA received in it, but that message has neither IE: only an optional EAP message.",
   "quotes": [
    [
     "24.501 5.4.1.2.5.2",
@@ -4144,8 +4205,8 @@
    "FiveG.Nas.fillsAuthentication"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Table 8.2.5.1.1 lists only the header fields and the EAP message IE, while 5.4.1.2.5.2 names the ngKSI IE and the ABBA for the AUTHENTICATION REJECT."
  },
  {
   "id": "24.501/122",
@@ -4154,7 +4215,7 @@
    "24.501 5.4.1.3.7",
    "24.501 5.4.1.3.5"
   ],
-  "problem": "For a UE that uses T3245, an AUTHENTICATION REJECT without integrity protection is acted upon by 5.4.1.3.5 1), and discarded by 5.4.1.3.7 m) when neither T3516 nor T3520 is running. The last paragraph of 5.4.1.3.5 acts upon each AUTHENTICATION REJECT that is received.",
+  "problem": "For a UE configured with T3245, an AUTHENTICATION REJECT without integrity protection that arrives while neither T3516 nor T3520 runs is acted upon by item 1) of 5.4.1.3.5, and must be discarded by item m) of the abnormal cases. The last paragraph of 5.4.1.3.5 also acts on every AUTHENTICATION REJECT received.",
   "quotes": [
    [
     "24.501 5.4.1.3.7",
@@ -4168,8 +4229,8 @@
    "FiveG.Nas.endsAfterReject"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.3.5 1) accepts an unprotected reject for a T3245 UE with no timer condition, and 5.4.1.3.7 m) discards every unprotected reject when neither timer runs; neither says it yields to the other."
  },
  {
   "id": "24.501/123",
@@ -4180,7 +4241,7 @@
    "24.501 5.4.1.2.3A.1",
    "24.501 5.4.1.3.7"
   ],
-  "problem": "An AUTHENTICATION REJECT without integrity protection that comes when neither T3516 nor T3520 is running is discarded in the 5G AKA based procedure only; the EAP based procedure has no such protection.",
+  "problem": "The reporter says an unprotected AUTHENTICATION REJECT that arrives when neither T3516 nor T3520 runs is discarded in 5G AKA only, and that the EAP based procedure has no such protection.",
   "quotes": [
    [
     "24.501 5.4.1.3.7",
@@ -4193,8 +4254,8 @@
    "FiveG.Nas.delaysAfterReject"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The EAP clauses do say what to do: 5.4.1.2.2.11 2) and the matching items of 5.4.1.2.3.1 and 5.4.1.2.3A.1 act on any unprotected reject without a timer condition; that is a different design, not a silence."
  },
  {
   "id": "24.501/124",
@@ -4205,7 +4266,7 @@
    "24.501 5.4.1.2.3.1",
    "24.501 5.4.1.2.3A.1"
   ],
-  "problem": "After a trusted AUTHENTICATION REJECT, a UE that supports a credentials holder or equivalent SNPNs considers the selected entry as invalid only for 3GPP access in 5G AKA, for all accesses in the EAP methods, while it sets the counters of both accesses to the maximum in each case.",
+  "problem": "After an AUTHENTICATION REJECT that is integrity protected (or for a T3245 UE), a UE supporting a credentials holder or equivalent SNPNs considers the selected entry invalid for 3GPP access only in 5G AKA, but invalid for all accesses in the EAP methods, although in all of them it sets the counters of both accesses to the maximum.",
   "quotes": [
    [
     "24.501 5.4.1.3.5",
@@ -4217,8 +4278,8 @@
    "FiveG.Nas.invalidatesAtReject"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.3.5 1) says 'as invalid for 3GPP access', while 5.4.1.2.2.11 1), 5.4.1.2.3.1 and 5.4.1.2.3A.1 a) say 'as invalid' for the same event, and all set both counters."
  },
  {
   "id": "24.501/125",
@@ -4227,7 +4288,7 @@
    "24.501 5.4.1.2.3A.1",
    "24.501 5.4.1.2.2.11"
   ],
-  "problem": "After an AUTHENTICATION REJECT without integrity protection over 3GPP access, a UE that supports a credentials holder or equivalent SNPNs considers the entry as invalid without the words \"for 3GPP access\", which the case before and the other clauses have.",
+  "problem": "After an AUTHENTICATION REJECT without integrity protection received over 3GPP access, in the EAP methods other than EAP-AKA' and EAP-TLS a UE supporting a credentials holder or equivalent SNPNs considers the entry invalid without the words 'for 3GPP access', which the case just before and the EAP-AKA' clause have.",
   "quotes": [
    [
     "24.501 5.4.1.2.3A.1",
@@ -4239,18 +4300,18 @@
    "FiveG.Nas.invalidatesForAccess"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.2.3A.1 b) 3) i) second paragraph lacks 'for 3GPP access', while its first paragraph and 5.4.1.2.2.11 c) i) have it for the same reject over 3GPP access."
  },
  {
   "id": "24.501/126",
-  "kind": "gap",
+  "kind": "contradiction",
   "clauses": [
    "24.501 5.4.1.2.3.1",
    "24.501 5.4.1.2.2.11",
    "24.501 5.4.1.3.5"
   ],
-  "problem": "After an AUTHENTICATION REJECT without integrity protection in an SNPN, 5.4.1.3.5 has the USIM invalid for the current SNPN whatever the UE supports, while 5.4.1.2.2.11 has it invalid for the entry when the UE supports a credentials holder or equivalent SNPNs.",
+  "problem": "After an AUTHENTICATION REJECT without integrity protection in an SNPN, 5G AKA makes the entry of the current SNPN and the USIM invalid for that SNPN whatever the UE supports, while the EAP-AKA' clause, and 5G AKA itself for a protected reject, treat a UE supporting a credentials holder or equivalent SNPNs apart, with the USIM invalid for the entry.",
   "quotes": [
    [
     "24.501 5.4.1.2.2.11",
@@ -4262,8 +4323,8 @@
    "FiveG.Nas.invalidatesForAccess"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.3.5 2) c) i) has a single SNPN case, whereas 5.4.1.2.2.11 c) i) and 5.4.1.3.5 1) split on support of a credentials holder or equivalent SNPNs."
  },
  {
   "id": "24.501/127",
@@ -4272,7 +4333,7 @@
    "24.501 5.4.1.2.2.11",
    "24.501 5.4.1.3.5"
   ],
-  "problem": "\"if maintained by the UE\" may qualify only the counter for non-GPRS services, or all the counters listed before it.",
+  "problem": "The reporter says 'if maintained by the UE' may qualify only the counter for non-GPRS services or all the counters listed before it.",
   "quotes": [
    [
     "24.501 5.4.1.2.2.11",
@@ -4285,8 +4346,8 @@
    "FiveG.Nas.forgetsForAccess"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "5.3.20.2 says which counters exist: the GPRS one always, the non-3GPP one if non-3GPP access is supported, the non-GPRS one for a UE supporting non-EPS services; either reading sets exactly the counters the UE maintains."
  },
  {
   "id": "24.501/128",
@@ -4296,7 +4357,7 @@
    "24.501 5.4.1.2.3B.1",
    "24.501 5.4.1.2.3C.1"
   ],
-  "problem": "The clauses where the ngKSI of the result message was selected leave out those for N5GC and AUN3 devices, where the network selects an ngKSI too.",
+  "problem": "The AMF sets the ngKSI of the EAP result message to the value selected in the clauses on EAP-AKA', EAP-TLS and other EAP methods, but the clauses on N5GC and AUN3 devices, where the network also selects an ngKSI, are left out of the list.",
   "quotes": [
    [
     "24.501 5.4.1.2.5.2",
@@ -4308,8 +4369,8 @@
    "FiveG.Nas.fillsAuthentication"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.2.5.2 cites 5.4.1.2.2.2, 5.4.1.2.3.1 and 5.4.1.2.3A.1, while 5.4.1.2.3B.1 and 5.4.1.2.3C.1 each say 'the network shall select an ngKSI value'."
  },
  {
   "id": "24.501/129",
@@ -4320,7 +4381,7 @@
    "24.501 5.4.1.2.3C.1",
    "24.501 5.4.1.2.2.10"
   ],
-  "problem": "The paragraph that frees an AMF that allows emergency registration without user identity from the AUTHENTICATION REJECT is in the clauses on EAP-AKA' and EAP-TLS and in 5G AKA, not in those on other EAP methods and devices.",
+  "problem": "The reporter says the paragraph that frees an AMF allowing emergency registration without user identity from sending the AUTHENTICATION REJECT exists for 5G AKA, EAP-AKA' and EAP-TLS but not for other EAP methods and devices.",
   "quotes": [
    [
     "24.501 5.4.1.2.2.10",
@@ -4333,8 +4394,8 @@
    "FiveG.Nas.mayTransportFailureOtherwise"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "In 5.4.1.2.3A.1, 5.4.1.2.3B.1 and 5.4.1.2.3C.1 the network only 'should' transport the EAP-failure in an AUTHENTICATION REJECT, so nothing binds an AMF that continues an emergency registration; the paragraph elsewhere only names that case."
  },
  {
   "id": "24.501/130",
@@ -4343,7 +4404,7 @@
    "24.501 5.4.1.2.2.10",
    "24.501 5.4.1.3.5"
   ],
-  "problem": "If the 5G-GUTI was used, the network should identify the UE; if it decides not to, it should reject. The first sentence has no word on the second.",
+  "problem": "The reporter says the sentence asking the network to identify the UE when the 5G-GUTI was used does not mention that the network may decide not to.",
   "quotes": [
    [
     "24.501 5.4.1.2.2.10",
@@ -4356,8 +4417,8 @@
    "FiveG.Nas.shouldRefuseResponse"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The next sentence of 5.4.1.2.2.10 and 5.4.1.3.5 covers 'the network decides not to initiate the identification procedure', and 'should' already allows that choice."
  },
  {
   "id": "24.501/131",
@@ -4365,7 +4426,7 @@
   "clauses": [
    "24.501 5.4.1.2.4.5"
   ],
-  "problem": "When the UE deems that the network has failed the authentication check in the EAP based procedure, it starts again the timers stopped at a request with an ngKSI in use; those stopped after another failure of the EAP based authentication, which count for the check too, are not named.",
+  "problem": "When the UE deems that the network failed the authentication check in the EAP based procedure, it restarts the retransmission timers stopped at a request with an ngKSI already in use. Other failures that count towards the three consecutive failures also stop those timers, and nothing restarts them.",
   "quotes": [
    [
     "24.501 5.4.1.2.4.5",
@@ -4379,8 +4440,8 @@
    "FiveG.Nas.judgesAtExpiry"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.2.4.5 e) names only the ngKSI case, while 5.4.1.2.2.4, 5.4.1.2.3.1 and 5.4.1.2.3A.1 stop T3510, T3517 or T3521 after the other failures that its last paragraphs count."
  },
  {
   "id": "24.501/132",
@@ -4389,7 +4450,7 @@
    "24.501 5.4.1.3.6",
    "24.501 5.4.1.3.7"
   ],
-  "problem": "When a challenge has several faults, such as an ngKSI in use and an invalid MAC code, the text does not say which 5GMM cause is sent.",
+  "problem": "When a 5G authentication challenge has several faults, such as an ngKSI already in use and an invalid MAC, nothing says which 5GMM cause the UE returns. The causes lead the network to different reactions.",
   "quotes": [
    [
     "24.501 5.4.1.3.6",
@@ -4402,8 +4463,8 @@
    "FiveG.Nas.answersChallengeOnlySo"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.3.6 lists four causes with no precedence and points to 33.501, whose 6.1.3.2 gives none either; only MAC before SQN follows from the USIM check of 33.102."
  },
  {
   "id": "24.501/133",
@@ -4411,7 +4472,7 @@
   "clauses": [
    "24.501 5.4.1.3.3"
   ],
-  "problem": "The RAND is to be stored together with the RES* when the AUTHENTICATION REQUEST is received, but a challenge that is refused gives no RES*.",
+  "problem": "The reporter says the RAND must be stored with the RES* whenever an AUTHENTICATION REQUEST arrives, although a refused challenge gives no RES*.",
   "quotes": [
    [
     "24.501 5.4.1.3.3",
@@ -4423,8 +4484,8 @@
    "FiveG.Nas.handlesTimersOfChallenge"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "5.4.1.3.3 exempts the cases of 5.4.1.3.6 from processing the challenge, and 5.4.1.3.6 makes a UE that returns AUTHENTICATION FAILURE delete any stored RAND and RES* and stop T3516."
  },
  {
   "id": "24.501/134",
@@ -4433,7 +4494,7 @@
    "24.501 5.4.1.3.7",
    "24.501 5.4.1.2.4.5"
   ],
-  "problem": "In the case of an emergency service, the text does not say when the UE starts again the timers that it had stopped, nor when it behaves as registered for emergency services.",
+  "problem": "When an emergency service is ongoing, the paragraphs that make the UE restart its retransmission timers and behave as registered for emergency services are not tied to any event. They can be read as following the expiry of T3520 only, or also the SECURITY MODE COMMAND that ends the wait.",
   "quotes": [
    [
     "24.501 5.4.1.3.7",
@@ -4446,8 +4507,8 @@
    "FiveG.Nas.passesAtCommand"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In 5.4.1.3.7 and 5.4.1.2.4.5 these two paragraphs come after the SECURITY MODE COMMAND and T3520 expiry paragraphs with no 'then' or 'in both cases'."
  },
  {
   "id": "24.501/135",
@@ -4456,7 +4517,7 @@
    "24.501 5.4.1.3.7",
    "24.501 5.4.1.2.4.5"
   ],
-  "problem": "For an emergency service that is started or ongoing without an emergency PDU session, such as a service request for the fallback, nothing says what an expiry of T3520 means.",
+  "problem": "For an emergency service started without an emergency PDU session, such as an emergency registration, nothing says what an expiry of T3520 means: the normal rule that the network failed the check is for the case without emergency, and the emergency rule only covers a UE with an emergency PDU session.",
   "quotes": [
    [
     "24.501 5.4.1.3.7",
@@ -4468,8 +4529,8 @@
    "FiveG.Nas.judgesAtExpiry"
   ],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.3.7 and 5.4.1.2.4.5 give the T3520 expiry rule for emergency only 'If a UE has an emergency PDU session established or is establishing'; the fallback cases are aborted, but an emergency registration is not covered."
  },
  {
   "id": "24.501/136",
@@ -4477,7 +4538,7 @@
   "clauses": [
    "24.501 5.4.1.3.7"
   ],
-  "problem": "Item c) speaks of a UMTS authentication challenge, a term of 24.301, for the case of item d) on a challenge that is not one of 5G.",
+  "problem": "Item c) of the 5G AKA abnormal cases speaks of a 'UMTS authentication challenge', a term of 24.301 that 24.501 does not use elsewhere, for what item d) calls a non-5G challenge.",
   "quotes": [
    [
     "24.501 5.4.1.3.7",
@@ -4487,8 +4548,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The phrase occurs only in 5.4.1.3.7 c); item d) handles the separation bit set to 0."
  },
  {
   "id": "24.501/137",
@@ -4496,7 +4557,7 @@
   "clauses": [
    "24.501 5.4.1.2.2.11"
   ],
-  "problem": "The quotation mark after \"permanently forbidden SNPNs\" is one too many in the name of the list.",
+  "problem": "A quotation mark too many after 'permanently forbidden SNPNs' splits the name of the list of forbidden SNPNs for onboarding services.",
   "quotes": [
    [
     "24.501 5.4.1.2.2.11",
@@ -4506,8 +4567,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.2.2.11 1) reads '\"permanently forbidden SNPNs\" for onboarding services in SNPN\" list'; the other clauses write it whole."
  },
  {
   "id": "24.501/138",
@@ -4515,7 +4576,7 @@
   "clauses": [
    "24.501 5.4.1.2.4.5"
   ],
-  "problem": "\"ongoing\" is written \"ongoin\".",
+  "problem": "'ongoing' is written 'ongoin' in the heading of the emergency case of the EAP abnormal cases.",
   "quotes": [
    [
     "24.501 5.4.1.2.4.5",
@@ -4525,8 +4586,8 @@
   "reading": "",
   "rules": [],
   "found_by": "author, 24.501",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.1.2.4.5 reads 'started or is ongoin:'."
  },
  {
   "id": "24.501/139",
@@ -4534,7 +4595,7 @@
   "clauses": [
    "24.501 5.4.1.2.3A.1"
   ],
-  "problem": "The KAUSF may have been generated from the EMSK or the MSK when the EAP-request was handled; the case for the EAP-success message names only the EMSK, the case for the EAP-failure message both.",
+  "problem": "In the EAP methods other than EAP-AKA' and EAP-TLS, the KAUSF may come from the EMSK or the MSK. On EAP-success, the test of whether a KAUSF was already generated names only the request that produced an EMSK, so a UE using the MSK would generate it again; on EAP-failure both keys are named.",
   "quotes": [
    [
     "24.501 5.4.1.2.3A.1",
@@ -4546,6 +4607,63 @@
    "FiveG.Nas.derivesKeysAtSuccess"
   ],
   "found_by": "author, 24.501",
+  "check": "confirmed",
+  "why": "5.4.1.2.3A.1 b) reads 'which resulted into generation of EMSK', while the EAP-failure paragraph reads 'generation of EMSK or MSK' and item a) of the clause allows MSK."
+ },
+ {
+  "id": "24.501/140",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.1.2.4.5"
+  ],
+  "problem": "Item f) of the EAP abnormal cases begins 'If that the current TAI', with a word too many.",
+  "quotes": [
+   [
+    "24.501 5.4.1.2.4.5",
+    "If that the current TAI is not in the TAI list"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/141",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.1.3.6"
+  ],
+  "problem": "Item c) of 'Authentication not accepted by the UE' lacks a word: the ngKSI 'is already in use in the UE shall send', where 'the UE' or a comma is missing.",
+  "quotes": [
+   [
+    "24.501 5.4.1.3.6",
+    "is already in use in the UE shall send an AUTHENTICATION FAILURE message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/142",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.1.3.5"
+  ],
+  "problem": "In the SNPN case after an unprotected AUTHENTICATION REJECT over 3GPP access, the sentence starts 'the UE shall consider the entry' and ends 'shall be considered invalid', mixing two constructions.",
+  "quotes": [
+   [
+    "24.501 5.4.1.3.5",
+    "In case of SNPN, the UE shall consider the entry of the"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },
@@ -6276,7 +6394,7 @@
   "clauses": [
    "29.244 5.4.10"
   ],
-  "problem": "In the charging clause, 'when exhausing this quota' is a typing slip for 'exhausting'.",
+  "problem": "The charging clause misspells 'exhausting' as 'exhausing'.",
   "quotes": [
    [
     "29.244 5.4.10",
@@ -6286,8 +6404,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.4.10 reads 'when exhausing this quota'."
  },
  {
   "id": "29.244/57",
@@ -6296,7 +6414,7 @@
    "29.244 5.20.1",
    "29.244 5.20.2A.1"
   ],
-  "problem": "For an Ethernet MA PDU session the text says that either ATSSS-LL or MPQUIC-E is used. It does not say whether the choice is made once for the session or for each packet flow, while the sentence before lets an IP session use several functionalities for different flows.",
+  "problem": "The reporter says the text does not tell whether the choice between ATSSS-LL and MPQUIC-E for an Ethernet MA PDU session is made once for the session or per packet flow.",
   "quotes": [
    [
     "29.244 5.20.1",
@@ -6308,8 +6426,8 @@
    "FiveG.Pfcp.steeringFitsTheSession"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "Besides the contrast with the IP case in 5.20.1, TS 23.501 5.32.6.1 says 'For the same Ethernet type MA PDU Session, either ATSSS-LL functionality or MPQUIC-E functionality is enabled', and 5.32.2 NOTE 8 says the same."
  },
  {
   "id": "29.244/58",
@@ -6319,7 +6437,7 @@
    "29.244 7.5.2.2",
    "29.244 7.5.3.7"
   ],
-  "problem": "The names of elements change: Multipath Application Indication for the Multipath Applicable Indication, and MPQUIC IP Address Information for the MPQUIC Address Information.",
+  "problem": "Element names drift: the Multipath Applicable Indication is once called Multipath Application Indication, and the MPQUIC Address Information is called MPQUIC IP Address Information.",
   "quotes": [
    [
     "29.244 5.20.2A.2",
@@ -6332,8 +6450,8 @@
    "FiveG.Pfcp.proxyTypeSaysWhatItServes"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.20.2A.2 uses both variants, while 7.5.2.2, 7.5.3.7 and 8.1.2 define only 'Multipath Applicable Indication' and 'MPQUIC Address Information'."
  },
  {
   "id": "29.244/59",
@@ -6341,7 +6459,7 @@
   "clauses": [
    "29.244 5.20.6"
   ],
-  "problem": "The clause cited in TS 23.501 for the suspension of traffic duplication, 5.32.5.63, has one digit too many.",
+  "problem": "The clause of TS 23.501 cited for the suspension and resumption of traffic duplication, 5.32.5.63, does not exist; it is 5.32.5.6.",
   "quotes": [
    [
     "29.244 5.20.6",
@@ -6351,8 +6469,8 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "TS 23.501 5.32.5 has sub-clauses 5.32.5.1 to 5.32.5.6, the last one being 'Suspend and Resume Traffic Duplication'."
  },
  {
   "id": "29.244/60",
@@ -6361,7 +6479,7 @@
    "29.244 8.2.156",
    "29.244 5.20.3.1"
   ],
-  "problem": "The flag DRTTI is to be set whenever the UE does not support PMF RTT measurements according to the element; in 5.20.3.1 the SMF only should set it, and under more conditions.",
+  "problem": "The definition of the DRTTI flag says it shall be set whenever the UE does not support PMF RTT measurements, while 5.20.3.1 says the SMF only should set it, and only with ATSSS-LL Smallest Delay in downlink and a UPF able to measure RTT without PMF.",
   "quotes": [
    [
     "29.244 8.2.156",
@@ -6373,8 +6491,8 @@
    "FiveG.Pfcp.rttWithoutPmfShouldBeAsked"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.156 'shall be set to \"1\" if the UE does not support PMF RTT' against the 'should' with three conditions in 5.20.3.1."
  },
  {
   "id": "29.244/61",
@@ -6382,7 +6500,7 @@
   "clauses": [
    "29.244 8.2.157"
   ],
-  "problem": "Two bits of the MPTCP Address Information are both described as bit 1; the second one is bit 2 in the figure.",
+  "problem": "In the MPTCP Address Information, the V4 and V6 flags are both described as bit 1; the figure puts V6 at bit 2. The IPv6 field is also named without 'Proxy'.",
   "quotes": [
    [
     "29.244 8.2.157",
@@ -6392,8 +6510,8 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "8.2.157 lists 'Bit 1 – V4' and 'Bit 1 – V6' and then 'Bit 3 to 8 Spare'."
  },
  {
   "id": "29.244/62",
@@ -6401,7 +6519,7 @@
   "clauses": [
    "29.244 5.22.1"
   ],
-  "problem": "The feature MPAS is once written MAPS.",
+  "problem": "The MPAS feature is once written MAPS.",
   "quotes": [
    [
     "29.244 5.22.1",
@@ -6413,8 +6531,8 @@
    "FiveG.Pfcp.smfTakesTheSessionOver"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.22.1 is the only place with 'MAPS'; 5.22.3 defines MPAS."
  },
  {
   "id": "29.244/63",
@@ -6422,7 +6540,7 @@
   "clauses": [
    "29.244 5.22.2"
   ],
-  "problem": "Two notes have the number 3, and the requirement of point 8 is glued to the end of the second one, so that it looks like a part of a note.",
+  "problem": "In 5.22.2, two notes are numbered NOTE 3, and point 8), a requirement on UE IP address allocation, is glued to the end of the second one, so it looks like part of an informative note.",
   "quotes": [
    [
     "29.244 5.22.2",
@@ -6434,8 +6552,8 @@
    "FiveG.Pfcp.featuresGoTogether"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The second NOTE 3 of 5.22.2 ends 'SMF set.8)' followed by the 'shall' of point 8."
  },
  {
   "id": "29.244/64",
@@ -6443,7 +6561,7 @@
   "clauses": [
    "29.244 5.22.3"
   ],
-  "problem": "After the failure of a peer, the sessions are to be handled as step 2 describes for the release of an association; that is described in another step.",
+  "problem": "After the failure of a peer, sessions are to be handled 'as described in step 2 for a PFCP association release'; step 2 is about CP F-SEID allocation, and the release is described in step 1.",
   "quotes": [
    [
     "29.244 5.22.3",
@@ -6455,8 +6573,8 @@
    "FiveG.Pfcp.sessionsMoveToTheSet"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.22.3 step 1 holds the paragraph 'When a PFCP association with a particular SMF is released'; step 2 concerns the SEID."
  },
  {
   "id": "29.244/65",
@@ -6464,7 +6582,7 @@
   "clauses": [
    "29.244 5.24.4.2"
   ],
-  "problem": "The reports made at each Measurement Period are called usage reports, where the clause is about QoS monitoring reports.",
+  "problem": "In the QoS monitoring clause, the reports made at each Measurement Period are called periodic usage reports, where QoS monitoring reports are meant.",
   "quotes": [
    [
     "29.244 5.24.4.2",
@@ -6476,8 +6594,8 @@
    "FiveG.Pfcp.delayIsReported"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.24.4.2 speaks of QoS monitoring reports in the bullet before and of 'periodic usage reports' for the Measurement Period."
  },
  {
   "id": "29.244/66",
@@ -6485,7 +6603,7 @@
   "clauses": [
    "29.244 5.26.4"
   ],
-  "problem": "The clause says when the Time Domain Number and the Configured Time Domain may each be present, namely when the other one is left out, but never says outright that a control with both is wrong, nor what the UPF does with it.",
+  "problem": "The Time Domain Number and the Configured Time Domain may each be present when the other is omitted, but nothing says outright whether a clock drift control with both is wrong, nor what the UPF does with it.",
   "quotes": [
    [
     "29.244 5.26.4",
@@ -6497,8 +6615,8 @@
    "FiveG.Pfcp.clockDriftControlIsComplete"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.26.4 and table 7.4.4.1.2 only give each IE as conditional on the other's absence; 7.2.3.2 defines conditional IEs for missing ones and 7.6.9 covers IEs not defined for the message, neither of which fits both present."
  },
  {
   "id": "29.244/67",
@@ -6507,7 +6625,7 @@
    "29.244 5.28.1",
    "29.244 7.5.8.2"
   ],
-  "problem": "The DL Data Status is to be in the Downlink Data Report of a first packet buffered or discarded according to 5.28.1; in the table of the report it is optional and may be there.",
+  "problem": "The DL Data Status is required in the Downlink Data Report of a first buffered or discarded packet according to 5.28.1, but optional in the table of the report.",
   "quotes": [
    [
     "29.244 5.28.1",
@@ -6523,8 +6641,8 @@
    "FiveG.Pfcp.statusReportSaysWhy"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.28.1 'shall be included' against 'O' and 'may be present' in table 7.5.8.2-1."
  },
  {
   "id": "29.244/68",
@@ -6532,7 +6650,7 @@
   "clauses": [
    "29.244 5.28.1"
   ],
-  "problem": "When packets are dropped at once, the UP function is to report the dropped packets of each service data flow; it is not said whether this means the first one, as for discarded packets, or each one, nor whether the report has a DL Data Status.",
+  "problem": "The reporter says that for packets dropped at once the text does not tell whether the first packet or each packet is reported per service data flow, nor whether the report carries a DL Data Status.",
   "quotes": [
    [
     "29.244 5.28.1",
@@ -6545,8 +6663,8 @@
    "FiveG.Pfcp.firstPacketIsNotified"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "TS 23.501 5.8.2.19.2, cited by 5.28.1, gives 'drop downlink packets' with 'reporting the first discarded downlink packet (for a service data flow)', and the Data Status IE (8.2.179) has a DROP flag for the first discarded packet."
  },
  {
   "id": "29.244/69",
@@ -6555,7 +6673,7 @@
    "29.244 5.29",
    "29.244 7.5.3.8"
   ],
-  "problem": "The clause cited for the RDS Configuration Information in the PFCP Session Establishment Response is void.",
+  "problem": "The clause cited for the RDS Configuration Information in the PFCP Session Establishment Response, 7.5.3.8, is void; the IE is in the table of 7.5.3.1.",
   "quotes": [
    [
     "29.244 5.29",
@@ -6567,8 +6685,8 @@
    "FiveG.Pfcp.reliableDataShouldBeConfirmed"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "7.5.3.8 is 'Void', and table 7.5.3.1 lists 'RDS configuration information'."
  },
  {
   "id": "29.244/70",
@@ -6576,7 +6694,7 @@
   "clauses": [
    "29.244 5.29"
   ],
-  "problem": "Typing errors: fuction, unstructed.",
+  "problem": "Typing errors in the RDS clause: 'fuction' and 'unstructed'.",
   "quotes": [
    [
     "29.244 5.29",
@@ -6586,8 +6704,8 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Both occur in 5.29."
  },
  {
   "id": "29.244/71",
@@ -6595,7 +6713,7 @@
   "clauses": [
    "29.244 5.30"
   ],
-  "problem": "The UP function that sends the Start Pause of Charging indication is named SGW-C; it is the SGW-U.",
+  "problem": "The UP function asked to send the Start Pause of Charging indication is listed as SGW-C, a control plane function; SGW-U is meant.",
   "quotes": [
    [
     "29.244 5.30",
@@ -6607,8 +6725,8 @@
    "FiveG.Pfcp.pauseIsPassedOnAndObeyed"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.30 reads 'the UP function (SGW-C, I/V-UPF)'."
  },
  {
   "id": "29.244/72",
@@ -6617,7 +6735,7 @@
    "29.244 5.31.2",
    "29.244 7.5.2.1"
   ],
-  "problem": "The Tunnel Preference is optional when several L2TP Tunnel Information are sent according to 5.31.2; in the table it is then required.",
+  "problem": "The Tunnel Preference is optional when several L2TP Tunnel Information are sent according to 5.31.2, but required in that case by the table of the request.",
   "quotes": [
    [
     "29.244 5.31.2",
@@ -6633,8 +6751,8 @@
    "FiveG.Pfcp.l2tpParametersMayBeGiven"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.31.2 'it may include ... Tunnel Preference if multiple' against table 7.5.2.1-2 'shall be present if multiple'."
  },
  {
   "id": "29.244/73",
@@ -6643,7 +6761,7 @@
    "29.244 5.31.2",
    "29.244 7.5.3.1"
   ],
-  "problem": "The Created L2TP Session is to be in the response according to 5.31.2; in the table it is optional.",
+  "problem": "The Created L2TP Session is required in the establishment response according to 5.31.2, but optional on success in the table of the response.",
   "quotes": [
    [
     "29.244 5.31.2",
@@ -6659,8 +6777,8 @@
    "FiveG.Pfcp.createdL2tpSessionIsReturned"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "5.31.2 'shall send a PFCP Session Establishment Response ... carrying the Created L2TP Session IE' against 'O' and 'may be present' in table 7.5.3.1."
  },
  {
   "id": "29.244/74",
@@ -6669,7 +6787,7 @@
    "29.244 5.31.2",
    "29.244 7.5.2.1"
   ],
-  "problem": "The L2TP User Authentication is in the list of 5.31.2 an element beside the L2TP Session Information; in the tables it is inside it.",
+  "problem": "The list of 5.31.2 gives the L2TP User Authentication as an IE beside the L2TP Session Information, while the tables place it inside the L2TP Session Information.",
   "quotes": [
    [
     "29.244 5.31.2",
@@ -6681,8 +6799,8 @@
    "FiveG.Pfcp.l2tpParametersMayBeGiven"
   ],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In 5.31.2 the User Authentication bullet is at the level of 'one L2TP Session Information IE', while table 7.5.2.1-3 nests it in that grouped IE."
  },
  {
   "id": "29.244/75",
@@ -6690,7 +6808,7 @@
   "clauses": [
    "29.244 5.31.2"
   ],
-  "problem": "A typing error: CP0 for CP function.",
+  "problem": "'CP0' is a typing error for 'CP function'.",
   "quotes": [
    [
     "29.244 5.31.2",
@@ -6700,6 +6818,371 @@
   "reading": "",
   "rules": [],
   "found_by": "writer of rules, 29.244 5.20 and 5.22 to 5.31",
+  "check": "confirmed",
+  "why": "5.31.2 reads 'be configured in the CP0'."
+ },
+ {
+  "id": "29.244/76",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 6.4",
+   "29.244 7.6.5"
+  ],
+  "problem": "A response that matches no request that waits is only a recommendation to discard in 6.4, and an obligation in 7.6.5.",
+  "quotes": [
+   [
+    "29.244 6.4",
+    "not matching an outstanding Request message waiting for a reply should be discarded"
+   ],
+   [
+    "29.244 7.6.5",
+    "it shall discard the message and may log an error"
+   ]
+  ],
+  "reading": "Obligation, as 7.6.5 says.",
+  "rules": [
+   "FiveG.Pfcp.requestsAreHeldAndRepeated"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/77",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.6.2",
+   "29.244 7.6.1"
+  ],
+  "problem": "Any message with an unsupported version is to be answered with a Version Not Supported Response, so also a response, or such a refusal itself, which could make two entities answer each other without end. The message is moreover to be silently discarded, although an answer is sent.",
+  "quotes": [
+   [
+    "29.244 7.6.2",
+    "return a PFCP Version Not Supported Response message and silently discard the received message"
+   ]
+  ],
+  "reading": "Only requests are answered; the message received is not processed further.",
+  "rules": [
+   "FiveG.Pfcp.unsupportedVersionIsAnswered",
+   "FiveG.Pfcp.messagesAreDiscarded"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/78",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.6.3"
+  ],
+  "problem": "For a response of inconsistent length, the same sentence first recommends to log the error and then, in the list of obligations, demands it.",
+  "quotes": [
+   [
+    "29.244 7.6.3",
+    "notify the PFCP application layer of the error, and log the error"
+   ]
+  ],
+  "reading": "A recommendation, as for the other errors.",
+  "rules": [
+   "FiveG.Pfcp.protocolErrorsShouldBeLogged"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/79",
+  "kind": "reference",
+  "clauses": [
+   "29.244 7.6.8"
+  ],
+  "problem": "The Echo Request, a GTP message, is set apart; PFCP has none. The Heartbeat Request is meant, as in 7.6.6 and 7.6.7.",
+  "quotes": [
+   [
+    "29.244 7.6.8",
+    "Apart from Echo Request message, the receiver of a PFCP signalling message Request"
+   ]
+  ],
+  "reading": "The condition is kept in the words of the text.",
+  "rules": [
+   "FiveG.Pfcp.wrongRequestsAreAnswered"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/80",
+  "kind": "wording",
+  "clauses": [
+   "29.244 7.2.3.2"
+  ],
+  "problem": "An optional element is said to be one that shall be included, as a service option; the next sentence says that it may be left out.",
+  "quotes": [
+   [
+    "29.244 7.2.3.2",
+    "the IE shall be included as a service option"
+   ]
+  ],
+  "reading": "No obligation to include it.",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/81",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 5.39.3.3",
+   "29.244 5.39.3.4",
+   "29.244 5.39.2"
+  ],
+  "problem": "The congestion and the data rate are reported when they exceed the threshold, in the way of 5.39.2, where a result that equals the threshold is reported too.",
+  "quotes": [
+   [
+    "29.244 5.39.3.3",
+    "when the congestion information exceeds the Reporting threshold as specified"
+   ],
+   [
+    "29.244 5.39.2",
+    "when the measurement result matches or exceeds the indicated Reporting threshold"
+   ]
+  ],
+  "reading": "As 5.39.2 says: from the threshold on.",
+  "rules": [
+   "FiveG.Pfcp.resultsAreReportedInTime"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/82",
+  "kind": "reference",
+  "clauses": [
+   "29.244 5.38.7.1",
+   "29.244 5.38.7.3"
+  ],
+  "problem": "For connect-UDP the text refers to 5.37.7.3, which does not exist; 5.38.7.3 is meant.",
+  "quotes": [
+   [
+    "29.244 5.38.7.1",
+    "as further defined in clause 5.37.7.3"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/83",
+  "kind": "reference",
+  "clauses": [
+   "29.244 5.38.5.4",
+   "29.244 5.38.6",
+   "29.244 5.38.7"
+  ],
+  "problem": "For the indication in encrypted traffic the text refers to 5.38.6, which is about multiplexed media flows; 5.38.7 is meant, as in the paragraph before.",
+  "quotes": [
+   [
+    "29.244 5.38.5.4",
+    "as described in clause 5.38.6 for encrypted traffic"
+   ]
+  ],
+  "reading": "The way of finding the indication is left open.",
+  "rules": [
+   "FiveG.Pfcp.upfMarksAndMeasures"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/84",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.38.7.2"
+  ],
+  "problem": "The UPF is instructed to return the address of the MoQ relay in a request; it can only do so in the response, as the same clause says further on.",
+  "quotes": [
+   [
+    "29.244 5.38.7.2",
+    "to return the MoQ relay address in a PFCP Session Establishment Request"
+   ]
+  ],
+  "reading": "In the response.",
+  "rules": [
+   "FiveG.Pfcp.moqRelayAddressIsReturned"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/85",
+  "kind": "reference",
+  "clauses": [
+   "29.244 5.34.2.2"
+  ],
+  "problem": "An element Create Tunnel Endpoint does not exist; Create Traffic Endpoint is meant.",
+  "quotes": [
+   [
+    "29.244 5.34.2.2",
+    "a Create Tunnel Endpoint IE containing either"
+   ]
+  ],
+  "reading": "A Traffic Endpoint.",
+  "rules": [
+   "FiveG.Pfcp.mbsDataHasItsEntry"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/86",
+  "kind": "reference",
+  "clauses": [
+   "29.244 5.34.3.2"
+  ],
+  "problem": "The reference to TS 23.527 has empty brackets instead of its number.",
+  "quotes": [
+   [
+    "29.244 5.34.3.2",
+    "see clause 8.2.3 of TS 23.527 []"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/87",
+  "kind": "reference",
+  "clauses": [
+   "29.244 5.33.8.3"
+  ],
+  "problem": "The report of a failure is said to use an N6 Delay Measurement Failure Report element, which the tables do not have: the N6 Delay Measurement Report has a Failure Information in it.",
+  "quotes": [
+   [
+    "29.244 5.33.8.3",
+    "including a N6 Delay Measurement Failure Report IE in a PFCP Node Report Request message"
+   ]
+  ],
+  "reading": "A report with the Failure Information.",
+  "rules": [
+   "FiveG.Pfcp.n6DelayIsMeasuredAsAsked"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/88",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 5.42"
+  ],
+  "problem": "At the end of a long sentence, logging the error can depend on the obligation at its start or on the recommendation in its last part.",
+  "quotes": [
+   [
+    "29.244 5.42",
+    "do not support the PAPFD feature, and log the error"
+   ]
+  ],
+  "reading": "An obligation, beside the storing of the failed applications.",
+  "rules": [
+   "FiveG.Pfcp.failedPfdsAreRemembered"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/89",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.36.2"
+  ],
+  "problem": "The list of what the control information may have ends with a semicolon, as if a point were missing.",
+  "quotes": [
+   [
+    "29.244 5.36.2",
+    "insert PPI only for the downlink packets received on the requested QFI(s);"
+   ]
+  ],
+  "reading": "The two points that are there.",
+  "rules": [
+   "FiveG.Pfcp.pagingControlMayHave"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/90",
+  "kind": "gap",
+  "clauses": [
+   "29.244 7.6.3",
+   "29.244 7.6.7",
+   "29.244 7.6.6"
+  ],
+  "problem": "A Heartbeat Request is set apart for a missing element and for the length of an element, but not when the message itself has an inconsistent length: then a response with a Cause is demanded, which a Heartbeat Response cannot carry.",
+  "quotes": [
+   [
+    "29.244 7.6.3",
+    "shall send the Response message with Cause IE value set to \"Invalid Length\""
+   ],
+   [
+    "29.244 7.6.7",
+    "Apart from Heartbeat Request message, if a receiving PFCP entity detects"
+   ]
+  ],
+  "reading": "Heartbeat Requests are left aside.",
+  "rules": [
+   "FiveG.Pfcp.faultyRequestsAreRefused"
+  ],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/91",
+  "kind": "wording",
+  "clauses": [
+   "29.244 5.35.1",
+   "29.244 5.33.8.3",
+   "29.244 5.39.2",
+   "29.244 5.34.3.3"
+  ],
+  "problem": "Typing errors: UP IP address usage for UE IP address usage; is is; immmediately; roles roles; Frequence; Nmb9 written as an address beside N6mb; MBS-UPF for MB-UPF in the title of 5.34.3.3.",
+  "quotes": [
+   [
+    "29.244 5.35.1",
+    "the UP function shall report the UP IP address usage as specified"
+   ],
+   [
+    "29.244 5.35.1",
+    "or it is is not configured to do so"
+   ],
+   [
+    "29.244 5.33.8.3",
+    "the Control-Client and Session-Sender roles roles defined"
+   ],
+   [
+    "29.244 5.39.2",
+    "the most recent measurement result immmediately after"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
   "check": "reported",
   "why": ""
  },
@@ -8330,7 +8813,7 @@
   "clauses": [
    "29.500 6.10.2.4"
   ],
-  "problem": "Two slips in the pseudo-header clause: the references to clause 6.10.2.5 are written with a space, 'clause 6.10. 2.5', and a space is missing after the pseudo-header name in ':scheme\"set to'.",
+  "problem": "Two slips in the pseudo-header clause: the reference to 6.10.2.5 is written with a space inside, and a space is missing after the ':scheme' name.",
   "quotes": [
    [
     "29.500 6.10.2.4",
@@ -8344,8 +8827,8 @@
   "reading": "",
   "rules": [],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "6.10.2.4 reads 'clause 6.10. 2.5' and '\":scheme\"set to'."
  },
  {
   "id": "29.500/62",
@@ -8356,7 +8839,7 @@
    "29.500 6.8.4",
    "29.500 6.8.5"
   ],
-  "problem": "6.8.2 and 6.8.5 oblige the client to put a priority header in every request, while the table of 5.2.3.2.1 asks for it only when a priority needs to be conveyed, and 6.8.4 gives a default priority to the requests that come without it. Open5GS never sends the header.",
+  "problem": "6.8.2 and 6.8.5 oblige the client to put the message priority header in every request, while the header table includes it only when a priority needs to be conveyed, and 6.8.4 gives a default priority to requests without it.",
   "quotes": [
    [
     "29.500 5.2.3.2.1",
@@ -8373,8 +8856,8 @@
    "FiveG.Sbi.requiredCustomHeadersAreThere"
   ],
   "found_by": "capture, ueransim_session.tsv",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "6.8.5 'It shall include a \"3gpp-Sbi-Message-Priority\" header' against 5.2.3.2.1 'when a priority for the message needs to be conveyed' and 6.8.4 'Requests without the ... header shall be assigned the default priority'."
  },
  {
   "id": "29.536/1",
@@ -12985,7 +13468,7 @@
    "38.413 9.3.2.12",
    "38.413 9.3.4.11"
   ],
-  "problem": "The range bound of the additional NG-U endpoints of a split PDU session has the value 3, but the text adds that the current version supports 1. Whether a list of two or three items is valid, or an error, is not said.",
+  "problem": "The bound of the additional NG-U endpoints of a split PDU session has the value 3, with the remark that the current version supports 1. Whether a list of two or three items is valid or an error, and what the receiver does with it, is not said.",
   "quotes": [
    [
     "38.413 9.3.2.1",
@@ -12997,8 +13480,8 @@
    "FiveG.Ngap.partsWithinRange"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The range bound tables of 9.3.2.1, 9.3.2.11, 9.3.2.12 and 9.3.4.11 give both numbers and no handling."
  },
  {
   "id": "38.413/101",
@@ -13006,7 +13489,7 @@
   "clauses": [
    "38.413 9.3.4.3"
   ],
-  "problem": "The UL NG-U UP TNL Modify List has up to maxnoofMultiConnectivity items, whose value is 4, while the text adds that the current version supports up to 2. Whether three or four items are valid is not said.",
+  "problem": "The UL NG-U UP TNL Modify List has up to maxnoofMultiConnectivity items, valued 4, with the remark that the current version supports up to 2. Whether three or four items are valid is not said.",
   "quotes": [
    [
     "38.413 9.3.4.3",
@@ -13018,8 +13501,8 @@
    "FiveG.Ngap.partsWithinRange"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The range bound table of 9.3.4.3 gives both numbers and no handling."
  },
  {
   "id": "38.413/102",
@@ -13027,7 +13510,7 @@
   "clauses": [
    "38.413 9.3.3.47"
   ],
-  "problem": "The Cell CAG List has up to maxnoofCAGsperCell items, whose value is 64, with the remark that the maximum is 12 in this release. Whether 13 to 64 CAG IDs are an error is not said.",
+  "problem": "The Cell CAG List has up to maxnoofCAGsperCell items, valued 64, with the remark that the maximum is 12 in this release. Whether 13 to 64 CAG IDs are an error is not said.",
   "quotes": [
    [
     "38.413 9.3.3.47",
@@ -13039,8 +13522,8 @@
    "FiveG.Ngap.partsWithinRange"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The range bound table of 9.3.3.47 gives both numbers and no handling."
  },
  {
   "id": "38.413/103",
@@ -13048,7 +13531,7 @@
   "clauses": [
    "38.413 9.3.4.7"
   ],
-  "problem": "The Redundant UL NG-U UP TNL Information of the Modify Confirm Transfer is defined by a redundant DL NG-U UP TNL Information IE said to be above it, but the table has no such IE: the redundant DL endpoint is in the Modify Indication Transfer.",
+  "problem": "The Redundant UL NG-U UP TNL Information of the Modify Confirm Transfer is defined by 'the above redundant DL NG-U UP TNL Information IE', but no such IE is above it; the redundant DL endpoint is in the Modify Indication Transfer.",
   "quotes": [
    [
     "38.413 9.3.4.7",
@@ -13060,16 +13543,16 @@
    "FiveG.Ngap.valuesMeanWhatTheTextSays"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The table of 9.3.4.7 has no redundant DL IE, unlike its neighbours that name 'the PDU Session Resource Modify Indication Transfer IE'."
  },
  {
   "id": "38.413/104",
-  "kind": "gap",
+  "kind": "wording",
   "clauses": [
    "38.413 9.3.3.30"
   ],
-  "problem": "The LAI row of the table has neither a presence nor a range, the only row of the IE that has none.",
+  "problem": "The LAI row of the LAI table has neither presence nor range, the only top-level group header of section 9.3 in that state apart from a CHOICE. As the IE is nothing but this group, its presence comes from the messages that use it.",
   "quotes": [
    [
     "38.413 9.3.3.30",
@@ -13081,8 +13564,8 @@
    "FiveG.Ngap.hasMandatoryParts"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "9.3.3.30 leaves both cells empty; no behaviour hangs on it, so it is a slip in the table rather than a gap."
  },
  {
   "id": "38.413/105",
@@ -13090,7 +13573,7 @@
   "clauses": [
    "38.413 9.3.4.1"
   ],
-  "problem": "The Direct Forwarding Path Availability IE of the PDU Session Resource Setup Request Transfer may be present in case of inter-system and intra-system handover. Nothing says whether it may be present otherwise, as in a PDU SESSION RESOURCE SETUP REQUEST, or is then ignored.",
+  "problem": "The reporter says nothing tells whether the Direct Forwarding Path Availability IE of the PDU Session Resource Setup Request Transfer may be present outside handover, or is then ignored.",
   "quotes": [
    [
     "38.413 9.3.4.1",
@@ -13102,8 +13585,8 @@
    "FiveG.Ngap.mayBePresent"
   ],
   "found_by": "author, 38.413",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The only behaviour attached to the IE is in the handover procedures (8.4.2.2); outside handover no procedure reads it, so its presence there changes nothing whichever way the remark is read."
  },
  {
   "id": "38.415/1",

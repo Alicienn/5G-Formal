@@ -32,7 +32,7 @@ def requestFates (s : PfcpStep) : List RequestFate :=
 
 /-- Each request gets the response that corresponds to it. A Heartbeat Request gets it at any time, even from an unknown peer. -/
 abbrev requestsAreAnswered : Rule RequestFate where
-  sources := [⟨"29.244", "6.2.2.2"⟩, ⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "6.2.8.3"⟩, ⟨"29.244", "6.2.9.3"⟩, ⟨"29.244", "7.4.5.2.1"⟩, ⟨"29.244", "7.4.6.2"⟩, ⟨"29.244", "7.4.7.2"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩]
+  sources := [⟨"29.244", "6.2.2.2"⟩, ⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "6.2.8.3"⟩, ⟨"29.244", "6.2.9.3"⟩, ⟨"29.244", "7.4.5.2.1"⟩, ⟨"29.244", "7.4.6.2"⟩, ⟨"29.244", "7.4.7.2"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩, ⟨"29.244", "6.4"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.request ∈ answeredRequests ∧ x.supportedVersion = true
@@ -44,12 +44,12 @@ abbrev requestsAreAnswered : Rule RequestFate where
 /-- A request without response is judged when its receiver has had its time, or, in a capture, when it sends something else more than ten seconds later. -/
 def requestsAreAnswered.watch : Watch requestsAreAnswered where read := observe requestFates
 
-/-- An Association Setup Request with a PFCP version that the receiver does not support gets a PFCP Version Not Supported Response. -/
+/-- A request with a PFCP version that the receiver does not support gets a PFCP Version Not Supported Response. -/
 abbrev unsupportedVersionIsAnswered : Rule RequestFate where
-  sources := [⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩]
+  sources := [⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "7.6.2"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
-  applies x := x.request = .associationSetupRequest ∧ x.supportedVersion = false
+  applies x := x.supportedVersion = false
   demands x := x.answer = some .versionNotSupportedResponse
   respected := ⟨.associationSetupRequest, false, some .versionNotSupportedResponse⟩
   broken := ⟨.associationSetupRequest, false, some .associationSetupResponse⟩
@@ -337,7 +337,7 @@ def successLetsTheProcedureGoOn.watch : Watch successLetsTheProcedureGoOn where 
 
 /-- After a response with the cause "Request partially accepted", 3, the CP function behaves as 5.42 says for PFDs, and as 5.2.9 says for the establishment or the modification of a session if it had announced the PSUCC feature. -/
 abbrev partialSuccessHasItsClause : Rule ResponseTaken where
-  sources := [⟨"29.244", "6.2.5.2"⟩, ⟨"29.244", "6.3.2.2"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "5.2.9"⟩]
+  sources := [⟨"29.244", "6.2.5.2"⟩, ⟨"29.244", "6.3.2.2"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "5.2.9"⟩, ⟨"29.244", "5.42"⟩]
   strength := .must
   actors := ["CP function"]
   applies x := (x.request = .pfdManagementRequest ∨ x.request ∈ [.sessionEstablishmentRequest, .sessionModificationRequest] ∧ x.partialAnnounced = true) ∧ x.cause = 3 ∧ x.asPartial.isSome = true

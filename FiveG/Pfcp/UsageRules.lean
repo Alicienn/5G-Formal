@@ -174,8 +174,17 @@ def envelopeMayHoldMoreThanTime.watch : Watch envelopeMayHoldMoreThanTime where 
 
 /-! ## Flags and elements of a request -/
 
-/-- What a request may have besides its rules. `stopsForPause`, `resumesAfterPause`: the flags SUMPC and RUMUC. `queriesOne`: a Query URR; `queriesAll`: the flag QAURR. `changesSrr`: an Update SRR. `ethernetContext`: an Ethernet Context Information.
-From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1, 29.244 5.2.8.2.1, 29.244 5.13.6 -/
+/-- A Create or Update of a rule of this kind in the request gives something that satisfies `f`. -/
+def givesRule (x : SessionAsked) (kind : Nat) (f : Elements → Bool) : Bool := (rulesBy (·.create) x.request ++ rulesBy (·.update) x.request).any fun r => r.kind == kind && f r.elements
+/-- The same for the Forwarding Parameters of a FAR, new or updated. -/
+def givesForwarding (x : SessionAsked) (f : Elements → Bool) : Bool := givesRule x 3 fun l => f (l.inside 4 ++ l.inside 11)
+/-- The same for the PDI of a PDR, or for a Traffic Endpoint. -/
+def givesDetection (x : SessionAsked) (f : Elements → Bool) : Bool := givesRule x 1 (fun l => f (l.inside 2)) || givesRule x 127 f
+/-- The same for the Requested QoS Monitoring of an SRR. -/
+def givesMonitoring (x : SessionAsked) (f : Octets → Bool) : Bool := givesRule x 212 fun l => (l.contents 242).any fun o => ((elementsOf o).contents 243).any f
+
+/-- What a request may have besides its rules. `stopsForPause`, `resumesAfterPause`: the flags SUMPC and RUMUC. `queriesOne`: a Query URR; `queriesAll`: the flag QAURR. `changesSrr`: an Update SRR. `ethernetContext`: an Ethernet Context Information. `n6Tunnel`: an N6 Routing Information, in a FAR or in what a PDR detects. `mappedAddress`: a Mapped N6 IP Address, or the flag UMN6RS. `dscpToPpi`: a DSCP to PPI Control Information. `l4sMark`: the indicator of the ECN marking for L4S in a QER. `pduSetMark`: the PDU Set marking indicator in a QER. `burstEndMark`: the flag EDBMI in a QER. `n6Jitter`: a request to measure the N6 jitter or a periodicity. `burstSizeMark`: the flag DBSMI in a QER. `nextBurstMark`: the flag TNBMI in a QER. `expeditedTransfer`: an Expedited Transfer Indication. `mediaFlows`: an SDF Filter that identifies a multiplexed media flow. `moqControl`: a MoQ Control Information. `proxyConnection`: an On-path N6 Connection Information. `mediaInUdpOption`: a Protocol Description that says that the information comes in UDP options. `packetDelay`: a request to monitor the packet delay of a QoS flow. `congestion`: a request to monitor the congestion of a QoS flow. `dataRate`: a request to monitor the data rate of a QoS flow. `availableBitrate`: a request to monitor the available bitrate of a QoS flow. `directReports`: a Direct Reporting Information in an SRR. `multicastData`: an MBS Session N4 Control Information. `mbsUsage`: a URR in a session with an MB-UPF. `ppiMapping`: a DSCP to PPI Mapping Information in the DSCP to PPI Control Information. `ppiFlows`: a QFI in the DSCP to PPI Control Information.
+From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1, 29.244 5.2.8.2.1, 29.244 5.13.6, 29.244 5.33.7, 29.244 5.36.2, 29.244 5.38.0, 29.244 5.38.1, 29.244 5.38.3, 29.244 5.38.4.1, 29.244 5.38.4.4, 29.244 5.38.5.1, 29.244 5.38.5.2, 29.244 5.38.5.3, 29.244 5.38.5.4, 29.244 5.38.6, 29.244 5.38.7.2, 29.244 5.38.7.3, 29.244 5.38.7.4, 29.244 5.39.2, 29.244 5.39.3.2, 29.244 5.38.2, 29.244 5.39.3.3, 29.244 5.39.3.4, 29.244 5.39.3.5, 29.244 5.33.5, 29.244 5.34.3.1, 29.244 5.34.2.5 -/
 inductive RequestOption where
   | stopsForPause
   | resumesAfterPause
@@ -183,6 +192,29 @@ inductive RequestOption where
   | queriesAll
   | changesSrr
   | ethernetContext
+  | n6Tunnel
+  | mappedAddress
+  | dscpToPpi
+  | l4sMark
+  | pduSetMark
+  | burstEndMark
+  | n6Jitter
+  | burstSizeMark
+  | nextBurstMark
+  | expeditedTransfer
+  | mediaFlows
+  | moqControl
+  | proxyConnection
+  | mediaInUdpOption
+  | packetDelay
+  | congestion
+  | dataRate
+  | availableBitrate
+  | directReports
+  | multicastData
+  | mbsUsage
+  | ppiMapping
+  | ppiFlows
 deriving DecidableEq
 /-- One of these options, among `options`, in a request. `session`: as in `SessionAsked`.
 From: 29.244 5.2.2.2.1, 29.244 5.2.2.3.1, 29.244 5.2.8.2.1, 29.244 5.13.6 -/
@@ -196,6 +228,29 @@ def RequestOption.taken (o : RequestOption) (x : SessionAsked) : Bool := match o
   | .resumesAfterPause => x.request.bit 49 5
   | .queriesOne => x.request.has 77 | .queriesAll => x.request.bit 49 3
   | .changesSrr => x.request.has 213 | .ethernetContext => x.request.has 254
+  | .n6Tunnel => givesForwarding x (·.has 351) || givesDetection x (·.has 351)
+  | .mappedAddress => givesDetection x (·.has 350) || givesForwarding x (·.bit 293 7)
+  | .dscpToPpi => x.request.has 316
+  | .l4sMark => givesRule x 7 (·.bit 319 3)
+  | .pduSetMark => givesRule x 7 (·.bit 319 4)
+  | .burstEndMark => givesRule x 7 (·.bit 319 2)
+  | .n6Jitter => givesRule x 212 fun e => (e.contents 323).any fun o => [1, 2, 3].any ((elementsOf o).bit 328)
+  | .burstSizeMark => givesRule x 7 (·.bit 319 5)
+  | .nextBurstMark => givesRule x 7 (·.bit 319 6)
+  | .expeditedTransfer => givesDetection x (·.has 395)
+  | .mediaFlows => givesDetection x (·.contents 23 |>.any (bitOf · 1 6))
+  | .moqControl => x.request.has 385
+  | .proxyConnection => givesForwarding x (·.has 374)
+  | .mediaInUdpOption => givesDetection x (·.contents 334 |>.any fun o => ((elementsOf o).first 388).any (lowBits · == 1))
+  | .packetDelay => givesMonitoring x fun o => [1, 2, 3].any (bitOf o 1)
+  | .congestion => givesMonitoring x fun o => [5, 6].any (bitOf o 1)
+  | .dataRate => givesMonitoring x fun o => [7, 8].any (bitOf o 1)
+  | .availableBitrate => givesMonitoring x fun o => [1, 2].any (bitOf o 2)
+  | .directReports => givesRule x 212 (·.has 295)
+  | .multicastData => x.request.has 310
+  | .mbsUsage => x.on.contains .n4mb && givesRule x 6 fun _ => true
+  | .ppiMapping => (x.request.inside 316).has 317
+  | .ppiFlows => (x.request.inside 316).has 124
 def requestOptions (options : List RequestOption) (s : PfcpStep) : List (RequestOptionTaken options) := (sessionsAsked s).flatMap fun x => options.map fun o => ⟨o, o.taken x, x⟩
 
 /-- When the NSPOC feature is supported, the CP function may set the flag SUMPC in a PFCP Session Establishment or Modification Request to stop the measurement for all the URRs with ASPOC, and RUMUC in a Modification Request to resume it. -/
@@ -226,7 +281,7 @@ def pauseFlagsNeedTheFeature.watch : Watch pauseFlagsNeedTheFeature where read :
 
 /-- In a PFCP Session Modification Request, the CP function may ask the UP function to report the ongoing measurements of one or more URRs of the session. -/
 abbrev usageMayBeQueried : Rule (RequestOptionTaken [.queriesOne, .queriesAll]) where
-  sources := [⟨"29.244", "5.2.2.3.1"⟩]
+  sources := [⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.34.2.5"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.session.establishes = false ∧ x.session.before.any (·.kind == 6) = true

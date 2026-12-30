@@ -27,7 +27,7 @@ def headerLengthMultipleOf4.watch : Watch headerLengthMultipleOf4 where read := 
 
 /-- Figure 7.2.2.1-1: where each field is, with n = 5 without SEID and n = 13 with it. -/
 abbrev headerLayout : Rule Message where
-  sources := [⟨"29.244", "7.2.2.1"⟩]
+  sources := [⟨"29.244", "7.2.2.1"⟩, ⟨"29.244", "7.2.1"⟩, ⟨"29.244", "7.2.1A"⟩]
   strength := .must
   actors := ["any"]
   applies _ := True
@@ -426,7 +426,7 @@ structure InPacket where
 
 /-- FO = 1: another PFCP message follows in the packet, at least 8 octets and as long as its own Message Length says. -/
 abbrev followOn : Rule InPacket where
-  sources := [⟨"29.244", "7.2.2.4.1"⟩]
+  sources := [⟨"29.244", "7.2.2.4.1"⟩, ⟨"29.244", "6.5"⟩, ⟨"29.244", "7.2.1A"⟩]
   strength := .must
   actors := ["any"]
   applies x := x.message.foFlag = true
