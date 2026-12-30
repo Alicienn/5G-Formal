@@ -7117,6 +7117,405 @@
   "why": ""
  },
  {
+  "id": "24.501/249",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.4.16"
+  ],
+  "problem": "The table gives the SSC mode value as bits 1 to 4 of the octet, while the figure and the values use three bits and make bit 4 spare.",
+  "quotes": [
+   [
+    "24.501 9.11.4.16",
+    "SSC mode value (octet 1, bit 1 to bit 4)"
+   ]
+  ],
+  "reading": "The value is read from bits 1 to 3; bit 4 is spare and must be 0.",
+  "rules": [
+   "FiveG.Nas.smSpareBitsAreZero",
+   "FiveG.Nas.smSingleValuesAsDemanded"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/250",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 9.11.4.29"
+  ],
+  "problem": "Octet j+1 of a remote UE context puts TPRI4I in bit 4 and UPRI4I in bit 5, and the same table then calls bits 4 to 8 of that octet spare and to be coded as zero.",
+  "quotes": [
+   [
+    "24.501 9.11.4.29",
+    "Bits 4 to 8 of octet j+1 are spare and shall be coded as zero"
+   ]
+  ],
+  "reading": "Bits 4 and 5 are read as the two port range indicators; only bits 6 to 8 are spare.",
+  "rules": [
+   "FiveG.Nas.smSpareBitsAreZero",
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/251",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.4.29"
+  ],
+  "problem": "The HPLMN ID is present when the remote UE ID type is \"PRUK ID\", a value that the type table does not have (it has UP-PRUK ID and CP-PRUK ID), and the 64-bit string format is described for the UP-PRUK ID only.",
+  "quotes": [
+   [
+    "24.501 9.11.4.29",
+    "indicates \"PRUK ID\" and the Remote UE ID format field"
+   ]
+  ],
+  "reading": "The HPLMN ID is read for both PRUK ID types with the 64-bit string format.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/252",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.4.29"
+  ],
+  "problem": "The heading of the remote UE ID format points to a NOTE, and the only NOTE of the table is about IP protocols other than UDP and TCP.",
+  "quotes": [
+   [
+    "24.501 9.11.4.29",
+    "Remote UE ID format (bit 4 of octet 6) (NOTE)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/253",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 9.11.4.8"
+  ],
+  "problem": "For the create operation the E bit says whether the parameters list is included, and its value 0 is not to be used; the same table then says that bit 5 of octet 7 is ignored for the create and delete operations.",
+  "quotes": [
+   [
+    "24.501 9.11.4.8",
+    "operation, bit 5 of octet 7 is ignored"
+   ]
+  ],
+  "reading": "A sender sets E to 1 for a new EPS bearer; a receiver does not look at E for create and delete, and reads the parameters by their number.",
+  "rules": [
+   "FiveG.Nas.smFlowValuesAsDemanded",
+   "FiveG.Nas.smNodesTreatElementsAsTold",
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/254",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 9.11.4.34"
+  ],
+  "problem": "The figure of the ECS address puts the type of ECS address in the high half of octet 4 and the type of spatial validity condition in the low half; the table puts them the other way round.",
+  "quotes": [
+   [
+    "24.501 9.11.4.34",
+    "Type of ECS address (octet 4, bit 1 to 4)"
+   ]
+  ],
+  "reading": "The table is followed: the type of ECS address is the low half.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/255",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.4.34"
+  ],
+  "problem": "With no spatial validity condition the information is said to be empty, but the text does not say whether the two octets of the length of the spatial validity condition contents are then present with 0 or absent; the two readings place the next octets differently.",
+  "quotes": [
+   [
+    "24.501 9.11.4.34",
+    "then the spatial validity condition information field is empty"
+   ]
+  ],
+  "reading": "The contents, length included, are absent when there is no spatial validity condition.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/256",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.4.37",
+   "24.501 9.11.4.13"
+  ],
+  "problem": "A non-3GPP delay budget has no length, and its packet filter list follows figure 9.11.4.13.4, which has no number of filters (that number is in octet 7 of a QoS rule); a receiver cannot tell where the list ends and the next delay budget begins.",
+  "quotes": [
+   [
+    "24.501 9.11.4.37",
+    "The encoding of the packet filter list follows the figure 9.11.4.13.4"
+   ]
+  ],
+  "reading": "The packet filter list runs to the end of the element, so only the last delay budget can have one.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure",
+   "FiveG.Nas.smFilterValuesAsDemanded"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/257",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.4.37"
+  ],
+  "problem": "The number of QFIs of a non-3GPP delay budget is in octet n, while the text says that it is encoded in octet 4, the first octet of the delay budget value.",
+  "quotes": [
+   [
+    "24.501 9.11.4.37",
+    "This field is encoded in bits 8 through 1 of octet 4"
+   ]
+  ],
+  "reading": "The number of QFIs is the octet that follows octet 6.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/258",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.4.37"
+  ],
+  "problem": "The UE sends the non-3GPP delay budget to the network, yet the text tells the UE to ignore a spare QFI value in it; the receiver that ignores it, the network, is not named.",
+  "quotes": [
+   [
+    "24.501 9.11.4.37",
+    "If spare value is used, the UE shall ignore the value"
+   ]
+  ],
+  "reading": "The rule keeps the demand on the UE as written, so it never applies in traffic; the sender may not use the reserved QFI 0.",
+  "rules": [
+   "FiveG.Nas.smUeTreatsElementsAsTold"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/259",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.4.13"
+  ],
+  "problem": "The length of the RTP SDES header extension id for MID field of a media identification entry is not given.",
+  "quotes": [
+   [
+    "24.501 9.11.4.13",
+    "The RTP SDES header extension id for MID field contains"
+   ]
+  ],
+  "reading": "The field takes all the octets of the entry before the RTCP packet type, or to its end.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/260",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.4.31"
+  ],
+  "problem": "An unused MBS decision is to be interpreted as 000, a value that has no meaning in the table; what a UE then does is not said.",
+  "quotes": [
+   [
+    "24.501 9.11.4.31",
+    "unused in this version of the specification and interpreted as 000 if received"
+   ]
+  ],
+  "reading": "The UE takes the value as 0 and nothing more is demanded.",
+  "rules": [
+   "FiveG.Nas.smUnusedValuesAreTakenAsTold"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/261",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.4.36"
+  ],
+  "problem": "The ARP parameter of an N3QAI is one octet holding the ARP, but only the range of the priority level is given; whether the octet holds only the priority level or also the pre-emption capability and vulnerability is not said.",
+  "quotes": [
+   [
+    "24.501 9.11.4.36",
+    "contains the binary representation of ARP that is one octet in length"
+   ]
+  ],
+  "reading": "The octet is the priority level, from 1 to 15.",
+  "rules": [
+   "FiveG.Nas.smFlowValuesAsDemanded"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/262",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.4.18"
+  ],
+  "problem": "The table names the bit IEPT-S1 and the figure names it EPT-S1.",
+  "quotes": [
+   [
+    "24.501 9.11.4.18",
+    "Ethernet PDN type in S1 mode (IEPT-S1)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/263",
+  "kind": "wording",
+  "clauses": [
+   "24.501 9.11.4.30"
+  ],
+  "problem": "The paragraph on the destination IP address information calls the IPv6 destination address the source IP address information.",
+  "quotes": [
+   [
+    "24.501 9.11.4.30",
+    "the Source IP address information in octet v+1 to octet v+16"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/264",
+  "kind": "reference",
+  "clauses": [
+   "24.501 9.11.4.41"
+  ],
+  "problem": "The connection information points to figures 9.11.4.3 to 9.11.4.6, which belong to other elements; the figures meant are 9.11.4.41.3 to 9.11.4.41.6.",
+  "quotes": [
+   [
+    "24.501 9.11.4.41",
+    "according to figures 9.11.4.3, 9.11.4.4, 9.11.4.5 and 9.11.4.6"
+   ]
+  ],
+  "reading": "The figures of 9.11.4.41 are followed.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/265",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.4.41"
+  ],
+  "problem": "In the IPv6 connection information the address and the prefix are both marked optional, but I6ATI only chooses between them; nothing says when neither is present.",
+  "quotes": [
+   [
+    "24.501 9.11.4.41",
+    "includes an IPv6 address or an IPv6 prefix"
+   ]
+  ],
+  "reading": "An IPv6 connection information always has the address or the prefix that I6ATI names.",
+  "rules": [
+   "FiveG.Nas.smElementsFollowTheirFigure"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/266",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.4.1"
+  ],
+  "problem": "NOTE 1 asks the UE to fill the ATSSS-ST bits as a UE of a previous release would, without saying which release or what such a UE writes for the capabilities of this one.",
+  "quotes": [
+   [
+    "24.501 9.11.4.1",
+    "in the same way as a UE from a previous release"
+   ]
+  ],
+  "reading": "The demand is kept as a deed that the UE says it does; no value of the bits is checked beyond the reserved ones.",
+  "rules": [
+   "FiveG.Nas.smUeTreatsElementsAsTold"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/267",
+  "kind": "gap",
+  "clauses": [
+   "24.501 9.11.4.12"
+  ],
+  "problem": "For a 5QI that the UE does not understand, the text says which kind of 5QI to choose when the flow has all four bit rate parameters and when it has none of them; a flow with some of them only is not covered.",
+  "quotes": [
+   [
+    "24.501 9.11.4.12",
+    "if the QoS flow includes a GFBR uplink parameter, a GFBR downlink parameter"
+   ]
+  ],
+  "reading": "No choice is demanded for a flow with some of the bit rates only.",
+  "rules": [
+   "FiveG.Nas.smUeTreatsElementsAsTold"
+  ],
+  "found_by": "author, 24.501 9.11.4",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

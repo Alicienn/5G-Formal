@@ -871,7 +871,7 @@
   "type": false,
   "file": "FiveG/Diameter.lean",
   "line": 23,
-  "rules": 3
+  "rules": 12
  },
  "FiveG.Diameter.octets": {
   "doc": "`size` octets that write a number.",
@@ -23065,7 +23065,7 @@
   "type": true,
   "file": "FiveG/Nas/Events.lean",
   "line": 66,
-  "rules": 4386
+  "rules": 4401
  },
  "FiveG.Nas.Access.all": {
   "doc": "",
@@ -23092,7 +23092,7 @@
   "type": true,
   "file": "FiveG/Nas/Events.lean",
   "line": 82,
-  "rules": 4386
+  "rules": 4401
  },
  "FiveG.Nas.Act.meets": {
   "doc": "An act that a list of deeds, as in `Step.concerns`, can have in common with another.",
@@ -23137,7 +23137,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 134,
-  "rules": 4386
+  "rules": 4401
  },
  "FiveG.Nas.Admission": {
   "doc": "A CONFIGURATION UPDATE COMMAND gives, in its allowed NSSAI, an S-NSSAI subject to NSAC. `eac`: EAC mode is activated for it. `before`, `after`: the AMF performed NSAC for it before this message, since the beginning; after it, until the next `settles`.",
@@ -23375,7 +23375,7 @@
   "type": true,
   "file": "FiveG/Nas/Reading.lean",
   "line": 245,
-  "rules": 3338
+  "rules": 3353
  },
  "FiveG.Nas.Facts.moveTo": {
   "doc": "The UE is over 3GPP access in this state: not in the others. Nothing of the kind is known if it is none of them.",
@@ -23393,7 +23393,7 @@
   "type": false,
   "file": "FiveG/Nas/Reading.lean",
   "line": 248,
-  "rules": 3338
+  "rules": 3353
  },
  "FiveG.Nas.Facts.replace": {
   "doc": "Facts with a name of which one only can be true: this one takes the place of the others.",
@@ -23437,7 +23437,7 @@
   "type": true,
   "file": "FiveG/Nas/CommonMessages.lean",
   "line": 9,
-  "rules": 41
+  "rules": 56
  },
  "FiveG.Nas.IdentityKind": {
   "doc": "Type of identity, bits 1 to 3 of its first octet.",
@@ -23468,7 +23468,7 @@
   "type": false,
   "file": "FiveG/Nas/Reading.lean",
   "line": 542,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.Knowledge.afterDeed": {
   "doc": "What a deed changes in what is known.",
@@ -23605,7 +23605,7 @@
   "type": true,
   "file": "FiveG/Nas/Events.lean",
   "line": 77,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.Message.accesses": {
   "doc": "The accesses that a DEREGISTRATION REQUEST is for: Access type, bits 1 and 2 of octet 4 (24.501 9.11.3.20).",
@@ -23848,7 +23848,7 @@
   "type": false,
   "file": "FiveG/Nas/CommonReading.lean",
   "line": 535,
-  "rules": 340
+  "rules": 355
  },
  "FiveG.Nas.Message.keepsTo": {
   "doc": "Each optional IE is one of the table, and its contents have a length that the table allows; 65535 stands for no greatest length.",
@@ -23929,7 +23929,7 @@
   "type": false,
   "file": "FiveG/Nas/CommonReading.lean",
   "line": 533,
-  "rules": 340
+  "rules": 355
  },
  "FiveG.Nas.Message.rejected": {
   "doc": "The rejected S-NSSAIs of a DEREGISTRATION REQUEST or a CONFIGURATION UPDATE COMMAND, in either IE. The first eight count.",
@@ -24055,7 +24055,7 @@
   "type": false,
   "file": "FiveG/Nas/Reading.lean",
   "line": 11,
-  "rules": 3381
+  "rules": 3396
  },
  "FiveG.Nas.Message.unavailable": {
   "doc": "The Unavailability information IE is there; it gives the start of the unavailability period (24.301 9.9.3.69).",
@@ -24276,7 +24276,7 @@
   "type": true,
   "file": "FiveG/Nas/Reading.lean",
   "line": 1212,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.Saying": {
   "doc": "How an act is meant: cause, deed done, deed omitted, fact that holds, fact that ceases, all is settled.",
@@ -24285,7 +24285,7 @@
   "type": true,
   "file": "FiveG/Nas/Events.lean",
   "line": 97,
-  "rules": 4723
+  "rules": 4738
  },
  "FiveG.Nas.Saying.all": {
   "doc": "",
@@ -24294,7 +24294,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 108,
-  "rules": 4723
+  "rules": 4738
  },
  "FiveG.Nas.SentByNetwork": {
   "doc": "A DEREGISTRATION REQUEST that the network sends. `way`: the access over which it goes. `accesses`: its access type. `cause`: its 5GMM cause. `extended`: the S-NSSAIs of its Extended rejected NSSAI.",
@@ -24391,6 +24391,300 @@
   "file": "FiveG/Nas/Reading.lean",
   "line": 1165,
   "rules": 1
+ },
+ "FiveG.Nas.SmChecked": {
+  "doc": "A figure read in an element that follows its figures, with a row of the table `rows` about it.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 68,
+  "rules": 6
+ },
+ "FiveG.Nas.SmChecked.given": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 76,
+  "rules": 6
+ },
+ "FiveG.Nas.SmChecked.holds": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 77,
+  "rules": 6
+ },
+ "FiveG.Nas.SmDeedRow": {
+  "doc": "A row of a table: the deed, the circumstance that calls for it (\"\" for none), and whether it is to be done.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 7,
+  "rules": 4
+ },
+ "FiveG.Nas.SmEvent": {
+  "doc": "What a node of one side is seen to do about 5GSM information elements. `wrote`: it writes one. `meant`: it says of the elements of a clause in what it wrote last that a fact holds or not. `took`: it takes a value of a field of a received element as another. `treated`: it does a deed in a circumstance, or does not.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 323,
+  "rules": 15
+ },
+ "FiveG.Nas.SmField": {
+  "doc": "One field of a figure: its name, how it is read, and when it is there.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 80,
+  "rules": 9
+ },
+ "FiveG.Nas.SmFigure": {
+  "doc": "A figure: the clause that gives it, its name, unique among all figures (the number of the clause for the element itself), and its fields in order.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 88,
+  "rules": 9
+ },
+ "FiveG.Nas.SmGot": {
+  "doc": "A field read: its name, its value, its octets. The value of bits is their number; of octets read as a number, that number; of a length and what follows, the length; of spare octets, how many of them are not 0.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 96,
+  "rules": 9
+ },
+ "FiveG.Nas.SmInstance": {
+  "doc": "One figure read in an element: its name, the fields read in it and in the figures inside it, and the fields of the figures around it read before it.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 117,
+  "rules": 9
+ },
+ "FiveG.Nas.SmJob": {
+  "doc": "What the reader is asked to read: fields of a figure, or a figure again and again, `times` a number of times or `toEnd`, or entries of a figure (see `SmPiece.entries`).",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 181,
+  "rules": 9
+ },
+ "FiveG.Nas.SmMeaning": {
+  "doc": "What a figure of an element means when a test holds on it: `fact` is so, or with `so := false` is not.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 7,
+  "rules": 1
+ },
+ "FiveG.Nas.SmMeant": {
+  "doc": "A node says, of the elements of a clause in what it wrote last, whether a fact was so; a meaning of the table is about this fact and holds on a figure read in such an element.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 231,
+  "rules": 1
+ },
+ "FiveG.Nas.SmPiece": {
+  "doc": "How the octets of one field of a figure are found, from where the fields before it stopped. * `bits n parts`: `n` octets read as one number, cut into named parts from the highest bit down, each with its width in bits. A part named \"spare\" is spare. * `octets n`: `n` octets, read as a binary number. `counted n`: a length on `n` octets, then as many octets. `takes f`: as many octets as the value of the field `f` read before. * `rest`: all the octets that are left. `restBut k`: all but the last `k`. `zeros`: all that are left, spare. * `sizedBy f sizes`: as many octets as `sizes` gives for the value of the field `f`; for another value, all that are left. * `repeated f k`: as many runs of `k` octets as the value of the field `f`. * `group count figure`: the fields of another figure, read in place, as many times as the value of the field `count`, or until the octets end when it is `none`. * `entries count head len figure`: as many entries, or until the end; an entry is `head` octets, a length on `len` octets and as many octets, and the whole entry is read by the figure to its last octet. * `within n figure`: a length on `n` octets, then, in as many octets, the fields of the figure read again and again to their end.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 17,
+  "rules": 9
+ },
+ "FiveG.Nas.SmSeen": {
+  "doc": "An element that a node writes. `byUe`: a UE, or else the network. `message`: the type of the 5GSM message that holds it, 0 when no message is known. `clause`: the clause that defines it. `content`: its value part. `facts`: what is known of the node when it writes it.",
+  "from": [
+   "24.501 9.11.4",
+   "24.501 8.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 106,
+  "rules": 15
+ },
+ "FiveG.Nas.SmSeen.got": {
+  "doc": "All the fields read in the element, those of the figures inside included.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 205,
+  "rules": 1
+ },
+ "FiveG.Nas.SmSeen.instances": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 204,
+  "rules": 8
+ },
+ "FiveG.Nas.SmSeen.read": {
+  "doc": "The figures read in an element, the element itself first; `none` when its value part does not follow them to its last octet.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 198,
+  "rules": 9
+ },
+ "FiveG.Nas.SmTaken": {
+  "doc": "A node took a value of a field of an element that it received as another one.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 285,
+  "rules": 1
+ },
+ "FiveG.Nas.SmTaken.unused": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 295,
+  "rules": 1
+ },
+ "FiveG.Nas.SmTest": {
+  "doc": "A test on what an element holds and on who sends it. * `yes`: always. `more`: octets are left after the fields read so far. * `set f`: the field `f` is there and not 0. `is f v`, `among f vs`, `atMost f v`, `atLeast f v`: its value, 0 when it is not there. `present f`: it is there. * `setCount fs lo hi`: between `lo` and `hi` of the fields `fs` are set. * `has f v`: one of the fields named `f`, which may be many, has the value `v`. `count f lo hi`: there are between `lo` and `hi` of them. `eachAmong f vs`, `eachAtLeast f v`: all of them have such a value. * `distinct f`: no two of them have the same value. `collide f g k`: the value of one field `g` is that of one field `f` plus `k`. * `length f lo hi`: the field `f` has between `lo` and `hi` octets. `data f os`: its octets are these. * `eachAtMost f v`: all of them are at most `v`. * `byUe`: a UE writes it, not the network. `known a`: the fact `a` is known to hold of the writer.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 43,
+  "rules": 9
+ },
+ "FiveG.Nas.SmTest.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 158,
+  "rules": 9
+ },
+ "FiveG.Nas.SmTest.any": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 162,
+  "rules": 2
+ },
+ "FiveG.Nas.SmTest.holds": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 133,
+  "rules": 9
+ },
+ "FiveG.Nas.SmTest.implies": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 166,
+  "rules": 0
+ },
+ "FiveG.Nas.SmTest.together": {
+  "doc": "The two flags are both set or both not set.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 167,
+  "rules": 1
+ },
+ "FiveG.Nas.SmTreated": {
+  "doc": "What a node of a side did, or did not do, with an element, in a circumstance, among `deeds`.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 11,
+  "rules": 4
+ },
+ "FiveG.Nas.SmTreated.wanted": {
+  "doc": "What the row for this deed and circumstance wants, if there is one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 21,
+  "rules": 4
+ },
+ "FiveG.Nas.SmUnusedValue": {
+  "doc": "A value of a field that the text leaves unused, and the value as which a receiver takes it. `byUe`: only a UE receiver (`some true`), only the network (`some false`), or any.",
+  "from": [
+   "24.501 9.11.4.2",
+   "24.501 9.11.4.7",
+   "24.501 9.11.4.11",
+   "24.501 9.11.4.12",
+   "24.501 9.11.4.14",
+   "24.501 9.11.4.16",
+   "24.501 9.11.4.28",
+   "24.501 9.11.4.31",
+   "24.501 9.11.4.36"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 260,
+  "rules": 1
+ },
+ "FiveG.Nas.SmValueRow": {
+  "doc": "What the text demands or allows of one figure of an element: when `given` holds on a figure read in it, `holds` does too. The fields of the figures around it count as its own.",
+  "from": [
+   "24.501 9.11.4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 59,
+  "rules": 6
  },
  "FiveG.Nas.SpreadBackOff": {
   "doc": "The back-off timer values that the AMF selects for one S-NSSAI, for the UEs that it informs together that the maximum number of UEs is reached.",
@@ -26849,7 +27143,7 @@
   "type": false,
   "file": "FiveG/Nas/CommonMessages.lean",
   "line": 32,
-  "rules": 40
+  "rules": 55
  },
  "FiveG.Nas.afterGatewayReject": {
   "doc": "",
@@ -26885,7 +27179,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 64,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.afterN1RegistrationCases": {
   "doc": "",
@@ -28866,6 +29160,15 @@
   "file": "FiveG/Nas/IntegrityChecking.lean",
   "line": 104,
   "rules": 1
+ },
+ "FiveG.Nas.amongComponents": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 20,
+  "rules": 9
  },
  "FiveG.Nas.anEapMessage": {
   "doc": "",
@@ -33635,7 +33938,7 @@
   "type": false,
   "file": "FiveG/Nas/Reading.lean",
   "line": 1216,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.byNsac": {
   "doc": "",
@@ -35076,6 +35379,15 @@
   "file": "FiveG/Nas/General/Vocabulary.lean",
   "line": 662,
   "rules": 1
+ },
+ "FiveG.Nas.causeNames": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 42,
+  "rules": 2
  },
  "FiveG.Nas.causeProvided": {
   "doc": "",
@@ -37282,6 +37594,15 @@
   "line": 123,
   "rules": 1
  },
+ "FiveG.Nas.componentType": {
+  "doc": "The name of the type of a packet filter component.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 17,
+  "rules": 9
+ },
  "FiveG.Nas.compresses": {
   "doc": "The UE or the SMF is to compress headers of control plane user data.",
   "from": [],
@@ -39316,6 +39637,15 @@
   "line": 84,
   "rules": 1
  },
+ "FiveG.Nas.cutBits": {
+  "doc": "The parts of a number of `width` bits, from the highest bit down.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 172,
+  "rules": 9
+ },
  "FiveG.Nas.dataCongestion": {
   "doc": "The congestion control for transport of user data via the control plane is active; the AMF decides to activate it, to deactivate it.",
   "from": [],
@@ -39927,6 +40257,15 @@
   "file": "FiveG/Nas/Registration/Vocabulary.lean",
   "line": 760,
   "rules": 1
+ },
+ "FiveG.Nas.definedComponents": {
+  "doc": "All the packet filter component types that 9.11.4.13 defines.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 23,
+  "rules": 9
  },
  "FiveG.Nas.definitionsNotEmpty": {
   "doc": "",
@@ -47918,7 +48257,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 183,
-  "rules": 4354
+  "rules": 4369
  },
  "FiveG.Nas.factsOfAnswer": {
   "doc": "What a SERVICE ACCEPT or SERVICE REJECT says, over this access. For a SERVICE REJECT, the access takes the place of the access type of a DEREGISTRATION REQUEST.",
@@ -48775,6 +49114,15 @@
   "line": 220,
   "rules": 3
  },
+ "FiveG.Nas.filterMeanings": {
+  "doc": "The meanings of a packet filter of 9.11.4.13, for the element of the clause `c`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 110,
+  "rules": 1
+ },
  "FiveG.Nas.filterNumberAfterS1Cases": {
   "doc": "",
   "from": [],
@@ -48792,6 +49140,15 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 949,
   "rules": 2
+ },
+ "FiveG.Nas.filterRows": {
+  "doc": "The rows of a packet filter of 9.11.4.13, for the element of the clause `c`: 9.11.4.13 itself, or 9.11.4.37, whose packet filters follow its figure and table.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 230,
+  "rules": 1
  },
  "FiveG.Nas.filtersNeverEmptyCases": {
   "doc": "",
@@ -48973,6 +49330,15 @@
   "line": 690,
   "rules": 1
  },
+ "FiveG.Nas.flagsOf": {
+  "doc": "One octet cut into parts.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 10,
+  "rules": 9
+ },
  "FiveG.Nas.flightAuthGiven": {
   "doc": "",
   "from": [],
@@ -49034,6 +49400,33 @@
   "type": false,
   "file": "FiveG/Nas/Session/EstablishmentVocabulary.lean",
   "line": 259,
+  "rules": 1
+ },
+ "FiveG.Nas.flowParameterFields": {
+  "doc": "The parameters of 9.11.4.12 in a parameter whose identifier is the field `key`, from 1 to 6.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 28,
+  "rules": 9
+ },
+ "FiveG.Nas.flowParameterMeanings": {
+  "doc": "The parameters of 9.11.4.12 that 9.11.4.36 takes again, in the figure `fig` with the identifier `key`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 34,
+  "rules": 1
+ },
+ "FiveG.Nas.flowUnits": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 274,
   "rules": 1
  },
  "FiveG.Nas.flowValuesFromBearerCases": {
@@ -49629,6 +50022,15 @@
   "file": "FiveG/Nas/Events.lean",
   "line": 1290,
   "rules": 1
+ },
+ "FiveG.Nas.forSessionType": {
+  "doc": "A connection information of a non-3GPP device, for a PDU session type value.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 32,
+  "rules": 9
  },
  "FiveG.Nas.forSmsOnCategory6": {
   "doc": "",
@@ -50395,6 +50797,15 @@
   "line": 1068,
   "rules": 3
  },
+ "FiveG.Nas.fromNetwork": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 85,
+  "rules": 2
+ },
  "FiveG.Nas.fromNewKamf": {
   "doc": "The target AMF creates the new 5G NAS security context from a new KAMF; it derives a new 5G NAS security context at all.",
   "from": [],
@@ -50484,6 +50895,15 @@
   "file": "FiveG/Nas/Events.lean",
   "line": 2054,
   "rules": 122
+ },
+ "FiveG.Nas.fromUe": {
+  "doc": "The UE sends it, not the network.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 83,
+  "rules": 4
  },
  "FiveG.Nas.fromWbN1": {
   "doc": "",
@@ -56839,6 +57259,15 @@
   "line": 464,
   "rules": 1
  },
+ "FiveG.Nas.hasN3AndStandaloneNr": {
+  "doc": "The UE supports N3 data transfer and standalone NR connected to 5GCN.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 256,
+  "rules": 1
+ },
  "FiveG.Nas.hasNetworkCapabilityId": {
   "doc": "",
   "from": [],
@@ -58594,6 +59023,15 @@
   "line": 1020,
   "rules": 16
  },
+ "FiveG.Nas.ieiHalf": {
+  "doc": "The high half of the octet of an element of type 1: its IEI, not in the value part.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 15,
+  "rules": 9
+ },
  "FiveG.Nas.iesWith": {
   "doc": "The optional IEs of `optionalIes`, where the IEIs of `fixed` have contents of this length and no length octet (format TV, type 3).",
   "from": [],
@@ -58601,7 +59039,7 @@
   "type": false,
   "file": "FiveG/Nas/CommonReading.lean",
   "line": 34,
-  "rules": 341
+  "rules": 356
  },
  "FiveG.Nas.ignores": {
   "doc": "The node ignores the message just received; its 5GMM cause IE; with `.of`, one TAI in it.",
@@ -61465,6 +61903,15 @@
   "line": 256,
   "rules": 1
  },
+ "FiveG.Nas.ipComponents": {
+  "doc": "The packet filter component types that are IP packet filter components (24.501 9.11.4.13).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 21,
+  "rules": 1
+ },
  "FiveG.Nas.ipCompressionAsked": {
   "doc": "Control plane CIoT 5GS optimization is enabled for the PDU session; the UE gave an IP, an Ethernet, header compression configuration in its establishment or modification request; the SMF supports control plane CIoT 5GS optimization with IP, Ethernet, header compression.",
   "from": [],
@@ -61645,6 +62092,15 @@
   "line": 347,
   "rules": 1
  },
+ "FiveG.Nas.isComponent": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 19,
+  "rules": 9
+ },
  "FiveG.Nas.isConfigurationUpdate": {
   "doc": "What the message received is: CONFIGURATION UPDATE COMMAND; DL NAS TRANSPORT with a Service-level-AA container; a REGISTRATION REQUEST with this 5GS registration type value.",
   "from": [],
@@ -61724,7 +62180,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 186,
-  "rules": 1626
+  "rules": 1641
  },
  "FiveG.Nas.isNotification": {
   "doc": "",
@@ -61931,7 +62387,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 184,
-  "rules": 3325
+  "rules": 3340
  },
  "FiveG.Nas.isUpdate": {
   "doc": "",
@@ -63623,6 +64079,15 @@
   "type": false,
   "file": "FiveG/Nas/Session/EstablishmentVocabulary.lean",
   "line": 394,
+  "rules": 1
+ },
+ "FiveG.Nas.lacksN3OrStandaloneNr": {
+  "doc": "The UE does not support N3 data transfer, or does not support standalone NR connected to 5GCN.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 254,
   "rules": 1
  },
  "FiveG.Nas.lacksUavId": {
@@ -65567,7 +66032,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 325,
-  "rules": 61
+  "rules": 62
  },
  "FiveG.Nas.maSliceAllowedOther": {
   "doc": "",
@@ -69988,6 +70453,24 @@
   "line": 2406,
   "rules": 1
  },
+ "FiveG.Nas.meansBySm": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 276,
+  "rules": 0
+ },
+ "FiveG.Nas.meansSmVerb": {
+  "doc": "The node says of the element of this clause in what it last wrote that the fact holds (done) or not (omitted).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 274,
+  "rules": 15
+ },
  "FiveG.Nas.measuresPerFlow": {
   "doc": "",
   "from": [],
@@ -72353,7 +72836,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 52,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.nasTables": {
   "doc": "The tables of REGISTRATION REQUEST, ACCEPT, COMPLETE and REJECT, CONTROL PLANE SERVICE REQUEST, RELAY KEY REQUEST, ACCEPT and REJECT, RELAY AUTHENTICATION REQUEST and RESPONSE. The relay key request parameters are read as LV-E, the format of their IE; REGISTRATION REJECT also takes the IEIs 0x3B and 0x3C of the two lists of forbidden TAIs, as the NOTE of its table says.",
@@ -72362,7 +72845,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 13,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.nasTimerRuns": {
   "doc": "",
@@ -75838,6 +76321,15 @@
   "line": 476,
   "rules": 1
  },
+ "FiveG.Nas.noRepeat": {
+  "doc": "No value comes twice.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 128,
+  "rules": 9
+ },
  "FiveG.Nas.noReplacementBeforeNssaaCases": {
   "doc": "",
   "from": [],
@@ -76826,7 +77318,7 @@
   "type": false,
   "file": "FiveG/Nas/Reading.lean",
   "line": 1227,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.non3gppConnectionCases": {
   "doc": "",
@@ -77071,6 +77563,15 @@
   "line": 368,
   "rules": 4
  },
+ "FiveG.Nas.noneOf": {
+  "doc": "None of the fields named `f` has one of these values.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 86,
+  "rules": 2
+ },
  "FiveG.Nas.normalOrNonAllowed": {
   "doc": "",
   "from": [],
@@ -77187,6 +77688,15 @@
   "file": "FiveG/Nas/Events.lean",
   "line": 2170,
   "rules": 0
+ },
+ "FiveG.Nas.notBoth": {
+  "doc": "The packet filter does not have both component types.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 90,
+  "rules": 1
  },
  "FiveG.Nas.notByDeregistration": {
   "doc": "",
@@ -78878,7 +79388,7 @@
   "type": false,
   "file": "FiveG/Nas/Reading.lean",
   "line": 10,
-  "rules": 3369
+  "rules": 3384
  },
  "FiveG.Nas.oddCauseValue": {
   "doc": "",
@@ -80139,6 +80649,15 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 287,
   "rules": 2
+ },
+ "FiveG.Nas.otherCauses": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 271,
+  "rules": 1
  },
  "FiveG.Nas.otherCausesScenario": {
   "doc": "No cause, an unknown one, and #11 and #15 where they are abnormal.",
@@ -83090,7 +83609,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 50,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.plainSuciAvailable": {
   "doc": "",
@@ -85405,6 +85924,15 @@
   "line": 641,
   "rules": 2
  },
+ "FiveG.Nas.rateFields": {
+  "doc": "A bit rate parameter of a QoS flow description or of an N3QAI: its unit, then its value on two octets.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 25,
+  "rules": 9
+ },
  "FiveG.Nas.rateLimitReached": {
   "doc": "",
   "from": [],
@@ -85422,6 +85950,15 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 465,
   "rules": 3
+ },
+ "FiveG.Nas.rateUnits": {
+  "doc": "The units of bit rates of 9.11.4.12 and 9.11.4.14, from 1 to 25.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 29,
+  "rules": 1
  },
  "FiveG.Nas.rateValidityEnds": {
   "doc": "",
@@ -86006,7 +86543,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 146,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.recentEmergency": {
   "doc": "The emergency services ended less than the implementation-specific time ago.",
@@ -92326,6 +92863,15 @@
   "line": 135,
   "rules": 2
  },
+ "FiveG.Nas.residenceTooLarge": {
+  "doc": "The UE-DS-TT residence time is too large for its field.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 258,
+  "rules": 1
+ },
  "FiveG.Nas.resourceRelease": {
   "doc": "Tasks of the UE, for `performs`.",
   "from": [],
@@ -93837,6 +94383,15 @@
   "file": "FiveG/Nas/Registration/Vocabulary.lean",
   "line": 657,
   "rules": 1
+ },
+ "FiveG.Nas.runsOf": {
+  "doc": "Runs of `k` octets, `n` of them.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 176,
+  "rules": 9
  },
  "FiveG.Nas.runsSmc": {
   "doc": "The AMF initiates a security mode control procedure.",
@@ -95690,7 +96245,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 144,
-  "rules": 3388
+  "rules": 3403
  },
  "FiveG.Nas.sendsAccept": {
   "doc": "",
@@ -97805,7 +98360,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 54,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.sessionTables": {
   "doc": "The tables of the 5GSM messages: header of extended protocol discriminator, PDU session ID, PTI and message type, then the fields. PDU SESSION MODIFICATION REQUEST and COMMAND also take the IEI 0x7F of mapped EPS bearer contexts, and PDU SESSION MODIFICATION COMPLETE the IEI 0x59 of a 5GSM cause, as the NOTEs of their tables say.",
@@ -97814,7 +98369,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 25,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.sessionType": {
   "doc": "The PDU session type, the selected one at the network: `\"IPv4\"`, `\"IPv6\"`, `\"IPv4v6\"`, `\"Ethernet\"`, `\"Unstructured\"`.",
@@ -98454,6 +99009,15 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 221,
   "rules": 2
+ },
+ "FiveG.Nas.sf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 9,
+  "rules": 9
  },
  "FiveG.Nas.sgcActive": {
   "doc": "",
@@ -100012,6 +100576,15 @@
   "line": 2056,
   "rules": 122
  },
+ "FiveG.Nas.smAcceptWritten": {
+  "doc": "A PDU SESSION ESTABLISHMENT ACCEPT: IPv4 and SSC mode 1, a default QoS rule that matches all, a session AMBR, an IPv4 address, a mapped EPS bearer with an APN-AMBR, a QoS flow with 5QI 9, control plane only, an accepted MBS join, an N3QAI with an ARP, a protocol description of RTP with one payload type, a serving PLMN rate control, an empty ATSSS container and ECN marking for L4S for the QoS rule 1.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Subjects.lean",
+  "line": 15,
+  "rules": 0
+ },
  "FiveG.Nas.smAddresses1aScenario": {
   "doc": "",
   "from": [],
@@ -100046,6 +100619,24 @@
   "type": false,
   "file": "FiveG/Nas/Session/EstablishmentVocabulary.lean",
   "line": 486,
+  "rules": 1
+ },
+ "FiveG.Nas.smAllClauses": {
+  "doc": "The clauses of 9.11.4 that give a figure and a length.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 10,
+  "rules": 2
+ },
+ "FiveG.Nas.smAnyRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 109,
   "rules": 1
  },
  "FiveG.Nas.smBasics1aScenario": {
@@ -100120,6 +100711,24 @@
   "line": 168,
   "rules": 34
  },
+ "FiveG.Nas.smCheckedBy": {
+  "doc": "The rows of the table for each figure read in each element written.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 78,
+  "rules": 6
+ },
+ "FiveG.Nas.smCodedElsewhere": {
+  "doc": "The clauses that give no figure and no length of their own, only the clause of another specification: 9.11.4.6 (24.008 10.5.6.3A) and 9.11.4.20 (24.301 9.9.4.28). The reader takes their value part as it is.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 207,
+  "rules": 1
+ },
  "FiveG.Nas.smCongestion1aScenario": {
   "doc": "",
   "from": [],
@@ -100183,6 +100792,15 @@
   "line": 22,
   "rules": 1
  },
+ "FiveG.Nas.smDataIn": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 126,
+  "rules": 9
+ },
  "FiveG.Nas.smDeed": {
   "doc": "A deed of the 5GSM entity, or of the session management of the network.",
   "from": [],
@@ -100191,6 +100809,69 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 22,
   "rules": 366
+ },
+ "FiveG.Nas.smDeedsOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 23,
+  "rules": 4
+ },
+ "FiveG.Nas.smDefiningClauses": {
+  "doc": "All the clauses of 9.11.4 that define an element, with the two that send to another specification for its coding.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 12,
+  "rules": 1
+ },
+ "FiveG.Nas.smElementsHandled": {
+  "doc": "What a UE and an SMF do with elements, as the tables of `Handling.lean` want.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Subjects.lean",
+  "line": 46,
+  "rules": 0
+ },
+ "FiveG.Nas.smElementsOfMessage": {
+  "doc": "The elements of 9.11.4 of a plain 5GSM message, with their clause.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 318,
+  "rules": 15
+ },
+ "FiveG.Nas.smElementsSent": {
+  "doc": "The elements of the 5GSM messages in a message that a node sends.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 332,
+  "rules": 15
+ },
+ "FiveG.Nas.smElementsUnderstood": {
+  "doc": "The UE says what its 5GSM capability meant; the SMF takes an unused SSC mode 5 as SSC mode 2.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Subjects.lean",
+  "line": 34,
+  "rules": 0
+ },
+ "FiveG.Nas.smElementsWritten": {
+  "doc": "A UE and an SMF that write these three messages, in UL and DL NAS TRANSPORT.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Subjects.lean",
+  "line": 22,
+  "rules": 0
  },
  "FiveG.Nas.smEsmQos1aScenario": {
   "doc": "",
@@ -100264,6 +100945,87 @@
   "line": 160,
   "rules": 0
  },
+ "FiveG.Nas.smEvents": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 353,
+  "rules": 15
+ },
+ "FiveG.Nas.smEventsOf": {
+  "doc": "What the nodes of one side do about elements, with the event. `f`: what is known of the node; `last`: the elements it wrote last.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 336,
+  "rules": 15
+ },
+ "FiveG.Nas.smFieldsOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 189,
+  "rules": 9
+ },
+ "FiveG.Nas.smFigureClauses": {
+  "doc": "The clauses that give a figure, each once.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 210,
+  "rules": 1
+ },
+ "FiveG.Nas.smFigures": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 35,
+  "rules": 9
+ },
+ "FiveG.Nas.smFilterRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 247,
+  "rules": 1
+ },
+ "FiveG.Nas.smFlag": {
+  "doc": "The flag, where it is there, says the fact when it is 1 and the contrary when it is 0.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 21,
+  "rules": 1
+ },
+ "FiveG.Nas.smFlags": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 24,
+  "rules": 1
+ },
+ "FiveG.Nas.smFlowRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 153,
+  "rules": 1
+ },
  "FiveG.Nas.smGuardSteps": {
   "doc": "The expiries of these timers at the network, read as the cause `guardExpires`: the fact `guards` names the timer, and `fifthExpiry` holds when four expiries of it came before, since it was last started other than at one of its expiries.",
   "from": [],
@@ -100281,6 +101043,15 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 900,
   "rules": 4
+ },
+ "FiveG.Nas.smIf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 20,
+  "rules": 1
  },
  "FiveG.Nas.smInPayload": {
   "doc": "",
@@ -100327,6 +101098,96 @@
   "line": 35,
   "rules": 0
  },
+ "FiveG.Nas.smLengthOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 14,
+  "rules": 1
+ },
+ "FiveG.Nas.smLengths": {
+  "doc": "The least and the greatest number of octets of the value part of each element, from the length that its clause gives: for type 4 without the IEI and its length octet, for type 6 without the IEI and its two length octets, for type 3 without the IEI. An element of type 1 has its one octet.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 189,
+  "rules": 1
+ },
+ "FiveG.Nas.smMandatoryElements": {
+  "doc": "The elements of 9.11.4 in the mandatory part of a 5GSM message whose mandatory part follows its table: the integrity protection maximum data rate of the PDU SESSION ESTABLISHMENT REQUEST; the selected PDU session type, the selected SSC mode, the authorized QoS rules and the session AMBR of the PDU SESSION ESTABLISHMENT ACCEPT; the 5GSM cause of the messages that have one there.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 306,
+  "rules": 15
+ },
+ "FiveG.Nas.smMayRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 303,
+  "rules": 1
+ },
+ "FiveG.Nas.smMeanings": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 229,
+  "rules": 1
+ },
+ "FiveG.Nas.smMeaningsA": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 55,
+  "rules": 1
+ },
+ "FiveG.Nas.smMeaningsB": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 122,
+  "rules": 1
+ },
+ "FiveG.Nas.smMeaningsC": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 176,
+  "rules": 1
+ },
+ "FiveG.Nas.smMeaningsD": {
+  "doc": "The elements that carry something defined elsewhere, or a plain identity.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 218,
+  "rules": 1
+ },
+ "FiveG.Nas.smMeantBy": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 238,
+  "rules": 2
+ },
  "FiveG.Nas.smMessageIs": {
   "doc": "",
   "from": [],
@@ -100335,6 +101196,15 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 854,
   "rules": 106
+ },
+ "FiveG.Nas.smModificationWritten": {
+  "doc": "A PDU SESSION MODIFICATION REQUEST where the UE asks for a new QoS rule with a bidirectional packet filter: a remote IPv4 address and one RTP entry with an SSRC and a payload type.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Subjects.lean",
+  "line": 13,
+  "rules": 0
  },
  "FiveG.Nas.smName": {
   "doc": "",
@@ -100353,6 +101223,15 @@
   "file": "FiveG/Nas/CommonReading.lean",
   "line": 519,
   "rules": 497
+ },
+ "FiveG.Nas.smNetworkRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 88,
+  "rules": 1
  },
  "FiveG.Nas.smNoN261aScenario": {
   "doc": "",
@@ -100389,6 +101268,24 @@
   "file": "FiveG/Nas/Session/Basics.lean",
   "line": 6,
   "rules": 1
+ },
+ "FiveG.Nas.smOtherRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 270,
+  "rules": 1
+ },
+ "FiveG.Nas.smPlaces": {
+  "doc": "The optional IEs of the 5GSM messages that are elements of 9.11.4 with rules: message type, IEI, clause. The IEI of a type 1 IE is its high half, followed by 0.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 286,
+  "rules": 15
  },
  "FiveG.Nas.smQos1aScenario": {
   "doc": "",
@@ -100435,6 +101332,15 @@
   "line": 143,
   "rules": 0
  },
+ "FiveG.Nas.smRequestWritten": {
+  "doc": "A PDU SESSION ESTABLISHMENT REQUEST of a UE with N3 data transfer and standalone NR: full rate for integrity protection, IPv4, SSC mode 1, reflective QoS, 17 packet filters, an IP header compression configuration with an additional context, a DN-specific identity, the MAC address and a port management container of a DS-TT, a request to join a multicast MBS session by its TMGI, a PDU session pair ID, and a URSP rule enforcement report.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Subjects.lean",
+  "line": 8,
+  "rules": 0
+ },
  "FiveG.Nas.smRetryConfigured": {
   "doc": "An SM Retry Timer value is configured, by 24.368 or in NASCONFIG of the USIM; in an SNPN, one for the current SNPN by 24.368, or one of NASCONFIG with the USIM used to register to it.",
   "from": [],
@@ -100452,6 +101358,24 @@
   "file": "FiveG/Nas/Session/EstablishmentVocabulary.lean",
   "line": 420,
   "rules": 1
+ },
+ "FiveG.Nas.smRuleRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 199,
+  "rules": 1
+ },
+ "FiveG.Nas.smRun": {
+  "doc": "Read: the fields read (with those of the figures inside), each figure read inside, and the octets left; `none` when the octets do not follow the figures. `got`: the fields of the current figure read so far; `inh`: those of the figures around it. `fuel` bounds the steps.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 191,
+  "rules": 9
  },
  "FiveG.Nas.smServices1aScenario": {
   "doc": "",
@@ -100498,6 +101422,33 @@
   "line": 91,
   "rules": 0
  },
+ "FiveG.Nas.smSightings": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 355,
+  "rules": 9
+ },
+ "FiveG.Nas.smSingleRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 97,
+  "rules": 1
+ },
+ "FiveG.Nas.smSources": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 9,
+  "rules": 0
+ },
  "FiveG.Nas.smStatusName": {
   "doc": "",
   "from": [],
@@ -100514,6 +101465,15 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 2364,
+  "rules": 1
+ },
+ "FiveG.Nas.smTakenBy": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 297,
   "rules": 1
  },
  "FiveG.Nas.smToAsk": {
@@ -100633,6 +101593,42 @@
   "line": 530,
   "rules": 181
  },
+ "FiveG.Nas.smTreatedBy": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 24,
+  "rules": 4
+ },
+ "FiveG.Nas.smUeRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 30,
+  "rules": 1
+ },
+ "FiveG.Nas.smUeShouldRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Handling.lean",
+  "line": 71,
+  "rules": 1
+ },
+ "FiveG.Nas.smUnusedValues": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 276,
+  "rules": 1
+ },
  "FiveG.Nas.smUpper1aScenario": {
   "doc": "",
   "from": [],
@@ -100650,6 +101646,42 @@
   "file": "FiveG/Nas/Session/UpperLayersSubjects.lean",
   "line": 42,
   "rules": 0
+ },
+ "FiveG.Nas.smValueIn": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 125,
+  "rules": 9
+ },
+ "FiveG.Nas.smValues": {
+  "doc": "Each value of the field, where it is there, says its fact; any other value says that this fact is not so.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 25,
+  "rules": 1
+ },
+ "FiveG.Nas.smValuesOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 127,
+  "rules": 9
+ },
+ "FiveG.Nas.smWhole": {
+  "doc": "The fact holds whenever the figure is there.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 18,
+  "rules": 1
  },
  "FiveG.Nas.smallContainer": {
   "doc": "",
@@ -102055,6 +103087,15 @@
   "line": 331,
   "rules": 2
  },
+ "FiveG.Nas.someOfValues": {
+  "doc": "Some field named `f` has one of these values.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 88,
+  "rules": 1
+ },
  "FiveG.Nas.someRejectedInArea": {
   "doc": "An S-NSSAI is rejected due to \"S-NSSAI not available in the current registration area\".",
   "from": [],
@@ -102351,6 +103392,15 @@
   "file": "FiveG/Nas/IntegrityChecking.lean",
   "line": 360,
   "rules": 1
+ },
+ "FiveG.Nas.spareOf": {
+  "doc": "Spare bits of this width in an octet of a figure.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Figures.lean",
+  "line": 12,
+  "rules": 9
  },
  "FiveG.Nas.sparesEmergency": {
   "doc": "",
@@ -105772,6 +106822,24 @@
   "line": 149,
   "rules": 1
  },
+ "FiveG.Nas.subscribedGfbrDownlink": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 262,
+  "rules": 1
+ },
+ "FiveG.Nas.subscribedGfbrUplink": {
+  "doc": "The UE asks for the subscribed value of this bit rate of a QoS flow, in the QoS flow descriptions that it sends.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 260,
+  "rules": 1
+ },
  "FiveG.Nas.subscribedList": {
   "doc": "",
   "from": [],
@@ -105780,6 +106848,24 @@
   "file": "FiveG/Nas/Session/Vocabulary.lean",
   "line": 527,
   "rules": 3
+ },
+ "FiveG.Nas.subscribedMfbrDownlink": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 264,
+  "rules": 1
+ },
+ "FiveG.Nas.subscribedMfbrUplink": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 263,
+  "rules": 1
  },
  "FiveG.Nas.subscribedNssrg": {
   "doc": "The subscription information includes the NSSRG information. With `.of` an S-NSSAI: `nssrgValue v`: this is one of its NSSRG values; `defaultSlice`: it is a default S-NSSAI; `subscribedSlice`: it is subscribed; `pendingSlice`: it is in the pending NSSAI. `allSubscribedAllowed`: the UDM indicated that all subscribed S-NSSAIs can be given.",
@@ -108569,7 +109655,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 69,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.tabledIn": {
   "doc": "The messages of these tables that a message is, or carries in a payload container of N1 SM information.",
@@ -108578,7 +109664,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 58,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.tabledMessages": {
   "doc": "The messages of these tables that the nodes send, as they are written, with the event.",
@@ -109821,6 +110907,24 @@
   "file": "FiveG/Nas/Registration/Vocabulary.lean",
   "line": 402,
   "rules": 1
+ },
+ "FiveG.Nas.takesSmValue": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 279,
+  "rules": 0
+ },
+ "FiveG.Nas.takesSmVerb": {
+  "doc": "The node takes the value `written` of this field of a received element as the value `taken`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 277,
+  "rules": 15
  },
  "FiveG.Nas.takesSteeringCases": {
   "doc": "",
@@ -112135,6 +113239,24 @@
   "line": 26,
   "rules": 1
  },
+ "FiveG.Nas.treatsSmElement": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 282,
+  "rules": 0
+ },
+ "FiveG.Nas.treatsSmVerb": {
+  "doc": "What the node does with an element, in this circumstance: done, or omitted.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 280,
+  "rules": 15
+ },
  "FiveG.Nas.triesAgainSoonCases": {
   "doc": "",
   "from": [],
@@ -112538,6 +113660,24 @@
   "type": false,
   "file": "FiveG/Nas/NasCount.lean",
   "line": 8,
+  "rules": 1
+ },
+ "FiveG.Nas.twoDigitMcc": {
+  "doc": "The country of the spatial validity condition has an MCC of two digits.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 267,
+  "rules": 1
+ },
+ "FiveG.Nas.twoDigitMnc": {
+  "doc": "The PLMN of the NR cells that the network names uses an MNC of two digits.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 265,
   "rules": 1
  },
  "FiveG.Nas.twoGutisForTwoPlmnsCases": {
@@ -115562,6 +116702,24 @@
   "type": false,
   "file": "FiveG/Nas/Registration/Vocabulary.lean",
   "line": 845,
+  "rules": 1
+ },
+ "FiveG.Nas.unitMeanings": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 33,
+  "rules": 1
+ },
+ "FiveG.Nas.unitRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Meanings.lean",
+  "line": 272,
   "rules": 1
  },
  "FiveG.Nas.unknownComprehension": {
@@ -120404,7 +121562,7 @@
   "type": false,
   "file": "FiveG/Nas/Events.lean",
   "line": 115,
-  "rules": 4723
+  "rules": 4738
  },
  "FiveG.Nas.worksAsMbsr": {
   "doc": "",
@@ -120459,6 +121617,24 @@
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 131,
   "rules": 32
+ },
+ "FiveG.Nas.writesSmElement": {
+  "doc": "The node writes the element of this clause, with this value part, in a place that no message table shows, such as inside another element.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 272,
+  "rules": 0
+ },
+ "FiveG.Nas.writesSmVerb": {
+  "doc": "The verb of `writesSmElement`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Reading.lean",
+  "line": 270,
+  "rules": 15
  },
  "FiveG.Nas.writtenDeeds": {
   "doc": "What the sender of a message of these tables did: each optional IE that the form tells of put or left out, and what some IEs hold.",
@@ -120521,7 +121697,7 @@
   "type": false,
   "file": "FiveG/Nas/Messages/Vocabulary.lean",
   "line": 56,
-  "rules": 38
+  "rules": 53
  },
  "FiveG.Nas.writtenType": {
   "doc": "The message is of this message type.",
@@ -120630,6 +121806,15 @@
   "file": "FiveG/Nas/CommonReading.lean",
   "line": 475,
   "rules": 181
+ },
+ "FiveG.Nas.zeroThere": {
+  "doc": "The field is there with the value 0.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Nas/Elements/Coding.lean",
+  "line": 92,
+  "rules": 1
  },
  "FiveG.Nas.zeroesBothCounts": {
   "doc": "",
@@ -168827,7 +170012,7 @@
   "type": true,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 44,
-  "rules": 7479
+  "rules": 7494
  },
  "FiveG.NrRlc.Outgoing": {
   "doc": "The SDUs of an entity, each at a place, in the order in which it got them. `end_`: the next place. `ids`: the place of each SDU by its number in the course. `sns`: the places by SN, for the SNs that are fixed. `unsent`, `again`, `awaiting`: the places of the SDUs of which something was never submitted, of those with something to submit again, of those not positively acknowledged. `sentEnd`: after the last place of which something was submitted. `turned`: TX_Next or TX_Next_Ack was said to have a value that does not follow from the SDUs, so that their SNs may not be in order: then nothing may be left out because of its place. `fixedEnd`: after the last place of which the SN is fixed.",
