@@ -136,6 +136,8 @@ Protocol, written on 2026-12-30 before any rule: 24.501 4.6 to 4.30, about 37,00
 
 **Repair after this reading**, 2026-12-30, and of 6.2: one agent of Opus 5.5, **$8.33**: the 14 refused rules corrected, 8 new rules, 11 rules restricted to a UE without T3245 or extended, 4 demands left aside because the text excludes nothing there. It read every rule of `Mobility/` and `Session/` that forbids something against its clause and found a third one that was inverted, `noCompressionRenegotiationOtherwise` (6.3.2.2). In all, 17 inverted rules: `tools/opposites.py` found 14.
 
+4.6 to 4.30 done on 2026-12-30 for **$19.02**, $0.51 a thousand words, by an agent of Opus 5.5: 333 rules in `FiveG/Nas/General/`, 8 of them for the demands that the readers of 4.4 and 4.5 had found missing, 386 pairs settled. 3 problems of the text, 24.501/189 to 191.
+
 # Registration: 5.5.1
 
 Protocol, written on 2026-12-30 before any rule: 24.501 5.5.1.1 and 5.5.1.2, the initial registration, about 45,000 words in 10 clauses with text, then 5.5.1.3, the registration for mobility and periodic update, about 59,300 words, by someone who starts from the rules of the first, since the texts repeat each other. One agent of **Opus 5.6** for the first: the user asked for this model again for authors, now that a flagged message switches to Opus 5.5 by itself. Expected: $22 to $32.
