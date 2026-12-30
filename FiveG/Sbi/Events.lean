@@ -1558,6 +1558,8 @@ inductive SbiChoice where
   | listensOnDefaultPorts
   /-- A specification defines the API with the OpenAPI Specification as its interface definition language. -/
   | definesApiWithOpenApi
+  /-- It routes the request towards the SEPP as 6.1.4.3 says for requests to another PLMN whose target NF instance is already chosen. -/
+  | routesAsAcrossPlmns
 deriving DecidableEq
 
 /-- A request, or an NF to select, to which a node may apply load or overload control information. Empty texts and lists: not known, or none.
@@ -1935,7 +1937,7 @@ def SbiChoice.all : List SbiChoice := [.interactsThroughServices, .keepsServiceI
   .includesTokenForAnyInstance, .reselectsWithinTheSet, .followsSelectionWithoutDelegation, .followsAuthorizationWithDelegation, .routesAsWithAnScp, .routesAsBetweenScps, .choosesSeppByTargetNetwork,
   .selectsAlternativeScp, .routesToTargetAsUsual, .storesBinding, .keepsStoredBinding, .deletesOldBinding, .addressesStoredUri, .addressesInstanceOfBoundEntity, .selectsBoundEntity, .considersExclusivelyBound,
   .givesOneBindingForSeveral, .updatesBindingAtEachRoot, .selectsByBinding, .usesBindingForOtherService, .registersBindingInProfile, .fetchesBindingFromProfile, .updatesBindingInProfile, .sendsToBoundConsumer,
-  .looksUpEndpointAtServiceLevel, .derivesAlternativeUri, .bindsResourceAndSubscriptionAlike, .treatsCallbackAsNotification, .comparesCallbackIgnoringCase, .listensOnDefaultPorts, .definesApiWithOpenApi]
+  .looksUpEndpointAtServiceLevel, .derivesAlternativeUri, .bindsResourceAndSubscriptionAlike, .treatsCallbackAsNotification, .comparesCallbackIgnoringCase, .listensOnDefaultPorts, .definesApiWithOpenApi, .routesAsAcrossPlmns]
 instance : Packs SbiChoice := ⟨fun c => pack (placeIn SbiChoice.all c), fun o => (SbiChoice.all[FiveG.Gtpu.valueOf o]?).getD .interactsThroughServices⟩
 def SbiFeature.all : List SbiFeature := [.serviceRegistration, .serviceDiscovery, .serviceAuthorization, .interServiceCommunication, .tls, .json, .telescopicFqdns, .targetApiRootTowardsOtherPlmn, .subscribeNotify, .statusCodeOverloadControl, .uriVersioning,
   .clientCredentialsGrant, .n32CapabilityNegotiation, .n32ParameterExchange, .n32JoseForwarding, .messagePriorityHeader, .streamPriority, .loadControlHeader, .overloadControlHeader, .loadControlBySlice, .overloadControlBySlice,

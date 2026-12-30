@@ -5,49 +5,49 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Pfcp.firstOctetEncoding": {
-    "digest": "33c6c1885db3420fbc7b",
+    "digest": "c8e595ef2179afb64458",
     "match": true,
     "observable": false,
     "why": "Bits 1, 2, 3 and 6 to 8 represent S, MP, FO and the version as stated, but the values the sender meant, apart from the octet, never appear in traffic."
    },
    "FiveG.Pfcp.followOn": {
-    "digest": "3fd9fa4c77a100b67a1c",
+    "digest": "508cf430eaca89d0b908",
     "match": true,
     "observable": true,
     "why": "FO set to 1 means another PFCP message follows in the packet, rendered as at least a complete minimal header whose stated length fits in what follows."
    },
    "FiveG.Pfcp.messageLength": {
-    "digest": "a573e6a65bb7a1817b03",
+    "digest": "925eaad6ddfbeee9bc6c",
     "match": true,
     "observable": true,
     "why": "The Length field counts the octets after the first 4, with the SEID if present and the Sequence Number included."
    },
    "FiveG.Pfcp.messageTypeFromTable": {
-    "digest": "d9bfbc18e57c960d8063",
+    "digest": "5cb3a953921c761da569",
     "match": true,
     "observable": true,
     "why": "Octet 2 must hold the Table 7.3-1 value of the message's type; the watch infers the intended type of a response from the request it answers."
    },
    "FiveG.Pfcp.priorityEncoding": {
-    "digest": "306c1495854992fd507c",
+    "digest": "c04df73ffcca8d6eb49d",
     "match": true,
     "observable": false,
     "why": "With MP set, bits 8 to 5 of octet 16 must be the binary value of the priority with 0 the highest, but the priority the sender meant never appears in traffic apart from those bits."
    },
    "FiveG.Pfcp.priorityRange": {
-    "digest": "4c4a7b4cbbb317b9276e",
+    "digest": "7699a70775fcdc814565",
     "match": true,
     "observable": true,
     "why": "With MP set, the priority may take any value from 0 to 15, a permission with the same bounds."
    },
    "FiveG.Pfcp.sFlagUnlessNodeRelated": {
-    "digest": "332f5e6c92ba9a68654d",
+    "digest": "af1e7b38276f3afafa14",
     "match": true,
     "observable": true,
     "why": "Every message that is not node related must have S set to 1, as the clause says."
    },
    "FiveG.Pfcp.seidAsFlagged": {
-    "digest": "3cc83e029ddcc481013e",
+    "digest": "82aefd4e5b74a5ae319a",
     "match": true,
     "observable": true,
     "why": "S set to 1 puts the SEID in octets 5 to 12 right after the Length field, and S set to 0 means no SEID field."
@@ -59,37 +59,37 @@
     "why": "The sender must set the SEID to the value provided by the receiving entity whenever that value is available."
    },
    "FiveG.Pfcp.seidUnambiguous": {
-    "digest": "4910b054af73c2f5cc27",
+    "digest": "7aef42ae41b8a3a4f3d3",
     "match": true,
     "observable": true,
     "why": "A non-zero SEID must identify exactly one session endpoint in the receiver; the watch, however, skips SEIDs matching no known endpoint and can count an endpoint twice after a late retransmitted establishment or a restart."
    },
    "FiveG.Pfcp.seidZeroWhenNotAvailable": {
-    "digest": "26396e55f2322635b043",
+    "digest": "7a64304a47d73416ff7f",
     "match": true,
     "observable": true,
     "why": "When the peer's SEID is not available, the SEID field must be present with value 0, and the watch finds the cases of clause 7.2.2.4.2."
    },
    "FiveG.Pfcp.sequenceNumberOctets": {
-    "digest": "6337e70d76b5d7863984",
+    "digest": "3a912f2cc8e489c48bfc",
     "match": true,
     "observable": true,
     "why": "The Sequence Number is in octets 13 to 15 of messages that carry a SEID, which are exactly those not node related; node related messages have it in octets 5 to 7 by clause 7.2.2.2."
    },
    "FiveG.Pfcp.spareBitsIgnored": {
-    "digest": "cf12cec43f600aa37891",
+    "digest": "6c487fb85d40e2468d65",
     "match": true,
     "observable": true,
     "why": "Ignoring bits 4 and 5 of octet 1 means that two messages differing only there get the same reaction."
    },
    "FiveG.Pfcp.spareBitsSentAsZero": {
-    "digest": "975e94fc7ab6d74847f8",
+    "digest": "fa739ef7103ab96abfa3",
     "match": true,
     "observable": true,
     "why": "The sending entity must set spare bits 4 and 5 of octet 1 to 0."
    },
    "FiveG.Pfcp.versionIsOne": {
-    "digest": "42c916707987b00aa84e",
+    "digest": "c47f172a2beaa0b7150a",
     "match": true,
     "observable": true,
     "why": "Bits 6 to 8, the version, must be 1 in every message."
@@ -105,43 +105,43 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Pfcp.sessionFirstOctet": {
-    "digest": "7d63571ad5e7a98373d4",
+    "digest": "d08e359652277915c58a",
     "match": true,
     "observable": false,
     "why": "The figure puts the Version in bits 8 to 6, FO in bit 3 and MP in bit 2 of octet 1, as demanded, but the values the sender meant apart from the octet never appear in traffic."
    },
    "FiveG.Pfcp.sessionHeaderFields": {
-    "digest": "ec9a2b8f1349dce9a0f8",
+    "digest": "082e688876ef58b3f26a",
     "match": true,
     "observable": true,
     "why": "The text and figure require the SEID in octets 5 to 12, the Sequence Number in octets 13 to 15 and one last octet 16, which gives the 16 octet header demanded, and the watch finds the header end without relying on the S flag."
    },
    "FiveG.Pfcp.sessionHeaderSFlag": {
-    "digest": "e752bb2832c85997a3c7",
+    "digest": "787aa823aff1810b9d77",
     "match": true,
     "observable": true,
     "why": "The figure fixes bit 1 of octet 1 as S=1 for session related messages, and the watch reads that bit directly."
    },
    "FiveG.Pfcp.sessionPriorityBits": {
-    "digest": "44e15dd5d830a85d5b83",
+    "digest": "befe86eec8ff4cdc6aa0",
     "match": true,
     "observable": false,
     "why": "The figure puts the Message Priority in bits 8 to 5 of octet 16, as demanded, but the priority the sender meant apart from those bits never appears in traffic."
    },
    "FiveG.Pfcp.sessionSpareIgnored": {
-    "digest": "078208b41b7dfca965de",
+    "digest": "75620238ded163d19646",
     "match": false,
     "observable": true,
     "why": "The spare bits and the receiver are right, but the rule is stronger than the clause: it demands equal reactions without requiring the same receiver state, so a receiver that ignores the spare bits still breaks it when it accepts a first deletion request and answers the second with session context not found, or (even in the watch) rejects a first request and accepts the second after its state changed."
    },
    "FiveG.Pfcp.sessionSpareSentAsZero": {
-    "digest": "1d246089434dc0e36a3f",
+    "digest": "3971953c080208add538",
     "match": true,
     "observable": true,
     "why": "The sender shall set the spare bits to zero, and the listed bits (octet 1 bits 4 and 5, octet 16 bits 1 to 4) are exactly those the figure marks Spare."
    },
    "FiveG.Pfcp.sessionTypeAndLengthOctets": {
-    "digest": "4e55ff743ad668128770",
+    "digest": "40daaa15d59f32e020fd",
     "match": true,
     "observable": true,
     "why": "The figure puts the flags in octet 1, the Message Type in octet 2 and the Message Length in octets 3 to 4 of a session related message, as demanded."
@@ -159,37 +159,37 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Pfcp.firstOctetEncoding": {
-    "digest": "33c6c1885db3420fbc7b",
+    "digest": "c8e595ef2179afb64458",
     "match": true,
     "observable": false,
     "why": "Bits 1, 2, 3 and 6-8 carry S, MP, FO and Version as the clause says, but a capture shows only the octet and not the values the sender meant, so the watch needs a note from inside the node."
    },
    "FiveG.Pfcp.headerLayout": {
-    "digest": "d074c5fe7858a8fc6367",
+    "digest": "bd318f385fd594704113",
     "match": true,
     "observable": true,
     "why": "Flags, type, length, sequence number and last octet are placed as in the figure, with n = 5 when S = 0 and n = 13 when S = 1, and the header ends at octet n+3."
    },
    "FiveG.Pfcp.headerLengthMultipleOf4": {
-    "digest": "b4959d890a57dc685ccf",
+    "digest": "f4253a3709ae1921c195",
     "match": true,
     "observable": true,
     "why": "The header length shall be a multiple of 4 octets, and the watch finds where the header ends from the information elements, so a wrong length can show."
    },
    "FiveG.Pfcp.seidAsFlagged": {
-    "digest": "3cc83e029ddcc481013e",
+    "digest": "82aefd4e5b74a5ae319a",
     "match": true,
     "observable": true,
     "why": "If S is 1 the SEID is in octets 5-12, right after the Length field, and if S is 0 it is absent, and the watch locates the SEID independently of the flag."
    },
    "FiveG.Pfcp.spareBitsIgnored": {
-    "digest": "cf12cec43f600aa37891",
+    "digest": "6c487fb85d40e2468d65",
     "match": true,
     "observable": true,
     "why": "The receiver shall ignore bits 4 and 5 of octet 1, stated as the same reaction to two messages that differ only in those bits, which the watch finds as consecutive requests with comparable responses."
    },
    "FiveG.Pfcp.spareBitsSentAsZero": {
-    "digest": "975e94fc7ab6d74847f8",
+    "digest": "fa739ef7103ab96abfa3",
     "match": true,
     "observable": true,
     "why": "The sender shall set bits 4 and 5 of octet 1 to 0, for every message, and the watch reads octet 1 of every PFCP message."
@@ -205,37 +205,37 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Pfcp.nodeHeaderFields": {
-    "digest": "95dd6b7c52edddb7ca43",
+    "digest": "72fb58a646184abe2a75",
     "match": true,
     "observable": true,
     "why": "No SEID, Sequence Number in octets 5 to 7, one spare octet at 8 and a header of 8 octets are what the text and figure require; the watch locates the header by the elements, not by the S flag, and only skips messages whose layout is ambiguous, such as a 16-octet heartbeat."
    },
    "FiveG.Pfcp.nodeHeaderFlags": {
-    "digest": "a94cf663f465e149d078",
+    "digest": "b29f771e8a5af934a4a2",
     "match": true,
     "observable": true,
     "why": "The figure fixes FO=0, MP=0 and S=0 in octet 1 of the header of every node related message, exactly as demanded."
    },
    "FiveG.Pfcp.nodeSpareIgnored": {
-    "digest": "56a5a81a49ff85ef8673",
+    "digest": "cbe1b88164e30514f4cb",
     "match": true,
     "observable": true,
     "why": "Node related messages that differ only in the spare bits of the figure must get the same reaction, which is what the receiver ignoring them means; repeated requests and their responses can show it."
    },
    "FiveG.Pfcp.nodeSpareSentAsZero": {
-    "digest": "72f29b0079f382e75acf",
+    "digest": "1584006c9d272a86759f",
     "match": true,
     "observable": true,
     "why": "The spare bits of the figure are bits 4 and 5 of octet 1 and all of octet 8, and the sender shall set them to zero."
    },
    "FiveG.Pfcp.versionNotSupportedAnyNumber": {
-    "digest": "17fe6b365dca711a2eec",
+    "digest": "b07b38fc14bc5847213b",
     "match": true,
     "observable": true,
     "why": "The clause lets the Version Not Supported Response carry any Sequence Number, and a number that differs from the received message's is exactly the use of that permission; the watch pairs such a response with the earlier message of an unsupported version."
    },
    "FiveG.Pfcp.versionNotSupportedNumberIgnored": {
-    "digest": "da2d946077c250b9b1e3",
+    "digest": "0c79ddd902763d37c3fd",
     "match": true,
     "observable": false,
     "why": "Two Version Not Supported Responses that differ only in octets 5 to 7 must get the same reaction, which is what ignoring the Sequence Number means; no message answers this response, so the reaction stays inside the receiver."
@@ -251,37 +251,37 @@
   "date": "2026-12-29",
   "rules": {
    "FiveG.Pfcp.noLookUpCause": {
-    "digest": "315e1d8af9d1dee08d34",
+    "digest": "25f4c49fbadb2607d284",
     "match": true,
     "observable": true,
     "why": "When the node uses the option of not looking up the SEID and answers a protocol error with SEID 0, the cause must not be 65 (session context not found), as the third bullet says."
    },
    "FiveG.Pfcp.protocolErrorLookUp": {
-    "digest": "3078fe72fbf4531d80b3",
+    "digest": "dcb0862124e9a0251261",
     "match": true,
     "observable": true,
     "why": "On a protocol error, outside the no-look-up option, the node should look up the peer's SEID and set the header SEID and the cause accordingly, with 0 and cause 65 when the session is unknown."
    },
    "FiveG.Pfcp.protocolErrorNoLookUp": {
-    "digest": "6e4e01e8ec2edef1aa91",
+    "digest": "e1c53f85534d0a6bf223",
     "match": true,
     "observable": true,
     "why": "As an implementation option, on a protocol error the node may skip the look-up and answer with SEID 0."
    },
    "FiveG.Pfcp.protocolErrorRejected": {
-    "digest": "783b974c1dbf5b157002",
+    "digest": "bdf36140e22e1f50f3b7",
     "match": true,
     "observable": true,
     "why": "A request with a protocol error that requires rejection must be rejected, that is, answered with a rejection cause (64 or above)."
    },
    "FiveG.Pfcp.seidZeroInEstablishment": {
-    "digest": "0c4d533652ff462475b7",
+    "digest": "b9dd6b1046e9ba6dbb51",
     "match": true,
     "observable": true,
     "why": "A Session Establishment Request on Sxa, Sxb, Sxc or N4 must carry a SEID field set to 0 when the peer's SEID is not available."
    },
    "FiveG.Pfcp.seidZeroTowardsAnotherSmf": {
-    "digest": "d2e235fbbf93277f6547",
+    "digest": "a9466ec74c23dfce60aa",
     "match": true,
     "observable": true,
     "why": "The UP function must set the SEID to 0 in a Session Report Request over N4 towards another SMF or another PFCP entity of the SMF, and the watch recognises it by the old CP F-SEID it carries."

@@ -16,9 +16,10 @@
        Also: S-NSSAI, slice                         (other names)
        Differs: FiveG.Rrc.Snssai, REASON -/         (only when the program asks)
 6. Coherence, for tools/coherence.py: which rules hold together. Its header says how.
-A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas.
+A rule is known by the digest of what a reader must see: its text and all it rests on, without comments or proofs of other lemmas, and without the names of a list of names
+that nothing else in it says (`meaning`): a word added to a vocabulary does not lapse the reviews of the rules that do not use it.
 """
-import functools, hashlib, json, os, re, subprocess, sys, tempfile
+import collections, functools, hashlib, json, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -158,6 +159,30 @@ def dossier(root, ranges):
     return "\n\n".join(out)
 
 
+ENUM = re.compile(r"^inductive (\S+)[^\n]*where\n((?:[ \t]*\|[^\n]*\n?)+)", re.M)
+CASE = re.compile(r"\|\s*([\w']+)([^|]*)")
+ALL = re.compile(r"^def (\S+)\.all : List \1 := \[([^\]]*)\]", re.M)
+PACKED = re.compile(r"^instance : Packs (\S+) := packsIn \[([^\]]*)\]", re.M)
+WORD = re.compile(r"[\w']+")
+
+
+def meaning(text):
+    """The text without the cases of an `inductive` that nothing else in it names. The list of all the cases does not count when it only serves to pack the events of a course."""
+    if "inductive" not in text: return text
+    count = collections.Counter(WORD.findall(text)); packs = "\n".join(re.findall(r"^instance : Packs .*", text, re.M)); lists = {}; gone = {}
+    for m in ALL.finditer(text):
+        name = re.compile(r"(?<![\w.])" + re.escape(m[1]) + r"\.all\b")
+        if len(name.findall(text)) == 1 + len(name.findall(packs)): lists[m[1]] = collections.Counter(WORD.findall(m[2]))
+    for m in PACKED.finditer(text): lists[m[1]] = lists.get(m[1], collections.Counter()) + collections.Counter(WORD.findall(m[2]))
+    left = lambda m: ", ".join(x.strip() for x in m[2].split(",") if x.strip().lstrip(".") not in gone.get(m[1], ()))
+    def cases(m):
+        here = collections.Counter(WORD.findall(m[2])); there = lists.get(m[1], {}); found = CASE.findall(m[2])
+        gone[m[1]] = {c for c, _ in found if count[c] == here[c] + (there[c] if c in there else 0)}
+        return m[0][:m.start(2) - m.start()] + "".join(f"  | {' '.join((c + a).split())}\n" for c, a in found if c not in gone[m[1]])
+    text = PACKED.sub(lambda m: f"instance : Packs {m[1]} := packsIn [{left(m)}]", ENUM.sub(cases, text))
+    return ALL.sub(lambda m: f"def {m[1]}.all : List {m[1]} := [{left(m)}]" if m[1] in lists else m[0], text)
+
+
 def key(s): return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
@@ -173,7 +198,7 @@ def catalogue(root, rows, clauses=None):
         for s in src:
             if clauses and (len(s.split()) != 2 or s.split()[1] not in clauses(s.split()[0])): raise Fail(f"{n}: `From: {s}` is not a clause")
         differs[n] = tags.get("Differs", ""); kind[n] = (o["type"], o["shape"])
-        out[n] = {"doc": doc, "from": src, "also": [a.strip() for a in " ".join(tags.get("Also", "").split()).split(",") if a.strip()], "type": o["type"], "file": o["module"].replace(".", "/") + ".lean", "line": o["line"], "rules": sorted(users.get(n, []))}
+        out[n] = {"doc": doc, "from": src, "also": [a.strip() for a in " ".join(tags.get("Also", "").split()).split(",") if a.strip()], "type": o["type"], "file": o["module"].replace(".", "/") + ".lean", "line": o["line"], "rules": len(users.get(n, []))}
     # functions are compared within their type (`Msg.length` and `Header.length` are two things), types everywhere
     seen = {}
     for n, e in out.items():
@@ -206,7 +231,7 @@ def evidence(root=ROOT, clauses=None, objs=None, coh=None):
         for ts, c in f["sources"]:
             if clauses and c not in clauses(ts): raise Fail(f"{f['rule']} cites {ts} {c}, which does not exist")
         own, base = (dossier(root, [r[1:] for r in f["ranges"] if r[0] == o]) for o in (True, False)); text = base + "\n\n" + own
-        out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": hashlib.sha256((frame + text).encode()).hexdigest()[:20], "proved": set(f["axioms"]) <= AXIOMS,
+        out[f["rule"]] = {"sources": f["sources"], "strength": f["strength"], "actors": f["actors"], "on": f["on"], "digest": hashlib.sha256((frame + meaning(text)).encode()).hexdigest()[:20], "proved": set(f["axioms"]) <= AXIOMS,
                           "unobservable": f["unobservable"], "watched": f["watched"], "captures": {}, "own": own, "base": [r[1:] for r in f["ranges"] if not r[0]]}
     if coh is not None: extra.append((rows, mods, caps))
     for r, v in judge(root, mods, [r for r, e in out.items() if e["watched"] and e["proved"]], caps).items(): out[r]["captures"] = v

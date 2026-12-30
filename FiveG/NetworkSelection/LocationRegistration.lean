@@ -333,14 +333,42 @@ abbrev noDetachUnlessUpdated : Rule (IdleDeed [imsiDetach]) where
   broken_ok := by decide +kernel
 def noDetachUnlessUpdated.watch : Watch noDetachUnlessUpdated where read := occasions [imsiDetach]
 
+/-- The lists of forbidden areas and PLMNs are there to stop repeated attempts: in idle mode, a phone that enters a new registration area, or the one of the stored identity, while its LAI, TAI or PLMN identity is in one of these lists makes no request indicating normal updating, unless another event of 4.5.2 asks for one. -/
+abbrev noUpdatingInForbiddenArea : Rule (IdleDeed [requestsLr normalUpdating]) where
+  sources := [⟨"23.122", "4.5.2"⟩, ⟨"23.122", "3.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is idleNow ∧ (x.is newAreaEntered ∨ x.is sameAreaEntered) ∧ x.is inForbiddenAreaOrPlmn ∧ normalUpdatingAsked x.known = false ∧ ¬ x.is unknownInRegister
+  demands x := x.done = false
+  respected := { deed := requestsLr normalUpdating, done := false, known := [newAreaEntered, idleNow, statusIsUpdated, inForbiddenAreaOrPlmn] }
+  broken := { deed := requestsLr normalUpdating, known := [newAreaEntered, idleNow, statusIsUpdated, inForbiddenAreaOrPlmn] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noUpdatingInForbiddenArea.watch : Watch noUpdatingInForbiddenArea where read := occasions [requestsLr normalUpdating]
+
+/-- Nor does a phone attached for PS services other than RLOS, or registered via NG-RAN, perform the routing area, tracking area or registration update for entering a new PLMN while the LAI, TAI or PLMN identity of the serving cell is in one of these lists, unless it has a PDN connection for emergency bearer services or a PDU session for emergency services. A PLMN that the user selected in manual mode is not held back by the lists. -/
+abbrev noUpdateInForbiddenPlmn : Rule (IdleDeed [areaUpdate, mobilityRegistration]) where
+  sources := [⟨"23.122", "4.5.2"⟩, ⟨"23.122", "3.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is newPlmnEntered ∧ x.is inForbiddenAreaOrPlmn ∧ ¬ x.is emergencyPdnConnection ∧ ¬ x.is emergencyPduSession ∧ ¬ x.is onUserSelected ∧ ¬ x.is attachedForRlos
+  demands x := x.done = false
+  respected := { deed := areaUpdate, done := false, known := [attachedForPs, inS1, inForbiddenAreaOrPlmn, newPlmnEntered] }
+  broken := { deed := areaUpdate, known := [attachedForPs, inS1, inForbiddenAreaOrPlmn, newPlmnEntered] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noUpdateInForbiddenPlmn.watch : Watch noUpdateInForbiddenPlmn where read := occasions [areaUpdate, mobilityRegistration]
+
 def lrExclusionsScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, attachedForPs), (.fact, attachWithImsiConfigured), (.cause, newPlmnEntered), (.omission, areaUpdate)] ++
   story 6 "ue 2" [(.fact, isUe), (.fact, attachDetachApplies), (.fact, activatedElsewhere), (.cause, activated), (.omission, requestsLr imsiAttach)] ++
-  story 11 "ue 3" [(.fact, isUe), (.fact, attachDetachApplies), (.cause, deactivated), (.omission, imsiDetach)]
+  story 11 "ue 3" [(.fact, isUe), (.fact, attachDetachApplies), (.cause, deactivated), (.omission, imsiDetach)] ++
+  story 15 "ue 4" [(.fact, isUe), (.fact, idleNow), (.fact, statusIsUpdated), (.fact, inForbiddenAreaOrPlmn), (.cause, newAreaEntered), (.omission, requestsLr normalUpdating)] ++
+  story 21 "ue 5" [(.fact, isUe), (.fact, attachedForPs), (.fact, inS1), (.fact, inForbiddenAreaOrPlmn), (.cause, newPlmnEntered), (.omission, areaUpdate)]
 
 def lrExclusionsSubject : Subject where
   title := "23.122: what the location registration process excludes"
-  members := [⟨noUpdateWhenAttachDue.watch⟩, ⟨noImsiAttachElsewhere.watch⟩, ⟨noDetachUnlessUpdated.watch⟩]
+  members := [⟨noUpdateWhenAttachDue.watch⟩, ⟨noImsiAttachElsewhere.watch⟩, ⟨noDetachUnlessUpdated.watch⟩, ⟨noUpdatingInForbiddenArea.watch⟩, ⟨noUpdateInForbiddenPlmn.watch⟩]
   scenario := lrExclusionsScenario
   together := Or.inr (by decide +kernel)
 

@@ -206,6 +206,19 @@ abbrev relaysActAsScpAndNextScp : Rule (Decided .routesAsBetweenScps) where
   broken_ok := by decide +kernel
 def relaysActAsScpAndNextScp.watch : Watch relaysActAsScpAndNextScp where read := decided .routesAsBetweenScps
 
+/-- If the source PLMN has already chosen the target NF instance, its SCP sends the request on to its SEPP following the routing across PLMNs of 6.1.4.3. -/
+abbrev selectedTargetGoesAsAcrossPlmns : Rule (Decided .routesAsAcrossPlmns) where
+  sources := [⟨"29.500", "6.10.12.3.2"⟩]
+  strength := .must
+  actors := ["SCP"]
+  applies x := x.kind = .scp ∧ x.is .betweenPlmns = true ∧ x.isNot .inTargetPlmn = true ∧ x.is .targetSelected = true
+  demands x := x.done = true
+  respected := { kind := .scp, circumstances := [(.betweenPlmns, true), (.inTargetPlmn, false), (.targetSelected, true)], done := true }
+  broken := { kind := .scp, circumstances := [(.betweenPlmns, true), (.inTargetPlmn, false), (.targetSelected, true)], done := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def selectedTargetGoesAsAcrossPlmns.watch : Watch selectedTargetGoesAsAcrossPlmns where read := decided .routesAsAcrossPlmns
+
 /-- If the source PLMN has selected no target NF instance, its SCP determines the SEPP with the PLMN ID or SNPN ID in 3gpp-Sbi-Discovery-target-plmn-list or 3gpp-Sbi-Discovery-target-snpn. -/
 abbrev seppFitsTheTargetNetwork : Rule (Decided .choosesSeppByTargetNetwork) where
   sources := [⟨"29.500", "6.10.12.3.2"⟩]

@@ -132,6 +132,12 @@ class Evidence(unittest.TestCase):
         self.assertEqual({f: x[1] for f, x in seen.items() if x[1]}, {})
         self.assertIn(7, g["FiveG.Trial.neverSession"]["captures"]["open5gs_session.tsv"][1])
         self.assertNotIn("COMMENT", g[R]["own"] + verify.strip(GOOD))
+    def test_unused_names_do_not_count(self):
+        text = """inductive Act where\n  | sends (n : Nat)\n  | waits | %s\nderiving DecidableEq\n\ndef Act.all : List Act := [.sends 1, .waits, .%s]\ninstance : Packs Act := packsIn Act.all .waits\n\ndef r := x = .waits%s"""
+        m = verify.meaning; self.assertEqual(m(text % ("a", "a", "")), m(text % ("b", "b", ""))); self.assertIn("waits", m(text % ("a", "a", "")))
+        self.assertEqual(*(m(re.sub(r"def Act.all.*\n", "", text % (a, a, "")).replace("Act.all", f"[.waits, .{a}]")) for a in "ab"))
+        self.assertNotEqual(m(text % ("a", "a", " || x = .a")), m(text % ("b", "b", " || x = .b"))); self.assertNotEqual(m(text % ("a", "a", " || x ∈ Act.all")), m(text % ("b", "b", " || x ∈ Act.all")))
+
     def test_digest_follows_meaning(self):
         g = self.ok("good")[R]["digest"]; self.assertEqual(self.ok("comment changed")[R]["digest"], g); self.assertNotEqual(self.ok("definition changed")[R]["digest"], g)
         self.assertNotEqual(self.ok("instance changes the meaning")[R]["digest"], g)

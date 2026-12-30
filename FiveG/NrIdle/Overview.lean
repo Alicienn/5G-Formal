@@ -163,6 +163,19 @@ abbrev nasMayAskForCags : Rule (IdleDeed [triggersCagSearch]) where
   broken_ok := by decide +kernel
 def nasMayAskForCags.watch : Watch nasMayAskForCags where read := occasions [triggersCagSearch]
 
+/-- The search for CAGs serves a phone that selects PLMNs: NAS does not trigger it for a UE that operates in SNPN access mode. -/
+abbrev cagSearchOutsideSnpnMode : Rule (IdleDeed [triggersCagSearch]) where
+  sources := [⟨"38.304", "4.1"⟩, ⟨"38.304", "4.2"⟩]
+  strength := .must
+  actors := ["NAS"]
+  applies x := x.done = true
+  demands x := ¬ x.is snpnMode
+  respected := { deed := triggersCagSearch }
+  broken := { deed := triggersCagSearch, known := [snpnMode] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def cagSearchOutsideSnpnMode.watch : Watch cagSearchOutsideSnpnMode where read := occasions [triggersCagSearch]
+
 /-- NAS may provide the network slices and the NSAG information to be considered during cell reselection. -/
 abbrev nasMayGiveSlices : Rule (IdleDeed [providesSlices]) where
   sources := [⟨"38.304", "4.1"⟩]
@@ -484,7 +497,7 @@ def overviewSubject : Subject where
   title := "38.304: networks, registration and what goes on beside the choice of a cell"
   members := [⟨networkSelectedAtSwitchOn.watch⟩, ⟨newNetworkOrRatMeansIdle.watch⟩, ⟨equivalentsProvided.watch⟩, ⟨ratsMayBeSet.watch⟩,
     ⟨registersInChosenCell.watch⟩, ⟨registersOutsideAreas.watch⟩, ⟨noRegistrationWithoutNeed.watch⟩, ⟨selectedBecomesRegistered.watch⟩,
-    ⟨rnaUpdateWhenDue.watch⟩, ⟨rnaUpdateOnlyInactive.watch⟩, ⟨searchesHigherPriorityNetworks.watch⟩, ⟨nasMayAskForCags.watch⟩,
+    ⟨rnaUpdateWhenDue.watch⟩, ⟨rnaUpdateOnlyInactive.watch⟩, ⟨searchesHigherPriorityNetworks.watch⟩, ⟨nasMayAskForCags.watch⟩, ⟨cagSearchOutsideSnpnMode.watch⟩,
     ⟨nasMayGiveSlices.watch⟩, ⟨afterLossOfCoverage.watch⟩, ⟨automaticOrManual.watch⟩, ⟨reportsAreaInformation.watch⟩,
     ⟨sidelinkInAndOutOfCoverage.watch⟩, ⟨relayDiscoveryAllowed.watch⟩, ⟨relayDiscoversInCoverage.watch⟩, ⟨remoteUeMayUseItsRelay.watch⟩, ⟨sidelinkInLimitedService.watch⟩,
     ⟨micoMayStopAs.watch⟩, ⟨micoKeeps.watch⟩, ⟨micoMaySkipTasks.watch⟩, ⟨micoMayActAtOnce.watch⟩,

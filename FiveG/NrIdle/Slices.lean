@@ -123,6 +123,27 @@ abbrev excludesOnlyForAReason : Rule CandidatesExcluded where
   broken_ok := by decide +kernel
 def excludesOnlyForAReason.watch : Watch excludesOnlyForAReason where read := candidatesExcluded
 
+/-- An exclusion of candidates for one of the reasons of 5.2.4.4, and whether its cell is the highest ranked or best cell (`best`), as `bestCellIs` says.
+From: 38.304 5.2.4.4 -/
+structure ExclusionGround where
+  exclusion : Exclusion
+  best : Bool
+deriving DecidableEq
+
+/-- These exclusions come from the highest ranked or best cell being unsuitable: the UE does not exclude a cell, or the cells that go with it, because some other cell is unsuitable. -/
+abbrev excludesAroundBestCell : Rule ExclusionGround where
+  sources := [⟨"38.304", "5.2.4.4"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := 0 < x.exclusion.seconds
+  demands x := x.best = true
+  respected := { exclusion := ⟨1, notEquivalentPlmn, sameFrequency, 300⟩, best := true }
+  broken := { exclusion := ⟨2, notEquivalentPlmn, sameFrequency, 300⟩, best := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def excludesAroundBestCell.watch : Watch excludesAroundBestCell where
+  read := observe fun s => if s.deed? "excludes from the candidates" then let e : Exclusion := Gtpu.unpack s.act.about; [⟨e, s.before.is (bestCellIs e.cell)⟩] else []
+
 /-- With shared spectrum channel access, the UE takes a frequency as the lowest priority for these seconds on account of its unsuitable cells. `known`: the facts that hold.
 From: 38.304 5.2.4.4 -/
 structure SharedFrequencyLowered where
@@ -185,13 +206,14 @@ def slicesScenario : List Event :=
   story 1 "ue" [(.fact, isUe), (.fact, cellIs { id := 1, frequency := 10 }), (.fact, cellIs { id := 2, frequency := 20, shared := true }),
     (.deed, takesSupport { groups, group := 1, frequency := first, taken := true }), (.deed, takesSupport { groups, group := 1, frequency := first, cell := some 7, taken := true }), (.omission, takesSupport { groups, group := 1, frequency := first, cell := some 8, taken := false }),
     (.deed, ordersFrequencies { groups, first, second := ⟨20, [{ group := 2, tac := [0, 0, 1], priority := some 7 }], 70⟩ }),
-    (.deed, excludes ⟨1, forbiddenArea, thisCell, 300⟩), (.deed, excludes ⟨1, forbiddenArea, sameFrequency, 300⟩), (.deed, excludes ⟨2, notOwnSnpn, thisCell, 200⟩), (.deed, excludes ⟨2, notOwnSnpn, sameFrequency, 0⟩),
+    (.fact, bestCellIs 1), (.deed, excludes ⟨1, forbiddenArea, thisCell, 300⟩), (.deed, excludes ⟨1, forbiddenArea, sameFrequency, 300⟩),
+    (.noFact, bestCellIs 1), (.fact, bestCellIs 2), (.deed, excludes ⟨2, notOwnSnpn, thisCell, 200⟩), (.deed, excludes ⟨2, notOwnSnpn, sameFrequency, 0⟩),
     (.deed, lastsFor withoutMobileIab 200), (.deed, lastsFor rederivedPriority 300),
     (.fact, sharedSpectrum), (.fact, bestNotCandidate), (.fact, secondAlsoUnsuitable), (.deed, lastsFor sharedFrequencyLowest 300)]
 
 def slicesSubject : Subject where
   title := "38.304: slice-based reselection and cells excluded for a time"
-  members := [⟨supportOfSlices.watch⟩, ⟨orderOfFrequencies.watch⟩, ⟨excludesUnsuitableCells.watch⟩, ⟨considersOthersInSharedSpectrum.watch⟩, ⟨excludesOnlyForAReason.watch⟩, ⟨lowersOnlyIfSecondUnsuitable.watch⟩, ⟨atMost300Seconds.watch⟩, ⟨mayExcludeOrdinaryCell.watch⟩]
+  members := [⟨supportOfSlices.watch⟩, ⟨orderOfFrequencies.watch⟩, ⟨excludesUnsuitableCells.watch⟩, ⟨considersOthersInSharedSpectrum.watch⟩, ⟨excludesOnlyForAReason.watch⟩, ⟨excludesAroundBestCell.watch⟩, ⟨lowersOnlyIfSecondUnsuitable.watch⟩, ⟨atMost300Seconds.watch⟩, ⟨mayExcludeOrdinaryCell.watch⟩]
   scenario := slicesScenario
   together := Or.inr (by decide +kernel)
 

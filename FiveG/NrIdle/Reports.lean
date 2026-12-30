@@ -102,9 +102,12 @@ abbrev foundNetworksReported : Rule FoundNetwork where
   broken_ok := by decide +kernel
 def foundNetworksReported.watch : Watch foundNetworksReported where read := foundNetworks
 
-def searchEnds (es : List Event) : List (Nat × SearchEnd) := observe (fun s => if s.deed? "ends a search" then [Gtpu.unpack s.act.about] else []) es
+/-- The ends of searches. A search counts as stopped only if NAS asked for it: the request is the last cause before the end. -/
+def searchEnds (es : List Event) : List (Nat × SearchEnd) := observe (fun s => if s.deed? "ends a search" then
+  let x : SearchEnd := Gtpu.unpack s.act.about
+  [{ x with stopped := x.stopped && s.before.causes.contains stopRequested }] else []) es
 
-/-- To find available PLMNs, CAGs or SNPNs, and in an initial cell selection until it finds a suitable cell, the UE scans all RF channels in the NR bands according to its capabilities. NAS may stop a search for networks, and stored information may shorten it. -/
+/-- To find available PLMNs, CAGs or SNPNs, and in an initial cell selection until it finds a suitable cell, the UE scans all RF channels in the NR bands according to its capabilities. Only a request of NAS to stop a search for networks, or stored information that shortens it, lets it leave channels out. -/
 abbrev scansAllChannels : Rule SearchEnd where
   sources := [⟨"38.304", "5.1.1.2"⟩, ⟨"38.304", "5.1.2.2"⟩, ⟨"38.304", "5.2.3.1"⟩]
   strength := .must

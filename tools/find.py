@@ -122,7 +122,7 @@ def mentions(q, keys, names):
     return [r for r, in q.execute("select rowid from txt where txt match ? order by rank limit 200000", (" OR ".join(f'"{p}"' for p in sorted(ph)),))] if ph else []
 
 
-def lean_line(o, e): return f"  {o}  {e['doc']}  ({e['file']}:{e['line']}; from {', '.join(e['from']) or 'nothing'}; {len(e['rules'])} rules rest on it)"
+def lean_line(o, e): return f"  {o}  {e['doc']}  ({e['file']}:{e['line']}; from {', '.join(e['from']) or 'nothing'}; {e['rules']} rules rest on it)"
 
 
 def cut(xs, n, all_): return xs if all_ else xs[:n]

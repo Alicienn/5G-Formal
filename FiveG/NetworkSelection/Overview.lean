@@ -242,18 +242,18 @@ abbrev procedureOfRegistration : Rule (IdleDeed [locationUpdating, routingAreaUp
   broken_ok := by decide +kernel
 def procedureOfRegistration.watch : Watch procedureOfRegistration where read := occasions [locationUpdating, routingAreaUpdate, trackingAreaUpdate, mobilityRegistration]
 
-/-- In a shared network, the registered PLMN is the one of the PLMN identity of the core network operator that has accepted the location registration. -/
-abbrev registeredPlmnIsOperator : Rule (IdleDeed [takesAcceptingOperator]) where
+/-- In a shared network, the registered PLMN is the one of the PLMN identity of the core network operator that has accepted the location registration; in SNPN access operation mode, the registered SNPN is the one of the SNPN identity of this operator. -/
+abbrev registeredPlmnIsOperator : Rule (IdleDeed [takesAcceptingOperator, takesAcceptingSnpnOperator]) where
   sources := [⟨"23.122", "1.2"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is lrAccepted ∧ x.is inSharedNetwork
+  applies x := x.is lrAccepted ∧ x.is inSharedNetwork ∧ ((x.deed = takesAcceptingOperator ∧ ¬ x.is snpnMode) ∨ (x.deed = takesAcceptingSnpnOperator ∧ x.is snpnMode))
   demands x := x.done = true
   respected := { deed := takesAcceptingOperator, known := [lrAccepted, inSharedNetwork] }
-  broken := { deed := takesAcceptingOperator, done := false, known := [lrAccepted, inSharedNetwork] }
+  broken := { deed := takesAcceptingSnpnOperator, done := false, known := [lrAccepted, inSharedNetwork, snpnMode] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def registeredPlmnIsOperator.watch : Watch registeredPlmnIsOperator where read := occasions [takesAcceptingOperator]
+def registeredPlmnIsOperator.watch : Watch registeredPlmnIsOperator where read := occasions [takesAcceptingOperator, takesAcceptingSnpnOperator]
 
 /-- In a shared network, a cell belongs to all PLMNs given in its system information; an E-UTRA cell connected to 5GCN or an NR cell, to all PLMNs and all SNPNs given there. -/
 abbrev cellBelongsToAll : Rule (IdleDeed [takesCellAsOfPlmn, takesCellAsOfSnpn]) where
@@ -302,6 +302,7 @@ def overviewSecondScenario : List Event :=
   story 14 "ue 5" [(.fact, isUe), (.fact, onSuitableCell), (.cause, lrAccepted), (.deed, takesItselfAsRegistered)] ++
   story 18 "ue 6" [(.fact, isUe), (.fact, attachedNonGprsOnly), (.deed, locationUpdating)] ++
   story 21 "ue 7" [(.fact, isUe), (.fact, inSharedNetwork), (.cause, lrAccepted), (.deed, takesAcceptingOperator)] ++
+  story 9100 "ue 70" [(.fact, isUe), (.fact, snpnMode), (.fact, inSharedNetwork), (.cause, lrAccepted), (.deed, takesAcceptingSnpnOperator)] ++
   story 25 "ue 8" [(.fact, isUe), (.fact, inSharedNetwork), (.fact, networkInSystemInformation), (.deed, takesCellAsOfPlmn)] ++
   story 29 "ue 9" [(.fact, isUe), (.fact, eCallOnly), (.fact, advertisesECall), (.deed, takenSuitable)] ++
   story 33 "ue 10" [(.fact, isUe), (.fact, seeksEcGsmIot), (.fact, foundEcGsmIot), (.deed, takesAsHighQuality)]

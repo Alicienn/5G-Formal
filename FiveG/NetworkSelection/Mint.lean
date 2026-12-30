@@ -168,6 +168,19 @@ abbrev waitTimerStarted : Rule (IdleDeed [starts roamingWaitTimer, starts return
   broken_ok := by decide +kernel
 def waitTimerStarted.watch : Watch waitTimerStarted where read := occasions [starts roamingWaitTimer, starts returnWaitTimer]
 
+/-- The access identities that set a phone apart keep it from waiting: in 5GS, a phone configured with access identity 1, 2, 12, 13 or 14 valid in the PLMN that it selects for disaster roaming does not start the timer of the disaster roaming wait range; one configured with access identity 1, 2 or 11 to 15 valid in the PLMN that it selects again after the disaster condition, or after disaster roaming in EPS one allowed to access the network with access class 11 to 15, does not start the timer of the disaster return wait range. -/
+abbrev noWaitWithValidIdentity : Rule (IdleDeed [starts roamingWaitTimer, starts returnWaitTimer]) where
+  sources := [⟨"23.122", "3.10.2"⟩, ⟨"23.122", "3.10.3"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := (x.deed = starts roamingWaitTimer ∧ ¬ x.is inEpsDisaster ∧ x.is identityForRoaming) ∨ (x.deed = starts returnWaitTimer ∧ ((¬ x.is inEpsDisaster ∧ x.is identityForReturn) ∨ (x.is inEpsDisaster ∧ x.is allowedClass11To15)))
+  demands x := x.done = false
+  respected := { deed := starts roamingWaitTimer, done := false, known := [disasterPlmnSelected, roamingRangeStored, identityForRoaming] }
+  broken := { deed := starts roamingWaitTimer, known := [disasterPlmnSelected, roamingRangeStored, identityForRoaming] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noWaitWithValidIdentity.watch : Watch noWaitWithValidIdentity where read := occasions [starts roamingWaitTimer, starts returnWaitTimer]
+
 /-- The timer is set to a random number within the wait range, between its minimum and its maximum wait time. -/
 abbrev waitWithinRange : Rule WaitDraw where
   sources := [⟨"23.122", "3.10.2"⟩, ⟨"23.122", "3.10.3"⟩]
@@ -233,6 +246,19 @@ abbrev registersAfterEmergency : Rule (IdleDeed [waitedRegistration]) where
   broken_ok := by decide +kernel
 def registersAfterEmergency.watch : Watch registersAfterEmergency where read := occasions [waitedRegistration]
 
+/-- The registration or attach that waits for the release of the emergency session or connection does not come before it: a phone whose timer expired during one does not initiate it while the session or connection is still there. -/
+abbrev waitsForRelease : Rule (IdleDeed [waitedRegistration]) where
+  sources := [⟨"23.122", "3.10.2"⟩, ⟨"23.122", "3.10.3"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.done = true ∧ x.is waitExpiredInEmergency
+  demands x := x.is emergencySessionReleased ∨ x.is emergencyPdnReleased ∨ ¬ x.is emergencyConnectionThere
+  respected := { deed := waitedRegistration, known := [waitExpires, waitExpiredInEmergency, stillOnSelected] }
+  broken := { deed := waitedRegistration, known := [waitExpiredInEmergency, emergencyConnectionThere, stillOnSelected] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def waitsForRelease.watch : Watch waitsForRelease where read := occasions [waitedRegistration]
+
 /-- What shows the end of the disaster condition. Common to 5GS and EPS: a registration over non-3GPP access, a PDN connection via an ePDG, a registration for normal services on an allowable PLMN, a cell of the selected PLMN without any sign of disaster roaming for a phone that is not registered for it, cause #11 or #13 for one that is. In 5GS, the change to a registration for normal services in an allowable PLMN; in EPS, a PLMN with service in 5GS found by a scan, or a change to N1 mode. -/
 def disasterEnded (known : List Act) : Bool :=
   let has := known.contains
@@ -261,12 +287,13 @@ def disasterWaitScenario : List Event :=
   story 13 "ue 4" [(.fact, isUe), (.fact, stillOnSelected), (.cause, waitExpires), (.deed, waitedRegistration)] ++
   story 17 "ue 5" [(.fact, isUe), (.fact, waitExpiredInEmergency), (.fact, stillOnSelected), (.fact, emergencySessionReleased), (.deed, waitedRegistration)] ++
   story 22 "ue 6" [(.fact, isUe), (.cause, registeredElsewhereNon3gpp), (.deed, determinesDisasterEnd)] ++
-  story 25 "ue 7" [(.deed, drawsWait { minimum := 10, maximum := 60, drawn := 30 })]
+  story 25 "ue 7" [(.deed, drawsWait { minimum := 10, maximum := 60, drawn := 30 })] ++
+  story 9200 "ue 8" [(.fact, isUe), (.fact, roamingRangeStored), (.fact, identityForRoaming), (.cause, disasterPlmnSelected), (.omission, starts roamingWaitTimer)]
 
 def disasterWaitSubject : Subject where
   title := "23.122: the wait timers and the end of a disaster condition"
-  members := [⟨waitWithinRange.watch⟩, ⟨waitTimerStarted.watch⟩, ⟨noRegistrationDuringWait.watch⟩, ⟨waitGoesOnInEmergency.watch⟩,
-    ⟨registersAfterWait.watch⟩, ⟨registersAfterEmergency.watch⟩, ⟨disasterEndDetermined.watch⟩]
+  members := [⟨waitWithinRange.watch⟩, ⟨waitTimerStarted.watch⟩, ⟨noWaitWithValidIdentity.watch⟩, ⟨noRegistrationDuringWait.watch⟩, ⟨waitGoesOnInEmergency.watch⟩,
+    ⟨registersAfterWait.watch⟩, ⟨registersAfterEmergency.watch⟩, ⟨waitsForRelease.watch⟩, ⟨disasterEndDetermined.watch⟩]
   scenario := disasterWaitScenario
   together := Or.inr (by decide +kernel)
 

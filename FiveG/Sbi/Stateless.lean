@@ -381,10 +381,10 @@ abbrev newConsumerGivesItsUri : Rule (Decided .givesNewCallbackUri) where
   broken_ok := by decide +kernel
 def newConsumerGivesItsUri.watch : Watch newConsumerGivesItsUri where read := decided .givesNewCallbackUri
 
-/-- For an explicit subscription, the new consumer gives its new URI by updating the subscription or creating a new one, depending on the API. -/
+/-- For an explicit subscription, a new consumer that cannot take notifications sent to a rewritten URI is advised to give its new URI by updating the subscription or creating a new one, depending on the API. A recommendation, as the update itself is. -/
 abbrev explicitSubscriptionIsUpdated : Rule (Decided .updatesOrReplacesSubscription) where
   sources := [⟨"29.500", "6.5.3.2"⟩]
-  strength := .must
+  strength := .should
   actors := ["NF service consumer"]
   applies x := x.is .tookContextsOver = true ∧ x.isNot .handlesRewrittenUri = true ∧ x.is .explicitSubscription = true
   demands x := x.done = true
@@ -394,10 +394,10 @@ abbrev explicitSubscriptionIsUpdated : Rule (Decided .updatesOrReplacesSubscript
   broken_ok := by decide +kernel
 def explicitSubscriptionIsUpdated.watch : Watch explicitSubscriptionIsUpdated where read := decided .updatesOrReplacesSubscription
 
-/-- For an implicit subscription, the new consumer gives its new URI in a service update request. -/
+/-- For an implicit subscription, a new consumer that cannot take notifications sent to a rewritten URI is advised to give its new URI in a service update request. A recommendation, as the update itself is. -/
 abbrev implicitSubscriptionIsUpdated : Rule (Decided .updatesByServiceRequest) where
   sources := [⟨"29.500", "6.5.3.2"⟩]
-  strength := .must
+  strength := .should
   actors := ["NF service consumer"]
   applies x := x.is .tookContextsOver = true ∧ x.isNot .handlesRewrittenUri = true ∧ x.isNot .explicitSubscription = true
   demands x := x.done = true

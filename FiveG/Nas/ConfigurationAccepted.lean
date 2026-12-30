@@ -130,7 +130,7 @@ def receivedIsStored : List StepCase :=
 
 /-- The UE stores what the message gives: the NSSAIs and the information about S-NSSAIs as 4.6.2.2 says, operator-defined access category definitions for the RPLMN, the "CAG information list" and the UE radio capability ID as annex C says, the T3447 value if it indicated support for service gap control, the disaster wait ranges if it supports MINT or MINT-EPS, the access technology utilization control information with the current PLMN if it supports it. -/
 abbrev storesReceived : Rule (Step (gets configurationCommandName)) where
-  sources := [⟨"24.501", "5.4.4.3"⟩]
+  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "4.5.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase receivedIsStored
@@ -162,7 +162,7 @@ def receivedDeletes : List StepCase :=
 
 /-- The UE deletes: the stored SUCI, with a new 5G-GUTI; the NSSRG, location validity, time validity information and the on-demand NSSAI, with a new configured NSSAI that comes without them; the slicing information of the other PLMNs and SNPNs, and the forbidden tracking areas added for rejected S-NSSAIs, when the network slicing subscription changed; the operator-defined access category definitions for the RPLMN when the IE is there, with definitions or not; the network-assigned UE radio capability IDs when asked; the former list of PLMNs for disaster condition and wait ranges, if it supports MINT or MINT-EPS; the access technology utilization control or LP-WUSPS assistance information when the IE has length zero. -/
 abbrev deletesOutdated : Rule (Step (gets configurationCommandName)) where
-  sources := [⟨"24.501", "5.4.4.3"⟩]
+  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "4.5.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase receivedDeletes
@@ -180,7 +180,7 @@ def absentKeeps : List StepCase :=
 
 /-- Without the IE, the UE does not delete the operator-defined access category definitions, and maintains the access technology utilization control information. -/
 abbrev keepsWithoutIe : Rule (Step (gets configurationCommandName)) where
-  sources := [⟨"24.501", "5.4.4.3"⟩]
+  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "4.5.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase absentKeeps

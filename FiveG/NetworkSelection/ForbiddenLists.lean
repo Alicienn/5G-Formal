@@ -215,6 +215,19 @@ abbrev mayUseExtension : Rule (IdleDeed [addsTo forbiddenExtension]) where
   broken_ok := by decide +kernel
 def mayUseExtension.watch : Watch mayUseExtension where read := occasions [addsTo forbiddenExtension]
 
+/-- The extension holds only what the permission lets in: the phone stores a PLMN there only if it is a VPLMN that has just answered with one of these causes, while the phone is not configured to use T3245, the answer is not integrity protected, and the PLMN-specific attempt counter that it maintains for this VPLMN is below the maximum. -/
+abbrev extensionOnlyThen : Rule (IdleDeed [addsTo forbiddenExtension]) where
+  sources := [⟨"23.122", "3.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.done = true
+  demands x := forbidding x.known = true ∧ ¬ x.is aboutHome ∧ ¬ x.is usesT3245 ∧ ¬ x.is integrityProtected ∧ x.is maintainsCounters ∧ ¬ x.is counterAtMaximum
+  respected := { deed := addsTo forbiddenExtension, known := [isRejected plmnNotAllowed, maintainsCounters] }
+  broken := { deed := addsTo forbiddenExtension, known := [isRejected plmnNotAllowed, maintainsCounters, integrityProtected] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def extensionOnlyThen.watch : Watch extensionOnlyThen where read := occasions [addsTo forbiddenExtension]
+
 /-- A PLMN is removed from the "forbidden PLMNs" after a successful location registration, not for disaster roaming services, that follows a subsequent manual selection of it; when T3245 expires, if the phone is configured to use it; when T3247 expires, if it is not and maintains no PLMN-specific attempt counters. If it maintains them and the counter of this PLMN is greater than zero and less than the maximum, the expiry of T3247 removes the PLMN from the list stored in memory. -/
 abbrev forbiddenPlmnRemoved : Rule (IdleDeed [removesFrom forbiddenPlmns, removesFrom forbiddenExtension]) where
   sources := [⟨"23.122", "3.1"⟩]
@@ -321,7 +334,7 @@ def forbiddenListsThirdScenario : List Event :=
 
 def forbiddenListsThirdSubject : Subject where
   title := "23.122: forbidden PLMNs"
-  members := [⟨forbiddenPlmnListed.watch⟩, ⟨homeIsNeverForbidden.watch⟩, ⟨gprsForbiddenListed.watch⟩, ⟨mayUseExtension.watch⟩,
+  members := [⟨forbiddenPlmnListed.watch⟩, ⟨homeIsNeverForbidden.watch⟩, ⟨gprsForbiddenListed.watch⟩, ⟨mayUseExtension.watch⟩, ⟨extensionOnlyThen.watch⟩,
     ⟨forbiddenPlmnRemoved.watch⟩, ⟨gprsForbiddenRemoved.watch⟩, ⟨emergencyPassesOver.watch⟩, ⟨emergencyRemovesNothing.watch⟩,
     ⟨escapePlmn.watch⟩, ⟨s101ListKept.watch⟩, ⟨ganMayReselect.watch⟩]
   scenario := forbiddenListsThirdScenario

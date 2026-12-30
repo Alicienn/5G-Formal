@@ -69,7 +69,7 @@ Also: S-NSSAI, slice -/
 - When a new type looks like an existing one, the program names it without refusing.
 - What a thing means and how a message carries it are two objects. A type that is always well formed, such as `Fin 256`, cannot carry a rule about format: the situation that breaks the rule could not be written. For such a rule, define what is on the wire, before any check, and a function from it to the meaning.
 - Reuse is not an obligation. If the object that exists does not say what your clause says, write another one and state the difference.
-- Changing an object makes the reviews of all the rules that rest on it lapse. `find.py` says how many. Prefer adding.
+- Changing an object makes the reviews of all the rules that rest on it lapse. `find.py` says how many. Prefer adding: a case added to a list of names lapses only the rules that use it.
 
 ## Formalize a clause
 

@@ -71,12 +71,12 @@ def nbIotMayBeListed.watch : Watch nbIotMayBeListed where read := occasions capa
 /-- The timers that the text starts only when they do not run yet: TD has no such condition. -/
 def CapabilityList.startsOnlyIdle (r : CapabilityList) : Bool := r.timer != timerTd
 
-/-- TE, TS and TL, which the phone must start on a new entry if they do not run yet, are not started again by a new entry while they run. For the other timers the condition is a recommendation (TF, TG, TW, TJ, TK) or part of a permission (TH), and TD has none. -/
+/-- TE, TS and TL, which the phone must start on a new entry if they do not run yet, are not started again by a new entry while they run. Nor is TH: the phone is only allowed to start it when it does not run, and nothing else starts it. For TF, TG, TW, TJ and TK the condition is a recommendation, and TD has none. -/
 abbrev timerNotRestarted : Rule (IdleDeed capabilityDeeds) where
   sources := [⟨"23.122", "3.1"⟩]
   strength := .must
   actors := ["MS", "UE"]
-  applies x := x.is timerAlreadyRuns ∧ capabilityLists.any (fun r => r.shall && x.deed == starts r.timer && x.is r.disabled) = true
+  applies x := x.is timerAlreadyRuns ∧ capabilityLists.any (fun r => (r.shall || r.may) && x.deed == starts r.timer && x.is r.disabled) = true
   demands x := x.done = false
   respected := { deed := starts timerTe, done := false, known := [eutraDisabledNotAllowed, disablingEutra, timerAlreadyRuns] }
   broken := { deed := starts timerTe, known := [eutraDisabledNotAllowed, disablingEutra, timerAlreadyRuns] }
@@ -84,7 +84,7 @@ abbrev timerNotRestarted : Rule (IdleDeed capabilityDeeds) where
   broken_ok := by decide +kernel
 def timerNotRestarted.watch : Watch timerNotRestarted where read := occasions capabilityDeeds
 
-/-- TF, TG and TW for PLMNs, TJ and TK for SNPNs, which the phone should start on a new entry if they do not run yet, should not be started again by a new entry while they run. TH, whose start is only allowed, and TD, which has no such condition, are left out. -/
+/-- TF, TG and TW for PLMNs, TJ and TK for SNPNs, which the phone should start on a new entry if they do not run yet, should not be started again by a new entry while they run. TH, whose start is only allowed, is in `timerNotRestarted`; TD, which has no such condition, is left out. -/
 abbrev timerShouldNotBeRestarted : Rule (IdleDeed capabilityDeeds) where
   sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .should

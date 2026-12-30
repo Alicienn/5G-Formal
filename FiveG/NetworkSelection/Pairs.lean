@@ -192,13 +192,13 @@ theorem entryHoldsNothingElse_never_entryHoldsWhatItMust : Apart entryHoldsNothi
   · rw [k] at e; exact absurd e.2 (by decide +kernel)
   · exact n e.1⟩
 
-/-- A timer of a list where the text says shall is never one of a list where it says should. -/
+/-- A timer of a list where the text says shall or may is never one of a list where it says should. -/
 theorem timerNotRestarted_never_timerShouldNotBeRestarted : Apart timerNotRestarted timerShouldNotBeRestarted := ⟨fun x h k => by
   have h2 := h.2; have k2 := k.2
   simp only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at h2 k2
   obtain ⟨a, ha, ⟨sa, ea⟩, _⟩ := h2
   obtain ⟨b, hb, ⟨⟨sb, _⟩, eb⟩, _⟩ := k2
-  have all : ∀ a ∈ capabilityLists, ∀ b ∈ capabilityLists, a.shall = true → b.should = true → starts a.timer ≠ starts b.timer := by decide +kernel
+  have all : ∀ a ∈ capabilityLists, ∀ b ∈ capabilityLists, (a.shall || a.may) = true → b.should = true → starts a.timer ≠ starts b.timer := by decide +kernel
   exact all a ha b hb sa sb (ea.symm.trans eb)⟩
 theorem localizedTriedAgain_never_noLocalizedReattemptInEmergency : Apart localizedTriedAgain noLocalizedReattemptInEmergency := ⟨fun _ h k => k.elim h.2.2.2.2.1 h.2.2.2.2.2⟩
 theorem localizedSelection_never_noLocalizedSelectionBeforeRelease : Apart localizedSelection noLocalizedSelectionBeforeRelease :=
@@ -215,5 +215,27 @@ theorem periodicNotRestarted_never_periodicTimerStarts : Apart periodicNotRestar
   · exact absurd (b.symm.trans e) (by decide)
   · exact absurd (c.symm.trans i) (by decide)
   · exact absurd (d.symm.trans s) (by decide)⟩
+
+/-- A selection that waits for the release of the emergency session is never one that is due because no such session is there, or because it is released. -/
+theorem cagSelectionAfterRelease_never_selectionWhenCagAuthorized : Apart cagSelectionAfterRelease selectionWhenCagAuthorized :=
+  ⟨fun _ h k => k.2.2.elim (fun a => a.2 h.2.2.2.1) (fun b => h.2.2.2.2 b.1)⟩
+/-- A new wait timer runs while an emergency registration goes on, after the emergency session that held back the earlier one was released. -/
+def noRegistrationDuringWait_with_waitsForRelease : Agree noRegistrationDuringWait waitsForRelease :=
+  ⟨{ deed := waitedRegistration, known := [roamingWaitRuns, emergencyInitialRegistration, waitExpiredInEmergency, emergencySessionReleased] }, by decide +kernel⟩
+/-- The update at a change of PLMN is due only outside the forbidden lists, or with an emergency connection or session. -/
+theorem noUpdateInForbiddenPlmn_never_updateOnNewPlmn : Apart noUpdateInForbiddenPlmn updateOnNewPlmn := ⟨fun x h k => by
+  obtain ⟨_, f, p, q, _⟩ := h
+  have a := k.2.2
+  simp [IdleDeed.is] at f p q
+  simp [updateOnNewPlmnAsked] at a
+  exact a.1.1.1.2.elim (fun r => r.elim (fun s => s f) p) q⟩
+/-- The exclusion holds only where no event asks for normal updating. -/
+theorem noUpdatingInForbiddenArea_never_normalUpdatingRequested : Apart noUpdatingInForbiddenArea normalUpdatingRequested :=
+  ⟨fun _ h k => k.elim (fun a => absurd (h.2.2.2.1.symm.trans a.2) (by decide)) h.2.2.2.2⟩
+/-- The access identities that keep a timer from starting are the ones whose absence starts it. -/
+theorem noWaitWithValidIdentity_never_waitTimerStarted : Apart noWaitWithValidIdentity waitTimerStarted := ⟨fun x h k => by
+  have ne : starts roamingWaitTimer ≠ starts returnWaitTimer := by decide +kernel
+  rcases h with ⟨d, e, i⟩ | ⟨d, ⟨e, i⟩ | ⟨e, i⟩⟩ <;> rcases k with ⟨d', -, -, m | m⟩ | ⟨d', -, -, ⟨e', m⟩ | ⟨e', m⟩⟩
+  all_goals first | exact ne (d.symm.trans d') | exact ne (d'.symm.trans d) | exact e m | exact m i | exact e e' | exact e' e⟩
 
 end FiveG.NetworkSelection
