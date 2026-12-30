@@ -255,7 +255,7 @@ def noSlicesSubject : Subject where
   scenario := noSlicesScenario
   together := Or.inr (by decide +kernel)
 
-/-- From a CAG cell and a non-CAG cell, with and without a new "CAG information list". -/
+/-- From a CAG cell and a non-CAG cell, with and without a new "CAG information list"; the last story is from a CAG cell without one. -/
 def noCagScenario : List Event :=
   story 1000 "UE1" (know [isUe, registered .gpp, singleRegistration, cagCell, inHomePlmn, cellCagAuthorized]
     ++ lack [onlyViaCag]
@@ -274,6 +274,10 @@ def noCagScenario : List Event :=
     ++ on (receives .gpp (networkRequest false [.gpp] (causeIe 76))) [sends .gpp ueAccept, deletes rejectedNssai, setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter, updatesCag cellIdsDeleted, (enters plmnSearch).over .gpp, performs plmnSelectionCag]
     ++ ends)
   ++  story 5000 "UE5" (know [isUe, registered .gpp, someCagAuthorized]
+    ++ lack [hasCagEntry, hasCagList]
+    ++ on (receives .gpp (networkRequest false [.gpp] (causeIe 76))) [sends .gpp ueAccept, deletes rejectedNssai, setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter, updatesCag indicationStored, updatesCag entryAdded, updatesCag listCreated, (enters limitedService).over .gpp, performs cellSearchCag]
+    ++ ends)
+  ++  story 6000 "UE6" (know [isUe, registered .gpp, cagCell, someCagAuthorized]
     ++ lack [hasCagEntry, hasCagList]
     ++ on (receives .gpp (networkRequest false [.gpp] (causeIe 76))) [sends .gpp ueAccept, deletes rejectedNssai, setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter, updatesCag indicationStored, updatesCag entryAdded, updatesCag listCreated, (enters limitedService).over .gpp, performs cellSearchCag]
     ++ ends)

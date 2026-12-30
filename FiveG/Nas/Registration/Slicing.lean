@@ -464,4 +464,41 @@ abbrev limitsNsagTaiLists : Rule (Step givesSlicesInAccept) where
   broken_ok := by decide +kernel
 def limitsNsagTaiLists.watch : Watch limitsNsagTaiLists where read := fun es => onlyAbout (limitsNsagTaiListsCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
+def replacementInAcceptCases : List StepCase :=
+  [([providesAltMapping], [forUpdate], [putsAlternativeNssai]),
+   ([providesAltMapping, altMissingAllowed], [forUpdate], [putsAltInAllowed]),
+   ([providesAltMapping, altMissingConfigured], [forUpdate], [putsAltInConfigured]),
+   ([someReplacedBack], [allReplacedBack, forUpdate], [putsAltWithoutBack]),
+   ([allReplacedBack], [forUpdate], [putsEmptyAlt]),
+   ([replacedLeftAos], [forUpdate], [putsAllowedWithoutReplaced])]
+
+/-- At an initial registration, the AMF that gives a UE supporting slice replacement the mapping to an alternative S-NSSAI includes in the REGISTRATION ACCEPT the Alternative NSSAI IE, and the alternative S-NSSAI in the allowed or partially allowed NSSAI and in the configured NSSAI where the UE lacks it. When some replaced S-NSSAIs are available again, it gives an alternative NSSAI without them, and one of length zero when all are; when a replaced S-NSSAI is unsupported because the UE left its NS-AoS while its alternative is available, it gives the allowed and partially allowed NSSAI without it. -/
+abbrev replacementInAccept : Rule (Step givesSlicesInAccept) where
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.inCase replacementInAcceptCases
+  demands x := x.done = true
+  respected := { facts := [(providesAltMapping, true), (forUpdate, false)], deed := putsAlternativeNssai, done := true }
+  broken := { facts := [(providesAltMapping, true), (forUpdate, false)], deed := putsAlternativeNssai, done := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def replacementInAccept.watch : Watch replacementInAccept where read := fun es => onlyAbout (replacementInAcceptCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
+
+def noNsagUnaskedCases : List StepCase :=
+  [([], [uePutNsag3gpp, forUpdate], [putsNsagInfo])]
+
+/-- At an initial registration, the AMF does not include the NSAG information IE unless the UE set the NSAG bit in a REGISTRATION REQUEST sent over 3GPP access. -/
+abbrev noNsagUnasked : Rule (Step givesSlicesInAccept) where
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.inCase noNsagUnaskedCases
+  demands x := x.done = false
+  respected := { facts := [(uePutNsag3gpp, false), (forUpdate, false)], deed := putsNsagInfo, done := false }
+  broken := { facts := [(uePutNsag3gpp, false), (forUpdate, false)], deed := putsNsagInfo, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noNsagUnasked.watch : Watch noNsagUnasked where read := fun es => onlyAbout (noNsagUnaskedCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
+
 end FiveG.Nas

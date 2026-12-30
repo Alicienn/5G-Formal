@@ -211,7 +211,7 @@ theorem mayPageOldFirst_or_pagesWithAssigned : Apart mayPageOldFirst pagesWithAs
 theorem mayPageOldFirst_or_shouldPageNewList : Apart mayPageOldFirst shouldPageNewList := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem pagesWithAssigned_or_shouldPageNewList : Apart pagesWithAssigned shouldPageNewList := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayPageNewAfterSilence_or_usesNewListAfterSilence : Apart mayPageNewAfterSilence usesNewListAfterSilence := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayKeepListsInConnected_or_sharedNetworkLists : Apart mayKeepListsInConnected sharedNetworkLists := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
+theorem mayKeepListsInConnected_or_sharedNetworkLists : Apart mayKeepListsInConnected sharedNetworkLists := ⟨fun _ h k => Step.casesApart (by decide +kernel) h.2 k.2⟩
 theorem mayReleaseForRadioChange_or_updatesAfterRadioRelease : Apart mayReleaseForRadioChange updatesAfterRadioRelease := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem periodicOnlyOver3gpp_or_shouldWaitForTime : Apart periodicOnlyOver3gpp shouldWaitForTime := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem periodicOnlyOver3gpp_or_startsUpdateWhenNeeded : Apart periodicOnlyOver3gpp startsUpdateWhenNeeded := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

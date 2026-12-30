@@ -169,3 +169,13 @@ Nothing is repaired yet. The author of 5.5.1.3, at work when the reading ended, 
 - The rules that it extends lose their reading, the initial registration's among them. This was expected: the two texts repeat each other, and a rule for both is read once.
 - The author had the reading of 5.5.1.2 while at work, and says that the rejects of an abnormal case are left out by the definition of `registrationRejected`. The repair of 5.5.1.2 has to settle it.
 - It names what it did not check again; the same repair takes these points.
+
+# The repair of the initial registration
+
+2026-12-30, one agent on Opus 5.5 for the findings of the reading of 5.5.1.2: 41 refusals and 27 missing demands, **$19.21**. Each point is corrected, stated by a new rule, or turned down because another clause that the rule cites asks for it.
+
+- The main fault was real. Only a comment said that the rules on a reject leave out the abnormal cases; the rules did not. `causeTreated` in `Rejection.lean` now says, cause by cause, when a reject is discarded or abnormal, and every rule on a reject starts from it. The rules on service rejects and de-registration that read a registration reject profit from it too.
+- New rules forbid an indication outside its only occasion: `noFeatureUnasked`, `noPolicyUnasked`, `noNsagUnasked`, `capabilitiesWithheld`, `s1AndRacsWithheld`. `replacementInAccept` states the slice replacement in the accept.
+- Turned down, to look at in the next reading: the mapped S-NSSAIs, the container of the initial message, 4.6.2.2, 4.6.2.7 and 4.6.2.8, and the result value of 5.5.1.2.4.
+- `withIntegrity` and `integrityProtected` are two names of the same fact in different courses.
+- The changed rules are to be read again; neither 5.5.1.2 nor 5.5.1.3 has been read since.

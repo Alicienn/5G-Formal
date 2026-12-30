@@ -1,11 +1,11 @@
 {
  "rules": {
-  "written": 8196,
-  "proved": 8196,
+  "written": 8202,
+  "proved": 8202,
   "seen": 228,
   "contradicted": 10,
-  "reader": 1831,
-  "confirmed": 78
+  "reader": 2004,
+  "confirmed": 85
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -6289,8 +6289,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 64,
-   "checked": 0,
+   "written": 23,
+   "checked": 41,
    "confirmed": 0,
    "out": 0,
    "words": 26127,
@@ -6299,7 +6299,7 @@
    "work": [
     [
      "4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.startTimeOfASetupIsIgnored",
@@ -6314,7 +6314,7 @@
     ],
     [
      "4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.failedNodeMayLoseContexts",
@@ -6360,7 +6360,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The restoration indication tells the UPF the establishment restores an existing session; no item objects to an SMF setting it in an establishment that is not a restoration."
+     ]
     ],
     [
      "4.3.4",
@@ -6407,11 +6409,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the SMF's Error Indication for a G-PDU without active session is addressed to the source IP address of the received G-PDU and sent to the Intermediate UPF.",
+      "No item objects to the restoration indication in an establishment that is not a restoration."
+     ]
     ],
     [
      "4.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.failedNodeMayLoseContexts",
@@ -6441,11 +6446,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the Error Indication for a PDU matching no PDR is returned to the originating node of that PDU."
+     ]
     ],
     [
      "4.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.askedSessionsAreRetained",
@@ -6464,7 +6471,7 @@
     ],
     [
      "4.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.sessionsOfALostSmfAreDeleted",
@@ -6502,11 +6509,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the UPF sets the SEID to zero in the Session Report Request sent to the alternative SMF and includes the old CP F-SEID."
+     ]
     ],
     [
      "4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.n4PathFailureIsANodeFailure",
@@ -6517,7 +6526,7 @@
     ],
     [
      "4.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.csidsAreManaged",
@@ -6555,11 +6564,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the PFCP Session Set Deletion Request includes all the CSIDs of the failed components."
+     ]
     ],
     [
      "4.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.partialFailureHandlingIsOptional",
@@ -6577,11 +6588,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that an allocated Group Id is globally unique."
+     ]
     ],
     [
      "4.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.reportsGoToTheAlternative",
@@ -6607,11 +6620,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item checks that the Error Indication is sent to the node that sent the G-PDU."
+     ]
     ],
     [
      "5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.pathFailureMayBeProbed",
@@ -6653,11 +6668,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the SMF provides the UPF with the new N3 DL F-TEID and sets Apply Action to FORW when the 5G-AN allocated one, or associates the moved QoS flows to the other tunnel's DL FAR.",
+      "No item states that the SMF starts the Network Triggered Service Request after the 5G-AN released the session resources.",
+      "No item states that the 5G-AN reports its choice in the User Plane Failure Indication Report IE and sends Modify Indication or Notify, that the AMF forwards these to the SMF, or that the SMF sends Modify Confirm."
+     ]
     ],
     [
      "5.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.anReleasesAfterUpfError",
@@ -6688,7 +6707,7 @@
     ],
     [
      "5.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.errorIndicationsAreReported",
@@ -6726,11 +6745,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the SMF tries to re-establish NG-RAN resources upon a downlink data notification or service request for sessions kept towards a 5G-AN."
+     ]
     ],
     [
      "5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.restartOfAPeerIsReported",
@@ -6749,7 +6770,7 @@
     ],
     [
      "6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.peerFailureMayBeDetected",
@@ -6768,7 +6789,7 @@
     ],
     [
      "6.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.peerFailureMayBeDetected",
@@ -6790,7 +6811,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that NF B (or OAM) sets the failed NF Service to SUSPENDED in the NRF, or that the NRF marks a non-operative NF SUSPENDED and notifies subscribers."
+     ]
     ],
     [
      "6.2.3",
@@ -6809,11 +6832,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that, when contexts are lost in a restart, NF B (or OAM) updates the recoveryTime of the NF or NF service in the NRF, nor that the NRF notifies subscribers."
+     ]
     ],
     [
      "6.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.peerFailureMayBeDetected",
@@ -6824,7 +6849,7 @@
     ],
     [
      "6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.producerIsBound",
@@ -6843,7 +6868,7 @@
     ],
     [
      "6.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.peerFailureMayBeDetected",
@@ -6858,7 +6883,7 @@
     ],
     [
      "6.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.callbackStampMayBeGiven",
@@ -6885,7 +6910,7 @@
     ],
     [
      "6.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.instancesMayBeSelected",
@@ -6908,7 +6933,7 @@
     ],
     [
      "6.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.bindingSelectionIsSupported",
@@ -6919,7 +6944,7 @@
     ],
     [
      "6.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.anyInstanceMayBeTaken",
@@ -6962,7 +6987,7 @@
     ],
     [
      "6.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.instancesMayBeSelected",
@@ -6985,7 +7010,7 @@
     ],
     [
      "6.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.bindingSelectionIsSupported",
@@ -6996,7 +7021,7 @@
     ],
     [
      "6.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.callbackPrefixFollowsTheConsumer",
@@ -7082,7 +7107,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the UDR notifies its consumers through their dataRestorationCallbackUri when it detects a potential inconsistency of temporary data.",
+      "No item states that the UDR or UDM sends a single notification per consumer covering all its data to resynchronize.",
+      "No item states that UDR and UDM consumers define a dataRestorationCallbackUri in their NF profile, or that the Reset-ID is returned in the response creating temporary data."
+     ]
     ],
     [
      "6.7.2",
@@ -7129,11 +7158,16 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the UDM forwards a UDR notification to its consumers, or that the UDR stores the consumer identity and sends Nudr_DR_Notification to the discovered callback URI.",
+      "No item states that the NF stores lastSynchronizationTime and the received Reset-ID when creating or updating a resource.",
+      "No item states the resynchronization operations per consumer (UECM Registration, SDM Subscribe, ResultConfirmation with the stored timestamp, EE Subscription), nor that the NEF overwrites its stored subscription id.",
+      "No item states that the UDM sends the Event Exposure subscription to the AMF/SMF with udrRestartInd and restores their EE information, nor that it overwrites or creates the profile and sets the registration time to the current time."
+     ]
     ],
     [
      "6.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfMayPassTheGroupOn",
@@ -7160,7 +7194,7 @@
     ],
     [
      "6.7.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfFindsTheNewAusf",
@@ -7179,7 +7213,7 @@
     ],
     [
      "6.7.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfMayTellTheSmf",
@@ -7194,7 +7228,7 @@
     ],
     [
      "6.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfHandlesAFailedVSmf",
@@ -7237,7 +7271,7 @@
     ],
     [
      "6.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfHandlesAFailedVSmf",
@@ -7268,7 +7302,7 @@
     ],
     [
      "6.8.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.vSmfHandlesAFailedHSmf",
@@ -7283,7 +7317,7 @@
     ],
     [
      "7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.ranReportsPwsTrouble",
@@ -7325,11 +7359,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the PWS Restart Indication includes the NG-RAN identity, the restarted cells and their TAIs and Emergency Area Ids.",
+      "No item states that the resent warning messages keep the same message identifier and serial number."
+     ]
     ],
     [
      "8.1A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.startTimeOfASetupIsIgnored",
@@ -7344,7 +7381,7 @@
     ],
     [
      "8.1B",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.pathFailureMayBeProbed",
@@ -7355,7 +7392,7 @@
     ],
     [
      "8.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.mbsRestorationIsOptional",
@@ -7397,11 +7434,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects to the MBS Restoration Indication in an establishment that does not restore an existing MBS session."
+     ]
     ],
     [
      "8.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.mbSmfMayRestore",
@@ -7424,7 +7463,7 @@
     ],
     [
      "8.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.mbsRestorationIsOptional",
@@ -7435,7 +7474,7 @@
     ],
     [
      "8.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.mbsRestorationIsOptional",
@@ -7461,7 +7500,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the AMF stores the last N2 MBS SM container and re-establishes the broadcast session in the restarted NG-RAN with it.",
+      "No item states that the AMF sends the received N2 container and RAN-ID to the MB-SMF, or that the MB-SMF then switches distribution to the new DL F-TEID and stops the old one."
+     ]
     ],
     [
      "8.3.2.3",
@@ -7484,7 +7526,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the AMF sends the N2 MBS Session Setup Request to the NG-RAN node(s) and returns the response transfer to the MB-SMF."
+     ]
     ],
     [
      "8.3.2.4",
@@ -7499,7 +7543,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the reselected AMF belongs to the same AMF set (using the Binding Indication or NF profile), that the request sets noNgapSignallingInd, or that the MB-SMF sends subsequent signalling via the new AMF."
+     ]
     ],
     [
      "8.3.3",
@@ -7518,7 +7564,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the AMF notification carries the MBS Session ID, the NG-RAN ID and the failure-without-restart indication."
+     ]
     ],
     [
      "8.3.4",
@@ -7541,7 +7589,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the UPF or MB-UPF reports the NG-RAN failure upon receiving a GTP-U Error Indication.",
+      "No item states that the SMF asks the UPF to remove the failed NG-RAN's DL F-TEID and buffer, or that the MB-SMF removes it in the MB-UPF, unless already removed per 5.5."
+     ]
     ],
     [
      "8.4.1.2",
@@ -7560,7 +7611,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the MB-SMF stores, per AMF, the NG-RAN nodes with shared delivery, or that the AMF distributes the request to the NG-RAN nodes listed (else its stored list)."
+     ]
     ],
     [
      "8.5",
@@ -7575,7 +7628,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the MB-SMF instructs the MB-UPF to deliver towards the new DL F-TEID and stop the old one."
+     ]
     ],
     [
      "8.6",
@@ -7590,11 +7645,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item states that the NG-RAN starts Distribution Release when it cannot allocate a new DL F-TEID, or Distribution Setup with the new one.",
+      "No item states that the MB-SMF instructs the MB-UPF to stop delivering towards the old DL F-TEID and start towards the new one."
+     ]
     ],
     [
      "9.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.ranForgetsTssSubscriptions",
@@ -7613,7 +7671,7 @@
     ],
     [
      "9.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfSubscriptionStillExists",
@@ -7636,7 +7694,7 @@
     ],
     [
      "9.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfMayStopTssReporting",
@@ -8377,8 +8435,8 @@
    "status": "in progress",
    "clauses": 960,
    "todo": 171,
-   "written": 767,
-   "checked": 22,
+   "written": 728,
+   "checked": 61,
    "confirmed": 0,
    "out": 0,
    "words": 744757,
@@ -16870,6 +16928,10 @@
        "checked"
       ],
       [
+       "FiveG.Nas.capabilitiesWithheld",
+       "checked"
+      ],
+      [
        "FiveG.Nas.capabilitySorSnpn",
        "checked"
       ],
@@ -17030,6 +17092,10 @@
        "checked"
       ],
       [
+       "FiveG.Nas.s1AndRacsWithheld",
+       "checked"
+      ],
+      [
        "FiveG.Nas.s1ModeInRequest",
        "checked"
       ],
@@ -17172,10 +17238,6 @@
       ],
       [
        "FiveG.Nas.dropsAllowedForNssaa",
-       "checked"
-      ],
-      [
-       "FiveG.Nas.dropsReplacedOutsideAos",
        "checked"
       ],
       [
@@ -17443,6 +17505,10 @@
        "checked"
       ],
       [
+       "FiveG.Nas.noFeatureUnasked",
+       "checked"
+      ],
+      [
        "FiveG.Nas.noGapTimeOtherwise",
        "checked"
       ],
@@ -17459,7 +17525,15 @@
        "checked"
       ],
       [
+       "FiveG.Nas.noNsagUnasked",
+       "checked"
+      ],
+      [
        "FiveG.Nas.noPathSwitching",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.noPolicyUnasked",
        "checked"
       ],
       [
@@ -17520,6 +17594,10 @@
       ],
       [
        "FiveG.Nas.renewsGuti",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.replacementInAccept",
        "checked"
       ],
       [
@@ -19973,6 +20051,18 @@
        "checked"
       ],
       [
+       "FiveG.Nas.congestionMaySearch",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.congestionStartsRandom",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.congestionStartsReceived",
+       "checked"
+      ],
+      [
        "FiveG.Nas.congestionStops",
        "checked"
       ],
@@ -20002,6 +20092,18 @@
       ],
       [
        "FiveG.Nas.handlesMmeIntegrityFailure",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.iabCounter",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.iabForgetsSnpns",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ignoresUtilization",
        "checked"
       ],
       [
@@ -20053,6 +20155,10 @@
        "checked"
       ],
       [
+       "FiveG.Nas.invalidCounters",
+       "checked"
+      ],
+      [
        "FiveG.Nas.mayGiveBackOffPerSlice",
        "checked"
       ],
@@ -20074,6 +20180,22 @@
       ],
       [
        "FiveG.Nas.mayUseGivenGateway",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.memorizesNoProtected",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.memorizesTai",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.n1CounterNon3gppOnly",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.n1Counters",
        "checked"
       ],
       [
@@ -20157,6 +20279,10 @@
        "checked"
       ],
       [
+       "FiveG.Nas.noCellSearches",
+       "checked"
+      ],
+      [
        "FiveG.Nas.noCellStatus",
        "checked"
       ],
@@ -20170,6 +20296,10 @@
       ],
       [
        "FiveG.Nas.noCellUtilization",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.noCounterUnprotected",
        "checked"
       ],
       [
@@ -20234,6 +20364,10 @@
       ],
       [
        "FiveG.Nas.noNon3gppKeepsIds",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.noNon3gppMaySearch",
        "checked"
       ],
       [
@@ -20369,7 +20503,15 @@
        "checked"
       ],
       [
+       "FiveG.Nas.noUnprotectedValue",
+       "checked"
+      ],
+      [
        "FiveG.Nas.noWirelineStatus",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.nonEpsCounter",
        "checked"
       ],
       [
@@ -20413,11 +20555,23 @@
        "checked"
       ],
       [
+       "FiveG.Nas.onboardingCounter",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.plmnCounters",
+       "checked"
+      ],
+      [
        "FiveG.Nas.redirectInUpdate",
        "checked"
       ],
       [
        "FiveG.Nas.refusedLeavesTai",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.refusedNon3gppStatus",
        "checked"
       ],
       [
@@ -20449,6 +20603,10 @@
        "checked"
       ],
       [
+       "FiveG.Nas.servicesAbort",
+       "checked"
+      ],
+      [
        "FiveG.Nas.servicesRefusedInUpdate",
        "checked"
       ],
@@ -20458,6 +20616,10 @@
       ],
       [
        "FiveG.Nas.shouldGiveCagInReject",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.snpnCounters",
        "checked"
       ],
       [
@@ -20517,7 +20679,15 @@
        "checked"
       ],
       [
+       "FiveG.Nas.snpnSearches",
+       "checked"
+      ],
+      [
        "FiveG.Nas.storesDisasterListOnReject",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.storesNoUnprotectedUtilization",
        "checked"
       ],
       [
@@ -20530,6 +20700,26 @@
       ],
       [
        "FiveG.Nas.treatsRejectAsAbnormal",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.unauthorizedEps",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.unauthorizedResets",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.unauthorizedSearch",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.unauthorizedSearchNon3gpp",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.unauthorizedStatus",
        "checked"
       ],
       [
@@ -30982,6 +31172,10 @@
       [
        "FiveG.Nas.acceptStateIes",
        "checked"
+      ],
+      [
+       "FiveG.Nas.timerOfTheAccess",
+       "checked"
       ]
      ],
      []
@@ -34893,15 +35087,15 @@
     ],
     [
      "9.11.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -34909,11 +35103,11 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -34924,15 +35118,15 @@
     ],
     [
      "9.11.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -34947,15 +35141,15 @@
     ],
     [
      "9.11.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -34963,22 +35157,22 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -34986,22 +35180,22 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35009,14 +35203,14 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35027,15 +35221,15 @@
     ],
     [
      "9.11.4.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35043,7 +35237,7 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUnusedValuesAreTakenAsTold",
@@ -35054,15 +35248,15 @@
     ],
     [
      "9.11.4.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35070,7 +35264,7 @@
       ],
       [
        "FiveG.Nas.smFlowValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smNodesTreatElementsAsTold",
@@ -35078,22 +35272,22 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35101,26 +35295,26 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35128,26 +35322,26 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35155,11 +35349,11 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUnusedValuesAreTakenAsTold",
@@ -35170,15 +35364,15 @@
     ],
     [
      "9.11.4.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35186,7 +35380,7 @@
       ],
       [
        "FiveG.Nas.smFlowValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smNetworkTreatsElementsAsTold",
@@ -35198,7 +35392,7 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -35213,15 +35407,15 @@
     ],
     [
      "9.11.4.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35229,7 +35423,7 @@
       ],
       [
        "FiveG.Nas.smFilterValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smNodesTreatElementsAsTold",
@@ -35237,11 +35431,11 @@
       ],
       [
        "FiveG.Nas.smRuleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -35256,15 +35450,15 @@
     ],
     [
      "9.11.4.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35279,15 +35473,15 @@
     ],
     [
      "9.11.4.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35298,15 +35492,15 @@
     ],
     [
      "9.11.4.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35314,11 +35508,11 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUnusedValuesAreTakenAsTold",
@@ -35329,15 +35523,15 @@
     ],
     [
      "9.11.4.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35345,22 +35539,22 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.18",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35368,14 +35562,14 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35386,15 +35580,15 @@
     ],
     [
      "9.11.4.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35402,22 +35596,22 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.22",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35428,15 +35622,15 @@
     ],
     [
      "9.11.4.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35444,11 +35638,11 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -35459,15 +35653,15 @@
     ],
     [
      "9.11.4.24",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35479,11 +35673,11 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smValuesMayBeSo",
@@ -35494,15 +35688,15 @@
     ],
     [
      "9.11.4.25",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35513,15 +35707,15 @@
     ],
     [
      "9.11.4.26",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35529,22 +35723,22 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.27",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35555,15 +35749,15 @@
     ],
     [
      "9.11.4.28",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35571,7 +35765,7 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUnusedValuesAreTakenAsTold",
@@ -35582,15 +35776,15 @@
     ],
     [
      "9.11.4.29",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35598,26 +35792,26 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.30",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35629,22 +35823,22 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.31",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35660,7 +35854,7 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeShouldKeepKeyDomainApart",
@@ -35679,15 +35873,15 @@
     ],
     [
      "9.11.4.32",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35695,22 +35889,22 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.33",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35718,22 +35912,22 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "9.11.4.34",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35745,7 +35939,7 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -35760,15 +35954,15 @@
     ],
     [
      "9.11.4.36",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35776,7 +35970,7 @@
       ],
       [
        "FiveG.Nas.smFlowValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smNodesTreatElementsAsTold",
@@ -35795,15 +35989,15 @@
     ],
     [
      "9.11.4.37",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35811,7 +36005,7 @@
       ],
       [
        "FiveG.Nas.smFilterValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smOtherValuesAsDemanded",
@@ -35819,7 +36013,7 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -35830,15 +36024,15 @@
     ],
     [
      "9.11.4.38",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35857,15 +36051,15 @@
     ],
     [
      "9.11.4.39",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35877,7 +36071,7 @@
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smUeTreatsElementsAsTold",
@@ -35888,15 +36082,15 @@
     ],
     [
      "9.11.4.40",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35907,15 +36101,15 @@
     ],
     [
      "9.11.4.41",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.smElementLengthsAreInRange",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsFollowTheirFigure",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smElementsMeanWhatTheTextSays",
@@ -35923,11 +36117,11 @@
       ],
       [
        "FiveG.Nas.smSingleValuesAsDemanded",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nas.smSpareBitsAreZero",
-       "checked"
+       "confirmed"
       ]
      ],
      []

@@ -16,7 +16,7 @@ def updRefused0Scenario : List Event :=
   ++ story 1800 "updRe0r0c8" (know [isUe, forUpdate, over .gpp, singleRegistration] ++ on (registrationRejected [15]) [asTauReject emmState, asTauReject epsStatus, asTauReject guti4g, asTauReject epsLastTai, asTauReject epsTaiList, asTauReject eKsi, asTauReject tauCounter] ++ ends)
   ++ story 1900 "updRe0r0c9" (know [isUe, forUpdate, over .gpp, singleRegistration] ++ on (registrationRejected [22]) [asTauReject emmState, asTauReject epsStatus, asTauReject guti4g, asTauReject epsLastTai, asTauReject epsTaiList, asTauReject eKsi, asTauReject tauCounter] ++ ends)
   ++ story 2000 "updRe0r0c10" (know [isUe, forUpdate, over .gpp, singleRegistration] ++ on (registrationRejected [31]) [asTauReject emmState, asTauReject epsStatus, asTauReject guti4g, asTauReject epsLastTai, asTauReject epsTaiList, asTauReject eKsi, asTauReject tauCounter] ++ ends)
-  ++ story 2100 "updRe0r0c11" (know [isUe, forUpdate, over .gpp, singleRegistration] ++ on (registrationRejected [36]) [asTauReject emmState, asTauReject epsStatus, asTauReject guti4g, asTauReject epsLastTai, asTauReject epsTaiList, asTauReject eKsi, asTauReject tauCounter] ++ ends)
+  ++ story 2100 "updRe0r0c11" (know [isUe, forUpdate, over .gpp, singleRegistration, iabNode] ++ on (registrationRejected [36]) [asTauReject emmState, asTauReject epsStatus, asTauReject guti4g, asTauReject epsLastTai, asTauReject epsTaiList, asTauReject eKsi, asTauReject tauCounter] ++ ends)
   ++ story 2200 "updRe0r0c12" (know [isUe, forUpdate, over .gpp, singleRegistration] ++ on (registrationRejected [78]) [asTauReject emmState, asTauReject epsStatus, asTauReject guti4g, asTauReject epsLastTai, asTauReject epsTaiList, asTauReject eKsi, asTauReject tauCounter] ++ ends)
   ++ story 2300 "updRe0r1c0" (know [isUe, forUpdate, singleRegistration, requestFor .gpp] ++ on (registrationRejected [27]) [setsEpsStatus epsRoamingNotAllowed, resets tauCounter, entersEmm emmRegistered] ++ ends)
   ++ story 2400 "updRe0r1c1" (know [isUe, forUpdate, singleRegistration, over .gpp] ++ on (registrationRejected [76]) [setsEpsStatus epsRoamingNotAllowed, resets tauCounter, entersEmm emmRegistered] ++ ends)
@@ -74,15 +74,15 @@ def updRefused2Scenario : List Event :=
   ++ story 1600 "updRe2r2c0" (know [isUe, forUpdate, supportsMint, gotDisasterPlmnList] ++ on (registrationRejected [11]) [storesDisasterListGiven] ++ ends)
   ++ story 1700 "updRe2r2c1" (know [isUe, forUpdate, supportsMint, gotDisasterPlmnList] ++ on (registrationRejected [13]) [storesDisasterListGiven] ++ ends)
   ++ story 1800 "updRe2r3c0" (know [isUe, forUpdate, sharedNetwork] ++ lack [snpnMode, inConnectedMobility] ++ on (registrationRejected [11]) [storesChosenPlmn] ++ ends)
-  ++ story 1900 "updRe2r3c1" (know [isUe, forUpdate, sharedNetwork] ++ lack [snpnMode, inConnectedMobility] ++ on (registrationRejected [36]) [storesChosenPlmn] ++ ends)
+  ++ story 1900 "updRe2r3c1" (know [isUe, forUpdate, sharedNetwork, iabNode, over .gpp] ++ lack [snpnMode, inConnectedMobility] ++ on (registrationRejected [36]) [storesChosenPlmn] ++ ends)
   ++ story 2000 "updRe2r3c2" (know [isUe, forUpdate, sharedNetwork] ++ lack [snpnMode, inConnectedMobility] ++ on (registrationRejected [73]) [storesChosenPlmn] ++ ends)
   ++ story 2100 "updRe2r3c3" (know [isUe, forUpdate, sharedNetwork] ++ lack [inConnectedMobility] ++ on (registrationRejected [12]) [storesConstructedTai] ++ ends)
   ++ story 2200 "updRe2r3c4" (know [isUe, forUpdate, sharedNetwork] ++ lack [inConnectedMobility] ++ on (registrationRejected [13]) [storesConstructedTai] ++ ends)
   ++ story 2300 "updRe2r3c5" (know [isUe, forUpdate, sharedNetwork] ++ lack [inConnectedMobility] ++ on (registrationRejected [15]) [storesConstructedTai] ++ ends)
   ++ story 2400 "updRe2r3c6" (know [isUe, forUpdate, sharedNetwork] ++ lack [inConnectedMobility] ++ on (registrationRejected [62]) [storesConstructedTai] ++ ends)
-  ++ story 2500 "updRe2r3c7" (know [isUe, forUpdate, sharedNetwork, snpnMode] ++ lack [inConnectedMobility] ++ on (registrationRejected [36]) [storesChosenSnpnForNow] ++ ends)
-  ++ story 2600 "updRe2r3c8" (know [isUe, forUpdate, sharedNetwork, snpnMode] ++ lack [inConnectedMobility] ++ on (registrationRejected [74]) [storesChosenSnpnForNow] ++ ends)
-  ++ story 2700 "updRe2r3c9" (know [isUe, forUpdate, sharedNetwork, snpnMode] ++ lack [inConnectedMobility] ++ on (registrationRejected [75]) [storesChosenSnpnForGood] ++ ends)
+  ++ story 2500 "updRe2r3c7" (know [isUe, forUpdate, sharedNetwork, snpnMode, iabNode, over .gpp] ++ lack [inConnectedMobility] ++ on (registrationRejected [36]) [storesChosenSnpnForNow] ++ ends)
+  ++ story 2600 "updRe2r3c8" (know [isUe, forUpdate, sharedNetwork, snpnMode, snpnCell] ++ lack [inConnectedMobility] ++ on (registrationRejected [74]) [storesChosenSnpnForNow] ++ ends)
+  ++ story 2700 "updRe2r3c9" (know [isUe, forUpdate, sharedNetwork, snpnMode, snpnCell] ++ lack [inConnectedMobility] ++ on (registrationRejected [75]) [storesChosenSnpnForGood] ++ ends)
 
 def updRefused2Subject : Subject where
   title := "What the UE does after the REGISTRATION REJECT of a registration for mobility and periodic registration update (24.501 5.5.1.3.5), part 3"
@@ -95,11 +95,11 @@ def updRefused3Scenario : List Event :=
   ++ story 1100 "updRe3r0c1" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [12]) [skipsForbiddenLists] ++ ends)
   ++ story 1200 "updRe3r0c2" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [13]) [skipsForbiddenLists] ++ ends)
   ++ story 1300 "updRe3r0c3" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [15]) [skipsForbiddenLists] ++ ends)
-  ++ story 1400 "updRe3r0c4" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [36]) [skipsForbiddenLists] ++ ends)
+  ++ story 1400 "updRe3r0c4" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility, iabNode, over .gpp] ++ on (registrationRejected [36]) [skipsForbiddenLists] ++ ends)
   ++ story 1500 "updRe3r0c5" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [62]) [skipsForbiddenLists] ++ ends)
   ++ story 1600 "updRe3r0c6" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [73]) [skipsForbiddenLists] ++ ends)
-  ++ story 1700 "updRe3r0c7" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [74]) [skipsForbiddenLists] ++ ends)
-  ++ story 1800 "updRe3r0c8" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility] ++ on (registrationRejected [75]) [skipsForbiddenLists] ++ ends)
+  ++ story 1700 "updRe3r0c7" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility, snpnCell] ++ on (registrationRejected [74]) [skipsForbiddenLists] ++ ends)
+  ++ story 1800 "updRe3r0c8" (know [isUe, forUpdate, sharedNetwork, inConnectedMobility, snpnCell] ++ on (registrationRejected [75]) [skipsForbiddenLists] ++ ends)
   ++ story 1900 "updRe3r1c0" (know [isUe, forUpdate, updateStillNeeded] ++ on rejectBackOffOver [startsUpdateAgain] ++ ends)
 
 def updRefused3Subject : Subject where

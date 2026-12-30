@@ -319,4 +319,21 @@ abbrev maySkipAuthentication : Rule (Step considersCommonProcedures) where
   broken_ok := by decide +kernel
 def maySkipAuthentication.watch : Watch maySkipAuthentication where read := fun es => onlyAbout (maySkipAuthenticationCases.flatMap (·.2.2)) (networkSteps considersCommonProcedures .whole es)
 
+def capabilitiesWithheldCases : List StepCase :=
+  [([registersForEmergency], [forUpdate], [setsCapability "NR-PSSI"]),
+   ([overNon3gppNow], [forUpdate], [setsCapability "ATUC"])]
+
+/-- In the REGISTRATION REQUEST of an initial registration, the UE does not set the NR-PSSI bit when it registers for emergency services, nor the ATUC bit when it sends the request over non-3GPP access. -/
+abbrev capabilitiesWithheld : Rule (Step fillsInitialCapability) where
+  sources := [⟨"24.501", "5.5.1.2.2"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase capabilitiesWithheldCases
+  demands x := x.done = false
+  respected := { facts := [(registersForEmergency, true), (forUpdate, false)], deed := setsCapability "NR-PSSI", done := false }
+  broken := { facts := [(registersForEmergency, true), (forUpdate, false)], deed := setsCapability "NR-PSSI", done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def capabilitiesWithheld.watch : Watch capabilitiesWithheld where read := fun es => onlyAbout (capabilitiesWithheldCases.flatMap (·.2.2)) (ueSteps fillsInitialCapability .whole es)
+
 end FiveG.Nas

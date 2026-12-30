@@ -407,6 +407,14 @@ def uePutNsag3gpp := fact "given over 3GPP access a REGISTRATION REQUEST with th
 def slicingSubscriptionNew := fact "told by the UDM that the subscription data for network slicing has changed"
 def partOfMappedSubject := fact "given a requested S-NSSAI that has several mapped S-NSSAIs of which some, but not all, are subject to network slice-specific authentication and authorization"
 def refusesOthersAsked := fact "one that rejects other requested S-NSSAIs for the PLMN or SNPN or for the registration area"
+def providesAltMapping := fact "one that decides to give the UE, which supports network slice replacement, the mapping between an S-NSSAI to be replaced and its alternative S-NSSAI"
+def replacedLeftAos := fact "one that finds a replaced S-NSSAI unsupported because the UE moved out of its NS-AoS, while its alternative S-NSSAI is available"
+def putsAlternativeNssai := regDeed "includes the Alternative NSSAI IE"
+def putsAltInAllowed := regDeed "includes the Allowed NSSAI IE or the Partially allowed NSSAI IE with the alternative S-NSSAI"
+def putsAltInConfigured := regDeed "includes the Configured NSSAI IE with the alternative S-NSSAI"
+def putsAltWithoutBack := regDeed "includes in the Alternative NSSAI IE an updated alternative NSSAI without the replaced S-NSSAIs available again and their alternatives"
+def putsEmptyAlt := regDeed "includes the Alternative NSSAI IE with contents of length zero"
+def putsAllowedWithoutReplaced := regDeed "includes the allowed NSSAI, and the partially allowed NSSAI if there is one, without the replaced S-NSSAI"
 def putsAllowedOfAsked := regDeed "includes the allowed NSSAI for the current PLMN or SNPN"
 def putsMappedOfAllowed := regDeed "includes the mapped S-NSSAIs of the allowed NSSAI that the requested NSSAI contained"
 def putsRejectedInAccept := regDeed "includes a rejected NSSAI in the REGISTRATION ACCEPT"
@@ -448,8 +456,6 @@ def fitsAreaToSlices := regDeed "determines a registration area where all S-NSSA
 
 /-- The node is at a REGISTRATION ACCEPT that has this: the AMF that sends it, or gets the answer to it, and the UE that receives it. In the words of 24.501 5.5.1.2.4. -/
 def acceptHas (what : String) : Act := { verb := "is at a REGISTRATION ACCEPT with", name := what }
-/-- The REGISTRATION REQUEST of this registration had this: for the AMF that received it, and for the UE that sent it. -/
-def registrationRequestHad (what : String) : Act := { verb := "is at a registration whose REGISTRATION REQUEST had", name := what }
 def sendsAcceptNow := regCause "the AMF sends the REGISTRATION ACCEPT of an initial registration or a registration for mobility and periodic registration update"
 def getsInitialComplete := regCause "the AMF receives REGISTRATION COMPLETE in an initial registration or a registration for mobility and periodic registration update"
 def settlesSmsHere := regCause "the AMF settles SMS over NAS when it accepts an initial registration or a registration for mobility and periodic registration update"
@@ -560,7 +566,6 @@ def entryForPlmn := fact "given a CAG information list with an entry for the reg
 def movesEmergencySession := fact "one that started the registration to hand over an existing emergency PDU session from the other access"
 def registeredOnOther := fact "in 5GMM-REGISTERED over the other access"
 def otherSameNetwork := fact "over the other access on the same PLMN or SNPN"
-def registeredForDisasterNow := fact "in an initial registration for disaster roaming services"
 def storedCoverageUnknown := fact "one that does not implement the unavailability due to discontinuous coverage"
 def worksAsMbsr := fact "operating as MBSR"
 def t3448ToUse := fact "given a T3448 value that is neither zero nor deactivated"
@@ -661,7 +666,6 @@ def transportAllowed := fact "in need of a NAS transport for SMS, an LPP message
 def modeStored := fact "holding a stored NSSAI inclusion mode for the current PLMN or SNPN and the access type"
 def overUntrusted := fact "registering over untrusted non-3GPP access"
 def overTrusted := fact "registering over trusted non-3GPP access"
-def registersOverWireline := fact "registering over wireline access"
 def canImsVoice := fact "one with IMS voice over PS session capability"
 def canLcs := fact "one with LCS capability"
 def canAtsss := fact "one with ATSSS capability"
@@ -839,14 +843,7 @@ def emergencyFailedOddly := regCause "an initial registration for emergency serv
 def emergencyNetworkPicked := regCause "the UE has selected a PLMN or SNPN of the shared network after its initial registration for emergency services failed"
 def emergencySessionRefused := regCause "an initial registration, not of type emergency, for an emergency PDU session fails"
 def withIntegrity := fact "given a REGISTRATION REJECT with integrity protection"
-def askedCiotAndS1 := fact "one that indicated support for CIoT optimizations and for S1 mode"
-def t3346InReject := fact "given a T3346 value that is neither zero nor deactivated"
 def supportsOtherAccessToSameSnpn := fact "supporting the registration procedure over the other access to the same SNPN"
-def uniqueSnpnIdentity := fact "in a cell of an SNPN with a globally-unique SNPN identity"
-def satelliteCombination := fact "in a cell of a 5G PLMN/access technology combination with specific satellite features"
-def usesN3iwf := fact "accessing 5GCN over non-3GPP access using an N3IWF"
-def usesTngf := fact "accessing 5GCN over non-3GPP access using a TNGF"
-def registeredInS1Mode := fact "registered in S1 mode"
 def satelliteBarredCause := fact "given the Extended 5GMM cause IE with the value that satellite NG-RAN is not allowed in the PLMN"
 def satelliteDisablingAllowed := fact "configured for satellite disabling on 5GMM cause #15"
 def eutraWasDisabled := fact "one whose E-UTRA capability was disabled"
@@ -989,7 +986,6 @@ def entersLimitedOrSnpnSearch := regDeed "enters 5GMM-DEREGISTERED.LIMITED-SERVI
 
 Its causes are mostly those of the initial registration, widened to both: the fact `forUpdate` tells that the registration is for mobility and periodic registration update, `onlyPeriodic` that the UE started it only for case b) of 5.5.1.3.2, `disasterUpdate` that case zg) is among its reasons. A course of events of an initial registration says that these three do not hold. -/
 def onlyPeriodic := fact "at a registration for mobility and periodic registration update started only because T3512 expired, case b) of 5.5.1.3.2"
-def disasterUpdate := fact "at a registration for mobility and periodic registration update started, among other reasons, to register to a PLMN offering disaster roaming, case zg) of 5.5.1.3.2"
 def onlyEmergencyPdu := fact "serving a UE whose only PDU session is an emergency PDU session"
 def sharedTargetCell := fact "serving a UE whose target cell is a shared network cell"
 def gutiOfOtherPlmnGiven := fact "given, in the 5GS mobile identity IE or the Additional GUTI IE, a 5G-GUTI of the UE whose PLMN identity is not the selected PLMN identity of the target cell"

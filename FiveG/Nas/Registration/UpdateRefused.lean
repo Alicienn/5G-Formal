@@ -23,7 +23,7 @@ abbrev emmAsTauReject : Rule (Step (registrationRejected [3, 6, 7, 9, 10, 11, 12
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase emmAsTauRejectCases
+  applies x := x.treatedAsCause ∧ x.inCase emmAsTauRejectCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (causeIs 3, true), (over .gpp, true), (singleRegistration, true)], deed := asTauReject emmState, done := true }
   broken := { facts := [(forUpdate, true), (causeIs 3, true), (over .gpp, true), (singleRegistration, true)], deed := asTauReject emmState, done := false }
@@ -43,7 +43,7 @@ abbrev epsAfterUpdateReject : Rule (Step (registrationRejected [27, 62, 76, 79, 
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase epsAfterUpdateRejectCases
+  applies x := x.treatedAsCause ∧ x.inCase epsAfterUpdateRejectCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (causeIs 27, true), (singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := true }
   broken := { facts := [(forUpdate, true), (causeIs 27, true), (singleRegistration, true), (requestFor .gpp, true)], deed := setsEpsStatus epsRoamingNotAllowed, done := false }
@@ -54,14 +54,15 @@ def epsAfterUpdateReject.watch : Watch epsAfterUpdateReject where read := fun es
 def roamingRefusedInUpdateCases : List StepCase :=
   [([forUpdate, over .gpp], [], [enters registeredPlmnSearch]),
    ([forUpdate, over .non], [], [enters registeredLimited]),
-   ([forUpdate], [snpnMode, carries 0x1d], [removesTaiFromList])]
+   ([forUpdate], [snpnMode, carries 0x1d, registeredInS1Mode], [removesTaiFromList]),
+   ([forUpdate, singleRegistration], [snpnMode, carries 0x1d], [removesTaiFromList])]
 
-/-- #13: the UE enters 5GMM-REGISTERED.PLMN-SEARCH for 3GPP access and 5GMM-REGISTERED.LIMITED-SERVICE for non-3GPP access; outside SNPN access operation mode, without forbidden TAIs for roaming in the message, it removes the current TAI from its TAI list. -/
+/-- #13: the UE enters 5GMM-REGISTERED.PLMN-SEARCH for 3GPP access and 5GMM-REGISTERED.LIMITED-SERVICE for non-3GPP access; outside SNPN access operation mode, without forbidden TAIs for roaming in the message, and unless it is registered in S1 mode in dual-registration mode, it removes the current TAI from its TAI list. -/
 abbrev roamingRefusedInUpdate : Rule (Step (registrationRejected [13])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase roamingRefusedInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase roamingRefusedInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (over .gpp, true)], deed := enters registeredPlmnSearch, done := true }
   broken := { facts := [(forUpdate, true), (over .gpp, true)], deed := enters registeredPlmnSearch, done := false }
@@ -81,7 +82,7 @@ abbrev noCellInUpdate : Rule (Step (registrationRejected [15])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase noCellInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase noCellInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := enters registeredLimited, done := true }
   broken := { facts := [(forUpdate, true)], deed := enters registeredLimited, done := false }
@@ -99,7 +100,7 @@ abbrev congestionInUpdate : Rule (Step (registrationRejected [22])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase congestionInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase congestionInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := aborts registrationProcedure, done := true }
   broken := { facts := [(forUpdate, true)], deed := aborts registrationProcedure, done := false }
@@ -115,7 +116,7 @@ abbrev noN1InUpdate : Rule (Step (registrationRejected [27])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase noN1InUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase noN1InUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := setsUpdateStatus roamingNotAllowed, done := true }
   broken := { facts := [(forUpdate, true)], deed := setsUpdateStatus roamingNotAllowed, done := false }
@@ -132,7 +133,7 @@ abbrev redirectInUpdate : Rule (Step (registrationRejected [31])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase redirectInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase redirectInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := setsUpdateStatus roamingNotAllowed, done := true }
   broken := { facts := [(forUpdate, true)], deed := setsUpdateStatus roamingNotAllowed, done := false }
@@ -148,7 +149,7 @@ abbrev noSlicesInUpdate : Rule (Step (registrationRejected [62])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase noSlicesInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase noSlicesInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := aborts registrationProcedure, done := true }
   broken := { facts := [(forUpdate, true)], deed := aborts registrationProcedure, done := false }
@@ -171,7 +172,7 @@ abbrev noSlicesInAreaUpdate : Rule (Step (registrationRejected [62])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase noSlicesInAreaUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase noSlicesInAreaUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (integrityProtected, true), (hasAllowedNssai, true), (someRejectedInArea, true), (rejectFromRaTai, true), (someSliceNotRejected, false), (snpnMode, false), (carries 0x1d, false)], deed := storesAreaTaisRoaming, done := true }
   broken := { facts := [(forUpdate, true), (integrityProtected, true), (hasAllowedNssai, true), (someRejectedInArea, true), (rejectFromRaTai, true), (someSliceNotRejected, false), (snpnMode, false), (carries 0x1d, false)], deed := storesAreaTaisRoaming, done := false }
@@ -189,7 +190,7 @@ abbrev servicesRefusedInUpdate : Rule (Step (registrationRejected [79, 80])) whe
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase servicesRefusedInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase servicesRefusedInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (causeIs 79, true)], deed := aborts registrationProcedure, done := true }
   broken := { facts := [(forUpdate, true), (causeIs 79, true)], deed := aborts registrationProcedure, done := false }
@@ -207,7 +208,7 @@ abbrev notDerivedInUpdate : Rule (Step (registrationRejected [9])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase notDerivedInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase notDerivedInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := setsUpdateStatus notUpdated, done := true }
   broken := { facts := [(forUpdate, true)], deed := setsUpdateStatus notUpdated, done := false }
@@ -225,7 +226,7 @@ abbrev implicitlyGoneInUpdate : Rule (Step (registrationRejected [10])) where
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase implicitlyGoneInUpdateCases
+  applies x := x.treatedAsCause ∧ x.inCase implicitlyGoneInUpdateCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true)], deed := enters normalService, done := true }
   broken := { facts := [(forUpdate, true)], deed := enters normalService, done := false }
@@ -242,7 +243,7 @@ abbrev storesDisasterListOnReject : Rule (Step (registrationRejected [11, 13])) 
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase storesDisasterListOnRejectCases
+  applies x := x.treatedAsCause ∧ x.inCase storesDisasterListOnRejectCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (causeIs 11, true), (supportsMint, true), (gotDisasterPlmnList, true)], deed := storesDisasterListGiven, done := true }
   broken := { facts := [(forUpdate, true), (causeIs 11, true), (supportsMint, true), (gotDisasterPlmnList, true)], deed := storesDisasterListGiven, done := false }
@@ -267,7 +268,7 @@ abbrev sharedNetworkLists : Rule (Step (registrationRejected [11, 12, 13, 15, 36
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.inCase sharedNetworkListsCases
+  applies x := x.treatedAsCause ∧ x.inCase sharedNetworkListsCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (sharedNetwork, true), (causeIs 11, true), (snpnMode, false), (inConnectedMobility, false)], deed := storesChosenPlmn, done := true }
   broken := { facts := [(forUpdate, true), (sharedNetwork, true), (causeIs 11, true), (snpnMode, false), (inConnectedMobility, false)], deed := storesChosenPlmn, done := false }
@@ -291,7 +292,7 @@ abbrev mayKeepListsInConnected : Rule (Step (registrationRejected [11, 12, 13, 1
   sources := [⟨"24.501", "5.5.1.3.5"⟩]
   strength := .may
   actors := ["UE"]
-  applies x := x.inCase mayKeepListsInConnectedCases
+  applies x := x.treatedAsCause ∧ x.inCase mayKeepListsInConnectedCases
   demands x := x.done = true
   respected := { facts := [(forUpdate, true), (sharedNetwork, true), (inConnectedMobility, true), (causeIs 11, true)], deed := skipsForbiddenLists, done := true }
   broken := { facts := [(forUpdate, true), (sharedNetwork, true), (inConnectedMobility, true), (causeIs 11, true)], deed := skipsForbiddenLists, done := false }

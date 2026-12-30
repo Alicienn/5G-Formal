@@ -127,10 +127,13 @@ def regRequest3p1Scenario : List Event :=
   story 1000 "Reque3p1r0c0" (know [isUe, determinedDisasterPlmn, additionalGutiThere] ++ lack [forUpdate, onlyPeriodic, disasterUpdate, additionalGutiFromIt] ++ on fillsInitialRest [givesDisasterPlmn] ++ ends)
   ++ story 1100 "Reque3p1r0c1" (know [isUe, determinedDisasterPlmn, disasterPlmnIsHome] ++ lack [forUpdate, onlyPeriodic, disasterUpdate, additionalGutiThere, identityIsSuci, identityGutiFromIt] ++ on fillsInitialRest [givesDisasterPlmn] ++ ends)
   ++ story 1200 "Reque3p1r0c2" (know [isUe, determinedDisasterPlmn] ++ lack [forUpdate, onlyPeriodic, disasterUpdate, disasterPlmnIsHome, additionalGutiThere, identityGutiFromIt] ++ on fillsInitialRest [givesDisasterPlmn] ++ ends)
+  ++ story 3000 "Reque3p1r9c0" (know [isUe, forDisasterRoaming] ++ lack [forUpdate] ++ on fillsInitialRest [] [setsCapability "S1 mode", includesS1Capability] ++ ends)
+  ++ story 3100 "Reque3p1r9c1" (know [isUe, eutraDisabled] ++ lack [forUpdate] ++ on fillsInitialRest [] [setsCapability "S1 mode", includesS1Capability] ++ ends)
+  ++ story 3200 "Reque3p1r9c2" (know [isUe, nbN1] ++ lack [forUpdate] ++ on fillsInitialRest [] [setsCapability "RACS", givesNetworkCapabilityId, givesMakerCapabilityId] ++ ends)
 
 def regRequest3p1Subject : Subject where
   title := "The other elements of the REGISTRATION REQUEST of an initial registration, part 2"
-  members := [⟨disasterPlmnInRequest.watch⟩]
+  members := [⟨disasterPlmnInRequest.watch⟩, ⟨s1AndRacsWithheld.watch⟩]
   scenario := regRequest3p1Scenario
   together := Or.inr (by decide +kernel)
 
