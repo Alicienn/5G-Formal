@@ -143,3 +143,11 @@ Protocol, written on 2026-12-30 before any rule: 24.501 4.6 to 4.30, about 37,00
 Protocol, written on 2026-12-30 before any rule: 24.501 5.5.1.1 and 5.5.1.2, the initial registration, about 45,000 words in 10 clauses with text, then 5.5.1.3, the registration for mobility and periodic update, about 59,300 words, by someone who starts from the rules of the first, since the texts repeat each other. One agent of **Opus 5.6** for the first: the user asked for this model again for authors, now that a flagged message switches to Opus 5.5 by itself. Expected: $22 to $32.
 
 5.5.1.1 and 5.5.1.2 done on 2026-12-30 for **$19.43** against $22 to $32 expected, $0.43 a thousand words, by an agent of Opus 5.6: 303 new rules in 11 files, about 175 older ones that now cite these clauses, whose readings lapse. No forbidden source was opened. 28 problems of the text, 24.501/203 to 230, not checked yet. A watch that reads a REGISTRATION REJECT takes 13 seconds on a course with 5,000 of them: to look at if a capture has as many.
+
+**First reading of 5.5.1.2**, 2026-12-30: 9 clauses in one packet, one new agent of Opus 5.5, **$6.47**: the 9 planted errors found, 451 of the 492 pairs of a rule and a clause accepted, 41 refused, 27 demands said to be missing, 4 clauses accepted whole. The author was of Opus 5.6.
+
+- **Most refusals under 5.5.1.2.5 have one cause.** The clause sends some rejects to the abnormal cases of 5.5.1.2.7, for example cause 22 without a usable value of T3346 or cause 72 over 3GPP access. The rules for these causes do not leave them out, so they ask for the normal handling there.
+- Three rules on the CAG information list and one on the pending NSSAI lack a condition of 5.5.1.2.4 on what the UE indicated.
+- Several refusals are of older rules that hold cases of other clauses as well: the rule may be right and only say more than this clause does. They are to be judged one by one.
+
+Nothing is repaired yet. The author of 5.5.1.3, at work when the reading ended, was given it, so as not to repeat the same omission.
