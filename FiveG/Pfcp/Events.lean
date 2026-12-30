@@ -25,7 +25,7 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **What decides a message is written before it**: `fact`, `circumstance`, `computes`, `overloadIs`, `wantsPfds`, `looksUp`, `finds`, `handled`, `couldAcceptPart`, `couldNotApply`, `wantsRules`, `hasAssigned`, `suspends`, `losesBearer`, `wantsMeasurements`, `sliceTimerIs`, `mustReport`, `pathChanges`, `endsSession`, `leavesReports`.
 * **What a node says of a message that it sent is written after it**, before its next message: `sentFor`, `sentOnlyToCarry`, `elementTrue`, `generatedAt`, `includesParameter`, `provisionsFor`, `wantsPrefix`, `sendsTo`, `changesClassifier`, `wants`, `sessionStandsFor`, `writesFilter`, `resumesUrr`, `pursues`, `meant`.
 * **What a node does with a message that it received is written after it**, before the next message that it receives: `handled`, `holdsInformation`, `takesAsChanged`, `discards`, `linksTo`, `usesParameters`, `actsOn`, `believesDone`, `treatsAsPartial`, `holdsElement`, `storesIdentifier`, `sessionsHeld`, `associationHeld`, `measures`, `appliesPriority`, `holdsRules`, `did`, `measuresUe`, `learnsInspection`. `holdsRules` comes after the response, since this says what was accepted. `holdsPfds` is also the result of a PFD Management Request when it comes after `handled`.
-* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, `updatesInstances`, `writesField`, `takesPresence`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`, then `serves`, those from `storesProxyEntry` to `addsAPathDelay`, `treatsElement`, `takesValue`, `usesStack`, `sendsBetween` and `selectsItsAddress`. Each says by itself all that it is judged on.
+* **What a node does with packets, usage and rules is written when it happens**, at any place: `handles`, `updatesInstances`, `writesField`, `takesPresence`, and the acts named by a verb with a structure of their own, from `looksUpPdr` to `checksTag`, then `serves`, those from `storesProxyEntry` to `addsAPathDelay`, `treatsElement` and `takesValue`. Each says by itself all that it is judged on.
 * **Say `settled` when the node has had all the time that it needs**: a request that it did not answer, a report or a release that it owes and did not send, will not come any more. Without it, an answer is missed only when this node sends something else more than ten seconds after the request, or when a minute has passed.
 
 ## What the nodes remember, and what changes it
@@ -56,13 +56,12 @@ Without `configured`, a node named `upf`, `mb-upf`, `sgw-u`, `pgw-u` or `tdf-u` 
 * **The Features IEs** of the messages of an association replace what the same node announced to the same peer before.
 * **Control information** (LCI, OCI, UE IP Address Usage Information) replaces, for its receiver, what it had from the same peer when its number is higher, or the sender has reset its numbers, or what it had is no longer valid. Its period then starts again. Otherwise nothing changes.
 * **A Session Set Modification Request** gives an alternative address to the sessions that it names; a later one for the same sessions replaces it.
-* **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion, until its CP SEID comes in another Establishment Request. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
+* **A Session Report Request** marks the session of its CP SEID as reported; a **Session Deletion Request**, the one of its UP SEID as asked for deletion. No other session message changes the list of the sessions of a node: `sessionSet` and `sessionGone` tell it.
 * **The rules of a session** are remembered apart, for the UP function and the UP SEID, from the messages alone. An Establishment Response with the cause "success" starts them with what its request creates. A Modification Response with this cause changes them as its request says: Create adds, Remove takes away the rule and what refers to it, Update replaces the IEs that it has, and takes away those that it has with a null length; the rest stays. After a partial acceptance they are unknown. An accepted Deletion Response ends them, and so does an accepted answer to a Session Report Request with PSDBU. A rejection changes nothing. The last UR-SEQN of each URR is remembered with them, from the usage reports that pass; a URR removed is forgotten. `sessionSet` with `rules` in a UP function replaces them; without `rules`, it leaves them.
 * `treatsElement`, `meant` and `takesValue` change nothing: `meant` is judged with the last message that the node sent, the two others by what they say.
   The deeds and circumstances that the elements of 8.2.76 to 8.2.282 added to `ElementDeed` and `ElementCircumstance`, at the end of their lists so that older courses read the same, change nothing either.
 * `serves`, `pursues` and the acts from `storesProxyEntry` to `addsAPathDelay` change nothing: a state that they speak of, such as an access that is lost or a tunnel that is removed, is said again in the circumstances of each act.
 * `updatesInstances` says by itself what the UPF held before and holds after, and is not remembered; `writesField` and `takesPresence` are not either.
-* `usesStack`, `sendsBetween` and `selectsItsAddress` change nothing, not even the address known for a session: a capture of `captures/` keeps neither addresses nor ports, so each of these acts says by itself all that it is judged on.
 * No other act changes anything: it is judged with what the nodes remember, and forgotten.
 
 ## What is not written
@@ -123,7 +122,7 @@ instance : Packs Scope := packsIn [.nodeId, .sessionAddress] .nodeId
 `endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing.
 `pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success. `relocationBuffering`: buffering uplink packets while an edge application server is relocated. `addressReplacement`: replacing the IP addresses and ports of the inner packet. `dnsSteering`: steering DNS traffic by the domain that a query asks for. `directReporting`: reporting QoS monitoring events directly to a consumer. `n6DelayMeasurement`: measuring and reporting the N6 delay. `mbsCharging`: MBS charging. `perSliceResources`: allocating resources by Network Instance and S-NSSAI, when the operator has also configured the UP function to do so. `l4sMarking`: ECN marking for L4S. `pduSetMarking`: PDU Set based Handling. `dynamicTraffic`: dynamically changing traffic characteristics. `multiplexedMedia`: telling multiplexed media flows apart. `moqRelay`: the MoQ relay. `connectUdp`: media related information over N6 with connect-UDP. `udpOption`: media related information over N6 in UDP options. `congestionMonitoring`: monitoring the congestion of a QoS flow. `rateMonitoring`: monitoring the data rate of a QoS flow. `bitrateMonitoring`: monitoring the available bitrate of a QoS flow. `eventSubscription`: subscription to its events over its service based interface. `pagingPolicyControl`: the Enhanced Provisioning of the Paging Policy Indicator. `multicastDelivery`: multicast MBS data over N4. `jitterMeasurement`: the N6 jitter and the End of Data Burst marking. `headerActions`: the Handling of Payload Headers. `bundling`: bundling messages in one packet. `partialPfds`: the PFD Management procedure with partial success.
 `atsss`: Access Traffic Steering, Switching and Splitting; `mptcpSteering`: the MPTCP steering functionality; `lowLayerSteering`: the ATSSS-LL steering functionality; `mpquicUdpSteering`: the MPQUIC-UDP steering functionality; `mpquicIpSteering`: the MPQUIC-IP one; `mpquicEthernetSteering`: the MPQUIC-E one; `sessionRestoration`: the restoration of the PFCP sessions of an FQ-CSID, a Group Id or an address of the CP function; `groupCommunication`: 5G VN Group Communication; `lowLatency`: Ultra Reliable Low Latency Communication; `redundantTransport`: redundant transmission at the transport layer; `flowMonitoring`: QoS monitoring of the packet delay per QoS flow per UE; `pathMonitoring`: QoS monitoring per GTP-U path; `iptv`: IPTV; `timeSensitiveNetwork`: integration with a Time Sensitive Network; `timeSensitiveCommunication`: time synchronization and time sensitive communication asked by an AF; `deterministicNetwork`: integration in a Deterministic Network; `directTscReporting`: direct reporting of TSC management information events; `tsnTalker`: the TSN talker and listener functionality; `deliveryStatus`: the downlink data delivery status with buffering in the UPF; `pauseOfCharging`: the notification of the start of the Pause of Charging in the user plane; `l2tp`: L2TP.
-`ipv4`, `ipv6`: this version of IP for PFCP; `userPlaneIpv4`, `userPlaneIpv6`: for the GTP-U packets between the two functions.
+`pfcpOverIpv4`, `pfcpOverIpv6`: this version of IP for PFCP; `userPlaneIpv4`, `userPlaneIpv6`: for the GTP-U packets between the two functions.
 From: 29.244 4.1, 29.244 4.3.1, 29.244 5.2.1A.2, 29.244 5.2.1A.4, 29.244 5.2.4.1, 29.244 5.2.5.3, 29.244 5.2.9, 29.244 5.3.2, 29.244 5.4.7, 29.244 5.4.8, 29.244 5.4.14, 29.244 5.5.1, 29.244 5.13.1, 29.244 5.13.6, 29.244 5.15, 29.244 5.15A.1, 29.244 5.16, 29.244 5.18.1, 29.244 5.19, 29.244 5.21.1, 29.244 5.21.3.2, 29.244 6.2.3.1, 29.244 6.2.4.1, 29.244 6.2.5.1, 29.244 6.2.6.1, 29.244 5.20.1, 29.244 5.22.4, 29.244 5.23.1, 29.244 5.24.1, 29.244 5.24.3, 29.244 5.24.4.1, 29.244 5.24.5.1, 29.244 5.25, 29.244 5.26.1, 29.244 5.26.3.2, 29.244 5.26A.1, 29.244 5.28.1, 29.244 5.30, 29.244 5.31.1, 29.244 5.32.3, 29.244 5.33.3, 29.244 5.33.4, 29.244 5.33.5, 29.244 5.33.8.1, 29.244 5.34.2.5, 29.244 5.35.1, 29.244 5.38.1, 29.244 5.38.3, 29.244 5.38.5.1, 29.244 5.38.6, 29.244 5.38.7.2, 29.244 5.38.7.3, 29.244 5.38.7.4, 29.244 5.39.3.3, 29.244 5.39.3.4, 29.244 5.39.3.5, 29.244 5.40, 29.244 5.36.2, 29.244 5.34.3.1, 29.244 5.38.4.1, 29.244 5.41.1, 29.244 6.5, 29.244 5.42 -/
 inductive Capability where
   | loadControl
@@ -203,12 +202,12 @@ inductive Capability where
   | headerActions
   | bundling
   | partialPfds
-  | ipv4
-  | ipv6
+  | pfcpOverIpv4
+  | pfcpOverIpv6
   | userPlaneIpv4
   | userPlaneIpv6
 deriving DecidableEq
-instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess, .atsss, .mptcpSteering, .lowLayerSteering, .mpquicUdpSteering, .mpquicIpSteering, .mpquicEthernetSteering, .sessionRestoration, .groupCommunication, .lowLatency, .redundantTransport, .flowMonitoring, .pathMonitoring, .iptv, .timeSensitiveNetwork, .timeSensitiveCommunication, .deterministicNetwork, .directTscReporting, .tsnTalker, .deliveryStatus, .pauseOfCharging, .l2tp, .relocationBuffering, .addressReplacement, .dnsSteering, .directReporting, .n6DelayMeasurement, .mbsCharging, .perSliceResources, .l4sMarking, .pduSetMarking, .dynamicTraffic, .multiplexedMedia, .moqRelay, .connectUdp, .udpOption, .congestionMonitoring, .rateMonitoring, .bitrateMonitoring, .eventSubscription, .pagingPolicyControl, .multicastDelivery, .jitterMeasurement, .headerActions, .bundling, .partialPfds, .ipv4, .ipv6, .userPlaneIpv4, .userPlaneIpv6] .loadControl
+instance : Packs Capability := packsIn [.loadControl, .overloadControl, .loadSequenceNumber, .loadMetric, .overloadSequenceNumber, .reductionMetric, .periodOfValidity, .lossAlgorithm, .pfdManagement, .setupByCp, .setupByUp, .endMarkersByUp, .fteidByUp, .addressesByCp, .addressesByUp, .enhancedRelease, .predefinedPdrs, .addressUsageReporting, .trace, .ueMeasurements, .framedRouting, .pdiOptimization, .multipleValuePfds, .deferredPdrs, .ethernetSessions, .reflectiveQos, .trafficSteering, .steeringMetadata, .redirectionByUp, .extendedNotification, .anchorRelocation, .partialSuccess, .atsss, .mptcpSteering, .lowLayerSteering, .mpquicUdpSteering, .mpquicIpSteering, .mpquicEthernetSteering, .sessionRestoration, .groupCommunication, .lowLatency, .redundantTransport, .flowMonitoring, .pathMonitoring, .iptv, .timeSensitiveNetwork, .timeSensitiveCommunication, .deterministicNetwork, .directTscReporting, .tsnTalker, .deliveryStatus, .pauseOfCharging, .l2tp, .relocationBuffering, .addressReplacement, .dnsSteering, .directReporting, .n6DelayMeasurement, .mbsCharging, .perSliceResources, .l4sMarking, .pduSetMarking, .dynamicTraffic, .multiplexedMedia, .moqRelay, .connectUdp, .udpOption, .congestionMonitoring, .rateMonitoring, .bitrateMonitoring, .eventSubscription, .pagingPolicyControl, .multicastDelivery, .jitterMeasurement, .headerActions, .bundling, .partialPfds, .pfcpOverIpv4, .pfcpOverIpv6, .userPlaneIpv4, .userPlaneIpv6] .loadControl
 
 /-- Why a node starts a procedure. `establishSession`, `modifySession`, `deleteSession`: for a PFCP session. `reportSession`: to report what is related to one PFCP session. `requestEndMarkers`: to make the UP function construct and send End Marker packets.
 From: 29.244 5.3.2, 29.244 6.3.2.1, 29.244 6.3.3.1, 29.244 6.3.4.1, 29.244 6.3.5.1, 29.244 6.2.6.1, 29.244 6.2.7.1, 29.244 6.2.8.1, 29.244 6.2.9.1, 29.244 7.4.6.1, 29.244 7.4.7.1 -/
@@ -3679,58 +3678,6 @@ instance : Packs ElementCircumstance := packsIn [.unknownOctets, .nullLength, .e
   .vlanPopPop, .unknownRemovalValue, .extensionHeadersNotForwarded, .allExtensionHeadersStored, .forwardingTo4g, .httpHeaderEnrichment, .nonIpSgiTunnelling, .ethernetSessionOverN6, .n6RoutingGiven, .mbsDataOverN19mb,
   .fieldFlagged, .fieldNotFlagged, .auriSet, .ociTiedToNodeId, .ociInRejectedEstablishment, .parpsSet, .ppeSet, .fromAnExcludedSource, .notFromAnExcludedSource, .dcaroniSet, .epriSet, .tciSet, .pmfiSet, .mpquicProxyAsked, .ipv4v6MpquicUdpOrIp, .mpquicE, .rateInKbps, .rcsrSet, .rcsrUnset, .reuiaSet, .redsaSet, .rensaSet, .umn6rsSet, .duplSet, .pllssmSet, .jmbssmSet, .chooseTunnel, .iqfisnSet, .edbmiSet, .eml4sSet, .pdusmSet, .dbsmiSet, .tnbmiSet, .ulpmiSet, .dlpmiSet, .n6jmiSet, .dqfiSet, .chooseMappedAddress, .uelmSet, .tlmipSet, .supiField, .gpsiField, .peiField, .imsiOrNaiInSupi, .msisdnReceived, .imeiInPei, .twoDigitMnc, .poolFromExternalServer, .bridgeInfoAsked, .ueWithoutPmfRtt, .downlinkFar, .uplinkFar, .otherHeaderExtension, .pduSetMarkingExtension, .roamingSplitWanted, .intpSet, .conpSet, .intpUnset, .withoutTsn, .dpidAnnounced] .unknownOctets
 
-/-- A protocol above layer 2 between a CP function and a UP function.
-From: 29.244 4.1 -/
-inductive StackLayer where
-  | pfcp
-  | gtpu
-  | udp
-  | tcp
-  | sctp
-  | ip
-  | other
-deriving DecidableEq
-instance : Packs StackLayer := packsIn [.pfcp, .gtpu, .udp, .tcp, .sctp, .ip, .other] .pfcp
-
-/-- The protocols of a packet that goes from a CP function to a UP function or back. `on`: the reference point. `userPlane`: it carries user data; otherwise it is of the control plane. `layers`: the protocols above layer 2, the highest first; the layers below are in the two other fields. `ethernet`: layer 2 is Ethernet. `otherLayer2`: the operator chose another technology for layer 2.
-From: 29.244 4.1, 29.244 4.2.1, 29.244 4.4 -/
-structure StackUsed where
-  on : Interface := .n4
-  userPlane : Bool := false
-  layers : List StackLayer
-  ethernet : Bool := true
-  otherLayer2 : Bool := false
-deriving DecidableEq
-instance : Packs StackUsed where
-  pack x := join [pack x.on, pack x.userPlane, pack x.layers, pack x.ethernet, pack x.otherLayer2]
-  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4⟩
-
-/-- An IP address with a UDP port.
-From: 29.244 4.2.2, 29.244 4.3.2 -/
-structure Endpoint where
-  address : Octets
-  port : Nat
-deriving DecidableEq
-instance : Packs Endpoint where
-  pack x := join [pack x.address, pack x.port]
-  unpack o := let l := partsOf o; ⟨part l 0, part l 1⟩
-
-/-- The addresses and ports of a PFCP message that a node sends. `source`, `target`: those of the message. `own`, `peer`: the IP addresses of the sender and of the entity to which it writes. `ports`: the UDP ports that the sender has allocated.
-`answers`: for a Response, the source and then the target of the Request that it answers; `[]` for a Request. `expectedAt`: for a Request about a session that exists, the IP address at which the peer said that it expects it, or the one of the entity that has taken its place; `none` for the others.
-From: 29.244 4.2.2, 29.244 4.2.3, 29.244 4.3.2, 29.244 4.3.3 -/
-structure MessageCarried where
-  source : Endpoint
-  target : Endpoint
-  own : List Octets
-  peer : List Octets
-  ports : List Nat := []
-  answers : List Endpoint := []
-  expectedAt : Option Octets := none
-deriving DecidableEq
-instance : Packs MessageCarried where
-  pack x := join [pack x.source, pack x.target, pack x.own, pack x.peer, pack x.ports, pack x.answers, pack x.expectedAt]
-  unpack o := let l := partsOf o; ⟨part l 0, part l 1, part l 2, part l 3, part l 4, part l 5, part l 6⟩
-
 /-- What the presence of an element means for a receiver.
 From: 29.244 7.2.3.2
 Differs: FiveG.Pfcp.Need, which is what a table of the node related messages asks of a sender; FiveG.Ngap.Presence, the presence in the tables of NGAP -/
@@ -4043,12 +3990,6 @@ inductive PfcpAct where
   | takesPresence (outer : Presence) (inner : Presence) (taken : Presence)
   /-- A case that a condition of the tables of the session related messages speaks of is true, or not, for the node when it puts its next messages together: `what` names it in the words of `SessionTables*.lean`. -/
   | circumstance (what : String) (b : Bool)
-  /-- A packet between the node and its peer is carried by these protocols. -/
-  | usesStack (x : StackUsed)
-  /-- The node sends a PFCP message from and to these addresses and ports. -/
-  | sendsBetween (x : MessageCarried)
-  /-- The node has selected the IP address at which it expects the next requests of a PFCP session. `changes`: the session exists and had another one, `told`: the address that the node gave to its peer, in a message of the procedure that establishes the session or that modifies it; `none` when it gave none. -/
-  | selectsItsAddress (changes : Bool) (address : Octets) (told : Option Octets)
 deriving DecidableEq
 
 instance : Said PfcpAct where
@@ -4202,9 +4143,6 @@ instance : Said PfcpAct where
     | .treatsElement .. => "PFCP treats an element this way"
     | .meant .. => "PFCP meant this by an element"
     | .takesValue .. => "PFCP takes a value of an element as another"
-    | .usesStack .. => "PFCP is carried by these protocols"
-    | .sendsBetween .. => "PFCP sends between these addresses"
-    | .selectsItsAddress .. => "PFCP selects its address for a session"
   data
     | .configured c => join [pack c]
     | .restarted startTime => join [pack startTime]
@@ -4355,9 +4293,6 @@ instance : Said PfcpAct where
     | .treatsElement d k b => join [pack d, pack k, pack b]
     | .meant t f b => join [pack t, pack f, pack b]
     | .takesValue t f w v => join [pack t, pack f, pack w, pack v]
-    | .usesStack x => join [pack x]
-    | .sendsBetween x => join [pack x]
-    | .selectsItsAddress c a told => join [pack c, pack a, pack told]
   ofWords w o :=
     let l := partsOf o
     match w with
@@ -4510,9 +4445,6 @@ instance : Said PfcpAct where
     | "PFCP treats an element this way" => some (.treatsElement (part l 0) (part l 1) (part l 2))
     | "PFCP meant this by an element" => some (.meant (part l 0) (part l 1) (part l 2))
     | "PFCP takes a value of an element as another" => some (.takesValue (part l 0) (part l 1) (part l 2) (part l 3))
-    | "PFCP is carried by these protocols" => some (.usesStack (part l 0))
-    | "PFCP sends between these addresses" => some (.sendsBetween (part l 0))
-    | "PFCP selects its address for a session" => some (.selectsItsAddress (part l 0) (part l 1) (part l 2))
     | _ => none
 
 /-! ## Writing messages -/

@@ -376,37 +376,74 @@ abbrev whatIsRelatedToASessionIsReported : Rule ReportOwed where
   broken_ok := by decide +kernel
 def whatIsRelatedToASessionIsReported.watch : Watch whatIsRelatedToASessionIsReported where read := observe reportsOwed
 
-/-- A PFCP Session Report Request, or what the CP function makes of it. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `flag`: PSDBU is 1. `kept`: whether the CP function considers that the session still exists in the UP function. `deletionAsked`: the CP function had sent a PFCP Session Deletion Request for this session before; `none` when it is not known, or when PSDBU is 0.
+/-- A PFCP Session Report Request, or what the CP function makes of it. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `flag`: PSDBU is 1. `kept`: whether the CP function considers that the session still exists in the UP function.
 From: 29.244 6.3.5.2, 29.244 6.3.5.3 -/
 structure DeletionTold where
   cpSupports : Bool
   upSupports : Bool
   flag : Bool
   kept : Option Bool := none
-  deletionAsked : Option Bool := some false
 deriving DecidableEq
 def deletionsTold (s : PfcpStep) : List DeletionTold :=
   let of (m : Travelling) (kept : Option Bool) : List DeletionTold := if !m.message.is .sessionReportRequest then [] else
     match s.before.cpAnnounces m.source m.target .enhancedRelease, s.before.upAnnounces m.source m.target .enhancedRelease with
-    | some c, some u => let flag := m.message.all.bit 161 1; [⟨c, u, flag, kept, if flag then m.message.seid.bind (s.before.deletionAskedFor m.target m.source) else none⟩]
+    | some c, some u => [⟨c, u, m.message.all.bit 161 1, kept⟩]
     | _, _ => []
   match s.happens with
   | .passes m _ => of m none
   | .acts n (.did .keepsSession b) => ((s.before.node n).lastReceived.map (of · (some b))).getD []
   | _ => []
 
+/-- A PFCP Session Report Request with PSDBU at 1. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `asked`: the CP function had sent a PFCP Session Deletion Request for this session before; `none` when it is not known.
+From: 29.244 6.3.5.2, 29.244 7.5.8.1
+Differs: FiveG.Pfcp.DeletionTold, which is any report and what the CP function makes of it -/
+structure DeletionByUp where
+  cpSupports : Bool
+  upSupports : Bool
+  asked : Option Bool := some false
+deriving DecidableEq
+/-- The deletions that CP functions asked for. `sessions`: by the CP function and its SEID, until this SEID comes in another PFCP Session Establishment Request. `unplaced`: by the CP function and the UP function, when the request is for a session that the course does not show.
+From: 29.244 7.5.6 -/
+structure DeletionsAsked where
+  sessions : Std.TreeMap Nat Unit := ∅
+  unplaced : Std.TreeMap Nat Unit := ∅
+def DeletionsAsked.after (d : DeletionsAsked) (s : PfcpStep) : DeletionsAsked := match s.happens with
+  | .passes m _ =>
+    if m.message.is .sessionDeletionRequest then
+      let listed := m.message.seid.bind fun seid => ((s.before.node m.source).sessionWith m.target .up seid).or ((s.before.node m.target).sessionWith m.source .up seid)
+      match ((s.before.contentFor m).map (·.cpSeid)).or (listed.map (·.cpSeid)) with
+      | some seid => { d with sessions := d.sessions.insert (contentKey m.source seid) () }
+      | none => { d with unplaced := d.unplaced.insert (oneWay m.source m.target) () }
+    else if m.message.is .sessionEstablishmentRequest then match m.message.fseid with
+      | some seid => { d with sessions := d.sessions.erase (contentKey m.source seid) }
+      | none => d
+    else d
+  | _ => d
+/-- Whether this CP function had asked this UP function to delete the session with this SEID of its own; `none` when it asked for the deletion of a session that the course does not show, since it may be this one. -/
+def DeletionsAsked.has (d : DeletionsAsked) (cp up : String) (seid : Nat) : Option Bool :=
+  if (d.sessions.get? (contentKey cp seid)).isSome then some true else if (d.unplaced.get? (oneWay cp up)).isSome then none else some false
+def DeletionsAsked.told (d : DeletionsAsked) (s : PfcpStep) : List DeletionByUp := match s.happens with
+  | .passes m _ => if !m.message.is .sessionReportRequest || !m.message.all.bit 161 1 then [] else
+    match s.before.cpAnnounces m.source m.target .enhancedRelease, s.before.upAnnounces m.source m.target .enhancedRelease with
+    | some c, some u => [⟨c, u, m.message.seid.bind (d.has m.target m.source)⟩]
+    | _, _ => []
+  | _ => []
+/-- The reports with PSDBU of a course, with what was asked before each. -/
+def deletionsByUp (es : List Event) : List (Nat × DeletionByUp) :=
+  ((pfcpSteps es).foldl (fun (d, out) s => (d.after s, (d.told s).map (s.number, ·) :: out)) (({} : DeletionsAsked), [])).2.reverse.flatten
+
 /-- The UP function sets PSDBU on its own, to say that it is deleting the PFCP session, only if both functions support the Enhanced PFCP Association Release. After a PFCP Session Deletion Request it sets this flag in its last report with or without the feature, so that such a report is not judged here. -/
-abbrev deletionByUpNeedsTheFeature : Rule DeletionTold where
+abbrev deletionByUpNeedsTheFeature : Rule DeletionByUp where
   sources := [⟨"29.244", "6.3.5.2"⟩, ⟨"29.244", "5.18.1"⟩, ⟨"29.244", "7.5.8.1"⟩]
   strength := .must
   actors := ["UP function"]
-  applies x := x.kept = none ∧ x.flag = true ∧ x.deletionAsked = some false
+  applies x := x.asked = some false
   demands x := x.cpSupports = true ∧ x.upSupports = true
-  respected := ⟨true, true, true, none, some false⟩
-  broken := ⟨false, true, true, none, some false⟩
+  respected := ⟨true, true, some false⟩
+  broken := ⟨false, true, some false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def deletionByUpNeedsTheFeature.watch : Watch deletionByUpNeedsTheFeature where read := observe deletionsTold
+def deletionByUpNeedsTheFeature.watch : Watch deletionByUpNeedsTheFeature where read := deletionsByUp
 
 /-- When both functions support the Enhanced PFCP Association Release, the UP function may say with PSDBU, in a PFCP Session Report Request, that it is deleting the PFCP session. -/
 abbrev upMayDeleteASession : Rule DeletionTold where
@@ -415,8 +452,8 @@ abbrev upMayDeleteASession : Rule DeletionTold where
   actors := ["UP function"]
   applies x := x.kept = none ∧ x.cpSupports = true ∧ x.upSupports = true
   demands x := x.flag = true
-  respected := ⟨true, true, true, none, some false⟩
-  broken := ⟨true, true, false, none, some false⟩
+  respected := ⟨true, true, true, none⟩
+  broken := ⟨true, true, false, none⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def upMayDeleteASession.watch : Watch upMayDeleteASession where read := observe deletionsTold
@@ -428,8 +465,8 @@ abbrev sessionDeletedByUpIsGone : Rule DeletionTold where
   actors := ["CP function"]
   applies x := x.kept.isSome = true ∧ x.flag = true ∧ x.cpSupports = true ∧ x.upSupports = true
   demands x := x.kept = some false
-  respected := ⟨true, true, true, some false, some false⟩
-  broken := ⟨true, true, true, some true, some false⟩
+  respected := ⟨true, true, true, some false⟩
+  broken := ⟨true, true, true, some true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def sessionDeletedByUpIsGone.watch : Watch sessionDeletedByUpIsGone where read := observe deletionsTold

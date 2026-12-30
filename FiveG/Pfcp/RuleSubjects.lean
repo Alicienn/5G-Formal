@@ -58,12 +58,19 @@ def usageReportsSent : Subject where
   scenario := usageReportScenario
   together := Or.inr (by decide +kernel)
 
+/-- One FAR forwards the uplink and eliminates the redundant packets of the two tunnels that its PDR detects. -/
+def eliminationSubject : Subject where
+  title := "Elimination of redundant packets"
+  members := [⟨actionsHaveTheirParameters.watch⟩, ⟨eliminationHasItsDetection.watch⟩]
+  scenario := eliminationScenario
+  together := Or.inr (by decide +kernel)
+
 /-- FARs and BARs, the downlink data that they buffer and announce, and rules that cannot be applied. -/
 def forwardingAndBuffering : Subject where
   title := "Forwarding, buffering and accepting a request in part"
   members := [⟨actionsHaveTheirParameters.watch⟩, ⟨parametersMayStay.watch⟩, ⟨farMayAsk.watch⟩, ⟨farOptionsNeedTheirFeature.watch⟩,
     ⟨actionsMayBeCombined.watch⟩, ⟨farsMayDiffer.watch⟩, ⟨headerShouldBeEnriched.watch⟩, ⟨packetsAreTreatedAsTheFarSays.watch⟩,
-    ⟨firstPacketIsNotified.watch⟩, ⟨downlinkReportNamesItsPdrs.watch⟩, ⟨packetSizesAreReported.watch⟩, ⟨oneServiceInformationForEachPdr.watch⟩, ⟨serviceInformationFollowsItsPdr.watch⟩, ⟨pagingPolicyCopiesTheDscp.watch⟩, ⟨barMayHave.watch⟩,
+    ⟨firstPacketIsNotified.watch⟩, ⟨downlinkReportNamesItsPdrs.watch⟩, ⟨packetSizesAreReported.watch⟩, ⟨oneServiceInformationForEachPdr.watch⟩, ⟨sizesAreReportedForEachFlow.watch⟩, ⟨serviceInformationFollowsItsPdr.watch⟩, ⟨pagingPolicyCopiesTheDscp.watch⟩, ⟨barMayHave.watch⟩,
     ⟨barOptionsNeedTheirCondition.watch⟩, ⟨atMostOneBar.watch⟩, ⟨barMayServeAllFars.watch⟩, ⟨notificationWaitsForTheDelay.watch⟩,
     ⟨excessPacketsAreDiscarded.watch⟩, ⟨bufferingEnds.watch⟩, ⟨cpMayKeepTheBufferingTime.watch⟩, ⟨partialAnswerNamesTheRules.watch⟩, ⟨failureIsRefusedWithoutTheFeature.watch⟩,
     ⟨failedRulesAreFound.watch⟩]

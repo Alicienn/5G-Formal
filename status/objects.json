@@ -2931,7 +2931,7 @@
   "type": true,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 67,
-  "rules": 3591
+  "rules": 3593
  },
  "FiveG.Gtpu.ParameterSetting": {
   "doc": "Whether an operator can set a parameter of a node.",
@@ -3106,7 +3106,7 @@
   "type": true,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 94,
-  "rules": 859
+  "rules": 861
  },
  "FiveG.Gtpu.SentMessage": {
   "doc": "A GTP-U message that a node sends. `extensions`: the types of its extension headers, `none` when they cannot be read to the end.",
@@ -4347,7 +4347,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 75,
-  "rules": 3591
+  "rules": 3593
  },
  "FiveG.Gtpu.keyOf": {
   "doc": "",
@@ -4617,7 +4617,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 91,
-  "rules": 2807
+  "rules": 2809
  },
  "FiveG.Gtpu.padded": {
   "doc": "A frame with the padding that makes it fit in an extension header.",
@@ -4644,7 +4644,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 82,
-  "rules": 3591
+  "rules": 3593
  },
  "FiveG.Gtpu.partsOf": {
   "doc": "",
@@ -4653,7 +4653,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 81,
-  "rules": 3591
+  "rules": 3593
  },
  "FiveG.Gtpu.passes": {
   "doc": "A datagram on its way: `sender` sends it and `receiver` receives it. The time is in microseconds.",
@@ -5058,7 +5058,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 76,
-  "rules": 3591
+  "rules": 3593
  },
  "FiveG.Gtpu.startElement": {
   "doc": "",
@@ -5337,7 +5337,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 74,
-  "rules": 3591
+  "rules": 3593
  },
  "FiveG.Gtpu.withId": {
   "doc": "",
@@ -170186,7 +170186,7 @@
   "type": true,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 44,
-  "rules": 7943
+  "rules": 7945
  },
  "FiveG.NrRlc.Outgoing": {
   "doc": "The SDUs of an entity, each at a place, in the order in which it got them. `end_`: the next place. `ids`: the place of each SDU by its number in the course. `sns`: the places by SN, for the SNs that are fixed. `unsent`, `again`, `awaiting`: the places of the SDUs of which something was never submitted, of those with something to submit again, of those not positively acknowledged. `sentEnd`: after the last place of which something was submitted. `turned`: TX_Next or TX_Next_Ack was said to have a value that does not follow from the SDUs, so that their SNs may not be in order: then nothing may be left out because of its place. `fixedEnd`: after the last place of which the SN is fixed.",
@@ -172106,7 +172106,7 @@
   "type": false,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 470,
-  "rules": 6548
+  "rules": 6550
  },
  "FiveG.NrRlc.octetsOf": {
   "doc": "",
@@ -172133,7 +172133,7 @@
   "type": false,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 296,
-  "rules": 3333
+  "rules": 3335
  },
  "FiveG.NrRlc.pollDue": {
   "doc": "`x < RX_Highest_Status or x >= RX_Next + AM_Window_Size`: a poll received with SN = x is answered without delay (38.322 5.3.4).",
@@ -182682,8 +182682,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 691,
-  "rules": 859
+  "line": 690,
+  "rules": 849
  },
  "FiveG.Pfcp.AddressListGiven": {
   "doc": "The UE IP addresses and prefixes that a function has assigned to a PDR or Traffic Endpoint, and those that its next message gives for it. `side`: which function.",
@@ -182740,8 +182740,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2267,
-  "rules": 859
+  "line": 2266,
+  "rules": 849
  },
  "FiveG.Pfcp.AimSeen": {
   "doc": "What a function wants to obtain, or to tell, with the last message that it sent, among `aims`, and what this message does. `aim`, `ids`, `value`: as in `ServiceAim`. `seid`: the SEID of the header. `up`: the features that the UP function announced, empty when they are not known. `request`: the elements of the message. `before`, `after`: the rules of the PFCP session before and after it, for a message about a session that is known.",
@@ -182824,8 +182824,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 526,
-  "rules": 859
+  "line": 525,
+  "rules": 849
  },
  "FiveG.Pfcp.AllocationFreed": {
   "doc": "What a UP function does with something that it allocated, after a removal that the CP function asked for. `assignedTo`: to what it was assigned, and what was removed. `stillUsed`: another PDR has the same one. `freed`: it is free again.",
@@ -182836,8 +182836,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 668,
-  "rules": 859
+  "line": 667,
+  "rules": 849
  },
  "FiveG.Pfcp.AllocationReturned": {
   "doc": "What a request asked the UP function to allocate, and the success response to it. `asked`: the PDRs and Traffic Endpoints, by kind and ID, with their CHOOSE ID; `returned`: those of the response that have the thing, with its value.",
@@ -182880,8 +182880,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3206,
-  "rules": 859
+  "line": 3205,
+  "rules": 849
  },
  "FiveG.Pfcp.AlternativeWay": {
   "doc": "How a UPF finds the PFCP entity to which it turns. `preferred`: an Alternative SMF IP Address with the PPE flag; `other`: one without it; `foundByTheName`: by the FQDN of the SMF set in the Node ID, for example with the DNS or the NRF; `associatedSmf`: an SMF with which the UPF has an association for the same SMF Set ID.",
@@ -182892,8 +182892,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3197,
-  "rules": 859
+  "line": 3196,
+  "rules": 849
  },
  "FiveG.Pfcp.AlternativesGiven": {
   "doc": "A message of an SMF that announced SSET or MPAS, in which it can give Alternative SMF IP Addresses. `given`: it has one.",
@@ -182986,8 +182986,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2194,
-  "rules": 859
+  "line": 2193,
+  "rules": 849
  },
  "FiveG.Pfcp.ApplicationReport": {
   "doc": "The report of the start or stop of an application. `reduced`: the URR has the flag RADI. `deducible`: the traffic flow information is deducible. `instanceTold`: an Application Instance Identifier was given with the start. `addressKnown`: the PDI has a UE IP address. `overlapping`: several PDNs with overlapping IP addresses are used. `report`: the content of the Usage Report.",
@@ -182997,8 +182997,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2425,
-  "rules": 859
+  "line": 2424,
+  "rules": 849
  },
  "FiveG.Pfcp.ApplicationReport.told": {
   "doc": "The Application Detection Information of the report.",
@@ -183017,8 +183017,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2078,
-  "rules": 859
+  "line": 2077,
+  "rules": 849
  },
  "FiveG.Pfcp.Asked": {
   "doc": "A request of a CP function, for an association or a PFCP session, that is about the element or the service with the number `about`. `up`: the features that the UP function announced; `none`: not known. `asked`: its elements.",
@@ -183109,7 +183109,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 292,
+  "line": 316,
   "rules": 2
  },
  "FiveG.Pfcp.BarOption.all": {
@@ -183118,7 +183118,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 303,
+  "line": 327,
   "rules": 2
  },
  "FiveG.Pfcp.BarOption.isOpen": {
@@ -183127,7 +183127,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 305,
+  "line": 329,
   "rules": 2
  },
  "FiveG.Pfcp.BarOption.taken": {
@@ -183136,7 +183136,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 304,
+  "line": 328,
   "rules": 2
  },
  "FiveG.Pfcp.BearerLoss": {
@@ -183147,8 +183147,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 555,
-  "rules": 859
+  "line": 554,
+  "rules": 849
  },
  "FiveG.Pfcp.BearersRanked": {
   "doc": "A message that affects several bearers: their ARP priority levels, 1 for the highest, and the one from which the priority is determined.",
@@ -183169,11 +183169,11 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 652,
-  "rules": 859
+  "line": 651,
+  "rules": 849
  },
  "FiveG.Pfcp.Capability": {
-  "doc": "What a node may have to support. `sequenceNumber`, `loadMetric`, `reductionMetric`, `periodOfValidity`: the parameters. `lossAlgorithm`: message throttling with the algorithm Loss. `pfdManagement`: the PFCP PFD Management procedure. `setupByCp`, `setupByUp`: the PFCP Association Setup initiated by that function. The three controls stand for the features. `endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing. `pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success. `relocationBuffering`: buffering uplink packets while an edge application server is relocated. `addressReplacement`: replacing the IP addresses and ports of the inner packet. `dnsSteering`: steering DNS traffic by the domain that a query asks for. `directReporting`: reporting QoS monitoring events directly to a consumer. `n6DelayMeasurement`: measuring and reporting the N6 delay. `mbsCharging`: MBS charging. `perSliceResources`: allocating resources by Network Instance and S-NSSAI, when the operator has also configured the UP function to do so. `l4sMarking`: ECN marking for L4S. `pduSetMarking`: PDU Set based Handling. `dynamicTraffic`: dynamically changing traffic characteristics. `multiplexedMedia`: telling multiplexed media flows apart. `moqRelay`: the MoQ relay. `connectUdp`: media related information over N6 with connect-UDP. `udpOption`: media related information over N6 in UDP options. `congestionMonitoring`: monitoring the congestion of a QoS flow. `rateMonitoring`: monitoring the data rate of a QoS flow. `bitrateMonitoring`: monitoring the available bitrate of a QoS flow. `eventSubscription`: subscription to its events over its service based interface. `pagingPolicyControl`: the Enhanced Provisioning of the Paging Policy Indicator. `multicastDelivery`: multicast MBS data over N4. `jitterMeasurement`: the N6 jitter and the End of Data Burst marking. `headerActions`: the Handling of Payload Headers. `bundling`: bundling messages in one packet. `partialPfds`: the PFD Management procedure with partial success. `atsss`: Access Traffic Steering, Switching and Splitting; `mptcpSteering`: the MPTCP steering functionality; `lowLayerSteering`: the ATSSS-LL steering functionality; `mpquicUdpSteering`: the MPQUIC-UDP steering functionality; `mpquicIpSteering`: the MPQUIC-IP one; `mpquicEthernetSteering`: the MPQUIC-E one; `sessionRestoration`: the restoration of the PFCP sessions of an FQ-CSID, a Group Id or an address of the CP function; `groupCommunication`: 5G VN Group Communication; `lowLatency`: Ultra Reliable Low Latency Communication; `redundantTransport`: redundant transmission at the transport layer; `flowMonitoring`: QoS monitoring of the packet delay per QoS flow per UE; `pathMonitoring`: QoS monitoring per GTP-U path; `iptv`: IPTV; `timeSensitiveNetwork`: integration with a Time Sensitive Network; `timeSensitiveCommunication`: time synchronization and time sensitive communication asked by an AF; `deterministicNetwork`: integration in a Deterministic Network; `directTscReporting`: direct reporting of TSC management information events; `tsnTalker`: the TSN talker and listener functionality; `deliveryStatus`: the downlink data delivery status with buffering in the UPF; `pauseOfCharging`: the notification of the start of the Pause of Charging in the user plane; `l2tp`: L2TP. `ipv4`, `ipv6`: this version of IP for PFCP; `userPlaneIpv4`, `userPlaneIpv6`: for the GTP-U packets between the two functions.",
+  "doc": "What a node may have to support. `sequenceNumber`, `loadMetric`, `reductionMetric`, `periodOfValidity`: the parameters. `lossAlgorithm`: message throttling with the algorithm Loss. `pfdManagement`: the PFCP PFD Management procedure. `setupByCp`, `setupByUp`: the PFCP Association Setup initiated by that function. The three controls stand for the features. `endMarkersByUp`: constructing End Marker packets in the UP function. `fteidByUp`: allocating F-TEIDs in the UP function. `addressesByCp`, `addressesByUp`: allocating UE IP addresses and prefixes in that function. `enhancedRelease`: the Enhanced PFCP Association Release. `predefinedPdrs`: the Activation and Deactivation of Pre-defined PDRs. `addressUsageReporting`: UE IP Address Usage Reporting. `trace`: Signalling based Trace. `ueMeasurements`: UE level measurements. `framedRouting`: Framed Routing. `pdiOptimization`: the PDI Optimization. `multipleValuePfds`: the PFD Enhancement. `deferredPdrs`: the Deferred PDR activation and deactivation. `ethernetSessions`: Ethernet PDU sessions. `reflectiveQos`: Reflective QoS. `trafficSteering`: Traffic Steering; `steeringMetadata`: and using Metadata with it. `redirectionByUp`: the enforcement of traffic redirection in the UP function. `extendedNotification`: the Extended DL Buffering Notification Control. `anchorRelocation`: the Ethernet PDU session relocation procedure. `partialSuccess`: PFCP session establishment or modification with Partial Success. `relocationBuffering`: buffering uplink packets while an edge application server is relocated. `addressReplacement`: replacing the IP addresses and ports of the inner packet. `dnsSteering`: steering DNS traffic by the domain that a query asks for. `directReporting`: reporting QoS monitoring events directly to a consumer. `n6DelayMeasurement`: measuring and reporting the N6 delay. `mbsCharging`: MBS charging. `perSliceResources`: allocating resources by Network Instance and S-NSSAI, when the operator has also configured the UP function to do so. `l4sMarking`: ECN marking for L4S. `pduSetMarking`: PDU Set based Handling. `dynamicTraffic`: dynamically changing traffic characteristics. `multiplexedMedia`: telling multiplexed media flows apart. `moqRelay`: the MoQ relay. `connectUdp`: media related information over N6 with connect-UDP. `udpOption`: media related information over N6 in UDP options. `congestionMonitoring`: monitoring the congestion of a QoS flow. `rateMonitoring`: monitoring the data rate of a QoS flow. `bitrateMonitoring`: monitoring the available bitrate of a QoS flow. `eventSubscription`: subscription to its events over its service based interface. `pagingPolicyControl`: the Enhanced Provisioning of the Paging Policy Indicator. `multicastDelivery`: multicast MBS data over N4. `jitterMeasurement`: the N6 jitter and the End of Data Burst marking. `headerActions`: the Handling of Payload Headers. `bundling`: bundling messages in one packet. `partialPfds`: the PFD Management procedure with partial success. `atsss`: Access Traffic Steering, Switching and Splitting; `mptcpSteering`: the MPTCP steering functionality; `lowLayerSteering`: the ATSSS-LL steering functionality; `mpquicUdpSteering`: the MPQUIC-UDP steering functionality; `mpquicIpSteering`: the MPQUIC-IP one; `mpquicEthernetSteering`: the MPQUIC-E one; `sessionRestoration`: the restoration of the PFCP sessions of an FQ-CSID, a Group Id or an address of the CP function; `groupCommunication`: 5G VN Group Communication; `lowLatency`: Ultra Reliable Low Latency Communication; `redundantTransport`: redundant transmission at the transport layer; `flowMonitoring`: QoS monitoring of the packet delay per QoS flow per UE; `pathMonitoring`: QoS monitoring per GTP-U path; `iptv`: IPTV; `timeSensitiveNetwork`: integration with a Time Sensitive Network; `timeSensitiveCommunication`: time synchronization and time sensitive communication asked by an AF; `deterministicNetwork`: integration in a Deterministic Network; `directTscReporting`: direct reporting of TSC management information events; `tsnTalker`: the TSN talker and listener functionality; `deliveryStatus`: the downlink data delivery status with buffering in the UPF; `pauseOfCharging`: the notification of the start of the Pause of Charging in the user plane; `l2tp`: L2TP. `pfcpOverIpv4`, `pfcpOverIpv6`: this version of IP for PFCP; `userPlaneIpv4`, `userPlaneIpv6`: for the GTP-U packets between the two functions.",
   "from": [
    "29.244 4.1",
    "29.244 4.3.1",
@@ -183242,8 +183242,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 122,
-  "rules": 859
+  "line": 121,
+  "rules": 849
  },
  "FiveG.Pfcp.CapabilitySupport": {
   "doc": "Something that a node supports or not. `loadControl`, `overloadControl`: it supports the feature.",
@@ -183299,8 +183299,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 1207,
-  "rules": 859
+  "line": 1206,
+  "rules": 849
  },
  "FiveG.Pfcp.ClassifierChange": {
   "doc": "What an SMF does to insert an Uplink Classifier or a Branching Point, or to remove one, with its last request. `pdnType`: the PDN Type of the session, when known: 1 IPv4, 2 IPv6, 3 IPv4v6, 4 Non-IP, 5 Ethernet. `uplink`, `downlink`: how many PDRs of each direction it creates; `uplinkRouted`, `downlinkRouted`: all of them have a FAR that forwards. `touchesUplink`: it removes a PDR or updates one or a FAR; `removes`: it removes a PDR.",
@@ -183470,8 +183470,8 @@
   ],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 95,
-  "rules": 859
+  "line": 94,
+  "rules": 849
  },
  "FiveG.Pfcp.Control.element": {
   "doc": "The IE types: of the information itself, and in it of its sequence number, its metric and its validity.",
@@ -183480,7 +183480,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 174,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.Control.key": {
   "doc": "",
@@ -183488,8 +183488,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 606,
-  "rules": 859
+  "line": 593,
+  "rules": 849
  },
  "FiveG.Pfcp.Control.validityType": {
   "doc": "Timer (Period of Validity) in an OCI, Validity Timer in a UE IP Address Usage Information.",
@@ -183608,8 +183608,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 450,
-  "rules": 859
+  "line": 449,
+  "rules": 849
  },
  "FiveG.Pfcp.DelayAsked": {
   "doc": "A message of the SMF that can carry N6 Delay Measurement Control Information: a PFCP Association Setup Request or Response, or an Association Update Request. `updates`: it is the last one. `known`: the UPF announced UN6DM; `none`: nothing is known of it yet. `before`: the IDs of the instances that the message of the SMF before this one gave. `asked`: the elements.",
@@ -183662,8 +183662,20 @@
   "line": 293,
   "rules": 1
  },
+ "FiveG.Pfcp.DeletionByUp": {
+  "doc": "A PFCP Session Report Request with PSDBU at 1. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `asked`: the CP function had sent a PFCP Session Deletion Request for this session before; `none` when it is not known.",
+  "from": [
+   "29.244 6.3.5.2",
+   "29.244 7.5.8.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Pfcp/SessionProcedures.lean",
+  "line": 397,
+  "rules": 1
+ },
  "FiveG.Pfcp.DeletionTold": {
-  "doc": "A PFCP Session Report Request, or what the CP function makes of it. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `flag`: PSDBU is 1. `kept`: whether the CP function considers that the session still exists in the UP function. `deletionAsked`: the CP function had sent a PFCP Session Deletion Request for this session before; `none` when it is not known, or when PSDBU is 0.",
+  "doc": "A PFCP Session Report Request, or what the CP function makes of it. `cpSupports`, `upSupports`: that function announced the EPFAR feature. `flag`: PSDBU is 1. `kept`: whether the CP function considers that the session still exists in the UP function.",
   "from": [
    "29.244 6.3.5.2",
    "29.244 6.3.5.3"
@@ -183672,7 +183684,45 @@
   "type": true,
   "file": "FiveG/Pfcp/SessionProcedures.lean",
   "line": 379,
-  "rules": 3
+  "rules": 2
+ },
+ "FiveG.Pfcp.DeletionsAsked": {
+  "doc": "The deletions that CP functions asked for. `sessions`: by the CP function and its SEID, until this SEID comes in another PFCP Session Establishment Request. `unplaced`: by the CP function and the UP function, when the request is for a session that the course does not show.",
+  "from": [
+   "29.244 7.5.6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Pfcp/SessionProcedures.lean",
+  "line": 405,
+  "rules": 1
+ },
+ "FiveG.Pfcp.DeletionsAsked.after": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/SessionProcedures.lean",
+  "line": 410,
+  "rules": 1
+ },
+ "FiveG.Pfcp.DeletionsAsked.has": {
+  "doc": "Whether this CP function had asked this UP function to delete the session with this SEID of its own; `none` when it asked for the deletion of a session that the course does not show, since it may be this one.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/SessionProcedures.lean",
+  "line": 422,
+  "rules": 1
+ },
+ "FiveG.Pfcp.DeletionsAsked.told": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/SessionProcedures.lean",
+  "line": 425,
+  "rules": 1
  },
  "FiveG.Pfcp.Detection": {
   "doc": "The PDI of a PDR, or a Traffic Endpoint, that a message creates or updates, or that a response returns. `kind`: 1 for a PDR, 127 for a Traffic Endpoint. `update`: it existed before.",
@@ -183725,8 +183775,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2356,
-  "rules": 859
+  "line": 2355,
+  "rules": 849
  },
  "FiveG.Pfcp.DownlinkArrival.calls": {
   "doc": "The UP function has to notify the CP function about the packet.",
@@ -183738,17 +183788,16 @@
   "rules": 1
  },
  "FiveG.Pfcp.DownlinkReported": {
-  "doc": "A Downlink Data Report that a UP function sends. `reported`: the PDR IDs in it; `own`: those of the session. `sizeAsked`: a BAR of the session has RDSI set to 1 in the MT-EDT or MT-SDT Control Information. `size`: the report has the DL Data Packets Size, by itself or in a Downlink Data Service Information. `sizePerFlow`: the one that asks is the MT-SDT Control Information. `services`: the Downlink Data Service Information of the report.",
+  "doc": "A Downlink Data Report that a UP function sends. `reported`: the PDR IDs in it; `own`: those of the session. `sizeAsked`: a BAR of the session has RDSI set to 1 in the MT-EDT or MT-SDT Control Information. `size`: the report has the DL Data Packets Size, by itself or in a Downlink Data Service Information.",
   "from": [
    "29.244 5.2.3.1",
-   "29.244 5.2.4.1",
-   "29.244 7.5.8.2"
+   "29.244 5.2.4.1"
   ],
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
   "line": 205,
-  "rules": 3
+  "rules": 2
  },
  "FiveG.Pfcp.DriftMeasure": {
   "doc": "What a clock drift report tells of an external time domain.",
@@ -183818,8 +183867,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3485,
-  "rules": 859
+  "line": 3484,
+  "rules": 849
  },
  "FiveG.Pfcp.ElementDeed": {
   "doc": "What a node does with an information element, as clause 8 says it; the rules in `ElementHandling.lean` say when. * `ignoresTheOctets`: it skips octets of an element that it does not know. * `takesAsAnError`: it handles the element as an error. * `ordersAsTheTables`: it puts the elements of a message, and those in a grouped element, in the order of the table that defines them. * `handlesAnyOrder`: it handles a message whose elements come in another order than the one of the table. * `evaluatesSpareBits`: it looks at spare bits to decide something. * `treatsAsAnInvalidElement`: it handles the element as an invalid one. * `givesCause n`: its response has the Cause value `n`. * `setsBothInterfacesToAccess`: it sets the Source Interface of the PDR and the Destination Interface of its FAR to Access. * `assignsAnFteid`: it allocates an F-TEID with an IPv4 address, an IPv6 address or both, as the V4 and V6 flags ask. * `matchesTheSdfFilter`: it takes a packet as matching an SDF Filter. `matchesAnRtpInstance`: it takes a packet as matching one instance of (S)RTP Multiplexed Media Identification Information. * `overlapsRtpInstances`: it gives one SDF Filter instances of (S)RTP Multiplexed Media Identification Information that overlap. * `splitsRtpAndRtcpByPrecedence`: it gives PDRs of different precedence, one for the RTCP packets of a source and one for its RTP packets. * `usesAFilterOfThisKind`: it writes an SDF Filter of the kind that the circumstance names. * `reusesAnSdfFilterId`: it gives an SDF Filter the ID of another SDF Filter of the same session. * `writesBidirectionalAsDownlink`: it writes the addresses and ports of a bidirectional SDF Filter as for downlink flows. * `appliesTheBidirectionalFilter`: it applies the SDF Filter as clause 5.2.1A.2A says. * `roundsUpTheBitRate`: it rounds a bit rate up to the next kilobit per second. `keepsTheBitRateRange`: it keeps the bit rate in the range that 36.413 gives. * `assignsTheCorrelationId`: it allocates the QER Correlation ID itself, and gives it in each session whose QERs it correlates. * `changesOnlyThePort`: it keeps the destination address of a packet and changes only its destination port to the Redirect Port. * `acceptsAnUnsetMandatoryFeature`: it accepts a Features IE in which a feature that this release makes mandatory is not set. * `buffersInTheUp`, `buffersInTheCp`: downlink data is buffered in the UP function, or in the CP function. * `supportsTreu`, `supportsPdiOptimisation`, `supportsTheMandatoryFeatures`: it supports Traffic Redirection Enforcement, the PDI optimised signalling, or FTUP and EMPU. * `setsZeroDelayToClear`: it sends a Downlink Data Notification Delay of zero. * `dropsTheBufferedPackets`: it drops all the packets buffered for the session before it applies the Apply Action of the FARs. * `sendsEndMarkers`: it builds End Marker packets and sends them to the old F-TEID of the downstream node when it switches to the new one. * `reportsAllUrrsAtOnce`: it sends at once usage reports for all the URRs provisioned for the session. * `removesTheCsid`: it sends an FQ-CSID with no CSID, Node-ID Type and Node-Address at zero, and the Node Type of the FQ-CSID to remove. * `takesTheDefaultPrefix`: it takes the IPv6 prefix as a /64. `matchesOnThePrefix`: it compares only the prefix part of an IPv6 address, not the interface identifier. * `choosesByLocalConfiguration`: it decides the value from its own configuration. * `assignsAUeAddress`: it allocates the UE IPv4 address or IPv6 address that the CHOOSE flag asks for. * `ignoresTheSdBit`: it pays no attention to the S/D bit. * `takesCiamIntoAccount`: it acts on CIAM. * `sendsToOneAddress`: it sends the packet to the IPv4 address or to the IPv6 address of the F-TEID. * `asksBothGtpuFamilies`: it sets both bits for GTP-U over IPv4 and over IPv6 in an Outer Header Creation. * `recreatesStoredExtensionHeaders`: it adds to the packet the GTP-U extension headers stored for it when the outer header was removed. `setsTheStoredMessageType`: it gives the GTP-U message the type stored then. * `givesTheTunnelEndpointAddress`: the IP address of the Outer Header Creation is the one of the tunnel endpoint in the data network. * `marksTheInterfaceOfOrigin`: it notes, inside, that the packet came from N19 or from N6. * `buildsTheLowLayerSsmHeader`: it builds a GTP-U header with the C-TEID, and IP addresses from the Multicast Transport Information: the multicast distribution address as destination, the source address as source. * `storesTheExtensionHeaders`: it keeps the GTP-U extension headers that are to be forwarded and that the GTP-U Extension Header Deletion does not ask to delete. `storesTheMessageType`: it keeps the type of a GTP-U signalling message to forward. * `usesValue6ForGtpuRemoval`: it asks for the removal of GTP-U/UDP/IP with the value 6. * `popsTheOuterTag`: it removes the outer VLAN tag: the S-TAG, or the only tag. `popsBothTags`: it removes the S-TAG and the C-TAG. * `rejectsAsIncorrect`: it rejects the request with the cause 69 and an Offending IE that names the Outer Header Removal. * `includesTheDeletionField`: it puts octet 6, the GTP-U Extension Header Deletion, in the Outer Header Removal. * `deletesThePduSessionContainer`: it sets the bit of the PDU Session Container in the GTP-U Extension Header Deletion. * `followsTheHttpFormat`: the Header Field Name and Value are as RFC 9110 clause 5 wants an HTTP header field. * `usesThisValue`: it uses the value of an Outer Header Creation or Removal that the circumstance names. `asksToModifyTheContainer`: it asks the PSA UPF to change the PDU Session Container that it keeps, for example its QFI. * Added for 8.2.76 to 8.2.282. `usesTheField`: it takes into account a field whose use a flag decides. `ignoresTheReservedBit`: it pays no attention to a reserved bit. `setsAoci`: it sets AOCI in the OCI Flags. `reportsNonZeroUsage`: it reports every usage that is not zero for the sessions that the release of the association concerns. `prefersTheAlternativeSmf`: it takes the alternative SMF address as the preferred one when it reselects a PFCP entity, as 5.22.2 and 5.22.3 say. `replicatesThePacket`: it makes a copy of the packet and applies its FAR, QER and URR. `continuesDetection`: it goes on looking for PDRs of other sessions that match the packet, as 5.2.1 says. `deletesTheSessionOnSmfFailure`: on an SMF failure it deletes the session as if there were no SMF set. `allocatesSteeringResources`: it allocates the resources of the steering function asked, as 5.20.2.1, 5.20.3.1 or 5.20.2A.1 says. `includesBothAddressFamilies`: it gives both the IPv4 and the IPv6 addresses of the proxy or of the link-specific addresses. `reportsRateControlStatus`: it reports the rate control status when the session is released. `requestsFromTheLns`: it asks the LNS for the address that the flag names. `replacesTheSourceAddress`: it puts the mapped N6 address in place of the private source address of the UE in traffic to N6. `alsoReportsOverN4`: it reports event notifications over N4 as well. `allocatesALowLayerSsm`: it allocates a low layer SSM and a C-TEID. `joinsTheMulticastTree`: it joins the multicast tree of the SSM of the MBS session. `assignsAUdpTunnel`: it allocates a UDP port with an IPv4 or IPv6 address as the V4 or V6 flag asks. `marksAsTheQerAsks`: it adds to the GTP-U packets the marking or information that the flag of the QER Indications names. `measuresTrafficParameters`: it measures, and for the uplink periodicity reports, the parameter that the flag names, as 5.38.4 says. `echoesTheIndication`: it puts the default flow indication in its QoS monitoring report. `assignsAMappedAddress`: it allocates an IPv4 address as mapped N6 address. `sendsToTheTraceCollectionEntity`: it sends the measurements to the trace collection entity, as 5.15A says. `derivesTheDscpFromIncoming`: it sets the outer DSCP of outgoing packets from the DSCP of the incoming ones, as 5.4.13 says. `carriesAnotherIdentity`: it puts in the SUPI, GPSI or PEI field an identity of another kind than the one that field is kept for. `movesTheIdentityToItsField`: it puts an IMSI, NAI, MSISDN or IMEI received inside another identity in the field of its own. `fillsTheMncWithOnes`: it writes 1111 for the third MNC digit. `givesTheFullApn`: it writes the APN or DNN with both its network and operator identifiers. `copiesTheFramedPool`: it copies the value of Framed-Pool or Framed-Ipv6-Pool into the pool identity. `writesThePortOnTwoOctets`: it writes the port number on the last two octets, the first two at zero. `disallowsPmfRtt`: it sets DRTTI. `setsUmn6rs`: it sets UMN6RS. `setsPduSetFlags`: it sets PSSAI or NPDSI. `usesTheSeparateRoamingValue`: it keeps the value shared by roaming and non-roaming interfaces for the non-roaming one, and uses the value of the roaming one for it. `usesAuthenticatedStamp`: it uses the authenticated mode of STAMP. `usesASecureTransport`: it uses a secure transport for STAMP. `usesUnauthenticatedStamp`: it uses the unauthenticated mode of STAMP. `usesTheRouterId`: it encodes the user plane node ID as a router ID. `provisionsDeepInspection`: it provisions or activates a PDR that needs deep packet inspection predefined in the UPF. `refersToAPtpPort`: the port number refers to a PTP port rather than an Ethernet port. `encodesAsAnNfInstanceId`: it encodes a Group Id as an NF Instance ID is.",
@@ -183849,8 +183898,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3304,
-  "rules": 859
+  "line": 3303,
+  "rules": 849
  },
  "FiveG.Pfcp.ElementDeed.code": {
   "doc": "",
@@ -183858,8 +183907,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3480,
-  "rules": 859
+  "line": 3479,
+  "rules": 849
  },
  "FiveG.Pfcp.ElementDeed.plain": {
   "doc": "The deeds without a number, in this order; `givesCause n` is written as 1000 + n.",
@@ -183867,8 +183916,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3470,
-  "rules": 859
+  "line": 3469,
+  "rules": 849
  },
  "FiveG.Pfcp.ElementRow": {
   "doc": "One row of a table. `on`: the reference points with an X. `several`: several elements of this type may be present. `when`: the condition: at least one item of each list. `only`: written in the same way, when the text leaves no other occasion for the element. `nodeType`: for an FQ-CSID, the Node Type that tells its row from the others. `says`: what the element says. Added for the session related messages: `least`: how many elements of this type a mandatory or conditional row asks for; `most`: when several may be there, how many at most, `none` when the table sets no bound; `severalWhen`: written as `when`, the condition under which several may be there, `[]` when there is none.",
@@ -183911,7 +183960,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 11,
-  "rules": 860
+  "rules": 850
  },
  "FiveG.Pfcp.Elements.bit": {
   "doc": "",
@@ -183920,7 +183969,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 21,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.Elements.contents": {
   "doc": "",
@@ -183929,7 +183978,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 17,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.Elements.first": {
   "doc": "",
@@ -183938,7 +183987,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 18,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.Elements.has": {
   "doc": "",
@@ -183988,9 +184037,9 @@
   ],
   "also": [],
   "type": true,
-  "file": "FiveG/Pfcp/Events.lean",
-  "line": 3708,
-  "rules": 859
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 35,
+  "rules": 12
  },
  "FiveG.Pfcp.EndpointOption": {
   "doc": "What a Traffic Endpoint may have.",
@@ -184098,8 +184147,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 289,
-  "rules": 859
+  "line": 288,
+  "rules": 849
  },
  "FiveG.Pfcp.Fact.key": {
   "doc": "",
@@ -184107,8 +184156,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 555,
-  "rules": 859
+  "line": 549,
+  "rules": 849
  },
  "FiveG.Pfcp.FarOption": {
   "doc": "What a FAR may ask or have. The first ones are the flags of the Apply Action: DROP, FORW, FSSM, MBSU, BUFF, NOCP, DDPN, BDPN, DUPL, IPMA, IPMD, DFRT, EDRT. `bufferingRule`: it names a BAR. `headerEnrichment`, `headerHandling`, `linkedEndpoint`: a Header Enrichment, a Header Handling Control Rule, a Linked Traffic Endpoint ID.",
@@ -184148,6 +184197,17 @@
   "file": "FiveG/Pfcp/ForwardingRules.lean",
   "line": 62,
   "rules": 2
+ },
+ "FiveG.Pfcp.FarWithItsPdrs": {
+  "doc": "A FAR that a request creates or updates, with the PDRs that name it. `action`: its Apply Action. `detections`: what each of these PDRs detects, with what its Traffic Endpoints say.",
+  "from": [
+   "29.244 5.2.3.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Pfcp/ForwardingRules.lean",
+  "line": 949,
+  "rules": 1
  },
  "FiveG.Pfcp.FaultyRequest": {
   "doc": "A request with an error that its octets show, and the answer to it. `cause`: 66 for mandatory elements that are missing, 68 for a wrong length. `types`: the elements that are missing, or the one whose length goes beyond the message; `[]` when it is the length of the message itself that is wrong. `told`: the cause of the answer, `none` without answer; `offending`: the type in its Offending IE.",
@@ -184204,8 +184264,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2108,
-  "rules": 859
+  "line": 2107,
+  "rules": 849
  },
  "FiveG.Pfcp.FieldWritten": {
   "doc": "A field of several octets, or of one: the value that its sender means, and the octets sent, the first one first.",
@@ -184228,8 +184288,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2183,
-  "rules": 859
+  "line": 2182,
+  "rules": 849
  },
  "FiveG.Pfcp.FilterWritten": {
   "doc": "A packet filter that a CP function writes in a PDI. `received`: the Flow Description that came from the PCRF or PCF, `[]` when there is none. `written`: the one in the PDI. `side`: the Source Interface of the PDR. `towardsUe`: the traffic goes to the UE, otherwise to the PDN. `sourceIsOrigin`: the \"source\" of the filter is the CP function or SGi-LAN from which the traffic comes; `destinationIsTarget`: its \"destination\" is the UE, or the PDN, to which it goes. `asDownlink`: the source and destination MAC addresses are set as for downlink flows; `none`: there are none.",
@@ -184240,8 +184300,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2168,
-  "rules": 859
+  "line": 2167,
+  "rules": 849
  },
  "FiveG.Pfcp.FinalCollection": {
   "doc": "A CP function that sends an Association Release Request. `finalReportsWanted`: the sessions for which it needs the final usage reports. `deletionAsked`: the sessions with this UP function for which it has started a PFCP Session Deletion Procedure. `inTime`: it did so for all of them before the Graceful Release Period expired, if there is one.",
@@ -184367,8 +184427,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 618,
-  "rules": 859
+  "line": 617,
+  "rules": 849
  },
  "FiveG.Pfcp.ForwardingFars": {
   "doc": "The FARs of the PDRs that forward data from EPS to 5GS in one PFCP session, that is for one PDU session: the F-TEID of the data forwarding tunnel, and the FAR ID, for each E-RAB.",
@@ -184401,8 +184461,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3187,
-  "rules": 859
+  "line": 3186,
+  "rules": 849
  },
  "FiveG.Pfcp.FteidAsked": {
   "doc": "A Local F-TEID in a PDR or Traffic Endpoint that a CP function creates, also one for redundant transmission. `chooses`: the CHOOSE flag is 1. `known`: the UP function had returned this F-TEID for the session. `restoration`: the request restores a PFCP session (RESTI).",
@@ -184426,8 +184486,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 641,
-  "rules": 859
+  "line": 640,
+  "rules": 849
  },
  "FiveG.Pfcp.FteidSwitch": {
   "doc": "The response that accepts a modification of the F-TEID in the Outer Header Creation of a FAR. `switched`: the UP function had switched to the new F-TEID.",
@@ -184448,8 +184508,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2382,
-  "rules": 859
+  "line": 2381,
+  "rules": 849
  },
  "FiveG.Pfcp.GoalSeen": {
   "doc": "What a CP function wants to obtain with the last request that it sent, among `goals`, and what this request does. `goal`, `ids`, `value`: as in `RuleGoal`. `establishes`: it is a PFCP Session Establishment Request. `on`: the reference points. `up`: the features that the UP function announced. `request`: the elements of the request. `before`, `after`: the rules of the session before and after it.",
@@ -184696,7 +184756,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 155,
+  "line": 154,
   "rules": 122
  },
  "FiveG.Pfcp.Handling.calledFor": {
@@ -184705,7 +184765,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 165,
+  "line": 164,
   "rules": 4
  },
  "FiveG.Pfcp.Handling.due": {
@@ -184734,8 +184794,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 666,
-  "rules": 859
+  "line": 653,
+  "rules": 849
  },
  "FiveG.Pfcp.HeaderCreated": {
   "doc": "An Outer Header Creation: the first octet of its description, and the TEID with the IP address after it.",
@@ -184848,7 +184908,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 197,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.HeldInformation.validAt": {
   "doc": "",
@@ -184857,7 +184917,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 203,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.Identified": {
   "doc": "What a node recognizes by an F-TEID: `forwardedData`: the PDN connection and the bearer of data forwarded to the CP function; `interceptedTraffic`: the traffic intercepted; `errorIndication`: the bearer for which an Error Indication Report came.",
@@ -184869,8 +184929,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 517,
-  "rules": 859
+  "line": 516,
+  "rules": 849
  },
  "FiveG.Pfcp.IdentifierStored": {
   "doc": "The identifier under which a node stores a new association, and the Node ID that its peer gave.",
@@ -185131,8 +185191,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2058,
-  "rules": 859
+  "line": 2057,
+  "rules": 849
  },
  "FiveG.Pfcp.InactivityPerPdr": {
   "doc": "A request that creates or updates URRs. `announced`: the UP function announced the UPIDP feature. `watches`: for each URR with a User Plane Inactivity Timer that is not zero, whether a PDR is associated with it.",
@@ -185188,8 +185248,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 269,
-  "rules": 859
+  "line": 268,
+  "rules": 849
  },
  "FiveG.Pfcp.IncomingBasis": {
   "doc": "How an overloaded node ranks what comes in: initial messages by the schemes of message throttling, or messages by the priority in the PFCP header.",
@@ -185200,8 +185260,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 261,
-  "rules": 859
+  "line": 260,
+  "rules": 849
  },
  "FiveG.Pfcp.IncomingRanked": {
   "doc": "Whether an overloaded node ranks the messages that come in, and on what basis; `none`: it does not.",
@@ -185226,7 +185286,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 181,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.InformationActedOn": {
   "doc": "Control information received in a message, and whether the CP function was able to act on it.",
@@ -185297,8 +185357,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 564,
-  "rules": 859
+  "line": 563,
+  "rules": 849
  },
  "FiveG.Pfcp.InspectionUntold": {
   "doc": "A UPF that did not send the Packet Inspection functionality IE to a CP function. `inspects`: whether the UPF has packet inspection capabilities; `learned`: how the CP function finds which.",
@@ -185321,8 +185381,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3278,
-  "rules": 859
+  "line": 3277,
+  "rules": 849
  },
  "FiveG.Pfcp.InstanceUpdate": {
   "doc": "The instances that a UPF holds, before and after a message that changes some. Each has its ID and the content of its element without the ID. `received`: the instances in the message; `[]` in the place of the content when there is only the ID. `allDeleted`: the message has the element with a null length, for all the instances.",
@@ -185334,8 +185394,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3289,
-  "rules": 859
+  "line": 3288,
+  "rules": 849
  },
  "FiveG.Pfcp.InstanceUpdate.expected": {
   "doc": "What the instances of a UPF are to be after an update.",
@@ -185369,7 +185429,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Seid.lean",
   "line": 29,
-  "rules": 863
+  "rules": 865
  },
  "FiveG.Pfcp.InterfacesLearnt": {
   "doc": "How a CP function determines which of Sxa, Sxb, Sxc and combined Sxa/Sxb a UP function supports.",
@@ -185393,8 +185453,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2416,
-  "rules": 859
+  "line": 2415,
+  "rules": 849
  },
  "FiveG.Pfcp.L2tpRefusal": {
   "doc": "The cause with which the UP function rejects a PFCP Session Establishment Request that asks for an L2TP session.",
@@ -185451,8 +185511,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 280,
-  "rules": 859
+  "line": 279,
+  "rules": 849
  },
  "FiveG.Pfcp.LeaseAction": {
   "doc": "What an SMF does about an IP address leased by a DHCP or AAA server.",
@@ -185462,8 +185522,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 581,
-  "rules": 859
+  "line": 580,
+  "rules": 849
  },
  "FiveG.Pfcp.LimitReached": {
   "doc": "The usage of a URR reaches a limit. `quota`: it is the quota, otherwise the threshold. `other`: the URR has the other one too. `trigger`: the reporting trigger for this limit is set. `reported`: the UP function generates a usage report for that.",
@@ -185473,8 +185533,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2204,
-  "rules": 859
+  "line": 2203,
+  "rules": 849
  },
  "FiveG.Pfcp.LocalRelease": {
   "doc": "A UP function that asked for the release with a Graceful Release Period or the URSS flag. `expired`: the period, or the configurable timer, has expired and no Association Release Request came. `releasesLocally`: it releases the association by itself, as if the request had come.",
@@ -185495,7 +185555,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 622,
+  "line": 646,
   "rules": 2
  },
  "FiveG.Pfcp.MarOption.all": {
@@ -185504,7 +185564,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 632,
+  "line": 656,
   "rules": 2
  },
  "FiveG.Pfcp.MarOption.isOpen": {
@@ -185513,7 +185573,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 637,
+  "line": 661,
   "rules": 3
  },
  "FiveG.Pfcp.MarOption.taken": {
@@ -185522,7 +185582,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 633,
+  "line": 657,
   "rules": 2
  },
  "FiveG.Pfcp.MarkerSession": {
@@ -185645,7 +185705,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 13,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.Message.accepts": {
   "doc": "The response accepts its request: cause values 1 to 63.",
@@ -185654,7 +185714,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Traffic.lean",
   "line": 85,
-  "rules": 869
+  "rules": 861
  },
  "FiveG.Pfcp.Message.all": {
   "doc": "",
@@ -185663,7 +185723,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 16,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.Message.bit": {
   "doc": "Bit `b` of octet `i`, both counted from 1; bit 8 is the most significant.",
@@ -185681,7 +185741,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 75,
-  "rules": 872
+  "rules": 864
  },
  "FiveG.Pfcp.Message.element": {
   "doc": "The content of the first information element of this type, at the level of the message.",
@@ -185690,7 +185750,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 70,
-  "rules": 872
+  "rules": 864
  },
  "FiveG.Pfcp.Message.field": {
   "doc": "",
@@ -185699,7 +185759,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 50,
-  "rules": 877
+  "rules": 869
  },
  "FiveG.Pfcp.Message.foFlag": {
   "doc": "",
@@ -185717,7 +185777,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 78,
-  "rules": 869
+  "rules": 859
  },
  "FiveG.Pfcp.Message.headerLength": {
   "doc": "Everything before the information elements.",
@@ -185735,7 +185795,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 26,
-  "rules": 859
+  "rules": 851
  },
  "FiveG.Pfcp.Message.kind?": {
   "doc": "",
@@ -185780,7 +185840,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 27,
-  "rules": 896
+  "rules": 888
  },
  "FiveG.Pfcp.Message.octets": {
   "doc": "",
@@ -185789,7 +185849,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 25,
-  "rules": 897
+  "rules": 889
  },
  "FiveG.Pfcp.Message.pfdSets": {
   "doc": "The Application ID's PFDs of a PFD Management Request.",
@@ -185834,7 +185894,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 123,
-  "rules": 873
+  "rules": 863
  },
  "FiveG.Pfcp.Message.sFlag": {
   "doc": "",
@@ -185852,7 +185912,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 58,
-  "rules": 869
+  "rules": 859
  },
  "FiveG.Pfcp.Message.sequenceNumber": {
   "doc": "",
@@ -185861,7 +185921,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 61,
-  "rules": 874
+  "rules": 864
  },
  "FiveG.Pfcp.Message.sessionRelated": {
   "doc": "The rows of Table 7.3-1 under \"PFCP Session related messages\", those for future use included.",
@@ -185888,7 +185948,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 38,
-  "rules": 886
+  "rules": 878
  },
  "FiveG.Pfcp.Message.unnumbered": {
   "doc": "The message with sequence number 0.",
@@ -185927,9 +185987,9 @@
   ],
   "also": [],
   "type": true,
-  "file": "FiveG/Pfcp/Events.lean",
-  "line": 3718,
-  "rules": 859
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 45,
+  "rules": 12
  },
  "FiveG.Pfcp.MessageInPacket": {
   "doc": "A message in its UDP packet. `bundled`: another PFCP message is in the same packet. `announced`: both functions announced BUNDL; `none`: this is not known.",
@@ -185954,7 +186014,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 87,
-  "rules": 875
+  "rules": 867
  },
  "FiveG.Pfcp.MessageKind.response": {
   "doc": "",
@@ -185981,7 +186041,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 99,
-  "rules": 875
+  "rules": 867
  },
  "FiveG.Pfcp.MessageRoute": {
   "doc": "A message, the function that sends it, and the reference points between the two nodes.",
@@ -186130,8 +186190,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3235,
-  "rules": 859
+  "line": 3234,
+  "rules": 849
  },
  "FiveG.Pfcp.Need": {
   "doc": "What a table asks for one element: `mandatory`: it shall be there; `conditional`: it shall be there if the condition is met; `recommended`: it should then be there; `optional`: it may be there, if there is a condition only when it is met.",
@@ -186154,8 +186214,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2285,
-  "rules": 859
+  "line": 2284,
+  "rules": 849
  },
  "FiveG.Pfcp.NewParameter": {
   "doc": "A parameter of a later version, for the information that a UP function sends.",
@@ -186188,8 +186248,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2372,
-  "rules": 859
+  "line": 2371,
+  "rules": 849
  },
  "FiveG.Pfcp.NumberFromTime": {
   "doc": "The sequence number of some control information, and when the information was generated, as an unsigned integer.",
@@ -186214,7 +186274,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 123,
+  "line": 122,
   "rules": 19
  },
  "FiveG.Pfcp.OtherSeidAddress": {
@@ -186237,8 +186297,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 105,
-  "rules": 859
+  "line": 104,
+  "rules": 849
  },
  "FiveG.Pfcp.OverloadScope": {
   "doc": "What the Overload Control Information that a UP function sends is about. `forNode`: it is to be associated with the Node ID; otherwise with the PFCP entity of the session. `flagged`: the AOCI flag is 1.",
@@ -186259,8 +186319,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2118,
-  "rules": 859
+  "line": 2117,
+  "rules": 849
  },
  "FiveG.Pfcp.PacketLeg": {
   "doc": "Between which nodes a user plane packet is forwarded: from the UP function to the CP function, back, from the UP function to the RAN, or to the SX3LIF or LMISF for lawful interception.",
@@ -186272,8 +186332,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 507,
-  "rules": 859
+  "line": 506,
+  "rules": 849
  },
  "FiveG.Pfcp.PacketLimited": {
   "doc": "A packet for which a QER limits the packet rate. `allowed`, `additional`: the numbers of packets allowed for one period, and in addition; `place`: the place of the packet in this period, from 1. `passed`: it is sent on at once, neither discarded nor delayed. The limits are those of the Packet Rate.",
@@ -186283,8 +186343,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2452,
-  "rules": 859
+  "line": 2451,
+  "rules": 849
  },
  "FiveG.Pfcp.PacketLookup": {
   "doc": "How a UP function finds the PDR for a packet. `session`: the PFCP session to which the packet corresponds; `searched`: the one whose PDRs it searches. `matching`: the PDRs provisioned there that match the packet, as PDR ID and Precedence one after the other; `selected`: the PDR that it takes.",
@@ -186294,8 +186354,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2096,
-  "rules": 859
+  "line": 2095,
+  "rules": 849
  },
  "FiveG.Pfcp.PacketMatch": {
   "doc": "A packet that a UP function compares with a PDR. `uplink`: the PDR is for the uplink. `source`, `destination`: the IP addresses of the packet. `matched`: the UP function finds that it matches the framed routes of the PDR.",
@@ -186305,8 +186365,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 705,
-  "rules": 859
+  "line": 704,
+  "rules": 849
  },
  "FiveG.Pfcp.PacketTreated": {
   "doc": "What a UP function does with a packet by a FAR. `asked`: the content of the Apply Action. `treatments`: what it does. `forwarding`, `buffering`, `duplicating`: it uses these parameters of the FAR, or of its BAR, as far as there are any.",
@@ -186316,8 +186376,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2128,
-  "rules": 859
+  "line": 2127,
+  "rules": 849
  },
  "FiveG.Pfcp.PacketTreated.follows": {
   "doc": "What the flags ask; a packet to be buffered may be discarded, when the time or the number of packets for buffering is exceeded.",
@@ -186352,7 +186412,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 6,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.PartialAnswer": {
   "doc": "A response that accepts a request to establish or modify a session in part. `failed`: the rule that the UP function could not apply, as Rule ID Type and Rule ID. `told`: in each Partial Failure Information, the Failed Rule ID and the Failure Cause.",
@@ -186362,7 +186422,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 873,
+  "line": 897,
   "rules": 1
  },
  "FiveG.Pfcp.PartialPfdsTold": {
@@ -186393,8 +186453,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3250,
-  "rules": 859
+  "line": 3249,
+  "rules": 849
  },
  "FiveG.Pfcp.PathReportOwed": {
   "doc": "A user plane path whose failure or recovery the UP function detected. `peer`: the IP address of the remote GTP-U peer. `sent`: the UP function sent a PFCP Node Report Request with a report of this kind about this peer.",
@@ -186470,8 +186530,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2440,
-  "rules": 859
+  "line": 2439,
+  "rules": 849
  },
  "FiveG.Pfcp.PdrStatus.expected": {
   "doc": "The status that the times give now. With both: when the activation comes first, the PDR is active between them; when the deactivation comes first, before it and after the activation.",
@@ -186499,8 +186559,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3745,
-  "rules": 859
+  "line": 3692,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpAct.ofEvent": {
   "doc": "The act that an event says, with the node, if it is of this vocabulary.",
@@ -186508,7 +186568,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 4531,
+  "line": 4463,
   "rules": 0
  },
  "FiveG.Pfcp.PfcpConfig": {
@@ -186521,8 +186581,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 381,
-  "rules": 859
+  "line": 380,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet": {
   "doc": "All the nodes of a course. Maps have as key a number made of what identifies the thing, by `keyOfName` and `both`.",
@@ -186531,7 +186591,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 378,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.associated": {
   "doc": "",
@@ -186539,8 +186599,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 409,
-  "rules": 859
+  "line": 406,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.association": {
   "doc": "",
@@ -186548,8 +186608,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 408,
-  "rules": 859
+  "line": 405,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.carries": {
   "doc": "",
@@ -186557,8 +186617,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 500,
-  "rules": 859
+  "line": 494,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.contentAsked": {
   "doc": "The rules that a session has once this PFCP Session Establishment or Modification Request of its CP function is accepted: what the message alone says when the response has not come, what is remembered afterwards.",
@@ -186566,7 +186626,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 455,
+  "line": 449,
   "rules": 181
  },
  "FiveG.Pfcp.PfcpNet.contentAt": {
@@ -186575,8 +186635,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 441,
-  "rules": 859
+  "line": 438,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.contentFor": {
   "doc": "The session that a session related message is about, as it was before it: the one of the SEID in a request, and for a response the one of its request.",
@@ -186584,8 +186644,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 447,
-  "rules": 859
+  "line": 444,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.contentOf": {
   "doc": "",
@@ -186593,8 +186653,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 443,
-  "rules": 859
+  "line": 440,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.cpAnnounces": {
   "doc": "",
@@ -186602,17 +186662,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 437,
+  "line": 434,
   "rules": 53
- },
- "FiveG.Pfcp.PfcpNet.deletionAskedFor": {
-  "doc": "Whether the CP function had asked for the deletion of the session with this SEID of its own; `none` when it asked this UP function to delete a session that the course does not show, since it may be this one.",
-  "from": [],
-  "also": [],
-  "type": false,
-  "file": "FiveG/Pfcp/Network.lean",
-  "line": 452,
-  "rules": 3
  },
  "FiveG.Pfcp.PfcpNet.does": {
   "doc": "",
@@ -186620,8 +186671,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 614,
-  "rules": 859
+  "line": 601,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.dropContent": {
   "doc": "",
@@ -186629,8 +186680,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 446,
-  "rules": 859
+  "line": 443,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.entitiesWith": {
   "doc": "The names configured with the same Node ID: the PFCP entities of the same function.",
@@ -186647,8 +186698,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 431,
-  "rules": 246
+  "line": 428,
+  "rules": 247
  },
  "FiveG.Pfcp.PfcpNet.interfaces": {
   "doc": "",
@@ -186656,8 +186707,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 426,
-  "rules": 204
+  "line": 423,
+  "rules": 205
  },
  "FiveG.Pfcp.PfcpNet.noLonger": {
   "doc": "A request no longer waits.",
@@ -186665,8 +186716,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 520,
-  "rules": 859
+  "line": 514,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.node": {
   "doc": "",
@@ -186674,8 +186725,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 403,
-  "rules": 859
+  "line": 400,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.passed": {
   "doc": "",
@@ -186683,8 +186734,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 566,
-  "rules": 859
+  "line": 560,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.release": {
   "doc": "",
@@ -186692,7 +186743,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 410,
+  "line": 407,
   "rules": 17
  },
  "FiveG.Pfcp.PfcpNet.requestOf": {
@@ -186701,8 +186752,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 515,
-  "rules": 859
+  "line": 509,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.sessionAnswered": {
   "doc": "What an answer changes in the rules of a session.",
@@ -186710,8 +186761,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 476,
-  "rules": 859
+  "line": 470,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.setContent": {
   "doc": "",
@@ -186719,8 +186770,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 444,
-  "rules": 859
+  "line": 441,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.side": {
   "doc": "Which function `a` is when it speaks with `b`: from a configuration, else from a name.",
@@ -186728,8 +186779,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 420,
-  "rules": 859
+  "line": 417,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.startsAgain": {
   "doc": "Forgets the associations of a node that starts again, and lets it start its numbers again.",
@@ -186737,8 +186788,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 610,
-  "rules": 859
+  "line": 597,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.toldBy": {
   "doc": "What `a` told `b`.",
@@ -186746,8 +186797,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 405,
-  "rules": 859
+  "line": 402,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.upAnnounces": {
   "doc": "",
@@ -186755,7 +186806,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 438,
+  "line": 435,
   "rules": 76
  },
  "FiveG.Pfcp.PfcpNet.updates": {
@@ -186764,8 +186815,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 531,
-  "rules": 859
+  "line": 525,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.usageTold": {
   "doc": "What the usage reports of a message about this session change.",
@@ -186773,8 +186824,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 471,
-  "rules": 859
+  "line": 465,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.waitsFor": {
   "doc": "",
@@ -186782,8 +186833,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 525,
-  "rules": 859
+  "line": 519,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.withNode": {
   "doc": "",
@@ -186791,8 +186842,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 404,
-  "rules": 859
+  "line": 401,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNet.withTold": {
   "doc": "",
@@ -186800,8 +186851,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 407,
-  "rules": 859
+  "line": 404,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNode": {
   "doc": "What a node remembers for itself.",
@@ -186812,7 +186863,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 328,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNode.hasSent": {
   "doc": "What waited for this message no longer waits.",
@@ -186820,8 +186871,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 556,
-  "rules": 859
+  "line": 550,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNode.knows": {
   "doc": "",
@@ -186829,7 +186880,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 607,
+  "line": 594,
   "rules": 36
  },
  "FiveG.Pfcp.PfcpNode.sessionWith": {
@@ -186838,8 +186889,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 414,
-  "rules": 859
+  "line": 411,
+  "rules": 849
  },
  "FiveG.Pfcp.PfcpNode.sessionsWith": {
   "doc": "",
@@ -186847,7 +186898,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 411,
+  "line": 408,
   "rules": 8
  },
  "FiveG.Pfcp.PfcpNode.supportSaid": {
@@ -186865,7 +186916,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 608,
+  "line": 595,
   "rules": 6
  },
  "FiveG.Pfcp.PfcpStep": {
@@ -186874,8 +186925,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 673,
-  "rules": 859
+  "line": 660,
+  "rules": 849
  },
  "FiveG.Pfcp.PfdContentsSent": {
   "doc": "The content of a PFD Contents IE in a PFD Management Request. `multipleAnnounced`: the UP function announced the PFDE feature.",
@@ -186930,8 +186981,8 @@
   ],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 422,
-  "rules": 859
+  "line": 421,
+  "rules": 849
  },
  "FiveG.Pfcp.PfdUpdate": {
   "doc": "What becomes of the PFDs in a UP function that received a PFD Management Request. `partialAcceptance`: both functions announced the PAPFD feature. `done`: all that the request asks for could be done. `partPossible`: it could be done for a part. `before`, `after`: the PFDs that the UP function has. `cause`, `offending`: what its response says.",
@@ -186964,8 +187015,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2322,
-  "rules": 859
+  "line": 2321,
+  "rules": 849
  },
  "FiveG.Pfcp.PoolQuota": {
   "doc": "The quota or threshold that a CP function gives to the URR of a Credit Pool. `shares`: the quota and the Multiplier of each Rating Group; `given`: the value in the URR.",
@@ -186975,8 +187026,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2346,
-  "rules": 859
+  "line": 2345,
+  "rules": 849
  },
  "FiveG.Pfcp.PrecedencesMapped": {
   "doc": "The precedence of PCC rules, and of the PDRs of their service data flows, two by two. In both, a lower value goes first.",
@@ -186986,8 +187037,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2407,
-  "rules": 859
+  "line": 2406,
+  "rules": 849
  },
  "FiveG.Pfcp.PredefinedMatch": {
   "doc": "A packet that a UP function compares with a PDR for which pre-defined PDRs are activated. `endpoint`: it matches the traffic endpoint. `qfi`: it matches the QFI; `none`: none is provisioned. `predefined`: it matches one of the activated pre-defined PDRs. `matched`: the UP function finds that it matches the PDR.",
@@ -186997,8 +187048,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 718,
-  "rules": 859
+  "line": 717,
+  "rules": 849
  },
  "FiveG.Pfcp.PredefinedRequest": {
   "doc": "A PDR of a request that activates or deactivates pre-defined PDRs, or groups of them, as it is with this request. `activated`, `deactivated`: the names. `configured`: those configured in the UP function. `had`: those active for the PDR before. `announced`: the UP function announced ADPDP. `endpoint`: the PDR has a Local F-TEID, a UE IP Address or a Traffic Endpoint ID; `precedence`: a Precedence; `more`: a QFI, FAR, URR or QER. `others`: the request says something else of the PDR than these names.",
@@ -187019,8 +187070,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 730,
-  "rules": 859
+  "line": 729,
+  "rules": 849
  },
  "FiveG.Pfcp.PrefixPlan": {
   "doc": "An IPv6 prefix for a PDN connection or a PDU session. `delegation`: it is for IPv6 prefix delegation. `byUp`: the UP function is to assign it. `length`: the prefix length that the CP function determines; `none`: the UP function determines it.",
@@ -187031,8 +187082,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 680,
-  "rules": 859
+  "line": 679,
+  "rules": 849
  },
  "FiveG.Pfcp.PrefixProvisioned": {
   "doc": "An IPv6 prefix that a CP function wants, and the UE IP Address IEs of its last request.",
@@ -187076,8 +187127,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3734,
-  "rules": 859
+  "line": 3681,
+  "rules": 849
  },
  "FiveG.Pfcp.PresenceTaken": {
   "doc": "How a receiver takes the presence of an element in a grouped one: `outer`, `inner`: as the tables say it for the two; `taken`: for the receiver.",
@@ -187165,8 +187216,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 249,
-  "rules": 859
+  "line": 248,
+  "rules": 849
  },
  "FiveG.Pfcp.ProcedureStart": {
   "doc": "Whether a function starts a procedure with this request.",
@@ -187203,8 +187254,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 591,
-  "rules": 859
+  "line": 590,
+  "rules": 849
  },
  "FiveG.Pfcp.ProvisionSeen": {
   "doc": "What a CP function wants with some PDRs, and how it provisions them.",
@@ -187228,8 +187279,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3176,
-  "rules": 859
+  "line": 3175,
+  "rules": 849
  },
  "FiveG.Pfcp.ProxyEntry.needed": {
   "doc": "What the entry has to hold.",
@@ -187249,8 +187300,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3164,
-  "rules": 859
+  "line": 3163,
+  "rules": 849
  },
  "FiveG.Pfcp.ProxyProtocol": {
   "doc": "The protocol of a multipath proxy in the UPF.",
@@ -187261,8 +187312,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3155,
-  "rules": 859
+  "line": 3154,
+  "rules": 849
  },
  "FiveG.Pfcp.Purpose": {
   "doc": "Why a node starts a procedure. `establishSession`, `modifySession`, `deleteSession`: for a PFCP session. `reportSession`: to report what is related to one PFCP session. `requestEndMarkers`: to make the UP function construct and send End Marker packets.",
@@ -187282,8 +187333,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 213,
-  "rules": 859
+  "line": 212,
+  "rules": 849
  },
  "FiveG.Pfcp.Purpose.request": {
   "doc": "The request that starts the procedure for this purpose.",
@@ -187317,8 +187368,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2154,
-  "rules": 859
+  "line": 2153,
+  "rules": 849
  },
  "FiveG.Pfcp.QerOption": {
   "doc": "What a QER may ask. `flowMarking`, `serviceClass`: a DL Flow Level Marking with the ToS or Traffic Class, or with the Service Class Indicator. `reflective`: the Reflective QoS Indication set to 1. `rateStatus`: a Packet Rate Status; `statusReport`: the flag RCSR of the QER Control Indications.",
@@ -187329,7 +187380,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 442,
+  "line": 466,
   "rules": 2
  },
  "FiveG.Pfcp.QerOption.all": {
@@ -187338,7 +187389,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 455,
+  "line": 479,
   "rules": 2
  },
  "FiveG.Pfcp.QerOption.isOpen": {
@@ -187347,7 +187398,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 459,
+  "line": 483,
   "rules": 2
  },
  "FiveG.Pfcp.QerOption.taken": {
@@ -187356,7 +187407,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 456,
+  "line": 480,
   "rules": 2
  },
  "FiveG.Pfcp.QuotaEvent": {
@@ -187368,8 +187419,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2028,
-  "rules": 859
+  "line": 2027,
+  "rules": 849
  },
  "FiveG.Pfcp.QuotaFate": {
   "doc": "What a UP function does with packets when no quota is left. `limited`: it stops all but some limited user plane traffic, by operator policy. `quotaFar`: it applies the FAR of the FAR ID for Quota Action. `normalFar`: the FAR of the PDR.",
@@ -187380,8 +187431,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2038,
-  "rules": 859
+  "line": 2037,
+  "rules": 849
  },
  "FiveG.Pfcp.QuotaHandled": {
   "doc": "What becomes of packets of a URR that has no quota left. `quotaFar`: the URR has a FAR ID for Quota Action; `exempted`: the packets match an Application ID or SDF Filter exempted from it.",
@@ -187392,8 +187443,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2217,
-  "rules": 859
+  "line": 2216,
+  "rules": 849
  },
  "FiveG.Pfcp.QuotaHandled.allowed": {
   "doc": "What may be done with the packets: those exempted go by the FAR of the PDR; when a quota is exhausted or zero, the FAR for the quota action is applied if there is one; otherwise forwarding stops, but for some limited traffic if the operator wants it. The text does not say whether the FAR for the quota action also serves after the Quota Holding Time and the Quota Validity Time.",
@@ -187432,8 +187483,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2464,
-  "rules": 859
+  "line": 2463,
+  "rules": 849
  },
  "FiveG.Pfcp.RateUse": {
   "doc": "For what a CP function gives a QoS Enforcement Rule Correlation ID.",
@@ -187444,8 +187495,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2087,
-  "rules": 859
+  "line": 2086,
+  "rules": 849
  },
  "FiveG.Pfcp.RateUsed": {
   "doc": "The bit rate that a UP function enforces for a packet by a QER. `source`, `destination`: as for a gate. `uplink`, `downlink`: the rates of the QER; `enforced`: the one that it applies.",
@@ -187455,8 +187506,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2394,
-  "rules": 859
+  "line": 2393,
+  "rules": 849
  },
  "FiveG.Pfcp.RatesAtRelease": {
   "doc": "The response that accepts the deletion of a session with QERs. `asked`: the QERs whose QER Control Indications have RCSR set to 1; `told`: those for which the response has a Packet Rate Status.",
@@ -187533,8 +187584,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3222,
-  "rules": 859
+  "line": 3221,
+  "rules": 849
  },
  "FiveG.Pfcp.RefusalSent": {
   "doc": "A response whose cause refuses the request. `types`: the types of its elements; `offending`: the content of its Offending IE.",
@@ -187588,7 +187639,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 302,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.ReleaseWished": {
   "doc": "An Association Update Request of a UP function. `asksForRelease`: it requests the release of the association. `gracefulPeriod`: it gives a Graceful Release Period.",
@@ -187609,8 +187660,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2309,
-  "rules": 859
+  "line": 2308,
+  "rules": 849
  },
  "FiveG.Pfcp.RemovedThing": {
   "doc": "What a CP function asks to remove or delete.",
@@ -187621,8 +187672,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 535,
-  "rules": 859
+  "line": 534,
+  "rules": 849
  },
  "FiveG.Pfcp.ReportCause": {
   "doc": "Why a UP function generates a usage report for a URR. The trigger that is named is set in the URR. * `volumeThreshold`: the Volume Threshold is reached, with VOLTH. * `timeThreshold`: the Time Threshold is reached, with TIMTH. * `eventThreshold`: the Event Threshold is reached, with EVETH. * `volumeQuota`: the Volume Quota is reached, with VOLQU. * `timeQuota`: the Time Quota is reached, with TIMQU. * `eventQuota`: the Event Quota is reached, with EVEQU. * `droppedTraffic`: the Dropped DL Traffic Threshold is reached, with DROTH. * `period`: it is the time for a periodic report, with PERIO. * `holdingTime`: the Quota Holding Time has expired, with QUHTI. * `validityTime`: the Quota Validity Time has expired, with QUVTI. * `inactivityTimer`: the User Plane Inactivity Timer has expired, with UPINT. * `trafficStart`: the start of traffic is detected, with START. * `trafficStop`: the stop of traffic is detected, with STOPT. * `macAddresses`: UE MAC addresses are to be reported, with MACAR. * `linkedReport`: a usage report is generated for a URR to which this one is linked, with LIUSA. * `endMarker`: the End Marker is received, with REEMR. * `idleTime`: the Inactivity Detection Time has expired, with ENVCL. * `emptyInterval`: the first Base Time Interval without usage has passed, with CTP and ENVCL. * `intervalEnd`: a Base Time Interval ends, with DTP and ENVCL. * `monitoringTime`: the Monitoring Time has come. * `query`: the CP function queries the URR, or one to which it is linked, and there are non-null measurements. * `removal`: the CP function has the URR removed, or the last PDR of it, and there are non-null measurements. * `sessionEnd`: the PFCP session ends, and resources were consumed since the last report. * `zeroQuota`: a quota of zero has come, and there is usage since the last report.",
@@ -187637,8 +187688,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 1973,
-  "rules": 859
+  "line": 1972,
+  "rules": 849
  },
  "FiveG.Pfcp.ReportCause.place": {
   "doc": "The bit of the Usage Report Trigger for each cause: VOLTH, TIMTH, EVETH, VOLQU, TIMQU, EVEQU, DROTH, PERIO, QUHTI, QUVTI, UPINT, START, STOPT, MACAR, LIUSA, EMRRE, ENVCL three times, MONIT, IMMER, TERMR twice; none is named for a quota of zero.",
@@ -187703,8 +187754,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 544,
-  "rules": 859
+  "line": 543,
+  "rules": 849
  },
  "FiveG.Pfcp.ReportReason.place": {
   "doc": "The bit of a Report Type that a reason sets, and the IE type of its report. The usage report of an idle URR is one for the second bit.",
@@ -187712,8 +187763,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 548,
-  "rules": 859
+  "line": 542,
+  "rules": 849
  },
  "FiveG.Pfcp.ReportsLeft": {
   "doc": "A response of a UP function that said before how many usage reports do not fit in it. `deletion`: it accepts the deletion of the session, otherwise a modification. `left`: this number. `information`: the content of the Additional Usage Reports Information.",
@@ -187735,8 +187786,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2254,
-  "rules": 859
+  "line": 2253,
+  "rules": 849
  },
  "FiveG.Pfcp.ReportsLimited.limit": {
   "doc": "The number of reports allowed: the one received, no limit for a null length, otherwise the one provisioned before.",
@@ -187916,8 +187967,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2068,
-  "rules": 859
+  "line": 2067,
+  "rules": 849
  },
  "FiveG.Pfcp.RouteCompared": {
   "doc": "A packet that a UP function compares with the framed routes of a PDR. `matched`: it finds that the packet matches them.",
@@ -188098,7 +188149,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 115,
+  "line": 114,
   "rules": 16
  },
  "FiveG.Pfcp.RuleDeed": {
@@ -188128,11 +188179,11 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 747,
-  "rules": 859
+  "line": 746,
+  "rules": 849
  },
  "FiveG.Pfcp.RuleGiven": {
-  "doc": "A rule that a message creates or updates. `carrier`: the kind of this message, also a PFCP Session Report Response for a BAR. `created`: it is new. `on`: the reference points. `up`: the features that the UP function announced; `none`: not known. `sent`: the elements that the message gives for it; `rule`: all those that it has then. `session`: the rules of the session after the message. `id`: the ID of the rule, which is in none of the lists of elements.",
+  "doc": "A rule that a message creates or updates. `carrier`: the kind of this message, also a PFCP Session Report Response for a BAR. `created`: it is new. `on`: the reference points. `up`: the features that the UP function announced; `none`: not known. `sent`: the elements that the message gives for it; `rule`: all those that it has then. `session`: the rules of the session after the message.",
   "from": [
    "29.244 5.2.1"
   ],
@@ -188140,7 +188191,7 @@
   "type": true,
   "file": "FiveG/Pfcp/RuleReading.lean",
   "line": 76,
-  "rules": 42
+  "rules": 43
  },
  "FiveG.Pfcp.RuleGiven.epc": {
   "doc": "",
@@ -188148,7 +188199,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 90,
+  "line": 89,
   "rules": 4
  },
  "FiveG.Pfcp.RuleGiven.fiveG": {
@@ -188157,7 +188208,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 91,
+  "line": 90,
   "rules": 11
  },
  "FiveG.Pfcp.RuleGiven.pdi": {
@@ -188166,7 +188217,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 88,
+  "line": 87,
   "rules": 3
  },
  "FiveG.Pfcp.RuleGiven.supports": {
@@ -188175,7 +188226,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 92,
+  "line": 91,
   "rules": 14
  },
  "FiveG.Pfcp.RuleGoal": {
@@ -188200,8 +188251,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 1676,
-  "rules": 859
+  "line": 1675,
+  "rules": 849
  },
  "FiveG.Pfcp.RuleKind": {
   "doc": "A kind of rule of a PFCP session: the IE types that create, update and remove one, the one of its ID, and its Rule ID Type. A Traffic Endpoint is handled in the same way, without Rule ID Type.",
@@ -188213,7 +188264,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 207,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.RuleUse": {
   "doc": "What a CP function wants with some rules. The packets go to the CP function: `uePackets` from the UE, `pdnPackets` from the external network, `toBuffer` to be buffered there, `ciotData` for Control Plane CIoT 5GS Optimisation. They come from it: `uePacketsBack`, `pdnPacketsBack`, `bufferedBack`, `ciotDataBack`, and `endMarkers`, those that the CP function constructs. `interception`: they are duplicated for lawful interception. `toEps`, `fromEps`: indirect data forwarding during a handover from 5GS to EPS, and from EPS to 5GS.",
@@ -188225,8 +188276,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 478,
-  "rules": 859
+  "line": 477,
+  "rules": 849
  },
  "FiveG.Pfcp.RulesHeld": {
   "doc": "What a node has for a PFCP session once the request about it was answered. `side`: which function the node is. `elements`: those of the request. `accepted`: the cause was \"success\", or, for a deletion, another acceptance; otherwise it was a rejection. `before`: the rules of the session before the request, `none` when there was none. `held`: those that the node has now, `none` when it has no such session.",
@@ -188251,8 +188302,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 114,
-  "rules": 859
+  "line": 113,
+  "rules": 849
  },
  "FiveG.Pfcp.SeidAfterwards": {
   "doc": "Whether the F-SEIDs of a PFCP session that was released are released too.",
@@ -188361,8 +188412,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3059,
-  "rules": 859
+  "line": 3058,
+  "rules": 849
  },
  "FiveG.Pfcp.ServiceCircumstance": {
   "doc": "What is true when a function has the occasion for a `ServiceDeed`. * `bothInFiveG`: both accesses are connected to 5GC. * `threeGppInEpc`: the 3GPP access is connected to EPC and the non-3GPP access to 5GC. * `nonThreeGppInEpc`: the non-3GPP access is connected to an ePDG and EPC, and the 3GPP access to 5GC. * `ueSupportsTheCombination`: the UE supports this combination of accesses. * `untrustedAccess`: the non-3GPP access network is untrusted. * `trustedAccess`: it is trusted. * `wirelineAccess`: it is a wireline 5G access network. * `flowOfAnMaSession`: the packet flow belongs to an MA PDU session. * `mptcpUsed`: the MPTCP steering functionality is used. * `mpquicUsed`: an MPQUIC-based steering functionality is used. * `accessInFiveG`: the access is connected to 5GC. * `accessInEpc`: the access is connected to EPC. * `overN3OrN9`: the tunnel is over N3 or N9. * `overS5S8`: the tunnel is over S5-U or S8-U. * `overS2b`: the tunnel is over S2b-U. * `steeringRulesUpdated`: the SMF has new values for it, for example from ATSSS rules that the PCF updated. * `mptcpTraffic`: traffic to which MPTCP applies is detected. * `mpquicTraffic`: uplink MPQUIC traffic is received, or downlink MPQUIC traffic is to be sent. * `uplinkMultipath`: the traffic is uplink, and MPTCP or an MPQUIC-based functionality applies to it. * `downlinkMultipath`: the traffic is downlink, and MPTCP or an MPQUIC-based functionality applies to it. * `mpquicUplink`: an MPQUIC proxy receives uplink HTTP datagrams. * `mpquicDownlink`: traffic from N6 matches a downlink PDR whose MAR has an MPQUIC-based functionality. * `udpInADualStackSession`: MPQUIC-UDP serves an MA PDU session of type IPv4v6. * `accessRemoved`: the SMF removed the forwarding action information for this access from the MAR. * `toldUnavailable`: the last thing that the UPF was told of this access, by the SMF or by the UE, is that it is unavailable for a time. * `byTheUe`: the UE does it. * `byTheUpf`: the UPF that is the PDU session anchor does it. * `pmfpExchanged`: the UE and the UPF exchange PMFP messages. * `pmfpReceived`: the UPF received an uplink PMFP message. * `pmfpToSend`: the UPF sends a downlink PMFP message. * `balancedWithAssistance`: the steering mode is Load Balancing with the UE Assistance Indicator set. * `assistanceDataReceived`: the UPF received UE Assistance Data, and the UE has not ended the assistance since. * `splitOfTheUeApplied`: the UPF applies split percentages of the UE. * `assistanceEnded`: a PMF message says that the UE assistance is terminated. * `redundantSteering`: the steering mode is Redundant. * `duplicationSuspended`: the UPF had the duplication suspended. * `controlledBySmfSets`: the UPF supports being controlled by an SMF set. * `oneAssociationForTheSet`: the UPF has one association for the whole SMF set, as SSET has it. * `associationForEachSmf`: each SMF of the set has its association with the UPF, as MPAS has it. * `inTheSet`: the SMF belongs to a set with one association for each SMF, or is added to it. * `leftTheSet`: the SMF is removed from such a set. * `otherSmfOfTheSetAsks`: such a request comes from another SMF of the same set. * `smfDoesNotRespond`: the address in the CP F-SEID of the session does not respond. * `errorFromTheSmf`: the UPF received a GTP-U Error Indication from the SMF for the N4-u tunnel of the session. * `heartbeatFailed`: a heartbeat failure is detected towards the address in the CP F-SEID. * `askedWithTheOldFseid`: the SMF received a request of the UPF with a SEID of zero and the CP F-SEID of a previous SMF of the set. * `otherSmfNeeded`: the request has to go to another SMF of the set, for example because of a high load, or because this one has taken over the session. * `sessionRequestOfTheUpf`: the SMF received a PFCP session related request of a UPF. * `associationReleased`: the association with this SMF was released. * `failedPeerRemoved`: the association with this SMF was removed after a failure. * `anotherAssociationRemains`: the UPF still has an association with another SMF of the set. * `peerFailed`: it detects that the SMF or the UPF at the other end of the association has failed. * `movesToAnotherSet`: the SMF moves to another SMF set together with its PFCP sessions. * `newSetIdReceived`: the UPF received a new SMF Set ID in a PFCP Association Update Request. * `groupIdReceived`: a request, or a response, gave the PFCP session a Group Id. * `byFqCsid`: it names the sessions by one or more FQ-CSIDs. * `byGroupId`: by one or more Group Ids. * `byCpAddress`: by one or more IP addresses of the CP function in their CP F-SEID. * `groupForwardingAnnounced`: the UPF announced GCOM. * `overN19`: traffic of the group is forwarded over N19. * `ethernetGroupUnicast`: the traffic is Ethernet unicast traffic of the group. * `severalPegcs`: the PIN has more than one PEGC. * `pegcsOnOneUpf`: PDU sessions for the PIN from different PEGCs are connected to the same UPF. * `pinToTheDn`: the communication is between the PIN and the DN. * `groupOfUesOnly`: the group communication is among the UEs of the 5G VN group only. * `iptvSupported`: the UPF supports IPTV. * `joinReportsAsked`: the SMF asked for reports about the joins and leaves. * `sessionJoined`: the PDU session has joined the IP multicast group and has a downlink PDR for this traffic. * `joinAccepted`: a request of the UE to join the flow is accepted. * `leaveRequested`: the UE asks to leave the flow. * `redundancyRemoved`: the SMF removed the redundant tunnel and set DFRT and EDRT to 0. * `redundantTransportAnnounced`: this UPF announced RTTL. * `sessionBeingEstablished`: a PDU session is being established at the request of the UE. * `flowMonitoringAnnounced`: the UPF announced QFQM. * `monitoredUplinkPacket`: an uplink packet of a monitored QoS flow comes with time stamps. * `delayBeyondItsThreshold`: a packet delay is above its threshold, and the minimum waiting time since the last report, if there is one, is over. * `eventReportingAsked`: event triggered reporting is required. * `periodicReportingAsked`: periodic reporting is required. * `measurementPeriodOver`: the Measurement Period is over, and a delay was measured. * `monitoringStopped`: the SMF stops the monitoring under way. * `noTimeStampForAPeriod`: no time stamp came in an uplink packet for longer than the Measurement Period. * `newMonitoringLimits`: the SMF gives a new threshold, minimum waiting time or measurement period for a measurement under way. * `waitingTimeOver`: the minimum waiting time since the last such report is over, or the SMF gave none. * `pathMonitoringKnown`: the UPF is known to support GPQM. * `pathMonitoringAsked`: the SMF asked for the monitoring of the GTP-U path. * `pathsNamedByInterface`: the SMF named the paths by their interface types, N3 or N9. * `immediateReportAsked`: the SMF asks for an immediate report. * `pathPeriodOver`: the period of a periodic report is over. * `pathThresholdExceeded`: the average, minimum or maximum packet delay exceeds its threshold, and event triggered reports are asked for. * `firstPathReport`: there was no report yet for this kind of measurement and this remote GTP-U peer. * `pathWaitingTimeOver`: the minimum waiting time since the last report for this kind of measurement and this peer is over. * `delayWanted`: the SMF wants the uplink, downlink or round-trip delay of these QoS flows. * `ueToUeTsc`: the time sensitive communication is between two UEs. * `forADeterministicNetwork`: it was asked for router information, for an IETF Deterministic Network. * `identitiesConfigured`: they were configured in the UPF beforehand, for this deployment. * `fromTheSmf`: the SMF does it. * `fromTheUpf`: the UPF does it. * `sessionOfTheNwTt`: the PFCP session is one of those associated with this NW-TT. * `noDirectReports`: the UPF has received no Direct Reporting Information in the TSC Management Information. * `directReportsAsked`: it has received one. * `managementEvent`: the UPF has management information of a user plane node or port to report. * `timeFeatures`: the UPF supports TSN or TSCTS. * `noTimeDomainNamed`: the Clock Drift Control Information has neither a Time Domain Number nor the Configured Time Domain. * `configuredDomainAsked`: it has the Configured Time Domain with CTDI set. * `driftBeyondItsThreshold`: a time offset or a cumulative rateRatio exceeds the threshold given. * `talkerAnnounced`: the UPF announced CN-TL. * `overN9BetweenPlmns`: the traffic comes over N9 from another PLMN. * `policyAsksForIpups`: the policy of the operator asks for IPUPS. * `unstructuredSession`: the PDU session is of the type Unstructured, in 5GS. * `nonIpConnection`: the PDN connection is of the type Non-IP, in EPS. * `ueSaidReliableData`: the UE said in the Protocol Configuration Options that it supports the service. * `reliableDataAnnounced`: the UP function announced RDS. * `reliableDataAccepted`: the UP function supports the service and accepts the request for it. * `reliableDataConfigured`: the service is enabled in the configuration of the DNN and NSSAI, in 5GS, or of the APN, in EPS. * `bothPause`: the CP function and the UP function both support NSPOC. * `peersPause`: the peer CP function and the peer UP function are known to support it. * `droppedThresholdGiven`: the Dropped DL Traffic Threshold is provisioned. * `chargingUrr`: the URR is intended for charging. * `droppedThresholdReached`: the Dropped DL Traffic Threshold is reached for a URR with SSPOC. * `pauseIndicated`: a GTP-U Tunnel Status message from the downstream GTP-U entity has the Start Pause of Charging indication set. * `obeysThePause`: the URR has ASPOC. * `sumpcReceived`: a request has the flag SUMPC. * `rumucReceived`: a request has the flag RUMUC. * `updateWithInam`: an Update URR has the Measurement Information with INAM set. * `updateWithoutInam`: an Update URR has the Measurement Information with INAM at 0. * `ciamSet`: the Measurement Information received has CIAM set. * `ciamCleared`: it has CIAM at 0. * `urrCreated`: the URR is provisioned in a Create URR. * `createdWithInam`: this Create URR has INAM set. * `updateWithoutMeasurement`: an Update URR has no Measurement Information. * `pauseOfChargingUsed`: the Pause of Charging applies, with or without NSPOC. * `pauseStartsOrStops`: the pause has to start or to stop. * `l2tpUsed`: L2TP is used for a PDN connection or PDU session. * `l2tpWanted`: a PDN connection or PDU session is to use L2TP, and both functions support it. * `sameInstanceAndParameters`: they use the same Network Instance for N6 or SGi, and the same L2TP parameters. * `existingL2tpTunnelTaken`: an L2TP session is asked for, and the UP function decides to use an appropriate tunnel that is established already. * `noExistingL2tpTunnelTaken`: an L2TP session is asked for, and the UP function uses no tunnel established already. * `uplinkOfAnL2tpSession`: uplink traffic of a PFCP session with an L2TP session comes. * `l2tpSessionDeleted`: the CP function asks to delete the PFCP session. * `noL2tpSessionLeft`: no other L2TP session uses the tunnel. * `lnsEndsTheSession`: the LNS terminates the L2TP session of the PFCP session. * `lnsEndsTheTunnel`: the LNS terminates the L2TP tunnel that the PFCP sessions use. * `lnsIsLost`: the UP function detects that the connectivity with the LNS is lost.",
@@ -188406,8 +188457,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2767,
-  "rules": 859
+  "line": 2766,
+  "rules": 849
  },
  "FiveG.Pfcp.ServiceDeed": {
   "doc": "Something that a function does or not for one of the services of 5.20 to 5.31, for `serves`. * `servesBothAccesses`: an MA PDU session uses a 3GPP access and a non-3GPP access. * `usesTheNonThreeGppAccess`: an MA PDU session uses a non-3GPP access network connected to 5GC. * `steersAFlowInTwoWays`: a packet flow of an MA PDU session is steered by more than one steering functionality. * `speaksTheMultipathProtocol`: the UE and the proxy in the UPF communicate with a multipath protocol, MPTCP or QUIC. * `usesThisTunnel`: the user plane of one access of an MA PDU session goes through a GTP-U tunnel. * `addsTunnelsForBearers`: several GTP-U tunnels are established over S5-U, S8-U or S2b-U for the dedicated bearers of an access in EPC. * `addsPdrsAndFarsForBearers`: the SMF provisions more than two uplink PDRs and downlink FARs for these bearers. * `changesTheAtsssControl`: the SMF sends MPTCP, MPQUIC, ATSSS-LL or PMF Control Information with an updated value in a PFCP Session Modification Request. * `proxiesTheConnection`: the proxy in the UPF stands between the UE and the remote host, for the establishment of the connection and the exchange of data. * `usesTheSessionEntry`: the proxy handles a packet with what it stored in the session entry: it translates the addresses and ports for MPTCP, and forwards the packet for MPQUIC. * `handsToTheProxy`: the UPF forwards the traffic internally to the MPTCP Proxy. * `translatesWithARoutableAddress`: the UPF uses an N6 routable IP address, instead of the address of the UE in the MA PDU session, for the IP translation. * `detectsMultipathByThePdr`: the UPF recognizes uplink MPTCP or MPQUIC traffic by the Multipath Applicable Indication of the PDR that it matches. * `detectsMultipathByItsAddresses`: the UPF recognizes this uplink traffic by its source or destination address, after the GTP-U header is removed: a link-specific address, and the address of the proxy. * `detectsMultipathByTheMar`: the UPF recognizes downlink traffic for MPTCP or MPQUIC by the steering functionality of the MAR. * `detectsMultipathByItsDestination`: the UPF recognizes this downlink traffic by its destination address. * `sendsTheUnwrappedPayload`: the MPQUIC proxy takes the UDP payload, the IP packet or the Ethernet frame out of the HTTP datagram that comes from the link-specific addresses, and sends it over N6, a UDP payload with a UDP/IP header from the PDU session address to the target host and port. * `wrapsThePayload`: the MPQUIC proxy does the reverse with what comes from N6. * `usesTheFamilyOfTheConnection`: in the UDP/IP header that it adds, the UPF puts the address of the PDU session of the IP version with which the multipath QUIC connection was established. * `usesTheConnectionOfTheFlow`: the proxy sends downlink traffic through the multipath QUIC connection of its QoS flow. * `sendsOnTheRemovedAccess`: the UPF sends traffic of an MA PDU session on an access. * `sendsOnTheLostAccess`: the UPF sends downlink traffic of an MA PDU session on an access that it was told about. * `measuresTheRtt`: an RTT measurement procedure of the PMF is started, for the whole session or for a QoS flow. * `measuresTheLoss`: a Packet Loss Rate measurement procedure of the PMF is started, for the whole session or for a QoS flow. * `reportsAnAccess`: an access available or unavailable report of the PMF is sent. * `givesAssistanceData`: the UE Assistance Data provisioning procedure of the PMF is started. * `asksAboutDuplication`: the procedure of the PMF to suspend or resume traffic duplication is started. * `usesAnotherFlowForPmfp`: a PMFP message goes between the UE and the UPF through a QoS flow that is neither the default one nor a dedicated one for it. * `learnsTheFlowOfThePmf`: the UPF learns the QFI of the QoS flow through which the PMFP messages of the UE come. * `sendsPmfpOnTheLearntFlow`: the UPF sends a downlink PMFP message through the QoS flow that it learnt. * `handsToThePmf`: the UPF forwards the PMFP message internally to its PMF functionality. * `learnsTheAddressOfThePmf`: the PMF of the UPF learns where the PMF of the UE is: its IP address and UDP port, or its MAC address for Ethernet. * `usesTheAddressOfThePmf`: the source and destination addresses of a PMFP message to the UE are set by what was learnt. * `appliesTheSplitOfTheUe`: the UPF applies the split percentages of the UE Assistance Data to the downlink traffic for which the SMF enabled the UE assistance. * `keepsTheOriginalSplit`: the UPF stores the split percentages that the SMF provisioned, the Weights of the MAR. * `returnsToTheOriginalSplit`: the UPF applies the stored percentages again. * `suspendsDuplication`: the UPF sends a PMFP TDS REQUEST, to have the traffic duplication over an access suspended. * `resumesDuplication`: the UPF sends a PMFP TDR REQUEST, to have the traffic duplication resumed. * `supportsSeveralAssociations`: the UPF supports the procedures with one association for each SMF of the set, the feature MPAS. * `supportsOneAssociation`: the UPF supports the procedures with one association for the whole set, the feature SSET. * `setsUpASecondAssociation`: an SMF of the set sets up one more PFCP association with the UPF. * `setsUpItsAssociation`: an SMF sets up its own association with the UPF. * `releasesItsAssociation`: an SMF releases its association with the UPF. * `changesTheSessionOfAnother`: an SMF modifies or deletes a PFCP session that another SMF of its set established. * `changesTheAssociationOfTheSet`: an SMF updates or releases the association that another SMF of its set established. * `allowsTheOtherSmf`: the UPF accepts that a request for a PFCP session, or for the association of the whole set, comes from another SMF than before, or from the association of another one. * `turnsToAnotherEntity`: the UPF sends the requests for a PFCP session, such as a PFCP Session Report Request, to another PFCP entity of the same SMF or to another SMF of the set. * `takesTheSessionOver`: an SMF takes over the control of the PFCP session from the previous SMF of its set. * `redirectsTheRequest`: the SMF rejects the request with the cause \"Redirection Requested\", to have it sent to another PFCP entity of the same SMF or to another SMF of the set. * `forwardsTheRequest`: the SMF forwards the request to another PFCP entity of the same SMF or to another SMF of the set, which answers to the UPF. * `startsTheSmfRestoration`: the UPF starts the restoration procedures for an SMF of a set, those of 4.4 of TS 23.527, for a PFCP session that several SMFs of the set can control. * `movesItsSessions`: the PFCP sessions that an SMF served go on, and the UPF moves them to other SMFs of the set. * `removesTheAssociation`: a function removes a PFCP association locally. * `updatesItsSetId`: an SMF gives a new SMF Set ID in a PFCP Association Update. * `keepsTheSessionsOfTheSmf`: the UPF maintains the PFCP sessions that the SMF serves. * `usesTheNewSetId`: when it has to select another SMF for these sessions, the UPF goes by the new SMF Set ID. * `storesTheGroupId`: the UP function stores the Group Id that a PFCP session was given. * `asksToMoveSessions`: an SMF, the one that serves the sessions or another one of the set, sends a PFCP Session Set Modification Request with an Alternative SMF IP Address, to have the later PFCP Session Report Requests for these sessions sent there. * `forwardsGroupUnicast`: the SMF instructs the UPF to forward unicast traffic within a 5G VN group. * `forwardsGroupBroadcast`: the SMF instructs it to forward broadcast traffic within the group, with PDRs for the group-level N4 session and for the N4 session of each member. * `correlatesTheGroupSessions`: the SMF correlates all the PDU sessions of the members to generate the PDRs and FARs of the group-level N4 session. * `givesTheMacAddresses`: the SMF puts in the downlink PDRs the MAC addresses that the UPF detected. * `reliesOnMacLearning`: the SMF relies on the MAC address learning of the UPF. * `usesTheGroupForAPin`: 5G VN group communication is used for a PIN. * `switchesPinTrafficLocally`: the local switching of the UPF is applied to the indirect communication of a PIN. * `forwardsPinTrafficOverN6`: N6-based forwarding is applied for a PIN. * `handlesOtherTrafficInternally`: the interface \"5G VN Internal\" of the UPF gets other traffic than the one between the UEs of the group. * `terminatesIgmpAndMld`: the UPF terminates and manages the IGMP and MLD messages of the UE. * `actsAsAMulticastRouter`: the UPF acts as a multicast router, by RFC 2236 and RFC 9776. * `replicatesToTheMembers`: the UPF replicates IP multicast traffic from N6 over each PDU session that has joined the IP multicast group. * `notifiesJoinsAndLeaves`: the UPF notifies the SMF that a PDU session has joined or left a multicast group. * `addsTheSessionToTheTree`: the UPF adds the PDU session to the downlink replication tree of an IP multicast flow. * `removesTheSessionFromTheTree`: the UPF takes the PDU session out of this tree. * `freesTheSecondTunnel`: the UPF removes the local F-TEID and the remote F-TEID for redundant transmission. * `stopsRedundancy`: the UPF stops to duplicate the downlink packets, and to detect and eliminate uplink duplicates. * `selectsForRedundantTransport`: the CP function selects for a PDU session a UPF for its redundant transmission at the transport layer. * `asksForDelayMonitoring`: the SMF asks the UPF, when it establishes or modifies a PFCP session, to monitor the packet delay per QoS flow per UE. * `measuresTheDelay`: the UPF computes the packet delay from the time stamps and the delays in the PDU Session Container of an uplink packet. * `reportsTheDelay`: the UPF generates a QoS monitoring report for the QoS flow, to the SMF, or directly to the local NEF or the AF when direct reporting applies. * `reportsTheMissingDelay`: the UPF generates such a report, which says that the measurement of the packet delay failed. * `comparesWithTheNewLimits`: the UPF judges its measurement under way by the new values, to decide when its next report is due. * `reportsADelayAgain`: the UPF sends one more event triggered report of a delay above its threshold. * `asksForPathMonitoring`: the SMF asks the UPF, when it sets up or updates the PFCP association, to measure the packet delay of the transport paths towards remote GTP-U peers. * `sendsEchoRequests`: the UPF measures the round-trip time of the path with GTP-U Echo Requests, with each DSCP asked for, from the sending of the request to its response. * `reportsThePathDelay`: the UPF reports the packet delay of the path to the SMF. * `monitorsEveryMatchingPath`: the UPF monitors all the GTP-U paths of all the PFCP sessions that have a FAR with a matching Destination Interface Type. * `reportsAThresholdAgain`: the UPF sends an event triggered report for a kind of measurement and a remote GTP-U peer for which it has already sent one. * `monitorsByPaths`: the SMF has the packet delay of several QoS flows of a PDU session, or of one, monitored on the basis of GTP-U path monitoring. * `asksForLocalSwitching`: the SMF configures the UPF to forward an uplink stream of one PDU session as a downlink stream of another one, by the procedures for Ethernet traffic or for 5G VN groups. * `givesTheRouterId`: the UPF puts the Router ID in the User Plane Node ID value that it returns. * `usesConfiguredIdentities`: the UPF takes the identities of the 5GS user plane node and of the UPF or NW-TT ports from its configuration. * `sendsManagementInformation`: a function sends a PMIC, a UMIC or port numbers for the NW-TT in a message of a PFCP session: the SMF in a PFCP Session Modification Request, the UPF in its response or in a PFCP Session Report Request. * `reportsEventsDirectly`: the UPF sends the management information of nodes and ports to the TSN AF or TSCTSF, with the UPF Event Exposure service and the notification URI that it was given. * `reportsEventsToTheSmf`: the UPF sends this information to the SMF over PFCP. * `asksForTheClockDrift`: the SMF asks the UPF, in a PFCP Association Setup or Update Request, to measure and report the clock drift between the 5GS time and one or more external time domains. * `measuresEveryTimeDomain`: the UPF reports the clock drift for all the time domains that it is connected to. * `measuresTheConfiguredDomain`: the UPF measures and reports the clock drift for the Time Domain Number configured in its NW-TTs. * `reportsTheClockDrift`: the UPF sends a PFCP Node Report Request with one or more Clock Drift Reports. * `speaksWithTheTalker`: the SMF/CUC communicates with the TSN talker and listener of the UPF, the CN-TL, by TL-Containers, to learn its capabilities or to configure TSN features. * `appliesIpups`: the IPUPS functionality is active for user plane traffic. * `usesReliableData`: the Reliable Data Service is used between the UE and the UP function. * `asksForReliableData`: the CP function asks the UP function to apply the Reliable Data Service, with a Provide RDS Configuration Information in the PFCP Session Establishment Request. * `confirmsReliableData`: the UP function sets the flag RDS in the RDS Configuration Information of the PFCP Session Establishment Response. * `wrapsInReliableData`: the UP function places the downlink data from N6 or SGi in the payload of the RDS protocol, and this in the GTP-U payload, and does the reverse for the uplink. * `tellsTheUeOfReliableData`: the CP function tells the UE in the Protocol Configuration Options that the service is used. * `asksToSendThePause`: the SGW-C, or the I-SMF or V-SMF, sets SSPOC in a URR. * `asksToObeyThePause`: the PGW-C, or the SMF or H-SMF, sets ASPOC in a URR. * `sendsTheStartOfThePause`: the UP function sends a Start Pause of Charging indication to the upstream GTP-U entities in GTP-U Tunnel Status messages. * `stopsTheMeasurement`: the UP function stops the usage measurement of the URR. * `resumesTheMeasurement`: the UP function resumes the usage measurement of the URR. * `startsTheMeasurement`: the UP function starts the usage measurement of the URR. * `followsTheInactiveFlag`: the UP function takes INAM into account. * `instructsTheDroppedReport`: the SGW-C or I/V-SMF asks its UP function for a usage report at the Dropped DL Traffic Threshold. * `asksThePeerToPause`: the SGW-C or I/V-SMF asks the PGW-C or H-SMF to start or stop the pause of charging. * `setsTheMeasurement`: the PGW-C or H-SMF instructs the UP function to inactivate or activate the measurement of the URRs for charging. * `actsAsTheLac`: the UP function is the L2TP Access Concentrator. * `asksForAnL2tpSession`: the CP function asks the UP function to set up an L2TP session with the LNS in the data network. * `sharesTheL2tpTunnel`: several PDN connections or PDU sessions, created by the same CP function or by different ones, use one L2TP tunnel. * `setsUpTheL2tpSessionOnly`: the UP function sets up a new L2TP session in the tunnel, and no new tunnel. * `setsUpTunnelAndSession`: the UP function sets up the L2TP tunnel and the L2TP session. * `forwardsThroughTheL2tpTunnel`: the UP function forwards the uplink packet through the L2TP tunnel towards the LNS. * `releasesTheL2tpSession`: the UP function releases the L2TP session of the PFCP session. * `releasesTheL2tpTunnel`: the UP function releases an L2TP tunnel by itself. * `endsTheAffectedSessions`: the UP function terminates the PFCP sessions affected, and tells this to each CP function that controls one, with a PFCP Session Report Request for each session.",
@@ -188451,8 +188502,19 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2513,
-  "rules": 859
+  "line": 2512,
+  "rules": 849
+ },
+ "FiveG.Pfcp.ServiceInformationReported": {
+  "doc": "The Downlink Data Service Information in a Downlink Data Report. `reported`: the PDR IDs of the report. `services`: each Downlink Data Service Information. `sizePerFlow`: a BAR of the session has RDSI set to 1 in the MT-SDT Control Information.",
+  "from": [
+   "29.244 7.5.8.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Pfcp/ForwardingRules.lean",
+  "line": 248,
+  "rules": 2
  },
  "FiveG.Pfcp.SessionAccepted": {
   "doc": "A response of a UP function that accepts a request to establish or modify a session, with this request.",
@@ -188475,7 +188537,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 166,
+  "line": 249,
   "rules": 2
  },
  "FiveG.Pfcp.SessionAnswer": {
@@ -188507,7 +188569,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 135,
+  "line": 134,
   "rules": 30
  },
  "FiveG.Pfcp.SessionContent": {
@@ -188521,7 +188583,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 266,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.SessionContent.changedBy": {
   "doc": "",
@@ -188530,7 +188592,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 282,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.SessionEndedByUp": {
   "doc": "A PFCP session that the UP function has deleted by itself, and the reports that it sent for that, in order. `usageLeft`: it had a non-zero usage report for it.",
@@ -188555,8 +188617,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 401,
-  "rules": 859
+  "line": 400,
+  "rules": 849
  },
  "FiveG.Pfcp.SessionHeaderValues": {
   "doc": "The header of a session related message, and the values that its sender put in the fields smaller than an octet.",
@@ -188577,8 +188639,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 1936,
-  "rules": 859
+  "line": 1935,
+  "rules": 849
  },
  "FiveG.Pfcp.SessionRequestAnswered": {
   "doc": "The answer to a PFCP session related request. `associated`: the two functions have an association.",
@@ -188601,7 +188663,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 218,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.SessionRule.refersTo": {
   "doc": "The rule refers to the rule of this kind with this ID: a PDR does so with an element of its own, or, for a Traffic Endpoint, in its PDI.",
@@ -188610,7 +188672,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 247,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.SessionSeen": {
   "doc": "A PFCP session followed in traffic: its two ends, the sequence number of the request that opened it, and the SEID that each end gave.",
@@ -188652,8 +188714,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2475,
-  "rules": 859
+  "line": 2474,
+  "rules": 849
  },
  "FiveG.Pfcp.SessionsAtRelease": {
   "doc": "The sessions of an association that is released. `side`: the function that deletes them, the UP function when it receives the request, the CP function when it receives the successful response. `mpas`: both functions announced the MPAS feature. `otherOfTheSet`: there is another association between the UPF and an SMF of the set. `left`: the sessions that remain.",
@@ -188676,8 +188738,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2141,
-  "rules": 859
+  "line": 2140,
+  "rules": 849
  },
  "FiveG.Pfcp.SetModification": {
   "doc": "A PFCP Session Set Modification Request, and whether the UP function had announced the RESPS feature.",
@@ -188749,8 +188811,8 @@
   ],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 86,
-  "rules": 859
+  "line": 85,
+  "rules": 849
  },
  "FiveG.Pfcp.Side.other": {
   "doc": "",
@@ -188758,8 +188820,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 419,
-  "rules": 859
+  "line": 416,
+  "rules": 849
  },
  "FiveG.Pfcp.SliceAllocation": {
   "doc": "A UP function allocates a UE IP address. `supported`: it announced the Per Slice UP Resource management; `enabled`: the feature is enabled. `used`: it took the S-NSSAI of the PFCP session into account.",
@@ -188780,8 +188842,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 573,
-  "rules": 859
+  "line": 572,
+  "rules": 849
  },
  "FiveG.Pfcp.SrrOption": {
   "doc": "The events for which an SRR has control information: the change of access availability, QoS monitoring per QoS flow, traffic parameter measurement.",
@@ -188791,7 +188853,7 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 771,
+  "line": 795,
   "rules": 1
  },
  "FiveG.Pfcp.SrrOption.taken": {
@@ -188800,7 +188862,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 778,
+  "line": 802,
   "rules": 1
  },
  "FiveG.Pfcp.SrrSeen": {
@@ -188821,9 +188883,9 @@
   ],
   "also": [],
   "type": true,
-  "file": "FiveG/Pfcp/Events.lean",
-  "line": 3682,
-  "rules": 859
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 9,
+  "rules": 12
  },
  "FiveG.Pfcp.StackUsed": {
   "doc": "The protocols of a packet that goes from a CP function to a UP function or back. `on`: the reference point. `userPlane`: it carries user data; otherwise it is of the control plane. `layers`: the protocols above layer 2, the highest first; the layers below are in the two other fields. `ethernet`: layer 2 is Ethernet. `otherLayer2`: the operator chose another technology for layer 2.",
@@ -188834,9 +188896,9 @@
   ],
   "also": [],
   "type": true,
-  "file": "FiveG/Pfcp/Events.lean",
-  "line": 3695,
-  "rules": 859
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 22,
+  "rules": 12
  },
  "FiveG.Pfcp.StartTimeReceived": {
   "doc": "What a node does with the Recovery Time Stamp of a message that it received.",
@@ -188894,8 +188956,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2500,
-  "rules": 859
+  "line": 2499,
+  "rules": 849
  },
  "FiveG.Pfcp.TagCompared": {
   "doc": "A VLAN tag of a packet and the one of an Ethernet Packet Filter. `filter`: the content of the C-TAG or S-TAG IE. `priority`, `dropEligible`, `vlan`: PCP, DEI and VID of the packet, which has such a tag. `matched`: the UPF finds that they match.",
@@ -188905,8 +188967,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2487,
-  "rules": 859
+  "line": 2486,
+  "rules": 849
  },
  "FiveG.Pfcp.ThresholdMoved": {
   "doc": "A threshold of a URR at the monitoring time. `before`: its value before; `used`: the usage accumulated against it; `subsequent`: the Subsequent Threshold of the URR; `after`: the value that the UP function takes.",
@@ -188916,8 +188978,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2242,
-  "rules": 859
+  "line": 2241,
+  "rules": 849
  },
  "FiveG.Pfcp.ThrottledFate": {
   "doc": "What becomes of a throttled request: sent to an alternate destination, failed and treated as if the destination had rejected it, or something else.",
@@ -188927,8 +188989,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 240,
-  "rules": 859
+  "line": 239,
+  "rules": 849
  },
  "FiveG.Pfcp.ThrottledMessage": {
   "doc": "A message that throttling holds back. `request`: it is a request. `related`: its traffic. `alternative`: an alternate destination is possible. `fate`: what becomes of it. `reachableWithout`: the reduction asked for could be reached without throttling priority traffic or emergencies. `lowerPriorityKept`: a message of lower priority was not considered for throttling before this one. `sparedByPolicy`: the requirements and the policy that apply make priority traffic the last to be throttled.",
@@ -188940,8 +189002,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 431,
-  "rules": 859
+  "line": 430,
+  "rules": 849
  },
  "FiveG.Pfcp.TimeMechanism": {
   "doc": "How time is metered for a URR. `continuous`: without interruption. `idle`: suspended after an Inactivity Detection Time without packets. `ctp`, `dtp`: by Continuous or Discrete Time Periods.",
@@ -188951,8 +189013,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2048,
-  "rules": 859
+  "line": 2047,
+  "rules": 849
  },
  "FiveG.Pfcp.TimeMetered": {
   "doc": "The time that a UP function has metered for a URR. `period`: the Inactivity Detection Time or the Base Time Interval. `packets`: when packets came, from the first after metering started, in order; `ends`: the time of the measurement, not before the last packet. The Base Time Interval that runs then is over. `metered`: the result. All in seconds.",
@@ -188962,8 +189024,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2229,
-  "rules": 859
+  "line": 2228,
+  "rules": 849
  },
  "FiveG.Pfcp.TimeMetered.expected": {
   "doc": "",
@@ -188983,7 +189045,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 312,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.TraceAnswered": {
   "doc": "The answer to a request with a Trace Information or a UE Level Measurements Configuration, when the UP function announced all the features that it needs.",
@@ -189029,8 +189091,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 231,
-  "rules": 859
+  "line": 230,
+  "rules": 849
  },
  "FiveG.Pfcp.TrafficSpared": {
   "doc": "Whether overload control leaves room for a preferential treatment of some traffic.",
@@ -189043,6 +189105,17 @@
   "line": 184,
   "rules": 1
  },
+ "FiveG.Pfcp.TransportAct": {
+  "doc": "What a node says of the transport of its packets. These acts change nothing, not even the address known for a session: each says by itself all that it is judged on.",
+  "from": [
+   "29.244 4"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 61,
+  "rules": 12
+ },
  "FiveG.Pfcp.TransportDelay": {
   "doc": "A UPF that was asked for it adds a transport delay for an uplink packet whose PDU Session Container has the uplink or downlink delay of the RAN, all in one unit of time. `received`: the N3/N9 delay in the packet, 0 without one; `path`: the delay of the GTP-U path from the preceding uplink entity. `sum`: the N3/N9 delay that an intermediate UPF writes in the packet that it forwards, or with which the anchor goes on. `intermediate`: it is an intermediate UPF. `ran`, `measured`: for the anchor, the uplink or downlink delay of the RAN and the one that it measures for the flow.",
   "from": [
@@ -189052,8 +189125,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 3261,
-  "rules": 859
+  "line": 3260,
+  "rules": 849
  },
  "FiveG.Pfcp.Travelling": {
   "doc": "A message on its way.",
@@ -189062,7 +189135,7 @@
   "type": true,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 292,
-  "rules": 859
+  "rules": 851
  },
  "FiveG.Pfcp.Treatment": {
   "doc": "What a UP function does with a packet by the Apply Action of a FAR. `replicates`: it forwards and replicates MBS session data to GTP-U peers; `multicasts`: it forwards it to an LL SSM address. `copiesForRedundancy`, `eliminatesCopies`: for redundant transmission.",
@@ -189073,8 +189146,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 1947,
-  "rules": 859
+  "line": 1946,
+  "rules": 849
  },
  "FiveG.Pfcp.Treatment.all": {
   "doc": "",
@@ -189111,8 +189184,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 497,
-  "rules": 859
+  "line": 496,
+  "rules": 849
  },
  "FiveG.Pfcp.TunnelSet": {
   "doc": "A tunnel between a CP function and a UP function for user plane data. `epc`: in EPC, otherwise in 5GC. `scenario`: its number in Table 5.3.1-1. `per`: for what there is one.",
@@ -189122,8 +189195,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 607,
-  "rules": 859
+  "line": 606,
+  "rules": 849
  },
  "FiveG.Pfcp.TwiceActivated": {
   "doc": "The answer to a request in which a Create PDR or Update PDR has both an Activate Predefined Rules IE and a predefined FAR, URR or QER ID. `failedRule`: the response has a Failed Rule ID.",
@@ -189255,8 +189328,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2336,
-  "rules": 859
+  "line": 2335,
+  "rules": 849
  },
  "FiveG.Pfcp.UsageMeasure": {
   "doc": "What a URR measures. `dropped`: the downlink traffic that is being dropped.",
@@ -189266,8 +189339,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 1963,
-  "rules": 859
+  "line": 1962,
+  "rules": 849
  },
  "FiveG.Pfcp.UsageMessage": {
   "doc": "A message with UE IP Address Usage Information. `upAllocates`: whether the UP function allocates the UE IP addresses, when known. `cpSupports`: the CP function announced the feature. `perSlice`: the Per Slice UP Resource management is supported and enabled in the UP function. `slices`: for each information, whether it has an S-NSSAI. `again`: the UP function had sent such information before.",
@@ -189288,8 +189361,8 @@
   "also": [],
   "type": true,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 2297,
-  "rules": 859
+  "line": 2296,
+  "rules": 849
  },
  "FiveG.Pfcp.UsageReported": {
   "doc": "A usage report in a message. `carrier`: the kind of the message. `report`: its elements. `urr`: the URR, as it was before the message; `none`: not known. `sequence`: the UR-SEQN that comes next, `none` when the session began before the course. `packets`: the UP function announced MNOP. `reference`: the Query URR Reference of the request that the message answers.",
@@ -189443,7 +189516,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 602,
+  "line": 626,
   "rules": 4
  },
  "FiveG.Pfcp.actionParameters": {
@@ -189524,7 +189597,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 173,
+  "line": 256,
+  "rules": 2
+ },
+ "FiveG.Pfcp.addressSelected": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 260,
   "rules": 2
  },
  "FiveG.Pfcp.addressesAsked": {
@@ -189569,8 +189651,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 703,
-  "rules": 859
+  "line": 690,
+  "rules": 849
  },
  "FiveG.Pfcp.adviceRows": {
   "doc": "",
@@ -189812,8 +189894,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 514,
-  "rules": 859
+  "line": 508,
+  "rules": 849
  },
  "FiveG.Pfcp.answered": {
   "doc": "",
@@ -189947,7 +190029,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 84,
+  "line": 167,
   "rules": 6
  },
  "FiveG.Pfcp.askedFrom": {
@@ -189956,7 +190038,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 83,
+  "line": 166,
   "rules": 6
  },
  "FiveG.Pfcp.askedInPdrs": {
@@ -190055,7 +190137,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 314,
+  "line": 338,
   "rules": 2
  },
  "FiveG.Pfcp.bearersRanked": {
@@ -190083,7 +190165,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 19,
-  "rules": 859
+  "rules": 851
  },
  "FiveG.Pfcp.bitrateAndRate": {
   "doc": "The available bitrate and the data rate, reported directly, with delay tolerant reports on events.",
@@ -190118,8 +190200,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 398,
-  "rules": 859
+  "line": 395,
+  "rules": 849
  },
  "FiveG.Pfcp.bothDeactivated": {
   "doc": "",
@@ -190181,7 +190263,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 398,
+  "line": 422,
   "rules": 1
  },
  "FiveG.Pfcp.buffersThenForwards": {
@@ -190479,7 +190561,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 286,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.contentKey": {
   "doc": "",
@@ -190487,8 +190569,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 440,
-  "rules": 859
+  "line": 437,
+  "rules": 849
  },
  "FiveG.Pfcp.continuousPeriods": {
   "doc": "By Continuous Time Periods of `period`. `start`: when the present series of intervals began; `last`: the number of its last interval with a packet. A series ends with the first interval without packet, which counts.",
@@ -190550,8 +190632,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 496,
-  "rules": 859
+  "line": 490,
+  "rules": 849
  },
  "FiveG.Pfcp.countingRule": {
   "doc": "",
@@ -190713,7 +190795,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Traffic.lean",
   "line": 15,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.cutAt": {
   "doc": "Text cut at an octet: 46 is a dot, 47 a slash, 58 a colon, 32 a space.",
@@ -190740,7 +190822,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Traffic.lean",
   "line": 21,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.cutOctet": {
   "doc": "The parts of one octet, from bit 8 down.",
@@ -190841,13 +190923,22 @@
   "line": 299,
   "rules": 1
  },
+ "FiveG.Pfcp.deletionsByUp": {
+  "doc": "The reports with PSDBU of a course, with what was asked before each.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/SessionProcedures.lean",
+  "line": 431,
+  "rules": 1
+ },
  "FiveG.Pfcp.deletionsTold": {
   "doc": "",
   "from": [],
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/SessionProcedures.lean",
-  "line": 388,
+  "line": 387,
   "rules": 3
  },
  "FiveG.Pfcp.deliveryCourse": {
@@ -190991,8 +191082,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 215,
-  "rules": 4
+  "line": 213,
+  "rules": 6
  },
  "FiveG.Pfcp.driftControl": {
   "doc": "",
@@ -191099,8 +191190,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 401,
-  "rules": 859
+  "line": 398,
+  "rules": 849
  },
  "FiveG.Pfcp.element": {
   "doc": "One information element.",
@@ -191127,7 +191218,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Traffic.lean",
   "line": 24,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.elementsFitInside": {
   "doc": "The octets are elements from the first to the last, each with its type and length in 4 octets, and so are those in the grouped elements. `fuel` bounds the depth.",
@@ -191154,7 +191245,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 63,
-  "rules": 873
+  "rules": 865
  },
  "FiveG.Pfcp.elementsInMessagesScenario": {
   "doc": "Information elements in messages: all that the rules of `elementsInMessages` ask for and allow.",
@@ -191181,7 +191272,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 14,
-  "rules": 860
+  "rules": 850
  },
  "FiveG.Pfcp.elementsSayWhatTheTableWants.kept": {
   "doc": "A RowUse that respects the rule below.",
@@ -191235,6 +191326,15 @@
   "type": false,
   "file": "FiveG/Pfcp/ElementSubjects.lean",
   "line": 8,
+  "rules": 0
+ },
+ "FiveG.Pfcp.eliminationScenario": {
+  "doc": "The uplink of a PDU session with redundant transmission: a PDR with the F-TEIDs of both tunnels, and a FAR that forwards and has EDRT.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/RuleScenarios.lean",
+  "line": 98,
   "rules": 0
  },
  "FiveG.Pfcp.emptyL2tpTunnelMayBeReleasedCases": {
@@ -191361,7 +191461,7 @@
   "type": false,
   "file": "FiveG/Pfcp/SessionProcedures.lean",
   "line": 17,
-  "rules": 12
+  "rules": 13
  },
  "FiveG.Pfcp.ethernetFilters": {
   "doc": "The Ethernet Packet Filters (132) of a PDR.",
@@ -191387,7 +191487,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 163,
+  "line": 167,
   "rules": 0
  },
  "FiveG.Pfcp.ethernetTrafficRow": {
@@ -191433,7 +191533,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 115,
-  "rules": 873
+  "rules": 863
  },
  "FiveG.Pfcp.expireAll": {
   "doc": "All the requests that wait for a response of this node.",
@@ -191441,8 +191541,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 696,
-  "rules": 859
+  "line": 683,
+  "rules": 849
  },
  "FiveG.Pfcp.expireOld": {
   "doc": "Among the oldest requests, those that waited too long when `x` passes: the node that sends `x` has not answered them, or a minute has passed. `fuel` bounds the search, `place` is where it starts.",
@@ -191450,8 +191550,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 683,
-  "rules": 859
+  "line": 670,
+  "rules": 849
  },
  "FiveG.Pfcp.extendedBuffering": {
   "doc": "",
@@ -191531,7 +191631,16 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 688,
+  "line": 712,
+  "rules": 1
+ },
+ "FiveG.Pfcp.farsWithTheirPdrs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/ForwardingRules.lean",
+  "line": 955,
   "rules": 1
  },
  "FiveG.Pfcp.faultyRequests": {
@@ -191783,7 +191892,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 98,
+  "line": 102,
   "rules": 0
  },
  "FiveG.Pfcp.forwardingOf": {
@@ -191909,8 +192018,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 462,
-  "rules": 859
+  "line": 456,
+  "rules": 849
  },
  "FiveG.Pfcp.functionalityOf": {
   "doc": "The Steering Functionality, 0 for ATSSS-LL.",
@@ -191918,7 +192027,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 606,
+  "line": 630,
   "rules": 7
  },
  "FiveG.Pfcp.gateClosed": {
@@ -192026,7 +192135,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 4522,
+  "line": 4454,
   "rules": 77
  },
  "FiveG.Pfcp.groupTrafficMayBeForwardedCases": {
@@ -192107,7 +192216,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 162,
+  "line": 161,
   "rules": 122
  },
  "FiveG.Pfcp.handoverForwardings": {
@@ -192233,8 +192342,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 4520,
-  "rules": 859
+  "line": 4452,
+  "rules": 849
  },
  "FiveG.Pfcp.ieLayouts": {
   "doc": "",
@@ -192351,7 +192460,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 226,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.inactivityTimersSent": {
   "doc": "",
@@ -192413,8 +192522,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 490,
-  "rules": 859
+  "line": 484,
+  "rules": 849
  },
  "FiveG.Pfcp.informationLinks": {
   "doc": "",
@@ -192522,7 +192631,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Seid.lean",
   "line": 50,
-  "rules": 208
+  "rules": 209
  },
  "FiveG.Pfcp.interfacesLearnt": {
   "doc": "",
@@ -192576,7 +192685,7 @@
   "type": false,
   "file": "FiveG/Pfcp/DataForwarding.lean",
   "line": 10,
-  "rules": 115
+  "rules": 116
  },
  "FiveG.Pfcp.isUplink": {
   "doc": "Whether traffic is uplink, by the Source Interface of the PDR and the Destination Interface of the FAR: from Access uplink, to Access downlink; from Core or SGi-LAN downlink, to them uplink. `none`: they do not tell, or do not agree.",
@@ -192611,8 +192720,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 397,
-  "rules": 859
+  "line": 394,
+  "rules": 849
  },
  "FiveG.Pfcp.keyOfOctets": {
   "doc": "",
@@ -192620,8 +192729,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 396,
-  "rules": 859
+  "line": 393,
+  "rules": 849
  },
  "FiveG.Pfcp.keysMeasured": {
   "doc": "",
@@ -193016,7 +193125,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 645,
+  "line": 669,
   "rules": 2
  },
  "FiveG.Pfcp.marUpdated": {
@@ -193097,7 +193206,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 673,
+  "line": 697,
   "rules": 4
  },
  "FiveG.Pfcp.marsOf": {
@@ -193331,7 +193440,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 80,
+  "line": 163,
   "rules": 6
  },
  "FiveG.Pfcp.messagesInPackets": {
@@ -193368,7 +193477,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 177,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.metricVariations": {
   "doc": "",
@@ -193421,7 +193530,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 604,
+  "line": 628,
   "rules": 5
  },
  "FiveG.Pfcp.modificationsSent": {
@@ -193745,7 +193854,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 4524,
+  "line": 4456,
   "rules": 0
  },
  "FiveG.Pfcp.nodeReportFlags": {
@@ -193817,7 +193926,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 368,
+  "line": 392,
   "rules": 1
  },
  "FiveG.Pfcp.ntpTime": {
@@ -193836,7 +193945,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Message.lean",
   "line": 22,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.numberOfMore": {
   "doc": "",
@@ -193880,8 +193989,17 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 717,
-  "rules": 859
+  "line": 704,
+  "rules": 848
+ },
+ "FiveG.Pfcp.observeTransport": {
+  "doc": "What `f` finds in each of these acts, with the number of the event.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/Transport.lean",
+  "line": 85,
+  "rules": 12
  },
  "FiveG.Pfcp.offendingRow": {
   "doc": "The Offending IE of a response: Tables 7.5.5.1-1, 7.5.7.1-1 and 7.5.9.1-1.",
@@ -193934,8 +194052,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 400,
-  "rules": 859
+  "line": 397,
+  "rules": 849
  },
  "FiveG.Pfcp.onlyItsId": {
   "doc": "",
@@ -193997,7 +194115,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 130,
+  "line": 129,
   "rules": 19
  },
  "FiveG.Pfcp.originalSplitIsKeptCases": {
@@ -194061,7 +194179,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 280,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.packed": {
   "doc": "",
@@ -194070,7 +194188,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 228,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.packetDelay": {
   "doc": "",
@@ -194150,7 +194268,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 879,
+  "line": 903,
   "rules": 1
  },
  "FiveG.Pfcp.partialPfdsTold": {
@@ -194177,7 +194295,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 4528,
+  "line": 4460,
   "rules": 0
  },
  "FiveG.Pfcp.pathDelays": {
@@ -194195,8 +194313,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 553,
-  "rules": 859
+  "line": 547,
+  "rules": 849
  },
  "FiveG.Pfcp.pathReportsOwed": {
   "doc": "",
@@ -194231,8 +194349,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 681,
-  "rules": 859
+  "line": 668,
+  "rules": 849
  },
  "FiveG.Pfcp.pauseAsked": {
   "doc": "",
@@ -194357,8 +194475,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 551,
-  "rules": 859
+  "line": 545,
+  "rules": 849
  },
  "FiveG.Pfcp.peersTold": {
   "doc": "The remote GTP-U peers of a failure report.",
@@ -194394,7 +194512,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 28,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.permissionRows": {
   "doc": "",
@@ -194411,8 +194529,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 715,
-  "rules": 859
+  "line": 702,
+  "rules": 849
  },
  "FiveG.Pfcp.pfdContentsSent": {
   "doc": "",
@@ -194600,7 +194718,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 121,
+  "line": 125,
   "rules": 0
  },
  "FiveG.Pfcp.policyWanted": {
@@ -194933,7 +195051,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/ForwardingRules.lean",
-  "line": 466,
+  "line": 490,
   "rules": 2
  },
  "FiveG.Pfcp.qersCorrelated": {
@@ -195023,7 +195141,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 149,
+  "line": 153,
   "rules": 0
  },
  "FiveG.Pfcp.rateStatusesUsed": {
@@ -195159,7 +195277,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 190,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.readInstances": {
   "doc": "",
@@ -195537,7 +195655,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 236,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.replaces": {
   "doc": "An IP Address and Port Number Replacement of the FAR has one of these flags, and gives this address, port or both.",
@@ -195645,7 +195763,7 @@
   "type": false,
   "file": "FiveG/Pfcp/SessionProcedures.lean",
   "line": 350,
-  "rules": 4
+  "rules": 3
  },
  "FiveG.Pfcp.reportsTogether": {
   "doc": "",
@@ -195671,8 +195789,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 513,
-  "rules": 859
+  "line": 507,
+  "rules": 849
  },
  "FiveG.Pfcp.requestMayGoToAnotherSmfCases": {
   "doc": "Each deed with the circumstances that call for it.",
@@ -195734,8 +195852,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 497,
-  "rules": 859
+  "line": 491,
+  "rules": 849
  },
  "FiveG.Pfcp.resourcesFollowTheSlice.table": {
   "doc": "What the rule below is about, and when.",
@@ -195861,7 +195979,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 215,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.ruleOf": {
   "doc": "",
@@ -195870,7 +195988,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 229,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.ruleTypes": {
   "doc": "",
@@ -195887,7 +196005,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 137,
+  "line": 141,
   "rules": 0
  },
  "FiveG.Pfcp.ruleWith": {
@@ -195897,7 +196015,7 @@
   "type": false,
   "file": "FiveG/Pfcp/DataForwarding.lean",
   "line": 43,
-  "rules": 187
+  "rules": 188
  },
  "FiveG.Pfcp.rulesAfter": {
   "doc": "The rules after a PFCP Session Modification Request with these elements. A PDR loses its reference to a rule removed; it goes with a Traffic Endpoint that is removed.",
@@ -195906,7 +196024,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 250,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.rulesAsked": {
   "doc": "",
@@ -195914,7 +196032,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 121,
+  "line": 120,
   "rules": 16
  },
  "FiveG.Pfcp.rulesBy": {
@@ -195924,7 +196042,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 230,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.rulesGiven": {
   "doc": "The rules of one kind, by the IE type that creates it, that a message gives.",
@@ -195932,8 +196050,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 94,
-  "rules": 72
+  "line": 93,
+  "rules": 73
  },
  "FiveG.Pfcp.rulesHeld": {
   "doc": "",
@@ -195978,7 +196096,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 257,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.sameMatch": {
   "doc": "Two PDRs with the same match fields and the same values.",
@@ -196040,8 +196158,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 413,
-  "rules": 859
+  "line": 410,
+  "rules": 849
  },
  "FiveG.Pfcp.seidsAfterwards": {
   "doc": "",
@@ -196131,7 +196249,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 176,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.sequenceOf": {
   "doc": "The URR ID and the UR-SEQN of a usage report.",
@@ -196139,8 +196257,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 467,
-  "rules": 859
+  "line": 461,
+  "rules": 849
  },
  "FiveG.Pfcp.sequencesAfter": {
   "doc": "The last UR-SEQN of each URR, once these usage reports have come too.",
@@ -196148,8 +196266,17 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 469,
-  "rules": 859
+  "line": 463,
+  "rules": 849
+ },
+ "FiveG.Pfcp.serviceInformationReported": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/ForwardingRules.lean",
+  "line": 255,
+  "rules": 2
  },
  "FiveG.Pfcp.services": {
   "doc": "",
@@ -196161,12 +196288,12 @@
   "rules": 137
  },
  "FiveG.Pfcp.sessionAddresses": {
-  "doc": "",
+  "doc": "The addresses in the messages that establish the sessions, and those of the acts.",
   "from": [],
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 177,
+  "line": 263,
   "rules": 2
  },
  "FiveG.Pfcp.sessionAnswers": {
@@ -196211,7 +196338,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Events.lean",
-  "line": 4526,
+  "line": 4458,
   "rules": 0
  },
  "FiveG.Pfcp.sessionRequestsAnswered": {
@@ -196283,7 +196410,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleReading.lean",
-  "line": 145,
+  "line": 144,
   "rules": 30
  },
  "FiveG.Pfcp.sessionsAtRelease": {
@@ -196643,8 +196770,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Transport.lean",
-  "line": 9,
-  "rules": 10
+  "line": 92,
+  "rules": 4
  },
  "FiveG.Pfcp.startTimesReceived": {
   "doc": "",
@@ -196697,7 +196824,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 108,
+  "line": 112,
   "rules": 0
  },
  "FiveG.Pfcp.steeringUsed": {
@@ -196842,6 +196969,15 @@
   "type": false,
   "file": "FiveG/Pfcp/ServiceScenarios.lean",
   "line": 225,
+  "rules": 0
+ },
+ "FiveG.Pfcp.tells": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Pfcp/TransportSubject.lean",
+  "line": 7,
   "rules": 0
  },
  "FiveG.Pfcp.thresholdsFit": {
@@ -197030,7 +197166,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/TransportSubject.lean",
-  "line": 7,
+  "line": 9,
   "rules": 0
  },
  "FiveG.Pfcp.travelling": {
@@ -197039,8 +197175,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 700,
-  "rules": 859
+  "line": 687,
+  "rules": 851
  },
  "FiveG.Pfcp.trigger19": {
   "doc": "",
@@ -197148,7 +197284,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Traffic.lean",
   "line": 40,
-  "rules": 899
+  "rules": 891
  },
  "FiveG.Pfcp.unknownAndFaulty": {
   "doc": "A session that the node does not know, and a protocol error besides: looked up, not found.",
@@ -197228,8 +197364,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 418,
-  "rules": 859
+  "line": 415,
+  "rules": 849
  },
  "FiveG.Pfcp.upPermissionRows": {
   "doc": "",
@@ -197265,7 +197401,7 @@
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
   "line": 238,
-  "rules": 859
+  "rules": 849
  },
  "FiveG.Pfcp.upfConfig": {
   "doc": "",
@@ -197489,8 +197625,8 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/Network.lean",
-  "line": 465,
-  "rules": 859
+  "line": 459,
+  "rules": 849
  },
  "FiveG.Pfcp.usageReportsAsked": {
   "doc": "",
@@ -197705,7 +197841,7 @@
   "also": [],
   "type": false,
   "file": "FiveG/Pfcp/RuleScenarios.lean",
-  "line": 162,
+  "line": 166,
   "rules": 0
  },
  "FiveG.Pfcp.withPast": {

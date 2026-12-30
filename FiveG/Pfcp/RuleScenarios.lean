@@ -95,6 +95,10 @@ def measuringScenario : List Event := course (pair "smf" "upf" .n4 1 ++ [
 
 /-! ## Forwarding, buffering, QoS and multi-access -/
 
+/-- The uplink of a PDU session with redundant transmission: a PDR with the F-TEIDs of both tunnels, and a FAR that forwards and has EDRT. -/
+def eliminationScenario : List Event := course (pair "smf" "upf" .n4 1 ++ [
+  establish 1 7 [pdr 1 9 [fromSide 0, fteidIs 1, group 255 [fteidIs 2]] [farId 1], group 3 [farId 1, ie 44 [2, 1], group 4 [towards 1]]], established 1 7 9])
+
 /-- FARs that forward, buffer and duplicate, all with one BAR; reports on downlink data; a change of the BAR in a response; a request accepted in part, and one refused to a CP function without PSUCC. -/
 def forwardingModelScenario : List Event := course (pair "smf" "upf" .n4 1 ++ pair "smf2" "upf2" .n4 3 [0xa4] ++ [
   establish 1 7 [pdr 1 9 [fromSide 0, chosenAs 1] [ie 95 [0], farId 1], pdr 2 9 [fromSide 1, fromAddress 2] [farId 2], far 1 18 [group 4 [towards 1], group 5 [towards 4, headerTo 5], barId 1],

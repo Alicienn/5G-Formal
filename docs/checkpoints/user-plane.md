@@ -243,3 +243,5 @@ The author, on Opus 5.6 from the first answer to the last: **$10.92**, 27 minute
 - 5.3.4.1 only introduces others and C.2.1.1 is an example of an informative annex: no rule. A reader has to agree before they count as done.
 - A search for the same faults in the rest of PFCP found mixed actors in the notes of the tables, now split, and no other rule that reads what was filtered out. It looked at each rule, not at each row of the tables.
 - What the readings taught is in `docs/writing.md`, 31 to 34.
+
+This repair made 281 rules lapse at first, because it changed the state that all the rules of PFCP share. The same author moved what one rule needs out of it, for **$2.78** more: 628 readings hold again instead of 37, and 20 rules lapse, 13 because they were corrected, two for a source added, five from before. `docs/writing.md`, 35, says how to avoid it.
