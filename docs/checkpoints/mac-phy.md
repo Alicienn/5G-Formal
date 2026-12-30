@@ -23,3 +23,7 @@ Protocol, written on 2026-12-30 before any rule: 38.321 5.3 to 5.6, about 21,200
 # Third slice: 5.7 to 5.19, and the repair of 5.1 and 5.2
 
 Protocol, written on 2026-12-30 before any rule: the 9 demands that the reader missed and `cltmSwitchTa`, then 5.7 to 5.19, about 24,300 words. One agent of Opus 5.6, under the conditions of the second slice. Expected: $25 to $32.
+
+The repair of 5.1 and 5.2, and 5.7 to 5.19, done on 2026-12-30 for **$36.05**: 152 rules, 8 problems of the text, 38.321/18 to 25, not checked yet. $21.10 of it went to four copies that the author launched of itself; the prompts now forbid it. No forbidden source was opened. Opus 5.5 did it, after a flagged message. The report names more doubts of the text that are not filed: in 5.7, 5.7a, 5.7b, 5.8, 5.15.1, 5.17 and 5.18. The sidelink parts of 5.12 and 5.13, 5.8.3 and 5.15.2 are left for the sidelink slice.
+
+The check of 38.321/12 to 16 (with those of 29.510, $2.60 in all, see `service-base.md`) rejected 38.321/13: table 6.1.3.1-3 does say which sizes it covers, so `regularBsrFormat` and `paddingBsrFormat`, which leave this to the course, can be made tighter in a later repair.

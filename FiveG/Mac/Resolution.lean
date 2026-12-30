@@ -163,13 +163,14 @@ abbrev tooWidePdsch : Rule CrEvent where
   broken_ok := by decide +kernel
 def tooWidePdsch.watch : Watch tooWidePdsch where read := look crEvents
 
-/-- When ra-ContentionResolutionTimer expires, TEMPORARY_C-RNTI is discarded and the contention is not resolved; on a non-terrestrial network, only when no PDCCH to TEMPORARY_C-RNTI with a grant for a Msg3 retransmission came since the timer started. -/
+/-- When ra-ContentionResolutionTimer expires, TEMPORARY_C-RNTI is discarded and the contention is not resolved; on a non-terrestrial network, only when no PDCCH to TEMPORARY_C-RNTI with a grant for a Msg3 retransmission came since the timer started:
+when one came, TEMPORARY_C-RNTI is not discarded and the contention is not considered not successful at that expiry. -/
 abbrev contentionTimerExpiry : Rule CrEvent where
   sources := [⟨"38.321", "5.1.5"⟩]
   strength := .must
   actors := ["MAC entity"]
-  applies x := x.cause = .expiry ∧ (x.ntn = false ∨ x.retx = false)
-  demands x := x.tcDiscarded ≠ some false ∧ x.success ≠ some true ∧ x.completed ≠ some true
+  applies x := x.cause = .expiry
+  demands x := if x.ntn = true ∧ x.retx = true then x.tcDiscarded ≠ some true ∧ x.success ≠ some false else x.tcDiscarded ≠ some false ∧ x.success ≠ some true ∧ x.completed ≠ some true
   respected := { goodCr with cause := .expiry, success := some false, completed := none }
   broken := { goodCr with cause := .expiry, success := some true, completed := none }
   respected_ok := by decide +kernel

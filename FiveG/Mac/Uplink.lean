@@ -69,14 +69,17 @@ def cellTimed (m : Memory) (c : String) : Bool := (m.tagsOf c).any fun t => m.ru
 /-- The kinds of grant of the first branch of 5.4.1: on the PDCCH for the C-RNTI or the TEMPORARY_C-RNTI, or in a Random Access Response. -/
 def firstBranch (k : String) : Bool := k == cRnti || k == tcRnti || k == macRarGrant || k == fallbackRarGrant
 
+/-- The uplink grant about to be received for this cell tells the UE to switch to the supplementary uplink carrier (5.16); said before the grant, and ended with `ceases` after it. -/
+def sulSwitch (c : String) : Act := fact "given an uplink grant that indicates an SUL switch" "" c
+
 /-- An uplink grant is delivered with its HARQ information to the HARQ entity only for a Serving Cell of a TAG whose timeAlignmentTimer or cg-SDT-TimeAlignmentTimer runs; there, a grant on the PDCCH for the C-RNTI or the TEMPORARY_C-RNTI, a grant in a Random Access Response,
-and a grant for the CS-RNTI with NDI 1 are delivered, and a grant for the CS-RNTI with NDI 0 is not. -/
+and a grant for the CS-RNTI with NDI 1 are delivered, and a grant for the CS-RNTI with NDI 0 is not. A grant that indicates an SUL switch while a Random Access procedure is ongoing is ignored, so never delivered. -/
 abbrev ulDelivery : Rule (Reaction .ulGrant) where
-  sources := [⟨"38.321", "5.4.1"⟩]
+  sources := [⟨"38.321", "5.4.1"⟩, ⟨"38.321", "5.16"⟩]
   strength := .must
   actors := ["MAC entity"]
   applies x := x.rnti ≠ ""
-  demands x := x.exactly (delivers ulInfo x.cellOf x.process) (cellTimed x.m x.cellOf && (firstBranch x.rnti || (x.rnti == csRnti && x.ndiOf == 1))) = true
+  demands x := x.exactly (delivers ulInfo x.cellOf x.process) (cellTimed x.m x.cellOf && !(x.m.ongoing && x.m.is (sulSwitch x.cellOf)) && (firstBranch x.rnti || (x.rnti == csRnti && x.ndiOf == 1))) = true
   respected := { m := { facts := [inTag "PCell" "TAG0"], timers := [(timeAlignmentTimer, "TAG0")] }, act := ulGrantOn cRnti "PCell" "PCell HARQ 0" 1 [newData], cause := ulGrantOn cRnti "PCell" "PCell HARQ 0" 1 [newData],
                  did := [delivers ulInfo "PCell" "PCell HARQ 0"] }
   broken := { m := { facts := [inTag "PCell" "TAG0"] }, act := ulGrantOn cRnti "PCell" "PCell HARQ 0" 1 [newData], cause := ulGrantOn cRnti "PCell" "PCell HARQ 0" 1 [newData], did := [delivers ulInfo "PCell" "PCell HARQ 0"] }
@@ -180,7 +183,7 @@ def csGrantNdi1.watch : Watch csGrantNdi1 where read := readUl
 /-- An uplink grant for the CS-RNTI with NDI 0 whose PDCCH contents indicate configured grant Type 2 deactivation or activation triggers configured uplink grant confirmation, and no other grant does; for an activation (and not a deactivation) the grant and its HARQ information
 are stored as the configured uplink grant of the cell, which is initialised or re-initialised to start in its PUSCH duration and to recur as clause 5.8.2 says. -/
 abbrev cgType2 : Rule (Reaction .ulGrant) where
-  sources := [⟨"38.321", "5.4.1"⟩]
+  sources := [⟨"38.321", "5.4.1"⟩, ⟨"38.321", "5.8.2"⟩]
   strength := .must
   actors := ["MAC entity"]
   applies x := x.rnti ≠ ""
