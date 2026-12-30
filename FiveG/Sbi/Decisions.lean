@@ -90,7 +90,8 @@ def requiredFeatures : List (SbiFeature × List SbiNodeKind) := [
   (.serviceRegistration, [.nf]), (.serviceDiscovery, [.nf]), (.serviceAuthorization, [.nf]), (.interServiceCommunication, [.nf]), (.tls, [.nf]), (.json, [.nf]),
   (.telescopicFqdns, [.sepp]), (.targetApiRootTowardsOtherPlmn, [.sepp]), (.subscribeNotify, [.nf]), (.statusCodeOverloadControl, [.nf]), (.uriVersioning, [.nf]), (.clientCredentialsGrant, [.nf]),
   (.n32CapabilityNegotiation, [.sepp]), (.n32ParameterExchange, [.sepp]), (.n32JoseForwarding, [.sepp]), (.messagePriorityHeader, [.nf, .scp, .sepp, .httpProxy]),
-  (.differingApiRoot, [.nf]), (.indirectWithoutDelegatedDiscovery, [.scp]), (.reselectionWithoutBinding, [.scp]), (.indirectAuthorization, [.nf, .scp])]
+  (.differingApiRoot, [.nf]), (.indirectWithoutDelegatedDiscovery, [.scp]), (.reselectionWithoutBinding, [.scp]), (.indirectAuthorization, [.nf, .scp]),
+  (.tcpTransport, [.nf, .scp, .sepp, .httpProxy]), (.multipartRelated, [.nf]), (.plmnRelationships, [.sepp])]
 /-- The features that are optional, and for which nodes. -/
 def optionalFeatures : List (SbiFeature × List SbiNodeKind) := [
   (.streamPriority, [.nf, .scp, .sepp, .httpProxy]), (.loadControlHeader, [.nf, .scp, .sepp]), (.overloadControlHeader, [.nf, .scp, .sepp]), (.loadControlBySlice, [.nf]), (.overloadControlBySlice, [.nf]),
@@ -98,9 +99,9 @@ def optionalFeatures : List (SbiFeature × List SbiNodeKind) := [
   (.indirectCommunication, [.nf]), (.forwardingDepthControl, [.nf, .scp]), (.loopDetectionByVia, [.scp])]
 def FeatureTold.isIn (x : FeatureTold) (l : List (SbiFeature × List SbiNodeKind)) : Bool := l.any fun (f, kinds) => f == x.feature && kinds.contains x.kind
 
-/-- The nodes support the features that the service based architecture requires from them (`requiredFeatures`): the four mechanisms of the NF service framework, TLS, JSON, Subscribe-Notify, overload control by status codes, versions in URIs, OAuth 2.0 with client credentials and 3gpp-Sbi-Message-Priority; at a SEPP, both solutions for TLS with the NFs, and the N32 procedures; with indirect communication, another apiRoot in the response than in the request, the authorization of service access and, at an SCP, communication without delegated discovery and the reselection of the target without binding. -/
+/-- The nodes support the features that the service based architecture requires from them (`requiredFeatures`): TCP as the transport of HTTP/2 at every node; at an NF, the four mechanisms of the NF service framework, TLS, JSON, multipart/related messages with a 3GPP subtype and Content-ID references, Subscribe-Notify, overload control by status codes, versions in URIs, OAuth 2.0 with client credentials and 3gpp-Sbi-Message-Priority; at a SEPP, both solutions for TLS with the NFs, the N32 procedures, and a configured knowledge of its relationships with other PLMNs; with indirect communication, another apiRoot in the response than in the request, the authorization of service access and, at an SCP, communication without delegated discovery and the reselection of the target without binding. -/
 abbrev requiredFeaturesAreSupported : Rule FeatureTold where
-  sources := [⟨"29.500", "4.3.1"⟩, ⟨"29.500", "5.1"⟩, ⟨"29.500", "6.1.4.3.1"⟩, ⟨"29.500", "6.2.1"⟩, ⟨"29.500", "6.4.2.1"⟩, ⟨"29.500", "6.6.2"⟩, ⟨"29.500", "6.7.3"⟩, ⟨"29.500", "6.7.4.2"⟩, ⟨"29.500", "6.8.1"⟩, ⟨"29.500", "6.10.4"⟩, ⟨"29.500", "6.10.5.1"⟩, ⟨"29.500", "6.10.11.1"⟩]
+  sources := [⟨"29.500", "4.3.1"⟩, ⟨"29.500", "5.1"⟩, ⟨"29.500", "5.3"⟩, ⟨"29.500", "5.4"⟩, ⟨"29.500", "6.14.1"⟩, ⟨"29.500", "6.1.4.3.1"⟩, ⟨"29.500", "6.2.1"⟩, ⟨"29.500", "6.4.2.1"⟩, ⟨"29.500", "6.6.2"⟩, ⟨"29.500", "6.7.3"⟩, ⟨"29.500", "6.7.4.2"⟩, ⟨"29.500", "6.8.1"⟩, ⟨"29.500", "6.10.4"⟩, ⟨"29.500", "6.10.5.1"⟩, ⟨"29.500", "6.10.11.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "SCP", "SEPP", "HTTP proxy"]
   applies x := x.isIn requiredFeatures = true

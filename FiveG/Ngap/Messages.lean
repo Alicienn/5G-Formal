@@ -228,21 +228,22 @@ def allMessageClauses : List Source := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", 
   ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.15.1"⟩, ⟨"38.413", "9.2.15.2"⟩, ⟨"38.413", "9.2.16.1"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.4"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩,
   ⟨"38.413", "9.2.16.7"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.9"⟩, ⟨"38.413", "9.2.16.10"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.1"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩,
   ⟨"38.413", "9.2.17.4"⟩, ⟨"38.413", "9.2.17.5"⟩, ⟨"38.413", "9.2.17.6"⟩, ⟨"38.413", "9.2.17.7"⟩, ⟨"38.413", "9.2.17.8"⟩, ⟨"38.413", "9.2.17.9"⟩, ⟨"38.413", "9.2.17.10"⟩, ⟨"38.413", "9.2.17.11"⟩, ⟨"38.413", "9.2.17.12"⟩,
-  ⟨"38.413", "9.2.17.13"⟩, ⟨"38.413", "9.2.18.1"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩, ⟨"38.413", "9.2.18.4"⟩]
+  ⟨"38.413", "9.2.17.13"⟩, ⟨"38.413", "9.2.18.1"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩, ⟨"38.413", "9.2.18.4"⟩,
+  ⟨"38.413", "9.2.19.1"⟩, ⟨"38.413", "9.2.19.2"⟩, ⟨"38.413", "9.2.19.3"⟩, ⟨"38.413", "9.2.19.4"⟩, ⟨"38.413", "9.2.19.5"⟩, ⟨"38.413", "9.2.19.6"⟩, ⟨"38.413", "9.2.19.7"⟩, ⟨"38.413", "9.2.19.8"⟩, ⟨"38.413", "9.2.19.9"⟩, ⟨"38.413", "9.2.19.10"⟩]
 
-/-- The messages that pass between an NG-RAN node and the AIOTF, for A-IoT, as they do between an NG-RAN node and the AMF. -/
-def alsoWithAiotf : List String := ["NG SETUP REQUEST", "NG SETUP RESPONSE", "NG SETUP FAILURE", "RAN CONFIGURATION UPDATE", "RAN CONFIGURATION UPDATE ACKNOWLEDGE", "RAN CONFIGURATION UPDATE FAILURE", "NG RESET", "NG RESET ACKNOWLEDGE", "ERROR INDICATION"]
+/-- The messages that pass between an NG-RAN node and the AIOTF, for A-IoT, as they do between an NG-RAN node and the AMF; the messages of A-IoT pass between the NG-RAN node and the A-IoT CN node, the AIOTF or the AMF. -/
+def alsoWithAiotf : List String := ["NG SETUP REQUEST", "NG SETUP RESPONSE", "NG SETUP FAILURE", "RAN CONFIGURATION UPDATE", "RAN CONFIGURATION UPDATE ACKNOWLEDGE", "RAN CONFIGURATION UPDATE FAILURE", "NG RESET", "NG RESET ACKNOWLEDGE", "ERROR INDICATION"] ++ aiotTables.map (·.name)
 /-- Who can send this message to whom. -/
 def MessageTable.directions (t : MessageTable) : List (String × String) :=
   let ways := (t.source, t.target) :: if sentByBoth.contains t.name then [(t.target, t.source)] else []
   let aiotf (x : String) := if x == "AMF" then "AIOTF" else x
   ways ++ if alsoWithAiotf.contains t.name then ways.map fun (a, b) => (aiotf a, aiotf b) else []
 
-/-- Each message goes in its direction: a node of the kind that initiates the procedure, or responds, sends it to a node of the other kind. NG RESET, its acknowledgement and ERROR INDICATION go both ways. NG Setup, RAN Configuration Update, NG Reset and Error Indication are also executed between an NG-RAN node that supports A-IoT and the AIOTF. -/
+/-- Each message goes in its direction: a node of the kind that initiates the procedure, or responds, sends it to a node of the other kind. NG RESET, its acknowledgement and ERROR INDICATION go both ways. NG Setup, RAN Configuration Update, NG Reset and Error Indication are also executed between an NG-RAN node that supports A-IoT and the AIOTF. The messages of A-IoT go between the NG-RAN node and the A-IoT CN node, which is the AIOTF or the AMF. -/
 abbrev sentInItsDirection : Rule Passage where
   sources := allMessageClauses ++ [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.4.2"⟩, ⟨"38.413", "8.2.5.2"⟩, ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.2.2"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.5.2"⟩, ⟨"38.413", "8.3.6.2"⟩, ⟨"38.413", "8.3.7.2"⟩, ⟨"38.413", "8.3.8.2"⟩, ⟨"38.413", "8.3.9.2"⟩, ⟨"38.413", "8.3.10.2"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.14.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.3"⟩,
     ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.3.2"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.2"⟩, ⟨"38.413", "8.4.6.2"⟩, ⟨"38.413", "8.4.7.2"⟩, ⟨"38.413", "8.4.8.2"⟩, ⟨"38.413", "8.4.9.2"⟩, ⟨"38.413", "8.4.10.2"⟩,
-    ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.6.3.2"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.6.5.2"⟩, ⟨"38.413", "8.7.1.1"⟩, ⟨"38.413", "8.7.2.1"⟩, ⟨"38.413", "8.7.4.1"⟩, ⟨"38.413", "8.7.5.1"⟩, ⟨"38.413", "8.5.1.2"⟩, ⟨"38.413", "8.5.2.2"⟩, ⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.1.3"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.4.2.1"⟩, ⟨"38.413", "8.7.4.2.2"⟩, ⟨"38.413", "8.7.5.2"⟩, ⟨"38.413", "8.7.6.2"⟩, ⟨"38.413", "8.7.7.2"⟩, ⟨"38.413", "8.7.8.2"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.8.1.2"⟩, ⟨"38.413", "8.8.2.2"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.9.3.2"⟩, ⟨"38.413", "8.9.4.2"⟩, ⟨"38.413", "8.10.2.1"⟩, ⟨"38.413", "8.10.2.2"⟩, ⟨"38.413", "8.10.2.3"⟩, ⟨"38.413", "8.10.2.4"⟩, ⟨"38.413", "8.11.1.2"⟩, ⟨"38.413", "8.11.2.2"⟩, ⟨"38.413", "8.11.3.2"⟩, ⟨"38.413", "8.11.4.2"⟩, ⟨"38.413", "8.12.1.2"⟩, ⟨"38.413", "8.12.2.2"⟩, ⟨"38.413", "8.12.3.2"⟩, ⟨"38.413", "8.13.1.2"⟩, ⟨"38.413", "8.14.1.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.15.1.2"⟩, ⟨"38.413", "8.16.1.2"⟩, ⟨"38.413", "8.16.2.2"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.17.4.2"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.2"⟩, ⟨"38.413", "8.19.1.3"⟩, ⟨"38.413", "8.19.2.2"⟩]
+    ⟨"38.413", "8.6.1.2"⟩, ⟨"38.413", "8.6.2.2"⟩, ⟨"38.413", "8.6.3.2"⟩, ⟨"38.413", "8.6.4.2"⟩, ⟨"38.413", "8.6.5.2"⟩, ⟨"38.413", "8.7.1.1"⟩, ⟨"38.413", "8.7.2.1"⟩, ⟨"38.413", "8.7.4.1"⟩, ⟨"38.413", "8.7.5.1"⟩, ⟨"38.413", "8.5.1.2"⟩, ⟨"38.413", "8.5.2.2"⟩, ⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.1.3"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.4.2.1"⟩, ⟨"38.413", "8.7.4.2.2"⟩, ⟨"38.413", "8.7.5.2"⟩, ⟨"38.413", "8.7.6.2"⟩, ⟨"38.413", "8.7.7.2"⟩, ⟨"38.413", "8.7.8.2"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.8.1.2"⟩, ⟨"38.413", "8.8.2.2"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.9.3.2"⟩, ⟨"38.413", "8.9.4.2"⟩, ⟨"38.413", "8.10.2.1"⟩, ⟨"38.413", "8.10.2.2"⟩, ⟨"38.413", "8.10.2.3"⟩, ⟨"38.413", "8.10.2.4"⟩, ⟨"38.413", "8.11.1.2"⟩, ⟨"38.413", "8.11.2.2"⟩, ⟨"38.413", "8.11.3.2"⟩, ⟨"38.413", "8.11.4.2"⟩, ⟨"38.413", "8.12.1.2"⟩, ⟨"38.413", "8.12.2.2"⟩, ⟨"38.413", "8.12.3.2"⟩, ⟨"38.413", "8.13.1.2"⟩, ⟨"38.413", "8.14.1.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.15.1.2"⟩, ⟨"38.413", "8.16.1.2"⟩, ⟨"38.413", "8.16.2.2"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.17.4.2"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.2"⟩, ⟨"38.413", "8.19.1.3"⟩, ⟨"38.413", "8.19.2.2"⟩, ⟨"38.413", "8.20.1.2"⟩, ⟨"38.413", "8.20.1.3"⟩, ⟨"38.413", "8.20.2.2"⟩, ⟨"38.413", "8.20.3.2"⟩, ⟨"38.413", "8.20.3.3"⟩, ⟨"38.413", "8.20.4.2"⟩, ⟨"38.413", "8.20.5.2"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.message
@@ -264,7 +265,7 @@ def messageSent (m : Moment) : List Message := (m.anySending.map (·.message)).t
 
 /-- Every IE with presence M is there, in the message and in each item of its lists; so is every list with range 1. -/
 abbrev hasMandatoryIes : Rule Message where
-  sources := allMessageClauses
+  sources := allMessageClauses ++ [⟨"38.413", "9.1.1"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.name
@@ -282,7 +283,7 @@ def leastItems (list : String) : Nat := if list = "Emergency Area ID List for Re
 
 /-- Each IE of the table comes at most once, in the message or in an item, and a list that is there has as many items as its range allows: 1 to 256 for a list of PDU sessions, and for the others up to the number of `mostItems`. -/
 abbrev listsWithinRange : Rule Message where
-  sources := allMessageClauses
+  sources := allMessageClauses ++ [⟨"38.413", "9.1.3"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := ∃ t ∈ messageTables, t.name = x.name
@@ -295,7 +296,7 @@ def listsWithinRange.watch : Watch listsWithinRange where read := observe messag
 
 /-- Where the message gives the criticality of an IE, it is the Assigned Criticality of the table. -/
 abbrev criticalityAsAssigned : Rule Message where
-  sources := allMessageClauses
+  sources := allMessageClauses ++ [⟨"38.413", "9.1.2"⟩, ⟨"38.413", "9.1.4"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.criticality ≠ [] ∧ ∃ t ∈ messageTables, t.name = x.name
@@ -371,7 +372,11 @@ def containerRows : List ContainerRow :=
     ⟨"DISTRIBUTION RELEASE REQUEST", "", "MBS Distribution Release Request Transfer", "MBS Distribution Release Request Transfer"⟩,
     ⟨"MULTICAST SESSION ACTIVATION REQUEST", "", "Multicast Session Activation Request Transfer", "Multicast Session Activation Request Transfer"⟩,
     ⟨"MULTICAST SESSION DEACTIVATION REQUEST", "", "Multicast Session Deactivation Request Transfer", "Multicast Session Deactivation Request Transfer"⟩,
-    ⟨"MULTICAST SESSION UPDATE REQUEST", "", "Multicast Session Update Request Transfer", "Multicast Session Update Request Transfer"⟩]
+    ⟨"MULTICAST SESSION UPDATE REQUEST", "", "Multicast Session Update Request Transfer", "Multicast Session Update Request Transfer"⟩] ++
+  ([("INVENTORY REQUEST", "Inventory Request Transfer"), ("INVENTORY RESPONSE", "Inventory Response Transfer"), ("INVENTORY FAILURE", "Inventory Failure Transfer"), ("INVENTORY REPORT", "Inventory Report Transfer"),
+    ("COMMAND REQUEST", "Command Request Transfer"), ("COMMAND RESPONSE", "Command Response Transfer"), ("COMMAND FAILURE", "Command Failure Transfer"),
+    ("AIOT SESSION RELEASE COMMAND", "AIOT Session Release Command Transfer"), ("AIOT SESSION RELEASE COMPLETE", "AIOT Session Release Complete Transfer"),
+    ("AIOT SESSION RELEASE REQUEST", "AIOT Session Release Request Transfer")].map fun (m, t) => ⟨m, "", t, t⟩)
 
 /-- The IE holds what it has to contain: the IEs of the one with the same name, or one with that name. Octets that cannot be read as this are written `raw`. -/
 def Ie.contains (i : Ie) (what : String) : Bool := i.value == .none_ && (i.name == what || i.parts.map (·.name) == [what])
@@ -380,7 +385,7 @@ def ContainerRow.found (r : ContainerRow) (m : Message) : List Ie := if m.name =
 /-- Each OCTET STRING contains the IE or the message that the table says. -/
 abbrev containersHoldTheirContent : Rule Message where
   sources := [⟨"38.413", "9.2.1.1"⟩, ⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.3"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.5"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.7"⟩, ⟨"38.413", "9.2.1.8"⟩, ⟨"38.413", "9.2.1.9"⟩,
-    ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.3.1"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.5"⟩, ⟨"38.413", "9.2.7.1"⟩, ⟨"38.413", "9.2.7.2"⟩, ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.16.1"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.4"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.10"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.1"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩, ⟨"38.413", "9.2.17.4"⟩, ⟨"38.413", "9.2.17.6"⟩, ⟨"38.413", "9.2.17.9"⟩, ⟨"38.413", "9.2.17.11"⟩]
+    ⟨"38.413", "9.2.2.1"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.16"⟩, ⟨"38.413", "9.2.2.19"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.3.1"⟩, ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.4"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.8"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.5.3"⟩, ⟨"38.413", "9.2.5.5"⟩, ⟨"38.413", "9.2.7.1"⟩, ⟨"38.413", "9.2.7.2"⟩, ⟨"38.413", "9.2.14.1"⟩, ⟨"38.413", "9.2.16.1"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.4"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.10"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.1"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩, ⟨"38.413", "9.2.17.4"⟩, ⟨"38.413", "9.2.17.6"⟩, ⟨"38.413", "9.2.17.9"⟩, ⟨"38.413", "9.2.17.11"⟩, ⟨"38.413", "9.2.19.1"⟩, ⟨"38.413", "9.2.19.2"⟩, ⟨"38.413", "9.2.19.3"⟩, ⟨"38.413", "9.2.19.4"⟩, ⟨"38.413", "9.2.19.5"⟩, ⟨"38.413", "9.2.19.6"⟩, ⟨"38.413", "9.2.19.7"⟩, ⟨"38.413", "9.2.19.8"⟩, ⟨"38.413", "9.2.19.9"⟩, ⟨"38.413", "9.2.19.10"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ r ∈ containerRows, r.found x ≠ []
@@ -520,7 +525,7 @@ deriving DecidableEq
 /-- These messages are sent as a response to the request, or to confirm its outcome: only when there is one that waits for it. -/
 abbrev respondsToARequest : Rule ResponseSent where
   sources := [⟨"38.413", "9.2.1.2"⟩, ⟨"38.413", "9.2.1.4"⟩, ⟨"38.413", "9.2.1.6"⟩, ⟨"38.413", "9.2.1.9"⟩, ⟨"38.413", "9.2.2.2"⟩, ⟨"38.413", "9.2.2.3"⟩, ⟨"38.413", "9.2.2.6"⟩, ⟨"38.413", "9.2.2.8"⟩, ⟨"38.413", "9.2.2.9"⟩, ⟨"38.413", "9.2.2.17"⟩, ⟨"38.413", "9.2.2.18"⟩, ⟨"38.413", "9.2.2.20"⟩, ⟨"38.413", "9.2.2.21"⟩, ⟨"38.413", "9.2.2.23"⟩, ⟨"38.413", "9.2.2.24"⟩,
-    ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.3.12"⟩, ⟨"38.413", "9.2.6.2"⟩, ⟨"38.413", "9.2.6.3"⟩, ⟨"38.413", "9.2.6.5"⟩, ⟨"38.413", "9.2.6.6"⟩, ⟨"38.413", "9.2.6.8"⟩, ⟨"38.413", "9.2.6.9"⟩, ⟨"38.413", "9.2.6.12"⟩, ⟨"38.413", "9.2.6.17"⟩, ⟨"38.413", "9.2.6.18"⟩, ⟨"38.413", "9.2.8.2"⟩, ⟨"38.413", "9.2.8.4"⟩, ⟨"38.413", "9.2.13.3"⟩, ⟨"38.413", "9.2.13.5"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩, ⟨"38.413", "9.2.17.5"⟩, ⟨"38.413", "9.2.17.7"⟩, ⟨"38.413", "9.2.17.8"⟩, ⟨"38.413", "9.2.17.10"⟩, ⟨"38.413", "9.2.17.12"⟩, ⟨"38.413", "9.2.17.13"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩]
+    ⟨"38.413", "9.2.3.2"⟩, ⟨"38.413", "9.2.3.3"⟩, ⟨"38.413", "9.2.3.5"⟩, ⟨"38.413", "9.2.3.6"⟩, ⟨"38.413", "9.2.3.9"⟩, ⟨"38.413", "9.2.3.10"⟩, ⟨"38.413", "9.2.3.12"⟩, ⟨"38.413", "9.2.6.2"⟩, ⟨"38.413", "9.2.6.3"⟩, ⟨"38.413", "9.2.6.5"⟩, ⟨"38.413", "9.2.6.6"⟩, ⟨"38.413", "9.2.6.8"⟩, ⟨"38.413", "9.2.6.9"⟩, ⟨"38.413", "9.2.6.12"⟩, ⟨"38.413", "9.2.6.17"⟩, ⟨"38.413", "9.2.6.18"⟩, ⟨"38.413", "9.2.8.2"⟩, ⟨"38.413", "9.2.8.4"⟩, ⟨"38.413", "9.2.13.3"⟩, ⟨"38.413", "9.2.13.5"⟩, ⟨"38.413", "9.2.16.2"⟩, ⟨"38.413", "9.2.16.3"⟩, ⟨"38.413", "9.2.16.5"⟩, ⟨"38.413", "9.2.16.6"⟩, ⟨"38.413", "9.2.16.8"⟩, ⟨"38.413", "9.2.16.11"⟩, ⟨"38.413", "9.2.16.12"⟩, ⟨"38.413", "9.2.17.2"⟩, ⟨"38.413", "9.2.17.3"⟩, ⟨"38.413", "9.2.17.5"⟩, ⟨"38.413", "9.2.17.7"⟩, ⟨"38.413", "9.2.17.8"⟩, ⟨"38.413", "9.2.17.10"⟩, ⟨"38.413", "9.2.17.12"⟩, ⟨"38.413", "9.2.17.13"⟩, ⟨"38.413", "9.2.18.2"⟩, ⟨"38.413", "9.2.18.3"⟩, ⟨"38.413", "8.20.1.2"⟩, ⟨"38.413", "8.20.1.3"⟩, ⟨"38.413", "8.20.3.2"⟩, ⟨"38.413", "8.20.3.3"⟩, ⟨"38.413", "8.20.4.2"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.message ∈ ["PDU SESSION RESOURCE SETUP RESPONSE", "PDU SESSION RESOURCE RELEASE RESPONSE", "PDU SESSION RESOURCE MODIFY RESPONSE", "PDU SESSION RESOURCE MODIFY CONFIRM", "INITIAL CONTEXT SETUP RESPONSE", "INITIAL CONTEXT SETUP FAILURE",
@@ -530,7 +535,8 @@ abbrev respondsToARequest : Rule ResponseSent where
     "NG REMOVAL RESPONSE", "NG REMOVAL FAILURE", "WRITE-REPLACE WARNING RESPONSE", "PWS CANCEL RESPONSE", "UE RADIO CAPABILITY CHECK RESPONSE", "UE RADIO CAPABILITY ID MAPPING RESPONSE", "BROADCAST SESSION SETUP RESPONSE",
     "BROADCAST SESSION SETUP FAILURE", "BROADCAST SESSION MODIFICATION RESPONSE", "BROADCAST SESSION MODIFICATION FAILURE", "BROADCAST SESSION RELEASE RESPONSE", "BROADCAST SESSION TRANSPORT RESPONSE",
     "BROADCAST SESSION TRANSPORT FAILURE", "DISTRIBUTION SETUP RESPONSE", "DISTRIBUTION SETUP FAILURE", "DISTRIBUTION RELEASE RESPONSE", "MULTICAST SESSION ACTIVATION RESPONSE", "MULTICAST SESSION ACTIVATION FAILURE",
-    "MULTICAST SESSION DEACTIVATION RESPONSE", "MULTICAST SESSION UPDATE RESPONSE", "MULTICAST SESSION UPDATE FAILURE", "TIMING SYNCHRONISATION STATUS RESPONSE", "TIMING SYNCHRONISATION STATUS FAILURE"]
+    "MULTICAST SESSION DEACTIVATION RESPONSE", "MULTICAST SESSION UPDATE RESPONSE", "MULTICAST SESSION UPDATE FAILURE", "TIMING SYNCHRONISATION STATUS RESPONSE", "TIMING SYNCHRONISATION STATUS FAILURE",
+    "INVENTORY RESPONSE", "INVENTORY FAILURE", "COMMAND RESPONSE", "COMMAND FAILURE", "AIOT SESSION RELEASE COMPLETE"]
   demands x := x.waiting = true
   respected := ⟨"PDU SESSION RESOURCE SETUP RESPONSE", true⟩
   broken := ⟨"PDU SESSION RESOURCE MODIFY CONFIRM", false⟩
@@ -574,14 +580,15 @@ deriving DecidableEq
 abbrev answersTheRequest : Rule RequestSettled where
   sources := [⟨"38.413", "8.2.1.2"⟩, ⟨"38.413", "8.2.2.2"⟩, ⟨"38.413", "8.2.3.2"⟩, ⟨"38.413", "8.2.5.2"⟩,
     ⟨"38.413", "8.3.1.2"⟩, ⟨"38.413", "8.3.1.3"⟩, ⟨"38.413", "8.3.3.2"⟩, ⟨"38.413", "8.3.4.2"⟩, ⟨"38.413", "8.3.4.3"⟩, ⟨"38.413", "8.3.11.2"⟩, ⟨"38.413", "8.3.11.3"⟩, ⟨"38.413", "8.3.12.2"⟩, ⟨"38.413", "8.3.12.3"⟩, ⟨"38.413", "8.3.13.2"⟩, ⟨"38.413", "8.3.13.3"⟩,
-    ⟨"38.413", "8.1"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.2"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.4.2.1"⟩, ⟨"38.413", "8.7.4.2.2"⟩, ⟨"38.413", "8.7.4.4.3"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.3"⟩]
+    ⟨"38.413", "8.1"⟩, ⟨"38.413", "8.4.1.2"⟩, ⟨"38.413", "8.4.1.3"⟩, ⟨"38.413", "8.4.2.2"⟩, ⟨"38.413", "8.4.2.3"⟩, ⟨"38.413", "8.4.4.2"⟩, ⟨"38.413", "8.4.4.3"⟩, ⟨"38.413", "8.4.5.2"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.7.2.3"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.3.3"⟩, ⟨"38.413", "8.7.4.2.1"⟩, ⟨"38.413", "8.7.4.2.2"⟩, ⟨"38.413", "8.7.4.4.3"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.7.9.3"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.14.3.2"⟩, ⟨"38.413", "8.17.1.2"⟩, ⟨"38.413", "8.17.1.3"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.2.3"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.17.5.2"⟩, ⟨"38.413", "8.17.5.3"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.1.3"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.3.3"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.18.5.3"⟩, ⟨"38.413", "8.19.1.3"⟩, ⟨"38.413", "8.20.1.2"⟩, ⟨"38.413", "8.20.1.3"⟩, ⟨"38.413", "8.20.3.2"⟩, ⟨"38.413", "8.20.3.3"⟩, ⟨"38.413", "8.20.4.2"⟩, ⟨"38.413", "4.1"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.request ∈ ["PDU SESSION RESOURCE SETUP REQUEST", "PDU SESSION RESOURCE RELEASE COMMAND", "PDU SESSION RESOURCE MODIFY REQUEST", "PDU SESSION RESOURCE MODIFY INDICATION", "INITIAL CONTEXT SETUP REQUEST",
     "UE CONTEXT RELEASE COMMAND", "UE CONTEXT MODIFICATION REQUEST", "UE CONTEXT SUSPEND REQUEST", "UE CONTEXT RESUME REQUEST", "MT COMMUNICATION HANDLING REQUEST", "HANDOVER REQUIRED", "HANDOVER REQUEST", "PATH SWITCH REQUEST", "HANDOVER CANCEL",
     "RAN CONFIGURATION UPDATE", "AMF CONFIGURATION UPDATE", "NG RESET", "NG REMOVAL REQUEST", "WRITE-REPLACE WARNING REQUEST", "PWS CANCEL REQUEST", "UE RADIO CAPABILITY CHECK REQUEST", "UE RADIO CAPABILITY ID MAPPING REQUEST",
     "BROADCAST SESSION SETUP REQUEST", "BROADCAST SESSION MODIFICATION REQUEST", "BROADCAST SESSION RELEASE REQUEST", "BROADCAST SESSION TRANSPORT REQUEST", "DISTRIBUTION SETUP REQUEST", "DISTRIBUTION RELEASE REQUEST",
-    "MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION UPDATE REQUEST", "TIMING SYNCHRONISATION STATUS REQUEST"]
+    "MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION UPDATE REQUEST", "TIMING SYNCHRONISATION STATUS REQUEST", "INVENTORY REQUEST", "COMMAND REQUEST",
+    "AIOT SESSION RELEASE COMMAND"]
   demands x := x.answered = true
   respected := ⟨"PDU SESSION RESOURCE SETUP REQUEST", true⟩
   broken := ⟨"PDU SESSION RESOURCE MODIFY REQUEST", false⟩

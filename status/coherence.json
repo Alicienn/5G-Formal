@@ -2678,6 +2678,287 @@
     ]
    ]
   },
+  "FiveG.Nas.transportAmfAbnormalSubject": {
+   "title": "The abnormal cases at the AMF",
+   "rules": [
+    "FiveG.Nas.failureSendsBack",
+    "FiveG.Nas.maySendBack",
+    "FiveG.Nas.sliceRefusedSendsBack",
+    "FiveG.Nas.shouldReselect",
+    "FiveG.Nas.reselectsWith",
+    "FiveG.Nas.shouldForwardReselected",
+    "FiveG.Nas.shouldForwardEmergencyAgain",
+    "FiveG.Nas.mayForwardExistingToEmergency",
+    "FiveG.Nas.emergencyIgnoresSliceDnn",
+    "FiveG.Nas.releasesOldContext",
+    "FiveG.Nas.areaSendsBack",
+    "FiveG.Nas.locationMaySendBack",
+    "FiveG.Nas.forwardsExempted",
+    "FiveG.Nas.controlPlaneOnlySendsBack",
+    "FiveG.Nas.ladnMaSendsBack",
+    "FiveG.Nas.ladnKeepsMa",
+    "FiveG.Nas.abortsUnforwardable",
+    "FiveG.Nas.ciotMaySendBack",
+    "FiveG.Nas.gapSendsBackCiotData"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 722,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportAmfDownlinkSubject": {
+   "title": "The DL NAS TRANSPORT for each payload",
+   "rules": [
+    "FiveG.Nas.transportsToUe",
+    "FiveG.Nas.noEventNotificationElse",
+    "FiveG.Nas.smsAccessChoice",
+    "FiveG.Nas.smsMayResend",
+    "FiveG.Nas.returnsPayload",
+    "FiveG.Nas.givesReturnCause",
+    "FiveG.Nas.mayGiveBackOffForDnn",
+    "FiveG.Nas.noBackOffForRouting"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 92,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportAmfEmergencySubject": {
+   "title": "The AMF forwards emergency and reallocated PDU sessions",
+   "rules": [
+    "FiveG.Nas.forwardsNewEmergency",
+    "FiveG.Nas.forwardsSecondEmergency",
+    "FiveG.Nas.forwardsReusedSmf",
+    "FiveG.Nas.forwardsReallocatedSmf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 182,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportAmfNewSubject": {
+   "title": "The AMF selects an SMF for a new PDU session",
+   "rules": [
+    "FiveG.Nas.forwardsNew",
+    "FiveG.Nas.selectsSmf",
+    "FiveG.Nas.choosesSlice",
+    "FiveG.Nas.choosesDnn",
+    "FiveG.Nas.retrievesAlternative",
+    "FiveG.Nas.choosesForOnboarding"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 267,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportAmfOthersSubject": {
+   "title": "The AMF forwards the other payloads",
+   "rules": [
+    "FiveG.Nas.forwardsPayload",
+    "FiveG.Nas.forwardsCiotData",
+    "FiveG.Nas.handlesEntries"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 138,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportAmfRefusalSubject": {
+   "title": "The AMF sends back 5GSM messages that it does not forward",
+   "rules": [
+    "FiveG.Nas.congestionSendsBack",
+    "FiveG.Nas.gapSendsBack",
+    "FiveG.Nas.gapMayGiveRemaining",
+    "FiveG.Nas.maxSessionsSendsBack",
+    "FiveG.Nas.userPlaneFullChoice",
+    "FiveG.Nas.userPlaneFullSendsBack",
+    "FiveG.Nas.nsAosMaySendBack",
+    "FiveG.Nas.nssaaSendsBack",
+    "FiveG.Nas.uasSendsBack",
+    "FiveG.Nas.gapSendsBackCiot",
+    "FiveG.Nas.gapAborts"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 462,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportAmfSessionSubject": {
+   "title": "The AMF forwards 5GSM messages with a routing context",
+   "rules": [
+    "FiveG.Nas.forwardsWithContext",
+    "FiveG.Nas.forwardsExisting",
+    "FiveG.Nas.forwardsExistingEmergency",
+    "FiveG.Nas.forwardsRetrieved",
+    "FiveG.Nas.forwardsRetrievedEmergency"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 225,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportDlPresenceSubject": {
+   "title": "The optional IEs of the DL NAS TRANSPORT",
+   "rules": [
+    "FiveG.Nas.dlHasSessionId",
+    "FiveG.Nas.dlHasAdditionalInformation",
+    "FiveG.Nas.dlAdditionalInformationOnlyThen",
+    "FiveG.Nas.dlHasCause",
+    "FiveG.Nas.dlMayHaveBackOff",
+    "FiveG.Nas.dlBackOffOnlyThen",
+    "FiveG.Nas.dlMayHaveLowerBound",
+    "FiveG.Nas.dlLowerBoundOnlyThen"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 92,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeAcksSubject": {
+   "title": "The acknowledgements of steering of roaming and of UE parameters update",
+   "rules": [
+    "FiveG.Nas.acknowledgesSor",
+    "FiveG.Nas.maySignalSnpnSi",
+    "FiveG.Nas.acknowledgesUpu"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 99,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeBarredSubject": {
+   "title": "The UE-initiated NAS transport when access is barred",
+   "rules": [
+    "FiveG.Nas.barredSendsNothing",
+    "FiveG.Nas.barredStaysInCell",
+    "FiveG.Nas.barredSmsOverNon3gpp",
+    "FiveG.Nas.unbarredSends",
+    "FiveG.Nas.suspendedAborts",
+    "FiveG.Nas.calculatesMac"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeDownlinkSubject": {
+   "title": "The UE handles each payload of a DL NAS TRANSPORT",
+   "rules": [
+    "FiveG.Nas.handsOnPayload",
+    "FiveG.Nas.passesNotForwarded",
+    "FiveG.Nas.locationRefusalStops",
+    "FiveG.Nas.passesCiotNotForwarded",
+    "FiveG.Nas.ciotStopsTimers"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 55,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeKindsSubject": {
+   "title": "The UL NAS TRANSPORT for each kind of payload",
+   "rules": [
+    "FiveG.Nas.namesPayloadType",
+    "FiveG.Nas.setsPayloadContent",
+    "FiveG.Nas.givesRoutingInformation",
+    "FiveG.Nas.marksPru",
+    "FiveG.Nas.givesCiotSession",
+    "FiveG.Nas.noCiotOutsideLadn",
+    "FiveG.Nas.fillsEntries",
+    "FiveG.Nas.smsOverPreferredAccess"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 244,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeSessionSubject": {
+   "title": "The PDU session information in the UL NAS TRANSPORT",
+   "rules": [
+    "FiveG.Nas.givesSessionInformation",
+    "FiveG.Nas.setsSessionId",
+    "FiveG.Nas.setsSessionValues",
+    "FiveG.Nas.elementsOnlyWith",
+    "FiveG.Nas.givesPathSwitching"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 160,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeSteeringSubject": {
+   "title": "Steering of roaming and UE parameters update at the UE",
+   "rules": [
+    "FiveG.Nas.appliesSor",
+    "FiveG.Nas.acknowledgesSteering",
+    "FiveG.Nas.discardsFailedSor",
+    "FiveG.Nas.appliesUpu",
+    "FiveG.Nas.acknowledgesUpdate",
+    "FiveG.Nas.reregistersAfterUpdate",
+    "FiveG.Nas.reregistersAfterRoutingIndicator",
+    "FiveG.Nas.reregistersAfterMeRoutingIndicator",
+    "FiveG.Nas.discardsFailedUpu"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 81,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUeTimersSubject": {
+   "title": "The UL NAS TRANSPORT while T3447 or T3346 runs",
+   "rules": [
+    "FiveG.Nas.holdsDuringT3447",
+    "FiveG.Nas.holdsDuringT3346",
+    "FiveG.Nas.holdsForEmergencyUpdate",
+    "FiveG.Nas.maySendWhenFreed",
+    "FiveG.Nas.failureElsewhereUpdates"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 100,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.transportUlPresenceSubject": {
+   "title": "The optional IEs of the UL NAS TRANSPORT",
+   "rules": [
+    "FiveG.Nas.ulHasSessionId",
+    "FiveG.Nas.ulHasOldSessionId",
+    "FiveG.Nas.ulHasRequestType",
+    "FiveG.Nas.ulMayHaveSliceAndDnn",
+    "FiveG.Nas.ulSliceAndDnnOnlyThen",
+    "FiveG.Nas.ulHasAdditionalInformation",
+    "FiveG.Nas.ulMayHaveAdditionalInformation",
+    "FiveG.Nas.ulAdditionalInformationOnlyThen",
+    "FiveG.Nas.ulMayHaveMaInformation",
+    "FiveG.Nas.ulMaInformationOnlyThen",
+    "FiveG.Nas.ulMayHaveReleaseAssistance",
+    "FiveG.Nas.ulMayHavePathSwitching",
+    "FiveG.Nas.ulPathSwitchingOnlyThen",
+    "FiveG.Nas.ulHasAlternativeSlice",
+    "FiveG.Nas.ulMayHavePayloadInformation",
+    "FiveG.Nas.ulPayloadInformationOnlyThen"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 424,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.ueCompletionSubject": {
    "title": "NAS: the UE accepts a de-registration from the network",
    "rules": [
@@ -4109,6 +4390,34 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Ngap.aiotSubject": {
+   "title": "NGAP: A-IoT",
+   "rules": [
+    "FiveG.Ngap.aiotOnlyWithGnb",
+    "FiveG.Ngap.namesReportedDevices",
+    "FiveG.Ngap.releasesTheAiotSession",
+    "FiveG.Ngap.usesNonUeAssociatedSignalling",
+    "FiveG.Ngap.respondsToARequest",
+    "FiveG.Ngap.answersTheRequest",
+    "FiveG.Ngap.answersWithTheOutcome",
+    "FiveG.Ngap.givesAppropriateCause",
+    "FiveG.Ngap.copiesFromRequest",
+    "FiveG.Ngap.actsOnInterfaceMessage",
+    "FiveG.Ngap.amfActsOnInterfaceMessage",
+    "FiveG.Ngap.mayUseInterfaceIes",
+    "FiveG.Ngap.considersAiotSupport",
+    "FiveG.Ngap.sentInItsDirection",
+    "FiveG.Ngap.hasMandatoryIes",
+    "FiveG.Ngap.listsWithinRange",
+    "FiveG.Ngap.criticalityAsAssigned",
+    "FiveG.Ngap.containersHoldTheirContent"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 58,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Ngap.codingSubject": {
    "title": "NGAP: codings and limits of the elements of the transport and NAS layers, and of the transfers",
    "rules": [
@@ -4171,7 +4480,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 103,
+   "pairs": 116,
    "open": [],
    "conflicts": []
   },
@@ -4287,7 +4596,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 88,
+   "pairs": 101,
    "open": [],
    "conflicts": []
   },
@@ -4343,7 +4652,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 137,
+   "pairs": 147,
    "open": [],
    "conflicts": []
   },
@@ -4385,7 +4694,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 87,
+   "pairs": 97,
    "open": [],
    "conflicts": []
   },
@@ -4416,7 +4725,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 52,
+   "pairs": 59,
    "open": [],
    "conflicts": []
   },
@@ -4457,7 +4766,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 81,
+   "pairs": 94,
    "open": [],
    "conflicts": []
   },
@@ -4516,7 +4825,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 73,
+   "pairs": 83,
    "open": [],
    "conflicts": []
   },
@@ -4558,7 +4867,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 59,
+   "pairs": 72,
    "open": [],
    "conflicts": []
   },
@@ -4596,7 +4905,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 22,
+   "pairs": 32,
    "open": [],
    "conflicts": []
   },
@@ -4644,7 +4953,24 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 86,
+   "pairs": 96,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Ngap.principlesSubject": {
+   "title": "NGAP: principles of the procedures, the transport and the tables",
+   "rules": [
+    "FiveG.Ngap.includesOnlyIndicatedIes",
+    "FiveG.Ngap.notifiesBrokenConnection",
+    "FiveG.Ngap.deliversInSequence",
+    "FiveG.Ngap.bitsInTheirOrder",
+    "FiveG.Ngap.mayIncludeOptionalIes",
+    "FiveG.Ngap.noCriticalityWhereNone",
+    "FiveG.Ngap.sameCriticalityForRepetitions"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 19,
    "open": [],
    "conflicts": []
   },
@@ -4687,7 +5013,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 62,
+   "pairs": 75,
    "open": [],
    "conflicts": []
   },
@@ -4730,7 +5056,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 95,
+   "pairs": 105,
    "open": [],
    "conflicts": []
   },
@@ -4803,7 +5129,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 92,
+   "pairs": 105,
    "open": [],
    "conflicts": []
   },
@@ -4825,7 +5151,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 65,
+   "pairs": 69,
    "open": [],
    "conflicts": []
   },
@@ -9017,6 +9343,23 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Sbi.protocolSubject": {
+   "title": "5G services: transport, serialization and the purpose between PLMNs",
+   "rules": [
+    "FiveG.Sbi.defaultPortsAreOpen",
+    "FiveG.Sbi.apisAreWrittenInOpenApi",
+    "FiveG.Sbi.contentIsJson",
+    "FiveG.Sbi.jsonStringsAreUtf8",
+    "FiveG.Sbi.purposeMayBeGiven",
+    "FiveG.Sbi.purposeMayBeDetailed",
+    "FiveG.Sbi.seppDecidesByThePurpose"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Sbi.routingDecisionSubject": {
    "title": "5G services: decisions about the service framework, TLS and routing",
    "rules": [
@@ -9400,7 +9743,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 10993,
+ "pairs": 12953,
  "skipped": [
   [
    "AIMLE client",
@@ -9412,16 +9755,16 @@
   [
    "AIOTF, AMF",
    "MB-SMF",
-   2,
-   "FiveG.Ngap.considersAiotSupport",
-   "FiveG.Ngap.mbSmfUsesIes"
+   3,
+   "FiveG.Ngap.amfActsOnInterfaceMessage",
+   "FiveG.Ngap.mbSmfActs"
   ],
   [
    "AIOTF, AMF",
    "NG-RAN node",
-   20,
-   "FiveG.Ngap.commonNetworkInstancePrevails",
-   "FiveG.Ngap.considersAiotSupport"
+   24,
+   "FiveG.Ngap.actsOnContextRequest",
+   "FiveG.Ngap.amfActsOnInterfaceMessage"
   ],
   [
    "AIOTF, AMF",
@@ -9468,14 +9811,14 @@
   [
    "AMF",
    "MB-SMF",
-   8,
+   7,
    "FiveG.Ngap.amfActsAsDefined",
    "FiveG.Ngap.mbSmfActs"
   ],
   [
    "AMF",
    "NG-RAN node",
-   82,
+   78,
    "FiveG.Ngap.actsOnContextRequest",
    "FiveG.Ngap.amfActsAsDefined"
   ],

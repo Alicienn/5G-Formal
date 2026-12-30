@@ -343,12 +343,19 @@ structure CopiedIe where
   answered : Option Ie
 deriving DecidableEq
 
+/-- The IEs that name an A-IoT session. -/
+def aiotSession : List String := ["AIOTF Identifier", "A-IoT Correlation Identifier"]
+/-- The request that a message answers, or for an INVENTORY REPORT, the last INVENTORY REQUEST that its sender received. -/
+def UeView.askedBy (u : UeView) (request answer : String) (sender : String) : Option SentMessage :=
+  if answer == "INVENTORY REPORT" then (u.sent request).filter (·.target == sender) else u.waiting request [answer]
 def copied : List (String × String × List String) := [("PWS CANCEL REQUEST", "PWS CANCEL RESPONSE", ["Message Identifier", "Serial Number"]), ("DISTRIBUTION SETUP REQUEST", "DISTRIBUTION SETUP RESPONSE", ["MBS Area Session ID"]),
   ("DISTRIBUTION RELEASE REQUEST", "DISTRIBUTION RELEASE RESPONSE", ["MBS Area Session ID"]), ("MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION ACTIVATION RESPONSE", ["MBS Session ID"]),
-  ("MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION RESPONSE", ["MBS Session ID"]), (multicastUpdate, "MULTICAST SESSION UPDATE RESPONSE", ["MBS Area Session ID"])]
-/-- The answer says with the same values what it answers: the warning message for a PWS CANCEL, the MBS session for a multicast session activated or deactivated, and the MBS Area Session ID that a request for a location dependent multicast session has. -/
+  ("MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION RESPONSE", ["MBS Session ID"]), (multicastUpdate, "MULTICAST SESSION UPDATE RESPONSE", ["MBS Area Session ID"]),
+  ("INVENTORY REQUEST", "INVENTORY RESPONSE", aiotSession), ("INVENTORY REQUEST", "INVENTORY REPORT", aiotSession), ("COMMAND REQUEST", "COMMAND RESPONSE", aiotSession ++ ["RAN A-IoT Device NGAP ID"])]
+/-- The answer says with the same values what it answers: the warning message for a PWS CANCEL, the MBS session for a multicast session activated or deactivated, and the MBS Area Session ID that a request for a location dependent multicast session has.
+For A-IoT, the INVENTORY RESPONSE and each INVENTORY REPORT have the AIOTF Identifier and the A-IoT Correlation Identifier of the INVENTORY REQUEST, and the COMMAND RESPONSE these and the RAN A-IoT Device NGAP ID of the COMMAND REQUEST. -/
 abbrev copiesFromRequest : Rule CopiedIe where
-  sources := [⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩]
+  sources := [⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.18.1.2"⟩, ⟨"38.413", "8.18.2.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.20.1.2"⟩, ⟨"38.413", "8.20.3.2"⟩]
   strength := .must
   actors := ["AMF", "NG-RAN node"]
   applies x := ∃ c ∈ copied, c.2.1 = x.answer ∧ x.asked.name ∈ c.2.2
@@ -358,9 +365,11 @@ abbrev copiesFromRequest : Rule CopiedIe where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def copiesFromRequest.watch : Watch copiesFromRequest where
-  read := observe fun m => copied.flatMap fun (request, answer, names) => match m.sending answer, m.was.waiting request [answer] with
-    | some r, some q => each names fun x => (get q.message.ies x).map fun i => ⟨answer, i, get r.message.ies x⟩
-    | _, _ => []
+  read := observe fun m => copied.flatMap fun (request, answer, names) => match m.sending answer with
+    | some r => match m.was.askedBy request answer r.source with
+      | some q => each names fun x => (get q.message.ies x).map fun i => ⟨answer, i, get r.message.ies x⟩
+      | none => []
+    | none => []
 
 /-! ## Error Indication -/
 

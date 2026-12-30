@@ -186,13 +186,13 @@ def correlationNamesTheUe.watch : Watch correlationNamesTheUe where read := abou
 /-- The values of the enumeration N32Purpose of 29.573 6.1.5.3.9, and INDIRECT_NETWORK_SHARING, which the ABNF of 29.500 5.2.3.3.11 names beside them. -/
 def n32Purposes : List String := ["ROAMING", "INTER_PLMN_MOBILITY", "SMS_INTERCONNECT", "ROAMING_TEST", "INTER_PLMN_MOBILITY_TEST", "SMS_INTERCONNECT_TEST", "SNPN_INTERCONNECT",
   "SNPN_INTERCONNECT_TEST", "DISASTER_ROAMING", "DISASTER_ROAMING_TEST", "DATA_ANALYTICS_EXCHANGE", "DATA_ANALYTICS_EXCHANGE_TEST", "SUBSCRIPTION_BASED_ROUTING", "INDIRECT_NETWORK_SHARING"]
-/-- The purpose in 3gpp-Sbi-Interplmn-Purpose is a value of N32Purpose (`n32Purposes`). -/
+/-- The purpose in 3gpp-Sbi-Interplmn-Purpose is a value of N32Purpose (`n32Purposes`), in any case of its letters. -/
 abbrev purposeIsAnN32Purpose : Rule CustomHeader where
-  sources := [⟨"29.500", "5.2.3.3.11"⟩]
+  sources := [⟨"29.500", "5.2.3.3.11"⟩, ⟨"29.500", "6.14.2"⟩]
   strength := .must
-  actors := ["NF service consumer", "NF service producer"]
+  actors := ["NF service consumer", "NF service producer", "SCP"]
   applies x := x.name = "3gpp-sbi-interplmn-purpose"
-  demands x := purposeIn x.value ∈ n32Purposes
+  demands x := n32Purposes.any (sameText (purposeIn x.value)) = true
   respected := ⟨"3gpp-sbi-interplmn-purpose", "ROAMING: usecaseA"⟩
   broken := ⟨"3gpp-sbi-interplmn-purpose", "SIGHTSEEING: usecaseA"⟩
   respected_ok := by decide +kernel

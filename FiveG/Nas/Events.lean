@@ -55,7 +55,7 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 ## Extending it
 
 An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
-The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7), and the primary authentication (5.4.1), with nodes for its EAP servers. -/
+The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7), and the primary authentication (5.4.1), with nodes for its EAP servers, and the NAS transport (5.4.5, 8.2.10, 8.2.11). -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -1977,5 +1977,453 @@ def diagnosesContainer : Act := { verb := "performs a semantical or syntactical 
 
 example : ∀ a ∈ [sends .non (ueRequest true [.gpp, .non] 7 gutiExample), enters plmnSearch, (enters noSupi).over .gpp, releases.of (session 5), registered .non, isToDeregister steering], ∀ s ∈ Saying.all,
     Act.read a.verb (a.payload s) = some (s, a) := by decide +kernel
+
+/-! ## NAS transport (24.501 5.4.5, 8.2.10, 8.2.11)
+
+How to write what the UE and the AMF do in the NAS transport procedures.
+
+* **The messages.** `ulTransportOf kind payload ies` and `dlTransportOf kind payload ies` write an UL or DL NAS TRANSPORT whose Payload container type has the value `kind` (`payloadTypes`), with the optional IEs `ies` as octets, such as `[0x12, 5]` for the PDU session ID 5, `[0x81]` for the request type "initial request", `[0x58, 22]` for the 5GMM cause #22. What the messages contain needs no fact: the payload container type, the IEs present, the request type, the 5GMM cause, the 5GSM message inside, the SOR and UE parameters update headers.
+* **The causes.** At the UE: `isToTransport kind`, upper layers or the procedures ask to send a payload of this kind; the indication `transportNotTransmitted` (with the fact `taiChanged` when the current TAI changed) and `macAsked`; the barring indications that exist. At the AMF: the UL NAS TRANSPORT received, and `isGivenForUe origin kind`, a payload to transport to the UE (5.4.5.3.1). The AMF says `sendsBack reason` before the DL NAS TRANSPORT that brings back a payload not forwarded: the reason is the case of 5.4.5.3.1, `backE` and so on.
+* **The facts.** A fact about one PDU session is said with `.of (session n)`: it counts for the messages whose PDU session ID IE is `n`. The AMF holds a PDU session routing context (`routingContext`), that indicates an emergency PDU session (`emergencyRouting`); `stores routingContextItem` and `stores emergencyItem`, with `.of`, make them true. The facts below that the text uses as conditions are unknown until said.
+* **The deeds.** What goes in a message sent needs no deed: the reading tells what each UL or DL NAS TRANSPORT sent has. What is sent towards the SMF or another node, what is passed to the 5GSM sublayer or upper layers, what is stored or replaced, is said with `does` and `omits`. -/
+
+/-! ### Messages -/
+
+/-- The payload container types (9.11.3.40). -/
+def n1SmInformation := "N1 SM information"
+def smsPayload := "SMS"
+def lppContainer := "LTE Positioning Protocol (LPP) message container"
+def sorContainer := "SOR transparent container"
+def policyContainer := "UE policy container"
+def upuContainer := "UE parameters update transparent container"
+def lcsContainer := "Location services message container"
+def ciotContainer := "CIoT user data container"
+def slaaContainer := "Service-level-AA container"
+def eventNotification := "Event notification"
+def uppCmiContainer := "UPP-CMI container"
+def slppContainer := "SLPP message container"
+def multiplePayloads := "Multiple payloads"
+def payloadTypes : List (Nat × String) :=
+  [(1, n1SmInformation), (2, smsPayload), (3, lppContainer), (4, sorContainer), (5, policyContainer), (6, upuContainer), (7, lcsContainer), (8, ciotContainer), (9, slaaContainer), (10, eventNotification), (11, uppCmiContainer), (12, slppContainer), (15, multiplePayloads)]
+/-- The request types (9.11.3.47). -/
+def initialRequest := "initial request"
+def existingSession := "existing PDU session"
+def initialEmergency := "initial emergency request"
+def existingEmergency := "existing emergency PDU session"
+def modificationRequest := "modification request"
+def maRequest := "MA PDU request"
+def requestTypes : List (Nat × String) := [(1, initialRequest), (2, existingSession), (3, initialEmergency), (4, existingEmergency), (5, modificationRequest), (6, maRequest)]
+/-- The optional IEs of the UL and DL NAS TRANSPORT, by IEI; a half-octet IEI is given with its low half 0. `mappedSliceIe`: the S-NSSAI IE holds a mapped S-NSSAI. -/
+def sessionIdIe := "PDU session ID"
+def oldSessionIdIe := "Old PDU session ID"
+def requestTypeIe := "Request type"
+def sliceIe := "S-NSSAI"
+def mappedSliceIe := "mapped S-NSSAI in the S-NSSAI"
+def dnnIe := "DNN"
+def additionalInfoIe := "Additional information"
+def maInfoIe := "MA PDU session information"
+def raiIe := "Release assistance indication"
+def napsIe := "Non-3GPP access path switching indication"
+def alternativeIe := "Alternative S-NSSAI"
+def payloadInfoIe := "Payload container information"
+def mmCauseIe := "5GMM cause"
+def backOffIe := "Back-off timer value"
+def lowerBoundIe := "Lower bound timer value"
+def ulIes : List (Nat × String) := [(0x12, sessionIdIe), (0x59, oldSessionIdIe), (0x80, requestTypeIe), (0x22, sliceIe), (0x25, dnnIe), (0x24, additionalInfoIe), (0xa0, maInfoIe), (0xf0, raiIe), (0x4e, napsIe), (0x5a, alternativeIe), (0x90, payloadInfoIe)]
+def dlIes : List (Nat × String) := [(0x12, sessionIdIe), (0x24, additionalInfoIe), (0x58, mmCauseIe), (0x37, backOffIe), (0x3a, lowerBoundIe)]
+
+/-- An UL or DL NAS TRANSPORT with a payload container of the type of value `kind`. -/
+def ulTransportOf (kind : Nat) (payload : Message) (ies : Octets := []) : Message := otherMessage 0x67 (kind.toUInt8 :: octets 2 payload.length ++ payload ++ ies)
+def dlTransportOf (kind : Nat) (payload : Message) (ies : Octets := []) : Message := otherMessage 0x68 (kind.toUInt8 :: octets 2 payload.length ++ payload ++ ies)
+
+/-! ### Causes -/
+
+/-- The UE is to send a payload of this kind: upper layers ask for it, or a procedure does. -/
+def isToTransport (kind : String) : Act := { verb := "is to send in the UE-initiated NAS transport", name := kind }
+/-- The UL NAS TRANSPORT could not be transmitted. -/
+def transportNotTransmitted := indication "transmission failure of the UL NAS TRANSPORT"
+/-- Lower layers ask the UE to calculate a NAS MAC. -/
+def macAsked := indication "NAS MAC calculation"
+/-- The AMF has a payload to transport to the UE, from this origin, of this kind: a case of 5.4.5.3.1 that is not a payload sent back. -/
+def isGivenForUe (origin : String) : Act := { verb := "is given a payload to transport to the UE", name := origin }
+def fromSmf := "5GSM message from an SMF"
+def fromSmsf := "SMS payload from an SMSF"
+def lppFromLmf := "LPP message payload from an LMF"
+def slppFromLmf := "SLPP message payload from an LMF"
+def sorFromUdm := "steering of roaming information from the UDM"
+def policyFromPcf := "UE policy container from the PCF"
+def upuFromUdm := "UE parameters update data from the UDM"
+def lcsFromApplication := "Location services message payload from a location services application"
+def lcsFromLmf := "Location services message payload from an LMF"
+def ciotFromSmf := "user data container payload from an SMF"
+def uuaaFromUasNf := "UUAA payload from the UAS-NF"
+def eventForUpperLayers := "event notification indicator for upper layers"
+def uppCmiFromLmf := "UPP-CMI container from an LMF"
+def multipleForUe := "payloads of several of these kinds"
+def dlOrigins : List String := [fromSmf, fromSmsf, lppFromLmf, slppFromLmf, sorFromUdm, policyFromPcf, upuFromUdm, lcsFromApplication, lcsFromLmf, ciotFromSmf, uuaaFromUasNf, eventForUpperLayers, uppCmiFromLmf, multipleForUe]
+
+/-! ### Facts
+
+What the message received or sent has, read from it. -/
+def payloadIs (kind : String) : Act := { verb := "payload container type of the NAS transport message is", value := kind }
+def hasIe (ie : String) : Act := { verb := "NAS transport message has the IE", name := ie }
+def requestIs (kind : String) : Act := { verb := "request type of the UL NAS TRANSPORT is", value := kind }
+def dlCauseIs (n : Nat) : Act := { verb := "5GMM cause of the DL NAS TRANSPORT is", value := "#" ++ toString n }
+/-- A 5GMM cause that bullet g) of 5.4.5.3.3 does not list; that bullet l) does not list. -/
+def otherSmCause := fact "given a 5GMM cause that 5.4.5.3.3 g) does not list"
+def otherCiotCause := fact "given a 5GMM cause that 5.4.5.3.3 l) does not list"
+/-- The 5GSM message in the payload, by its name. -/
+def carriesSm (name : String) : Act := { verb := "payload container holds the 5GSM message", value := name }
+/-- The DDX field of the Release assistance indication IE: 1, nothing more is expected; 2, a single downlink transmission only. -/
+def raiDdxIs (n : Nat) : Act := { verb := "Release assistance indication has the DDX value", value := toString n }
+def pruRelated := fact "one whose Payload container information has the PRU bit set"
+/-- The SOR header of a DL payload: acknowledgement requested; list type "PLMN ID and access technology list", or "secured packet"; a list is provided. -/
+def sorAckAsked := fact "asked for an acknowledgement in the SOR header"
+def sorPlmnList := fact "given the list type PLMN ID and access technology list"
+def sorListGiven := fact "given a list of preferred PLMN/access technology combinations"
+/-- The UE parameters update header of a DL payload: ACK bit set; REG bit set. -/
+def upuAckAsked := fact "asked for an acknowledgement in the UE parameters update header"
+def upuRegAsked := fact "asked for re-registration in the UE parameters update header"
+/-- The case of 5.4.5.3.1 of the payload that the AMF transports: the origin of `isGivenForUe`, or the reason of `sendsBack`. -/
+def dlCaseIs (what : String) : Act := { verb := "network-initiated NAS transport is for", value := what }
+/-- The kind of payload that the UE is to send. -/
+def toCarry (kind : String) : Act := { verb := "payload to send is of the kind", value := kind }
+/-- The access attempt is barred for the NAS transport: barring applies to its access category. -/
+def transportBarredHere := fact "barred for the access category of the NAS transport"
+/-- What frees a UL NAS TRANSPORT that is still to be sent. -/
+def freedBy (what : String) : Act := { verb := "UL NAS TRANSPORT still to send is freed by", value := what }
+def freedByUpdate := "a successful registration procedure for mobility and periodic registration update"
+def freedByT3447 := "the expiry or the stop of T3447"
+def freedByT3346 := "the expiry of T3346"
+def freedByBarring := "the alleviation of the barring"
+
+/-! What is known at the AMF. With `.of (session n)` when it is about one PDU session. -/
+def routingContext := fact "a PDU session with a PDU session routing context in the AMF"
+def emergencyRouting := fact "a PDU session whose routing context indicates an emergency PDU session"
+/-- Read from those: the old PDU session ID has a routing context; another PDU session ID of the UE has one that indicates an emergency PDU session. -/
+def oldRouting := fact "one whose old PDU session ID has a PDU session routing context"
+def otherEmergencyRouting := fact "one with an emergency PDU session routing context for another PDU session ID"
+def sliceAllowedForAccess := fact "a PDU session whose S-NSSAI is allowed for the target access type"
+def smfSelected := fact "one for which the SMF selection is successful"
+def smfIdRetrieved := fact "one for which an SMF ID with the PLMN identity of the HPLMN or current PLMN is retrieved"
+def emergencySmfIdRetrieved := fact "one for which an SMF ID of emergency services with the PLMN identity of the current PLMN is retrieved"
+def subscribedSmfId := fact "one whose subscription context has an SMF ID for the PDU session ID or the DNN with the PLMN identity of the HPLMN, the current PLMN or the current SNPN"
+/-- The SMF told the AMF to reuse it, or that it is to be reallocated; the AMF received no reallocation requested indication when neither holds. -/
+def reuseRequested := fact "told by the SMF that it is to be reused"
+def reallocationRequested := fact "told by the SMF that it is to be reallocated"
+def hasPartiallyAllowed := fact "one with a partially allowed NSSAI"
+def oneAllowedSlice := fact "one whose allowed NSSAI has one S-NSSAI"
+def severalDefaultsAllowed := fact "one whose subscription has several default S-NSSAIs in the allowed NSSAI"
+def oneDefaultAllowed := fact "one whose subscription has a single default S-NSSAI in the allowed NSSAI"
+def nsAosProvided := fact "one to which the AMF provided an NS-AoS"
+def insideNsAos := fact "inside the NS-AoS of the S-NSSAI"
+def choosesAllowed := fact "one for whom the AMF chooses the S-NSSAI in the allowed NSSAI"
+def inSliceTas := fact "in a TA where the S-NSSAI of the partially allowed NSSAI is allowed"
+def sliceToReplace := fact "one whose S-NSSAI or mapped S-NSSAI is to be replaced"
+def replacedSliceAvailable := fact "one whose S-NSSAI to be replaced is available"
+def defaultDnnSubscribed := fact "one whose subscription has the default DNN for the S-NSSAI"
+def onboardingSmf := fact "one for which the onboarding configuration data has a configured SMF"
+def onboardingSlice := fact "one for which the onboarding configuration data has the S-NSSAI for onboarding"
+def onboardingDnn := fact "one for which the onboarding configuration data has the DNN for onboarding"
+def ladnDnnSelected := fact "one whose DNN selected by the network is a LADN DNN"
+def ladnDnnRequested := fact "one whose requested DNN is a LADN DNN"
+def dnnChanged := fact "one whose DNN selected by the network differs from the DNN determined by the AMF"
+def mappedAvailable := fact "one with a mapped S-NSSAI available"
+def alternativeAvailable := fact "one with an alternative S-NSSAI of the S-NSSAI to be replaced"
+def emergencySliceConfigured := fact "one whose emergency configuration data has an S-NSSAI"
+def emergencyDnnConfigured := fact "one whose emergency configuration data has an emergency DNN"
+def dnnCongested := fact "one under DNN based congestion control for its DNN"
+def sliceDnnCongested := fact "one under S-NSSAI and DNN based congestion control for its S-NSSAI and DNN"
+def sliceCongested := fact "one under S-NSSAI only based congestion control for its S-NSSAI"
+def maxSessionsReached := fact "one for whom the PLMN maximum number of PDU sessions is reached"
+def prefersUserPlaneCiot := fact "one that indicated preference for user plane CIoT 5GS optimization"
+def userPlaneCiotAccepted := fact "one whose use of user plane CIoT 5GS optimization was accepted"
+def userPlaneAtMaximum := fact "one with user-plane resources for its maximum number of PDU sessions"
+def underNsAos := fact "one whose S-NSSAI is subject to NS-AoS"
+def nssaaUnderWay := fact "one whose S-NSSAI is in an NSSAA by the AMF"
+def keepsByPolicy := fact "one whose 5GSM message the AMF decides by local policy not to forward"
+def forUas := fact "one whose determined DNN or S-NSSAI is for UAS services"
+def uasMarked := fact "marked as not allowed to request UAS services"
+def pagedConnection := fact "one whose current NAS signalling connection was triggered by paging"
+def terminatingSent := fact "one to which mobile terminated signalling was sent since the connection was established"
+def userPlaneSince := fact "one with user-plane resources established since the connection was established"
+def sliceRefused := fact "one whose S-NSSAI IE has an S-NSSAI not allowed by the network"
+def sliceRefusedOnBoth := fact "one whose S-NSSAI IE has an S-NSSAI allowed on neither access"
+def awaitsUpdateWithEmergency := fact "one from whom the AMF awaits a mobility registration updating while an emergency PDU session exists"
+def movesToNon3gpp := fact "transferring a PDU session from 3GPP access to non-3GPP access"
+def controlPlaneOnly := fact "a PDU session with the control plane only indication"
+def forwardFailed := fact "one whose payload the AMF failed to forward"
+def noPcf := fact "one whose UE policy container cannot be forwarded to a PCF"
+/-- Registered via a non-satellite NG-RAN cell of a PLMN with selected satellite features, not allowed to operate at the present UE location, having indicated NonSATLSP supported. -/
+def lspNotAllowedHere := fact "registered via a non-satellite NG-RAN cell with satellite features not allowed at its location"
+def caaIdInContainer := fact "one whose Service-level-AA container has a CAA-level UAV ID"
+def deviceIdInContainer := fact "one whose Service-level-AA container has a Service-level device ID"
+def caaIdInContext := fact "one with a CAA-level UAV ID in its 5GMM context"
+def dnnUnsupported := fact "one whose DNN is not supported in the slice of the S-NSSAI used"
+def dnnUnsubscribed := fact "one whose DNN and the wildcard DNN are not subscribed for the S-NSSAI used"
+def nssaaRefused := fact "one whose NSSAA failed or was revoked, or that the AMF rejects during NSSAA"
+def sliceFull := fact "one whose network slice has the maximum number of UEs"
+def notAuthorizedForUpp := fact "one not authorized for user plane positioning"
+def supportsEventNotification := fact "one that set the EventNotification bit in its last REGISTRATION REQUEST"
+def uuaaTypeGiven := fact "one whose UUAA payload comes with a payload type"
+def skipAllowed := fact "one whose 5GSM message has the N1 SM delivery skip allowed indication"
+def smsAllowedInContext := fact "one whose 5GMM context allows SMS over NAS"
+def deliveryFailed (x : Access) : Act := (fact "one to whom the delivery of the DL NAS TRANSPORT failed").over x
+def accessChoiceNeeded := fact "one for whom the access type of the SMS is to be selected"
+
+/-! What is known at the UE. -/
+def hasForTransport (item : String) : Act := { verb := "has to give in the UL NAS TRANSPORT", name := item }
+def supportsNaps := fact "supporting non-3GPP access path switching for the PDU session"
+def amfSupportsNaps := fact "told that the AMF supports non-3GPP access path switching"
+def prefersSmsOver (x : Access) : Act := (fact "preferring to send SMS over NAS").over x
+def smsAvailableOver (x : Access) : Act := (fact "able to deliver SMS over NAS").over x
+def supportsLocalizedSnpn := fact "supporting access to an SNPN for localized services"
+def supportsUpuProtection := fact "supporting UE parameters update header protection"
+def outsideLadnArea := fact "one whose PDU session for LADN is outside the LADN service area"
+def forPru := fact "sending a location services message related to PRU"
+def establishing := fact "establishing the PDU session of the PDU session ID"
+def hasEmergencySession := fact "having an emergency PDU session"
+def hasRoutingInfo := fact "holding routing information for the location services message"
+def afterReactivation := fact "sending the PDU SESSION ESTABLISHMENT REQUEST after #39 reactivation requested"
+def canGiveAlternative := fact "able to provide an alternative S-NSSAI"
+def updatePendingForSlicing := fact "one whose mobility registration update is pending for new network slicing information"
+def forSmsOnCategory6 := fact "one whose access attempt is of category 6 for a mobile originated SMS"
+def inPartiallyAllowedSlice := fact "sending a 5GSM message of an S-NSSAI of the partially allowed NSSAI"
+def outsideTasOfSlice := fact "in a TAI outside the TAs where the S-NSSAI is allowed"
+def checksPass (what : String) : Act := { verb := "passes the integrity check and the counter check", name := what }
+def sorHas (what : String) : Act := { verb := "SOR transparent container has", name := what }
+/-- What the SOR transparent container can have for the ME to replace.
+Differs: FiveG.NetworkSelection.sorSnpnSi, the same name in the network selection, which NAS does not import -/
+def sorSnpnSi := "SOR-SNPN-SI"
+/-- The same for localized services.
+Differs: FiveG.NetworkSelection.sorSnpnSiLs, the same name in the network selection, which NAS does not import -/
+def sorSnpnSiLs := "SOR-SNPN-SI-LS"
+def plainCmciToStore := "SOR-CMCI in plain text with the indicator to store it in the ME"
+def uiccReceived := fact "told by the UICC that the secured packet was received"
+def upuHas (kind : String) : Act := { verb := "UE parameters update list has a data set of type", value := kind }
+def routingIndicatorData := "Routing indicator update data"
+def defaultNssaiData := "Default configured NSSAI update data"
+def disasterData := "Disaster roaming information update data"
+def meRoutingData := "ME routing indicator update data"
+def protectedHeaderData := "protected UE parameters update header information"
+def refreshReceived := fact "given a REFRESH command by the UICC"
+def usedOldDefault := fact "one that built its requested NSSAI from the old default configured NSSAI, having no configured NSSAI"
+def allowedOutsideNewDefault := fact "one whose allowed NSSAI has S-NSSAIs outside the new default configured NSSAI"
+def emergencyOverNon3gpp := fact "in emergency services over non-3GPP access"
+def fromSatelliteCombination := fact "served by a PLMN/access technology combination with specific satellite features"
+def providedDnn := fact "one that provided a DNN when establishing the PDU session"
+def providedSlice := fact "one that provided an S-NSSAI when establishing the PDU session"
+
+/-! ### Deeds -/
+
+/-- What an UL or DL NAS TRANSPORT sent has: the payload container type, an IE, the request type, the 5GMM cause. -/
+def ulCarries (kind : String) : Act := { verb := "comes to send an UL NAS TRANSPORT with the payload container type", value := kind }
+def dlCarries (kind : String) : Act := { verb := "comes to send a DL NAS TRANSPORT with the payload container type", value := kind }
+def ulIncludes (ie : String) : Act := { verb := "comes to send an UL NAS TRANSPORT with the IE", name := ie }
+def dlIncludes (ie : String) : Act := { verb := "comes to send a DL NAS TRANSPORT with the IE", name := ie }
+def ulRequests (kind : String) : Act := { verb := "comes to send an UL NAS TRANSPORT with the request type", value := kind }
+def dlCause (n : Nat) : Act := { verb := "comes to send a DL NAS TRANSPORT with the 5GMM cause", value := "#" ++ toString n }
+/-- The UE sends an UL NAS TRANSPORT; the AMF sends a DL NAS TRANSPORT. Over an access with `.over`. -/
+def ulSent : Act := { verb := "comes to send an UL NAS TRANSPORT" }
+def dlSent : Act := { verb := "comes to send a DL NAS TRANSPORT" }
+/-- What the payload or an IE of the message sent holds. -/
+def ulHolds (what : String) : Act := { verb := "comes to send an UL NAS TRANSPORT that holds", name := what }
+def dlHolds (what : String) : Act := { verb := "comes to send a DL NAS TRANSPORT that holds", name := what }
+def smInPayload := "the 5GSM message in the payload container"
+def itsSessionId := "the PDU session ID of the 5GSM message in the PDU session ID IE"
+def sorAcknowledgement := "an acknowledgement in the SOR header"
+def mssiBit := "ME support of SOR-CMCI indicator set"
+def mssnpnsiBit := "ME support of SOR-SNPN-SI indicator set"
+def mssnpnsilsBit := "ME support of SOR-SNPN-SI-LS indicator set"
+def upuAcknowledgement := "an acknowledgement in the UE parameters update header"
+def uhpBit := "UHP bit set"
+def pruBit := "PRU bit set in the Payload container information"
+def napsBit := "NAPS bit set to non-3GPP access path switching supported"
+/-- What the payload of the message sent is, beside a 5GSM message or an acknowledgement: for the UE, what it sends; for the AMF, what it received for the UE. -/
+def smsContent := "the SMS payload"
+def lppContent := "the LPP message payload"
+def slppContent := "the SLPP message payload"
+def policyContent := "the contents that annex D gives"
+def lcsContent := "the LCS message payload"
+def ciotContent := "the user data container"
+def slaaContent := "the Service-level-AA container"
+def uppCmiContent := "the UPP-CMI container"
+def receivedPayload := "the payload received for the UE"
+def lmfRouting := "the LCS correlation identifier or routing information of the LMF in the Additional information IE"
+def slaaPayload := "the service-level-AA payload set to the UUAA payload"
+def slaaPayloadType := "the service-level-AA payload type set to the payload type received"
+def eventIndicator := "the event notification indicator"
+/-- The values that the UE gives to the PDU session information it includes. -/
+def oldValue := "the old PDU session ID set to the PDU session ID of the PDU session to be released"
+def alternativeValue := "the alternative S-NSSAI, with the S-NSSAI to be replaced in the S-NSSAI IE"
+def sliceValue := "the S-NSSAI of the allowed NSSAI chosen for the PDU session, with its mapped S-NSSAI"
+def dnnValue := "the DNN of the PDU session"
+def requestValue := "the request type of the PDU session"
+def maValue := "the MA PDU session information of the PDU session"
+def returnedPayload := "the payload received and not forwarded"
+
+/-- The AMF sends this towards the SMF of the PDU session routing context. -/
+def sendsTowardsSmf (item : String) : Act := { verb := "sends towards the SMF of the PDU session routing context", name := item }
+/-- What goes with it: the 5GSM message, the IEs received, given with their names (`sessionIdIe` and so on, `asAlternative`), and the following. -/
+def smItem := "5GSM message"
+def mappedItem := "mapped S-NSSAI"
+def requestItem := "request type"
+def oldSessionItem := "old PDU session ID"
+def napsItem := "non-3GPP access path switching indication"
+def ladnPresenceItem := "UE presence in LADN service area"
+def onboardingItem := "onboarding indication"
+def networkDnnItem := "DNN selected by the network"
+def cpCiotItem := "Control Plane CIoT 5GS Optimisation indication or Control Plane Only indicator"
+def dnnExemption := "exemptionInd for DNN based congestion"
+def sliceDnnExemption := "exemptionInd for S-NSSAI and DNN based congestion"
+def sliceExemption := "exemptionInd for S-NSSAI only based congestion"
+/-- The AMF sends this to another node: the content of the Payload container IE, the Payload container type, the content of the Payload container information IE. -/
+def sendsToNode (node item : String) : Act := { verb := "sends to a node", name := node, value := item }
+def udm := "UDM"
+def pcf := "PCF"
+def selectedLmf := "a selected LMF"
+def uasNf := "UAS-NF of the CAA-level UAV ID"
+/-- The LMF of the routing information, or a selected LMF. -/
+def eitherLmf := "the LMF of the routing information or a selected LMF"
+def contentItem := "content of the Payload container IE"
+def typeItem := "Payload container type"
+def infoItem := "content of the Payload container information IE"
+/-- How the AMF chooses the S-NSSAI and the DNN of a new PDU session. -/
+def usesAsSlice (which : String) : Act := { verb := "uses as the S-NSSAI", value := which }
+def sliceOfAllowed := "the S-NSSAI in the allowed NSSAI"
+def sliceOfDefault := "the S-NSSAI in the allowed NSSAI that matches the default S-NSSAI"
+def sliceByPolicy := "an S-NSSAI of the allowed NSSAI chosen by operator policy"
+def sliceOfEither := "an S-NSSAI of the partially allowed NSSAI or the allowed NSSAI chosen by operator policy"
+def sliceOfPartial := "the S-NSSAI in the partially allowed NSSAI"
+def sliceReplaced := "the S-NSSAI to be replaced"
+def sliceForOnboarding := "the S-NSSAI used for onboarding services in SNPN"
+def usesAsDnn (which : String) : Act := { verb := "uses as the DNN", value := which }
+def dnnRequested := "the DNN requested by the UE"
+def dnnDefault := "the default DNN"
+def dnnLocal := "a locally configured DNN"
+def dnnForOnboarding := "the DNN used for onboarding services in SNPN"
+def dnnForEmergency := "the emergency DNN of the emergency configuration data"
+def smfSelection := "SMF selection"
+def configuredSmf := "selection of the configured SMF for onboarding services in SNPN"
+def onboardingPolicyChoice := "use of the S-NSSAI and DNN for onboarding, or selection of the configured SMF, by local policy"
+def emergencySmf := "derivation of the SMF from the emergency DNN, or use of the configured SMF"
+def alternativeRetrieval := "retrieval of an alternative S-NSSAI"
+def ladnPresence := "determination of the UE presence in LADN service area"
+def receivedSliceDnn := "the S-NSSAI or the DNN received"
+def localRelease := "local release of the PDU session"
+def smfLocalRelease := "request to the SMF of a local release of the PDU session"
+/-- The AMF goes on as 5.4.5.2.3 says for a PDU session without routing context. -/
+def asWithoutContext := "handling of 5.4.5.2.3 for the PDU session ID"
+/-- In NB-N1 mode, with user-plane resources for the maximum number of PDU sessions: the AMF either sends back the message as in case h1), or goes on with the establishment and gives the SMF the Control Plane CIoT 5GS Optimisation indication or the Control Plane Only indicator. -/
+def backOrOn : Act := { verb := "either sends back the message as in case h1) or goes on with the establishment with the control plane indication to the SMF" }
+def entriesDecoding := "decoding of the payload container entries"
+def entriesHandling := "handling of each payload container entry as a single payload"
+def entriesFilling := "filling of each payload container entry as for a single payload"
+/-- The PDU session routing context, with `.of` its PDU session ID; the indication in it of an emergency PDU session. -/
+def routingContextItem := "PDU session routing context"
+def emergencyItem := "emergency PDU session indication of the PDU session routing context"
+def setsSmfId (which : String) : Act := { verb := "sets the SMF ID of the PDU session routing context to", value := which }
+def subscriptionSmfId := "the SMF ID of the DNN in the subscription context"
+def retrievedSmfId := "the retrieved SMF ID"
+def selectedSmfId := "the SMF ID of the selected SMF"
+def oldSmfId := "the SMF ID of the context of the old PDU session ID"
+def otherEmergencySmfId := "the SMF ID of the context of the other PDU session ID"
+/-- The AMF sends back to the UE a payload that it did not forward, for the reason of a case of 5.4.5.3.1. -/
+def sendsBack (reason : String) : Act := { verb := "sends back to the UE the payload not forwarded for the case", value := reason }
+def backE := "e) routing failure"
+def backF := "f) congestion control"
+def backH := "h) maximum number of PDU sessions"
+def backH1 := "h1) maximum number of PDU sessions with user-plane resources"
+def backH2 := "h2) network slice-specific authentication and authorization"
+def backH3 := "h3) MA PDU session for LADN DNN"
+def backH4 := "h4) maximum number of UEs for the slice"
+def backH5 := "h5) UAS services not allowed"
+def backH6 := "h6) outside the NS-AoS"
+def backI := "i) service area restrictions"
+def backI1 := "i1) PLMN not allowed at the UE location"
+def backL1 := "l1) routing failure of CIoT user data"
+def backL2 := "l2) congestion control of CIoT user data"
+def backM3 := "m3) user plane positioning not authorized"
+def returnReasons : List String := [backE, backF, backH, backH1, backH2, backH3, backH4, backH5, backH6, backI, backI1, backL1, backL2, backM3]
+/-- Read from `sendsBack`: the payload is sent back for one of these reasons. -/
+def sendsBackFor (reasons : List String) : Act := { verb := "sends back to the UE the payload not forwarded for one of the cases", name := reasons.foldl (fun s r => s ++ r ++ "; ") "" }
+def transportProcedure := "NAS transport"
+/-- Read from the DL NAS TRANSPORT sent: its 5GMM cause is one of these. -/
+def dlCauseAmong (l : List Nat) : Act := { verb := "comes to send a DL NAS TRANSPORT with one of the 5GMM causes", name := l.foldl (fun s n => s ++ "#" ++ toString n ++ " ") "" }
+
+/-- What the UE does with a payload received. -/
+def handsTo5gsm : Act := { verb := "has the 5GSM message and the PDU session ID handled in the 5GSM procedures" }
+def passesTo (entity item : String) : Act := { verb := "forwards to an entity of the UE", name := entity, value := item }
+def smsStack := "SMS stack entity"
+def locationServices := "upper layer location services application"
+def uppApplication := "upper layer location services application for user plane positioning"
+def smSublayer := "5GSM sublayer"
+def upperLayers := "upper layers"
+def routingItem := "routing information of the Additional information IE"
+def indicatorsItem := "event notification indicators received"
+def policyDelivery : Act := { verb := "has the UE policy container handled in the UE policy delivery procedures" }
+/-- The UE passes to the 5GSM sublayer, or the upper layers, that the payload was not forwarded, with the payload, for this reason. -/
+def notForwarded (reason : String) : Act := { verb := "passes on that the payload was not forwarded", value := reason }
+def dnnCongestion := "DNN based congestion control"
+def maxSessions := "maximum number of PDU sessions of the PLMN"
+def sliceDnnCongestion := "S-NSSAI and DNN based congestion control"
+def sliceCongestion := "S-NSSAI only based congestion control"
+def locationRefusal := "PLMN not allowed to operate at the present UE location"
+def routingFailure := "routing failure"
+def dnnRefusal := "DNN not supported or not subscribed in a slice"
+def userPlaneShortage := "insufficient user-plane resources"
+def uasRefusal := "UAS services not allowed"
+def unexpectedCause := "unexpected cause"
+def ciotCongestion := "DNN based congestion control of CIoT user data"
+def ciotSliceDnnCongestion := "S-NSSAI and DNN based congestion control of CIoT user data"
+def ciotSliceCongestion := "S-NSSAI only based congestion control of CIoT user data"
+def ciotRoutingFailure := "routing failure of the user data container"
+def ciotUnexpected := "unexpected cause for CIoT user data"
+def uppRefusal := "user plane positioning not authorized"
+/-- The UE passes on the time of the Back-off timer value IE; the PDU session ID of the DL NAS TRANSPORT. -/
+def passesBackOff : Act := { verb := "passes on the time value of the Back-off timer value IE" }
+def passesSessionId : Act := { verb := "passes on the PDU session ID of the DL NAS TRANSPORT" }
+def backOffValue := "Back-off timer value IE"
+/-- The UE sends no UL NAS TRANSPORT for any type of payload. -/
+def sendsNoTransport : Act := { verb := "sends no UL NAS TRANSPORT for any payload of 5.4.5.2.1" }
+/-- Steering of roaming and UE parameters update in the ME. -/
+def operatorPlmnList := "highest priority entries of the Operator Controlled PLMN Selector with Access Technology list"
+def replaces (what : String) : Act := { verb := "replaces in the ME", name := what }
+def actsAsSimDownload : Act := { verb := "behaves as if an SMS of SIM data download were received with the secured packet" }
+def storesOrDeletesCmci : Act := { verb := "stores or deletes the SOR-CMCI in the non-volatile memory of the ME" }
+def annexC := "behaviour of 23.122 annex C"
+def discardsPayload : Act := { verb := "discards the content of the payload container" }
+def headerFrom (source : String) : Act := { verb := "uses the header information of", value := source }
+def protectedSet := "the protected UE parameters update header information data set"
+def plainHeader := "the UE parameters update header"
+/-- What the UE parameters update data can replace in the ME.
+Differs: FiveG.NetworkSelection.defaultNssai, the same name in the network selection, which NAS does not import -/
+def defaultNssai := "default configured NSSAI"
+def meRoutingIndicator := "routing indicator of the selected entry of the list of subscriber data"
+/-- The three indications of disaster roaming that the UE parameters update data can replace.
+Differs: FiveG.NetworkSelection.disasterEnabledItem, the same indication in the network selection, which NAS does not import -/
+def disasterEnabled := "indication of whether disaster roaming is enabled in the UE"
+def disasterListsApplicability := "indication of applicability of the lists of PLMNs to be used in disaster condition provided by a VPLMN"
+def disasterEnabledInEps := "indication of whether disaster roaming is enabled in EPS in the UE"
+/-- After an emergency service, once in 5GMM-IDLE mode: the UE waits for these before it acts. -/
+def waitsFor (what : String) : Act := { verb := "waits for", value := what }
+def emergencyEnd := "the end of the emergency services over the access"
+def idleEntry := "the entry in 5GMM-IDLE mode"
+def otherDeregistration := "the end of the de-registration over the other access"
+def deregistrationProcedure := "de-registration procedure"
+/-- The UE enters 5GMM-IDLE mode over this access; over 3GPP access, it may instead enter 5GMM-CONNECTED mode with RRC inactive indication. -/
+def entersIdleOver (x : Access) : Act := { verb := "enters 5GMM-IDLE mode", access := some x }
+def goesIdleOrInactive : Act := { verb := "enters 5GMM-IDLE mode or 5GMM-CONNECTED mode with RRC inactive indication over 3GPP access" }
+def releasesConnectionLocally : Act := { verb := "releases locally the N1 NAS signalling connection" }
+/-- The timer of a PDU session establishment that the UE stops, with the DNN, S-NSSAI or both it is associated with. -/
+def stopsFor (timer association : String) : Act := { verb := "stops the timer associated with", name := timer, value := association }
+def theDnn := "the DNN"
+def noDnn := "no DNN"
+def theSlice := "the S-NSSAI"
+def noSlice := "no S-NSSAI"
+def dnnAndSlice (d s : String) : String := "[" ++ d ++ ", " ++ s ++ "]"
+/-- The UE calculates a NAS MAC; gives it with the five least significant bits of the uplink NAS COUNT to lower layers. -/
+def macCalculation := "calculation of a NAS MAC"
+def givesMacDown : Act := { verb := "provides lower layers with the NAS MAC and 5 bits of the uplink NAS COUNT" }
 
 end FiveG.Nas

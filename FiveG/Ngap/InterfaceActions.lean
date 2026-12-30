@@ -1,7 +1,7 @@
 import FiveG.Ngap.InterfaceHandling
 import FiveG.Ngap.Context
 
-/-! What a node does because of a message of paging, interface management, configuration transfer, warnings, NRPPa, trace, location, UE TNLA binding, radio capability, data usage, MBS sessions and timing synchronisation (38.413 8.5 and 8.7 to 8.19), beyond the use of an IE. The TRACE START message is in Context, with what the other messages ask of the Trace Activation IE. -/
+/-! What a node does because of a message of paging, interface management, configuration transfer, warnings, NRPPa, trace, location, UE TNLA binding, radio capability, data usage, MBS sessions, timing synchronisation and A-IoT (38.413 8.5 and 8.7 to 8.20), beyond the use of an IE. The TRACE START message is in Context, with what the other messages ask of the Trace Activation IE. -/
 namespace FiveG.Ngap
 
 def broadcastChange : String := "BROADCAST SESSION MODIFICATION REQUEST"
@@ -40,13 +40,16 @@ def nodeActions : List ActionCase :=
     ⟨"MULTICAST SESSION ACTIVATION REQUEST", [], "activates the MBS session resources requested before", [.given .notRefused], []⟩, ⟨"MULTICAST SESSION DEACTIVATION REQUEST", [], "deactivates the MBS session resources requested before", [.given (.so "the MBS session resources are active")], []⟩,
     ⟨multicastUpdate, inMulticastUpdate "MBS QoS Flows To Be Setup or Modified List", "sets up or modifies the MBS QoS profile", [.given .notRefused], []⟩, ⟨multicastUpdate, inMulticastUpdate "MBS QoS Flow To Release List", "releases the MBS QoS flows indicated", [.given .notRefused], []⟩,
   -- timing synchronisation
-    ⟨tss, ["RAN TSS Request Type"], startsReporting, [.given .notRefused], ["start"]⟩, ⟨tss, ["RAN TSS Request Type"], stopsReporting_, [], ["stop"]⟩, ⟨tss, [], "considers the procedure as failed", [.given .refused], []⟩]
+    ⟨tss, ["RAN TSS Request Type"], startsReporting, [.given .notRefused], ["start"]⟩, ⟨tss, ["RAN TSS Request Type"], stopsReporting_, [], ["stop"]⟩, ⟨tss, [], "considers the procedure as failed", [.given .refused], []⟩,
+  -- A-IoT
+    ⟨"INVENTORY REQUEST", ["Inventory Request Transfer", "Follow on Command Indication"], "considers that commands will be transmitted to the A-IoT devices", [], ["true"]⟩,
+    ⟨"AIOT SESSION RELEASE COMMAND", [], "terminates all activities of the A-IoT session", [], []⟩, ⟨"AIOT SESSION RELEASE COMMAND", [], "releases the context and the resources of the A-IoT session", [], []⟩]
 
 /-- What the NG-RAN node does because of one of these messages, or of an IE in it, in these circumstances. `given (so ...)`: this fact was said of the node; `given notRefused`: it did not say that it cannot do what is asked, in which case the text asks for a failure message instead. The start of the trace, or its end, is not asked of a node that a handover prevents from it.
-An OVERLOAD START with the GUAMI List IE replaces the applicable actions, one without it the ongoing action. -/
+An OVERLOAD START with the GUAMI List IE replaces the applicable actions, one without it the ongoing action. For A-IoT, the A-IoT session is the one that the AIOTF Identifier and the A-IoT Correlation Identifier of the message name. -/
 abbrev actsOnInterfaceMessage : Rule Doing where
   sources := [⟨"38.413", "8.5.1.2"⟩, ⟨"38.413", "8.5.2.2"⟩, ⟨"38.413", "8.7.1.1"⟩, ⟨"38.413", "8.7.6.2"⟩, ⟨"38.413", "8.7.7.2"⟩, ⟨"38.413", "8.7.8.1"⟩, ⟨"38.413", "8.7.8.2"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.8.2.2"⟩, ⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.11.3.2"⟩,
-    ⟨"38.413", "8.12.1.2"⟩, ⟨"38.413", "8.12.1.3"⟩, ⟨"38.413", "8.13.1.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.19.1.2"⟩, ⟨"38.413", "8.19.1.3"⟩]
+    ⟨"38.413", "8.12.1.2"⟩, ⟨"38.413", "8.12.1.3"⟩, ⟨"38.413", "8.13.1.2"⟩, ⟨"38.413", "8.14.2.2"⟩, ⟨"38.413", "8.17.2.2"⟩, ⟨"38.413", "8.17.3.2"⟩, ⟨"38.413", "8.18.3.2"⟩, ⟨"38.413", "8.18.4.2"⟩, ⟨"38.413", "8.18.5.2"⟩, ⟨"38.413", "8.19.1.2"⟩, ⟨"38.413", "8.19.1.3"⟩, ⟨"38.413", "8.20.1.2"⟩, ⟨"38.413", "8.20.4.2"⟩]
   strength := .must
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ nodeActions, c.covers x = true
@@ -85,13 +88,14 @@ def coreActions : List ActionCase :=
     ⟨"PWS RESTART INDICATION", [], "acts as defined in TS 23.527", [], []⟩, ⟨"PWS FAILURE INDICATION", [], "acts as defined in TS 23.041", [], []⟩,
     ⟨"WRITE-REPLACE WARNING RESPONSE", [], "considers that the broadcast is unsuccessful in all the cells of the NG-RAN node", [.given (.lacks ["Broadcast Completed Area List"])], []⟩,
     ⟨"PWS CANCEL RESPONSE", [], "considers that the NG-RAN node had no ongoing broadcast to stop for the message", [.given (.lacks ["Broadcast Cancelled Area List"])], []⟩,
-    ⟨required, [], "realises that the NG-RAN node lacks adequate MBS session resources", [], []⟩, ⟨required, [], "initiates the release of the MBS session resources", [], []⟩]
+    ⟨required, [], "realises that the NG-RAN node lacks adequate MBS session resources", [], []⟩, ⟨required, [], "initiates the release of the MBS session resources", [], []⟩,
+    ⟨"INVENTORY REPORT", ["Inventory Report Transfer", "Inventory Complete Indication"], "considers that the inventory of the A-IoT session is completed in the NG-RAN node", [], ["true"]⟩]
 
-/-- What the AMF does because of one of these messages of the NG-RAN node, or of an IE in it, or of an IE that is missing. -/
+/-- What the AMF does because of one of these messages of the NG-RAN node, or of an IE in it, or of an IE that is missing; for an INVENTORY REPORT, the A-IoT CN node, which is the AIOTF or the AMF. -/
 abbrev amfActsOnInterfaceMessage : Rule Doing where
-  sources := [⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.9.3.2"⟩, ⟨"38.413", "8.9.4.2"⟩, ⟨"38.413", "8.10.4"⟩, ⟨"38.413", "8.11.2.2"⟩, ⟨"38.413", "8.12.2.2"⟩, ⟨"38.413", "8.17.4.2"⟩]
+  sources := [⟨"38.413", "8.9.1.2"⟩, ⟨"38.413", "8.9.2.2"⟩, ⟨"38.413", "8.9.3.2"⟩, ⟨"38.413", "8.9.4.2"⟩, ⟨"38.413", "8.10.4"⟩, ⟨"38.413", "8.11.2.2"⟩, ⟨"38.413", "8.12.2.2"⟩, ⟨"38.413", "8.17.4.2"⟩, ⟨"38.413", "8.20.2.2"⟩]
   strength := .must
-  actors := ["AMF"]
+  actors := ["AMF", "AIOTF"]
   applies x := ∃ c ∈ coreActions, c.covers x = true
   demands x := x.done = true
   respected := ⟨"PWS RESTART INDICATION", [], none, [], "acts as defined in TS 23.527", true⟩

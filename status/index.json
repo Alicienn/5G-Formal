@@ -1,10 +1,10 @@
 {
  "rules": {
-  "written": 4509,
-  "proved": 4509,
-  "seen": 168,
+  "written": 4647,
+  "proved": 4647,
+  "seen": 184,
   "contradicted": 7,
-  "reader": 1429,
+  "reader": 1465,
   "confirmed": 51
  },
  "later": {
@@ -641,8 +641,8 @@
    "status": "in progress",
    "clauses": 85,
    "todo": 0,
-   "written": 23,
-   "checked": 62,
+   "written": 7,
+   "checked": 78,
    "confirmed": 0,
    "out": 0,
    "words": 109256,
@@ -731,7 +731,7 @@
       ]
      ],
      [
-      "The SOR-AF provides only the content of a), b) or c); no accepted item objects to it giving the 'no change' indications that belong to the steering of roaming information sent by the HPLMN."
+      "In a shared network the registered SNPN is the SNPN of the CN operator that accepted the LR; no item covers the registered SNPN (only the registered PLMN)."
      ]
     ],
     [
@@ -1007,8 +1007,9 @@
       ]
      ],
      [
-      "In automatic PLMN selection, a PLMN in the list of PLMNs where voice service was not possible in E-UTRAN or N1 mode or over satellite NG-RAN, with E-UTRAN, satellite NG-RAN or satellite E-UTRAN not allowed, where N1 mode is not allowed, or with NB-IoT not allowed, shall not be a selection candidate for the access technology concerned unless no other PLMN is available.",
-      "Timers TE, TS and TL shall be started only if not already running, and TF, TG, TW and TH likewise at their own strength; no accepted item objects to restarting a running timer."
+      "Timer TH must be started only if not already running; no item objects when TH is restarted while it runs.",
+      "A VPLMN is stored in the extension of the forbidden PLMNs list only under the listed conditions (T3245 not configured, message integrity-protected or attempt counter at maximum); no item objects when it is stored without them.",
+      "A PLMN is removed from the forbidden PLMNs or forbidden PLMNs for GPRS service list only under the listed conditions; no item objects when it is removed without any of them."
      ]
     ],
     [
@@ -1420,7 +1421,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When a CAG-ID becomes authorized while an emergency PDU session exists, the PLMN selection must wait until that session is released; no item objects when it is performed before the release."
+     ]
     ],
     [
      "3.6",
@@ -1666,8 +1669,8 @@
       ]
      ],
      [
-      "Each network-provided list of PLMN(s) to be used in disaster condition is stored with the PLMN identity of the PLMN that provided it.",
-      "Items copied from the USIM into the ME at USIM insertion or USAT REFRESH are stored together with the SUPI from the USIM."
+      "Registration after the disaster roaming wait timer expires must wait for the release of an established emergency PDU session or PDN connection; no item objects when it is initiated before that release.",
+      "The disaster roaming wait timer is not started when the MS holds a valid access identity 1, 2, 12, 13 or 14 (or 11 or 15 for the return case); no item objects when it is started then."
      ]
     ],
     [
@@ -1833,7 +1836,7 @@
     ],
     [
      "4.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.plmnSelectionProcess",
@@ -2029,10 +2032,7 @@
        "checked"
       ]
      ],
-     [
-      "Case b): with signal level enhanced network selection applicable, the MS selects the registered or equivalent PLMN on an access technology whose signal is at or above the threshold, not on one below it.",
-      "Case a) also covers an MS that has stopped applying signal level enhanced network selection under requirement v): it then selects the registered or equivalent PLMN with all access technologies and without the thresholds."
-     ]
+     []
     ],
     [
      "4.4.3.1.1",
@@ -2270,7 +2270,7 @@
     ],
     [
      "4.4.3.1.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.csgInformation",
@@ -2293,9 +2293,7 @@
        "checked"
       ]
      ],
-     [
-      "The CSGs are provided using all access technologies that support CSGs and that the MS supports."
-     ]
+     []
     ],
     [
      "4.4.3.1.3.2",
@@ -2373,7 +2371,7 @@
     ],
     [
      "4.4.3.2.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.procedureOfUserReselection",
@@ -2388,13 +2386,11 @@
        "checked"
       ]
      ],
-     [
-      "When the user asks for reselection in automatic mode, the MS initiates reselection and registration by the user reselection procedure of 4.4.3.2.1."
-     ]
+     []
     ],
     [
      "4.4.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.allTechnologiesSearched",
@@ -2810,7 +2806,7 @@
     ],
     [
      "4.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.fallsBackTo3gpp2",
@@ -2837,9 +2833,7 @@
        "checked"
       ]
      ],
-     [
-      "Case b): at switch-on with a SIM present and an LR needed, an LR request is made (item 1, the only one stating it, adds a limited-service exception and drops switch-on)."
-     ]
+     []
     ],
     [
      "4.5.2",
@@ -2907,14 +2901,12 @@
       ]
      ],
      [
-      "MSs in MS operation mode A or B perform combined or non-combined location registration depending on the GPRS network operation mode in the system information.",
-      "No item objects to a routing or tracking area update on entering a new PLMN when the MS is configured with AttachWithIMSI and the new PLMN is neither the registered nor an equivalent one, where condition c) excludes it and an attach with IMSI is due.",
-      "No item objects to an LR request indicating IMSI attach when the MS is activated in another location area than the one where it was deactivated."
+      "A normal updating LR, or the RAU/TAU/registration on entering a new PLMN, is not made while the LAI/TAI/PLMN is in a forbidden list (unless an emergency PDN connection or PDU session exists); no item objects when it is made."
      ]
     ],
     [
      "4.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.localDetachInstead",
@@ -2945,13 +2937,11 @@
        "checked"
       ]
      ],
-     [
-      "No item objects to reloading and restarting a periodic timer that is already running when the system information indicates periodic registration (i) ties the start to the timer not running)."
-     ]
+     []
     ],
     [
      "4.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.attachesAtActivation",
@@ -2982,10 +2972,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects to an LR request indicating IMSI attach when the MS returns to the active state in a changed registration area, where normal location updating is due instead.",
-      "No item objects to sending the IMSI detach message when the update status is not UPDATED."
-     ]
+     []
     ],
     [
      "4.5.5",
@@ -3049,7 +3036,7 @@
     ],
     [
      "4.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.onlyNgranForSnpns",
@@ -3259,14 +3246,12 @@
       ]
      ],
      [
-      "No item objects to adding an SNPN to a forbidden SNPN list without a reject with cause #74, #75 or, in an onboarding SNPN, #3, #6 or #7.",
-      "No item objects to removing an SNPN from a temporarily or permanently forbidden SNPN list when none of the listed conditions holds.",
-      "Timers TJ and TK should be started only if not already running; no accepted item says they should not be restarted (item 88 makes this a must for all lists)."
+      "An SNPN is removed from the lists of temporarily or permanently forbidden SNPNs only under the listed conditions; no item objects when it is removed without any of them."
      ]
     ],
     [
      "4.9.3.1.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.homeInstead",
@@ -3309,7 +3294,7 @@
     ],
     [
      "4.9.3.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.failedSnpnAgain",
@@ -3364,14 +3349,11 @@
        "checked"
       ]
      ],
-     [
-      "No item objects to performing SNPN selection, after an SNPN leaves a forbidden list, while an emergency PDU session is established; the text defers it until the session is released.",
-      "No item objects to re-attempting the a0) selection while the MS is registered for emergency services or has an emergency PDU session."
-     ]
+     []
     ],
     [
      "4.9.3.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.listsIgnored",
@@ -3422,9 +3404,7 @@
        "checked"
       ]
      ],
-     [
-      "For registration on the SNPN the user selected, the entry or PLMN subscription whose list placed the SNPN in the bullet under which it was indicated is considered selected (item 130 overreaches NOTE 1 and is rejected)."
-     ]
+     []
     ],
     [
      "4.9.3.1.3",
@@ -3490,7 +3470,7 @@
     ],
     [
      "4.9.3.2.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.reselectionAtAnyTime",
@@ -3543,7 +3523,7 @@
     ],
     [
      "4.9.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.localizedSelection",
@@ -3558,9 +3538,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects to SNPN selection after a localized access change while the MS has an emergency PDU session or is registered for emergency services; the text allows it only after the emergency PDU session is released."
-     ]
+     []
     ],
     [
      "4.9.4",
@@ -3689,7 +3667,7 @@
     ],
     [
      "A",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.digitsOfMnc",
@@ -3712,9 +3690,7 @@
        "checked"
       ]
      ],
-     [
-      "During the North American transition, when a 2-digit MNC is broadcast, the 3rd MNC digit on the SIM is stored as 0 (0 suffix rule); no item states it."
-     ]
+     []
     ],
     [
      "B",
@@ -3978,7 +3954,7 @@
     ],
     [
      "C.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.abortedNetworkListed",
@@ -4165,11 +4141,7 @@
        "checked"
       ]
      ],
-     [
-      "Step 3b: the VPLMN ID and the access type of the Nsoraf_SoR_Get request are stored in the HPLMN UDM.",
-      "Step 3a: when the SOR-AF policy is absent and SOR-CMCI is provided, the UDM may indicate to store it with the 'Store SOR-CMCI in ME' indicator.",
-      "Step 9a: with an acknowledgement requested and a successful check (and step 9 not skipped), the UE sends REGISTRATION COMPLETE with an SOR transparent container including the acknowledgement."
-     ]
+     []
     ],
     [
      "C.3",
@@ -4517,7 +4489,7 @@
     ],
     [
      "C.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NetworkSelection.abortedNetworkListed",
@@ -4696,11 +4668,7 @@
        "checked"
       ]
      ],
-     [
-      "Step 3b: the SNPN identity and the access type of the Nsoraf_SoR_Get request are stored in the UDM.",
-      "Step 3a: when the SOR-AF policy is absent and SOR-CMCI is provided, the UDM may indicate to store it with the 'Store the SOR-CMCI in the ME' indicator.",
-      "Step 9a: with an acknowledgement requested and a successful check (and step 9 not skipped), the UE sends REGISTRATION COMPLETE with an SOR transparent container including the acknowledgement."
-     ]
+     []
     ],
     [
      "C.6",
@@ -6127,9 +6095,9 @@
    "version": "19.8.0",
    "area": "NAS",
    "status": "in progress",
-   "clauses": 814,
-   "todo": 570,
-   "written": 244,
+   "clauses": 827,
+   "todo": 555,
+   "written": 272,
    "checked": 0,
    "confirmed": 0,
    "out": 0,
@@ -8427,6 +8395,516 @@
       ],
       [
        "FiveG.Nas.updatesAgain",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.1",
+     "written",
+     [
+      [
+       "FiveG.Nas.namesPayloadType",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.2.1",
+     "written",
+     [
+      [
+       "FiveG.Nas.namesPayloadType",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.2.2",
+     "written",
+     [
+      [
+       "FiveG.Nas.acknowledgesSor",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.acknowledgesUpu",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.elementsOnlyWith",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.fillsEntries",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.givesCiotSession",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.givesPathSwitching",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.givesRoutingInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.givesSessionInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.marksPru",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.maySignalSnpnSi",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.namesPayloadType",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.noCiotOutsideLadn",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.setsPayloadContent",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.setsSessionId",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.setsSessionValues",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.smsOverPreferredAccess",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMayHaveMaInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMayHavePathSwitching",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.2.3",
+     "written",
+     [
+      [
+       "FiveG.Nas.choosesDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.choosesForOnboarding",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.choosesSlice",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsCiotData",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsExisting",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsExistingEmergency",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsNew",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsNewEmergency",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsPayload",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsReallocatedSmf",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsRetrieved",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsRetrievedEmergency",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsReusedSmf",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsSecondEmergency",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsWithContext",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.handlesEntries",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.retrievesAlternative",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.selectsSmf",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.2.4",
+     "written",
+     [
+      [
+       "FiveG.Nas.congestionSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.gapAborts",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.gapMayGiveRemaining",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.gapSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.gapSendsBackCiot",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.maxSessionsSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.nsAosMaySendBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.nssaaSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.uasSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.userPlaneFullChoice",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.userPlaneFullSendsBack",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.2.5",
+     "written",
+     [
+      [
+       "FiveG.Nas.abortsUnforwardable",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.areaSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ciotMaySendBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.controlPlaneOnlySendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.emergencyIgnoresSliceDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.failureSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsExempted",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsNew",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsPayload",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.forwardsReallocatedSmf",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.gapAborts",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.gapSendsBackCiotData",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ladnKeepsMa",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ladnMaSendsBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.locationMaySendBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.mayForwardExistingToEmergency",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.maySendBack",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.releasesOldContext",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.reselectsWith",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.shouldForwardEmergencyAgain",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.shouldForwardReselected",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.shouldReselect",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.sliceRefusedSendsBack",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.2.6",
+     "written",
+     [
+      [
+       "FiveG.Nas.barredSendsNothing",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.barredSmsOverNon3gpp",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.barredStaysInCell",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.calculatesMac",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.failureElsewhereUpdates",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.holdsDuringT3346",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.holdsDuringT3447",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.holdsForEmergencyUpdate",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.maySendWhenFreed",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.suspendedAborts",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.unbarredSends",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.3.1",
+     "written",
+     [
+      [
+       "FiveG.Nas.transportsToUe",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.3.2",
+     "written",
+     [
+      [
+       "FiveG.Nas.dlMayHaveBackOff",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.givesReturnCause",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.mayGiveBackOffForDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.noBackOffForRouting",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.noEventNotificationElse",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.returnsPayload",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.smsAccessChoice",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.smsMayResend",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.transportsToUe",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4.5.3.3",
+     "written",
+     [
+      [
+       "FiveG.Nas.acknowledgesSor",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.acknowledgesSteering",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.acknowledgesUpdate",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.appliesSor",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.appliesUpu",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ciotStopsTimers",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.discardsFailedSor",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.discardsFailedUpu",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.handsOnPayload",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.locationRefusalStops",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.maySignalSnpnSi",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.passesCiotNotForwarded",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.passesNotForwarded",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.reregistersAfterMeRoutingIndicator",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.reregistersAfterRoutingIndicator",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.reregistersAfterUpdate",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.stopsT3346WhenReached",
        "checked"
       ]
      ],
@@ -13452,6 +13930,272 @@
       ],
       [
        "FiveG.Nas.fillsAuthenticationOnlySo",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.1",
+     "written",
+     [
+      [
+       "FiveG.Nas.commonDirections",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.commonMandatory",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.commonOptional",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.2",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulHasSessionId",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.3",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulHasOldSessionId",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.4",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulHasRequestType",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.5",
+     "written",
+     [
+      [
+       "FiveG.Nas.givesSessionInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMayHaveSliceAndDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulSliceAndDnnOnlyThen",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.6",
+     "written",
+     [
+      [
+       "FiveG.Nas.givesSessionInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMayHaveSliceAndDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulSliceAndDnnOnlyThen",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.7",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulAdditionalInformationOnlyThen",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulHasAdditionalInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMayHaveAdditionalInformation",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.8",
+     "written",
+     [
+      [
+       "FiveG.Nas.givesSessionInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMaInformationOnlyThen",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulMayHaveMaInformation",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.9",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulMayHaveReleaseAssistance",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.10",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulMayHavePathSwitching",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulPathSwitchingOnlyThen",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.11",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulHasAlternativeSlice",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.12",
+     "written",
+     [
+      [
+       "FiveG.Nas.ulMayHavePayloadInformation",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.ulPayloadInformationOnlyThen",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.1",
+     "written",
+     [
+      [
+       "FiveG.Nas.commonDirections",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.commonMandatory",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.commonOptional",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.2",
+     "written",
+     [
+      [
+       "FiveG.Nas.dlHasSessionId",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.3",
+     "written",
+     [
+      [
+       "FiveG.Nas.dlAdditionalInformationOnlyThen",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.dlHasAdditionalInformation",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.4",
+     "written",
+     [
+      [
+       "FiveG.Nas.dlHasCause",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.5",
+     "written",
+     [
+      [
+       "FiveG.Nas.dlBackOffOnlyThen",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.dlMayHaveBackOff",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.6",
+     "written",
+     [
+      [
+       "FiveG.Nas.dlLowerBoundOnlyThen",
+       "checked"
+      ],
+      [
+       "FiveG.Nas.dlMayHaveLowerBound",
        "checked"
       ]
      ],
@@ -29680,8 +30424,8 @@
    "area": "5G core",
    "status": "in progress",
    "clauses": 196,
-   "todo": 8,
-   "written": 188,
+   "todo": 2,
+   "written": 194,
    "checked": 0,
    "confirmed": 0,
    "out": 0,
@@ -31385,6 +32129,51 @@
       ],
       [
        "FiveG.Sbi.otherCharactersMayBeEncoded",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.3",
+     "written",
+     [
+      [
+       "FiveG.Sbi.defaultPortsAreOpen",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.requiredFeaturesAreSupported",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.4",
+     "written",
+     [
+      [
+       "FiveG.Sbi.contentIsJson",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.jsonStringsAreUtf8",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.requiredFeaturesAreSupported",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "5.5",
+     "written",
+     [
+      [
+       "FiveG.Sbi.apisAreWrittenInOpenApi",
        "checked"
       ]
      ],
@@ -35181,6 +35970,51 @@
       ],
       [
        "FiveG.Sbi.seppMayRemoveTheCorrelation",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "6.14.1",
+     "written",
+     [
+      [
+       "FiveG.Sbi.requiredFeaturesAreSupported",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "6.14.2",
+     "written",
+     [
+      [
+       "FiveG.Sbi.purposeIsAnN32Purpose",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.purposeMayBeDetailed",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.purposeMayBeGiven",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "6.14.3",
+     "written",
+     [
+      [
+       "FiveG.Sbi.seppDecidesByThePurpose",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.seppEvaluatesThePurpose",
        "checked"
       ]
      ],
@@ -41311,8 +42145,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 13,
-   "checked": 51,
+   "written": 4,
+   "checked": 60,
    "confirmed": 0,
    "out": 0,
    "words": 31293,
@@ -41461,12 +42295,14 @@
       ]
      ],
      [
-      "4.1 lets a U2N Relay UE do relay discovery only in coverage (only U2N Remote, U2U Remote and U2U Relay UEs may do it out of coverage), but no item objects when a U2N Relay UE does it out of coverage."
+      "The text allows NAS to trigger a CAG search only for a UE not operating in SNPN access mode, but no item objects when NAS triggers one in SNPN access mode.",
+      "Upper layers may deactivate the AS only in RRC_IDLE with MICO mode activated, but no item objects to a deactivation outside these conditions.",
+      "The UE may skip idle mode tasks only while MICO mode is activated, but no item objects to skipping them outside MICO mode."
      ]
     ],
     [
      "4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cagsAreReported",
@@ -41594,7 +42430,7 @@
     ],
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.automaticOrManual",
@@ -41691,7 +42527,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The PLMN search may be stopped only on request from NAS, but no item objects to a search stopped without such a request (scansAllChannels simply exempts any stopped search)."
+     ]
     ],
     [
      "5.1.1.3",
@@ -41706,7 +42544,7 @@
     ],
     [
      "5.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.searchesOnRequest",
@@ -41756,7 +42594,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The SNPN search may be stopped only on request from NAS, but no item objects to a search stopped without such a request."
+     ]
     ],
     [
      "5.2.1",
@@ -41978,7 +42818,7 @@
     ],
     [
      "5.2.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.mayOmitMeasurements",
@@ -42009,7 +42849,7 @@
     ],
     [
      "5.2.4.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.countsReselectionsInPeriod",
@@ -42036,7 +42876,7 @@
     ],
     [
      "5.2.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.hysteresisIsScaled",
@@ -42095,8 +42935,7 @@
       ]
      ],
      [
-      "No item objects when the UE excludes cells from the reselection candidates without any of the listed reasons, or beyond what each reason names (for example the other cells on a shared spectrum frequency, or other cells for an inter-RAT CAG reason).",
-      "No item objects when the UE takes a shared spectrum frequency as lowest priority although the second highest ranked cell on it is suitable, a choice 5.2.4.4 allows only when that cell is also unsuitable."
+      "Exclusion for the listed reasons is tied to the highest ranked or best cell, but no item objects when the UE excludes cells because some other, not highest ranked, cell is unsuitable."
      ]
     ],
     [
@@ -42124,7 +42963,7 @@
     ],
     [
      "5.2.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.excludesUnsuitableCells",
@@ -42155,13 +42994,11 @@
        "checked"
       ]
      ],
-     [
-      "The R values must be computed from averaged RSRP results; the items take Qmeas from the latest measurement and check no averaging."
-     ]
+     []
     ],
     [
      "5.2.4.7.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.beamParametersOfTheFrequency",
@@ -42236,13 +43073,11 @@
        "checked"
       ]
      ],
-     [
-      "t-Service is to be used for time-based measurement initiation (measure before t-Service, regardless of distance or search thresholds), and no item states this."
-     ]
+     []
     ],
     [
      "5.2.4.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.countsReselectionsInPeriod",
@@ -48628,9 +49463,9 @@
    "version": "19.4.0",
    "area": "RAN interfaces",
    "status": "in progress",
-   "clauses": 809,
-   "todo": 29,
-   "written": 780,
+   "clauses": 817,
+   "todo": 9,
+   "written": 808,
    "checked": 0,
    "confirmed": 0,
    "out": 0,
@@ -48638,6 +49473,44 @@
    "tables": 736,
    "figures": 119,
    "work": [
+    [
+     "4.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.answersTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersWithTheOutcome",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.givesAppropriateCause",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.includesOnlyIndicatedIes",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "6",
+     "written",
+     [
+      [
+       "FiveG.Ngap.deliversInSequence",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.notifiesBrokenConnection",
+       "checked"
+      ]
+     ],
+     []
+    ],
     [
      "8.1",
      "written",
@@ -53739,6 +54612,277 @@
      []
     ],
     [
+     "8.20.1.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.usesNonUeAssociatedSignalling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.1.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.actsOnInterfaceMessage",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersWithTheOutcome",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.copiesFromRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.mayUseInterfaceIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.namesReportedDevices",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.respondsToARequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.1.3",
+     "written",
+     [
+      [
+       "FiveG.Ngap.answersTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersWithTheOutcome",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.givesAppropriateCause",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.respondsToARequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.2.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.usesNonUeAssociatedSignalling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.2.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.amfActsOnInterfaceMessage",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.considersAiotSupport",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.releasesTheAiotSession",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.3.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.usesNonUeAssociatedSignalling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.3.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.answersTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersWithTheOutcome",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.copiesFromRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.respondsToARequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.3.3",
+     "written",
+     [
+      [
+       "FiveG.Ngap.answersTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersWithTheOutcome",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.givesAppropriateCause",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.respondsToARequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.4.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.usesNonUeAssociatedSignalling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.4.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.actsOnInterfaceMessage",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.answersTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.respondsToARequest",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.5.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.usesNonUeAssociatedSignalling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.20.5.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.releasesTheAiotSession",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.0",
+     "written",
+     [
+      [
+       "FiveG.Ngap.bitsInTheirOrder",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.presentOnItsCondition",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
      "9.1.1",
      "written",
      [
@@ -53748,6 +54892,75 @@
       ],
       [
        "FiveG.E1ap.collectionCuUpIdOnlyToStop",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryParts",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.mayIncludeOptionalIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.presentOnItsCondition",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.1.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.elementCriticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.noCriticalityWhereNone",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sameCriticalityForRepetitions",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.1.3",
+     "written",
+     [
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.partsWithinRange",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.1.4",
+     "written",
+     [
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.elementCriticalityAsAssigned",
        "checked"
       ]
      ],
@@ -57611,6 +58824,288 @@
       ],
       [
        "FiveG.Ngap.indicationsAreTrue",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.1",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.2",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.3",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.4",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.5",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.6",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.7",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.8",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.9",
+     "written",
+     [
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.listsWithinRange",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.sentInItsDirection",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "9.2.19.10",
+     "written",
+     [
+      [
+       "FiveG.Ngap.aiotOnlyWithGnb",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.containersHoldTheirContent",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.criticalityAsAssigned",
+       "checked"
+      ],
+      [
+       "FiveG.Ngap.hasMandatoryIes",
        "checked"
       ],
       [

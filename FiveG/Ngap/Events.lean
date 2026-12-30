@@ -19,7 +19,7 @@ A course of events is a `List Event`. An event is either a message that passes f
 * Numbers increase. The time is in microseconds; nothing is deduced from it.
 * A node is any name that stands for one node. `ue` is a number of your choice, from 1, that stands for one UE, the same at all the nodes. It is not an identifier of NGAP: these are IEs.
 * A message that is about no UE is written in the same way, with a number that no UE has, never 0: it stands for what the message is about. One number for each NG-C interface instance, that is for each pair of an NG-RAN node and an AMF, or an AIOTF: its setup, updates, overload, removal, error indications without a UE and configuration transfers.
-  An NG Reset that a node initiates while the one of the other node is ongoing has a number of its own. One number for each MBS session, or for each area session of it; one for the warning messages of an NG-RAN node; one for each TSCTSF, with its Routing ID. PAGING has the number of the UE that is paged.
+  An NG Reset that a node initiates while the one of the other node is ongoing has a number of its own. One number for each MBS session, or for each area session of it; one for the warning messages of an NG-RAN node; one for each TSCTSF, with its Routing ID; one for each A-IoT session, that is for each pair of an AIOTF Identifier and an A-IoT Correlation Identifier, with all its messages. PAGING has the number of the UE that is paged.
 * The SMF is a node too: what it receives is what the AMF transfers to it, and it is said to act after the message that holds it.
 
 ## Messages
@@ -229,6 +229,14 @@ def hasBearers (session : Nat) (bearers : List (Nat × List Nat)) : Act := { wha
 def hasNoSession (session : Nat) : Act := { what := "has a PDU session", session := some session, yes := false }
 /-- See "What is not written". -/
 def settled : Act := { what := "settled" }
+/-- Any node: its signalling connection to this peer breaks; `told`: the signalling transport notifies NGAP of this node, or does not. -/
+def connectionBreaks (peer : String) (told : Bool := true) : Act := { what := "signalling connection breaks", detail := peer, yes := told }
+/-- Any node: the signalling transport delivered to NGAP of this node the messages of this peer in the order in which the peer sent them, or not. -/
+def delivers (peer : String) (inOrder : Bool := true) : Act := { what := "delivers in sequence", detail := peer, yes := inOrder }
+/-- The node that sends the next message: the BIT STRING IE at the end of this path, in the message or in its items, holds information imported from another specification, whose bits are these, 1 or 0, in the order of that specification. -/
+def carriesBits (path : List String) (bits : List Nat) : Act := { what := "carries bits", detail := String.intercalate "/" path, ies := path.map (group · []), numbers := bits }
+/-- The same for a BIT STRING IE that holds this number. -/
+def carriesNumber (path : List String) (n : Nat) : Act := { what := "carries a number", detail := String.intercalate "/" path, ies := path.map (group · []), numbers := [n] }
 
 /-! ### What a node does with an IE -/
 
@@ -245,7 +253,7 @@ def holdsNot (name : String) (session flow : Option Nat := none) : Act := { what
 
 /-- NG-RAN node, or for a PDU SESSION RESOURCE MODIFY INDICATION the core: it sets up or modifies this PDU session, or this QoS flow, successfully, or not. -/
 def accepts (session : Nat) (b : Bool := true) (flow : Option Nat := none) : Act := { what := "accepts", session := some session, flow, yes := b }
-/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the next message about the UE context or about a handover that has a cause: UE CONTEXT RELEASE REQUEST, UE CONTEXT MODIFICATION FAILURE, HANDOVER REQUIRED, HANDOVER PREPARATION FAILURE, HANDOVER FAILURE or HANDOVER CANCEL; or for the next failure message, TRACE FAILURE INDICATION, LOCATION REPORTING FAILURE INDICATION or ERROR INDICATION; it holds for this message only. -/
+/-- The values of the Cause IE that fit what happened to this session, or to this flow: precise enough for the receiver to know the reason. Without a session: those that are appropriate for the next message about the UE context or about a handover that has a cause: UE CONTEXT RELEASE REQUEST, UE CONTEXT MODIFICATION FAILURE, HANDOVER REQUIRED, HANDOVER PREPARATION FAILURE, HANDOVER FAILURE or HANDOVER CANCEL; or for the next failure message, one of `failureMessages` in `Results.lean` or ERROR INDICATION; it holds for this message only. -/
 def fits (causes : List String) (session flow : Option Nat := none) : Act := { what := "causes that fit", session, flow, ies := causes.map (word "Cause") }
 /-- Resources are available for the requested configuration of the session, or not. -/
 def resources (session : Nat) (b : Bool := true) : Act := { what := "has resources", session := some session, yes := b }
@@ -396,7 +404,8 @@ def capabilityRetrieved (b : Bool := true) : Act := { what := "UE capability ret
 def does (action : String) (ie : String := "") (b : Bool := true) (session flow : Option Nat := none) : Act := { what := "does", session, flow, yes := b, detail := action, ies := if ie == "" then [] else [group ie []] }
 /-- The receiver of this request can do what it asks for the UE, and decides to, or not. INITIAL CONTEXT SETUP REQUEST: it is able to establish the UE context. UE CONTEXT MODIFICATION REQUEST: the update can be performed. UE CONTEXT SUSPEND REQUEST: the AMF decides to suspend.
 UE CONTEXT RESUME REQUEST: the AMF is able to resume at least one PDU session. MT COMMUNICATION HANDLING REQUEST: the AMF is able to activate, or deactivate, the MT communication handling.
-Any request of `answeredProcedures` about no UE: it can accept or do what is asked. BROADCAST SESSION SETUP REQUEST: the NG-RAN node accepts all the MBS QoS flows of the MBS session in at least one of its cells. The AMF, for a BROADCAST SESSION TRANSPORT REQUEST or a DISTRIBUTION SETUP REQUEST: the shared NG-U transport can be set up.
+Any request of `answeredProcedures` about no UE: it can accept or do what is asked. INVENTORY REQUEST: the NG-RAN node accepts it and can perform the inventory. COMMAND REQUEST: the NG-RAN node can send the A-IoT NAS PDU to the device and receives its A-IoT NAS response.
+A functionality that the receiver does not support, and that the text asks for only if supported, does not make it unable: it goes on with the procedure (38.413 4.1). BROADCAST SESSION SETUP REQUEST: the NG-RAN node accepts all the MBS QoS flows of the MBS session in at least one of its cells. The AMF, for a BROADCAST SESSION TRANSPORT REQUEST or a DISTRIBUTION SETUP REQUEST: the shared NG-U transport can be set up.
 HANDOVER REQUIRED: the preparation, with the reservation of resources at the target side, is ready, for at least one PDU session. HANDOVER REQUEST: the target admits the handover, with at least one PDU session if there is one to set up. PATH SWITCH REQUEST: the path switch is completed in the 5GC for at least one PDU session. -/
 def succeeds (request : String) (b : Bool := true) : Act := { what := "can do what is asked", detail := request, yes := b }
 /-- AMF: this IE, with this content, is available for the UE: `"Index to RAT/Frequency Selection Priority"`. -/
@@ -592,7 +601,9 @@ def facts : List (String × String × String) := [
   ("any node", "the sidelink QoS flows are GBR QoS flows", ""), ("any node", "the sidelink QoS flows are for groupcast", ""),
   -- the settings of values (9.3.1)
   ("NG-RAN node", "the number of broadcasts is not known or not available", ""), ("NG-RAN node", "the counter of broadcasts has overflowed", ""), ("NG-RAN node", "it cannot fulfil even the alternative QoS parameters set with the lowest priority", "a QoS flow, given as `flow`"),
-  ("NG-RAN node", "the UE falls back from a re-establishment to an RRC connection establishment", ""), ("NG-RAN node", "the UE resumes with a cause that maps to no other value", "")]
+  ("NG-RAN node", "the UE falls back from a re-establishment to an RRC connection establishment", ""), ("NG-RAN node", "the UE resumes with a cause that maps to no other value", ""),
+  -- A-IoT (8.20)
+  ("any node", "no follow-on command remains to be transmitted for the A-IoT session", "")]
 
 /-! ## Errors
 
@@ -770,7 +781,7 @@ def purposes : List (String × List String) := [
   ("TS 23.502", ["PDU Session Resource List", "User Location Information", "S-NSSAI", "UE Radio Capability ID", "AMF Set ID", "Allowed NSSAI", "Partially Allowed NSSAI", "Source to Target AMF Information Reroute", "Secondary RAT Usage Information", "CN Packet Delay Budget Downlink", "CN Packet Delay Budget Uplink", "Burst Arrival Time Downlink", "Direct Forwarding Path Availability", "RRC Resume Cause", "PDU Session Resource Failed to Setup List", "QoS Flow Accepted List", "TNL Association Usage", "TNL Address Weight Factor", "RAT Information"]),
   ("TS 23.527", ["User Plane Failure Indication Report"]),
   ("TS 29.585", ["Downlink TL Container"]),
-  ("TS 38.300", ["E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List", "MBS Service Area", "Assistance Data for Recommended Cells", "Paging Attempt Information", "Next Paging Area Scope", "SON Information Report", "Inter-system SON Information Report", "Inter-system SON Information Reply", "Inter-system SON Information Request"]),
+  ("TS 38.300", ["Inventory Assistance Information", "E-RAB ID", "UE Radio Capability", "Paging Cause Indication for Voice Service", "Aerial UE Subscription Information", "MBS Session Setup Request List", "MBS Active Session Information Source to Target List", "MBS Service Area", "Assistance Data for Recommended Cells", "Paging Attempt Information", "Next Paging Area Scope", "SON Information Report", "Inter-system SON Information Report", "Inter-system SON Information Reply", "Inter-system SON Information Request"]),
   ("TS 33.501", ["Security Context", "New Security Context Indicator", "UE Security Capabilities", "Security Indication", "User Plane Security Information", "NAS Security Parameters from NG-RAN"]),
   ("TS 38.304", ["Further Extended UE Identity Index Value", "NR Paging eDRX Information", "Paging DRX", "UE Paging List"]),
   ("TS 38.401", ["IAB Authorized"]),
@@ -826,6 +837,7 @@ def purposes : List (String × List String) := [
   ("optimisation of the NG-C signalling towards the NG-RAN node", ["Configured TAC Indication"]),
   ("the NG-RAN node only supports A-IoT radio", ["A-IoT Support"]),
   ("the NG-RAN node supports both A-IoT radio and NR Uu radio", ["A-IoT Support"]),
+  ("TS 23.369", ["Reader Report List"]),
   ("downlink termination point for the shared NG-U transport", ["Shared NG-U Unicast TNL Information"]),
   ("identification of the UE", ["5G-S-TMSI"])]
 
@@ -937,7 +949,7 @@ def actions : List (String × String × List String) := [
   ("AMF", "behaves as specified in TS 23.501 for a UE without PDU session", ["PDU Session Resource List", "PDU Session Resource to be Switched in Downlink List"]),
   ("AMF", "ignores the PDU Session Resource Admitted List", ["PDU Session Resource Admitted List"])]
 
-/-- The same for the messages of 38.413 8.5 and 8.7 to 8.19. -/
+/-- The same for the messages of 38.413 8.5 and 8.7 to 8.20. The A-IoT CN node is the AIOTF, or the AMF. -/
 def interfaceActions : List (String × String × List String) := [
   ("NG-RAN node", "pages the UE in cells of the tracking areas listed", ["TAI List for Paging"]),
   ("NG-RAN node", "generates one page for each cell of the tracking areas listed", ["TAI List for Paging"]),
@@ -980,6 +992,9 @@ def interfaceActions : List (String × String × List String) := [
   ("NG-RAN node", "starts the RAN TSS reporting for the TSCTSF that the Routing ID indicates", ["RAN TSS Request Type"]),
   ("NG-RAN node", "stops the RAN TSS reporting for the TSCTSF that the Routing ID indicates", ["RAN TSS Request Type"]),
   ("NG-RAN node", "considers the procedure as failed", []),
+  ("NG-RAN node", "considers that commands will be transmitted to the A-IoT devices", ["Follow on Command Indication"]),
+  ("NG-RAN node", "terminates all activities of the A-IoT session", []),
+  ("NG-RAN node", "releases the context and the resources of the A-IoT session", []),
   ("NG-RAN node, AMF, AIOTF", "releases the resources on NG and Uu of the UE associations indicated", []),
   ("NG-RAN node, AMF, AIOTF", "removes the UE contexts indicated, with their NGAP IDs", []),
   ("NG-RAN node, AMF, AIOTF", "releases the resources on NG of the UE associations indicated", []),
@@ -998,6 +1013,7 @@ def interfaceActions : List (String × String × List String) := [
   ("AMF", "considers that the NG-RAN node had no ongoing broadcast to stop for the message", []),
   ("AMF", "realises that the NG-RAN node lacks adequate MBS session resources", []),
   ("AMF", "initiates the release of the MBS session resources", []),
+  ("A-IoT CN node", "considers that the inventory of the A-IoT session is completed in the NG-RAN node", ["Inventory Complete Indication"]),
   ("MB-SMF", "considers that IP multicast is used for the shared NG-U transport", []),
   ("MB-SMF", "releases the shared NG-U transport as specified in TS 23.247", ["Shared NG-U Unicast TNL Information"]),
   ("NG-RAN node", "takes the reception time of the message into account to determine when to page the UE", ["NB-IoT Paging eDRX Information", "E-UTRA Paging eDRX Information"]),

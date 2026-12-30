@@ -131,7 +131,7 @@ def contextProcedures : List (String × String × Option String) := [(contextSet
 /-- The same for the mobility of the UE. -/
 def mobilityProcedures : List (String × String × Option String) := [(handoverRequired, handoverCommand, some preparationFailure), (handoverRequest, handoverAcknowledge, some handoverFailure),
   (pathSwitchRequest, pathSwitchAcknowledge, some pathSwitchFailure), (handoverCancel, cancelAcknowledge, none)]
-/-- The same for the interface, for warning messages, for the radio capability of the UE, for MBS sessions and for the timing synchronisation status. -/
+/-- The same for the interface, for warning messages, for the radio capability of the UE, for MBS sessions, for the timing synchronisation status and for A-IoT. -/
 def interfaceProcedures : List (String × String × Option String) := [(setupNg, "NG SETUP RESPONSE", some "NG SETUP FAILURE"), (ranUpdate, "RAN CONFIGURATION UPDATE ACKNOWLEDGE", some "RAN CONFIGURATION UPDATE FAILURE"),
   (amfUpdate, "AMF CONFIGURATION UPDATE ACKNOWLEDGE", some "AMF CONFIGURATION UPDATE FAILURE"), (resetNg, resetAcknowledge, none), ("NG REMOVAL REQUEST", "NG REMOVAL RESPONSE", some "NG REMOVAL FAILURE"),
   ("WRITE-REPLACE WARNING REQUEST", "WRITE-REPLACE WARNING RESPONSE", none), ("PWS CANCEL REQUEST", "PWS CANCEL RESPONSE", none), (capabilityCheck, "UE RADIO CAPABILITY CHECK RESPONSE", none),
@@ -140,7 +140,8 @@ def interfaceProcedures : List (String × String × Option String) := [(setupNg,
   ("BROADCAST SESSION TRANSPORT REQUEST", "BROADCAST SESSION TRANSPORT RESPONSE", some "BROADCAST SESSION TRANSPORT FAILURE"), ("DISTRIBUTION SETUP REQUEST", "DISTRIBUTION SETUP RESPONSE", some "DISTRIBUTION SETUP FAILURE"),
   ("DISTRIBUTION RELEASE REQUEST", "DISTRIBUTION RELEASE RESPONSE", none), ("MULTICAST SESSION ACTIVATION REQUEST", "MULTICAST SESSION ACTIVATION RESPONSE", some "MULTICAST SESSION ACTIVATION FAILURE"),
   ("MULTICAST SESSION DEACTIVATION REQUEST", "MULTICAST SESSION DEACTIVATION RESPONSE", none), ("MULTICAST SESSION UPDATE REQUEST", "MULTICAST SESSION UPDATE RESPONSE", some "MULTICAST SESSION UPDATE FAILURE"),
-  ("TIMING SYNCHRONISATION STATUS REQUEST", "TIMING SYNCHRONISATION STATUS RESPONSE", some "TIMING SYNCHRONISATION STATUS FAILURE")]
+  ("TIMING SYNCHRONISATION STATUS REQUEST", "TIMING SYNCHRONISATION STATUS RESPONSE", some "TIMING SYNCHRONISATION STATUS FAILURE"), ("INVENTORY REQUEST", "INVENTORY RESPONSE", some "INVENTORY FAILURE"),
+  ("COMMAND REQUEST", "COMMAND RESPONSE", some "COMMAND FAILURE"), ("AIOT SESSION RELEASE COMMAND", "AIOT SESSION RELEASE COMPLETE", none)]
 /-- All the procedures that have a response. -/
 def answeredProcedures : List (String × String × Option String) := contextProcedures ++ mobilityProcedures ++ interfaceProcedures
 

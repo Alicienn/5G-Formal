@@ -1,6 +1,6 @@
 import FiveG.Ngap.Tables
 
-/-! The tables of the messages of paging, interface management, configuration transfer, warnings, NRPPa, trace, location, UE TNLA binding, UE radio capability, data usage, RIM, MBS sessions and the timing synchronisation status (38.413 9.2.4 and 9.2.6 to 9.2.18). -/
+/-! The tables of the messages of paging, interface management, configuration transfer, warnings, NRPPa, trace, location, UE TNLA binding, UE radio capability, data usage, RIM, MBS sessions, the timing synchronisation status and A-IoT (38.413 9.2.4 and 9.2.6 to 9.2.19). The A-IoT CN node is written "AMF": `alsoWithAiotf` lets the AIOTF be it too. -/
 namespace FiveG.Ngap
 
 /-! ## Paging (9.2.4) -/
@@ -228,6 +228,27 @@ def timingSynchronisationStatusFailureTable : MessageTable := ⟨"TIMING SYNCHRO
 def timingSynchronisationStatusReportTable : MessageTable := ⟨"TIMING SYNCHRONISATION STATUS REPORT", "NG-RAN node", "AMF",
   [must_ "Message Type" .ignore, must_ "Routing ID" .ignore, must_ "RAN Timing Synchronisation Status Information" .ignore, must_ "RAN TSS Scope" .ignore]⟩
 
+/-! ## A-IoT (9.2.19) -/
+
+/-- The AIOTF Identifier and the A-IoT Correlation Identifier, with this criticality. -/
+def aiotHeads_ (c : IeCriticality) : List IeRow := [must_ "Message Type" .reject, must_ "AIOTF Identifier" c, must_ "A-IoT Correlation Identifier" c]
+def inventoryRequestTable : MessageTable := ⟨"INVENTORY REQUEST", "AMF", "NG-RAN node", aiotHeads_ .reject ++ [must_ "Inventory Request Transfer" .reject]⟩
+def inventoryResponseTable : MessageTable := ⟨"INVENTORY RESPONSE", "NG-RAN node", "AMF", aiotHeads_ .reject ++ [must_ "Inventory Response Transfer" .reject, may_ "Criticality Diagnostics" .ignore]⟩
+def inventoryFailureTable : MessageTable := ⟨"INVENTORY FAILURE", "NG-RAN node", "AMF",
+  aiotHeads_ .ignore ++ [must_ "Inventory Failure Transfer" .ignore, must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def inventoryReportTable : MessageTable := ⟨"INVENTORY REPORT", "NG-RAN node", "AMF", aiotHeads_ .reject ++ [must_ "Inventory Report Transfer" .reject]⟩
+def commandRequestTable : MessageTable := ⟨"COMMAND REQUEST", "AMF", "NG-RAN node", aiotHeads_ .reject ++ [must_ "RAN A-IoT Device NGAP ID" .reject, must_ "Command Request Transfer" .reject]⟩
+def commandResponseTable : MessageTable := ⟨"COMMAND RESPONSE", "NG-RAN node", "AMF",
+  aiotHeads_ .reject ++ [must_ "RAN A-IoT Device NGAP ID" .reject, must_ "Command Response Transfer" .reject, may_ "Criticality Diagnostics" .ignore]⟩
+def commandFailureTable : MessageTable := ⟨"COMMAND FAILURE", "NG-RAN node", "AMF",
+  aiotHeads_ .ignore ++ [must_ "RAN A-IoT Device NGAP ID" .ignore, must_ "Command Failure Transfer" .ignore, must_ "Cause" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def aiotSessionReleaseCommandTable : MessageTable := ⟨"AIOT SESSION RELEASE COMMAND", "AMF", "NG-RAN node", aiotHeads_ .reject ++ [must_ "AIOT Session Release Command Transfer" .reject]⟩
+def aiotSessionReleaseCompleteTable : MessageTable := ⟨"AIOT SESSION RELEASE COMPLETE", "NG-RAN node", "AMF",
+  aiotHeads_ .ignore ++ [must_ "AIOT Session Release Complete Transfer" .ignore, may_ "Criticality Diagnostics" .ignore]⟩
+def aiotSessionReleaseRequestTable : MessageTable := ⟨"AIOT SESSION RELEASE REQUEST", "NG-RAN node", "AMF", aiotHeads_ .reject ++ [must_ "AIOT Session Release Request Transfer" .reject]⟩
+def aiotTables : List MessageTable := [inventoryRequestTable, inventoryResponseTable, inventoryFailureTable, inventoryReportTable, commandRequestTable, commandResponseTable, commandFailureTable,
+  aiotSessionReleaseCommandTable, aiotSessionReleaseCompleteTable, aiotSessionReleaseRequestTable]
+
 def interfaceTables : List MessageTable := [pagingTable, multicastGroupPagingTable, ngSetupRequestTable, ngSetupResponseTable, ngSetupFailureTable, ranConfigurationUpdateTable, ranConfigurationUpdateAcknowledgeTable,
   ranConfigurationUpdateFailureTable, amfConfigurationUpdateTable, amfConfigurationUpdateAcknowledgeTable, amfConfigurationUpdateFailureTable, amfStatusIndicationTable, ngResetTable,
   ngResetAcknowledgeTable, errorIndicationTable, overloadStartTable, overloadStopTable, ngRemovalRequestTable, ngRemovalResponseTable, ngRemovalFailureTable, uplinkRanConfigurationTransferTable,
@@ -241,7 +262,7 @@ def interfaceTables : List MessageTable := [pagingTable, multicastGroupPagingTab
   broadcastSessionTransportFailureTable, distributionSetupRequestTable, distributionSetupResponseTable, distributionSetupFailureTable, distributionReleaseRequestTable, distributionReleaseResponseTable,
   multicastSessionActivationRequestTable, multicastSessionActivationResponseTable, multicastSessionActivationFailureTable, multicastSessionDeactivationRequestTable,
   multicastSessionDeactivationResponseTable, multicastSessionUpdateRequestTable, multicastSessionUpdateResponseTable, multicastSessionUpdateFailureTable, timingSynchronisationStatusRequestTable,
-  timingSynchronisationStatusResponseTable, timingSynchronisationStatusFailureTable, timingSynchronisationStatusReportTable]
+  timingSynchronisationStatusResponseTable, timingSynchronisationStatusFailureTable, timingSynchronisationStatusReportTable] ++ aiotTables
 
 /-- The messages that both sides send. -/
 def sentByBoth : List String := ["NG RESET", "NG RESET ACKNOWLEDGE", "ERROR INDICATION"]

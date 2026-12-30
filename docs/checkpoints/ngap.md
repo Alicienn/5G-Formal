@@ -101,3 +101,7 @@ Done on 2026-12-29 for **$18.68** against $25 to $30 expected: 106 calls, 86 min
 - Of NGAP, 9.3.2 to 9.3.6 are left.
 
 Done on 2026-12-30 by a session of Opus 5.5, because the safeguards of Opus 5.6 stopped the first message: **$14.47**, 149 calls. The 147 elements are read by the rules that exist, over their tables; 5 rules are new. No forbidden source was opened. 6 new problems of the text, 38.413/100 to 105, not checked by anyone else yet. 38.413 now has rules for all its elements.
+
+# What the plan had missed
+
+2026-12-30, an agent of Opus 5.5, because the safeguards of Opus 5.6 stopped the first message: **$24.79**, 326 calls, for the clauses that no slice had taken: 38.413 4.1, 6, 8.20, 9.0, 9.1 and 9.2.19, and 29.500 5.3 to 5.5 and 6.14. `tools/plan.py left` finds them: the clauses with a demand that no rule cites. It did not see the clauses that hold only a table, so 9.2.19, the messages of A-IoT, came as a second request; it sees them now. 9 new problems of the text, 38.413/106 to 110 and 29.500/63 to 66, not checked by anyone else yet. Of 38.413, only the ASN.1 of 9.4 and what goes with it are left.

@@ -4668,6 +4668,141 @@
   "why": ""
  },
  {
+  "id": "24.501/143",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.10.2"
+  ],
+  "problem": "The second value of the payload container type lacks its last word and its closing quotation mark: the value meant is the CIoT user data container.",
+  "quotes": [
+   [
+    "24.501 8.2.10.2",
+    "or \"CIoT user data."
+   ]
+  ],
+  "reading": "The rule takes the value CIoT user data container.",
+  "rules": [
+   "FiveG.Nas.ulHasSessionId"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/144",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.5.2.5"
+  ],
+  "problem": "In item 17) i), the third choice is labelled \"C\" without its closing parenthesis, unlike A) and B).",
+  "quotes": [
+   [
+    "24.501 5.4.5.2.5",
+    "C is set to \"modification request\" and the PDU session being modified"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/145",
+  "kind": "wording",
+  "clauses": [
+   "24.501 5.4.5.3.2"
+  ],
+  "problem": "The sentence of case h6) repeats the word because.",
+  "quotes": [
+   [
+    "24.501 5.4.5.3.2",
+    "which was not forwarded because because the UE not supporting"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/146",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 5.4.5.2.4",
+   "24.501 5.4.5.3.2"
+  ],
+  "problem": "While T3447 runs, 5.4.5.2.4 lets the AMF choose whether to give a back-off timer with the 5GSM message sent back with cause #22, as in case f); but for case f) 5.4.5.3.2 always asks for the Back-off timer value IE.",
+  "quotes": [
+   [
+    "24.501 5.4.5.2.4",
+    "and may include a back-off timer set to the remaining time"
+   ],
+   [
+    "24.501 5.4.5.3.2",
+    "include the Back-off timer value IE"
+   ]
+  ],
+  "reading": "The choice of 5.4.5.2.4 is a rule of its own; the rule of 5.4.5.3.2 still asks for the IE in every DL NAS TRANSPORT of case f), so the AMF that leaves it out breaks that one.",
+  "rules": [
+   "FiveG.Nas.gapMayGiveRemaining",
+   "FiveG.Nas.givesReturnCause"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/147",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.11.3",
+   "24.501 5.4.5.3.2"
+  ],
+  "problem": "8.2.11.3 says the Additional information IE is in every DL NAS TRANSPORT that carries a location services message container, while NOTE 3 of 5.4.5.3.2 says it is not included when the message goes between the UE and the AMF, from a location services application, and the procedure lists no such IE in that case.",
+  "quotes": [
+   [
+    "24.501 8.2.11.3",
+    "or \"Location services message container\"."
+   ],
+   [
+    "24.501 5.4.5.3.2",
+    "the Additional information IE is not included."
+   ]
+  ],
+  "reading": "The rule follows 8.2.11.3, since a note asks nothing; the procedure for a location services application neither asks for the IE nor forbids it.",
+  "rules": [
+   "FiveG.Nas.dlHasAdditionalInformation",
+   "FiveG.Nas.transportsToUe"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/148",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 5.4.5.2.5",
+   "24.501 5.4.5.2.3"
+  ],
+  "problem": "In item 4) B), with two or more S-NSSAIs in the allowed NSSAI and one default S-NSSAI among them, the AMF is to use \"the S-NSSAI in the allowed NSSAI\", which does not say which one; item 9) B) and 5.4.5.2.3 name the default one.",
+  "quotes": [
+   [
+    "24.501 5.4.5.2.5",
+    "the AMF shall use the S-NSSAI in the allowed NSSAI as the S-NSSAI"
+   ]
+  ],
+  "reading": "The rule keeps the words: an S-NSSAI of the allowed NSSAI.",
+  "rules": [
+   "FiveG.Nas.reselectsWith"
+  ],
+  "found_by": "author, 24.501",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [
@@ -8858,6 +8993,99 @@
   "found_by": "capture, ueransim_session.tsv",
   "check": "confirmed",
   "why": "6.8.5 'It shall include a \"3gpp-Sbi-Message-Priority\" header' against 5.2.3.2.1 'when a priority for the message needs to be conveyed' and 6.8.4 'Requests without the ... header shall be assigned the default priority'."
+ },
+ {
+  "id": "29.500/63",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 6.14.3"
+  ],
+  "problem": "A request without 3gpp-Sbi-Interplmn-Purpose is taken by default as roaming and inter-PLMN mobility. It is not said whether the SEPP lets it through when one of these two purposes is allowed, or only when both are.",
+  "quotes": [
+   [
+    "29.500 6.14.3",
+    "shall by default consider this as roaming and inter-PLMN mobility"
+   ]
+  ],
+  "reading": "Either purpose, if allowed, lets the request through.",
+  "rules": [
+   "FiveG.Sbi.seppDecidesByThePurpose"
+  ],
+  "found_by": "author, 29.500",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/64",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.500 6.14.3"
+  ],
+  "problem": "Signalling of AMFs or SMFs between two different VPLMNs is to be taken as inter-PLMN mobility, but it is not said whether this holds also when the request carries 3gpp-Sbi-Interplmn-Purpose with another purpose.",
+  "quotes": [
+   [
+    "29.500 6.14.3",
+    "shall be considered as inter PLMN mobility"
+   ]
+  ],
+  "reading": "Inter-PLMN mobility prevails over the header between two VPLMNs.",
+  "rules": [
+   "FiveG.Sbi.seppDecidesByThePurpose"
+  ],
+  "found_by": "author, 29.500",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/65",
+  "kind": "wording",
+  "clauses": [
+   "29.500 6.14.2",
+   "29.500 6.14.3"
+  ],
+  "problem": "Two broken phrases: \"the any additional information\" in 6.14.2, and \"in the received in the\" header in 6.14.3.",
+  "quotes": [
+   [
+    "29.500 6.14.2",
+    "the any additional information may be associated"
+   ],
+   [
+    "29.500 6.14.3",
+    "intended purpose in the received in the 3gpp-Sbi-Interplmn-Purpose header"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.500",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.500/66",
+  "kind": "contradiction",
+  "clauses": [
+   "29.500 5.2.3.3.11",
+   "29.500 6.14.2"
+  ],
+  "problem": "The grammar of 3gpp-Sbi-Interplmn-Purpose requires a colon and additional information after the purpose, while 6.14.2 makes that information optional.",
+  "quotes": [
+   [
+    "29.500 5.2.3.3.11",
+    "OWS N32Purpose \":\" OWS additional-info OWS"
+   ],
+   [
+    "29.500 6.14.2",
+    "In addition, the any additional information may be associated"
+   ]
+  ],
+  "reading": "The grammar rule asks for the colon and the information; the rule of 6.14.2 lets the sender leave the information out.",
+  "rules": [
+   "FiveG.Sbi.customHeadersFollowTheirGrammar",
+   "FiveG.Sbi.purposeMayBeDetailed"
+  ],
+  "found_by": "author, 29.500",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "29.536/1",
@@ -13587,6 +13815,130 @@
   "found_by": "author, 38.413",
   "check": "rejected",
   "why": "The only behaviour attached to the IE is in the handover procedures (8.4.2.2); outside handover no procedure reads it, so its presence there changes nothing whichever way the remark is read."
+ },
+ {
+  "id": "38.413/106",
+  "kind": "contradiction",
+  "clauses": [
+   "38.413 4.1",
+   "38.413 8.4.2.3",
+   "38.413 8.17.1.2",
+   "38.413 8.17.1.3",
+   "38.413 8.17.2.2",
+   "38.413 8.17.2.3",
+   "38.413 8.18.1.3",
+   "38.413 8.18.5.3"
+  ],
+  "problem": "4.1 forbids an optional IE in a response unless the procedure text says that it is included, but no procedure text speaks of seven optional IEs of responses: the Target to Source Failure Transparent Container of HANDOVER FAILURE, the MBS session transfers of BROADCAST SESSION SETUP RESPONSE and FAILURE and of BROADCAST SESSION MODIFICATION RESPONSE and FAILURE, and the MBS Area Session ID of DISTRIBUTION SETUP FAILURE and of MULTICAST SESSION UPDATE FAILURE. Read literally, these IEs can never be sent.",
+  "quotes": [
+   [
+    "38.413 4.1",
+    "the optional IE shall not be included"
+   ]
+  ],
+  "reading": "The rule forbids them, as 4.1 says.",
+  "rules": [
+   "FiveG.Ngap.includesOnlyIndicatedIes"
+  ],
+  "found_by": "author, 38.413",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/107",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 4.1",
+   "38.413 8.4.4.2"
+  ],
+  "problem": "4.1 wants the inclusion of an optional IE in a response to be indicated explicitly, but most optional IEs of responses are described only by what the receiver does when it gets them. Whether such a description counts as an indication is not said; if it does not, nearly every optional IE of a response is forbidden.",
+  "quotes": [
+   [
+    "38.413 4.1",
+    "is explicitly indicated in the procedure text"
+   ],
+   [
+    "38.413 8.4.4.2",
+    "NR V2X Services Authorized IE is contained in the PATH SWITCH REQUEST ACKNOWLEDGE message"
+   ]
+  ],
+  "reading": "A procedure text that speaks of the IE in that message counts as an indication.",
+  "rules": [
+   "FiveG.Ngap.includesOnlyIndicatedIes"
+  ],
+  "found_by": "author, 38.413",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/108",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.413 4.1",
+   "38.413 10.3.4.2"
+  ],
+  "problem": "When a function that the receiver need only perform if supported comes in an IE marked Reject IE that the receiver does not comprehend, 4.1 has it go on with the procedure, while 10.3.4.2 has it execute nothing and reject the procedure.",
+  "quotes": [
+   [
+    "38.413 4.1",
+    "the receiving node shall proceed with the execution of the EP"
+   ],
+   [
+    "38.413 10.3.4.2",
+    "none of the functional requests of the message shall be executed"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.413",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/109",
+  "kind": "wording",
+  "clauses": [
+   "38.413 8.20.5.2"
+  ],
+  "problem": "The message is misspelled REQEUST, and the A-IoT Correlation Identifier is not called an IE, unlike the AIOTF Identifier just before it.",
+  "quotes": [
+   [
+    "38.413 8.20.5.2",
+    "AIOT SESSION RELEASE REQEUST message"
+   ],
+   [
+    "38.413 8.20.5.2",
+    "A-IoT Correlation Identifier contained in the AIOT SESSION RELEASE REQUEST message"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.413",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.413/110",
+  "kind": "gap",
+  "clauses": [
+   "38.413 9.2.19.1",
+   "38.413 9.3.6.1",
+   "38.413 9.2.19.2",
+   "38.413 9.2.19.4",
+   "38.413 9.2.19.5"
+  ],
+  "problem": "Every A-IoT message carries the A-IoT Correlation Identifier IE at its top and again inside its transfer container, and the command messages carry the RAN A-IoT Device NGAP ID IE twice in the same way. Nothing says that the two copies are equal, nor which one counts when they differ.",
+  "quotes": [
+   [
+    "38.413 9.2.19.1",
+    "Containing the Inventory Request Transfer IE specified in clause 9.3.6.1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.413",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "38.415/1",

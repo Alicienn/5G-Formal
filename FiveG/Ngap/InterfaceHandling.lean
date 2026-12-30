@@ -1,6 +1,6 @@
 import FiveG.Ngap.Handling
 
-/-! What a node does with the IEs of paging, interface management, configuration transfer, warnings, trace, location, radio capability, RIM and MBS sessions (38.413 8.5 and 8.7 to 8.19): it uses them, stores them, or ignores them. The TRACE START message and the usage information for the SMF are in Handling, with what the other messages ask of the same IEs. -/
+/-! What a node does with the IEs of paging, interface management, configuration transfer, warnings, trace, location, radio capability, RIM, MBS sessions and A-IoT (38.413 8.5 and 8.7 to 8.20): it uses them, stores them, or ignores them. The TRACE START message and the usage information for the SMF are in Handling, with what the other messages ask of the same IEs. -/
 namespace FiveG.Ngap
 
 /-! ## Where the IEs are -/
@@ -158,11 +158,12 @@ def nodePermittedCases : List UseCase :=
     ⟨downlinkSon, inReply [], "initiation of the Xn TNL establishment", [.given (.so "it had requested the SON information")], none⟩, ⟨downlinkSon, inSon ["SON Information", "SON Information Report"], "TS 38.300", [], none⟩,
     ⟨downlinkSon, ["EN-DC SON Configuration Transfer", "SON Information", "SON Information Report"], "TS 38.300", [], none⟩,
     ⟨downlinkSon, inInterSystem ["Inter-system SON Information Report"], "TS 38.300", [], none⟩, ⟨downlinkSon, inInterSystem ["Inter-system SON Information Reply"], "TS 38.300", [], none⟩,
-    ⟨downlinkSon, inInterSystem ["Inter-system SON Information Request"], "TS 38.300", [.given (.isNot reportingSystem ["No Reporting"])], none⟩, ⟨"DOWNLINK RIM INFORMATION TRANSFER", ["RIM Information Transfer"], "RIM functionality, as specified in TS 38.300", [], none⟩]
+    ⟨downlinkSon, inInterSystem ["Inter-system SON Information Request"], "TS 38.300", [.given (.isNot reportingSystem ["No Reporting"])], none⟩, ⟨"DOWNLINK RIM INFORMATION TRANSFER", ["RIM Information Transfer"], "RIM functionality, as specified in TS 38.300", [], none⟩,
+    ⟨"INVENTORY REQUEST", ["Inventory Request Transfer", "Inventory Assistance Information"], "TS 38.300", [], none⟩]
 
 /-- The NG-RAN node may use these IEs, for what the text says. -/
 abbrev mayUseInterfaceIes : Rule Use where
-  sources := [⟨"38.413", "8.5.1.2"⟩, ⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.8.2.2"⟩, ⟨"38.413", "8.16.2.2"⟩]
+  sources := [⟨"38.413", "8.5.1.2"⟩, ⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.3.2"⟩, ⟨"38.413", "8.7.9.2"⟩, ⟨"38.413", "8.8.2.2"⟩, ⟨"38.413", "8.16.2.2"⟩, ⟨"38.413", "8.20.1.2"⟩]
   strength := .may
   actors := ["NG-RAN node"]
   applies x := ∃ c ∈ nodePermittedCases, c.covers x = true
@@ -264,11 +265,12 @@ abbrev amfMayUseInterfaceIes : Rule Use where
   broken_ok := by decide +kernel
 def amfMayUseInterfaceIes.watch : Watch amfMayUseInterfaceIes where read := usesOf corePermittedCases
 
-def aiotUseCases : List UseCase := [setupNg, ranUpdate].flatMap fun m => [("A-IoT only", "the NG-RAN node only supports A-IoT radio"), ("A-IoT and NR Uu", "the NG-RAN node supports both A-IoT radio and NR Uu radio")].map fun (v, p) => ⟨m, ["A-IoT Support"], p, [.supported], some v⟩
+def aiotUseCases : List UseCase := ([setupNg, ranUpdate].flatMap fun m => [("A-IoT only", "the NG-RAN node only supports A-IoT radio"), ("A-IoT and NR Uu", "the NG-RAN node supports both A-IoT radio and NR Uu radio")].map fun (v, p) => ⟨m, ["A-IoT Support"], p, [.supported], some v⟩) ++
+  [⟨"INVENTORY REPORT", ["Inventory Report Transfer", "Reader Report List"], "TS 23.369", [], none⟩]
 
-/-- The receiver of the A-IoT Support IE, the AMF or the AIOTF, considers, if it supports the IE, that the NG-RAN node only supports A-IoT radio, or both A-IoT radio and NR Uu radio, as the IE says. -/
+/-- The receiver of the A-IoT Support IE, the AMF or the AIOTF, considers, if it supports the IE, that the NG-RAN node only supports A-IoT radio, or both A-IoT radio and NR Uu radio, as the IE says. The A-IoT CN node, the AIOTF or the AMF, takes into account the Reader Report List of an INVENTORY REPORT as TS 23.369 specifies. -/
 abbrev considersAiotSupport : Rule Use where
-  sources := [⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.2.2"⟩]
+  sources := [⟨"38.413", "8.7.1.2"⟩, ⟨"38.413", "8.7.2.2"⟩, ⟨"38.413", "8.20.2.2"⟩]
   strength := .must
   actors := ["AMF", "AIOTF"]
   applies x := ∃ c ∈ aiotUseCases, c.covers x = true
