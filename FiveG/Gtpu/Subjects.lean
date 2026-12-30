@@ -22,7 +22,7 @@ def capabilitySubject : Subject where
   members := [⟨doesNotListenToGtpv0.watch⟩, ⟨discardsGtpv0.watch⟩, ⟨noFallback.watch⟩, ⟨supportsIpv4AndUdp.watch⟩, ⟨shouldSupportIpv6.watch⟩,
     ⟨ggsnTakesGivenNumbers.watch⟩, ⟨supportsSessionProtocol.watch⟩, ⟨supportsGtpuOnNg.watch⟩, ⟨supportsFragmentationOnNg.watch⟩, ⟨supportsMarkingOnNg.watch⟩, ⟨shouldRemoveFutureExtension.watch⟩,
     ⟨supportsAnIpVersion.watch⟩, ⟨ranTransportIsElsewhere.watch⟩, ⟨innerFragmentationInterworks.watch⟩, ⟨asIn29060.watch⟩, ⟨restorationIsElsewhere.watch⟩, ⟨securityIsElsewhere.watch⟩,
-    ⟨joinsAsTheRfcs.watch⟩, ⟨newFunctionsAreCompatible.watch⟩, ⟨newHeadersNeedNoComprehension.watch⟩, ⟨newElementsAreOptional.watch⟩, ⟨bufferIsLargeEnough.watch⟩, ⟨mayLeaveTtl.watch⟩,
+    ⟨joinsAsTheRfcs.watch⟩, ⟨joinsAsBothRfcs.watch⟩, ⟨newFunctionsAreCompatible.watch⟩, ⟨newHeadersNeedNoComprehension.watch⟩, ⟨newElementsAreOptional.watch⟩, ⟨bufferIsLargeEnough.watch⟩, ⟨mayLeaveTtl.watch⟩,
     ⟨coLocatedMayActOnInner.watch⟩, ⟨ngapAddressLength.watch⟩, ⟨timersCanBeConfigured.watch⟩, ⟨markingCanBeConfigured.watch⟩, ⟨n3RecommendedValue.watch⟩, ⟨oneEntityPerAddress.watch⟩,
     ⟨gatewaysUseSgi.watch⟩, ⟨instanceForOneSession.watch⟩]
   scenario := capabilityScenario

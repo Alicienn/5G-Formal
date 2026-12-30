@@ -237,7 +237,7 @@ structure SharedCell where
   taken : Bool
 deriving DecidableEq
 
-/-- What an SNPN candidate is for the phone: allowable (`taken`) or not. `use`: `ordinary`, `localized` for an SNPN selected for localized services in SNPN, or `onboarding`. `lists`: the lists of forbidden SNPNs that hold it, among those that are associated with the selected entry of the "list of subscriber data" or the selected PLMN subscription where the text asks for this.
+/-- What an SNPN candidate is for the phone: allowable (`taken`) or not. `use`: `ordinary`, `localized` for an SNPN selected for localized services in SNPN, or `onboarding`. `lists`: the lists of forbidden SNPNs that hold it, among those that are associated with the selected PLMN subscription or the selected entry of the "list of subscriber data" where the text asks for this.
 From: 23.122 1.2 -/
 structure SnpnStanding where
   use : String
@@ -1246,11 +1246,13 @@ def epsDisasterEnabledItem := "indication of whether disaster roaming in EPS is 
 /-- What the network provides to a phone for disaster roaming, in 5GS and in EPS. The wait ranges are `roamingWaitRange` and `waitRange` of 24.501. -/
 def disasterItems : List String := [disasterEnabledItem, disasterApplicability, disasterPlmnsOfHome, disasterPlmnsOfVplmn, FiveG.Nas.roamingWaitRange, FiveG.Nas.waitRange]
 def epsDisasterItems : List String := [epsDisasterEnabledItem, disasterPlmnsOfHome, disasterPlmnsOfVplmn, FiveG.Nas.roamingWaitRange, FiveG.Nas.waitRange]
-/-- Deeds: the network provides this to the phone; it is pre-configured in the USIM. Deeds: the phone stores this, received from the network, in the non-volatile memory of the ME, a list with the identity of the PLMN that provided it; stores it from the USIM into this memory, with the SUPI of the USIM. -/
+/-- Deeds: the network provides this to the phone; it is pre-configured in the USIM. Deeds: the phone stores this, received from the network, in the non-volatile memory of the ME (`storesProviderWith` says whether a list keeps the identity of the PLMN that sent it); stores it from the USIM into this memory, with the SUPI of the USIM. -/
 def givesToPhone (item : String) : Act := { verb := "provides to the phone", name := item }
 def isInUsim (item : String) : Act := { verb := "is pre-configured in the USIM with", name := item }
 def storesInMe (item : String) : Act := { verb := "stores in the non-volatile memory of the ME", name := item }
 def storesFromUsim (item : String) : Act := { verb := "stores from the USIM into the non-volatile memory of the ME", name := item }
+/-- Deed: the phone stores, together with this list received from the network, the identity of the PLMN that sent it. -/
+def storesProviderWith (item : String) : Act := { verb := "stores with it the identity of the PLMN that provided", name := item }
 /-- Cause: a USAT REFRESH command indicates that this has been updated in the USIM. -/
 def usimUpdated (item : String) : Act := { verb := "receives a USAT REFRESH command for the updated", name := item }
 def duringSuccessfulRegistration := fact "about a phone in a successful registration procedure"
@@ -1503,8 +1505,8 @@ def noLocalizedSnpn := fact "unable to select an SNPN for access for localized s
 def localizedEntryStillMet := fact "with an entry of the lists for localized services of the selected subscription whose validity information is still met"
 def localizedReattempt := performs "new attempt to perform the SNPN selection for access for localized services in SNPN"
 def reattemptedBefore := fact "one that has made such a new attempt before"
-def noSnpnOfList := fact "finding no SNPN that is available, allowable and identified by an SNPN identity in an entry of the list of subscriber data"
-def newSnpnOfList := occurs "availability of a new SNPN that is allowable and identified by an SNPN identity in an entry of the list of subscriber data"
+def noSnpnOfList := fact "finding no SNPN that is available, allowable and has its SNPN identity in an entry of the list of subscriber data"
+def newSnpnOfList := occurs "availability of a new SNPN that is allowable and has its SNPN identity in an entry of the list of subscriber data"
 def waitsForSnpns := fact "waiting for such an SNPN"
 def waitsForSnpn := performs "wait for a new available and allowable SNPN of the list of subscriber data"
 def repeatsSnpnProcedure := performs "repetition of the automatic SNPN selection mode procedure"
@@ -1623,8 +1625,8 @@ def atLeastOneNotUpdated := fact "in an update status NOT UPDATED for at least o
 def atLeastOneRoamingNotAllowed := fact "in the update status ROAMING NOT ALLOWED for the services concerned"
 def inForbiddenAreaOrPlmn := fact "on a cell whose LAI, TAI or PLMN identity is in a list of forbidden location or tracking areas, for roaming or for regional provision of service, in the forbidden PLMNs for GPRS service or in the forbidden PLMNs"
 def onTerrestrialCell := fact "on a non-satellite NG-RAN or E-UTRAN cell"
-def barredByLocationList := fact "on a cell that fulfils the conditions related to the list of PLMNs not allowed to operate at the present UE location"
-def barredByLspList := fact "on a cell that fulfils the conditions related to the list of LSP PLMNs not allowed to operate at the present UE location"
+def barredByLocationList := fact "on a cell that fulfils the conditions linked to the list of PLMNs not allowed to operate at the present UE location"
+def barredByLspList := fact "on a cell that fulfils the conditions linked to the list of LSP PLMNs not allowed to operate at the present UE location"
 def manualReselectionPerformed := occurs "manual network reselection"
 def acceptableOfSelected := fact "finding an acceptable cell of the selected PLMN or SNPN"
 def updatedOnSelected := fact "in the update status UPDATED on the selected PLMN or SNPN"

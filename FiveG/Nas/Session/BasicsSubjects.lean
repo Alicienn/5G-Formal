@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Basics
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of the overview of 5GS session management, its states, PTI handling, PDU session types and management, the coordination with SM and with the ePDG (24.501 6.1.1 to 6.1.3, 6.1.4A, 6.1.5, 6.2.1 to 6.2.3). -/
 namespace FiveG.Nas

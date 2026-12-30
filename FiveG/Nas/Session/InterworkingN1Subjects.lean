@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.InterworkingN1
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of the coordination of 5GSM with ESM with the N26 interface, from S1 mode to N1 mode: the PDU sessions made from PDN connections, their QoS flows and QoS rules, and what is released (24.501 6.1.4.1). -/
 namespace FiveG.Nas

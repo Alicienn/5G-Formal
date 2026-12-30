@@ -143,6 +143,19 @@ abbrev placeEntryMayEnd : Rule (IdleDeed [removesFrom plmnsAtPlace, removesFrom 
   broken_ok := by decide +kernel
 def placeEntryMayEnd.watch : Watch placeEntryMayEnd where read := occasions [removesFrom plmnsAtPlace, removesFrom lspPlmnsAtPlace]
 
+/-- The two lists of places hold the networks that rejected the phone with cause #78: a PLMN, or a PLMN/access technology combination, enters one only on an integrity protected reject with this cause, in the case of this list (`placeCase`). -/
+abbrev placeOnlyAfterReject : Rule (IdleDeed [addsTo plmnsAtPlace, addsTo lspPlmnsAtPlace]) where
+  sources := [⟨"23.122", "3.1"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.done = true
+  demands x := x.is (isRejected cause78) = true ∧ x.is integrityProtected = true ∧ placeCase x.known x.deed.name = true
+  respected := { deed := addsTo plmnsAtPlace, known := [isRejected cause78, integrityProtected, onSatelliteCell] }
+  broken := { deed := addsTo plmnsAtPlace, known := [isRejected cause78, onSatelliteCell] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def placeOnlyAfterReject.watch : Watch placeOnlyAfterReject where read := occasions [addsTo plmnsAtPlace, addsTo lspPlmnsAtPlace]
+
 def forbiddenListsSecondScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, integrityProtected), (.fact, onSatelliteCell), (.cause, isRejected cause78), (.deed, addsTo plmnsAtPlace)] ++
   story 6 "ue 2" [(.fact, isUe), (.fact, integrityProtected), (.fact, onSatelliteCell), (.cause, isRejected cause78), (.deed, starts placeTimer)] ++
@@ -151,7 +164,7 @@ def forbiddenListsSecondScenario : List Event :=
 
 def forbiddenListsSecondSubject : Subject where
   title := "23.122: PLMNs not allowed at the present location"
-  members := [⟨placeIsListed.watch⟩, ⟨placeEntryContent.watch⟩, ⟨placeEntryEnds.watch⟩, ⟨placeEntryMayEnd.watch⟩]
+  members := [⟨placeIsListed.watch⟩, ⟨placeEntryContent.watch⟩, ⟨placeEntryEnds.watch⟩, ⟨placeEntryMayEnd.watch⟩, ⟨placeOnlyAfterReject.watch⟩]
   scenario := forbiddenListsSecondScenario
   together := Or.inr (by decide +kernel)
 
@@ -176,7 +189,7 @@ abbrev forbiddenPlmnListed : Rule (IdleDeed [addsTo forbiddenPlmns, addsTo forbi
   broken_ok := by decide +kernel
 def forbiddenPlmnListed.watch : Watch forbiddenPlmnListed where read := occasions [addsTo forbiddenPlmns, addsTo forbiddenForGprs]
 
-/-- The HPLMN, if the EHPLMN list is not present or is empty, or an EHPLMN, if it is present, is stored neither in the "forbidden PLMNs" nor in the "forbidden PLMNs for GPRS service". -/
+/-- Neither the "forbidden PLMNs" nor the "forbidden PLMNs for GPRS service" contains the HPLMN when the EHPLMN list is not present or is empty, or an EHPLMN when the list is present. -/
 abbrev homeIsNeverForbidden : Rule (IdleDeed [addsTo forbiddenPlmns, addsTo forbiddenForGprs]) where
   sources := [⟨"23.122", "3.1"⟩]
   strength := .must
@@ -189,7 +202,7 @@ abbrev homeIsNeverForbidden : Rule (IdleDeed [addsTo forbiddenPlmns, addsTo forb
   broken_ok := by decide +kernel
 def homeIsNeverForbidden.watch : Watch homeIsNeverForbidden where read := occasions [addsTo forbiddenPlmns, addsTo forbiddenForGprs]
 
-/-- In manual or automatic mode, a VPLMN from which GPRS services not allowed in this PLMN or EPS services not allowed in this PLMN is received, in response to a GPRS attach, routing area update, EPS attach or tracking area update request or in a network initiated GPRS or EPS detach request, is added to the "forbidden PLMNs for GPRS service". -/
+/-- In manual or automatic mode, a VPLMN from which EPS services not allowed in this PLMN or GPRS services not allowed in this PLMN is received, in response to a GPRS attach, routing area update, EPS attach or tracking area update request or in a network initiated GPRS or EPS detach request, is added to the "forbidden PLMNs for GPRS service". -/
 abbrev gprsForbiddenListed : Rule (IdleDeed [addsTo forbiddenPlmns, addsTo forbiddenForGprs]) where
   sources := [⟨"23.122", "3.1"⟩]
   strength := .must
@@ -293,7 +306,7 @@ abbrev escapePlmn : Rule (IdleDeed [takesEscapeAsForbidden]) where
   broken_ok := by decide +kernel
 def escapePlmn.watch : Watch escapePlmn where read := occasions [takesEscapeAsForbidden]
 
-/-- A UE capable of S101 mode maintains a list "forbidden PLMNs for attach in S101 mode". -/
+/-- Each UE capable of S101 mode keeps a list "forbidden PLMNs for attach in S101 mode". -/
 abbrev s101ListKept : Rule (IdleDeed [maintains forbiddenInS101]) where
   sources := [⟨"23.122", "3.1"⟩]
   strength := .must

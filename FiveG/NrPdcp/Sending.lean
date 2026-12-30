@@ -54,6 +54,29 @@ abbrev carriesGivenSdu : Rule NumberedPdu where
   broken_ok := by decide +kernel
 def carriesGivenSdu.watch : Watch carriesGivenSdu where read := observe (atOnce Moment.numberedPdu)
 
+/-- The Data field of a Data PDU submitted, the MAC-I left out, and the SDU that it carries, when no header compression and no UDC is configured for its link: nothing may then change the SDU. Only when the SDU is known.
+From: 38.323 6.3.3 -/
+structure PlainData where
+  data : Octets
+  sdu : Octets
+deriving DecidableEq
+def Moment.plainData (b : Moment) : List PlainData := match b.data?, b.as_.sdu with
+  | some (l, p), some g => let c := b.before.config; if c.transforms l then [] else [⟨dataField (readHeader c c.sendBits p) (c.macLength (c.securityOf l)) p, g.sdu⟩]
+  | _, _ => []
+
+/-- Without header compression and UDC, the Data field is the SDU as upper layers gave it, octet for octet. -/
+abbrev plainDataIsSdu : Rule PlainData where
+  sources := [⟨"38.323", "6.3.3"⟩]
+  strength := .must
+  actors := ["transmitting PDCP entity"]
+  applies _ := True
+  demands x := x.data = x.sdu
+  respected := ⟨[1, 2], [1, 2]⟩
+  broken := ⟨[1, 3], [1, 2]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def plainDataIsSdu.watch : Watch plainDataIsSdu where read := observe (atOnce Moment.plainData)
+
 /-- An SDU received from upper layers is associated with the COUNT value TX_NEXT, which is then incremented by one; the SN of its PDU, compressed or not, is TX_NEXT modulo 2^length of the SN. So are the SDUs that a re-establishment considers as received from upper layers, for a UM DRB or an AM DRB that was suspended. -/
 abbrev newPduHasNextSn : Rule NumberedPdu where
   sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.2.3"⟩, ⟨"38.323", "7.1"⟩, ⟨"38.323", "6.3.5"⟩, ⟨"38.323", "4.4"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "5.7.4"⟩, ⟨"38.323", "5.12.4"⟩, ⟨"38.323", "5.14.4"⟩]
@@ -376,14 +399,17 @@ abbrev startsNoDiscardTimer : Rule DiscardTimerStart where
   broken_ok := by decide +kernel
 def startsNoDiscardTimer.watch : Watch startsNoDiscardTimer where read := observe (atOnce Moment.timerStarts)
 
-/-- Whether the discard timer of an SDU that the entity already has is started again.
-From: 38.323 5.1.2 -/
+/-- Whether the discard timer of an SDU that the entity already has is started again; or a discard timer is started for an SDU at another moment than the one when it comes from upper layers, which counts as `again`.
+From: 38.323 5.1.2, 38.323 7.3 -/
 structure TimerRestart where
   again : Bool
 deriving DecidableEq
-def Moment.timerRestarts (b : Moment) : List TimerRestart := b.notes.filterMap fun | .restartsTimerOf id x => (b.before.tx.find id).map fun _ => ⟨x⟩ | _ => none
+def Moment.timerRestarts (b : Moment) : List TimerRestart := b.notes.filterMap fun
+  | .restartsTimerOf id x => (b.before.tx.find id).map fun _ => ⟨x⟩
+  | .timerOf id (some _) => match b.act with | .sduFromAbove i _ _ => if i = id then none else some ⟨true⟩ | _ => some ⟨true⟩
+  | _ => none
 
-/-- A discard timer is started when the SDU comes from upper layers, and not again: SDUs submitted because of a re-establishment keep their discardTimer or discardTimerForLowImportance. -/
+/-- A discard timer is started when the SDU comes from upper layers, at no other moment, and not again: SDUs submitted because of a re-establishment keep their discardTimer or discardTimerForLowImportance. -/
 abbrev timerNotRestarted : Rule TimerRestart where
   sources := [⟨"38.323", "5.1.2"⟩, ⟨"38.323", "7.3"⟩]
   strength := .must
@@ -516,7 +542,7 @@ abbrev requestLeavesNothing : Rule LeftAfterRequest where
   broken_ok := by decide +kernel
 def requestLeavesNothing.watch : Watch requestLeavesNothing where read := observe (atOnce Moment.leftAfterRequest)
 
-/-- When an SDU is discarded and its PDCP Data PDU has already been submitted to lower layers, the discard is indicated to lower layers. -/
+/-- When an SDU is discarded after its PDCP Data PDU was submitted to lower layers, the discard is indicated to lower layers. -/
 abbrev indicatesDiscard : Rule DiscardIndicated where
   sources := [⟨"38.323", "5.3"⟩]
   strength := .must
@@ -895,6 +921,19 @@ abbrev allLinksDeactivated : Rule DuplicationChange where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def allLinksDeactivated.watch : Watch allLinksDeactivated where read := observe (atOnce Moment.duplicationChanges)
+
+/-- When the deactivation is indicated for RLC entities of a DRB whose duplication is already deactivated, the DRB stays deactivated: what activates it is an indication of activation, and nothing else. -/
+abbrev linksOffKeepsDrbOff : Rule DuplicationChange where
+  sources := [⟨"38.323", "5.11.1"⟩]
+  strength := .must
+  actors := ["transmitting PDCP entity"]
+  applies x := x.srb = false ∧ x.asked = none ∧ x.forLinks = some false ∧ x.before = false
+  demands x := x.after_ = false
+  respected := { forLinks := some false, links := [1], after_ := false, activeAfter := [] }
+  broken := { forLinks := some false, links := [1], after_ := true, activeAfter := [] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def linksOffKeepsDrbOff.watch : Watch linksOffKeepsDrbOff where read := observe (atOnce Moment.duplicationChanges)
 
 /-- Without such an indication, duplication for a DRB is neither activated nor deactivated. -/
 abbrev duplicationUnchanged : Rule DuplicationChange where

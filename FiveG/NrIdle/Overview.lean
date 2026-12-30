@@ -282,6 +282,19 @@ abbrev remoteUeMayUseItsRelay : Rule (IdleDeed [proceduresViaRelay, areaFromPare
   broken_ok := by decide +kernel
 def remoteUeMayUseItsRelay.watch : Watch remoteUeMayUseItsRelay where read := occasions [proceduresViaRelay, areaFromParentUe, skipsCellSelection]
 
+/-- Leaving out cell selection and reselection is a choice of an L2 U2N Remote UE only; another UE may leave them out only while MICO mode is activated, when it need not perform any idle mode task. Every other UE performs them. -/
+abbrev onlyRemoteUeSkipsCellSelection : Rule (IdleDeed [skipsCellSelection]) where
+  sources := [⟨"38.304", "4.1"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.done = true
+  demands x := x.is l2RemoteUe = true ∨ x.is Nas.micoMode = true
+  respected := { deed := skipsCellSelection, known := [l2RemoteUe] }
+  broken := { deed := skipsCellSelection, known := [rrcIdle] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def onlyRemoteUeSkipsCellSelection.watch : Watch onlyRemoteUeSkipsCellSelection where read := occasions [skipsCellSelection]
+
 /-- A UE in RRC_IDLE that fulfils the conditions of 23.287 5.7 to support them in limited service state may perform NR sidelink communication and discovery, and V2X sidelink communication. -/
 abbrev sidelinkInLimitedService : Rule (IdleDeed [nrSidelinkCommunication, nrSidelinkDiscovery, v2xSidelinkCommunication]) where
   sources := [⟨"38.304", "4.5"⟩]
@@ -499,7 +512,7 @@ def overviewSubject : Subject where
     ⟨registersInChosenCell.watch⟩, ⟨registersOutsideAreas.watch⟩, ⟨noRegistrationWithoutNeed.watch⟩, ⟨selectedBecomesRegistered.watch⟩,
     ⟨rnaUpdateWhenDue.watch⟩, ⟨rnaUpdateOnlyInactive.watch⟩, ⟨searchesHigherPriorityNetworks.watch⟩, ⟨nasMayAskForCags.watch⟩, ⟨cagSearchOutsideSnpnMode.watch⟩,
     ⟨nasMayGiveSlices.watch⟩, ⟨afterLossOfCoverage.watch⟩, ⟨automaticOrManual.watch⟩, ⟨reportsAreaInformation.watch⟩,
-    ⟨sidelinkInAndOutOfCoverage.watch⟩, ⟨relayDiscoveryAllowed.watch⟩, ⟨relayDiscoversInCoverage.watch⟩, ⟨remoteUeMayUseItsRelay.watch⟩, ⟨sidelinkInLimitedService.watch⟩,
+    ⟨sidelinkInAndOutOfCoverage.watch⟩, ⟨relayDiscoveryAllowed.watch⟩, ⟨relayDiscoversInCoverage.watch⟩, ⟨remoteUeMayUseItsRelay.watch⟩, ⟨onlyRemoteUeSkipsCellSelection.watch⟩, ⟨sidelinkInLimitedService.watch⟩,
     ⟨micoMayStopAs.watch⟩, ⟨micoKeeps.watch⟩, ⟨micoMaySkipTasks.watch⟩, ⟨micoMayActAtOnce.watch⟩,
     ⟨micoActsAtTheEnd.watch⟩, ⟨micoEndsAndTasksResume.watch⟩, ⟨noAccessControlForIabAndNcr.watch⟩, ⟨loadControlAllowed.watch⟩,
     ⟨restrictionsDoNotReselect.watch⟩, ⟨restrictionsForAccess.watch⟩, ⟨relayNeedNotControl.watch⟩, ⟨elsewhereSpecified.watch⟩]

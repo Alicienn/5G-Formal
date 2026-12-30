@@ -547,7 +547,7 @@ def mayGiveEdgeConfigurationCases : List StepCase :=
 
 /-- To a UE that indicated it, the SMF may give ECS configuration information; to one that indicated EDC, whether EDC may be used for applications that ask for it or must be used by all those of the PDU session. -/
 abbrev mayGiveEdgeConfiguration : Rule (Step givesSessionParameters) where
-  sources := [⟨"24.501", "6.2.17"⟩]
+  sources := [⟨"24.501", "6.2.17"⟩, ⟨"24.501", "6.3.2.2"⟩]
   strength := .may
   actors := ["SMF"]
   applies x := x.inCase mayGiveEdgeConfigurationCases
@@ -564,7 +564,7 @@ def noEdgeConfigurationOtherwiseCases : List StepCase :=
 
 /-- It gives neither to a UE that did not indicate it. -/
 abbrev noEdgeConfigurationOtherwise : Rule (Step givesSessionParameters) where
-  sources := [⟨"24.501", "6.2.17"⟩]
+  sources := [⟨"24.501", "6.2.17"⟩, ⟨"24.501", "6.3.2.2"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.inCase noEdgeConfigurationOtherwiseCases

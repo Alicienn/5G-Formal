@@ -40,7 +40,7 @@ def informationSubject : Subject where
     ⟨scpReselectsWhenAsked.watch⟩, ⟨scpAvoidsTheExcluded.watch⟩, ⟨scpCombinesTheCriteria.watch⟩, ⟨reselectionIsTheSameEverywhere.watch⟩, ⟨excludedInstanceIsIdentified.watch⟩,
     ⟨excludedTargetsAreNamed.watch⟩, ⟨excludedSetMayBeNamed.watch⟩, ⟨responseInfoIsTrueOrFalse.watch⟩, ⟨triedServersNeedARetransmission.watch⟩, ⟨triedServersMayBeNamed.watch⟩, ⟨reasonIsDefined.watch⟩,
     ⟨retransmissionIsSaid.watch⟩, ⟨redirectionIsSaid.watch⟩, ⟨causesFollowTheReason.watch⟩, ⟨previousNfMayBeNamed.watch⟩, ⟨idempotencyKeyMayBeAUuid.watch⟩, ⟨requestInfoMayBeUsed.watch⟩,
-    ⟨seppEvaluatesThePurpose.watch⟩]
+    ⟨seppEvaluatesThePurpose.watch⟩, ⟨seppEvaluatesAReceivedPurpose.watch⟩]
   scenario := informationScenario
   together := Or.inr (by decide +kernel)
 

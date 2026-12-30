@@ -75,7 +75,7 @@ Also: S-NSSAI, slice -/
 
 1. `python tools/find.py --clause <ts> <clause>`: what already exists.
 2. Write rules in a file under `FiveG/`. A rule is a `FiveG.Rule` ([FiveG/Rule.lean](FiveG/Rule.lean)): the clauses it comes from, whether the text obliges (`must`, for shall), recommends (`should`) or allows (`may`), who is concerned, when it applies, what it demands, one situation that respects it and one that breaks it, both proved. It may take several sentences or a whole table row. `tests/fixtures/Trial.lean` is an example.
-3. If traffic can show it, add `<rule>.watch`, which finds its situations in a capture. If nothing ever can, say why in `unobservable`.
+3. If traffic can show it, add `<rule>.watch`, which finds its situations in a capture. If nothing ever can, say why in `unobservable`. `python tools/build.py [module]` builds while sharing the memory of the computer with the other copies; `python tools/opposites.py <part of a path>` lists the rules that may demand the opposite of what they say.
 4. `python tools/verify.py` (`--dry` to try without writing) builds, checks the axioms, holds the rules against `captures/`, and writes `status/evidence.json`.
 5. `python tools/review.py packet 29.244 7.2.2.1` prints a prompt. Give it, word for word, to a new agent that did not write the rules. Then `python tools/review.py submit <id> --reader <name>`.
 6. `python tools/status.py update && python tools/dashboard.py`

@@ -1,4 +1,4 @@
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 import FiveG.Nas.AccessIdentities
 import FiveG.Nas.AccessCategories
 import FiveG.Nas.AccessChecking

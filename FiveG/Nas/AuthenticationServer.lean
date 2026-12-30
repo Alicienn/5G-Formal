@@ -68,7 +68,7 @@ def hasNoMskIndicationCases : List StepCase :=
    ([isUe, usesTtls, snpnMode, registeringForOnboarding], [], [mskIn defaultCredentials]),
    ([isUe, usesTtls, snpnMode], [registeredForOnboarding, registeringForOnboarding], [mskIn entryCredentials])]
 
-/-- When EAP-TTLS with two phases of authentication is used in an SNPN, no indication to use MSK for the derivation of KAUSF is in the default UE credentials for primary authentication, if the UE is registering or registered for onboarding services in SNPN, nor in the credentials of the selected entry of the "list of subscriber data", if it is not. -/
+/-- When EAP-TTLS with two phases of authentication is used in an SNPN, no indication to use MSK for the derivation of KAUSF is held: for a UE registering or registered for onboarding services in SNPN, in the default UE credentials for primary authentication; otherwise, in the credentials of the selected entry of the "list of subscriber data". -/
 abbrev hasNoMskIndication : Rule (Step declaresItself) where
   sources := [⟨"24.501", "5.4.1.2.3A.2"⟩]
   strength := .must

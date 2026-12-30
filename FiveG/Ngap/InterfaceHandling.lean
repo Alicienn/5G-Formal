@@ -193,7 +193,7 @@ abbrev amfStoresInterfaceIes : Rule Storing where
 def amfStoresInterfaceIes.watch : Watch amfStoresInterfaceIes where read := storingsOf coreStoreCases
 
 def coreUseCases : List UseCase :=
-  let located := "location of the UEs served by the NG-RAN node, as specified in TS 23.501"
+  let located := "location of the UEs that the NG-RAN node serves, as specified in TS 23.501"
   let ofTas (m : String) (when_ : List Circumstance) : List UseCase := [⟨m, ["Supported TA List", "RAT Information"], "TS 23.502", when_, none⟩, ⟨m, inTaItem, "the NG-RAN node supports the S-NSSAIs for the tracking area and the SNPN", .given ofNid :: when_, none⟩,
     ⟨m, ["Supported TA List", "Broadcast PLMN List", "TAI NSAG Support List"], "TS 23.501", .supported :: when_, none⟩]
   useAll [setupNg] ["NB-IoT Default Paging DRX"] "paging" [] ++ ofTas setupNg [.notAiotOnly] ++ ofTas ranUpdate [] ++ useAll [setupNg, ranUpdate] ["Additional ULI"] located [.supported] ++

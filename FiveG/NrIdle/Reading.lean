@@ -175,7 +175,7 @@ def Phone.afterDeed (p : Phone) (t : Nat) (a : Act) : Phone := match a.verb with
   | "reports to NAS the network" => { p with reported := unpack a.about :: p.reported }
   | "excludes from the candidates" => let e : Exclusion := unpack a.about; if e.whom == thisCell then p.exclude t e.cell e.seconds 0 else p.exclude t e.cell 0 e.seconds
   | "handles the barred cell" => let b : BarredHandling := unpack a.about; p.exclude t b.cell b.seconds b.others
-  | "performs" => if a == removesAllLimitations then { p with outCells := [], outFrequencies := [] } else p
+  | "performs" => if a == removesAllLimitations || a == removesBestCellLimitation || a == removesFrequencyLimitation then { p with outCells := [], outFrequencies := [] } else p
   | "deletes" => if a.name == dedicatedPriorities then { p with dedicated := [] } else p
   | _ => p
 def Phone.hear (p : Phone) (t : Nat) (s : Saying) (a : Act) : Phone := match s with
@@ -224,7 +224,7 @@ structure IdleDeed (deeds : List Act) where
 deriving DecidableEq
 def IdleDeed.is {l : List Act} (x : IdleDeed l) (a : Act) : Bool := x.known.contains a
 
-/-- Deeds that follow from others: a UE that camps on a barred cell selects it; one that reselects to a cell considers it as a candidate. -/
+/-- Deeds that follow from others: a UE that camps on a barred cell selects it; one that reselects to a cell considers it as a candidate, and `excludedForNow` is known if an exclusion of this cell or its frequency still runs. -/
 def implied (s : IdleStep) : List (Act × List Act) := if s.act.verb != "camps on the cell" || s.saying != .deed then [] else
   (match s.before.cell (unpack s.act.about) with
     | some c => let x := s.before.status c; if x.barred && !(x.exempt && s.act.value != "normally") then [(selectsBarredCell, [barredCellMet])] else []
@@ -232,7 +232,7 @@ def implied (s : IdleStep) : List (Act × List Act) := if s.act.verb != "camps o
   | some a, some c => if a.id == c.id then [] else
     let n := a.saysOfCell c.id
     let says (b : Bool) (f : Act) : List Act := if b then [f] else []
-    [(considersCandidate, says (n.lookup "excludeListed" == some 1) excludeListed ++ says ((a.saysOf c.frequency).lookup "allowListed" == some 1) allowListConfigured ++ says (n.lookup "allowListed" == some 1) allowListed)]
+    [(considersCandidate, says (n.lookup "excludeListed" == some 1) excludeListed ++ says ((a.saysOf c.frequency).lookup "allowListed" == some 1) allowListConfigured ++ says (n.lookup "allowListed" == some 1) allowListed ++ says (s.before.excludesNow s.time c) excludedForNow)]
   | _, _ => []
 def occasions (deeds : List Act) (es : List Event) : List (Nat × IdleDeed deeds) := observe (fun s =>
   (if s.saying == .deed || s.saying == .omission then let a := kind s.act; if deeds.contains a then [⟨a, s.saying == .deed, s.before.known⟩] else [] else [])

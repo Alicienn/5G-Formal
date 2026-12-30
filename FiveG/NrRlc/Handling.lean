@@ -200,7 +200,7 @@ def sidelinkInitial.watch : Watch sidelinkInitial where read := look (one Beat.f
 
 /-- For MCCH and MTCH, RX_Next_Highest starts with the SN of the first UMD PDU received that has one. -/
 abbrev broadcastInitialHighest : Rule FirstSnReceived where
-  sources := [⟨"38.322", "7.1"⟩]
+  sources := [⟨"38.322", "7.1"⟩, ⟨"38.322", "5.1.1"⟩, ⟨"38.322", "5.1.2"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := x.config.cast = .usual ∧ (x.config.channel = .mcch ∨ x.config.channel = .mtch) ∧ x.nextHighest ≠ none
@@ -213,7 +213,7 @@ def broadcastInitialHighest.watch : Watch broadcastInitialHighest where read := 
 
 /-- For MCCH and MTCH, the UE chooses the initial RX_Next_Reassembly, before RX_Next_Highest: with the lower edge of the reassembly window as modulus base, it is less. -/
 abbrev broadcastInitialReassembly : Rule FirstSnReceived where
-  sources := [⟨"38.322", "7.1"⟩]
+  sources := [⟨"38.322", "7.1"⟩, ⟨"38.322", "5.1.1"⟩, ⟨"38.322", "5.1.2"⟩]
   strength := .must
   actors := ["receiving UM RLC entity"]
   applies x := x.config.cast = .usual ∧ (x.config.channel = .mcch ∨ x.config.channel = .mtch) ∧ x.nextReassembly ≠ none ∧ x.nextHighest ≠ none

@@ -60,7 +60,7 @@ abbrev abnormalSnpns : Rule (Step (refused [])) where
   broken_ok := by decide +kernel
 def abnormalSnpns.watch : Watch abnormalSnpns where read := ueSteps (refused [])
 
-/-- No 5GMM cause IE, another 5GMM cause than those treated, or one considered as an abnormal case, with "re-registration not required": if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. -/
+/-- No 5GMM cause IE, another 5GMM cause than those treated, or one considered as an abnormal case, with "re-registration not required": unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. -/
 abbrev abnormalForgetsIds : Rule (Step (refused [])) where
   sources := [⟨"24.501", "5.5.2.3.4"⟩]
   strength := .must

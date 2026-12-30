@@ -120,7 +120,7 @@ abbrev cagIsAuthorized : Rule CagValidity where
   broken_ok := by decide +kernel
 def cagIsAuthorized.watch : Watch cagIsAuthorized where read := carried "takes the CAG-ID of the allowed list as authorized"
 
-/-- The phone considers a cell to be part of a shared network when multiple PLMN identities are received; for E-UTRA connected to 5GCN and for NR, when multiple PLMN identities, multiple SNPN identities, or one or more of each are received. -/
+/-- When multiple PLMN identities are received, the phone considers a cell to be part of a shared network; for E-UTRA connected to 5GCN and for NR, when multiple PLMN identities, multiple SNPN identities, or one or more of each are received. -/
 abbrev sharedCells : Rule SharedCell where
   sources := [⟨"23.122", "1.2"⟩]
   strength := .must
@@ -136,7 +136,7 @@ def sharedCells.watch : Watch sharedCells where read := carried "takes the cell 
 /-- The lists that make an SNPN not allowable, by the use for which it is a candidate. -/
 def forbiddenSnpnLists : List (String × List String) := [("ordinary", [permanentSnpns, temporarySnpns]), ("localized", [permanentLocalized, temporaryLocalized]), ("onboarding", [permanentOnboarding, temporaryOnboarding])]
 
-/-- An SNPN is allowable if it is in neither the list of permanently nor the list of temporarily forbidden SNPNs: those for access for localized services in SNPN if it is a candidate selected for these; those for onboarding services in SNPN, for these services; the ordinary ones otherwise. The first four are those associated with the selected entry of the "list of subscriber data" or the selected PLMN subscription; for the ordinary ones, if the phone supports access using credentials from a credentials holder, equivalent SNPNs or both. -/
+/-- An SNPN is allowable if it is in neither the list of permanently nor the list of temporarily forbidden SNPNs: those for access for localized services in SNPN if it is a candidate selected for these; those for onboarding services in SNPN, for these services; the ordinary ones otherwise. The first four are those associated with the selected PLMN subscription or the selected entry of the "list of subscriber data"; for the ordinary ones, if the phone supports access using credentials from a credentials holder, equivalent SNPNs or both. -/
 abbrev allowableSnpns : Rule SnpnStanding where
   sources := [⟨"23.122", "1.2"⟩]
   strength := .must

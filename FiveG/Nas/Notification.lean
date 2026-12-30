@@ -6,7 +6,7 @@ open FiveG.NrRlc (Octets)
 
 /-! ## The network notifies -/
 
-/-- If user data or 5GSM signalling associated with non-3GPP access is pending for a UE in 5GMM-IDLE mode over non-3GPP access and in 5GMM-CONNECTED mode over 3GPP access, the network sends the NOTIFICATION message over 3GPP access. Left out: a UE whose PDU sessions over 3GPP access are all associated with control plane only indication. -/
+/-- If user data or 5GSM signalling associated with non-3GPP access is pending for a UE that is in 5GMM-IDLE mode there and in 5GMM-CONNECTED mode over 3GPP access, the network sends the NOTIFICATION message over 3GPP access. Left out: a UE whose PDU sessions over 3GPP access are all associated with control plane only indication. -/
 abbrev notifiesOver3gpp : Rule (Step toReach) where
   sources := [⟨"24.501", "5.6.3.2"⟩, ⟨"24.501", "5.6.3.1"⟩]
   strength := .must
@@ -19,7 +19,7 @@ abbrev notifiesOver3gpp : Rule (Step toReach) where
   broken_ok := by decide +kernel
 def notifiesOver3gpp.watch : Watch notifiesOver3gpp where read := fun es => onlyAbout [(comesToSend notificationName).over .gpp] (networkSteps toReach .whole es)
 
-/-- If user data or signalling associated with 3GPP access is pending for a UE in 5GMM-CONNECTED mode over non-3GPP access and in 5GMM-IDLE mode over 3GPP access, with suspend indication or not, that is not in MICO mode or whose unavailability period is not activated, the network sends the NOTIFICATION message over non-3GPP access. Left out: what the paging restriction of the UE covers, and voice service when the MUSIM UE and the network support the paging indication for voice services. -/
+/-- If user data or signalling associated with 3GPP access is pending for a UE that is there in 5GMM-IDLE mode, with suspend indication or not, and in 5GMM-CONNECTED mode over non-3GPP access, that is not in MICO mode or whose unavailability period is not activated, the network sends the NOTIFICATION message over non-3GPP access. Left out: what the paging restriction of the UE covers, and voice service when the MUSIM UE and the network support the paging indication for voice services. -/
 abbrev notifiesOverNon3gpp : Rule (Step toReach) where
   sources := [⟨"24.501", "5.6.3.2"⟩, ⟨"24.501", "5.6.3.1"⟩]
   strength := .must
@@ -231,7 +231,7 @@ def smfIsTold : List StepCase :=
    ([cameBy 0x41, noUserPlaneNeeded], [], [performs notAcceptedNotice]),
    ([cameBy 0x66], [], [performs unreachableNotice])]
 
-/-- If no user-plane resources of PDU sessions need to be re-established after a SERVICE REQUEST, CONTROL PLANE SERVICE REQUEST or REGISTRATION REQUEST, the AMF should notify the SMF that the UE was reachable but did not accept to re-establish them. After a NOTIFICATION RESPONSE, it should notify the SMF that the UE is unreachable. -/
+/-- If no user-plane resources of PDU sessions need to be re-established after a SERVICE REQUEST, CONTROL PLANE SERVICE REQUEST or REGISTRATION REQUEST, the AMF should notify the SMF that, although reachable, the UE did not accept to re-establish them. After a NOTIFICATION RESPONSE, it should notify the SMF that the UE is unreachable. -/
 abbrev shouldTellSmf : Rule (Step answersNotice) where
   sources := [⟨"24.501", "5.6.3.3"⟩]
   strength := .should

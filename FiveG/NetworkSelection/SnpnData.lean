@@ -270,7 +270,7 @@ abbrev oneListPerSubscription : Rule (IdleDeed (listsPerSubscription.flatMap fun
   broken_ok := by decide +kernel
 def oneListPerSubscription.watch : Watch oneListPerSubscription where read := occasions (listsPerSubscription.flatMap fun r => [maintainsOnePer perEntry r.1, maintainsOnePer perPlmnSubscription r.1])
 
-/-- If it supports one or both of the former, the phone should maintain one list of the SNPNs where N1 mode was disabled because IMS voice was not available and the usage setting was "voice centric" per entry of the "list of subscriber data" or per the PLMN subscription. -/
+/-- If it supports one or both of the former, the phone should maintain, per entry of the "list of subscriber data" or per the PLMN subscription, one list of the SNPNs where N1 mode was disabled because IMS voice was not available and the usage setting was "voice centric". -/
 abbrev oneVoiceListPerSubscription : Rule (IdleDeed [maintainsOnePer perEntry noVoiceSnpns, maintainsOnePer perPlmnSubscription noVoiceSnpns]) where
   sources := [⟨"23.122", "4.9.3.0"⟩]
   strength := .should
@@ -296,7 +296,7 @@ abbrev oneAreaListPerSnpn : Rule (IdleDeed (taLists5gs.map (maintainsOnePer perS
   broken_ok := by decide +kernel
 def oneAreaListPerSnpn.watch : Watch oneAreaListPerSnpn where read := occasions (taLists5gs.map (maintainsOnePer perSnpn))
 
-/-- The phone uses the lists of 5GS forbidden tracking areas associated with the selected SNPN. If it supports access to an SNPN using credentials from a credentials holder, or equivalent SNPNs, it uses these, those of forbidden SNPNs and that of the SNPNs without voice in N1 mode that are associated with the selected entry of the "list of subscriber data" or the selected PLMN subscription; if it supports access to an SNPN providing access for localized services, also the two lists of forbidden SNPNs for these. -/
+/-- The phone uses the lists of 5GS forbidden tracking areas associated with the selected SNPN. If it supports access to an SNPN using credentials from a credentials holder, or equivalent SNPNs, it uses these, those of forbidden SNPNs and that of the SNPNs without voice in N1 mode that are associated with the selected PLMN subscription or the selected entry of the "list of subscriber data"; if it supports access to an SNPN providing access for localized services, also the two lists of forbidden SNPNs for these. -/
 abbrev listOfSelectionUsed : Rule (IdleDeed ((taLists5gs ++ [temporarySnpns, permanentSnpns, temporaryLocalized, permanentLocalized, noVoiceSnpns]).map usesListOfSelected)) where
   sources := [⟨"23.122", "3.2"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must

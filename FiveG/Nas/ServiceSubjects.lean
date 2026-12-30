@@ -1,4 +1,4 @@
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 import FiveG.Nas.ServiceInitiation
 import FiveG.Nas.ServiceRequestContent
 import FiveG.Nas.ControlPlaneRequest

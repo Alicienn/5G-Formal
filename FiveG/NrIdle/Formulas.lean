@@ -8,7 +8,7 @@ open FiveG.Nas (Act snpnMode iabNode)
 /-! ## The cell selection criterion S (5.2.3.2) -/
 
 /-- All that enters Srxlev and Squal for one cell. Levels in hundredths of a dB or dBm. `qQualMin`: `none` when it is absent, which 38.331 reads as minus infinity. `supportsSul`: the UE supports the SUL frequency for this cell. The parameters with `Sul` are those for SUL.
-`periodicSearch`: the cell is evaluated as a result of a periodic search for a higher priority PLMN while camped normally in a VPLMN.
+`periodicSearch`: while camped normally in a VPLMN, the cell is evaluated as a result of a periodic search for a higher priority PLMN.
 From: 38.304 5.2.3.2 -/
 structure SelectionLevels where
   rsrp : Int

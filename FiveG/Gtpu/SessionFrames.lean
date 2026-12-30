@@ -592,14 +592,13 @@ abbrev duplicatesEliminated : Rule DuplicatePacket where
   broken_ok := by decide +kernel
 def duplicatesEliminated.watch : Watch duplicatesEliminated where read := observe duplicatePackets
 
-/-- What a NG-RAN node uses to determine the PDCP COUNT of a packet of an MBS QoS flow. `received`: the DL MBS QFI Sequence Number that came with the packet. `usedForCount`: the one from which it starts, before what 38.300 makes of it: the COUNT itself is not told.
+/-- Whether a NG-RAN node uses the DL MBS QFI Sequence Number that came with a packet of an MBS QoS flow to determine its PDCP COUNT over the radio. How the COUNT follows from it is for 38.300, and is not judged.
 From: 38.415 5.4.1.1 -/
 structure MbsNumberUse where
-  received : Nat
-  usedForCount : Nat
+  used : Bool
 deriving DecidableEq
 def mbsNumbersUsed (s : GtpuStep) : List MbsNumberUse := match s.act, s.brought with
-  | .countsFrom n, some m => if s.start.config.kind.isNgRan then ((m.message.sessionFrame.bind (·.field .dlMbsQfiSequenceNumber)).map (⟨·, n⟩)).toList else []
+  | .uses .mbsSequence b, some m => if s.start.config.kind.isNgRan && (m.message.sessionFrame.bind (·.field .dlMbsQfiSequenceNumber)).isSome then [⟨b⟩] else []
   | _, _ => []
 
 /-- The NG-RAN uses the DL MBS QFI Sequence Number received to determine the PDCP COUNT of the packet over the radio. -/
@@ -608,9 +607,9 @@ abbrev usesMbsNumber : Rule MbsNumberUse where
   strength := .must
   actors := ["GTP-U entity", "NG-RAN node"]
   applies _ := True
-  demands x := x.usedForCount = x.received
-  respected := ⟨8, 8⟩
-  broken := ⟨8, 9⟩
+  demands x := x.used = true
+  respected := ⟨true⟩
+  broken := ⟨false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def usesMbsNumber.watch : Watch usesMbsNumber where read := observe mbsNumbersUsed

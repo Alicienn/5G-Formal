@@ -136,6 +136,21 @@ abbrev optionsOfTheLists : Rule (IdleDeed [supportsDisabling eutraName, supports
   broken_ok := by decide +kernel
 def optionsOfTheLists.watch : Watch optionsOfTheLists where read := occasions [supportsDisabling eutraName, supportsDisabling satelliteNgranName, supportsDisabling satelliteEutranName, maintains nbIotNotAllowed]
 
+/-- The entries into the lists of PLMNs, or of SNPNs, without a capability. -/
+def capabilityEntries : List Act := capabilityLists.map (addsTo ·.list)
+/-- Each of these lists is the list of the networks where the phone disabled a capability for one reason, in one condition, or for TD where it re-enabled the E-UTRA capability that it had disabled: a network enters it only when this has just happened. Starting the timer of a list has no such bound in the text. -/
+abbrev capabilityEntryHasItsReason : Rule (IdleDeed capabilityEntries) where
+  sources := [⟨"23.122", "3.1"⟩, ⟨"23.122", "4.9.3.0"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.done = true
+  demands x := capabilityLists.any (fun r => x.deed == addsTo r.list && x.known.contains r.disabled && r.condition.all x.known.contains) = true
+  respected := { deed := addsTo eutranNotAllowed, known := [eutraDisabledNotAllowed, disablingEutra] }
+  broken := { deed := addsTo n1NotAllowed, known := [eutraDisabledNotAllowed, disablingEutra] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def capabilityEntryHasItsReason.watch : Watch capabilityEntryHasItsReason where read := occasions capabilityEntries
+
 def capabilityListsScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, disablingEutra), (.cause, eutraDisabledNotAllowed), (.deed, addsTo eutranNotAllowed)] ++
   story 5 "ue 2" [(.fact, isUe), (.cause, n1DisabledAfterCause27), (.deed, addsTo n1NotAllowed)] ++
@@ -149,7 +164,7 @@ def capabilityListsScenario : List Event :=
 def capabilityListsSubject : Subject where
   title := "23.122: lists of PLMNs without a capability"
   members := [⟨capabilityListed.watch⟩, ⟨capabilityShouldBeListed.watch⟩, ⟨nbIotMayBeListed.watch⟩, ⟨timerNotRestarted.watch⟩,
-    ⟨timerShouldNotBeRestarted.watch⟩, ⟨listsKept.watch⟩, ⟨listsShouldBeKept.watch⟩, ⟨optionsOfTheLists.watch⟩]
+    ⟨timerShouldNotBeRestarted.watch⟩, ⟨listsKept.watch⟩, ⟨listsShouldBeKept.watch⟩, ⟨optionsOfTheLists.watch⟩, ⟨capabilityEntryHasItsReason.watch⟩]
   scenario := capabilityListsScenario
   together := Or.inr (by decide +kernel)
 

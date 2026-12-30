@@ -3,7 +3,7 @@ import FiveG.Nas.Reading
 /-! The service request that the network rejects (24.501 5.6.1.5, 8.2.18) and the abnormal cases in the network (24.501 5.6.1.8). -/
 namespace FiveG.Nas
 
-/-- If the service request cannot be accepted, if it determines to apply the access technology utilization control to a UE that supports it and has a secure exchange of NAS messages, or if the AMF decides not to forward the uplink data of CONTROL PLANE SERVICE REQUEST and to activate the congestion control for transport of user data via the control plane, the network returns SERVICE REJECT. -/
+/-- The network returns SERVICE REJECT if the service request cannot be accepted, if it determines to apply the access technology utilization control to a UE that supports it and has a secure exchange of NAS messages, or if the AMF decides not to forward the uplink data of CONTROL PLANE SERVICE REQUEST and to activate the congestion control for transport of user data via the control plane. -/
 abbrev networkRejects : Rule (Step getsServiceRequest) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -120,7 +120,7 @@ abbrev localizedNoT3346 : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def localizedNoT3346.watch : Watch localizedNoT3346 where read := fun es => onlyAbout [includes 0x5f] (networkSteps answersService .whole es)
 
-/-- When the network rejects the service request of a UE supporting CAG due to CAG restrictions, it should include the "CAG information list" in the CAG information list IE or the Extended CAG information list IE. -/
+/-- When the network rejects the service request of a UE supporting CAG due to CAG restrictions, it should include the "CAG information list" in the Extended CAG information list IE or the CAG information list IE. -/
 abbrev shouldGiveCagList : Rule (Step answersService) where
   sources := [⟨"24.501", "5.6.1.5"⟩]
   strength := .should
@@ -146,7 +146,7 @@ abbrev noExtendedCagList : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def noExtendedCagList.watch : Watch noExtendedCagList where read := fun es => onlyAbout [includes 0x71] (networkSteps answersService .whole es)
 
-/-- The CAG information list IE and, if the UE supports extended CAG information list, the Extended CAG information list IE may be included to assign a new "CAG information list" to the UE or delete it at the UE side. -/
+/-- To assign a new "CAG information list" to the UE or delete it at the UE side, the CAG information list IE and, if the UE supports extended CAG information list, the Extended CAG information list IE may be included. -/
 abbrev mayGiveCagListToo : Rule (Step answersService) where
   sources := [⟨"24.501", "8.2.18.6"⟩, ⟨"24.501", "8.2.18.8"⟩]
   strength := .may
@@ -159,7 +159,7 @@ abbrev mayGiveCagListToo : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def mayGiveCagListToo.watch : Watch mayGiveCagListToo where read := fun es => onlyAbout [includes 0x75, includes 0x71] (networkSteps answersService .whole es)
 
-/-- If the service request from a UE not supporting CAG is rejected due to CAG restrictions, the 5GMM cause is another one than #76. -/
+/-- When the service request of a UE not supporting CAG is rejected due to CAG restrictions, the 5GMM cause is another one than #76. -/
 abbrev no76ToOthers : Rule (Step answersService) where
   sources := [⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.6.1.8"⟩]
   strength := .must
@@ -393,7 +393,7 @@ abbrev mayReturnData : Rule (Step getsServiceRequest) where
   broken_ok := by decide +kernel
 def mayReturnData.watch : Watch mayReturnData where read := fun es => onlyAbout [returnsData] (networkSteps getsServiceRequest .whole es)
 
-/-- The AMF may discard the Payload container IE of CONTROL PLANE SERVICE REQUEST: for SMS, if it has no SMSF address for the UE or cannot forward to it; for a location services message, if the Additional information IE is included and it cannot forward to the LMF, or if the content is related to PRU and the UE has no valid PRU subscription information; for both, if the UE registered via a satellite NG-RAN cell that is not allowed to operate at the present UE location, or if T3447 is running, the UE supports service gap control and is not configured for high priority access, and paging did not trigger the connection. -/
+/-- The AMF may discard the Payload container IE of CONTROL PLANE SERVICE REQUEST: for SMS, if it has no SMSF address for the UE or cannot forward to it; for a location services message, if the Additional information IE is included and it cannot forward to the LMF, or if the content is related to PRU and the UE has no valid PRU subscription information; for both, if the UE registered via a satellite NG-RAN cell not allowed to operate at the present UE location, or if T3447 is running, the UE supports service gap control and is not configured for high priority access, and paging did not trigger the connection. -/
 abbrev mayDiscardData : Rule (Step getsServiceRequest) where
   sources := [⟨"24.501", "5.6.1.8"⟩]
   strength := .may
@@ -406,7 +406,7 @@ abbrev mayDiscardData : Rule (Step getsServiceRequest) where
   broken_ok := by decide +kernel
 def mayDiscardData.watch : Watch mayDiscardData where read := fun es => onlyAbout [discardsData] (networkSteps getsServiceRequest .whole es)
 
-/-- If CONTROL PLANE SERVICE REQUEST is received with CIoT user data for a PDU session that is inactive in the network, the AMF discards the data and sends SERVICE ACCEPT. -/
+/-- When the AMF receives CONTROL PLANE SERVICE REQUEST with CIoT user data for a PDU session that is inactive in the network, it discards the data and sends SERVICE ACCEPT. -/
 abbrev inactiveSessionData : Rule (Step getsServiceRequest) where
   sources := [⟨"24.501", "5.6.1.8"⟩]
   strength := .must

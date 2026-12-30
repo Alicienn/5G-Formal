@@ -107,7 +107,7 @@ def completionReleases : List StepCase :=
    ([byCompletion, cagIdsRemoved], [hasEmergency], [performs connectionRelease]),
    ([byCompletion, cagOnlyNow], [hasEmergency], [performs connectionRelease])]
 
-/-- After the completion, the AMF initiates the release of the N1 NAS signalling connection of a UE without an emergency PDU session if the message indicated "registration requested" and had an allowed NSSAI, a configured NSSAI, "Network slicing subscription changed" or no other parameter; or if the update removed authorized CAG-IDs for the serving or an equivalent PLMN, or newly set the "indication that the UE is only allowed to access 5GS via CAG cells" for one of them. -/
+/-- After the completion, the AMF initiates the release of the N1 NAS signalling connection of a UE without an emergency PDU session if the message indicated "registration requested" and had an allowed NSSAI, a configured NSSAI, "Network slicing subscription changed" or no other parameter; or if, for the serving or an equivalent PLMN, the update removed authorized CAG-IDs or newly set the "indication that the UE is only allowed to access 5GS via CAG cells". -/
 abbrev releasesAfterUpdate : Rule (Step configurationTaken) where
   sources := [⟨"24.501", "5.4.4.4"⟩, ⟨"24.501", "5.4.4.2"⟩]
   strength := .must

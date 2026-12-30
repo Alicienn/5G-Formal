@@ -486,7 +486,7 @@ def meanings3 : List (String × List Meaning) := [
     whole "it is for an intra 5GC NG-based handover",
     given "UL COUNT Value" "it is the PDCP-SN and HFN of the first missing UL PDCP SDU, with the PDCP-SN length of the alternative that it is in",
     given "Receive Status of UL PDCP SDUs" "its bit N tells whether an UL PDCP SDU has arrived well (1) or not (0): the one at First Missing SDU Number + N, modulo the largest PDCP-SN plus 1",
-    given "DL COUNT Value" "it is the PDCP-SN and HFN that the target NG-RAN node should assign for the next DL PDCP SDU without an SN, with the PDCP-SN length of the alternative that it is in",
+    given "DL COUNT Value" "for the next DL PDCP SDU without an SN, the target NG-RAN node should assign this PDCP-SN and HFN, with the PDCP-SN length of the alternative that it is in",
     given "Old Associated QoS Flow List - UL End Marker Expected" "the source NG-RAN node has initiated the re-mapping of the QoS flows in it and has not yet received their SDAP end markers, as TS 38.300 describes"]),
   ("COUNT Value for PDCP SN Length 12", all [
     whole "the length of the PDCP-SN is 12 bits"]),
@@ -842,7 +842,7 @@ def meanings6 : List (String × List Meaning) := [
     yesNo "5G ProSe Layer-2 UE-to-UE Relay" "authorized" "not authorized" "the UE is authorized for 5G ProSe Layer-2 UE-to-UE Relay UE",
     yesNo "5G ProSe Layer-2 UE-to-UE Remote" "authorized" "not authorized" "the UE is authorized for 5G ProSe Layer-2 UE-to-UE Remote UE",
     yesNo "5G ProSe Layer-2 Multi-Hop UE-to-Network Relay" "authorized" "not authorized" "the UE is authorized for 5G ProSe Layer-2 Multi-Hop UE-to-Network Relay",
-    yesNo "5G ProSe Layer-2 Multi-Hop Intermediate UE-to-Network Relay" "authorized" "not authorized" "the UE is authorized for 5G ProSe Layer-2 Multi-Hop Intermediate UE-to-Network Relay",
+    yesNo "5G ProSe Layer-2 Multi-Hop Intermediate UE-to-Network Relay" "authorized" "not authorized" "the UE has authorization for 5G ProSe Layer-2 Multi-Hop Intermediate UE-to-Network Relay",
     yesNo "5G ProSe Layer-2 Multi-Hop Remote" "authorized" "not authorized" "the UE is authorized for 5G ProSe Layer-2 Multi-Hop Remote",
     yesNo "5G ProSe Layer-3 Multi-Hop UE-to-Network Relay" "authorized" "not authorized" "the UE is authorized for 5G ProSe Layer-3 Multi-Hop UE-to-Network Relay"]),
   ("5G ProSe PC5 QoS Parameters", all [

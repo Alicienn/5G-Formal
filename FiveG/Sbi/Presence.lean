@@ -402,15 +402,19 @@ abbrev serverHasTheFormat : Rule SbiSent where
   broken_ok := by decide +kernel
 def serverHasTheFormat.watch : Watch serverHasTheFormat where read := inMessages fun x => [x]
 
-/-- When the Server header of an NF gives an NF type, before a hyphen, this type is one of the enumeration NFType, in any case. The format itself is only advice: `serverHasTheFormat`. -/
+/-- The NF type that a Server value names when it follows the advised form of an NF: some text, a hyphen, then the NF instance ID of the sender. `none` when the value has another form, or the sender has no instance ID. -/
+def serverTypePart (v id : String) : Option String :=
+  if id != "" && v.endsWith ("-" ++ id) then some (String.ofList (v.toList.take (v.toList.length - id.toList.length - 1))) else none
+
+/-- When the Server header of an NF follows the advised form, type, hyphen and NF instance ID, the type is one of the enumeration NFType, in any case. A value of another form names no type and is not judged here; the form itself is only advice: `serverHasTheFormat`. -/
 abbrev serverNamesAKnownType : Rule SbiSent where
   sources := [⟨"29.500", "5.2.2.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.isRequest = false ∧ x.originates = true ∧ x.sender.kind = .nf ∧ ∃ v ∈ x.header "server", '-' ∈ v.toList
-  demands x := ∃ v ∈ x.header "server", isNfType (beforeHyphen v) = true
+  applies x := x.isRequest = false ∧ x.originates = true ∧ x.sender.kind = .nf ∧ ∃ v ∈ x.header "server", (serverTypePart v x.sender.instanceId).isSome = true
+  demands x := ∃ v ∈ x.header "server", (serverTypePart v x.sender.instanceId).any isNfType = true
   respected := full401
-  broken := { sender := aUdm, request := aGet, response := some (aResponse 404 [("server", "nginx-1")]) }
+  broken := { sender := aUdm, request := aGet, response := some (aResponse 404 [("server", "nginx-" ++ instanceB)]) }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def serverNamesAKnownType.watch : Watch serverNamesAKnownType where read := inMessages fun x => [x]

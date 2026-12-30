@@ -131,7 +131,7 @@ abbrev resourcesTellTheFeatures : Rule (Decided .hasFeaturesAttribute) where
   broken_ok := by decide +kernel
 def resourcesTellTheFeatures.watch : Watch resourcesTellTheFeatures where read := decided .hasFeaturesAttribute
 
-/-- In an API without resources, if feature negotiation is desired, the request and response bodies of a suitable custom operation or notification have an attribute of the SupportedFeatures type. -/
+/-- In an API without resources, the request and response bodies of a suitable custom operation or notification have an attribute of the SupportedFeatures type if feature negotiation is desired. -/
 abbrev operationsTellTheFeatures : Rule (Decided .hasFeaturesInRequestAndResponse) where
   sources := [⟨"29.500", "6.6.2"⟩]
   strength := .must

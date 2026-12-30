@@ -177,7 +177,7 @@ def noIabListLocalizedWithGins.watch : Watch noIabListLocalizedWithGins where re
 
 /-! ## #74 (Temporarily not authorized for this SNPN) -/
 
-/-- #74 (Temporarily not authorized for this SNPN): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list, ngKSI and the list of equivalent SNPNs, if available, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. -/
+/-- #74 (Temporarily not authorized for this SNPN): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes the list of equivalent SNPNs, if available, any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. -/
 abbrev snpnForNowStatus : Rule (Step (refused [74])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -296,7 +296,7 @@ def snpnForNowSelectionAny.watch : Watch snpnForNowSelectionAny where read := fu
 
 /-! ## #75 (Permanently not authorized for this SNPN) -/
 
-/-- #75 (Permanently not authorized for this SNPN): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes any 5G-GUTI, last visited registered TAI, TAI list, ngKSI and the list of equivalent SNPNs, if available, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. -/
+/-- #75 (Permanently not authorized for this SNPN): the UE sets the 5GS update status to 5U3 ROAMING NOT ALLOWED and stores it, deletes the list of equivalent SNPNs, if available, any 5G-GUTI, last visited registered TAI, TAI list and ngKSI, and resets the registration attempt counter. The same after a SERVICE REJECT, but for the registration attempt counter. -/
 abbrev snpnForGoodStatus : Rule (Step (refused [75])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must

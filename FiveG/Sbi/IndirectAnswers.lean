@@ -411,7 +411,7 @@ def tokenMayBeReturned.watch : Watch tokenMayBeReturned where read := about "acc
 
 /-! ## Decisions -/
 
-/-- A client that receives an error response is able to tell whether the request failed at its next hop SCP or SEPP, or at the HTTP server. -/
+/-- A client that receives an error response is able to tell where the request failed: at its next hop SCP or SEPP, or at the HTTP server. -/
 abbrev clientCanTellWhereItFailed : Rule (Decided .tellsWhichHopFailed) where
   sources := [⟨"29.500", "6.10.8.1"⟩]
   strength := .should
@@ -489,7 +489,7 @@ abbrev retransmissionInfoMayDecide : Rule (Decided .decidesRetryByResponseInfo) 
   broken_ok := by decide +kernel
 def retransmissionInfoMayDecide.watch : Watch retransmissionInfoMayDecide where read := decided .decidesRetryByResponseInfo
 
-/-- A Server header set to the next hop SCP or SEPP, or to the HTTP server, tells the client that this entity is the originator of the error. -/
+/-- Set to the next hop SCP or SEPP, or to the HTTP server, a Server header tells the client that this entity is the originator of the error. -/
 abbrev serverHeaderNamesTheOrigin : Rule (Decided .takesServerHeaderForOrigin) where
   sources := [⟨"29.500", "6.10.8.2"⟩]
   strength := .must

@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.Services
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of small data rate control, serving PLMN rate control, Reliable Data Service, header compression for control plane CIoT, edge computing, redundant PDU sessions, maximum group data rate and UL PDU set based handling (24.501 6.2.13 to 6.2.20). -/
 namespace FiveG.Nas

@@ -98,7 +98,7 @@ abbrev cagListProvision : Rule (IdleDeed [givesCagToPhone, preconfiguresCag, pre
   broken_ok := by decide +kernel
 def cagListProvision.watch : Watch cagListProvision where read := occasions [givesCagToPhone, preconfiguresCag, preconfiguresCagRange]
 
-/-- The "CAG information list" provisioned by the network is stored in the non-volatile memory of the ME. -/
+/-- The ME stores the "CAG information list" provisioned by the network in its non-volatile memory. -/
 abbrev cagListStored : Rule (IdleDeed [storesCagInNonVolatile]) where
   sources := [⟨"23.122", "3.8"⟩]
   strength := .must

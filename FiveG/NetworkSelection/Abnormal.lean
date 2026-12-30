@@ -12,7 +12,7 @@ def withoutSelectedPlmn (known : List Act) : Bool := (!known.contains snpnMode &
 def withServingNetwork (known : List Act) : Bool := known.contains emergencyInitialRegistration || (!known.contains snpnMode && (known.contains emergencyAttach || known.contains rlosAttach))
 def limitedRegistration (known : List Act) : Bool := withServingNetwork known || (known.contains snpnMode && known.contains registeringForOnboarding && known.contains hasDefaultCredentials)
 
-/-- Without a SIM, after an authentication failure, or after the answers IMSI unknown in HLR, illegal ME or illegal MS, there is no selected PLMN: no further registration on any PLMN is attempted until the phone is switched off and on again or a SIM is inserted, except GPRS attach or EPS attach for emergency bearer services, an initial registration for emergency services, or EPS attach for access to RLOS. In the state "No SIM" of 4.9.4, there is no selected SNPN: no further registration on any SNPN is attempted until the phone is switched off and on again, the entry of the "list of subscriber data" is updated or the USIM is inserted, except an initial registration for emergency services and, for a phone configured with default UE credentials for primary authentication, the registration for onboarding services in SNPN. -/
+/-- Without a SIM, after an authentication failure, or after the answers IMSI unknown in HLR, illegal ME or illegal MS, there is no selected PLMN: no further registration on any PLMN is attempted until the phone is switched off and on again or a SIM is inserted, except an initial registration for emergency services, GPRS attach or EPS attach for emergency bearer services, or EPS attach for access to RLOS. In the state "No SIM" of 4.9.4, there is no selected SNPN: no further registration on any SNPN is attempted until the phone is switched off and on again, the entry of the "list of subscriber data" is updated or the USIM is inserted, except an initial registration for emergency services and, for a phone configured with default UE credentials for primary authentication, the registration for onboarding services in SNPN. -/
 abbrev noFurtherRegistration : Rule (IdleDeed [registrationAttempt]) where
   sources := [⟨"23.122", "4.4.4.1"⟩, ⟨"23.122", "4.9.4"⟩]
   strength := .must
@@ -51,7 +51,7 @@ abbrev servingPlmnIsSelected : Rule (IdleDeed [takesServingAsSelected]) where
   broken_ok := by decide +kernel
 def servingPlmnIsSelected.watch : Watch servingPlmnIsSelected where read := occasions [takesServingAsSelected]
 
-/-- A multi mode phone that also supports 3GPP2 access technology may fall back to 3GPP2 mode if no SIM is inserted. -/
+/-- If no SIM is inserted, a multi mode phone that also supports 3GPP2 access technology may fall back to 3GPP2 mode. -/
 abbrev fallsBackTo3gpp2 : Rule (IdleDeed [goesTo3gpp2]) where
   sources := [⟨"23.122", "4.4.4.1"⟩, ⟨"23.122", "4.5.1"⟩]
   strength := .may

@@ -82,7 +82,7 @@ abbrev simInformationMayBeGiven : Rule (IdleDeed [providesPlmnInformation]) wher
   broken_ok := by decide +kernel
 def simInformationMayBeGiven.watch : Watch simInformationMayBeGiven where read := occasions [providesPlmnInformation]
 
-/-- The phone may indicate whether the available PLMNs are present on the EHPLMN list, the Forbidden list, the User Controlled or the Operator Controlled PLMN list, or on none of them. -/
+/-- The phone may indicate whether the available PLMNs are on the EHPLMN list, the Forbidden list, the User Controlled or the Operator Controlled PLMN list, or on none of them. -/
 abbrev mayIndicateLists : Rule (IdleDeed [indicatesListOfPlmn]) where
   sources := [⟨"23.122", "4.4.3.1.2"⟩]
   strength := .may

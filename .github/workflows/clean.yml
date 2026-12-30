@@ -1,0 +1,18 @@
+# Once a week, everything from nothing: the ordinary check starts from the files that earlier runs compiled.
+name: Clean build
+on: {schedule: [{cron: "17 3 * * 0"}], workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - uses: leanprover/lean-action@v1
+        with: {use-github-cache: false}
+      # the kernel reads the compiled files again, one after the other: it trusts nothing that Lean did while compiling them
+      - run: find FiveG -name '*.lean' | sort | sed 's/\.lean$//; s#/#.#g' | xargs -n 40 lake env leanchecker
+      - run: python tools/verify.py --check

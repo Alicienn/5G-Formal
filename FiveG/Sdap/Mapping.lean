@@ -151,7 +151,7 @@ abbrev drbReleaseRemovesRules : Rule RuleKept where
   broken_ok := by decide +kernel
 def drbReleaseRemovesRules.watch : Watch drbReleaseRemovesRules where read := survey SdapMoment.rulesKept
 
-/-- When RRC configures a PC5 QoS flow to SL-DRB mapping rule for a PC5 QoS flow, the entity stores it. -/
+/-- The entity stores each PC5 QoS flow to SL-DRB mapping rule that RRC configures for a PC5 QoS flow. -/
 abbrev storesSidelinkRule : Rule RuleKept where
   sources := [⟨"37.324", "5.5.1"⟩]
   strength := .must
@@ -233,7 +233,7 @@ def SdapMoment.markerDue (m : SdapMoment) : List MarkerDue :=
     let s := e.rules[f]?; let headed (i : Option Nat) := (i.bind e.bearer).any (·.sendHeader)
     if m.after.hidden && s == none && e.default != none && !headed e.default then [] else [⟨o, f, b, s, headed s, e.default, sent⟩]
   let nothing : List MarkerDue := if sent.isEmpty then [] else [{ occasion := .other, sent := sent }]
-  if !e.exists_ || !(e.atUe || e.scope.isSidelink) then [] else match m.act with
+  if !(e.atUe || e.scope.isSidelink) then [] else if !e.exists_ then nothing else match m.act with
     | .sduFromAbove .. => []
     | .ruleConfigured f b => if e.scope == .pduSession then due .uplinkRule f b else if e.scope == .sidelinkUnicast then due .sidelinkRule f b else nothing
     | .receives b p => match e.downlinkHeader b p with
@@ -325,7 +325,7 @@ abbrev markerSidelinkRuleOnOldBearer : Rule MarkerDue where
   broken_ok := by decide +kernel
 def markerSidelinkRuleOnOldBearer.watch : Watch markerSidelinkRuleOnOldBearer where read := survey SdapMoment.markerDue
 
-/-- In all other cases the entity submits no end-marker control PDU: when the rule is the one already stored, when the bearer of the stored rule has no SDAP header, when there is neither a stored rule nor a default bearer, in groupcast and broadcast, and when no rule is configured or reflected, such as for a PDU from a DRB without DL SDAP header. -/
+/-- In all other cases the entity submits no end-marker control PDU: when the entity is not established yet, so that the rule comes with its first configuration; when the rule is the one already stored, when the bearer of the stored rule has no SDAP header, when there is neither a stored rule nor a default bearer, in groupcast and broadcast, and when no rule is configured or reflected, such as for a PDU from a DRB without DL SDAP header. -/
 abbrev markerOnlyThen : Rule MarkerDue where
   sources := [⟨"37.324", "5.3.1"⟩, ⟨"37.324", "5.3.2"⟩, ⟨"37.324", "5.5.1"⟩, ⟨"37.324", "6.1.2"⟩, ⟨"37.324", "5.2.2"⟩, ⟨"37.324", "4.2.2"⟩]
   strength := .must

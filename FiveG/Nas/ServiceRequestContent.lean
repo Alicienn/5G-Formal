@@ -94,7 +94,7 @@ abbrev typeFallback : Rule (Step (sendsService [caseH])) where
   broken_ok := by decide +kernel
 def typeFallback.watch : Watch typeFallback where read := fun es => onlyAbout [setsServiceType 4] (ueSteps (sendsService [caseH]) .whole es)
 
-/-- In a non-allowed area or outside the allowed area, if the uplink signalling pending is to indicate a change of 3GPP PS data off UE status, the service type is "elevated signalling" (6). -/
+/-- In a non-allowed area or outside the allowed area, if the pending uplink signalling serves to indicate a change of 3GPP PS data off UE status, the service type is "elevated signalling" (6). -/
 abbrev typeElevated : Rule (Step (sendsService [caseC])) where
   sources := [⟨"24.501", "5.6.1.2.1"⟩]
   strength := .must
@@ -172,7 +172,7 @@ abbrev noUplinkStatusWithoutData : Rule (Step (sendsService [caseA, caseB, caseC
   broken_ok := by decide +kernel
 def noUplinkStatusWithoutData.watch : Watch noUplinkStatusWithoutData where read := fun es => onlyAbout [includes 0x40] (ueSteps (sendsService [caseA, caseB, caseC]) .whole es)
 
-/-- The Allowed PDU session status IE is included in case b, and in case a if the paging request indicates non-3GPP access type; in CONTROL PLANE SERVICE REQUEST, if the UE has at least one PDU session that is not associated with control plane only indication. -/
+/-- The Allowed PDU session status IE is included in case b, and in case a if the paging request indicates non-3GPP access type; in CONTROL PLANE SERVICE REQUEST, if at least one PDU session of the UE is not associated with control plane only indication. -/
 abbrev includesAllowedStatus : Rule (Step (sendsEither [caseA, caseB])) where
   sources := [⟨"24.501", "5.6.1.2.1"⟩, ⟨"24.501", "5.6.1.2.2"⟩, ⟨"24.501", "8.2.16.4"⟩]
   strength := .must

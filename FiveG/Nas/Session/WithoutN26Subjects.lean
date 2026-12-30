@@ -1,5 +1,5 @@
 import FiveG.Nas.Session.WithoutN26
-import FiveG.Nas.Subjects
+import FiveG.Nas.Story
 
 /-! The subjects of the coordination of 5GSM with ESM without the N26 interface: what the UE moves between N1 mode and S1 mode in idle mode, the requests that it builds, and what it releases (24.501 6.1.4.2). -/
 namespace FiveG.Nas

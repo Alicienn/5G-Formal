@@ -63,7 +63,7 @@ abbrev reselectionOrder : Rule SelectionAttempt where
   broken_ok := by decide +kernel
 def reselectionOrder.watch : Watch reselectionOrder where read := attemptsSeen
 
-/-- The phone performs steps v-a to vii, to select a PLMN for disaster roaming services, only if MINT or MINT-EPS is enabled (supported, with the indication that disaster roaming, or disaster roaming in EPS, is enabled in the UE); it is neither in 5GMM-REGISTERED state nor in 5GMM-CONNECTED mode over non-3GPP access; it has no PDN connection via an ePDG connected to EPC; and an NG-RAN cell if MINT is enabled, or an E-UTRAN cell if MINT-EPS is, of this PLMN broadcasts for it the disaster related indication, or a list that includes the UE determined PLMN with disaster condition. -/
+/-- The phone performs steps v-a to vii, to select a PLMN for disaster roaming services, only if MINT or MINT-EPS is enabled (supported, with the indication that disaster roaming, or disaster roaming in EPS, is enabled in the UE); it is neither in 5GMM-REGISTERED state nor in 5GMM-CONNECTED mode over non-3GPP access; it has no PDN connection via an ePDG connected to EPC; and a cell of this PLMN, NG-RAN if MINT is enabled or E-UTRAN if MINT-EPS is, broadcasts for it the disaster related indication, or a list that includes the UE determined PLMN with disaster condition. -/
 abbrev disasterRoamingOnlyIf : Rule SelectionAttempt where
   sources := [⟨"23.122", "4.4.3.1.1"⟩]
   strength := .must

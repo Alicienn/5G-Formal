@@ -231,7 +231,7 @@ abbrev noSlicesAreaTaisOfSnpn : Rule (Step (refused [62])) where
   broken_ok := by decide +kernel
 def noSlicesAreaTaisOfSnpn.watch : Watch noSlicesAreaTaisOfSnpn where read := fun es => onlyAbout [stores areaTaisRoamingSnpn] (ueSteps (refused [62]) .whole es)
 
-/-- #62 (No network slices available): in this case, if the UE supports access to an SNPN using credentials from a credentials holder, equivalent SNPNs or both, this is for the selected entry of the "list of subscriber data" or the selected PLMN subscription too. -/
+/-- #62 (No network slices available): in this case, for a UE supporting access to an SNPN using credentials from a credentials holder, equivalent SNPNs or both, this is also for the selected entry of the "list of subscriber data" or the selected PLMN subscription. -/
 abbrev noSlicesAreaTaisOfEntry : Rule (Step (refused [62])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
@@ -257,7 +257,7 @@ abbrev noSlicesDefaultSelection : Rule (Step (refused [62])) where
   broken_ok := by decide +kernel
 def noSlicesDefaultSelection.watch : Watch noSlicesDefaultSelection where read := fun es => onlyAbout [performs plmnOrSnpnSelection] (ueSteps (refused [62]) .whole es)
 
-/-- #62 (No network slices available): in these other cases the UE may disable the N1 mode capability for the current PLMN or SNPN, if each S-NSSAI in the default configured NSSAI was rejected for the current PLMN or SNPN or for the failed or revoked NSSAA. -/
+/-- #62 (No network slices available): in these other cases, if each S-NSSAI in the default configured NSSAI was rejected for the current PLMN or SNPN or for the failed or revoked NSSAA, the UE may disable the N1 mode capability for the current PLMN or SNPN. -/
 abbrev noSlicesDefaultDisablesN1 : Rule (Step (refused [62])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .may
@@ -393,7 +393,7 @@ abbrev noUasEps : Rule (Step (refused [79])) where
   broken_ok := by decide +kernel
 def noUasEps.watch : Watch noUasEps where read := fun es => onlyAbout [setsEpsStatus epsNotUpdated, resets attachCounter, entersEmm emmDeregistered] (ueSteps (refused [79]) .whole es)
 
-/-- #79 (UAS services not allowed): if the UE re-attempts the registration procedure to the current PLMN, it does not include the service-level device ID set to the CAA-level UAV ID in the REGISTRATION REQUEST. -/
+/-- #79 (UAS services not allowed): if the UE re-attempts the registration procedure to the current PLMN, its REGISTRATION REQUEST does not include the service-level device ID set to the CAA-level UAV ID. -/
 abbrev noUavIdAgain : Rule (Step (sendsKind registrationRequestName)) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must

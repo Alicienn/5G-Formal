@@ -614,6 +614,29 @@ abbrev joinsAsTheRfcs : Rule FollowedDocument where
   broken_ok := by decide +kernel
 def joinsAsTheRfcs.watch : Watch joinsAsTheRfcs where read := observe documentsFollowed
 
+/-- What a RAN node says it follows to join IP multicast groups, gathered at the cause after which it says so. `documents`: the RFCs, by their numbers.
+From: 29.281 4.2.6.2 -/
+structure RfcsForGroups where
+  kind : GtpNodeKind
+  documents : List Nat
+deriving DecidableEq
+def rfcsForGroups (s : GtpuStep) : List RfcsForGroups := if !s.act.isCause then [] else
+  let l := s.notes.filterMap fun | .follows .groupMembership _ d => some d | _ => none
+  if l.isEmpty then [] else [⟨s.after.config.kind, l⟩]
+
+/-- A RNC, an eNodeB or a gNB follows the two RFCs together, 4604 and 4607, not one of them alone. -/
+abbrev joinsAsBothRfcs : Rule RfcsForGroups where
+  sources := [⟨"29.281", "4.2.6.2"⟩]
+  strength := .must
+  actors := ["GTP-U entity", "RAN node"]
+  applies x := x.kind ∈ [.rnc, .enb, .gnb]
+  demands x := 4604 ∈ x.documents ∧ 4607 ∈ x.documents
+  respected := ⟨.gnb, [4604, 4607]⟩
+  broken := ⟨.gnb, [4604]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def joinsAsBothRfcs.watch : Watch joinsAsBothRfcs where read := observe rfcsForGroups
+
 /-- A function that a node adds to GTP-U with regard to the releases before Release 8, as the text lets it be defined.
 From: 29.281 4.6 -/
 structure AddedFunction where

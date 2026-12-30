@@ -400,7 +400,7 @@ abbrev removesAfterT3526 : Rule (Step (expires t3526) .slice) where
   broken_ok := by decide +kernel
 def removesAfterT3526.watch : Watch removesAfterT3526 where read := fun es => onlyAbout [removesRejected forMaximum] (ueSteps (expires t3526) .slice es)
 
-/-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available in the current PLMN or SNPN" (0) in the current PLMN or SNPN, over any access, until the UE is switched off, the UICC containing the USIM is removed, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
+/-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available in the current PLMN or SNPN" (0) in the current PLMN or SNPN, over any access, until the UE is switched off, an entry of the "list of subscriber data" is updated, the UICC containing the USIM is removed, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForPlmn : Rule RejectedSliceUse where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
@@ -426,7 +426,7 @@ abbrev doesNotUseRejectedForArea : Rule RejectedSliceUse where
   broken_ok := by decide +kernel
 def doesNotUseRejectedForArea.watch : Watch doesNotUseRejectedForArea where read := rejectedUses
 
-/-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available due to the failed or revoked NSSAA" (2) in the current PLMN or SNPN, over any access, until the UE is switched off, the UICC containing the USIM is removed, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
+/-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available due to the failed or revoked NSSAA" (2) in the current PLMN or SNPN, over any access, until the UE is switched off, an entry of the "list of subscriber data" is updated, the UICC containing the USIM is removed, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForNssaa : Rule RejectedSliceUse where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must
@@ -439,7 +439,7 @@ abbrev doesNotUseRejectedForNssaa : Rule RejectedSliceUse where
   broken_ok := by decide +kernel
 def doesNotUseRejectedForNssaa.watch : Watch doesNotUseRejectedForNssaa where read := rejectedUses
 
-/-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available due to maximum number of UEs reached" (3) in the current PLMN or SNPN, over the current access, until the UE is switched off, the UICC containing the USIM is removed, an entry of the "list of subscriber data" is updated, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
+/-- The UE does not attempt to use an S-NSSAI rejected with "S-NSSAI not available due to maximum number of UEs reached" (3) in the current PLMN or SNPN, over the current access, until the UE is switched off, an entry of the "list of subscriber data" is updated, the UICC containing the USIM is removed, or the S-NSSAI is removed as 4.6.1 and 4.6.2.2 say. -/
 abbrev doesNotUseRejectedForMaximum : Rule RejectedSliceUse where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.4.4.3"⟩]
   strength := .must

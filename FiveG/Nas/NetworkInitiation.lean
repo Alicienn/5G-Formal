@@ -58,7 +58,7 @@ abbrev releasesOthersInEmergency : Rule (Step toDeregister) where
   broken_ok := by decide +kernel
 def releasesOthersInEmergency.watch : Watch releasesOthersInEmergency where read := networkSteps toDeregister
 
-/-- When the implementation specific timer expires for a UE registered for onboarding services in SNPN, or whose subscription only allows for configuration of SNPN subscription parameters in PLMN via the user plane, the AMF locally de-registers the UE if it considers it as being in 5GMM-IDLE. -/
+/-- The AMF locally de-registers a UE that it considers as being in 5GMM-IDLE when the implementation specific timer expires, if the UE is registered for onboarding services in SNPN or its subscription only allows for configuration of SNPN subscription parameters in PLMN via the user plane. -/
 abbrev endsOnboardingInIdle : Rule (Step toDeregister) where
   sources := [⟨"24.501", "5.5.2.1"⟩]
   strength := .must
@@ -179,7 +179,7 @@ abbrev networkWhereRegistered : Rule SentByNetwork where
   broken_ok := by decide +kernel
 def networkWhereRegistered.watch : Watch networkWhereRegistered where read := requestsOfNetwork
 
-/-- The procedure is for both 3GPP access and non-3GPP access when the UE is registered in the same PLMN for both. -/
+/-- One procedure serves 3GPP access and non-3GPP access together if the UE has the same PLMN on the two. -/
 abbrev networkBothInSamePlmn : Rule SentByNetwork where
   sources := [⟨"24.501", "5.5.2.1"⟩, ⟨"24.501", "5.5.2.3.1"⟩]
   strength := .must
@@ -192,7 +192,7 @@ abbrev networkBothInSamePlmn : Rule SentByNetwork where
   broken_ok := by decide +kernel
 def networkBothInSamePlmn.watch : Watch networkBothInSamePlmn where read := requestsOfNetwork
 
-/-- The network may include a 5GMM cause IE to specify the reason for the DEREGISTRATION REQUEST. -/
+/-- To specify the reason for the DEREGISTRATION REQUEST, the network may include a 5GMM cause IE. -/
 abbrev mayGiveCause : Rule SentByNetwork where
   sources := [⟨"24.501", "5.5.2.3.1"⟩]
   strength := .may
@@ -322,7 +322,7 @@ abbrev givesCagList : Rule SentByNetwork where
   broken_ok := by decide +kernel
 def givesCagList.watch : Watch givesCagList where read := requestsOfNetwork
 
-/-- If the de-registration is triggered for a UE not supporting CAG due to CAG restrictions, the network includes a 5GMM cause other than #76. -/
+/-- When CAG restrictions trigger the de-registration of a UE not supporting CAG, the network includes a 5GMM cause other than #76. -/
 abbrev otherCauseWithoutCag : Rule SentByNetwork where
   sources := [⟨"24.501", "5.5.2.3.1"⟩, ⟨"24.501", "5.5.2.3.5"⟩]
   strength := .must
@@ -426,7 +426,7 @@ abbrev mayGiveWaitRange : Rule SentByNetwork where
   broken_ok := by decide +kernel
 def mayGiveWaitRange.watch : Watch mayGiveWaitRange where read := requestsOfNetwork
 
-/-- If the de-registration is triggered because all the TAIs received from the satellite NG-RAN are forbidden for roaming or for regional provision of service, the AMF includes the TAIs in the IE for the list for roaming (0x1D), in the IE for the list for regional provision of service (0x1E), or in both. -/
+/-- If the de-registration is triggered because every TAI that the satellite NG-RAN gave is forbidden, for roaming or for regional provision of service, the AMF includes the TAIs in the IE for the list for roaming (0x1D), in the IE for the list for regional provision of service (0x1E), or in both. -/
 abbrev listsForbiddenTais : Rule SentByNetwork where
   sources := [⟨"24.501", "5.5.2.3.1"⟩]
   strength := .must
@@ -495,7 +495,7 @@ def mbsrReturns.watch : Watch mbsrReturns where read := requestsOfNetwork
 
 /-- The AMF may include the T3346 value IE (0x5F) when general NAS level mobility management congestion control is active. -/
 abbrev mayGiveT3346 : Rule SentByNetwork where
-  sources := [⟨"24.501", "8.2.14.3"⟩]
+  sources := [⟨"24.501", "8.2.14.3"⟩, ⟨"24.501", "5.3.9"⟩]
   strength := .may
   actors := ["AMF", "network"]
   applies x := x.is congestionControl

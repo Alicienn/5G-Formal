@@ -17,7 +17,7 @@ def provisionOpen (known : List Act) (item : String) : Bool :=
 
 /-! ## What the network provides, and what the ME stores -/
 
-/-- The network may provide the "list of PLMN(s) to be used in disaster condition", the disaster roaming wait range and the disaster return wait range to a phone that supports MINT in a successful registration procedure or a generic UE configuration update procedure; the disaster return wait range also in a network initiated de-registration, or an unsuccessful registration or service request procedure. The HPLMN may provide the indication of whether disaster roaming is enabled in the UE and the indication of applicability of the lists provided by a VPLMN in a UE parameters update procedure. To a phone that supports MINT-EPS, the network may provide its information for EPS in a registration, a generic UE configuration update, an attach or a tracking area updating procedure. -/
+/-- To a phone that supports MINT, the network may provide the disaster roaming wait range, the disaster return wait range and the "list of PLMN(s) to be used in disaster condition" in a successful registration procedure or a generic UE configuration update procedure; the disaster return wait range also in a network initiated de-registration, or an unsuccessful registration or service request procedure. The HPLMN may provide the indication of whether disaster roaming is enabled in the UE and the indication of applicability of the lists provided by a VPLMN in a UE parameters update procedure. To a phone that supports MINT-EPS, the network may provide its information for EPS in a registration, a generic UE configuration update, an attach or a tracking area updating procedure. -/
 abbrev disasterInformationGiven : Rule (IdleDeed ((disasterItems ++ [epsDisasterEnabledItem]).map givesToPhone)) where
   sources := [⟨"23.122", "3.10.2"⟩, ⟨"23.122", "3.10.3"⟩]
   strength := .may
@@ -43,7 +43,7 @@ abbrev disasterInformationInUsim : Rule (IdleDeed (refreshedItems.map isInUsim))
   broken_ok := by decide +kernel
 def disasterInformationInUsim.watch : Watch disasterInformationInUsim where read := occasions (refreshedItems.map isInUsim)
 
-/-- What the network provides for disaster roaming is stored in the non-volatile memory of the ME, each "list of PLMN(s) to be used in disaster condition" with the identity of the PLMN that provided it. -/
+/-- What the network provides for disaster roaming is stored in the non-volatile memory of the ME. That a list keeps the identity of the PLMN that sent it is `disasterListKeepsItsProvider`. -/
 abbrev disasterInformationStored : Rule (IdleDeed ((disasterItems ++ [epsDisasterEnabledItem]).map storesInMe)) where
   sources := [⟨"23.122", "3.10.2"⟩, ⟨"23.122", "3.10.3"⟩]
   strength := .must
@@ -55,6 +55,19 @@ abbrev disasterInformationStored : Rule (IdleDeed ((disasterItems ++ [epsDisaste
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def disasterInformationStored.watch : Watch disasterInformationStored where read := occasions ((disasterItems ++ [epsDisasterEnabledItem]).map storesInMe)
+
+/-- A phone that supports MINT and stores a "list of PLMN(s) to be used in disaster condition" received from the network, from the HPLMN or from a VPLMN, keeps with it the identity of the PLMN that sent it. -/
+abbrev disasterListKeepsItsProvider : Rule (IdleDeed [storesProviderWith disasterPlmnsOfHome, storesProviderWith disasterPlmnsOfVplmn]) where
+  sources := [⟨"23.122", "3.10.2"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is disasterItemReceived ∧ x.is supportsMint
+  demands x := x.done = true
+  respected := { deed := storesProviderWith disasterPlmnsOfVplmn, known := [supportsMint, disasterItemReceived] }
+  broken := { deed := storesProviderWith disasterPlmnsOfVplmn, done := false, known := [supportsMint, disasterItemReceived] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def disasterListKeepsItsProvider.watch : Watch disasterListKeepsItsProvider where read := occasions [storesProviderWith disasterPlmnsOfHome, storesProviderWith disasterPlmnsOfVplmn]
 
 /-- When a USIM is inserted that holds a "CAG information list", or one of the items of information about disaster roaming (the indication of whether it is enabled, that of applicability of the lists provided by a VPLMN, the list provided by the HPLMN, the disaster roaming wait range, the disaster return wait range), the phone stores it from the USIM into the non-volatile memory of the ME if none is stored there, or if the SUPI of the USIM does not match the one stored together with it; the items about disaster roaming together with the SUPI from the USIM. -/
 abbrev storedAtInsertion : Rule (IdleDeed (itemsFromUsim.map storesFromUsim)) where
@@ -137,7 +150,7 @@ def epsServiceForNationalRoaming.watch : Watch epsServiceForNationalRoaming wher
 def mintProvisionScenario : List Event :=
   story 1 "network 1" [(.fact, isUe), (.fact, phoneSupportsMint), (.fact, duringSuccessfulRegistration), (.deed, givesToPhone disasterPlmnsOfHome)] ++
   story 5 "network 2" [(.fact, isUe), (.deed, isInUsim disasterPlmnsOfHome)] ++
-  story 7 "ue 3" [(.fact, isUe), (.fact, supportsMint), (.cause, disasterItemReceived), (.deed, storesInMe disasterPlmnsOfHome)] ++
+  story 7 "ue 3" [(.fact, isUe), (.fact, supportsMint), (.cause, disasterItemReceived), (.deed, storesInMe disasterPlmnsOfHome), (.deed, storesProviderWith disasterPlmnsOfHome)] ++
   story 11 "ue 4" [(.fact, isUe), (.fact, itemInUsim), (.fact, itemNotInMe), (.cause, usimInsertion), (.deed, storesFromUsim cagInformation)] ++
   story 16 "ue 5" [(.fact, isUe), (.cause, usimUpdated disasterPlmnsOfHome), (.deed, storesFromUsim disasterPlmnsOfHome)] ++
   story 19 "ue 6" [(.fact, isUe), (.fact, disasterRoamingEnabled), (.deed, disasterRoaming)] ++
@@ -149,7 +162,7 @@ def mintProvisionSubject : Subject where
   title := "23.122: information for disaster roaming"
   members := [⟨disasterInformationGiven.watch⟩, ⟨disasterInformationInUsim.watch⟩, ⟨disasterInformationStored.watch⟩, ⟨storedAtInsertion.watch⟩,
     ⟨storedAfterRefresh.watch⟩, ⟨noDisasterRoamingWhenDisabled.watch⟩, ⟨mintNotInSnpns.watch⟩, ⟨closedCellsForDisaster.watch⟩,
-    ⟨epsServiceForNationalRoaming.watch⟩]
+    ⟨epsServiceForNationalRoaming.watch⟩, ⟨disasterListKeepsItsProvider.watch⟩]
   scenario := mintProvisionScenario
   together := Or.inr (by decide +kernel)
 

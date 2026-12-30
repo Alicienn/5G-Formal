@@ -110,7 +110,7 @@ abbrev barredMayLeaveLocally : Rule (Step accessBarred) where
   broken_ok := by decide +kernel
 def barredMayLeaveLocally.watch : Watch barredMayLeaveLocally where read := ueSteps accessBarred
 
-/-- The signalling for the de-registration procedure is started, if still needed, when the lower layers indicate that the barring is alleviated. -/
+/-- Once the lower layers indicate that the barring is alleviated, the de-registration procedure's signalling is started if it is still needed. -/
 abbrev signalsOnceUnbarred : Rule (Step barringAlleviated) where
   sources := [⟨"24.501", "5.5.2.2.6"⟩]
   strength := .must

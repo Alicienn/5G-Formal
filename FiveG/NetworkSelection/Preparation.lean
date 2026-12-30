@@ -131,7 +131,7 @@ def preparationSubject : Subject where
 
 /-! ## Equivalent PLMNs and shared cells -/
 
-/-- The list of equivalent PLMNs is replaced or deleted at the end of each location update, routing area update, GPRS attach, tracking area update, EPS attach and registration procedure. The list of equivalent SNPNs associated with the selected entry of the "list of subscriber data" or the selected PLMN subscription is created, replaced or deleted at the end of each registration procedure. -/
+/-- The list of equivalent PLMNs is replaced or deleted at the end of each location update, routing area update, GPRS attach, tracking area update, EPS attach and registration procedure. At the end of each registration procedure, the list of equivalent SNPNs associated with the selected PLMN subscription or the selected entry of the "list of subscriber data" is created, replaced or deleted. -/
 abbrev equivalentsReplaced : Rule (IdleDeed [renewsEquivalents]) where
   sources := [⟨"23.122", "4.4.3.0"⟩, ⟨"23.122", "4.9.3.0"⟩]
   strength := .must

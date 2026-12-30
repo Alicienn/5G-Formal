@@ -399,7 +399,7 @@ def controlTypeNotReserved.watch : Watch controlTypeNotReserved where read := ob
 
 /-- The reserved bits of a PDCP Control PDU are set to 0. -/
 abbrev controlReservedBitsZero : Rule WrittenControl where
-  sources := [⟨"38.323", "6.3.6"⟩]
+  sources := [⟨"38.323", "6.3.6"⟩, ⟨"38.323", "6.2.3.1"⟩, ⟨"38.323", "6.2.3.2"⟩, ⟨"38.323", "6.2.3.3"⟩, ⟨"38.323", "6.2.3.4"⟩, ⟨"38.323", "6.2.3.5"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.kind ≠ none
@@ -530,7 +530,7 @@ def SecurityApplied.needed (x : SecurityApplied) : Bool :=
 
 /-- When security is activated and not suspended, ciphering or deciphering is applied to all PDCP Data PDUs of the bearer; not, in the sidelink, to one that carries a Direct Security Mode Command message. -/
 abbrev cipheringApplied : Rule SecurityApplied where
-  sources := [⟨"38.323", "5.8"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "4.4"⟩]
+  sources := [⟨"38.323", "5.8"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "4.4"⟩, ⟨"38.323", "5.2.2.1"⟩]
   strength := .must
   actors := ["PDCP entity"]
   applies x := x.step = .ciphering ∧ x.needed = true
@@ -543,7 +543,7 @@ def cipheringApplied.watch : Watch cipheringApplied where read := observe (atOnc
 
 /-- When security is activated and not suspended, integrity protection or verification is applied to all PDCP Data PDUs of SRBs, of sidelink SRB1, SRB2 and SRB3, and of the DRBs for which it is configured. -/
 abbrev integrityApplied : Rule SecurityApplied where
-  sources := [⟨"38.323", "5.9"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "4.4"⟩]
+  sources := [⟨"38.323", "5.9"⟩, ⟨"38.323", "5.1.2"⟩, ⟨"38.323", "4.4"⟩, ⟨"38.323", "5.2.2.1"⟩]
   strength := .must
   actors := ["PDCP entity"]
   applies x := x.step = .integrity ∧ x.needed = true
@@ -710,7 +710,7 @@ abbrev uuDirection : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def uuDirection.watch : Watch uuDirection where read := observe (atOnce Moment.securityApplied)
 
-/-- For downlink and uplink, the ciphering keys for the control plane and for the user plane are KRRCenc and KUPenc. -/
+/-- For downlink and uplink, KRRCenc is the ciphering key for the control plane and KUPenc that for the user plane. -/
 abbrev uuCipheringKeys : Rule SecurityApplied where
   sources := [⟨"38.323", "5.8"⟩]
   strength := .must
@@ -723,7 +723,7 @@ abbrev uuCipheringKeys : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def uuCipheringKeys.watch : Watch uuCipheringKeys where read := observe (atOnce Moment.securityApplied)
 
-/-- For downlink and uplink, the integrity protection keys for the control plane and for the user plane are KRRCint and KUPint. -/
+/-- For downlink and uplink, KRRCint is the integrity protection key for the control plane and KUPint that for the user plane. -/
 abbrev uuIntegrityKeys : Rule SecurityApplied where
   sources := [⟨"38.323", "5.9"⟩]
   strength := .must
@@ -808,7 +808,7 @@ abbrev ciphersData : Rule SecurityApplied where
   broken_ok := by decide +kernel
 def ciphersData.watch : Watch ciphersData where read := observe (atOnce Moment.securityApplied)
 
-/-- What is integrity protected is the PDU header and the data part of the PDU before ciphering, the SDAP header included: all but the MAC-I. -/
+/-- Integrity protection covers the PDU header and the data part of the PDU before ciphering, the SDAP header included: all but the MAC-I. -/
 abbrev protectsHeaderAndData : Rule SecurityApplied where
   sources := [⟨"38.323", "5.9"⟩, ⟨"38.323", "6.3.3"⟩]
   strength := .must

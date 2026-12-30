@@ -30,7 +30,7 @@ abbrev thresholdForAllPlmns : Rule (IdleDeed [appliesThreshold]) where
   broken_ok := by decide +kernel
 def thresholdForAllPlmns.watch : Watch thresholdForAllPlmns where read := occasions [appliesThreshold]
 
-/-- After a USAT REFRESH command indicates that the "Operator controlled signal threshold per access technology" stored in the USIM has been updated, a phone that applies signal level enhanced network selection uses the one provided by the HPLMN for the subsequent PLMN selections. -/
+/-- After a USAT REFRESH command indicates an update of the "Operator controlled signal threshold per access technology" stored in the USIM, a phone that applies signal level enhanced network selection uses the one provided by the HPLMN for the subsequent PLMN selections. -/
 abbrev newThresholdsUsed : Rule (IdleDeed [usesNewThresholds]) where
   sources := [⟨"23.122", "3.11"⟩]
   strength := .must

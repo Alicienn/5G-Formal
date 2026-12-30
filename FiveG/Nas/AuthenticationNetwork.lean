@@ -80,7 +80,7 @@ def mayTransportFailureOtherwiseCases : List StepCase :=
   [([eapIs eapFailure, byMethod eapAkaPrime, during emergencyRegistration, allowsWithoutIdentity], [], [performs eapInResponse, telling (comesToSend authenticationResultName) eapFailure]),
    ([eapIs eapFailure, byMethod eapTls, during emergencyRegistration, allowsWithoutIdentity], [], [performs eapInResponse, telling (comesToSend authenticationResultName) eapFailure])]
 
-/-- In an emergency registration, an AMF that is configured to allow it without user identity may include the EAP-failure message in a response of the current 5GMM specific procedure or in an AUTHENTICATION RESULT. -/
+/-- In an emergency registration, an AMF that is configured to allow it without user identity may include the EAP-failure message in an AUTHENTICATION RESULT or in a response of the current 5GMM specific procedure. -/
 abbrev mayTransportFailureOtherwise : Rule (Step eapReaches) where
   sources := [⟨"24.501", "5.4.1.2.2.10"⟩, ⟨"24.501", "5.4.1.2.3.1"⟩]
   strength := .may

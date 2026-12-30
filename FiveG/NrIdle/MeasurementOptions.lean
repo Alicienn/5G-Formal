@@ -122,7 +122,7 @@ abbrev mayChooseMrOrLr : Rule (IdleDeed [lowMobilityOnMr, lowMobilityOnLr]) wher
   broken_ok := by decide +kernel
 def mayChooseMrOrLr.watch : Watch mayChooseMrOrLr where read := occasions [lowMobilityOnMr, lowMobilityOnLr]
 
-/-- When the entry condition for serving cell and further neighbouring cell measurement relaxation is fulfilled and measurements on LR are available, the UE uses LR measurements for the low mobility criterion for LP-WUS. -/
+/-- The UE uses LR measurements for the low mobility criterion for LP-WUS when measurements on LR are available and the entry condition for serving cell and further neighbouring cell measurement relaxation is fulfilled. -/
 abbrev usesLrWhenRelaxed : Rule (IdleDeed [lowMobilityOnMr, lowMobilityOnLr]) where
   sources := [⟨"38.304", "5.2.4.12.5"⟩]
   strength := .must

@@ -100,7 +100,7 @@ def amSending : Subject where
 /-- Polls for each reason that 38.322 gives: the counters, empty buffers, a stalled window, a short time left, an expiry of t-PollRetransmit. The second entity is seen from when it has sent 2047 RLC SDUs, none of them acknowledged; of the third, only the PDUs are seen. -/
 def amPollingScenario : List Event :=
   course 1 "UE DRB1" [.configured { kind := .am, channel := .dtch, pollPdu := some 3, pollByte := some 6 }, .sduFromAbove 1 [1, 2, 3], .sduFromAbove 2 [4], .sduFromAbove 3 [5, 6], .sduFromAbove 4 [7],
-    .opportunity 40, .submits (amdPdu 12 false .whole 0 0 [1, 2, 3]), .requestsReport false, .has .pduWithoutPoll 1, .has .byteWithoutPoll 3,
+    .opportunity 40, .submits (amdPdu 12 false .whole 0 0 [1, 2, 3]), .requestsReport false, .has .pduWithoutPoll 1, .has .byteWithoutPoll 3, .has .pollSn 0,
     .submits (amdPdu 12 false .whole 1 0 [4]), .has .pduWithoutPoll 2, .has .byteWithoutPoll 4,
     .submits (amdPdu 12 true .whole 2 0 [5, 6]), .requestsReport true, .has .pduWithoutPoll 0, .has .byteWithoutPoll 0, .has .pollSn 2, .starts .pollRetransmit,
     .submits (amdPdu 12 true .whole 3 0 [7]), .has .pollSn 3, .starts .pollRetransmit,
@@ -110,11 +110,13 @@ def amPollingScenario : List Event :=
   ++ course 101 "UE DRB2" [.configured { kind := .am, channel := .dtch }, .has .txNext 2047, .sduFromAbove 1 [1], .sduFromAbove 2 [2], .opportunity 40, .submits (amdPdu 12 true .whole 2047 0 [1])]
   ++ course 121 "UE DRB3" [.configured { kind := .am, channel := .dtch }, .upperLayersUnseen, .opportunity 40, .submits (amdPdu 12 false .whole 0 0 [1]), .submits (amdPdu 12 true .whole 1 0 [2]), .has .pollSn 1,
     .receives (statusPdu 12 2 []), .has .txNextAck 2, .stops .pollRetransmit, .opportunity 40, .submits (amdPdu 12 true .whole 2 0 [3]), .has .pollSn 2, .starts .pollRetransmit]
+  ++ course 141 "UE DRB4" [.configured { kind := .am, channel := .dtch }, .sduFromAbove 1 [1, 2], .sduFromAbove 2 [3], .opportunity 4, .submits (amdPdu 12 false .whole 0 0 [1, 2]), .has .pduWithoutPoll 1, .has .byteWithoutPoll 2,
+    .receives (statusPdu 12 1 [{ sn := 0 }]), .opportunity 4, .submits (amdPdu 12 false .whole 0 0 [1, 2]), .has .pduWithoutPoll 1, .has .byteWithoutPoll 2]
 def amPolling : Subject where
   title := "NR RLC: polling in acknowledged mode"
   members := [⟨mayPoll.watch⟩, ⟨countsPdus.watch⟩, ⟨countsBytes.watch⟩, ⟨pollsAtPollPdu.watch⟩, ⟨pollsAtPollByte.watch⟩, ⟨pollsWhenEmpty.watch⟩,
-    ⟨pollsWhenStalled.watch⟩, ⟨pollsWhenTimeMet.watch⟩, ⟨pollFieldRequests.watch⟩, ⟨pollResetsPdus.watch⟩, ⟨pollResetsBytes.watch⟩, ⟨pollRecordsSn.watch⟩,
-    ⟨pollStartsTimer.watch⟩, ⟨pollRestartsTimer.watch⟩, ⟨stopsPollRetransmit.watch⟩, ⟨pollExpiryConsiders.watch⟩, ⟨pollExpiryPolls.watch⟩, ⟨timersOfEntities.watch⟩,
+    ⟨pollsWhenStalled.watch⟩, ⟨pollsWhenTimeMet.watch⟩, ⟨pollFieldRequests.watch⟩, ⟨pollResetsPdus.watch⟩, ⟨pollResetsBytes.watch⟩, ⟨pollRecordsSn.watch⟩, ⟨pollSnOnlyWithPoll.watch⟩, ⟨repeatKeepsPduCount.watch⟩, ⟨repeatKeepsByteCount.watch⟩,
+    ⟨pollStartsTimer.watch⟩, ⟨pollRestartsTimer.watch⟩, ⟨stopsPollRetransmit.watch⟩, ⟨pollExpiryConsiders.watch⟩, ⟨pollExpiryLeavesStopped.watch⟩, ⟨pollExpiryPolls.watch⟩, ⟨timersOfEntities.watch⟩,
     ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩]
   scenario := amPollingScenario
   together := Or.inr (by decide +kernel)

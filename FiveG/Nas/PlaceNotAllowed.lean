@@ -97,7 +97,7 @@ abbrev noPlmnEmm : Rule (Step (refused [11])) where
   broken_ok := by decide +kernel
 def noPlmnEmm.watch : Watch noPlmnEmm where read := fun es => onlyAbout [asDetachRequest emmState, asDetachRequest epsStatus, asDetachRequest guti4g, asDetachRequest epsLastTai, asDetachRequest epsTaiList, asDetachRequest eKsi, asDetachRequest attachCounter] (ueSteps (refused [11]) .whole es)
 
-/-- #11 (PLMN not allowed): if the UE also supports the registration procedure over the other access to the same PLMN, it in addition handles the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. -/
+/-- #11 (PLMN not allowed): a UE that also supports the registration procedure over the other access to the same PLMN handles in addition the 5GMM parameters and state for this access likewise. The same after a SERVICE REJECT, if it was successfully integrity checked. -/
 abbrev noPlmnOtherAccess : Rule (Step (refused [11])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -164,7 +164,7 @@ abbrev noAreaForgetsArea : Rule (Step (refused [12])) where
   broken_ok := by decide +kernel
 def noAreaForgetsArea.watch : Watch noAreaForgetsArea where read := fun es => onlyAbout [deletes lastTai, deletes taiList] (ueSteps (refused [12]) .whole es)
 
-/-- #12 (Tracking area not allowed): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. The same after a SERVICE REJECT. -/
+/-- #12 (Tracking area not allowed): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. The same after a SERVICE REJECT. -/
 abbrev noAreaForgetsIds : Rule (Step (refused [12])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -203,7 +203,7 @@ abbrev noAreaLimited : Rule (Step (refused [12])) where
   broken_ok := by decide +kernel
 def noAreaLimited.watch : Watch noAreaLimited where read := fun es => onlyAbout [enters limitedService] (ueSteps (refused [12]) .whole es)
 
-/-- #12 (Tracking area not allowed): a UE outside SNPN mode that gets no list of forbidden TAIs for regional service with the message stores the current TAI in the list of "5GS forbidden tracking areas for regional provision of service". After a SERVICE REJECT, it does so whether or not this IE is there. -/
+/-- #12 (Tracking area not allowed): a UE outside SNPN mode that gets no list of forbidden TAIs for regional service with the message adds the current TAI to the list of "5GS forbidden tracking areas for regional provision of service". After a SERVICE REJECT, it does so whether or not this IE is there. -/
 abbrev noAreaStoresTai : Rule (Step (refused [12])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -229,7 +229,7 @@ abbrev noAreaLeavesTai : Rule (Step (refused [12])) where
   broken_ok := by decide +kernel
 def noAreaLeavesTai.watch : Watch noAreaLeavesTai where read := fun es => onlyAbout [stores currentTaiRegional] (ueSteps (refused [12]) .whole es)
 
-/-- #12 (Tracking area not allowed): a UE in SNPN mode stores the current TAI in the list of "5GS forbidden tracking areas for regional provision of service" for the current SNPN, kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. -/
+/-- #12 (Tracking area not allowed): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for regional provision of service", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. -/
 abbrev noAreaStoresTaiOfSnpn : Rule (Step (refused [12])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -296,7 +296,7 @@ abbrev noRoamingForgetsArea : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingForgetsArea.watch : Watch noRoamingForgetsArea where read := fun es => onlyAbout [deletes lastTai, deletes taiList] (ueSteps (refused [13]) .whole es)
 
-/-- #13 (Roaming not allowed in this tracking area): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. This is not asked after a SERVICE REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. This is not asked after a SERVICE REJECT. -/
 abbrev noRoamingForgetsIds : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
@@ -322,7 +322,7 @@ abbrev noRoamingKeepsIds : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingKeepsIds.watch : Watch noRoamingKeepsIds where read := fun es => onlyAbout [deletes guti5g, deletes ngKsi] (ueSteps (refused [13]) .whole es)
 
-/-- #13 (Roaming not allowed in this tracking area): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes the list of equivalent PLMNs, if available. This is not asked after a SERVICE REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes the list of equivalent PLMNs, if available. This is not asked after a SERVICE REJECT. -/
 abbrev noRoamingForgetsPlmns : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
@@ -335,7 +335,7 @@ abbrev noRoamingForgetsPlmns : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingForgetsPlmns.watch : Watch noRoamingForgetsPlmns where read := fun es => onlyAbout [deletes equivalentPlmns] (ueSteps (refused [13]) .whole es)
 
-/-- #13 (Roaming not allowed in this tracking area): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes the list of equivalent SNPNs, if available. This is not asked after a SERVICE REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes the list of equivalent SNPNs, if available. This is not asked after a SERVICE REJECT. -/
 abbrev noRoamingForgetsSnpns : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
@@ -413,7 +413,7 @@ abbrev noRoamingLeavesTai : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingLeavesTai.watch : Watch noRoamingLeavesTai where read := fun es => onlyAbout [stores currentTaiRoaming] (ueSteps (refused [13]) .whole es)
 
-/-- #13 (Roaming not allowed in this tracking area): a UE in SNPN mode stores the current TAI in the list of "5GS forbidden tracking areas for roaming" for the current SNPN, kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for roaming", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. -/
 abbrev noRoamingStoresTaiOfSnpn : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -506,7 +506,7 @@ abbrev noCellForgetsArea : Rule (Step (refused [15])) where
   broken_ok := by decide +kernel
 def noCellForgetsArea.watch : Watch noCellForgetsArea where read := fun es => onlyAbout [deletes lastTai, deletes taiList] (ueSteps (refused [15]) .whole es)
 
-/-- #15 (No suitable cells in tracking area): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. This is not asked after a SERVICE REJECT. -/
+/-- #15 (No suitable cells in tracking area): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. This is not asked after a SERVICE REJECT. -/
 abbrev noCellForgetsIds : Rule (Step (refused [15])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩]
   strength := .must
@@ -571,7 +571,7 @@ abbrev noCellLeavesTai : Rule (Step (refused [15])) where
   broken_ok := by decide +kernel
 def noCellLeavesTai.watch : Watch noCellLeavesTai where read := fun es => onlyAbout [stores currentTaiRoaming] (ueSteps (refused [15]) .whole es)
 
-/-- #15 (No suitable cells in tracking area): a UE in SNPN mode stores the current TAI in the list of "5GS forbidden tracking areas for roaming" for the current SNPN, kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. -/
+/-- #15 (No suitable cells in tracking area): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for roaming", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. -/
 abbrev noCellStoresTaiOfSnpn : Rule (Step (refused [15])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -597,7 +597,7 @@ abbrev noCellStoresTaiWithGins : Rule (Step (refused [15])) where
   broken_ok := by decide +kernel
 def noCellStoresTaiWithGins.watch : Watch noCellStoresTaiWithGins where read := fun es => onlyAbout [stores currentTaiRoamingGin] (ueSteps (refused [15]) .whole es)
 
-/-- #15 (No suitable cells in tracking area): if the Access technology utilization control IE is present, the UE stores the information received together with the PLMN identity of the current PLMN in the list of "PLMNs with associated access technology restrictions". The same after a SERVICE REJECT, if it was successfully integrity checked. -/
+/-- #15 (No suitable cells in tracking area): if the Access technology utilization control IE is present, the UE stores, in the list of "PLMNs with associated access technology restrictions", the information received together with the PLMN identity of the current PLMN. The same after a SERVICE REJECT, if it was successfully integrity checked. -/
 abbrev noCellUtilization : Rule (Step (refused [15])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -651,7 +651,7 @@ abbrev notHereForgetsArea : Rule (Step (refused [78])) where
   broken_ok := by decide +kernel
 def notHereForgetsArea.watch : Watch notHereForgetsArea where read := fun es => onlyAbout [deletes lastTai, deletes taiList] (ueSteps (refused [78]) .whole es)
 
-/-- #78 (PLMN not allowed to operate at the present UE location): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. The same after a SERVICE REJECT. -/
+/-- #78 (PLMN not allowed to operate at the present UE location): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes 5G-GUTI and ngKSI. The same after a SERVICE REJECT. -/
 abbrev notHereForgetsIds : Rule (Step (refused [78])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -677,7 +677,7 @@ abbrev notHereKeepsIds : Rule (Step (refused [78])) where
   broken_ok := by decide +kernel
 def notHereKeepsIds.watch : Watch notHereKeepsIds where read := fun es => onlyAbout [deletes guti5g, deletes ngKsi] (ueSteps (refused [78]) .whole es)
 
-/-- #78 (PLMN not allowed to operate at the present UE location): if the UE is not registering or has not registered to the same PLMN over both accesses, it additionally deletes the list of equivalent PLMNs. The same after a SERVICE REJECT. -/
+/-- #78 (PLMN not allowed to operate at the present UE location): unless the UE is registering or has registered to the same PLMN over both accesses, it additionally deletes the list of equivalent PLMNs. The same after a SERVICE REJECT. -/
 abbrev notHereForgetsPlmns : Rule (Step (refused [78])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -703,7 +703,7 @@ abbrev notHereKeepsPlmns : Rule (Step (refused [78])) where
   broken_ok := by decide +kernel
 def notHereKeepsPlmns.watch : Watch notHereKeepsPlmns where read := fun es => onlyAbout [deletes equivalentPlmns] (ueSteps (refused [78]) .whole es)
 
-/-- #78 (PLMN not allowed to operate at the present UE location): for satellite NG-RAN access, the UE stores the PLMN identity and, if known, the current geographical location in the list of "PLMNs not allowed to operate at the present UE location". The same after a SERVICE REJECT. -/
+/-- #78 (PLMN not allowed to operate at the present UE location): for satellite NG-RAN access, the UE adds to the list of "PLMNs not allowed to operate at the present UE location" the PLMN identity and, if known, the current geographical location. The same after a SERVICE REJECT. -/
 abbrev notHereSatellite : Rule (Step (refused [78])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must
@@ -716,7 +716,7 @@ abbrev notHereSatellite : Rule (Step (refused [78])) where
   broken_ok := by decide +kernel
 def notHereSatellite.watch : Watch notHereSatellite where read := fun es => onlyAbout [stores plmnAtLocation] (ueSteps (refused [78]) .whole es)
 
-/-- #78 (PLMN not allowed to operate at the present UE location): for NG-RAN access, the UE stores the PLMN/access technology combination and, if known, the current geographical location in the list of "LSP PLMNs not allowed to operate at the present UE location". The same after a SERVICE REJECT. -/
+/-- #78 (PLMN not allowed to operate at the present UE location): for NG-RAN access, the UE adds to the list of "LSP PLMNs not allowed to operate at the present UE location" the PLMN/access technology combination and, if known, the current geographical location. The same after a SERVICE REJECT. -/
 abbrev notHereTerrestrial : Rule (Step (refused [78])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩]
   strength := .must

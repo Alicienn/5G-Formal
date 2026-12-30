@@ -31,7 +31,7 @@ abbrev pagesIdleUe : Rule (Step toReach) where
   broken_ok := by decide +kernel
 def pagesIdleUe.watch : Watch pagesIdleUe where read := fun es => onlyAbout [pages] (networkSteps toReach .whole es)
 
-/-- For a UE using eDRX, outside the paging time window, if the eDRX cycle is longer than 5.12 seconds in an E-UTRA cell or 10.24 seconds in an NR cell connected to 5GCN, the network initiates the paging procedure at T time ahead of the beginning of the next paging time window. -/
+/-- For a UE using eDRX, outside the paging time window, if the eDRX cycle is longer than 5.12 seconds in an E-UTRA cell or 10.24 seconds in an NR cell connected to 5GCN, the network initiates the paging procedure T time before the next paging time window begins. -/
 abbrev pagesAheadOfWindow : Rule (Step toReach) where
   sources := [⟨"24.501", "5.6.2.1"⟩]
   strength := .must
@@ -150,7 +150,7 @@ abbrev indicatesNon3gppOnlyThen : Rule (Step toReach) where
   broken_ok := by decide +kernel
 def indicatesNon3gppOnlyThen.watch : Watch indicatesNon3gppOnlyThen where read := fun es => onlyAbout [pagesWith forNon3gpp] (networkSteps toReach .whole es)
 
-/-- For a UE using eDRX, the network requests the lower layers to include the eDRX cycle length and paging time window length in the paging message. -/
+/-- For a UE using eDRX, the network requests that the lower layers include the eDRX cycle length and paging time window length in the paging message. -/
 abbrev asksEdrxParameters : Rule (Step pages) where
   sources := [⟨"24.501", "5.6.2.1"⟩]
   strength := .must
@@ -176,7 +176,7 @@ abbrev shouldIndicateVoice : Rule (Step toReach) where
   broken_ok := by decide +kernel
 def shouldIndicateVoice.watch : Watch shouldIndicateVoice where read := fun es => onlyAbout [pagesWith voiceIndication] (networkSteps toReach .whole es)
 
-/-- The AMF may provide the lower layer with the "allowed CAG list" and the "indication that the UE is only allowed to access 5GS via CAG cells", for the current PLMN and per equivalent PLMN. -/
+/-- For the current PLMN and per equivalent PLMN, the AMF may provide the lower layer with the "allowed CAG list" and the "indication that the UE is only allowed to access 5GS via CAG cells". -/
 abbrev mayPageWithCagList : Rule (Step pages) where
   sources := [⟨"24.501", "5.6.2.2.1"⟩]
   strength := .may

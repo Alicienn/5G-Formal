@@ -195,7 +195,7 @@ def ptiOfTheRequestCases : List StepCase :=
 
 /-- A response to a request or command, and a command sent because of a request, have the PTI of the message received. -/
 abbrev ptiOfTheRequest : Rule (Step sendsSm) where
-  sources := [⟨"24.501", "6.2.1"⟩]
+  sources := [⟨"24.501", "6.2.1"⟩, ⟨"24.501", "6.3.2.2"⟩, ⟨"24.501", "6.3.3.2"⟩]
   strength := .must
   actors := ["UE", "SMF"]
   applies x := x.inCase ptiOfTheRequestCases
@@ -211,7 +211,7 @@ def noPtiForCommandAloneCases : List StepCase :=
 
 /-- A command that answers no request has the PTI value saying that no procedure transaction identity is assigned. -/
 abbrev noPtiForCommandAlone : Rule (Step sendsSm) where
-  sources := [⟨"24.501", "6.2.1"⟩]
+  sources := [⟨"24.501", "6.2.1"⟩, ⟨"24.501", "6.3.1.2.1"⟩, ⟨"24.501", "6.3.1.3.1"⟩, ⟨"24.501", "6.3.1A.2"⟩, ⟨"24.501", "6.3.2.2"⟩, ⟨"24.501", "6.3.3.2"⟩]
   strength := .must
   actors := ["UE", "SMF"]
   applies x := x.inCase noPtiForCommandAloneCases

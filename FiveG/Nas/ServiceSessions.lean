@@ -120,7 +120,7 @@ abbrev tooManyUserPlanes : Rule (Step getsServiceRequest .session) where
   broken_ok := by decide +kernel
 def tooManyUserPlanes.watch : Watch tooManyUserPlanes where read := fun es => onlyAbout [asksSmfUserPlane] (networkSteps getsServiceRequest .session es)
 
-/-- If the PDU session whose user-plane resources are to be re-established for SERVICE REQUEST, or to which the CIoT user data of CONTROL PLANE SERVICE REQUEST in cases a, c and d belong, is a PDU session for LADN, the AMF determines the UE presence in LADN service area and forwards it to the SMF. -/
+/-- The AMF determines the UE presence in LADN service area, and forwards it to the SMF, when the PDU session whose user-plane resources are to be re-established for SERVICE REQUEST, or to which the CIoT user data of CONTROL PLANE SERVICE REQUEST in cases a, c and d belong, is a PDU session for LADN. -/
 abbrev tellsLadnPresence : Rule (Step getsServiceRequest .session) where
   sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
   strength := .must
@@ -185,7 +185,7 @@ abbrev tellsWhyFailed : Rule (Step answersService .session) where
   broken_ok := by decide +kernel
 def tellsWhyFailed.watch : Watch tellsWhyFailed where read := fun es => onlyAbout ([43, 28, 92, 69].map setsErrorCause) (networkSteps answersService .session es)
 
-/-- If the user-plane resources cannot be established because the AMF determines that the UE is outside the NS-AoS of the S-NSSAI of the PDU session, the AMF may include this IE with #69. -/
+/-- The AMF may include this IE with #69 when it determines that the UE is outside the NS-AoS of the S-NSSAI of the PDU session and the user-plane resources therefore cannot be established. -/
 abbrev mayTellOutsideArea : Rule (Step answersService .session) where
   sources := [⟨"24.501", "5.6.1.4.1"⟩, ⟨"24.501", "5.6.1.4.2"⟩]
   strength := .may

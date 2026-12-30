@@ -224,7 +224,7 @@ abbrev givesT3448InAccept : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def givesT3448InAccept.watch : Watch givesT3448InAccept where read := fun es => onlyAbout [includes 0x6b] (networkSteps answersService .whole es)
 
-/-- The network may include the T3448 value IE in SERVICE ACCEPT or SERVICE REJECT if the congestion control for transport of user data via the control plane is active and the UE supports the control plane CIoT 5GS optimizations. -/
+/-- If the UE supports the control plane CIoT 5GS optimizations and the congestion control for transport of user data via the control plane is active, the network may include the T3448 value IE in SERVICE ACCEPT or SERVICE REJECT. -/
 abbrev mayGiveT3448 : Rule (Step answersService) where
   sources := [⟨"24.501", "8.2.17.6"⟩, ⟨"24.501", "8.2.18.5"⟩]
   strength := .may
@@ -250,7 +250,7 @@ abbrev onlyGiveT3448 : Rule (Step answersService) where
   broken_ok := by decide +kernel
 def onlyGiveT3448.watch : Watch onlyGiveT3448 where read := fun es => onlyAbout [includes 0x6b] (networkSteps answersService .whole es)
 
-/-- If the AMF decides to deactivate the congestion control for transport of user data via the control plane, it deletes the stored control plane data back-off time for the UE. -/
+/-- An AMF that decides to deactivate the congestion control for transport of user data via the control plane deletes the stored control plane data back-off time for the UE. -/
 abbrev endsControlPlaneBackOff : Rule (Step getsServiceRequest) where
   sources := [⟨"24.501", "5.6.1.4.2"⟩]
   strength := .must

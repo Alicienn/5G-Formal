@@ -330,7 +330,7 @@ def reportsInOrder.watch : Watch reportsInOrder where read := look (one Beat.con
 
 /-- The STATUS PDU starts with what is missing from RX_Next on, and skips nothing: once something missing is not reported, nothing after it is. -/
 abbrev reportsFromNext : Rule ConstructedStatus where
-  sources := [⟨"38.322", "5.3.4"⟩]
+  sources := [⟨"38.322", "5.3.4"⟩, ⟨"38.322", "4.2.1.3.3"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := x.missing ≠ []
@@ -343,7 +343,7 @@ def reportsFromNext.watch : Watch reportsFromNext where read := look (one Beat.c
 
 /-- It goes up to the point where it still fits in the total size of RLC PDUs indicated by the lower layer: if something missing is not reported, the first such part does not fit, in one more set or, for one more RLC SDU of a sequence, in the NACK range of the last one. -/
 abbrev reportsAllThatFits : Rule ConstructedStatus where
-  sources := [⟨"38.322", "5.3.4"⟩]
+  sources := [⟨"38.322", "5.3.4"⟩, ⟨"38.322", "4.2.1.3.3"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := ∃ p ∈ x.missing, x.reports p = false
@@ -380,13 +380,13 @@ abbrev ackAtMostHighestStatus : Rule ConstructedStatus where
   broken_ok := by decide +kernel
 def ackAtMostHighestStatus.watch : Watch ackAtMostHighestStatus where read := look (one Beat.constructedStatus)
 
-/-- A NACK_SN is the SN of an RLC SDU of which something was detected as lost: RX_Next <= SN < RX_Highest_Status, and not all its bytes have been received. -/
+/-- A NACK_SN is the SN of an RLC SDU of which something was detected as lost: RX_Next <= SN < RX_Highest_Status, and not all its bytes have been received. So is each SN of its NACK range: retransmission is requested for lost PDUs only. -/
 abbrev nackIsLost : Rule ConstructedStatus where
-  sources := [⟨"38.322", "6.2.3.12"⟩]
+  sources := [⟨"38.322", "6.2.3.12"⟩, ⟨"38.322", "4.2.1.3.3"⟩]
   strength := .must
   actors := ["receiving side of an AM RLC entity"]
   applies x := x.nacks ≠ []
-  demands x := ∀ n ∈ x.nacks, x.rank n.sn < x.rank x.highestStatus ∧ x.received n.sn = false
+  demands x := ∀ n ∈ x.nacks, ∀ i ∈ List.range (n.range.getD 1), x.rank ((n.sn + i) % x.modulus) < x.rank x.highestStatus ∧ x.received ((n.sn + i) % x.modulus) = false
   respected := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   broken := { length := 20, next := 4, highestStatus := 11, buffer := [⟨4, 0, [1, 2], false⟩, ⟨4, 4, [3], true⟩, ⟨5, 0, [7], true⟩, ⟨8, 0, [8], true⟩, ⟨9, 0, [9, 9], false⟩, ⟨12, 0, [1], true⟩], ack := 11, nacks := [{ sn := 4, so := some (2, 3) }, { sn := 5 }, { sn := 6, range := some 2 }, { sn := 9, range := some 2, so := some (2, 65535) }] }
   respected_ok := by decide +kernel

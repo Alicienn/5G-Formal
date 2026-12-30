@@ -70,6 +70,19 @@ abbrev tasksStayInTheirLayer : Rule LayerTask where
   broken_ok := by decide +kernel
 def tasksStayInTheirLayer.watch : Watch tasksStayInTheirLayer where read := layerTasks
 
+/-- The table sets the tasks of one access mode apart from those of the other: a layer does not perform a task that it has only in the other mode. Outside SNPN access mode it neither searches for SNPNs nor reports them, for instance; in it, it handles no CAG and no list of PLMNs in priority order. -/
+abbrev tasksStayInTheirMode : Rule LayerTask where
+  sources := [⟨"38.304", "4.2"⟩]
+  strength := .must
+  actors := ["NAS", "AS"]
+  applies x := x.done = true ∧ x.task ∈ tasksOf x.layer false ++ tasksOf x.layer true
+  demands x := x.task ∈ tasksOf x.layer x.snpnMode
+  respected := { layer := nasLayer, task := "maintain a list of SNPNs", snpnMode := true }
+  broken := { layer := asLayer, task := "search for cells broadcasting a CAG-ID, to support manual CAG selection", snpnMode := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def tasksStayInTheirMode.watch : Watch tasksStayInTheirMode where read := layerTasks
+
 /-- One UE performs all the tasks of each layer, first outside SNPN access mode, then in it. -/
 def tasksScenario : List Event :=
   let all (snpn : Bool) := (tasksOf nasLayer snpn).map (fun t => (FiveG.Nas.Saying.deed, performsTask nasLayer t)) ++ (tasksOf asLayer snpn).map fun t => (.deed, performsTask asLayer t)
@@ -77,7 +90,7 @@ def tasksScenario : List Event :=
 
 def tasksSubject : Subject where
   title := "38.304: tasks of NAS and AS in idle and inactive mode"
-  members := [⟨layersDoTheirTasks.watch⟩, ⟨tasksStayInTheirLayer.watch⟩]
+  members := [⟨layersDoTheirTasks.watch⟩, ⟨tasksStayInTheirLayer.watch⟩, ⟨tasksStayInTheirMode.watch⟩]
   scenario := tasksScenario
   together := Or.inr (by decide +kernel)
 
