@@ -198,3 +198,12 @@ Done on 2026-12-30 for **$8.84** against $12 to $20 expected: 113 calls, 50 minu
 - 23 clauses only describe and get no rule; the author names them. They are not marked as such yet: this takes a reader each.
 - The rules come from duty words, "only" and explicit exclusions. A sentence in the present tense got a rule in two clauses only, where it lists what applies (5.8.2.13.1 and 5.8.2.13.3.2).
 - 5.8.1 says that the UPF should answer ARP itself, 5.8.5.6 that it shall: see 23.501/2. Both are kept.
+
+# The restoration after a failure, 23.527, and the annexes of 29.244
+
+2026-12-30, the same author, continued: 23.527 whole, 38.414 clause 4 and the annexes B and D of 29.244. **$13.96** for both parts together, so $4.93 for this one: 203 new rules, 9 remarks on the text, 23.527/1 to 5 and 29.244/161 to 164, not checked yet. The model was not looked at again for this part.
+
+- Six rules of PFCP and GTP-U cite 23.527 as well now, so their reviews lapse where they had one.
+- 23.527 forbids an Error Indication for a while after a restart, and asks for one elsewhere without this exception: 23.527/1. The prohibition wins in the new rules; `Gtpu.errorIsIndicated` does not know the exception.
+- The steps of the call flows in the present tense have mostly no rule: 4.4.3.2, 6.7.2, 8.3.2.2, 8.3.4, 8.5 and 8.6. A reader may ask for some, such as the SEID set to zero in 4.4.3.2.
+- The price is low because many rules are one deed under named circumstances. They say when a node does something, not always what the message then holds: this is what a reading should look at first.

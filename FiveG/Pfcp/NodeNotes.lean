@@ -105,7 +105,7 @@ def startTimesReceived (s : PfcpStep) : List StartTimeReceived := match s.happen
 
 /--  -/
 abbrev startTimeOfASetupIsIgnored : Rule StartTimeReceived where
-  sources := [⟨"29.244", "7.4.4.1.1"⟩, ⟨"29.244", "7.4.4.2"⟩]
+  sources := [⟨"29.244", "7.4.4.1.1"⟩, ⟨"29.244", "7.4.4.2"⟩, ⟨"23.527", "4.2"⟩, ⟨"23.527", "8.1A"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.message ∈ [.associationSetupRequest, .associationSetupResponse]

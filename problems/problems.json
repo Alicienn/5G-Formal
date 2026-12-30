@@ -1601,6 +1601,122 @@
   "why": ""
  },
  {
+  "id": "23.527/1",
+  "kind": "contradiction",
+  "clauses": [
+   "23.527 4.3.2",
+   "23.527 4.3.4",
+   "23.527 4.4.2.1",
+   "23.527 5.2.1"
+  ],
+  "problem": "After its restart a UPF is forbidden to send Error Indications for a configurable period, while 4.4.2.1 and 5.2.1 ask for one for every packet without a PDR or a tunnel, without naming this exception.",
+  "quotes": [
+   [
+    "23.527 4.3.2",
+    "shall not send GTP-U Error indication message for a configurable period after an UPF restart"
+   ],
+   [
+    "23.527 5.2.1",
+    "shall discard the G-PDU and return a GTP-U Error Indication to the sending node"
+   ]
+  ],
+  "reading": "The prohibition of 4.3.2 and 4.3.4 wins during the period: the duty of 4.4.2.1 leaves the period out. The rule of 29.281 that also cites 5.2.1 does not know the period.",
+  "rules": [
+   "FiveG.UserPlane.noErrorIndicationSoonAfterRestart",
+   "FiveG.UserPlane.unmatchedPduIsDiscarded",
+   "FiveG.Gtpu.errorIsIndicated"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/2",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.527 5.5"
+  ],
+  "problem": "The report of a peer restart says that all the PFCP sessions of the peer have been modified, and only at the end comes the condition that the peer is a 5G-AN. It is not said whether it limits the change of the FARs, or what the report means, when the peer is a UPF.",
+  "quotes": [
+   [
+    "23.527 5.5",
+    "if the restarted GTP-U entity is a 5G-AN"
+   ]
+  ],
+  "reading": "The condition limits the change of the sessions and the statement about it; the restart itself is reported for any peer.",
+  "rules": [
+   "FiveG.UserPlane.restartOfAPeerIsReported"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.527 6.7.2"
+  ],
+  "problem": "\"May not\" can forbid the UDM consumer to send the resynchronization to the UDM instance that notified it, or say that it possibly goes to another one. The sentence before leaves the selection of the UDM to 23.501, which speaks for the second.",
+  "quotes": [
+   [
+    "23.527 6.7.2",
+    "may not send the re-synchronization signalling to the UDM instance"
+   ]
+  ],
+  "reading": "Read as an option: another UDM instance may be used.",
+  "rules": [
+   "FiveG.UserPlane.synchronizationTimeMayBeGiven"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/4",
+  "kind": "reference",
+  "clauses": [
+   "23.527 9.2"
+  ],
+  "problem": "After the failure of an AMF, the TSCTSF subscribes by an AMF that serves the area served before by the failed NG-RAN node; no NG-RAN failed in this clause, so the AMF instance must be meant.",
+  "quotes": [
+   [
+    "23.527 9.2",
+    "that was served by the failed or restarted NG-RAN node"
+   ]
+  ],
+  "reading": "Read as the area that the failed or restarted AMF served.",
+  "rules": [
+   "FiveG.UserPlane.tsctsfShouldSubscribeAgain"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.527/5",
+  "kind": "contradiction",
+  "clauses": [
+   "23.527 6.7.2"
+  ],
+  "problem": "In step 5 the NEF starts the resynchronization with a Nudm_EE_Subscription request, but step 7 says what the UDM does with a Nudm_EE_ModifySubscription request that has the restart flag. Nothing is said of the first request at the UDM.",
+  "quotes": [
+   [
+    "23.527 6.7.2",
+    "by sending Nudm_EE_Subscription request for each impacted UE and subscribed event"
+   ],
+   [
+    "23.527 6.7.2",
+    "If UDM receives Nudm_EE_ModifySubscription request containing"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.501/1",
   "kind": "gap",
   "clauses": [
@@ -11469,6 +11585,90 @@
   "found_by": "checker",
   "check": "confirmed",
   "why": "The caption of Figure 8.2.241-1 is 'RTP Extension Header Additional Information' against the clause title 'RTP Header Extension Additional Information', and the Bit 3 bullet says 'the Number of PDUs in the PDU Set in bytes', copied from the PSSAI bullet on the PDU Set size."
+ },
+ {
+  "id": "29.244/161",
+  "kind": "reference",
+  "clauses": [
+   "29.244 B.2.4"
+  ],
+  "problem": "The text on the combined functions points to a figure B.2.1-1, which does not exist; the figure of the clause is B.2.4-1.",
+  "quotes": [
+   [
+    "29.244 B.2.4",
+    "as shown in Figure B.2.1-1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/162",
+  "kind": "reference",
+  "clauses": [
+   "29.244 B.2.3",
+   "29.244 B.2.6"
+  ],
+  "problem": "The note says that the DNS procedures are in B.2.2, but this clause has none; they are in B.2.6.",
+  "quotes": [
+   [
+    "29.244 B.2.3",
+    "derived from DNS procedures as specified in clause B.2.2"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/163",
+  "kind": "reference",
+  "clauses": [
+   "29.244 D.2.7",
+   "29.244 D.2.1"
+  ],
+  "problem": "Step 5, the update of PSA1 with the downlink tunnel of the new UL CL, is said to be the same as in D.2.1, but D.2.1 does not describe this step.",
+  "quotes": [
+   [
+    "29.244 D.2.7",
+    "the SMF updates the remote PSA (PSA1) via N4"
+   ]
+  ],
+  "reading": "No rule: it is left to 23.502 4.23.9.",
+  "rules": [],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/164",
+  "kind": "wording",
+  "clauses": [
+   "29.244 D.2.7"
+  ],
+  "problem": "The F-TEID that the old UL CL assigns for the uplink traffic from the new one is called a DL F-TEID where it is assigned and an UL F-TEID where it is used.",
+  "quotes": [
+   [
+    "29.244 D.2.7",
+    "assigns a new N9 DL F-TEID to receive the UL traffic"
+   ],
+   [
+    "29.244 D.2.7",
+    "new N9 UL F-TEID assigned by the old UL CL/BP"
+   ]
+  ],
+  "reading": "Taken as one F-TEID, for the uplink traffic.",
+  "rules": [
+   "FiveG.UserPlane.iSmfSetsTheForwardingUp"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "29.281/1",

@@ -410,9 +410,9 @@ def pathReportsOwed (s : PfcpStep) : List PathReportOwed := match s.happens with
 
 /-- When the UP function detects that a user plane path has failed or has recovered, it sends a PFCP Node Report with a User Plane Path Failure Report, or a User Plane Path Recovery Report, that has the IP address of the remote GTP-U peer. -/
 abbrev pathChangesAreReported : Rule PathReportOwed where
-  sources := [⟨"29.244", "5.10A"⟩]
+  sources := [⟨"29.244", "5.10A"⟩, ⟨"23.527", "5.4"⟩]
   strength := .must
-  actors := ["UP function"]
+  actors := ["UP function", "UPF"]
   applies _ := True
   demands x := x.sent = true
   respected := ⟨false, [10, 0, 0, 7], true⟩

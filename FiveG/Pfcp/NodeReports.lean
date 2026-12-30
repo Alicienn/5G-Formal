@@ -94,7 +94,7 @@ def reportsMoved (s : PfcpStep) : List ReportMoved := match s.happens with
 
 /-- For the sessions that a PFCP Session Change Info names by FQ-CSID, by Group Id or by the CP IP address in their F-SEID, the UP function sends the subsequent PFCP Session Report Requests to the alternative IP address that it gives. -/
 abbrev reportsGoToTheAlternative : Rule ReportMoved where
-  sources := [⟨"29.244", "7.4.7.1"⟩, ⟨"29.244", "5.22.4"⟩]
+  sources := [⟨"29.244", "7.4.7.1"⟩, ⟨"29.244", "5.22.4"⟩, ⟨"23.527", "4.7.3"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies x := x.concerned = true

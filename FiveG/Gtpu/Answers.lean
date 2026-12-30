@@ -99,7 +99,7 @@ def responseCopiesSequence.watch : Watch responseCopiesSequence where read := ob
 
 /-- A G-PDU for which no context exists, with a TEID other than all zeros, is answered with an Error Indication to the originating node. -/
 abbrev errorIsIndicated : Rule Answer where
-  sources := [⟨"29.281", "7.3.1"⟩]
+  sources := [⟨"29.281", "7.3.1"⟩, ⟨"23.527", "5.2.1"⟩]
   strength := .must
   actors := ["GTP-U entity"]
   applies x := x.type = 26 ∧ x.asked.isSome = true
@@ -298,7 +298,7 @@ def unknownHeaderIsLogged.watch : Watch unknownHeaderIsLogged where read := obse
 
 /-- A G-PDU for which no context exists is discarded, whatever its TEID. -/
 abbrev gpduWithoutContextDiscarded : Rule MessageFate where
-  sources := [⟨"29.281", "7.3.1"⟩]
+  sources := [⟨"29.281", "7.3.1"⟩, ⟨"23.527", "5.2.1"⟩]
   strength := .must
   actors := ["GTP-U entity"]
   applies x := x.type = 255 ∧ x.context = false ∧ x.discarded.isSome = true
