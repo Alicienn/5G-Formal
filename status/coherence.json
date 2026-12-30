@@ -6943,6 +6943,47 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.edgeComputing": {
+   "title": "Uplink buffering and edge computing",
+   "rules": [
+    "FiveG.Pfcp.uplinkWaitsForQuota",
+    "FiveG.Pfcp.relocationBuffersThenForwards",
+    "FiveG.Pfcp.serverAddressesAreReplaced",
+    "FiveG.Pfcp.visitedDnsIsRedirected",
+    "FiveG.Pfcp.addressesAreReplacedAsAsked",
+    "FiveG.Pfcp.localDnsTrafficIsRouted",
+    "FiveG.Pfcp.dnsTakesTheN6Tunnel",
+    "FiveG.Pfcp.dnsTakesTheMappedAddress",
+    "FiveG.Pfcp.pdrsMayShareAMappedAddress",
+    "FiveG.Pfcp.overlappingSessionsHaveTheirTunnel",
+    "FiveG.Pfcp.tunnelMayComeFromTheProfile",
+    "FiveG.Pfcp.visitedUpfTellsTerminalsApart"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.elementsInMessages": {
+   "title": "Information elements in messages",
+   "rules": [
+    "FiveG.Pfcp.elementsHaveTheirLength",
+    "FiveG.Pfcp.messagesMayHaveElements",
+    "FiveG.Pfcp.refusalHasOnlyItsCause",
+    "FiveG.Pfcp.refusalMayTellMore",
+    "FiveG.Pfcp.missingElementIsNamed",
+    "FiveG.Pfcp.presenceFollowsTheGroup",
+    "FiveG.Pfcp.missingElementsStopTheProcedure",
+    "FiveG.Pfcp.absenceIsNoError",
+    "FiveG.Pfcp.refusedGroupMayBeShort"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 34,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.ethernetTraffic": {
    "title": "Ethernet PDU sessions",
    "rules": [
@@ -6997,6 +7038,48 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 25,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.extendedReality": {
+   "title": "Marking and measuring for extended reality",
+   "rules": [
+    "FiveG.Pfcp.trafficParametersAreAskedInAnSrr",
+    "FiveG.Pfcp.trafficParametersMayBeMeasured",
+    "FiveG.Pfcp.trafficMeasurementMayBeStopped",
+    "FiveG.Pfcp.jitterMeasurementSaysWhatIsKnown",
+    "FiveG.Pfcp.markingIsAskedInTheQer",
+    "FiveG.Pfcp.importanceIsPassedOn",
+    "FiveG.Pfcp.protocolMayBeDescribed",
+    "FiveG.Pfcp.l4sStopsWithoutReports",
+    "FiveG.Pfcp.markingNeedsTheAccess",
+    "FiveG.Pfcp.pduSetsMayFollowAHandover",
+    "FiveG.Pfcp.expeditedDataHaveTwoPdrs",
+    "FiveG.Pfcp.othersMayBeReflectiveToo",
+    "FiveG.Pfcp.moqRelayIsEnabled",
+    "FiveG.Pfcp.proxyIsReachedByConnectUdp",
+    "FiveG.Pfcp.moqRelayAddressIsReturned",
+    "FiveG.Pfcp.upfMarksAndMeasures",
+    "FiveG.Pfcp.upfServesMediaOverN6",
+    "FiveG.Pfcp.markingStopsWhenAsked",
+    "FiveG.Pfcp.n6SignallingMayHelp"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.featuresInUse": {
+   "title": "Using the features of the UP function",
+   "rules": [
+    "FiveG.Pfcp.elementsNeedTheirFeature",
+    "FiveG.Pfcp.featuresMayBeUsed",
+    "FiveG.Pfcp.bitrateComesWithDirectReports"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -7078,6 +7161,77 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.mbsSessions": {
+   "title": "MBS sessions over N4mb",
+   "rules": [
+    "FiveG.Pfcp.mbsSessionIsIdentified",
+    "FiveG.Pfcp.mbsDataHasItsEntry",
+    "FiveG.Pfcp.mbsFlowIsMarked",
+    "FiveG.Pfcp.mbsDataIsForwarded",
+    "FiveG.Pfcp.mbsFlagsMayBeSet",
+    "FiveG.Pfcp.mbSmfEstablishesSessions",
+    "FiveG.Pfcp.mbsFiltersAreForTheInnerLayer",
+    "FiveG.Pfcp.mbUpfDelivers",
+    "FiveG.Pfcp.mbUpfReturnsItsAddresses",
+    "FiveG.Pfcp.mbsActivityMayBeWatched",
+    "FiveG.Pfcp.mbsDeactivationStopsForwarding",
+    "FiveG.Pfcp.mbsTunnelsMayBeDeleted",
+    "FiveG.Pfcp.deletedTunnelsAreGivenAgain",
+    "FiveG.Pfcp.activationMaySetTheTimer",
+    "FiveG.Pfcp.mbUpfKeepsOrDropsTheTunnels",
+    "FiveG.Pfcp.mbsUsageIsVolumeOnly",
+    "FiveG.Pfcp.multicastUsageMayBeMeasured",
+    "FiveG.Pfcp.mbSmfSupportsSessionCharging"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.multicastToPduSessions": {
+   "title": "Multicast MBS data in PDU sessions",
+   "rules": [
+    "FiveG.Pfcp.multicastSessionIsNamed",
+    "FiveG.Pfcp.multicastPdrsHaveTheirEntry",
+    "FiveG.Pfcp.transportMayBeGivenAgain",
+    "FiveG.Pfcp.multicastMayBeForwardedOrSuspended",
+    "FiveG.Pfcp.multicastFlowsMayDiffer",
+    "FiveG.Pfcp.multicastPdrsAreRemovedOrDrop",
+    "FiveG.Pfcp.keptPdrsForwardAgain",
+    "FiveG.Pfcp.newTransportIsGiven",
+    "FiveG.Pfcp.upfReceivesOneCopy",
+    "FiveG.Pfcp.mbsTunnelIsReturned",
+    "FiveG.Pfcp.mbsFlagsTellTheTunnel",
+    "FiveG.Pfcp.smfFollowsTheMbsFlags",
+    "FiveG.Pfcp.combinedMbUpfMayChoose",
+    "FiveG.Pfcp.combinedActsAsIfApart"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.n6Delay": {
+   "title": "Measuring the N6 delay",
+   "rules": [
+    "FiveG.Pfcp.delayMayBeMeasured",
+    "FiveG.Pfcp.delayNeedsTheFeature",
+    "FiveG.Pfcp.reportingTypesExclude",
+    "FiveG.Pfcp.instancesFollowTheUpdate",
+    "FiveG.Pfcp.n6DelayIsMeasuredAsAsked",
+    "FiveG.Pfcp.stoppedDelaysAreNotMeasured",
+    "FiveG.Pfcp.delayShouldBeTriedAgain",
+    "FiveG.Pfcp.resultsAreReportedInTime",
+    "FiveG.Pfcp.noReportDuringTheWait"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -7198,6 +7352,25 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.payloadHeaders": {
+   "title": "Handling payload headers",
+   "rules": [
+    "FiveG.Pfcp.newHeaderRuleIsComplete",
+    "FiveG.Pfcp.headerControlIsComplete",
+    "FiveG.Pfcp.headerReportingIsComplete",
+    "FiveG.Pfcp.headerRuleMayHave",
+    "FiveG.Pfcp.pdrHasItsHeaderRules",
+    "FiveG.Pfcp.headerRulesAreDeletedByTheirId",
+    "FiveG.Pfcp.headerRulesMayBeUpdated",
+    "FiveG.Pfcp.headersAreHandledInOrder",
+    "FiveG.Pfcp.lastHeaderActionsMayBeReported"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.performanceRules": {
    "title": "PFCP: Access performance and access availability",
    "rules": [
@@ -7315,6 +7488,25 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.protocolErrors": {
+   "title": "Protocol errors",
+   "rules": [
+    "FiveG.Pfcp.faultyRequestsAreRefused",
+    "FiveG.Pfcp.messagesAreDiscarded",
+    "FiveG.Pfcp.elementsAreDiscarded",
+    "FiveG.Pfcp.presenceIsChecked",
+    "FiveG.Pfcp.wrongRepliesEndTheRequest",
+    "FiveG.Pfcp.wrongRequestsAreAnswered",
+    "FiveG.Pfcp.spareIsNotChecked",
+    "FiveG.Pfcp.protocolErrorsShouldBeLogged",
+    "FiveG.Pfcp.errorsMayBeCounted"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.proxiesRules": {
    "title": "PFCP: Steering functionalities and multipath proxies",
    "rules": [
@@ -7374,6 +7566,34 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 30,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.qosMonitoringRules": {
+   "title": "QoS monitoring per QoS flow",
+   "rules": [
+    "FiveG.Pfcp.monitoringSaysWhatAndHow",
+    "FiveG.Pfcp.eventReportsHaveThresholds",
+    "FiveG.Pfcp.periodicReportsHaveAPeriod",
+    "FiveG.Pfcp.delayTolerantReportsHaveATime",
+    "FiveG.Pfcp.congestionIsReportedOnEvents",
+    "FiveG.Pfcp.bitrateIsReportedDirectly",
+    "FiveG.Pfcp.dataRateMayBeReportedBothWays",
+    "FiveG.Pfcp.monitoringIsAskedInAnSrr",
+    "FiveG.Pfcp.directReportsNameTheirConsumer",
+    "FiveG.Pfcp.remainingDataIsSettled",
+    "FiveG.Pfcp.parametersMayBeCombined",
+    "FiveG.Pfcp.changedMonitoringIsComplete",
+    "FiveG.Pfcp.monitoringMayBeChangedOrStopped",
+    "FiveG.Pfcp.eachRequesterHasItsSrr",
+    "FiveG.Pfcp.upfMonitorsQosFlows",
+    "FiveG.Pfcp.stoppedMonitoringEnds",
+    "FiveG.Pfcp.smfGetsNoDirectReports",
+    "FiveG.Pfcp.monitoringReportsMayBeGrouped"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 21,
    "open": [],
    "conflicts": []
   },
@@ -7447,6 +7667,29 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 36,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Pfcp.reliableDelivery": {
+   "title": "Delivering and bundling messages",
+   "rules": [
+    "FiveG.Pfcp.retransmissionIsTheSame",
+    "FiveG.Pfcp.numbersAreUnique",
+    "FiveG.Pfcp.requestsAreHeldAndRepeated",
+    "FiveG.Pfcp.requestsAreNotRepeatedForEver",
+    "FiveG.Pfcp.requestHasOneResponse",
+    "FiveG.Pfcp.failureShouldBeTold",
+    "FiveG.Pfcp.severalRequestsMayWait",
+    "FiveG.Pfcp.onlySessionMessagesAreBundled",
+    "FiveG.Pfcp.sessionMessagesMayBeBundled",
+    "FiveG.Pfcp.followedMessageIsFlagged",
+    "FiveG.Pfcp.peersAreNotMixed",
+    "FiveG.Pfcp.bundledMessagesAreOrdinary",
+    "FiveG.Pfcp.mostSignificantOctetComesFirst"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -7605,6 +7848,28 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Pfcp.slicesAndPaging": {
+   "title": "Slices, paging policy, events, failed PFDs and energy",
+   "rules": [
+    "FiveG.Pfcp.resourcesFollowTheSlice",
+    "FiveG.Pfcp.severalSlicesMayBeServed",
+    "FiveG.Pfcp.eachPagingPolicyHasItsPdr",
+    "FiveG.Pfcp.pagingControlMayHave",
+    "FiveG.Pfcp.anchorShouldKnowDnnAndSlice",
+    "FiveG.Pfcp.partialPfdsAreAnnounced",
+    "FiveG.Pfcp.failedPfdsAreRemembered",
+    "FiveG.Pfcp.failedPfdsShouldNotGoElsewhere",
+    "FiveG.Pfcp.energyNeedsVolumes",
+    "FiveG.Pfcp.pathChangeAsksForUsage",
+    "FiveG.Pfcp.energyMeasurementMayStop",
+    "FiveG.Pfcp.onlyAccess3gppCounts"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Pfcp.steeringRules": {
    "title": "PFCP: MA PDU sessions and their tunnels",
    "rules": [
@@ -7643,7 +7908,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 5,
+   "pairs": 7,
    "open": [],
    "conflicts": []
   },
@@ -7835,7 +8100,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 113,
+   "pairs": 144,
    "open": [],
    "conflicts": []
   },
@@ -9070,7 +9335,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 10843,
+ "pairs": 10921,
  "skipped": [
   [
    "AIMLE client",

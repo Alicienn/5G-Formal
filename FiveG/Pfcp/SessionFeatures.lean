@@ -23,7 +23,7 @@ def inactivityTimersSent (s : PfcpStep) : List InactivityTimerSent := match s.ha
 
 /-- The CP function may ask the UP function to detect and report that a PFCP session receives no user plane packets, with a User Plane Inactivity Timer in the request that establishes or modifies the session. -/
 abbrev inactivityMayBeWatched : Rule InactivityTimerSent where
-  sources := [⟨"29.244", "5.11.2"⟩]
+  sources := [⟨"29.244", "5.11.2"⟩, ⟨"29.244", "5.34.2.3"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.had = false
@@ -36,7 +36,7 @@ def inactivityMayBeWatched.watch : Watch inactivityMayBeWatched where read := ob
 
 /-- The CP function may update the User Plane Inactivity Timer in later PFCP Session Modification Requests. -/
 abbrev inactivityTimerMayBeUpdated : Rule InactivityTimerSent where
-  sources := [⟨"29.244", "5.11.2"⟩]
+  sources := [⟨"29.244", "5.11.2"⟩, ⟨"29.244", "5.34.2.3"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.had = true ∧ x.modification = true
@@ -73,7 +73,7 @@ def inactivitiesReported (s : PfcpStep) : List InactivityReported := match s.hap
 
 /-- The UP function reports the inactivity of a session when it lasts longer than the timer provisioned, which is not zero. After the report it stops watching, as if no timer had been provisioned, until a new one comes. -/
 abbrev inactivityIsReportedOnlyWhenWatched : Rule InactivityReported where
-  sources := [⟨"29.244", "5.11.2"⟩]
+  sources := [⟨"29.244", "5.11.2"⟩, ⟨"29.244", "5.34.2.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -593,7 +593,7 @@ abbrev activationHasEndpointAndPrecedence : Rule PredefinedRequest where
   broken_ok := by decide +kernel
 def activationHasEndpointAndPrecedence.watch : Watch activationHasEndpointAndPrecedence where read := observe predefinedRequests
 
-/-- When both functions support the ADPDP feature, the CP function may activate one or more pre-defined PDRs for a PFCP session, when it establishes or modifies the session. -/
+/-- In an establishment or a modification, the CP function is free to turn on pre-defined PDRs of the session, one or several, if ADPDP is supported on both sides. -/
 abbrev predefinedPdrsMayBeActivated : Rule PredefinedRequest where
   sources := [⟨"29.244", "5.19"⟩, ⟨"29.244", "5.4.9"⟩]
   strength := .may

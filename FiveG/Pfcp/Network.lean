@@ -49,6 +49,7 @@ inductive CpFeature where
   | partialPfdAcceptance
   | partialSuccess
   | additionalReports
+  | bundling
 deriving DecidableEq
 /-- The features of a UP function that these clauses speak of.
 From: 29.244 8.2.25
@@ -117,12 +118,32 @@ inductive UpFeature where
   | tsnTalker
   | mpquicIp
   | mpquicEthernet
+  | relocationBuffering
+  | addressReplacement
+  | dnsSteering
+  | mbsCharging
+  | l4sMarking
+  | dynamicTraffic
+  | multiplexedMedia
+  | moqRelay
+  | connectUdp
+  | udpOption
+  | congestionMonitoring
+  | rateMonitoring
+  | bitrateMonitoring
+  | eventSubscription
+  | pagingPolicyControl
+  | multicastDelivery
+  | jitterMeasurement
+  | bundling
+  | n6Tunnels
+  | mappedAddresses
 deriving DecidableEq
-/-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD, PSUCC, ARDR: octet, counted from the first of the content, and bit. -/
+/-- LOAD, OVRL, EPFAR, SSET, MPAS, UIAUR, PAPFD, PSUCC, ARDR, BUNDL: octet, counted from the first of the content, and bit. -/
 def CpFeature.place : CpFeature → Nat × Nat
   | .loadControl => (1, 1) | .overloadControl => (1, 2) | .enhancedRelease => (1, 3) | .smfSetSessions => (1, 4)
-  | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3) | .partialSuccess => (2, 1) | .additionalReports => (1, 7)
-/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM; DDND, DLBD, TRST, HEEU, TREU, UDBC, QUOAC, DPDRA, MNOP, MTE, VTIME, NORP, MT-EDT, ETHAR, DDDS, QUASF, NSPOC, DRQOS, AFSFC, REDSM, DBDM, PDUSM, EDBNC, MT-SDT, USHPH, PSITLM; GCOM, RTTL, IPTV, TSN, MPTCP, ATSSS-LL, GPQM, RDS, RTTWP, L2TP, MPQUIC-UDP, TSCTS, DRTSC, DETNET, CN-TL, MPQUIC-IP, MPQUIC-E. -/
+  | .smfSetAssociations => (1, 6) | .addressUsageReporting => (1, 8) | .partialPfdAcceptance => (2, 3) | .partialSuccess => (2, 1) | .additionalReports => (1, 7) | .bundling => (1, 5)
+/-- PFDM, EPFAR, MPAS, RESPS, PSUPRM, UN6DM, PAPFD; FTUP, EMPU, PDIU, TRACE, FRRT, PFDE, ADPDP, UEIP, SSET, IP6PL, QFQM, UPIDP, ULM; DDND, DLBD, TRST, HEEU, TREU, UDBC, QUOAC, DPDRA, MNOP, MTE, VTIME, NORP, MT-EDT, ETHAR, DDDS, QUASF, NSPOC, DRQOS, AFSFC, REDSM, DBDM, PDUSM, EDBNC, MT-SDT, USHPH, PSITLM; GCOM, RTTL, IPTV, TSN, MPTCP, ATSSS-LL, GPQM, RDS, RTTWP, L2TP, MPQUIC-UDP, TSCTS, DRTSC, DETNET, CN-TL, MPQUIC-IP, MPQUIC-E; UPBER, IPREP, DNSTS, MBSCH, EML4S, DYNTR, MUXMF, MOQ, CONUDP, UDPOPT, QMCON, QMDRM, QMABR, UPSBIES, EPPPI, MBSN4, N6JEDB, BUNDL, UN6TU, UMN6IP. -/
 def UpFeature.place : UpFeature → Nat × Nat
   | .pfdManagement => (1, 6) | .enhancedRelease => (2, 8) | .smfSetAssociations => (4, 1) | .sessionRestoration => (6, 6)
   | .perSliceResources => (7, 3) | .n6DelayMeasurement => (10, 2) | .partialPfdAcceptance => (11, 7)
@@ -138,6 +159,11 @@ def UpFeature.place : UpFeature → Nat × Nat
   | .headerHandling => (10, 4) | .importanceMarking => (11, 4)
   | .groupCommunication => (3, 8) | .redundantTransport => (4, 2) | .iptv => (4, 5) | .timeSensitiveNetwork => (4, 7) | .mptcp => (4, 8) | .lowLayerSteering => (5, 1) | .pathMonitoring => (5, 3) | .reliableData => (5, 8) | .rttWithoutPmf => (6, 1)
   | .l2tp => (6, 4) | .mpquicUdp => (7, 8) | .timeSensitiveCommunication => (8, 3) | .directTscReporting => (8, 4) | .deterministicNetwork => (8, 7) | .tsnTalker => (9, 2) | .mpquicIp => (10, 5) | .mpquicEthernet => (10, 6)
+  | .relocationBuffering => (6, 5) | .addressReplacement => (6, 7) | .dnsSteering => (6, 8) | .mbsCharging => (10, 1)
+  | .l4sMarking => (8, 8) | .dynamicTraffic => (10, 7) | .multiplexedMedia => (10, 8) | .moqRelay => (11, 2)
+  | .connectUdp => (11, 1) | .udpOption => (11, 5) | .congestionMonitoring => (8, 6) | .rateMonitoring => (9, 3)
+  | .bitrateMonitoring => (11, 6) | .eventSubscription => (9, 6) | .pagingPolicyControl => (7, 4) | .multicastDelivery => (7, 2)
+  | .jitterMeasurement => (8, 5) | .bundling => (3, 7) | .n6Tunnels => (9, 8) | .mappedAddresses => (9, 7)
 def cpHas (features : Octets) (f : CpFeature) : Bool := bitOf features f.place.1 f.place.2
 def upHas (features : Octets) (f : UpFeature) : Bool := bitOf features f.place.1 f.place.2
 
