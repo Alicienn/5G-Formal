@@ -78,3 +78,13 @@ What the traffic said against the rules, each time settled by the text:
 2026-12-30, a reader of Opus 5.5, **$3.52**: 76 clauses. Two entries refused, both in 6.5.3.2, where a should was written as a must, and one demand missing there. One planted error was accepted, so the reading of 6.4.3.4.4 does not count.
 
 A second reader of Opus 5.5 read 6.10 to 6.14 and the annexes, **$4.84**: 59 clauses, 2 rules refused, 4 demands missing, every planted error found. In clause 6, more than 99 of 100 entries are accepted, as in clauses 4 and 5; but a reader finds 5 demands missing in 135 clauses, instead of 32 in 56. The repair goes to one author.
+
+The repair, by an agent of Opus 5.5: **$2.65** for 9 points. Two obligations are now recommendations, three rules are corrected, two are new (`selectedTargetGoesAsAcrossPlmns`, `alternativeUriIsKept`), and the text has one more problem, 29.500/67.
+
+# What lapses a reading
+
+This repair added one word to the shared list of what an NF decides, and the readings of all 682 rules on the core services lapsed, though 6 of them had changed. The same had happened to 294 answers on clauses 4 and 5 before. Since 2026-12-30 the mark of a rule leaves out the names of a list of names (`inductive`) that nothing else in the rule, and in what it rests on, says. Any other change of what the reader saw lapses the reading, as before.
+
+What this gives up: a rule with a default case, "in all the other cases", also covers a name added later, and no reader is asked to look at it again.
+
+The stored answers kept their value only where the old mark was the one of the same rule in a copy of the library that could still be built; the program never replaced the mark of an answer that it could not find again.

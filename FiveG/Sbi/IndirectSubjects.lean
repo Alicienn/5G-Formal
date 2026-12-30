@@ -149,12 +149,12 @@ def indirectPlmnsMessageSubject : Subject where
 def indirectPlmnsDecisionScenario : List Event := List.flatten
   [courseOf 1 targetScpMayReselectInTheSet.respected, courseOf 2 selectionRulesApplyAcrossPlmns.respected, courseOf 3 authorizationRulesApplyAcrossPlmns.respected,
    courseOf 4 sourcePlmnRoutesAsUsual.respected, courseOf 5 relaysActAsScpAndNextScp.respected, courseOf 6 seppFitsTheTargetNetwork.respected,
-   courseOf 7 otherScpIsTaken.respected, courseOf 8 lastHopIsRoutedAsUsual.respected]
+   courseOf 7 otherScpIsTaken.respected, courseOf 8 lastHopIsRoutedAsUsual.respected, courseOf 9 selectedTargetGoesAsAcrossPlmns.respected]
 
 def indirectPlmnsDecisionSubject : Subject where
   title := "5G services: decisions about indirect communication between PLMNs"
   members := [⟨targetScpMayReselectInTheSet.watch⟩, ⟨selectionRulesApplyAcrossPlmns.watch⟩, ⟨authorizationRulesApplyAcrossPlmns.watch⟩, ⟨sourcePlmnRoutesAsUsual.watch⟩, ⟨relaysActAsScpAndNextScp.watch⟩,
-    ⟨seppFitsTheTargetNetwork.watch⟩, ⟨otherScpIsTaken.watch⟩, ⟨lastHopIsRoutedAsUsual.watch⟩]
+    ⟨seppFitsTheTargetNetwork.watch⟩, ⟨otherScpIsTaken.watch⟩, ⟨lastHopIsRoutedAsUsual.watch⟩, ⟨selectedTargetGoesAsAcrossPlmns.watch⟩]
   scenario := indirectPlmnsDecisionScenario
   together := Or.inr (by decide +kernel)
 
@@ -183,14 +183,14 @@ def bindingUseDecisionScenario : List Event := List.flatten
    courseOf 10 bindingGuidesTheSelection.respected, courseOf 11 otherServiceUsesTheBinding.respected, courseOf 12 profileMayHaveTheBinding.respected,
    courseOf 13 profileBindingIsFetched.respected, courseOf 14 profileBindingIsKeptUpToDate.respected, courseOf 15 notificationsFollowTheBinding.respected,
    courseOf 16 endpointIsLookedUpAtItsLevel.respected, courseOf 17 otherUriIsDerivedAsUsual.respected, courseOf 18 oneBindingForResourceAndSubscription.respected,
-   courseOf 19 callbacksAreBoundLikeNotifications.respected]
+   courseOf 19 callbacksAreBoundLikeNotifications.respected, courseOf 20 alternativeUriIsKept.respected]
 
 def bindingUseDecisionSubject : Subject where
   title := "5G services: decisions about use of bindings"
   members := [⟨bindingIsStored.watch⟩, ⟨silenceKeepsTheBinding.watch⟩, ⟨changedOwnerEndsTheBinding.watch⟩, ⟨receivedUriComesFirst.watch⟩, ⟨boundAlternativeMayBeTaken.watch⟩,
     ⟨boundEntityIsPreferred.watch⟩, ⟨unboundResourceIsExclusive.watch⟩, ⟨contextsMayShareABinding.watch⟩, ⟨groupMayBeUpdatedEverywhere.watch⟩, ⟨bindingGuidesTheSelection.watch⟩,
     ⟨otherServiceUsesTheBinding.watch⟩, ⟨profileMayHaveTheBinding.watch⟩, ⟨profileBindingIsFetched.watch⟩, ⟨profileBindingIsKeptUpToDate.watch⟩, ⟨notificationsFollowTheBinding.watch⟩,
-    ⟨endpointIsLookedUpAtItsLevel.watch⟩, ⟨otherUriIsDerivedAsUsual.watch⟩, ⟨oneBindingForResourceAndSubscription.watch⟩, ⟨callbacksAreBoundLikeNotifications.watch⟩]
+    ⟨endpointIsLookedUpAtItsLevel.watch⟩, ⟨otherUriIsDerivedAsUsual.watch⟩, ⟨oneBindingForResourceAndSubscription.watch⟩, ⟨callbacksAreBoundLikeNotifications.watch⟩, ⟨alternativeUriIsKept.watch⟩]
   scenario := bindingUseDecisionScenario
   together := Or.inr (by decide +kernel)
 

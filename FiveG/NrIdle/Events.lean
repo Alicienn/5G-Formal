@@ -60,7 +60,8 @@ What a cell broadcasts is a list of names with a value (`Parameters`), the names
 * When an RRCRelease makes the UE enter another RRC state, say `rrcStateChanges` before `receivesRelease`: the priorities of this message stay.
 * `t320Expires`, `rrcStateChanges`, `networkSelectionAsked`: the dedicated priorities are gone. `deletes dedicatedPriorities` too.
 * `excludes e`, `handlesBarred b`: the cell, or its frequency, is no candidate for these seconds. `performs removesAllLimitations` ends all of this.
-* `takesPriority f p`: from now on the UE uses this priority for this frequency, whatever is signalled. `considersFrequency highest` and `lowest` with `.of (theFrequency f)` do the same with the highest and the lowest. Say so whenever the UE uses a priority that is not the signalled one, as it may for sidelink or MBS and has to for slices, HSDN or T325. `nasGives`, `campsOn` another cell and `receivesRelease` forget all these.
+* `bestCellIs c`: a fact, the cell that is the highest ranked or best one now. An exclusion for one of the reasons of 5.2.4.4 is on account of this cell; say `ceases` when another one takes its place.
+* `takesPriority f p`: from now on the UE uses this priority for this frequency, whatever is signalled. `considersFrequency highest` and `lowest` with `.of (theFrequency f)` do the same with the highest and the lowest. Say so whenever the UE uses a priority that is not the signalled one, as it may for sidelink or MBS and has to for slices, HSDN or T325. `nasGives`, `campsOn` another cell and `receivesRelease` forget all these. While the facts open such a priority for some frequency, without naming it, the reselection rules judge only with the frequencies whose priority the UE has said.
 * `setsReference r v`: SrxlevRef and the like. `takesMobility s`: the mobility state.
 * `startsNetworkSearch`: the networks found and reported before no longer count. `searchesCarrier s`: the cells that it read are found. `reports r`: this network is reported.
 * `finds n`: the cell on which the current search ends.
@@ -452,6 +453,8 @@ def candidate := "candidate"
 def fulfilsS (cell source : Nat) (final : Bool := false) : Act := { verb := "takes criterion S as fulfilled", value := if final then "final check" else "evaluation", about := pack [cell, source] }
 /-- Deed: the UE gives this cell this R value in the ranking. -/
 def ranksCell (cell : Nat) (value : Int) : Act := { verb := "ranks the cell", about := pack (cell, value) }
+/-- Fact: this cell is now the highest ranked cell, or the best cell by the absolute priority reselection criteria. Say `ceases` of it when another cell takes its place. -/
+def bestCellIs (cell : Nat) : Act := { verb := "has as highest ranked or best cell", about := pack cell }
 /-- Deeds of a search for networks: it begins; the UE searches a carrier; a search, for networks or for a cell, ends; AS reports a network to NAS. -/
 def startsNetworkSearch : Act := { verb := "starts a search for available networks" }
 def searchesCarrier (s : CarrierSearch) : Act := { verb := "searches a carrier", about := pack s }

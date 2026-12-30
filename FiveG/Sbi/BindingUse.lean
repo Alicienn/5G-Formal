@@ -306,15 +306,15 @@ abbrev differentSetsAreNamed : Rule (About "NF service set of a binding") where
   broken_ok := by decide +kernel
 def differentSetsAreNamed.watch : Watch differentSetsAreNamed where read := about "NF service set of a binding"
 
-/-- A Binding Indication for several contexts has the parameter group set to "true". -/
+/-- Where the features of the API say that one Binding Indication may serve several contexts, a Binding Indication for several contexts has the parameter group set to "true". Without this support, nothing is asked. -/
 abbrev groupIsSaid : Rule (About "group of contexts") where
   sources := [⟨"29.500", "6.12.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
-  applies x := givenBindings x.sent ≠ [] ∧ x.is .bindingForSeveralContexts = true
+  applies x := givenBindings x.sent ≠ [] ∧ x.is .bindingForSeveralContexts = true ∧ x.is .groupBindingSupported = true
   demands x := ∃ b ∈ givenBindings x.sent, valuesOf b "group" = ["true"]
-  respected := { sent := bindingAnswered (setBinding "; group=true") [.holds .bindingForSeveralContexts true] }
-  broken := { sent := bindingAnswered (setBinding) [.holds .bindingForSeveralContexts true] }
+  respected := { sent := bindingAnswered (setBinding "; group=true") [.holds .bindingForSeveralContexts true, .holds .groupBindingSupported true] }
+  broken := { sent := bindingAnswered (setBinding) [.holds .bindingForSeveralContexts true, .holds .groupBindingSupported true] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def groupIsSaid.watch : Watch groupIsSaid where read := about "group of contexts"
@@ -645,6 +645,19 @@ abbrev otherUriIsDerivedAsUsual : Rule (Decided .derivesAlternativeUri) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def otherUriIsDerivedAsUsual.watch : Watch otherUriIsDerivedAsUsual where read := decided .derivesAlternativeUri
+
+/-- Once the producer or the SCP has derived the other notification or callback URI because the endpoint of the subscription could not be reached, it sends the later notifications to that URI. -/
+abbrev alternativeUriIsKept : Rule (Decided .keepsUsingNewUri) where
+  sources := [⟨"29.500", "6.12.4"⟩]
+  strength := .must
+  actors := ["NF service producer", "SCP"]
+  applies x := x.is .peerReselected = true ∧ x.is .storedUriUnreachable = true ∧ x.is .uriReplaced = true
+  demands x := x.done = true
+  respected := { circumstances := [(.peerReselected, true), (.storedUriUnreachable, true), (.uriReplaced, true)], done := true }
+  broken := { circumstances := [(.peerReselected, true), (.storedUriUnreachable, true), (.uriReplaced, true)], done := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def alternativeUriIsKept.watch : Watch alternativeUriIsKept where read := decided .keepsUsingNewUri
 
 /-- If a request creates a resource and a subscription, the Binding Indication of the response applies to both: both are bound to the same set of producers or to the same producer. -/
 abbrev oneBindingForResourceAndSubscription : Rule (Decided .bindsResourceAndSubscriptionAlike) where

@@ -177,9 +177,9 @@ abbrev nextHopRootMayHaveAPrefix : Rule (About "3gpp-sbi-target-apiroot") where
   broken_ok := by decide +kernel
 def nextHopRootMayHaveAPrefix.watch : Watch nextHopRootMayHaveAPrefix where read := about "3gpp-sbi-target-apiroot"
 
-/-- Between SEPPs, a request has no 3gpp-Sbi-Target-apiRoot if PRINS is negotiated, or if TLS is and one of the SEPPs does not support this header: a SEPP that received it removes it. -/
+/-- Between SEPPs, a request has no 3gpp-Sbi-Target-apiRoot if PRINS is negotiated, or if TLS is and one of the SEPPs does not support this header: a SEPP that received it removes it. Between PLMNs with indirect communication, this holds for a request with or without the address of its target. -/
 abbrev targetHeaderStaysInsideThePlmn : Rule (About "3gpp-sbi-target-apiroot") where
-  sources := [⟨"29.500", "6.1.4.3.4"⟩]
+  sources := [⟨"29.500", "6.1.4.3.4"⟩, ⟨"29.500", "6.10.12.3.3"⟩]
   strength := .must
   actors := ["SEPP"]
   applies x := betweenSepps x = true ∧ (x.is .prinsBetweenSepps = true ∨ x.is .tlsBetweenSepps = true ∧ x.isNot .bothSeppsSupportTargetApiRoot = true)
@@ -190,12 +190,15 @@ abbrev targetHeaderStaysInsideThePlmn : Rule (About "3gpp-sbi-target-apiroot") w
   broken_ok := by decide +kernel
 def targetHeaderStaysInsideThePlmn.watch : Watch targetHeaderStaysInsideThePlmn where read := about "3gpp-sbi-target-apiroot"
 
-/-- Between SEPPs, the request URI has the apiRoot of the remote SEPP if PRINS is negotiated, or if TLS is and both support 3gpp-Sbi-Target-apiRoot. If TLS is negotiated and one of them does not support this header, it has the apiRoot of the target NF: that received in 3gpp-Sbi-Target-apiRoot, or derived from the telescopic FQDN or from the request URI. -/
+/-- The request is not known to come without the address of its target NF instance: between PLMNs with indirect communication, one that has it neither in 3gpp-Sbi-Target-apiRoot nor in a telescopic FQDN follows other rules (6.10.12.3.3). -/
+def notKnownUnaddressed {h : String} (x : About h) : Bool := !x.isNot .addressOfTargetGiven
+
+/-- Between SEPPs, the request URI of a request that is not known to lack the address of its target has the apiRoot of the remote SEPP if PRINS is negotiated, or if TLS is and both support 3gpp-Sbi-Target-apiRoot. If TLS is negotiated and one of them does not support this header, it has the apiRoot of the target NF: that received in 3gpp-Sbi-Target-apiRoot, or that it derives from the telescopic FQDN, or otherwise from the request URI. -/
 abbrev uriRootBetweenSepps : Rule (About "3gpp-sbi-target-apiroot") where
   sources := [⟨"29.500", "6.1.4.3.4"⟩, ⟨"29.500", "6.10.12.3.3"⟩]
   strength := .must
   actors := ["SEPP"]
-  applies x := betweenSepps x = true ∧ (x.is .prinsBetweenSepps = true ∨ x.is .tlsBetweenSepps = true ∧ (x.is .bothSeppsSupportTargetApiRoot = true ∨ x.isNot .bothSeppsSupportTargetApiRoot = true))
+  applies x := betweenSepps x = true ∧ notKnownUnaddressed x = true ∧ (x.is .prinsBetweenSepps = true ∨ x.is .tlsBetweenSepps = true ∧ (x.is .bothSeppsSupportTargetApiRoot = true ∨ x.isNot .bothSeppsSupportTargetApiRoot = true))
   demands x := if x.is .tlsBetweenSepps = true ∧ x.isNot .bothSeppsSupportTargetApiRoot = true then ∀ r ∈ x.known "target apiRoot", isRootedAt x.sent r = true else ∀ r ∈ x.known "apiRoot of the next hop", isRootedAt x.sent r = true
   respected := { sent := targeted aSepp farSepp "sepp1.example.com" farRoot [.holds .tlsBetweenSepps true, .holds .bothSeppsSupportTargetApiRoot true] (some [("3gpp-sbi-target-apiroot", farRoot)]) }
   broken := { sent := targeted aSepp farSepp farFqdn farRoot [.holds .tlsBetweenSepps true, .holds .bothSeppsSupportTargetApiRoot true] (some [("3gpp-sbi-target-apiroot", farRoot)]) }
@@ -203,12 +206,12 @@ abbrev uriRootBetweenSepps : Rule (About "3gpp-sbi-target-apiroot") where
   broken_ok := by decide +kernel
 def uriRootBetweenSepps.watch : Watch uriRootBetweenSepps where read := about "3gpp-sbi-target-apiroot"
 
-/-- With TLS between SEPPs that both support 3gpp-Sbi-Target-apiRoot, the sending SEPP forwards the header unmodified if the NF gave the target with it. Otherwise it inserts it, with the apiRoot of the target NF derived from the telescopic FQDN or from the request URI. -/
+/-- With TLS between SEPPs that both support 3gpp-Sbi-Target-apiRoot, for a request that is not known to lack the address of its target, the sending SEPP forwards the header unmodified if the NF gave the target with it. Otherwise it inserts it, with the apiRoot of the target NF that it derives from the telescopic FQDN, or otherwise from the request URI. -/
 abbrev targetHeaderBetweenSepps : Rule (About "3gpp-sbi-target-apiroot") where
   sources := [⟨"29.500", "6.1.4.3.4"⟩, ⟨"29.500", "6.10.12.3.3"⟩]
   strength := .must
   actors := ["SEPP"]
-  applies x := betweenSepps x = true ∧ x.is .tlsBetweenSepps = true ∧ ¬ x.is .prinsBetweenSepps = true ∧ x.is .bothSeppsSupportTargetApiRoot = true
+  applies x := betweenSepps x = true ∧ notKnownUnaddressed x = true ∧ x.is .tlsBetweenSepps = true ∧ ¬ x.is .prinsBetweenSepps = true ∧ x.is .bothSeppsSupportTargetApiRoot = true
   demands x := x.value.isSome = true ∧ if x.received.isSome = true ∧ ¬ x.is .requestHasTelescopicFqdn = true then x.value = x.received else ∀ r ∈ x.known "target apiRoot", x.value = some r
   respected := { sent := targeted aSepp farSepp "sepp1.example.com" farRoot [.holds .tlsBetweenSepps true, .holds .bothSeppsSupportTargetApiRoot true] (some []) }
   broken := { sent := targeted aSepp farSepp "sepp1.example.com" "" [.holds .tlsBetweenSepps true, .holds .bothSeppsSupportTargetApiRoot true] (some []) }

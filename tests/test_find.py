@@ -5,7 +5,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import find, status
 
-OBJ = {"FiveG.Slice": {"doc": "A slice.", "from": ["23.003 28.4.2"], "also": ["S-NSSAI"], "type": True, "file": "FiveG/Slice.lean", "line": 3, "rules": ["r"]}}
+OBJ = {"FiveG.Slice": {"doc": "A slice.", "from": ["23.003 28.4.2"], "also": ["S-NSSAI"], "type": True, "file": "FiveG/Slice.lean", "line": 3, "rules": 1}}
 
 
 @unittest.skipUnless(status.has_text(), "needs the text of the specifications")

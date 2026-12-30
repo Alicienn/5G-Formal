@@ -1,4 +1,4 @@
-import FiveG.NrIdle.Reading
+import FiveG.NrIdle.Priorities
 
 /-! The states of figure 5.2.2-1, and when a UE reselects to another cell, and to which one (38.304 5.2.2, 5.2.4.1, 5.2.4.4 to 5.2.4.6). -/
 namespace FiveG.NrIdle
@@ -134,10 +134,16 @@ def ReselectionCase.overOneSecond (x : ReselectionCase) : Bool := decide (x.now 
 def ReselectionCase.met (x : ReselectionCase) : Bool := x.overOneSecond && x.lasts
 def ReselectionCase.highestRanked (x : ReselectionCase) : Bool := isBest x.range (x.rankedAt x.now) x.neighbour.cell
 
-/-- The cell as a neighbour, with the parameters of the serving cell. -/
+/-- The facts open a priority other than the signalled one for some frequency, which they do not name: one that the UE has to use (T325 with deprioritisation, HSDN cells, the current frequency without a dedicated priority), or one that it may choose (sidelink, ranging, an Aerial UE, a mobile-IAB cell, MBS broadcast, shared spectrum with unsuitable best cells). -/
+def Phone.otherPriorityOpen (p : Phone) : Bool :=
+  let high : IdleDeed [considersFrequency highest] := { deed := considersFrequency highest, known := p.known }
+  let low : IdleDeed [considersFrequency lowest] := { deed := considersFrequency lowest, known := p.known }
+  p.is hsdnCapable || decide (mayBeHighest.applies high) || decide (mayBeLowest.applies low) || decide (mustBeLowest.applies low)
+/-- The cell as a neighbour, with the parameters of the serving cell. When another priority is open, the priority of a frequency is known only if the UE said which one it uses: without it, the cell is left out and no reselection rule judges with it. -/
 def Phone.neighbour (p : Phone) (s c : Cell) : Option Neighbour :=
   let q := s.saysOf c.frequency
-  match p.priorityOf s c.frequency, p.timerFor s c with
+  let priority := if p.otherPriorityOpen && (p.priorities.lookup c.frequency).isNone then none else p.priorityOf s c.frequency
+  match priority, p.timerFor s c with
   | some v, some t => some ⟨c.id, c.rat == .nr, v, p.rankInputs s c 0, p.history c.id, q.lookup "ThreshX,HighP", q.lookup "ThreshX,HighQ", q.lookup "ThreshX,LowP", q.lookup "ThreshX,LowQ", t⟩
   | _, _ => none
 /-- The reselections that are open to the UE now, each as if it was taken. -/

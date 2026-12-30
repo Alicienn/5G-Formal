@@ -70,6 +70,19 @@ abbrev mayStopSearch : Rule (IdleDeed [stopsNetworkSearch]) where
   broken_ok := by decide +kernel
 def mayStopSearch.watch : Watch mayStopSearch where read := occasions [stopsNetworkSearch]
 
+/-- The UE has to scan all channels, and NAS alone can end a search early: the UE does not stop a search for PLMNs or SNPNs that NAS has not asked it to stop. -/
+abbrev stopsOnlyOnRequest : Rule (IdleDeed [stopsNetworkSearch]) where
+  sources := [⟨"38.304", "5.1.1.2"⟩, ⟨"38.304", "5.1.2.2"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.done = true
+  demands x := x.is stopRequested
+  respected := { deed := stopsNetworkSearch, known := [stopRequested] }
+  broken := { deed := stopsNetworkSearch }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def stopsOnlyOnRequest.watch : Watch stopsOnlyOnRequest where read := occasions [stopsNetworkSearch]
+
 /-- The UE may use stored information, if it has any, to optimise the search for PLMNs or SNPNs and to expedite the cell selection. -/
 abbrev mayUseStoredInformation : Rule (IdleDeed [usesStoredInformation]) where
   sources := [⟨"38.304", "5.1.1.2"⟩, ⟨"38.304", "5.1.2.2"⟩, ⟨"38.304", "5.2.1"⟩]
@@ -123,7 +136,7 @@ def networkSearchScenario : List Event :=
 def networkSearchSubject : Subject where
   title := "38.304: search for networks"
   members := [⟨searchesOnRequest.watch⟩, ⟨mayReportAlone.watch⟩, ⟨snpnsOnlyOnNr.watch⟩, ⟨mayReadAboutSnpns.watch⟩,
-    ⟨mayStopSearch.watch⟩, ⟨mayUseStoredInformation.watch⟩, ⟨selectsCellAfterNetwork.watch⟩, ⟨searchesCellOfSelectedCag.watch⟩]
+    ⟨mayStopSearch.watch⟩, ⟨stopsOnlyOnRequest.watch⟩, ⟨mayUseStoredInformation.watch⟩, ⟨selectsCellAfterNetwork.watch⟩, ⟨searchesCellOfSelectedCag.watch⟩]
   scenario := networkSearchScenario
   together := Or.inr (by decide +kernel)
 

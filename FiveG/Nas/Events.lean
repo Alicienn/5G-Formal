@@ -55,7 +55,8 @@ A PDU session is given by its identity, an S-NSSAI by the octets SST and SD (or 
 ## Extending it
 
 An act is a verb and names, not a constructor of a closed list. A new procedure adds definitions of acts, facts and messages, here at the end or in a file of its own, and changes none of those that exist. Use the words of the text, and give each act a verb that no other act has with another meaning.
-The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7), and the primary authentication (5.4.1), with nodes for its EAP servers, and the NAS transport (5.4.5, 8.2.10, 8.2.11). -/
+The service request procedure (5.6.1), then the generic UE configuration update, paging and notification (5.4.4, 5.6.2, 5.6.3), were added this way: their sections, at the end, say how to write them. So were the common procedures and the faulty messages (5.4.2, 5.4.3, 5.4.6, 5.4.7, 7), and the primary authentication (5.4.1), with nodes for its EAP servers, and the NAS transport (5.4.5, 8.2.10, 8.2.11).
+The general part of session management (6.1, 6.2) has its own file, `FiveG/Nas/Session/Vocabulary.lean`, which imports this one and only adds to it: what comes to the 5GSM entity, what it does, the PDU session and PDN connection facts, and the coordination with ESM; its header says how to write them, for the procedures of 6.3 to 6.6 too. -/
 namespace FiveG.Nas
 open FiveG.NrRlc (Octets octets)
 
@@ -2425,5 +2426,663 @@ def dnnAndSlice (d s : String) : String := "[" ++ d ++ ", " ++ s ++ "]"
 /-- The UE calculates a NAS MAC; gives it with the five least significant bits of the uplink NAS COUNT to lower layers. -/
 def macCalculation := "calculation of a NAS MAC"
 def givesMacDown : Act := { verb := "provides lower layers with the NAS MAC and 5 bits of the uplink NAS COUNT" }
+
+/-! ## NAS security and unified access control (24.501 4.4, 4.5)
+
+What the rules of NAS security (contexts, NAS COUNT, integrity protection, ciphering, protection of initial messages) and of unified access control (access identities, access categories, checking, exceptions, RRC establishment cause) speak of. Every act below is new: causes, facts and deeds. A cause is what starts a situation, said with `happens`; a fact is known with `holds` or `ceases` and stays until said otherwise; a deed is what the node does, with `does`, or leaves undone, with `omits`. None changes what the acts above mean. -/
+
+/-! ### Causes: contexts -/
+
+/-- Causes of the handling of 5G NAS security contexts. The UE has to delete an ngKSI; it initiates an initial registration procedure; it performs an EPS attach procedure. -/
+def ksiToDelete : Act := { verb := "is required to delete an ngKSI" }
+def startsInitialRegistration : Act := { verb := "initiates an initial registration procedure" }
+def performsEpsAttach : Act := { verb := "performs an EPS attach procedure" }
+/-- A successful primary authentication creates a new partial native 5G NAS security context, at the UE or at the AMF. -/
+def partialCreated : Act := { verb := "gets a new partial native 5G NAS security context from a successful primary authentication" }
+/-- A security mode control procedure takes a 5G NAS security context into use. Say with facts which: `newIsPartial`, `newIsFullNonCurrent`. -/
+def takenIntoUseBySmc : Act := { verb := "takes a 5G NAS security context into use through a security mode control procedure" }
+/-- The UE and the AMF create a 5G NAS security context with the null integrity protection and null ciphering algorithms. -/
+def nullContextCreated : Act := { verb := "creates a 5G NAS security context with the null algorithms" }
+/-- A new mapped 5G NAS security context, or one with the null algorithms, is taken into use at an inter-system change from S1 mode to N1 mode. -/
+def takenIntoUseFromS1 : Act := { verb := "takes into use a new mapped or null algorithm 5G NAS security context at an inter-system change from S1 mode to N1 mode" }
+/-- The UE or the AMF derives a new mapped 5G NAS security context at an inter-system change from S1 mode to N1 mode. -/
+def derivesMapped : Act := { verb := "derives a new mapped 5G NAS security context at an inter-system change from S1 mode to N1 mode" }
+/-- The UE or the AMF moves from 5GMM-REGISTERED to 5GMM-DEREGISTERED. -/
+def registeredToDeregistered : Act := { verb := "moves from 5GMM-REGISTERED to 5GMM-DEREGISTERED" }
+/-- After an inter-system change from N1 mode to S1 mode in 5GMM-IDLE mode, the tracking area update or attach procedure is completed with success; an inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode is completed. -/
+def idleChangeToS1Done : Act := { verb := "completes the tracking area update or attach procedure after an idle inter-system change from N1 mode to S1 mode" }
+def connectedChangeToS1Done : Act := { verb := "completes an inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode" }
+/-- The UE performs an inter-system change from S1 mode to N1 mode in 5GMM-IDLE mode. -/
+def idleChangeFromS1 : Act := { verb := "performs an inter-system change from S1 mode to N1 mode in 5GMM-IDLE mode" }
+/-- The UE initiates an initial registration procedure, or leaves 5GMM-DEREGISTERED for a state other than 5GMM-NULL; over 3GPP access or non-3GPP access, for a UE that can register over both. -/
+def leavesDeregistered : Act := { verb := "initiates an initial registration or leaves 5GMM-DEREGISTERED for a state other than 5GMM-NULL" }
+/-- The UE enters 5GMM-DEREGISTERED from a state other than 5GMM-NULL, or aborts the initial registration procedure without having left 5GMM-DEREGISTERED; over one access, for a UE that can register over both. -/
+def entersDeregistered : Act := { verb := "enters 5GMM-DEREGISTERED from a state other than 5GMM-NULL or aborts an initial registration without having left it" }
+/-- The UE is deregistered from emergency services, for instance before it registers for normal service. -/
+def leavesEmergencyServices : Act := { verb := "is deregistered from emergency services" }
+
+/-! ### Facts: contexts -/
+
+/-- Facts of the handling of 5G NAS security contexts. -/
+def kausfInvalid := fact "holding an invalid KAUSF"
+def dualRegistration := fact "operating in dual-registration mode"
+/-- The UE supports multiple records of NAS security context storage for multiple registration (31.102). -/
+def multipleRecords := fact "supporting multiple records of NAS security context storage for multiple registration"
+/-- The new context is activated for the PLMN and the access of the previously current one; the previously current one is associated with the 5G-GUTI of the other access. -/
+def samePlmnAndAccess := fact "activating the new 5G security context for the same PLMN and access"
+def tiedToOtherGuti := fact "holding a previously current 5G NAS security context associated with the 5G-GUTI of the other access"
+/-- The context that the security mode control procedure takes into use is a partial native one; a non-current full native one. -/
+def newIsPartial := fact "taking a partial native 5G NAS security context into use"
+def newIsFullNonCurrent := fact "taking a non-current full native 5G NAS security context into use"
+/-- What the node holds besides the current 5G NAS security context. -/
+def holdsNonCurrent := fact "holding a non-current 5G NAS security context"
+def holdsPartial := fact "holding a partial native 5G NAS security context"
+def holdsFullNonCurrent := fact "holding a non-current full native 5G NAS security context"
+def holdsCurrentMapped := fact "holding a current mapped 5G NAS security context"
+def holdsMapped := fact "holding a mapped 5G NAS security context"
+/-- Before the change, the current 5G NAS security context was a native one; it is the one that the null algorithms created for emergency services. -/
+def hadCurrentNative := fact "one whose previously current 5G NAS security context is native"
+def currentIsNullEmergency := fact "using as current the 5G NAS security context created with the null algorithms for emergency services"
+/-- The null algorithm context was created in an initial registration for emergency services; in a registration for mobility and periodic registration update of a UE that has an emergency PDU session. -/
+def inEmergencyRegistration := fact "creating the context during an initial registration for emergency services"
+def inUpdateWithEmergency := fact "creating the context during a mobility or periodic registration update with an emergency PDU session"
+/-- The UE can register over a single access only; over both 3GPP access and non-3GPP access. -/
+def singleAccessOnly := fact "capable of registration over a single access only"
+def bothAccessCapable := fact "capable of registration over both 3GPP access and non-3GPP access"
+/-- Last registered, or registered, on the same PLMN over both accesses. -/
+def samePlmnOverBoth := fact "registered, or last registered, on the same PLMN over both accesses"
+/-- The UE is in 5GMM-DEREGISTERED over both accesses; the state change of the cause leaves it, or puts it, there over both. -/
+def deregisteredOverBoth := fact "in 5GMM-DEREGISTERED over both accesses"
+def changeOverBoth := fact "changing 5GMM-DEREGISTERED over both accesses at once, or as the last one"
+
+/-! ### Deeds: contexts -/
+
+/-- Items of the handling of 5G NAS security contexts, for `deletes`, `invalidates`, `takesIntoUse`, `keeps`. -/
+def ksiKeys := "KAMF or K'AMF, 5G NAS ciphering key and 5G NAS integrity key associated with the ngKSI"
+def epsContext := "EPS security context"
+def fiveGContext := "5G NAS security context"
+def nonCurrentContext := "non-current 5G NAS security context"
+def previousCurrent := "previously current 5G NAS security context"
+def previousNative := "previously current native 5G NAS security context"
+def currentMapped := "current mapped 5G NAS security context"
+/-- The 5G NAS security context on the USIM or in the non-volatile memory of the ME; those of record 1 of both accesses. -/
+def storedContext := "5G NAS security context on the USIM or in the non-volatile memory"
+def storedRecords := "first record, for each access type, of the 5G NAS security contexts kept on the USIM or in non-volatile ME memory"
+/-- The UE sets the ngKSI to "no key is available". -/
+def setsNoKey : Act := { verb := "sets the ngKSI to the value no key is available" }
+/-- The node keeps an item: it does not change or delete it. -/
+def keeps (item : String) : Act := { verb := "keeps", name := item }
+/-- The UE follows the handling of a security context that a document gives. -/
+def followsHandling (ts : String) : Act := { verb := "follows the handling of the security context of", name := ts }
+/-- With multiple records: the UE replaces with the new context the previously current one in the first 5G security context of the access; it moves the previously current one to the second and stores the new one in the first. -/
+def replacesFirstRecord : Act := { verb := "replaces the first 5G security context of the access with the new 5G security context" }
+def shiftsRecords : Act := { verb := "stores the previously current context in the second 5G security context and the new one in the first" }
+/-- A context becomes another kind of context: the previously current native one becomes non-current; the non-current full native one becomes current. -/
+def makesNonCurrent (context : String) : Act := { verb := "makes non-current", name := context }
+def makesCurrent (context : String) : Act := { verb := "makes current", name := context }
+def anyMapped := "any mapped 5G NAS security context"
+def fullNonCurrent := "non-current full native 5G NAS security context"
+/-- The UE updates the USIM and non-volatile ME memory with the current 5G NAS security context; stores the current native 5G NAS security context there, marked valid; those of both accesses, as annex C says, marked valid. -/
+def updatesUsim : Act := { verb := "updates the USIM and non-volatile memory with the current 5G NAS security context" }
+def storesValid : Act := { verb := "stores on the USIM or in the non-volatile memory the current native 5G NAS security context marked valid" }
+def storesBothValid : Act := { verb := "stores as annex C says the current native 5G NAS security contexts of both accesses marked valid" }
+
+/-! ### Causes: changes in 5GMM-CONNECTED mode -/
+
+/-- The AMF prepares the S1 mode to N1 mode NAS transparent container for an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode; the UE receives the command to perform this change. -/
+def preparesFromS1 : Act := { verb := "prepares an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode" }
+def toldToLeaveS1 : Act := { verb := "receives the command to perform an inter-system change to N1 mode in 5GMM-CONNECTED mode" }
+/-- In 5GMM-CONNECTED mode, the inter-system change from S1 mode to N1 mode fails to complete; the one from N1 mode to S1 mode. -/
+def changeFromS1Failed : Act := { verb := "sees the inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode fail" }
+def changeToS1Failed : Act := { verb := "sees the inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode fail" }
+/-- The target AMF prepares an N1 mode to N1 mode handover; the UE receives a command to perform handover to NG-RAN with an Intra N1 mode NAS transparent container IE. -/
+def handoverAtTarget : Act := { verb := "prepares as target AMF an N1 mode to N1 mode handover" }
+def toldToHandOver : Act := { verb := "receives a command to perform handover to NG-RAN with an Intra N1 mode NAS transparent container" }
+/-- A new 5G NAS security context is taken into use for 3GPP access after a successful inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode or N1 mode to N1 mode handover; then the AMF sends, or the UE receives, the REGISTRATION ACCEPT. Say which change with `byS1Change` or `byHandover`. -/
+def newContextFor3gpp : Act := { verb := "takes a new 5G NAS security context into use for 3GPP access after a change in 5GMM-CONNECTED mode" }
+def acceptAfterNewContext : Act := { verb := "sends or receives the REGISTRATION ACCEPT after a new 5G NAS security context for 3GPP access" }
+/-- The AMF prepares a mapped EPS security context for the target MME at an inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode; the UE receives the command to perform this change. -/
+def preparesToS1 : Act := { verb := "prepares an inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode" }
+def toldToGoToS1 : Act := { verb := "receives a command to perform an inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode" }
+
+/-! ### Facts: changes in 5GMM-CONNECTED mode -/
+
+/-- What the UE has, as the AMF knows it or as the UE knows it. -/
+def emergencyPdn := fact "having a PDN connection for emergency bearer services"
+def noEpsContext := fact "without a current EPS security context"
+/-- What came in the NAS transparent container: 5G-IA0 and 5G-EA0 as selected algorithms; a NAS MAC that is not verified; no valid NAS COUNT; the indication that a new KAMF is to be derived. -/
+def nullInContainer := fact "given 5G-IA0 and 5G-EA0 as selected algorithms in the S1 mode to N1 mode NAS transparent container"
+def macNotVerified := fact "given a NAS transparent container whose NAS MAC is not verified"
+def countNotValid := fact "given a NAS transparent container without a valid NAS COUNT"
+def newKamfIndicated := fact "given or giving the indication that a new KAMF is to be derived in the Intra N1 mode NAS transparent container"
+/-- The change that brought the new context: S1 mode to N1 mode in 5GMM-CONNECTED mode; N1 mode to N1 mode handover. -/
+def byS1Change := fact "after a successful inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode"
+def byHandover := fact "after a successful N1 mode to N1 mode handover"
+/-- The kind of 5G NAS security context used on the non-3GPP access. -/
+def nativeOnNon3gpp := fact "using a native 5G NAS security context on the non-3GPP access"
+def mappedOnNon3gpp := fact "using a mapped 5G NAS security context on the non-3GPP access"
+/-- The target AMF creates the new 5G NAS security context from a new KAMF; it derives a new 5G NAS security context at all. -/
+def fromNewKamf := fact "creating the new 5G NAS security context from a new KAMF"
+def derivesNewContext := fact "deriving a new 5G NAS security context in the handover"
+
+/-! ### Deeds: changes in 5GMM-CONNECTED mode -/
+
+/-- Tasks, for `performs`. -/
+def mappedConstruction := "construction of a mapped 5G NAS security context from the EPS security context of the source MME"
+def algorithmSelection := "selection of the 5G NAS security algorithms"
+def nasKeyDerivation := "derivation of the 5G NAS keys KNASenc and KNASint"
+def localMappedKey := "creation of a locally generated K'AMF"
+def keysFromContainer := "derivation of the 5G NAS keys from the mapped K'AMF with the algorithms of the S1 mode to N1 mode NAS transparent container"
+def macCheck := "verification of the received NAS MAC"
+def newContextDerivation := "derivation of a new 5G NAS security context as 33.501 says"
+def mappedEpsPreparation := "preparation of a mapped EPS security context for the target MME"
+def kasmeDerivation := "derivation of K'ASME from KAMF and the downlink NAS COUNT of the current 5G NAS security context"
+def kasmeFromSequence := "derivation of K'ASME from KAMF with a downlink NAS COUNT based on the NAS sequence number received"
+def epsKeyDerivation := "derivation of the NAS keys of 33.401 with the EPS NAS security algorithms stored in the 5G NAS security context"
+def reactivationBySmc := "re-activation of the non-current native 5G NAS security context by a security mode control procedure"
+/-- What the AMF puts in the NAS transparent container. -/
+def containerHas (item : String) : Act := { verb := "puts in the NAS transparent container", name := item }
+def theMac := "the message authentication code"
+def selectedAlgorithms := "the selected NAS algorithms"
+def theNcc := "the NCC"
+def generatedKsi := "the generated ngKSI"
+def currentKsi := "the ngKSI with the value of the one currently used with the UE"
+def lowCountBits := "the 8 least significant bits of the downlink NAS COUNT"
+def noNewKamf := "the indication that a new KAMF is not to be derived"
+def newKamfAsked := "the indication that a new KAMF is to be derived"
+def nullAlgorithms := "5G-IA0 and 5G-EA0 as the selected 5G NAS security algorithms"
+def ksiZeroMapped := "ngKSI value 000 with the type of security context flag mapped security context"
+def sequenceNumber := "the NAS sequence number of the downlink NAS COUNT used for K'ASME"
+/-- The ngKSI of the new mapped 5G NAS security context: value of the eKSI of KASME, type mapped; the eKSI of the new K'ASME: value of the ngKSI, type mapped. -/
+def setsKsiFromEksi : Act := { verb := "defines for K'AMF the ngKSI with the value of the eKSI of KASME and the type mapped, tied to the new context" }
+def setsEksiFromKsi : Act := { verb := "defines for K'ASME the eKSI with the value of the ngKSI and the type mapped" }
+/-- The UE ties the new context to the ngKSI value, or to the KSI value, received. -/
+def tiesReceivedKsi : Act := { verb := "ties the new security context to the ngKSI or KSI value received" }
+/-- The NAS COUNTs of the new K'ASME take the values of those of the current 5G NAS security context. -/
+def copiesCounts : Act := { verb := "sets the uplink and downlink NAS COUNTs of K'ASME to those of the current 5G NAS security context" }
+def discardsContainer : Act := { verb := "discards the content of the received NAS transparent container" }
+def reportsInvalidContainer : Act := { verb := "informs the lower layers that the received NAS transparent container is invalid" }
+/-- The node goes on using a security context. -/
+def keepsUsing (context : String) : Act := { verb := "continues to use", name := context }
+/-- The AMF sends a SECURITY MODE COMMAND with the ngKSI of the context to activate: over this access; over one access, to activate there the context used over the other. -/
+def sendsSmcOver (x : Access) : Act := { verb := "sends a SECURITY MODE COMMAND with the same ngKSI", access := some x }
+def sendsSmcOverOne : Act := { verb := "sends over one access a SECURITY MODE COMMAND with the ngKSI of the context used over the other" }
+def saysNoKamfDerivation : Act := { verb := "includes the horizontal derivation parameter saying that KAMF derivation is not required" }
+/-- The NAS COUNTs of the non-3GPP access are left as they are. -/
+def nativeOfNon3gpp := "native 5G NAS security context used on the non-3GPP access"
+def newMapped := "new mapped 5G NAS security context"
+def newMappedEps := "new mapped EPS security context"
+
+/-! ### Causes: messages -/
+
+/-- The UE or the AMF sends a NAS message; receives one. What the message is, and what is so, are facts: `messageIs` and the others. -/
+def sendsNasMessage : Act := { verb := "sends a NAS message, under the rules of NAS security" }
+def getsNasMessage : Act := { verb := "receives a NAS message, under the rules of NAS security" }
+/-- The UE in 5GMM-IDLE mode sends the initial NAS message of a new NAS signalling connection: REGISTRATION REQUEST, DEREGISTRATION REQUEST, SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST. The AMF receives one. -/
+def sendsInitialMessage : Act := { verb := "sends the initial NAS message of a new NAS signalling connection" }
+def getsInitialMessage : Act := { verb := "receives the initial NAS message of a new NAS signalling connection" }
+
+/-! ### Causes: secure exchange -/
+
+/-- The UE sends the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode; the AMF receives it and decides which context to take into use. -/
+def sendsRequestAfterS1 : Act := { verb := "sends the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode" }
+def getsRequestAfterS1 : Act := { verb := "receives the REGISTRATION REQUEST after an inter-system change from S1 mode to N1 mode in 5GMM-CONNECTED mode" }
+/-- The AMF has created, by the means that the text allows it, a fresh 5G NAS security context for a UE that sent its REGISTRATION REQUEST unprotected after an inter-system change from S1 mode to N1 mode in 5GMM-IDLE mode. -/
+def freshContextReady : Act := { verb := "holds a fresh 5G NAS security context for a UE that came from S1 mode in 5GMM-IDLE mode" }
+/-- An N1 mode to N1 mode handover is completed, at the UE or at the AMF. -/
+def handoverDone : Act := { verb := "completes an N1 mode to N1 mode handover" }
+/-- The NAS signalling connection is released, or an inter-system change from N1 mode to S1 mode in 5GMM-CONNECTED mode is done. -/
+def exchangeCut : Act := { verb := "sees the NAS signalling connection released or an inter-system change to S1 mode in 5GMM-CONNECTED mode" }
+/-- The UE attempts a registration while registered in the same or in another serving network. -/
+def registersAgain : Act := { verb := "takes part in multiple registrations in the same or different serving networks" }
+
+/-! ### Facts: messages -/
+
+/-- Kinds of messages, for `messageIs`. -/
+def initialRegistrationKind := "REGISTRATION REQUEST for initial registration"
+def updatingKind := "REGISTRATION REQUEST for mobility and periodic registration update"
+def deregistrationRequestKind := "DEREGISTRATION REQUEST"
+/-- With the secure exchange of NAS messages established, a valid 5G NAS security context taken into use. -/
+def contextInUse := fact "holding a valid 5G NAS security context that has been taken into use"
+def holdsCurrent := fact "holding a current 5G NAS security context"
+/-- The message is one of the authentication procedure that the AMF initiated to create a new 5G NAS security context. -/
+def inReauthentication := fact "exchanging a message of an authentication procedure that the AMF initiated for a new 5G NAS security context"
+/-- A new 5G NAS security context exists that no security mode control procedure has taken into use yet. -/
+def newContextWaiting := fact "holding a new 5G NAS security context that no security mode control procedure took into use yet"
+/-- A message that the text explicitly allows to send unciphered, though the secure exchange of NAS messages is there. -/
+def allowedUnciphered := fact "sending a message that the text explicitly allows to send unciphered"
+
+/-! ### Facts: secure exchange -/
+
+/-- The AMF takes into use the native 5G NAS security context; the mapped one. -/
+def choosesNative := fact "deciding to take the native 5G NAS security context into use"
+def choosesMapped := fact "deciding to take the mapped 5G NAS security context into use"
+/-- The REGISTRATION REQUEST comes after an inter-system change from S1 mode to N1 mode in 5GMM-IDLE mode. -/
+def fromS1Idle := fact "sending or receiving the REGISTRATION REQUEST of an inter-system change from S1 mode to N1 mode in 5GMM-IDLE mode"
+def hasValidNative := fact "holding a valid native 5G NAS security context"
+/-- The initial NAS message has an ngKSI that indicates a native context; it passed the check of its ngKSI and of its MAC; it came without integrity protection and ciphering. -/
+def nativeKsiGiven := fact "given an ngKSI that indicates a native 5G NAS security context"
+def verifiedAtAmf := fact "given an initial NAS message whose ngKSI and MAC are verified"
+def cameUnprotected := fact "given a message without integrity protection and ciphering"
+/-- The EPS security context received from the source MME has EIA0 and EEA0 as NAS security algorithms. -/
+def epsNullAlgorithms := fact "given an EPS security context of the source MME with EIA0 and EEA0"
+
+/-! ### Deeds: protection -/
+
+/-- How a message is protected, for `protects`. -/
+def withCurrentContext := "integrity protection with the current 5G NAS security context"
+def cipheringCurrent := "ciphering with the current 5G NAS security context"
+def withMappedContext := "integrity protection with the mapped 5G NAS security context"
+def withNativeContext := "integrity protection with the native 5G NAS security context"
+/-- The node applies to a message the protection, or the handling, that a clause gives. -/
+def handlesAsIn (clause : String) : Act := { verb := "handles as this clause says", name := clause }
+/-- The UE puts the ngKSI of the context that protects the message in it. -/
+def givesKsiOfContext : Act := { verb := "includes the ngKSI that indicates the context protecting the message" }
+/-- The UE sends the message without integrity protection and ciphering. -/
+def sendsUnprotected : Act := { verb := "sends the message without integrity protection and ciphering" }
+/-- The AMF initiates a security mode control procedure. -/
+def runsSmc : Act := { verb := "initiates a security mode control procedure" }
+/-- Checks of the AMF: that the ngKSI belongs to a 5G NAS security context available in the AMF; the MAC of the message. -/
+def ksiAvailability := "check that the ngKSI belongs to a 5G NAS security context available in the AMF"
+def macVerification := "verification of the MAC of the message"
+/-- The AMF deletes what the source MME gave. -/
+def epsOfMme := "EPS security context received from the source MME"
+/-- The AMF sets up the secure exchange again: it replies with a message integrity protected and ciphered with the context of the request, here a REGISTRATION ACCEPT, or it initiates a security mode control procedure. -/
+def acceptsSecurelyOrSecures : Act := { verb := "replies with a REGISTRATION ACCEPT integrity protected and ciphered with the native context or initiates a security mode control procedure" }
+def repliesSecurelyOrSecures : Act := { verb := "replies with a NAS message integrity protected and ciphered with the current context or initiates a security mode control procedure" }
+/-- The AMF creates a fresh mapped 5G NAS security context or triggers a primary authentication and key agreement procedure for a fresh native one; only the latter. -/
+def mapsOrAuthenticates : Act := { verb := "creates a fresh mapped 5G NAS security context or triggers a primary authentication and key agreement procedure" }
+def triggersAuthentication : Act := { verb := "triggers a primary authentication and key agreement procedure" }
+/-- The secure exchange of NAS messages goes on; it ends. -/
+def keepsSecureExchange : Act := { verb := "continues the secure exchange of NAS messages" }
+def endsSecureExchange : Act := { verb := "terminates the secure exchange of NAS messages" }
+/-- What 33.501 6.3.2 says of multiple registrations. -/
+def followsMultipleRegistration : Act := { verb := "follows the behaviour of 33.501 6.3.2 for multiple registrations" }
+
+/-! ### Causes: NAS COUNT -/
+
+/-- The UE or the AMF creates a 5G NAS security context. -/
+def createsContext : Act := { verb := "creates a 5G NAS security context" }
+/-- A NAS COUNT is given as input to a NAS ciphering or integrity algorithm. -/
+def feedsCount : Act := { verb := "gives a NAS COUNT as input to a NAS ciphering or integrity algorithm" }
+/-- The UE stores its NAS COUNTs on the USIM or in the non-volatile memory, as annex C says, or reads them from there; the AMF stores those of the UE. -/
+def storesCounts : Act := { verb := "stores the NAS COUNTs" }
+/-- The sender has just sent a new or retransmitted SECURITY PROTECTED 5GS NAS MESSAGE. -/
+def sentProtected : Act := { verb := "has sent a new or retransmitted SECURITY PROTECTED 5GS NAS MESSAGE" }
+/-- On increasing a NAS COUNT, the AMF finds that its downlink NAS COUNT or the uplink NAS COUNT of the UE is close to 2 to the power 24. -/
+def countNearWrap : Act := { verb := "finds a NAS COUNT close to wrap around" }
+/-- A NAS COUNT wraps around before a primary authentication and key agreement procedure has established a new KAMF. -/
+def countWrapped : Act := { verb := "sees a NAS COUNT wrap around without a new KAMF" }
+
+/-! ### Facts: NAS COUNT -/
+
+/-- The algorithms of the current 5G NAS security context: 5G-IA0 for integrity; 5G-EA0 for ciphering. -/
+def usesNullIntegrity := fact "using 5G-IA0 as NAS integrity algorithm"
+def usesNullCiphering := fact "using 5G-EA0 as NAS ciphering algorithm"
+/-- The message is a SECURITY PROTECTED 5GS NAS MESSAGE; an initial NAS message; one to be sent ciphered. -/
+def protectedMessage := fact "sending a SECURITY PROTECTED 5GS NAS MESSAGE"
+def initialMessage := fact "handling an initial NAS message"
+def toBeCiphered := fact "sending a NAS message that needs to be sent ciphered"
+/-- The lower layers indicated that the RRC connection could not be established. -/
+def rrcFailed := fact "told by the lower layers of the failure to establish the RRC connection"
+/-- The increase gives a NAS sequence number of zero. -/
+def sequenceWraps := fact "increasing a NAS sequence number that wraps around to zero"
+/-- The receiver finds, by its own means, that the message is the replay of an earlier one; it can guarantee that the message was not accepted before. -/
+def seenAsReplay := fact "finding that the message is a replay of an earlier NAS message"
+def surelyNew := fact "able to guarantee that the message was not previously accepted"
+/-- The NAS COUNT of the message was already accepted for this context; the message fails the integrity check. -/
+def countAccepted := fact "given a NAS COUNT value already accepted for the 5G NAS security context"
+def failsIntegrity := fact "given a message that fails the integrity check"
+/-- The inter-system change from S1 mode to N1 mode is one in 5GMM-CONNECTED mode. -/
+def changeInConnected := fact "changing from S1 mode to N1 mode in 5GMM-CONNECTED mode"
+/-- A non-current native 5G NAS security context with NAS COUNTs low enough exists. -/
+def lowCountNative := fact "holding a non-current native 5G NAS security context with sufficiently low NAS COUNT values"
+/-- What the initial NAS message protection ciphers: the NAS message container IE; the CIoT small data container IE. -/
+def withContainer := fact "sending or receiving an initial NAS message with a NAS message container IE"
+def cameCiphered := fact "given a ciphered NAS message"
+def withSmallData := fact "sending or receiving a CONTROL PLANE SERVICE REQUEST with a CIoT small data container IE"
+
+/-! ### Deeds: NAS COUNT -/
+
+/-- The node keeps, for the context, an uplink and a downlink NAS COUNT for each access type in the same PLMN, maintained apart from those of the peer; it forms each one of a NAS sequence number in the 8 least significant bits and a NAS overflow counter in the 16 most significant bits, 24 bits in all. -/
+def keepsCountPairs : Act := { verb := "keeps an uplink and a downlink NAS COUNT per access type for the context" }
+def formsCount : Act := { verb := "forms the NAS COUNT of a NAS sequence number and a NAS overflow counter" }
+/-- The NAS COUNT given to an algorithm is 32 bits: the 24 bits with 8 zeros at the most significant end. -/
+def padsCount : Act := { verb := "pads the NAS COUNT with 8 zeros in the most significant bits" }
+/-- What the stored NAS COUNT is. -/
+def keepsCountAs (counter value : String) : Act := { verb := "stores the NAS COUNT as", name := counter, value := value }
+def nextToUse := "the value to use in the next NAS message"
+def largestChecked := "the largest one used in a successfully integrity checked NAS message"
+/-- Counters, for `increments`. -/
+def sequencePart := "NAS sequence number"
+def overflowPart := "NAS overflow counter"
+/-- The sender puts in the message the NAS sequence number of its NAS COUNT. -/
+def givesSequenceNumber : Act := { verb := "includes the NAS sequence number part of its NAS COUNT" }
+/-- What the sender gives to the integrity protection algorithm, or to the ciphering algorithm: its stored NAS COUNT, the BEARER ID, the DIRECTION bit and the key; for ciphering also the length of the key stream. -/
+def feedsStored (algorithm : String) : Act := { verb := "gives its stored NAS COUNT and the other inputs to the algorithm", name := algorithm }
+def integrityAlgorithm := "integrity protection algorithm"
+def cipheringAlgorithm := "ciphering algorithm"
+/-- The receiver forms the NAS COUNT for integrity verification, or for deciphering, from the NAS sequence number received and an estimated NAS overflow counter. -/
+def usesEstimate (algorithm : String) : Act := { verb := "forms the NAS COUNT from the received sequence number and an estimated overflow counter for", name := algorithm }
+def verificationAlgorithm := "integrity verification algorithm"
+def decipheringAlgorithm := "deciphering algorithm"
+/-- The estimate: its sequence number part is the one received; its overflow counter makes it lower than the stored NAS COUNT; higher. -/
+def takesReceivedSequence : Act := { verb := "takes as sequence number part of the estimate the one received" }
+def estimatesLower : Act := { verb := "selects the estimated overflow counter so that the estimate is lower than the stored NAS COUNT" }
+def estimatesHigher : Act := { verb := "selects the estimated overflow counter so that the estimate is higher than the stored NAS COUNT" }
+/-- The receiver accepts the NAS COUNT value of the message; after a successful validation, it stores the estimate as its NAS COUNT. -/
+def acceptsCount : Act := { verb := "accepts the message with its NAS COUNT value" }
+def storesEstimate : Act := { verb := "updates its stored NAS COUNT with the estimated one" }
+/-- What the integrity protection covers: octets 7 to n of the SECURITY PROTECTED 5GS NAS MESSAGE, its Sequence number IE and NAS message IE; all octets of the value part of an Intra N1 mode or S1 mode to N1 mode NAS transparent container from octet 7. -/
+def macCovers (part : String) : Act := { verb := "integrity protects", name := part }
+def sequenceAndMessage := "octets 7 to n of the message"
+def containerFromOctet7 := "the value part of the NAS transparent container from octet 7"
+/-- The length of the key stream: the value part of the NAS message container IE; of the CIoT small data container IE; the Plain 5GS NAS message IE from octet 8 to the end. -/
+def keyStreamFor (part : String) : Act := { verb := "sets the length of the key stream to that of", name := part }
+def containerValue := "the value part of the NAS message container IE"
+def smallDataValue := "the value part of the CIoT small data container IE"
+def fromOctet8 := "the plain 5GS NAS message from octet 8 to the end"
+/-- At a NAS COUNT close to wrap around, with a non-current native context of low NAS COUNTs: the AMF activates it or initiates a primary authentication. -/
+def activatesLowOrAuthenticates : Act := { verb := "activates the non-current native context with low NAS COUNTs or initiates a primary authentication and key agreement procedure" }
+/-- The node releases the NAS signalling connection; sends the NAS message that it needed to send; lets the NAS COUNT wrap around. -/
+def releasesSignalling : Act := { verb := "releases the NAS signalling connection" }
+def sendsPending : Act := { verb := "sends the NAS message that it is in need of sending" }
+def allowsWrap : Act := { verb := "allows the NAS COUNT to wrap around" }
+
+/-! ### Causes: integrity -/
+
+/-- The AMF selects the NAS security algorithms of a 5G NAS security context. -/
+def choosesAlgorithms : Act := { verb := "selects the NAS security algorithms of a 5G NAS security context" }
+/-- An authentication procedure that the AMF initiated after a REGISTRATION REQUEST that failed the integrity check is not successful. -/
+def authenticationFailsAfterCheck : Act := { verb := "sees not successful the authentication started after a request that failed the integrity check" }
+/-- A service request procedure, started by a SERVICE REQUEST or CONTROL PLANE SERVICE REQUEST that failed the integrity check, of a UE with an emergency PDU session, is completed with success. -/
+def serviceDoneAfterCheck : Act := { verb := "completes the service request procedure of a request that failed the integrity check" }
+
+/-! ### Facts: integrity -/
+
+/-- The peer is an unauthenticated UE for which establishment of emergency services is allowed. -/
+def unauthenticatedEmergency := fact "serving an unauthenticated UE for which establishment of emergency services is allowed"
+/-- Messages received: their security header indicates integrity protection; ciphering; the message has no integrity protection. -/
+def headerSaysProtected := fact "given a message whose security header indicates integrity protection"
+def headerSaysCiphered := fact "given a message whose security header indicates ciphering"
+def notProtected := fact "given a message received as not integrity protected"
+/-- The NAS message carries a 5GSM message. -/
+def carries5gsm := fact "sending a 5GMM message that carries a 5GSM message"
+/-- Kinds of messages for `messageIs`, with the condition that the lists of 4.4.4.2 and 4.4.4.3 put on them. -/
+def identityForSuci := "IDENTITY REQUEST for the SUCI"
+def rejectWithOtherCause := "REGISTRATION REJECT with a 5GMM cause other than 76, 78, 81 and 82"
+def acceptNotSwitchOff := "DEREGISTRATION ACCEPT of a de-registration that is not for switch off"
+def serviceRejectOtherCause := "SERVICE REJECT with a 5GMM cause other than 76 and 78"
+def identityResponseForSuci := "IDENTITY RESPONSE to a request for the SUCI"
+def deregistrationAcceptKind := "DEREGISTRATION ACCEPT"
+/-- What the request is for, and what the UE has: a registration for emergency services; a de-registration for switch off; an EPS NAS message container IE that the source MME verified; only non-emergency PDU sessions; an emergency PDU session. -/
+def forEmergencyServices := fact "given a registration request for emergency services"
+def forSwitchOff := fact "given a deregistration request due to switch off"
+def epsContainerVerified := fact "given an EPS NAS message container IE successfully verified by the source MME"
+def onlyNonEmergency := fact "serving a UE that has only non-emergency PDU sessions established"
+def withEmergencySession := fact "serving a UE that has an emergency PDU session established"
+/-- The AMF can initiate an authentication procedure; it does not initiate one, for whatever reason. -/
+def canAuthenticate := fact "able to initiate an authentication procedure"
+def notAuthenticating := fact "not initiating an authentication procedure"
+/-- The authentication that failed came after an initial registration; after a mobility and periodic registration update. -/
+def afterInitialCheck := fact "authenticating after an initial registration request that failed the integrity check"
+def afterUpdatingCheck := fact "authenticating after a mobility and periodic registration update request that failed the integrity check"
+
+/-! ### Deeds: integrity -/
+
+/-- The AMF selects 5G-IA0 as integrity algorithm. -/
+def selectsNullIntegrity : Act := { verb := "selects 5G-IA0 as integrity protection algorithm" }
+/-- The header type that a message sent integrity protected gets, whatever the algorithms. -/
+def protectedHeader := "integrity protected"
+def cipheredHeader := "integrity protected and ciphered"
+/-- The receiver regards the message as integrity protected; as ciphered. -/
+def regardsAs (what : String) : Act := { verb := "regards the message as", name := what }
+def asCiphered := "ciphered"
+/-- What the MAC is computed over: the ciphered message and the NAS sequence number, after ciphering; the unciphered message and the NAS sequence number. -/
+def computesMac (over : String) : Act := { verb := "computes the MAC over", name := over }
+def overCiphered := "the NAS message ciphered first, and the NAS sequence number"
+def overPlain := "the unciphered NAS message and the NAS sequence number"
+/-- A 5GSM message gets a protection of its own: integrity protection, ciphering, or a Sequence number IE or Message authentication code IE apart from those of the 5GMM message. -/
+def protects5gsmAlone : Act := { verb := "protects a 5GSM message apart from the 5GMM message that carries it" }
+/-- The receiving 5GMM entity processes the message; forwards it to the 5GSM entity; discards it. -/
+def processesMessage : Act := { verb := "processes the NAS signalling message" }
+def forwardsTo5gsm : Act := { verb := "forwards the NAS signalling message to the 5GSM entity" }
+def discardsMessage : Act := { verb := "discards the NAS signalling message" }
+/-- The AMF authenticates the subscriber before it processes the request further. -/
+def authenticatesFirst : Act := { verb := "authenticates the subscriber before processing the request any further" }
+/-- The AMF creates a mapped 5G NAS security context and initiates a security mode control procedure to take it into use. -/
+def mapsAndSecures : Act := { verb := "creates a mapped 5G NAS security context and initiates a security mode control procedure for it" }
+/-- Items the AMF keeps as they are, for `keeps`. -/
+def fiveGmmContext := "5GMM-context"
+/-- The AMF stays in 5GMM-REGISTERED. -/
+def remainsRegistered : Act := { verb := "remains in 5GMM-REGISTERED" }
+/-- The AMF sends SERVICE REJECT with 5GMM cause 9, UE identity cannot be derived by the network. -/
+def rejectsWithNine : Act := { verb := "sends SERVICE REJECT with 5GMM cause 9" }
+/-- The AMF goes straight to the security mode control procedure of 5.4.2, without authentication. -/
+def skipsToSmc : Act := { verb := "skips the authentication procedure and proceeds to the security mode control procedure" }
+def releasesEmergencySession : Act := { verb := "releases the emergency PDU session" }
+
+/-! ### Causes: ciphering -/
+
+/-- The secure exchange of NAS messages is established for an N1 NAS signalling connection, at the UE or at the AMF. -/
+def secureExchangeStarts : Act := { verb := "sees the secure exchange of NAS messages established" }
+/-- The network provides a SOR transparent container IE in REGISTRATION ACCEPT, or a payload container IE in DL NAS TRANSPORT; the UE provides one in REGISTRATION COMPLETE or in UL NAS TRANSPORT. Say with facts its type. -/
+def networkGivesContainer : Act := { verb := "provides a SOR transparent container or payload container IE to the UE" }
+def ueGivesContainer : Act := { verb := "provides a SOR transparent container or payload container IE to the network" }
+
+/-! ### Facts: ciphering -/
+
+/-- The operator configured the network to work without ciphering. -/
+def noCipheringConfigured := fact "configured for operation of the network without ciphering"
+/-- Ciphering of NAS messages has started between the AMF and the UE; the message received is unciphered though the rules of this document ask it ciphered. -/
+def cipheringStarted := fact "with the encryption of NAS messages started between the AMF and the UE"
+def unduly := fact "given an unciphered NAS message that should have been ciphered"
+/-- What the initial NAS message protection works with: the UE needs to send only the CIoT small data container IE among the non-cleartext IEs. -/
+def onlySmallData := fact "in need of sending the CIoT small data container IE as only non-cleartext IE"
+/-- The UE has 5G-EA0 selected, and selects over one access a PLMN that is neither the registered PLMN nor an equivalent one; the registered PLMN or an equivalent one is registering or registered over the other access. -/
+def otherPlmnSelected := fact "selecting over one access a PLMN other than the registered PLMN and its equivalent PLMNs"
+def keptOverOther := fact "registering or registered with the registered PLMN or an equivalent PLMN over the other access"
+/-- The container is a SOR transparent container IE; a payload container IE of type SOR transparent container or UE parameters update transparent container; of type multiple payloads with an entry of one of these types. -/
+def sorContainerIe := fact "with a SOR transparent container IE"
+def sorOrUpuPayload := fact "with a payload container of type SOR transparent container or UE parameters update transparent container"
+def entryOfSorOrUpu := fact "with a multiple payloads container that has an entry of type SOR or UE parameters update transparent container"
+
+/-! ### Deeds: ciphering -/
+
+/-- The AMF indicates 5G-EA0 in the current 5G NAS security context of every UE. -/
+def indicatesNullCiphering : Act := { verb := "indicates 5G-EA0 in the current 5G NAS security context for all UEs" }
+/-- The node starts ciphering and deciphering NAS messages. -/
+def startsCiphering : Act := { verb := "starts ciphering and deciphering of NAS messages" }
+/-- The sender ciphers the plain 5GS NAS message part, octet 8 and all after, with the algorithm of the current context. -/
+def ciphersFromOctet8 : Act := { verb := "ciphers octet 8 and the following octets with the ciphering algorithm of the current context" }
+/-- Initial NAS message protection: the UE sends the message with cleartext IEs only, the mandatory IEs and, for REGISTRATION REQUEST, the UE security capability, Additional GUTI, UE status, EPS NAS message container, NID and UE determined PLMN with disaster condition IEs; it puts the entire message in the NAS message container IE; it ciphers the value part of a container IE; it sends the cleartext IEs with this container. -/
+def sendsOnlyCleartext : Act := { verb := "sends the initial NAS message with cleartext IEs only" }
+def containsWhole : Act := { verb := "puts the entire initial NAS message in the NAS message container IE" }
+def containsNonCleartext : Act := { verb := "puts the non-cleartext IEs in the NAS message container IE" }
+def ciphersValueOf (part : String) : Act := { verb := "ciphers the value part of", name := part }
+def messageContainer := "the NAS message container IE"
+def smallDataContainer := "the CIoT small data container IE"
+def sendsCleartextWith (part : String) : Act := { verb := "sends the cleartext IEs together with", name := part }
+/-- The UE sends the initial NAS message without the NAS message container IE; without it and without the CIoT small data container IE. -/
+def omitsContainer : Act := { verb := "sends the initial NAS message without the NAS message container IE" }
+def omitsBothContainers : Act := { verb := "sends the CONTROL PLANE SERVICE REQUEST without the NAS message container IE and the CIoT small data container IE" }
+/-- The AMF deciphers the value part of a container IE; takes the message of the NAS message container IE as the initial NAS message that triggered the procedure. -/
+def deciphersValueOf (part : String) : Act := { verb := "deciphers the value part of", name := part }
+def takesInnerAsInitial : Act := { verb := "considers the message of the NAS message container IE as the initial NAS message that triggered the procedure" }
+/-- The UE sends the initial NAS message over the access of the newly selected PLMN. -/
+def overNewAccess : Act := { verb := "sends it via the access type of the newly selected PLMN" }
+/-- The container, or entry, is integrity protected by the HPLMN or subscribed SNPN as 33.501 says; the UE generates in it the SoR-MAC-IUE or UPU-MAC-IUE as 33.501 says. -/
+def protectedByHome : Act := { verb := "has it integrity protected by the HPLMN or subscribed SNPN" }
+def generatesUeMac : Act := { verb := "generates the SoR-MAC-IUE or UPU-MAC-IUE of the container" }
+
+/-! ### Causes: unified access control -/
+
+/-- The UE has an access attempt to make: in 5GMM-IDLE mode over 3GPP access, with suspend indication or not, an event needs 5GMM-CONNECTED mode; in 5GMM-CONNECTED mode over 3GPP access, with RRC inactive indication or not, one of the nine events listed in 4.5.1 b) occurs. Facts say which event, and the state of the UE. -/
+def needsAccess : Act := { verb := "has an access attempt to make" }
+/-- The lower layers tell the NAS that the access attempt passed the barring check. The barred answer is `accessBarred`. -/
+def attemptAllowed := indication "access attempt allowed"
+/-- The UE builds a REGISTRATION REQUEST, a SERVICE REQUEST or a CONTROL PLANE SERVICE REQUEST for an access attempt; `messageIs` says which. -/
+def buildsAccessRequest : Act := { verb := "builds a request message for an access attempt" }
+/-- 5GMM asks for a NAS signalling connection to be established, and the RRC establishment cause is chosen. -/
+def requestsSignalling : Act := { verb := "asks for the establishment of a NAS signalling connection" }
+
+/-! ### Facts: the UE and the event of an access attempt -/
+
+/-- The UE acts as a 5G ProSe layer-2 UE-to-network relay UE, and a remote UE triggered the attempt; it acts as a multi-hop relay of this kind, and a remote UE or an intermediate relay triggered it; it acts as an NCR-MT node. -/
+def relayForRemote := fact "relaying for a remote UE that triggered the attempt"
+def multiHopForRemote := fact "relaying over several hops for a UE that triggered the attempt"
+def ncrMt := fact "acting as an NCR-MT node"
+/-- Event 1) of 4.5.1 b), split in two: upper layers indicate that an MO MMTEL voice or video call starts; that an MO SMSoIP attempt, or MO IMS registration related signalling, starts. -/
+def voiceOrVideoStarted := fact "told by upper layers that an MO MMTEL voice or video call starts"
+def smsIpOrImsRegStarted := fact "told by upper layers that an MO SMSoIP attempt or MO IMS registration signalling starts"
+/-- Events 2) to 9) of 4.5.1 b): upper layers ask to send an MO SMS over NAS; an UL NAS TRANSPORT to establish a PDU session; one to modify a PDU session; user-plane resources of a PDU session are to be re-established; an uplink user data packet waits for a PDU session whose user-plane resources are suspended; upper layers ask to send an MO location request; an MO signalling transaction towards the PCF in an UL NAS TRANSPORT with a UE policy container; the RAN timing synchronization status changed and the UE decides to leave the RRC inactive indication as 5.3.1.4 says. -/
+def smsOverNasAsked := fact "asked to send an MO SMS over NAS"
+def sessionEstablishmentAsked := fact "asked to send an UL NAS TRANSPORT to establish a PDU session"
+def sessionModificationAsked := fact "asked to send an UL NAS TRANSPORT to modify a PDU session"
+def userPlaneAsked := fact "asked to re-establish the user-plane resources of a PDU session"
+def suspendedDataPacket := fact "holding an uplink user data packet for a PDU session with suspended user-plane resources"
+def locationAsked := fact "asked to send an MO location request"
+def pcfTransactionAsked := fact "asked to send an MO signalling transaction towards the PCF"
+def timingStatusChange := fact "leaving the RRC inactive indication after a change of the RAN timing synchronization status"
+/-- The request of the event started a service request procedure that takes the UE out of 5GMM-IDLE mode (for the PCF transaction, out of 5GMM-IDLE mode without suspend indication): the attempt is then the one of 4.5.1 a). -/
+def triggeredLeavingIdle := fact "started a service request procedure to leave 5GMM-IDLE mode with the request"
+/-- Among its stored operator-defined access category definitions, the UE has some valid in the selected PLMN or the RPLMN, or in the selected SNPN or the RSNPN. -/
+def storesOperatorDefinitions := fact "storing operator-defined access category definitions valid where it is"
+/-- One of the attempts that 4.5.5 lets go on without further access control checking (the cases of `proceedsUnchecked` that are about 4.5.5). -/
+def exceptedBy455 := fact "making an attempt that goes on without further access control checking"
+/-- The attempt is a service request or registration procedure started in 5GMM-IDLE mode, with suspend indication or not, to recover the NAS signalling connection or after a fallback indication from the lower layers (5.3.1.2, 5.3.1.4), also when the UE was in S1 mode at the RRC connection failure; one started this way with only the fallback indication, not for recovery. -/
+def recoveryFromIdle := fact "starting a service request or registration in 5GMM-IDLE mode for recovery or after a fallback indication"
+def fallbackService := fact "starting a service request in 5GMM-IDLE mode after a fallback indication"
+/-- The UE is told it may establish an RRC connection with the access attempt still waiting: it still needs it. -/
+def attemptStillNeeded := fact "still in need of the access attempt"
+/-- The UE is in single-registration mode with usage setting "voice centric". -/
+def voiceCentric := fact "set for voice centric usage"
+
+/-! ### Facts: access identities -/
+
+/-- With `.of [n]`: the UE is configured for the access identity, by the USIM file EF UAC_AIC for 1 and 2 and EF ACC for 11 to 15; in SNPN access operation mode, by the unified access control configuration of the selected entry of the list of subscriber data, or of the USIM when the PLMN subscription is selected. -/
+def configuredFor (n : Nat) : Act := (fact "configured for the access identity").of [n.toUInt8]
+/-- Where the UE is checked: the selected PLMN when it selects a new one, else the RPLMN or an equivalent PLMN. `inHomeCountry`: the HPLMN (no EHPLMN list or an empty one), an EHPLMN (the list is there), or a visited PLMN of the home country. `inHplmnCountry`: the HPLMN or a visited PLMN of the home country. For the HPLMN or an EHPLMN alone, `inHomePlmn`. -/
+def inHomeCountry := fact "in the HPLMN, an EHPLMN or a visited PLMN of the home country"
+def inHplmnCountry := fact "in the HPLMN or a visited PLMN of the home country"
+/-- The UE is registering for disaster roaming services; registered for them, it has `registeredForDisasterRoaming`. -/
+def registeringForDisaster := fact "registering for disaster roaming services"
+/-- In SNPN access operation mode, the selected SNPN when the UE selects a new one, else the RSNPN: `subscribedSnpn`, it is the subscribed SNPN; `snpnSameCountry`, it is the subscribed SNPN or a non-subscribed SNPN of the country of the subscribed one, when the MCC of the subscribed SNPN is not 999; `snpnHomeLike`, the same or an SNPN equivalent to the subscribed one. -/
+def subscribedSnpn := fact "in the SNPN of its subscription"
+def snpnSameCountry := fact "in the subscribed SNPN or a non-subscribed SNPN of its country"
+def snpnHomeLike := fact "in the subscribed SNPN, an equivalent one, or one of the same country"
+/-- In SNPN access operation mode, the UE has an MCS indicator "valid" in the 5GS network feature support IE of a REGISTRATION ACCEPT from the RSNPN. -/
+def mcsFromRegistration := fact "given access identity 2 by the RSNPN at registration"
+/-- None of the access identities 1, 2, 3 and 11 to 15 is applicable. -/
+def noOtherIdentity := fact "without any of the access identities 1, 2, 3 and 11 to 15"
+
+/-! ### Facts: access categories -/
+
+/-- Rules of table 4.5.2.2, or 4.5.2A.2 in SNPN access operation mode, that the attempt matches. `forMtAccess`, rule 1: MT access (a paging response, a NOTIFICATION over non-3GPP access, transport of an LPP or SLPP message without ongoing 5GC-MO-LR or SL-MO-LR), the handover from non-3GPP access of an ongoing MMTEL voice or video call or SMSoIP, or the "call-pull-initiated" indication. `emergencyAttempt`, rule 2: the attempt is for an emergency session. `operatorMatch`, rule 3: the UE stores operator-defined definitions valid in the current PLMN or SNPN and the attempt meets the criteria of one: all its criteria types, each with one of its values, the DNN and S-NSSAI being those requested for a new PDU session, those of the network and of the session for an existing one (4.5.3). `exceptionAttempt`, rule 3.1, only in the table that is not for SNPN: in NB-N1 mode, allowed to use exception data reporting, MO data or MO signalling for user data of an exceptional event. -/
+def forMtAccess := fact "matching rule 1 of the mapping table"
+def emergencyAttempt := fact "matching rule 2 of the mapping table"
+def operatorMatch := fact "matching rule 3 of the mapping table"
+def exceptionAttempt := fact "matching rule 3.1 of the mapping table"
+/-- Rule 4: configured for NAS signalling low priority, or, outside SNPN access operation mode, supporting S1 mode and configured for EAB without EAB override (not configured to override EAB, or neither asked by upper layers to override it nor holding a PDU session established with EAB override); and member of a category a, b or c broadcast for unified access control in the selected PLMN or SNPN when new, else the registered one or an equivalent. -/
+def delayTolerant := fact "matching rule 4 of the mapping table"
+/-- Rules 5 to 10: an MO or MT MMTel voice call or recovery during one (5); the same for video (6); MO SMS over NAS, MO SMS over SMSoIP, MT SMS over SMSoIP, or recovery during them (7); MO IMS registration related signalling, a PDU session establishment for DNN "IMS" or for the SMSoIP DNN that upper layers gave when it differs (and, outside SNPN, interworking of a PDN connection from non-3GPP access), a service request it triggers, or recovery during such signalling (7.1); MO signalling, for an MO location request, for an MO transaction towards the PCF, or to reconnect after a change of RAN timing synchronization status (8 to 8.3); MO data, or an uplink user data packet for a PDU session with suspended user-plane resources (9, 10). -/
+def voiceAttempt := fact "matching rule 5 of the mapping table"
+def videoAttempt := fact "matching rule 6 of the mapping table"
+def smsAttempt := fact "matching rule 7 of the mapping table"
+def imsRegAttempt := fact "matching rule 7.1 of the mapping table"
+def moSignallingAttempt := fact "matching one of the rules 8 to 8.3 of the mapping table"
+def moDataAttempt := fact "matching rule 9 or 10 of the mapping table"
+/-- The attempt is one that 4.5.5 maps to a category of its own while a service is ongoing (the cases of `mapsDuringService`). -/
+def mappedBy455 := fact "making an attempt that a service ongoing maps to its own category"
+/-- The move from 5GMM-IDLE mode, with suspend indication or not, over 3GPP access to 5GMM-CONNECTED mode is due to a 5GMM specific procedure that the NAS of the UE starts. -/
+def specificFromIdle := fact "leaving 5GMM-IDLE mode for a 5GMM specific procedure"
+/-- The UE supports S1 mode and N1 mode and is configured for NAS signalling low priority in S1 mode. -/
+def lowPriorityInS1 := fact "configured for NAS signalling low priority in S1 mode"
+/-- Services ongoing, from the request to their end, as 4.5.5 says: an emergency service (registration for emergency services, or a PDU session with request type "initial emergency request" or "existing emergency PDU session", up to its release; or an emergency services fallback, up to the release of its emergency PDU session on an E-UTRA cell connected to 5GCN, else to the end of its service request procedure); the others between the start and stop indications of upper layers: MMTEL voice, MMTEL video, SMSoIP, SMS over NAS, MO IMS registration related signalling, 5GC-MO-LR, UE-requested policy provisioning for V2XP, ProSeP, A2XP or RSLPP, CIoT user data transfer over the control plane. -/
+def emergencyServiceOn := fact "with an emergency service ongoing"
+def voiceOngoing := fact "with an MMTEL voice call ongoing"
+def videoOngoing := fact "with an MMTEL video call ongoing"
+def smsIpOngoing := fact "with SMSoIP ongoing"
+def smsNasOngoing := fact "with SMS over NAS ongoing"
+def imsRegOngoing := fact "with MO IMS registration related signalling ongoing"
+def moLrOngoing := fact "with a 5GC-MO-LR procedure ongoing"
+def policyOngoing := fact "with a UE-requested policy provisioning procedure ongoing"
+def ciotOngoing := fact "with CIoT user data transfer over the control plane ongoing"
+/-- The attempt is started by a registration, de-registration or service request procedure, or by an uplink user data packet for an emergency PDU session with suspended user-plane resources. -/
+def mmOrEmergencyPacket := fact "starting a 5GMM procedure or an emergency session packet"
+/-- The attempt is a service request procedure for a PDU session, or an uplink user data packet for one with suspended user-plane resources: established for DNN "IMS"; established for the DNN that upper layers gave for SMSoIP when it is not "IMS". -/
+def imsSessionAttempt := fact "making an attempt for a PDU session of DNN IMS"
+def smsIpDnnAttempt := fact "making an attempt for a PDU session of the distinct SMSoIP DNN"
+
+/-! ### Facts: checking -/
+
+/-- Ongoing services that passed access control: an emergency service; MMTEL voice, MMTEL video or SMSoIP; SMSoIP alone; MO IMS registration related signalling. -/
+def emergencyPassed := fact "with an ongoing emergency service that passed access control"
+def imsServicePassed := fact "with an ongoing MMTEL voice, MMTEL video or SMSoIP that passed access control"
+def smsIpPassed := fact "with an ongoing SMSoIP that passed access control"
+def imsRegPassed := fact "with ongoing MO IMS registration signalling that passed access control"
+/-- The attempt is a service request procedure for the PDU session with request type "initial emergency request" or "existing emergency PDU session", or an uplink user data packet for it with suspended user-plane resources. -/
+def emergencySessionAttempt := fact "making an attempt for the emergency PDU session"
+/-- The attempt is a start of MO IMS registration related signalling. -/
+def imsRegStart := fact "starting MO IMS registration signalling"
+/-- The lower layers said that access barring is applicable for all categories but 0 and 2, or but 0, and have not said since that the barring is alleviated for the category of the attempt; `inBarringWindow6`, for category 6. -/
+def inBarringWindow := fact "barred for most categories and not yet alleviated for the category of the attempt"
+def inBarringWindow6 := fact "barred for most categories and not yet alleviated for category 6"
+/-- The attempt is the next one of category 9 for MO IMS registration related signalling after an attempt of category 9 passed access control, for a PDU session establishment (or a service request that one triggers) for DNN "IMS" or the distinct SMSoIP DNN, to establish a PDU session, transfer one from non-3GPP access, or interwork a PDN connection of non-3GPP access. -/
+def nextImsRegAfterSession := fact "making the next category 9 attempt for IMS registration after a session one passed"
+/-- The UE has uplink user data pending for some PDU sessions. -/
+def pendingForSessions := fact "holding uplink user data for some PDU sessions"
+
+/-! ### Facts: RRC establishment cause -/
+
+/-- With `.of [n]`: the access identity is among those determined for the attempt. `ordinaryIdentities`: they are 0 or 3, without 1, 2, 11 to 15. -/
+def withIdentity (n : Nat) : Act := (fact "attempting access with the access identity").of [n.toUInt8]
+def ordinaryIdentities := fact "attempting access with access identity 0 or 3 only"
+/-- The NAS signalling connection is established via E-UTRA connected to 5GCN; without this fact, via NR connected to 5GCN. -/
+def viaEutra := fact "establishing the connection via E-UTRA connected to 5GCN"
+/-- With `.of [n]`: the standardized access category that the cause is set from (see `categoryForCause`). -/
+def causeCategory (n : Nat) : Act := (fact "setting the cause from the category").of [n.toUInt8]
+/-- The category determined is operator-defined; its definition gives a standardized access category (bullet d) of 4.5.3) that the UE knows. -/
+def operatorCategoryUsed := fact "attempting access with an operator-defined category"
+def standardizedKnown := fact "given a known standardized category by the operator-defined definition"
+
+/-! ### Deeds: unified access control -/
+
+/-- The NAS has the access control checks performed for the attempt, by the barring check of the lower layers. -/
+def performsAccessCheck : Act := { verb := "has the access control checks performed" }
+/-- The UE considers the access identity applicable to the attempt. -/
+def considersIdentity (n : Nat) : Act := { verb := "considers applicable the access identity", value := toString n }
+/-- The UE associates the attempt with this standardized access category; with the operator-defined category of the matching definition of lowest precedence value; it determines this second category, from 3 to 7, for the RRC establishment cause only. -/
+def selectsCategory (n : Nat) : Act := { verb := "associates the attempt with the access category", value := toString n }
+def selectsOperatorCategory : Act := { verb := "associates the attempt with the operator-defined category of lowest precedence value" }
+def selectsSecondCategory (n : Nat) : Act := { verb := "determines as second access category", value := toString n }
+/-- The UE ignores its configuration for NAS signalling low priority while in N1 mode. -/
+def ignoresLowPriority : Act := { verb := "ignores the NAS signalling low priority configuration in N1 mode" }
+/-- The NAS gives the lower layers the access identities and the access category, for the barring check; it gives them the RRC establishment cause chosen as 4.5.6 says. -/
+def givesIdentitiesAndCategory : Act := { verb := "gives the access identities and the access category to the lower layers" }
+def givesRrcCause : Act := { verb := "gives the RRC establishment cause to the lower layers" }
+/-- The NAS starts the procedure that sends the initial NAS message of the attempt. -/
+def sendsInitialFor : Act := { verb := "starts the procedure to send the initial NAS message of the attempt" }
+/-- 5GMM considers that the uplink user data packet may be sent; that the barring is alleviated for the access category. -/
+def allowsPacket : Act := { verb := "considers the uplink user data packet allowed to be sent" }
+def considersAlleviated : Act := { verb := "considers the barring alleviated for the access category" }
+/-- The UE indicates each PDU session with pending uplink user data: in the Uplink data status IE as 5.5.1.3.2 and 5.6.1.2 say, or for a CONTROL PLANE SERVICE REQUEST as 5.6.1.2.2 says, whatever access category the barring check is for. -/
+def indicatesPendingSessions : Act := { verb := "indicates every PDU session with pending uplink user data" }
+/-- The UE stops using the stored operator-defined access category definitions of the PLMN or SNPN selected before. -/
+def stopsUsing (item : String) : Act := { verb := "stops using", name := item }
+/-- The cause set for the RRC connection; the standardized category from which it is set: the category determined, the standardized category of an operator-defined definition, or the second category. -/
+def setsRrcCause (cause : String) : Act := { verb := "sets the RRC establishment cause to", value := cause }
+def usesCategoryForCause (n : Nat) : Act := { verb := "sets the RRC establishment cause from the access category", value := toString n }
+def usesDeterminedCategory : Act := { verb := "sets the RRC establishment cause from the access category determined" }
+def usesDefinitionCategory : Act := { verb := "sets the RRC establishment cause from the standardized category of the definition" }
+def usesSecondCategory : Act := { verb := "sets the RRC establishment cause from the second access category" }
+/-- For `tellsUpper`: the access attempt is allowed; it is barred; the barring is alleviated for its category. -/
+def allowedNotice := "access attempt allowed"
+def barredNotice := "access attempt barred"
+def alleviatedNotice := "barring alleviated for the access category"
+/-- For `performs`: the NAS transport procedure of 5.4.5 for the message of the attempt; an attempt to select an E-UTRA cell connected to EPC and, once one is found, the EMM and, if needed, ESM procedures that make a PDN connection to IMS available (4.8.2, 24.301); going on in S1 mode with these procedures (4.8.3). -/
+def aNasTransport := "a NAS transport procedure for the message of the attempt"
+def eutraForIms := "selection of an E-UTRA cell connected to EPC to make IMS available"
+def s1ForIms := "procedures in S1 mode to make IMS available"
 
 end FiveG.Nas

@@ -105,3 +105,7 @@ Done on 2026-12-30 by a session of Opus 5.5, because the safeguards of Opus 5.6 
 # What the plan had missed
 
 2026-12-30, an agent of Opus 5.5, because the safeguards of Opus 5.6 stopped the first message: **$24.79**, 326 calls, for the clauses that no slice had taken: 38.413 4.1, 6, 8.20, 9.0, 9.1 and 9.2.19, and 29.500 5.3 to 5.5 and 6.14. `tools/plan.py left` finds them: the clauses with a demand that no rule cites. It did not see the clauses that hold only a table, so 9.2.19, the messages of A-IoT, came as a second request; it sees them now. 9 new problems of the text, 38.413/106 to 110 and 29.500/63 to 66, not checked by anyone else yet. Of 38.413, only the ASN.1 of 9.4 and what goes with it are left.
+
+# First reading of the procedures
+
+2026-12-30, three new readers of Opus 5.5, clauses 4, 6, 8 and 10, 235 clauses: **$12.35** ($3.19, $4.11 and $5.05). Every rule is accepted and the 235 planted errors were found. 17 demands are said to be missing, most of them of one kind: nothing objects to an element sent without its condition. They go to one author. Clause 9, the messages and their elements, is still to be read.

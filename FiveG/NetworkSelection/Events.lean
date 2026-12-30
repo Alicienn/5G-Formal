@@ -2165,4 +2165,11 @@ def selectsAfterListChange := performs "SNPN selection brought about by the remo
 /-- C.2 and C.5, step 3b: the UDM keeps, for this phone, one parameter of its request to the SOR-AF, `networkIdentity` or `accessType`. Written on the node of the phone, as the other deeds of the networks. -/
 def keepsInUdm (item : String) : Act := { verb := "keeps in the UDM, from the request to the SOR-AF,", name := item }
 
+/-! ## Added: what the readings of 2026-12-30 asked for, second part (1.2)
+
+None of these acts changes what is remembered. -/
+
+/-- 1.2: in a shared network, the phone takes as registered SNPN the one of the SNPN identity of the core network operator that accepted the registration. The counterpart of `takesAcceptingOperator` for SNPN access operation mode. -/
+def takesAcceptingSnpnOperator := performs "consideration as registered SNPN of the operator that accepted the registration"
+
 end FiveG.NetworkSelection

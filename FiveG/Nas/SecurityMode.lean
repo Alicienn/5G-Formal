@@ -91,7 +91,7 @@ def resetsDownlinkCount.watch : Watch resetsDownlinkCount where read := commonAb
 
 /-- The AMF integrity protects the SECURITY MODE COMMAND with the key based on the KAMF or mapped K'AMF that the ngKSI indicates, and sets the security header type to "integrity protected with new 5G NAS security context". -/
 abbrev protectsCommand : Rule (Step (sendsKind securityCommandName)) where
-  sources := [⟨"24.501", "5.4.2.2"⟩]
+  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "4.4.2.6"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.concerns [protects withKsiKey, setsHeader newContextHeader]
@@ -104,7 +104,7 @@ def protectsCommand.watch : Watch protectsCommand where read := commonAbout [pro
 
 /-- The AMF sends the SECURITY MODE COMMAND unciphered. -/
 abbrev doesNotCipherCommand : Rule (Step (sendsKind securityCommandName)) where
-  sources := [⟨"24.501", "5.4.2.2"⟩]
+  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "4.4.2.6"⟩, ⟨"24.501", "4.4.5"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.concerns [protects withCiphering]
@@ -253,7 +253,7 @@ def indicatesNativeContext.watch : Watch indicatesNativeContext where read := co
 
 /-- The AMF includes the replayed security capabilities of the UE, the selected 5GS ciphering and integrity algorithms, and the ngKSI. -/
 abbrev replaysCapabilities : Rule (Step (sendsKind securityCommandName)) where
-  sources := [⟨"24.501", "5.4.2.2"⟩]
+  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "4.4.2.6"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.concerns [commandGives replayedCapabilities, commandGives algorithmsAndKsi]
@@ -301,7 +301,7 @@ def asksForRetransmissionCases : List StepCase :=
 
 /-- The AMF includes the Additional 5G security information IE with RINMR set to "Retransmission of the initial NAS message requested" if, during a registration or de-registration, the request did not pass the integrity check or its NAS message container cannot be deciphered, or if, during a service request of a UE with an emergency PDU session, the request did not pass the integrity check. The IE is also there when the AMF performs horizontal key derivation, to give the horizontal derivation parameter. -/
 abbrev asksForRetransmission : Rule (Step (sendsKind securityCommandName)) where
-  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "8.2.25.5"⟩]
+  sources := [⟨"24.501", "5.4.2.2"⟩, ⟨"24.501", "8.2.25.5"⟩, ⟨"24.501", "4.4.4.3"⟩]
   strength := .must
   actors := ["AMF", "network"]
   applies x := x.inCase asksForRetransmissionCases

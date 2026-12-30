@@ -283,7 +283,7 @@ def keepsEpsOfMme.watch : Watch keepsEpsOfMme where read := commonAbout [setsEps
 
 /-- The UE integrity protects and ciphers the SECURITY MODE COMPLETE with the selected algorithms and the keys based on the KAMF or mapped K'AMF that the ngKSI indicates, and sets the security header type to "integrity protected and ciphered with new 5G NAS security context". -/
 abbrev protectsComplete : Rule (Step (sendsKind securityCompleteName)) where
-  sources := [⟨"24.501", "5.4.2.3"⟩]
+  sources := [⟨"24.501", "5.4.2.3"⟩, ⟨"24.501", "4.4.2.6"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.concerns [protects withKsiKey, protects withKsiCiphering, setsHeader newCipheredHeader]
@@ -325,7 +325,7 @@ def returnsRequestCases : List StepCase :=
 
 /-- If, during a registration, de-registration or service request, the SECURITY MODE COMMAND requests the retransmission of the initial NAS message, or if the UE had sent the REGISTRATION REQUEST without a valid context, the UE includes the entire initial NAS message in the NAS message container IE of the SECURITY MODE COMPLETE. -/
 abbrev returnsRequest : Rule (Step (sendsKind securityCompleteName)) where
-  sources := [⟨"24.501", "5.4.2.3"⟩, ⟨"24.501", "8.2.26.3"⟩]
+  sources := [⟨"24.501", "5.4.2.3"⟩, ⟨"24.501", "8.2.26.3"⟩, ⟨"24.501", "4.4.6"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase returnsRequestCases

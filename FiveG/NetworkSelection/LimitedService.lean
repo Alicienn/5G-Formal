@@ -242,6 +242,19 @@ abbrev selectionWhenCagAuthorized : Rule (IdleDeed [proceduresOfSwitchOn]) where
   broken_ok := by decide +kernel
 def selectionWhenCagAuthorized.watch : Watch selectionWhenCagAuthorized where read := occasions [proceduresOfSwitchOn]
 
+/-- With a PDU session for emergency services, the selection that the newly authorized CAG-IDs call for waits for its release: the phone does not perform it while the session is there. -/
+abbrev cagSelectionAfterRelease : Rule (IdleDeed [proceduresOfSwitchOn]) where
+  sources := [⟨"23.122", "3.5"⟩]
+  strength := .must
+  actors := ["MS", "UE"]
+  applies x := x.is automaticMode ∧ limitedByAny x.known ["i", "j"] = true ∧ x.is cagBecomesAuthorized ∧ x.is emergencyPduSession ∧ ¬ x.is emergencySessionReleased
+  demands x := x.done = false
+  respected := { deed := proceduresOfSwitchOn, done := false, known := [automaticMode, limitedBy "i", cagBecomesAuthorized, emergencyPduSession] }
+  broken := { deed := proceduresOfSwitchOn, known := [automaticMode, limitedBy "i", cagBecomesAuthorized, emergencyPduSession] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def cagSelectionAfterRelease.watch : Watch cagSelectionAfterRelease where read := occasions [proceduresOfSwitchOn]
+
 def modeChangeScenario : List Event :=
   story 1 "ue 1" [(.fact, isUe), (.fact, enabledForSnpn), (.fact, needsEmergencyCall), (.fact, noEmergencyPlmn), (.fact, emergencySnpnFound), (.deed, startsSnpnMode)] ++
   story 7 "ue 2" [(.fact, isUe), (.fact, snpnMode), (.fact, changedModeForEmergency), (.fact, emergencySnpnFound), (.deed, campsOnEmergencySnpn)] ++
@@ -250,12 +263,13 @@ def modeChangeScenario : List Event :=
   story 22 "ue 5" [(.fact, isUe), (.fact, snpnMode), (.fact, needsEmergencyCall), (.fact, supportsPlmnAccess), (.fact, noEmergencySnpn), (.fact, emergencyPlmnFound), (.deed, stopsSnpnMode)] ++
   story 29 "ue 6" [(.fact, isUe), (.fact, changedModeForEmergency), (.cause, emergencyCallReleased), (.deed, startsSnpnMode)] ++
   story 33 "ue 7" [(.fact, isUe), (.fact, snpnMode), (.fact, supportsLocalizedServices), (.fact, localizedServicesEnabled), (.fact, inLimitedService), (.fact, noSnpnAvailable), (.cause, localizedValidityMet), (.deed, performs snpnSelection)] ++
-  story 41 "ue 8" [(.fact, isUe), (.fact, automaticMode), (.fact, limitedBy "i"), (.cause, cagBecomesAuthorized), (.deed, proceduresOfSwitchOn)]
+  story 41 "ue 8" [(.fact, isUe), (.fact, automaticMode), (.fact, limitedBy "i"), (.cause, cagBecomesAuthorized), (.deed, proceduresOfSwitchOn)] ++
+  story 47 "ue 9" [(.fact, isUe), (.fact, automaticMode), (.fact, limitedBy "i"), (.fact, emergencyPduSession), (.cause, cagBecomesAuthorized), (.omission, proceduresOfSwitchOn)]
 
 def modeChangeSubject : Subject where
   title := "23.122: changes between SNPN access operation mode and PLMNs"
   members := [⟨mayStartSnpnMode.watch⟩, ⟨afterStartOfSnpnMode.watch⟩, ⟨returnsToPlmnAfterCall.watch⟩, ⟨mayStopSnpnMode.watch⟩,
-    ⟨leavesSnpnModeForCall.watch⟩, ⟨mayReturnToSnpnMode.watch⟩, ⟨selectionWhenValidityMet.watch⟩, ⟨selectionWhenCagAuthorized.watch⟩]
+    ⟨leavesSnpnModeForCall.watch⟩, ⟨mayReturnToSnpnMode.watch⟩, ⟨selectionWhenValidityMet.watch⟩, ⟨selectionWhenCagAuthorized.watch⟩, ⟨cagSelectionAfterRelease.watch⟩]
   scenario := modeChangeScenario
   together := Or.inr (by decide +kernel)
 
