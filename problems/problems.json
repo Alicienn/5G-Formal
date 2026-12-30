@@ -5998,7 +5998,7 @@
    "24.501 6.2.8",
    "24.501 6.4.1.4.2"
   ],
-  "problem": "When quoting the value of the ABO bit, the general clause on S-NSSAI based congestion (for #67) and the establishment reject clause (for #69) drop the word all before equivalent SNPNs. The IE definition and the following words of the same sentences say all the equivalent SNPNs.",
+  "problem": "When they quote the meaning of the ABO bit, the general clause on S-NSSAI based congestion (for cause #67) and the establishment reject clause (for cause #69) leave out the word 'all' before equivalent SNPNs. The IE definition and the rest of the same sentences speak of all the equivalent SNPNs, so nobody is misled.",
   "quotes": [
    [
     "24.501 6.2.8",
@@ -6009,14 +6009,14 @@
     "The back-off timer is applied in all PLMNs or equivalent SNPNs"
    ]
   ],
-  "reading": "The rule on the reach of T3584 and T3585 reads all equivalent SNPNs.",
+  "reading": "The rules on the reach of T3584 and T3585 read all equivalent SNPNs.",
   "rules": [
    "FiveG.Nas.t3584Reach",
    "FiveG.Nas.t3585Reach"
   ],
   "found_by": "checker",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "Table 9.11.4.21 gives value 1 of ABO as 'all PLMNs or all equivalent SNPNs', while 6.2.8 (#67) and 6.4.1.4.2 (#69) quote it without 'all' and then say 'all the equivalent SNPNs' in the same sentence; the #69 sentence of 6.2.8 and the #67 sentence of 6.4.1.4.2 quote it correctly."
  },
  {
   "id": "24.560/1",
@@ -11791,6 +11791,506 @@
   "why": "5.2.3.2.6 excludes only notification requests from the scope rule, while 6.12.1 lists a Binding Indication in a notification request (item 4) and in a callback request (item 6) as the same kind of binding for the producer's resource; neither clause says whether a callback request counts as a service request."
  },
  {
+  "id": "29.510/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 5.2.2.1",
+   "29.510 5.3.2.1",
+   "29.510 D",
+   "29.510 6.1.6.3.11"
+  ],
+  "problem": "The introductions of the management and discovery services say that neither the SCP nor the SEPP offers services. Yet the service name list defines nsepp-telescopic as a service offered by the SEPP, and annex D lets a SEPP set the status of each of its nsepp-telescopic service instances.",
+  "quotes": [
+   [
+    "29.510 5.2.2.1",
+    "the SCP and SEPP do not support services"
+   ],
+   [
+    "29.510 D",
+    "a SEPP Network Entity may set the NFServiceStatus of a \"nsepp-telescopic\" service instance"
+   ]
+  ],
+  "reading": "Only the profile of an SCP is held to have no services.",
+  "rules": [
+   "FiveG.Nrf.scpHasNoServices"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "5.2.2.1 and 5.3.2.1 state that the SCP and SEPP do not support services, but Table 6.1.6.3.11-1 lists \"nsepp-telescopic\" as the Nsepp_Telescopic_FQDN_Mapping service offered by the SEPP and annex D lets the SEPP give that service instance its own NFServiceStatus."
+ },
+ {
+  "id": "29.510/2",
+  "kind": "reference",
+  "clauses": [
+   "29.510 5.2.2.5.7",
+   "29.510 5.2.2.5.6"
+  ],
+  "problem": "The update of a subscription in another PLMN ends by sending the reader to step 2 of a 'clause 5.2.2.5.7-2', which does not exist. By symmetry with the opening sentence, which runs step 1 of 5.2.2.5.6, the step meant is step 2 of 5.2.2.5.6, the answer to the consumer.",
+  "quotes": [
+   [
+    "29.510 5.2.2.5.7",
+    "step 2 in clause 5.2.2.5.7-2 is executed"
+   ]
+  ],
+  "reading": "The consumer gets the answer with the status code that came from the home NRF.",
+  "rules": [
+   "FiveG.Nrf.statusIsPassedOn"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "29.510 has no clause or figure 5.2.2.5.7-2 (the only figure of 5.2.2.5.7 is 5.2.2.5.7-1), and the clause opens with 'step 1 in clause 5.2.2.5.6', whose step 2 is the answer to the consumer."
+ },
+ {
+  "id": "29.510/3",
+  "kind": "reference",
+  "clauses": [
+   "29.510 5.2.2.4.1",
+   "29.510 6.1.9"
+  ],
+  "problem": "Removal of shared data by NFDeregister is made to depend on a feature called Shared-Data. The feature list of the management service has no such feature, only Shared-Data-Registration and Shared-Data-Retrieval; Shared-Data is a feature of the discovery service.",
+  "quotes": [
+   [
+    "29.510 5.2.2.4.1",
+    "If the \"Shared-Data\" feature is supported"
+   ]
+  ],
+  "reading": "The feature Shared-Data-Registration is taken, as in 5.2.2.1.",
+  "rules": [
+   "FiveG.Nrf.operationsNeedTheirFeature",
+   "FiveG.Nrf.sharedDataOperationsAreSupported"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Table 6.1.9-1 of the NFManagement service has only Shared-Data-Registration (9) and Shared-Data-Retrieval (10); \"Shared-Data\" is feature 47 of the NFDiscovery service in 6.2.9, while 5.2.2.1, 5.2.2.2.1 and 5.2.2.3.1 tie shared data registration, update and deregistration to Shared-Data-Registration."
+ },
+ {
+  "id": "29.510/4",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.3.2.5"
+  ],
+  "problem": "In the SCP domain routing information notification the NRF sends the POST and the consumer answers it with 204, but the failure step says that the NRF returns the 4xx/5xx response. The consumer is meant.",
+  "quotes": [
+   [
+    "29.510 5.3.2.5",
+    "On failure, the NRF shall return \"4xx/5xx\" response"
+   ]
+  ],
+  "reading": "The one that receives the notification answers.",
+  "rules": [
+   "FiveG.Nrf.failureHasItsStatus"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "In 5.3.2.5 step 1 the NRF sends the POST to the callback URI and step 2a has the NF Service Consumer return 204, so the NRF in step 2b cannot be the one answering; it is a copy of the subscribe clause 5.3.2.4, where the NRF does answer."
+ },
+ {
+  "id": "29.510/5",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.4.2.2.2"
+  ],
+  "problem": "In the access token request through an intermediate forwarding NRF, step 4b has NRF-2 forward the error response to itself. Step 4a and the matching discovery clause show that NRF-1 is meant.",
+  "quotes": [
+   [
+    "29.510 5.4.2.2.2",
+    "NRF-2 forwards the error response to NRF-2"
+   ]
+  ],
+  "reading": "The error goes back to the NRF that sent the request.",
+  "rules": [
+   "FiveG.Nrf.statusIsPassedOn",
+   "FiveG.Nrf.contentIsPassedOn"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Step 4a of 5.4.2.2.2 forwards the success response to NRF-1, and the same step of 5.3.2.2.5 reads 'NRF-2 forwards the error response to NRF-1'."
+ },
+ {
+  "id": "29.510/6",
+  "kind": "wording",
+  "clauses": [
+   "29.510 D"
+  ],
+  "problem": "Annex D misspells the attribute canaryRelease once, in its list of the ways to put an instance in Canary Release condition.",
+  "quotes": [
+   [
+    "29.510 D",
+    "setting the \"canaryRelase\" attribute to true"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Annex D writes \"canaryRelase\" in its first list, while NFProfile (6.1.6.2.2) and the later paragraphs of annex D use \"canaryRelease\"."
+ },
+ {
+  "id": "29.510/7",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 D",
+   "29.510 6.1.6.2.124"
+  ],
+  "problem": "Both encoded examples of selection conditions in annex D use attribute names consumerNfType, supiRange and taiRange with single values. The ConditionItem type defines consumerNfTypes, supiRangeList and taiRangeList as arrays, and says an unknown attribute evaluates to false, so a producer copying the example would never be selected.",
+  "quotes": [
+   [
+    "29.510 D",
+    "{ \"consumerNfType\": [ \"AMF\" ] },"
+   ],
+   [
+    "29.510 6.1.6.2.124",
+    "consumerNfTypes"
+   ]
+  ],
+  "reading": "The names of the data type are used.",
+  "rules": [
+   "FiveG.Nrf.conditionsMayBeOfTheseKinds"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Table 6.1.6.2.124-1 has consumerNfTypes, supiRangeList and taiRangeList of array types, and its NOTE 2 makes an unknown attribute evaluate to <false>, while both examples of annex D use consumerNfType, supiRange and taiRange, the last two as single objects."
+ },
+ {
+  "id": "29.510/8",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.2.2.3.1D"
+  ],
+  "problem": "In the partial update of shared data, the precondition failure case compares the If-Match tag with the entity tag of the NF profile of the target NF instance, words copied from the NF profile update. The entity tag of the shared data is meant, as step 1 of the same clause says.",
+  "quotes": [
+   [
+    "29.510 5.2.2.3.1D",
+    "entity-tag in NRF for NF profile of the target NF instance"
+   ]
+  ],
+  "reading": "The entity tag of the shared data is meant.",
+  "rules": [
+   "FiveG.Nrf.failureHasItsStatus"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Step 1 of 5.2.2.3.1D has the consumer send the latest entity-tag received for the Shared Data, while its 412 case speaks of the entity-tag of the NF profile, the exact sentence of 5.2.2.3.1B."
+ },
+ {
+  "id": "29.510/9",
+  "kind": "gap",
+  "clauses": [
+   "29.510 5.2.2.3.2",
+   "29.510 D",
+   "29.510 6.1.6.3.7"
+  ],
+  "problem": "The heart-beat must replace nfStatus with REGISTERED or UNDISCOVERABLE. An NF whose status is CANARY_RELEASE, which the NFStatus enumeration calls operative, is not told how to send its heart-beat without leaving that status.",
+  "quotes": [
+   [
+    "29.510 5.2.2.3.2",
+    "set it to the value \"REGISTERED\" or \"UNDISCOVERABLE\""
+   ]
+  ],
+  "reading": "A patch that sets another status is read as an update of the profile, not as a heart-beat.",
+  "rules": [
+   "FiveG.Nrf.requestHasItsContent"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Step 1 of 5.2.2.3.2 allows only REGISTERED or UNDISCOVERABLE in the heart-beat, Table 6.1.6.3.7-1 defines CANARY_RELEASE as registered and operative, and neither annex D nor the NFStatus table says how such an NF shows liveness; only the general rule that an NF not updating its profile becomes SUSPENDED hints that any profile update would do."
+ },
+ {
+  "id": "29.510/10",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 5.2.2.6.2",
+   "29.510 6.1.6.2.16",
+   "29.510 5.2.2.5.2"
+  ],
+  "problem": "An SCP may subscribe to the complete profile of NF instances, which the data type says is a request to be notified of changes of the authorization attributes. The notification clause forbids, without exception, any notification for a change of authorization attributes that does not open or close access for the subscriber, so such an SCP never learns of those changes.",
+  "quotes": [
+   [
+    "29.510 5.2.2.6.2",
+    "Otherwise change of authorization attributes shall not trigger notification"
+   ]
+  ],
+  "reading": "The prohibition is written without an exception.",
+  "rules": [
+   "FiveG.Nrf.otherAuthorizationChangesAreNotNotified"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "completeProfileSubscription in Table 6.1.6.2.16-1 requests 'to monitor, and to be notified of, changes on the complete profile' including the allowedXXX attributes, while 5.2.2.6.2 says other changes of authorization attributes shall not trigger notification and only lets complete-profile subscribers receive their content in notifications sent for other reasons."
+ },
+ {
+  "id": "29.510/11",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 5.4.2.2.2",
+   "29.510 5.4.2.2.3",
+   "29.510 5.4.2.2.1",
+   "29.510 6.3.4.2.2"
+  ],
+  "problem": "A failed access token request is answered with 400 or 401, and with 403 when required information is missing. When the request reaches the issuing NRF through an intermediate forwarding or redirecting NRF, that NRF is told to return 400 only, which leaves no room for 401 or 403.",
+  "quotes": [
+   [
+    "29.510 5.4.2.2.2",
+    "Upon failure, NRF-3 shall return \"400 Bad Request\" status code"
+   ],
+   [
+    "29.510 5.4.2.2.1",
+    "\"400 Bad Request\" or \"401 Unauthorized\" status code"
+   ]
+  ],
+  "reading": "400 and 401 are accepted from every NRF, and 403 when information is missing.",
+  "rules": [
+   "FiveG.Nrf.failureHasItsStatus",
+   "FiveG.Nrf.missingInformationMayBeRefused"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "5.4.2.2.1 and Table 6.3.4.2.2-2 of the token endpoint allow 400 or 401 (invalid_client may be 401 per Table 6.3.6.3-1) and 403 MISSING_PARAMETER, while steps 3b of 5.4.2.2.2 and 4b of 5.4.2.2.3 make NRF-3 return 400 on any failure."
+ },
+ {
+  "id": "29.510/12",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.2.2.8.1"
+  ],
+  "problem": "In the retrieval of the list of NF instances, the internal error case speaks of a discovery request, words copied from the discovery clauses. The list retrieval request is meant.",
+  "quotes": [
+   [
+    "29.510 5.2.2.8.1",
+    "If the discovery request fails at the NRF due to NRF internal errors"
+   ]
+  ],
+  "reading": "The request for the list is meant.",
+  "rules": [
+   "FiveG.Nrf.failureHasItsStatus"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "5.2.2.8.1 is NFListRetrieval, a GET on nf-instances of the management service, and its preceding failure case says 'If the NF Instance list retrieval fails'; no discovery request takes place there."
+ },
+ {
+  "id": "29.510/13",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 5.2.2.5.2",
+   "29.510 6.1.6.2.16"
+  ],
+  "problem": "The subscription body is required to indicate the type of notifications wanted, while the list of event types reqNotifEvents is optional in the data type.",
+  "quotes": [
+   [
+    "29.510 5.2.2.5.2",
+    "shall include the data indicating the type of notifications"
+   ]
+  ],
+  "reading": "Only the callback URI, mandatory in the data type, is demanded.",
+  "rules": [
+   "FiveG.Nrf.requestHasItsContent"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "rejected",
+  "why": "Table 6.1.6.2.16-1 says that when reqNotifEvents is absent notifications for all event types are requested, so a body without it still indicates the types wanted and the two places agree."
+ },
+ {
+  "id": "29.510/14",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.4.1",
+   "29.510 5.4.2.1"
+  ],
+  "problem": "The service description names the operation that gives the key of a token issuer with a doubled word, Retrieve Request Request. The list of operations calls it Retrieve Key Request.",
+  "quotes": [
+   [
+    "29.510 5.4.1",
+    "where the Retrieve Request Request service operation can be requested"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Nrf.keyRetrievalMayBeOffered"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "5.4.1 says 'Retrieve Request Request', while 5.4.2.1, 5.4.2.3 and 6.3.4.3 name the operation 'Retrieve Key Request' (Nnrf_AccessToken_RetrieveKey)."
+ },
+ {
+  "id": "29.510/15",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.2.2.11",
+   "29.510 6.1.3.7.3.1"
+  ],
+  "problem": "The shared data list retrieval calls its query parameter sharedDataIdList, which is the name of its data type. The resource definition and the OpenAPI name the parameter shared-data-ids.",
+  "quotes": [
+   [
+    "29.510 5.2.2.11",
+    "the query parameter sharedDataIdList identifies the requested Shared Data"
+   ],
+   [
+    "29.510 6.1.3.7.3.1",
+    "shared-data-ids"
+   ]
+  ],
+  "reading": "Both names are accepted.",
+  "rules": [
+   "FiveG.Nrf.requestHasItsContent"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "Table 6.1.3.7.3.1-1 and the OpenAPI of A.2 define the query parameter 'shared-data-ids' of type SharedDataIdList, while 5.2.2.11 calls the parameter sharedDataIdList; the API definition settles which name goes on the wire, so it is a slip rather than a conflict."
+ },
+ {
+  "id": "29.510/16",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.510 5.4.2.2.2",
+   "29.510 6.3.5.2.2"
+  ],
+  "problem": "An intermediate NRF forwards a token request by replacing the originator of the service invocation with itself. The report asks whether the body, which names the consumer for which the token is issued, changes too.",
+  "quotes": [
+   [
+    "29.510 5.4.2.2.2",
+    "by replacing the originator of the service invocation with NRF-2"
+   ]
+  ],
+  "reading": "Only the next NRF is demanded; nothing is said of the body.",
+  "rules": [
+   "FiveG.Nrf.forwardedRequestGoesToTheNextHop"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "rejected",
+  "why": "The body cannot change its consumer: nfInstanceId in Table 6.3.5.2.2-1 shall contain the NF instance id of the NF service consumer, the sub claim of 6.3.5.2.4 likewise, and 5.4.2.2.2 ends by returning the token to the consumer; the replaced originator is that of the HTTP invocation, as in 5.3.2.2.5."
+ },
+ {
+  "id": "29.510/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.510 D",
+   "29.510 6.1.6.2.2"
+  ],
+  "problem": "Annex D says the consumer 'shall preferably' select a matching producer in Canary Release condition over one that is not. It is unclear whether a consumer must always take the matching canary producer when one exists, or only should favour it.",
+  "quotes": [
+   [
+    "29.510 D",
+    "the consumer shall preferably select a producer in Canary Release condition"
+   ]
+  ],
+  "reading": "It is written as a recommendation.",
+  "rules": [
+   "FiveG.Nrf.matchingCanaryIsPreferred"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "confirmed",
+  "why": "The sentence in step 7 of annex D mixes 'shall' with 'preferably', the GMLC example says the precedence 'shall always be applied by the consumer', and exclusiveCanaryReleaseSelection in Table 6.1.6.2.2-1 says that without it the consumer 'may select' non-canary producers, so both an obligation and a preference can be read."
+ },
+ {
+  "id": "29.510/18",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.510 D"
+  ],
+  "problem": "Exclusive selection of canary producers depends on the attribute exclusiveCanaryReleaseSelection, but step 7 does not say which candidate must carry it when candidates disagree.",
+  "quotes": [
+   [
+    "29.510 D",
+    "except if the \"exclusiveCanaryReleaseSelection\" attribute is present and set to true"
+   ]
+  ],
+  "reading": "The circumstance `exclusiveCanary` is told without saying which candidate has the attribute.",
+  "rules": [
+   "FiveG.Nrf.exclusiveSelectionTakesCanaries",
+   "FiveG.Nrf.exclusiveSelectionExcludesOthers"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "rejected",
+  "why": "NOTE 3 of annex D answers the case: the consumer selects exclusively canary producers as soon as one instance among the candidate producers has the attribute set to true, which is why operators are told to set it consistently."
+ },
+ {
+  "id": "29.510/19",
+  "kind": "gap",
+  "clauses": [
+   "29.510 5.2.2.6.2",
+   "29.510 6.1.6.3.6"
+  ],
+  "problem": "Only a note of the notification clause says that a subscriber without the Canary-Release feature is told NF_DEREGISTERED when an instance moves to CANARY_RELEASE, while the body text asks for NF_PROFILE_CHANGED on every change of status.",
+  "quotes": [
+   [
+    "29.510 5.2.2.6.2",
+    "a change of the status (i.e. the \"nfStatus\" attribute of the NF Profile)"
+   ]
+  ],
+  "reading": "The event of this case is left open, for the rules on the data type of the event.",
+  "rules": [
+   "FiveG.Nrf.eventIsOfTheOccasion"
+  ],
+  "found_by": "author, 29.510 5 and D",
+  "check": "rejected",
+  "why": "The case is settled by a requirement, not only a note: the NOTE of Table 6.1.6.3.6-1 says with 'shall' that a change to CANARY_RELEASE is notified as NF_DEREGISTERED to a subscriber without the Canary-Release feature, an exception to the general NF_PROFILE_CHANGED rule that NOTE 1 of 5.2.2.6.2 repeats."
+ },
+ {
+  "id": "29.510/20",
+  "kind": "wording",
+  "clauses": [
+   "29.510 D"
+  ],
+  "problem": "Annex D misspells two protocol names: the discovery header 3gpp-Sbi-Discovery is written with 3ggp, and the service nsmf-pdusession with three s. Its prose also has slips such as 'ony' and 'onlly'.",
+  "quotes": [
+   [
+    "29.510 D",
+    "by including the corresponding discovery headers (\"3ggp-Sbi-Discovery\")"
+   ],
+   [
+    "29.510 D",
+    "feature number #2 in the \"nsmf-pdusesssion\" service"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/21",
+  "kind": "wording",
+  "clauses": [
+   "29.510 5.2.2.3.1B",
+   "29.510 5.2.2.3.1D",
+   "29.510 6.1.3.3.3.3"
+  ],
+  "problem": "The partial update clauses of the NF profile and of shared data name the status code '409 Conflicting', which is not an HTTP status. The PATCH tables of the resources give 409 Conflict.",
+  "quotes": [
+   [
+    "29.510 5.2.2.3.1B",
+    "the NRF shall return \"409 Conflicting\" status code"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/22",
+  "kind": "gap",
+  "clauses": [
+   "29.510 6.1.6.3.6",
+   "29.510 5.2.2.6.2"
+  ],
+  "problem": "A subscriber without the Canary-Release feature is told NF_DEREGISTERED when an instance moves to CANARY_RELEASE, or told nothing when it registers in that status. Nothing says what it is told when that instance later returns to REGISTERED: the general rule gives NF_PROFILE_CHANGED, for an instance the subscriber was told no longer exists or never heard of.",
+  "quotes": [
+   [
+    "29.510 6.1.6.3.6",
+    "A change of the NFStatus value shall be notified as \"NF_PROFILE_CHANGED\" event"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.536/1",
   "kind": "gap",
   "clauses": [
@@ -13272,7 +13772,7 @@
    "38.321 5.4.4",
    "38.321 5.4.5"
   ],
-  "problem": "A transmitted MAC PDU with an Extended Long or Extended Short BSR cancels all BSRs triggered before its assembly (5.4.5), but 5.4.4 cancels the pending SRs for BSR only for a Long, Refined Long or Short BSR. For an IAB-MT with logicalChannelGroupIAB-Ext, the SR stays pending after the BSR it served is gone, and nothing else cancels it unless the grants accommodate all pending data.",
+  "problem": "A transmitted MAC PDU with an Extended Long or Extended Short BSR cancels the BSRs triggered before its assembly, but the matching cancellation of pending SRs for BSR names only the Long, Refined Long and Short BSR. For an IAB-MT configured with logicalChannelGroupIAB-Ext, the SR stays pending after the BSR it served is gone, until grants happen to accommodate all pending data.",
   "quotes": [
    [
     "38.321 5.4.4",
@@ -13290,16 +13790,17 @@
    "FiveG.Mac.bsrCancelOnlyIf"
   ],
   "found_by": "author, 38.321",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "The SR cancellation sentence of 5.4.4 lists three formats while the BSR cancellation sentence of 5.4.5 lists five, and an IAB-MT with logicalChannelGroupIAB-Ext reports only Extended Short or Extended Long BSR (or Long BSR) under 5.4.5, so its SR for BSR is not cancelled by the PDU."
  },
  {
   "id": "38.321/13",
   "kind": "ambiguity",
   "clauses": [
-   "38.321 5.4.5"
+   "38.321 5.4.5",
+   "38.321 6.1.3.1"
   ],
-  "problem": "The Refined Long BSR is chosen when the data of an LCG is within the buffer sizes of Table 6.1.3.1-3. The words allow two readings: at most the largest size of that table, or between its smallest and largest sizes; with zero data or data below the first step the format differs.",
+  "problem": "The Refined Long BSR is chosen when the data of an LCG is within the buffer sizes of the refined table. The report asks whether this means at most the largest size of that table, or between its smallest and largest sizes.",
   "quotes": [
    [
     "38.321 5.4.5",
@@ -13312,8 +13813,8 @@
    "FiveG.Mac.paddingBsrFormat"
   ],
   "found_by": "author, 38.321",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "Table 6.1.3.1-3 is bounded at both ends, its index 0 being '> 4751 and ≤ 5000', so data is within its buffer sizes only when one index covers it; the Buffer Size field of 6.1.3.1 uses the same words to choose between Table 6.1.3.1-3 and, otherwise, Table 6.1.3.1-2."
  },
  {
   "id": "38.321/14",
@@ -13321,7 +13822,7 @@
   "clauses": [
    "38.321 5.4.5"
   ],
-  "problem": "A Padding BSR is triggered when the padding bits reach the size of the Buffer Status Report MAC CE plus its subheader, but the BSR formats have different sizes and the trigger does not say which one counts; the format clauses that follow start from the Short BSR, or the Extended Short BSR with logicalChannelGroupIAB-Ext.",
+  "problem": "A Padding BSR is triggered when the padding bits reach the size of the Buffer Status Report MAC CE plus its subheader, though the BSR formats have different sizes.",
   "quotes": [
    [
     "38.321 5.4.5",
@@ -13333,8 +13834,8 @@
    "FiveG.Mac.bsrTrigger"
   ],
   "found_by": "author, 38.321",
-  "check": "reported",
-  "why": ""
+  "check": "rejected",
+  "why": "The Padding BSR clauses of 5.4.5 for both configurations start exactly at 'equal to or larger than the size of the Short BSR' (or Extended Short BSR) plus its subheader and give a format for every larger padding, which would be unreachable under any larger threshold, so the trigger can only mean the smallest format."
  },
  {
   "id": "38.321/15",
@@ -13342,7 +13843,7 @@
   "clauses": [
    "38.321 5.4.6"
   ],
-  "problem": "In the Single Entry PHR branch no Serving Cell is chosen by a loop, yet several conditions speak of 'this Serving Cell' (multipanelSchemeSDM or SFN, FR1 or FR2, the active BWP); only the Type 1 power headroom names the PCell.",
+  "problem": "In the Single Entry PHR branch no Serving Cell is chosen by a loop, yet several conditions speak of 'this Serving Cell' (multipanelSchemeSDM or SFN, FR1 or FR2, the active BWP). Only the Type 1 power headroom names the PCell, so with carrier aggregation and multiplePHR not configured it is not said which cell's configuration decides.",
   "quotes": [
    [
     "38.321 5.4.6",
@@ -13355,8 +13856,8 @@
    "FiveG.Mac.phrGeneration"
   ],
   "found_by": "author, 38.321",
-  "check": "reported",
-  "why": ""
+  "check": "confirmed",
+  "why": "In 5.4.6 'this Serving Cell' is bound by the 'for each activated Serving Cell' loop of the multiplePHR branch only; the Single Entry branch has no such loop and names the PCell only for the Type 1 headroom, and 6.1.3.8 and 6.1.3.81 speak of 'the Serving Cell' without naming it."
  },
  {
   "id": "38.321/16",
@@ -13364,7 +13865,7 @@
   "clauses": [
    "38.321 5.4.4"
   ],
-  "problem": "The parameter that allows an SR and a PUSCH of different PUCCH groups together is written in two spellings in the clause.",
+  "problem": "The parameter that allows an SR together with a PUSCH of another PUCCH group is spelt two ways in the same clause.",
   "quotes": [
    [
     "38.321 5.4.4",
@@ -13380,6 +13881,25 @@
    "FiveG.Mac.srOverGrants"
   ],
   "found_by": "author, 38.321",
+  "check": "confirmed",
+  "why": "5.4.4 writes simultaneousSR-PUSCH-diffPUCCH-Groups in the first condition and in the de-prioritization step, but simultaneousSR-PUSCH-diffPUCCHgroups in the lch-basedPrioritization condition."
+ },
+ {
+  "id": "38.321/17",
+  "kind": "wording",
+  "clauses": [
+   "38.321 5.4.4"
+  ],
+  "problem": "NOTE 6 of the scheduling request clause has garbled word order, so its first sentence does not parse; it means that when PUCCH resources of pending SRs for SCell beam failure recovery, BFD-RS set beam failure recovery or event triggered L1 measurement report overlap, the UE chooses which to use.",
+  "quotes": [
+   [
+    "38.321 5.4.4",
+    "When the MAC entity overlapping has PUCCH resource between any of pending SR"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "checker",
   "check": "reported",
   "why": ""
  },
