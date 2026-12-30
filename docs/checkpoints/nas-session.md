@@ -33,3 +33,11 @@ To look at in the next repair: `releasesAtCommand` (6.3.3.3) asks for an answer 
 **Check of the reported problems**, 2026-12-30: a new agent of Opus 5.5 took 24.501/183 to 201 and 38.321/11 for **$2.32**: 16 confirmed, 4 rejected, 1 more found (24.501/202). Where it rejects, the rules already follow the reading that it gives. The one that matters most, 24.501/193: read to the letter, 6.4.1.2 lets no UE hand a session over from non-3GPP to 3GPP access, since it asks for an S-NSSAI in two lists that exclude each other.
 
 Two slices written at the same time meet only in the main copy: 6.4.1 and 6.4.2 had 2,134 pairs that neither author could see. A script of the author of 6.4.2 sorted them from the cases of the rules, 2,131 that never meet and 3 that agree, no conflict, and Lean checked each. The same meeting showed one rule and eleven words written twice.
+
+# The elements of session management: 9.11.4
+
+2026-12-30, one author for the 39 clauses of 24.501 9.11.4 that hold an element: **$15.921**, about 28,000 words, 15 rules over tables of figures, lengths and values, as for the elements of PFCP. Launched on Opus 5.6, it ran on Opus 5.5 from its first answer. 19 remarks on the text, 24.501/249 to 267, not checked yet.
+
+- `plan.py left` lists only the clauses with "shall", "should", "may" or a table of presence. Six elements have none of these and still define a code: they were added after a second look. The list is not proof that a specification is complete.
+- 9.11.4.37 gives a list of packet filters without its number or its length, so a receiver cannot find its end: 24.501/249 to 267 name this and other gaps.
+- With it, every clause of the package with a duty word has its rules. About 30 short clauses of 8.3 say in the present tense when an optional element is included, such as 8.3.7.12, and no rule cites them: whether they ask for something is to be decided. Most of clause 6, 8.3 and 9.11.4 is still to be read by someone independent.
