@@ -6630,6 +6630,274 @@
   "why": ""
  },
  {
+  "id": "24.501/231",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.7.54.2",
+   "24.501 8.2.7.54.1"
+  ],
+  "problem": "The Extended LADN information can only travel in the Registration accept type 6 IE container. It is required for every UE that supports LADN per DNN and S-NSSAI and has valid LADN service areas, while the container is forbidden unless the network knows that the UE understands it. Nothing says that the support of LADN per DNN and S-NSSAI gives the network that knowledge.",
+  "quotes": [
+   [
+    "24.501 8.2.7.54.2",
+    "The network shall include this IE if the UE supports LADN per DNN and S-NSSAI"
+   ],
+   [
+    "24.501 8.2.7.54.1",
+    "Otherwise, the network shall not include this IE"
+   ]
+  ],
+  "reading": "Both rules are kept as written and their pair is proved a Clash.",
+  "rules": [
+   "FiveG.Nas.acceptStateIes",
+   "FiveG.Nas.acceptLeavesOut"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/232",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.3.8.2",
+   "24.501 8.3.8.2A",
+   "24.501 6.4.2.4.1"
+  ],
+  "problem": "The Back-off timer value clause of PDU SESSION MODIFICATION REJECT leaves out the 5GSM causes #67 and #69, while the 5GSM congestion re-attempt indicator may only be sent with a Back-off timer value and one of these two causes, and the procedure lets the network include a Back-off timer value with any cause.",
+  "quotes": [
+   [
+    "24.501 8.3.8.2A",
+    "only if it includes the Back-off timer value IE"
+   ],
+   [
+    "24.501 6.4.2.4.1",
+    "The network may include a Back-off timer value IE"
+   ]
+  ],
+  "reading": "No rule forbids the Back-off timer value for a cause of the list of 8.3.8.2: the procedure allows it; the permission of 8.3.8.2 is stated for the other causes.",
+  "rules": [
+   "FiveG.Nas.sessionMayIes",
+   "FiveG.Nas.sessionLeavesOut"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/233",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.3.3.2",
+   "24.501 6.4.1.4.1"
+  ],
+  "problem": "The Back-off timer value clause of PDU SESSION ESTABLISHMENT REJECT allows the IE only for 5GSM causes outside a list, while the procedure lets the network include it with no condition on the cause.",
+  "quotes": [
+   [
+    "24.501 6.4.1.4.1",
+    "The network may include a Back-off timer value IE"
+   ]
+  ],
+  "reading": "The permission of 8.3.3.2 is stated for the causes outside its list, and no rule forbids the IE for the others.",
+  "rules": [
+   "FiveG.Nas.sessionMayIes"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/234",
+  "kind": "reference",
+  "clauses": [
+   "24.501 8.2.34.1",
+   "24.501 9.11.3.89"
+  ],
+  "problem": "The table of RELAY KEY REQUEST gives the Relay key request parameters the format LV with a length of 22 to 65537 octets, which one length octet cannot express; the IE is defined as a type 6 IE, with two octets of length.",
+  "quotes": [],
+  "reading": "The tables read this field as LV-E, with 20 octets of contents or more.",
+  "rules": [
+   "FiveG.Nas.tablesMandatory"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/235",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.37.1",
+   "24.501 8.2.38.1",
+   "24.501 8.3.4.1"
+  ],
+  "problem": "The table of RELAY AUTHENTICATION REQUEST gives the EAP message, in LV-E, a length of 7 to 1503 octets, while RELAY AUTHENTICATION RESPONSE and the other messages give 6 to 1502 for the same IE in the same format.",
+  "quotes": [],
+  "reading": "The tables follow each table as written: 5 to 1501 octets of contents in RELAY AUTHENTICATION REQUEST, 4 to 1500 elsewhere.",
+  "rules": [
+   "FiveG.Nas.tablesMandatory"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/236",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 8.2.7.5"
+  ],
+  "problem": "Case b) of the Allowed NSSAI asks that the initial registration request be not for onboarding services in SNPN or that the UE be not registered for them; read literally, this holds of almost every UE, since a UE that registers initially is not registered yet. \"Neither ... nor\" may be meant, as 8.2.7.7 writes.",
+  "quotes": [
+   [
+    "24.501 8.2.7.5",
+    "or the UE is not registered for onboarding services in SNPN"
+   ]
+  ],
+  "reading": "The rule takes the literal reading: each of the two facts known false is enough.",
+  "rules": [
+   "FiveG.Nas.acceptSliceIes"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/237",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 8.2.8.2"
+  ],
+  "problem": "The clause of the SOR transparent container of REGISTRATION COMPLETE asks the UE to indicate the ME support of SOR-CMCI, which can be read as claiming that support always or as telling whether the ME has it.",
+  "quotes": [],
+  "reading": "The indicator is set when the ME supports SOR-CMCI and not set otherwise.",
+  "rules": [
+   "FiveG.Nas.completeSorSupport",
+   "FiveG.Nas.completeSorNoSupport"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/238",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.6.24",
+   "24.501 5.5.1.2.2"
+  ],
+  "problem": "The clause of the T3324 value of REGISTRATION REQUEST allows it only during the registration update procedure, while the initial registration procedure also lets the UE include it with the MICO indication.",
+  "quotes": [
+   [
+    "24.501 8.2.6.24",
+    "The UE may include this IE during the registration update procedure"
+   ]
+  ],
+  "reading": "The permission is stated for the registration update; no rule forbids the IE at initial registration.",
+  "rules": [
+   "FiveG.Nas.requestMayIes",
+   "FiveG.Nas.micoInRequest"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/239",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.3.17.1",
+   "24.501 8.3.18.1"
+  ],
+  "problem": "The tables of SERVICE-LEVEL AUTHENTICATION COMMAND and COMPLETE give the Service-level-AA container, in LV-E, at most 65538 octets, one more than two octets of length allow.",
+  "quotes": [],
+  "reading": "The tables take no greatest length.",
+  "rules": [
+   "FiveG.Nas.tablesMandatory"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/240",
+  "kind": "wording",
+  "clauses": [
+   "24.501 8.2.7.30",
+   "24.501 8.2.6.16"
+  ],
+  "problem": "Two message names are misspelt: REGISTRATION REQEUST in the clause of the T3324 value of REGISTRATION ACCEPT, and TRACKING AREA UPATE REQUEST in the clause of the EPS NAS message container.",
+  "quotes": [
+   [
+    "24.501 8.2.7.30",
+    "REGISTRATION REQEUST"
+   ],
+   [
+    "24.501 8.2.6.16",
+    "TRACKING AREA UPATE REQUEST"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/241",
+  "kind": "contradiction",
+  "clauses": [
+   "24.501 8.2.30.9",
+   "24.501 4.4.6"
+  ],
+  "problem": "The clause of the message includes the NAS message container whenever an initial CONTROL PLANE SERVICE REQUEST has to carry IEs that are not cleartext IEs. 4.4.6 b) 2) i) sends the CIoT small data container by itself, with its value part ciphered and no NAS message container, when it is the only such IE.",
+  "quotes": [
+   [
+    "24.501 8.2.30.9",
+    "the UE needs to send non-cleartext IEs"
+   ],
+   [
+    "24.501 4.4.6",
+    "if CIoT small data container IE is the only non-cleartext IE to be sent"
+   ]
+  ],
+  "reading": "The rule follows 4.4.6: the container is due unless the CIoT small data container is the only IE that is not a cleartext IE.",
+  "rules": [
+   "FiveG.Nas.requestConnectionIes"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "24.501/242",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 9.11.3.33",
+   "24.501 4.4.6",
+   "24.501 5.4.2.3"
+  ],
+  "problem": "For a CONTROL PLANE SERVICE REQUEST, 9.11.3.33 and 4.4.6 put only the non-cleartext IEs in the NAS message container, and do not say whether they come after the header and mandatory part of the message or alone; 5.4.2.3 speaks of the entire message that the UE had put in that container before.",
+  "quotes": [
+   [
+    "24.501 9.11.3.33",
+    "or to encapsulate non-cleartext IEs of a CONTROL PLANE SERVICE REQUEST message"
+   ],
+   [
+    "24.501 5.4.2.3",
+    "which the UE had previously included in the NAS message container IE"
+   ]
+  ],
+  "reading": "The reading of the message takes both: a whole CONTROL PLANE SERVICE REQUEST, or the IEs alone.",
+  "rules": [
+   "FiveG.Nas.requestSessionIes",
+   "FiveG.Nas.requestPayloadIes"
+  ],
+  "found_by": "author, 24.501 8.2 and 8.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [

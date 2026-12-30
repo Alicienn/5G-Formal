@@ -1805,6 +1805,81 @@
     ]
    ]
   },
+  "FiveG.Nas.acceptAnswersSubject": {
+   "title": "NAS: what REGISTRATION ACCEPT answers",
+   "rules": [
+    "FiveG.Nas.acceptSliceIes",
+    "FiveG.Nas.acceptAnswerIes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 27,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.acceptInformsSubject": {
+   "title": "NAS: what REGISTRATION ACCEPT and REJECT may tell",
+   "rules": [
+    "FiveG.Nas.acceptMayInform"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.acceptOmitsSubject": {
+   "title": "NAS: what REGISTRATION ACCEPT and REJECT leave out",
+   "rules": [
+    "FiveG.Nas.acceptLeavesOut"
+   ],
+   "level": "conflict",
+   "captures": [
+    "ueransim_session.tsv",
+    "ueransim_wrong_dnn.tsv"
+   ],
+   "pairs": 14,
+   "open": [],
+   "conflicts": [
+    [
+     "FiveG.Nas.acceptLeavesOut",
+     "FiveG.Nas.acceptStateIes",
+     "FiveG.Nas.acceptLeavesOut_against_acceptStateIes"
+    ]
+   ]
+  },
+  "FiveG.Nas.acceptReadSubject": {
+   "title": "NAS: how the UE reads REGISTRATION ACCEPT, and when it sends CONTROL PLANE SERVICE REQUEST",
+   "rules": [
+    "FiveG.Nas.acceptAbsentAsZero",
+    "FiveG.Nas.acceptUnknownInContainer",
+    "FiveG.Nas.controlPlaneRequestWhenUsing"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.acceptStateSubject": {
+   "title": "NAS: state and new values in REGISTRATION ACCEPT",
+   "rules": [
+    "FiveG.Nas.acceptStateIes",
+    "FiveG.Nas.acceptShouldIes",
+    "FiveG.Nas.acceptMayAssign"
+   ],
+   "level": "conflict",
+   "captures": [],
+   "pairs": 39,
+   "open": [],
+   "conflicts": [
+    [
+     "FiveG.Nas.acceptLeavesOut",
+     "FiveG.Nas.acceptStateIes",
+     "FiveG.Nas.acceptLeavesOut_against_acceptStateIes"
+    ]
+   ]
+  },
   "FiveG.Nas.accessCategoriesSubject": {
    "title": "NAS: access categories",
    "rules": [
@@ -3116,6 +3191,19 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 700,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.establishmentRequestSubject": {
+   "title": "NAS: PDU SESSION ESTABLISHMENT REQUEST",
+   "rules": [
+    "FiveG.Nas.establishmentRequestIes",
+    "FiveG.Nas.interfaceIdentifierMay",
+    "FiveG.Nas.interfaceIdentifierOnlyWagf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 28,
    "open": [],
    "conflicts": []
   },
@@ -5371,6 +5459,17 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.modificationRequestSubject": {
+   "title": "NAS: PDU SESSION MODIFICATION REQUEST and COMPLETE",
+   "rules": [
+    "FiveG.Nas.modificationRequestIes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.mr1Subject": {
    "title": "5GSM: the network-requested modification rejected or abnormal, part 1",
    "rules": [
@@ -6856,6 +6955,19 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.rejectContentSubject": {
+   "title": "NAS: REGISTRATION REJECT and RELAY KEY ACCEPT",
+   "rules": [
+    "FiveG.Nas.rejectMayIes",
+    "FiveG.Nas.rejectLeavesOut",
+    "FiveG.Nas.relayKeyEap"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 39,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.rejectedCagNotAllowedSubject": {
    "title": "A REGISTRATION REJECT for CAG restrictions",
    "rules": [
@@ -7085,6 +7197,58 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.requestIdentitySubject": {
+   "title": "NAS: what identifies the UE and its past in REGISTRATION REQUEST",
+   "rules": [
+    "FiveG.Nas.requestSecurityIes",
+    "FiveG.Nas.requestInterworkingIes",
+    "FiveG.Nas.requestLeavesOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 39,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.requestPayloadsSubject": {
+   "title": "NAS: payloads in REGISTRATION REQUEST and CONTROL PLANE SERVICE REQUEST, and REGISTRATION COMPLETE",
+   "rules": [
+    "FiveG.Nas.requestPayloadIes",
+    "FiveG.Nas.requestOnBehalfIes",
+    "FiveG.Nas.completeSorSupport",
+    "FiveG.Nas.completeSorNoSupport",
+    "FiveG.Nas.completeMaySor"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 51,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.requestSessionsSubject": {
+   "title": "NAS: PDU sessions and connection in REGISTRATION REQUEST and CONTROL PLANE SERVICE REQUEST",
+   "rules": [
+    "FiveG.Nas.requestSessionIes",
+    "FiveG.Nas.requestConnectionIes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 27,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.requestUsesSubject": {
+   "title": "NAS: what the UE asks for in REGISTRATION REQUEST",
+   "rules": [
+    "FiveG.Nas.requestUseIes",
+    "FiveG.Nas.requestMayIes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 27,
    "open": [],
    "conflicts": []
   },
@@ -7947,6 +8111,31 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nas.sessionAnswersSubject": {
+   "title": "NAS: what the SMF puts in its 5GSM messages",
+   "rules": [
+    "FiveG.Nas.establishmentAcceptIes",
+    "FiveG.Nas.sessionCommonIes",
+    "FiveG.Nas.sessionOutcomeIes"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 39,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.sessionChoicesSubject": {
+   "title": "NAS: what the SMF may put in its 5GSM messages, and what it leaves out",
+   "rules": [
+    "FiveG.Nas.sessionMayIes",
+    "FiveG.Nas.sessionLeavesOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 27,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nas.sliceAuthenticationSubject": {
    "title": "NAS: network slice-specific authentication and authorization",
    "rules": [
@@ -8784,6 +8973,20 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 189,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.tablesSubject": {
+   "title": "NAS: the tables of the registration, relay and 5GSM messages",
+   "rules": [
+    "FiveG.Nas.tablesDirections",
+    "FiveG.Nas.tablesMandatory",
+    "FiveG.Nas.tablesOptional",
+    "FiveG.Nas.acceptContainerTable"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
    "open": [],
    "conflicts": []
   },
@@ -17639,7 +17842,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 29636,
+ "pairs": 29854,
  "skipped": [
   [
    "5G-RG",
@@ -17664,10 +17867,24 @@
   ],
   [
    "5G-RG, W-AGF",
+   "AMF, network",
+   10,
+   "FiveG.Nas.acceptAnswerIes",
+   "FiveG.Nas.requestOnBehalfIes"
+  ],
+  [
+   "5G-RG, W-AGF",
+   "SMF, network",
+   5,
+   "FiveG.Nas.establishmentAcceptIes",
+   "FiveG.Nas.requestOnBehalfIes"
+  ],
+  [
+   "5G-RG, W-AGF",
    "UE",
-   9,
-   "FiveG.Nas.gutiInRegistrationRequest",
-   "FiveG.Nas.macPeiIncluded"
+   24,
+   "FiveG.Nas.completeMaySor",
+   "FiveG.Nas.requestOnBehalfIes"
   ],
   [
    "5GC, NG-RAN",
@@ -17812,9 +18029,16 @@
   [
    "AMF, network",
    "UE",
-   140,
-   "FiveG.Nas.authenticatesNoOther",
-   "FiveG.Nas.relaysEapResponse"
+   290,
+   "FiveG.Nas.acceptAnswerIes",
+   "FiveG.Nas.completeMaySor"
+  ],
+  [
+   "AMF, network",
+   "W-AGF",
+   10,
+   "FiveG.Nas.acceptAnswerIes",
+   "FiveG.Nas.interfaceIdentifierMay"
   ],
   [
    "CP function",
@@ -18083,6 +18307,20 @@
    "FiveG.Nas.determinesAlwaysOnAtN1"
   ],
   [
+   "SMF, network",
+   "UE",
+   75,
+   "FiveG.Nas.completeMaySor",
+   "FiveG.Nas.establishmentAcceptIes"
+  ],
+  [
+   "SMF, network",
+   "W-AGF",
+   5,
+   "FiveG.Nas.establishmentAcceptIes",
+   "FiveG.Nas.interfaceIdentifierMay"
+  ],
+  [
    "TM RLC entity",
    "UM RLC entity",
    1,
@@ -18106,9 +18344,9 @@
   [
    "UE",
    "W-AGF",
-   128,
-   "FiveG.Nas.allocatesNewSessionId",
-   "FiveG.Nas.wagfMaySuggestIid"
+   143,
+   "FiveG.Nas.completeMaySor",
+   "FiveG.Nas.interfaceIdentifierMay"
   ],
   [
    "UE",
@@ -18168,5 +18406,5 @@
   ]
  ],
  "open": 0,
- "conflicts": 9
+ "conflicts": 10
 }
