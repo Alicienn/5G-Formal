@@ -18286,13 +18286,70 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.UserPlane.addressStepsSubject1": {
+   "title": "23.501: how an address comes to the UE",
+   "rules": [
+    "FiveG.UserPlane.ueRequestsTheType",
+    "FiveG.UserPlane.smfSelectsTheType",
+    "FiveG.UserPlane.visitedSmfPassesTheTypes",
+    "FiveG.UserPlane.ipv4GoesInTheAcceptance",
+    "FiveG.UserPlane.dhcpv4TakesTheAddressOut",
+    "FiveG.UserPlane.ueStartsDhcpv4",
+    "FiveG.UserPlane.smfArrangesDhcp",
+    "FiveG.UserPlane.upfOnlyForwardsDhcp",
+    "FiveG.UserPlane.staticAddressIsRetrieved",
+    "FiveG.UserPlane.staticAddressIsTheOneStored",
+    "FiveG.UserPlane.pcfIndexWins",
+    "FiveG.UserPlane.poolHasOneOwner"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.addressStepsSubject2": {
+   "title": "23.501: how an address comes to the UE (2)",
+   "rules": [
+    "FiveG.UserPlane.smfLearnsWhatTheUpfSupports",
+    "FiveG.UserPlane.addressIsReleasedWithTheSession",
+    "FiveG.UserPlane.sourcePrefixFollowsTheRules",
+    "FiveG.UserPlane.receivedRulesComeFirst",
+    "FiveG.UserPlane.smfMayMakeRoutingRules",
+    "FiveG.UserPlane.routingRulesFollowThePccRules",
+    "FiveG.UserPlane.advertisedPrefixIsTheUes",
+    "FiveG.UserPlane.ueBuildsItsAddress",
+    "FiveG.UserPlane.linkLocalAddressesDiffer",
+    "FiveG.UserPlane.ueUsesTheGivenIdentifier",
+    "FiveG.UserPlane.prefixIsRecordedWithItsUe",
+    "FiveG.UserPlane.ipv6MessagesHaveTheirPath"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.addressStepsSubject3": {
+   "title": "23.501: how an address comes to the UE (3)",
+   "rules": [
+    "FiveG.UserPlane.prefixDelegationRunsSo",
+    "FiveG.UserPlane.delegatedPrefixesAreOthers",
+    "FiveG.UserPlane.delegationWaitsForAutoconfiguration",
+    "FiveG.UserPlane.eachIaPdIsAnswered"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.UserPlane.addressesSubject1": {
    "title": "23.501: UE IP addresses",
    "rules": [
     "FiveG.UserPlane.upfShouldAnswerResolution",
     "FiveG.UserPlane.smfMaySteerByDetection",
     "FiveG.UserPlane.ulClKeepsOneAddress",
-    "FiveG.UserPlane.ueRequestsTheType",
     "FiveG.UserPlane.smfMayListRefusedTypes",
     "FiveG.UserPlane.ueAvoidsRefusedTypes",
     "FiveG.UserPlane.ueMayAskTheOtherVersion",
@@ -18300,7 +18357,8 @@
     "FiveG.UserPlane.addressesStayInTheType",
     "FiveG.UserPlane.autoconfigurationIsSupported",
     "FiveG.UserPlane.dhcpv6MayBeSupported",
-    "FiveG.UserPlane.ueMayChooseIpv4Way"
+    "FiveG.UserPlane.ueMayChooseIpv4Way",
+    "FiveG.UserPlane.networkMayGiveNullIpv4"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18311,18 +18369,18 @@
   "FiveG.UserPlane.addressesSubject2": {
    "title": "23.501: UE IP addresses (2)",
    "rules": [
-    "FiveG.UserPlane.networkMayGiveNullIpv4",
     "FiveG.UserPlane.ueShouldTakeGivenIpv4",
     "FiveG.UserPlane.smfServesDhcpAndInformsPcf",
     "FiveG.UserPlane.staticAddressesMayBeUsed",
     "FiveG.UserPlane.ipIndexMayBeGiven",
     "FiveG.UserPlane.pcfIndexOnlyWithoutAddress",
-    "FiveG.UserPlane.pcfIndexWins",
     "FiveG.UserPlane.addressMayComeFromSeveralPlaces",
     "FiveG.UserPlane.allocationFromElsewhereNeedsNoStatic",
     "FiveG.UserPlane.smfFollowsTheAllocator",
     "FiveG.UserPlane.smfMayPickUpfByAllocation",
-    "FiveG.UserPlane.smfAllocatesOnlyIfConfigured"
+    "FiveG.UserPlane.smfAllocatesOnlyIfConfigured",
+    "FiveG.UserPlane.upfMayGiveDnsAndNat",
+    "FiveG.UserPlane.dnsInformationOnlyIfConfigured"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18333,12 +18391,9 @@
   "FiveG.UserPlane.addressesSubject3": {
    "title": "23.501: UE IP addresses (3)",
    "rules": [
-    "FiveG.UserPlane.upfMayGiveDnsAndNat",
-    "FiveG.UserPlane.dnsInformationOnlyIfConfigured",
     "FiveG.UserPlane.ueMaySolicitAndProbe",
     "FiveG.UserPlane.smfAdvertisesThePrefix",
     "FiveG.UserPlane.noIdentifierForNewAnchor",
-    "FiveG.UserPlane.ueUsesTheGivenIdentifier",
     "FiveG.UserPlane.ueAvoidsItsIdentities",
     "FiveG.UserPlane.shorterPrefixMayBeDelegated",
     "FiveG.UserPlane.delegationIsAggregatedAndExcluded"
@@ -18372,11 +18427,29 @@
     "FiveG.UserPlane.smfMayMonitorQos",
     "FiveG.UserPlane.qosIsReportedAsSet",
     "FiveG.UserPlane.qosReportsStayWithinBounds",
-    "FiveG.UserPlane.qosReportsShouldWait"
+    "FiveG.UserPlane.qosReportsShouldWait",
+    "FiveG.UserPlane.otherEventsGoEitherWay",
+    "FiveG.UserPlane.endedSubscriptionsAreSilent",
+    "FiveG.UserPlane.reportsMayBeJoined"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.exposureSubject2": {
+   "title": "23.501: exposure and QoS monitoring (2)",
+   "rules": [
+    "FiveG.UserPlane.joiningNeedsTheSuggestion",
+    "FiveG.UserPlane.consumerIsNotifiedWhereItAsked",
+    "FiveG.UserPlane.delayHasItsWindow",
+    "FiveG.UserPlane.delayedReportIsInTime",
+    "FiveG.UserPlane.monitoringRuleSaysHowToReport"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -18538,6 +18611,33 @@
     "FiveG.UserPlane.marWeightsAddUp",
     "FiveG.UserPlane.sessionEventsAreReported",
     "FiveG.UserPlane.srrOptions",
+    "FiveG.UserPlane.bridgeSessionGetsItsPort",
+    "FiveG.UserPlane.traceHasItsRequirements",
+    "FiveG.UserPlane.contextHoldsTheRules",
+    "FiveG.UserPlane.contextOptions",
+    "FiveG.UserPlane.qerMarksThePacket",
+    "FiveG.UserPlane.qerIsEnforced",
+    "FiveG.UserPlane.inactivityTimerStartsAgain",
+    "FiveG.UserPlane.farHasItsAttributes",
+    "FiveG.UserPlane.headerActionIsWhole"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.n4ParametersSubject3": {
+   "title": "23.501: N4 parameters (3)",
+   "rules": [
+    "FiveG.UserPlane.metadataIsAdded",
+    "FiveG.UserPlane.lastUsageIsReported",
+    "FiveG.UserPlane.periodicityOfThePcfIsPassedOn",
+    "FiveG.UserPlane.sessionReportNamesItsRule",
+    "FiveG.UserPlane.tscInformationHasItsPort",
+    "FiveG.UserPlane.directReportsMayBeUsed",
+    "FiveG.UserPlane.directReportsNeedTheirTarget",
+    "FiveG.UserPlane.directReportGoesToTheTarget",
     "FiveG.UserPlane.usageReportNamesTheRightRule",
     "FiveG.UserPlane.usageReportFieldsExcluded"
    ],
@@ -18554,12 +18654,14 @@
     "FiveG.UserPlane.sessionEventsNeedARequest",
     "FiveG.UserPlane.associationOptions",
     "FiveG.UserPlane.associationShouldNeedFteids",
-    "FiveG.UserPlane.associationProceduresAreUsed",
     "FiveG.UserPlane.pfdsFollowNewPccRules",
     "FiveG.UserPlane.chargingIsPausedAndResumed",
     "FiveG.UserPlane.pauseOptions",
-    "FiveG.UserPlane.smfRunsTheN4Procedures",
-    "FiveG.UserPlane.upfFollowsTheN4Requests"
+    "FiveG.UserPlane.smfActsOnTheN4Session",
+    "FiveG.UserPlane.expiredPfdsAreRemoved",
+    "FiveG.UserPlane.modificationUpdatesTheContext",
+    "FiveG.UserPlane.releaseRemovesTheContext",
+    "FiveG.UserPlane.smfStartsTheSessionProcedures"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18669,6 +18771,17 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.n4ValuesSubject2": {
+   "title": "23.502: contents of the N4 messages (2)",
+   "rules": [
+    "FiveG.UserPlane.qosReportGoesToItsTarget"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -18831,7 +18944,7 @@
     "FiveG.UserPlane.framesDoNotGoBack",
     "FiveG.UserPlane.loopingFrameIsDropped",
     "FiveG.UserPlane.upfBuildsEndMarkersOnRequest",
-    "FiveG.UserPlane.smfBuildsEndMarkersAfterSwitch",
+    "FiveG.UserPlane.tunnelIsReplacedAfterTheLastPdu",
     "FiveG.UserPlane.sessionsAreTunnelled",
     "FiveG.UserPlane.intermediateUpfMayChange",
     "FiveG.UserPlane.smfStartsBuffering"
@@ -18850,7 +18963,45 @@
     "FiveG.UserPlane.smfMayTuneBuffering",
     "FiveG.UserPlane.smfBuffersItself",
     "FiveG.UserPlane.expiredPacketsStay",
-    "FiveG.UserPlane.ipupsForwardsOnlyValidPackets",
+    "FiveG.UserPlane.unstructuredFlowsAreNotDetected",
+    "FiveG.UserPlane.rulesSayWhatToDetectAndDo",
+    "FiveG.UserPlane.macAddressesAreLearnt",
+    "FiveG.UserPlane.framesGoWhereTheMacIs",
+    "FiveG.UserPlane.macAddressesAreForgotten",
+    "FiveG.UserPlane.pathSwitchHasTheNewTunnel",
+    "FiveG.UserPlane.newTunnelIsTheOneGiven"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.pathsSubject3": {
+   "title": "23.501: tunnels, end markers and buffering (3)",
+   "rules": [
+    "FiveG.UserPlane.eachOldTunnelGetsAMarker",
+    "FiveG.UserPlane.smfSendsItsEndMarkers",
+    "FiveG.UserPlane.smfMarkersReachTheOldPath",
+    "FiveG.UserPlane.tunnelsOutliveIdle",
+    "FiveG.UserPlane.oneUpfBuffers",
+    "FiveG.UserPlane.bufferedPacketsMoveToTheNewUpf",
+    "FiveG.UserPlane.upfSupportsBuffering",
+    "FiveG.UserPlane.smfMayBuffer",
+    "FiveG.UserPlane.smfBuffersOnlyIfItCan",
+    "FiveG.UserPlane.onlyTheFirstPacketIsReported",
+    "FiveG.UserPlane.bufferIsEmptiedAtActivation",
+    "FiveG.UserPlane.ipupsForwardsOnlyValidPackets"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.pathsSubject4": {
+   "title": "23.501: tunnels, end markers and buffering (4)",
+   "rules": [
     "FiveG.UserPlane.upfForwardingFunctions"
    ],
    "level": "no conflict",
@@ -19066,6 +19217,25 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.UserPlane.upfFeaturesSubject1": {
+   "title": "23.501: features of a UPF",
+   "rules": [
+    "FiveG.UserPlane.ipupsMayBePlaced",
+    "FiveG.UserPlane.l2tpOptions",
+    "FiveG.UserPlane.l2tpOptionsNeedTheirCause",
+    "FiveG.UserPlane.operatorFeaturesMayBeUsed",
+    "FiveG.UserPlane.operatorFeaturesAreTold",
+    "FiveG.UserPlane.n6DelayOptions",
+    "FiveG.UserPlane.n6DelayIsArranged",
+    "FiveG.UserPlane.n6DelayRequestIsWhole",
+    "FiveG.UserPlane.n6DelayReportNamesItsEndpoint"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.UserPlane.usageAndPolicySubject1": {
    "title": "23.501: usage, policing and PCC rules",
    "rules": [
@@ -19075,7 +19245,7 @@
     "FiveG.UserPlane.urrsMayBeShared",
     "FiveG.UserPlane.usageIsReportedAndCombined",
     "FiveG.UserPlane.usageIsCollectedAndReported",
-    "FiveG.UserPlane.smfGivesFlowPolicing",
+    "FiveG.UserPlane.l4sMarkingIsIndicated",
     "FiveG.UserPlane.policingOptions",
     "FiveG.UserPlane.policingOptionsAreBounded",
     "FiveG.UserPlane.pccRulesReachTheUpf",
@@ -19094,13 +19264,38 @@
     "FiveG.UserPlane.pfdsAreDistributed",
     "FiveG.UserPlane.pfdAnalyticsMayBeUsed",
     "FiveG.UserPlane.localPfdsAreNotRetrieved",
-    "FiveG.UserPlane.smfShapesHeaderHandling",
     "FiveG.UserPlane.upfMayNotifyHeaderEvents",
-    "FiveG.UserPlane.headerEventsNeedReporting"
+    "FiveG.UserPlane.headerEventsNeedReporting",
+    "FiveG.UserPlane.urrIsKeptWithItsKey",
+    "FiveG.UserPlane.urrHasItsPdrs",
+    "FiveG.UserPlane.markingHasItsBasis",
+    "FiveG.UserPlane.flowRulesHaveTheirRates",
+    "FiveG.UserPlane.importanceGivesTheMarking",
+    "FiveG.UserPlane.identifiersAreConfigured",
+    "FiveG.UserPlane.steeringPolicyStaysInTheUpf"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.usageAndPolicySubject3": {
+   "title": "23.501: usage, policing and PCC rules (3)",
+   "rules": [
+    "FiveG.UserPlane.ruleContentsReachTheUpf",
+    "FiveG.UserPlane.redirectDestinationIsGiven",
+    "FiveG.UserPlane.pfdsAreCachedAndRetrieved",
+    "FiveG.UserPlane.nefPfdsComeFirst",
+    "FiveG.UserPlane.headerControlGoesByDirection",
+    "FiveG.UserPlane.smfFillsTheHeaderRule",
+    "FiveG.UserPlane.smfMayTurnHeaderReportingOn",
+    "FiveG.UserPlane.headerActionsAreReported",
+    "FiveG.UserPlane.oneTimeReportComesOnce"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -19108,12 +19303,37 @@
    "title": "23.501: 5G VN groups",
    "rules": [
     "FiveG.UserPlane.groupForwardingMayBeMixed",
-    "FiveG.UserPlane.groupsAreKeptApart",
-    "FiveG.UserPlane.unicastRulesAreGiven",
+    "FiveG.UserPlane.groupRulesFollowTheirUes",
     "FiveG.UserPlane.unknownDestinationsMayBeCaught",
     "FiveG.UserPlane.broadcastIsReplicated",
     "FiveG.UserPlane.broadcastDoesNotLoop",
-    "FiveG.UserPlane.broadcastRulesAreGiven"
+    "FiveG.UserPlane.multicastRulesAreGiven",
+    "FiveG.UserPlane.smfCoordinatesTheGroup",
+    "FiveG.UserPlane.groupHasASessionOnEachUpf",
+    "FiveG.UserPlane.learningDoesNotGoOverN19",
+    "FiveG.UserPlane.groupsAreKeptApart",
+    "FiveG.UserPlane.unicastRulesAreGiven",
+    "FiveG.UserPlane.unknownDestinationsComeLast"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.vnGroupsSubject2": {
+   "title": "23.501: 5G VN groups (2)",
+   "rules": [
+    "FiveG.UserPlane.addressStaysWithTheUe",
+    "FiveG.UserPlane.n19RulesFollowTheUe",
+    "FiveG.UserPlane.oldRuleGoesFirst",
+    "FiveG.UserPlane.upfReplicationMayBeUsed",
+    "FiveG.UserPlane.multicastReachesItsSubscribers",
+    "FiveG.UserPlane.pimNeedsASource",
+    "FiveG.UserPlane.replicationNeedsAFullMesh",
+    "FiveG.UserPlane.replicationHasItsLimits",
+    "FiveG.UserPlane.broadcastRulesAreGiven",
+    "FiveG.UserPlane.multicastRulesHaveTheirAddress"
    ],
    "level": "no conflict",
    "captures": [],
@@ -19192,7 +19412,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 30925,
+ "pairs": 30927,
  "skipped": [
   [
    "5G-RG",

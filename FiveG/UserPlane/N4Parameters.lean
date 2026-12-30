@@ -139,19 +139,19 @@ abbrev farIsApplied : Rule (Conduct PlaneDeed PlaneCase [.proxiesAddressResoluti
 def farIsApplied.watch : Watch farIsApplied where read := planeConducts [.proxiesAddressResolution, .appliesPolicyBeforeHeader, .givesBufferingActionRule, .givesHeaderValue]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def farContentIsBounded.table : List (Line PlaneDeed PlaneCase) := [(.givesForwardOnlyAttributes, [.actionNotForward], []), (.givesForwardOrDuplicateAttributes, [.actionNeitherForwardNorDuplicate], []), (.givesSecondImportanceList, [.importanceListInFar], []), (.sendsImportanceListToIsmf, [.importanceListInFar, .farToIsmf], []), (.enrichesDownlink, [.downlinkPacket], [])]
-/-- A FAR that does not forward has no Network instance, end marker parameter nor enrichment container; one that neither forwards nor duplicates has no Destination interface, Outer header creation, Transport level marking nor Forwarding policy; a FAR has never more than one list of values by importance, and this list does not go to the I-SMF over N16a; the enrichment container is not used downlink. -/
-abbrev farContentIsBounded : Rule (Conduct PlaneDeed PlaneCase [.givesForwardOnlyAttributes, .givesForwardOrDuplicateAttributes, .givesSecondImportanceList, .sendsImportanceListToIsmf, .enrichesDownlink]) where
+def farContentIsBounded.table : List (Line PlaneDeed PlaneCase) := [(.givesSecondImportanceList, [.importanceListInFar], []), (.sendsImportanceListToIsmf, [.importanceListInFar, .farToIsmf], []), (.enrichesDownlink, [.downlinkPacket], []), (.asksProxying, [.notEthernet], [])]
+/-- A FAR has never more than one list of marking values by PDU Set Importance, and this list does not go to the I-SMF over N16a; the container for header enrichment is not used downlink; the request for proxying is only for Ethernet PDU sessions. -/
+abbrev farContentIsBounded : Rule (Conduct PlaneDeed PlaneCase [.givesSecondImportanceList, .sendsImportanceListToIsmf, .enrichesDownlink, .asksProxying]) where
   sources := [⟨"23.501", "5.8.5.6"⟩]
   strength := .must
   actors := ["SMF", "UPF"]
   applies x := x.called farContentIsBounded.table = true
   demands x := x.done = false
-  respected := ⟨.givesForwardOnlyAttributes, [.actionNotForward], false⟩
-  broken := ⟨.givesForwardOnlyAttributes, [.actionNotForward], true⟩
+  respected := ⟨.givesSecondImportanceList, [.importanceListInFar], false⟩
+  broken := ⟨.givesSecondImportanceList, [.importanceListInFar], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def farContentIsBounded.watch : Watch farContentIsBounded where read := planeConducts [.givesForwardOnlyAttributes, .givesForwardOrDuplicateAttributes, .givesSecondImportanceList, .sendsImportanceListToIsmf, .enrichesDownlink]
+def farContentIsBounded.watch : Watch farContentIsBounded where read := planeConducts [.givesSecondImportanceList, .sendsImportanceListToIsmf, .enrichesDownlink, .asksProxying]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def marThresholdsMayBeGiven.table : List (Line PlaneDeed PlaneCase) := [(.givesThresholds, [.priorityBased], []), (.givesThresholds, [.fixedLoadBalancing], []), (.givesThresholds, [.redundantMode], [])]
@@ -169,9 +169,9 @@ abbrev marThresholdsMayBeGiven : Rule (Conduct PlaneDeed PlaneCase [.givesThresh
 def marThresholdsMayBeGiven.watch : Watch marThresholdsMayBeGiven where read := planeConducts [.givesThresholds]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def marContentIsBounded.table : List (Line PlaneDeed PlaneCase) := [(.givesTransportMode, [.marGiven], [.mpquicSteering]), (.givesThresholds, [.marGiven], [.priorityBased, .fixedLoadBalancing, .redundantMode]), (.givesRttAndLoss, [.redundantMode], []), (.givesIndicatorAndThresholds, [.marGiven], []), (.pairsLowLayerWithRedundant, [.redundantMode], [])]
-/-- A MAR has no Transport Mode unless its functionality is MPQUIC-UDP, MPQUIC-IP or MPQUIC-E; no Threshold values with another Steering Mode than the three that allow them; not both a Maximum RTT and a Maximum Packet Loss Rate with Redundant; not a Steering Mode Indicator with Threshold values; not ATSSS-LL with Redundant. -/
-abbrev marContentIsBounded : Rule (Conduct PlaneDeed PlaneCase [.givesTransportMode, .givesThresholds, .givesRttAndLoss, .givesIndicatorAndThresholds, .pairsLowLayerWithRedundant]) where
+def marContentIsBounded.table : List (Line PlaneDeed PlaneCase) := [(.givesTransportMode, [.marGiven], [.mpquicSteering]), (.givesThresholds, [.marGiven], [.priorityBased, .fixedLoadBalancing, .redundantMode]), (.givesRttAndLoss, [.redundantMode], []), (.givesIndicatorAndThresholds, [.marGiven], []), (.pairsLowLayerWithRedundant, [.redundantMode], []), (.givesIndicatorElsewhere, [.notLoadBalancing], [])]
+/-- A MAR has no Transport Mode unless its functionality is MPQUIC-UDP, MPQUIC-IP or MPQUIC-E; no Threshold values with another Steering Mode than the three that allow them; not both a Maximum RTT and a Maximum Packet Loss Rate with Redundant; a Steering Mode Indicator only with Load Balancing, and not with Threshold values; not ATSSS-LL with Redundant. -/
+abbrev marContentIsBounded : Rule (Conduct PlaneDeed PlaneCase [.givesTransportMode, .givesThresholds, .givesRttAndLoss, .givesIndicatorAndThresholds, .pairsLowLayerWithRedundant, .givesIndicatorElsewhere]) where
   sources := [⟨"23.501", "5.8.5.8"⟩]
   strength := .must
   actors := ["SMF"]
@@ -181,7 +181,7 @@ abbrev marContentIsBounded : Rule (Conduct PlaneDeed PlaneCase [.givesTransportM
   broken := ⟨.givesTransportMode, [.marGiven], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def marContentIsBounded.watch : Watch marContentIsBounded where read := planeConducts [.givesTransportMode, .givesThresholds, .givesRttAndLoss, .givesIndicatorAndThresholds, .pairsLowLayerWithRedundant]
+def marContentIsBounded.watch : Watch marContentIsBounded where read := planeConducts [.givesTransportMode, .givesThresholds, .givesRttAndLoss, .givesIndicatorAndThresholds, .pairsLowLayerWithRedundant, .givesIndicatorElsewhere]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def marWeightsAddUp.table : List (Line PlaneDeed PlaneCase) := [(.weightsSumToHundred, [.marGiven, .loadBalancing], [])]
@@ -227,6 +227,261 @@ abbrev srrOptions : Rule (Conduct PlaneDeed PlaneCase [.givesTargetInSrr, .gives
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def srrOptions.watch : Watch srrOptions where read := planeConducts [.givesTargetInSrr, .givesDlPeriodicity]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def bridgeSessionGetsItsPort.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.bridgeParameters, [.bridgeSessionEstablished], [], [.avoids .portNumber .portsInUse, .copies .userPlaneNodeId .ownNodeId])]
+/-- When an N4 session for bridge or router management is established, the UPF allocates a port number of its own to the PDU session and gives it to the SMF with the user-plane node ID. -/
+abbrev bridgeSessionGetsItsPort : Rule (Writing PlaneMessage PlaneItem PlaneCase [.bridgeParameters]) where
+  sources := [⟨"23.501", "5.8.5.1"⟩, ⟨"23.501", "5.8.5.9"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called bridgeSessionGetsItsPort.table = true
+  demands x := x.sent = true ∧ x.fits bridgeSessionGetsItsPort.table = true
+  respected := ⟨.bridgeParameters, [.bridgeSessionEstablished], [(.ownNodeId, [285]), (.portsInUse, [5283])], [(.userPlaneNodeId, [285]), (.portNumber, [281])], true⟩
+  broken := ⟨.bridgeParameters, [.bridgeSessionEstablished], [(.ownNodeId, [285]), (.portsInUse, [5283])], [(.userPlaneNodeId, [285]), (.portNumber, [5283])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def bridgeSessionGetsItsPort.watch : Watch bridgeSessionGetsItsPort where read := planeWritings [.bridgeParameters]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def traceHasItsRequirements.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.tracing, [.activatingTrace], [], [.has .traceRequirements])]
+/-- The SMF gives the Trace Requirements when it activates a trace session. -/
+abbrev traceHasItsRequirements : Rule (Writing PlaneMessage PlaneItem PlaneCase [.tracing]) where
+  sources := [⟨"23.501", "5.8.5.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called traceHasItsRequirements.table = true ∧ x.sent = true
+  demands x := x.fits traceHasItsRequirements.table = true
+  respected := ⟨.tracing, [.activatingTrace], [], [(.traceRequirements, [315])], true⟩
+  broken := ⟨.tracing, [.activatingTrace], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def traceHasItsRequirements.watch : Watch traceHasItsRequirements where read := planeWritings [.tracing]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def contextHoldsTheRules.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.sessionContext, [.n4SessionSetUp], [], [.covers .keptRules .givenRules])]
+/-- The SMF and the UPF each keep a context of the N4 session, with all the rules given for it. -/
+abbrev contextHoldsTheRules : Rule (Writing PlaneMessage PlaneItem PlaneCase [.sessionContext]) where
+  sources := [⟨"23.501", "5.8.5.2"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called contextHoldsTheRules.table = true
+  demands x := x.sent = true ∧ x.fits contextHoldsTheRules.table = true
+  respected := ⟨.sessionContext, [.n4SessionSetUp], [(.givenRules, [289, 1289])], [(.keptRules, [289, 1289])], true⟩
+  broken := ⟨.sessionContext, [.n4SessionSetUp], [(.givenRules, [289, 1289])], [(.keptRules, [289, 1290])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def contextHoldsTheRules.watch : Watch contextHoldsTheRules where read := planeWritings [.sessionContext]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def contextOptions.table : List (Line PlaneDeed PlaneCase) := [(.choosesResourcesByContext, [.n4SessionSetUp], []), (.leavesValueToIsmf, [.ruleOverN16a], [.notOverN16a])]
+/-- The UPF may determine its internal resources with the parameters of the session context. In a rule sent over N16a, the SMF may leave the CN tunnel info of a PDR, or the Network instance, the Outer header creation or the Transport level marking of a FAR, to the I-SMF. -/
+abbrev contextOptions : Rule (Conduct PlaneDeed PlaneCase [.choosesResourcesByContext, .leavesValueToIsmf]) where
+  sources := [⟨"23.501", "5.8.5.2"⟩, ⟨"23.501", "5.8.5.3"⟩, ⟨"23.501", "5.8.5.6"⟩]
+  strength := .may
+  actors := ["SMF", "UPF"]
+  applies x := x.called contextOptions.table = true
+  demands x := x.done = true
+  respected := ⟨.choosesResourcesByContext, [.n4SessionSetUp], true⟩
+  broken := ⟨.choosesResourcesByContext, [.n4SessionSetUp], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def contextOptions.watch : Watch contextOptions where read := planeConducts [.choosesResourcesByContext, .leavesValueToIsmf]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def qerMarksThePacket.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.outgoingPacket, [.qerHasQfi], [], [.copies .qfi .qfiOfQer]), (.outgoingPacket, [.qerHasPpi, .downlinkPacket], [], [.copies .ppi .ppiOfQer]), (.outgoingPacket, [.unmarkedPdu], [], [.copies .setImportance .givenImportance])]
+/-- The UPF writes the QFI of the QER in the tunnel header of the packets that it sends, and for the downlink the Paging Policy Indicator in the outer header. A PDU outside a PDU Set gets the importance that the QER gives for such PDUs. -/
+abbrev qerMarksThePacket : Rule (Writing PlaneMessage PlaneItem PlaneCase [.outgoingPacket]) where
+  sources := [⟨"23.501", "5.8.5.4"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called qerMarksThePacket.table = true ∧ x.sent = true
+  demands x := x.fits qerMarksThePacket.table = true
+  respected := ⟨.outgoingPacket, [.qerHasQfi], [(.qfiOfQer, [317])], [(.qfi, [317])], true⟩
+  broken := ⟨.outgoingPacket, [.qerHasQfi], [(.qfiOfQer, [317])], [(.qfi, [318])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def qerMarksThePacket.watch : Watch qerMarksThePacket where read := planeWritings [.outgoingPacket]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def qerIsEnforced.table : List (Line PlaneDeed PlaneCase) := [(.enforcesBitrates, [.qerHasBitrates], []), (.sharesQosResources, [.severalPdrsOneQer], [])]
+/-- The UPF enforces the maximum and guaranteed bitrates of a QER over the Averaging window, for the traffic of all the PDRs that refer to it together. -/
+abbrev qerIsEnforced : Rule (Conduct PlaneDeed PlaneCase [.enforcesBitrates, .sharesQosResources]) where
+  sources := [⟨"23.501", "5.8.5.4"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called qerIsEnforced.table = true
+  demands x := x.done = true
+  respected := ⟨.enforcesBitrates, [.qerHasBitrates], true⟩
+  broken := ⟨.enforcesBitrates, [.qerHasBitrates], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def qerIsEnforced.watch : Watch qerIsEnforced where read := planeConducts [.enforcesBitrates, .sharesQosResources]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def inactivityTimerStartsAgain.table : List (Line PlaneDeed PlaneCase) := [(.restartsInactivityTimer, [.inactivityTimeGiven, .packetSent], [])]
+/-- The timer for the Inactivity detection time starts again at the end of each packet transmitted. -/
+abbrev inactivityTimerStartsAgain : Rule (Conduct PlaneDeed PlaneCase [.restartsInactivityTimer]) where
+  sources := [⟨"23.501", "5.8.5.5"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called inactivityTimerStartsAgain.table = true
+  demands x := x.done = true
+  respected := ⟨.restartsInactivityTimer, [.inactivityTimeGiven, .packetSent], true⟩
+  broken := ⟨.restartsInactivityTimer, [.inactivityTimeGiven, .packetSent], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def inactivityTimerStartsAgain.watch : Watch inactivityTimerStartsAgain where read := planeConducts [.restartsInactivityTimer]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def farHasItsAttributes.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.forwardingAttributes, [.farForwards], [], [.has .interfaceOfFar, .has .headerCreationOfFar, .has .markingOfFar, .has .policyOfFar, .has .instanceOfFar, .has .endMarkerAttribute, .has .enrichmentContainer]), (.forwardingAttributes, [.farDuplicates], [], [.has .interfaceOfFar, .has .headerCreationOfFar, .has .markingOfFar, .has .policyOfFar])]
+/-- A FAR that forwards or duplicates has the attributes that the notes of its table require: the Destination interface, the Outer header creation, the Transport level marking and the Forwarding policy; and, when it forwards, also the Network instance, the attribute on end markers and the container for header enrichment. -/
+abbrev farHasItsAttributes : Rule (Writing PlaneMessage PlaneItem PlaneCase [.forwardingAttributes]) where
+  sources := [⟨"23.501", "5.8.5.6"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called farHasItsAttributes.table = true ∧ x.sent = true
+  demands x := x.fits farHasItsAttributes.table = true
+  respected := ⟨.forwardingAttributes, [.farForwards], [], [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])], true⟩
+  broken := ⟨.forwardingAttributes, [.farForwards], [], [(.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def farHasItsAttributes.watch : Watch farHasItsAttributes where read := planeWritings [.forwardingAttributes]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def headerActionIsWhole.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.headerActionParameters, [.actionWithoutReference], [], [.has .handlingAction, .has .headerInformation, .has .handlingCondition, .has .handlingReporting])]
+/-- To request a header handling action that is not pre-configured, the SMF gives together the action, the Header Information, the condition and what is to be reported. -/
+abbrev headerActionIsWhole : Rule (Writing PlaneMessage PlaneItem PlaneCase [.headerActionParameters]) where
+  sources := [⟨"23.501", "5.8.5.6"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called headerActionIsWhole.table = true ∧ x.sent = true
+  demands x := x.fits headerActionIsWhole.table = true
+  respected := ⟨.headerActionParameters, [.actionWithoutReference], [], [(.handlingAction, [307]), (.headerInformation, [309]), (.handlingCondition, [311]), (.handlingReporting, [313])], true⟩
+  broken := ⟨.headerActionParameters, [.actionWithoutReference], [], [(.headerInformation, [309]), (.handlingCondition, [311]), (.handlingReporting, [313])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def headerActionIsWhole.watch : Watch headerActionIsWhole where read := planeWritings [.headerActionParameters]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def metadataIsAdded.table : List (Line PlaneDeed PlaneCase) := [(.addsMetadata, [.metadataInFar], [])]
+/-- The UPF adds the Metadata of a FAR to the traffic for the service function chain. -/
+abbrev metadataIsAdded : Rule (Conduct PlaneDeed PlaneCase [.addsMetadata]) where
+  sources := [⟨"23.501", "5.8.5.6"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called metadataIsAdded.table = true
+  demands x := x.done = true
+  respected := ⟨.addsMetadata, [.metadataInFar], true⟩
+  broken := ⟨.addsMetadata, [.metadataInFar], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def metadataIsAdded.watch : Watch metadataIsAdded where read := planeConducts [.addsMetadata]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def lastUsageIsReported.table : List (Line PlaneDeed PlaneCase) := [(.sendsFinalUsageReport, [.urrRemoved], []), (.sendsFinalUsageReport, [.urrNoLongerNamed], [])]
+/-- The UPF sends a final Usage Report for a URR that is removed, or to which no PDR of the N4 session refers any more. -/
+abbrev lastUsageIsReported : Rule (Conduct PlaneDeed PlaneCase [.sendsFinalUsageReport]) where
+  sources := [⟨"23.501", "5.8.5.7"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called lastUsageIsReported.table = true
+  demands x := x.done = true
+  respected := ⟨.sendsFinalUsageReport, [.urrRemoved], true⟩
+  broken := ⟨.sendsFinalUsageReport, [.urrRemoved], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def lastUsageIsReported.watch : Watch lastUsageIsReported where read := planeConducts [.sendsFinalUsageReport]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def periodicityOfThePcfIsPassedOn.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.n6MeasurementRule, [.srrN6Measurement, .periodicityFromPcf], [], [.copies .dlPeriodicity .pcfPeriodicity])]
+/-- The SMF passes the DL Periodicity that it got from the PCF on in the rule for the N6 traffic parameter measurement. -/
+abbrev periodicityOfThePcfIsPassedOn : Rule (Writing PlaneMessage PlaneItem PlaneCase [.n6MeasurementRule]) where
+  sources := [⟨"23.501", "5.8.5.11"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called periodicityOfThePcfIsPassedOn.table = true ∧ x.sent = true
+  demands x := x.fits periodicityOfThePcfIsPassedOn.table = true
+  respected := ⟨.n6MeasurementRule, [.srrN6Measurement, .periodicityFromPcf], [(.pcfPeriodicity, [329])], [(.dlPeriodicity, [329])], true⟩
+  broken := ⟨.n6MeasurementRule, [.srrN6Measurement, .periodicityFromPcf], [(.pcfPeriodicity, [329])], [(.dlPeriodicity, [330])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def periodicityOfThePcfIsPassedOn.watch : Watch periodicityOfThePcfIsPassedOn where read := planeWritings [.n6MeasurementRule]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def sessionReportNamesItsRule.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.sessionReport, [.srrEventDetected], [], [.copies .srrId .triggeringSrr])]
+/-- The session report has the Rule ID of the Session Reporting Rule whose event was detected. -/
+abbrev sessionReportNamesItsRule : Rule (Writing PlaneMessage PlaneItem PlaneCase [.sessionReport]) where
+  sources := [⟨"23.501", "5.8.5.12"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called sessionReportNamesItsRule.table = true
+  demands x := x.sent = true ∧ x.fits sessionReportNamesItsRule.table = true
+  respected := ⟨.sessionReport, [.srrEventDetected], [(.triggeringSrr, [339])], [(.srrId, [339])], true⟩
+  broken := ⟨.sessionReport, [.srrEventDetected], [(.triggeringSrr, [339])], [(.srrId, [340])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sessionReportNamesItsRule.watch : Watch sessionReportNamesItsRule where read := planeWritings [.sessionReport]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def tscInformationHasItsPort.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.tscInformation, [.pmicPresent], [], [.has .nwttPort])]
+/-- TSC Management Information with a Port Management Information Container has the NW-TT port number. -/
+abbrev tscInformationHasItsPort : Rule (Writing PlaneMessage PlaneItem PlaneCase [.tscInformation]) where
+  sources := [⟨"23.501", "5.8.5.14"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called tscInformationHasItsPort.table = true ∧ x.sent = true
+  demands x := x.fits tscInformationHasItsPort.table = true
+  respected := ⟨.tscInformation, [.pmicPresent], [], [(.nwttPort, [333])], true⟩
+  broken := ⟨.tscInformation, [.pmicPresent], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def tscInformationHasItsPort.watch : Watch tscInformationHasItsPort where read := planeWritings [.tscInformation]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def directReportsMayBeUsed.table : List (Line PlaneDeed PlaneCase) := [(.notifiesTheAf, [.srrEventDetected], []), (.givesTscTarget, [.upfRedirectsTsc], [.upfCannotRedirectTsc]), (.reportsTscDirectly, [.tscTargetGiven], [.noTscTarget])]
+/-- The UPF may notify the AF of the events of a Session Reporting Rule. If the UPF supports the direct reporting of TSC management events, the SMF may give it the notification target address of the PCF, and the UPF may then report to this target directly. -/
+abbrev directReportsMayBeUsed : Rule (Conduct PlaneDeed PlaneCase [.notifiesTheAf, .givesTscTarget, .reportsTscDirectly]) where
+  sources := [⟨"23.501", "5.8.5.12"⟩, ⟨"23.501", "5.8.5.14"⟩]
+  strength := .may
+  actors := ["SMF", "UPF"]
+  applies x := x.called directReportsMayBeUsed.table = true
+  demands x := x.done = true
+  respected := ⟨.notifiesTheAf, [.srrEventDetected], true⟩
+  broken := ⟨.notifiesTheAf, [.srrEventDetected], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def directReportsMayBeUsed.watch : Watch directReportsMayBeUsed where read := planeConducts [.notifiesTheAf, .givesTscTarget, .reportsTscDirectly]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def directReportsNeedTheirTarget.table : List (Line PlaneDeed PlaneCase) := [(.givesTscTarget, [.upfCannotRedirectTsc], [.upfRedirectsTsc]), (.reportsTscDirectly, [.noTscTarget], [.tscTargetGiven])]
+/-- The SMF gives no such target address to a UPF without this support, and the UPF does not report directly without one. -/
+abbrev directReportsNeedTheirTarget : Rule (Conduct PlaneDeed PlaneCase [.givesTscTarget, .reportsTscDirectly]) where
+  sources := [⟨"23.501", "5.8.5.14"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called directReportsNeedTheirTarget.table = true
+  demands x := x.done = false
+  respected := ⟨.givesTscTarget, [.upfCannotRedirectTsc], false⟩
+  broken := ⟨.givesTscTarget, [.upfCannotRedirectTsc], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def directReportsNeedTheirTarget.watch : Watch directReportsNeedTheirTarget where read := planeConducts [.givesTscTarget, .reportsTscDirectly]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def directReportGoesToTheTarget.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.tscNotification, [.tscTargetGiven], [], [.copies .tscTarget .tscTargetOfPcf])]
+/-- A direct report of TSC management information goes to the target address given. -/
+abbrev directReportGoesToTheTarget : Rule (Writing PlaneMessage PlaneItem PlaneCase [.tscNotification]) where
+  sources := [⟨"23.501", "5.8.5.14"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called directReportGoesToTheTarget.table = true ∧ x.sent = true
+  demands x := x.fits directReportGoesToTheTarget.table = true
+  respected := ⟨.tscNotification, [.tscTargetGiven], [(.tscTargetOfPcf, [335])], [(.tscTarget, [335])], true⟩
+  broken := ⟨.tscNotification, [.tscTargetGiven], [(.tscTargetOfPcf, [335])], [(.tscTarget, [336])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def directReportGoesToTheTarget.watch : Watch directReportGoesToTheTarget where read := planeWritings [.tscNotification]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def usageReportNamesTheRightRule.table : List (Line PlaneDeed PlaneCase) := [(.namesPdrInUsageReport, [.startStopTrigger], []), (.namesUrrInUsageReport, [.otherUsageTrigger], [])]

@@ -166,7 +166,7 @@ def causesWhileInactive : List ReportCause := [.holdingTime, .validityTime, .per
 
 /-- The UP function generates a usage report for a URR when a provisioned reporting trigger occurs, and otherwise not: a threshold or quota reached, the period, the Quota Holding Time, the Quota Validity Time or the User Plane Inactivity Timer over, the start or stop of traffic, MAC addresses to report, a report for a URR to which it is linked, an End Marker, and for Envelope Closure the end of the Inactivity Detection Time, the first empty interval by Continuous Time Periods, the end of each interval by Discrete Time Periods. It also does so after a Monitoring Time; on a query, or when the URR or its last PDR is removed, if there are non-null measurements; at the end of the session, for the resources consumed; and for a quota of zero, if there is usage to report. While the measurement is deactivated, and not because of that, it still reports for the times and the period, a linked report, a query, a removal and the end of the session. -/
 abbrev usageIsReportedWhenThereIsACause : Rule UsageOccasion where
-  sources := [⟨"29.244", "5.2.2.1"⟩, ⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.2.4"⟩, ⟨"29.244", "5.2.2.5"⟩, ⟨"29.244", "5.4.11"⟩, ⟨"29.244", "5.13.5"⟩, ⟨"29.244", "8.2.19"⟩]
+  sources := [⟨"29.244", "5.2.2.1"⟩, ⟨"29.244", "5.2.2.2.1"⟩, ⟨"29.244", "5.2.2.3.1"⟩, ⟨"29.244", "5.2.2.4"⟩, ⟨"29.244", "5.2.2.5"⟩, ⟨"29.244", "5.4.11"⟩, ⟨"29.244", "5.13.5"⟩, ⟨"29.244", "8.2.19"⟩, ⟨"23.501", "5.8.5.5"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.inactive = false ∨ x.causes = [] ∨ x.causes.any causesWhileInactive.contains = true

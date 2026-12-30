@@ -49,7 +49,7 @@ def n6DelaysAsked (s : PfcpStep) : List DelayAsked := match s.happens with
 
 /-- Towards a UPF that is known to support it, the SMF may ask for measurements of the N6 delay, in a PFCP Association Setup Request or Response or an Association Update Request: with one or several elements, and with an immediate report, alone or beside the others. In an Association Update Request it may change an instance, add one, stop one by its ID alone, or stop all with an element of null length. -/
 abbrev delayMayBeMeasured : Rule DelayAsked where
-  sources := [⟨"29.244", "5.33.8.2"⟩]
+  sources := [⟨"29.244", "5.33.8.2"⟩, ⟨"23.501", "5.8.2.23"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies x := x.known = some true ∧ (x.wish ∈ [.changes, .adds, .stopsOne, .stopsAll] → x.updates = true) ∧ (x.wish ∈ [.changes, .stopsOne] → x.before ≠ [])
@@ -120,7 +120,7 @@ def instancesFollowTheUpdate.watch : Watch instancesFollowTheUpdate where read :
 def n6DelayIsMeasuredAsAsked.table : List (RuleDeed × List Circumstance) := [(.measuresTheN6Delay, [.delayAsked]), (.takesOwampRoles, [.owampUsed]), (.takesTwampRoles, [.twampUsed]), (.takesTheStampRole, [.stampUsed]), (.sendsNodeReports, [.delayMeasured]), (.reportsOneWayDelays, [.delayMeasured]), (.reportsTheDelayFailure, [.endpointUnreachable]), (.sendsNodeReports, [.measuresAgain])]
 /-- The UPF performs the measurements of the N6 delay that are asked for, with a protocol of the endpoint and in the roles of the sending side for this protocol. It sends the results to the SMF in PFCP Node Report Requests, as delays of one way. When it cannot measure towards an endpoint, it reports the failure; when it can again, it sends a report as soon as it has measured. -/
 abbrev n6DelayIsMeasuredAsAsked : Rule (Handling [.measuresTheN6Delay, .takesOwampRoles, .takesTwampRoles, .takesTheStampRole, .sendsNodeReports, .reportsOneWayDelays, .reportsTheDelayFailure]) where
-  sources := [⟨"29.244", "5.33.8.2"⟩, ⟨"29.244", "5.33.8.3"⟩]
+  sources := [⟨"29.244", "5.33.8.2"⟩, ⟨"29.244", "5.33.8.3"⟩, ⟨"23.501", "5.8.2.23"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := x.due n6DelayIsMeasuredAsAsked.table = true
@@ -163,7 +163,7 @@ def delayShouldBeTriedAgain.watch : Watch delayShouldBeTriedAgain where read := 
 def resultsAreReportedInTime.table : List (RuleDeed × List Circumstance) := [(.reportsResults, [.immediateReport]), (.reportsResults, [.periodOver]), (.reportsResults, [.thresholdMet]), (.reportsTheLastResults, [.waitOver, .metDuringTheWait])]
 /-- The UPF sends the results of its measurements of the N6 delay as soon as it has them, if this was asked for. For the N6 delay, the traffic parameters and the QoS monitoring, it reports at the end of each Measurement Period, or when a result reaches its threshold; and if this happened during the Minimum Wait Time, it reports the most recent results as soon as this time is over. Then it goes on in the same way. -/
 abbrev resultsAreReportedInTime : Rule (Handling [.reportsResults, .reportsTheLastResults]) where
-  sources := [⟨"29.244", "5.33.8.3"⟩, ⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.39.2"⟩, ⟨"29.244", "5.39.3.3"⟩, ⟨"29.244", "5.39.3.4"⟩]
+  sources := [⟨"29.244", "5.33.8.3"⟩, ⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.39.2"⟩, ⟨"29.244", "5.39.3.3"⟩, ⟨"29.244", "5.39.3.4"⟩, ⟨"23.501", "5.8.2.23"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := x.due resultsAreReportedInTime.table = true

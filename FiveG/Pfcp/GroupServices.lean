@@ -8,7 +8,7 @@ open FiveG.NrRlc (Octets octets)
 
 /-- Traffic within a 5G VN group is forwarded in two steps. The packets from a member go to the internal interface of the UPF: Destination Interface "5G VN Internal". A PDR with the Source Interface "5G VN Internal" detects them there and forwards them to the member they are for. With more than one group, or more than one PIN, both rules have the Network Instance of the group. -/
 abbrev groupTrafficTakesTwoSteps : Rule (AimSeen [.groupMember]) where
-  sources := [⟨"29.244", "5.23.1"⟩]
+  sources := [⟨"29.244", "5.23.1"⟩, ⟨"23.501", "5.8.2.13.0"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True
@@ -51,7 +51,7 @@ def groupTrafficMayBeForwarded.watch : Watch groupTrafficMayBeForwarded where re
 
 /-- To rely on the UPF to learn MAC addresses, the SMF sets the indication of the Ethernet PDU Session Information in the downlink PDR of the interface "5G VN Internal". -/
 abbrev learningIsAskedInThePdr : Rule (AimSeen [.learnsMacsOfTheGroup]) where
-  sources := [⟨"29.244", "5.23.1"⟩]
+  sources := [⟨"29.244", "5.23.1"⟩, ⟨"23.501", "5.8.2.13.0"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True

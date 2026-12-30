@@ -133,7 +133,7 @@ def pfdUpdates (s : PfcpStep) : List PfdUpdate := match s.happens with
 
 /-- The UP function deletes the PFDs that it had for the Application IDs of the request, and stores those that the request gives for them. A request without any Application ID's PFDs deletes all. The PFDs of the other Application IDs stay. -/
 abbrev pfdsAreReplaced : Rule PfdUpdate where
-  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "7.4.3.1"⟩]
+  sources := [⟨"29.244", "6.2.5.1"⟩, ⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "7.4.3.1"⟩, ⟨"23.502", "4.4.3.5"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.done = true ∧ x.after.isSome = true

@@ -91,7 +91,7 @@ def sessionSignallings (s : PfcpStep) : List SessionSignalling := match s.happen
 
 /-- The CP function starts session related procedures towards a UP function only after the successful Association Setup Response, received or sent. So it sets up the association before the first session. -/
 abbrev sessionsComeAfterTheAssociation : Rule SessionSignalling where
-  sources := [⟨"29.244", "6.2.6.2.1"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "5.8.1"⟩]
+  sources := [⟨"29.244", "6.2.6.2.1"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "5.8.1"⟩, ⟨"23.502", "4.4.3.1"⟩]
   strength := .must
   actors := ["CP function"]
   applies _ := True

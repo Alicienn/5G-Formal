@@ -34,10 +34,10 @@ abbrev sessionEventsNeedARequest : Rule (Conduct N4Deed N4Case [.reportsTrafficS
 def sessionEventsNeedARequest.watch : Watch sessionEventsNeedARequest where read := n4Conducts [.reportsTrafficStart, .reportsTrafficStop, .reportsDiscardedDownlink, .reportsBufferedDownlink, .reportsN6Parameters, .reportsInactivity]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def associationOptions.table : List (Line N4Deed N4Case) := [(.exchangesFeatures, [.associationProcedure], []), (.supportsUpfInitiatedSetup, [], []), (.initiatesSetupFromUpf, [.beforeFirstSession], []), (.omitsTimeDomain, [.asksClockDrift], []), (.asksN6DelayInSetup, [], []), (.givesN6DelayInUpdate, [], []), (.initiatesUpdate, [.featuresOrResourcesChange], []), (.initiatesRelease, [.endingAssociation], []), (.reportsN6DelayByNodeReport, [], [])]
-/-- The SMF and the UPF may tell each other what they support in the association procedures and may support associations set up by the UPF, the UPF then starting the setup before its first N4 session; the SMF may leave out the Time domain number when it asks for the clock drift report, and may ask for N6 delay measurements in the setup and provide their assistance information in an update; either node may start an update when the features or resources of the UP function change, and either may start the release; the UPF may report N6 delay measurements with the N4 Report procedure. -/
-abbrev associationOptions : Rule (Conduct N4Deed N4Case [.exchangesFeatures, .supportsUpfInitiatedSetup, .initiatesSetupFromUpf, .omitsTimeDomain, .asksN6DelayInSetup, .givesN6DelayInUpdate, .initiatesUpdate, .initiatesRelease, .reportsN6DelayByNodeReport]) where
-  sources := [⟨"23.502", "4.4.3.1"⟩, ⟨"23.502", "4.4.3.2"⟩, ⟨"23.502", "4.4.3.3"⟩, ⟨"23.502", "4.4.3.4"⟩]
+def associationOptions.table : List (Line N4Deed N4Case) := [(.exchangesFeatures, [.associationProcedure], []), (.supportsUpfInitiatedSetup, [], []), (.initiatesSetupFromUpf, [.beforeFirstSession], []), (.omitsTimeDomain, [.asksClockDrift], []), (.asksN6DelayInSetup, [], []), (.givesN6DelayInUpdate, [], []), (.initiatesUpdate, [.featuresOrResourcesChange], []), (.initiatesRelease, [.endingAssociation], []), (.reportsN6DelayByNodeReport, [], []), (.asksClockDriftBySetup, [], []), (.updatesClockDrift, [], []), (.reportsDriftByNodeReport, [.driftDetected], []), (.managesSeveralSets, [.pfdRequestDue], [])]
+/-- The SMF and the UPF may tell each other what they support in the association procedures and may support associations set up by the UPF, the UPF then starting the setup before its first N4 session; the SMF may leave out the Time domain number when it asks for the clock drift report, and may ask for N6 delay measurements in the setup and provide their assistance information in an update; it may ask for the clock drift in the setup and change this in an update; either node may start an update when the features or resources of the UP function change, and either may start the release; the UPF may report N6 delay measurements and the clock drift with the N4 Report procedure; one PFD management request may be about several Application Identifiers. -/
+abbrev associationOptions : Rule (Conduct N4Deed N4Case [.exchangesFeatures, .supportsUpfInitiatedSetup, .initiatesSetupFromUpf, .omitsTimeDomain, .asksN6DelayInSetup, .givesN6DelayInUpdate, .initiatesUpdate, .initiatesRelease, .reportsN6DelayByNodeReport, .asksClockDriftBySetup, .updatesClockDrift, .reportsDriftByNodeReport, .managesSeveralSets]) where
+  sources := [⟨"23.502", "4.4.3.1"⟩, ⟨"23.502", "4.4.3.2"⟩, ⟨"23.502", "4.4.3.3"⟩, ⟨"23.502", "4.4.3.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
   strength := .may
   actors := ["SMF", "UPF"]
   applies x := x.called associationOptions.table = true
@@ -46,7 +46,7 @@ abbrev associationOptions : Rule (Conduct N4Deed N4Case [.exchangesFeatures, .su
   broken := ⟨.exchangesFeatures, [.associationProcedure], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def associationOptions.watch : Watch associationOptions where read := n4Conducts [.exchangesFeatures, .supportsUpfInitiatedSetup, .initiatesSetupFromUpf, .omitsTimeDomain, .asksN6DelayInSetup, .givesN6DelayInUpdate, .initiatesUpdate, .initiatesRelease, .reportsN6DelayByNodeReport]
+def associationOptions.watch : Watch associationOptions where read := n4Conducts [.exchangesFeatures, .supportsUpfInitiatedSetup, .initiatesSetupFromUpf, .omitsTimeDomain, .asksN6DelayInSetup, .givesN6DelayInUpdate, .initiatesUpdate, .initiatesRelease, .reportsN6DelayByNodeReport, .asksClockDriftBySetup, .updatesClockDrift, .reportsDriftByNodeReport, .managesSeveralSets]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def associationShouldNeedFteids.table : List (Line N4Deed N4Case) := [(.associatesWithoutFteidAllocation, [.upfWithoutFteidAllocation], [])]
@@ -62,21 +62,6 @@ abbrev associationShouldNeedFteids : Rule (Conduct N4Deed N4Case [.associatesWit
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def associationShouldNeedFteids.watch : Watch associationShouldNeedFteids where read := n4Conducts [.associatesWithoutFteidAllocation]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def associationProceduresAreUsed.table : List (Line N4Deed N4Case) := [(.answersSetup, [.setupRequestReceived], []), (.reportsDriftForAllDomains, [.driftAskedWithoutDomain], []), (.modifiesByUpdate, [.modifyingAssociation], []), (.terminatesByRelease, [.endingAssociation], []), (.reportsByNodeReport, [.informationOfNoSession], [])]
-/-- Each node answers an N4 Association Setup Request with a response; the UPF asked for the clock drift without a Time domain number reports it for all its time domains; an association is modified with the update procedure and ended with the release procedure; information that is not about one N4 session is reported with the N4 Report procedure. -/
-abbrev associationProceduresAreUsed : Rule (Conduct N4Deed N4Case [.answersSetup, .reportsDriftForAllDomains, .modifiesByUpdate, .terminatesByRelease, .reportsByNodeReport]) where
-  sources := [⟨"23.502", "4.4.3.1"⟩, ⟨"23.502", "4.4.3.2"⟩, ⟨"23.502", "4.4.3.3"⟩, ⟨"23.502", "4.4.3.4"⟩]
-  strength := .must
-  actors := ["SMF", "UPF"]
-  applies x := x.called associationProceduresAreUsed.table = true
-  demands x := x.done = true
-  respected := ⟨.answersSetup, [.setupRequestReceived], true⟩
-  broken := ⟨.answersSetup, [.setupRequestReceived], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def associationProceduresAreUsed.watch : Watch associationProceduresAreUsed where read := n4Conducts [.answersSetup, .reportsDriftForAllDomains, .modifiesByUpdate, .terminatesByRelease, .reportsByNodeReport]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def pfdsFollowNewPccRules.table : List (Line N4Deed N4Case) := [(.givesPfdsForNewRule, [.pccRuleForNewAppId], [])]
@@ -124,33 +109,78 @@ abbrev pauseOptions : Rule (Conduct N4Deed N4Case [.limitsDownlinkRate, .enables
 def pauseOptions.watch : Watch pauseOptions where read := n4Conducts [.limitsDownlinkRate, .enablesPauseForVsmf]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def smfRunsTheN4Procedures.table : List (Line N4Deed N4Case) := [(.establishesN4Session, [.sessionNeeded], []), (.modifiesN4Session, [.sessionParametersChange], []), (.releasesN4Session, [.contextToRemove], []), (.turnsToTheTrigger, [.n4ProcedureDone], []), (.acknowledgesSessionReport, [.sessionReportReceived], []), (.passesQosReports, [.qosReportReceived], []), (.setsAssociationUp, [.firstSessionOnUpf], []), (.acknowledgesNodeReport, [.nodeReportReceived], []), (.removesPfds, [.cachingTimerExpired, .noActiveRule], []), (.passesPfdUpdate, [.pfdUpdateReceived, .activeRuleInUpf], [])]
-/-- The SMF assigns an N4 Session ID and establishes the N4 session for a new PDU session or UPF, modifies it when its parameters change, releases it when the context is to go, and then turns to the function that asked. It acknowledges session and node reports, applies what they say, and passes the QoS monitoring reports to their target. It sets up an association before its first N4 session on a UPF. It has the PFDs of an Application Identifier removed when their caching timer expired without an active PCC rule, and passes on their updates while there is one. -/
-abbrev smfRunsTheN4Procedures : Rule (Conduct N4Deed N4Case [.establishesN4Session, .modifiesN4Session, .releasesN4Session, .turnsToTheTrigger, .acknowledgesSessionReport, .passesQosReports, .setsAssociationUp, .acknowledgesNodeReport, .removesPfds, .passesPfdUpdate]) where
-  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.2.2"⟩, ⟨"23.502", "4.4.3.1"⟩, ⟨"23.502", "4.4.3.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
+def smfActsOnTheN4Session.table : List (Line N4Deed N4Case) := [(.turnsToTheTrigger, [.n4ProcedureDone], []), (.appliesSessionReport, [.sessionReportReceived], []), (.passesQosReports, [.qosReportReceived], []), (.passesPfdUpdate, [.pfdUpdateReceived, .activeRuleInUpf], [])]
+/-- After an N4 session procedure, the SMF turns to the function that triggered it. It applies a session report to its PDU session, passes the QoS monitoring reports to their target, and passes on the updates of the PFDs of an Application Identifier while the UPF has an active PCC rule for it. -/
+abbrev smfActsOnTheN4Session : Rule (Conduct N4Deed N4Case [.turnsToTheTrigger, .appliesSessionReport, .passesQosReports, .passesPfdUpdate]) where
+  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.2.2"⟩, ⟨"23.502", "4.4.3.5"⟩]
   strength := .must
   actors := ["SMF"]
-  applies x := x.called smfRunsTheN4Procedures.table = true
+  applies x := x.called smfActsOnTheN4Session.table = true
   demands x := x.done = true
-  respected := ⟨.establishesN4Session, [.sessionNeeded], true⟩
-  broken := ⟨.establishesN4Session, [.sessionNeeded], false⟩
+  respected := ⟨.turnsToTheTrigger, [.n4ProcedureDone], true⟩
+  broken := ⟨.turnsToTheTrigger, [.n4ProcedureDone], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def smfRunsTheN4Procedures.watch : Watch smfRunsTheN4Procedures where read := n4Conducts [.establishesN4Session, .modifiesN4Session, .releasesN4Session, .turnsToTheTrigger, .acknowledgesSessionReport, .passesQosReports, .setsAssociationUp, .acknowledgesNodeReport, .removesPfds, .passesPfdUpdate]
+def smfActsOnTheN4Session.watch : Watch smfActsOnTheN4Session where read := n4Conducts [.turnsToTheTrigger, .appliesSessionReport, .passesQosReports, .passesPfdUpdate]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def upfFollowsTheN4Requests.table : List (Line N4Deed N4Case) := [(.answersSessionRequest, [.sessionRequestReceived], []), (.updatesN4Context, [.modificationRequestReceived], []), (.removesN4Context, [.releaseRequestReceived], []), (.appliesPfds, [.pfdRequestReceived], [])]
-/-- The UPF answers each N4 session request, after it has updated or removed the N4 session context as asked. It updates its PFDs as a PFD management request says, and answers it. -/
-abbrev upfFollowsTheN4Requests : Rule (Conduct N4Deed N4Case [.answersSessionRequest, .updatesN4Context, .removesN4Context, .appliesPfds]) where
-  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
+def expiredPfdsAreRemoved.table : List (Line N4Deed N4Case) := [(.removesPfds, [.cachingTimerExpired, .noActiveRule], [])]
+/-- When the caching timer of the PFDs of an application identifier expires and no active PCC rule refers to it, the SMF tells the UPF to remove them. -/
+abbrev expiredPfdsAreRemoved : Rule (Conduct N4Deed N4Case [.removesPfds]) where
+  sources := [⟨"23.502", "4.4.3.5"⟩, ⟨"23.501", "5.8.2.8.4"⟩]
   strength := .must
-  actors := ["UPF"]
-  applies x := x.called upfFollowsTheN4Requests.table = true
+  actors := ["SMF"]
+  applies x := x.called expiredPfdsAreRemoved.table = true
   demands x := x.done = true
-  respected := ⟨.answersSessionRequest, [.sessionRequestReceived], true⟩
-  broken := ⟨.answersSessionRequest, [.sessionRequestReceived], false⟩
+  respected := ⟨.removesPfds, [.cachingTimerExpired, .noActiveRule], true⟩
+  broken := ⟨.removesPfds, [.cachingTimerExpired, .noActiveRule], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def upfFollowsTheN4Requests.watch : Watch upfFollowsTheN4Requests where read := n4Conducts [.answersSessionRequest, .updatesN4Context, .removesN4Context, .appliesPfds]
+def expiredPfdsAreRemoved.watch : Watch expiredPfdsAreRemoved where read := n4Conducts [.removesPfds]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def modificationUpdatesTheContext.table : List (Line N4Deed N4Case) := [(.updatesN4Context, [.modificationRequestReceived], [])]
+/-- On an N4 session modification request, the UPF updates the parameters of the N4 session context as it says. -/
+abbrev modificationUpdatesTheContext : Rule (Conduct N4Deed N4Case [.updatesN4Context]) where
+  sources := [⟨"23.502", "4.4.1.3"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called modificationUpdatesTheContext.table = true
+  demands x := x.done = true
+  respected := ⟨.updatesN4Context, [.modificationRequestReceived], true⟩
+  broken := ⟨.updatesN4Context, [.modificationRequestReceived], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def modificationUpdatesTheContext.watch : Watch modificationUpdatesTheContext where read := n4Conducts [.updatesN4Context]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def releaseRemovesTheContext.table : List (Line N4Deed N4Case) := [(.removesN4Context, [.releaseRequestReceived], [])]
+/-- On an N4 session release request, the UPF removes the whole N4 session context, with all its control parameters. -/
+abbrev releaseRemovesTheContext : Rule (Conduct N4Deed N4Case [.removesN4Context]) where
+  sources := [⟨"23.502", "4.4.1.4"⟩, ⟨"23.501", "5.8.5.1"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called releaseRemovesTheContext.table = true
+  demands x := x.done = true
+  respected := ⟨.removesN4Context, [.releaseRequestReceived], true⟩
+  broken := ⟨.removesN4Context, [.releaseRequestReceived], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def releaseRemovesTheContext.watch : Watch releaseRemovesTheContext where read := n4Conducts [.removesN4Context]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def smfStartsTheSessionProcedures.table : List (Line N4Deed N4Case) := [(.startsSessionProcedure, [.bothSides], [])]
+/-- The SMF starts all the N4 session management procedures, the UPF none. -/
+abbrev smfStartsTheSessionProcedures : Rule (Conduct N4Deed N4Case [.startsSessionProcedure]) where
+  sources := [⟨"23.502", "4.4.1.1"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called smfStartsTheSessionProcedures.table = true
+  demands x := x.done = false
+  respected := ⟨.startsSessionProcedure, [.bothSides], false⟩
+  broken := ⟨.startsSessionProcedure, [.bothSides], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfStartsTheSessionProcedures.watch : Watch smfStartsTheSessionProcedures where read := n4Conducts [.startsSessionProcedure]
 
 end FiveG.UserPlane

@@ -1,8 +1,8 @@
-import FiveG.UserPlane.Conduct
+import FiveG.UserPlane.Writing
 
 /-! What the SMF, the UPF, the UE and the functions around them decide and do in the user plane management of 23.501 5.8: the deeds that its rules judge, and the circumstances that decide them.
 
-Every act of this vocabulary is told with `planeSays`; it changes no state, and is judged only on what it says itself (`Conduct.lean`). -/
+Every act of this vocabulary is told with `planeSays`; it changes no state, and is judged only on what it says itself (`Conduct.lean`). The values that a node writes are told with `planeWrites` (`Writing.lean`). -/
 namespace FiveG.UserPlane
 open FiveG.Gtpu (Packs)
 
@@ -10,11 +10,6 @@ open FiveG.Gtpu (Packs)
 * `answersResolutionItself`: the UPF itself answers an ARP request or an IPv6 Neighbour Solicitation, instead of passing it on
 * `steersByDetection`: the SMF uses the detection of traffic by the UPF to steer a feature of the UPF
 * `allocatesAnotherAddress`: the SMF gives the PDU session one more IPv4 address or IPv6 prefix than the one it has
-* `requestsTheRuleType`: the UE asks for the PDU session type that the matching URSP rule or UE local configuration gives
-* `requestsTheMatchAllType`: the UE asks for the PDU session type of the URSP rule whose traffic descriptor matches everything
-* `requestsIpv4v6`: the UE asks for the PDU session type IPv4v6
-* `requestsIpv4`: the UE asks for the PDU session type IPv4
-* `requestsIpv6`: the UE asks for the PDU session type IPv6
 * `listsRefusedTypes`: the SMF, answering the UE, names the PDU session types that are not allowed for the DNN and S-NSSAI
 * `requestsARefusedType`: the UE asks the same DNN and S-NSSAI for one more PDU session of a type that the network named as not allowed
 * `requestsTheOtherVersion`: the UE starts one more PDU session establishment to the same DNN and S-NSSAI for the other single IP version
@@ -37,7 +32,6 @@ open FiveG.Gtpu (Packs)
 * `provisionsStaticThroughNef`: the 5GC provisions a static IPv4 address or IPv6 prefix in the subscription in the UDM through the NEF parameter provisioning service
 * `releasesForReestablishment`: the SMF triggers the release of the PDU session with a cause asking for its re-establishment
 * `givesTheIpIndex`: the UDM, or the PCF, gives the SMF a Subscriber's IP Index
-* `appliesThePcfIndex`: the SMF applies the Subscriber's IP Index that came from the PCF
 * `choosesAllocationByIndex`: the SMF uses the Subscriber's IP Index to choose how the IP address is allocated
 * `allocatesFromAnchorPool`: the SMF allocates the IP address from a pool of the selected PDU session anchor
 * `takesAddressFromUpf`: the UE IP address is obtained from the UPF
@@ -50,12 +44,9 @@ open FiveG.Gtpu (Packs)
 * `givesDnsServerInformation`: the UPF, allocating a UE IP address, gives the SMF DNS server information, and possibly DNS security information, for the network instance
 * `translatesAddresses`: the UPF puts NAT between the UE and the data network
 * `solicitsAdvertisement`: the UE sends a Router Solicitation to obtain a Router Advertisement
-* `putsThePrefixInAdvertisements`: the Router Advertisement messages carry the IPv6 prefix
 * `givesAnInterfaceIdentifier`: the SMF gives the UE an interface identifier
-* `usesTheGivenIdentifier`: the UE configures its link-local address with the interface identifier given by the SMF
 * `baseIdentifierOnUeIds`: the UE builds its interface identifier from identifiers defined in 23.003
 * `changesTheIdentifier`: the UE changes, for privacy and without the network, the interface identifier with which it builds full IPv6 addresses
-* `recordsSupiAndPrefix`: the SMF records which SUPI the allocated IPv6 prefix belongs to
 * `checksReachability`: the UE sends Neighbor Solicitations to check that the SMF can still be reached
 * `answersNeighborSolicitation`: the SMF answers with a Neighbor Advertisement
 * `assignsAShorterPrefix`: one network prefix shorter than /64 is assigned to the PDU session
@@ -80,13 +71,9 @@ open FiveG.Gtpu (Packs)
 * `asksMacReports`: the SMF asks to be notified of the source MAC addresses that the UE uses
 * `setsEthernetSessionInformation`: the SMF puts the Ethernet PDU Session Information in a downlink PDR of each PDU session of the network instance
 * `givesMacForwardingRules`: the SMF gives the UPF forwarding rules for the MAC addresses that the UPF reported
-* `switchesN3WithMarkers`: the SMF sends an N4 Session Modification Request with the new AN Tunnel Info and asks for end markers on the old N3 path
-* `switchesN9WithMarkers`: the SMF sends the UPF with the N9 towards the UPF terminating N3 an N4 Session Modification Request with the new CN Tunnel Info, and asks for end markers on the old path
 * `sendsEndMarkersAfterLastPdu`: the UPF builds end markers and sends one on each GTP-U tunnel of the old path after the last PDU on it
 * `relaysEndMarkers`: the source UPF passes the end markers on, one on each N3 GTP-U tunnel towards the source NG-RAN
-* `switchesN3Path`: the SMF sends an N4 Session Modification Request with the new AN Tunnel Info
-* `switchesN9Path`: the SMF sends the PSA UPF an N4 Session Modification Request with the new CN Tunnel Info of the UPF
-* `replacesTunnelAfterLastPdu`: the UPF puts the new tunnel info in the place of the old one after sending the last PDU on the old path, and answers with an N4 Session Modification Response
+* `replacesTunnelAfterLastPdu`: the UPF puts the new tunnel info in the place of the old one after sending the last PDU on the old path
 * `tunnelsPerSession`: the 5GC tunnels each PDU session on N3 and on N9
 * `releasesTheN3Upf`: the SMF releases the UPF terminating N3
 * `keepsTheIntermediateUpf`: the SMF keeps the intermediate UPF
@@ -108,9 +95,9 @@ open FiveG.Gtpu (Packs)
 * `asksUpfBeyondUsage`: the SMF asks the UPF for information other than usage information, such as QoS flow, PDU session or subscriber information
 * `givesUrrs`: the SMF gives the UPF Usage Reporting Rules that say how usage is reported
 * `asksMonitoringReports`: the SMF asks for the reports of usage for usage monitoring, by Monitoring Keys and triggers of 23.503
-* `makesUrrPerMonitoringKey`: the SMF makes one Usage Reporting Rule for each Monitoring-key of the active PCC rules, and keeps the mapping between them
+* `makesUrrPerMonitoringKey`: the SMF makes one Usage Reporting Rule for each Monitoring-key of the active PCC rules
 * `asksChargingReports`: the SMF asks for the reports of usage for offline and online charging, by Charging keys and triggers of 32.255
-* `makesUrrPerChargingKey`: the SMF makes one Usage Reporting Rule for each Charging key, with the Sponsor Identity if any, of the active PCC rules, and keeps the mapping between them
+* `makesUrrPerChargingKey`: the SMF makes one Usage Reporting Rule for each Charging key, with the Sponsor Identity if any, of the active PCC rules
 * `linksSeveralUrrs`: several Usage Reporting Rules are associated with one PDR
 * `givesReportingTriggers`: the SMF gives the UPF the events that trigger the reports of usage
 * `supportsBothTriggerLevels`: the reporting triggers are supported at the level of the PDU session and at the level of a rule
@@ -122,25 +109,15 @@ open FiveG.Gtpu (Packs)
 * `combinesForMonitoring`: the SMF combines the usage reported with the session and subscriber information that it has, by the mapping of the Monitoring key, and reports over N7
 * `combinesForCharging`: the SMF combines the usage reported with the session and subscriber information that it has, by the mapping of the Charging key and Sponsor Identity, and reports over the charging interfaces
 * `collectsAndReportsUsage`: the UPF collects the usage information and reports it to the SMF by Monitoring Keys and triggers
-* `givesTransportMarking`: the SMF determines the transport level packet marking value from the 5QI, the Priority Level if signalled and possibly the ARP priority level, and gives it to the UPF
 * `weighsPduSetImportance`: the SMF also takes the PDU Set Importance into account for the transport level packet marking values
-* `marksByImportanceList`: the UPF marks the packet with the value that the list gives for its PDU Set Importance
 * `asksToCopyMarking`: the I-SMF asks the I-UPF to derive the marking of the outgoing N3 downlink packet from that of the incoming N9 downlink packet
-* `givesSessionAmbr`: the SMF gives the UPF the Session-AMBR values of the PDU session
-* `givesGfbrAndMfbr`: the SMF gives the UPF the GFBR and MFBR of the QoS flow
 * `givesAveragingWindow`: the SMF gives the UPF the Averaging window
 * `activatesL4sMarking`: the SMF activates ECN marking for L4S by the PSA UPF for the QoS flow
 * `sendsL4sIndicator`: the SMF sends the PSA UPF an ECN marking for L4S indicator
-* `givesApplicationId`: the SMF gives the UPF the application identifier
-* `givesSteeringPolicyIds`: the SMF gives the UPF the traffic steering policy identifiers
-* `givesSdfFilters`: the SMF gives the UPF the service data flow filters
 * `activatesHandlingPolicies`: the SMF activates the traffic handling policies configured in the UPF through their rule IDs
 * `decidesWhatToGive`: the SMF decides what to give the UPF from where filters, steering policies, handling policies or redirection are configured and enforced
 * `keepsPccToPdrMapping`: the SMF keeps the mapping between the PCC rule and the PDRs of the flow on N4
-* `givesFilterAndParameters`: the SMF gives the UPF the filter as a service data flow filter, with the parameters for traffic handling of the rule
-* `givesAppIdAndParameters`: the SMF gives the UPF the application identifier and the parameters for traffic handling that the rule needs
 * `enforcesRedirection`: the redirection of the uplink traffic of an application is enforced in this function
-* `givesRedirectDestination`: the SMF gives the UPF the redirect destination
 * `forwardsTrafficToSmf`: the SMF tells the UPF to forward the traffic concerned to the SMF
 * `givesPfdsToSmf`: the NEF (PFDF) gives the SMF the PFDs
 * `usesPfdAnalytics`: the NEF (PFDF) subscribes to the NWDAF, or asks it, for PFD determination analytics
@@ -148,21 +125,11 @@ open FiveG.Gtpu (Packs)
 * `givesPfdsToUpf`: the SMF gives the UPF the PFDs of the application identifier
 * `givesUpdatedPfds`: the SMF gives the UPF the updated PFD set of the application identifier with the PFD management message
 * `overwritesStoredPfds`: the UPF puts the PFDs received last in the place of those that it stored for the application identifier
-* `givesNefOrPreconfiguredPfds`: the SMF gives the UPF either the PFDs retrieved from the NEF (PFDF) or the preconfigured ones
 * `retrievesPfds`: the SMF retrieves PFDs from the NEF (PFDF)
-* `fillsHeaderValue`: the SMF puts in the Header Value the information of the PDU session to which it refers
-* `addsItselfAsEndpoint`: the SMF adds its Notification Target Address and a Notification Correlation ID to the Header Handling Reporting Endpoints
 * `notifiesHeaderEvents`: the UPF sends notifications of the Handling of Payload Headers to the SMF, the NEF or the AF
 * `mixesForwardingMethods`: the SMF has the UPFs forward traffic of one 5G VN group in different ways, locally, over N19 or to N6
 * `connectsAcrossSmfSets`: some UPFs of an SMF set are configured with N6 or N19 connectivity for 5G VN communication across SMF sets
-* `marksInternalRulesWithGroup`: a FAR whose Destination Interface is 5G VN internal, and a PDR whose Source Interface is 5G VN internal, also carry the Network Instance of the 5G VN group
 * `setsEthernetInfoOnInternalPdr`: the SMF sets the Ethernet PDU Session Information in the downlink PDR of the 5G VN internal interface of the group
-* `givesMemberUplinkRules`: the SMF gives the N4 session of the member a PDR with Source Interface access side and the GTP-U F-TEID of the session as CN tunnel info, with a FAR whose Destination Interface is 5G VN internal
-* `givesMemberDownlinkRules`: the SMF gives the N4 session of the member a PDR with Source Interface 5G VN internal and the member's IP or MAC addresses as destination, with a FAR that creates the N3 or N9 outer header towards access side
-* `givesN19IngressRules`: the SMF gives the group-level N4 session, for each N19 tunnel, a PDR with Source Interface core side and the N19 F-TEID as CN tunnel info, with a FAR towards 5G VN internal
-* `givesN19EgressRules`: the SMF gives the group-level N4 session, for each N19 tunnel, a PDR with Source Interface 5G VN internal and the addresses of the UEs of the peer UPF as destination, with a FAR that creates the N19 outer header towards core side
-* `givesN6IngressRules`: the SMF gives the group-level N4 session a PDR with Source Interface core side and the member's addresses as source, with a FAR towards 5G VN internal
-* `givesN6EgressRules`: the SMF gives the group-level N4 session a PDR with Source Interface 5G VN internal and the addresses of the member or device as destination, with a FAR towards core side
 * `updatesGroupRulesForMovedUe`: the SMF changes the rules of the group-level N4 session so that packets reach a UE whose PSA UPF changed while its address stayed
 * `givesUnknownDestinationRules`: the SMF gives the group-level N4 session a PDR with Source Interface 5G VN internal, a filter that matches all and the lowest precedence
 * `sendsUnknownToN6`: the FAR of that PDR has the Destination Interface core side, towards N6
@@ -172,12 +139,6 @@ open FiveG.Gtpu (Packs)
 * `returnsBroadcastToSource`: the UPF gives a copy of the broadcast packet back to the UE that sent it
 * `processesACopy`: the UPF copies the packet and applies the FAR, QER and URR of the PDR to the copy
 * `tagsBroadcastWithIngress`: the UPF hands the broadcast packet to the internal interface with the N19 or N6 indication
-* `givesBroadcastRules`: the SMF gives the group-level N4 session and the session of each member the PDR that detects the broadcast packets on the internal interface
-* `givesMemberBroadcastRules`: the SMF gives the session of each member a PDR with Source Interface 5G VN internal, the broadcast address as destination, the member's addresses as replication skip information and the carry on indication, with a FAR that creates the tunnel header of the session towards access side
-* `givesN19BroadcastIngressRules`: the SMF gives the group-level session, for each N19 tunnel, a PDR with Source Interface core side, the broadcast address and the N19 TEID, with a FAR towards 5G VN internal with the N19 indication
-* `givesN19BroadcastEgressRules`: the SMF gives the group-level session a PDR with Source Interface 5G VN internal, the broadcast address, the N19 indication as skip information and the carry on indication, with a duplicating FAR that creates the N19 header towards core side
-* `givesN6BroadcastIngressRules`: the SMF gives the group-level session a PDR with Source Interface core side and the broadcast address, with a FAR towards 5G VN internal with the N6 indication
-* `givesN6BroadcastEgressRules`: the SMF gives the group-level session a PDR with Source Interface 5G VN internal, the broadcast address and the N6 indication as skip information, with a FAR towards core side
 * `installsMulticastRules`: the SMF installs the PDRs for the multicast address, in the sessions of the members of the multicast group only
 * `installsIgmpDetection`: the SMF installs in the session of each member a PDR that detects IGMP or MLD signalling, and a URR with the trigger IGMP reporting or MLD reporting
 * `adjustsMulticastPdrs`: the SMF adds or deletes the PDR of the reported multicast address in the member's session, and in the group-level sessions if needed
@@ -225,8 +186,6 @@ open FiveG.Gtpu (Packs)
 * `pairsEndMarkersWithNewTunnel`: the SMF sends the parameter for end markers together with the outer header creation of the new CN tunnel info
 * `proxiesAddressResolution`: the UPF proxies ARP or IPv6 Neighbour Solicitation as 5.6.10.2 says
 * `enrichesDownlink`: the UPF uses the container for header enrichment on downlink packets
-* `givesForwardOnlyAttributes`: the FAR has a Network instance, the parameter for end markers or a container for header enrichment
-* `givesForwardOrDuplicateAttributes`: the FAR has a Destination interface, an Outer header creation, a Transport level marking or a Forwarding policy
 * `givesBufferingActionRule`: the FAR refers to a Buffering Action Rule
 * `appliesPolicyBeforeHeader`: the UPF enforces the Forwarding Policy before it creates the outer header
 * `givesSecondImportanceList`: the FAR has more than one list of marking values by PDU Set Importance
@@ -251,16 +210,107 @@ open FiveG.Gtpu (Packs)
 * `namesPdrInUsageReport`: the Rule ID of the Usage Report names a PDR
 * `namesUrrInUsageReport`: the Rule ID of the Usage Report names a URR
 * `givesStartEndTimes`: the Usage Report has a start time and an end time
+* `givesUsableIpv4`: the network gives the UE an IPv4 address other than 0.0.0.0 during the PDU session establishment
+* `startsDhcpv4`: the UE starts the allocation of its IPv4 address with DHCPv4 over the connectivity with the 5GC
+* `choosesDhcpByDnnConfiguration`: the SMF determines from the configuration of the DNN whether DHCPv4 is used between the UE and itself
+* `asksAnchorToForwardDhcp`: the SMF tells the PSA UPF of the PDU session to forward the DHCP packets between the UE and the SMF over the user plane
+* `asksN6UpfToForwardDhcp`: the SMF tells a UPF with N6 connectivity to forward the DHCP packets between the UE, the SMF and the external DHCP server over the user plane
+* `playsADhcpPart`: the UPF itself acts as a DHCP server, client or relay agent, beyond the forwarding of the packets
+* `retrievesStaticFromUdm`: the SMF retrieves the static address or prefix from the UDM
+* `retrievesStaticFromServer`: the SMF retrieves the address or prefix of the UE from the DHCP or DN-AAA server
+* `allocatesFromForeignPool`: the entity allocates an address from an IP address pool that another entity controls
+* `learnsUpfSupport`: the SMF finds out whether the UPF supports the feature, through the NRF or through the negotiation of capabilities in the N4 Association Setup
+* `releasesTheAddress`: the SMF releases the IP address or prefix of the PDU session
+* `choosesSourceByRoutingRules`: the UE selects the source IPv6 prefix by the IPv6 multi-homed routing rules, received or pre-configured
+* `prefersPreconfiguredRule`: the UE follows the pre-configured routing rule rather than the one received from the network
+* `generatesRulesFromSdfTemplates`: the SMF generates the routing rules for the source prefix from the SDF templates of the PCC rules that have the DNAI of the newly assigned prefix
+* `generatesRoutingRules`: the SMF generates IPv6 multi-homed routing rules for the UE
+* `sendsRoutingRules`: the SMF sends the UE these routing rules in Router Advertisement messages, as RFC 4191 says
+* `sendsRulesThroughTheUpf`: the messages with the routing rules go through the UPF
+* `sendsTheAdvertisement`: the SMF sends the UE a Router Advertisement, solicited or not
+* `choosesOtherIdentifier`: the UE chooses by itself an interface identifier for addresses that are not link-local
+* `sendsIpv6MessagesOverUpf`: the message goes between the SMF and the UE through the UPF or UPFs
+* `sendsIpv6MessagesOverAmf`: the message goes between the SMF and the UE through the AMF, with the Mobile Terminated Data Transport of the Control Plane CIoT 5GS Optimisation
+* `takesDefaultFromTheShorter`: the default /64 prefix for the stateless autoconfiguration comes out of the shorter prefix assigned to the PDU session
+* `solicitsMorePrefixes`: the UE sends a DHCPv6 Solicit for prefixes in addition to its default prefix
+* `servesPrefixDelegation`: the SMF acts as the DHCP server and as the Delegating Router of RFC 8415
+* `detectsUnstructuredFlows`: the UPF detects traffic at the level of the QoS flow for QoS enforcement
+* `keepsOldMacAssociation`: the UPF still takes the MAC address as reached through this PDU session or interface
+* `buildsEndMarkers`: the SMF builds the end marker packets and sends them to the UPF whose path was switched, the PSA UPF when the UPF terminating N3 changed
+* `forwardsMarkersToTheOldPath`: the UPF passes the end markers of the SMF on over the old path: to the source NG-RAN, or, for the PSA UPF, to the source UPF
+* `acknowledgesPathSwitch`: the UPF answers with an N4 Session Modification Response that says that the path is switched
+* `releasesTunnelsAtIdle`: a tunnel between UPFs of the PDU session is released because the UE enters CM-IDLE
+* `passesToTheBufferingUpf`: the PSA UPF forwards the downlink packets over N9 to the UPF that buffers
+* `buffersDownlink`: this UPF buffers the downlink packets
+* `establishesForwardingTunnel`: a data forwarding tunnel is established between the UPF that has buffered packets and the new UPF
+* `transfersBufferedPackets`: the old UPF sends the packets that it buffered to the new UPF through the data forwarding tunnel
+* `supportsBuffering`: the node supports the buffering of downlink packets of deactivated PDU sessions
+* `choosesSmfBuffering`: the SMF activates buffering in the SMF instead of the UPF
+* `decidesWhoCountsTheBuffer`: the SMF decides whether the UPF or the SMF handles the buffering timers or the amount of downlink data
+* `reportsLaterArrival`: the UPF reports to the SMF the arrival of a downlink packet after the first one
+* `reportsLaterDiscard`: the UPF reports to the SMF a discarded downlink packet after the first one of the configured period
+* `tellsTheNewBufferingState`: the SMF tells the UPF of the change of the buffering state
+* `forwardsBufferedToTheRan`: the UPF forwards the buffered downlink packets to the (R)AN
+* `usesOneUrrForBoth`: one Usage Reporting Rule, or one reported measurement, serves both usage monitoring and charging
+* `hasTheAppId`: the application identifier is configured in this node
+* `hasTheSteeringIds`: the traffic steering policy identifiers are configured in this node
+* `hasTheSteeringPolicy`: the traffic steering policy information is configured in this node
+* `cachesPfdsWithTimer`: the SMF caches the PFDs and runs a caching timer for them
+* `reportsExecutedActions`: the UPF reports the events of the header handling actions that it executed
+* `followsTheSuggestion`: the UPF delays and joins its header handling reports as 5.8.2.17 says
+* `reportsRepeatedAction`: the UPF reports a later occurrence of the action for the packet flow
+* `turnsReportingOn`: the SMF sets the Header Handling Reporting of the actions concerned to yes
+* `coordinatesForwarding`: the SMF coordinates the local switching, the N6-based and the N19-based forwarding of the group
+* `avoidsForwardingLoops`: the SMF sets the forwarding rules of the UPFs so that no forwarding loop arises
+* `reactsToTopology`: the SMF changes the forwarding rules after the change of the topology of the Ethernet network
+* `keepsUeAddress`: the address of the UE stays unchanged
+* `configuresTargetAnchor`: the SMF gives the N4 session of the UE on the target PSA UPF the PDR and FAR to detect and forward the traffic to the UE through the tunnel of its PDU session
+* `addsNewPdrBeforeDeletion`: the SMF adds in the group-level N4 session of a UPF the PDR with the new N19 tunnel before it has deleted the old one for the UE
+* `instructsUpfReplication`: the SMF has the UPF replicate the traffic by its internal functions: broadcast by 5.8.2.5, or IP multicast by 4.6.6 and 7.7.1 of 23.316
+* `sendsPimToSession`: the UPF sends PIM signalling towards the PDU session that supports the source address of the multicast traffic
+* `sendsPimToSomeSession`: the UPF sends PIM signalling towards a PDU session
+* `receivesAnyMulticast`: the member receives any multicast traffic associated with the DNN and S-NSSAI of the group
+* `meshesTheUpfs`: the N19 tunnels between the UPFs controlled by each SMF set of the group form a full mesh
+* `forwardsUnknownSource`: the UPF forwards the broadcast or multicast packet
+* `usesSecondN6`: the UPF uses a second N6 interface instance towards the data network
+* `endsSubscriptions`: the UPF ends the subscriptions for the UE of this N4 session
+* `notifiesOfEndedSubscription`: the UPF sends the consumer an event notification for a subscription of this UE, other than the termination notification and the remaining data
+* `joinsReports`: the UPF puts several reports of the same event to the same endpoint in one notification message
+* `givesIndicatorElsewhere`: the MAR has a Steering Mode Indicator
+* `leavesValueToIsmf`: the SMF says that the I-SMF is to determine the CN tunnel info of the PDR, or the value of the attribute of the FAR, itself
+* `choosesResourcesByContext`: the UPF determines its internal resources with parameters of the N4 session context, such as the S-NSSAI or the Network Instance
+* `sharesQosResources`: the UPF applies the bitrates of the QER to the traffic of all these PDRs together
+* `enforcesBitrates`: the UPF enforces the maximum and guaranteed bitrates of the QER, calculated over the Averaging window
+* `restartsInactivityTimer`: the UPF starts the timer of the Inactivity detection time again
+* `sendsFinalUsageReport`: the UPF sends a final Usage Report for the URR
+* `addsMetadata`: the UPF adds the Metadata to the traffic that it sends over the service function chain
+* `asksProxying`: the FAR has the Request for Proxying in UPF
+* `notifiesTheAf`: the UPF notifies the AF of what it detected, possibly through a local NEF
+* `givesTscTarget`: the TSC Management Information has the notification target address of the PCF for the PMIC and UMIC events
+* `reportsTscDirectly`: the UPF reports the TSC management information to the TSNAF or TSCTSF with Nupf_EventExposure_Notify
+* `placesIpups`: the SMF activates the IPUPS functionality in a UPF of the path beside other functions, or inserts a separate UPF for it
+* `deploysIpups`: the operator deploys UPFs with the IPUPS functionality at the border of its network
+* `setsL2tpUp`: the UPF sets up an L2TP tunnel towards an LNS for the PDU session and sends the traffic through it
+* `givesL2tpInformation`: the SMF gives the UPF L2TP information, from the configuration of the DNN or from the DN-AAA server
+* `givesPapChap`: the SMF gives the UPF PAP or CHAP authentication information for the L2TP session
+* `selectsUpfByL2tp`: the SMF selects a UPF by its support of L2TP
+* `takesAddressFromLns`: the UPF retrieves the UE IP address from the LNS
+* `asksLnsForDns`: the UPF asks the LNS for DNS addresses
+* `reportsDnsOfLns`: the UPF reports to the SMF the DNS addresses that it got from the LNS
+* `supportsOperatorFeatures`: the UPF supports features that the operator defines, or standard features in part
+* `tellsOperatorCapabilities`: the UPF tells the SMF in the N4 association setup or update, or the NRF at its registration or its update, that it supports these features
+* `selectsUpfByCapabilities`: the SMF considers these capabilities when it selects a UPF
+* `retrievesEdi`: the SMF retrieves the EAS Deployment Information to configure the candidate UPFs
+* `asksN6DelayOfCandidates`: the SMF asks the candidate UPFs over N4 association procedures to measure the N6 delay towards the endpoint and to report it
+* `triggersN6Delay`: the AF asks through AF influence that the N6 delay be considered
+* `triggersN6DelayByItself`: the SMF triggers the N6 delay measurement by its local configuration
+* `reselectsByN6Delay`: the SMF selects the PSA UPF again, or triggers a new EAS discovery, considering the N6 delay measured
+* `givesN6DelayByEdi`: the AF gives the information for the N6 delay measurement through the EAS Deployment Information Management
 From: 23.501 5.8 -/
 inductive PlaneDeed where
   | answersResolutionItself
   | steersByDetection
   | allocatesAnotherAddress
-  | requestsTheRuleType
-  | requestsTheMatchAllType
-  | requestsIpv4v6
-  | requestsIpv4
-  | requestsIpv6
   | listsRefusedTypes
   | requestsARefusedType
   | requestsTheOtherVersion
@@ -283,7 +333,6 @@ inductive PlaneDeed where
   | provisionsStaticThroughNef
   | releasesForReestablishment
   | givesTheIpIndex
-  | appliesThePcfIndex
   | choosesAllocationByIndex
   | allocatesFromAnchorPool
   | takesAddressFromUpf
@@ -296,12 +345,9 @@ inductive PlaneDeed where
   | givesDnsServerInformation
   | translatesAddresses
   | solicitsAdvertisement
-  | putsThePrefixInAdvertisements
   | givesAnInterfaceIdentifier
-  | usesTheGivenIdentifier
   | baseIdentifierOnUeIds
   | changesTheIdentifier
-  | recordsSupiAndPrefix
   | checksReachability
   | answersNeighborSolicitation
   | assignsAShorterPrefix
@@ -326,12 +372,8 @@ inductive PlaneDeed where
   | asksMacReports
   | setsEthernetSessionInformation
   | givesMacForwardingRules
-  | switchesN3WithMarkers
-  | switchesN9WithMarkers
   | sendsEndMarkersAfterLastPdu
   | relaysEndMarkers
-  | switchesN3Path
-  | switchesN9Path
   | replacesTunnelAfterLastPdu
   | tunnelsPerSession
   | releasesTheN3Upf
@@ -368,25 +410,15 @@ inductive PlaneDeed where
   | combinesForMonitoring
   | combinesForCharging
   | collectsAndReportsUsage
-  | givesTransportMarking
   | weighsPduSetImportance
-  | marksByImportanceList
   | asksToCopyMarking
-  | givesSessionAmbr
-  | givesGfbrAndMfbr
   | givesAveragingWindow
   | activatesL4sMarking
   | sendsL4sIndicator
-  | givesApplicationId
-  | givesSteeringPolicyIds
-  | givesSdfFilters
   | activatesHandlingPolicies
   | decidesWhatToGive
   | keepsPccToPdrMapping
-  | givesFilterAndParameters
-  | givesAppIdAndParameters
   | enforcesRedirection
-  | givesRedirectDestination
   | forwardsTrafficToSmf
   | givesPfdsToSmf
   | usesPfdAnalytics
@@ -394,21 +426,11 @@ inductive PlaneDeed where
   | givesPfdsToUpf
   | givesUpdatedPfds
   | overwritesStoredPfds
-  | givesNefOrPreconfiguredPfds
   | retrievesPfds
-  | fillsHeaderValue
-  | addsItselfAsEndpoint
   | notifiesHeaderEvents
   | mixesForwardingMethods
   | connectsAcrossSmfSets
-  | marksInternalRulesWithGroup
   | setsEthernetInfoOnInternalPdr
-  | givesMemberUplinkRules
-  | givesMemberDownlinkRules
-  | givesN19IngressRules
-  | givesN19EgressRules
-  | givesN6IngressRules
-  | givesN6EgressRules
   | updatesGroupRulesForMovedUe
   | givesUnknownDestinationRules
   | sendsUnknownToN6
@@ -418,12 +440,6 @@ inductive PlaneDeed where
   | returnsBroadcastToSource
   | processesACopy
   | tagsBroadcastWithIngress
-  | givesBroadcastRules
-  | givesMemberBroadcastRules
-  | givesN19BroadcastIngressRules
-  | givesN19BroadcastEgressRules
-  | givesN6BroadcastIngressRules
-  | givesN6BroadcastEgressRules
   | installsMulticastRules
   | installsIgmpDetection
   | adjustsMulticastPdrs
@@ -471,8 +487,6 @@ inductive PlaneDeed where
   | pairsEndMarkersWithNewTunnel
   | proxiesAddressResolution
   | enrichesDownlink
-  | givesForwardOnlyAttributes
-  | givesForwardOrDuplicateAttributes
   | givesBufferingActionRule
   | appliesPolicyBeforeHeader
   | givesSecondImportanceList
@@ -497,9 +511,105 @@ inductive PlaneDeed where
   | namesPdrInUsageReport
   | namesUrrInUsageReport
   | givesStartEndTimes
+  | givesUsableIpv4
+  | startsDhcpv4
+  | choosesDhcpByDnnConfiguration
+  | asksAnchorToForwardDhcp
+  | asksN6UpfToForwardDhcp
+  | playsADhcpPart
+  | retrievesStaticFromUdm
+  | retrievesStaticFromServer
+  | allocatesFromForeignPool
+  | learnsUpfSupport
+  | releasesTheAddress
+  | choosesSourceByRoutingRules
+  | prefersPreconfiguredRule
+  | generatesRulesFromSdfTemplates
+  | generatesRoutingRules
+  | sendsRoutingRules
+  | sendsRulesThroughTheUpf
+  | sendsTheAdvertisement
+  | choosesOtherIdentifier
+  | sendsIpv6MessagesOverUpf
+  | sendsIpv6MessagesOverAmf
+  | takesDefaultFromTheShorter
+  | solicitsMorePrefixes
+  | servesPrefixDelegation
+  | detectsUnstructuredFlows
+  | keepsOldMacAssociation
+  | buildsEndMarkers
+  | forwardsMarkersToTheOldPath
+  | acknowledgesPathSwitch
+  | releasesTunnelsAtIdle
+  | passesToTheBufferingUpf
+  | buffersDownlink
+  | establishesForwardingTunnel
+  | transfersBufferedPackets
+  | supportsBuffering
+  | choosesSmfBuffering
+  | decidesWhoCountsTheBuffer
+  | reportsLaterArrival
+  | reportsLaterDiscard
+  | tellsTheNewBufferingState
+  | forwardsBufferedToTheRan
+  | usesOneUrrForBoth
+  | hasTheAppId
+  | hasTheSteeringIds
+  | hasTheSteeringPolicy
+  | cachesPfdsWithTimer
+  | reportsExecutedActions
+  | followsTheSuggestion
+  | reportsRepeatedAction
+  | turnsReportingOn
+  | coordinatesForwarding
+  | avoidsForwardingLoops
+  | reactsToTopology
+  | keepsUeAddress
+  | configuresTargetAnchor
+  | addsNewPdrBeforeDeletion
+  | instructsUpfReplication
+  | sendsPimToSession
+  | sendsPimToSomeSession
+  | receivesAnyMulticast
+  | meshesTheUpfs
+  | forwardsUnknownSource
+  | usesSecondN6
+  | endsSubscriptions
+  | notifiesOfEndedSubscription
+  | joinsReports
+  | givesIndicatorElsewhere
+  | leavesValueToIsmf
+  | choosesResourcesByContext
+  | sharesQosResources
+  | enforcesBitrates
+  | restartsInactivityTimer
+  | sendsFinalUsageReport
+  | addsMetadata
+  | asksProxying
+  | notifiesTheAf
+  | givesTscTarget
+  | reportsTscDirectly
+  | placesIpups
+  | deploysIpups
+  | setsL2tpUp
+  | givesL2tpInformation
+  | givesPapChap
+  | selectsUpfByL2tp
+  | takesAddressFromLns
+  | asksLnsForDns
+  | reportsDnsOfLns
+  | supportsOperatorFeatures
+  | tellsOperatorCapabilities
+  | selectsUpfByCapabilities
+  | retrievesEdi
+  | asksN6DelayOfCandidates
+  | triggersN6Delay
+  | triggersN6DelayByItself
+  | reselectsByN6Delay
+  | givesN6DelayByEdi
 deriving DecidableEq
 
-def PlaneDeed.all : List PlaneDeed := [.answersResolutionItself, .steersByDetection, .allocatesAnotherAddress, .requestsTheRuleType, .requestsTheMatchAllType, .requestsIpv4v6, .requestsIpv4, .requestsIpv6, .listsRefusedTypes, .requestsARefusedType, .requestsTheOtherVersion, .managesAddressesByTheType, .allocatesAnIpv4Address, .allocatesAnIpv6Prefix, .handlesAddressMessages, .allocatesPrefixByAutoconfiguration, .configuresByStatelessDhcpv6, .delegatesByDhcpv6, .asksIpv4InEstablishment, .asksIpv4ByDhcpv4, .givesTheNullIpv4, .acceptsTheGivenIpv4, .tellsThePcfTheIpv4, .tellsThePcfTheIpv4Release, .servesDhcpToTheUe, .actsAsDhcpClient, .allocatesStaticAddress, .provisionsStaticThroughNef, .releasesForReestablishment, .givesTheIpIndex, .appliesThePcfIndex, .choosesAllocationByIndex, .allocatesFromAnchorPool, .takesAddressFromUpf, .takesAddressFromDn, .asksTheUpfOverN4, .sendsAddressRequestsToDn, .givesAPoolId, .selectsUpfByAllocation, .allocatesItselfInstead, .givesDnsServerInformation, .translatesAddresses, .solicitsAdvertisement, .putsThePrefixInAdvertisements, .givesAnInterfaceIdentifier, .usesTheGivenIdentifier, .baseIdentifierOnUeIds, .changesTheIdentifier, .recordsSupiAndPrefix, .checksReachability, .answersNeighborSolicitation, .assignsAShorterPrefix, .takesDelegationSpace, .keepsSpaceAggregatable, .excludesTheSessionPrefix, .asksPrefixExclusion, .followsRfc6603, .asksRapidCommit, .asksTunnelAllocation, .asksTunnelRelease, .managesTunnelSpace, .treatsByThePdr, .asksMacForwarding, .floodsToSessionsOfInstance, .floodsToN6AndOtherSessions, .floodsUnknownDestination, .repeatsOnTheIncomingPort, .crossesVlans, .dropsTheFrame, .followsTheResolutionRequest, .asksMacReports, .setsEthernetSessionInformation, .givesMacForwardingRules, .switchesN3WithMarkers, .switchesN9WithMarkers, .sendsEndMarkersAfterLastPdu, .relaysEndMarkers, .switchesN3Path, .switchesN9Path, .replacesTunnelAfterLastPdu, .tunnelsPerSession, .releasesTheN3Upf, .keepsTheIntermediateUpf, .removesInterUpfTunnel, .reallocatesInterUpfTunnel, .asksToBuffer, .asksArrivalReport, .asksDataSize, .reportsFirstArrival, .checksFirstForTheFlow, .appliesDownlinkNotification, .reportsFirstDiscard, .stopsBuffering, .controlsUplinkBuffering, .flushesUplinkFirst, .asksDownlinkToSmf, .sendsBufferedToUpf, .supportsChfAndPcf, .asksUpfBeyondUsage, .givesUrrs, .asksMonitoringReports, .makesUrrPerMonitoringKey, .asksChargingReports, .makesUrrPerChargingKey, .linksSeveralUrrs, .givesReportingTriggers, .supportsBothTriggerLevels, .givesVolumeTimeOrEvent, .basesThresholds, .asksReportWithDefaultThreshold, .supportsTrigger, .keepsAggregationLevels, .combinesForMonitoring, .combinesForCharging, .collectsAndReportsUsage, .givesTransportMarking, .weighsPduSetImportance, .marksByImportanceList, .asksToCopyMarking, .givesSessionAmbr, .givesGfbrAndMfbr, .givesAveragingWindow, .activatesL4sMarking, .sendsL4sIndicator, .givesApplicationId, .givesSteeringPolicyIds, .givesSdfFilters, .activatesHandlingPolicies, .decidesWhatToGive, .keepsPccToPdrMapping, .givesFilterAndParameters, .givesAppIdAndParameters, .enforcesRedirection, .givesRedirectDestination, .forwardsTrafficToSmf, .givesPfdsToSmf, .usesPfdAnalytics, .changesPfdsByAnalytics, .givesPfdsToUpf, .givesUpdatedPfds, .overwritesStoredPfds, .givesNefOrPreconfiguredPfds, .retrievesPfds, .fillsHeaderValue, .addsItselfAsEndpoint, .notifiesHeaderEvents, .mixesForwardingMethods, .connectsAcrossSmfSets, .marksInternalRulesWithGroup, .setsEthernetInfoOnInternalPdr, .givesMemberUplinkRules, .givesMemberDownlinkRules, .givesN19IngressRules, .givesN19EgressRules, .givesN6IngressRules, .givesN6EgressRules, .updatesGroupRulesForMovedUe, .givesUnknownDestinationRules, .sendsUnknownToN6, .dropsUnknown, .spreadsBroadcastToLocalMembers, .spreadsBroadcastFromUe, .returnsBroadcastToSource, .processesACopy, .tagsBroadcastWithIngress, .givesBroadcastRules, .givesMemberBroadcastRules, .givesN19BroadcastIngressRules, .givesN19BroadcastEgressRules, .givesN6BroadcastIngressRules, .givesN6BroadcastEgressRules, .installsMulticastRules, .installsIgmpDetection, .adjustsMulticastPdrs, .exposesEvents, .registersExposure, .subscribesDirectly, .subscribesThroughSmf, .notifiesTermination, .sendsRemainingData, .reportsBeforeWindowEnds, .givesReportingSuggestion, .exposesPrivateAddress, .givesPrivateAddress, .givesPublicAddress, .configuresQosMonitoring, .reportsMeasurementFailure, .reportsEachPeriod, .reportsReachedThreshold, .sendsSubsequentReport, .reportsToTarget, .reportsToSmf, .forwardsDefaultFlowIndication, .usesQosMonitoringReports, .usesExposureNotify, .activatesTrace, .deactivatesTrace, .startsSecondTrace, .addsAccessTunnel, .asksAccessAvailability, .exchangesContainers, .givesFarAndMar, .asksUpfForAddress, .givesPrefixLength, .givesProtocolDescription, .matchesByProtocolDescription, .givesExpeditedIndication, .matchesFqdnOnCiphered, .storesExtensionHeaders, .addsStoredExtensionHeaders, .storesIncomingMarking, .givesEpcOnlyQerFields, .insertsPpiUplink, .stopsTimeMeasurement, .addsTimestamps, .pairsEndMarkersWithNewTunnel, .proxiesAddressResolution, .enrichesDownlink, .givesForwardOnlyAttributes, .givesForwardOrDuplicateAttributes, .givesBufferingActionRule, .appliesPolicyBeforeHeader, .givesSecondImportanceList, .sendsImportanceListToIsmf, .givesHeaderValue, .givesTransportMode, .givesThresholds, .givesRttAndLoss, .givesIndicatorAndThresholds, .pairsLowLayerWithRedundant, .weightsSumToHundred, .reportsSessionEvent, .givesTargetInSrr, .givesDlPeriodicity, .forwardsN9Packet, .supportsTunnelHandling, .supportsSmfForwarding, .supportsDnRequestContainer, .supportsLocalSteering, .supportsVnGroupForwarding, .supportsEasdfForwarding, .namesPdrInUsageReport, .namesUrrInUsageReport, .givesStartEndTimes]
+def PlaneDeed.all : List PlaneDeed := [.answersResolutionItself, .steersByDetection, .allocatesAnotherAddress, .listsRefusedTypes, .requestsARefusedType, .requestsTheOtherVersion, .managesAddressesByTheType, .allocatesAnIpv4Address, .allocatesAnIpv6Prefix, .handlesAddressMessages, .allocatesPrefixByAutoconfiguration, .configuresByStatelessDhcpv6, .delegatesByDhcpv6, .asksIpv4InEstablishment, .asksIpv4ByDhcpv4, .givesTheNullIpv4, .acceptsTheGivenIpv4, .tellsThePcfTheIpv4, .tellsThePcfTheIpv4Release, .servesDhcpToTheUe, .actsAsDhcpClient, .allocatesStaticAddress, .provisionsStaticThroughNef, .releasesForReestablishment, .givesTheIpIndex, .choosesAllocationByIndex, .allocatesFromAnchorPool, .takesAddressFromUpf, .takesAddressFromDn, .asksTheUpfOverN4, .sendsAddressRequestsToDn, .givesAPoolId, .selectsUpfByAllocation, .allocatesItselfInstead, .givesDnsServerInformation, .translatesAddresses, .solicitsAdvertisement, .givesAnInterfaceIdentifier, .baseIdentifierOnUeIds, .changesTheIdentifier, .checksReachability, .answersNeighborSolicitation, .assignsAShorterPrefix, .takesDelegationSpace, .keepsSpaceAggregatable, .excludesTheSessionPrefix, .asksPrefixExclusion, .followsRfc6603, .asksRapidCommit, .asksTunnelAllocation, .asksTunnelRelease, .managesTunnelSpace, .treatsByThePdr, .asksMacForwarding, .floodsToSessionsOfInstance, .floodsToN6AndOtherSessions, .floodsUnknownDestination, .repeatsOnTheIncomingPort, .crossesVlans, .dropsTheFrame, .followsTheResolutionRequest, .asksMacReports, .setsEthernetSessionInformation, .givesMacForwardingRules, .sendsEndMarkersAfterLastPdu, .relaysEndMarkers, .replacesTunnelAfterLastPdu, .tunnelsPerSession, .releasesTheN3Upf, .keepsTheIntermediateUpf, .removesInterUpfTunnel, .reallocatesInterUpfTunnel, .asksToBuffer, .asksArrivalReport, .asksDataSize, .reportsFirstArrival, .checksFirstForTheFlow, .appliesDownlinkNotification, .reportsFirstDiscard, .stopsBuffering, .controlsUplinkBuffering, .flushesUplinkFirst, .asksDownlinkToSmf, .sendsBufferedToUpf, .supportsChfAndPcf, .asksUpfBeyondUsage, .givesUrrs, .asksMonitoringReports, .makesUrrPerMonitoringKey, .asksChargingReports, .makesUrrPerChargingKey, .linksSeveralUrrs, .givesReportingTriggers, .supportsBothTriggerLevels, .givesVolumeTimeOrEvent, .basesThresholds, .asksReportWithDefaultThreshold, .supportsTrigger, .keepsAggregationLevels, .combinesForMonitoring, .combinesForCharging, .collectsAndReportsUsage, .weighsPduSetImportance, .asksToCopyMarking, .givesAveragingWindow, .activatesL4sMarking, .sendsL4sIndicator, .activatesHandlingPolicies, .decidesWhatToGive, .keepsPccToPdrMapping, .enforcesRedirection, .forwardsTrafficToSmf, .givesPfdsToSmf, .usesPfdAnalytics, .changesPfdsByAnalytics, .givesPfdsToUpf, .givesUpdatedPfds, .overwritesStoredPfds, .retrievesPfds, .notifiesHeaderEvents, .mixesForwardingMethods, .connectsAcrossSmfSets, .setsEthernetInfoOnInternalPdr, .updatesGroupRulesForMovedUe, .givesUnknownDestinationRules, .sendsUnknownToN6, .dropsUnknown, .spreadsBroadcastToLocalMembers, .spreadsBroadcastFromUe, .returnsBroadcastToSource, .processesACopy, .tagsBroadcastWithIngress, .installsMulticastRules, .installsIgmpDetection, .adjustsMulticastPdrs, .exposesEvents, .registersExposure, .subscribesDirectly, .subscribesThroughSmf, .notifiesTermination, .sendsRemainingData, .reportsBeforeWindowEnds, .givesReportingSuggestion, .exposesPrivateAddress, .givesPrivateAddress, .givesPublicAddress, .configuresQosMonitoring, .reportsMeasurementFailure, .reportsEachPeriod, .reportsReachedThreshold, .sendsSubsequentReport, .reportsToTarget, .reportsToSmf, .forwardsDefaultFlowIndication, .usesQosMonitoringReports, .usesExposureNotify, .activatesTrace, .deactivatesTrace, .startsSecondTrace, .addsAccessTunnel, .asksAccessAvailability, .exchangesContainers, .givesFarAndMar, .asksUpfForAddress, .givesPrefixLength, .givesProtocolDescription, .matchesByProtocolDescription, .givesExpeditedIndication, .matchesFqdnOnCiphered, .storesExtensionHeaders, .addsStoredExtensionHeaders, .storesIncomingMarking, .givesEpcOnlyQerFields, .insertsPpiUplink, .stopsTimeMeasurement, .addsTimestamps, .pairsEndMarkersWithNewTunnel, .proxiesAddressResolution, .enrichesDownlink, .givesBufferingActionRule, .appliesPolicyBeforeHeader, .givesSecondImportanceList, .sendsImportanceListToIsmf, .givesHeaderValue, .givesTransportMode, .givesThresholds, .givesRttAndLoss, .givesIndicatorAndThresholds, .pairsLowLayerWithRedundant, .weightsSumToHundred, .reportsSessionEvent, .givesTargetInSrr, .givesDlPeriodicity, .forwardsN9Packet, .supportsTunnelHandling, .supportsSmfForwarding, .supportsDnRequestContainer, .supportsLocalSteering, .supportsVnGroupForwarding, .supportsEasdfForwarding, .namesPdrInUsageReport, .namesUrrInUsageReport, .givesStartEndTimes, .givesUsableIpv4, .startsDhcpv4, .choosesDhcpByDnnConfiguration, .asksAnchorToForwardDhcp, .asksN6UpfToForwardDhcp, .playsADhcpPart, .retrievesStaticFromUdm, .retrievesStaticFromServer, .allocatesFromForeignPool, .learnsUpfSupport, .releasesTheAddress, .choosesSourceByRoutingRules, .prefersPreconfiguredRule, .generatesRulesFromSdfTemplates, .generatesRoutingRules, .sendsRoutingRules, .sendsRulesThroughTheUpf, .sendsTheAdvertisement, .choosesOtherIdentifier, .sendsIpv6MessagesOverUpf, .sendsIpv6MessagesOverAmf, .takesDefaultFromTheShorter, .solicitsMorePrefixes, .servesPrefixDelegation, .detectsUnstructuredFlows, .keepsOldMacAssociation, .buildsEndMarkers, .forwardsMarkersToTheOldPath, .acknowledgesPathSwitch, .releasesTunnelsAtIdle, .passesToTheBufferingUpf, .buffersDownlink, .establishesForwardingTunnel, .transfersBufferedPackets, .supportsBuffering, .choosesSmfBuffering, .decidesWhoCountsTheBuffer, .reportsLaterArrival, .reportsLaterDiscard, .tellsTheNewBufferingState, .forwardsBufferedToTheRan, .usesOneUrrForBoth, .hasTheAppId, .hasTheSteeringIds, .hasTheSteeringPolicy, .cachesPfdsWithTimer, .reportsExecutedActions, .followsTheSuggestion, .reportsRepeatedAction, .turnsReportingOn, .coordinatesForwarding, .avoidsForwardingLoops, .reactsToTopology, .keepsUeAddress, .configuresTargetAnchor, .addsNewPdrBeforeDeletion, .instructsUpfReplication, .sendsPimToSession, .sendsPimToSomeSession, .receivesAnyMulticast, .meshesTheUpfs, .forwardsUnknownSource, .usesSecondN6, .endsSubscriptions, .notifiesOfEndedSubscription, .joinsReports, .givesIndicatorElsewhere, .leavesValueToIsmf, .choosesResourcesByContext, .sharesQosResources, .enforcesBitrates, .restartsInactivityTimer, .sendsFinalUsageReport, .addsMetadata, .asksProxying, .notifiesTheAf, .givesTscTarget, .reportsTscDirectly, .placesIpups, .deploysIpups, .setsL2tpUp, .givesL2tpInformation, .givesPapChap, .selectsUpfByL2tp, .takesAddressFromLns, .asksLnsForDns, .reportsDnsOfLns, .supportsOperatorFeatures, .tellsOperatorCapabilities, .selectsUpfByCapabilities, .retrievesEdi, .asksN6DelayOfCandidates, .triggersN6Delay, .triggersN6DelayByItself, .reselectsByN6Delay, .givesN6DelayByEdi]
 instance : Packs PlaneDeed := packsInTwo PlaneDeed.all .answersResolutionItself
 
 /-- What holds when a node acts, in the user plane management (23.501 5.8).
@@ -560,7 +670,6 @@ instance : Packs PlaneDeed := packsInTwo PlaneDeed.all .answersResolutionItself
 * `noDnsInformationConfigured`: the UPF has no DNS server information for the network instance in its local configuration
 * `statelessAutoconfiguration`: IPv6 stateless address autoconfiguration allocates the IPv6 address
 * `afterEstablishment`: the PDU session is established
-* `sendsAdvertisement`: a Router Advertisement is sent to the UE
 * `firstPrefixOfSession`: the prefix is the one allocated at the establishment of the PDU session
 * `prefixForNewAnchor`: a new IPv6 prefix is allocated for a new PDU session anchor of a multi-homed PDU session
 * `identifierGiven`: the SMF gave an interface identifier
@@ -689,6 +798,7 @@ instance : Packs PlaneDeed := packsInTwo PlaneDeed.all .answersResolutionItself
 * `memberOrDeviceViaN6`: a member or a device is reached through N6
 * `psaChangedSameAddress`: the PSA UPF of a UE was reallocated and its address stayed
 * `unknownDestinationRuleGiven`: the SMF gives the rules for unknown destinations
+* `n6ForwardingApplied`: N6-based forwarding is applied
 * `n6ForwardingNotApplied`: local configuration of the SMF says that N6-based forwarding is not applied
 * `replicationByPdrs`: the SMF replicates broadcast or multicast traffic with PDRs and FARs (5.8.2.13.3.2)
 * `broadcastFromN19OrN6`: a broadcast packet of the group comes from N19 or N6
@@ -754,8 +864,6 @@ instance : Packs PlaneDeed := packsInTwo PlaneDeed.all .answersResolutionItself
 * `delayMonitoringEnabled`: QoS monitoring of packet delay is enabled for the traffic of the PDR
 * `endMarkersAskedInFar`: the FAR asks to send end markers
 * `proxyingRequested`: the FAR has the Request for Proxying in UPF
-* `actionNotForward`: the action of the FAR is not forwarding
-* `actionNeitherForwardNorDuplicate`: the action of the FAR is neither forwarding nor duplicating
 * `actionBuffer`: the action of the FAR is buffering
 * `policyAndOuterHeader`: the FAR has a Forwarding policy and an Outer header creation
 * `importanceListInFar`: the FAR has a list of marking values by PDU Set Importance
@@ -770,10 +878,131 @@ instance : Packs PlaneDeed := packsInTwo PlaneDeed.all .answersResolutionItself
 * `srrQosMonitoring`: the Session Reporting Rule asks for QoS monitoring per QoS flow
 * `srrAccessAvailability`: the Session Reporting Rule asks for the changes of availability of an access of an MA PDU session
 * `srrN6Measurement`: the Session Reporting Rule asks for N6 traffic parameter measurements of a QoS flow
+* `periodicityFromPcf`: the SMF received the DL Periodicity from the PCF
 * `packetOfNoActiveSession`: the packet belongs to no active PDU session
 * `packetMalformed`: the packet is malformed
 * `startStopTrigger`: the reporting trigger of the Usage Report is the start or stop of traffic detection
 * `otherUsageTrigger`: the reporting trigger of the Usage Report is another one than the start or stop of traffic detection
+* `noAllocationRequest`: the UE sent no request about the way to allocate its IP address
+* `noUsableIpv4`: the UE got no IPv4 address in the PDU session establishment
+* `staticNotInSubscription`: the subscription in the UDM holds no static address or prefix
+* `staticInServer`: the DHCP or DN-AAA server has a static address or prefix configured for the subscriber, the DNN and the S-NSSAI
+* `poolOfAnother`: the address belongs to an IP address pool that another entity controls, of the SMF, the UPF and an external server
+* `l2tpWanted`: L2TP is to be used for the PDU session
+* `asksBothVersions`: the UE asked for the type IPv4v6
+* `asksOneVersion`: the UE asked for the type IPv4 or IPv6
+* `dnnSupportsIt`: the DNN supports the IP version asked for
+* `homeRoutedSession`: the PDU session is home routed
+* `multiHomedSession`: the UE has an IPv6 multi-homed PDU session
+* `bothRulesApply`: a routing rule received and a pre-configured one apply to the same traffic
+* `makingRoutingRules`: the SMF generates routing rules for a source IPv6 prefix
+* `sendingRoutingRules`: the SMF sends the UE routing rules
+* `ipv6MessageExchanged`: a Router Solicitation, Router Advertisement, Neighbor Solicitation or Neighbor Advertisement is exchanged between the SMF and the UE
+* `controlPlaneCiot`: the Control Plane CIoT 5GS Optimisation is enabled for the PDU session
+* `advertisementReceived`: the UE received a Router Advertisement
+* `shorterPrefixAssigned`: a network prefix shorter than /64 is assigned to the PDU session
+* `autoconfigurationNotDone`: the UE has not completed the stateless autoconfiguration
+* `solicitReceived`: the SMF received a DHCPv6 Solicit for more prefixes
+* `delegating`: the SMF delegates prefixes to the UE
+* `unstructuredSession`: the PDU session is of the Unstructured type
+* `macUnseenForTheTime`: the MAC address was not seen as a source address in uplink traffic there for the pre-defined time
+* `macSeenElsewhere`: the MAC address was seen under another PDU session or interface
+* `frameFromN6`: a downlink frame comes on an N6 network instance
+* `frameFromSession`: an uplink frame comes on a PDU session
+* `knownUnicastDestination`: a unicast frame comes whose destination MAC address was learnt
+* `pathSwitchDone`: the UPF answered that the path is switched
+* `markersOfTheSmf`: end marker packets built by the SMF come to the UPF
+* `ueEntersIdle`: the UE enters CM-IDLE
+* `severalUpfs`: several UPFs serve the PDU session
+* `mtTrafficAtAnchor`: mobile terminated traffic arrives at the PSA UPF
+* `otherUpfBuffers`: another UPF of the PDU session buffers the downlink packets
+* `n3UpfReleased`: the UPF that terminated N3 was released
+* `n3UpfKept`: the UPF that terminates N3 was not released
+* `connectedToTheReleased`: this UPF, a branching point, uplink classifier or anchor, was the one connected to the released UPF
+* `terminatesN3`: this UPF terminates N3
+* `activatedByDownlinkData`: the UP connection is activated because downlink data arrived
+* `newN3Upf`: a new UPF is allocated to terminate N3
+* `holdsBufferedPackets`: this UPF has buffered packets
+* `smfWithoutBuffering`: the SMF does not support buffering
+* `smfWithBuffering`: the SMF supports buffering
+* `arrivalAlreadyReported`: the arrival of the first downlink packet of this QoS flow or service data flow was reported since the buffering was last activated
+* `discardAlreadyReported`: the first discarded packet of this service data flow in the configured period was already reported
+* `bufferingReactivated`: the SMF ended the buffering at the UPF and then activated it again
+* `upfWasBuffering`: the UPF was buffering for the PDU session
+* `smfBufferedArrives`: downlink packets that the SMF had buffered come to the UPF
+* `sameMeasurementFits`: the same PDRs, measurement method, trigger and threshold apply for usage monitoring and for charging
+* `steeringPolicyUsed`: traffic steering policies are used
+* `pfdsRetrieved`: PFDs were retrieved from the NEF (PFDF)
+* `noPfdsCached`: the SMF has no PFDs cached for the application identifier
+* `nefPfdsExist`: there are PFDs retrieved from the NEF (PFDF) for the application identifier
+* `nefPfdsRemoved`: all the PFDs retrieved from the NEF (PFDF) for the application identifier are removed
+* `importanceWeighed`: the SMF took the PDU Set Importance into account for the marking values
+* `headerControlInRule`: a PCC rule has Header Handling Control information
+* `actionExecuted`: the UPF executed a header handling action for which reporting is requested
+* `suggestionReceived`: the header handling reporting has Reporting suggestion information
+* `oneTimeReport`: One-time-report was indicated for the action
+* `occurrenceReported`: the first occurrence of the action for the packet flow was reported
+* `oneSmfServes`: a single SMF serves the DNN and S-NSSAI of the group
+* `severalPsas`: PDU sessions of the group are on different PSA UPFs
+* `groupOverN19`: the group is on several PSAs linked by N19
+* `macsGivenInPdrs`: the SMF gives in downlink PDRs the MAC addresses reported by the UPF
+* `topologyChanges`: the topology of the Ethernet network changes
+* `psaChanged`: the PSA UPF of a UE of the group changes
+* `noN6Forwarding`: N6-based forwarding is not used
+* `oldPdrStillThere`: the PDR that detects the traffic towards the UE by its old path is still in the group-level N4 session of this UPF
+* `ipMulticastManaged`: the SMF had the UPF manage the IP multicast traffic
+* `multicastArrives`: IP multicast traffic comes from a PDU session or the N6 interface
+* `sourceSpecific`: the IGMP or MLD signalling is for Source Specific Multicast
+* `notSourceSpecific`: the IGMP or MLD signalling is not for Source Specific Multicast
+* `n19Used`: N19 is used
+* `sourceUnknown`: the SMF and the UPF do not know the source address of the broadcast or multicast packet
+* `internalInterfaceRules`: a rule of a 5G VN group is about the internal interface of the UPF
+* `userDataUsage`: the subscription is to User Data Usage events, measures or trends
+* `otherEvent`: the subscription is to an event that is not a User Data Usage event
+* `concatenationAllowed`: the Reporting suggestion information allows the joining of reports
+* `concatenationNotAllowed`: no Reporting suggestion information allows the joining of reports
+* `severalReports`: several reports of the same event are due to the same notification endpoint
+* `subscribedThroughSmf`: the SMF received a subscription of a consumer to the QoS monitoring event of the UPF
+* `terminationSent`: the UPF sends a notification with a subscription termination indication
+* `farForwards`: the action of the FAR is to forward
+* `farDuplicates`: the action of the FAR is to duplicate
+* `notLoadBalancing`: the Steering Mode is not Load Balancing
+* `activatingTrace`: the SMF activates a trace session
+* `n4SessionSetUp`: an N4 session is set up
+* `ruleOverN16a`: the SMF sends the rule to an I-SMF over N16a, in the architecture of 5.34
+* `notOverN16a`: the rule goes to a UPF over N4
+* `severalPdrsOneQer`: several PDRs refer to the same QER
+* `qerHasQfi`: the QER of the packet has a QFI
+* `qerHasPpi`: the QER of the packet has a Paging Policy Indicator
+* `qerHasBitrates`: the QER has a maximum or guaranteed bitrate
+* `unmarkedPdu`: the PDU does not belong to a PDU Set
+* `packetSent`: a packet has been transmitted
+* `inactivityTimeGiven`: the URR has an Inactivity detection time
+* `urrRemoved`: the URR is removed
+* `urrNoLongerNamed`: no PDR of the N4 session refers to the URR any more
+* `metadataInFar`: the FAR has Metadata
+* `notEthernet`: the PDU session is not of the Ethernet type
+* `actionWithoutReference`: a header handling action is requested without a Header Handling Control Reference
+* `pmicPresent`: the TSC Management Information has a Port Management Information Container
+* `upfRedirectsTsc`: the UPF supports the direct reporting of TSC management events through Nupf
+* `upfCannotRedirectTsc`: the UPF does not support the direct reporting of TSC management events through Nupf
+* `tscTargetGiven`: the SMF gave the notification target address for the PMIC and UMIC events
+* `noTscTarget`: the SMF gave no notification target address for the PMIC and UMIC events
+* `srrEventDetected`: the UPF detected an event of a Session Reporting Rule
+* `interPlmnSession`: the user plane of the PDU session crosses the border to another PLMN
+* `l2tpAsked`: the SMF asked for L2TP in the N4 session establishment
+* `l2tpNotAsked`: the SMF did not ask for L2TP
+* `papChapFromUe`: the UE gave PAP or CHAP information in its PDU session establishment request
+* `noPapChapFromUe`: the UE gave no PAP or CHAP information
+* `addressAskedOfUpf`: the SMF asked the UPF to allocate the UE IP address
+* `dnsAskedOfUpf`: the SMF asked the UPF for DNS addresses
+* `dnsOfLnsReceived`: the UPF got DNS addresses from the LNS after the SMF asked for them
+* `hasOperatorFeatures`: the UPF supports features that the operator defines, or standard features in part
+* `capabilitiesKnown`: the SMF knows the operator configurable capabilities of UPFs
+* `n6DelayWanted`: the N6 delay is to be measured
+* `assistanceProvided`: the SMF has the N6 delay measurement assistance information of the EAS Deployment Information
+* `n6DelayReported`: the SMF has N6 delay measurement results
+* `givesDelayInformation`: the AF provides the information to support the N6 delay measurement
 From: 23.501 5.8 -/
 inductive PlaneCase where
   | proxyAskedForEthernetDnn
@@ -833,7 +1062,6 @@ inductive PlaneCase where
   | noDnsInformationConfigured
   | statelessAutoconfiguration
   | afterEstablishment
-  | sendsAdvertisement
   | firstPrefixOfSession
   | prefixForNewAnchor
   | identifierGiven
@@ -962,6 +1190,7 @@ inductive PlaneCase where
   | memberOrDeviceViaN6
   | psaChangedSameAddress
   | unknownDestinationRuleGiven
+  | n6ForwardingApplied
   | n6ForwardingNotApplied
   | replicationByPdrs
   | broadcastFromN19OrN6
@@ -1027,8 +1256,6 @@ inductive PlaneCase where
   | delayMonitoringEnabled
   | endMarkersAskedInFar
   | proxyingRequested
-  | actionNotForward
-  | actionNeitherForwardNorDuplicate
   | actionBuffer
   | policyAndOuterHeader
   | importanceListInFar
@@ -1043,14 +1270,662 @@ inductive PlaneCase where
   | srrQosMonitoring
   | srrAccessAvailability
   | srrN6Measurement
+  | periodicityFromPcf
   | packetOfNoActiveSession
   | packetMalformed
   | startStopTrigger
   | otherUsageTrigger
+  | noAllocationRequest
+  | noUsableIpv4
+  | staticNotInSubscription
+  | staticInServer
+  | poolOfAnother
+  | l2tpWanted
+  | asksBothVersions
+  | asksOneVersion
+  | dnnSupportsIt
+  | homeRoutedSession
+  | multiHomedSession
+  | bothRulesApply
+  | makingRoutingRules
+  | sendingRoutingRules
+  | ipv6MessageExchanged
+  | controlPlaneCiot
+  | advertisementReceived
+  | shorterPrefixAssigned
+  | autoconfigurationNotDone
+  | solicitReceived
+  | delegating
+  | unstructuredSession
+  | macUnseenForTheTime
+  | macSeenElsewhere
+  | frameFromN6
+  | frameFromSession
+  | knownUnicastDestination
+  | pathSwitchDone
+  | markersOfTheSmf
+  | ueEntersIdle
+  | severalUpfs
+  | mtTrafficAtAnchor
+  | otherUpfBuffers
+  | n3UpfReleased
+  | n3UpfKept
+  | connectedToTheReleased
+  | terminatesN3
+  | activatedByDownlinkData
+  | newN3Upf
+  | holdsBufferedPackets
+  | smfWithoutBuffering
+  | smfWithBuffering
+  | arrivalAlreadyReported
+  | discardAlreadyReported
+  | bufferingReactivated
+  | upfWasBuffering
+  | smfBufferedArrives
+  | sameMeasurementFits
+  | steeringPolicyUsed
+  | pfdsRetrieved
+  | noPfdsCached
+  | nefPfdsExist
+  | nefPfdsRemoved
+  | importanceWeighed
+  | headerControlInRule
+  | actionExecuted
+  | suggestionReceived
+  | oneTimeReport
+  | occurrenceReported
+  | oneSmfServes
+  | severalPsas
+  | groupOverN19
+  | macsGivenInPdrs
+  | topologyChanges
+  | psaChanged
+  | noN6Forwarding
+  | oldPdrStillThere
+  | ipMulticastManaged
+  | multicastArrives
+  | sourceSpecific
+  | notSourceSpecific
+  | n19Used
+  | sourceUnknown
+  | internalInterfaceRules
+  | userDataUsage
+  | otherEvent
+  | concatenationAllowed
+  | concatenationNotAllowed
+  | severalReports
+  | subscribedThroughSmf
+  | terminationSent
+  | farForwards
+  | farDuplicates
+  | notLoadBalancing
+  | activatingTrace
+  | n4SessionSetUp
+  | ruleOverN16a
+  | notOverN16a
+  | severalPdrsOneQer
+  | qerHasQfi
+  | qerHasPpi
+  | qerHasBitrates
+  | unmarkedPdu
+  | packetSent
+  | inactivityTimeGiven
+  | urrRemoved
+  | urrNoLongerNamed
+  | metadataInFar
+  | notEthernet
+  | actionWithoutReference
+  | pmicPresent
+  | upfRedirectsTsc
+  | upfCannotRedirectTsc
+  | tscTargetGiven
+  | noTscTarget
+  | srrEventDetected
+  | interPlmnSession
+  | l2tpAsked
+  | l2tpNotAsked
+  | papChapFromUe
+  | noPapChapFromUe
+  | addressAskedOfUpf
+  | dnsAskedOfUpf
+  | dnsOfLnsReceived
+  | hasOperatorFeatures
+  | capabilitiesKnown
+  | n6DelayWanted
+  | assistanceProvided
+  | n6DelayReported
+  | givesDelayInformation
 deriving DecidableEq
 
-def PlaneCase.all : List PlaneCase := [.proxyAskedForEthernetDnn, .resolutionRequestArrives, .detectionFeature, .reportingFeature, .qosFeature, .routingFeature, .singleAddressSession, .severalAnchorsByUlCl, .matchingRuleWithIpType, .noSpecificRuleMatches, .matchAllRuleExists, .noMatchAllRule, .typeInIpStack, .stackBothVersions, .stackOnlyIpv4, .stackOnlyIpv6, .stackUnknown, .answeringTheUe, .typeNamedNotAllowed, .needsOtherSingleVersion, .typeSelected, .ipv4Selected, .ipv6Selected, .ipv4v6Selected, .addressMessageFromUe, .ipv6Supported, .sessionEstablishing, .ueAskedDhcpv4, .dhcpv4Allowed, .ipv4GivenInEstablishment, .dynamicPolicy, .pcfNotToldAtEstablishment, .ipv4Allocated, .ipv4Released, .dhcpConfiguration, .externalDhcp, .staticInSubscription, .staticConfigured, .staticAddressChanged, .ipSessionEstablishing, .pcfAddressNotYetKnown, .pcfAddressKnown, .fromThePcf, .indexFromBoth, .severalAllocationWays, .noStaticAddress, .addressFromUpf, .addressFromDn, .configuredForUpfAddresses, .noFittingUpfAllocates, .configuredToAllocate, .notConfiguredToAllocate, .allocatingAddress, .dnsInformationConfigured, .noDnsInformationConfigured, .statelessAutoconfiguration, .afterEstablishment, .sendsAdvertisement, .firstPrefixOfSession, .prefixForNewAnchor, .identifierGiven, .buildsInterfaceIdentifier, .prefixAllocated, .solicitationFromUe, .delegationSpaceGiven, .ueSupportsExclusion, .delegatedHoldsSessionPrefix, .solicitsPrefixes, .exclusionUsed, .tunnelInfoNeeded, .sessionReleased, .upfLeavesThePath, .servesSessions, .packetMatchesPdr, .ethernetAnchor, .macForwardingAsked, .groupDestinationFromN6, .groupDestinationFromSession, .unknownUnicastDestination, .floodsAFrame, .taggedWithVlan, .vlanNotRemoved, .destinationIsIncomingPort, .resolutionTraffic, .smfAskedCacheOrRedirect, .forEachSessionOfInstance, .unicastTraffic, .macsReported, .handoverWithoutUpfChange, .handoverWithN3UpfChange, .upfBuildsMarkers, .smfBuildsMarkers, .endMarkersAsked, .oldN3Path, .oldN9Path, .endMarkersOnN9, .pathSwitchAsked, .upConnectionDeactivated, .ueLeftIntermediateArea, .bufferingInUpfDecided, .sdfBufferedWithDiscardReport, .arrivalReported, .bufferingStarted, .firstDownlinkArrives, .arrivalReportAsked, .noArrivalReportAsked, .sdfReportReceived, .firstReportForFlow, .firstDiscardInPeriod, .discardReportAsked, .noDiscardReportAsked, .longDeactivation, .applicationOfPccRule, .uplinkBufferingStopped, .bufferingInSmfDecided, .upConnectionActivated, .bufferedStillValid, .bufferedExpired, .pccOrQuotaTrigger, .usageMonitoring, .monitoringKeyInActiveRule, .chargingNeeded, .chargingKeyInActiveRule, .urrGiven, .settingThreshold, .nonBlockingAwaitingQuota, .periodicTrigger, .thresholdTrigger, .onDemandTrigger, .settingReportingKeys, .monitoringReported, .chargingReported, .forChargingOrPolicy, .qosFlowSetUp, .pduSetHandling, .noPduSetHandling, .configuredForImportance, .notConfiguredForImportance, .importanceListGiven, .pduWithImportance, .intermediateSmfInserted, .markingIndicationReceived, .noMarkingIndication, .pduSessionSetUp, .gbrFlow, .windowNotConfigured, .windowDiffersFromDefault, .windowSameAsDefault, .threeGppAccess, .nonThreeGppAccess, .l4sActivated, .predefinedRuleChanges, .appFiltersInUpf, .appFiltersInSmf, .ruleHasSteeringIds, .ruleHasSdfFilters, .handlingPoliciesInUpf, .dynamicRuleWithAppOrHandling, .pccRuleReceived, .redirectInformation, .redirectInSmf, .redirectInUpf, .destinationFromRuleOrSmf, .smfPullsPfds, .pushManagement, .analyticsReceived, .activePdrWithAppId, .pdrForNewAppId, .pfdUpdateFromNef, .pfdsReceived, .pfdsToProvide, .pfdsByLocalOam, .headerValueRefersToSmf, .wantsHeaderNotifications, .headerReportingGiven, .noHeaderReporting, .vnGroup, .acrossSmfSets, .severalVnGroups, .groupOnOnePsaOrNoN19, .vnMember, .n19Forwarding, .memberViaN6, .memberOrDeviceViaN6, .psaChangedSameAddress, .unknownDestinationRuleGiven, .n6ForwardingNotApplied, .replicationByPdrs, .broadcastFromN19OrN6, .broadcastFromUe, .broadcastPdrMatches, .skipNotMatched, .skipMatched, .multicastByPdrs, .joinOrLeaveReported, .supportsExposure, .anyUeTarget, .ipTargetWithoutArea, .ipTargetWithArea, .otherTarget, .n4SessionReleased, .terminationIndicationReceived, .remainingDataIndication, .remainingDataByConfiguration, .delayTolerant, .naptDeployed, .nefAsksPrivateAddress, .natDeployed, .subscribeAsksPublicAddress, .noResultInPeriod, .failureApplies, .failureNotApplicable, .periodicReporting, .periodOver, .eventTriggered, .resultReachesThreshold, .firstCrossing, .withinWaitingTime, .waitingTimeOver, .targetGiven, .duplicateAsked, .noDuplicateAsked, .noTargetGiven, .defaultFlowIndicated, .notifyingReport, .reportToSmf, .reportToOtherNf, .upfSupportsTrace, .upfWithoutTrace, .traceActive, .maSession, .bridgeSessionEstablished, .pdrGiven, .asksIpv6Prefix, .unencryptedWithMarking, .encryptedTraffic, .matchingPackets, .sourceNotCore, .fqdnFilterGiven, .notPlainDnsQuery, .removesOuterHeader, .createsOuterHeader, .extensionKept, .deriveMarkingAsked, .noEpcInterworking, .uplinkPacket, .downlinkPacket, .noPacketsForInactivityTime, .delayMonitoringEnabled, .endMarkersAskedInFar, .proxyingRequested, .actionNotForward, .actionNeitherForwardNorDuplicate, .actionBuffer, .policyAndOuterHeader, .importanceListInFar, .farToIsmf, .replaceAction, .mpquicSteering, .priorityBased, .fixedLoadBalancing, .redundantMode, .marGiven, .loadBalancing, .srrQosMonitoring, .srrAccessAvailability, .srrN6Measurement, .packetOfNoActiveSession, .packetMalformed, .startStopTrigger, .otherUsageTrigger]
+def PlaneCase.all : List PlaneCase := [.proxyAskedForEthernetDnn, .resolutionRequestArrives, .detectionFeature, .reportingFeature, .qosFeature, .routingFeature, .singleAddressSession, .severalAnchorsByUlCl, .matchingRuleWithIpType, .noSpecificRuleMatches, .matchAllRuleExists, .noMatchAllRule, .typeInIpStack, .stackBothVersions, .stackOnlyIpv4, .stackOnlyIpv6, .stackUnknown, .answeringTheUe, .typeNamedNotAllowed, .needsOtherSingleVersion, .typeSelected, .ipv4Selected, .ipv6Selected, .ipv4v6Selected, .addressMessageFromUe, .ipv6Supported, .sessionEstablishing, .ueAskedDhcpv4, .dhcpv4Allowed, .ipv4GivenInEstablishment, .dynamicPolicy, .pcfNotToldAtEstablishment, .ipv4Allocated, .ipv4Released, .dhcpConfiguration, .externalDhcp, .staticInSubscription, .staticConfigured, .staticAddressChanged, .ipSessionEstablishing, .pcfAddressNotYetKnown, .pcfAddressKnown, .fromThePcf, .indexFromBoth, .severalAllocationWays, .noStaticAddress, .addressFromUpf, .addressFromDn, .configuredForUpfAddresses, .noFittingUpfAllocates, .configuredToAllocate, .notConfiguredToAllocate, .allocatingAddress, .dnsInformationConfigured, .noDnsInformationConfigured, .statelessAutoconfiguration, .afterEstablishment, .firstPrefixOfSession, .prefixForNewAnchor, .identifierGiven, .buildsInterfaceIdentifier, .prefixAllocated, .solicitationFromUe, .delegationSpaceGiven, .ueSupportsExclusion, .delegatedHoldsSessionPrefix, .solicitsPrefixes, .exclusionUsed, .tunnelInfoNeeded, .sessionReleased, .upfLeavesThePath, .servesSessions, .packetMatchesPdr, .ethernetAnchor, .macForwardingAsked, .groupDestinationFromN6, .groupDestinationFromSession, .unknownUnicastDestination, .floodsAFrame, .taggedWithVlan, .vlanNotRemoved, .destinationIsIncomingPort, .resolutionTraffic, .smfAskedCacheOrRedirect, .forEachSessionOfInstance, .unicastTraffic, .macsReported, .handoverWithoutUpfChange, .handoverWithN3UpfChange, .upfBuildsMarkers, .smfBuildsMarkers, .endMarkersAsked, .oldN3Path, .oldN9Path, .endMarkersOnN9, .pathSwitchAsked, .upConnectionDeactivated, .ueLeftIntermediateArea, .bufferingInUpfDecided, .sdfBufferedWithDiscardReport, .arrivalReported, .bufferingStarted, .firstDownlinkArrives, .arrivalReportAsked, .noArrivalReportAsked, .sdfReportReceived, .firstReportForFlow, .firstDiscardInPeriod, .discardReportAsked, .noDiscardReportAsked, .longDeactivation, .applicationOfPccRule, .uplinkBufferingStopped, .bufferingInSmfDecided, .upConnectionActivated, .bufferedStillValid, .bufferedExpired, .pccOrQuotaTrigger, .usageMonitoring, .monitoringKeyInActiveRule, .chargingNeeded, .chargingKeyInActiveRule, .urrGiven, .settingThreshold, .nonBlockingAwaitingQuota, .periodicTrigger, .thresholdTrigger, .onDemandTrigger, .settingReportingKeys, .monitoringReported, .chargingReported, .forChargingOrPolicy, .qosFlowSetUp, .pduSetHandling, .noPduSetHandling, .configuredForImportance, .notConfiguredForImportance, .importanceListGiven, .pduWithImportance, .intermediateSmfInserted, .markingIndicationReceived, .noMarkingIndication, .pduSessionSetUp, .gbrFlow, .windowNotConfigured, .windowDiffersFromDefault, .windowSameAsDefault, .threeGppAccess, .nonThreeGppAccess, .l4sActivated, .predefinedRuleChanges, .appFiltersInUpf, .appFiltersInSmf, .ruleHasSteeringIds, .ruleHasSdfFilters, .handlingPoliciesInUpf, .dynamicRuleWithAppOrHandling, .pccRuleReceived, .redirectInformation, .redirectInSmf, .redirectInUpf, .destinationFromRuleOrSmf, .smfPullsPfds, .pushManagement, .analyticsReceived, .activePdrWithAppId, .pdrForNewAppId, .pfdUpdateFromNef, .pfdsReceived, .pfdsToProvide, .pfdsByLocalOam, .headerValueRefersToSmf, .wantsHeaderNotifications, .headerReportingGiven, .noHeaderReporting, .vnGroup, .acrossSmfSets, .severalVnGroups, .groupOnOnePsaOrNoN19, .vnMember, .n19Forwarding, .memberViaN6, .memberOrDeviceViaN6, .psaChangedSameAddress, .unknownDestinationRuleGiven, .n6ForwardingApplied, .n6ForwardingNotApplied, .replicationByPdrs, .broadcastFromN19OrN6, .broadcastFromUe, .broadcastPdrMatches, .skipNotMatched, .skipMatched, .multicastByPdrs, .joinOrLeaveReported, .supportsExposure, .anyUeTarget, .ipTargetWithoutArea, .ipTargetWithArea, .otherTarget, .n4SessionReleased, .terminationIndicationReceived, .remainingDataIndication, .remainingDataByConfiguration, .delayTolerant, .naptDeployed, .nefAsksPrivateAddress, .natDeployed, .subscribeAsksPublicAddress, .noResultInPeriod, .failureApplies, .failureNotApplicable, .periodicReporting, .periodOver, .eventTriggered, .resultReachesThreshold, .firstCrossing, .withinWaitingTime, .waitingTimeOver, .targetGiven, .duplicateAsked, .noDuplicateAsked, .noTargetGiven, .defaultFlowIndicated, .notifyingReport, .reportToSmf, .reportToOtherNf, .upfSupportsTrace, .upfWithoutTrace, .traceActive, .maSession, .bridgeSessionEstablished, .pdrGiven, .asksIpv6Prefix, .unencryptedWithMarking, .encryptedTraffic, .matchingPackets, .sourceNotCore, .fqdnFilterGiven, .notPlainDnsQuery, .removesOuterHeader, .createsOuterHeader, .extensionKept, .deriveMarkingAsked, .noEpcInterworking, .uplinkPacket, .downlinkPacket, .noPacketsForInactivityTime, .delayMonitoringEnabled, .endMarkersAskedInFar, .proxyingRequested, .actionBuffer, .policyAndOuterHeader, .importanceListInFar, .farToIsmf, .replaceAction, .mpquicSteering, .priorityBased, .fixedLoadBalancing, .redundantMode, .marGiven, .loadBalancing, .srrQosMonitoring, .srrAccessAvailability, .srrN6Measurement, .periodicityFromPcf, .packetOfNoActiveSession, .packetMalformed, .startStopTrigger, .otherUsageTrigger, .noAllocationRequest, .noUsableIpv4, .staticNotInSubscription, .staticInServer, .poolOfAnother, .l2tpWanted, .asksBothVersions, .asksOneVersion, .dnnSupportsIt, .homeRoutedSession, .multiHomedSession, .bothRulesApply, .makingRoutingRules, .sendingRoutingRules, .ipv6MessageExchanged, .controlPlaneCiot, .advertisementReceived, .shorterPrefixAssigned, .autoconfigurationNotDone, .solicitReceived, .delegating, .unstructuredSession, .macUnseenForTheTime, .macSeenElsewhere, .frameFromN6, .frameFromSession, .knownUnicastDestination, .pathSwitchDone, .markersOfTheSmf, .ueEntersIdle, .severalUpfs, .mtTrafficAtAnchor, .otherUpfBuffers, .n3UpfReleased, .n3UpfKept, .connectedToTheReleased, .terminatesN3, .activatedByDownlinkData, .newN3Upf, .holdsBufferedPackets, .smfWithoutBuffering, .smfWithBuffering, .arrivalAlreadyReported, .discardAlreadyReported, .bufferingReactivated, .upfWasBuffering, .smfBufferedArrives, .sameMeasurementFits, .steeringPolicyUsed, .pfdsRetrieved, .noPfdsCached, .nefPfdsExist, .nefPfdsRemoved, .importanceWeighed, .headerControlInRule, .actionExecuted, .suggestionReceived, .oneTimeReport, .occurrenceReported, .oneSmfServes, .severalPsas, .groupOverN19, .macsGivenInPdrs, .topologyChanges, .psaChanged, .noN6Forwarding, .oldPdrStillThere, .ipMulticastManaged, .multicastArrives, .sourceSpecific, .notSourceSpecific, .n19Used, .sourceUnknown, .internalInterfaceRules, .userDataUsage, .otherEvent, .concatenationAllowed, .concatenationNotAllowed, .severalReports, .subscribedThroughSmf, .terminationSent, .farForwards, .farDuplicates, .notLoadBalancing, .activatingTrace, .n4SessionSetUp, .ruleOverN16a, .notOverN16a, .severalPdrsOneQer, .qerHasQfi, .qerHasPpi, .qerHasBitrates, .unmarkedPdu, .packetSent, .inactivityTimeGiven, .urrRemoved, .urrNoLongerNamed, .metadataInFar, .notEthernet, .actionWithoutReference, .pmicPresent, .upfRedirectsTsc, .upfCannotRedirectTsc, .tscTargetGiven, .noTscTarget, .srrEventDetected, .interPlmnSession, .l2tpAsked, .l2tpNotAsked, .papChapFromUe, .noPapChapFromUe, .addressAskedOfUpf, .dnsAskedOfUpf, .dnsOfLnsReceived, .hasOperatorFeatures, .capabilitiesKnown, .n6DelayWanted, .assistanceProvided, .n6DelayReported, .givesDelayInformation]
 instance : Packs PlaneCase := packsInTwo PlaneCase.all .proxyAskedForEthernetDnn
+
+/-- What a node sends, stores, chooses or forwards in the user plane management, when 23.501 5.8 says which values it has.
+* `typeRequest`: the PDU session establishment request of the UE
+* `typeChoice`: the PDU session type that the SMF selects
+* `createRequestToHome`: the request of the V-SMF to the H-SMF for the PDU session
+* `acceptToUe`: the acceptance of the PDU session that goes to the UE
+* `addressAllocation`: the allocation of an address or prefix to the PDU session
+* `allocationChoice`: the choice of the way in which the IP address is allocated
+* `routerAdvertisement`: a Router Advertisement of the SMF
+* `fullAddress`: a full IPv6 address that the UE builds
+* `identifierForUe`: the interface identifier that the SMF gives the UE
+* `linkLocalAddress`: the link-local address of the UE
+* `prefixRecord`: what the SMF records of an allocated prefix
+* `delegatedSpace`: the prefixes that the SMF delegates
+* `dhcpv6Reply`: the DHCPv6 Reply to a Solicit
+* `detectionRule`: a PDR that the SMF gives the UPF
+* `forwardingRule`: a FAR that the SMF gives the UPF for the traffic of a PDR
+* `macEntry`: an entry of the MAC addresses that the UPF has learnt
+* `forwardedFrame`: a unicast frame that the UPF forwards
+* `pathSwitchRequest`: the N4 Session Modification Request that switches a path
+* `newPath`: the tunnel towards which the UPF sends after the switch of the path
+* `endMarkerSet`: the tunnels on which the UPF sends end markers
+* `keyRecord`: what the SMF keeps of the relation between a key and its Usage Reporting Rule
+* `usageRule`: a Usage Reporting Rule that the SMF gives the UPF
+* `markingBasis`: what the SMF goes by for the transport level marking value of a QoS flow
+* `flowRules`: the N4 rules for the PDU session and its QoS flows
+* `outgoingPacket`: a packet that the UPF sends into a tunnel
+* `predefinedRuleParts`: what the SMF gives the UPF for a predefined PCC rule
+* `dynamicRuleParts`: what the SMF gives the UPF for a dynamic PCC rule
+* `redirectionRule`: what the SMF gives the UPF for the redirection
+* `pfdSet`: the PFDs of an application identifier that the SMF gives the UPF
+* `uplinkFarOfRule`: the FAR of the UL PDR of the PCC rule
+* `downlinkFarOfRule`: the FAR of the DL PDR of the PCC rule
+* `headerRule`: a Header Handling Control Rule of the SMF
+* `groupSessions`: the group-level N4 sessions that the SMF creates for a 5G VN group
+* `internalPdr`: a PDR whose Source Interface is 5G VN internal
+* `internalFar`: a FAR whose Destination Interface is 5G VN internal
+* `memberUplinkPdr`: the PDR for the packets from a member
+* `memberUplinkFar`: its FAR
+* `memberDownlinkPdr`: the PDR for the packets to a member
+* `memberDownlinkFar`: its FAR
+* `n19InPdr`: the PDR for the packets from an N19 tunnel
+* `n19InFar`: its FAR
+* `n19OutPdr`: the PDR for the packets to members anchored at the UPF behind an N19 tunnel
+* `n19OutFar`: its FAR
+* `n6InPdr`: the PDR for the packets from a member connected through N6
+* `n6InFar`: its FAR
+* `n6OutPdr`: the PDR for the packets to a member or device reached through N6
+* `n6OutFar`: its FAR
+* `unknownPdr`: the PDR for the packets with an unknown destination address
+* `deletedPdrs`: the UPFs in whose group-level session the SMF deletes the PDR for the traffic towards the UE
+* `movedPdrs`: the UPFs in whose group-level session the SMF then adds or updates this PDR, with its FAR
+* `replicatedMulticast`: the copies of an IP multicast packet that the UPF sends
+* `memberBroadcastPdr`: the PDR for the broadcast packets to a member
+* `memberBroadcastFar`: its FAR
+* `n19BroadcastInPdr`: the PDR for the broadcast packets from an N19 tunnel
+* `n19BroadcastInFar`: its FAR
+* `n19BroadcastOutPdr`: the PDR for the broadcast packets to the other UPFs
+* `n19BroadcastOutFar`: its FAR
+* `n6BroadcastInPdr`: the PDR for the broadcast packets from N6
+* `n6BroadcastInFar`: its FAR
+* `n6BroadcastOutPdr`: the PDR for the broadcast packets to N6
+* `n6BroadcastOutFar`: its FAR
+* `multicastPdr`: a PDR for the multicast packets
+* `multicastSignallingUrr`: the URR for the IGMP or MLD signalling
+* `terminationNotification`: the notification that a subscription has ended
+* `suggestion`: the Reporting suggestion information of a subscription
+* `reportTiming`: the time of an event report that can be delayed
+* `monitoringRule`: the Session Reporting Rule for the QoS monitoring of a QoS flow
+* `exposureNotification`: a QoS monitoring report of the UPF to the NF of the Target of reporting
+* `bridgeParameters`: what the UPF gives the SMF for an N4 session of bridge or router management
+* `sessionContext`: the N4 session context that the SMF or the UPF keeps
+* `forwardingAttributes`: the attributes of a FAR
+* `headerActionParameters`: the parameters of a header handling action
+* `tracing`: the N4 message that activates a trace session
+* `n6MeasurementRule`: the Session Reporting Rule for the measurement of N6 traffic parameters
+* `tscInformation`: the TSC Management Information
+* `tscNotification`: the direct report of TSC management information
+* `sessionReport`: the session report of the UPF for a Session Reporting Rule
+* `n6DelayRequest`: the request of the SMF for the N6 delay measurement
+* `n6DelayReport`: the report of a candidate UPF on the N6 delay
+From: 23.501 5.8 -/
+inductive PlaneMessage where
+  | typeRequest
+  | typeChoice
+  | createRequestToHome
+  | acceptToUe
+  | addressAllocation
+  | allocationChoice
+  | routerAdvertisement
+  | fullAddress
+  | identifierForUe
+  | linkLocalAddress
+  | prefixRecord
+  | delegatedSpace
+  | dhcpv6Reply
+  | detectionRule
+  | forwardingRule
+  | macEntry
+  | forwardedFrame
+  | pathSwitchRequest
+  | newPath
+  | endMarkerSet
+  | keyRecord
+  | usageRule
+  | markingBasis
+  | flowRules
+  | outgoingPacket
+  | predefinedRuleParts
+  | dynamicRuleParts
+  | redirectionRule
+  | pfdSet
+  | uplinkFarOfRule
+  | downlinkFarOfRule
+  | headerRule
+  | groupSessions
+  | internalPdr
+  | internalFar
+  | memberUplinkPdr
+  | memberUplinkFar
+  | memberDownlinkPdr
+  | memberDownlinkFar
+  | n19InPdr
+  | n19InFar
+  | n19OutPdr
+  | n19OutFar
+  | n6InPdr
+  | n6InFar
+  | n6OutPdr
+  | n6OutFar
+  | unknownPdr
+  | deletedPdrs
+  | movedPdrs
+  | replicatedMulticast
+  | memberBroadcastPdr
+  | memberBroadcastFar
+  | n19BroadcastInPdr
+  | n19BroadcastInFar
+  | n19BroadcastOutPdr
+  | n19BroadcastOutFar
+  | n6BroadcastInPdr
+  | n6BroadcastInFar
+  | n6BroadcastOutPdr
+  | n6BroadcastOutFar
+  | multicastPdr
+  | multicastSignallingUrr
+  | terminationNotification
+  | suggestion
+  | reportTiming
+  | monitoringRule
+  | exposureNotification
+  | bridgeParameters
+  | sessionContext
+  | forwardingAttributes
+  | headerActionParameters
+  | tracing
+  | n6MeasurementRule
+  | tscInformation
+  | tscNotification
+  | sessionReport
+  | n6DelayRequest
+  | n6DelayReport
+deriving DecidableEq
+
+def PlaneMessage.all : List PlaneMessage := [.typeRequest, .typeChoice, .createRequestToHome, .acceptToUe, .addressAllocation, .allocationChoice, .routerAdvertisement, .fullAddress, .identifierForUe, .linkLocalAddress, .prefixRecord, .delegatedSpace, .dhcpv6Reply, .detectionRule, .forwardingRule, .macEntry, .forwardedFrame, .pathSwitchRequest, .newPath, .endMarkerSet, .keyRecord, .usageRule, .markingBasis, .flowRules, .outgoingPacket, .predefinedRuleParts, .dynamicRuleParts, .redirectionRule, .pfdSet, .uplinkFarOfRule, .downlinkFarOfRule, .headerRule, .groupSessions, .internalPdr, .internalFar, .memberUplinkPdr, .memberUplinkFar, .memberDownlinkPdr, .memberDownlinkFar, .n19InPdr, .n19InFar, .n19OutPdr, .n19OutFar, .n6InPdr, .n6InFar, .n6OutPdr, .n6OutFar, .unknownPdr, .deletedPdrs, .movedPdrs, .replicatedMulticast, .memberBroadcastPdr, .memberBroadcastFar, .n19BroadcastInPdr, .n19BroadcastInFar, .n19BroadcastOutPdr, .n19BroadcastOutFar, .n6BroadcastInPdr, .n6BroadcastInFar, .n6BroadcastOutPdr, .n6BroadcastOutFar, .multicastPdr, .multicastSignallingUrr, .terminationNotification, .suggestion, .reportTiming, .monitoringRule, .exposureNotification, .bridgeParameters, .sessionContext, .forwardingAttributes, .headerActionParameters, .tracing, .n6MeasurementRule, .tscInformation, .tscNotification, .sessionReport, .n6DelayRequest, .n6DelayReport]
+instance : Packs PlaneMessage := packsInTwo PlaneMessage.all .typeRequest
+
+/-- A value that a node writes, or that it had to go by, in the user plane management (23.501 5.8). One that ends in `Mark` is only there or not.
+* `sessionType`: the PDU session type: 1 IPv4, 2 IPv6, 3 IPv4v6
+* `typeOfRule`: the PDU session type in the URSP rule or UE local configuration that applies
+* `typeOfUe`: the PDU session type that the UE requested
+* `typeOfHome`: the PDU session type that the H-SMF selected
+* `ipv4Address`: the IPv4 address
+* `allocatedIpv4`: the IPv4 address allocated
+* `address`: the address or prefix
+* `staticAddress`: the static address or prefix in the UDM
+* `serverAddress`: the static address or prefix of the DHCP or DN-AAA server
+* `ipIndex`: the Subscriber's IP Index that is applied
+* `pcfIndex`: the Subscriber's IP Index received from the PCF
+* `ipv6Prefix`: the IPv6 prefix
+* `allocatedPrefix`: the prefix allocated to the PDU session
+* `otherPrefixes`: the prefixes that other UEs have
+* `advertisedPrefix`: the prefix in the Router Advertisement
+* `interfaceId`: the interface identifier
+* `givenInterfaceId`: the interface identifier that the SMF gave
+* `networkInterfaceIds`: the interface identifiers of the link-local addresses of the UPF and the SMF
+* `supi`: the SUPI
+* `supiOfUe`: the SUPI of the UE
+* `delegatedPrefixes`: the prefixes delegated
+* `iaPdAnswered`: the IA_PD options of the Solicit for which the Reply has at least one prefix
+* `iaPdSent`: the IA_PD options in the Solicit
+* `detectionInformation`: the information to detect the traffic
+* `operation`: the information on the forwarding operation
+* `target`: the information on the forwarding target
+* `macAddress`: the MAC address
+* `sourceMac`: the source MAC address of the frame
+* `port`: the PDU session or N6 interface
+* `incomingPort`: the PDU session or N6 interface on which the frame came
+* `learntPort`: the PDU session or N6 interface where the destination MAC address was learnt
+* `sessionId`: the N4 session ID
+* `sessionIdOfUe`: the N4 session ID of the PDU session handed over
+* `remoteTunnel`: the tunnel info of the peer
+* `newAnTunnel`: the new AN Tunnel Info of the NG-RAN
+* `newCnTunnel`: the new CN Tunnel Info of the UPF terminating N3
+* `givenTunnel`: the tunnel info given in the request
+* `endMarkerMark`: the indication to send end markers on the old path
+* `markedTunnels`: the GTP-U tunnels on which an end marker goes
+* `oldTunnels`: the GTP-U tunnels of the old path
+* `urrId`: the ID of the Usage Reporting Rule
+* `urrOfKey`: the ID of the rule made for this key
+* `key`: the Monitoring key or Charging key
+* `keyOfRule`: the key in the active PCC rule
+* `sponsor`: the Sponsor Identity
+* `sponsorOfRule`: the Sponsor Identity in the active PCC rule
+* `accountedPdrs`: the PDRs associated with the Usage Reporting Rule
+* `pdrsToAccount`: the PDRs whose traffic is to be accounted under it
+* `fiveQi`: the 5QI
+* `fiveQiOfFlow`: the 5QI of the QoS flow
+* `priorityLevel`: the Priority Level
+* `signalledPriority`: the Priority Level signalled explicitly
+* `marking`: the transport level packet marking value
+* `determinedMarking`: the marking value that the SMF determined
+* `importanceMarkings`: the list of marking values by PDU Set Importance
+* `listedMarking`: the value that the list gives for the PDU Set Importance of the packet
+* `sessionAmbr`: the Session-AMBR values
+* `sessionAmbrOfSession`: the Session-AMBR values of the PDU session
+* `gfbr`: the GFBR
+* `gfbrOfFlow`: the GFBR of the QoS flow
+* `mfbr`: the MFBR
+* `mfbrOfFlow`: the MFBR of the QoS flow
+* `appId`: the application identifier
+* `appIdOfRule`: the application identifier in the PCC rule
+* `steeringIds`: the traffic steering policy identifiers
+* `steeringIdsOfRule`: the traffic steering policy identifiers in the PCC rule
+* `sdfFilters`: the service data flow filters
+* `sdfFiltersOfRule`: the service data flow filters in the PCC rule
+* `filterInSmf`: the application detection filter configured in the SMF
+* `handling`: the parameters for traffic handling
+* `handlingOfRule`: the parameters for traffic handling in the PCC rule
+* `redirectDestination`: the redirect destination
+* `knownDestination`: the redirect destination from the dynamic PCC rule or the configuration of the SMF
+* `pfds`: the PFDs
+* `nefPfds`: the PFDs retrieved from the NEF (PFDF)
+* `preconfiguredPfds`: the PFDs pre-configured in the SMF
+* `headerControl`: the Header Handling Control information
+* `uplinkHeaderControl`: the part of that in the PCC rule that is for the uplink
+* `downlinkHeaderControl`: the part that is for the downlink
+* `headerValue`: the Header Value
+* `sessionInformation`: the information of the PDU session to which the Header Value refers
+* `endpoints`: the Notification Target Addresses of the Header Handling Reporting Endpoints
+* `smfAddress`: the Notification Target Address of the SMF
+* `endpointCorrelation`: the Notification Correlation ID of the SMF among the endpoints
+* `upfs`: the UPFs
+* `involvedUpfs`: the UPFs involved in the group
+* `involvedButSource`: the UPFs involved in the group except the source PSA UPF
+* `involvedButTarget`: the UPFs involved in the group except the target PSA UPF
+* `networkInstance`: the Network Instance
+* `groupInstance`: the Network Instance value that represents the 5G VN group
+* `sourceInterface`: the Source Interface: 0 access side, 1 core side, 4 5G VN internal
+* `destinationInterface`: the Destination Interface: 0 access side, 1 core side, 5 5G VN internal
+* `cnTunnelInfo`: the CN Tunnel Info
+* `sessionFteid`: the N3 or N9 F-TEID of the PDU session at the UPF
+* `n19Fteid`: the N19 F-TEID at the UPF
+* `headerCreation`: the tunnel in the Outer Header Creation
+* `sessionPeerTunnel`: the N3 or N9 tunnel information of the PDU session
+* `n19PeerTunnel`: the N19 tunnel information of the peer UPF
+* `targetN19Tunnel`: the N19 tunnel information of the target PSA UPF
+* `destinationAddress`: the destination addresses to detect
+* `sourceAddress`: the source addresses to detect
+* `memberAddresses`: the IP or MAC addresses of the member
+* `peerAddresses`: the addresses of the UEs anchored at the peer UPF
+* `reachedAddresses`: the addresses of the member or device reached through N6
+* `broadcastAddress`: the broadcast address
+* `multicastAddress`: the multicast address
+* `precedence`: the rank that the Precedence gives a PDR; the smaller, the later the PDR comes
+* `otherPrecedences`: the ranks of the other PDRs
+* `matchAllMark`: a packet filter that matches everything
+* `copiesTo`: the PDU sessions and N6 interface to which the copies go
+* `subscribedTo`: the other PDU sessions and N6 interface that subscribed to the multicast group
+* `skipInformation`: the packet replication skip information
+* `n19Indication`: the N19 indication
+* `n6Indication`: the N6 indication
+* `carryOnMark`: the indication to carry on the matching
+* `headerIndication`: the N19 or N6 indication in the Outer Header Creation
+* `duplicationMark`: the instruction to duplicate
+* `multicastTriggerMark`: the reporting trigger IGMP reporting, or MLD reporting for MLD
+* `terminationMark`: the subscription termination indication
+* `reportingWindow`: the Reporting window
+* `sentAt`: when the report is sent
+* `lastValidTime`: the last valid time of the Reporting window
+* `reportingSuggestion`: the Reporting suggestion information
+* `receivedSuggestion`: the Reporting suggestion information in the subscription
+* `remainingIndication`: the Remaining data reporting indication
+* `receivedRemaining`: the Remaining data reporting indication in the subscription
+* `monitoredParameters`: the QoS monitoring parameters
+* `reportingPeriod`: the Reporting period
+* `reportingFrequency`: the Reporting frequency
+* `reportingThreshold`: a Reporting threshold for each parameter
+* `waitingTime`: the Minimum waiting time
+* `notificationTarget`: the Notification Target Address
+* `givenTarget`: the Notification Target Address given for the consumer
+* `correlationId`: the Notification Correlation ID
+* `givenCorrelation`: the Notification Correlation ID given for the consumer
+* `portNumber`: the port number
+* `portsInUse`: the port numbers that the UPF allocated to other PDU sessions
+* `userPlaneNodeId`: the user-plane node ID
+* `ownNodeId`: the user-plane node ID of the bridge or router of the UPF
+* `keptRules`: the rules in the context
+* `givenRules`: the PDRs, URRs, QERs, BARs, FARs and MARs given for the N4 session
+* `instanceOfFar`: the Network instance attribute
+* `endMarkerAttribute`: the attribute on the sending of end markers
+* `enrichmentContainer`: the container for header enrichment
+* `interfaceOfFar`: the Destination interface attribute
+* `headerCreationOfFar`: the Outer header creation attribute
+* `markingOfFar`: the Transport level marking attribute
+* `policyOfFar`: the Forwarding policy attribute
+* `handlingAction`: the Header Handling Action
+* `headerInformation`: the Header Information
+* `handlingCondition`: the Header Handling Condition
+* `handlingReporting`: the Header Handling Reporting
+* `traceRequirements`: the Trace Requirements
+* `qfi`: the QFI in the tunnel header
+* `qfiOfQer`: the QFI of the QER
+* `ppi`: the Paging Policy Indicator in the outer header
+* `ppiOfQer`: the Paging Policy Indicator of the QER
+* `setImportance`: the PDU Set Importance
+* `givenImportance`: the PDU Set Importance that the QER gives for N6-unmarked PDUs
+* `dlPeriodicity`: the DL Periodicity
+* `pcfPeriodicity`: the DL Periodicity received from the PCF
+* `nwttPort`: the NW-TT port number
+* `tscTarget`: the notification target address of the report
+* `tscTargetOfPcf`: the notification target address given for the PMIC and UMIC events
+* `srrId`: the Rule ID of the Session Reporting Rule
+* `triggeringSrr`: the Rule ID of the Session Reporting Rule whose event was detected
+* `endpointAddress`: the address of the measurement endpoint
+* `n6Instance`: the Network Instance for N6
+* `measurementProtocol`: the measurement protocol
+* `protocolParameters`: the configuration parameters of this protocol
+* `n6Delay`: the N6 delay
+* `measuredDelay`: the N6 delay measured
+* `askedEndpoint`: the address of the endpoint of this measurement
+From: 23.501 5.8 -/
+inductive PlaneItem where
+  | sessionType
+  | typeOfRule
+  | typeOfUe
+  | typeOfHome
+  | ipv4Address
+  | allocatedIpv4
+  | address
+  | staticAddress
+  | serverAddress
+  | ipIndex
+  | pcfIndex
+  | ipv6Prefix
+  | allocatedPrefix
+  | otherPrefixes
+  | advertisedPrefix
+  | interfaceId
+  | givenInterfaceId
+  | networkInterfaceIds
+  | supi
+  | supiOfUe
+  | delegatedPrefixes
+  | iaPdAnswered
+  | iaPdSent
+  | detectionInformation
+  | operation
+  | target
+  | macAddress
+  | sourceMac
+  | port
+  | incomingPort
+  | learntPort
+  | sessionId
+  | sessionIdOfUe
+  | remoteTunnel
+  | newAnTunnel
+  | newCnTunnel
+  | givenTunnel
+  | endMarkerMark
+  | markedTunnels
+  | oldTunnels
+  | urrId
+  | urrOfKey
+  | key
+  | keyOfRule
+  | sponsor
+  | sponsorOfRule
+  | accountedPdrs
+  | pdrsToAccount
+  | fiveQi
+  | fiveQiOfFlow
+  | priorityLevel
+  | signalledPriority
+  | marking
+  | determinedMarking
+  | importanceMarkings
+  | listedMarking
+  | sessionAmbr
+  | sessionAmbrOfSession
+  | gfbr
+  | gfbrOfFlow
+  | mfbr
+  | mfbrOfFlow
+  | appId
+  | appIdOfRule
+  | steeringIds
+  | steeringIdsOfRule
+  | sdfFilters
+  | sdfFiltersOfRule
+  | filterInSmf
+  | handling
+  | handlingOfRule
+  | redirectDestination
+  | knownDestination
+  | pfds
+  | nefPfds
+  | preconfiguredPfds
+  | headerControl
+  | uplinkHeaderControl
+  | downlinkHeaderControl
+  | headerValue
+  | sessionInformation
+  | endpoints
+  | smfAddress
+  | endpointCorrelation
+  | upfs
+  | involvedUpfs
+  | involvedButSource
+  | involvedButTarget
+  | networkInstance
+  | groupInstance
+  | sourceInterface
+  | destinationInterface
+  | cnTunnelInfo
+  | sessionFteid
+  | n19Fteid
+  | headerCreation
+  | sessionPeerTunnel
+  | n19PeerTunnel
+  | targetN19Tunnel
+  | destinationAddress
+  | sourceAddress
+  | memberAddresses
+  | peerAddresses
+  | reachedAddresses
+  | broadcastAddress
+  | multicastAddress
+  | precedence
+  | otherPrecedences
+  | matchAllMark
+  | copiesTo
+  | subscribedTo
+  | skipInformation
+  | n19Indication
+  | n6Indication
+  | carryOnMark
+  | headerIndication
+  | duplicationMark
+  | multicastTriggerMark
+  | terminationMark
+  | reportingWindow
+  | sentAt
+  | lastValidTime
+  | reportingSuggestion
+  | receivedSuggestion
+  | remainingIndication
+  | receivedRemaining
+  | monitoredParameters
+  | reportingPeriod
+  | reportingFrequency
+  | reportingThreshold
+  | waitingTime
+  | notificationTarget
+  | givenTarget
+  | correlationId
+  | givenCorrelation
+  | portNumber
+  | portsInUse
+  | userPlaneNodeId
+  | ownNodeId
+  | keptRules
+  | givenRules
+  | instanceOfFar
+  | endMarkerAttribute
+  | enrichmentContainer
+  | interfaceOfFar
+  | headerCreationOfFar
+  | markingOfFar
+  | policyOfFar
+  | handlingAction
+  | headerInformation
+  | handlingCondition
+  | handlingReporting
+  | traceRequirements
+  | qfi
+  | qfiOfQer
+  | ppi
+  | ppiOfQer
+  | setImportance
+  | givenImportance
+  | dlPeriodicity
+  | pcfPeriodicity
+  | nwttPort
+  | tscTarget
+  | tscTargetOfPcf
+  | srrId
+  | triggeringSrr
+  | endpointAddress
+  | n6Instance
+  | measurementProtocol
+  | protocolParameters
+  | n6Delay
+  | measuredDelay
+  | askedEndpoint
+deriving DecidableEq
+
+def PlaneItem.all : List PlaneItem := [.sessionType, .typeOfRule, .typeOfUe, .typeOfHome, .ipv4Address, .allocatedIpv4, .address, .staticAddress, .serverAddress, .ipIndex, .pcfIndex, .ipv6Prefix, .allocatedPrefix, .otherPrefixes, .advertisedPrefix, .interfaceId, .givenInterfaceId, .networkInterfaceIds, .supi, .supiOfUe, .delegatedPrefixes, .iaPdAnswered, .iaPdSent, .detectionInformation, .operation, .target, .macAddress, .sourceMac, .port, .incomingPort, .learntPort, .sessionId, .sessionIdOfUe, .remoteTunnel, .newAnTunnel, .newCnTunnel, .givenTunnel, .endMarkerMark, .markedTunnels, .oldTunnels, .urrId, .urrOfKey, .key, .keyOfRule, .sponsor, .sponsorOfRule, .accountedPdrs, .pdrsToAccount, .fiveQi, .fiveQiOfFlow, .priorityLevel, .signalledPriority, .marking, .determinedMarking, .importanceMarkings, .listedMarking, .sessionAmbr, .sessionAmbrOfSession, .gfbr, .gfbrOfFlow, .mfbr, .mfbrOfFlow, .appId, .appIdOfRule, .steeringIds, .steeringIdsOfRule, .sdfFilters, .sdfFiltersOfRule, .filterInSmf, .handling, .handlingOfRule, .redirectDestination, .knownDestination, .pfds, .nefPfds, .preconfiguredPfds, .headerControl, .uplinkHeaderControl, .downlinkHeaderControl, .headerValue, .sessionInformation, .endpoints, .smfAddress, .endpointCorrelation, .upfs, .involvedUpfs, .involvedButSource, .involvedButTarget, .networkInstance, .groupInstance, .sourceInterface, .destinationInterface, .cnTunnelInfo, .sessionFteid, .n19Fteid, .headerCreation, .sessionPeerTunnel, .n19PeerTunnel, .targetN19Tunnel, .destinationAddress, .sourceAddress, .memberAddresses, .peerAddresses, .reachedAddresses, .broadcastAddress, .multicastAddress, .precedence, .otherPrecedences, .matchAllMark, .copiesTo, .subscribedTo, .skipInformation, .n19Indication, .n6Indication, .carryOnMark, .headerIndication, .duplicationMark, .multicastTriggerMark, .terminationMark, .reportingWindow, .sentAt, .lastValidTime, .reportingSuggestion, .receivedSuggestion, .remainingIndication, .receivedRemaining, .monitoredParameters, .reportingPeriod, .reportingFrequency, .reportingThreshold, .waitingTime, .notificationTarget, .givenTarget, .correlationId, .givenCorrelation, .portNumber, .portsInUse, .userPlaneNodeId, .ownNodeId, .keptRules, .givenRules, .instanceOfFar, .endMarkerAttribute, .enrichmentContainer, .interfaceOfFar, .headerCreationOfFar, .markingOfFar, .policyOfFar, .handlingAction, .headerInformation, .handlingCondition, .handlingReporting, .traceRequirements, .qfi, .qfiOfQer, .ppi, .ppiOfQer, .setImportance, .givenImportance, .dlPeriodicity, .pcfPeriodicity, .nwttPort, .tscTarget, .tscTargetOfPcf, .srrId, .triggeringSrr, .endpointAddress, .n6Instance, .measurementProtocol, .protocolParameters, .n6Delay, .measuredDelay, .askedEndpoint]
+instance : Packs PlaneItem := packsInTwo PlaneItem.all .sessionType
+
+/-- The words under which the values that a node writes are told. -/
+def planePapers : String := "5G user plane management: values"
+/-- The event in which `node` writes `m` while the circumstances `k` hold, with the values that it had to go by and those that it wrote. -/
+def planeWrites (n : Nat) (node : String) (m : PlaneMessage) (k : List PlaneCase) (g h : List (PlaneItem × List Nat)) (b : Bool) : Event := written planePapers n node m k g h b
+/-- The writings of this vocabulary of one of `kinds`. -/
+def planeWritings (kinds : List PlaneMessage) (es : List Event) : List (Nat × Writing PlaneMessage PlaneItem PlaneCase kinds) := writings planePapers kinds es
 
 /-- The words of the acts of this vocabulary. -/
 def planeWords : String := "5G user plane management"

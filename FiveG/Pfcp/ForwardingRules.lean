@@ -77,7 +77,7 @@ def farOptions : PfcpStep → List (OptionTaken FarOption) := optionsTaken 3 Far
 
 /-- With the flags of the Apply Action, the CP function may ask the UP function to drop, forward or buffer packets, to forward MBS session data by multicast or unicast transport, to notify it about the first downlink packet buffered, or, if DDDS is supported, about the first one discarded or buffered for each service data flow, to duplicate packets, to accept or deny requests to join an IP multicast group, to duplicate packets for redundant transmission and to eliminate such duplicates. The FAR may name a BAR; it may have header enrichment information if the UP function supports HEEU, Header Handling Control Rules if it supports USHPH, and a Linked Traffic Endpoint ID if it supports the PDI Optimization. -/
 abbrev farMayAsk : Rule (OptionTaken FarOption) where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "5.41.1"⟩, ⟨"29.244", "8.2.26"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "5.41.1"⟩, ⟨"29.244", "8.2.26"⟩, ⟨"23.501", "5.8.2.19.2"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -221,7 +221,7 @@ def downlinkReported (s : PfcpStep) : List DownlinkReported := match s.happens w
 
 /-- The PFCP Session Report Request about a downlink packet has a Downlink Data Report that identifies the PDRs for which such packets were received. -/
 abbrev downlinkReportNamesItsPdrs : Rule DownlinkReported where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩, ⟨"23.501", "5.8.2.19.2"⟩, ⟨"23.501", "5.8.5.15"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -553,7 +553,7 @@ def functionalityOf (mar : Elements) : Option Nat := (mar.first 171).map lowBits
 
 /-- A MAR gives the Steering Functionality, the Steering Mode, and access specific forwarding action information, with a FAR ID for each access, a Weight if the Steering Mode is Load Balancing, and a Priority if it is Active-Standby or Priority-based. -/
 abbrev marSaysHowToSteer : Rule (RuleAsked 165) where
-  sources := [⟨"29.244", "5.2.7.1"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"23.501", "5.8.5.8"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies x := x.given.created = true
@@ -674,7 +674,7 @@ def trafficIsDistributedByTheMar.watch : Watch trafficIsDistributedByTheMar wher
 
 /-- With the autonomous load-balance flag, the Weights are default percentages, and the UPF may determine its own ones, to maximize the bandwidth in the downlink. -/
 abbrev upfMayChooseItsPercentages : Rule (Handling [.choosesItsPercentages]) where
-  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "7.5.2.8"⟩]
+  sources := [⟨"29.244", "5.2.7.1"⟩, ⟨"29.244", "7.5.2.8"⟩, ⟨"23.501", "5.8.5.8"⟩]
   strength := .may
   actors := ["UPF", "UP function"]
   applies x := .autonomousBalance ∈ x.known
@@ -789,7 +789,7 @@ def stoppedEventsAreNotReported.watch : Watch stoppedEventsAreNotReported where 
 
 /-- When a provisioned event occurs, the UP function generates a Session Report for the SRR and sends it to the CP function with the PFCP Session Report procedure, unless Direct Reporting to a consumer applies, or the Reporting Control Information sends the reports to the trace collection entity. -/
 abbrev eventIsReportedToTheCpFunction : Rule (Handling [.reportsToTheCpFunction]) where
-  sources := [⟨"29.244", "5.2.8.3.1"⟩, ⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.39.4"⟩]
+  sources := [⟨"29.244", "5.2.8.3.1"⟩, ⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.39.4"⟩, ⟨"23.501", "5.8.5.12"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := .directReporting ∉ x.known ∧ .toTheCollector ∉ x.known

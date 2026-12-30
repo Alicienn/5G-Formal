@@ -32,7 +32,7 @@ def requestFates (s : PfcpStep) : List RequestFate :=
 
 /-- Each request gets the response that corresponds to it. A Heartbeat Request gets it at any time, even from an unknown peer. -/
 abbrev requestsAreAnswered : Rule RequestFate where
-  sources := [⟨"29.244", "6.2.2.2"⟩, ⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "6.2.8.3"⟩, ⟨"29.244", "6.2.9.3"⟩, ⟨"29.244", "7.4.5.2.1"⟩, ⟨"29.244", "7.4.6.2"⟩, ⟨"29.244", "7.4.7.2"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩, ⟨"29.244", "6.4"⟩]
+  sources := [⟨"29.244", "6.2.2.2"⟩, ⟨"29.244", "6.2.5.3"⟩, ⟨"29.244", "6.2.6.2.2"⟩, ⟨"29.244", "6.2.6.3.2"⟩, ⟨"29.244", "6.2.7.2.2"⟩, ⟨"29.244", "6.2.7.3.2"⟩, ⟨"29.244", "6.2.8.3"⟩, ⟨"29.244", "6.2.9.3"⟩, ⟨"29.244", "7.4.5.2.1"⟩, ⟨"29.244", "7.4.6.2"⟩, ⟨"29.244", "7.4.7.2"⟩, ⟨"29.244", "6.3.2.3"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩, ⟨"29.244", "6.4"⟩, ⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.2.2"⟩, ⟨"23.502", "4.4.3.1"⟩, ⟨"23.502", "4.4.3.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.request ∈ answeredRequests ∧ x.supportedVersion = true
@@ -209,7 +209,7 @@ def purposesServed (s : PfcpStep) : List PurposeServed := match s.happens with
 /-- An association is set up, modified and terminated with its procedure; what is not related to one session is reported with the Node Report; the sessions affected by a partial failure are deleted with the Session Set Deletion; their reports are moved with the Session Set Modification; PFDs are provisioned with the PFD Management.
 A PFCP session is set up, modified and deleted with the procedure of that name; End Marker packets are asked for with the Session Modification; what is related to one session is reported with the Session Report. -/
 abbrev eachPurposeHasItsProcedure : Rule PurposeServed where
-  sources := [⟨"29.244", "6.2.5.2"⟩, ⟨"29.244", "6.2.6.1"⟩, ⟨"29.244", "6.2.7.1"⟩, ⟨"29.244", "6.2.8.1"⟩, ⟨"29.244", "6.2.9.1"⟩, ⟨"29.244", "6.2.9.2"⟩, ⟨"29.244", "7.4.5.1.1"⟩, ⟨"29.244", "7.4.6.1"⟩, ⟨"29.244", "7.4.7.1"⟩, ⟨"29.244", "5.3.2"⟩, ⟨"29.244", "6.3.2.1"⟩, ⟨"29.244", "6.3.2.2"⟩, ⟨"29.244", "6.3.3.1"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "6.3.4.1"⟩, ⟨"29.244", "6.3.4.2"⟩, ⟨"29.244", "6.3.5.1"⟩, ⟨"29.244", "6.3.5.2"⟩]
+  sources := [⟨"29.244", "6.2.5.2"⟩, ⟨"29.244", "6.2.6.1"⟩, ⟨"29.244", "6.2.7.1"⟩, ⟨"29.244", "6.2.8.1"⟩, ⟨"29.244", "6.2.9.1"⟩, ⟨"29.244", "6.2.9.2"⟩, ⟨"29.244", "7.4.5.1.1"⟩, ⟨"29.244", "7.4.6.1"⟩, ⟨"29.244", "7.4.7.1"⟩, ⟨"29.244", "5.3.2"⟩, ⟨"29.244", "6.3.2.1"⟩, ⟨"29.244", "6.3.2.2"⟩, ⟨"29.244", "6.3.3.1"⟩, ⟨"29.244", "6.3.3.2"⟩, ⟨"29.244", "6.3.4.1"⟩, ⟨"29.244", "6.3.4.2"⟩, ⟨"29.244", "6.3.5.1"⟩, ⟨"29.244", "6.3.5.2"⟩, ⟨"23.502", "4.4.1.2"⟩, ⟨"23.502", "4.4.1.3"⟩, ⟨"23.502", "4.4.1.4"⟩, ⟨"23.502", "4.4.2.2"⟩, ⟨"23.502", "4.4.3.2"⟩, ⟨"23.502", "4.4.3.3"⟩, ⟨"23.502", "4.4.3.4"⟩, ⟨"23.502", "4.4.3.5"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies _ := True

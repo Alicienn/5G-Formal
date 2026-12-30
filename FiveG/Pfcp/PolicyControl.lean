@@ -82,7 +82,7 @@ def gateClosed (uplink : Bool) (gate : Octets) : Bool := if uplink then bitOf ga
 
 /-- The UP function tells uplink from downlink by the Source Interface of the PDR or the Destination Interface of the FAR, and applies the gate for this direction. It discards the packets of a PDR if at least one of its QERs has this gate closed; when it is open, the packets are allowed to be forwarded. -/
 abbrev closedGateDiscards : Rule GateUsed where
-  sources := [⟨"29.244", "5.4.3"⟩]
+  sources := [⟨"29.244", "5.4.3"⟩, ⟨"23.501", "5.8.5.4"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := (isUplink x.source x.destination).isSome = true
