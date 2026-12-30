@@ -1,13 +1,12 @@
 name: Check
+# Nothing runs here after a merge: a pull request must be up to date with main, so its check has seen exactly what lands. pages.yml publishes the page.
+# Four times a day main is built, without the tests, because pull requests can only start from files that a run on main compiled.
 on:
-  # these files change nothing that the build makes; pages.yml publishes the page
-  push: {branches: [main], paths-ignore: ["dashboard/**", "docs/**", tools/dashboard.py, .github/workflows/check.yml, .github/workflows/pages.yml]}
   pull_request: {}
+  schedule: [{cron: "40 */6 * * *"}]
   workflow_dispatch: {}
 permissions: {contents: read}
-# A pull request must be up to date with main to be merged, so what lands on main is exactly what its check has seen.
-# After the merge, only the build is done, which the next pull requests start from.
-env: {MERGED: "${{ github.event_name == 'push' }}"}
+env: {BUILD_ONLY: "${{ github.event_name == 'schedule' }}"}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,29 +16,29 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - run: pip install -r requirements.txt
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_tools.py
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_plan.py
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_problems.py
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_capture.py
       - uses: leanprover/lean-action@v1
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_evidence.py
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_find.py
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tests/test_checkpoint.py
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tools/checkpoint.py check
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tools/verify.py --check
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tools/status.py check
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tools/problems.py check
       - run: python tools/dashboard.py --check
-      - if: env.MERGED != 'true'
+      - if: env.BUILD_ONLY != 'true'
         run: python tools/dashboard.py --public _site/index.html
