@@ -104,3 +104,5 @@ Done on 2026-12-30 for **$12.43**, $0.54 a thousand words, by an agent of Opus 5
 # The NRF: 29.510 clause 6, first part
 
 Protocol, written on 2026-12-30 before any rule: 6.1 without its data model, 6.3 and 6.4, about 21,000 words, mostly tables. One agent of Opus 5.6, which launches no other. Expected: $11 to $18. Then 6.2, 35,600 words, and 6.1.6, 58,000.
+
+**Check of the reported problems**, 2026-12-30: a new agent of Opus 5.5 took 29.510/1 to 19, 38.321/12 to 16 and 24.501/202 for **$2.60**: 19 confirmed, 6 rejected, 4 more found, not checked by anyone else (29.510/20 to 22, 38.321/17). No rule contradicts a rejection. One can say more: the event of a change to CANARY_RELEASE (29.510/19), which `eventIsOfTheOccasion` leaves open, is fixed by the note of table 6.1.6.3.6-1, for the slice on 6.1.6.

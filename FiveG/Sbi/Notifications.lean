@@ -14,7 +14,7 @@ def notifying (authority : String) (facts : List SbiFact) : SbiSent :=
 
 /-- A notification is delivered at the HTTP endpoint that is the authority of the callback URI. It is not judged when it goes through an SCP or a SEPP, nor when the consumer has changed and the producer has replaced the authority. -/
 abbrev notificationGoesToTheCallbackUri : Rule (About "callback URI") where
-  sources := [⟨"29.500", "6.2.1"⟩]
+  sources := [⟨"29.500", "6.2.1"⟩, ⟨"29.510", "5.2.2.6.1"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.6.3"⟩, ⟨"29.510", "5.2.2.6.4"⟩, ⟨"29.510", "5.3.2.5"⟩]
   strength := .must
   actors := ["NF service producer"]
   applies x := x.sent.isCallbackRequest = true ∧ x.sent.originates = true ∧ x.known "callback URI" ≠ [] ∧ isIndirect x.sent.facts = false ∧ x.sent.nextIs .sepp = false ∧ ¬ x.is .uriReplaced = true
