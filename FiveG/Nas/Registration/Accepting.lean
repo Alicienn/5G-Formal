@@ -430,18 +430,17 @@ abbrev mayDetailMico : Rule (Step givesTimersInAccept) where
 def mayDetailMico.watch : Watch mayDetailMico where read := fun es => onlyAbout (mayDetailMicoCases.flatMap (·.2.2)) (networkSteps givesTimersInAccept .whole es)
 
 def timerOfTheAccessCases : List StepCase :=
-  [([], [cameOverNon3gpp], [givesT3512]),
-   ([cameOverNon3gpp], [], [givesNon3gppTimer])]
+  [([], [cameOverNon3gpp, forUpdate], [givesT3512])]
 
-/-- The REGISTRATION ACCEPT has the T3512 value for a request sent over 3GPP access, and the non-3GPP de-registration timer value for one sent over non-3GPP access. -/
+/-- The REGISTRATION ACCEPT of an initial registration has the T3512 value for a request sent over 3GPP access. The non-3GPP de-registration timer value is only allowed for a request over non-3GPP access, not required (8.2.7.17). -/
 abbrev timerOfTheAccess : Rule (Step givesTimersInAccept) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "8.2.7.16"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase timerOfTheAccessCases
   demands x := x.done = true
-  respected := { facts := [(cameOverNon3gpp, false)], deed := givesT3512, done := true }
-  broken := { facts := [(cameOverNon3gpp, false)], deed := givesT3512, done := false }
+  respected := { facts := [(cameOverNon3gpp, false), (forUpdate, false)], deed := givesT3512, done := true }
+  broken := { facts := [(cameOverNon3gpp, false), (forUpdate, false)], deed := givesT3512, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def timerOfTheAccess.watch : Watch timerOfTheAccess where read := fun es => onlyAbout (timerOfTheAccessCases.flatMap (·.2.2)) (networkSteps givesTimersInAccept .whole es)
@@ -757,5 +756,22 @@ abbrev acceptsWithoutUas : Rule (Step handlesUasInInitial) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def acceptsWithoutUas.watch : Watch acceptsWithoutUas where read := fun es => onlyAbout (acceptsWithoutUasCases.flatMap (·.2.2)) (networkSteps handlesUasInInitial .whole es)
+
+def noFeatureUnaskedCases : List StepCase :=
+  [([], [uePutRacs, forUpdate], [givesCapabilityId, givesCapabilityIdDeletion]),
+   ([], [uePutRanTiming, forUpdate], [asksReconnection])]
+
+/-- At an initial registration, the AMF gives neither a UE radio capability ID nor a deletion indication for it unless the UE, not in NB-N1 mode, set the RACS bit, and does not request a reconnection on a change of RAN timing synchronization status unless the UE set the RANtiming bit. -/
+abbrev noFeatureUnasked : Rule (Step givesFeaturesInAccept) where
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.inCase noFeatureUnaskedCases
+  demands x := x.done = false
+  respected := { facts := [(uePutRacs, false), (forUpdate, false)], deed := givesCapabilityId, done := false }
+  broken := { facts := [(uePutRacs, false), (forUpdate, false)], deed := givesCapabilityId, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noFeatureUnasked.watch : Watch noFeatureUnasked where read := fun es => onlyAbout (noFeatureUnaskedCases.flatMap (·.2.2)) (networkSteps givesFeaturesInAccept .whole es)
 
 end FiveG.Nas

@@ -1048,6 +1048,10 @@ def serviceRejectCagScenario : List Event :=
     ++ on (isToRequestService caseC) [sends .gpp (serviceRequest 0 ([])), starts t3517, enters serviceInitiated] ++ ends
     ++ on (receives .gpp (serviceReject 76 ([]))) [resets serviceCounter, stops t3517, setsUpdateStatus roamingNotAllowed, storesUpdateStatus, updatesCag indicationStored, enters registeredPlmnSearch, performs plmnSelectionCag]
     ++ ends)
+  ++ story 5000 "UE5" (know [isUe, integrityProtected, singleRegistration, cagCell, inHomePlmn, hasUpdatedCagEntry, someCagAuthorized]
+    ++ on (isToRequestService caseC) [sends .gpp (serviceRequest 0 ([])), starts t3517, enters serviceInitiated] ++ ends
+    ++ on (receives .gpp (serviceReject 76 ([]))) [resets serviceCounter, stops t3517, setsUpdateStatus roamingNotAllowed, storesUpdateStatus, enters registeredLimited, performs cellSearchCag, setsEpsStatus epsRoamingNotAllowed, resets serviceCounter, entersEmm emmRegistered]
+    ++ ends)
 
 def serviceRejectCagSubject : Subject where
   title := "NAS: service request rejected as a de-registration, #76"

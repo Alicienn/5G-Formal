@@ -109,10 +109,11 @@ def regGranting3Scenario : List Event :=
   ++ story 2200 "Grant3p0r5c0" (know [isNetwork] ++ on givesPoliciesInAccept [givesCategoryDefinitions] ++ ends)
   ++ story 2300 "Grant3p0r5c1" (know [isNetwork, discontinuousOverSatellite] ++ on givesPoliciesInAccept [givesCoverageOffset] ++ ends)
   ++ story 2400 "Grant3p0r5c2" (know [isNetwork, registrationRequestHad "support of the high priority access exemption policy"] ++ on givesPoliciesInAccept [saysHighPriorityExemption] ++ ends)
+  ++ story 2500 "Grant3p0r6c0" (know [isNetwork] ++ lack [forUpdate, discontinuousOverSatellite, registrationRequestHad "support of the high priority access exemption policy"] ++ on givesPoliciesInAccept [] [givesCoverageOffset, saysHighPriorityExemption] ++ ends)
 
 def regGranting3Subject : Subject where
   title := "DRX and policies in the acceptance of an initial registration"
-  members := [⟨answersDrx.watch⟩, ⟨noEdrxUnasked.watch⟩, ⟨mayBaseDrx.watch⟩, ⟨givesPolicies.watch⟩, ⟨keepsOwnTechnology.watch⟩, ⟨mayGivePolicies.watch⟩]
+  members := [⟨answersDrx.watch⟩, ⟨noEdrxUnasked.watch⟩, ⟨mayBaseDrx.watch⟩, ⟨givesPolicies.watch⟩, ⟨keepsOwnTechnology.watch⟩, ⟨mayGivePolicies.watch⟩, ⟨noPolicyUnasked.watch⟩]
   scenario := regGranting3Scenario
   together := Or.inr (by decide +kernel)
 

@@ -1,0 +1,2062 @@
+{
+ "4.2": {
+  "text": "1bfaa0dbcd44807c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.startTimeOfASetupIsIgnored": {
+    "digest": "1c75940209f62d29776f",
+    "match": true,
+    "observable": true,
+    "why": "The Recovery Time Stamp received in PFCP Association Setup Request/Response must be ignored (not used) by any PFCP function, as the clause says."
+   },
+   "FiveG.UserPlane.heartbeatsDetectFailures": {
+    "digest": "dee5560276d93b07b736",
+    "match": true,
+    "observable": true,
+    "why": "SMF/UPF (and MB-SMF/MB-UPF per 8.1A) shall use PFCP Heartbeat to detect peer failure or restart."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.1": {
+  "text": "9d6c32b4fc0c8324",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.failedNodeMayLoseContexts": {
+    "digest": "bb57b62bc308298209ff",
+    "match": true,
+    "observable": true,
+    "why": "Permission for the failed node's affected contexts and associations to be deleted, as the clause allows."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.2": {
+  "text": "1597400ff46b78c3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.noErrorIndicationSoonAfterRestart": {
+    "digest": "ac555b2384947f4fa4d8",
+    "match": true,
+    "observable": true,
+    "why": "During the configurable period after restart the UPF shall not send Error Indication for a G-PDU matching no PDR."
+   },
+   "FiveG.UserPlane.oldAddressesAreNotReusedAtOnce": {
+    "digest": "192a8e5fe9fb1bfb83a8",
+    "match": true,
+    "observable": true,
+    "why": "After a restart the UPF must not immediately reuse F-TEIDs/UE IP addresses it allocated, as the clause requires."
+   },
+   "FiveG.UserPlane.oldResourceIsGivenBack": {
+    "digest": "a37f2db0de911800a1ca",
+    "match": true,
+    "observable": true,
+    "why": "On a restoration request the UPF shall accept the SMF-allocated resource when available and otherwise reject with the restoration-failure cause."
+   },
+   "FiveG.UserPlane.restartIsToldInHeartbeats": {
+    "digest": "e958aeb2a6f543893cde",
+    "match": true,
+    "observable": true,
+    "why": "During or immediately after a restart the node shall put its local Recovery Time Stamp in all Heartbeat messages."
+   },
+   "FiveG.UserPlane.restorationCauseOnlyWithoutResource": {
+    "digest": "b28d742f29b8437d6fe6",
+    "match": true,
+    "observable": true,
+    "why": "The restoration-failure cause is not to be used while the requested resource is still available (the UPF shall then accept it if possible)."
+   },
+   "FiveG.UserPlane.restorationIsIndicated": {
+    "digest": "1dc62cac3c12832dc360",
+    "match": true,
+    "observable": true,
+    "why": "When re-establishing a session with F-TEID or UE IP address allocated in the UPF, the SMF shall include the restoration indication."
+   },
+   "FiveG.UserPlane.restorationShouldBeOrdered": {
+    "digest": "360c0adf16c19435443e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF should prioritize restored sessions by operator policy and control the load on the UPF."
+   },
+   "FiveG.UserPlane.sessionRestorationMayStart": {
+    "digest": "3b720e05e680e3b59a94",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may start restoring PFCP sessions once the PFCP association is re-established."
+   }
+  },
+  "missing": [
+   "The restoration indication tells the UPF the establishment restores an existing session; no item objects to an SMF setting it in an establishment that is not a restoration."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.3.4": {
+  "text": "7e3c153ce030874c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.associationIsSetUpAgain": {
+    "digest": "effda97832c670b0b442",
+    "match": true,
+    "observable": true,
+    "why": "After an Intermediate UPF restart the PFCP association has to be re-established."
+   },
+   "FiveG.UserPlane.noErrorIndicationSoonAfterRestart": {
+    "digest": "ac555b2384947f4fa4d8",
+    "match": true,
+    "observable": true,
+    "why": "The Intermediate UPF shall not send Error Indication for unmatched G-PDUs during the configurable period after restart."
+   },
+   "FiveG.UserPlane.oldResourceIsGivenBack": {
+    "digest": "a37f2db0de911800a1ca",
+    "match": true,
+    "observable": true,
+    "why": "Same accept-if-possible / reject-with-cause obligation for the Intermediate UPF restoration."
+   },
+   "FiveG.UserPlane.reactiveAnswerFitsTheCheck": {
+    "digest": "799eef30c12b99aa0cd5",
+    "match": true,
+    "observable": true,
+    "why": "The SMF must not re-establish a session it does not have nor answer with Error Indication when it has the session ('if so ... otherwise')."
+   },
+   "FiveG.UserPlane.reactiveRestorationFollowsTraffic": {
+    "digest": "7d7970e7eaa512fa53cc",
+    "match": true,
+    "observable": true,
+    "why": "Reactive restoration: wildcard PDR, check of each G-PDU, re-establishment if a session exists, Error Indication otherwise, then deletion of the G-PDU."
+   },
+   "FiveG.UserPlane.restorationCauseOnlyWithoutResource": {
+    "digest": "b28d742f29b8437d6fe6",
+    "match": true,
+    "observable": true,
+    "why": "The restoration-failure cause must not be used while the requested resource is available."
+   },
+   "FiveG.UserPlane.restorationIsIndicated": {
+    "digest": "1dc62cac3c12832dc360",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall include the restoration indication when F-TEID allocation is done in the Intermediate UPF."
+   },
+   "FiveG.UserPlane.restorationShouldBeOrdered": {
+    "digest": "360c0adf16c19435443e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF should prioritize PFCP session restoration, as referenced from 4.3.2."
+   },
+   "FiveG.UserPlane.sessionRestorationMayStart": {
+    "digest": "3b720e05e680e3b59a94",
+    "match": true,
+    "observable": true,
+    "why": "Restoration may start after association setup, proactively when supported, as the clause allows."
+   },
+   "FiveG.UserPlane.smfErrorIndicationPassesThrough": {
+    "digest": "222b46311a08d83d8ec5",
+    "match": true,
+    "observable": true,
+    "why": "The Intermediate UPF shall forward the SMF-generated Error Indication transparently."
+   }
+  },
+  "missing": [
+   "No item states that the SMF's Error Indication for a G-PDU without active session is addressed to the source IP address of the received G-PDU and sent to the Intermediate UPF.",
+   "No item objects to the restoration indication in an establishment that is not a restoration."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.1": {
+  "text": "306b94661d1c20eb",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.failedNodeMayLoseContexts": {
+    "digest": "bb57b62bc308298209ff",
+    "match": true,
+    "observable": true,
+    "why": "Permission for the failed SMF's PDU session contexts and associations to be deleted."
+   },
+   "FiveG.UserPlane.smfShouldNotReuseFteidsAtOnce": {
+    "digest": "0754f65115aecc1863bf",
+    "match": true,
+    "observable": true,
+    "why": "The SMF should avoid reusing previously used F-TEIDs immediately after its restart."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.1": {
+  "text": "ab491865b9bb063c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.restartIsToldInHeartbeats": {
+    "digest": "e958aeb2a6f543893cde",
+    "match": true,
+    "observable": true,
+    "why": "The restarted SMF shall place its local Recovery Time Stamp in all Heartbeat messages."
+   },
+   "FiveG.UserPlane.sessionsOfALostSmfAreDeleted": {
+    "digest": "928edd24b2e01b3a0720",
+    "match": true,
+    "observable": true,
+    "why": "On detecting the SMF PFCP entity restart the UPF shall delete all affected session contexts (other lines from 4.4.3.x)."
+   },
+   "FiveG.UserPlane.unmatchedPduIsDiscarded": {
+    "digest": "0b5201724ecbb8d90c70",
+    "match": true,
+    "observable": true,
+    "why": "A UPF shall discard a GTP-U PDU matching no PDR and return an Error Indication (outside the silent period of 4.3.2)."
+   }
+  },
+  "missing": [
+   "No item states that the Error Indication for a PDU matching no PDR is returned to the originating node of that PDU."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.2.2": {
+  "text": "c8442bac43d1524e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.askedSessionsAreRetained": {
+    "digest": "66dad23ad49be50f1dd3",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall retain the sessions of the existing association for the same Node ID that were not moved to other SMFs."
+   },
+   "FiveG.UserPlane.retentionIsAsked": {
+    "digest": "9abc5e385b5c9ec01f99",
+    "match": true,
+    "observable": true,
+    "why": "The restarted SMF of a set shall request session retention when an association already existed for the same Node ID."
+   },
+   "FiveG.UserPlane.smfOfASetKeepsItsStartTime": {
+    "digest": "ae27e165902ed4d4096c",
+    "match": true,
+    "observable": true,
+    "why": "An SMF of a set restarting with MPAS/SSET shall not change its Recovery Time Stamp."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.1": {
+  "text": "9607685444ca03f5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.sessionsOfALostSmfAreDeleted": {
+    "digest": "928edd24b2e01b3a0720",
+    "match": true,
+    "observable": true,
+    "why": "Without MPAS/SSET, the UPF shall delete the contexts of an SMF entity unreachable for the preconfigured time."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.4.3.2": {
+  "text": "d8f014fa9b1374d1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.excludedSessionsDoNotMove": {
+    "digest": "feddc844523b35f89126",
+    "match": true,
+    "observable": true,
+    "why": "Sessions excluded from restoration must not be moved to another SMF; they are deleted locally."
+   },
+   "FiveG.UserPlane.moveRequestSaysWhatItIs": {
+    "digest": "810b7081f3043741a86e",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall set Report Type UISR in those cases, indicate pending payload, and use the N4-u F-TEID provided."
+   },
+   "FiveG.UserPlane.sessionsMoveWithinTheSet": {
+    "digest": "be3037e3ff85dc0a949e",
+    "match": true,
+    "observable": true,
+    "why": "With MPAS/SSET, on SMF unresponsiveness or instruction, the UPF shall move the non-excluded sessions to another PFCP entity."
+   },
+   "FiveG.UserPlane.sessionsOfALostSmfAreDeleted": {
+    "digest": "928edd24b2e01b3a0720",
+    "match": true,
+    "observable": true,
+    "why": "The UPF shall delete the contexts when no SMF of the set responds, and excluded sessions are deleted locally."
+   },
+   "FiveG.UserPlane.smfSetMayPrepareAndSteer": {
+    "digest": "a1d1ea0e1090f3323e4d",
+    "match": true,
+    "observable": true,
+    "why": "The SMFs of the set may provide alternative addresses, FQ-CSID/Group ID, exclusion, ask to move groups and redirect reports."
+   },
+   "FiveG.UserPlane.upfMayChooseWhenToMove": {
+    "digest": "6b8402753073c9519d3f",
+    "match": true,
+    "observable": true,
+    "why": "The UPF may report proactively, reactively when it has a report, or for pending payload, and may give the reason."
+   }
+  },
+  "missing": [
+   "No item states that the UPF sets the SEID to zero in the Session Report Request sent to the alternative SMF and includes the old CP F-SEID."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.5": {
+  "text": "8937fd5465d84b7a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.n4PathFailureIsANodeFailure": {
+    "digest": "6fb7e101ac7761175eb1",
+    "match": true,
+    "observable": true,
+    "why": "N4 path down should be handled as a peer failure without restart (UPF failure by the SMF, SMF failure by the UPF)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.6.1": {
+  "text": "5a92eee65270f14b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.csidsAreManaged": {
+    "digest": "d9c22a7b8f027c476503",
+    "match": true,
+    "observable": true,
+    "why": "With the feature, CSIDs identify session sets, mapping to resources is kept, failed FQ-CSIDs are signalled, node ids are unique, received FQ-CSIDs are stored."
+   },
+   "FiveG.UserPlane.partialFailureHandlingIsOptional": {
+    "digest": "749d6c32e1690e122733",
+    "match": true,
+    "observable": true,
+    "why": "SMF and UPF may support the partial failure handling feature and assign/update FQ-CSIDs."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.6.2": {
+  "text": "6b9b03150f62a5a2",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.csidsAreManaged": {
+    "digest": "d9c22a7b8f027c476503",
+    "match": true,
+    "observable": true,
+    "why": "The peer shall store the received FQ-CSID; other lines from 4.6.1."
+   },
+   "FiveG.UserPlane.oneFqCsidWithOneCsid": {
+    "digest": "bbabdd6565b1a59c8097",
+    "match": true,
+    "observable": true,
+    "why": "Only one FQ-CSID per session, with exactly one CSID, so several FQ-CSIDs or other CSID counts are forbidden."
+   },
+   "FiveG.UserPlane.partialFailureHandlingIsOptional": {
+    "digest": "749d6c32e1690e122733",
+    "match": true,
+    "observable": true,
+    "why": "SMF and UPF may assign one FQ-CSID at establishment and update it at modification."
+   },
+   "FiveG.UserPlane.partialFailureIsReported": {
+    "digest": "02fe4fa4bdbd54b3e4ca",
+    "match": true,
+    "observable": true,
+    "why": "A node with a partial failure shall send Session Set Deletion to a supporting peer; the receiver shall find the sessions and restore."
+   },
+   "FiveG.UserPlane.setDeletionNeedsASupportingPeer": {
+    "digest": "2fde95113633776a1345",
+    "match": true,
+    "observable": true,
+    "why": "A Session Set Deletion Request is sent only if the peer is known to support the feature, so not otherwise."
+   }
+  },
+  "missing": [
+   "No item states that the PFCP Session Set Deletion Request includes all the CSIDs of the failed components."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.7.1": {
+  "text": "030fc64096ea4dd0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.partialFailureHandlingIsOptional": {
+    "digest": "749d6c32e1690e122733",
+    "match": true,
+    "observable": true,
+    "why": "An SMF in a set and a UPF may support moving sets of sessions."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4.7.2": {
+  "text": "0998e4afb758b82d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.groupsMayBeFormed": {
+    "digest": "e9db0b0aeee3c8829657",
+    "match": true,
+    "observable": true,
+    "why": "An SMF in a set may allocate/update a Group Id, assign an FQ-CSID if partial failure is supported, and trigger group restoration."
+   }
+  },
+  "missing": [
+   "No item states that an allocated Group Id is globally unique."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "4.7.3": {
+  "text": "ecf57445e6feb1ef",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.reportsGoToTheAlternative": {
+    "digest": "a7f59779adfa98a3f71f",
+    "match": true,
+    "observable": true,
+    "why": "For sessions concerned by a Session Set Modification, the UPF shall send subsequent Session Report Requests to the alternative SMF address."
+   },
+   "FiveG.Pfcp.sessionsMayBeMovedTogether": {
+    "digest": "42b42903541cbcafc1ac",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may send a Session Set Modification Request to move sessions by FQ-CSID, Group ID or SMF IP address."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.1": {
+  "text": "0e3bd0dd3cdc017d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Gtpu.errorIsIndicated": {
+    "digest": "631c57e602e06a4e03bb",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU for which no tunnel exists shall be answered with a GTP-U Error Indication."
+   },
+   "FiveG.Gtpu.gpduWithoutContextDiscarded": {
+    "digest": "dc60b3e1f69f7092ec91",
+    "match": true,
+    "observable": true,
+    "why": "A G-PDU for which no tunnel exists shall be discarded."
+   }
+  },
+  "missing": [
+   "No accepted item checks that the Error Indication is sent to the node that sent the G-PDU."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.2.2": {
+  "text": "a6a3bd64de02b5a0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.pathFailureMayBeProbed": {
+    "digest": "8903728892d005e58a97",
+    "match": true,
+    "observable": true,
+    "why": "A GTP-U entity may detect path failure with Echo Request/Response."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.2.1": {
+  "text": "3184014f1dd71a6c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfActsOnTheTransfer": {
+    "digest": "b92e9005da70671ac05f",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall proceed with the release when the UE is CM-CONNECTED, reject when CM-IDLE, and send Modify Request when the transfer IE is received."
+   },
+   "FiveG.UserPlane.amfAnswerFitsTheUeState": {
+    "digest": "9e70352dcd5031aaf1c8",
+    "match": true,
+    "observable": true,
+    "why": "The AMF must not forward the release for an idle UE nor reject it for a connected UE."
+   },
+   "FiveG.UserPlane.anChoosesTheRepair": {
+    "digest": "72e7f8505edf2d1bdc81",
+    "match": true,
+    "observable": true,
+    "why": "The 5G-AN may allocate a new DL F-TEID, move the QoS flows, or release the tunnel and flows."
+   },
+   "FiveG.UserPlane.choiceIsForSplitSessions": {
+    "digest": "248c79ef5114e0a20ae6",
+    "match": true,
+    "observable": true,
+    "why": "Modify instead of release is only for split sessions, and the release request is only when the connection is seen active."
+   },
+   "FiveG.UserPlane.errorIndicationsAreReported": {
+    "digest": "ceab0a2a494e59199147",
+    "match": true,
+    "observable": true,
+    "why": "On Error Indication the UPF shall identify the PFCP session and send an Error Indication Report."
+   },
+   "FiveG.UserPlane.smfHandlesErrorOfAn": {
+    "digest": "b1ed1d501a279c3a0584",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall buffer downlink, ask the release (or modify for split) when active, signal the failed tunnel, and release flows the AN released."
+   },
+   "FiveG.UserPlane.splitSessionLeavesAChoice": {
+    "digest": "898495b18e48f1ba7816",
+    "match": true,
+    "observable": true,
+    "why": "For a split session the SMF may buffer only the failed leg and may instead ask the AN to modify."
+   }
+  },
+  "missing": [
+   "No item states that the SMF provides the UPF with the new N3 DL F-TEID and sets Apply Action to FORW when the 5G-AN allocated one, or associates the moved QoS flows to the other tunnel's DL FAR.",
+   "No item states that the SMF starts the Network Triggered Service Request after the 5G-AN released the session resources.",
+   "No item states that the 5G-AN reports its choice in the User Plane Failure Indication Report IE and sends Modify Indication or Notify, that the AMF forwards these to the SMF, or that the SMF sends Modify Confirm."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.1": {
+  "text": "acfe660b63e32c95",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.anReleasesAfterUpfError": {
+    "digest": "445efb02d8f8818530b0",
+    "match": true,
+    "observable": true,
+    "why": "For an error from a UPF on a non-forwarding NG-U tunnel the 5G-AN shall notify and release the session resources immediately."
+   },
+   "FiveG.UserPlane.anShouldSayWhy": {
+    "digest": "12ac4dbb7641c75990da",
+    "match": true,
+    "observable": true,
+    "why": "The 5G-AN should indicate the release is due to the Error Indication."
+   },
+   "FiveG.UserPlane.forwardingErrorsKeepTheSession": {
+    "digest": "d614de58d417c42d657d",
+    "match": true,
+    "observable": true,
+    "why": "For forwarding-tunnel errors the 5G-AN acts without deleting the PDU session."
+   },
+   "FiveG.UserPlane.forwardingErrorsMayBeIgnored": {
+    "digest": "aeec532d1077886987e5",
+    "match": true,
+    "observable": true,
+    "why": "For errors on forwarding tunnels the 5G-AN may ignore the error or delete the forwarding context."
+   },
+   "FiveG.UserPlane.smfMayRestoreAfterAnRelease": {
+    "digest": "ab5b6cbfe3b531678906",
+    "match": true,
+    "observable": true,
+    "why": "After the AN release the SMF may re-establish the PFCP session when the UPF is a PSA or its own I-UPF."
+   },
+   "FiveG.UserPlane.smfRestoresOnlyItsUpfs": {
+    "digest": "55824f09e3f2f2b87a2d",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may re-establish the PFCP session only if the related UPF is a PSA or its own I-UPF, so not for a foreign UPF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.3.2": {
+  "text": "1ecd3c260f88f47a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.errorIndicationsAreReported": {
+    "digest": "ceab0a2a494e59199147",
+    "match": true,
+    "observable": true,
+    "why": "On Error Indication the UPF shall identify the PFCP session and send an Error Indication Report to the SMF."
+   },
+   "FiveG.UserPlane.smfHandlesErrorOfUpf": {
+    "digest": "1d3fe12552d4eb87cf11",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall identify the PDU session by remote F-TEID and delete PFCP and PDU sessions unless the UPF is its own and restorable."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "5.4": {
+  "text": "2af754b28208e533",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.pathChangesAreReported": {
+    "digest": "c32b03d26b81513f62ee",
+    "match": true,
+    "observable": true,
+    "why": "Every path failure or recovery owed shall be reported in a Node Report Request naming the remote peer."
+   },
+   "FiveG.UserPlane.pathChangesShouldReachOam": {
+    "digest": "deec652fa04a016830ee",
+    "match": true,
+    "observable": true,
+    "why": "The UPF should also notify path failure and recovery via OAM."
+   },
+   "FiveG.UserPlane.smfChoosesForAFailedPath": {
+    "digest": "e44d471cc34a05b5bf9c",
+    "match": true,
+    "observable": true,
+    "why": "On a path failure report the SMF may delete, keep for a while, keep towards an AN, reestablish early, or tell the master node."
+   },
+   "FiveG.UserPlane.smfEndsAFailedPath": {
+    "digest": "dc6abb5da9509f37bd86",
+    "match": true,
+    "observable": true,
+    "why": "The SMF shall delete at expiry if still down, switch to BUFF/NOCP when keeping towards AN, give the failed tunnel, and modify/delete sessions when deleting."
+   },
+   "FiveG.UserPlane.unlimitedKeepingIsForAnPaths": {
+    "digest": "86939f03c5566c722d72",
+    "match": true,
+    "observable": true,
+    "why": "Keeping contexts without a time limit is only allowed for paths towards a 5G-AN."
+   }
+  },
+  "missing": [
+   "No item states that the SMF tries to re-establish NG-RAN resources upon a downlink data notification or service request for sessions kept towards a 5G-AN."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.5": {
+  "text": "9083496e46d67a1d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.restartOfAPeerIsReported": {
+    "digest": "db713512704b7a926d1d",
+    "match": true,
+    "observable": true,
+    "why": "When the CP supports it, the UP shall report the peer restart, the modification of sessions and removal of AN tunnels; the CP shall acknowledge."
+   },
+   "FiveG.UserPlane.restartReportNeedsSupport": {
+    "digest": "7acbc202f2ddc06e7691",
+    "match": true,
+    "observable": true,
+    "why": "The report is sent only when the CP function supports the feature, so not otherwise."
+   },
+   "FiveG.UserPlane.restartReportingIsOptional": {
+    "digest": "7ecc382a2035165f1af9",
+    "match": true,
+    "observable": true,
+    "why": "UPF/SMF may support restart reporting and detect peer restart; the CP may behave as for Error Indication Reports."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.1": {
+  "text": "e19bcf671aa7de6e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.peerFailureMayBeDetected": {
+    "digest": "f0743b7ed3c19401f45b",
+    "match": true,
+    "observable": true,
+    "why": "An NF may detect peer failure/restart via NRF or recovery time in signalling, support the optional procedures and prioritize contexts."
+   },
+   "FiveG.UserPlane.restartTimeMayBeSignalled": {
+    "digest": "0a6eac578b12f0ecb9eb",
+    "match": true,
+    "observable": true,
+    "why": "A producer (6.1) or consumer (6.4.1) may signal a recovery timestamp for the highest binding entity."
+   },
+   "FiveG.UserPlane.restorationShouldSpareThePeer": {
+    "digest": "51e76d69bf2f6a4999ee",
+    "match": true,
+    "observable": true,
+    "why": "An NF should control the load on a peer when performing restoration."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.1": {
+  "text": "93c19d13ec4b993b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.peerFailureMayBeDetected": {
+    "digest": "f0743b7ed3c19401f45b",
+    "match": true,
+    "observable": true,
+    "why": "NFs may support NRF-based failure/restart detection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.2": {
+  "text": "a98758ffb8fb88fc",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.reachablePeerIsNotCleanedUp": {
+    "digest": "769f633adc6eb08ff46d",
+    "match": true,
+    "observable": true,
+    "why": "Clean-up is allowed only if NF A cannot communicate with NF B, so not when it can."
+   },
+   "FiveG.UserPlane.suspendedPeerMayBeCleanedUp": {
+    "digest": "e6ba654dcb917fd72811",
+    "match": true,
+    "observable": true,
+    "why": "On a SUSPENDED notification NF A may trigger restoration or clean-up if it cannot reach NF B."
+   }
+  },
+  "missing": [
+   "No item states that NF B (or OAM) sets the failed NF Service to SUSPENDED in the NRF, or that the NRF marks a non-operative NF SUSPENDED and notifies subscribers."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.3": {
+  "text": "388eed888e6c5e47",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.entityRecoveryTimeIsUpdated": {
+    "digest": "097394b76d8bc00893f1",
+    "match": true,
+    "observable": true,
+    "why": "The recoveryTime of the registered binding entity shall be updated when that whole entity restarted."
+   },
+   "FiveG.UserPlane.recoveryTimeMayBeRegistered": {
+    "digest": "4ffb3cbb843002941040",
+    "match": true,
+    "observable": true,
+    "why": "The NF profile may include recoveryTime, and that of the set/instance to which contexts are bound."
+   },
+   "FiveG.UserPlane.resourcesMayBeTakenAsLost": {
+    "digest": "265f7e0e3272f0064d1f",
+    "match": true,
+    "observable": true,
+    "why": "NF A may consider resources created before the recovery time as lost."
+   }
+  },
+  "missing": [
+   "No item states that, when contexts are lost in a restart, NF B (or OAM) updates the recoveryTime of the NF or NF service in the NRF, nor that the NRF notifies subscribers."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.1": {
+  "text": "b09ef4116545ff2d",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.peerFailureMayBeDetected": {
+    "digest": "f0743b7ed3c19401f45b",
+    "match": true,
+    "observable": true,
+    "why": "NFs may support direct-signalling restart detection."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.2": {
+  "text": "b577d760625e72f1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.producerIsBound": {
+    "digest": "6973d5268160e5bd1ec7",
+    "match": true,
+    "observable": true,
+    "why": "The producer shall return its service instance ID; the consumer shall bind to it, or to the binding entity and timestamp."
+   },
+   "FiveG.UserPlane.producerMayGiveItsStamp": {
+    "digest": "a6d4fa80b56938faa9d4",
+    "match": true,
+    "observable": true,
+    "why": "The producer may put the timestamp in the Binding Indication and its last timestamp in responses; the consumer may then clean up."
+   },
+   "FiveG.UserPlane.resourcesMayBeTakenAsLost": {
+    "digest": "265f7e0e3272f0064d1f",
+    "match": true,
+    "observable": true,
+    "why": "NF A may consider contexts created before the new recovery timestamp as lost."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.4.1": {
+  "text": "4bb27b514910af25",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.peerFailureMayBeDetected": {
+    "digest": "f0743b7ed3c19401f45b",
+    "match": true,
+    "observable": true,
+    "why": "NFs may support detection of consumer restart by direct signalling."
+   },
+   "FiveG.UserPlane.restartTimeMayBeSignalled": {
+    "digest": "0a6eac578b12f0ecb9eb",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may provide a recovery timestamp for its highest binding entity in a Binding Indication."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.4.2": {
+  "text": "a4c3fa62a4243359",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.callbackStampMayBeGiven": {
+    "digest": "97f8713a602f48836c83",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may include the callback-scope timestamp at creation; the Consumer Id/binding may be updated on takeover."
+   },
+   "FiveG.UserPlane.consumerIdDoesNotChange": {
+    "digest": "a7a8849dd64aaac26bf1",
+    "match": true,
+    "observable": true,
+    "why": "The Consumer Id shall be identical for all requests and the same after restart."
+   },
+   "FiveG.UserPlane.consumerIdentifiesItself": {
+    "digest": "a9631d8e0aec67cfcf67",
+    "match": true,
+    "observable": true,
+    "why": "The consumer shall include Consumer Id and last timestamp at creation and after restart, with a unique Id and callback-scope timestamp."
+   },
+   "FiveG.UserPlane.consumerIsRemembered": {
+    "digest": "14f723fe7b5cb0ba66a7",
+    "match": true,
+    "observable": true,
+    "why": "The producer shall store the Consumer Id and timestamp, bind the callback resource, and take a new Consumer Id as a consumer change."
+   },
+   "FiveG.UserPlane.consumerRestartMayBeSeen": {
+    "digest": "977b1aae6f14b4d85f97",
+    "match": true,
+    "observable": true,
+    "why": "The producer may compare timestamps, consider contexts lost, and use 'other service' bindings."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.1": {
+  "text": "ae773487c4332b05",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.instancesMayBeSelected": {
+    "digest": "86b1d901604721a860f0",
+    "match": true,
+    "observable": true,
+    "why": "A producer may expose several service instances and a consumer may discover instances."
+   },
+   "FiveG.UserPlane.scpCanSelectInstances": {
+    "digest": "b1844b7c3767a3546ccc",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall be able to discover all available instances."
+   },
+   "FiveG.UserPlane.targetPlmnShouldReselect": {
+    "digest": "00d2f49d6d04818c6a66",
+    "match": true,
+    "observable": true,
+    "why": "With delegated inter-PLMN reselection, the reselection should be done by an SCP of the target PLMN."
+   },
+   "FiveG.UserPlane.targetScpIsNamed": {
+    "digest": "9767f8208e338c076eaa",
+    "match": true,
+    "observable": true,
+    "why": "The source SCP shall provide the known target-PLMN SCP address in the forwarded request."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.2": {
+  "text": "28f8bf8478cfedc1",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.bindingSelectionIsSupported": {
+    "digest": "9b93cc2cbcbcc78b3b29",
+    "match": true,
+    "observable": true,
+    "why": "With a (Routing) Binding Indication, instance selection/reselection shall follow 29.500 clause 6.12."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.5.3": {
+  "text": "dc73c2c4eafbdb6e",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.anyInstanceMayBeTaken": {
+    "digest": "7a4cfb5945479d6401cf",
+    "match": true,
+    "observable": true,
+    "why": "Without shared storage or set membership, any exposed instance may still be reselected."
+   },
+   "FiveG.UserPlane.consumerMayTakeAnotherInstance": {
+    "digest": "b51cea84b90cc05ee1bc",
+    "match": true,
+    "observable": true,
+    "why": "The consumer may select another instance under the same conditions."
+   },
+   "FiveG.UserPlane.itsResourcesMayBeGone": {
+    "digest": "493242d5a14c737bf5d6",
+    "match": true,
+    "observable": true,
+    "why": "Without shared storage or set membership, the former resources shall not be assumed valid."
+   },
+   "FiveG.UserPlane.newInstanceAnswersAlike": {
+    "digest": "d1b87bffb24b4129a85a",
+    "match": true,
+    "observable": true,
+    "why": "The new instance shall produce the same result as the former one."
+   },
+   "FiveG.UserPlane.sameNfNeedsStorageAndVersion": {
+    "digest": "f7136822bf0f3f56f5c0",
+    "match": true,
+    "observable": true,
+    "why": "Continuing in another instance of the same NF is tied to shared storage and same major version (or a set), so excluded otherwise."
+   },
+   "FiveG.UserPlane.scpCanTakeAnotherInstance": {
+    "digest": "c67e4088574de38044a7",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall be able to select another instance in the same NF (shared storage, same major version) or same set."
+   },
+   "FiveG.UserPlane.scpReceivesTheTarget": {
+    "digest": "60e2dab0bb3a4082f8f0",
+    "match": true,
+    "observable": true,
+    "why": "With delegated reselection the consumer shall include at least one target discovery header."
+   },
+   "FiveG.UserPlane.scpReselectsAUnreachableProducer": {
+    "digest": "49c74dec34f1e4fda964",
+    "match": true,
+    "observable": true,
+    "why": "With delegated reselection, the SCP shall reselect when the target is unreachable and reselection is possible."
+   },
+   "FiveG.UserPlane.scpShouldReceiveTheService": {
+    "digest": "569bfd7a1db574256e92",
+    "match": true,
+    "observable": true,
+    "why": "The consumer should include target NF type, service name and S-NSSAI in discovery headers."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.6.1": {
+  "text": "bfe1fe958d95bf56",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.instancesMayBeSelected": {
+    "digest": "86b1d901604721a860f0",
+    "match": true,
+    "observable": true,
+    "why": "A producer may discover the consumer instances of the set."
+   },
+   "FiveG.UserPlane.scpCanSelectInstances": {
+    "digest": "b1844b7c3767a3546ccc",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall be able to discover the consumer instances of the set."
+   },
+   "FiveG.UserPlane.targetPlmnShouldReselect": {
+    "digest": "00d2f49d6d04818c6a66",
+    "match": true,
+    "observable": true,
+    "why": "With delegated inter-PLMN consumer reselection, it should be done by an SCP of the target PLMN."
+   },
+   "FiveG.UserPlane.targetScpIsNamed": {
+    "digest": "9767f8208e338c076eaa",
+    "match": true,
+    "observable": true,
+    "why": "The source SCP shall provide the target-PLMN SCP address in the forwarded notification."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.6.2": {
+  "text": "00593c9b556491a9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.bindingSelectionIsSupported": {
+    "digest": "9b93cc2cbcbcc78b3b29",
+    "match": true,
+    "observable": true,
+    "why": "With a (Routing) Binding Indication, consumer selection/reselection shall follow 29.500 clause 6.12."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.6.3": {
+  "text": "637dc600cd8b5fd0",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.callbackPrefixFollowsTheConsumer": {
+    "digest": "75f11b29b755d4ed020c",
+    "match": true,
+    "observable": true,
+    "why": "The old callback prefix shall be removed and the new instance's prefix added."
+   },
+   "FiveG.UserPlane.producerMayTakeAnotherConsumer": {
+    "digest": "8b29e8ae8e4c777352f2",
+    "match": true,
+    "observable": true,
+    "why": "The producer may select another consumer instance."
+   },
+   "FiveG.UserPlane.scpCanTakeAnotherConsumer": {
+    "digest": "21169080b7363e45eeba",
+    "match": true,
+    "observable": true,
+    "why": "The SCP shall be able to select another consumer instance via alternate endpoint or set/backup."
+   },
+   "FiveG.UserPlane.scpMayKnowMoreOfTheConsumer": {
+    "digest": "e75cfdd3aedeb176d3d8",
+    "match": true,
+    "observable": true,
+    "why": "The producer may include other discovery headers."
+   },
+   "FiveG.UserPlane.scpShouldKnowTheConsumer": {
+    "digest": "9e5745f5340377f8be3d",
+    "match": true,
+    "observable": true,
+    "why": "The producer should include the consumer NF type and the callback prefix in Request-Info."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.7.1": {
+  "text": "885bc01d2a630471",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.callbackIsThatOfTheProfile": {
+    "digest": "a6f9b784971308d5b110",
+    "match": true,
+    "observable": true,
+    "why": "A callback URI given at UDM registration shall be the one registered in the NF profile."
+   },
+   "FiveG.UserPlane.consumersMayAnnounceThemselves": {
+    "digest": "99667c6182679b399b92",
+    "match": true,
+    "observable": true,
+    "why": "UDR consumers may give their identity, UDM consumers their callback URI, and UDR the Reset-ID."
+   },
+   "FiveG.UserPlane.consumersMayRestore": {
+    "digest": "89f6020b45234fc54522",
+    "match": true,
+    "observable": true,
+    "why": "Consumers may restore temporary data when the last sync time is within the window."
+   },
+   "FiveG.UserPlane.dataRestorationIsOptional": {
+    "digest": "0373eb26e5c296841348",
+    "match": true,
+    "observable": true,
+    "why": "The procedure is optional and may be used for subscriber data migration."
+   },
+   "FiveG.UserPlane.identifiersAreUnderstood": {
+    "digest": "b9d77d22a7653698450d",
+    "match": true,
+    "observable": true,
+    "why": "Receivers shall support all identifiers and apply logical AND between several."
+   },
+   "FiveG.UserPlane.notificationMayDescribeTheLoss": {
+    "digest": "20621bafb59482d3057a",
+    "match": true,
+    "observable": true,
+    "why": "The notification may include identifiers, lastReplicationTime, recoveryTime, time-based indication, migration indications."
+   },
+   "FiveG.UserPlane.notificationShouldBeNarrow": {
+    "digest": "b25d4343139c815221b0",
+    "match": true,
+    "observable": true,
+    "why": "The notification should include identifiers narrowing the affected profiles."
+   },
+   "FiveG.UserPlane.oneCallbackForTheInstance": {
+    "digest": "2def8f4d4dbdf32f143d",
+    "match": true,
+    "observable": true,
+    "why": "The consumer shall not indicate different callback URIs per UE registration."
+   },
+   "FiveG.UserPlane.otherDataAreNotRestored": {
+    "digest": "73a8b670612dfbb88e94",
+    "match": true,
+    "observable": true,
+    "why": "Restoration is tied to the last synchronization time falling in the window, so excluded outside it."
+   },
+   "FiveG.UserPlane.otherPlmnsNeedAnIdentifier": {
+    "digest": "518fbbbb42708eeec253",
+    "match": true,
+    "observable": true,
+    "why": "Notifications to UDM consumers in other PLMNs shall contain at least one identifier."
+   },
+   "FiveG.UserPlane.restartShouldBeNotified": {
+    "digest": "9bc417ed108517725f09",
+    "match": true,
+    "observable": true,
+    "why": "UDR should send notifications on restart based on deployment policy."
+   },
+   "FiveG.UserPlane.restorationTimesAreUtc": {
+    "digest": "e8b2fc3e0980a5e4668a",
+    "match": true,
+    "observable": true,
+    "why": "lastReplicationTime, recoveryTime and lastSynchronizationTime shall be in UTC."
+   },
+   "FiveG.UserPlane.timeLimitIsKept": {
+    "digest": "4bdb0a4640bbd77548c5",
+    "match": true,
+    "observable": true,
+    "why": "Restoration is completed before the indicated time while avoiding load peaks."
+   },
+   "FiveG.UserPlane.udmMayPassTheNotificationOn": {
+    "digest": "eaf16f8981a784878b51",
+    "match": true,
+    "observable": true,
+    "why": "The UDM may forward the notification to consumers in its PLMN and to registered callbacks, and may sequence AMF/EE restoration."
+   }
+  },
+  "missing": [
+   "No item states that the UDR notifies its consumers through their dataRestorationCallbackUri when it detects a potential inconsistency of temporary data.",
+   "No item states that the UDR or UDM sends a single notification per consumer covering all its data to resynchronize.",
+   "No item states that UDR and UDM consumers define a dataRestorationCallbackUri in their NF profile, or that the Reset-ID is returned in the response creating temporary data."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.7.2": {
+  "text": "3a1dbc69d9993e18",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.consumersMayAnnounceThemselves": {
+    "digest": "99667c6182679b399b92",
+    "match": true,
+    "observable": true,
+    "why": "Same permissions for consumers to set identity and callback."
+   },
+   "FiveG.UserPlane.newestDataHaveNoTime": {
+    "digest": "610eb00ecc2376f7e347",
+    "match": true,
+    "observable": true,
+    "why": "A consumer sure its resynchronization is most recent shall not include lastSynchronizationTime."
+   },
+   "FiveG.UserPlane.notificationMayDescribeTheLoss": {
+    "digest": "20621bafb59482d3057a",
+    "match": true,
+    "observable": true,
+    "why": "Same optional contents of the notification."
+   },
+   "FiveG.UserPlane.olderRegistrationDoesNotWin": {
+    "digest": "9e1895537ca2a7b1a9ce",
+    "match": true,
+    "observable": true,
+    "why": "The UDM overwrites the profile only if the received sync time is not older than the stored registration time."
+   },
+   "FiveG.UserPlane.oneUeShouldBeRestoredAtOnce": {
+    "digest": "efb1ecb29c149fc4dc07",
+    "match": true,
+    "observable": true,
+    "why": "Individual-UE restoration should be invoked immediately."
+   },
+   "FiveG.UserPlane.otherDataAreNotRestored": {
+    "digest": "73a8b670612dfbb88e94",
+    "match": true,
+    "observable": true,
+    "why": "Only profiles whose sync time falls in the impacted period need resynchronization."
+   },
+   "FiveG.UserPlane.resynchronizationIsFlagged": {
+    "digest": "e7cae50400be11a5136b",
+    "match": true,
+    "observable": true,
+    "why": "UDM consumers shall include the udrRestartInd flag in resynchronization requests."
+   },
+   "FiveG.UserPlane.synchronizationTimeMayBeGiven": {
+    "digest": "304f0db75edf1c584413",
+    "match": true,
+    "observable": true,
+    "why": "Consumers may give lastSynchronizationTime, UDM may compare it, NEF may give the old subscription id, another UDM may be used."
+   },
+   "FiveG.UserPlane.timeLimitIsKept": {
+    "digest": "4bdb0a4640bbd77548c5",
+    "match": true,
+    "observable": true,
+    "why": "Restoration before the indicated time and spread to avoid congestion."
+   },
+   "FiveG.UserPlane.udmMayPassTheNotificationOn": {
+    "digest": "eaf16f8981a784878b51",
+    "match": true,
+    "observable": true,
+    "why": "The UDM may control the restoration order for the same UE."
+   }
+  },
+  "missing": [
+   "No item states that the UDM forwards a UDR notification to its consumers, or that the UDR stores the consumer identity and sends Nudr_DR_Notification to the discovered callback URI.",
+   "No item states that the NF stores lastSynchronizationTime and the received Reset-ID when creating or updating a resource.",
+   "No item states the resynchronization operations per consumer (UECM Registration, SDM Subscribe, ResultConfirmation with the stored timestamp, EE Subscription), nor that the NEF overwrites its stored subscription id.",
+   "No item states that the UDM sends the Event Exposure subscription to the AMF/SMF with udrRestartInd and restores their EE information, nor that it overwrites or creates the profile and sets the registration time to the current time."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.7.3": {
+  "text": "0e13d1d7dd5ba7b3",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfMayPassTheGroupOn": {
+    "digest": "6db825635dc6c6950df5",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may update the UDM group Id in other NFs."
+   },
+   "FiveG.UserPlane.dataRestorationIsOptional": {
+    "digest": "0373eb26e5c296841348",
+    "match": true,
+    "observable": true,
+    "why": "The restoration procedure may be used for migration."
+   },
+   "FiveG.UserPlane.migratedTrafficIsSwitched": {
+    "digest": "d566f0c1839032733876",
+    "match": true,
+    "observable": true,
+    "why": "Traffic shall be routed to the target UDR/UDM, switched before resynchronization, with rediscovery by user identity and old group discarded."
+   },
+   "FiveG.UserPlane.notificationMayDescribeTheLoss": {
+    "digest": "20621bafb59482d3057a",
+    "match": true,
+    "observable": true,
+    "why": "The notification may carry migration indications."
+   },
+   "FiveG.UserPlane.switchAloneIsRequested": {
+    "digest": "50e2ee7c4a21a5fb38eb",
+    "match": true,
+    "observable": true,
+    "why": "When data are recovered but subscribers move group, traffic switch without resynchronization shall be requested."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.7.3.1": {
+  "text": "3646d8ee4a4900b5",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfFindsTheNewAusf": {
+    "digest": "f3a2613f25c07d4009a8",
+    "match": true,
+    "observable": true,
+    "why": "For indicated subscribers the AMF shall first discover the new AUSF when primary authentication is required."
+   },
+   "FiveG.UserPlane.amfLearnsTheNewAusf": {
+    "digest": "9c631307f4f28d363160",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall be informed of the AUSF reallocation (by the UDM notification)."
+   },
+   "FiveG.UserPlane.ausfMayBeToldPerUe": {
+    "digest": "401964a17160a0f5c6ae",
+    "match": true,
+    "observable": true,
+    "why": "The UDM may inform the AMF per UE via Re-AuthenticationNotification."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.7.4": {
+  "text": "0a67f1565b64816f",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfMayTellTheSmf": {
+    "digest": "d93cb0b4bcb79fca0a99",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may indicate to the SMF(s) that it has initiated resynchronization for the UE."
+   },
+   "FiveG.UserPlane.smfResynchronizesThen": {
+    "digest": "e572abd4465a4bbd2421",
+    "match": true,
+    "observable": true,
+    "why": "If the UE was expected to be resynchronized, the SMF shall then resynchronize it."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.8.1": {
+  "text": "b6bb2e09f84b29e8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfHandlesAFailedVSmf": {
+    "digest": "f7d5a28649349605271e",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall retrieve the sessions of the failed V-SMF and keep them when the V-SMF supports DLSET (6.8.2)."
+   },
+   "FiveG.UserPlane.amfMayEndTheSession": {
+    "digest": "b49f6c3950ee20c491c2",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may reselect a V-SMF to delete (H-SMF without PSETR, V-SMF DLSET) or release locally in other cases."
+   },
+   "FiveG.UserPlane.amfShouldReselect": {
+    "digest": "ef4149266ede7199b272",
+    "match": true,
+    "observable": true,
+    "why": "The AMF should reselect an alternative V-SMF instance when H-SMF has PSETR and V-SMF DLSET."
+   },
+   "FiveG.UserPlane.hSmfHandlesAFailedVSmf": {
+    "digest": "42d476c502ea58386317",
+    "match": true,
+    "observable": true,
+    "why": "The H-SMF shall retrieve sessions of the failed V-SMF, keep them with PSETR+DLSET, delete otherwise."
+   },
+   "FiveG.UserPlane.hSmfShouldReselect": {
+    "digest": "697c31133e9111fbea67",
+    "match": true,
+    "observable": true,
+    "why": "The H-SMF should reselect an alternative V-SMF instance with PSETR and DLSET."
+   },
+   "FiveG.UserPlane.smfClaimsNoMore": {
+    "digest": "79a54095e885ca5aa0a4",
+    "match": true,
+    "observable": true,
+    "why": "PSETR/DLSET/anchorSmfPsetrSupportInd are set only when their conditions hold, so not otherwise."
+   },
+   "FiveG.UserPlane.smfTellsWhatCanBeRestored": {
+    "digest": "37bc34d5897e7d4d3b50",
+    "match": true,
+    "observable": true,
+    "why": "The SMFs shall set PSETR/DLSET when supported/applicable and anchorSmfPsetrSupportInd when the H-SMF supports PSETR."
+   },
+   "FiveG.UserPlane.vSmfHandlesAFailedHSmf": {
+    "digest": "ea6135aac702a23888e2",
+    "match": true,
+    "observable": true,
+    "why": "The V-SMF shall retrieve sessions of the failed H-SMF and keep them with own PSETR and H-SMF DLSET."
+   },
+   "FiveG.UserPlane.vSmfMayReselectOrRelease": {
+    "digest": "f8596cb5c89518887e00",
+    "match": true,
+    "observable": true,
+    "why": "The V-SMF may reselect an H-SMF instance or release and ask the UE to reactivate, as 6.8.2/6.8.3 allow."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.8.2": {
+  "text": "94099873be870332",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfHandlesAFailedVSmf": {
+    "digest": "f7d5a28649349605271e",
+    "match": true,
+    "observable": true,
+    "why": "AMF retrieves sessions and keeps them when V-SMF supports DLSET."
+   },
+   "FiveG.UserPlane.amfMayEndTheSession": {
+    "digest": "b49f6c3950ee20c491c2",
+    "match": true,
+    "observable": true,
+    "why": "AMF may reselect to delete or release locally in the other cases."
+   },
+   "FiveG.UserPlane.amfShouldReselect": {
+    "digest": "ef4149266ede7199b272",
+    "match": true,
+    "observable": true,
+    "why": "The AMF should reselect an alternative V-SMF instance with H-SMF PSETR and V-SMF DLSET."
+   },
+   "FiveG.UserPlane.hSmfHandlesAFailedVSmf": {
+    "digest": "42d476c502ea58386317",
+    "match": true,
+    "observable": true,
+    "why": "H-SMF handling of a V-SMF failure as stated."
+   },
+   "FiveG.UserPlane.hSmfShouldReselect": {
+    "digest": "697c31133e9111fbea67",
+    "match": true,
+    "observable": true,
+    "why": "The H-SMF should reselect an alternative V-SMF instance."
+   },
+   "FiveG.UserPlane.vSmfMayReselectOrRelease": {
+    "digest": "f8596cb5c89518887e00",
+    "match": true,
+    "observable": true,
+    "why": "The V-SMF may request the UE to reactivate after being asked to delete."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.8.3": {
+  "text": "ab6253f55fb18c6c",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.vSmfHandlesAFailedHSmf": {
+    "digest": "ea6135aac702a23888e2",
+    "match": true,
+    "observable": true,
+    "why": "The V-SMF shall retrieve sessions and keep them with PSETR and H-SMF DLSET."
+   },
+   "FiveG.UserPlane.vSmfMayReselectOrRelease": {
+    "digest": "f8596cb5c89518887e00",
+    "match": true,
+    "observable": true,
+    "why": "The V-SMF may reselect an H-SMF instance, or release and ask UE to reactivate in the other cases."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.2": {
+  "text": "402a30001ecfe174",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.ranReportsPwsTrouble": {
+    "digest": "61ac0384a37a6ac707fa",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN shall send PWS Failure Indication; other lines from 7.3."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "7.3": {
+  "text": "cf75e94a906b0834",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.cbcIgnoresDuplicates": {
+    "digest": "59f18db51073d2ae7e01",
+    "match": true,
+    "observable": true,
+    "why": "A duplicate restart indication shortly after a preceding one shall be ignored."
+   },
+   "FiveG.UserPlane.cbcReloadsWarnings": {
+    "digest": "2ff6431d3635a63c007e",
+    "match": true,
+    "observable": true,
+    "why": "The CBC shall consider the service restarted, resend the warnings for those cells, and give the NG-RAN identity."
+   },
+   "FiveG.UserPlane.pwsRestartReachesEveryCbc": {
+    "digest": "6ea2181101f7057186b8",
+    "match": true,
+    "observable": true,
+    "why": "An AMF with several CBCs shall forward the restart indication to all of them."
+   },
+   "FiveG.UserPlane.pwsRestartShouldGoTwice": {
+    "digest": "24e993bff5771d6da693",
+    "match": true,
+    "observable": true,
+    "why": "The NG-RAN should send the indication via two AMFs if possible."
+   },
+   "FiveG.UserPlane.ranReportsPwsTrouble": {
+    "digest": "61ac0384a37a6ac707fa",
+    "match": true,
+    "observable": true,
+    "why": "After restart the NG-RAN shall delete warning data and send PWS Restart Indication when the service is operational or a reload is needed."
+   },
+   "FiveG.UserPlane.reloadMayChangeTheNumber": {
+    "digest": "7d0f8662c54991122622",
+    "match": true,
+    "observable": true,
+    "why": "The CBC may update the number of broadcasts if necessary."
+   },
+   "FiveG.UserPlane.reloadShouldNameTheCells": {
+    "digest": "3dd31fdd2c1c8a95a5d4",
+    "match": true,
+    "observable": true,
+    "why": "The CBC should set the warning area list to the reloaded cells."
+   }
+  },
+  "missing": [
+   "No item states that the PWS Restart Indication includes the NG-RAN identity, the restarted cells and their TAIs and Emergency Area Ids.",
+   "No item states that the resent warning messages keep the same message identifier and serial number."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.1": {
+  "text": "73e53c7c7d67f2db",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "MB-SMF and MB-UPF may support MB-UPF restoration; other optional procedures from 8.3/8.5."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.2": {
+  "text": "31a719379390ce38",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbSmfMayRestore": {
+    "digest": "1b2a866859a70d0a190d",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF may start restoration after association, fall back after refusal, or restore at another MB-UPF."
+   },
+   "FiveG.UserPlane.mbUpfShouldNotReuseAtOnce": {
+    "digest": "398aa2aa7149e0a14834",
+    "match": true,
+    "observable": true,
+    "why": "The MB-UPF should not immediately reuse LL SSM or ingress tunnel addresses after restart."
+   },
+   "FiveG.UserPlane.mbsRestorationAsksNoNewAddress": {
+    "digest": "06975a30c74055006858",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall not set PLLSSM nor CHOOSE in a restoration request."
+   },
+   "FiveG.UserPlane.mbsRestorationKeepsAddresses": {
+    "digest": "03b816eed41ca5e939b2",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall include the MBS Restoration Indication and the previously used LL SSM address/C-TEID or ingress address."
+   },
+   "FiveG.UserPlane.oldResourceIsGivenBack": {
+    "digest": "a37f2db0de911800a1ca",
+    "match": true,
+    "observable": true,
+    "why": "The MB-UPF shall allocate the same address if possible and otherwise reject with the restoration-failure cause."
+   },
+   "FiveG.UserPlane.restartIsToldInHeartbeats": {
+    "digest": "e958aeb2a6f543893cde",
+    "match": true,
+    "observable": true,
+    "why": "The MB-UPF shall place its Recovery Time Stamp in all Heartbeats after restart."
+   },
+   "FiveG.UserPlane.restorationCauseOnlyWithoutResource": {
+    "digest": "b28d742f29b8437d6fe6",
+    "match": true,
+    "observable": true,
+    "why": "The restoration-failure cause is not to be used while the address is available."
+   }
+  },
+  "missing": [
+   "No item objects to the MBS Restoration Indication in an establishment that does not restore an existing MBS session."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.2.3": {
+  "text": "d307b802198fb7f8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbSmfMayRestore": {
+    "digest": "1b2a866859a70d0a190d",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF may restore at an alternative MB-UPF."
+   },
+   "FiveG.UserPlane.newMbUpfAddressIsUsed": {
+    "digest": "c09276ac5cd281d53f9f",
+    "match": true,
+    "observable": true,
+    "why": "AMFs forward, NG-RAN and UPF change multicast group, SMF updates the UPF, AF/MBSF send to the new ingress."
+   },
+   "FiveG.UserPlane.newMbUpfIsMadeKnown": {
+    "digest": "c0a220891ef6911bc841",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall update AMFs, the SMF, or the AF/NEF/MBSF about the new addresses, per transport."
+   },
+   "FiveG.UserPlane.newMbUpfIsSetUp": {
+    "digest": "0e84ad96cc43438bd5b0",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall ask the alternative MB-UPF to join SSM, allocate new ingress or LL SSM address, or send to the endpoints, per transport."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.1": {
+  "text": "271d8d1f55586e63",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "NG-RAN failure restoration procedures are optional to support."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.2.1": {
+  "text": "6ff2b18a418e2b5a",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "Sessions may be restored by the AMF or the MB-SMF."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.2.2": {
+  "text": "73cc8f8f86c224d7",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF-based restoration procedure may be supported."
+   },
+   "FiveG.UserPlane.sharedTunnelIsNotSwitched": {
+    "digest": "343cb4cfda2a7ae889d8",
+    "match": true,
+    "observable": true,
+    "why": "Step 6 shall be skipped when the signalled DL F-TEID is already shared with other NG-RAN nodes."
+   },
+   "FiveG.UserPlane.sharedTunnelMayBeGiven": {
+    "digest": "0281e04b46c989ddeea2",
+    "match": true,
+    "observable": true,
+    "why": "With a shared user plane entity the NG-RAN may return an existing DL F-TEID."
+   }
+  },
+  "missing": [
+   "No item states that the AMF stores the last N2 MBS SM container and re-establishes the broadcast session in the restarted NG-RAN with it.",
+   "No item states that the AMF sends the received N2 container and RAN-ID to the MB-SMF, or that the MB-SMF then switches distribution to the new DL F-TEID and stops the old one."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.2.3": {
+  "text": "d87e14494932d709",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfReportsRanEvents": {
+    "digest": "2857c7bc71e642f6795b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall report NG-RAN restart, new NG-RAN in service (and failure without restart per 8.3.3) to the MB-SMF."
+   },
+   "FiveG.UserPlane.mbSmfRestartsBroadcast": {
+    "digest": "ac2718b76b81714b465e",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall remove the RAN DL F-TEID (unicast), restart the session via the AMF and provision the new DL F-TEID."
+   },
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF-based restoration may be supported."
+   },
+   "FiveG.UserPlane.severalRansMayBeNamed": {
+    "digest": "81d03a0ef747633460e0",
+    "match": true,
+    "observable": true,
+    "why": "The ContextUpdate may include several NG-RAN IDs when triggered by the MB-UPF with a shared user plane entity."
+   }
+  },
+  "missing": [
+   "No item states that the AMF sends the N2 MBS Session Setup Request to the NG-RAN node(s) and returns the response transfer to the MB-SMF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.2.4": {
+  "text": "ae08171154f71fc6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.broadcastMayGetAnotherAmf": {
+    "digest": "5fbec7feb90bb1eaae1c",
+    "match": true,
+    "observable": true,
+    "why": "Another AMF may take over, the MB-SMF may reselect when none came forward, and the AMF may skip NGAP signalling."
+   },
+   "FiveG.UserPlane.mbSmfWaitsForTheSet": {
+    "digest": "4b1ce26023e5e227c369",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF may reselect only when no AMF of the set sent ContextStatusNotify, so not otherwise."
+   }
+  },
+  "missing": [
+   "No item states that the reselected AMF belongs to the same AMF set (using the Binding Indication or NF profile), that the request sets noNgapSignallingInd, or that the MB-SMF sends subsequent signalling via the new AMF."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.3": {
+  "text": "68c3c70b1db26741",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfReportsRanEvents": {
+    "digest": "2857c7bc71e642f6795b",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall report NG-RAN failure without restart to the MB-SMF."
+   },
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "The procedure may be supported."
+   },
+   "FiveG.UserPlane.sharedTunnelMayStay": {
+    "digest": "d6282c14ca1c6f1db6ca",
+    "match": true,
+    "observable": true,
+    "why": "The removal step may be skipped when the DL F-TEID is shared with other NG-RAN nodes."
+   }
+  },
+  "missing": [
+   "No item states that the AMF notification carries the MBS Session ID, the NG-RAN ID and the failure-without-restart indication."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.3.4": {
+  "text": "cd17a59d8eb5c4ef",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "The procedure may be supported."
+   },
+   "FiveG.UserPlane.newTunnelReplacesTheOld": {
+    "digest": "dbbceefe4f6625d62fc4",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall replace the still provisioned N3mb DL F-TEID by the one received in Distribution Setup."
+   },
+   "FiveG.UserPlane.smfMayRestoreMulticast": {
+    "digest": "6b4f997decc15235e90e",
+    "match": true,
+    "observable": true,
+    "why": "The SMF may wait for Service Requests or derive the affected UEs."
+   },
+   "FiveG.UserPlane.upfReportsRanFailure": {
+    "digest": "a64b23e83edae61ab203",
+    "match": false,
+    "observable": true,
+    "why": "The rule only applies to failures seen by Echo, while the text also obliges the report upon receiving a GTP-U Error Indication."
+   }
+  },
+  "missing": [
+   "No item states that the UPF or MB-UPF reports the NG-RAN failure upon receiving a GTP-U Error Indication.",
+   "No item states that the SMF asks the UPF to remove the failed NG-RAN's DL F-TEID and buffer, or that the MB-SMF removes it in the MB-UPF, unless already removed per 5.5."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.4.1.2": {
+  "text": "a322b4236ab5b886",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.deliveryFailuresAreNotified": {
+    "digest": "822a44db92ef92c165a0",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall notify failures returned by, or delivery impossibility to, an NG-RAN node."
+   },
+   "FiveG.UserPlane.failedRansAreForgotten": {
+    "digest": "b1aad16822f9ca960100",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF shall remove a failed NG-RAN node and include a notification URI in every request."
+   },
+   "FiveG.UserPlane.requestsMayNameTheRans": {
+    "digest": "9b53e208b7498eabfdeb",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF may send requests with the list of NG-RAN IDs, including those of a failed AMF."
+   }
+  },
+  "missing": [
+   "No item states that the MB-SMF stores, per AMF, the NG-RAN nodes with shared delivery, or that the AMF distributes the request to the NG-RAN nodes listed (else its stored list)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.5": {
+  "text": "be8a85a24a4bc52b",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "The procedure may be supported."
+   },
+   "FiveG.UserPlane.n3mbPathMayBeRepaired": {
+    "digest": "662ecaf798b05c441fdc",
+    "match": true,
+    "observable": true,
+    "why": "With the procedure supported, the MB-SMF may initiate Broadcast Session Modification; the NG-RAN may switch 5GC or give a new DL F-TEID."
+   }
+  },
+  "missing": [
+   "No item states that the MB-SMF instructs the MB-UPF to deliver towards the new DL F-TEID and stop the old one."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.6": {
+  "text": "9c4c45c91c77e8f6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.mbsRestorationIsOptional": {
+    "digest": "3a34e7ef5fdf7aa0d95b",
+    "match": true,
+    "observable": true,
+    "why": "The procedure may be supported."
+   },
+   "FiveG.UserPlane.n3mbPathMayBeRepaired": {
+    "digest": "662ecaf798b05c441fdc",
+    "match": true,
+    "observable": true,
+    "why": "The MB-SMF may initiate Multicast Session Update; the NG-RAN may give a new DL F-TEID."
+   }
+  },
+  "missing": [
+   "No item states that the NG-RAN starts Distribution Release when it cannot allocate a new DL F-TEID, or Distribution Setup with the new one.",
+   "No item states that the MB-SMF instructs the MB-UPF to stop delivering towards the old DL F-TEID and start towards the new one."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "8.1A": {
+  "text": "ffa7cdd4c7df3abb",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Pfcp.startTimeOfASetupIsIgnored": {
+    "digest": "1c75940209f62d29776f",
+    "match": true,
+    "observable": true,
+    "why": "Recovery Time Stamp in Association Setup messages shall be ignored."
+   },
+   "FiveG.UserPlane.heartbeatsDetectFailures": {
+    "digest": "dee5560276d93b07b736",
+    "match": true,
+    "observable": true,
+    "why": "MB-SMF and MB-UPF shall use PFCP Heartbeats to detect peer failure or restart."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "8.1B": {
+  "text": "98b52aa1a30b7e71",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.pathFailureMayBeProbed": {
+    "digest": "8903728892d005e58a97",
+    "match": true,
+    "observable": true,
+    "why": "The MB-UPF may detect N3mb path failure by GTP-U Echo when unicast transport is used."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.2": {
+  "text": "10cb7680f4863810",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.ranForgetsTssSubscriptions": {
+    "digest": "85a631ced387e1ec459f",
+    "match": true,
+    "observable": true,
+    "why": "On NG Setup to the restarted AMF, the NG-RAN shall delete the TSS subscriptions created by that AMF."
+   },
+   "FiveG.UserPlane.timingPartnersMayBeWatched": {
+    "digest": "393ad77c01e4b0ed0968",
+    "match": true,
+    "observable": true,
+    "why": "The TSCTSF may detect AMF failure via 6.2/6.3 (other lines from 9.3/9.4)."
+   },
+   "FiveG.UserPlane.tsctsfShouldSubscribeAgain": {
+    "digest": "3b50a23559daa0e78a32",
+    "match": true,
+    "observable": true,
+    "why": "The TSCTSF should subscribe again via an AMF after AMF failure (other lines from 9.3)."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.3": {
+  "text": "b0017104aa092635",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfSubscriptionStillExists": {
+    "digest": "fe2b5511c3d4085848f2",
+    "match": true,
+    "observable": true,
+    "why": "Resubscribing at the restarted NG-RAN should be done without a new subscription at the AMF, which still exists."
+   },
+   "FiveG.UserPlane.ranFailureReachesTheTsctsf": {
+    "digest": "13382d89ee11dd35a2e0",
+    "match": true,
+    "observable": true,
+    "why": "The AMF shall notify subscribed TSCTSFs of the NG-RAN failure with or without restart."
+   },
+   "FiveG.UserPlane.timingPartnersMayBeWatched": {
+    "digest": "393ad77c01e4b0ed0968",
+    "match": true,
+    "observable": true,
+    "why": "The TSCTSF may log the NG-RAN failure without restart."
+   },
+   "FiveG.UserPlane.tsctsfShouldSubscribeAgain": {
+    "digest": "3b50a23559daa0e78a32",
+    "match": true,
+    "observable": true,
+    "why": "The TSCTSF should resubscribe at the restarted NG-RAN and consider no more TSS from a failed one."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "9.4": {
+  "text": "5f144edd44edb298",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.UserPlane.amfMayStopTssReporting": {
+    "digest": "29b78cb7a7abbad0edc6",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may delete the subscription and stop TSS reporting when the TSCTSF failed without alternative or does not answer."
+   },
+   "FiveG.UserPlane.otherTsctsfKeepsTheReporting": {
+    "digest": "3acc5e3f3349fa605026",
+    "match": true,
+    "observable": true,
+    "why": "The AMF may drop the subscription and stop reporting only when no alternative TSCTSF can be reselected, so not otherwise."
+   },
+   "FiveG.UserPlane.timingPartnersMayBeWatched": {
+    "digest": "393ad77c01e4b0ed0968",
+    "match": true,
+    "observable": true,
+    "why": "The procedure is optional; the AMF may detect TSCTSF failure."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ }
+}

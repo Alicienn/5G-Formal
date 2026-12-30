@@ -414,4 +414,21 @@ abbrev tellsDisasterResult : Rule (Step handlesDisasterRequest) where
   broken_ok := by decide +kernel
 def tellsDisasterResult.watch : Watch tellsDisasterResult where read := fun es => onlyAbout (tellsDisasterResultCases.flatMap (·.2.2)) (networkSteps handlesDisasterRequest .whole es)
 
+def noPolicyUnaskedCases : List StepCase :=
+  [([], [discontinuousOverSatellite, forUpdate], [givesCoverageOffset]),
+   ([], [registrationRequestHad "support of the high priority access exemption policy", forUpdate], [saysHighPriorityExemption])]
+
+/-- At an initial registration, the AMF does not include the discontinuous coverage maximum time offset unless the UE supports discontinuous coverage and is registered over satellite NG-RAN access, and does not set the HPASE bit unless the UE supports the operator policy for high priority access exemptions. -/
+abbrev noPolicyUnasked : Rule (Step givesPoliciesInAccept) where
+  sources := [⟨"24.501", "5.5.1.2.4"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.inCase noPolicyUnaskedCases
+  demands x := x.done = false
+  respected := { facts := [(discontinuousOverSatellite, false), (forUpdate, false)], deed := givesCoverageOffset, done := false }
+  broken := { facts := [(discontinuousOverSatellite, false), (forUpdate, false)], deed := givesCoverageOffset, done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def noPolicyUnasked.watch : Watch noPolicyUnasked where read := fun es => onlyAbout (noPolicyUnaskedCases.flatMap (·.2.2)) (networkSteps givesPoliciesInAccept .whole es)
+
 end FiveG.Nas

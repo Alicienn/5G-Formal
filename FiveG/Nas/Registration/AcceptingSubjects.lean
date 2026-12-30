@@ -109,10 +109,11 @@ def regAccepting4Scenario : List Event :=
   ++ story 1900 "Accep4p0r7c1" (know [isNetwork, takesSupl] ++ on givesFeaturesInAccept [setsCapability "SUPL"] ++ ends)
   ++ story 2000 "Accep4p0r7c2" (know [isNetwork, takesManyUpp] ++ on givesFeaturesInAccept [setsCapability "MLCSUP", setsCapability "LCS-UPP"] ++ ends)
   ++ story 2100 "Accep4p0r8c0" (know [isNetwork, takesFacility] ++ on givesFeaturesInAccept [setsCapability "EF5L"] ++ ends)
+  ++ story 2200 "Accep4p0r9c0" (know [isNetwork] ++ lack [forUpdate, uePutRacs, uePutRanTiming] ++ on givesFeaturesInAccept [] [givesCapabilityId, givesCapabilityIdDeletion, asksReconnection] ++ ends)
 
 def regAccepting4Subject : Subject where
   title := "Other features in the acceptance of an initial registration"
-  members := [⟨mayGiveCapabilityId.watch⟩, ⟨oneCapabilityIe.watch⟩, ⟨mayGiveDisasterLists.watch⟩, ⟨noDisasterListsWithoutMint.watch⟩, ⟨givesSatelliteForbiddenTais.watch⟩, ⟨mayAskReconnection.watch⟩, ⟨answersMobileIab.watch⟩, ⟨givesPositioningBits.watch⟩, ⟨givesFacilityBit.watch⟩]
+  members := [⟨mayGiveCapabilityId.watch⟩, ⟨oneCapabilityIe.watch⟩, ⟨mayGiveDisasterLists.watch⟩, ⟨noDisasterListsWithoutMint.watch⟩, ⟨givesSatelliteForbiddenTais.watch⟩, ⟨mayAskReconnection.watch⟩, ⟨answersMobileIab.watch⟩, ⟨givesPositioningBits.watch⟩, ⟨givesFacilityBit.watch⟩, ⟨noFeatureUnasked.watch⟩]
   scenario := regAccepting4Scenario
   together := Or.inr (by decide +kernel)
 

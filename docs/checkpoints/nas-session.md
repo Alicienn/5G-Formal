@@ -41,3 +41,5 @@ Two slices written at the same time meet only in the main copy: 6.4.1 and 6.4.2 
 - `plan.py left` lists only the clauses with "shall", "should", "may" or a table of presence. Six elements have none of these and still define a code: they were added after a second look. The list is not proof that a specification is complete.
 - 9.11.4.37 gives a list of packet filters without its number or its length, so a receiver cannot find its end: 24.501/249 to 267 name this and other gaps.
 - With it, every clause of the package with a duty word has its rules. About 30 short clauses of 8.3 say in the present tense when an optional element is included, such as 8.3.7.12, and no rule cites them: whether they ask for something is to be decided. Most of clause 6, 8.3 and 9.11.4 is still to be read by someone independent.
+
+The reading of 9.11.4, the same day, by one agent on Opus 5.5: **$2.01** for 39 clauses, all 39 accepted without a missing demand, every altered rule refused. The tables were read with the rules. The reader looked at the table of the places of the elements for the main messages only.

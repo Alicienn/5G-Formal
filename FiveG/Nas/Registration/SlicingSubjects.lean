@@ -77,10 +77,16 @@ def regSlicing2Scenario : List Event :=
   ++ story 2300 "Slici2p0r3c4" (know [isNetwork, slicingSubscriptionNew] ++ lack [forUpdate] ++ on givesSlicesInAccept [saysSlicingSubscriptionNew] ++ ends)
   ++ story 2400 "Slici2p0r4c0" (know [isNetwork, uePutNsag3gpp] ++ lack [forUpdate] ++ on givesSlicesInAccept [putsNsagInfo] ++ ends)
   ++ story 2500 "Slici2p0r5c0" (know [isNetwork] ++ lack [forUpdate] ++ on givesSlicesInAccept [] [givesFiveTaiLists] ++ ends)
+  ++ story 2600 "Slici2p0r6c0" (know [isNetwork, providesAltMapping] ++ lack [forUpdate] ++ on givesSlicesInAccept [putsAlternativeNssai] ++ ends)
+  ++ story 2700 "Slici2p0r6c1" (know [isNetwork, providesAltMapping, altMissingAllowed, altMissingConfigured] ++ lack [forUpdate] ++ on givesSlicesInAccept [putsAlternativeNssai, putsAltInAllowed, putsAltInConfigured] ++ ends)
+  ++ story 2800 "Slici2p0r6c2" (know [isNetwork, someReplacedBack] ++ lack [forUpdate, allReplacedBack] ++ on givesSlicesInAccept [putsAltWithoutBack] ++ ends)
+  ++ story 2900 "Slici2p0r6c3" (know [isNetwork, allReplacedBack] ++ lack [forUpdate] ++ on givesSlicesInAccept [putsEmptyAlt] ++ ends)
+  ++ story 3000 "Slici2p0r6c4" (know [isNetwork, replacedLeftAos] ++ lack [forUpdate] ++ on givesSlicesInAccept [putsAllowedWithoutReplaced] ++ ends)
+  ++ story 3200 "Slici2p0r8c0" (know [isNetwork] ++ lack [forUpdate, uePutNsag3gpp] ++ on givesSlicesInAccept [] [putsNsagInfo] ++ ends)
 
 def regSlicing2Subject : Subject where
   title := "Configured NSSAI and information about slices in the acceptance of an initial registration"
-  members := [⟨givesNewConfigured.watch⟩, ⟨mayGiveNewConfigured.watch⟩, ⟨fitsConfiguredToNssrg.watch⟩, ⟨updatesSliceInformation.watch⟩, ⟨mayGiveNsagInfo.watch⟩, ⟨limitsNsagTaiLists.watch⟩]
+  members := [⟨givesNewConfigured.watch⟩, ⟨mayGiveNewConfigured.watch⟩, ⟨fitsConfiguredToNssrg.watch⟩, ⟨updatesSliceInformation.watch⟩, ⟨mayGiveNsagInfo.watch⟩, ⟨limitsNsagTaiLists.watch⟩, ⟨replacementInAccept.watch⟩, ⟨noNsagUnasked.watch⟩]
   scenario := regSlicing2Scenario
   together := Or.inr (by decide +kernel)
 

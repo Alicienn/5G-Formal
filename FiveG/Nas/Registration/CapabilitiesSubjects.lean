@@ -116,10 +116,12 @@ def regCapabilities0p3Scenario : List Event :=
   ++ story 1700 "Capab0p3r1c2" (know [isUe, musimUe] ++ lack [forUpdate, onlyPeriodic, disasterUpdate, supports "reject paging request"] ++ on fillsInitialCapability [] [setsCapability "reject paging request"] ++ ends)
   ++ story 1800 "Capab0p3r1c3" (know [isUe, musimUe] ++ lack [forUpdate, onlyPeriodic, disasterUpdate, supportsPagingRestriction] ++ on fillsInitialCapability [] [setsCapability "paging restriction"] ++ ends)
   ++ story 1900 "Capab0p3r1c4" (know [isUe, musimUe] ++ lack [forUpdate, onlyPeriodic, disasterUpdate, saysRejectPaging, saysN1Release] ++ on fillsInitialCapability [] [setsCapability "paging restriction"] ++ ends)
+  ++ story 3000 "Capab0p3r2c0" (know [isUe, registersForEmergency] ++ lack [forUpdate] ++ on fillsInitialCapability [] [setsCapability "NR-PSSI"] ++ ends)
+  ++ story 3100 "Capab0p3r2c1" (know [isUe, overNon3gppNow] ++ lack [forUpdate] ++ on fillsInitialCapability [] [setsCapability "ATUC"] ++ ends)
 
 def regCapabilities0p3Subject : Subject where
   title := "The capabilities that the UE indicates, part 4"
-  members := [⟨capabilitiesMusim.watch⟩, ⟨musimOnlyWhatItSupports.watch⟩]
+  members := [⟨capabilitiesMusim.watch⟩, ⟨musimOnlyWhatItSupports.watch⟩, ⟨capabilitiesWithheld.watch⟩]
   scenario := regCapabilities0p3Scenario
   together := Or.inr (by decide +kernel)
 

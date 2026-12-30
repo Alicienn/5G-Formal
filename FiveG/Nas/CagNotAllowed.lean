@@ -20,12 +20,12 @@ abbrev noCagStatus : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagStatus.watch : Watch noCagStatus where read := fun es => onlyAbout [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, resets registrationCounter] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): a UE that gets a CAG list, in either of the two IEs that can carry it, while in its HPLMN or EHPLMN, replaces the stored one with it. The same after a SERVICE REJECT, and after a CONFIGURATION UPDATE COMMAND if the UE is not in SNPN access operation mode. The same after a REGISTRATION REJECT. The same after a REGISTRATION ACCEPT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): a UE that gets a CAG list, in either of the two IEs that can carry it, while in its HPLMN or EHPLMN, replaces the stored one with it. The same after a SERVICE REJECT, and after a CONFIGURATION UPDATE COMMAND if the UE is not in SNPN access operation mode. The same after a REGISTRATION REJECT. The same after a REGISTRATION ACCEPT, if the UE set the CAG bit in its REGISTRATION REQUEST. -/
 abbrev noCagReplaces : Rule (Step getsCagList) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (¬ x.is isConfigurationUpdate ∨ x.isNot snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ x.is inHomePlmn ∧ x.concerns [updatesCag wholeList]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (¬ x.is isConfigurationUpdate ∨ x.isNot snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ (¬ x.is registrationAccepted ∨ x.is (registrationRequestHad "the CAG bit")) ∧ x.is inHomePlmn ∧ x.concerns [updatesCag wholeList]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (carries 0x75, true), (inHomePlmn, true)], deed := updatesCag wholeList, done := true }
   broken := { facts := [(over .gpp, true), (carries 0x75, true), (inHomePlmn, true)], deed := updatesCag wholeList, done := false }
@@ -33,12 +33,12 @@ abbrev noCagReplaces : Rule (Step getsCagList) where
   broken_ok := by decide +kernel
 def noCagReplaces.watch : Watch noCagReplaces where read := fun es => onlyAbout [updatesCag wholeList] (ueSteps getsCagList .whole es ++ rejectedAs getsCagList [76] es ++ acceptedAs getsCagList es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): a UE that gets a CAG list, in either of the two IEs that can carry it, while in another PLMN, replaces the serving VPLMN's entry of the stored one with the serving VPLMN's entry received. The same after a SERVICE REJECT, and after a CONFIGURATION UPDATE COMMAND if the UE is not in SNPN access operation mode. The same after a REGISTRATION REJECT. The same after a REGISTRATION ACCEPT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): a UE that gets a CAG list, in either of the two IEs that can carry it, while in another PLMN, replaces the serving VPLMN's entry of the stored one with the serving VPLMN's entry received. The same after a SERVICE REJECT, and after a CONFIGURATION UPDATE COMMAND if the UE is not in SNPN access operation mode. The same after a REGISTRATION REJECT. The same after a REGISTRATION ACCEPT, if the UE set the CAG bit in its REGISTRATION REQUEST. -/
 abbrev noCagReplacesEntry : Rule (Step getsCagList) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (¬ x.is isConfigurationUpdate ∨ x.isNot snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ x.isNot inHomePlmn ∧ x.is cagListHasServingEntry ∧ x.concerns [updatesCag servingEntry]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (¬ x.is isConfigurationUpdate ∨ x.isNot snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ (¬ x.is registrationAccepted ∨ x.is (registrationRequestHad "the CAG bit")) ∧ x.isNot inHomePlmn ∧ x.is cagListHasServingEntry ∧ x.concerns [updatesCag servingEntry]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (carries 0x75, true), (inHomePlmn, false), (cagListHasServingEntry, true)], deed := updatesCag servingEntry, done := true }
   broken := { facts := [(over .gpp, true), (carries 0x75, true), (inHomePlmn, false), (cagListHasServingEntry, true)], deed := updatesCag servingEntry, done := false }
@@ -46,12 +46,12 @@ abbrev noCagReplacesEntry : Rule (Step getsCagList) where
   broken_ok := by decide +kernel
 def noCagReplacesEntry.watch : Watch noCagReplacesEntry where read := fun es => onlyAbout [updatesCag servingEntry] (ueSteps getsCagList .whole es ++ rejectedAs getsCagList [76] es ++ acceptedAs getsCagList es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): a UE that gets a CAG list, in either of the two IEs that can carry it, while in another PLMN absent from this list, removes this entry from the stored one. The same after a SERVICE REJECT, and after a CONFIGURATION UPDATE COMMAND if the UE is not in SNPN access operation mode. The same after a REGISTRATION REJECT. The same after a REGISTRATION ACCEPT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): a UE that gets a CAG list, in either of the two IEs that can carry it, while in another PLMN absent from this list, removes this entry from the stored one. The same after a SERVICE REJECT, and after a CONFIGURATION UPDATE COMMAND if the UE is not in SNPN access operation mode. The same after a REGISTRATION REJECT. The same after a REGISTRATION ACCEPT, if the UE set the CAG bit in its REGISTRATION REQUEST. -/
 abbrev noCagRemovesEntry : Rule (Step getsCagList) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (¬ x.is isConfigurationUpdate ∨ x.isNot snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ x.isNot inHomePlmn ∧ x.isNot cagListHasServingEntry ∧ x.concerns [updatesCag servingEntryRemoved]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ (¬ x.is isConfigurationUpdate ∨ x.isNot snpnMode) ∧ (x.is (carries 0x75) ∨ x.is (carries 0x71)) ∧ (¬ x.is registrationAccepted ∨ x.is (registrationRequestHad "the CAG bit")) ∧ x.isNot inHomePlmn ∧ x.isNot cagListHasServingEntry ∧ x.concerns [updatesCag servingEntryRemoved]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (carries 0x75, true), (inHomePlmn, false), (cagListHasServingEntry, false)], deed := updatesCag servingEntryRemoved, done := true }
   broken := { facts := [(over .gpp, true), (carries 0x75, true), (inHomePlmn, false), (cagListHasServingEntry, false)], deed := updatesCag servingEntryRemoved, done := false }
@@ -124,28 +124,28 @@ abbrev noCagOnlyReplaces : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagOnlyReplaces.watch : Watch noCagOnlyReplaces where read := fun es => onlyAbout [updatesCag cellIdsDeleted, updatesCag indicationStored] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, if the updated entry for the current PLMN does not include the indication, or includes it and one or more CAG-IDs are authorized based on the updated "allowed CAG list", or if there is no such entry, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated "CAG information list". After a SERVICE REJECT, the search is the same, and the state another one. The same after a REGISTRATION REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, without a "CAG information list" received, if the updated entry for the current PLMN does not include the indication, or includes it and one or more CAG-IDs are authorized based on the updated "allowed CAG list", or if there is no such entry, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated "CAG information list". After a SERVICE REJECT, the search is the same, and the state another one. The same after a REGISTRATION REJECT. -/
 abbrev noCagCell : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is cagCell ∧ (x.isNot onlyViaCag ∨ x.is someCagAuthorized ∨ x.isNot hasUpdatedCagEntry) ∧ x.exceptService [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ (x.isNot onlyViaCag ∨ x.is someCagAuthorized ∨ x.isNot hasUpdatedCagEntry) ∧ x.exceptService [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
   demands x := x.done = true
-  respected := { facts := [(over .gpp, true), (cagCell, true), (onlyViaCag, false)], deed := enters limitedService, done := true }
-  broken := { facts := [(over .gpp, true), (cagCell, true), (onlyViaCag, false)], deed := enters limitedService, done := false }
+  respected := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, false)], deed := enters limitedService, done := true }
+  broken := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, false)], deed := enters limitedService, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noCagCell.watch : Watch noCagCell where read := fun es => onlyAbout [enters limitedService, performs cellSearchCag] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, if the updated entry for the current PLMN includes the indication and no CAG-ID is authorized based on the updated "allowed CAG list", the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. The same after a REGISTRATION REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, without a "CAG information list" received, if the updated entry for the current PLMN includes the indication and no CAG-ID is authorized based on the updated "allowed CAG list", the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. The same after a REGISTRATION REJECT. -/
 abbrev noCagCellPlmn : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.is cagCell ∧ x.is onlyViaCag ∧ x.isNot someCagAuthorized ∧ ¬ x.isNot hasUpdatedCagEntry ∧ x.exceptService [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ x.is onlyViaCag ∧ x.isNot someCagAuthorized ∧ ¬ x.isNot hasUpdatedCagEntry ∧ x.exceptService [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
   demands x := x.done = true
-  respected := { facts := [(over .gpp, true), (cagCell, true), (onlyViaCag, true), (someCagAuthorized, false)], deed := enters plmnSearch, done := true }
-  broken := { facts := [(over .gpp, true), (cagCell, true), (onlyViaCag, true), (someCagAuthorized, false)], deed := enters plmnSearch, done := false }
+  respected := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, true), (someCagAuthorized, false)], deed := enters plmnSearch, done := true }
+  broken := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, true), (someCagAuthorized, false)], deed := enters plmnSearch, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noCagCellPlmn.watch : Watch noCagCellPlmn where read := fun es => onlyAbout [enters plmnSearch, performs plmnSelectionCag] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)

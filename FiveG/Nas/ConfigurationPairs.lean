@@ -522,9 +522,9 @@ theorem noAllowedIfUnknown_or_requestsRegistrationWith : Apart noAllowedIfUnknow
 theorem noAllowedIfUnknown_or_startsT3555IfAcknowledged : Apart noAllowedIfUnknown startsT3555IfAcknowledged := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
 theorem noAllowedIfUnknown_or_updatesWhenConnected : Apart noAllowedIfUnknown updatesWhenConnected := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2 k.2⟩
 theorem noCagListInEmergency_or_startsT3513 : Apart noCagListInEmergency startsT3513 := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2 k⟩
-theorem noCagRemovesEntry_or_noCagReplaces : Apart noCagRemovesEntry noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2⟩
-theorem noCagRemovesEntry_or_noCagReplacesEntry : Apart noCagRemovesEntry noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2.2⟩
-theorem noCagReplaces_or_noCagReplacesEntry : Apart noCagReplaces noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2 k.2.2.2.2.2.2⟩
+theorem noCagRemovesEntry_or_noCagReplaces : Apart noCagRemovesEntry noCagReplaces := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2.2⟩
+theorem noCagRemovesEntry_or_noCagReplacesEntry : Apart noCagRemovesEntry noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2.2 k.2.2.2.2.2.2.2⟩
+theorem noCagReplaces_or_noCagReplacesEntry : Apart noCagReplaces noCagReplacesEntry := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2.2.2.2 k.2.2.2.2.2.2.2⟩
 theorem noVoiceNotification_or_notifiesOver3gpp : Apart noVoiceNotification notifiesOver3gpp := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2⟩
 theorem noVoiceNotification_or_notifiesOverNon3gpp : Apart noVoiceNotification notifiesOverNon3gpp := ⟨fun x h k => by grind⟩
 theorem noVoiceNotification_or_pagesAheadOfWindow : Apart noVoiceNotification pagesAheadOfWindow := ⟨fun x h k => by exact Step.notBoth (by decide +kernel) h.2.2.2 k.2.2.2.2.2.2.2.2.2.2.2⟩

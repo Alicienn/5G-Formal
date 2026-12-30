@@ -77,7 +77,7 @@ def regRefused0p2Scenario : List Event :=
   ++ story 2900 "Refus0p2r0c19" (know [isUe, over .gpp, singleRegistration] ++ lack [forUpdate] ++ on (registrationRejected [15]) [asAttachReject attachCounter] ++ ends)
   ++ story 3000 "Refus0p2r0c20" (know [isUe, over .gpp, singleRegistration] ++ lack [forUpdate] ++ on (registrationRejected [31]) [asAttachReject attachCounter] ++ ends)
   ++ story 3100 "Refus0p2r0c21" (know [isUe, over .gpp, singleRegistration] ++ lack [forUpdate] ++ on (registrationRejected [78]) [asAttachReject attachCounter] ++ ends)
-  ++ story 3200 "Refus0p2r0c22" (know [isUe, singleRegistration] ++ lack [forUpdate, snpnMode] ++ on (registrationRejected [36]) [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsLastTai, asAttachReject epsTaiList, asAttachReject eKsi, asAttachReject attachCounter] ++ ends)
+  ++ story 3200 "Refus0p2r0c22" (know [isUe, singleRegistration, iabNode, over .gpp] ++ lack [forUpdate, snpnMode] ++ on (registrationRejected [36]) [asAttachReject emmState, asAttachReject epsStatus, asAttachReject guti4g, asAttachReject epsLastTai, asAttachReject epsTaiList, asAttachReject eKsi, asAttachReject attachCounter] ++ ends)
 
 def regRefused0p2Subject : Subject where
   title := "How the UE treats a REGISTRATION REJECT by its cause and its protection, part 3"
@@ -122,8 +122,8 @@ def regRefused2Scenario : List Event :=
   ++ story 1500 "Refus2p0r2c0" (know [isUe, initialStillNeeded] ++ lack [forUpdate] ++ on rejectBackOffOver [startsInitialAgain] ++ ends)
   ++ story 1600 "Refus2p0r3c0" (know [isUe] ++ lack [forUpdate] ++ on (registrationRejected [31]) [setsUpdateStatus roamingNotAllowed, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, disablesN1 .gpp, entersNoCellDeregistered] ++ ends)
   ++ story 1700 "Refus2p0r3c1" (know [isUe, eutraWasDisabled] ++ lack [forUpdate] ++ on (registrationRejected [31]) [enablesEutra] ++ ends)
-  ++ story 1800 "Refus2p0r4c0" (know [isUe, actsForAun3] ++ on (registrationRejected [10]) [aborts registrationProcedure, setsUpdateStatus notUpdated, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters deregistered] ++ ends)
-  ++ story 1900 "Refus2p0r5c0" (know [isUe, snpnMode] ++ lack [forUpdate] ++ on (registrationRejected [36]) [deletes equivalentSnpns] ++ ends)
+  ++ story 1800 "Refus2p0r4c0" (know [isUe, actsForAun3, registersOverWireline] ++ lack [forUpdate] ++ on (registrationRejected [10]) [aborts registrationProcedure, setsUpdateStatus notUpdated, storesUpdateStatus, deletes guti5g, deletes lastTai, deletes taiList, deletes ngKsi, resets registrationCounter, enters deregistered] ++ ends)
+  ++ story 1900 "Refus2p0r5c0" (know [isUe, snpnMode, iabNode, over .gpp] ++ lack [forUpdate] ++ on (registrationRejected [36]) [deletes equivalentSnpns] ++ ends)
 
 def regRefused2Subject : Subject where
   title := "Congestion and redirection to EPC in a REGISTRATION REJECT"
@@ -157,10 +157,10 @@ def regRefused4Scenario : List Event :=
   ++ story 1400 "Refus4p0r3c0" (know [isUe] ++ on (registrationRejected [73]) [resets registrationCounter] ++ ends)
   ++ story 1500 "Refus4p0r3c1" (know [isUe, over .gpp, singleRegistration] ++ on (registrationRejected [73]) [resets attachCounter] ++ ends)
   ++ story 1600 "Refus4p0r3c2" (know [isUe, over .non] ++ on (registrationRejected [73]) [performs networkSelection] ++ ends)
-  ++ story 1700 "Refus4p0r4c0" (know [isUe, over .gpp] ++ lack [registeringForOnboarding] ++ on (registrationRejected [74]) [enters plmnSearch, performs snpnSelection] ++ ends)
-  ++ story 1800 "Refus4p0r4c1" (know [isUe, over .non] ++ lack [registeringForOnboarding] ++ on (registrationRejected [74]) [enters limitedService, performs networkSelection] ++ ends)
-  ++ story 1900 "Refus4p0r4c2" (know [isUe, registeringForOnboarding] ++ on (registrationRejected [74]) [enters plmnSearch] ++ ends)
-  ++ story 2000 "Refus4p0r4c3" (know [isUe, integrityProtected, supportsOtherAccessToSameSnpn] ++ on (registrationRejected [74]) [performs otherAccessLikewise] ++ ends)
+  ++ story 1700 "Refus4p0r4c0" (know [isUe, over .gpp, snpnCell] ++ lack [registeringForOnboarding] ++ on (registrationRejected [74]) [enters plmnSearch, performs snpnSelection] ++ ends)
+  ++ story 1800 "Refus4p0r4c1" (know [isUe, over .non, snpnCell] ++ lack [registeringForOnboarding] ++ on (registrationRejected [74]) [enters limitedService, performs networkSelection] ++ ends)
+  ++ story 1900 "Refus4p0r4c2" (know [isUe, registeringForOnboarding, snpnCell] ++ on (registrationRejected [74]) [enters plmnSearch] ++ ends)
+  ++ story 2000 "Refus4p0r4c3" (know [isUe, integrityProtected, supportsOtherAccessToSameSnpn, snpnCell] ++ on (registrationRejected [74]) [performs otherAccessLikewise] ++ ends)
 
 def regRefused4Subject : Subject where
   title := "An access or a network not authorized in a REGISTRATION REJECT"

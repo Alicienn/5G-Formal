@@ -147,7 +147,7 @@ def dropsReplacedOutsideAosCases : List StepCase :=
 
 /-- Outside the NS-AoS of the replaced S-NSSAI but inside that of the alternative, the AMF gives the allowed and partially allowed NSSAI without the replaced S-NSSAI. -/
 abbrev dropsReplacedOutsideAos : Rule (Step nwUeLeavesReplacedAos) where
-  sources := [⟨"24.501", "4.6.2.7"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "4.6.2.7"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase dropsReplacedOutsideAosCases

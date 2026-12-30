@@ -724,11 +724,11 @@ def uasInRequestCases : List StepCase :=
   [([registersInitiallyForUas], [], [putsUavId]),
    ([registersInitiallyForUas, ussAddressGiven], [], [putsUssAddress]),
    ([registersInitiallyForUas, uasPayloadGiven], [], [givesUasPayload]),
-   ([forUpdate, needsUasRegistration], [onlyPeriodic], [putsUavId]),
-   ([forUpdate, needsUasRegistration, ussAddressGiven], [onlyPeriodic], [putsUssAddress]),
-   ([forUpdate, needsUasRegistration, uasPayloadGiven], [onlyPeriodic], [givesUasPayload])]
+   ([forUpdate, needsUasRegistration], [], [putsUavId]),
+   ([forUpdate, needsUasRegistration, ussAddressGiven], [], [putsUssAddress]),
+   ([forUpdate, needsUasRegistration, uasPayloadGiven], [], [givesUasPayload])]
 
-/-- A UE that registers initially for UAS services gives its CAA-level UAV ID as service-level device ID, and the USS address and the service-level-AA payload with its type if the upper layers gave them. -/
+/-- A UE that registers initially for UAS services, or starts a registration update because it must register for them (case zf of 5.5.1.3.2, whatever other case holds), gives its CAA-level UAV ID as service-level device ID, and the USS address and the service-level-AA payload with its type if the upper layers gave them. -/
 abbrev uasInRequest : Rule (Step fillsInitialRest) where
   sources := [⟨"24.501", "5.5.1.2.2"⟩, ⟨"24.501", "5.5.1.3.2"⟩]
   strength := .must
@@ -761,5 +761,23 @@ abbrev disasterPlmnInRequest : Rule (Step fillsInitialRest) where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def disasterPlmnInRequest.watch : Watch disasterPlmnInRequest where read := fun es => onlyAbout (disasterPlmnInRequestCases.flatMap (·.2.2)) (ueSteps fillsInitialRest .whole es)
+
+def s1AndRacsWithheldCases : List StepCase :=
+  [([forDisasterRoaming], [forUpdate], [setsCapability "S1 mode", includesS1Capability]),
+   ([eutraDisabled], [forUpdate], [setsCapability "S1 mode", includesS1Capability]),
+   ([nbN1], [forUpdate], [setsCapability "RACS", givesNetworkCapabilityId, givesMakerCapabilityId])]
+
+/-- In the REGISTRATION REQUEST of an initial registration, the UE neither sets the S1 mode bit nor includes the S1 UE network capability IE when it registers for disaster roaming or has disabled its E-UTRA capability; in NB-N1 mode, it neither sets the RACS bit nor gives a UE radio capability ID. -/
+abbrev s1AndRacsWithheld : Rule (Step fillsInitialRest) where
+  sources := [⟨"24.501", "5.5.1.2.2"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies x := x.inCase s1AndRacsWithheldCases
+  demands x := x.done = false
+  respected := { facts := [(forDisasterRoaming, true), (forUpdate, false)], deed := setsCapability "S1 mode", done := false }
+  broken := { facts := [(forDisasterRoaming, true), (forUpdate, false)], deed := setsCapability "S1 mode", done := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def s1AndRacsWithheld.watch : Watch s1AndRacsWithheld where read := fun es => onlyAbout (s1AndRacsWithheldCases.flatMap (·.2.2)) (ueSteps fillsInitialRest .whole es)
 
 end FiveG.Nas

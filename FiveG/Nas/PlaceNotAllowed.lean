@@ -388,12 +388,12 @@ abbrev noRoamingSearchNon3gpp : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingSearchNon3gpp.watch : Watch noRoamingSearchNon3gpp where read := fun es => onlyAbout [(enters limitedService).over .non, performs networkSelection] (ueSteps (refused [13]) .whole es)
 
-/-- #13 (Roaming not allowed in this tracking area): a UE outside SNPN mode that gets no list of forbidden TAIs for roaming with the message stores the current TAI in the list of "5GS forbidden tracking areas for roaming". After a SERVICE REJECT, it does so whether or not this IE is there. The same after a REGISTRATION REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): a UE outside SNPN mode that gets no list of forbidden TAIs for roaming with the message stores the current TAI in the list of "5GS forbidden tracking areas for roaming". After a SERVICE REJECT, it does so whether or not this IE is there. The same after a REGISTRATION REJECT. At an update, a UE registered in S1 mode in dual-registration mode chooses its PLMN as 4.8.3 says instead (5.5.1.3.5). -/
 abbrev noRoamingStoresTai : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.isNot snpnMode ∧ (x.isNot (carries 0x1d) ∨ x.is serviceRefused) ∧ x.concerns [stores currentTaiRoaming]
+  applies x := ¬ x.choosesAs483 ∧ x.isNot snpnMode ∧ (x.isNot (carries 0x1d) ∨ x.is serviceRefused) ∧ x.concerns [stores currentTaiRoaming]
   demands x := x.done = true
   respected := { facts := [(snpnMode, false), (carries 0x1d, false)], deed := stores currentTaiRoaming, done := true }
   broken := { facts := [(snpnMode, false), (carries 0x1d, false)], deed := stores currentTaiRoaming, done := false }
@@ -414,12 +414,12 @@ abbrev noRoamingLeavesTai : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingLeavesTai.watch : Watch noRoamingLeavesTai where read := fun es => onlyAbout [stores currentTaiRoaming] (ueSteps (refused [13]) .whole es ++ rejectedAs (refused [13]) [13] es)
 
-/-- #13 (Roaming not allowed in this tracking area): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for roaming", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): a UE in SNPN mode adds the current TAI to the current SNPN's list of "5GS forbidden tracking areas for roaming", kept apart for each subscription (entry of subscriber data or PLMN subscription). The same after a SERVICE REJECT. The same after a REGISTRATION REJECT. At an update, a UE registered in S1 mode in dual-registration mode chooses its PLMN as 4.8.3 says instead (5.5.1.3.5). -/
 abbrev noRoamingStoresTaiOfSnpn : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is snpnMode ∧ x.concerns [stores currentTaiRoamingSnpn]
+  applies x := ¬ x.choosesAs483 ∧ x.is snpnMode ∧ x.concerns [stores currentTaiRoamingSnpn]
   demands x := x.done = true
   respected := { facts := [(snpnMode, true)], deed := stores currentTaiRoamingSnpn, done := true }
   broken := { facts := [(snpnMode, true)], deed := stores currentTaiRoamingSnpn, done := false }
@@ -427,12 +427,12 @@ abbrev noRoamingStoresTaiOfSnpn : Rule (Step (refused [13])) where
   broken_ok := by decide +kernel
 def noRoamingStoresTaiOfSnpn.watch : Watch noRoamingStoresTaiOfSnpn where read := fun es => onlyAbout [stores currentTaiRoamingSnpn] (ueSteps (refused [13]) .whole es ++ rejectedAs (refused [13]) [13] es)
 
-/-- #13 (Roaming not allowed in this tracking area): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the current TAI there along with the GINs broadcast by the SNPN, if any. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. -/
+/-- #13 (Roaming not allowed in this tracking area): if the SNPN is an SNPN selected for localized services in SNPN, the UE stores the current TAI there along with the GINs broadcast by the SNPN, if any. This is not asked after a SERVICE REJECT. The same after a REGISTRATION REJECT. At an update, a UE registered in S1 mode in dual-registration mode chooses its PLMN as 4.8.3 says instead (5.5.1.3.5). -/
 abbrev noRoamingStoresTaiWithGins : Rule (Step (refused [13])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is localizedSnpn ∧ x.exceptService [] ∧ x.concerns [stores currentTaiRoamingGin]
+  applies x := ¬ x.choosesAs483 ∧ x.is localizedSnpn ∧ x.exceptService [] ∧ x.concerns [stores currentTaiRoamingGin]
   demands x := x.done = true
   respected := { facts := [(localizedSnpn, true)], deed := stores currentTaiRoamingGin, done := true }
   broken := { facts := [(localizedSnpn, true)], deed := stores currentTaiRoamingGin, done := false }
