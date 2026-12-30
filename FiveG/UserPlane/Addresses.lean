@@ -49,21 +49,6 @@ abbrev ulClKeepsOneAddress : Rule (Conduct PlaneDeed PlaneCase [.allocatesAnothe
 def ulClKeepsOneAddress.watch : Watch ulClKeepsOneAddress where read := planeConducts [.allocatesAnotherAddress]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def ueRequestsTheType.table : List (Line PlaneDeed PlaneCase) := [(.requestsTheRuleType, [.matchingRuleWithIpType, .typeInIpStack], []), (.requestsTheMatchAllType, [.noSpecificRuleMatches, .matchAllRuleExists, .typeInIpStack], []), (.requestsIpv4v6, [.noSpecificRuleMatches, .noMatchAllRule, .stackBothVersions], []), (.requestsIpv4v6, [.noSpecificRuleMatches, .noMatchAllRule, .stackUnknown], []), (.requestsIpv4, [.noSpecificRuleMatches, .noMatchAllRule, .stackOnlyIpv4], []), (.requestsIpv6, [.noSpecificRuleMatches, .noMatchAllRule, .stackOnlyIpv6], [])]
-/-- The UE asks for the type of a matching URSP rule or UE local configuration with an IP type, if its IP stack supports it; else for the type of the URSP rule that matches everything, if there is one and its stack supports it; else IPv4v6 if it supports both versions or does not know, IPv4 if it supports only IPv4, IPv6 if it supports only IPv6. -/
-abbrev ueRequestsTheType : Rule (Conduct PlaneDeed PlaneCase [.requestsTheRuleType, .requestsTheMatchAllType, .requestsIpv4v6, .requestsIpv4, .requestsIpv6]) where
-  sources := [⟨"23.501", "5.8.2.2.1"⟩]
-  strength := .must
-  actors := ["UE"]
-  applies x := x.called ueRequestsTheType.table = true
-  demands x := x.done = true
-  respected := ⟨.requestsTheRuleType, [.matchingRuleWithIpType, .typeInIpStack], true⟩
-  broken := ⟨.requestsTheRuleType, [.matchingRuleWithIpType, .typeInIpStack], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def ueRequestsTheType.watch : Watch ueRequestsTheType where read := planeConducts [.requestsTheRuleType, .requestsTheMatchAllType, .requestsIpv4v6, .requestsIpv4, .requestsIpv6]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def smfMayListRefusedTypes.table : List (Line PlaneDeed PlaneCase) := [(.listsRefusedTypes, [.answeringTheUe], [])]
 /-- In its answer, the SMF may name the PDU session types that the DNN and S-NSSAI do not allow. -/
 abbrev smfMayListRefusedTypes : Rule (Conduct PlaneDeed PlaneCase [.listsRefusedTypes]) where
@@ -274,21 +259,6 @@ abbrev pcfIndexOnlyWithoutAddress : Rule (Conduct PlaneDeed PlaneCase [.givesThe
 def pcfIndexOnlyWithoutAddress.watch : Watch pcfIndexOnlyWithoutAddress where read := planeConducts [.givesTheIpIndex]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def pcfIndexWins.table : List (Line PlaneDeed PlaneCase) := [(.appliesThePcfIndex, [.indexFromBoth], [])]
-/-- An SMF that got a Subscriber's IP Index from both the UDM and the PCF applies the one of the PCF. -/
-abbrev pcfIndexWins : Rule (Conduct PlaneDeed PlaneCase [.appliesThePcfIndex]) where
-  sources := [⟨"23.501", "5.8.2.2.1"⟩]
-  strength := .must
-  actors := ["SMF", "H-SMF"]
-  applies x := x.called pcfIndexWins.table = true
-  demands x := x.done = true
-  respected := ⟨.appliesThePcfIndex, [.indexFromBoth], true⟩
-  broken := ⟨.appliesThePcfIndex, [.indexFromBoth], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def pcfIndexWins.watch : Watch pcfIndexWins where read := planeConducts [.appliesThePcfIndex]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def addressMayComeFromSeveralPlaces.table : List (Line PlaneDeed PlaneCase) := [(.choosesAllocationByIndex, [.severalAllocationWays], []), (.allocatesFromAnchorPool, [.noStaticAddress], []), (.takesAddressFromUpf, [.noStaticAddress], []), (.takesAddressFromDn, [.noStaticAddress], []), (.givesAPoolId, [.addressFromDn], [])]
 /-- The SMF may use the Subscriber's IP Index to choose among several ways of allocation. Without a static address, it may allocate from a pool of the selected anchor, or obtain the address from the UPF or from the external data network; with an external DHCP or DN-AAA server it may give an IP address pool ID. -/
 abbrev addressMayComeFromSeveralPlaces : Rule (Conduct PlaneDeed PlaneCase [.choosesAllocationByIndex, .allocatesFromAnchorPool, .takesAddressFromUpf, .takesAddressFromDn, .givesAPoolId]) where
@@ -394,9 +364,9 @@ abbrev dnsInformationOnlyIfConfigured : Rule (Conduct PlaneDeed PlaneCase [.give
 def dnsInformationOnlyIfConfigured.watch : Watch dnsInformationOnlyIfConfigured where read := planeConducts [.givesDnsServerInformation]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def ueMaySolicitAndProbe.table : List (Line PlaneDeed PlaneCase) := [(.solicitsAdvertisement, [.statelessAutoconfiguration, .afterEstablishment], []), (.changesTheIdentifier, [], []), (.checksReachability, [], [])]
-/-- With stateless autoconfiguration, the UE may send a Router Solicitation once the PDU session is established; it may change for privacy the interface identifier of its full addresses, and may probe the reachability of the SMF with Neighbor Solicitations. -/
-abbrev ueMaySolicitAndProbe : Rule (Conduct PlaneDeed PlaneCase [.solicitsAdvertisement, .changesTheIdentifier, .checksReachability]) where
+def ueMaySolicitAndProbe.table : List (Line PlaneDeed PlaneCase) := [(.solicitsAdvertisement, [.statelessAutoconfiguration, .afterEstablishment], []), (.changesTheIdentifier, [], []), (.checksReachability, [], []), (.choosesOtherIdentifier, [.statelessAutoconfiguration], [])]
+/-- With stateless autoconfiguration, the UE may send a Router Solicitation once the PDU session is established, and choose by itself the interface identifiers of its addresses that are not link-local. It may change for privacy the interface identifier of its full addresses, and may probe the reachability of the SMF with Neighbor Solicitations. -/
+abbrev ueMaySolicitAndProbe : Rule (Conduct PlaneDeed PlaneCase [.solicitsAdvertisement, .changesTheIdentifier, .checksReachability, .choosesOtherIdentifier]) where
   sources := [⟨"23.501", "5.8.2.2.3"⟩]
   strength := .may
   actors := ["UE"]
@@ -406,22 +376,22 @@ abbrev ueMaySolicitAndProbe : Rule (Conduct PlaneDeed PlaneCase [.solicitsAdvert
   broken := ⟨.solicitsAdvertisement, [.statelessAutoconfiguration, .afterEstablishment], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def ueMaySolicitAndProbe.watch : Watch ueMaySolicitAndProbe where read := planeConducts [.solicitsAdvertisement, .changesTheIdentifier, .checksReachability]
+def ueMaySolicitAndProbe.watch : Watch ueMaySolicitAndProbe where read := planeConducts [.solicitsAdvertisement, .changesTheIdentifier, .checksReachability, .choosesOtherIdentifier]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def smfAdvertisesThePrefix.table : List (Line PlaneDeed PlaneCase) := [(.putsThePrefixInAdvertisements, [.sendsAdvertisement], []), (.givesAnInterfaceIdentifier, [.statelessAutoconfiguration, .firstPrefixOfSession], []), (.recordsSupiAndPrefix, [.prefixAllocated], []), (.answersNeighborSolicitation, [.solicitationFromUe], [])]
-/-- With stateless autoconfiguration, the Router Advertisements carry the IPv6 prefix, the SMF gives the UE an interface identifier for the prefix of the establishment, records the SUPI of the prefix allocated, and answers a Neighbor Solicitation of the UE with a Neighbor Advertisement. -/
-abbrev smfAdvertisesThePrefix : Rule (Conduct PlaneDeed PlaneCase [.putsThePrefixInAdvertisements, .givesAnInterfaceIdentifier, .recordsSupiAndPrefix, .answersNeighborSolicitation]) where
+def smfAdvertisesThePrefix.table : List (Line PlaneDeed PlaneCase) := [(.sendsTheAdvertisement, [.statelessAutoconfiguration, .afterEstablishment], []), (.givesAnInterfaceIdentifier, [.statelessAutoconfiguration, .firstPrefixOfSession], []), (.answersNeighborSolicitation, [.solicitationFromUe], [])]
+/-- With stateless autoconfiguration, the SMF sends the UE a Router Advertisement after the establishment, solicited or not, gives it an interface identifier for the prefix of the establishment, and answers a Neighbor Solicitation with a Neighbor Advertisement. -/
+abbrev smfAdvertisesThePrefix : Rule (Conduct PlaneDeed PlaneCase [.sendsTheAdvertisement, .givesAnInterfaceIdentifier, .answersNeighborSolicitation]) where
   sources := [⟨"23.501", "5.8.2.2.3"⟩]
   strength := .must
   actors := ["SMF"]
   applies x := x.called smfAdvertisesThePrefix.table = true
   demands x := x.done = true
-  respected := ⟨.putsThePrefixInAdvertisements, [.sendsAdvertisement], true⟩
-  broken := ⟨.putsThePrefixInAdvertisements, [.sendsAdvertisement], false⟩
+  respected := ⟨.sendsTheAdvertisement, [.statelessAutoconfiguration, .afterEstablishment], true⟩
+  broken := ⟨.sendsTheAdvertisement, [.statelessAutoconfiguration, .afterEstablishment], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def smfAdvertisesThePrefix.watch : Watch smfAdvertisesThePrefix where read := planeConducts [.putsThePrefixInAdvertisements, .givesAnInterfaceIdentifier, .recordsSupiAndPrefix, .answersNeighborSolicitation]
+def smfAdvertisesThePrefix.watch : Watch smfAdvertisesThePrefix where read := planeConducts [.sendsTheAdvertisement, .givesAnInterfaceIdentifier, .answersNeighborSolicitation]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def noIdentifierForNewAnchor.table : List (Line PlaneDeed PlaneCase) := [(.givesAnInterfaceIdentifier, [.prefixForNewAnchor], [.firstPrefixOfSession])]
@@ -437,21 +407,6 @@ abbrev noIdentifierForNewAnchor : Rule (Conduct PlaneDeed PlaneCase [.givesAnInt
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def noIdentifierForNewAnchor.watch : Watch noIdentifierForNewAnchor where read := planeConducts [.givesAnInterfaceIdentifier]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def ueUsesTheGivenIdentifier.table : List (Line PlaneDeed PlaneCase) := [(.usesTheGivenIdentifier, [.identifierGiven], [])]
-/-- The UE configures its link-local address with the interface identifier that the SMF gave. -/
-abbrev ueUsesTheGivenIdentifier : Rule (Conduct PlaneDeed PlaneCase [.usesTheGivenIdentifier]) where
-  sources := [⟨"23.501", "5.8.2.2.3"⟩]
-  strength := .must
-  actors := ["UE"]
-  applies x := x.called ueUsesTheGivenIdentifier.table = true
-  demands x := x.done = true
-  respected := ⟨.usesTheGivenIdentifier, [.identifierGiven], true⟩
-  broken := ⟨.usesTheGivenIdentifier, [.identifierGiven], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def ueUsesTheGivenIdentifier.watch : Watch ueUsesTheGivenIdentifier where read := planeConducts [.usesTheGivenIdentifier]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def ueAvoidsItsIdentities.table : List (Line PlaneDeed PlaneCase) := [(.baseIdentifierOnUeIds, [.buildsInterfaceIdentifier], [])]

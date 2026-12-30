@@ -1585,16 +1585,43 @@
   "clauses": [
    "23.501 5.8.5.6"
   ],
-  "problem": "NOTE 2 and NOTE 3 of the FAR table say that some attributes are required for a FAR that forwards, or forwards or duplicates; this may mean that they must be present in such a FAR, or that they are used only with such an action.",
+  "problem": "NOTE 2 and NOTE 3 of the FAR table say that attributes are required for a FAR that forwards, or forwards or duplicates. Taken at the letter, each forwarding FAR would have the attribute on end markers, which the SMF gives only at a switch of the path, and the container for header enrichment, which the table itself keeps for the uplink. The notes may also mean that the attributes are used only with such an action.",
   "quotes": [
    [
     "23.501 5.8.5.6",
     "These attributes are required for FAR action set to forwarding."
+   ],
+   [
+    "23.501 5.8.5.6",
+    "Only relevant for the uplink direction."
    ]
   ],
-  "reading": "Read as: these attributes are given only with that action.",
+  "reading": "At the letter: a FAR with that action has these attributes. Nothing is said of a FAR with another action.",
   "rules": [
-   "FiveG.UserPlane.farContentIsBounded"
+   "FiveG.UserPlane.farHasItsAttributes"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.501/5",
+  "kind": "contradiction",
+  "clauses": [
+   "23.501 5.8.5.7",
+   "29.244 5.2.2.3.1"
+  ],
+  "problem": "23.501 has the UPF send a final Usage Report whenever a URR is no longer active. In 29.244 the UP function reports at the removal of a URR, or of its last PDR, only if there are non-null measurements.",
+  "quotes": [
+   [
+    "23.501 5.8.5.7",
+    "A final Usage Report is sent for a URR when it is no longer active"
+   ]
+  ],
+  "reading": "Both are kept: the rule of 23.501 asks for the final report in every case, the rule of 29.244 for the one with measurements.",
+  "rules": [
+   "FiveG.UserPlane.lastUsageIsReported",
+   "FiveG.Pfcp.usageIsReportedWhenThereIsACause"
   ],
   "found_by": "author, user-plane",
   "check": "reported",

@@ -19,7 +19,7 @@ abbrev exposureOptions : Rule (Conduct PlaneDeed PlaneCase [.exposesEvents, .reg
 def exposureOptions.watch : Watch exposureOptions where read := planeConducts [.exposesEvents, .registersExposure, .givesReportingSuggestion, .exposesPrivateAddress, .givesPrivateAddress, .givesPublicAddress]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def consumerShouldSubscribeDirectly.table : List (Line PlaneDeed PlaneCase) := [(.subscribesDirectly, [.anyUeTarget], []), (.subscribesDirectly, [.ipTargetWithoutArea], [])]
+def consumerShouldSubscribeDirectly.table : List (Line PlaneDeed PlaneCase) := [(.subscribesDirectly, [.userDataUsage, .anyUeTarget], []), (.subscribesDirectly, [.userDataUsage, .ipTargetWithoutArea], [])]
 /-- For User Data Usage events, the consumer subscribes to the UPF directly when the target is any UE, or a UE IP address without AoI, BSSID, SSID nor DNAI. -/
 abbrev consumerShouldSubscribeDirectly : Rule (Conduct PlaneDeed PlaneCase [.subscribesDirectly]) where
   sources := [⟨"23.501", "5.8.2.17"⟩]
@@ -27,41 +27,41 @@ abbrev consumerShouldSubscribeDirectly : Rule (Conduct PlaneDeed PlaneCase [.sub
   actors := ["NF consumer", "AF", "NEF", "NWDAF", "DCCF", "MFAF"]
   applies x := x.called consumerShouldSubscribeDirectly.table = true
   demands x := x.done = true
-  respected := ⟨.subscribesDirectly, [.anyUeTarget], true⟩
-  broken := ⟨.subscribesDirectly, [.anyUeTarget], false⟩
+  respected := ⟨.subscribesDirectly, [.userDataUsage, .anyUeTarget], true⟩
+  broken := ⟨.subscribesDirectly, [.userDataUsage, .anyUeTarget], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def consumerShouldSubscribeDirectly.watch : Watch consumerShouldSubscribeDirectly where read := planeConducts [.subscribesDirectly]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def consumerElseGoesThroughSmf.table : List (Line PlaneDeed PlaneCase) := [(.subscribesThroughSmf, [.ipTargetWithArea], [.anyUeTarget]), (.subscribesThroughSmf, [.otherTarget], [])]
-/-- In the other cases, the consumer subscribes through the SMF. -/
+def consumerElseGoesThroughSmf.table : List (Line PlaneDeed PlaneCase) := [(.subscribesThroughSmf, [.userDataUsage, .ipTargetWithArea], [.anyUeTarget]), (.subscribesThroughSmf, [.userDataUsage, .otherTarget], [])]
+/-- For User Data Usage events with another target, or with a UE IP address and an AoI, BSSID, SSID or DNAI, the consumer subscribes through the SMF. -/
 abbrev consumerElseGoesThroughSmf : Rule (Conduct PlaneDeed PlaneCase [.subscribesThroughSmf]) where
   sources := [⟨"23.501", "5.8.2.17"⟩]
   strength := .must
   actors := ["NF consumer", "AF", "NEF", "NWDAF", "DCCF", "MFAF"]
   applies x := x.called consumerElseGoesThroughSmf.table = true
   demands x := x.done = true
-  respected := ⟨.subscribesThroughSmf, [.ipTargetWithArea], true⟩
-  broken := ⟨.subscribesThroughSmf, [.ipTargetWithArea], false⟩
+  respected := ⟨.subscribesThroughSmf, [.userDataUsage, .ipTargetWithArea], true⟩
+  broken := ⟨.subscribesThroughSmf, [.userDataUsage, .ipTargetWithArea], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def consumerElseGoesThroughSmf.watch : Watch consumerElseGoesThroughSmf where read := planeConducts [.subscribesThroughSmf]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def upfEndsSubscriptionsAtRelease.table : List (Line PlaneDeed PlaneCase) := [(.notifiesTermination, [.n4SessionReleased, .terminationIndicationReceived], []), (.reportsBeforeWindowEnds, [.delayTolerant], [])]
-/-- At the release of the N4 session, a UPF that got the Subscription termination reporting indication notifies the consumer of the end of its subscription; a delay tolerant report is sent before its window ends. -/
-abbrev upfEndsSubscriptionsAtRelease : Rule (Conduct PlaneDeed PlaneCase [.notifiesTermination, .reportsBeforeWindowEnds]) where
+def upfEndsSubscriptionsAtRelease.table : List (Line PlaneDeed PlaneCase) := [(.endsSubscriptions, [.n4SessionReleased], []), (.notifiesTermination, [.n4SessionReleased, .terminationIndicationReceived], []), (.reportsBeforeWindowEnds, [.delayTolerant], [])]
+/-- The release of the N4 session ends the subscriptions for its UE: the UPF notifies the consumer of this if it got the Subscription termination reporting indication. A delay tolerant report is sent before its window ends. -/
+abbrev upfEndsSubscriptionsAtRelease : Rule (Conduct PlaneDeed PlaneCase [.endsSubscriptions, .notifiesTermination, .reportsBeforeWindowEnds]) where
   sources := [⟨"23.501", "5.8.2.17"⟩]
   strength := .must
   actors := ["UPF"]
   applies x := x.called upfEndsSubscriptionsAtRelease.table = true
   demands x := x.done = true
-  respected := ⟨.notifiesTermination, [.n4SessionReleased, .terminationIndicationReceived], true⟩
-  broken := ⟨.notifiesTermination, [.n4SessionReleased, .terminationIndicationReceived], false⟩
+  respected := ⟨.endsSubscriptions, [.n4SessionReleased], true⟩
+  broken := ⟨.endsSubscriptions, [.n4SessionReleased], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def upfEndsSubscriptionsAtRelease.watch : Watch upfEndsSubscriptionsAtRelease where read := planeConducts [.notifiesTermination, .reportsBeforeWindowEnds]
+def upfEndsSubscriptionsAtRelease.watch : Watch upfEndsSubscriptionsAtRelease where read := planeConducts [.endsSubscriptions, .notifiesTermination, .reportsBeforeWindowEnds]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def remainingDataMayBeSent.table : List (Line PlaneDeed PlaneCase) := [(.sendsRemainingData, [.n4SessionReleased, .remainingDataIndication], []), (.sendsRemainingData, [.n4SessionReleased, .remainingDataByConfiguration], [])]
@@ -137,5 +137,125 @@ abbrev qosReportsShouldWait : Rule (Conduct PlaneDeed PlaneCase [.sendsSubsequen
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def qosReportsShouldWait.watch : Watch qosReportsShouldWait where read := planeConducts [.sendsSubsequentReport]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def otherEventsGoEitherWay.table : List (Line PlaneDeed PlaneCase) := [(.subscribesDirectly, [.otherEvent], [.userDataUsage]), (.subscribesThroughSmf, [.otherEvent], [.userDataUsage])]
+/-- For other events of the UPF than those of User Data Usage, a consumer may subscribe directly or through the SMF. -/
+abbrev otherEventsGoEitherWay : Rule (Conduct PlaneDeed PlaneCase [.subscribesDirectly, .subscribesThroughSmf]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩]
+  strength := .may
+  actors := ["NF consumer", "AF", "NEF", "NWDAF", "DCCF", "MFAF"]
+  applies x := x.called otherEventsGoEitherWay.table = true
+  demands x := x.done = true
+  respected := ⟨.subscribesDirectly, [.otherEvent], true⟩
+  broken := ⟨.subscribesDirectly, [.otherEvent], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def otherEventsGoEitherWay.watch : Watch otherEventsGoEitherWay where read := planeConducts [.subscribesDirectly, .subscribesThroughSmf]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def endedSubscriptionsAreSilent.table : List (Line PlaneDeed PlaneCase) := [(.notifiesOfEndedSubscription, [.n4SessionReleased], [])]
+/-- After the release of the N4 session, the UPF sends no more event notifications for the subscriptions that ended with it, but the notification of their end and the data not yet sent. -/
+abbrev endedSubscriptionsAreSilent : Rule (Conduct PlaneDeed PlaneCase [.notifiesOfEndedSubscription]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called endedSubscriptionsAreSilent.table = true
+  demands x := x.done = false
+  respected := ⟨.notifiesOfEndedSubscription, [.n4SessionReleased], false⟩
+  broken := ⟨.notifiesOfEndedSubscription, [.n4SessionReleased], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def endedSubscriptionsAreSilent.watch : Watch endedSubscriptionsAreSilent where read := planeConducts [.notifiesOfEndedSubscription]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def reportsMayBeJoined.table : List (Line PlaneDeed PlaneCase) := [(.joinsReports, [.severalReports, .concatenationAllowed], [.concatenationNotAllowed])]
+/-- The UPF may put several reports of one event to one endpoint in the same message when the Reporting suggestion information allows it. -/
+abbrev reportsMayBeJoined : Rule (Conduct PlaneDeed PlaneCase [.joinsReports]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩]
+  strength := .may
+  actors := ["UPF"]
+  applies x := x.called reportsMayBeJoined.table = true
+  demands x := x.done = true
+  respected := ⟨.joinsReports, [.severalReports, .concatenationAllowed], true⟩
+  broken := ⟨.joinsReports, [.severalReports, .concatenationAllowed], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def reportsMayBeJoined.watch : Watch reportsMayBeJoined where read := planeConducts [.joinsReports]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def joiningNeedsTheSuggestion.table : List (Line PlaneDeed PlaneCase) := [(.joinsReports, [.severalReports, .concatenationNotAllowed], [.concatenationAllowed])]
+/-- It does not join them when the Reporting suggestion information does not allow it. -/
+abbrev joiningNeedsTheSuggestion : Rule (Conduct PlaneDeed PlaneCase [.joinsReports]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called joiningNeedsTheSuggestion.table = true
+  demands x := x.done = false
+  respected := ⟨.joinsReports, [.severalReports, .concatenationNotAllowed], false⟩
+  broken := ⟨.joinsReports, [.severalReports, .concatenationNotAllowed], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def joiningNeedsTheSuggestion.watch : Watch joiningNeedsTheSuggestion where read := planeConducts [.joinsReports]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def consumerIsNotifiedWhereItAsked.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.terminationNotification, [.terminationSent], [], [.has .terminationMark, .copies .notificationTarget .givenTarget, .copies .correlationId .givenCorrelation]), (.exposureNotification, [.targetGiven], [], [.copies .notificationTarget .givenTarget, .copies .correlationId .givenCorrelation])]
+/-- The notification of the end of a subscription has the termination indication and goes to the target address of the consumer with its correlation ID; so do the QoS monitoring reports to the NF of the Target of reporting. -/
+abbrev consumerIsNotifiedWhereItAsked : Rule (Writing PlaneMessage PlaneItem PlaneCase [.terminationNotification, .exposureNotification]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩, ⟨"23.501", "5.8.2.18"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called consumerIsNotifiedWhereItAsked.table = true ∧ x.sent = true
+  demands x := x.fits consumerIsNotifiedWhereItAsked.table = true
+  respected := ⟨.terminationNotification, [.terminationSent], [(.givenTarget, [273]), (.givenCorrelation, [277])], [(.notificationTarget, [273]), (.correlationId, [277]), (.terminationMark, [1])], true⟩
+  broken := ⟨.terminationNotification, [.terminationSent], [(.givenTarget, [273]), (.givenCorrelation, [277])], [(.notificationTarget, [273]), (.correlationId, [277])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def consumerIsNotifiedWhereItAsked.watch : Watch consumerIsNotifiedWhereItAsked where read := planeWritings [.terminationNotification, .exposureNotification]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def delayHasItsWindow.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.suggestion, [.delayTolerant], [], [.has .reportingWindow])]
+/-- Reporting suggestion information that says delay tolerant also has the Reporting window. -/
+abbrev delayHasItsWindow : Rule (Writing PlaneMessage PlaneItem PlaneCase [.suggestion]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩]
+  strength := .must
+  actors := ["NF consumer", "SMF"]
+  applies x := x.called delayHasItsWindow.table = true ∧ x.sent = true
+  demands x := x.fits delayHasItsWindow.table = true
+  respected := ⟨.suggestion, [.delayTolerant], [], [(.reportingWindow, [249])], true⟩
+  broken := ⟨.suggestion, [.delayTolerant], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def delayHasItsWindow.watch : Watch delayHasItsWindow where read := planeWritings [.suggestion]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def delayedReportIsInTime.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.reportTiming, [.delayTolerant], [], [.has .sentAt, .below .sentAt .lastValidTime])]
+/-- The report is sent before the last valid time of the window. -/
+abbrev delayedReportIsInTime : Rule (Writing PlaneMessage PlaneItem PlaneCase [.reportTiming]) where
+  sources := [⟨"23.501", "5.8.2.17"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called delayedReportIsInTime.table = true ∧ x.sent = true
+  demands x := x.fits delayedReportIsInTime.table = true
+  respected := ⟨.reportTiming, [.delayTolerant], [(.lastValidTime, [1251])], [(.sentAt, [251])], true⟩
+  broken := ⟨.reportTiming, [.delayTolerant], [(.lastValidTime, [1251])], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def delayedReportIsInTime.watch : Watch delayedReportIsInTime where read := planeWritings [.reportTiming]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def monitoringRuleSaysHowToReport.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.monitoringRule, [.srrQosMonitoring], [], [.has .monitoredParameters, .has .reportingPeriod, .has .reportingFrequency]), (.monitoringRule, [.srrQosMonitoring, .eventTriggered], [], [.has .reportingThreshold, .has .waitingTime]), (.monitoringRule, [.srrQosMonitoring, .subscribedThroughSmf], [], [.copies .reportingSuggestion .receivedSuggestion, .copies .remainingIndication .receivedRemaining])]
+/-- The Session Reporting Rule for QoS monitoring has the parameters to monitor, the Reporting period and the Reporting frequency, and, when event triggered, the thresholds and the Minimum waiting time. It has the Reporting suggestion information and the Remaining data reporting indication that a consumer gave in its subscription through the SMF. -/
+abbrev monitoringRuleSaysHowToReport : Rule (Writing PlaneMessage PlaneItem PlaneCase [.monitoringRule]) where
+  sources := [⟨"23.501", "5.8.2.18"⟩, ⟨"23.501", "5.8.5.11"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called monitoringRuleSaysHowToReport.table = true ∧ x.sent = true
+  demands x := x.fits monitoringRuleSaysHowToReport.table = true
+  respected := ⟨.monitoringRule, [.srrQosMonitoring], [], [(.monitoredParameters, [263]), (.reportingPeriod, [265]), (.reportingFrequency, [267])], true⟩
+  broken := ⟨.monitoringRule, [.srrQosMonitoring], [], [(.reportingPeriod, [265]), (.reportingFrequency, [267])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def monitoringRuleSaysHowToReport.watch : Watch monitoringRuleSaysHowToReport where read := planeWritings [.monitoringRule]
 
 end FiveG.UserPlane

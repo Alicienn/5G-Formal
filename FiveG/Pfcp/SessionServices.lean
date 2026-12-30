@@ -21,7 +21,7 @@ def deliveryStatusHasItsFlags.watch : Watch deliveryStatusHasItsFlags where read
 
 /-- The UP function reports the first downlink packet buffered, discarded or dropped for a service data flow in a PFCP Session Report Request, with a Downlink Data Report that identifies the PDR and whose DL Data Status says whether the packet was buffered or discarded; for packets that the CP function had dropped at once, the PDR is enough. -/
 abbrev statusReportSaysWhy : Rule (AimSeen [.statusReported]) where
-  sources := [⟨"29.244", "5.28.1"⟩]
+  sources := [⟨"29.244", "5.28.1"⟩, ⟨"23.501", "5.8.2.19.2"⟩, ⟨"23.501", "5.8.5.15"⟩]
   strength := .must
   actors := ["UP function", "UPF"]
   applies _ := True
@@ -280,7 +280,7 @@ def l2tpFailureMayBeNamed.watch : Watch l2tpFailureMayBeNamed where read := obse
 
 /-- The CP function may ask for an L2TP session between the UP function and the LNS. -/
 abbrev l2tpMayBeAsked : Rule (Service [.asksForAnL2tpSession]) where
-  sources := [⟨"29.244", "5.31.1"⟩]
+  sources := [⟨"29.244", "5.31.1"⟩, ⟨"23.501", "5.8.2.16"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.calledFor [(.asksForAnL2tpSession, [[.l2tpWanted]])] = true

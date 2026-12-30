@@ -181,7 +181,7 @@ def macReportingHasItsUrr.watch : Watch macReportingHasItsUrr where read := obse
 
 /-- In a URR for the reporting of MAC addresses, the SMF may give an Ethernet Inactivity Timer, so that the UPF detects and reports when no user plane packets come for a MAC address of the UE. -/
 abbrev absentAddressesMayBeReported : Rule (RuleAsked 6) where
-  sources := [⟨"29.244", "5.13.5"⟩]
+  sources := [⟨"29.244", "5.13.5"⟩, ⟨"23.501", "5.8.2.12"⟩]
   strength := .may
   actors := ["SMF", "CP function"]
   applies x := armed x.given.rule 2 4 = true
@@ -207,7 +207,7 @@ def ethernetTimerGoesWithTheTrigger.watch : Watch ethernetTimerGoesWithTheTrigge
 
 /-- When asked to report the MAC addresses of the UE, with their VLAN tags if any, the UPF reports at once those that it knows for the PDU session, then the new ones that it detects, and those that are removed because no traffic came during the Ethernet Inactivity Timer, if this timer is provisioned. -/
 abbrev macAddressesAreReported : Rule (Handling [.reportsMacAddresses]) where
-  sources := [⟨"29.244", "5.13.5"⟩]
+  sources := [⟨"29.244", "5.13.5"⟩, ⟨"23.501", "5.8.2.12"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := .askedWithKnown ∈ x.known ∨ .newAddress ∈ x.known ∨ .addressGone ∈ x.known

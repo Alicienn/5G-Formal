@@ -23,7 +23,7 @@ def HeaderRuleGiven.reporting (x : HeaderRuleGiven) : List Elements := (x.rule.c
 
 /-- A new Header Handling Control Rule has its ID, a Header Detection Reference and at least one Header Handling Control Information. -/
 abbrev newHeaderRuleIsComplete : Rule HeaderRuleGiven where
-  sources := [⟨"29.244", "5.41.2"⟩]
+  sources := [⟨"29.244", "5.41.2"⟩, ⟨"23.501", "5.8.2.22"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies x := x.created = true ∧ x.deletes = false
@@ -106,7 +106,7 @@ def headerRuleMayHave.watch : Watch headerRuleMayHave where read := observe head
 
 /-- When the PCC rule has Header Handling Control information, the SMF associates the PDR with a FAR that has Header Handling Control Rules. For each consumer that is to be notified, the SMF itself included when it decides so, there is a Header Handling Reporting Control Info with its URI, and with the Minimum Wait Time if there is one. -/
 abbrev pdrHasItsHeaderRules : Rule (GoalSeen [.headerHandling, .headerReports, .headerReportPause]) where
-  sources := [⟨"29.244", "5.41.2"⟩, ⟨"29.244", "5.41.3"⟩]
+  sources := [⟨"29.244", "5.41.2"⟩, ⟨"29.244", "5.41.3"⟩, ⟨"23.501", "5.8.2.22"⟩]
   strength := .must
   actors := ["SMF", "CP function"]
   applies _ := True

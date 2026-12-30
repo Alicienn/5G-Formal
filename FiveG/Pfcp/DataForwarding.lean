@@ -78,7 +78,7 @@ def fromCpFunction : List RuleUse := [.uePacketsBack, .pdnPacketsBack, .buffered
 
 /-- To have packets of the UE, of the external network, to be buffered, or of the Control Plane CIoT optimisation forwarded to it, the CP function provisions PDRs whose FAR forwards to the CP function side, with an Outer Header Creation for GTP-U/UDP/IPv4 or IPv6 and the F-TEID assigned in the CP function. This F-TEID is of this PFCP session and PDR alone, unless one tunnel serves the UP function or the external network. -/
 abbrev farTowardsTheCpFunction : Rule ProvisionSeen where
-  sources := [⟨"29.244", "5.3.1"⟩, ⟨"29.244", "5.3.3.2"⟩, ⟨"29.244", "5.3.4.2"⟩, ⟨"29.244", "5.3.5.2"⟩, ⟨"29.244", "5.13.2"⟩]
+  sources := [⟨"29.244", "5.3.1"⟩, ⟨"29.244", "5.3.3.2"⟩, ⟨"29.244", "5.3.4.2"⟩, ⟨"29.244", "5.3.5.2"⟩, ⟨"29.244", "5.13.2"⟩, ⟨"23.501", "5.8.2.5.1"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.what.use ∈ toCpFunction
@@ -297,7 +297,7 @@ def packetsForwarded (s : PfcpStep) : List ForwardedPacket := match s.happens wi
 
 /-- User plane data may be forwarded between the two functions in the scenarios of Table 5.3.1-1: packets between the UE and the CP function (1), packets between the CP function and the external network (2), packets subject to buffering in the CP function (3), End Marker packets that the CP function constructs, only towards the UP function (4), and, in 5GC only, data of the Control Plane CIoT 5GS Optimisation (5). -/
 abbrev dataMayBeForwarded : Rule ForwardedPacket where
-  sources := [⟨"29.244", "5.3.1"⟩]
+  sources := [⟨"29.244", "5.3.1"⟩, ⟨"23.501", "5.8.2.5.2"⟩]
   strength := .may
   actors := ["CP function", "UP function", "SMF", "UPF"]
   applies x := x.leg ∈ [.upToCp, .cpToUp]
@@ -429,7 +429,7 @@ def endMarkersAsked (s : PfcpStep) : List EndMarkersAsked := match s.happens wit
 
 /-- To make the UP function construct and send End Marker packets, the CP function sends a PFCP Session Modification Request that has one or more FARs with the new downstream F-TEID and with the SNDEM flag. -/
 abbrev endMarkersAreAskedWithTheNewFteid : Rule EndMarkersAsked where
-  sources := [⟨"29.244", "5.3.2"⟩, ⟨"29.244", "7.5.4.3"⟩]
+  sources := [⟨"29.244", "5.3.2"⟩, ⟨"29.244", "7.5.4.3"⟩, ⟨"23.501", "5.8.2.9.1"⟩]
   strength := .must
   actors := ["CP function"]
   applies _ := True
@@ -482,7 +482,7 @@ def endMarkerHasTheOldFteid.watch : Watch endMarkerHasTheOldFteid where read := 
 
 /-- The CP function sends its End Marker packets encapsulated in GTP-U to the F-TEID assigned in the UP function for the PFCP session that forwards them, and only after the PFCP Session Modification Response which says that the UP function has switched to a new F-TEID. -/
 abbrev endMarkerGoesAfterTheSwitch : Rule BuiltEndMarker where
-  sources := [⟨"29.244", "5.3.2"⟩]
+  sources := [⟨"29.244", "5.3.2"⟩, ⟨"23.501", "5.8.2.9.2"⟩]
   strength := .must
   actors := ["CP function"]
   applies _ := True
@@ -506,7 +506,7 @@ def fteidSwitches (s : PfcpStep) : List FteidSwitch := match s.happens with
 
 /-- When a PFCP Session Modification Request modifies the F-TEID in the Outer Header Creation of a FAR, the UP function sends its response only after it has switched to the new F-TEID. -/
 abbrev responseComesAfterTheSwitch : Rule FteidSwitch where
-  sources := [⟨"29.244", "5.3.2"⟩]
+  sources := [⟨"29.244", "5.3.2"⟩, ⟨"23.501", "5.8.2.9.2"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

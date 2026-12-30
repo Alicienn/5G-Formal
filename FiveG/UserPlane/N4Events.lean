@@ -20,16 +20,11 @@ open FiveG.Gtpu (Packs)
 * `supportsUpfInitiatedSetup`: the SMF and the UPF support an N4 association that the UPF sets up
 * `initiatesSetupFromUpf`: the UPF starts the N4 Association Setup towards an SMF before the first N4 session
 * `associatesWithoutFteidAllocation`: the SMF sets up an N4 association with a UPF
-* `answersSetup`: the node answers with an N4 Association Setup Response
 * `omitsTimeDomain`: the SMF leaves the Time domain number out of the request for the clock drift report
-* `reportsDriftForAllDomains`: the UPF reports the clock drift for all the time domains to which it is connected
 * `asksN6DelayInSetup`: the SMF asks the UPF in the N4 Association Setup to measure the N6 delay towards an endpoint in the DN
-* `modifiesByUpdate`: the node modifies the N4 association with the N4 Association Update procedure
 * `initiatesUpdate`: the node starts an N4 Association Update to update the supported features or available resources of the UP function
 * `givesN6DelayInUpdate`: the SMF provides or updates in an N4 Association Update the assistance information for measuring the N6 delay
-* `terminatesByRelease`: the node ends the N4 association with the N4 Association Release procedure
 * `initiatesRelease`: the node starts the N4 Association Release
-* `reportsByNodeReport`: the UPF reports the information with the N4 Report procedure
 * `reportsN6DelayByNodeReport`: the UPF reports its N6 delay measurements with the N4 Report procedure
 * `givesPfdsForNewRule`: the SMF gives the UPF the PFDs of the Application Identifier, retrieving them from the NEF (PFDF) when it has none cached
 * `pausesCharging`: the SMF pauses the charging of the PDU session
@@ -40,20 +35,18 @@ open FiveG.Gtpu (Packs)
 * `resumesCharging`: the H-SMF resumes the charging of the PDU session
 * `triggersDataNotification`: the downlink packets lead to Data Notifications as 4.2.3.3 says
 * `unpausesCharging`: the SMF or V-SMF takes the charging of the PDU session as no longer paused
-* `establishesN4Session`: the SMF assigns a new N4 Session ID and sends the UPF an N4 session establishment request with the control information
-* `modifiesN4Session`: the SMF sends the UPF an N4 session modification request with the update of the control information
-* `releasesN4Session`: the SMF sends the UPF an N4 session release request
 * `turnsToTheTrigger`: the SMF interacts with the network function that triggered the N4 procedure
-* `answersSessionRequest`: the UPF answers with the N4 session response of this procedure, with what it has to tell the SMF
 * `updatesN4Context`: the UPF updates the parameters of the N4 session context as the SMF asks
 * `removesN4Context`: the UPF removes the whole N4 session context
-* `acknowledgesSessionReport`: the SMF applies what is reported to the PDU session and answers with an N4 session report ACK
 * `passesQosReports`: the SMF sends the QoS monitoring reports to the target NF of the PCC rules
-* `setsAssociationUp`: the SMF starts the N4 Association Setup towards the UPF
-* `acknowledgesNodeReport`: the SMF answers with an N4 report ACK
 * `removesPfds`: the SMF tells the UPF to remove the PFDs of the Application Identifier
 * `passesPfdUpdate`: the SMF sends the UPF the PFDs updated
-* `appliesPfds`: the UPF updates its PFDs as asked and answers with a PFD management response
+* `appliesSessionReport`: the SMF applies what is reported to the PDU session of the N4 session
+* `startsSessionProcedure`: the UPF starts an N4 session establishment, modification or release
+* `asksClockDriftBySetup`: the SMF asks the UPF in the N4 Association Setup to measure and report the clock drift for the time domains that it names
+* `updatesClockDrift`: the SMF updates in an N4 Association Update what it asked about the clock drift
+* `reportsDriftByNodeReport`: the UPF reports the clock drift with the N4 Report procedure
+* `managesSeveralSets`: one PFD management request is about the PFD sets of several Application Identifiers
 From: 23.502 4.4 -/
 inductive N4Deed where
   | reportsTrafficStart
@@ -69,16 +62,11 @@ inductive N4Deed where
   | supportsUpfInitiatedSetup
   | initiatesSetupFromUpf
   | associatesWithoutFteidAllocation
-  | answersSetup
   | omitsTimeDomain
-  | reportsDriftForAllDomains
   | asksN6DelayInSetup
-  | modifiesByUpdate
   | initiatesUpdate
   | givesN6DelayInUpdate
-  | terminatesByRelease
   | initiatesRelease
-  | reportsByNodeReport
   | reportsN6DelayByNodeReport
   | givesPfdsForNewRule
   | pausesCharging
@@ -89,23 +77,21 @@ inductive N4Deed where
   | resumesCharging
   | triggersDataNotification
   | unpausesCharging
-  | establishesN4Session
-  | modifiesN4Session
-  | releasesN4Session
   | turnsToTheTrigger
-  | answersSessionRequest
   | updatesN4Context
   | removesN4Context
-  | acknowledgesSessionReport
   | passesQosReports
-  | setsAssociationUp
-  | acknowledgesNodeReport
   | removesPfds
   | passesPfdUpdate
-  | appliesPfds
+  | appliesSessionReport
+  | startsSessionProcedure
+  | asksClockDriftBySetup
+  | updatesClockDrift
+  | reportsDriftByNodeReport
+  | managesSeveralSets
 deriving DecidableEq
 
-def N4Deed.all : List N4Deed := [.reportsTrafficStart, .reportsTrafficStop, .reportsFirstDownlinkOfFlow, .reportsTheDscp, .reportsInactivity, .givesTscInformation, .reportsDiscardedDownlink, .reportsBufferedDownlink, .reportsN6Parameters, .exchangesFeatures, .supportsUpfInitiatedSetup, .initiatesSetupFromUpf, .associatesWithoutFteidAllocation, .answersSetup, .omitsTimeDomain, .reportsDriftForAllDomains, .asksN6DelayInSetup, .modifiesByUpdate, .initiatesUpdate, .givesN6DelayInUpdate, .terminatesByRelease, .initiatesRelease, .reportsByNodeReport, .reportsN6DelayByNodeReport, .givesPfdsForNewRule, .pausesCharging, .stopsChargingCollection, .limitsDownlinkRate, .enablesPauseForVsmf, .stopsChargingOnStartPause, .resumesCharging, .triggersDataNotification, .unpausesCharging, .establishesN4Session, .modifiesN4Session, .releasesN4Session, .turnsToTheTrigger, .answersSessionRequest, .updatesN4Context, .removesN4Context, .acknowledgesSessionReport, .passesQosReports, .setsAssociationUp, .acknowledgesNodeReport, .removesPfds, .passesPfdUpdate, .appliesPfds]
+def N4Deed.all : List N4Deed := [.reportsTrafficStart, .reportsTrafficStop, .reportsFirstDownlinkOfFlow, .reportsTheDscp, .reportsInactivity, .givesTscInformation, .reportsDiscardedDownlink, .reportsBufferedDownlink, .reportsN6Parameters, .exchangesFeatures, .supportsUpfInitiatedSetup, .initiatesSetupFromUpf, .associatesWithoutFteidAllocation, .omitsTimeDomain, .asksN6DelayInSetup, .initiatesUpdate, .givesN6DelayInUpdate, .initiatesRelease, .reportsN6DelayByNodeReport, .givesPfdsForNewRule, .pausesCharging, .stopsChargingCollection, .limitsDownlinkRate, .enablesPauseForVsmf, .stopsChargingOnStartPause, .resumesCharging, .triggersDataNotification, .unpausesCharging, .turnsToTheTrigger, .updatesN4Context, .removesN4Context, .passesQosReports, .removesPfds, .passesPfdUpdate, .appliesSessionReport, .startsSessionProcedure, .asksClockDriftBySetup, .updatesClockDrift, .reportsDriftByNodeReport, .managesSeveralSets]
 instance : Packs N4Deed := packsInTwo N4Deed.all .reportsTrafficStart
 
 /-- What holds when a node acts, in the N4 procedures (23.502 4.4).
@@ -131,10 +117,8 @@ instance : Packs N4Deed := packsInTwo N4Deed.all .reportsTrafficStart
 * `associationProcedure`: the SMF and the UPF run an association procedure
 * `upfWithoutFteidAllocation`: the UPF does not support allocating F-TEIDs
 * `beforeFirstSession`: no N4 session has been established on this UPF yet
-* `setupRequestReceived`: the node receives an N4 Association Setup Request
 * `asksClockDrift`: the SMF asks the UPF to measure and report the clock drift
 * `driftAskedWithoutDomain`: the SMF asked for the clock drift report without a Time domain number
-* `modifyingAssociation`: an existing N4 association is to be modified
 * `featuresOrResourcesChange`: the supported features or available resources of the UP function change
 * `endingAssociation`: the N4 association between the SMF and the UPF is to end
 * `informationOfNoSession`: the information is not about one N4 session, such as a user plane path failure towards a remote GTP-U peer
@@ -149,25 +133,22 @@ instance : Packs N4Deed := packsInTwo N4Deed.all .reportsTrafficStart
 * `chargingPaused`: the charging of the PDU session was paused
 * `updateOrReachability`: the SMF or V-SMF receives an Nsmf_PDUSession_UpdateSMContext request or a Namf_EventExposure_Notify about the reachability of the UE
 * `sessionNeeded`: a new PDU session is to be established, or its UPF is to change
-* `sessionParametersChange`: parameters of the PDU session have to change in the UPF
-* `contextToRemove`: the N4 session context of the PDU session is to be removed
 * `n4ProcedureDone`: the UPF answered the N4 session request of the SMF
-* `sessionRequestReceived`: the UPF received an N4 session request of the SMF
 * `modificationRequestReceived`: the UPF received an N4 session modification request
 * `releaseRequestReceived`: the UPF received an N4 session release request
 * `sessionReportReceived`: the SMF received an N4 session report
 * `qosReportReceived`: the SMF received QoS monitoring reports of the UPF
-* `firstSessionOnUpf`: the SMF is about to establish its first N4 session on this UPF
 * `nodeReportReceived`: the SMF received an N4 Report
 * `cachingTimerExpired`: the caching timer of the PFDs of an Application Identifier expired
 * `noActiveRule`: no active PCC rule refers to the Application Identifier
 * `pfdUpdateReceived`: the NEF (PFDF) sent an update of the PFDs of an Application Identifier
 * `activeRuleInUpf`: the UPF has active PCC rules for the Application Identifier
-* `pfdRequestReceived`: the UPF received a PFD management request
 * `hrSboSession`: the SMF is a V-SMF that supports HR-SBO for the PDU session
 * `nwdafUsed`: the UPF uses an NWDAF for the UE
 * `driftDetected`: the UPF found a clock drift between the 5GS time and an external time domain
 * `n6DelayDue`: the periodicity or the threshold set for the reports of N6 delay measurements is reached
+* `pfdRequestDue`: the SMF is to provision or remove PFDs
+* `bothSides`: an N4 session procedure is to run
 From: 23.502 4.4 -/
 inductive N4Case where
   | upfSupportsExposure
@@ -192,10 +173,8 @@ inductive N4Case where
   | associationProcedure
   | upfWithoutFteidAllocation
   | beforeFirstSession
-  | setupRequestReceived
   | asksClockDrift
   | driftAskedWithoutDomain
-  | modifyingAssociation
   | featuresOrResourcesChange
   | endingAssociation
   | informationOfNoSession
@@ -210,28 +189,25 @@ inductive N4Case where
   | chargingPaused
   | updateOrReachability
   | sessionNeeded
-  | sessionParametersChange
-  | contextToRemove
   | n4ProcedureDone
-  | sessionRequestReceived
   | modificationRequestReceived
   | releaseRequestReceived
   | sessionReportReceived
   | qosReportReceived
-  | firstSessionOnUpf
   | nodeReportReceived
   | cachingTimerExpired
   | noActiveRule
   | pfdUpdateReceived
   | activeRuleInUpf
-  | pfdRequestReceived
   | hrSboSession
   | nwdafUsed
   | driftDetected
   | n6DelayDue
+  | pfdRequestDue
+  | bothSides
 deriving DecidableEq
 
-def N4Case.all : List N4Case := [.upfSupportsExposure, .establishingN4Session, .detectionRequested, .trafficStarts, .trafficStops, .eventNotRequested, .firstDownlinkOfFlow, .noDownlinkTunnel, .upfBuffers, .ipSession, .inactivityTimerGiven, .noTransferDuringTimer, .noInactivityTimer, .tscInformationAvailable, .discardDetectionRequested, .firstDiscardAfterBuffering, .bufferedDetectionRequested, .firstBuffered, .n6MeasurementRequested, .associationProcedure, .upfWithoutFteidAllocation, .beforeFirstSession, .setupRequestReceived, .asksClockDrift, .driftAskedWithoutDomain, .modifyingAssociation, .featuresOrResourcesChange, .endingAssociation, .informationOfNoSession, .pccRuleForNewAppId, .pauseTriggerMet, .pausing, .usageReportingConfigured, .homeRouted, .startPauseReceived, .stopPauseReceived, .downlinkPacketsArrive, .chargingPaused, .updateOrReachability, .sessionNeeded, .sessionParametersChange, .contextToRemove, .n4ProcedureDone, .sessionRequestReceived, .modificationRequestReceived, .releaseRequestReceived, .sessionReportReceived, .qosReportReceived, .firstSessionOnUpf, .nodeReportReceived, .cachingTimerExpired, .noActiveRule, .pfdUpdateReceived, .activeRuleInUpf, .pfdRequestReceived, .hrSboSession, .nwdafUsed, .driftDetected, .n6DelayDue]
+def N4Case.all : List N4Case := [.upfSupportsExposure, .establishingN4Session, .detectionRequested, .trafficStarts, .trafficStops, .eventNotRequested, .firstDownlinkOfFlow, .noDownlinkTunnel, .upfBuffers, .ipSession, .inactivityTimerGiven, .noTransferDuringTimer, .noInactivityTimer, .tscInformationAvailable, .discardDetectionRequested, .firstDiscardAfterBuffering, .bufferedDetectionRequested, .firstBuffered, .n6MeasurementRequested, .associationProcedure, .upfWithoutFteidAllocation, .beforeFirstSession, .asksClockDrift, .driftAskedWithoutDomain, .featuresOrResourcesChange, .endingAssociation, .informationOfNoSession, .pccRuleForNewAppId, .pauseTriggerMet, .pausing, .usageReportingConfigured, .homeRouted, .startPauseReceived, .stopPauseReceived, .downlinkPacketsArrive, .chargingPaused, .updateOrReachability, .sessionNeeded, .n4ProcedureDone, .modificationRequestReceived, .releaseRequestReceived, .sessionReportReceived, .qosReportReceived, .nodeReportReceived, .cachingTimerExpired, .noActiveRule, .pfdUpdateReceived, .activeRuleInUpf, .hrSboSession, .nwdafUsed, .driftDetected, .n6DelayDue, .pfdRequestDue, .bothSides]
 instance : Packs N4Case := packsInTwo N4Case.all .upfSupportsExposure
 
 /-- What the SMF or the UPF sends or records in the N4 procedures, when 23.502 4.4 says which values it has.
@@ -246,6 +222,7 @@ instance : Packs N4Case := packsInTwo N4Case.all .upfSupportsExposure
 * `driftReport`: the report of the clock drift that was asked without a Time domain number
 * `chargingUpdate`: the Nsmf_PDUSession_Update request of the V-SMF about the pause of charging
 * `pfdRequest`: the PFD management request
+* `passedQosReport`: the QoS monitoring report that the SMF passes on
 From: 23.502 4.4 -/
 inductive N4Message where
   | establishmentRequest
@@ -259,9 +236,10 @@ inductive N4Message where
   | driftReport
   | chargingUpdate
   | pfdRequest
+  | passedQosReport
 deriving DecidableEq
 
-def N4Message.all : List N4Message := [.establishmentRequest, .n4SessionRecord, .sessionRelation, .contextFound, .establishmentResponse, .sessionReport, .nodeReport, .nodeReportAck, .driftReport, .chargingUpdate, .pfdRequest]
+def N4Message.all : List N4Message := [.establishmentRequest, .n4SessionRecord, .sessionRelation, .contextFound, .establishmentResponse, .sessionReport, .nodeReport, .nodeReportAck, .driftReport, .chargingUpdate, .pfdRequest, .passedQosReport]
 instance : Packs N4Message := packsInTwo N4Message.all .establishmentRequest
 
 /-- A value that a node writes, or that it had to go by, in the N4 procedures (23.502 4.4). One that ends in `Mark` is only there or not.
@@ -316,6 +294,9 @@ instance : Packs N4Message := packsInTwo N4Message.all .establishmentRequest
 * `appIdConcerned`: the Application Identifier concerned
 * `pfds`: the PFDs
 * `pfdsKnown`: the PFDs that the SMF has cached or received for it
+* `targetNf`: the NF to which the report goes
+* `targetOfPccRule`: the target NF in the QoS monitoring information of the PCC rule
+* `eventName`: the name of the event
 From: 23.502 4.4 -/
 inductive N4Item where
   | n4SessionId
@@ -369,9 +350,12 @@ inductive N4Item where
   | appIdConcerned
   | pfds
   | pfdsKnown
+  | targetNf
+  | targetOfPccRule
+  | eventName
 deriving DecidableEq
 
-def N4Item.all : List N4Item := [.n4SessionId, .n4SessionIdsInUse, .assignedSessionId, .receivedSessionId, .pduSession, .servedPduSession, .supi, .supiOfUe, .dnn, .snssai, .hplmnDnn, .hplmnSnssai, .hrSboMark, .nwdafInstance, .servingNwdaf, .analyticsIds, .usedAnalyticsIds, .pdrId, .pdrConcerned, .qosFlow, .qosFlowOfPacket, .dscp, .dscpOfPacket, .jitterRange, .periodicity, .periodicityFound, .qosFlowAsked, .upfId, .ownUpfId, .smfId, .ownSmfId, .timeDomain, .driftingDomain, .timeOffset, .measuredOffset, .rateRatio, .measuredRatio, .n6Delay, .measuredN6Delay, .endpointAddress, .measuredEndpoint, .networkInstance, .ownNetworkInstance, .ownDnn, .ownSnssai, .connectedDomains, .startPauseMark, .appId, .appIdConcerned, .pfds, .pfdsKnown]
+def N4Item.all : List N4Item := [.n4SessionId, .n4SessionIdsInUse, .assignedSessionId, .receivedSessionId, .pduSession, .servedPduSession, .supi, .supiOfUe, .dnn, .snssai, .hplmnDnn, .hplmnSnssai, .hrSboMark, .nwdafInstance, .servingNwdaf, .analyticsIds, .usedAnalyticsIds, .pdrId, .pdrConcerned, .qosFlow, .qosFlowOfPacket, .dscp, .dscpOfPacket, .jitterRange, .periodicity, .periodicityFound, .qosFlowAsked, .upfId, .ownUpfId, .smfId, .ownSmfId, .timeDomain, .driftingDomain, .timeOffset, .measuredOffset, .rateRatio, .measuredRatio, .n6Delay, .measuredN6Delay, .endpointAddress, .measuredEndpoint, .networkInstance, .ownNetworkInstance, .ownDnn, .ownSnssai, .connectedDomains, .startPauseMark, .appId, .appIdConcerned, .pfds, .pfdsKnown, .targetNf, .targetOfPccRule, .eventName]
 instance : Packs N4Item := packsInTwo N4Item.all .n4SessionId
 
 /-- The words under which the values that a node writes are told. -/

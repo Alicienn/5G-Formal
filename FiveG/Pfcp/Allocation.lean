@@ -67,7 +67,7 @@ def fteidsAsked (s : PfcpStep) : List FteidAsked := match s.happens with
 
 /-- Only the UP function allocates F-TEIDs: in the Local F-TEID of a PDR or Traffic Endpoint to create, and in the one for redundant transmission, the CP function sets the CHOOSE flag. An F-TEID that the UP function had allocated is not a new one, and a restoration brings existing ones. -/
 abbrev fteidIsAskedOfTheUpFunction : Rule FteidAsked where
-  sources := [⟨"29.244", "5.5.1"⟩, ⟨"29.244", "5.5.3"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"29.244", "7.5.4.13"⟩]
+  sources := [⟨"29.244", "5.5.1"⟩, ⟨"29.244", "5.5.3"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"29.244", "7.5.4.13"⟩, ⟨"23.501", "5.8.2.3.1"⟩, ⟨"23.501", "5.8.2.3.3"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.known = false ∧ x.restoration = false
@@ -196,7 +196,7 @@ def allocationsReturned (s : PfcpStep) : List AllocationReturned := match s.happ
 
 /-- When the PDRs and Traffic Endpoints are created or modified successfully, the UP function returns, for each of those for which it was asked to allocate an F-TEID, one for redundant transmission, or a UE IP address or prefix, what it has assigned. -/
 abbrev whatWasAllocatedIsReturned : Rule AllocationReturned where
-  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "5.2.1A.2"⟩, ⟨"29.244", "5.24.2.2"⟩, ⟨"29.244", "5.31.2"⟩]
+  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "5.2.1A.2"⟩, ⟨"29.244", "5.24.2.2"⟩, ⟨"29.244", "5.31.2"⟩, ⟨"23.501", "5.8.2.3.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -226,7 +226,7 @@ def allocationsFreed (s : PfcpStep) : List AllocationFreed := match s.happens wi
 
 /-- When a PFCP session is deleted, or a Traffic Endpoint is removed, the UP function frees the F-TEIDs, and the UE IP addresses and prefixes, that were assigned to it. When a PDR is removed, it frees those of the PDR if no other PDR has them. -/
 abbrev removalFreesTheAllocation : Rule AllocationFreed where
-  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "5.21.3.1"⟩]
+  sources := [⟨"29.244", "5.5.3"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"23.501", "5.8.2.2.1"⟩, ⟨"23.501", "5.8.2.3.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -301,7 +301,7 @@ def severalAddressesMayBeAssigned.watch : Watch severalAddressesMayBeAssigned wh
 
 /-- The CP function asks the UP function to allocate a UE IP address or prefix, with the CHOOSE flags, only if the UP function announced the UEIP feature; and it includes the Network Instance, which tells the pool. -/
 abbrev allocationByUpIsAskedWithItsPool : Rule AddressesAsked where
-  sources := [⟨"29.244", "5.14"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.7"⟩]
+  sources := [⟨"29.244", "5.14"⟩, ⟨"29.244", "5.21.1"⟩, ⟨"29.244", "5.21.3.1"⟩, ⟨"29.244", "7.5.2.2"⟩, ⟨"29.244", "7.5.2.7"⟩, ⟨"23.501", "5.8.2.2.1"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := ∃ a ∈ x.addresses, a.chooses = true

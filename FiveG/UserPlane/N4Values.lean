@@ -7,7 +7,7 @@ namespace FiveG.UserPlane
 def newSessionIdIsGiven.table : List (Entry N4Message N4Item N4Case) := [(.establishmentRequest, [.sessionNeeded], [], [.avoids .n4SessionId .n4SessionIdsInUse]), (.establishmentRequest, [.sessionNeeded, .hrSboSession], [], [.copies .supi .supiOfUe, .copies .dnn .hplmnDnn, .copies .snssai .hplmnSnssai, .has .hrSboMark])]
 /-- The N4 session establishment request has an N4 Session ID that the SMF uses for no other session. That of a V-SMF for HR-SBO also has the SUPI, the DNN and the S-NSSAI of the HPLMN, and says that the PDU session works in this mode. -/
 abbrev newSessionIdIsGiven : Rule (Writing N4Message N4Item N4Case [.establishmentRequest]) where
-  sources := [⟨"23.502", "4.4.1.2"⟩]
+  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.501", "5.8.5.1"⟩]
   strength := .must
   actors := ["SMF", "V-SMF"]
   applies x := x.called newSessionIdIsGiven.table = true ∧ x.sent = true
@@ -37,7 +37,7 @@ def sliceIsInTheRequest.watch : Watch sliceIsInTheRequest where read := n4Writin
 def sessionIdIsKept.table : List (Entry N4Message N4Item N4Case) := [(.n4SessionRecord, [.establishingN4Session], [], [.copies .n4SessionId .assignedSessionId])]
 /-- Both nodes store the N4 Session ID assigned. -/
 abbrev sessionIdIsKept : Rule (Writing N4Message N4Item N4Case [.n4SessionRecord]) where
-  sources := [⟨"23.502", "4.4.1.2"⟩]
+  sources := [⟨"23.502", "4.4.1.2"⟩, ⟨"23.501", "5.8.5.2"⟩]
   strength := .must
   actors := ["SMF", "UPF"]
   applies x := x.called sessionIdIsKept.table = true
@@ -97,7 +97,7 @@ def nwdafIsNamed.watch : Watch nwdafIsNamed where read := n4Writings [.establish
 def sessionReportSaysWhatWasSeen.table : List (Entry N4Message N4Item N4Case) := [(.sessionReport, [.detectionRequested, .trafficStarts], [], [.copies .n4SessionId .assignedSessionId, .copies .pdrId .pdrConcerned]), (.sessionReport, [.detectionRequested, .trafficStops], [], [.copies .n4SessionId .assignedSessionId, .copies .pdrId .pdrConcerned]), (.sessionReport, [.discardDetectionRequested, .firstDiscardAfterBuffering], [], [.copies .n4SessionId .assignedSessionId, .copies .pdrId .pdrConcerned]), (.sessionReport, [.bufferedDetectionRequested, .firstBuffered], [], [.copies .n4SessionId .assignedSessionId, .copies .pdrId .pdrConcerned]), (.sessionReport, [.firstDownlinkOfFlow, .noDownlinkTunnel, .upfBuffers], [], [.copies .n4SessionId .assignedSessionId, .copies .qosFlow .qosFlowOfPacket]), (.sessionReport, [.firstDownlinkOfFlow, .noDownlinkTunnel, .upfBuffers, .ipSession], [], [.copies .dscp .dscpOfPacket]), (.sessionReport, [.n6MeasurementRequested], [.firstDownlinkOfFlow], [.copies .n4SessionId .assignedSessionId, .copies .qosFlow .qosFlowAsked, .has .jitterRange, .copies .periodicity .periodicityFound])]
 /-- The N4 session report has the N4 Session ID, and what was detected: the rule ID of the PDR for the start or stop of traffic and for downlink traffic discarded or buffered; the QoS flow of the first downlink packet, with its DSCP for an IP session; the QoS flow with its N6 jitter range, and the periodicity if it is to be reported. -/
 abbrev sessionReportSaysWhatWasSeen : Rule (Writing N4Message N4Item N4Case [.sessionReport]) where
-  sources := [⟨"23.502", "4.4.2.2"⟩]
+  sources := [⟨"23.502", "4.4.2.2"⟩, ⟨"23.501", "5.8.5.15"⟩]
   strength := .must
   actors := ["UPF"]
   applies x := x.called sessionReportSaysWhatWasSeen.table = true ∧ x.sent = true
@@ -109,16 +109,16 @@ abbrev sessionReportSaysWhatWasSeen : Rule (Writing N4Message N4Item N4Case [.se
 def sessionReportSaysWhatWasSeen.watch : Watch sessionReportSaysWhatWasSeen where read := n4Writings [.sessionReport]
 
 /-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
-def nodeReportSaysWhatWasSeen.table : List (Entry N4Message N4Item N4Case) := [(.nodeReport, [.informationOfNoSession], [], [.copies .upfId .ownUpfId, .copies .networkInstance .ownNetworkInstance, .copies .dnn .ownDnn, .copies .snssai .ownSnssai]), (.nodeReport, [.informationOfNoSession, .driftDetected], [], [.copies .timeDomain .driftingDomain, .copies .timeOffset .measuredOffset, .copies .rateRatio .measuredRatio]), (.nodeReport, [.informationOfNoSession, .n6DelayDue], [], [.copies .n6Delay .measuredN6Delay, .copies .endpointAddress .measuredEndpoint])]
-/-- The N4 Report has the ID of the UPF, and the Network Instance, DNN and S-NSSAI that it has for it. For a clock drift, it has the number of the external domain, the time offset and the cumulative rate ratio; for the N6 delay, the measurement and the address of the endpoint. -/
+def nodeReportSaysWhatWasSeen.table : List (Entry N4Message N4Item N4Case) := [(.nodeReport, [.informationOfNoSession], [], [.has .eventName, .copies .upfId .ownUpfId, .copies .networkInstance .ownNetworkInstance, .copies .dnn .ownDnn, .copies .snssai .ownSnssai]), (.nodeReport, [.informationOfNoSession, .driftDetected], [], [.copies .timeDomain .driftingDomain, .copies .timeOffset .measuredOffset, .copies .rateRatio .measuredRatio]), (.nodeReport, [.informationOfNoSession, .n6DelayDue], [], [.copies .n6Delay .measuredN6Delay, .copies .endpointAddress .measuredEndpoint])]
+/-- The N4 Report has the name of the event and the ID of the UPF, and the Network Instance, DNN and S-NSSAI that it has for it. For a clock drift, it has the number of the external domain, the time offset and the cumulative rate ratio; for the N6 delay, the measurement and the address of the endpoint. -/
 abbrev nodeReportSaysWhatWasSeen : Rule (Writing N4Message N4Item N4Case [.nodeReport]) where
   sources := [⟨"23.502", "4.4.3.4"⟩]
   strength := .must
   actors := ["UPF"]
   applies x := x.called nodeReportSaysWhatWasSeen.table = true
   demands x := x.sent = true ∧ x.fits nodeReportSaysWhatWasSeen.table = true
-  respected := ⟨.nodeReport, [.informationOfNoSession], [(.ownUpfId, [65]), (.ownNetworkInstance, [93]), (.ownDnn, [27]), (.ownSnssai, [29])], [(.upfId, [65]), (.networkInstance, [93]), (.dnn, [27]), (.snssai, [29])], true⟩
-  broken := ⟨.nodeReport, [.informationOfNoSession], [(.ownUpfId, [65]), (.ownNetworkInstance, [93]), (.ownDnn, [27]), (.ownSnssai, [29])], [(.upfId, [66]), (.networkInstance, [93]), (.dnn, [27]), (.snssai, [29])], true⟩
+  respected := ⟨.nodeReport, [.informationOfNoSession], [(.ownUpfId, [65]), (.ownNetworkInstance, [93]), (.ownDnn, [27]), (.ownSnssai, [29])], [(.upfId, [65]), (.networkInstance, [93]), (.dnn, [27]), (.snssai, [29]), (.eventName, [117])], true⟩
+  broken := ⟨.nodeReport, [.informationOfNoSession], [(.ownUpfId, [65]), (.ownNetworkInstance, [93]), (.ownDnn, [27]), (.ownSnssai, [29])], [(.upfId, [65]), (.networkInstance, [93]), (.dnn, [27]), (.snssai, [29])], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def nodeReportSaysWhatWasSeen.watch : Watch nodeReportSaysWhatWasSeen where read := n4Writings [.nodeReport]
@@ -145,8 +145,8 @@ abbrev driftCoversEveryDomain : Rule (Writing N4Message N4Item N4Case [.driftRep
   sources := [⟨"23.502", "4.4.3.1"⟩]
   strength := .must
   actors := ["UPF"]
-  applies x := x.called driftCoversEveryDomain.table = true ∧ x.sent = true
-  demands x := x.fits driftCoversEveryDomain.table = true
+  applies x := x.called driftCoversEveryDomain.table = true
+  demands x := x.sent = true ∧ x.fits driftCoversEveryDomain.table = true
   respected := ⟨.driftReport, [.driftAskedWithoutDomain], [(.connectedDomains, [73, 1073])], [(.timeDomain, [73, 1073])], true⟩
   broken := ⟨.driftReport, [.driftAskedWithoutDomain], [(.connectedDomains, [73, 1073])], [(.timeDomain, [73, 1074])], true⟩
   respected_ok := by decide +kernel
@@ -182,5 +182,20 @@ abbrev pfdRequestNamesTheApplication : Rule (Writing N4Message N4Item N4Case [.p
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def pfdRequestNamesTheApplication.watch : Watch pfdRequestNamesTheApplication where read := n4Writings [.pfdRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def qosReportGoesToItsTarget.table : List (Entry N4Message N4Item N4Case) := [(.passedQosReport, [.qosReportReceived], [], [.copies .targetNf .targetOfPccRule])]
+/-- The SMF sends a QoS monitoring report to the target NF that the PCC rule names. -/
+abbrev qosReportGoesToItsTarget : Rule (Writing N4Message N4Item N4Case [.passedQosReport]) where
+  sources := [⟨"23.502", "4.4.2.2"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called qosReportGoesToItsTarget.table = true ∧ x.sent = true
+  demands x := x.fits qosReportGoesToItsTarget.table = true
+  respected := ⟨.passedQosReport, [.qosReportReceived], [(.targetOfPccRule, [113])], [(.targetNf, [113])], true⟩
+  broken := ⟨.passedQosReport, [.qosReportReceived], [(.targetOfPccRule, [113])], [(.targetNf, [114])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def qosReportGoesToItsTarget.watch : Watch qosReportGoesToItsTarget where read := n4Writings [.passedQosReport]
 
 end FiveG.UserPlane

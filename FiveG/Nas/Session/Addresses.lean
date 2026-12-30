@@ -265,7 +265,7 @@ def delegatesByDhcpv6Cases : List StepCase :=
 
 /-- For IPv6 prefix delegation, the UE requests the prefixes from the SMF with DHCPv6, as a Requesting Router, with identity associations for prefix delegation in a Solicit. A ProSe relay asking for prefixes does the same. -/
 abbrev delegatesByDhcpv6 : Rule (Step delegatesPrefix) where
-  sources := [⟨"24.501", "6.2.4.2a"⟩, ⟨"24.501", "6.2.4.4"⟩]
+  sources := [⟨"24.501", "6.2.4.2a"⟩, ⟨"24.501", "6.2.4.4"⟩, ⟨"23.501", "5.8.2.2.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase delegatesByDhcpv6Cases

@@ -110,7 +110,7 @@ def pdrOptions : PfcpStep → List (OptionTaken PdrOption) := optionsTaken 1 Pdr
 
 /-- A PDR may be associated with QERs and URRs, and for the downlink traffic of an MA PDU session with a MAR. Its packets are requested to match a combination of Local F-TEID, Network Instance, UE IP addresses, SDF Filters and Application ID; in 5GC also QFIs, Ethernet Packet Filters, an Ethernet PDU Session Information and DNS Query Filters. These parameters may be given in the PDI, or, if the UP function supports the PDI Optimization, by a Traffic Endpoint, and by several if it supports MTE. -/
 abbrev pdrMayHave : Rule (OptionTaken PdrOption) where
-  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.1A.1"⟩, ⟨"29.244", "5.2.1A.2"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.1A.1"⟩, ⟨"29.244", "5.2.1A.2"⟩, ⟨"23.501", "5.8.2.4.2"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -154,7 +154,7 @@ def rulesStayInTheirSession.watch : Watch rulesStayInTheirSession where read := 
 
 /-- A Rule ID identifies one rule of its type in a session, for a PDR, FAR, BAR, QER, URR or MAR, and a Traffic Endpoint ID is unique in the session. -/
 abbrev ruleIdsAreUnique : Rule SessionAsked where
-  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.1A.2"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.1A.2"⟩, ⟨"23.501", "5.8.5.3"⟩, ⟨"23.501", "5.8.5.4"⟩, ⟨"23.501", "5.8.5.5"⟩, ⟨"23.501", "5.8.5.6"⟩, ⟨"23.501", "5.8.5.8"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies x := x.after ≠ []
@@ -318,7 +318,7 @@ def pdrsLookedUp (s : PfcpStep) : List PacketLookup := match s.happens with
 
 /-- The UP function identifies first the PFCP session to which the packet corresponds, and then takes one PDR of this session: of those that match the packet, the one with the highest precedence, that is the lowest value. -/
 abbrev highestPrecedenceIsTaken : Rule PacketLookup where
-  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "8.2.11"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "8.2.11"⟩, ⟨"23.501", "5.8.5.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -331,7 +331,7 @@ def highestPrecedenceIsTaken.watch : Watch highestPrecedenceIsTaken where read :
 
 /-- Once a PDR matches, the UP function stops, but in three cases, in which it goes on to look for PDRs of other PFCP sessions: the Detection Carry-On Indication, a downlink PDR with an IP multicast address, and a downlink PDR with an MBS Session Identifier, for PDRs with the same identifier. -/
 abbrev lookupGoesOnOnlyForReplication : Rule (Handling [.looksFurther]) where
-  sources := [⟨"29.244", "5.2.1"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"23.501", "5.8.2.13.3.2"⟩, ⟨"23.501", "5.8.5.3"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

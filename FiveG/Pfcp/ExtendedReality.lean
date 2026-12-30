@@ -220,7 +220,7 @@ def moqRelayAddressIsReturned.watch : Watch moqRelayAddressIsReturned where read
 def upfMarksAndMeasures.table : List (RuleDeed × List Circumstance) := [(.measuresTheTraffic, [.trafficAsked]), (.usesTheGivenPeriodicity, [.jitterAsked, .periodicityGiven]), (.usesTheMeasuredPeriodicity, [.jitterAsked, .periodicityNotGiven]), (.readsTheCongestion, [.l4sAsked]), (.marksForL4s, [.l4sAsked]), (.identifiesPduSets, [.pduSetsAsked]), (.sendsPduSetInformation, [.pduSetsAsked]), (.givesTheUnmarkedImportance, [.pduSetsAsked, .outsidePduSets]), (.marksTheEndOfABurst, [.burstEndAsked]), (.sendsTheBurstSize, [.burstSizeAsked]), (.sendsTheNextBurst, [.nextBurstAsked]), (.detectsTheExpedited, [.expeditedPdrs])]
 /-- The UPF does what the SMF has asked for: it measures the traffic parameters, and the N6 jitter with the DL Periodicity received or, without it, with the one measured; it follows the congestion told by the NG-RAN to mark for L4S; it identifies and marks PDU Sets, the end and the size of data bursts and the time to the next one; and it treats the packets to expedite by their own PDR. -/
 abbrev upfMarksAndMeasures : Rule (Handling [.measuresTheTraffic, .usesTheGivenPeriodicity, .usesTheMeasuredPeriodicity, .readsTheCongestion, .marksForL4s, .identifiesPduSets, .sendsPduSetInformation, .givesTheUnmarkedImportance, .marksTheEndOfABurst, .sendsTheBurstSize, .sendsTheNextBurst, .detectsTheExpedited]) where
-  sources := [⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.38.1"⟩, ⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.4.3"⟩, ⟨"29.244", "5.38.4.4"⟩, ⟨"29.244", "5.38.5.2"⟩, ⟨"29.244", "5.38.5.3"⟩, ⟨"29.244", "5.38.5.4"⟩]
+  sources := [⟨"29.244", "5.37.3"⟩, ⟨"29.244", "5.38.1"⟩, ⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.4.3"⟩, ⟨"29.244", "5.38.4.4"⟩, ⟨"29.244", "5.38.5.2"⟩, ⟨"29.244", "5.38.5.3"⟩, ⟨"29.244", "5.38.5.4"⟩, ⟨"23.501", "5.8.5.4"⟩]
   strength := .must
   actors := ["UPF", "UP function"]
   applies x := x.due upfMarksAndMeasures.table = true
@@ -263,7 +263,7 @@ def markingStopsWhenAsked.watch : Watch markingStopsWhenAsked where read := obse
 
 /-- When the traffic is encrypted from end to end, the UPF may get the information on PDU Sets and data bursts by an on-path signalling method over N6: MoQ, connect-UDP or UDP options. -/
 abbrev n6SignallingMayHelp : Rule (Handling [.takesMediaInformationFromN6]) where
-  sources := [⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.4.4"⟩, ⟨"29.244", "5.38.7.1"⟩]
+  sources := [⟨"29.244", "5.38.3"⟩, ⟨"29.244", "5.38.4.4"⟩, ⟨"29.244", "5.38.7.1"⟩, ⟨"23.501", "5.8.2.4.2"⟩]
   strength := .may
   actors := ["UPF", "UP function"]
   applies x := .encryptedMedia ∈ x.known

@@ -213,3 +213,10 @@ The reading of 23.527, the same day, by one agent on Opus 5.5: **$2.65** for 64 
 The reading of 23.501 5.8, the same day, by another agent on Opus 5.5: **$2.28** for 37 clauses; 12 are accepted without a remark, three rules are refused in two clauses (5.8.2.17, 5.8.5.6), and 58 demands are missing in 25 clauses. As in 23.527, most are sentences in the present tense that say what a node does: who selects the session type, who buffers in idle mode, what goes in the tunnel header. The criterion of the author, duty words only, was too narrow for stage 2 text. 23.502 4.4 and the annexes of 29.244 are not read yet.
 
 The repair of 23.527, by its author: **$8.16**, 79 rules more. All 23 clauses are treated, and values are compared in the accepted clauses, in annex D of 29.244 and in 23.502 4.4 as well. One point of the reader is turned down: 6.7.2 lets the UDR leave the Reset-ID out, 6.7.1 speaks as if it were always there. The values are read from events that a node declares (`Writing.lean`): no capture supplies them yet. The changed rules are to be read again. What the readings of the day taught is in `docs/writing.md`, 22 to 30.
+
+The repair of 23.501 5.8, by its author: **$4.92**. The three refused rules are corrected and 57 of the 58 missing demands are stated, 13 of them wholly or partly by a source on a rule of PFCP that says the same; one is turned down, because `shorterPrefixMayBeDelegated` states it. With the wider criterion, clauses that had no rule got some: 5.8.2.13.2, 5.8.5.2, 5.8.5.12 and 5.8.5.14 among them.
+
+- To look at in the next reading: `farHasItsAttributes` follows a note under a table to the letter, and so asks for more than a forwarding rule seems to need (23.501/4).
+- 23.501 asks for a last usage report in every case, 29.244 only when there is something to report (23.501/5).
+- Many rules of PFCP have a new source: their reviews under the clauses of 29.244 are to be compared with `status.py`.
+- The whole package, written, read once and repaired, has cost **$31.97** for 23.501 5.8, 23.502 4.4, 23.527 and the annexes of 29.244.

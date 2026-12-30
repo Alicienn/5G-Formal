@@ -109,34 +109,34 @@ abbrev loopingFrameIsDropped : Rule (Conduct PlaneDeed PlaneCase [.dropsTheFrame
 def loopingFrameIsDropped.watch : Watch loopingFrameIsDropped where read := planeConducts [.dropsTheFrame, .followsTheResolutionRequest]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def upfBuildsEndMarkersOnRequest.table : List (Line PlaneDeed PlaneCase) := [(.switchesN3WithMarkers, [.handoverWithoutUpfChange, .upfBuildsMarkers], []), (.switchesN9WithMarkers, [.handoverWithN3UpfChange, .upfBuildsMarkers], []), (.sendsEndMarkersAfterLastPdu, [.endMarkersAsked, .oldN3Path], []), (.sendsEndMarkersAfterLastPdu, [.endMarkersAsked, .oldN9Path], []), (.relaysEndMarkers, [.endMarkersOnN9], [])]
-/-- When the UPF builds the end markers: in a handover keeping the UPF, the SMF sends the new AN Tunnel Info and asks for end markers; when the UPF terminating N3 changes, the SMF asks the UPF with the N9 towards it to switch with the new CN Tunnel Info and send end markers. Asked, the UPF sends end markers on each tunnel of the old path after its last PDU, and the source UPF passes those from N9 on each N3 tunnel towards the source NG-RAN. -/
-abbrev upfBuildsEndMarkersOnRequest : Rule (Conduct PlaneDeed PlaneCase [.switchesN3WithMarkers, .switchesN9WithMarkers, .sendsEndMarkersAfterLastPdu, .relaysEndMarkers]) where
+def upfBuildsEndMarkersOnRequest.table : List (Line PlaneDeed PlaneCase) := [(.sendsEndMarkersAfterLastPdu, [.endMarkersAsked, .oldN3Path], []), (.sendsEndMarkersAfterLastPdu, [.endMarkersAsked, .oldN9Path], []), (.relaysEndMarkers, [.endMarkersOnN9], [])]
+/-- Asked to send end markers, the UPF builds them and sends one on each tunnel of the old path after its last PDU; the source UPF passes those that come over N9 on, on each N3 tunnel towards the source NG-RAN. -/
+abbrev upfBuildsEndMarkersOnRequest : Rule (Conduct PlaneDeed PlaneCase [.sendsEndMarkersAfterLastPdu, .relaysEndMarkers]) where
   sources := [⟨"23.501", "5.8.2.9.1"⟩]
   strength := .must
-  actors := ["SMF", "UPF"]
+  actors := ["UPF"]
   applies x := x.called upfBuildsEndMarkersOnRequest.table = true
   demands x := x.done = true
-  respected := ⟨.switchesN3WithMarkers, [.handoverWithoutUpfChange, .upfBuildsMarkers], true⟩
-  broken := ⟨.switchesN3WithMarkers, [.handoverWithoutUpfChange, .upfBuildsMarkers], false⟩
+  respected := ⟨.sendsEndMarkersAfterLastPdu, [.endMarkersAsked, .oldN3Path], true⟩
+  broken := ⟨.sendsEndMarkersAfterLastPdu, [.endMarkersAsked, .oldN3Path], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def upfBuildsEndMarkersOnRequest.watch : Watch upfBuildsEndMarkersOnRequest where read := planeConducts [.switchesN3WithMarkers, .switchesN9WithMarkers, .sendsEndMarkersAfterLastPdu, .relaysEndMarkers]
+def upfBuildsEndMarkersOnRequest.watch : Watch upfBuildsEndMarkersOnRequest where read := planeConducts [.sendsEndMarkersAfterLastPdu, .relaysEndMarkers]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def smfBuildsEndMarkersAfterSwitch.table : List (Line PlaneDeed PlaneCase) := [(.switchesN3Path, [.handoverWithoutUpfChange, .smfBuildsMarkers], []), (.switchesN9Path, [.handoverWithN3UpfChange, .smfBuildsMarkers], []), (.replacesTunnelAfterLastPdu, [.pathSwitchAsked, .oldN3Path], []), (.replacesTunnelAfterLastPdu, [.pathSwitchAsked, .oldN9Path], [])]
-/-- When the SMF builds the end markers: in a handover keeping the UPF, the SMF sends the new AN Tunnel Info; with a change of UPF, it sends the PSA UPF the new CN Tunnel Info. The UPF asked to switch replaces the old tunnel info after the last PDU on the old path, and answers. -/
-abbrev smfBuildsEndMarkersAfterSwitch : Rule (Conduct PlaneDeed PlaneCase [.switchesN3Path, .switchesN9Path, .replacesTunnelAfterLastPdu]) where
+def tunnelIsReplacedAfterTheLastPdu.table : List (Line PlaneDeed PlaneCase) := [(.replacesTunnelAfterLastPdu, [.pathSwitchAsked, .oldN3Path], []), (.replacesTunnelAfterLastPdu, [.pathSwitchAsked, .oldN9Path], []), (.acknowledgesPathSwitch, [.pathSwitchAsked, .oldN3Path], []), (.acknowledgesPathSwitch, [.pathSwitchAsked, .oldN9Path], [])]
+/-- When the SMF builds the end markers, the UPF asked to switch the path, the PSA UPF for N9, replaces the old tunnel info after the last PDU on the old path, and answers that the path is switched. -/
+abbrev tunnelIsReplacedAfterTheLastPdu : Rule (Conduct PlaneDeed PlaneCase [.replacesTunnelAfterLastPdu, .acknowledgesPathSwitch]) where
   sources := [⟨"23.501", "5.8.2.9.2"⟩]
   strength := .must
-  actors := ["SMF", "UPF", "PSA UPF"]
-  applies x := x.called smfBuildsEndMarkersAfterSwitch.table = true
+  actors := ["UPF", "PSA UPF"]
+  applies x := x.called tunnelIsReplacedAfterTheLastPdu.table = true
   demands x := x.done = true
-  respected := ⟨.switchesN3Path, [.handoverWithoutUpfChange, .smfBuildsMarkers], true⟩
-  broken := ⟨.switchesN3Path, [.handoverWithoutUpfChange, .smfBuildsMarkers], false⟩
+  respected := ⟨.replacesTunnelAfterLastPdu, [.pathSwitchAsked, .oldN3Path], true⟩
+  broken := ⟨.replacesTunnelAfterLastPdu, [.pathSwitchAsked, .oldN3Path], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def smfBuildsEndMarkersAfterSwitch.watch : Watch smfBuildsEndMarkersAfterSwitch where read := planeConducts [.switchesN3Path, .switchesN9Path, .replacesTunnelAfterLastPdu]
+def tunnelIsReplacedAfterTheLastPdu.watch : Watch tunnelIsReplacedAfterTheLastPdu where read := planeConducts [.replacesTunnelAfterLastPdu, .acknowledgesPathSwitch]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def sessionsAreTunnelled.table : List (Line PlaneDeed PlaneCase) := [(.tunnelsPerSession, [.servesSessions], [])]
@@ -169,9 +169,9 @@ abbrev intermediateUpfMayChange : Rule (Conduct PlaneDeed PlaneCase [.releasesTh
 def intermediateUpfMayChange.watch : Watch intermediateUpfMayChange where read := planeConducts [.releasesTheN3Upf, .keepsTheIntermediateUpf, .removesInterUpfTunnel, .reallocatesInterUpfTunnel]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def smfStartsBuffering.table : List (Line PlaneDeed PlaneCase) := [(.asksToBuffer, [.bufferingInUpfDecided], []), (.asksArrivalReport, [.sdfBufferedWithDiscardReport], []), (.checksFirstForTheFlow, [.sdfReportReceived], []), (.appliesDownlinkNotification, [.sdfReportReceived, .firstReportForFlow], [])]
-/-- Having decided to buffer in the UPF, the SMF tells it to start; asking a service data flow to be buffered with a report of the first discard, it also asks for the report of the first arrival; it checks whether a report for a service data flow is the first for the QoS flow, and if so goes on as 5.4.3.1 says. -/
-abbrev smfStartsBuffering : Rule (Conduct PlaneDeed PlaneCase [.asksToBuffer, .asksArrivalReport, .checksFirstForTheFlow, .appliesDownlinkNotification]) where
+def smfStartsBuffering.table : List (Line PlaneDeed PlaneCase) := [(.asksToBuffer, [.bufferingInUpfDecided], []), (.asksArrivalReport, [.sdfBufferedWithDiscardReport], []), (.checksFirstForTheFlow, [.sdfReportReceived], []), (.appliesDownlinkNotification, [.sdfReportReceived, .firstReportForFlow], []), (.decidesWhoCountsTheBuffer, [.bufferingInUpfDecided], [])]
+/-- Having decided to buffer in the UPF, the SMF tells it to start; asking a service data flow to be buffered with a report of the first discard, it also asks for the report of the first arrival; it checks whether a report for a service data flow is the first for the QoS flow, and if so goes on as 5.4.3.1 says. It decides whether the UPF or the SMF handles the buffering timers or the amount of data. -/
+abbrev smfStartsBuffering : Rule (Conduct PlaneDeed PlaneCase [.asksToBuffer, .asksArrivalReport, .checksFirstForTheFlow, .appliesDownlinkNotification, .decidesWhoCountsTheBuffer]) where
   sources := [⟨"23.501", "5.8.2.19.2"⟩]
   strength := .must
   actors := ["SMF"]
@@ -181,11 +181,11 @@ abbrev smfStartsBuffering : Rule (Conduct PlaneDeed PlaneCase [.asksToBuffer, .a
   broken := ⟨.asksToBuffer, [.bufferingInUpfDecided], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def smfStartsBuffering.watch : Watch smfStartsBuffering where read := planeConducts [.asksToBuffer, .asksArrivalReport, .checksFirstForTheFlow, .appliesDownlinkNotification]
+def smfStartsBuffering.watch : Watch smfStartsBuffering where read := planeConducts [.asksToBuffer, .asksArrivalReport, .checksFirstForTheFlow, .appliesDownlinkNotification, .decidesWhoCountsTheBuffer]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def upfReportsBufferingEvents.table : List (Line PlaneDeed PlaneCase) := [(.reportsFirstArrival, [.bufferingStarted, .firstDownlinkArrives, .arrivalReportAsked], []), (.reportsFirstDiscard, [.bufferingStarted, .firstDiscardInPeriod, .discardReportAsked], []), (.flushesUplinkFirst, [.uplinkBufferingStopped], [])]
-/-- Once buffering, the UPF set up to report informs the SMF of the first downlink packet, and of the first buffered packet discarded in the period because of the time or amount configured; when the uplink buffering stops it forwards all buffered uplink packets before new ones. -/
+def upfReportsBufferingEvents.table : List (Line PlaneDeed PlaneCase) := [(.reportsFirstArrival, [.bufferingStarted, .firstDownlinkArrives, .arrivalReportAsked], []), (.reportsFirstArrival, [.bufferingReactivated, .firstDownlinkArrives, .arrivalReportAsked], [.noArrivalReportAsked]), (.reportsFirstDiscard, [.bufferingStarted, .firstDiscardInPeriod, .discardReportAsked], []), (.flushesUplinkFirst, [.uplinkBufferingStopped], [])]
+/-- Once buffering, the UPF set up to report informs the SMF of the first downlink packet, again so after the buffering was ended and activated anew, and of the first buffered packet discarded in the period because of the time or amount configured; when the uplink buffering stops it forwards all buffered uplink packets before new ones. -/
 abbrev upfReportsBufferingEvents : Rule (Conduct PlaneDeed PlaneCase [.reportsFirstArrival, .reportsFirstDiscard, .flushesUplinkFirst]) where
   sources := [⟨"23.501", "5.8.2.19.2"⟩]
   strength := .must
@@ -257,6 +257,276 @@ abbrev expiredPacketsStay : Rule (Conduct PlaneDeed PlaneCase [.sendsBufferedToU
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def expiredPacketsStay.watch : Watch expiredPacketsStay where read := planeConducts [.sendsBufferedToUpf]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def unstructuredFlowsAreNotDetected.table : List (Line PlaneDeed PlaneCase) := [(.detectsUnstructuredFlows, [.unstructuredSession], [])]
+/-- For a PDU session of the Unstructured type, the UPF detects no QoS flows for QoS enforcement. -/
+abbrev unstructuredFlowsAreNotDetected : Rule (Conduct PlaneDeed PlaneCase [.detectsUnstructuredFlows]) where
+  sources := [⟨"23.501", "5.8.2.4.2"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called unstructuredFlowsAreNotDetected.table = true
+  demands x := x.done = false
+  respected := ⟨.detectsUnstructuredFlows, [.unstructuredSession], false⟩
+  broken := ⟨.detectsUnstructuredFlows, [.unstructuredSession], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def unstructuredFlowsAreNotDetected.watch : Watch unstructuredFlowsAreNotDetected where read := planeConducts [.detectsUnstructuredFlows]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def rulesSayWhatToDetectAndDo.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.detectionRule, [.pdrGiven], [], [.has .detectionInformation]), (.forwardingRule, [.pdrGiven], [], [.has .operation]), (.forwardingRule, [.pdrGiven, .farForwards], [], [.has .target])]
+/-- The SMF gives the UPF the detection information of each PDR, and for its traffic a FAR with the operation and, when it forwards, the target. -/
+abbrev rulesSayWhatToDetectAndDo : Rule (Writing PlaneMessage PlaneItem PlaneCase [.detectionRule, .forwardingRule]) where
+  sources := [⟨"23.501", "5.8.2.4.1"⟩, ⟨"23.501", "5.8.2.4.2"⟩, ⟨"23.501", "5.8.2.5.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called rulesSayWhatToDetectAndDo.table = true
+  demands x := x.sent = true ∧ x.fits rulesSayWhatToDetectAndDo.table = true
+  respected := ⟨.detectionRule, [.pdrGiven], [], [(.detectionInformation, [57])], true⟩
+  broken := ⟨.detectionRule, [.pdrGiven], [], [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def rulesSayWhatToDetectAndDo.watch : Watch rulesSayWhatToDetectAndDo where read := planeWritings [.detectionRule, .forwardingRule]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def macAddressesAreLearnt.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.macEntry, [.macForwardingAsked, .frameFromN6], [], [.copies .macAddress .sourceMac, .copies .port .incomingPort]), (.macEntry, [.macForwardingAsked, .frameFromSession], [], [.copies .macAddress .sourceMac, .copies .port .incomingPort])]
+/-- With MAC forwarding asked, the UPF learns the source MAC address of each downlink frame on N6 and each uplink frame on a PDU session, with the interface or session where it came. -/
+abbrev macAddressesAreLearnt : Rule (Writing PlaneMessage PlaneItem PlaneCase [.macEntry]) where
+  sources := [⟨"23.501", "5.8.2.5.3"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called macAddressesAreLearnt.table = true
+  demands x := x.sent = true ∧ x.fits macAddressesAreLearnt.table = true
+  respected := ⟨.macEntry, [.macForwardingAsked, .frameFromN6], [(.sourceMac, [63]), (.incomingPort, [67])], [(.macAddress, [63]), (.port, [67])], true⟩
+  broken := ⟨.macEntry, [.macForwardingAsked, .frameFromN6], [(.sourceMac, [63]), (.incomingPort, [67])], [(.macAddress, [64]), (.port, [67])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def macAddressesAreLearnt.watch : Watch macAddressesAreLearnt where read := planeWritings [.macEntry]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def framesGoWhereTheMacIs.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.forwardedFrame, [.macForwardingAsked, .knownUnicastDestination], [.destinationIsIncomingPort], [.copies .port .learntPort])]
+/-- With MAC forwarding asked, a unicast frame to a MAC address that was learnt goes to the PDU session or N6 interface where this was, unless it came from there. -/
+abbrev framesGoWhereTheMacIs : Rule (Writing PlaneMessage PlaneItem PlaneCase [.forwardedFrame]) where
+  sources := [⟨"23.501", "5.8.2.5.3"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called framesGoWhereTheMacIs.table = true
+  demands x := x.sent = true ∧ x.fits framesGoWhereTheMacIs.table = true
+  respected := ⟨.forwardedFrame, [.macForwardingAsked, .knownUnicastDestination], [(.learntPort, [67])], [(.port, [67])], true⟩
+  broken := ⟨.forwardedFrame, [.macForwardingAsked, .knownUnicastDestination], [(.learntPort, [67])], [(.port, [68])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def framesGoWhereTheMacIs.watch : Watch framesGoWhereTheMacIs where read := planeWritings [.forwardedFrame]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def macAddressesAreForgotten.table : List (Line PlaneDeed PlaneCase) := [(.keepsOldMacAssociation, [.macUnseenForTheTime], []), (.keepsOldMacAssociation, [.macSeenElsewhere], [])]
+/-- A MAC address is no longer associated with a PDU session or interface when it was not seen there as a source for the pre-defined time, or was seen under another one. -/
+abbrev macAddressesAreForgotten : Rule (Conduct PlaneDeed PlaneCase [.keepsOldMacAssociation]) where
+  sources := [⟨"23.501", "5.8.2.5.3"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called macAddressesAreForgotten.table = true
+  demands x := x.done = false
+  respected := ⟨.keepsOldMacAssociation, [.macUnseenForTheTime], false⟩
+  broken := ⟨.keepsOldMacAssociation, [.macUnseenForTheTime], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def macAddressesAreForgotten.watch : Watch macAddressesAreForgotten where read := planeConducts [.keepsOldMacAssociation]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def pathSwitchHasTheNewTunnel.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.pathSwitchRequest, [.handoverWithoutUpfChange, .upfBuildsMarkers], [], [.copies .sessionId .sessionIdOfUe, .copies .remoteTunnel .newAnTunnel, .has .endMarkerMark]), (.pathSwitchRequest, [.handoverWithoutUpfChange, .smfBuildsMarkers], [], [.copies .sessionId .sessionIdOfUe, .copies .remoteTunnel .newAnTunnel]), (.pathSwitchRequest, [.handoverWithN3UpfChange, .upfBuildsMarkers], [], [.copies .sessionId .sessionIdOfUe, .copies .remoteTunnel .newCnTunnel, .has .endMarkerMark]), (.pathSwitchRequest, [.handoverWithN3UpfChange, .smfBuildsMarkers], [], [.copies .sessionId .sessionIdOfUe, .copies .remoteTunnel .newCnTunnel])]
+/-- In a handover that keeps the UPF, the SMF sends it the new AN Tunnel Info; in one that changes the UPF terminating N3, it sends the UPF behind it, on N9, the new CN Tunnel Info. When the UPF builds the end markers, the request also asks for them. -/
+abbrev pathSwitchHasTheNewTunnel : Rule (Writing PlaneMessage PlaneItem PlaneCase [.pathSwitchRequest]) where
+  sources := [⟨"23.501", "5.8.2.9.1"⟩, ⟨"23.501", "5.8.2.9.2"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called pathSwitchHasTheNewTunnel.table = true
+  demands x := x.sent = true ∧ x.fits pathSwitchHasTheNewTunnel.table = true
+  respected := ⟨.pathSwitchRequest, [.handoverWithoutUpfChange, .upfBuildsMarkers], [(.sessionIdOfUe, [73]), (.newAnTunnel, [77])], [(.sessionId, [73]), (.remoteTunnel, [77]), (.endMarkerMark, [1])], true⟩
+  broken := ⟨.pathSwitchRequest, [.handoverWithoutUpfChange, .upfBuildsMarkers], [(.sessionIdOfUe, [73]), (.newAnTunnel, [77])], [(.sessionId, [74]), (.remoteTunnel, [77]), (.endMarkerMark, [1])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pathSwitchHasTheNewTunnel.watch : Watch pathSwitchHasTheNewTunnel where read := planeWritings [.pathSwitchRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def newTunnelIsTheOneGiven.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.newPath, [.pathSwitchAsked], [], [.copies .remoteTunnel .givenTunnel]), (.newPath, [.endMarkersAsked], [], [.copies .remoteTunnel .givenTunnel])]
+/-- After the switch, the UPF sends to the tunnel that the SMF gave. -/
+abbrev newTunnelIsTheOneGiven : Rule (Writing PlaneMessage PlaneItem PlaneCase [.newPath]) where
+  sources := [⟨"23.501", "5.8.2.9.1"⟩, ⟨"23.501", "5.8.2.9.2"⟩]
+  strength := .must
+  actors := ["UPF", "PSA UPF"]
+  applies x := x.called newTunnelIsTheOneGiven.table = true ∧ x.sent = true
+  demands x := x.fits newTunnelIsTheOneGiven.table = true
+  respected := ⟨.newPath, [.pathSwitchAsked], [(.givenTunnel, [77])], [(.remoteTunnel, [77])], true⟩
+  broken := ⟨.newPath, [.pathSwitchAsked], [(.givenTunnel, [77])], [(.remoteTunnel, [78])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def newTunnelIsTheOneGiven.watch : Watch newTunnelIsTheOneGiven where read := planeWritings [.newPath]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def eachOldTunnelGetsAMarker.table : List (Entry PlaneMessage PlaneItem PlaneCase) := [(.endMarkerSet, [.endMarkersAsked], [], [.covers .markedTunnels .oldTunnels])]
+/-- The end markers go on every GTP-U tunnel of the old path. -/
+abbrev eachOldTunnelGetsAMarker : Rule (Writing PlaneMessage PlaneItem PlaneCase [.endMarkerSet]) where
+  sources := [⟨"23.501", "5.8.2.9.1"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called eachOldTunnelGetsAMarker.table = true
+  demands x := x.sent = true ∧ x.fits eachOldTunnelGetsAMarker.table = true
+  respected := ⟨.endMarkerSet, [.endMarkersAsked], [(.oldTunnels, [87, 1087])], [(.markedTunnels, [87, 1087])], true⟩
+  broken := ⟨.endMarkerSet, [.endMarkersAsked], [(.oldTunnels, [87, 1087])], [(.markedTunnels, [87, 1088])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def eachOldTunnelGetsAMarker.watch : Watch eachOldTunnelGetsAMarker where read := planeWritings [.endMarkerSet]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def smfSendsItsEndMarkers.table : List (Line PlaneDeed PlaneCase) := [(.buildsEndMarkers, [.smfBuildsMarkers, .pathSwitchDone], [])]
+/-- When the SMF builds the end markers, it sends them to the UPF once the path is switched. -/
+abbrev smfSendsItsEndMarkers : Rule (Conduct PlaneDeed PlaneCase [.buildsEndMarkers]) where
+  sources := [⟨"23.501", "5.8.2.9.2"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called smfSendsItsEndMarkers.table = true
+  demands x := x.done = true
+  respected := ⟨.buildsEndMarkers, [.smfBuildsMarkers, .pathSwitchDone], true⟩
+  broken := ⟨.buildsEndMarkers, [.smfBuildsMarkers, .pathSwitchDone], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfSendsItsEndMarkers.watch : Watch smfSendsItsEndMarkers where read := planeConducts [.buildsEndMarkers]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def smfMarkersReachTheOldPath.table : List (Line PlaneDeed PlaneCase) := [(.forwardsMarkersToTheOldPath, [.markersOfTheSmf, .oldN3Path], []), (.forwardsMarkersToTheOldPath, [.markersOfTheSmf, .oldN9Path], [])]
+/-- The UPF forwards the end markers of the SMF to the source NG-RAN, and the PSA UPF to the source UPF. -/
+abbrev smfMarkersReachTheOldPath : Rule (Conduct PlaneDeed PlaneCase [.forwardsMarkersToTheOldPath]) where
+  sources := [⟨"23.501", "5.8.2.9.2"⟩]
+  strength := .must
+  actors := ["UPF", "PSA UPF"]
+  applies x := x.called smfMarkersReachTheOldPath.table = true
+  demands x := x.done = true
+  respected := ⟨.forwardsMarkersToTheOldPath, [.markersOfTheSmf, .oldN3Path], true⟩
+  broken := ⟨.forwardsMarkersToTheOldPath, [.markersOfTheSmf, .oldN3Path], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfMarkersReachTheOldPath.watch : Watch smfMarkersReachTheOldPath where read := planeConducts [.forwardsMarkersToTheOldPath]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def tunnelsOutliveIdle.table : List (Line PlaneDeed PlaneCase) := [(.releasesTunnelsAtIdle, [.severalUpfs, .ueEntersIdle], [])]
+/-- The tunnels between the UPFs of a PDU session are not released because the UE enters CM-IDLE. -/
+abbrev tunnelsOutliveIdle : Rule (Conduct PlaneDeed PlaneCase [.releasesTunnelsAtIdle]) where
+  sources := [⟨"23.501", "5.8.2.10"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called tunnelsOutliveIdle.table = true
+  demands x := x.done = false
+  respected := ⟨.releasesTunnelsAtIdle, [.severalUpfs, .ueEntersIdle], false⟩
+  broken := ⟨.releasesTunnelsAtIdle, [.severalUpfs, .ueEntersIdle], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def tunnelsOutliveIdle.watch : Watch tunnelsOutliveIdle where read := planeConducts [.releasesTunnelsAtIdle]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def oneUpfBuffers.table : List (Line PlaneDeed PlaneCase) := [(.buffersDownlink, [.bufferingInUpfDecided, .upConnectionDeactivated, .n3UpfReleased, .connectedToTheReleased], []), (.buffersDownlink, [.bufferingInUpfDecided, .upConnectionDeactivated, .n3UpfKept, .terminatesN3], []), (.passesToTheBufferingUpf, [.mtTrafficAtAnchor, .otherUpfBuffers], [])]
+/-- With buffering in the UPF and the UP connection deactivated, the UPF terminating N3 buffers the downlink packets, or, when it was released, the UPF that was connected to it. The PSA UPF forwards them over N9 to the one that buffers. -/
+abbrev oneUpfBuffers : Rule (Conduct PlaneDeed PlaneCase [.buffersDownlink, .passesToTheBufferingUpf]) where
+  sources := [⟨"23.501", "5.8.2.10"⟩]
+  strength := .must
+  actors := ["UPF", "PSA UPF"]
+  applies x := x.called oneUpfBuffers.table = true
+  demands x := x.done = true
+  respected := ⟨.buffersDownlink, [.bufferingInUpfDecided, .upConnectionDeactivated, .n3UpfReleased, .connectedToTheReleased], true⟩
+  broken := ⟨.buffersDownlink, [.bufferingInUpfDecided, .upConnectionDeactivated, .n3UpfReleased, .connectedToTheReleased], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def oneUpfBuffers.watch : Watch oneUpfBuffers where read := planeConducts [.buffersDownlink, .passesToTheBufferingUpf]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def bufferedPacketsMoveToTheNewUpf.table : List (Line PlaneDeed PlaneCase) := [(.establishesForwardingTunnel, [.activatedByDownlinkData, .newN3Upf], []), (.transfersBufferedPackets, [.activatedByDownlinkData, .newN3Upf, .holdsBufferedPackets], [])]
+/-- When downlink data activates the UP connection and a new UPF terminates N3, a data forwarding tunnel is established to it from the UPF with buffered packets, which sends them through it. -/
+abbrev bufferedPacketsMoveToTheNewUpf : Rule (Conduct PlaneDeed PlaneCase [.establishesForwardingTunnel, .transfersBufferedPackets]) where
+  sources := [⟨"23.501", "5.8.2.10"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called bufferedPacketsMoveToTheNewUpf.table = true
+  demands x := x.done = true
+  respected := ⟨.establishesForwardingTunnel, [.activatedByDownlinkData, .newN3Upf], true⟩
+  broken := ⟨.establishesForwardingTunnel, [.activatedByDownlinkData, .newN3Upf], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def bufferedPacketsMoveToTheNewUpf.watch : Watch bufferedPacketsMoveToTheNewUpf where read := planeConducts [.establishesForwardingTunnel, .transfersBufferedPackets]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def upfSupportsBuffering.table : List (Line PlaneDeed PlaneCase) := [(.supportsBuffering, [.servesSessions], [])]
+/-- Every UPF supports the buffering of downlink packets. -/
+abbrev upfSupportsBuffering : Rule (Conduct PlaneDeed PlaneCase [.supportsBuffering]) where
+  sources := [⟨"23.501", "5.8.2.19.1"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called upfSupportsBuffering.table = true
+  demands x := x.done = true
+  respected := ⟨.supportsBuffering, [.servesSessions], true⟩
+  broken := ⟨.supportsBuffering, [.servesSessions], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def upfSupportsBuffering.watch : Watch upfSupportsBuffering where read := planeConducts [.supportsBuffering]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def smfMayBuffer.table : List (Line PlaneDeed PlaneCase) := [(.supportsBuffering, [], []), (.choosesSmfBuffering, [.upConnectionDeactivated, .smfWithBuffering], [])]
+/-- The SMF may support buffering, and may then activate it in the SMF instead of the UPF when the UP connection is deactivated. -/
+abbrev smfMayBuffer : Rule (Conduct PlaneDeed PlaneCase [.supportsBuffering, .choosesSmfBuffering]) where
+  sources := [⟨"23.501", "5.8.2.19.1"⟩]
+  strength := .may
+  actors := ["SMF"]
+  applies x := x.called smfMayBuffer.table = true
+  demands x := x.done = true
+  respected := ⟨.supportsBuffering, [], true⟩
+  broken := ⟨.supportsBuffering, [], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfMayBuffer.watch : Watch smfMayBuffer where read := planeConducts [.supportsBuffering, .choosesSmfBuffering]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def smfBuffersOnlyIfItCan.table : List (Line PlaneDeed PlaneCase) := [(.choosesSmfBuffering, [.smfWithoutBuffering], [.smfWithBuffering])]
+/-- An SMF without the buffering capability does not activate buffering in the SMF. -/
+abbrev smfBuffersOnlyIfItCan : Rule (Conduct PlaneDeed PlaneCase [.choosesSmfBuffering]) where
+  sources := [⟨"23.501", "5.8.2.19.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called smfBuffersOnlyIfItCan.table = true
+  demands x := x.done = false
+  respected := ⟨.choosesSmfBuffering, [.smfWithoutBuffering], false⟩
+  broken := ⟨.choosesSmfBuffering, [.smfWithoutBuffering], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfBuffersOnlyIfItCan.watch : Watch smfBuffersOnlyIfItCan where read := planeConducts [.choosesSmfBuffering]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def onlyTheFirstPacketIsReported.table : List (Line PlaneDeed PlaneCase) := [(.reportsLaterArrival, [.bufferingStarted, .arrivalAlreadyReported], []), (.reportsLaterDiscard, [.bufferingStarted, .discardAlreadyReported], [])]
+/-- The UPF reports neither the arrival of later downlink packets until the buffering is activated again, nor later discarded ones in the same period. -/
+abbrev onlyTheFirstPacketIsReported : Rule (Conduct PlaneDeed PlaneCase [.reportsLaterArrival, .reportsLaterDiscard]) where
+  sources := [⟨"23.501", "5.8.2.19.2"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called onlyTheFirstPacketIsReported.table = true
+  demands x := x.done = false
+  respected := ⟨.reportsLaterArrival, [.bufferingStarted, .arrivalAlreadyReported], false⟩
+  broken := ⟨.reportsLaterArrival, [.bufferingStarted, .arrivalAlreadyReported], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def onlyTheFirstPacketIsReported.watch : Watch onlyTheFirstPacketIsReported where read := planeConducts [.reportsLaterArrival, .reportsLaterDiscard]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def bufferIsEmptiedAtActivation.table : List (Line PlaneDeed PlaneCase) := [(.tellsTheNewBufferingState, [.upConnectionActivated, .upfWasBuffering], []), (.forwardsBufferedToTheRan, [.upConnectionActivated, .holdsBufferedPackets], [.newN3Upf]), (.forwardsBufferedToTheRan, [.upConnectionActivated, .smfBufferedArrives], [])]
+/-- When the UP connection is activated, the SMF tells the UPF of the change of the buffering state, and the UPF forwards to the (R)AN the packets that it buffered, or that come from the buffer of the SMF. -/
+abbrev bufferIsEmptiedAtActivation : Rule (Conduct PlaneDeed PlaneCase [.tellsTheNewBufferingState, .forwardsBufferedToTheRan]) where
+  sources := [⟨"23.501", "5.8.2.19.2"⟩, ⟨"23.501", "5.8.2.19.3"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called bufferIsEmptiedAtActivation.table = true
+  demands x := x.done = true
+  respected := ⟨.tellsTheNewBufferingState, [.upConnectionActivated, .upfWasBuffering], true⟩
+  broken := ⟨.tellsTheNewBufferingState, [.upConnectionActivated, .upfWasBuffering], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def bufferIsEmptiedAtActivation.watch : Watch bufferIsEmptiedAtActivation where read := planeConducts [.tellsTheNewBufferingState, .forwardsBufferedToTheRan]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def ipupsForwardsOnlyValidPackets.table : List (Line PlaneDeed PlaneCase) := [(.forwardsN9Packet, [.packetOfNoActiveSession], []), (.forwardsN9Packet, [.packetMalformed], [])]
