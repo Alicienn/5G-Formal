@@ -32,13 +32,33 @@ def mbsRestorationCourse1 : List Event := [
   restoringSays 25 "amf" .ranChangesMulticastGroup [.newAddressAtRan] true,
   restoringSays 26 "amf" .tellsUpfNewAddress [.newAddressAtSmf] true,
   restoringSays 27 "amf" .upfChangesMulticastGroup [.newAddressAtUpf] true,
-  restoringSays 28 "amf" .sendsToNewIngress [.newIngressAtSource] true
+  restoringSays 28 "amf" .sendsToNewIngress [.newIngressAtSource] true,
+  restoringSays 29 "mb-smf" .givesMbsRestorationIndication [.newMbsSession] false,
+  restoringWrites 30 "mb-smf" .mbsRestoration [.mbsRestoredAfterRestart, .mbsMulticastTransport] [(.formerLlSsm, [213]), (.formerCTeid, [219])] [(.llSsm, [213]), (.cTeid, [219])] true,
+  restoringWrites 31 "mb-smf" .mbsRestoration [.mbsRestoredAfterRestart, .ingressUnicast] [(.formerIngressTunnel, [225])] [(.ingressTunnel, [225])] true,
+  restoringWrites 32 "mb-smf" .newMbUpfSession [.restoringAtAnotherMbUpf, .ingressMulticast] [(.sourceGiven, [231])] [(.sourceToJoin, [231])] true,
+  restoringWrites 33 "mb-smf" .newMbUpfSession [.restoringAtAnotherMbUpf, .mbsUnicastTransport] [(.endpointsWaiting, [235, 1235])] [(.endpoints, [235, 1235])] true,
+  restoringWrites 34 "mb-smf" .newAddressForAmf [.newMbUpfInUse, .multicastOverN3mb] [(.newLlSsm, [213]), (.newCTeid, [219])] [(.llSsm, [213]), (.cTeid, [219])] true,
+  restoringWrites 35 "mb-smf" .newAddressForSmf [.newMbUpfInUse, .multicastOverN19mb, .multicastSession] [(.newLlSsm, [213]), (.newCTeid, [219])] [(.llSsm, [213]), (.cTeid, [219]), (.transportChangeMark, [1])] true,
+  restoringWrites 36 "mb-smf" .newAddressForSource [.newMbUpfInUse, .ingressUnicast] [(.newIngressTunnel, [225])] [(.ingressTunnel, [225]), (.ingressChangeMark, [1])] true
 ]
 
 def mbsRestorationSubject1 : Subject where
   title := "23.527: failure of the MB-UPF"
-  members := [⟨mbsRestorationIsOptional.watch⟩, ⟨mbUpfShouldNotReuseAtOnce.watch⟩, ⟨mbSmfMayRestore.watch⟩, ⟨mbsRestorationKeepsAddresses.watch⟩, ⟨mbsRestorationAsksNoNewAddress.watch⟩, ⟨newMbUpfIsSetUp.watch⟩, ⟨newMbUpfIsMadeKnown.watch⟩, ⟨newMbUpfAddressIsUsed.watch⟩]
+  members := [⟨mbsRestorationIsOptional.watch⟩, ⟨mbUpfShouldNotReuseAtOnce.watch⟩, ⟨mbSmfMayRestore.watch⟩, ⟨mbsRestorationKeepsAddresses.watch⟩, ⟨mbsRestorationAsksNoNewAddress.watch⟩, ⟨newMbUpfIsSetUp.watch⟩, ⟨newMbUpfIsMadeKnown.watch⟩, ⟨newMbUpfAddressIsUsed.watch⟩, ⟨newMbsSessionsAreNotRestorations.watch⟩, ⟨restoredMbsSessionHasItsAddresses.watch⟩, ⟨newMbUpfGetsTheRightEnds.watch⟩, ⟨newAddressesAreGivenOn.watch⟩]
   scenario := mbsRestorationCourse1
+  together := Or.inr (by decide +kernel)
+
+/-- Each rule of the subject below meets each of its cases once, and is followed. -/
+def mbsRestorationCourse2 : List Event := [
+  restoringWrites 1 "amf" .newAddressForRan [.newAddressAtAmf] [(.newLlSsm, [213]), (.newCTeid, [219])] [(.llSsm, [213]), (.cTeid, [219])] true,
+  restoringWrites 2 "amf" .newAddressForUpf [.newAddressAtSmf] [(.newLlSsm, [213]), (.newCTeid, [219])] [(.llSsm, [213]), (.cTeid, [219])] true
+]
+
+def mbsRestorationSubject2 : Subject where
+  title := "23.527: failure of the MB-UPF (2)"
+  members := [⟨newAddressArrivesUnchanged.watch⟩]
+  scenario := mbsRestorationCourse2
   together := Or.inr (by decide +kernel)
 
 end FiveG.UserPlane

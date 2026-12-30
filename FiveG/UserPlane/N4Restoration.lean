@@ -409,9 +409,9 @@ abbrev partialFailureHandlingIsOptional : Rule (Conduct RestoringDeed RestoringC
 def partialFailureHandlingIsOptional.watch : Watch partialFailureHandlingIsOptional where read := restoringConducts [.supportsPartialFailure, .assignsFqCsid, .updatesFqCsid, .supportsMovingSessionSets]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def csidsAreManaged.table : List (Line RestoringDeed RestoringCase) := [(.namesSessionsByCsid, [.partialFailureSupported, .givingFqCsid], []), (.mapsCsidToResources, [.partialFailureSupported], []), (.signalsFailedCsids, [.partialFailureSupported, .resourcesFailed], []), (.hasUniqueNodeIdentifier, [.partialFailureSupported, .givingFqCsid], []), (.storesPeerFqCsid, [.partialFailureSupported, .fqCsidReceived], [])]
-/-- A node that supports partial failures uses a CSID for a set of its PFCP sessions, maps each CSID to its resources, tells its peers the FQ-CSIDs of resources that fail, has a node identifier unique in all EPS and 5GS networks, and stores the FQ-CSID received for a session. -/
-abbrev csidsAreManaged : Rule (Conduct RestoringDeed RestoringCase [.namesSessionsByCsid, .mapsCsidToResources, .signalsFailedCsids, .hasUniqueNodeIdentifier, .storesPeerFqCsid]) where
+def csidsAreManaged.table : List (Line RestoringDeed RestoringCase) := [(.namesSessionsByCsid, [.partialFailureSupported, .givingFqCsid], []), (.mapsCsidToResources, [.partialFailureSupported], []), (.signalsFailedCsids, [.partialFailureSupported, .resourcesFailed], []), (.storesPeerFqCsid, [.partialFailureSupported, .fqCsidReceived], [])]
+/-- A node that supports partial failures uses a CSID for a set of its PFCP sessions, maps each CSID to its resources, tells its peers the FQ-CSIDs of resources that fail, and stores the FQ-CSID received for a session. -/
+abbrev csidsAreManaged : Rule (Conduct RestoringDeed RestoringCase [.namesSessionsByCsid, .mapsCsidToResources, .signalsFailedCsids, .storesPeerFqCsid]) where
   sources := [⟨"23.527", "4.6.1"⟩, ⟨"23.527", "4.6.2"⟩]
   strength := .must
   actors := ["SMF", "UPF"]
@@ -421,7 +421,7 @@ abbrev csidsAreManaged : Rule (Conduct RestoringDeed RestoringCase [.namesSessio
   broken := ⟨.namesSessionsByCsid, [.partialFailureSupported, .givingFqCsid], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def csidsAreManaged.watch : Watch csidsAreManaged where read := restoringConducts [.namesSessionsByCsid, .mapsCsidToResources, .signalsFailedCsids, .hasUniqueNodeIdentifier, .storesPeerFqCsid]
+def csidsAreManaged.watch : Watch csidsAreManaged where read := restoringConducts [.namesSessionsByCsid, .mapsCsidToResources, .signalsFailedCsids, .storesPeerFqCsid]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def oneFqCsidWithOneCsid.table : List (Line RestoringDeed RestoringCase) := [(.assignsSeveralFqCsids, [.partialFailureSupported], []), (.givesOtherThanOneCsid, [.partialFailureSupported, .givingFqCsid], [])]
@@ -482,5 +482,170 @@ abbrev groupsMayBeFormed : Rule (Conduct RestoringDeed RestoringCase [.allocates
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def groupsMayBeFormed.watch : Watch groupsMayBeFormed where read := restoringConducts [.allocatesGroupId, .updatesGroupId, .assignsFqCsid, .startsRestorationOfTheGroup]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def newSessionsAreNotRestorations.table : List (Line RestoringDeed RestoringCase) := [(.indicatesRestoration, [.establishingPfcpSession, .newPfcpSession], [.reestablishingASession])]
+/-- The SMF gives no restoration indication for a PFCP session that did not exist before: the indication says that an existing one is restored. -/
+abbrev newSessionsAreNotRestorations : Rule (Conduct RestoringDeed RestoringCase [.indicatesRestoration]) where
+  sources := [⟨"23.527", "4.3.2"⟩, ⟨"23.527", "4.3.4"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called newSessionsAreNotRestorations.table = true
+  demands x := x.done = false
+  respected := ⟨.indicatesRestoration, [.establishingPfcpSession, .newPfcpSession], false⟩
+  broken := ⟨.indicatesRestoration, [.establishingPfcpSession, .newPfcpSession], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def newSessionsAreNotRestorations.watch : Watch newSessionsAreNotRestorations where read := restoringConducts [.indicatesRestoration]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def smfErrorIndicationGoesToTheSource.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.smfErrorIndication, [.gpduOfWildcardTunnel, .noActiveSession], [.activeSessionFound], [.copies .targetAddress .sourceOfGpdu, .copies .recipient .intermediateUpf])]
+/-- The Error Indication for a G-PDU without an active session has the source IP address of this G-PDU as destination address, and the SMF sends it to the Intermediate UPF. -/
+abbrev smfErrorIndicationGoesToTheSource : Rule (Writing RestoringMessage RestoringItem RestoringCase [.smfErrorIndication]) where
+  sources := [⟨"23.527", "4.3.4"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called smfErrorIndicationGoesToTheSource.table = true
+  demands x := x.sent = true ∧ x.fits smfErrorIndicationGoesToTheSource.table = true
+  respected := ⟨.smfErrorIndication, [.gpduOfWildcardTunnel, .noActiveSession], [(.sourceOfGpdu, [13]), (.intermediateUpf, [11])], [(.targetAddress, [13]), (.recipient, [11])], true⟩
+  broken := ⟨.smfErrorIndication, [.gpduOfWildcardTunnel, .noActiveSession], [(.sourceOfGpdu, [13]), (.intermediateUpf, [11])], [(.targetAddress, [14]), (.recipient, [11])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def smfErrorIndicationGoesToTheSource.watch : Watch smfErrorIndicationGoesToTheSource where read := restoringWritings [.smfErrorIndication]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def intermediateUpfChangesNothing.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.passedErrorIndication, [.errorIndicationFromTheSmf], [], [.copies .wholeMessage .messageReceived])]
+/-- The Error Indication that the Intermediate UPF forwards is the one that the SMF made. -/
+abbrev intermediateUpfChangesNothing : Rule (Writing RestoringMessage RestoringItem RestoringCase [.passedErrorIndication]) where
+  sources := [⟨"23.527", "4.3.4"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called intermediateUpfChangesNothing.table = true
+  demands x := x.sent = true ∧ x.fits intermediateUpfChangesNothing.table = true
+  respected := ⟨.passedErrorIndication, [.errorIndicationFromTheSmf], [(.messageReceived, [19])], [(.wholeMessage, [19])], true⟩
+  broken := ⟨.passedErrorIndication, [.errorIndicationFromTheSmf], [(.messageReceived, [19])], [(.wholeMessage, [20])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def intermediateUpfChangesNothing.watch : Watch intermediateUpfChangesNothing where read := restoringWritings [.passedErrorIndication]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def wildcardTunnelHasItsOwnEndpoint.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.wildcardRule, [.intermediateUpfRestarted, .reactiveSupported], [], [.avoids .ownEndpoint .endpointsInUse])]
+/-- The wildcarded PDR of the reactive restoration sends the G-PDUs to an F-TEID that the SMF uses for nothing else. -/
+abbrev wildcardTunnelHasItsOwnEndpoint : Rule (Writing RestoringMessage RestoringItem RestoringCase [.wildcardRule]) where
+  sources := [⟨"23.527", "4.3.4"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called wildcardTunnelHasItsOwnEndpoint.table = true
+  demands x := x.sent = true ∧ x.fits wildcardTunnelHasItsOwnEndpoint.table = true
+  respected := ⟨.wildcardRule, [.intermediateUpfRestarted, .reactiveSupported], [(.endpointsInUse, [5025])], [(.ownEndpoint, [23])], true⟩
+  broken := ⟨.wildcardRule, [.intermediateUpfRestarted, .reactiveSupported], [(.endpointsInUse, [5025])], [(.ownEndpoint, [5025])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def wildcardTunnelHasItsOwnEndpoint.watch : Watch wildcardTunnelHasItsOwnEndpoint where read := restoringWritings [.wildcardRule]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def restorationAnswerHasTheOldAddress.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.restorationAnswer, [.restorationAsked, .oldResourceAvailable], [.oldResourceGone], [.copies .resourceGiven .resourceAsked]), (.restorationAnswer, [.restorationAsked, .oldResourceGone], [.oldResourceAvailable], [.equals .cause [86], .lacks .resourceGiven])]
+/-- The session restored gets the very F-TEID or address that the request asks for, if the node still has it; if not, the response has the cause 86, for a restoration whose resource is not available. -/
+abbrev restorationAnswerHasTheOldAddress : Rule (Writing RestoringMessage RestoringItem RestoringCase [.restorationAnswer]) where
+  sources := [⟨"23.527", "4.3.2"⟩, ⟨"23.527", "4.3.4"⟩, ⟨"23.527", "8.2.2"⟩]
+  strength := .must
+  actors := ["UPF", "MB-UPF"]
+  applies x := x.called restorationAnswerHasTheOldAddress.table = true
+  demands x := x.sent = true ∧ x.fits restorationAnswerHasTheOldAddress.table = true
+  respected := ⟨.restorationAnswer, [.restorationAsked, .oldResourceAvailable], [(.resourceAsked, [27])], [(.resourceGiven, [27])], true⟩
+  broken := ⟨.restorationAnswer, [.restorationAsked, .oldResourceAvailable], [(.resourceAsked, [27])], [(.resourceGiven, [28])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def restorationAnswerHasTheOldAddress.watch : Watch restorationAnswerHasTheOldAddress where read := restoringWritings [.restorationAnswer]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def newSmfGivesItsAddress.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.takeoverAnswer, [.reportRequestReceived, .takesTheSessionOver], [], [.copies .fseidAddress .ownAddress])]
+/-- The SMF that takes a PFCP session over gives the UPF, in its PFCP Session Report Response, a CP F-SEID with the address of its own PFCP entity. -/
+abbrev newSmfGivesItsAddress : Rule (Writing RestoringMessage RestoringItem RestoringCase [.takeoverAnswer]) where
+  sources := [⟨"23.527", "4.4.3.2"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called newSmfGivesItsAddress.table = true
+  demands x := x.sent = true ∧ x.fits newSmfGivesItsAddress.table = true
+  respected := ⟨.takeoverAnswer, [.reportRequestReceived, .takesTheSessionOver], [(.ownAddress, [33])], [(.fseidAddress, [33])], true⟩
+  broken := ⟨.takeoverAnswer, [.reportRequestReceived, .takesTheSessionOver], [(.ownAddress, [33])], [(.fseidAddress, [34])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def newSmfGivesItsAddress.watch : Watch newSmfGivesItsAddress where read := restoringWritings [.takeoverAnswer]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def heartbeatHasTheOwnStartTime.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.heartbeat, [.justRestarted], [], [.copies .startTime .ownStartTime])]
+/-- The Recovery Time Stamp in the Heartbeat messages of a node that restarted is its own. -/
+abbrev heartbeatHasTheOwnStartTime : Rule (Writing RestoringMessage RestoringItem RestoringCase [.heartbeat]) where
+  sources := [⟨"23.527", "4.3.2"⟩, ⟨"23.527", "4.4.2.1"⟩, ⟨"23.527", "8.2.2"⟩]
+  strength := .must
+  actors := ["UPF", "SMF", "MB-UPF"]
+  applies x := x.called heartbeatHasTheOwnStartTime.table = true ∧ x.sent = true
+  demands x := x.fits heartbeatHasTheOwnStartTime.table = true
+  respected := ⟨.heartbeat, [.justRestarted], [(.ownStartTime, [37])], [(.startTime, [37])], true⟩
+  broken := ⟨.heartbeat, [.justRestarted], [(.ownStartTime, [37])], [(.startTime, [38])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def heartbeatHasTheOwnStartTime.watch : Watch heartbeatHasTheOwnStartTime where read := restoringWritings [.heartbeat]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def heartbeatOfASetKeepsItsTime.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.heartbeat, [.smfOfSetRestarted, .setProceduresUsed], [], [.copies .startTime .startTimeBefore])]
+/-- For an SMF of a set that restarts with MPAS or SSET, it is the one of before. -/
+abbrev heartbeatOfASetKeepsItsTime : Rule (Writing RestoringMessage RestoringItem RestoringCase [.heartbeat]) where
+  sources := [⟨"23.527", "4.4.2.2"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called heartbeatOfASetKeepsItsTime.table = true ∧ x.sent = true
+  demands x := x.fits heartbeatOfASetKeepsItsTime.table = true
+  respected := ⟨.heartbeat, [.smfOfSetRestarted, .setProceduresUsed], [(.startTimeBefore, [37])], [(.startTime, [37])], true⟩
+  broken := ⟨.heartbeat, [.smfOfSetRestarted, .setProceduresUsed], [(.startTimeBefore, [37])], [(.startTime, [38])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def heartbeatOfASetKeepsItsTime.watch : Watch heartbeatOfASetKeepsItsTime where read := restoringWritings [.heartbeat]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def setDeletionNamesEveryCsid.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.setDeletion, [.partialFailureFound, .peerKnownToSupport], [], [.covers .csids .failedCsids])]
+/-- The PFCP Session Set Deletion Request after a partial failure has all the CSIDs of the node that correspond to what failed. -/
+abbrev setDeletionNamesEveryCsid : Rule (Writing RestoringMessage RestoringItem RestoringCase [.setDeletion]) where
+  sources := [⟨"23.527", "4.6.2"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called setDeletionNamesEveryCsid.table = true
+  demands x := x.sent = true ∧ x.fits setDeletionNamesEveryCsid.table = true
+  respected := ⟨.setDeletion, [.partialFailureFound, .peerKnownToSupport], [(.failedCsids, [43, 1043])], [(.csids, [43, 1043])], true⟩
+  broken := ⟨.setDeletion, [.partialFailureFound, .peerKnownToSupport], [(.failedCsids, [43, 1043])], [(.csids, [43, 1044])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def setDeletionNamesEveryCsid.watch : Watch setDeletionNamesEveryCsid where read := restoringWritings [.setDeletion]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def csidNodeIdentifierIsUnique.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.fqCsid, [.partialFailureSupported, .givingFqCsid], [], [.avoids .nodeIdentifier .otherNodeIdentifiers])]
+/-- The node identifier in an FQ-CSID is that of no other node in any EPS or 5GS network. -/
+abbrev csidNodeIdentifierIsUnique : Rule (Writing RestoringMessage RestoringItem RestoringCase [.fqCsid]) where
+  sources := [⟨"23.527", "4.6.1"⟩]
+  strength := .must
+  actors := ["SMF", "UPF"]
+  applies x := x.called csidNodeIdentifierIsUnique.table = true ∧ x.sent = true
+  demands x := x.fits csidNodeIdentifierIsUnique.table = true
+  respected := ⟨.fqCsid, [.partialFailureSupported, .givingFqCsid], [(.otherNodeIdentifiers, [5049])], [(.nodeIdentifier, [47])], true⟩
+  broken := ⟨.fqCsid, [.partialFailureSupported, .givingFqCsid], [(.otherNodeIdentifiers, [5049])], [(.nodeIdentifier, [5049])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def csidNodeIdentifierIsUnique.watch : Watch csidNodeIdentifierIsUnique where read := restoringWritings [.fqCsid]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def allocatedGroupIdIsUnique.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.groupId, [.belongsToSmfSet, .allocatingGroupId], [], [.avoids .groupIdValue .otherGroupIds])]
+/-- A Group Id that an SMF of a set allocates is globally unique: no other group has it. -/
+abbrev allocatedGroupIdIsUnique : Rule (Writing RestoringMessage RestoringItem RestoringCase [.groupId]) where
+  sources := [⟨"23.527", "4.7.2"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called allocatedGroupIdIsUnique.table = true ∧ x.sent = true
+  demands x := x.fits allocatedGroupIdIsUnique.table = true
+  respected := ⟨.groupId, [.belongsToSmfSet, .allocatingGroupId], [(.otherGroupIds, [5053])], [(.groupIdValue, [51])], true⟩
+  broken := ⟨.groupId, [.belongsToSmfSet, .allocatingGroupId], [(.otherGroupIds, [5053])], [(.groupIdValue, [5053])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def allocatedGroupIdIsUnique.watch : Watch allocatedGroupIdIsUnique where read := restoringWritings [.groupId]
 
 end FiveG.UserPlane

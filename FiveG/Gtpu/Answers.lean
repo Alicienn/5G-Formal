@@ -125,7 +125,7 @@ def errorIndicationOnlyThen.watch : Watch errorIndicationOnlyThen where read := 
 
 /-- Its destination address is the source address of the G-PDU that causes it. -/
 abbrev errorIndicationTarget : Rule Answer where
-  sources := [⟨"29.281", "4.4.3.4"⟩, ⟨"29.281", "7.3.1"⟩]
+  sources := [⟨"29.281", "4.4.3.4"⟩, ⟨"29.281", "7.3.1"⟩, ⟨"23.527", "4.4.2.1"⟩, ⟨"23.527", "5.2.1"⟩]
   strength := .must
   actors := ["GTP-U entity"]
   applies x := x.type = 26 ∧ x.asked.isSome = true ∧ x.given.isSome = true

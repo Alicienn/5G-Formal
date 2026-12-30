@@ -333,4 +333,109 @@ abbrev restartReportNeedsSupport : Rule (Conduct RestoringDeed RestoringCase [.r
   broken_ok := by decide +kernel
 def restartReportNeedsSupport.watch : Watch restartReportNeedsSupport where read := restoringConducts [.reportsRestartOfPeer]
 
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def tunnelRepairIsCompleted.table : List (Line RestoringDeed RestoringCase) := [(.startsServiceRequest, [.anReleasedTheSession], []), (.sendsModifyIndication, [.modifyWithFailureReceived, .anMovedTheFlows], []), (.notifiesTunnelRelease, [.modifyWithFailureReceived, .anReleasedTheTunnel], []), (.passesAnMessageOn, [.anMessageAtAmf], []), (.confirmsModification, [.modifyIndicationSent], [])]
+/-- When the 5G-AN released the resources of the PDU session, the SMF starts a Network Triggered Service Request. A 5G-AN that moved the QoS flows sends a PDU Session Resource Modify Indication, and one that released the tunnel a PDU Session Resource Notify; the AMF forwards it to the SMF, and the SMF confirms a Modify Indication. -/
+abbrev tunnelRepairIsCompleted : Rule (Conduct RestoringDeed RestoringCase [.startsServiceRequest, .sendsModifyIndication, .notifiesTunnelRelease, .passesAnMessageOn, .confirmsModification]) where
+  sources := [⟨"23.527", "5.3.2.1"⟩]
+  strength := .must
+  actors := ["SMF", "5G-AN", "AMF"]
+  applies x := x.called tunnelRepairIsCompleted.table = true
+  demands x := x.done = true
+  respected := ⟨.startsServiceRequest, [.anReleasedTheSession], true⟩
+  broken := ⟨.startsServiceRequest, [.anReleasedTheSession], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def tunnelRepairIsCompleted.watch : Watch tunnelRepairIsCompleted where read := restoringConducts [.startsServiceRequest, .sendsModifyIndication, .notifiesTunnelRelease, .passesAnMessageOn, .confirmsModification]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def keptSessionsAreReactivated.table : List (Line RestoringDeed RestoringCase) := [(.reestablishesAnResources, [.keptTowardsAn, .downlinkDataNotified], []), (.reestablishesAnResources, [.keptTowardsAn, .ueRequestsService], [])]
+/-- For a PDU session kept although the path to the 5G-AN is down, the SMF tries to establish the resources in the NG-RAN again when the UPF notifies downlink data or the UE requests the service. -/
+abbrev keptSessionsAreReactivated : Rule (Conduct RestoringDeed RestoringCase [.reestablishesAnResources]) where
+  sources := [⟨"23.527", "5.4"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called keptSessionsAreReactivated.table = true
+  demands x := x.done = true
+  respected := ⟨.reestablishesAnResources, [.keptTowardsAn, .downlinkDataNotified], true⟩
+  broken := ⟨.reestablishesAnResources, [.keptTowardsAn, .downlinkDataNotified], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def keptSessionsAreReactivated.watch : Watch keptSessionsAreReactivated where read := restoringConducts [.reestablishesAnResources]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def anLearnsWhichTunnelFailed.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.anModifyRequest, [.modifyForFailedTunnel], [.tellingTheMaster], [.copies .failedTunnel .tunnelOfTheReport, .has .errorIndicationMark]), (.anModifyRequest, [.tellingTheMaster], [.modifyForFailedTunnel], [.copies .failedTunnel .tunnelOfThePath, .has .pathFailureMark])]
+/-- The User Plane Failure Indication for the 5G-AN has the N3 DL F-TEID of the tunnel that failed, and says whether the UPF received an Error Indication for it or found the path down. -/
+abbrev anLearnsWhichTunnelFailed : Rule (Writing RestoringMessage RestoringItem RestoringCase [.anModifyRequest]) where
+  sources := [⟨"23.527", "5.3.2.1"⟩, ⟨"23.527", "5.4"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called anLearnsWhichTunnelFailed.table = true ∧ x.sent = true
+  demands x := x.fits anLearnsWhichTunnelFailed.table = true
+  respected := ⟨.anModifyRequest, [.modifyForFailedTunnel], [(.tunnelOfTheReport, [59])], [(.failedTunnel, [59]), (.errorIndicationMark, [1])], true⟩
+  broken := ⟨.anModifyRequest, [.modifyForFailedTunnel], [(.tunnelOfTheReport, [59])], [(.failedTunnel, [60]), (.errorIndicationMark, [1])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def anLearnsWhichTunnelFailed.watch : Watch anLearnsWhichTunnelFailed where read := restoringWritings [.anModifyRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def anReportsItsChoice.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.anModifyResponse, [.modifyWithFailureReceived, .anAllocatedATunnel], [.anMovedTheFlows, .anReleasedTheTunnel], [.copies .dlTunnel .tunnelAllocated, .has .newTunnelMark]), (.anModifyResponse, [.modifyWithFailureReceived, .anMovedTheFlows], [.anAllocatedATunnel, .anReleasedTheTunnel], [.has .flowsMovedMark]), (.anModifyResponse, [.modifyWithFailureReceived, .anReleasedTheTunnel], [.anAllocatedATunnel, .anMovedTheFlows], [.has .tunnelReleasedMark])]
+/-- The 5G-AN says in the User Plane Failure Indication Report of its response what it chose: a new DL F-TEID, which it gives, the move of the QoS flows, or the release of the tunnel with them. -/
+abbrev anReportsItsChoice : Rule (Writing RestoringMessage RestoringItem RestoringCase [.anModifyResponse]) where
+  sources := [⟨"23.527", "5.3.2.1"⟩]
+  strength := .must
+  actors := ["5G-AN"]
+  applies x := x.called anReportsItsChoice.table = true
+  demands x := x.sent = true ∧ x.fits anReportsItsChoice.table = true
+  respected := ⟨.anModifyResponse, [.modifyWithFailureReceived, .anAllocatedATunnel], [(.tunnelAllocated, [65])], [(.dlTunnel, [65]), (.newTunnelMark, [1])], true⟩
+  broken := ⟨.anModifyResponse, [.modifyWithFailureReceived, .anAllocatedATunnel], [(.tunnelAllocated, [65])], [(.dlTunnel, [66]), (.newTunnelMark, [1])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def anReportsItsChoice.watch : Watch anReportsItsChoice where read := restoringWritings [.anModifyResponse]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def upfFollowsTheRepair.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.farAfterRepair, [.newAnTunnelReported], [], [.copies .tunnelOfTheFar .newAnTunnel, .equals .applyAction [2]]), (.farAfterRepair, [.flowsMovedReported], [], [.copies .farOfTheFlows .farOfTheOtherTunnel])]
+/-- After the answer of the 5G-AN, the SMF gives the UPF the new N3 DL F-TEID for the DL FAR, with the Apply Action FORW; or, when the QoS flows moved, associates them with the DL FAR of the other tunnel. -/
+abbrev upfFollowsTheRepair : Rule (Writing RestoringMessage RestoringItem RestoringCase [.farAfterRepair]) where
+  sources := [⟨"23.527", "5.3.2.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called upfFollowsTheRepair.table = true
+  demands x := x.sent = true ∧ x.fits upfFollowsTheRepair.table = true
+  respected := ⟨.farAfterRepair, [.newAnTunnelReported], [(.newAnTunnel, [75])], [(.applyAction, [2]), (.tunnelOfTheFar, [75])], true⟩
+  broken := ⟨.farAfterRepair, [.newAnTunnelReported], [(.newAnTunnel, [75])], [(.applyAction, [2]), (.tunnelOfTheFar, [76])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def upfFollowsTheRepair.watch : Watch upfFollowsTheRepair where read := restoringWritings [.farAfterRepair]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def keptSessionsBufferAndNotify.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.farOfKeptSession, [.keptTowardsAn], [], [.equals .applyAction [3, 4]])]
+/-- The FARs of the sessions that the SMF keeps although the path to the 5G-AN is down have the Apply Action BUFF and NOCP. -/
+abbrev keptSessionsBufferAndNotify : Rule (Writing RestoringMessage RestoringItem RestoringCase [.farOfKeptSession]) where
+  sources := [⟨"23.527", "5.4"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called keptSessionsBufferAndNotify.table = true
+  demands x := x.sent = true ∧ x.fits keptSessionsBufferAndNotify.table = true
+  respected := ⟨.farOfKeptSession, [.keptTowardsAn], [], [(.applyAction, [3, 4])], true⟩
+  broken := ⟨.farOfKeptSession, [.keptTowardsAn], [], [(.applyAction, [3, 5])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def keptSessionsBufferAndNotify.watch : Watch keptSessionsBufferAndNotify where read := restoringWritings [.farOfKeptSession]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def restartReportNamesThePeer.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.restartReport, [.restartOfPeerSeen, .cpSupportsRestartReporting], [], [.copies .remotePeer .restartedPeer]), (.farOfRestartedPeer, [.restartOfPeerSeen, .cpSupportsRestartReporting, .peerIs5gAn], [], [.lacks .tunnelOfTheFar, .equals .applyAction [3, 4]])]
+/-- The report of a restart names the GTP-U entity that restarted. If this is a 5G-AN, the FARs that sent to it have its F-TEID no more, and the Apply Action BUFF and NOCP. -/
+abbrev restartReportNamesThePeer : Rule (Writing RestoringMessage RestoringItem RestoringCase [.restartReport, .farOfRestartedPeer]) where
+  sources := [⟨"23.527", "5.5"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.called restartReportNamesThePeer.table = true
+  demands x := x.sent = true ∧ x.fits restartReportNamesThePeer.table = true
+  respected := ⟨.restartReport, [.restartOfPeerSeen, .cpSupportsRestartReporting], [(.restartedPeer, [85])], [(.remotePeer, [85])], true⟩
+  broken := ⟨.restartReport, [.restartOfPeerSeen, .cpSupportsRestartReporting], [(.restartedPeer, [85])], [(.remotePeer, [86])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def restartReportNamesThePeer.watch : Watch restartReportNamesThePeer where read := restoringWritings [.restartReport, .farOfRestartedPeer]
+
 end FiveG.UserPlane

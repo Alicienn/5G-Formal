@@ -18426,7 +18426,50 @@
    "rules": [
     "FiveG.UserPlane.failedRansAreForgotten",
     "FiveG.UserPlane.deliveryFailuresAreNotified",
-    "FiveG.UserPlane.n3mbPathMayBeRepaired"
+    "FiveG.UserPlane.n3mbPathMayBeRepaired",
+    "FiveG.UserPlane.mbsMessagesAreAnswered",
+    "FiveG.UserPlane.ranJoinsTheBroadcast",
+    "FiveG.UserPlane.affectedUesGetTheSessionBack",
+    "FiveG.UserPlane.lostTunnelEndsTheDistribution",
+    "FiveG.UserPlane.amfKeepsTheLastContainer",
+    "FiveG.UserPlane.mbSmfKeepsTheTunnels",
+    "FiveG.UserPlane.createdContextNamesTheRan",
+    "FiveG.UserPlane.amfSendsItToTheRans",
+    "FiveG.UserPlane.ranGivesItsTunnel"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.mbsAccessRestorationSubject3": {
+   "title": "23.527: MBS after a failure of the NG-RAN or the AMF (3)",
+   "rules": [
+    "FiveG.UserPlane.mbSmfGetsTheContainer",
+    "FiveG.UserPlane.distributionFollowsTheTunnel",
+    "FiveG.UserPlane.restartedRanTunnelIsProvisioned",
+    "FiveG.UserPlane.failedRanTunnelIsRemoved",
+    "FiveG.UserPlane.smfStopsAndBuffers",
+    "FiveG.UserPlane.ranEventIsDescribed",
+    "FiveG.UserPlane.mbSmfRequestsAreComplete",
+    "FiveG.UserPlane.alternativeAmfIsOfTheSet",
+    "FiveG.UserPlane.newAmfGetsTheSignalling",
+    "FiveG.UserPlane.mbSmfKeepsTheRansOfEachAmf",
+    "FiveG.UserPlane.ranListIsThatOfTheAmf",
+    "FiveG.UserPlane.anotherAmfOfTheSetIsAsked"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.mbsAccessRestorationSubject4": {
+   "title": "23.527: MBS after a failure of the NG-RAN or the AMF (4)",
+   "rules": [
+    "FiveG.UserPlane.failureNoticeGoesToTheUri",
+    "FiveG.UserPlane.newTunnelIsSetUp"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18444,7 +18487,22 @@
     "FiveG.UserPlane.mbsRestorationAsksNoNewAddress",
     "FiveG.UserPlane.newMbUpfIsSetUp",
     "FiveG.UserPlane.newMbUpfIsMadeKnown",
-    "FiveG.UserPlane.newMbUpfAddressIsUsed"
+    "FiveG.UserPlane.newMbUpfAddressIsUsed",
+    "FiveG.UserPlane.newMbsSessionsAreNotRestorations",
+    "FiveG.UserPlane.restoredMbsSessionHasItsAddresses",
+    "FiveG.UserPlane.newMbUpfGetsTheRightEnds",
+    "FiveG.UserPlane.newAddressesAreGivenOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.mbsRestorationSubject2": {
+   "title": "23.527: failure of the MB-UPF (2)",
+   "rules": [
+    "FiveG.UserPlane.newAddressArrivesUnchanged"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18492,7 +18550,6 @@
   "FiveG.UserPlane.n4ProceduresSubject1": {
    "title": "23.502: N4 procedures",
    "rules": [
-    "FiveG.UserPlane.establishmentShouldNameTheSlice",
     "FiveG.UserPlane.sessionEventsAreReportedWhenAsked",
     "FiveG.UserPlane.sessionEventsNeedARequest",
     "FiveG.UserPlane.associationOptions",
@@ -18500,7 +18557,9 @@
     "FiveG.UserPlane.associationProceduresAreUsed",
     "FiveG.UserPlane.pfdsFollowNewPccRules",
     "FiveG.UserPlane.chargingIsPausedAndResumed",
-    "FiveG.UserPlane.pauseOptions"
+    "FiveG.UserPlane.pauseOptions",
+    "FiveG.UserPlane.smfRunsTheN4Procedures",
+    "FiveG.UserPlane.upfFollowsTheN4Requests"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18526,7 +18585,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -18562,11 +18621,54 @@
     "FiveG.UserPlane.oneFqCsidWithOneCsid",
     "FiveG.UserPlane.partialFailureIsReported",
     "FiveG.UserPlane.setDeletionNeedsASupportingPeer",
-    "FiveG.UserPlane.groupsMayBeFormed"
+    "FiveG.UserPlane.groupsMayBeFormed",
+    "FiveG.UserPlane.newSessionsAreNotRestorations",
+    "FiveG.UserPlane.smfErrorIndicationGoesToTheSource",
+    "FiveG.UserPlane.intermediateUpfChangesNothing",
+    "FiveG.UserPlane.wildcardTunnelHasItsOwnEndpoint"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.n4RestorationSubject4": {
+   "title": "23.527: restoration over N4 (4)",
+   "rules": [
+    "FiveG.UserPlane.restorationAnswerHasTheOldAddress",
+    "FiveG.UserPlane.newSmfGivesItsAddress",
+    "FiveG.UserPlane.heartbeatHasTheOwnStartTime",
+    "FiveG.UserPlane.heartbeatOfASetKeepsItsTime",
+    "FiveG.UserPlane.setDeletionNamesEveryCsid",
+    "FiveG.UserPlane.csidNodeIdentifierIsUnique",
+    "FiveG.UserPlane.allocatedGroupIdIsUnique"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.n4ValuesSubject1": {
+   "title": "23.502: contents of the N4 messages",
+   "rules": [
+    "FiveG.UserPlane.newSessionIdIsGiven",
+    "FiveG.UserPlane.sliceIsInTheRequest",
+    "FiveG.UserPlane.sessionIdIsKept",
+    "FiveG.UserPlane.sessionRelationIsKept",
+    "FiveG.UserPlane.sessionIsFoundByItsId",
+    "FiveG.UserPlane.nwdafIsNamed",
+    "FiveG.UserPlane.sessionReportSaysWhatWasSeen",
+    "FiveG.UserPlane.nodeReportSaysWhatWasSeen",
+    "FiveG.UserPlane.smfNamesItselfInTheAck",
+    "FiveG.UserPlane.driftCoversEveryDomain",
+    "FiveG.UserPlane.homeSmfLearnsOfThePause",
+    "FiveG.UserPlane.pfdRequestNamesTheApplication"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -18576,9 +18678,10 @@
     "FiveG.UserPlane.n16aCarriesSessionMessages",
     "FiveG.UserPlane.n16aCarriesNothingElse",
     "FiveG.UserPlane.iSmfTranslatesTheRules",
-    "FiveG.UserPlane.idsAndPrecedencesAreShared",
     "FiveG.UserPlane.n16aUsesMultipart",
-    "FiveG.UserPlane.dnaiIsForTheAnchor"
+    "FiveG.UserPlane.idsAreShared",
+    "FiveG.UserPlane.precedencesAreShared",
+    "FiveG.UserPlane.dnaiTellsTheUpf"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18592,13 +18695,28 @@
     "FiveG.UserPlane.smfMovesBothUpfs",
     "FiveG.UserPlane.oldUpfsStayForTheForwarding",
     "FiveG.UserPlane.smfAsksForTheForwarding",
-    "FiveG.UserPlane.smfLeavesForwardingTunnelsOut",
     "FiveG.UserPlane.iSmfSetsTheForwardingUp",
     "FiveG.UserPlane.iSmfEndsTheMove",
     "FiveG.UserPlane.targetMayBeAskedToForward",
     "FiveG.UserPlane.targetISmfForwards",
     "FiveG.UserPlane.sourceISmfForwards",
-    "FiveG.UserPlane.sourceMayReuseItsTunnel"
+    "FiveG.UserPlane.sourceMayReuseItsTunnel",
+    "FiveG.UserPlane.moveIsIndicated",
+    "FiveG.UserPlane.forwardingRulesHaveTheirInterfaces",
+    "FiveG.UserPlane.forwardingRequestIsComplete"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.offloadRelocationSubject2": {
+   "title": "29.244 D: change of the UL CL and the local anchor (2)",
+   "rules": [
+    "FiveG.UserPlane.forwardingGoesThroughTheTunnel",
+    "FiveG.UserPlane.sourceIsToldOfTheTunnel",
+    "FiveG.UserPlane.forwardingRulesAreRemoved"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18612,15 +18730,15 @@
     "FiveG.UserPlane.iSmfEstablishesTheUpfs",
     "FiveG.UserPlane.smfInstructsBothUpfs",
     "FiveG.UserPlane.anchorMayBeNamed",
-    "FiveG.UserPlane.smfLeavesTheTunnelsOut",
     "FiveG.UserPlane.iSmfCompletesTheRules",
     "FiveG.UserPlane.iSmfAnswersForTheUpfs",
     "FiveG.UserPlane.upfIdentityMayBePassedOn",
-    "FiveG.UserPlane.createdItemsAreNotGiven",
     "FiveG.UserPlane.smfFollowsTheChanges",
     "FiveG.UserPlane.smfMayAskAndUpdate",
     "FiveG.UserPlane.releaseGivesTheLastUsage",
-    "FiveG.UserPlane.iSmfMayReportInUpdates"
+    "FiveG.UserPlane.iSmfMayReportInUpdates",
+    "FiveG.UserPlane.smfCompletesTheRelease",
+    "FiveG.UserPlane.insertionIsIndicated"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18631,7 +18749,11 @@
   "FiveG.UserPlane.offloadRulesSubject2": {
    "title": "29.244 D: UL CL and local anchor of the I-SMF (2)",
    "rules": [
-    "FiveG.UserPlane.smfCompletesTheRelease"
+    "FiveG.UserPlane.offloadRulesHaveTheirInterfaces",
+    "FiveG.UserPlane.smfLeavesTheTunnelsOut",
+    "FiveG.UserPlane.ulClSendsToTheAn",
+    "FiveG.UserPlane.createdItemsAreNotGiven",
+    "FiveG.UserPlane.anchorRequestsNameTheDnai"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18673,11 +18795,28 @@
     "FiveG.UserPlane.unlimitedKeepingIsForAnPaths",
     "FiveG.UserPlane.restartReportingIsOptional",
     "FiveG.UserPlane.restartOfAPeerIsReported",
-    "FiveG.UserPlane.restartReportNeedsSupport"
+    "FiveG.UserPlane.restartReportNeedsSupport",
+    "FiveG.UserPlane.tunnelRepairIsCompleted",
+    "FiveG.UserPlane.keptSessionsAreReactivated"
    ],
    "level": "no conflict",
    "captures": [],
    "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.pathRestorationSubject3": {
+   "title": "23.527: user plane restoration (3)",
+   "rules": [
+    "FiveG.UserPlane.anLearnsWhichTunnelFailed",
+    "FiveG.UserPlane.anReportsItsChoice",
+    "FiveG.UserPlane.upfFollowsTheRepair",
+    "FiveG.UserPlane.keptSessionsBufferAndNotify",
+    "FiveG.UserPlane.restartReportNamesThePeer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -18769,7 +18908,31 @@
    "rules": [
     "FiveG.UserPlane.ausfMayBeToldPerUe",
     "FiveG.UserPlane.amfMayTellTheSmf",
-    "FiveG.UserPlane.smfResynchronizesThen"
+    "FiveG.UserPlane.smfResynchronizesThen",
+    "FiveG.UserPlane.inconsistencyIsNotified",
+    "FiveG.UserPlane.oneNotificationForEachConsumer",
+    "FiveG.UserPlane.consumersResynchronize",
+    "FiveG.UserPlane.udmWritesWhatIsRestored",
+    "FiveG.UserPlane.noticeGoesToTheCallback",
+    "FiveG.UserPlane.consumersRegisterTheirCallback",
+    "FiveG.UserPlane.consumersAreRemembered",
+    "FiveG.UserPlane.resetIdIsPassedOn",
+    "FiveG.UserPlane.synchronizationIsRecorded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.profileRestorationSubject4": {
+   "title": "23.527: restoration of UDR data (4)",
+   "rules": [
+    "FiveG.UserPlane.ausfGivesItsTime",
+    "FiveG.UserPlane.nefKeepsTheNewSubscription",
+    "FiveG.UserPlane.udmSubscribesAgainAtAmfOrSmf",
+    "FiveG.UserPlane.restoredRegistrationIsDatedNow",
+    "FiveG.UserPlane.ausfChangeIsDescribed"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18808,7 +18971,10 @@
     "FiveG.UserPlane.scpCanTakeAnotherConsumer",
     "FiveG.UserPlane.callbackPrefixFollowsTheConsumer",
     "FiveG.UserPlane.scpShouldKnowTheConsumer",
-    "FiveG.UserPlane.scpMayKnowMoreOfTheConsumer"
+    "FiveG.UserPlane.scpMayKnowMoreOfTheConsumer",
+    "FiveG.UserPlane.requestsReachTheNewInstance",
+    "FiveG.UserPlane.notificationUriHasTheNewPrefix",
+    "FiveG.UserPlane.knownScpIsNamed"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18834,7 +19000,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -18843,11 +19009,20 @@
    "rules": [
     "FiveG.UserPlane.callbackStampMayBeGiven",
     "FiveG.UserPlane.consumerIsRemembered",
-    "FiveG.UserPlane.consumerRestartMayBeSeen"
+    "FiveG.UserPlane.consumerRestartMayBeSeen",
+    "FiveG.UserPlane.suspendedServiceIsCleanedUp",
+    "FiveG.UserPlane.lossLeadsToRestoration",
+    "FiveG.UserPlane.failedServiceIsSetSuspended",
+    "FiveG.UserPlane.recoveryTimeIsUpdated",
+    "FiveG.UserPlane.subscribersLearnOfTheFailure",
+    "FiveG.UserPlane.producerNamesItsInstance",
+    "FiveG.UserPlane.consumerRecordsTheProducer",
+    "FiveG.UserPlane.consumerGivesItsOwnId",
+    "FiveG.UserPlane.producerRecordsTheConsumer"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -18860,7 +19035,9 @@
     "FiveG.UserPlane.amfSubscriptionStillExists",
     "FiveG.UserPlane.ranFailureReachesTheTsctsf",
     "FiveG.UserPlane.amfMayStopTssReporting",
-    "FiveG.UserPlane.otherTsctsfKeepsTheReporting"
+    "FiveG.UserPlane.otherTsctsfKeepsTheReporting",
+    "FiveG.UserPlane.tssNoticeNamesTheRan",
+    "FiveG.UserPlane.tssStopNamesTheTsctsf"
    ],
    "level": "no conflict",
    "captures": [],
@@ -18953,11 +19130,14 @@
     "FiveG.UserPlane.cbcReloadsWarnings",
     "FiveG.UserPlane.cbcIgnoresDuplicates",
     "FiveG.UserPlane.reloadShouldNameTheCells",
-    "FiveG.UserPlane.reloadMayChangeTheNumber"
+    "FiveG.UserPlane.reloadMayChangeTheNumber",
+    "FiveG.UserPlane.pwsRestartDescribesTheCells",
+    "FiveG.UserPlane.reloadedWarningIsTheSame",
+    "FiveG.UserPlane.warningAreaIsTheReloadedCells"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -19012,7 +19192,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 30918,
+ "pairs": 30925,
  "skipped": [
   [
    "5G-RG",

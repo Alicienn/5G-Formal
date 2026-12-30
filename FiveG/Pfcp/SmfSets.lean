@@ -239,7 +239,7 @@ def otherAlternativeMayBeUsed.watch : Watch otherAlternativeMayBeUsed where read
 
 /-- A request that the UPF sends for a PFCP session to another PFCP entity, or to a new SMF, also after a redirection, has a SEID of zero in its header and the CP F-SEID that the previous SMF assigned. -/
 abbrev oldFseidComesAlong : Rule (AimSeen [.towardsAnotherEntity]) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .must
   actors := ["UPF", "UP function", "MB-UPF"]
   applies _ := True
@@ -252,7 +252,7 @@ def oldFseidComesAlong.watch : Watch oldFseidComesAlong where read := observe (a
 
 /-- In the PFCP Session Report Request that moves a session towards an alternative SMF, the UPF sets UISR in the Report Type when it has no other report to send, or when uplink payload packets wait for a new N4-u tunnel; in this last case it also sets the flag PPPCP. Otherwise the Report Type is that of the other report. -/
 abbrev moveHasItsReportType : Rule (AimSeen [.sessionTurnedAway]) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"29.244", "7.5.8.1"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"29.244", "7.5.8.1"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .must
   actors := ["UPF", "UP function", "MB-UPF"]
   applies _ := True
@@ -265,7 +265,7 @@ def moveHasItsReportType.watch : Watch moveHasItsReportType where read := observ
 
 /-- In this request, the UPF may give an SMF Change Reason. -/
 abbrev reasonOfTheMoveMayBeGiven : Rule (AimSeen [.sessionTurnedAway]) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .may
   actors := ["UPF", "UP function", "MB-UPF"]
   applies _ := True
@@ -278,7 +278,7 @@ def reasonOfTheMoveMayBeGiven.watch : Watch reasonOfTheMoveMayBeGiven where read
 
 /-- An SMF that receives a request of a UPF with a SEID of zero and the CP F-SEID of a previous SMF of the set takes over the control of the PFCP session, unless the request has to be redirected to another SMF of the set. -/
 abbrev smfTakesTheSessionOver : Rule (Service [.takesTheSessionOver]) where
-  sources := [⟨"29.244", "5.22.1"⟩, ⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.1"⟩, ⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .must
   actors := ["SMF", "CP function", "MB-SMF"]
   applies x := x.calledFor [(.takesTheSessionOver, [[.askedWithTheOldFseid]])] = true ∧ .otherSmfNeeded ∉ x.known
@@ -314,7 +314,7 @@ def redirectionsSent (s : PfcpStep) : List RedirectionSent := match s.happens wi
   | _ => []
 /-- A response with the cause "Redirection Requested" has the IP address of the new entity. -/
 abbrev redirectionNamesTheNewEntity : Rule (RedirectionSent) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .must
   actors := ["SMF", "CP function", "MB-SMF"]
   applies _ := True
@@ -327,7 +327,7 @@ def redirectionNamesTheNewEntity.watch : Watch redirectionNamesTheNewEntity wher
 
 /-- The entity that answers a forwarded request gives the UPF a CP F-SEID with its own IP address, and the same SEID or another one. -/
 abbrev newEntityGivesItsFseid : Rule (AimSeen [.answersInstead]) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .must
   actors := ["SMF", "CP function", "MB-SMF"]
   applies _ := True
@@ -340,7 +340,7 @@ def newEntityGivesItsFseid.watch : Watch newEntityGivesItsFseid where read := ob
 
 /-- It may also give the N4-u F-TEID to which the UPF sends the data from then on. -/
 abbrev newEntityMayGiveItsTunnel : Rule (AimSeen [.answersInstead]) where
-  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .may
   actors := ["SMF", "CP function", "MB-SMF"]
   applies _ := True

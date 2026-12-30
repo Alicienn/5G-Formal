@@ -108,4 +108,34 @@ abbrev otherTsctsfKeepsTheReporting : Rule (Conduct RestoringDeed RestoringCase 
   broken_ok := by decide +kernel
 def otherTsctsfKeepsTheReporting.watch : Watch otherTsctsfKeepsTheReporting where read := restoringConducts [.dropsTsctsfSubscription, .stopsTssReporting]
 
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def tssNoticeNamesTheRan.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.tssNotice, [.ranOfTssFailed, .ranRestarted], [.ranFailedForGood], [.copies .ranIdentity .failedRan, .has .restartMark, .lacks .noRestartMark]), (.tssNotice, [.ranOfTssFailed, .ranFailedForGood], [.ranRestarted], [.copies .ranIdentity .failedRan, .has .noRestartMark, .lacks .restartMark])]
+/-- The notification to the TSCTSFs names the NG-RAN that failed, and says whether it restarted. -/
+abbrev tssNoticeNamesTheRan : Rule (Writing RestoringMessage RestoringItem RestoringCase [.tssNotice]) where
+  sources := [⟨"23.527", "9.3"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.called tssNoticeNamesTheRan.table = true
+  demands x := x.sent = true ∧ x.fits tssNoticeNamesTheRan.table = true
+  respected := ⟨.tssNotice, [.ranOfTssFailed, .ranRestarted], [(.failedRan, [173])], [(.ranIdentity, [173]), (.restartMark, [1])], true⟩
+  broken := ⟨.tssNotice, [.ranOfTssFailed, .ranRestarted], [(.failedRan, [173])], [(.ranIdentity, [174]), (.restartMark, [1])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def tssNoticeNamesTheRan.watch : Watch tssNoticeNamesTheRan where read := restoringWritings [.tssNotice]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def tssStopNamesTheTsctsf.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.tssStop, [.tsctsfFailed], [], [.copies .routingId .failedTsctsf]), (.tssStop, [.tsctsfDoesNotAnswer], [], [.copies .routingId .failedTsctsf])]
+/-- The request that stops the TSS reporting has the NF ID of the TSCTSF that failed as Routing ID. -/
+abbrev tssStopNamesTheTsctsf : Rule (Writing RestoringMessage RestoringItem RestoringCase [.tssStop]) where
+  sources := [⟨"23.527", "9.4"⟩]
+  strength := .must
+  actors := ["AMF"]
+  applies x := x.called tssStopNamesTheTsctsf.table = true ∧ x.sent = true
+  demands x := x.fits tssStopNamesTheTsctsf.table = true
+  respected := ⟨.tssStop, [.tsctsfFailed], [(.failedTsctsf, [209])], [(.routingId, [209])], true⟩
+  broken := ⟨.tssStop, [.tsctsfFailed], [(.failedTsctsf, [209])], [(.routingId, [210])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def tssStopNamesTheTsctsf.watch : Watch tssStopNamesTheTsctsf where read := restoringWritings [.tssStop]
+
 end FiveG.UserPlane

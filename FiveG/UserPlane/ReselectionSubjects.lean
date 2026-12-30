@@ -43,12 +43,16 @@ def reselectionCourse2 : List Event := [
   restoringSays 8 "nf-service-producer" .addsNewCallbackPrefix [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix] true,
   restoringSays 9 "nf-service-producer" .givesConsumerType [.noBindingAvailable, .indirectCommunication, .reselectionDelegated] true,
   restoringSays 10 "nf-service-producer" .givesPrefixInRequestInfo [.noBindingAvailable, .indirectCommunication, .reselectionDelegated, .oldPrefixInUri] true,
-  restoringSays 11 "nf-service-producer" .givesMoreConsumerFactors [.noBindingAvailable, .indirectCommunication, .reselectionDelegated] true
+  restoringSays 11 "nf-service-producer" .givesMoreConsumerFactors [.noBindingAvailable, .indirectCommunication, .reselectionDelegated] true,
+  restoringWrites 12 "nf-service-consumer" .movedRequest [.noBindingAvailable, .anotherInstanceTaken] [(.newInstanceAddress, [11])] [(.recipient, [11])] true,
+  restoringWrites 13 "nf-service-producer" .notificationUri [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix] [(.newPrefix, [125])] [(.uriPrefix, [125])] true,
+  restoringWrites 14 "nf-service-producer" .notificationUri [.noBindingAvailable, .sendingToNewConsumer, .newInstanceLacksPrefix] [] [] true,
+  restoringWrites 15 "scp" .betweenScps [.indirectBetweenPlmns, .reselectionDelegated, .targetScpKnown] [(.knownTargetScp, [129])] [(.targetScp, [129])] true
 ]
 
 def reselectionSubject2 : Subject where
   title := "23.527: reselection of instances (2)"
-  members := [⟨anyInstanceMayBeTaken.watch⟩, ⟨itsResourcesMayBeGone.watch⟩, ⟨producerMayTakeAnotherConsumer.watch⟩, ⟨scpCanTakeAnotherConsumer.watch⟩, ⟨callbackPrefixFollowsTheConsumer.watch⟩, ⟨scpShouldKnowTheConsumer.watch⟩, ⟨scpMayKnowMoreOfTheConsumer.watch⟩]
+  members := [⟨anyInstanceMayBeTaken.watch⟩, ⟨itsResourcesMayBeGone.watch⟩, ⟨producerMayTakeAnotherConsumer.watch⟩, ⟨scpCanTakeAnotherConsumer.watch⟩, ⟨callbackPrefixFollowsTheConsumer.watch⟩, ⟨scpShouldKnowTheConsumer.watch⟩, ⟨scpMayKnowMoreOfTheConsumer.watch⟩, ⟨requestsReachTheNewInstance.watch⟩, ⟨notificationUriHasTheNewPrefix.watch⟩, ⟨knownScpIsNamed.watch⟩]
   scenario := reselectionCourse2
   together := Or.inr (by decide +kernel)
 

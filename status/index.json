@@ -1,10 +1,10 @@
 {
  "rules": {
-  "written": 8202,
-  "proved": 8202,
+  "written": 8302,
+  "proved": 8302,
   "seen": 228,
   "contradicted": 10,
-  "reader": 2004,
+  "reader": 2099,
   "confirmed": 85
  },
  "later": {
@@ -5410,8 +5410,8 @@
    "status": "in progress",
    "clauses": 430,
    "todo": 393,
-   "written": 37,
-   "checked": 0,
+   "written": 25,
+   "checked": 12,
    "confirmed": 0,
    "out": 0,
    "words": 463433,
@@ -5420,7 +5420,7 @@
    "work": [
     [
      "5.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.smfMaySteerByDetection",
@@ -5534,7 +5534,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When the request is for IPv4 or IPv6 and the DNN supports that version, the SMF selects the requested PDU Session Type; no item states it.",
+      "In home routed roaming the V-SMF forwards the requested PDU Session Type to the H-SMF without interpreting it and returns the type the H-SMF selected; no item states it.",
+      "When the address is obtained from the UPF, the SMF provides the UPF with the information needed to derive it (e.g. the network instance); no item states it.",
+      "The SMF instructs the PSA UPF (or a UPF with N6 for an external server) to forward DHCP packets between UE, SMF and external server over the user plane; no item states it.",
+      "If the static address/prefix is stored in the UDM, the SMF retrieves it from the UDM during establishment, otherwise from the DHCP/DN-AAA server; no item states it.",
+      "The IP address/prefix is released by the SMF at PDU Session release, and the UPF treats addresses it allocated in an N4 session as released when that N4 session is released; no item states it.",
+      "A given IP address pool is controlled by a single entity (SMF, UPF or external server); no item objects when two entities allocate from the same pool."
+     ]
     ],
     [
      "5.8.2.2.3",
@@ -5561,7 +5569,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "With the Control Plane CIoT 5GS Optimisation the RS/RA/NS/NA messages go between SMF and UE via the AMF after establishment, otherwise via the UPF; no item states the path."
+     ]
     ],
     [
      "5.8.2.2.4",
@@ -5576,7 +5586,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Depending on configuration, the SMF may obtain the delegated prefix from a local pool, from the PSA UPF or from the external DN; no item states this permission.",
+      "The delegation pool excludes the prefix allocated at establishment; no item objects when the SMF delegates that /64 as an ordinary prefix.",
+      "The /64 default prefix is allocated from the shorter network prefix when one is assigned; no item states it.",
+      "The UE uses DHCPv6 prefix delegation only after completing stateless autoconfiguration; no item objects to a Solicit sent before that.",
+      "The DHCPv6 Reply carries one or more IA_PD prefixes for every IA_PD option the UE sent; no item demands it."
+     ]
     ],
     [
      "5.8.2.3.1",
@@ -5587,7 +5603,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "CN Tunnel Info allocation and release is performed by the UPF; no item objects when the SMF allocates CN Tunnel Info itself."
+     ]
     ],
     [
      "5.8.2.3.3",
@@ -5602,7 +5620,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "In response to the allocation request the UPF provides the CN Tunnel Info to the SMF; no item demands it.",
+      "When the N4 Session is released the UPF releases the associated CN Tunnel Info; no item states it."
+     ]
     ],
     [
      "5.8.2.4.1",
@@ -5613,7 +5634,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The SMF instructs the UPF how to detect user traffic belonging to a PDR; no item states it."
+     ]
     ],
     [
      "5.8.2.5.1",
@@ -5624,7 +5647,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For traffic detected by a PDR the SMF provides a FAR with forwarding operation and forwarding target information; no item states it."
+     ]
     ],
     [
      "5.8.2.5.3",
@@ -5647,11 +5672,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When instructed, the UPF learns MAC addresses from the source MAC of DL traffic on N6 and of UL traffic on each PDU Session; no item states it.",
+      "The UPF forwards known-destination DL unicast on the PDU Session whose UL used that source MAC, and UL unicast on the port where the MAC was learned; no item states it.",
+      "A MAC address is no longer associated with a session after it has not been seen as source for a pre-defined time or is seen under another interface; no item states it."
+     ]
     ],
     [
      "5.8.2.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.smfAsksOnlyUsage",
@@ -5681,11 +5710,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The SMF shall keep the mapping between each Monitoring key or Charging key (and Sponsor Identity) and its URR; no item demands it.",
+      "Each URR for usage monitoring or charging is associated with the PDR(s) whose traffic is to be accounted under it; no item states it."
+     ]
     ],
     [
      "5.8.2.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.usageIsCollectedAndReported",
@@ -5715,11 +5747,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The transport level marking value is determined from the 5QI, the Priority Level if signalled and optionally the ARP priority level; no item states this basis."
+     ]
     ],
     [
      "5.8.2.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.pccRulesReachTheUpf",
@@ -5730,7 +5764,7 @@
     ],
     [
      "5.8.2.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.pccRulesReachTheUpf",
@@ -5741,7 +5775,7 @@
     ],
     [
      "5.8.2.8.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.redirectionIsArranged",
@@ -5775,11 +5809,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When the caching timer expires and no active PCC rule refers to the application identifier, the SMF tells the UPF to remove those PFDs; no item states it.",
+      "When a PDR needs PFDs and none are cached, the SMF retrieves them from the NEF (PFDF); no item states it.",
+      "PFDs from the NEF override pre-configured ones, which are used only once all NEF PFDs for the application are removed; no item objects when the SMF gives pre-configured PFDs while NEF PFDs exist."
+     ]
     ],
     [
      "5.8.2.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.upfBuildsEndMarkersOnRequest",
@@ -5797,7 +5835,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "After the path switch the SMF constructs the end marker packets and sends them to the UPF (or PSA UPF); no item states it.",
+      "The UPF forwards the SMF-built end markers to the source NG-RAN, and the PSA UPF to the source UPF; no item states it.",
+      "The UPF answers the path switch with an N4 Session Modification Response acknowledging success; no item states it."
+     ]
     ],
     [
      "5.8.2.10",
@@ -5812,7 +5854,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Tunnels between UPFs of a PDU Session remain established when the UE enters CM-IDLE; no item objects to releasing them then.",
+      "When the N3 UPF is released the UPF connecting to it buffers DL packets, otherwise the N3 UPF does; no item states it.",
+      "When the UP connection is activated by DL data with a new N3 UPF, a forwarding tunnel carries the buffered packets from the old UPF to the new one; no item states it."
+     ]
     ],
     [
      "5.8.2.13.0",
@@ -5827,11 +5873,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When N19-based forwarding is applied the SMF creates a group-level N4 Session with each involved UPF; no item states it.",
+      "Local switching relying on MAC learning without SMF involvement is not specified when the group's PSAs are connected over N19; no item objects when the SMF sets the Ethernet PDU Session Information on the internal PDR in that case.",
+      "When the SMF configures DL PDRs with reported MAC addresses it sets up loop-free forwarding rules and reacts to topology changes; no item states it."
+     ]
     ],
     [
      "5.8.2.13.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.unicastRulesAreGiven",
@@ -5861,11 +5911,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A PDR matching a broadcast packet with the carry on indication makes the UPF continue the lookup of the other PDRs at the internal interface; no item demands it."
+     ]
     ],
     [
      "5.8.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.ipupsForwardsOnlyValidPackets",
@@ -5899,7 +5951,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "On N4 Session release the UPF implicitly terminates the UE subscriptions tied to it; no item objects to notifications sent afterwards.",
+      "The UPF may concatenate several reports of the same event to the same endpoint only if the Reporting suggestion information allows it; no item states the permission or objects to concatenating without it."
+     ]
     ],
     [
      "5.8.2.18",
@@ -5926,7 +5981,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The SMF includes Reporting suggestion information and the Remaining data reporting indication in the SRR when it received them in a consumer subscription via the SMF; no item states it."
+     ]
     ],
     [
      "5.8.2.19.2",
@@ -5949,11 +6006,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The Downlink Data Report indicates the PDR on which the downlink packet was received or discarded; no item demands it.",
+      "Only the first downlink packet (and the first discarded one in a configured period) is reported, until buffering is terminated and re-activated; no item objects to further reports.",
+      "At UP activation the SMF updates the UPF's buffering state and the UPF forwards buffered downlink packets to the (R)AN; no item states it."
+     ]
     ],
     [
      "5.8.2.19.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.expiredPacketsStay",
@@ -5983,7 +6044,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The SMF forwards Header Handling Control information from the PCC rule to the UPF, the UL part in the FAR of the UL PDR and the DL part in the FAR of the DL PDR; no item states it.",
+      "With One-time-report indicated, only the first occurrence of the action per packet flow is reported; no item objects to further reports."
+     ]
     ],
     [
      "5.8.5.1",
@@ -5998,7 +6062,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The N4 Session ID is assigned by the SMF and uniquely identifies an N4 session; no item states it.",
+      "When an N4 Session for bridge/router management is established, the UPF allocates a port number for the PDU Session and provides the port number and user-plane node ID to the SMF; no item states it.",
+      "N4 Session Release removes all control parameters of the N4 session; no item states it."
+     ]
     ],
     [
      "5.8.5.3",
@@ -6025,7 +6093,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The detection information of all rules is applied in the order given by Precedence; no item states it.",
+      "A PDR with the carry on indication makes the UP function continue the lookup of the other PDRs; no item demands it in general."
+     ]
     ],
     [
      "5.8.5.4",
@@ -6040,11 +6111,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UPF inserts the QFI in the tunnel header of outgoing packets, and the PPI in the outer header of outgoing DL PDUs; no item demands it.",
+      "All PDRs that refer to the same QER share the same QoS resources (e.g. MFBR); no item states it.",
+      "Gate status closed blocks the flow; no item objects when packets of a closed gate pass."
+     ]
     ],
     [
      "5.8.5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.inactivityStopsTimeMeasurement",
@@ -6074,7 +6149,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "For FAR action forwarding the attributes of Note 2 are required, and for forwarding or duplicating those of Note 3 (destination interface, outer header creation, transport level marking, forwarding policy); no item demands them.",
+      "A FAR carries at most one list of PDU Set Importance based marking values and it is not forwarded to the I-SMF over N16a; no accepted item objects.",
+      "The container for header enrichment is only relevant for uplink; no accepted item objects to enriching downlink."
+     ]
     ],
     [
      "5.8.5.7",
@@ -6089,7 +6168,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A final Usage Report is sent for a URR when it is no longer active (removed or no longer referenced by any PDR); no item demands it."
+     ]
     ],
     [
      "5.8.5.8",
@@ -6108,11 +6189,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The Steering Mode Indicator applies only when the steering mode is Load Balancing; no item objects to giving it in another mode."
+     ]
     ],
     [
      "5.8.5.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.sessionEventsAreReported",
@@ -6133,9 +6216,9 @@
    "version": "19.10.0",
    "area": "5G core",
    "status": "in progress",
-   "clauses": 297,
+   "clauses": 299,
    "todo": 289,
-   "written": 8,
+   "written": 10,
    "checked": 0,
    "confirmed": 0,
    "out": 0,
@@ -6148,7 +6231,69 @@
      "written",
      [
       [
-       "FiveG.UserPlane.establishmentShouldNameTheSlice",
+       "FiveG.UserPlane.newSessionIdIsGiven",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.nwdafIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.sessionIdIsKept",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.sessionRelationIsKept",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.sliceIsInTheRequest",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.upfFollowsTheN4Requests",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.4.1.3",
+     "written",
+     [
+      [
+       "FiveG.UserPlane.sessionIsFoundByItsId",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.upfFollowsTheN4Requests",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "4.4.1.4",
+     "written",
+     [
+      [
+       "FiveG.UserPlane.sessionIsFoundByItsId",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.upfFollowsTheN4Requests",
        "checked"
       ]
      ],
@@ -6164,6 +6309,18 @@
       ],
       [
        "FiveG.UserPlane.sessionEventsNeedARequest",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.sessionIsFoundByItsId",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.sessionReportSaysWhatWasSeen",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
        "checked"
       ],
       [
@@ -6187,6 +6344,14 @@
       ],
       [
        "FiveG.UserPlane.associationShouldNeedFteids",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.driftCoversEveryDomain",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
        "checked"
       ]
      ],
@@ -6233,6 +6398,18 @@
       [
        "FiveG.UserPlane.associationProceduresAreUsed",
        "checked"
+      ],
+      [
+       "FiveG.UserPlane.nodeReportSaysWhatWasSeen",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfNamesItselfInTheAck",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
+       "checked"
       ]
      ],
      []
@@ -6242,7 +6419,19 @@
      "written",
      [
       [
+       "FiveG.UserPlane.pfdRequestNamesTheApplication",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.pfdsFollowNewPccRules",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfRunsTheN4Procedures",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.upfFollowsTheN4Requests",
        "checked"
       ]
      ],
@@ -6254,6 +6443,10 @@
      [
       [
        "FiveG.UserPlane.chargingIsPausedAndResumed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.homeSmfLearnsOfThePause",
        "checked"
       ],
       [
@@ -6289,8 +6482,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 23,
-   "checked": 41,
+   "written": 36,
+   "checked": 28,
    "confirmed": 0,
    "out": 0,
    "words": 26127,
@@ -6328,6 +6521,14 @@
      "written",
      [
       [
+       "FiveG.UserPlane.heartbeatHasTheOwnStartTime",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newSessionsAreNotRestorations",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.noErrorIndicationSoonAfterRestart",
        "checked"
       ],
@@ -6341,6 +6542,10 @@
       ],
       [
        "FiveG.UserPlane.restartIsToldInHeartbeats",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.restorationAnswerHasTheOldAddress",
        "checked"
       ],
       [
@@ -6373,6 +6578,14 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.intermediateUpfChangesNothing",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newSessionsAreNotRestorations",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.noErrorIndicationSoonAfterRestart",
        "checked"
       ],
@@ -6386,6 +6599,10 @@
       ],
       [
        "FiveG.UserPlane.reactiveRestorationFollowsTraffic",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.restorationAnswerHasTheOldAddress",
        "checked"
       ],
       [
@@ -6405,7 +6622,15 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.smfErrorIndicationGoesToTheSource",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.smfErrorIndicationPassesThrough",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.wildcardTunnelHasItsOwnEndpoint",
        "checked"
       ]
      ],
@@ -6434,6 +6659,14 @@
      "written",
      [
       [
+       "FiveG.Gtpu.errorIndicationTarget",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.heartbeatHasTheOwnStartTime",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.restartIsToldInHeartbeats",
        "checked"
       ],
@@ -6452,10 +6685,14 @@
     ],
     [
      "4.4.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.askedSessionsAreRetained",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.heartbeatOfASetKeepsItsTime",
        "checked"
       ],
       [
@@ -6485,11 +6722,47 @@
      "written",
      [
       [
+       "FiveG.Pfcp.moveHasItsReportType",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.newEntityGivesItsFseid",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.newEntityMayGiveItsTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.oldFseidComesAlong",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.reasonOfTheMoveMayBeGiven",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.redirectionNamesTheNewEntity",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.seidZeroTowardsAnotherSmf",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.smfTakesTheSessionOver",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.excludedSessionsDoNotMove",
        "checked"
       ],
       [
        "FiveG.UserPlane.moveRequestSaysWhatItIs",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newSmfGivesItsAddress",
        "checked"
       ],
       [
@@ -6526,8 +6799,12 @@
     ],
     [
      "4.6.1",
-     "checked",
+     "written",
      [
+      [
+       "FiveG.UserPlane.csidNodeIdentifierIsUnique",
+       "checked"
+      ],
       [
        "FiveG.UserPlane.csidsAreManaged",
        "checked"
@@ -6560,6 +6837,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.setDeletionNamesEveryCsid",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.setDeletionNeedsASupportingPeer",
        "checked"
       ]
@@ -6583,6 +6864,10 @@
      "4.7.2",
      "written",
      [
+      [
+       "FiveG.UserPlane.allocatedGroupIdIsUnique",
+       "checked"
+      ],
       [
        "FiveG.UserPlane.groupsMayBeFormed",
        "checked"
@@ -6611,6 +6896,10 @@
      "5.2.1",
      "written",
      [
+      [
+       "FiveG.Gtpu.errorIndicationTarget",
+       "checked"
+      ],
       [
        "FiveG.Gtpu.errorIsIndicated",
        "checked"
@@ -6652,6 +6941,14 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.anLearnsWhichTunnelFailed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.anReportsItsChoice",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.choiceIsForSplitSessions",
        "checked"
       ],
@@ -6665,6 +6962,14 @@
       ],
       [
        "FiveG.UserPlane.splitSessionLeavesAChoice",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.tunnelRepairIsCompleted",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.upfFollowsTheRepair",
        "checked"
       ]
      ],
@@ -6729,6 +7034,18 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.anLearnsWhichTunnelFailed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.keptSessionsAreReactivated",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.keptSessionsBufferAndNotify",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.pathChangesShouldReachOam",
        "checked"
       ],
@@ -6751,10 +7068,14 @@
     ],
     [
      "5.5",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.restartOfAPeerIsReported",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.restartReportNamesThePeer",
        "checked"
       ],
       [
@@ -6803,11 +7124,31 @@
      "written",
      [
       [
+       "FiveG.Nrf.changesAreNotified",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentNfIsSuspended",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.failedServiceIsSetSuspended",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.reachablePeerIsNotCleanedUp",
        "checked"
       ],
       [
+       "FiveG.UserPlane.subscribersLearnOfTheFailure",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.suspendedPeerMayBeCleanedUp",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.suspendedServiceIsCleanedUp",
        "checked"
       ]
      ],
@@ -6820,7 +7161,19 @@
      "written",
      [
       [
+       "FiveG.Nrf.changesAreNotified",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.entityRecoveryTimeIsUpdated",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.lossLeadsToRestoration",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.recoveryTimeIsUpdated",
        "checked"
       ],
       [
@@ -6829,6 +7182,10 @@
       ],
       [
        "FiveG.UserPlane.resourcesMayBeTakenAsLost",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.subscribersLearnOfTheFailure",
        "checked"
       ]
      ],
@@ -6849,14 +7206,22 @@
     ],
     [
      "6.3.2",
-     "checked",
+     "written",
      [
+      [
+       "FiveG.UserPlane.consumerRecordsTheProducer",
+       "checked"
+      ],
       [
        "FiveG.UserPlane.producerIsBound",
        "checked"
       ],
       [
        "FiveG.UserPlane.producerMayGiveItsStamp",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.producerNamesItsInstance",
        "checked"
       ],
       [
@@ -6883,10 +7248,14 @@
     ],
     [
      "6.4.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.callbackStampMayBeGiven",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.consumerGivesItsOwnId",
        "checked"
       ],
       [
@@ -6904,16 +7273,28 @@
       [
        "FiveG.UserPlane.consumerRestartMayBeSeen",
        "checked"
+      ],
+      [
+       "FiveG.UserPlane.lossLeadsToRestoration",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.producerRecordsTheConsumer",
+       "checked"
       ]
      ],
      []
     ],
     [
      "6.5.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.instancesMayBeSelected",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.knownScpIsNamed",
        "checked"
       ],
       [
@@ -6944,7 +7325,7 @@
     ],
     [
      "6.5.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.anyInstanceMayBeTaken",
@@ -6960,6 +7341,10 @@
       ],
       [
        "FiveG.UserPlane.newInstanceAnswersAlike",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.requestsReachTheNewInstance",
        "checked"
       ],
       [
@@ -6987,10 +7372,14 @@
     ],
     [
      "6.6.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.instancesMayBeSelected",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.knownScpIsNamed",
        "checked"
       ],
       [
@@ -7021,14 +7410,22 @@
     ],
     [
      "6.6.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.callbackPrefixFollowsTheConsumer",
        "checked"
       ],
       [
+       "FiveG.UserPlane.notificationUriHasTheNewPrefix",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.producerMayTakeAnotherConsumer",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.requestsReachTheNewInstance",
        "checked"
       ],
       [
@@ -7063,11 +7460,23 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.consumersRegisterTheirCallback",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.dataRestorationIsOptional",
        "checked"
       ],
       [
        "FiveG.UserPlane.identifiersAreUnderstood",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.inconsistencyIsNotified",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.noticeGoesToTheCallback",
        "checked"
       ],
       [
@@ -7080,6 +7489,10 @@
       ],
       [
        "FiveG.UserPlane.oneCallbackForTheInstance",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.oneNotificationForEachConsumer",
        "checked"
       ],
       [
@@ -7096,6 +7509,10 @@
       ],
       [
        "FiveG.UserPlane.restorationTimesAreUtc",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.synchronizationIsRecorded",
        "checked"
       ],
       [
@@ -7118,11 +7535,39 @@
      "written",
      [
       [
+       "FiveG.UserPlane.ausfGivesItsTime",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.consumersAreRemembered",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.consumersMayAnnounceThemselves",
        "checked"
       ],
       [
+       "FiveG.UserPlane.consumersRegisterTheirCallback",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.consumersResynchronize",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.inconsistencyIsNotified",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.nefKeepsTheNewSubscription",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.newestDataHaveNoTime",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.noticeGoesToTheCallback",
        "checked"
       ],
       [
@@ -7142,7 +7587,19 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.resetIdIsPassedOn",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.restoredRegistrationIsDatedNow",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.resynchronizationIsFlagged",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.synchronizationIsRecorded",
        "checked"
       ],
       [
@@ -7155,6 +7612,14 @@
       ],
       [
        "FiveG.UserPlane.udmMayPassTheNotificationOn",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.udmSubscribesAgainAtAmfOrSmf",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.udmWritesWhatIsRestored",
        "checked"
       ]
      ],
@@ -7194,7 +7659,7 @@
     ],
     [
      "6.7.3.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.amfFindsTheNewAusf",
@@ -7202,6 +7667,10 @@
       ],
       [
        "FiveG.UserPlane.amfLearnsTheNewAusf",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ausfChangeIsDescribed",
        "checked"
       ],
       [
@@ -7339,6 +7808,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.pwsRestartDescribesTheCells",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.pwsRestartReachesEveryCbc",
        "checked"
       ],
@@ -7356,6 +7829,14 @@
       ],
       [
        "FiveG.UserPlane.reloadShouldNameTheCells",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.reloadedWarningIsTheSame",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.warningAreaIsTheReloadedCells",
        "checked"
       ]
      ],
@@ -7406,6 +7887,10 @@
      "written",
      [
       [
+       "FiveG.UserPlane.heartbeatHasTheOwnStartTime",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbSmfMayRestore",
        "checked"
       ],
@@ -7422,6 +7907,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.newMbsSessionsAreNotRestorations",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.oldResourceIsGivenBack",
        "checked"
       ],
@@ -7430,7 +7919,15 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.restorationAnswerHasTheOldAddress",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.restorationCauseOnlyWithoutResource",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.restoredMbsSessionHasItsAddresses",
        "checked"
       ]
      ],
@@ -7440,14 +7937,26 @@
     ],
     [
      "8.2.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.mbSmfMayRestore",
        "checked"
       ],
       [
+       "FiveG.UserPlane.newAddressArrivesUnchanged",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newAddressesAreGivenOn",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.newMbUpfAddressIsUsed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newMbUpfGetsTheRightEnds",
        "checked"
       ],
       [
@@ -7488,7 +7997,39 @@
      "written",
      [
       [
+       "FiveG.UserPlane.amfKeepsTheLastContainer",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.amfSendsItToTheRans",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.distributionFollowsTheTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfGetsTheContainer",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfKeepsTheTunnels",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbsMessagesAreAnswered",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbsRestorationIsOptional",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranGivesItsTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranJoinsTheBroadcast",
        "checked"
       ],
       [
@@ -7514,11 +8055,47 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.amfSendsItToTheRans",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.failedRanTunnelIsRemoved",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfGetsTheContainer",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfRequestsAreComplete",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbSmfRestartsBroadcast",
        "checked"
       ],
       [
+       "FiveG.UserPlane.mbsMessagesAreAnswered",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbsRestorationIsOptional",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranEventIsDescribed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranGivesItsTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranJoinsTheBroadcast",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.restartedRanTunnelIsProvisioned",
        "checked"
       ],
       [
@@ -7535,11 +8112,31 @@
      "written",
      [
       [
+       "FiveG.UserPlane.alternativeAmfIsOfTheSet",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.amfKeepsTheLastContainer",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.broadcastMayGetAnotherAmf",
        "checked"
       ],
       [
+       "FiveG.UserPlane.mbSmfRequestsAreComplete",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbSmfWaitsForTheSet",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbsMessagesAreAnswered",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newAmfGetsTheSignalling",
        "checked"
       ]
      ],
@@ -7556,7 +8153,27 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.createdContextNamesTheRan",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.failedRanTunnelIsRemoved",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfKeepsTheTunnels",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbsMessagesAreAnswered",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbsRestorationIsOptional",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranEventIsDescribed",
        "checked"
       ],
       [
@@ -7573,6 +8190,18 @@
      "written",
      [
       [
+       "FiveG.UserPlane.affectedUesGetTheSessionBack",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.distributionFollowsTheTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.failedRanTunnelIsRemoved",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbsRestorationIsOptional",
        "checked"
       ],
@@ -7582,6 +8211,10 @@
       ],
       [
        "FiveG.UserPlane.smfMayRestoreMulticast",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.smfStopsAndBuffers",
        "checked"
       ],
       [
@@ -7599,11 +8232,31 @@
      "written",
      [
       [
+       "FiveG.UserPlane.amfSendsItToTheRans",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.anotherAmfOfTheSetIsAsked",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.deliveryFailuresAreNotified",
        "checked"
       ],
       [
        "FiveG.UserPlane.failedRansAreForgotten",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.failureNoticeGoesToTheUri",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfKeepsTheRansOfEachAmf",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ranListIsThatOfTheAmf",
        "checked"
       ],
       [
@@ -7619,6 +8272,18 @@
      "8.5",
      "written",
      [
+      [
+       "FiveG.UserPlane.distributionFollowsTheTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfRequestsAreComplete",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbsMessagesAreAnswered",
+       "checked"
+      ],
       [
        "FiveG.UserPlane.mbsRestorationIsOptional",
        "checked"
@@ -7637,11 +8302,43 @@
      "written",
      [
       [
+       "FiveG.UserPlane.amfSendsItToTheRans",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.distributionFollowsTheTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.failedRanTunnelIsRemoved",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.lostTunnelEndsTheDistribution",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfGetsTheContainer",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbSmfRequestsAreComplete",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.mbsMessagesAreAnswered",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.mbsRestorationIsOptional",
        "checked"
       ],
       [
        "FiveG.UserPlane.n3mbPathMayBeRepaired",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.newTunnelIsSetUp",
        "checked"
       ]
      ],
@@ -7671,7 +8368,7 @@
     ],
     [
      "9.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.amfSubscriptionStillExists",
@@ -7688,13 +8385,17 @@
       [
        "FiveG.UserPlane.tsctsfShouldSubscribeAgain",
        "checked"
+      ],
+      [
+       "FiveG.UserPlane.tssNoticeNamesTheRan",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.UserPlane.amfMayStopTssReporting",
@@ -7706,6 +8407,10 @@
       ],
       [
        "FiveG.UserPlane.timingPartnersMayBeWatched",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.tssStopNamesTheTsctsf",
        "checked"
       ]
      ],
@@ -56743,7 +57448,7 @@
      "written",
      [
       [
-       "FiveG.UserPlane.dnaiIsForTheAnchor",
+       "FiveG.UserPlane.dnaiTellsTheUpf",
        "checked"
       ],
       [
@@ -56751,7 +57456,7 @@
        "checked"
       ],
       [
-       "FiveG.UserPlane.idsAndPrecedencesAreShared",
+       "FiveG.UserPlane.idsAreShared",
        "checked"
       ],
       [
@@ -56764,6 +57469,10 @@
       ],
       [
        "FiveG.UserPlane.n16aUsesMultipart",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.precedencesAreShared",
        "checked"
       ]
      ],
@@ -56798,11 +57507,23 @@
        "checked"
       ],
       [
-       "FiveG.UserPlane.idsAndPrecedencesAreShared",
+       "FiveG.UserPlane.idsAreShared",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.insertionIsIndicated",
        "checked"
       ],
       [
        "FiveG.UserPlane.n16aCarriesNothingElse",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.offloadRulesHaveTheirInterfaces",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.precedencesAreShared",
        "checked"
       ],
       [
@@ -56811,6 +57532,10 @@
       ],
       [
        "FiveG.UserPlane.smfLeavesTheTunnelsOut",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.ulClSendsToTheAn",
        "checked"
       ],
       [
@@ -56839,6 +57564,10 @@
      "D.2.3",
      "written",
      [
+      [
+       "FiveG.UserPlane.anchorRequestsNameTheDnai",
+       "checked"
+      ],
       [
        "FiveG.UserPlane.iSmfAnswersForTheUpfs",
        "checked"
@@ -56904,6 +57633,30 @@
      "written",
      [
       [
+       "FiveG.UserPlane.anchorRequestsNameTheDnai",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.forwardingGoesThroughTheTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.forwardingRequestIsComplete",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.forwardingRulesAreRemoved",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.forwardingRulesHaveTheirInterfaces",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.iSmfAnswersForTheUpfs",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.iSmfEndsTheMove",
        "checked"
       ],
@@ -56912,15 +57665,15 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.moveIsIndicated",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.oldUpfsStayForTheForwarding",
        "checked"
       ],
       [
        "FiveG.UserPlane.smfAsksForTheForwarding",
-       "checked"
-      ],
-      [
-       "FiveG.UserPlane.smfLeavesForwardingTunnelsOut",
        "checked"
       ],
       [
@@ -56935,7 +57688,27 @@
      "written",
      [
       [
+       "FiveG.UserPlane.anchorRequestsNameTheDnai",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.forwardingGoesThroughTheTunnel",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.forwardingRulesHaveTheirInterfaces",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.iSmfAnswersForTheUpfs",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.iSmfEndsTheMove",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.moveIsIndicated",
        "checked"
       ],
       [
@@ -56944,6 +57717,10 @@
       ],
       [
        "FiveG.UserPlane.sourceISmfForwards",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.sourceIsToldOfTheTunnel",
        "checked"
       ],
       [
@@ -57067,8 +57844,8 @@
    "status": "in progress",
    "clauses": 82,
    "todo": 0,
-   "written": 9,
-   "checked": 67,
+   "written": 10,
+   "checked": 66,
    "confirmed": 6,
    "out": 0,
    "words": 15549,
@@ -57581,7 +58358,7 @@
     ],
     [
      "4.4.3.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.Gtpu.errorIndicationTarget",

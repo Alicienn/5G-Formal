@@ -120,7 +120,7 @@ def seidZeroInEstablishment.watch : Watch seidZeroInEstablishment where read := 
 
 /-- A Session Report Request that the UP function sends to another SMF, or to another PFCP entity of the SMF. -/
 abbrev seidZeroTowardsAnotherSmf : Rule Sending where
-  sources := [⟨"29.244", "7.2.2.4.2"⟩, ⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩]
+  sources := [⟨"29.244", "7.2.2.4.2"⟩, ⟨"29.244", "5.22.2"⟩, ⟨"29.244", "5.22.3"⟩, ⟨"23.527", "4.4.3.2"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.message.typeValue = MessageKind.sessionReportRequest.value ∧ x.interface = .n4 ∧ x.toAnotherEntity = true ∧ x.peerSeid = none

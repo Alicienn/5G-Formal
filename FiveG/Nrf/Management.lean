@@ -468,7 +468,7 @@ def heartBeatsArePeriodic.watch : Watch heartBeatsArePeriodic where read := nrfD
 
 /-- The NRF changes the status of an NF to SUSPENDED when it has not updated its profile for the configured time, which is longer than the heart-beat interval. -/
 abbrev silentNfIsSuspended : Rule (NrfDecided .suspends) where
-  sources := [⟨"29.510", "5.2.2.3.2"⟩]
+  sources := [⟨"29.510", "5.2.2.3.2"⟩, ⟨"23.527", "6.2.2"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.byNrf = true ∧ x.is .silentTooLong = true

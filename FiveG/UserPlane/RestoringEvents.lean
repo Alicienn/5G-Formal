@@ -1,8 +1,8 @@
-import FiveG.UserPlane.Conduct
+import FiveG.UserPlane.Writing
 
 /-! What the nodes of the 5G system do after a failure or a restart, 23.527: over N4, in the user plane, between network functions, for the warning system, for MBS and for the monitoring of time synchronization.
 
-Every act of this vocabulary is told with `restoringSays`; it changes no state, and is judged only on what it says itself (`Conduct.lean`). -/
+Every act of this vocabulary is told with `restoringSays`; it changes no state, and is judged only on what it says itself (`Conduct.lean`). The values that a node writes are told with `restoringWrites` (`Writing.lean`). -/
 namespace FiveG.UserPlane
 open FiveG.Gtpu (Packs)
 
@@ -54,7 +54,6 @@ open FiveG.Gtpu (Packs)
 * `namesSessionsByCsid`: a CSID stands for a set of PFCP sessions in the node that assigned it
 * `mapsCsidToResources`: the node keeps a local mapping from each CSID to its internal resources
 * `signalsFailedCsids`: the node signals to its peers the FQ-CSIDs that correspond to the resources that failed
-* `hasUniqueNodeIdentifier`: the node identifier in the FQ-CSID is unique in all the EPS and 5GS networks
 * `assignsFqCsid`: the node gives its FQ-CSID in the PFCP Session Establishment Request, for the SMF, or Response, for the UPF
 * `updatesFqCsid`: the node gives another FQ-CSID in the PFCP Session Modification Request, for the SMF, or Response, for the UPF
 * `assignsSeveralFqCsids`: the node assigns more than one FQ-CSID to the same PFCP session
@@ -129,7 +128,6 @@ open FiveG.Gtpu (Packs)
 * `startsCleanUpByStamp`: the consumer starts its restoration or clean-up actions
 * `givesConsumerIdAndStamp`: the consumer puts its Consumer Id and its last recovery timestamp in the request
 * `changesConsumerId`: the consumer gives another Consumer Id than in its other requests for the same service
-* `hasUniqueConsumerId`: the Consumer Id is globally unique
 * `putsStampInCallbackBinding`: the consumer puts in its Binding Indication for callbacks the recovery timestamp of the highest binding entity that this names
 * `storesConsumerIdAndStamp`: the producer stores the Consumer Id and the recovery timestamp received, and associates the resource created with them
 * `bindsCallbackToEntity`: the producer associates the callback resource and the recovery timestamp with the highest binding entity that the Binding Indication names
@@ -296,6 +294,35 @@ open FiveG.Gtpu (Packs)
 * `updatesMulticastForPath`: the MB-SMF starts the Multicast Session Update towards the NG-RAN affected, with an N3mb path failure indication
 * `takesDataOfOther5gc`: the NG-RAN switches to the N3mb data of another 5GC
 * `givesNewRanTunnel`: the NG-RAN allocates a new DL F-TEID for the N3mb data of the MB-UPF and gives it
+* `startsServiceRequest`: the SMF starts the Network Triggered Service Request procedure to activate the user plane connection of the PDU session again
+* `sendsModifyIndication`: the 5G-AN sends the AMF a PDU Session Resource Modify Indication
+* `notifiesTunnelRelease`: the 5G-AN sends the AMF a PDU Session Resource Notify
+* `passesAnMessageOn`: the AMF forwards the message of the 5G-AN to the SMF
+* `confirmsModification`: the SMF sends the 5G-AN, through the AMF, a PDU Session Resource Modify Confirm
+* `reestablishesAnResources`: the SMF tries to establish the resources of the PDU session in the NG-RAN again
+* `startsRestorationForLoss`: the NF starts the restoration or clean-up for what it considers lost
+* `notifiesOfInconsistency`: the UDR notifies its consumers of the temporary data that may be inconsistent
+* `splitsTheNotification`: the node sends one consumer several notifications for one event, each for a part of its data or of its services
+* `discoversSuitableConsumer`: the UDR discovers with the NRF the dataRestorationCallbackUri of one suitable consumer instance, and notifies this one
+* `subscribesConsumerToNotices`: the UDR, or the UDM, creates for the consumer a subscription to the notifications of inconsistent data
+* `forwardsNoticeToConsumers`: the UDM forwards the notification to its own consumers
+* `registersAgainInUdm`: the consumer sends an Nudm_UECM_Registration request for each UE affected
+* `subscribesAgainToData`: the consumer sends an Nudm_SDM_Subscribe request for each UE and subscription affected
+* `confirmsAuthenticationAgain`: the AUSF sends an Nudm_UEAuthentication_ResultConfirmation request for each UE affected
+* `subscribesAgainToEvents`: the NEF sends an Nudm_EE_Subscription request for each UE and event affected
+* `writesAgainInUdr`: the consumer restores the resources affected with the operations of Nudr_DataRepository
+* `restoresAmfSmfExposure`: the UDM restores in the UDR what it had of the Event Exposure of the AMF and SMF, such as their instance and subscription IDs
+* `writesProfileInUdr`: the UDM overwrites the profile in the UDR with that of the request, or creates it if there is none
+* `passesResynchronizationToUdr`: the UDM sends the UDR the request that corresponds to the one received
+* `overwritesOrCreatesProfile`: the UDR overwrites the profile, or creates it if there is none
+* `joinsBroadcastDelivery`: the NG-RAN joins the delivery of the broadcast MBS session
+* `answersAmfNotice`: the MB-SMF answers the notification of the AMF
+* `answersMbSmfRequest`: the AMF answers the request of the MB-SMF
+* `answersMbsRequest`: the NG-RAN returns the response to the setup, modification or update of the MBS session
+* `answersDistributionMessage`: the MB-SMF answers with a Distribution Release Response or a Distribution Setup Response
+* `passesDistributionAnswer`: the AMF sends the NG-RAN the Distribution Release Response or the Distribution Setup Response
+* `startsDistributionRelease`: the NG-RAN starts the Distribution Release Request procedure
+* `continuesActivation`: the SMF goes on with the activation of the MBS session, as 23.247 7.2.5.2 says from its step 3, for the UEs affected
 From: 23.527 4, 23.527 5, 23.527 6, 23.527 7, 23.527 8, 23.527 9 -/
 inductive RestoringDeed where
   | probesByHeartbeat
@@ -345,7 +372,6 @@ inductive RestoringDeed where
   | namesSessionsByCsid
   | mapsCsidToResources
   | signalsFailedCsids
-  | hasUniqueNodeIdentifier
   | assignsFqCsid
   | updatesFqCsid
   | assignsSeveralFqCsids
@@ -420,7 +446,6 @@ inductive RestoringDeed where
   | startsCleanUpByStamp
   | givesConsumerIdAndStamp
   | changesConsumerId
-  | hasUniqueConsumerId
   | putsStampInCallbackBinding
   | storesConsumerIdAndStamp
   | bindsCallbackToEntity
@@ -587,9 +612,38 @@ inductive RestoringDeed where
   | updatesMulticastForPath
   | takesDataOfOther5gc
   | givesNewRanTunnel
+  | startsServiceRequest
+  | sendsModifyIndication
+  | notifiesTunnelRelease
+  | passesAnMessageOn
+  | confirmsModification
+  | reestablishesAnResources
+  | startsRestorationForLoss
+  | notifiesOfInconsistency
+  | splitsTheNotification
+  | discoversSuitableConsumer
+  | subscribesConsumerToNotices
+  | forwardsNoticeToConsumers
+  | registersAgainInUdm
+  | subscribesAgainToData
+  | confirmsAuthenticationAgain
+  | subscribesAgainToEvents
+  | writesAgainInUdr
+  | restoresAmfSmfExposure
+  | writesProfileInUdr
+  | passesResynchronizationToUdr
+  | overwritesOrCreatesProfile
+  | joinsBroadcastDelivery
+  | answersAmfNotice
+  | answersMbSmfRequest
+  | answersMbsRequest
+  | answersDistributionMessage
+  | passesDistributionAnswer
+  | startsDistributionRelease
+  | continuesActivation
 deriving DecidableEq
 
-def RestoringDeed.all : List RestoringDeed := [.probesByHeartbeat, .forgetsAffectedContexts, .reassignsOldFteid, .reassignsOldUeAddress, .sendsErrorIndicationForNoPdr, .discardsPduWithoutPdr, .givesStartTimeInHeartbeats, .changesItsStartTime, .startsRestoringSessions, .restoresProactively, .ordersSessionsByPolicy, .limitsRestorationLoad, .indicatesRestoration, .acceptsTheOldResource, .refusesWithRestorationCause, .reestablishesAssociation, .provisionsWildcardPdr, .looksForItsSession, .reestablishesTheSessionFound, .answersForMissingSession, .deletesTheGpdu, .forwardsErrorIndicationUnchanged, .deletesSessionsOfRestartedSmf, .asksToRetainSessions, .retainsTheSession, .deletesSessionsOfLostSmf, .movesTheSession, .deletesTheExcludedSession, .deletesSessionsOfTheSet, .excludesFromRestoration, .givesAlternativeSmfAddresses, .identifiesTheSessionGroup, .asksToMoveGroups, .redirectsTheReport, .reportsOnlyToMove, .reportsWhenItHasAReport, .reportsForPendingPayload, .setsUisr, .givesReasonOfTheMove, .saysPayloadIsPending, .usesTheNewN4uTunnel, .treatsAsUpfFailure, .treatsAsSmfFailure, .supportsPartialFailure, .namesSessionsByCsid, .mapsCsidToResources, .signalsFailedCsids, .hasUniqueNodeIdentifier, .assignsFqCsid, .updatesFqCsid, .assignsSeveralFqCsids, .givesOtherThanOneCsid, .storesPeerFqCsid, .sendsSetDeletion, .findsSessionsOfCsids, .restoresAsAfterFailure, .supportsMovingSessionSets, .allocatesGroupId, .updatesGroupId, .startsRestorationOfTheGroup, .probesPathByEcho, .findsSessionOfError, .sendsErrorReport, .asksToBufferDownlink, .buffersOnlyTheFailedLeg, .asksAnToRelease, .asksAnToReleaseOrModify, .asksAnToModify, .saysWhichTunnelFailed, .forwardsTheRelease, .rejectsForIdleUe, .sendsModifyToAn, .allocatesNewDownlinkTunnel, .movesFlowsToOtherTunnel, .releasesTunnelAndFlows, .releasesFlowsInSmf, .notifiesResourceRelease, .releasesResourcesAtOnce, .saysReleaseIsForTheError, .restoresPfcpSessionAfterAnError, .ignoresErrorIndication, .deletesForwardingContext, .deletesSessionForForwardingTunnel, .findsPduSessionByFteid, .deletesBothSessions, .tellsOam, .deletesContextsOfThePath, .keepsContextsForAWhile, .keepsContextsTowardsAn, .switchesToBufferAndNotify, .reestablishesAnResourcesEarly, .tellsMasterOfThePath, .saysPathAndTunnel, .modifiesOrDeletesPfcpSessions, .supportsRestartReporting, .detectsRestartOfPeer, .reportsRestartOfPeer, .saysSessionsAreModified, .dropsTunnelsOfPeer, .acknowledgesRestartReport, .behavesAsForErrorReports, .detectsPeerByNrf, .detectsPeerByStamp, .givesStampOfBinding, .ordersContextsByPolicy, .limitsLoadOnPeer, .supportsNrfDetection, .supportsProducerDetection, .supportsConsumerDetection, .cleansUpAfterFailure, .registersRecoveryTime, .registersEntityRecoveryTime, .updatesEntityRecoveryTime, .takesResourcesAsLost, .givesServiceInstanceId, .bindsToServiceInstance, .putsStampInBinding, .bindsToEntityAndStamp, .givesLastStamp, .startsCleanUpByStamp, .givesConsumerIdAndStamp, .changesConsumerId, .hasUniqueConsumerId, .putsStampInCallbackBinding, .storesConsumerIdAndStamp, .bindsCallbackToEntity, .usesOtherServiceBinding, .comparesStamps, .updatesConsumerOfResource, .takesConsumerAsChanged, .takesConsumerContextsAsLost, .exposesSeveralInstances, .consumerDiscoversInstances, .scpDiscoversInstances, .producerDiscoversConsumers, .scpDiscoversConsumers, .targetScpReselects, .givesTargetScpAddress, .selectsByBinding, .consumerTakesAnother, .scpTakesAnother, .takesAnotherInTheNf, .givesTheSameResult, .namesTheTarget, .describesTheTarget, .scpReselectsProducer, .takesAnyExposedInstance, .assumesResourcesRemain, .producerTakesAnotherConsumer, .scpTakesAnotherConsumer, .removesOldCallbackPrefix, .addsNewCallbackPrefix, .givesConsumerType, .givesMoreConsumerFactors, .givesPrefixInRequestInfo, .supportsDataRestoration, .notifiesAfterRestart, .usesRestorationForMigration, .namesAffectedData, .narrowsTheNotification, .givesSomeIdentifier, .supportsEveryIdentifier, .intersectsIdentifiers, .givesReplicationTime, .givesRecoveryTime, .givesTimeLimit, .givesTimesInUtc, .spreadsTheRestoration, .finishesInTime, .tellsItsIdentityToUdr, .givesCallbackToUdm, .givesProfileCallbackUri, .givesCallbackPerUe, .notifiesConsumersOfPlmn, .notifiesRegisteredCallbacks, .restoresTemporaryData, .givesResetId, .restoresInSteps, .flagsResynchronization, .givesSynchronizationTime, .comparesSynchronizationTime, .givesOldSubscriptionId, .restoresOneUeAtOnce, .usesAnotherUdm, .overwritesNewerRegistration, .routesToTheTargetUdr, .switchesTraffic, .asksForSwitchAlone, .switchesBeforeResynchronizing, .givesMigrationIndications, .findsGroupByUser, .forgetsOldGroup, .tellsGroupToOthers, .tellsAmfOfNewAusf, .discoversNewAusf, .tellsAmfPerUe, .tellsSmfOfResynchronization, .resynchronizesTheUe, .setsPsetr, .setsDlset, .setsDlsetTowardsAmf, .tellsAnchorSupport, .findsSessionsOfFailedSmf, .hSmfKeepsSession, .hSmfReselects, .hSmfDeletesSession, .amfKeepsSession, .amfReselects, .amfReselectsToDelete, .amfReleasesSession, .vSmfKeepsSession, .vSmfReselects, .vSmfReleasesSession, .asksUeToReactivate, .sendsPwsFailure, .deletesWarnings, .sendsPwsRestart, .sendsRestartByTwoAmfs, .forwardsToAllCbcs, .takesServiceAsRestarted, .resendsWarnings, .namesRanInWarning, .limitsAreaToReload, .changesNumberOfBroadcasts, .actsOnRestartIndication, .detectsPartnerFailure, .deletesTssSubscriptions, .subscribesThroughAnAmf, .tellsRanFailureToTsctsf, .logsRanFailure, .expectsNoMoreTss, .subscribesAtTheRan, .subscribesAtTheAmf, .supportsTsctsfRestoration, .dropsTsctsfSubscription, .stopsTssReporting, .supportsMbUpfRestoration, .reusesOldMulticastAddress, .reusesOldIngressAddress, .startsRestoringMbs, .givesMbsRestorationIndication, .givesOldMulticastAddress, .givesOldIngressAddress, .asksNewMulticastByFlag, .asksNewIngressByChoose, .goesOnAsWithoutRestart, .restoresAtAnotherMbUpf, .asksToJoinTheSource, .asksNewIngressAddress, .asksNewMulticastAddress, .asksToSendToEndpoints, .tellsAmfsMulticastSession, .tellsAmfsBroadcastSession, .passesAddressToRan, .ranChangesMulticastGroup, .tellsSmfNewAddress, .tellsUpfNewAddress, .upfChangesMulticastGroup, .tellsSourceNewIngress, .sendsToNewIngress, .supportsRanRestoration, .restoresBroadcastByAmf, .restoresBroadcastByMbSmf, .givesSharedTunnel, .switchesDistribution, .tellsRanEventToMbSmf, .removesRanTunnel, .restartsBroadcastInRan, .provisionsNewRanTunnel, .namesSeveralRans, .anotherAmfTakesOver, .mbSmfReselectsAmf, .skipsNgapSignalling, .skipsTunnelRemoval, .reportsRanFailureToSmf, .reportsRanFailureToMbSmf, .waitsForServiceRequests, .findsAffectedUes, .replacesRanTunnel, .sendsRequestWithRanList, .addsRansOfFailedAmf, .forgetsFailedRan, .givesNotificationUri, .notifiesDeliveryFailure, .supportsPathRestoration, .modifiesBroadcastForPath, .updatesMulticastForPath, .takesDataOfOther5gc, .givesNewRanTunnel]
+def RestoringDeed.all : List RestoringDeed := [.probesByHeartbeat, .forgetsAffectedContexts, .reassignsOldFteid, .reassignsOldUeAddress, .sendsErrorIndicationForNoPdr, .discardsPduWithoutPdr, .givesStartTimeInHeartbeats, .changesItsStartTime, .startsRestoringSessions, .restoresProactively, .ordersSessionsByPolicy, .limitsRestorationLoad, .indicatesRestoration, .acceptsTheOldResource, .refusesWithRestorationCause, .reestablishesAssociation, .provisionsWildcardPdr, .looksForItsSession, .reestablishesTheSessionFound, .answersForMissingSession, .deletesTheGpdu, .forwardsErrorIndicationUnchanged, .deletesSessionsOfRestartedSmf, .asksToRetainSessions, .retainsTheSession, .deletesSessionsOfLostSmf, .movesTheSession, .deletesTheExcludedSession, .deletesSessionsOfTheSet, .excludesFromRestoration, .givesAlternativeSmfAddresses, .identifiesTheSessionGroup, .asksToMoveGroups, .redirectsTheReport, .reportsOnlyToMove, .reportsWhenItHasAReport, .reportsForPendingPayload, .setsUisr, .givesReasonOfTheMove, .saysPayloadIsPending, .usesTheNewN4uTunnel, .treatsAsUpfFailure, .treatsAsSmfFailure, .supportsPartialFailure, .namesSessionsByCsid, .mapsCsidToResources, .signalsFailedCsids, .assignsFqCsid, .updatesFqCsid, .assignsSeveralFqCsids, .givesOtherThanOneCsid, .storesPeerFqCsid, .sendsSetDeletion, .findsSessionsOfCsids, .restoresAsAfterFailure, .supportsMovingSessionSets, .allocatesGroupId, .updatesGroupId, .startsRestorationOfTheGroup, .probesPathByEcho, .findsSessionOfError, .sendsErrorReport, .asksToBufferDownlink, .buffersOnlyTheFailedLeg, .asksAnToRelease, .asksAnToReleaseOrModify, .asksAnToModify, .saysWhichTunnelFailed, .forwardsTheRelease, .rejectsForIdleUe, .sendsModifyToAn, .allocatesNewDownlinkTunnel, .movesFlowsToOtherTunnel, .releasesTunnelAndFlows, .releasesFlowsInSmf, .notifiesResourceRelease, .releasesResourcesAtOnce, .saysReleaseIsForTheError, .restoresPfcpSessionAfterAnError, .ignoresErrorIndication, .deletesForwardingContext, .deletesSessionForForwardingTunnel, .findsPduSessionByFteid, .deletesBothSessions, .tellsOam, .deletesContextsOfThePath, .keepsContextsForAWhile, .keepsContextsTowardsAn, .switchesToBufferAndNotify, .reestablishesAnResourcesEarly, .tellsMasterOfThePath, .saysPathAndTunnel, .modifiesOrDeletesPfcpSessions, .supportsRestartReporting, .detectsRestartOfPeer, .reportsRestartOfPeer, .saysSessionsAreModified, .dropsTunnelsOfPeer, .acknowledgesRestartReport, .behavesAsForErrorReports, .detectsPeerByNrf, .detectsPeerByStamp, .givesStampOfBinding, .ordersContextsByPolicy, .limitsLoadOnPeer, .supportsNrfDetection, .supportsProducerDetection, .supportsConsumerDetection, .cleansUpAfterFailure, .registersRecoveryTime, .registersEntityRecoveryTime, .updatesEntityRecoveryTime, .takesResourcesAsLost, .givesServiceInstanceId, .bindsToServiceInstance, .putsStampInBinding, .bindsToEntityAndStamp, .givesLastStamp, .startsCleanUpByStamp, .givesConsumerIdAndStamp, .changesConsumerId, .putsStampInCallbackBinding, .storesConsumerIdAndStamp, .bindsCallbackToEntity, .usesOtherServiceBinding, .comparesStamps, .updatesConsumerOfResource, .takesConsumerAsChanged, .takesConsumerContextsAsLost, .exposesSeveralInstances, .consumerDiscoversInstances, .scpDiscoversInstances, .producerDiscoversConsumers, .scpDiscoversConsumers, .targetScpReselects, .givesTargetScpAddress, .selectsByBinding, .consumerTakesAnother, .scpTakesAnother, .takesAnotherInTheNf, .givesTheSameResult, .namesTheTarget, .describesTheTarget, .scpReselectsProducer, .takesAnyExposedInstance, .assumesResourcesRemain, .producerTakesAnotherConsumer, .scpTakesAnotherConsumer, .removesOldCallbackPrefix, .addsNewCallbackPrefix, .givesConsumerType, .givesMoreConsumerFactors, .givesPrefixInRequestInfo, .supportsDataRestoration, .notifiesAfterRestart, .usesRestorationForMigration, .namesAffectedData, .narrowsTheNotification, .givesSomeIdentifier, .supportsEveryIdentifier, .intersectsIdentifiers, .givesReplicationTime, .givesRecoveryTime, .givesTimeLimit, .givesTimesInUtc, .spreadsTheRestoration, .finishesInTime, .tellsItsIdentityToUdr, .givesCallbackToUdm, .givesProfileCallbackUri, .givesCallbackPerUe, .notifiesConsumersOfPlmn, .notifiesRegisteredCallbacks, .restoresTemporaryData, .givesResetId, .restoresInSteps, .flagsResynchronization, .givesSynchronizationTime, .comparesSynchronizationTime, .givesOldSubscriptionId, .restoresOneUeAtOnce, .usesAnotherUdm, .overwritesNewerRegistration, .routesToTheTargetUdr, .switchesTraffic, .asksForSwitchAlone, .switchesBeforeResynchronizing, .givesMigrationIndications, .findsGroupByUser, .forgetsOldGroup, .tellsGroupToOthers, .tellsAmfOfNewAusf, .discoversNewAusf, .tellsAmfPerUe, .tellsSmfOfResynchronization, .resynchronizesTheUe, .setsPsetr, .setsDlset, .setsDlsetTowardsAmf, .tellsAnchorSupport, .findsSessionsOfFailedSmf, .hSmfKeepsSession, .hSmfReselects, .hSmfDeletesSession, .amfKeepsSession, .amfReselects, .amfReselectsToDelete, .amfReleasesSession, .vSmfKeepsSession, .vSmfReselects, .vSmfReleasesSession, .asksUeToReactivate, .sendsPwsFailure, .deletesWarnings, .sendsPwsRestart, .sendsRestartByTwoAmfs, .forwardsToAllCbcs, .takesServiceAsRestarted, .resendsWarnings, .namesRanInWarning, .limitsAreaToReload, .changesNumberOfBroadcasts, .actsOnRestartIndication, .detectsPartnerFailure, .deletesTssSubscriptions, .subscribesThroughAnAmf, .tellsRanFailureToTsctsf, .logsRanFailure, .expectsNoMoreTss, .subscribesAtTheRan, .subscribesAtTheAmf, .supportsTsctsfRestoration, .dropsTsctsfSubscription, .stopsTssReporting, .supportsMbUpfRestoration, .reusesOldMulticastAddress, .reusesOldIngressAddress, .startsRestoringMbs, .givesMbsRestorationIndication, .givesOldMulticastAddress, .givesOldIngressAddress, .asksNewMulticastByFlag, .asksNewIngressByChoose, .goesOnAsWithoutRestart, .restoresAtAnotherMbUpf, .asksToJoinTheSource, .asksNewIngressAddress, .asksNewMulticastAddress, .asksToSendToEndpoints, .tellsAmfsMulticastSession, .tellsAmfsBroadcastSession, .passesAddressToRan, .ranChangesMulticastGroup, .tellsSmfNewAddress, .tellsUpfNewAddress, .upfChangesMulticastGroup, .tellsSourceNewIngress, .sendsToNewIngress, .supportsRanRestoration, .restoresBroadcastByAmf, .restoresBroadcastByMbSmf, .givesSharedTunnel, .switchesDistribution, .tellsRanEventToMbSmf, .removesRanTunnel, .restartsBroadcastInRan, .provisionsNewRanTunnel, .namesSeveralRans, .anotherAmfTakesOver, .mbSmfReselectsAmf, .skipsNgapSignalling, .skipsTunnelRemoval, .reportsRanFailureToSmf, .reportsRanFailureToMbSmf, .waitsForServiceRequests, .findsAffectedUes, .replacesRanTunnel, .sendsRequestWithRanList, .addsRansOfFailedAmf, .forgetsFailedRan, .givesNotificationUri, .notifiesDeliveryFailure, .supportsPathRestoration, .modifiesBroadcastForPath, .updatesMulticastForPath, .takesDataOfOther5gc, .givesNewRanTunnel, .startsServiceRequest, .sendsModifyIndication, .notifiesTunnelRelease, .passesAnMessageOn, .confirmsModification, .reestablishesAnResources, .startsRestorationForLoss, .notifiesOfInconsistency, .splitsTheNotification, .discoversSuitableConsumer, .subscribesConsumerToNotices, .forwardsNoticeToConsumers, .registersAgainInUdm, .subscribesAgainToData, .confirmsAuthenticationAgain, .subscribesAgainToEvents, .writesAgainInUdr, .restoresAmfSmfExposure, .writesProfileInUdr, .passesResynchronizationToUdr, .overwritesOrCreatesProfile, .joinsBroadcastDelivery, .answersAmfNotice, .answersMbSmfRequest, .answersMbsRequest, .answersDistributionMessage, .passesDistributionAnswer, .startsDistributionRelease, .continuesActivation]
 instance : Packs RestoringDeed := packsInTwo RestoringDeed.all .probesByHeartbeat
 
 /-- What holds when a node acts, after a failure or a restart (23.527).
@@ -691,7 +745,7 @@ instance : Packs RestoringDeed := packsInTwo RestoringDeed.all .probesByHeartbea
 * `peerIs5gAn`: the peer that restarted is a 5G-AN
 * `restartReportReceived`: the SMF received the report of the restart of a peer GTP-U entity
 * `restoringContexts`: the NF restores contexts in a peer
-* `peerReportedSuspended`: the NRF notified the NF that a peer NF or NF service is suspended
+* `peerReportedSuspended`: the NRF notified the NF that a peer NF is suspended
 * `cannotReachPeer`: the NF cannot communicate with this peer
 * `canReachPeer`: the NF can still communicate with this peer
 * `restartLosesContexts`: a restart of the NF or NF service loses its contexts
@@ -848,7 +902,7 @@ instance : Packs RestoringDeed := packsInTwo RestoringDeed.all .probesByHeartbea
 * `anAmfCameForward`: an AMF of the set has told the MB-SMF that it took the session over
 * `noNgapAsked`: the MB-SMF said that no NGAP signalling is needed
 * `toldByAmf`: the MB-SMF learned of the failure from the AMF
-* `ranFailureSeenByEcho`: Echo messages to the address of the DL F-TEID of the NG-RAN, or an Error Indication from it, show that the NG-RAN failed, with or without restart
+* `ranFailureSeenByEcho`: Echo messages to the address of the DL F-TEID of the NG-RAN show that the NG-RAN failed, with or without restart
 * `activeInFailedRan`: a multicast MBS session was active in the NG-RAN that failed
 * `newDistributionSetup`: the MB-SMF receives a Distribution Setup Request from an NG-RAN that restarted
 * `oldTunnelStillThere`: the earlier N3mb DL F-TEID of this NG-RAN is still in the MB-UPF
@@ -862,6 +916,80 @@ instance : Packs RestoringDeed := packsInTwo RestoringDeed.all .probesByHeartbea
 * `pathRestorationSupported`: the restoration after a failure of the N3mb path is supported
 * `pathFailureIndicated`: the NG-RAN received a session modification or update with the N3mb path failure indication
 * `mocnSharing`: MBS MOCN RAN sharing is supported
+* `allocatingGroupId`: the SMF allocates a Group Id to a PFCP session
+* `newPfcpSession`: the PFCP session to establish did not exist before
+* `newMbsSession`: the MBS session of the PFCP session to establish did not exist before
+* `takesTheSessionOver`: the SMF takes over the control of the PFCP session from another SMF of the set
+* `anReleasedTheSession`: the 5G-AN released the resources of the PDU session because of the Error Indication
+* `anMovedTheFlows`: the 5G-AN decided to move the QoS flows of the failed tunnel to the other tunnel
+* `anAllocatedATunnel`: the 5G-AN allocated a new N3 DL F-TEID
+* `anMessageAtAmf`: the AMF received a Modify Indication or a Notify of the 5G-AN for the PDU session
+* `modifyIndicationSent`: the 5G-AN sent a PDU Session Resource Modify Indication
+* `downlinkDataNotified`: the UPF notified downlink data for the PDU session
+* `ueRequestsService`: the UE requests the service
+* `newAnTunnelReported`: the 5G-AN reported a new N3 DL F-TEID
+* `flowsMovedReported`: the 5G-AN reported that it moved the QoS flows to the other tunnel
+* `peerServiceReportedSuspended`: the NRF notified the NF that a service of a peer NF, which itself still works, is suspended
+* `ownServiceFailed`: a service of the NF failed, and the NF itself still works
+* `restartLostContexts`: contexts were lost in a restart of the NF or of one of its services
+* `subscribedPeerSuspended`: an NF or NF service whose profile has subscribers was set to SUSPENDED
+* `subscribedTimeUpdated`: a recoveryTime was updated in a profile that has subscribers
+* `takenAsLost`: the NF considers that its contexts in the peer that restarted were lost
+* `anotherInstanceTaken`: the node selected another instance in the place of the one that is not available
+* `newInstanceLacksPrefix`: the new consumer service instance has no callback URI prefix
+* `inconsistencyFound`: the UDR detected that temporary data may be lost, corrupted or inconsistent
+* `identityGivenToUdr`: a UDR consumer gave its identity when it stored data in the UDR
+* `noAffectedConsumerKnown`: no consumer affected had given its identity to the UDR
+* `registersInUdmType`: the consumer is of a kind that registers in the UDM
+* `subscribesDataType`: the consumer had subscribed in the UDM to changes of subscription data
+* `isAusf`: the consumer is an AUSF
+* `exposureSubscriber`: the consumer is an NEF that had subscribed to exposure events in the UDM
+* `usesUdrDirectly`: the consumer uses the UDR directly, and is not the UDM
+* `affectedProfileFound`: the data stored for a profile are affected, and their last synchronization is in the period of the notification
+* `resetIdFromUdr`: the UDM received a Reset-ID from the UDR for data that it stored for a consumer
+* `resetIdAtConsumer`: the NF received a Reset-ID, from the UDR or through the UDM
+* `writesDataInUdr`: the NF creates or updates a resource in the UDR, directly or through the UDM
+* `newSubscriptionIdReceived`: the NEF received a new subscription ID in the answer to its subscription
+* `exposureToRestore`: the notification asked to restore Event Exposure subscriptions
+* `exposureRestored`: Event Exposure subscriptions were restored by the NEF
+* `eventsForAmfOrSmf`: some of the events are for the AMF or the SMF
+* `exposureInfoMissing`: the UDR has nothing stored about them for this AMF or SMF
+* `flaggedRegistration`: the UDM received a registration with udrRestartInd
+* `timeNotReceived`: the request has no lastSynchronizationTime
+* `receivedTimeIsNotOlder`: the time received is not older than the registration time stored in the UDR before
+* `registrationWritten`: the UDM replaces or creates the profile in the UDR
+* `flaggedOtherRequest`: the UDM received an Nudm_SDM_Subscribe, Nudm_UEAuthentication_ResultConfirmation or Nudm_EE_ModifySubscription request with udrRestartInd
+* `flaggedRequestAtUdr`: the UDR received from the UDM the request that corresponds to such a one
+* `restorationSupported`: the consumer supports the restoration of profiles
+* `broadcastSetupAsked`: the NG-RAN received the request to set the broadcast MBS session up, after a restart or as a new NG-RAN
+* `amfNoticeReceived`: the MB-SMF received a notification of the AMF about an NG-RAN or about the AMF that serves the broadcast MBS session
+* `mbSmfRequestAtAmf`: the AMF received a request of the MB-SMF for the MBS session
+* `distributionMessageReceived`: the MB-SMF received a Distribution Release Request or Distribution Setup Request after the failure of the N3mb path
+* `distributionAnswerAtAmf`: the AMF received the answer of the MB-SMF to it
+* `ranUserPlaneFailed`: the NG-RAN finds that its user plane failed
+* `noTunnelToGive`: the NG-RAN cannot allocate a new DL F-TEID
+* `ranAllocatedTunnel`: the NG-RAN allocated a new DL F-TEID
+* `affectedUesDerived`: the SMF worked out which UEs joined the MBS sessions affected
+* `ranErrorIndicationReceived`: a GTP-U Error Indication came from the NG-RAN for its DL F-TEID
+* `ranFailureReported`: the UPF, or the MB-UPF, reported the failure of the NG-RAN of a multicast MBS session
+* `tunnelAlreadyRemoved`: the NG-RAN restarted, and the UPF or MB-UPF has already removed the DL F-TEID by itself as 5.5 says
+* `amfRestoresBroadcast`: the broadcast MBS session is restored by the AMF, with the procedure of 8.3.2.2
+* `broadcastContainerReceived`: the AMF received an N2 MBS SM container when the broadcast MBS session was established or updated
+* `ranTunnelReceived`: the MB-SMF received a DL F-TEID of an NG-RAN for the broadcast MBS session
+* `broadcastCreated`: the broadcast MBS session was created in the NG-RAN
+* `containerFromRan`: the AMF received an N2 MBS SM container of the NG-RAN
+* `requestForRans`: the AMF received an N2 container of the MB-SMF for NG-RAN nodes
+* `repairsPath`: the N3mb path that failed is repaired with the procedure of 8.5 or of 8.6
+* `ransNamed`: the request for a multicast MBS session has a list of NG-RAN nodes
+* `noRansNamed`: the request for a multicast MBS session has no such list, and the AMF stored some of these nodes
+* `multicastRequestAtAmf`: the AMF received a request to activate, deactivate or update a multicast MBS session
+* `alternativeAmfChosen`: the MB-SMF selected another AMF for the broadcast MBS session
+* `servingAmfChanged`: another AMF of the set serves the broadcast MBS session now
+* `locationDependent`: the MBS session depends on the location
+* `sharedDeliverySetUp`: NG-RAN nodes established the shared delivery of the multicast MBS session by an AMF
+* `listIsGiven`: the MB-SMF gives a list of NG-RAN nodes in its request
+* `requestMetFailedAmf`: the MB-SMF sent its request to an AMF and found that this one is no longer available
+* `releaseOfDistribution`: the MB-SMF received a Distribution Release Request after the failure of the N3mb path
 From: 23.527 4, 23.527 5, 23.527 6, 23.527 7, 23.527 8, 23.527 9 -/
 inductive RestoringCase where
   | peerOverPfcp
@@ -1133,10 +1261,527 @@ inductive RestoringCase where
   | pathRestorationSupported
   | pathFailureIndicated
   | mocnSharing
+  | allocatingGroupId
+  | newPfcpSession
+  | newMbsSession
+  | takesTheSessionOver
+  | anReleasedTheSession
+  | anMovedTheFlows
+  | anAllocatedATunnel
+  | anMessageAtAmf
+  | modifyIndicationSent
+  | downlinkDataNotified
+  | ueRequestsService
+  | newAnTunnelReported
+  | flowsMovedReported
+  | peerServiceReportedSuspended
+  | ownServiceFailed
+  | restartLostContexts
+  | subscribedPeerSuspended
+  | subscribedTimeUpdated
+  | takenAsLost
+  | anotherInstanceTaken
+  | newInstanceLacksPrefix
+  | inconsistencyFound
+  | identityGivenToUdr
+  | noAffectedConsumerKnown
+  | registersInUdmType
+  | subscribesDataType
+  | isAusf
+  | exposureSubscriber
+  | usesUdrDirectly
+  | affectedProfileFound
+  | resetIdFromUdr
+  | resetIdAtConsumer
+  | writesDataInUdr
+  | newSubscriptionIdReceived
+  | exposureToRestore
+  | exposureRestored
+  | eventsForAmfOrSmf
+  | exposureInfoMissing
+  | flaggedRegistration
+  | timeNotReceived
+  | receivedTimeIsNotOlder
+  | registrationWritten
+  | flaggedOtherRequest
+  | flaggedRequestAtUdr
+  | restorationSupported
+  | broadcastSetupAsked
+  | amfNoticeReceived
+  | mbSmfRequestAtAmf
+  | distributionMessageReceived
+  | distributionAnswerAtAmf
+  | ranUserPlaneFailed
+  | noTunnelToGive
+  | ranAllocatedTunnel
+  | affectedUesDerived
+  | ranErrorIndicationReceived
+  | ranFailureReported
+  | tunnelAlreadyRemoved
+  | amfRestoresBroadcast
+  | broadcastContainerReceived
+  | ranTunnelReceived
+  | broadcastCreated
+  | containerFromRan
+  | requestForRans
+  | repairsPath
+  | ransNamed
+  | noRansNamed
+  | multicastRequestAtAmf
+  | alternativeAmfChosen
+  | servingAmfChanged
+  | locationDependent
+  | sharedDeliverySetUp
+  | listIsGiven
+  | requestMetFailedAmf
+  | releaseOfDistribution
 deriving DecidableEq
 
-def RestoringCase.all : List RestoringCase := [.peerOverPfcp, .ownFailure, .justRestarted, .fteidsAllocatedByUpf, .ueAddressesAllocatedByUpf, .fteidsAllocatedBySmf, .pduMatchesNoPdr, .silentPeriodAfterRestart, .associationIsBack, .proactiveSupported, .reactiveSupported, .restoringPfcpSessions, .reestablishingASession, .restorationAsked, .oldResourceAvailable, .oldResourceGone, .intermediateUpfRestarted, .gpduOfWildcardTunnel, .activeSessionFound, .noActiveSession, .sessionCheckDone, .errorIndicationFromTheSmf, .smfEntityRestarted, .smfOfSetRestarted, .setProceduresUsed, .setProceduresNotUsed, .reestablishingAssociation, .associationExistedForNodeId, .retentionAsked, .sessionMovedElsewhere, .smfSilentForTheTime, .toldToMoveSessions, .sessionIsExcluded, .sessionTakesPart, .noSmfOfTheSetResponds, .establishingPfcpSession, .modifyingPfcpSession, .belongsToSmfSet, .smfOfTheSetFailed, .reportRequestReceived, .movingSessionToAlternative, .nothingToReport, .payloadForTheOldSmf, .n4uTunnelReceived, .pathToUpfDown, .pathToSmfDown, .partialFailureSupported, .resourcesFailed, .givingFqCsid, .fqCsidReceived, .partialFailureFound, .peerKnownToSupport, .peerNotKnownToSupport, .setDeletionReceived, .groupFailure, .userPlaneTunnels, .unicastOverN3mb, .noUnicastOverN3mb, .errorIndicationReceived, .errorOf5gAn, .connectionSeenActive, .connectionSeenInactive, .splitSession, .sessionNotSplit, .modifyForFailedTunnel, .releaseCommandToTransfer, .modifyRequestToTransfer, .ueConnected, .ueIdle, .modifyWithFailureReceived, .anReleasedTheTunnel, .errorAtAnFromUpf, .errorAtAnDirectForwarding, .errorAtAnIndirectForwarding, .anToldOfTheError, .relatedUpfIsPsa, .relatedUpfIsOwnIntermediate, .relatedUpfIsForeign, .errorReportOfUpf, .sourceUpfOfAnotherSmf, .connectivityCannotBeRestored, .pathFailed, .pathRecovered, .pathFailureReported, .pathTowardsAn, .pathNotTowardsAn, .keptForAWhile, .durationIsOver, .pathStillDown, .keptTowardsAn, .tellingTheMaster, .decidedToDeleteContexts, .restartOfPeerSeen, .cpSupportsRestartReporting, .cpWithoutRestartReporting, .peerIs5gAn, .restartReportReceived, .restoringContexts, .peerReportedSuspended, .cannotReachPeer, .canReachPeer, .restartLosesContexts, .contextsBoundToEntity, .entityRestarted, .entityTimeRegistered, .newerRecoveryTimeKnown, .producerDetectionUsed, .consumerDetectionUsed, .creationAccepted, .noBindingReceived, .stampReceivedWithBinding, .contextsWereLost, .creatingAResource, .callbackBindingGiven, .consumerIdReceived, .callbackBindingReceived, .otherServiceBindingReceived, .consumerRestarted, .storedStampOlder, .otherConsumerTookOver, .newConsumerSeen, .consumerInASet, .indirectBetweenPlmns, .reselectionDelegated, .reselectionNeeded, .targetScpKnown, .bindingAvailable, .noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .noSharedStorage, .sameMajorVersion, .otherMajorVersion, .inASet, .notInASet, .tookOverTheRequest, .indirectCommunication, .targetNotReachable, .anotherTargetExists, .consumerUnavailable, .otherEndpointConfigured, .consumerSetOrBackup, .sendingToNewConsumer, .oldPrefixInUri, .newInstanceHasPrefix, .udrRestarted, .notificationPolicy, .migratingSubscribers, .sendingNotification, .toAnotherPlmn, .restorationNotified, .severalIdentifiers, .timeInNotification, .timeLimitGiven, .resynchronizing, .registeringInUdm, .callbackGiven, .callbackRegistered, .synchronizedInTheWindow, .synchronizedOutsideTheWindow, .storingTemporaryData, .amfAndExposureDataAffected, .ownDataNotSurelyNewest, .ownDataSurelyNewest, .synchronizationTimeReceived, .restoringExposure, .restorationForOneUe, .receivedTimeIsOlder, .newGroupForSubscribers, .dataAlreadyRecovered, .switchAndResynchronization, .rediscoveryIndicated, .udmGroupChanged, .ausfReallocated, .ausfRediscoveryIndicated, .primaryAuthenticationNeeded, .fewUesMoved, .amfResynchronizesUe, .amfSaidItResynchronizes, .resynchronizationExpected, .establishingOrUpdating, .peerReselectionSupported, .peerReselectionNotSupported, .otherInstanceCanTakeOver, .noInstanceCanTakeOver, .messageToAmf, .contextUpdateToNewAmf, .vSmfFailed, .hSmfFailed, .hSmfHasPsetr, .hSmfLacksPsetr, .vSmfHasDlset, .vSmfLacksDlset, .vSmfHasPsetr, .vSmfLacksPsetr, .hSmfHasDlset, .hSmfLacksDlset, .askedToDelete, .pwsOperationFailed, .ranRestarted, .warningServiceOperational, .ranMustReload, .twoAmfsReachable, .severalCbcs, .restartIndicationToForward, .restartIndicationAtCbc, .firstIndication, .duplicateIndication, .warningsForTheCells, .resendingWarnings, .updateNeeded, .ngSetupToRestartedAmf, .amfOfTssFailed, .ranOfTssFailed, .toldRanFailedForGood, .toldRanRestarted, .tsctsfFailed, .noOtherTsctsf, .otherTsctsf, .tsctsfDoesNotAnswer, .mbsRestoredAfterRestart, .mbAssociationIsBack, .mbsMulticastTransport, .mbsUnicastTransport, .ingressMulticast, .ingressUnicast, .multicastOverN3mb, .multicastOverN19mb, .multicastSession, .broadcastSession, .restorationRefused, .mbUpfFailedForGood, .restoringAtAnotherMbUpf, .newMbUpfInUse, .newAddressAtAmf, .newAddressAtRan, .newAddressAtSmf, .newAddressAtUpf, .newIngressAtSource, .broadcastInFailedRan, .ranJoinsService, .ranFailedForGood, .sharedUserPlane, .mbSmfHandlesSharedTunnels, .tunnelOfOtherRans, .tunnelOfThisRanOnly, .ranEventNotified, .mbSmfRestoresBroadcast, .newRanTunnelReceived, .toldByMbUpf, .amfOfBroadcastFailed, .noAmfCameForward, .anAmfCameForward, .noNgapAsked, .toldByAmf, .ranFailureSeenByEcho, .activeInFailedRan, .newDistributionSetup, .oldTunnelStillThere, .sessionToActivateOrUpdate, .amfOfSetFailed, .ranFoundFailed, .sendingMbsTransfer, .ranReturnedFailure, .ranNotReachableByAmf, .n3mbPathFailureReported, .pathRestorationSupported, .pathFailureIndicated, .mocnSharing]
+def RestoringCase.all : List RestoringCase := [.peerOverPfcp, .ownFailure, .justRestarted, .fteidsAllocatedByUpf, .ueAddressesAllocatedByUpf, .fteidsAllocatedBySmf, .pduMatchesNoPdr, .silentPeriodAfterRestart, .associationIsBack, .proactiveSupported, .reactiveSupported, .restoringPfcpSessions, .reestablishingASession, .restorationAsked, .oldResourceAvailable, .oldResourceGone, .intermediateUpfRestarted, .gpduOfWildcardTunnel, .activeSessionFound, .noActiveSession, .sessionCheckDone, .errorIndicationFromTheSmf, .smfEntityRestarted, .smfOfSetRestarted, .setProceduresUsed, .setProceduresNotUsed, .reestablishingAssociation, .associationExistedForNodeId, .retentionAsked, .sessionMovedElsewhere, .smfSilentForTheTime, .toldToMoveSessions, .sessionIsExcluded, .sessionTakesPart, .noSmfOfTheSetResponds, .establishingPfcpSession, .modifyingPfcpSession, .belongsToSmfSet, .smfOfTheSetFailed, .reportRequestReceived, .movingSessionToAlternative, .nothingToReport, .payloadForTheOldSmf, .n4uTunnelReceived, .pathToUpfDown, .pathToSmfDown, .partialFailureSupported, .resourcesFailed, .givingFqCsid, .fqCsidReceived, .partialFailureFound, .peerKnownToSupport, .peerNotKnownToSupport, .setDeletionReceived, .groupFailure, .userPlaneTunnels, .unicastOverN3mb, .noUnicastOverN3mb, .errorIndicationReceived, .errorOf5gAn, .connectionSeenActive, .connectionSeenInactive, .splitSession, .sessionNotSplit, .modifyForFailedTunnel, .releaseCommandToTransfer, .modifyRequestToTransfer, .ueConnected, .ueIdle, .modifyWithFailureReceived, .anReleasedTheTunnel, .errorAtAnFromUpf, .errorAtAnDirectForwarding, .errorAtAnIndirectForwarding, .anToldOfTheError, .relatedUpfIsPsa, .relatedUpfIsOwnIntermediate, .relatedUpfIsForeign, .errorReportOfUpf, .sourceUpfOfAnotherSmf, .connectivityCannotBeRestored, .pathFailed, .pathRecovered, .pathFailureReported, .pathTowardsAn, .pathNotTowardsAn, .keptForAWhile, .durationIsOver, .pathStillDown, .keptTowardsAn, .tellingTheMaster, .decidedToDeleteContexts, .restartOfPeerSeen, .cpSupportsRestartReporting, .cpWithoutRestartReporting, .peerIs5gAn, .restartReportReceived, .restoringContexts, .peerReportedSuspended, .cannotReachPeer, .canReachPeer, .restartLosesContexts, .contextsBoundToEntity, .entityRestarted, .entityTimeRegistered, .newerRecoveryTimeKnown, .producerDetectionUsed, .consumerDetectionUsed, .creationAccepted, .noBindingReceived, .stampReceivedWithBinding, .contextsWereLost, .creatingAResource, .callbackBindingGiven, .consumerIdReceived, .callbackBindingReceived, .otherServiceBindingReceived, .consumerRestarted, .storedStampOlder, .otherConsumerTookOver, .newConsumerSeen, .consumerInASet, .indirectBetweenPlmns, .reselectionDelegated, .reselectionNeeded, .targetScpKnown, .bindingAvailable, .noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .noSharedStorage, .sameMajorVersion, .otherMajorVersion, .inASet, .notInASet, .tookOverTheRequest, .indirectCommunication, .targetNotReachable, .anotherTargetExists, .consumerUnavailable, .otherEndpointConfigured, .consumerSetOrBackup, .sendingToNewConsumer, .oldPrefixInUri, .newInstanceHasPrefix, .udrRestarted, .notificationPolicy, .migratingSubscribers, .sendingNotification, .toAnotherPlmn, .restorationNotified, .severalIdentifiers, .timeInNotification, .timeLimitGiven, .resynchronizing, .registeringInUdm, .callbackGiven, .callbackRegistered, .synchronizedInTheWindow, .synchronizedOutsideTheWindow, .storingTemporaryData, .amfAndExposureDataAffected, .ownDataNotSurelyNewest, .ownDataSurelyNewest, .synchronizationTimeReceived, .restoringExposure, .restorationForOneUe, .receivedTimeIsOlder, .newGroupForSubscribers, .dataAlreadyRecovered, .switchAndResynchronization, .rediscoveryIndicated, .udmGroupChanged, .ausfReallocated, .ausfRediscoveryIndicated, .primaryAuthenticationNeeded, .fewUesMoved, .amfResynchronizesUe, .amfSaidItResynchronizes, .resynchronizationExpected, .establishingOrUpdating, .peerReselectionSupported, .peerReselectionNotSupported, .otherInstanceCanTakeOver, .noInstanceCanTakeOver, .messageToAmf, .contextUpdateToNewAmf, .vSmfFailed, .hSmfFailed, .hSmfHasPsetr, .hSmfLacksPsetr, .vSmfHasDlset, .vSmfLacksDlset, .vSmfHasPsetr, .vSmfLacksPsetr, .hSmfHasDlset, .hSmfLacksDlset, .askedToDelete, .pwsOperationFailed, .ranRestarted, .warningServiceOperational, .ranMustReload, .twoAmfsReachable, .severalCbcs, .restartIndicationToForward, .restartIndicationAtCbc, .firstIndication, .duplicateIndication, .warningsForTheCells, .resendingWarnings, .updateNeeded, .ngSetupToRestartedAmf, .amfOfTssFailed, .ranOfTssFailed, .toldRanFailedForGood, .toldRanRestarted, .tsctsfFailed, .noOtherTsctsf, .otherTsctsf, .tsctsfDoesNotAnswer, .mbsRestoredAfterRestart, .mbAssociationIsBack, .mbsMulticastTransport, .mbsUnicastTransport, .ingressMulticast, .ingressUnicast, .multicastOverN3mb, .multicastOverN19mb, .multicastSession, .broadcastSession, .restorationRefused, .mbUpfFailedForGood, .restoringAtAnotherMbUpf, .newMbUpfInUse, .newAddressAtAmf, .newAddressAtRan, .newAddressAtSmf, .newAddressAtUpf, .newIngressAtSource, .broadcastInFailedRan, .ranJoinsService, .ranFailedForGood, .sharedUserPlane, .mbSmfHandlesSharedTunnels, .tunnelOfOtherRans, .tunnelOfThisRanOnly, .ranEventNotified, .mbSmfRestoresBroadcast, .newRanTunnelReceived, .toldByMbUpf, .amfOfBroadcastFailed, .noAmfCameForward, .anAmfCameForward, .noNgapAsked, .toldByAmf, .ranFailureSeenByEcho, .activeInFailedRan, .newDistributionSetup, .oldTunnelStillThere, .sessionToActivateOrUpdate, .amfOfSetFailed, .ranFoundFailed, .sendingMbsTransfer, .ranReturnedFailure, .ranNotReachableByAmf, .n3mbPathFailureReported, .pathRestorationSupported, .pathFailureIndicated, .mocnSharing, .allocatingGroupId, .newPfcpSession, .newMbsSession, .takesTheSessionOver, .anReleasedTheSession, .anMovedTheFlows, .anAllocatedATunnel, .anMessageAtAmf, .modifyIndicationSent, .downlinkDataNotified, .ueRequestsService, .newAnTunnelReported, .flowsMovedReported, .peerServiceReportedSuspended, .ownServiceFailed, .restartLostContexts, .subscribedPeerSuspended, .subscribedTimeUpdated, .takenAsLost, .anotherInstanceTaken, .newInstanceLacksPrefix, .inconsistencyFound, .identityGivenToUdr, .noAffectedConsumerKnown, .registersInUdmType, .subscribesDataType, .isAusf, .exposureSubscriber, .usesUdrDirectly, .affectedProfileFound, .resetIdFromUdr, .resetIdAtConsumer, .writesDataInUdr, .newSubscriptionIdReceived, .exposureToRestore, .exposureRestored, .eventsForAmfOrSmf, .exposureInfoMissing, .flaggedRegistration, .timeNotReceived, .receivedTimeIsNotOlder, .registrationWritten, .flaggedOtherRequest, .flaggedRequestAtUdr, .restorationSupported, .broadcastSetupAsked, .amfNoticeReceived, .mbSmfRequestAtAmf, .distributionMessageReceived, .distributionAnswerAtAmf, .ranUserPlaneFailed, .noTunnelToGive, .ranAllocatedTunnel, .affectedUesDerived, .ranErrorIndicationReceived, .ranFailureReported, .tunnelAlreadyRemoved, .amfRestoresBroadcast, .broadcastContainerReceived, .ranTunnelReceived, .broadcastCreated, .containerFromRan, .requestForRans, .repairsPath, .ransNamed, .noRansNamed, .multicastRequestAtAmf, .alternativeAmfChosen, .servingAmfChanged, .locationDependent, .sharedDeliverySetUp, .listIsGiven, .requestMetFailedAmf, .releaseOfDistribution]
 instance : Packs RestoringCase := packsInTwo RestoringCase.all .peerOverPfcp
+
+/-- What a node sends, records or chooses in the restoration after a failure or a restart, when the clause says which values it has (23.527).
+* `smfErrorIndication`: the GTP-U Error Indication that the SMF makes for a G-PDU without an active session
+* `passedErrorIndication`: the GTP-U Error Indication that the Intermediate UPF forwards for the SMF
+* `wildcardRule`: the wildcarded PDR with which the SMF has the Intermediate UPF send it the unmatched G-PDUs
+* `restorationAnswer`: the response to a PFCP Session Establishment Request that restores a session
+* `takeoverAnswer`: the PFCP Session Report Response of the SMF that takes the PFCP session over
+* `heartbeat`: a PFCP Heartbeat Request or Response
+* `setDeletion`: the PFCP Session Set Deletion Request after a partial failure
+* `fqCsid`: an FQ-CSID that the node assigns
+* `groupId`: the Group Id that the SMF allocates
+* `anModifyRequest`: the PDU Session Resource Modify Request Transfer with a User Plane Failure Indication
+* `anModifyResponse`: the PDU Session Resource Modify Response Transfer that answers it
+* `farAfterRepair`: the DL FAR that the SMF gives the UPF after the answer of the 5G-AN
+* `farOfKeptSession`: the FAR that the SMF changes for a PFCP session that it keeps while the path to the 5G-AN is down
+* `restartReport`: the PFCP Node Report Request about the restart of a peer GTP-U entity
+* `farOfRestartedPeer`: a FAR of the UPF that sent to the 5G-AN that restarted
+* `suspensionUpdate`: the update of the NF profile in the NRF after the failure of a service
+* `recoveryUpdate`: the update of the NF profile in the NRF after a restart
+* `statusNotice`: the notification of the NRF about a change of status
+* `recoveryNotice`: the notification of the NRF about a new recoveryTime
+* `creationAnswer`: the response of the producer that accepts to create a resource
+* `producerBinding`: what the consumer records of the producer with the resource created
+* `creationRequest`: the request of the consumer to create a resource
+* `restartedRequest`: a request of the consumer after its restart
+* `consumerBinding`: what the producer records of the consumer with the resource created
+* `movedRequest`: a request, notification or callback that goes to another instance than before
+* `notificationUri`: the notification URI for another consumer service instance
+* `betweenScps`: the request that the SCP of the source PLMN forwards to the target PLMN
+* `restorationNotice`: the notification to restore data that goes to a consumer
+* `nrfProfile`: the profile that a UDR or UDM consumer registers in the NRF
+* `consumerRecord`: what the UDR or the UDM stores of a consumer to notify it later
+* `answerWithResetId`: the response of the UDM to the consumer for which it stored data in the UDR
+* `synchronizedProfile`: the profile that the NF keeps for the data that it has in the UDR
+* `ausfConfirmation`: the Nudm_UEAuthentication_ResultConfirmation request of the resynchronization
+* `nefSubscription`: the Event Exposure subscription that the NEF stores
+* `exposureRequest`: the Event Exposure subscription request of the UDM to the AMF or SMF in a restoration
+* `registrationRecord`: the registration that the UDM writes in the UDR
+* `ausfNotice`: the data restoration notification for UEs moved to another AUSF
+* `pwsRestart`: the PWS Restart Indication
+* `reloadedWarning`: the warning message that the CBC sends again
+* `tssNotice`: the Namf_NonUeN2InfoNotify about an NG-RAN that failed
+* `tssStop`: the NGAP Timing Synchronization Status Request that stops the reporting for a TSCTSF that failed
+* `mbsRestoration`: the PFCP Session Establishment Request that restores the session of an MBS session
+* `newMbUpfSession`: the PFCP Session Establishment Request for another MB-UPF
+* `newAddressForAmf`: the request that gives the AMF the new N3mb address
+* `newAddressForSmf`: the notification that gives the SMF the new N19mb address
+* `newAddressForSource`: the notification that gives the AF, NEF or MBSF the new ingress tunnel address
+* `newAddressForRan`: the message with which the AMF passes the new N3mb address to the NG-RAN
+* `newAddressForUpf`: the message with which the SMF passes the new N19mb address to the UPF
+* `amfBroadcastRecord`: what the AMF stores of the broadcast MBS session
+* `ranTunnelRecord`: what the MB-SMF stores of an NG-RAN of the broadcast MBS session
+* `contextCreated`: the Namf_MBSBroadcast_ContextCreate Response of the AMF
+* `n2ToRan`: the N2 message for the MBS session that the AMF sends to NG-RAN nodes
+* `ranSetupAnswer`: the response of the NG-RAN to the setup of the broadcast MBS session
+* `containerToMbSmf`: the message with which the AMF passes the N2 container of the NG-RAN to the MB-SMF
+* `tunnelSwitch`: the modification of the PFCP session in the MB-UPF for a new DL F-TEID in place of another
+* `tunnelProvision`: the modification of the PFCP session in the MB-UPF that adds the new DL F-TEID
+* `tunnelRemoval`: the modification of the PFCP session in the MB-UPF that takes a DL F-TEID away
+* `individualRemoval`: the modification of the PFCP sessions in the UPF after the failure of an NG-RAN with individual delivery
+* `ranEventNotice`: the Namf_MBSBroadcast_ContextStatusNotify about an NG-RAN
+* `mbSmfRequest`: the request of the MB-SMF to the AMF for an MBS session to restore or repair
+* `alternativeAmf`: the choice of another AMF for the broadcast MBS session
+* `laterSignalling`: the later messages of the MB-SMF for the broadcast MBS session
+* `deliveryRecord`: what the MB-SMF stores for an AMF of the shared delivery
+* `multicastRequest`: the Namf_MBSCommunication_N2MessageTransfer Request of the MB-SMF
+* `failureNotice`: the Namf_MBSCommunication_Notify of the AMF about a failure
+* `distributionSetup`: the Distribution Setup Request of the NG-RAN after the failure of the N3mb path
+From: 23.527 4, 23.527 5, 23.527 6, 23.527 7, 23.527 8, 23.527 9 -/
+inductive RestoringMessage where
+  | smfErrorIndication
+  | passedErrorIndication
+  | wildcardRule
+  | restorationAnswer
+  | takeoverAnswer
+  | heartbeat
+  | setDeletion
+  | fqCsid
+  | groupId
+  | anModifyRequest
+  | anModifyResponse
+  | farAfterRepair
+  | farOfKeptSession
+  | restartReport
+  | farOfRestartedPeer
+  | suspensionUpdate
+  | recoveryUpdate
+  | statusNotice
+  | recoveryNotice
+  | creationAnswer
+  | producerBinding
+  | creationRequest
+  | restartedRequest
+  | consumerBinding
+  | movedRequest
+  | notificationUri
+  | betweenScps
+  | restorationNotice
+  | nrfProfile
+  | consumerRecord
+  | answerWithResetId
+  | synchronizedProfile
+  | ausfConfirmation
+  | nefSubscription
+  | exposureRequest
+  | registrationRecord
+  | ausfNotice
+  | pwsRestart
+  | reloadedWarning
+  | tssNotice
+  | tssStop
+  | mbsRestoration
+  | newMbUpfSession
+  | newAddressForAmf
+  | newAddressForSmf
+  | newAddressForSource
+  | newAddressForRan
+  | newAddressForUpf
+  | amfBroadcastRecord
+  | ranTunnelRecord
+  | contextCreated
+  | n2ToRan
+  | ranSetupAnswer
+  | containerToMbSmf
+  | tunnelSwitch
+  | tunnelProvision
+  | tunnelRemoval
+  | individualRemoval
+  | ranEventNotice
+  | mbSmfRequest
+  | alternativeAmf
+  | laterSignalling
+  | deliveryRecord
+  | multicastRequest
+  | failureNotice
+  | distributionSetup
+deriving DecidableEq
+
+def RestoringMessage.all : List RestoringMessage := [.smfErrorIndication, .passedErrorIndication, .wildcardRule, .restorationAnswer, .takeoverAnswer, .heartbeat, .setDeletion, .fqCsid, .groupId, .anModifyRequest, .anModifyResponse, .farAfterRepair, .farOfKeptSession, .restartReport, .farOfRestartedPeer, .suspensionUpdate, .recoveryUpdate, .statusNotice, .recoveryNotice, .creationAnswer, .producerBinding, .creationRequest, .restartedRequest, .consumerBinding, .movedRequest, .notificationUri, .betweenScps, .restorationNotice, .nrfProfile, .consumerRecord, .answerWithResetId, .synchronizedProfile, .ausfConfirmation, .nefSubscription, .exposureRequest, .registrationRecord, .ausfNotice, .pwsRestart, .reloadedWarning, .tssNotice, .tssStop, .mbsRestoration, .newMbUpfSession, .newAddressForAmf, .newAddressForSmf, .newAddressForSource, .newAddressForRan, .newAddressForUpf, .amfBroadcastRecord, .ranTunnelRecord, .contextCreated, .n2ToRan, .ranSetupAnswer, .containerToMbSmf, .tunnelSwitch, .tunnelProvision, .tunnelRemoval, .individualRemoval, .ranEventNotice, .mbSmfRequest, .alternativeAmf, .laterSignalling, .deliveryRecord, .multicastRequest, .failureNotice, .distributionSetup]
+instance : Packs RestoringMessage := packsInTwo RestoringMessage.all .smfErrorIndication
+
+/-- A value that a node writes, or that it had to go by, in the restoration after a failure or a restart (23.527). One that ends in `Mark` is only there or not.
+* `recipient`: the node or the address to which the message goes
+* `targetAddress`: the destination address of the packet
+* `sourceOfGpdu`: the source IP address of the G-PDU received
+* `intermediateUpf`: the Intermediate UPF from which the G-PDU came
+* `wholeMessage`: the message as a whole
+* `messageReceived`: the message as it was received
+* `ownEndpoint`: the F-TEID at which the node wants to receive the packets
+* `endpointsInUse`: the F-TEIDs that the node uses for something else
+* `resourceGiven`: the F-TEID, UE IP address, LL SSM address or ingress tunnel address given to the session
+* `resourceAsked`: the one that the request asks for
+* `cause`: the value of the PFCP Cause
+* `fseidAddress`: the IP address in the CP F-SEID
+* `ownAddress`: the IP address of the PFCP entity that answers
+* `startTime`: the Recovery Time Stamp
+* `ownStartTime`: the Recovery Time Stamp of the node itself
+* `startTimeBefore`: the Recovery Time Stamp that the node gave before its restart
+* `csids`: the CSIDs in the message
+* `failedCsids`: the CSIDs of the node that correspond to the components that failed
+* `nodeIdentifier`: the node identifier in the FQ-CSID
+* `otherNodeIdentifiers`: the node identifiers of all other nodes, in the EPS and 5GS networks
+* `groupIdValue`: the Group Id
+* `otherGroupIds`: the Group Ids allocated elsewhere for other groups
+* `errorIndicationMark`: the statement that the UPF received a GTP-U Error Indication
+* `pathFailureMark`: the statement that a user plane path failed
+* `failedTunnel`: the N3 DL F-TEID in the User Plane Failure Indication
+* `tunnelOfTheReport`: the F-TEID of the 5G-AN in the Error Indication Report
+* `tunnelOfThePath`: the N3 DL F-TEID of the PDU session at the address of the 5G-AN that the path does not reach
+* `dlTunnel`: the DL F-TEID in the message
+* `tunnelAllocated`: the DL F-TEID that the node allocated
+* `flowsMovedMark`: the statement that the QoS flows are moved, in the User Plane Failure Indication Report
+* `tunnelReleasedMark`: the statement that the tunnel and its QoS flows are released, in the User Plane Failure Indication Report
+* `newTunnelMark`: the statement that there is a new transport address, in the User Plane Failure Indication Report
+* `tunnelOfTheFar`: the F-TEID to which the FAR sends
+* `newAnTunnel`: the new N3 DL F-TEID that the 5G-AN reported
+* `applyAction`: the flags set in the Apply Action, by their bit: 1 DROP, 2 FORW, 3 BUFF, 4 NOCP
+* `farOfTheFlows`: the DL FAR with which the QoS flows are associated
+* `farOfTheOtherTunnel`: the DL FAR that sends to the other tunnel
+* `remotePeer`: the Remote GTP-U Peer
+* `restartedPeer`: the GTP-U entity that restarted
+* `suspendedOne`: the NF or NF service whose status is SUSPENDED in the message
+* `failedOne`: the NF or NF service that failed
+* `recoveryTime`: the recoveryTime or recovery timestamp of the NF or NF service
+* `restartTime`: the time of the last restart of the NF or NF service
+* `entityRecoveryTime`: the recoveryTime of the NF service set, NF instance or NF set
+* `entityRestartTime`: the time of the last restart of this set or instance
+* `updatedTime`: the recoveryTime that was updated in the profile
+* `serviceInstanceId`: the ID of the NF service instance
+* `ownInstanceId`: the ID of the service instance of the producer
+* `boundTo`: the entity with which the resource is associated
+* `bindingEntity`: the binding entity of the highest resiliency level that the message received names
+* `timeReceived`: the recovery timestamp received
+* `instanceReceived`: the ID of the service instance received
+* `consumerId`: the Consumer Id
+* `ownConsumerId`: the Consumer Id that the consumer uses for the service
+* `otherConsumerIds`: the Consumer Ids of all other consumers
+* `consumerIdGiven`: the Consumer Id received
+* `newInstanceAddress`: the address of the instance newly selected
+* `uriPrefix`: the callback URI prefix in the notification URI
+* `newPrefix`: the callback URI prefix of the new instance
+* `targetScp`: the address of the SCP of the target PLMN in the request
+* `knownTargetScp`: the address of this SCP that the source PLMN has
+* `callbackOfConsumer`: the dataRestorationCallbackUri of the consumer
+* `callbackUri`: the dataRestorationCallbackUri
+* `callbackReceived`: the dataRestorationCallbackUri received from the consumer
+* `consumerIdentity`: the identity of the consumer
+* `identityReceived`: the identity received from the consumer
+* `resetId`: the Reset-ID
+* `resetIdReceived`: the Reset-ID received
+* `synchronizationTime`: the lastSynchronizationTime
+* `timeOfWriting`: the time when the data were created or last updated
+* `storedSynchronizationTime`: the time of the last synchronization of the authentication that the AUSF stored
+* `subscriptionId`: the ID of the subscription
+* `subscriptionIdReceived`: the ID of the subscription received in the answer
+* `udrRestartMark`: the flag udrRestartInd
+* `registrationTime`: the registration time
+* `currentTime`: the current time
+* `userRanges`: the SUPI or GPSI ranges
+* `movedUsers`: the SUPI or GPSI ranges of the users moved
+* `plmnOfNotice`: the PLMN ID in the notification
+* `plmnOfAusf`: the PLMN ID of the AUSF
+* `ausfRediscoveryMark`: the AUSF rediscovery indication
+* `ranIdentity`: the identity of the NG-RAN in the message
+* `ownRanIdentity`: the identity of the NG-RAN that sends it
+* `cells`: the identities of the cells in the message
+* `restartedCells`: the identities of the cells that restarted
+* `tais`: the TAIs in the message
+* `taisOfTheCells`: the TAIs with which these cells are configured
+* `emergencyAreas`: the Emergency Area IDs in the message
+* `emergencyAreasOfTheCells`: the Emergency Area IDs with which these cells are configured
+* `messageIdentifier`: the message identifier
+* `firstMessageIdentifier`: the message identifier that the warning had
+* `serialNumber`: the serial number
+* `firstSerialNumber`: the serial number that the warning had
+* `ranIdentityReceived`: the identity of the NG-RAN in the PWS Restart Indication
+* `warningArea`: the cells in the warning area list
+* `relevantCells`: the cells to reload that matter for the warning
+* `failedRan`: the NG-RAN that failed
+* `restartMark`: the statement that the NG-RAN restarted
+* `noRestartMark`: the statement that the NG-RAN failed without restart
+* `routingId`: the Routing ID
+* `failedTsctsf`: the NF ID of the TSCTSF that failed
+* `llSsm`: the LL SSM address
+* `formerLlSsm`: the LL SSM address that the MBS session used before
+* `newLlSsm`: the LL SSM address that the new MB-UPF allocated, or that was received
+* `cTeid`: the C-TEID
+* `formerCTeid`: the C-TEID that the MBS session used before
+* `newCTeid`: the C-TEID that the new MB-UPF allocated, or that was received
+* `ingressTunnel`: the N6mb or Nmb9 ingress tunnel address
+* `formerIngressTunnel`: the ingress tunnel address that the MBS session used before
+* `newIngressTunnel`: the ingress tunnel address that the new MB-UPF allocated
+* `sourceToJoin`: the SSM address of the multicast tree to join
+* `sourceGiven`: the SSM address that the AF, AS or MBSTF had given
+* `endpoints`: the DL F-TEIDs to which the MB-UPF is to send
+* `endpointsWaiting`: the DL F-TEIDs of all the N3mb and N19mb endpoints that expect the data
+* `transportChangeMark`: the event MULT_TRANS_ADD_CHANGE
+* `ingressChangeMark`: the event Ingress Tunnel Address Change
+* `container`: the N2 MBS SM container
+* `containerReceived`: the last N2 MBS SM container received
+* `containerStored`: the last N2 MBS SM container that the AMF stored
+* `ransAddressed`: the NG-RAN nodes to which the message goes
+* `ranThatRestarted`: the NG-RAN that restarted
+* `ransOfTheRequest`: the NG-RAN nodes that the request names
+* `ransStored`: the NG-RAN nodes that the AMF stored for the shared delivery
+* `ranId`: the NG-RAN IDs in the message or record
+* `ranConcerned`: the NG-RAN from which the container or the tunnel came, or that the event or the failed path concerns
+* `tunnelAdded`: the DL F-TEID to which the MB-UPF starts to send
+* `tunnelReceived`: the DL F-TEID received from the NG-RAN
+* `tunnelTakenAway`: the DL F-TEID to which the MB-UPF, or the UPF, stops to send
+* `earlierTunnel`: the DL F-TEID that the NG-RAN used before
+* `bufferingMark`: the instruction to buffer the data of the MBS session
+* `mbsSessionId`: the MBS Session ID
+* `mbsSession`: the MBS session concerned
+* `newRanMark`: the statement that a new NG-RAN serves a TAI of the service area
+* `serviceArea`: the MBS Service Area
+* `areaOfTheSession`: the MBS service area of the session
+* `noNgapMark`: noNgapSignallingInd set to true
+* `areaSessionId`: the Area Session ID
+* `areaSession`: the Area Session ID of the part of the MBS session concerned
+* `amfSet`: the AMF set of the AMF chosen
+* `formerAmfSet`: the AMF set of the AMF that failed
+* `servingAmf`: the AMF that serves the broadcast MBS session now
+* `ranList`: the list of NG-RAN node IDs
+* `ransOfThatAmf`: the NG-RAN nodes that established shared delivery by the AMF concerned
+* `notificationUriReceived`: the notification URI received in the request
+From: 23.527 4, 23.527 5, 23.527 6, 23.527 7, 23.527 8, 23.527 9 -/
+inductive RestoringItem where
+  | recipient
+  | targetAddress
+  | sourceOfGpdu
+  | intermediateUpf
+  | wholeMessage
+  | messageReceived
+  | ownEndpoint
+  | endpointsInUse
+  | resourceGiven
+  | resourceAsked
+  | cause
+  | fseidAddress
+  | ownAddress
+  | startTime
+  | ownStartTime
+  | startTimeBefore
+  | csids
+  | failedCsids
+  | nodeIdentifier
+  | otherNodeIdentifiers
+  | groupIdValue
+  | otherGroupIds
+  | errorIndicationMark
+  | pathFailureMark
+  | failedTunnel
+  | tunnelOfTheReport
+  | tunnelOfThePath
+  | dlTunnel
+  | tunnelAllocated
+  | flowsMovedMark
+  | tunnelReleasedMark
+  | newTunnelMark
+  | tunnelOfTheFar
+  | newAnTunnel
+  | applyAction
+  | farOfTheFlows
+  | farOfTheOtherTunnel
+  | remotePeer
+  | restartedPeer
+  | suspendedOne
+  | failedOne
+  | recoveryTime
+  | restartTime
+  | entityRecoveryTime
+  | entityRestartTime
+  | updatedTime
+  | serviceInstanceId
+  | ownInstanceId
+  | boundTo
+  | bindingEntity
+  | timeReceived
+  | instanceReceived
+  | consumerId
+  | ownConsumerId
+  | otherConsumerIds
+  | consumerIdGiven
+  | newInstanceAddress
+  | uriPrefix
+  | newPrefix
+  | targetScp
+  | knownTargetScp
+  | callbackOfConsumer
+  | callbackUri
+  | callbackReceived
+  | consumerIdentity
+  | identityReceived
+  | resetId
+  | resetIdReceived
+  | synchronizationTime
+  | timeOfWriting
+  | storedSynchronizationTime
+  | subscriptionId
+  | subscriptionIdReceived
+  | udrRestartMark
+  | registrationTime
+  | currentTime
+  | userRanges
+  | movedUsers
+  | plmnOfNotice
+  | plmnOfAusf
+  | ausfRediscoveryMark
+  | ranIdentity
+  | ownRanIdentity
+  | cells
+  | restartedCells
+  | tais
+  | taisOfTheCells
+  | emergencyAreas
+  | emergencyAreasOfTheCells
+  | messageIdentifier
+  | firstMessageIdentifier
+  | serialNumber
+  | firstSerialNumber
+  | ranIdentityReceived
+  | warningArea
+  | relevantCells
+  | failedRan
+  | restartMark
+  | noRestartMark
+  | routingId
+  | failedTsctsf
+  | llSsm
+  | formerLlSsm
+  | newLlSsm
+  | cTeid
+  | formerCTeid
+  | newCTeid
+  | ingressTunnel
+  | formerIngressTunnel
+  | newIngressTunnel
+  | sourceToJoin
+  | sourceGiven
+  | endpoints
+  | endpointsWaiting
+  | transportChangeMark
+  | ingressChangeMark
+  | container
+  | containerReceived
+  | containerStored
+  | ransAddressed
+  | ranThatRestarted
+  | ransOfTheRequest
+  | ransStored
+  | ranId
+  | ranConcerned
+  | tunnelAdded
+  | tunnelReceived
+  | tunnelTakenAway
+  | earlierTunnel
+  | bufferingMark
+  | mbsSessionId
+  | mbsSession
+  | newRanMark
+  | serviceArea
+  | areaOfTheSession
+  | noNgapMark
+  | areaSessionId
+  | areaSession
+  | amfSet
+  | formerAmfSet
+  | servingAmf
+  | ranList
+  | ransOfThatAmf
+  | notificationUriReceived
+deriving DecidableEq
+
+def RestoringItem.all : List RestoringItem := [.recipient, .targetAddress, .sourceOfGpdu, .intermediateUpf, .wholeMessage, .messageReceived, .ownEndpoint, .endpointsInUse, .resourceGiven, .resourceAsked, .cause, .fseidAddress, .ownAddress, .startTime, .ownStartTime, .startTimeBefore, .csids, .failedCsids, .nodeIdentifier, .otherNodeIdentifiers, .groupIdValue, .otherGroupIds, .errorIndicationMark, .pathFailureMark, .failedTunnel, .tunnelOfTheReport, .tunnelOfThePath, .dlTunnel, .tunnelAllocated, .flowsMovedMark, .tunnelReleasedMark, .newTunnelMark, .tunnelOfTheFar, .newAnTunnel, .applyAction, .farOfTheFlows, .farOfTheOtherTunnel, .remotePeer, .restartedPeer, .suspendedOne, .failedOne, .recoveryTime, .restartTime, .entityRecoveryTime, .entityRestartTime, .updatedTime, .serviceInstanceId, .ownInstanceId, .boundTo, .bindingEntity, .timeReceived, .instanceReceived, .consumerId, .ownConsumerId, .otherConsumerIds, .consumerIdGiven, .newInstanceAddress, .uriPrefix, .newPrefix, .targetScp, .knownTargetScp, .callbackOfConsumer, .callbackUri, .callbackReceived, .consumerIdentity, .identityReceived, .resetId, .resetIdReceived, .synchronizationTime, .timeOfWriting, .storedSynchronizationTime, .subscriptionId, .subscriptionIdReceived, .udrRestartMark, .registrationTime, .currentTime, .userRanges, .movedUsers, .plmnOfNotice, .plmnOfAusf, .ausfRediscoveryMark, .ranIdentity, .ownRanIdentity, .cells, .restartedCells, .tais, .taisOfTheCells, .emergencyAreas, .emergencyAreasOfTheCells, .messageIdentifier, .firstMessageIdentifier, .serialNumber, .firstSerialNumber, .ranIdentityReceived, .warningArea, .relevantCells, .failedRan, .restartMark, .noRestartMark, .routingId, .failedTsctsf, .llSsm, .formerLlSsm, .newLlSsm, .cTeid, .formerCTeid, .newCTeid, .ingressTunnel, .formerIngressTunnel, .newIngressTunnel, .sourceToJoin, .sourceGiven, .endpoints, .endpointsWaiting, .transportChangeMark, .ingressChangeMark, .container, .containerReceived, .containerStored, .ransAddressed, .ranThatRestarted, .ransOfTheRequest, .ransStored, .ranId, .ranConcerned, .tunnelAdded, .tunnelReceived, .tunnelTakenAway, .earlierTunnel, .bufferingMark, .mbsSessionId, .mbsSession, .newRanMark, .serviceArea, .areaOfTheSession, .noNgapMark, .areaSessionId, .areaSession, .amfSet, .formerAmfSet, .servingAmf, .ranList, .ransOfThatAmf, .notificationUriReceived]
+instance : Packs RestoringItem := packsInTwo RestoringItem.all .recipient
+
+/-- The words under which the values that a node writes are told. -/
+def restoringPapers : String := "5G restoration procedures: values"
+/-- The event in which `node` writes `m` while the circumstances `k` hold, with the values that it had to go by and those that it wrote. -/
+def restoringWrites (n : Nat) (node : String) (m : RestoringMessage) (k : List RestoringCase) (g h : List (RestoringItem × List Nat)) (b : Bool) : Event := written restoringPapers n node m k g h b
+/-- The writings of this vocabulary of one of `kinds`. -/
+def restoringWritings (kinds : List RestoringMessage) (es : List Event) : List (Nat × Writing RestoringMessage RestoringItem RestoringCase kinds) := writings restoringPapers kinds es
 
 /-- The words of the acts of this vocabulary. -/
 def restoringWords : String := "5G restoration procedures"

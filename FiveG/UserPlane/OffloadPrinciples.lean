@@ -49,24 +49,9 @@ abbrev iSmfTranslatesTheRules : Rule (Conduct AnnexDeed AnnexCase [.translatesFo
 def iSmfTranslatesTheRules.watch : Watch iSmfTranslatesTheRules where read := annexConducts [.translatesForUpfs, .mergesForOneUpf, .makesPsa1Rules]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def idsAndPrecedencesAreShared.table : List (Line AnnexDeed AnnexCase) := [(.usesLowIds, [.sessionOffloaded, .allocatingIds], []), (.usesHighIds, [.sessionOffloaded, .allocatingIds], []), (.keepsIdsApart, [.sessionOffloaded, .allocatingIds], []), (.usesLowPriority, [.sessionOffloaded, .settingPrecedence], []), (.usesHighPriority, [.sessionOffloaded, .settingPrecedence], []), (.keepsPrecedencesApart, [.sessionOffloaded, .settingPrecedence], [])]
-/-- The I-SMF takes rule IDs up to 255 and Precedences from 65536 on; the SMF takes rule IDs from 256 on and Precedences up to 65535. So neither has a value of the other. -/
-abbrev idsAndPrecedencesAreShared : Rule (Conduct AnnexDeed AnnexCase [.usesLowIds, .usesHighIds, .keepsIdsApart, .usesLowPriority, .usesHighPriority, .keepsPrecedencesApart]) where
-  sources := [⟨"29.244", "D.1"⟩, ⟨"29.244", "D.2.1"⟩]
-  strength := .must
-  actors := ["SMF", "I-SMF"]
-  applies x := x.called idsAndPrecedencesAreShared.table = true
-  demands x := x.done = true
-  respected := ⟨.usesLowIds, [.sessionOffloaded, .allocatingIds], true⟩
-  broken := ⟨.usesLowIds, [.sessionOffloaded, .allocatingIds], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def idsAndPrecedencesAreShared.watch : Watch idsAndPrecedencesAreShared where read := annexConducts [.usesLowIds, .usesHighIds, .keepsIdsApart, .usesLowPriority, .usesHighPriority, .keepsPrecedencesApart]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def n16aUsesMultipart.table : List (Line AnnexDeed AnnexCase) := [(.sendsInBinaryPart, [.pfcpMessageOverN16a], []), (.saysWhichUpf, [.pfcpMessageOverN16a], []), (.givesDnai, [.pfcpMessageOverN16a, .aboutPsa2], [])]
-/-- A PFCP session related message goes over N16a in a binary part of an HTTP multipart message, whose JSON part says whether it is about the UL CL or the local anchor: with a DNAI for the anchor. -/
-abbrev n16aUsesMultipart : Rule (Conduct AnnexDeed AnnexCase [.sendsInBinaryPart, .saysWhichUpf, .givesDnai]) where
+def n16aUsesMultipart.table : List (Line AnnexDeed AnnexCase) := [(.sendsInBinaryPart, [.pfcpMessageOverN16a], []), (.saysWhichUpf, [.pfcpMessageOverN16a], [])]
+/-- A PFCP session related message goes over N16a in a binary part of an HTTP multipart message, whose JSON part says whether it is about the UL CL or the local anchor. -/
+abbrev n16aUsesMultipart : Rule (Conduct AnnexDeed AnnexCase [.sendsInBinaryPart, .saysWhichUpf]) where
   sources := [⟨"29.244", "D.1"⟩]
   strength := .must
   actors := ["SMF", "I-SMF"]
@@ -76,21 +61,51 @@ abbrev n16aUsesMultipart : Rule (Conduct AnnexDeed AnnexCase [.sendsInBinaryPart
   broken := ⟨.sendsInBinaryPart, [.pfcpMessageOverN16a], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def n16aUsesMultipart.watch : Watch n16aUsesMultipart where read := annexConducts [.sendsInBinaryPart, .saysWhichUpf, .givesDnai]
+def n16aUsesMultipart.watch : Watch n16aUsesMultipart where read := annexConducts [.sendsInBinaryPart, .saysWhichUpf]
 
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def dnaiIsForTheAnchor.table : List (Line AnnexDeed AnnexCase) := [(.givesDnai, [.pfcpMessageOverN16a, .aboutUlCl], [.aboutPsa2])]
-/-- A message about the UL CL has no DNAI there. -/
-abbrev dnaiIsForTheAnchor : Rule (Conduct AnnexDeed AnnexCase [.givesDnai]) where
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def idsAreShared.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.idsOfISmf, [.sessionOffloaded, .allocatingIds], [], [.atMost .ruleIds 255, .avoids .ruleIds .otherRuleIds]), (.idsOfSmf, [.sessionOffloaded, .allocatingIds], [], [.atLeast .ruleIds 256, .avoids .ruleIds .otherRuleIds])]
+/-- The rule IDs of the I-SMF are at most 255 and those of the SMF at least 256, so that neither has one of the other. -/
+abbrev idsAreShared : Rule (Writing AnnexMessage AnnexItem AnnexCase [.idsOfISmf, .idsOfSmf]) where
+  sources := [⟨"29.244", "D.1"⟩, ⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["SMF", "I-SMF"]
+  applies x := x.called idsAreShared.table = true ∧ x.sent = true
+  demands x := x.fits idsAreShared.table = true
+  respected := ⟨.idsOfISmf, [.sessionOffloaded, .allocatingIds], [(.otherRuleIds, [5013])], [(.ruleIds, [255])], true⟩
+  broken := ⟨.idsOfISmf, [.sessionOffloaded, .allocatingIds], [(.otherRuleIds, [5013])], [(.ruleIds, [256])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def idsAreShared.watch : Watch idsAreShared where read := annexWritings [.idsOfISmf, .idsOfSmf]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def precedencesAreShared.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.precedenceOfISmf, [.sessionOffloaded, .settingPrecedence], [], [.atLeast .precedence 65536, .avoids .precedence .otherPrecedences]), (.precedenceOfSmf, [.sessionOffloaded, .settingPrecedence], [], [.atMost .precedence 65535, .avoids .precedence .otherPrecedences])]
+/-- The Precedence values of the I-SMF are at least 65536 and those of the SMF at most 65535, so that neither has one of the other. -/
+abbrev precedencesAreShared : Rule (Writing AnnexMessage AnnexItem AnnexCase [.precedenceOfISmf, .precedenceOfSmf]) where
+  sources := [⟨"29.244", "D.1"⟩, ⟨"29.244", "D.2.1"⟩]
+  strength := .must
+  actors := ["SMF", "I-SMF"]
+  applies x := x.called precedencesAreShared.table = true ∧ x.sent = true
+  demands x := x.fits precedencesAreShared.table = true
+  respected := ⟨.precedenceOfISmf, [.sessionOffloaded, .settingPrecedence], [(.otherPrecedences, [5017])], [(.precedence, [65536])], true⟩
+  broken := ⟨.precedenceOfISmf, [.sessionOffloaded, .settingPrecedence], [(.otherPrecedences, [5017])], [(.precedence, [65535])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def precedencesAreShared.watch : Watch precedencesAreShared where read := annexWritings [.precedenceOfISmf, .precedenceOfSmf]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def dnaiTellsTheUpf.table : List (Entry AnnexMessage AnnexItem AnnexCase) := [(.n16aMessage, [.pfcpMessageOverN16a, .aboutPsa2], [.aboutUlCl], [.has .dnaiIe]), (.n16aMessage, [.pfcpMessageOverN16a, .aboutUlCl], [.aboutPsa2], [.lacks .dnaiIe])]
+/-- A message about the local anchor has the DNAI IE, and one about the UL CL does not. -/
+abbrev dnaiTellsTheUpf : Rule (Writing AnnexMessage AnnexItem AnnexCase [.n16aMessage]) where
   sources := [⟨"29.244", "D.1"⟩]
   strength := .must
   actors := ["SMF", "I-SMF"]
-  applies x := x.called dnaiIsForTheAnchor.table = true
-  demands x := x.done = false
-  respected := ⟨.givesDnai, [.pfcpMessageOverN16a, .aboutUlCl], false⟩
-  broken := ⟨.givesDnai, [.pfcpMessageOverN16a, .aboutUlCl], true⟩
+  applies x := x.called dnaiTellsTheUpf.table = true ∧ x.sent = true
+  demands x := x.fits dnaiTellsTheUpf.table = true
+  respected := ⟨.n16aMessage, [.pfcpMessageOverN16a, .aboutPsa2], [], [(.dnaiIe, [19])], true⟩
+  broken := ⟨.n16aMessage, [.pfcpMessageOverN16a, .aboutPsa2], [], [], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def dnaiIsForTheAnchor.watch : Watch dnaiIsForTheAnchor where read := annexConducts [.givesDnai]
+def dnaiTellsTheUpf.watch : Watch dnaiTellsTheUpf where read := annexWritings [.n16aMessage]
 
 end FiveG.UserPlane

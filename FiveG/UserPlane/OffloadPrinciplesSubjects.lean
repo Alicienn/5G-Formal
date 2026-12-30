@@ -18,21 +18,19 @@ def offloadPrinciplesCourse1 : List Event := [
   annexSays 11 "i-smf" .translatesForUpfs [.sessionOffloaded] true,
   annexSays 12 "i-smf" .mergesForOneUpf [.sessionOffloaded, .oneUpfForBoth] true,
   annexSays 13 "i-smf" .makesPsa1Rules [.sessionOffloaded] true,
-  annexSays 14 "smf" .usesLowIds [.sessionOffloaded, .allocatingIds] true,
-  annexSays 15 "smf" .usesHighIds [.sessionOffloaded, .allocatingIds] true,
-  annexSays 16 "smf" .keepsIdsApart [.sessionOffloaded, .allocatingIds] true,
-  annexSays 17 "smf" .usesLowPriority [.sessionOffloaded, .settingPrecedence] true,
-  annexSays 18 "smf" .usesHighPriority [.sessionOffloaded, .settingPrecedence] true,
-  annexSays 19 "smf" .keepsPrecedencesApart [.sessionOffloaded, .settingPrecedence] true,
-  annexSays 20 "smf" .sendsInBinaryPart [.pfcpMessageOverN16a] true,
-  annexSays 21 "smf" .saysWhichUpf [.pfcpMessageOverN16a] true,
-  annexSays 22 "smf" .givesDnai [.pfcpMessageOverN16a, .aboutPsa2] true,
-  annexSays 23 "smf" .givesDnai [.pfcpMessageOverN16a, .aboutUlCl] false
+  annexSays 14 "smf" .sendsInBinaryPart [.pfcpMessageOverN16a] true,
+  annexSays 15 "smf" .saysWhichUpf [.pfcpMessageOverN16a] true,
+  annexWrites 16 "smf" .idsOfISmf [.sessionOffloaded, .allocatingIds] [(.otherRuleIds, [5013])] [(.ruleIds, [255])] true,
+  annexWrites 17 "smf" .idsOfSmf [.sessionOffloaded, .allocatingIds] [(.otherRuleIds, [5013])] [(.ruleIds, [256])] true,
+  annexWrites 18 "smf" .precedenceOfISmf [.sessionOffloaded, .settingPrecedence] [(.otherPrecedences, [5017])] [(.precedence, [65536])] true,
+  annexWrites 19 "smf" .precedenceOfSmf [.sessionOffloaded, .settingPrecedence] [(.otherPrecedences, [5017])] [(.precedence, [65535])] true,
+  annexWrites 20 "smf" .n16aMessage [.pfcpMessageOverN16a, .aboutPsa2] [] [(.dnaiIe, [19])] true,
+  annexWrites 21 "smf" .n16aMessage [.pfcpMessageOverN16a, .aboutUlCl] [] [] true
 ]
 
 def offloadPrinciplesSubject1 : Subject where
   title := "29.244 D: PFCP over N16a"
-  members := [⟨n16aCarriesSessionMessages.watch⟩, ⟨n16aCarriesNothingElse.watch⟩, ⟨iSmfTranslatesTheRules.watch⟩, ⟨idsAndPrecedencesAreShared.watch⟩, ⟨n16aUsesMultipart.watch⟩, ⟨dnaiIsForTheAnchor.watch⟩]
+  members := [⟨n16aCarriesSessionMessages.watch⟩, ⟨n16aCarriesNothingElse.watch⟩, ⟨iSmfTranslatesTheRules.watch⟩, ⟨n16aUsesMultipart.watch⟩, ⟨idsAreShared.watch⟩, ⟨precedencesAreShared.watch⟩, ⟨dnaiTellsTheUpf.watch⟩]
   scenario := offloadPrinciplesCourse1
   together := Or.inr (by decide +kernel)
 
