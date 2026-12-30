@@ -202,7 +202,7 @@ def mobilityActions : List ActionCase :=
     ⟨handoverRequest, ofHistory, "collects the mandatory information of the UE history for as long as the UE stays in one of its cells", [], []⟩, ⟨handoverRequest, ofHistory, "collects the optional information of the UE history for as long as the UE stays in one of its cells", [.supported], []⟩,
     ⟨handoverRequest, ofHistory, "stores the information collected for future handover preparations", [], []⟩,
     ⟨handoverRequest, inHandover ["Direct Forwarding Path Availability"], "assigns the information for direct data forwarding from the appropriate address space", [.supported, .intraSystem, .addressSpaceApplies], ["direct path available"]⟩,
-    ⟨handoverRequest, ["No PDU Session Indication"], "ignores the PDU Session Resource Setup List and takes no action to set up PDU sessions", [.supported], []⟩, ⟨handoverRequest, [handover.list, "S-NSSAI"], "acts as defined in TS 38.401", [.forWabMt], []⟩,
+    ⟨handoverRequest, ["No PDU Session Indication"], "ignores the PDU Session Resource Setup List and takes no action to set up PDU sessions", [.supported, .given (.beside "Mobile IAB Authorized")], []⟩, ⟨handoverRequest, [handover.list, "S-NSSAI"], "acts as defined in TS 38.401", [.forWabMt], []⟩,
     ⟨downlinkStatus, [], "ignores the message", [.fullConfiguration], []⟩, ⟨downlinkStatus, [], "ignores the message", [.noPreparedHandover], []⟩, ⟨downlinkEarlyStatus, [], "ignores the message", [.noPreparedHandover], []⟩,
   -- the path switch
     ⟨pathSwitchAcknowledge, [pathSwitch.okList], "ignores the PDU Session Resource Switched List", [.supported, .noSessionIdentity], []⟩] ++

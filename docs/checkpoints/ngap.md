@@ -130,3 +130,11 @@ Three things to know about these readings:
 - The ASN.1 agrees with the tables of 9.2 in order, presence and criticality.
 - The port 38412 and the payload identifiers 60 and 66 are not in the 3GPP text. They are checked against the IANA registries.
 - No capture has yet the event that these rules on octets read: they are proved, not confirmed by traffic.
+
+# Repair after the reading
+
+2026-12-30, one author for the 6 refusals and the 43 demands: **$14.42**, 14 new rules, 10 older rules corrected, directly or through a table they read. Launched on Opus 5.6, it ran on Opus 5.5 from its first answer.
+
+- **The readers were right on every refusal.** Two of them concern the sources of E1AP rules: TS 37.483 9.1 is the clause that takes the meaning of the presence from NGAP.
+- **19 of the 43 missing demands were turned down**, each with its reason: the line that introduces a message only describes, a note on what this version supports bounds nothing without "shall", or an older rule states the demand already.
+- Three corrected rules cite more than 20 clauses each, so 140 clauses of 38.413 wait for a reading, the nine of the ASN.1 among them.

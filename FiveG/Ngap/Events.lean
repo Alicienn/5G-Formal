@@ -887,6 +887,8 @@ def purposes : List (String × List String) := [
   ("identification of the traffic to cease rejecting", ["GUAMI List"]),
   ("PLMN of the Xn TNL configuration information to be sent", ["Requested TNL Information"]),
   ("broadcast together with the warning message", ["Warning Area Coordinates"]),
+  -- 9.3.1.35, 9.3.1.41: what the NG-RAN node gives the UE of a warning, as it received it
+  ("warning broadcast to the UE", ["Message Identifier", "Data Coding Scheme"]),
   ("tracking of the presence of the UE in the area of interest, as specified in TS 23.502", ["Area of Interest List"]),
   ("report of the flight information of the Aerial UE, as specified in TS 23.502", ["Aerial UE Flight Information Reporting Control List"]),
   ("value of the IMS Voice Support Indicator", ["UE Radio Capability"]),

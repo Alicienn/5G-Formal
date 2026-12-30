@@ -14,14 +14,14 @@ theorem enumeratedValues_or_includesOnlyIndicatedIes : Apart enumeratedValues in
 theorem deliversInSequence_or_notifiesBrokenConnection : Apart deliversInSequence notifiesBrokenConnection :=
   ⟨fun x h k => absurd ((show x.service = "delivers in sequence" from h).symm.trans (show x.service = "notifies a break" from k)) (by decide)⟩
 
-abbrev failedHandover (c : List (String × IeCriticality)) : Message := { name := "HANDOVER FAILURE", ies := [num "AMF UE NGAP ID" 70, word "Cause" "Unspecified"], criticality := c }
+abbrev failedDistribution (c : List (String × IeCriticality)) : Message := { name := "DISTRIBUTION SETUP FAILURE", ies := [num "MBS Session ID" 1, word "Cause" "Unspecified"], criticality := c }
 
 def containersHoldTheirContent_with_includesOnlyIndicatedIes : Agree containersHoldTheirContent includesOnlyIndicatedIes :=
   ⟨{ name := "DISTRIBUTION SETUP FAILURE", ies := [num "MBS Session ID" 1, group "MBS Distribution Setup Unsuccessful Transfer" [group "MBS Distribution Setup Unsuccessful Transfer" []]] }, by decide +kernel⟩
 def criticalityAsAssigned_with_includesOnlyIndicatedIes : Agree criticalityAsAssigned includesOnlyIndicatedIes :=
-  ⟨failedHandover [("Message Type", .reject)], ⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
-def includesOnlyIndicatedIes_with_noCriticalityWhereNone : Agree includesOnlyIndicatedIes noCriticalityWhereNone := ⟨failedHandover [("Message Type", .reject)], by decide +kernel⟩
-def includesOnlyIndicatedIes_with_sameCriticalityForRepetitions : Agree includesOnlyIndicatedIes sameCriticalityForRepetitions := ⟨failedHandover [("Cause", .ignore), ("Cause", .ignore)], by decide +kernel⟩
+  ⟨failedDistribution [("Message Type", .reject)], ⟨by decide +kernel, by decide +kernel⟩, by decide +kernel, by decide +kernel⟩
+def includesOnlyIndicatedIes_with_noCriticalityWhereNone : Agree includesOnlyIndicatedIes noCriticalityWhereNone := ⟨failedDistribution [("Message Type", .reject)], by decide +kernel⟩
+def includesOnlyIndicatedIes_with_sameCriticalityForRepetitions : Agree includesOnlyIndicatedIes sameCriticalityForRepetitions := ⟨failedDistribution [("Cause", .ignore), ("Cause", .ignore)], by decide +kernel⟩
 def enumeratedValues_with_sameCriticalityForRepetitions : Agree enumeratedValues sameCriticalityForRepetitions :=
   ⟨{ simpleInitial with criticality := [("Message Type", .ignore), ("Message Type", .ignore)] }, by decide +kernel⟩
 
