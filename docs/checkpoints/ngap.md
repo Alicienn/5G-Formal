@@ -121,3 +121,12 @@ Three things to know about these readings:
 - **One was thrown away** ($2.40, in addition): the reader had opened the answers of earlier readers on the same rules. A new reader did the work again and found five remarks more. Of the 202 readers so far no other had looked at verdicts on its rules, and none at the keys. The tool now puts taken answers out of reach.
 - **Under clause 9 the planted error is easy to find.** A general rule stands under each of the clauses that it cites, so its copies can be compared, and the one that differs is the planted one. Most readers did this by script. What the reading is worth there rests on the comparison of each distinct rule, and of the tables, with the text, which they also did.
 - Several readers first looked for the form of the answers in other files, because the example showed letters where the items have numbers. The example is corrected.
+
+# The last clauses
+
+2026-12-30, one author of Opus 5.6: the clauses of 38.410, 38.411, 38.412 and 29.413 that were left and the code of 38.413 9.4 and 9.5. **$12.05**, 59 rules, 12 remarks on the text.
+
+- The tables of the ASN.1 are made by a program and read by a small reader of aligned PER, written in Lean. The author tried it on 2,880 random messages, first checked against tshark: all pass, and a changed octet is refused.
+- The ASN.1 agrees with the tables of 9.2 in order, presence and criticality.
+- The port 38412 and the payload identifiers 60 and 66 are not in the 3GPP text. They are checked against the IANA registries.
+- No capture has yet the event that these rules on octets read: they are proved, not confirmed by traffic.

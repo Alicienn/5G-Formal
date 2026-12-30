@@ -55,6 +55,7 @@ A course of events is a `List Event`. An event is either a message that passes f
 ## Order
 
 * First `nodeIs` and `nodeSupports`, then what exists already: `connection`, `hasSession`.
+* `nodeAccess` is said after the `nodeIs` of the same node, and before its first message. `onTheWire` is written just before the `sends` of the same message, with nothing between the two; `carriedOn` before both.
 * What a node does because of a message is written after the message. What a message reports, such as `accepts` or `fits`, is written before that message, and after the request that it answers.
 * What a node does with an IE (`uses`, `holds`) is about the last message received that has this IE for this PDU session and this QoS flow. If it depends on the success of the request, write it after the response.
 * What the content of a message means (`means`, `amount`, `servesCells`, `visited`) is said before the message is sent, by the node that sends it; `understands` is said after it is received, by the node that receives it.
@@ -94,6 +95,11 @@ A course of events is a `List Event`. An event is either a message that passes f
   An OVERLOAD START replaces the one before, and holds until an OVERLOAD STOP or an NG SETUP RESPONSE. `broadcasts` again, for the same area: the last one holds; a warning request does not change it by itself. `removesTnl`, `updatesTnl`, `establishesTnl` again, for the same endpoints: the last one holds.
   A LOCATION REPORTING CONTROL replaces the one before. PAGING, MULTICAST GROUP PAGING, the transport of NRPPa and RIM, configuration transfers, indications of a status, of a failure or of a restart, trace messages and reports change nothing.
 * TRACE START and UE RADIO CAPABILITY CHECK REQUEST: like any message with both identifiers, they give a connection to a UE without one.
+
+* Non-3GPP access (29.413). `nodeAccess` again, with the same kind: the last one holds; a node can have several kinds. `ignoresIe` and `takesOver` are about the last message that the node received; with a new message, they are to be said again.
+* The transport of NG-C and NG-U (38.410 to 38.412), for the number that stands for the interface. `carriedOn` is about the next message only. `startsAssociation`, `restrictsAssociation`, `bindsAssociation` again, for the same association: the last one holds. An additional association stays one until a message was carried on it.
+  `reservesStreams` again: the streams that it gives replace all those of before. `usesStreams` again, for the same UE: the node now uses these instead. `freesStream` allows one such change, whatever its reason: it no longer counts after the next `usesStreams`.
+* `onTheWire` changes nothing by itself: what a message does to the state comes from the `sends` beside it. `constructsList` and `providesFeature` change nothing either.
 
 ## Extending
 
@@ -522,6 +528,77 @@ def mayAnswer (answer : String) (b : Bool := true) : Act := { what := "has what 
 def reacts (reaction : String) (b : Bool := true) : Act := { what := "reacts", detail := reaction, yes := b }
 /-- The last message received has an erroneous AP ID: `unknown`, a local AP ID that the node does not know; `inconsistent`, a remote AP ID that is not the one stored for the connection. `stage`: the message is the `"first returned"` one for the UE-associated logical connection, the `"last"` one, or `"other"`. -/
 def apIdError (stage : String) (unknown inconsistent : Bool) : Act := { what := "erroneous AP ID", detail := stage, numbers := [unknown.toNat, inconsistent.toNat] }
+
+/-! ### Non-3GPP access (29.413)
+
+The node of the access is an `"NG-RAN node"`, and `nodeAccess` says which one. -/
+
+/-- The node ignores the IE at the end of this path, in the last message that it received, or does not ignore it. The path goes from the top of the message, through lists and transfers, to the IE: `["PDU Session Resource Setup Request List", …, "Notification Control"]` may leave out what is between, as long as the last names are those of `ignoredIes` in `NonThreeGpp.lean`. -/
+def ignoresIe (path : List String) (b : Bool := true) : Act := { what := "ignores the IE", yes := b, detail := String.intercalate "/" path, ies := path.map (group · []) }
+/-- N3IWF, after a UE CONTEXT MODIFICATION REQUEST that is the first message from a new AMF for this UE: it does this, or does not. `part`: `"identifies the old AMF and the UE"`, `"releases the connection to the old AMF"` or `"creates a connection to the new AMF"`. `by_`: for the first, the name of the IE that it used. -/
+def takesOver (part : String) (by_ : String := "") (b : Bool := true) : Act := { what := "takes over from another AMF", yes := b, detail := part, ies := if by_ == "" then [] else [group by_ []] }
+/-- The node reads what 38.413 clause 8 says of the Uu reference point as said of this one, such as `"Y2"`. -/
+def readsUuAs (reference : String) : Act := { what := "reads Uu as", detail := reference }
+/-- The node behaves, in this procedure, as 38.413 clause 8 with the changes of 29.413 5.3 says of an NG-RAN node, or does not. -/
+def actsAsRanNode (procedure : String) (b : Bool := true) : Act := { what := "acts as an NG-RAN node", yes := b, detail := procedure }
+/-- The key that the node, or the AMF, takes the Security Key IE of the last or of the next message to hold, by its name in TS 33.501: `"KN3IWF"`. -/
+def securityKeyIs (key : String) : Act := { what := "the security key is", detail := key }
+
+/-! ### The interface and what carries it (38.410, 38.411, 38.412)
+
+About the number that stands for the NG-C interface, but for `usesStreams` and `freesStream`, which are about a UE. An SCTP association is a number of your choice, one for each association of the course, whatever its interface; a stream too, one for each pair of stream identifiers (one in each direction). -/
+
+/-- The node is connected to the 5GC through this interface: `"NG"`. -/
+def connectedThrough (interface : String) : Act := { what := "is connected to the 5GC through", detail := interface }
+/-- The node has so many of these towards the 5GC: `"NG access points"`, for the NG-RAN; `"NG-C interfaces"`, `"NG-U interfaces"`, for one NG-RAN node. -/
+def hasInterfaces (kind : String) (n : Nat) : Act := { what := "has interfaces", detail := kind, numbers := [n] }
+/-- This access point of the node fulfils by itself the requirements of this specification of the 38.41x series, or does not. -/
+def pointFulfils (point : Nat) (ts : String) (b : Bool := true) : Act := { what := "an access point fulfils", yes := b, detail := ts ++ " at " ++ toString point, numbers := [point] }
+/-- For the UE, one of the interfaces of this kind, `"NG-C"` or `"NG-U"`, is selected by this function or this part of the system: `"NAS Node Selection function"`, `"5GC"`. `signalledBy`: who then tells the NG-RAN node, if anyone does. -/
+def interfaceSelected (kind by_ : String) (signalledBy : String := "") : Act := { what := "an interface is selected", detail := kind, ies := [word "selected by" by_, word "signalled by" signalledBy] }
+/-- The node supports this for the transport of NG, or does not; one of `transportOptions` in `Transport.lean`. -/
+def supportsTransport (option : String) (b : Bool := true) : Act := { what := "supports for the transport", yes := b, detail := option }
+/-- On this layer, `"layer 1"` or `"data link layer"`, the node prevents the use of this suitable technique or protocol, or does not. -/
+def preventsTechnique (layer technique : String) (b : Bool := true) : Act := { what := "prevents a technique", yes := b, detail := layer, ies := [word "Technique" technique] }
+/-- This function towards the management plane is foreseen, or not: `"performance monitoring"`, `"alarm status reporting"`, `"synchronisation source management"`. -/
+def foresees (function : String) (b : Bool := true) : Act := { what := "foresees for the management plane", yes := b, detail := function }
+/-- The IP packets with the next message go to one IP address, or to several at once. -/
+def ipTransmission (pointToPoint : Bool := true) : Act := { what := "sends IP packets", detail := "to one address", yes := pointToPoint }
+/-- The node sends the INIT that sets up this SCTP association with the peer, to this destination port. `requested`: the AMF had asked for this further association. `additional`: the interface is already set up and the association serves an endpoint that the NG-RAN node adds. -/
+def startsAssociation (peer : String) (association port : Nat) (requested additional : Bool := false) : Act := { what := "sets up an SCTP association", detail := toString association, ies := [word "peer" peer], numbers := [association, port, requested.toNat, additional.toNat] }
+/-- The endpoint sends an INIT for this SCTP association, which is established. -/
+def sendsInitAgain (association : Nat) : Act := { what := "sends an INIT for an established association", detail := toString association }
+/-- The other endpoint handles this INIT as subclause 5.2 of IETF RFC 4960 defines, or in another way. -/
+def handlesInit (association : Nat) (b : Bool := true) : Act := { what := "handles the INIT", yes := b, detail := toString association }
+/-- AMF, or AIOTF: it asks the NG-RAN node to add, or to remove, SCTP associations. -/
+def asksAssociations (add : Bool) : Act := { what := "asks for a change of the SCTP associations", detail := if add then "add" else "remove" }
+/-- AMF: it asks the NG-RAN node to use this SCTP association for these types of NG-C signalling only, such as `"UE-associated"`. No type: no restriction. -/
+def restrictsAssociation (association : Nat) (types : List String) : Act := { what := "restricts an SCTP association", detail := toString association, ies := types.map (word "Type"), numbers := [association] }
+/-- The node selects the SCTP association for its signalling as TS 23.501 and TS 23.502 specify, or in another way. -/
+def selectsAssociation (b : Bool := true) : Act := { what := "selects an SCTP association", yes := b }
+/-- The next message goes on this SCTP association and this pair of streams, with a Payload Protocol Identifier whose four octets, as sent, are these. `protocol`: what SCTP carries, `"NGAP"`, or `"DTLS"` when NGAP is protected by DTLS over SCTP. -/
+def carriedOn (association stream : Nat) (ppid : List UInt8 := [0, 0, 0, 60]) (protocol : String := "NGAP") : Act := { what := "is carried on", detail := protocol, numbers := [association, stream], ies := [raw "ppid" ppid] }
+/-- Between the two nodes, these pairs of streams, each with its SCTP association, are reserved: for procedures with non UE-associated signalling, and for those with UE-associated signalling. -/
+def reservesStreams (nonUe ue : List (Nat × Nat)) : Act := { what := "reserves streams", numbers := nonUe.length :: (nonUe ++ ue).flatMap fun (a, s) => [a, s] }
+/-- NG-RAN node: for the signalling of this UE, it uses these streams, each with its SCTP association. -/
+def usesStreams (streams : List (Nat × Nat)) : Act := { what := "uses streams for the UE", numbers := streams.flatMap fun (a, s) => [a, s] }
+/-- Why the streams of this UE may change from now on: `"association failed"`, `"association removed"`, or `"TNL binding updated"`. -/
+def freesStream (reason : String) : Act := { what := "frees the stream of the UE", detail := reason }
+/-- AMF: it associates this SCTP association with the interface instance of the NG-RAN node that has this Global RAN Node ID. -/
+def bindsAssociation (association : Nat) (node : Ie) : Act := { what := "associates a TNLA with an interface", detail := toString association, ies := [node] }
+/-- Two endpoints get redundancy from SCTP multi-homing: one or both have several IP addresses. -/
+def multiHomed (b : Bool := true) : Act := { what := "is redundant by multi-homing", yes := b }
+/-- The congestion control of SCTP makes the protocols above do this, or does not: `"reduce the signalling traffic at the source"`, `"prioritise certain messages"`. -/
+def congestionMakes (effect : String) (b : Bool := true) : Act := { what := "congestion control makes higher layers", yes := b, detail := effect }
+
+/-! ### The code of a message (38.413 9.4) -/
+
+/-- The node that sends the next message puts in this list, an IE container list, elements of these kinds. -/
+def constructsList (list : String) (kinds : List String) : Act := { what := "constructs a list", detail := list, ies := kinds.map (word "Kind") }
+/-- The node handles an error of this kind in the last message as this clause of 38.413 says: `"10.3.6"`. The error is one that `detects` can give, or `"several kinds of elements in a list"`. -/
+def handlesErrorBy (finding clause : String) : Act := { what := "handles an error by", detail := finding, ies := [word finding clause] }
+/-- Who runs or makes the node provides a feature, with private messages or without. `kind`: `"special feature of an operator or a vendor"`, `"research of a vendor"`, or `"basic functionality"`, what a full specification needs for equipment of several vendors to work together. `standardised`: 3GPP specifies the feature. -/
+def providesFeature (kind : String) (withPrivateMessages standardised : Bool) : Act := { what := "provides a feature", detail := kind, numbers := [withPrivateMessages.toNat, standardised.toNat] }
 
 end Act
 
@@ -1131,6 +1208,10 @@ def nodeIs (number : Nat) (node kind : String) : Event := say number number node
 def nodeSupports (number : Nat) (node ie : String) (b : Bool := true) : Event := say number number node 0 { what := "supports", detail := ie, yes := b }
 /-- This AMF belongs to the AMF set with this AMF Set ID. -/
 def nodeInAmfSet (number : Nat) (node : String) (set : Nat) : Event := say number number node 0 { what := "is in the AMF set", numbers := [set] }
+/-- This access network node is one of non-3GPP access (29.413), of this kind: `"N3IWF"`, for untrusted access, `"TNGF"`, for trusted access, `"TWIF"`, for trusted WLAN access, or `"W-AGF"`, for wireline access. For 38.413 it is an `"NG-RAN node"`: say this with `nodeIs`. -/
+def nodeAccess (number : Nat) (node kind : String) : Event := nodeSupports number node ("non-3GPP access of a " ++ kind)
+/-- The same message as it is on the wire: the octets of the NGAP PDU, in the encoding of 38.413 9.5, a packet of protocol `ngap`. The `sends` with the IEs of this message, if there is one, comes right after. -/
+def onTheWire (number time : Nat) (source target : String) (octets : List UInt8) : Event := .packet ⟨number, time, "ngap", source, target, octets, none⟩
 /-- Several acts of one node about one UE, numbered from `first`. The time is the number. -/
 def story (first : Nat) (node : String) (ue : Nat) (acts : List Act) : List Event := acts.zipIdx.map fun (a, i) => say (first + i) (first + i) node ue a
 
