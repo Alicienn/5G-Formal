@@ -154552,14 +154552,19 @@
    [
     "29.244",
     "6.2.5.3"
+   ],
+   [
+    "23.501",
+    "5.8.2.8.4"
    ]
   ],
   "strength": "must",
   "actors": [
-   "UP function"
+   "UP function",
+   "UPF"
   ],
   "on": "FiveG.Pfcp.DetectionLost",
-  "digest": "9c131a6dd4a0d5a9f8d2",
+  "digest": "65c94405fa9887054344",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -192320,6 +192325,2143 @@
   ],
   "on": "FiveG.Sdap.SentDataPdu",
   "digest": "182fd07c7273be1fe20f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.addressMayComeFromSeveralPlaces": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.choosesAllocationByIndex (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesFromAnchorPool (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.takesAddressFromUpf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.takesAddressFromDn (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesAPoolId (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "1770927d1086d7f4f896",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.addressesFollowTheType": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.managesAddressesByTheType (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesAnIpv4Address (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesAnIpv6Prefix (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.handlesAddressMessages (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "403f6041e6080370cfeb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.addressesStayInTheType": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesAnIpv6Prefix (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesAnIpv4Address (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "fbe035da8da1011d3910",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.allocationFromElsewhereNeedsNoStatic": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesFromAnchorPool (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.takesAddressFromUpf (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "4d8274dad5e782bbc0b5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.associationOptions": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.3.1"
+   ],
+   [
+    "23.502",
+    "4.4.3.2"
+   ],
+   [
+    "23.502",
+    "4.4.3.3"
+   ],
+   [
+    "23.502",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.exchangesFeatures (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.supportsUpfInitiatedSetup (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.initiatesSetupFromUpf (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.omitsTimeDomain (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.asksN6DelayInSetup (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.givesN6DelayInUpdate (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.initiatesUpdate (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.initiatesRelease (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsN6DelayByNodeReport (List.nil.{0} FiveG.UserPlane.N4Deed))))))))))",
+  "digest": "13e1cf90de42c0cc6977",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.associationProceduresAreUsed": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.3.1"
+   ],
+   [
+    "23.502",
+    "4.4.3.2"
+   ],
+   [
+    "23.502",
+    "4.4.3.3"
+   ],
+   [
+    "23.502",
+    "4.4.3.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.answersSetup (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsDriftForAllDomains (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.modifiesByUpdate (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.terminatesByRelease (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsByNodeReport (List.nil.{0} FiveG.UserPlane.N4Deed))))))",
+  "digest": "3d7dce0dd873fef92b37",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.associationShouldNeedFteids": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.3.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.associatesWithoutFteidAllocation (List.nil.{0} FiveG.UserPlane.N4Deed))",
+  "digest": "62230186762bf911364b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.autoconfigurationIsSupported": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "5GC",
+   "UE",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesPrefixByAutoconfiguration (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "bfbf1f2ee2349fd0fb39",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.broadcastDoesNotLoop": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.3.2"
+   ],
+   [
+    "23.501",
+    "5.8.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.returnsBroadcastToSource (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.processesACopy (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "75f69d40f7a6302bb19f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.broadcastIsReplicated": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.3.2"
+   ],
+   [
+    "23.501",
+    "5.8.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.spreadsBroadcastToLocalMembers (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.spreadsBroadcastFromUe (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.tagsBroadcastWithIngress (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.processesACopy (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "2f5955675499b74b1170",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.broadcastRulesAreGiven": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesBroadcastRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesMemberBroadcastRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN19BroadcastIngressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN19BroadcastEgressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN6BroadcastIngressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN6BroadcastEgressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.installsMulticastRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.installsIgmpDetection (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.adjustsMulticastPdrs (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))))))",
+  "digest": "f9adfed8b3a69a348a94",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.chargingIsPausedAndResumed": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "H-SMF",
+   "V-SMF",
+   "UPF",
+   "V-UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.pausesCharging (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.stopsChargingCollection (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.stopsChargingOnStartPause (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.resumesCharging (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.triggersDataNotification (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.unpausesCharging (List.nil.{0} FiveG.UserPlane.N4Deed)))))))",
+  "digest": "8d52b7fb70104e4211bf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.consumerElseGoesThroughSmf": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF consumer",
+   "AF",
+   "NEF",
+   "NWDAF",
+   "DCCF",
+   "MFAF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.subscribesThroughSmf (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "e6c28900de79dd20d2c5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.consumerShouldSubscribeDirectly": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.17"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "NF consumer",
+   "AF",
+   "NEF",
+   "NWDAF",
+   "DCCF",
+   "MFAF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.subscribesDirectly (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "5dc9bf2b82cff4ca4ed8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.delegationIsAggregatedAndExcluded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.keepsSpaceAggregatable (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.excludesTheSessionPrefix (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksPrefixExclusion (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.followsRfc6603 (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "8cc2e70fc098ee45a950",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.dhcpv6MayBeSupported": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "5GC",
+   "UE",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.configuresByStatelessDhcpv6 (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.delegatesByDhcpv6 (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "84cd6b14a2da28696853",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.dnsInformationOnlyIfConfigured": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesDnsServerInformation (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "ebf87101a214e73b649b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.establishmentShouldNameTheSlice": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.1.2"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.givesDnnAndSnssai (List.nil.{0} FiveG.UserPlane.N4Deed))",
+  "digest": "dd67b6406aa48a534c93",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.expiredPacketsStay": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.19.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsBufferedToUpf (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "b4b75fc610106b11c6a9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.exposureOptions": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.17"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UPF",
+   "AF",
+   "NEF",
+   "TSCTSF",
+   "SMF",
+   "NWDAF",
+   "DCCF",
+   "MFAF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.exposesEvents (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.registersExposure (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesReportingSuggestion (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.exposesPrivateAddress (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesPrivateAddress (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesPublicAddress (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))))",
+  "digest": "d849eca7c7b371ad1f4b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.farAdviceIsFollowed": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "UPF",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.addsTimestamps (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.pairsEndMarkersWithNewTunnel (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "23df6a33f706e1228d99",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.farContentIsBounded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesForwardOnlyAttributes (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesForwardOrDuplicateAttributes (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesSecondImportanceList (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsImportanceListToIsmf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.enrichesDownlink (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "703fe40efbcaaa5b104f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.farIsApplied": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.proxiesAddressResolution (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.appliesPolicyBeforeHeader (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesBufferingActionRule (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesHeaderValue (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "1f6aa0dcd2794c12e86b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.framesDoNotGoBack": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.repeatsOnTheIncomingPort (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.crossesVlans (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "59aca8210b4050d203c2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.groupForwardingMayBeMixed": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.0"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "operator"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.mixesForwardingMethods (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.connectsAcrossSmfSets (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.setsEthernetInfoOnInternalPdr (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "de38639dd72722623e5e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.groupFramesShouldBeFlooded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.5.3"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.floodsToSessionsOfInstance (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.floodsToN6AndOtherSessions (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.floodsUnknownDestination (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "447e7545bf51759bda2a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.groupsAreKeptApart": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.0"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.marksInternalRulesWithGroup (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "caacc6b4e45189ffa8e1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.headerEventsNeedReporting": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.notifiesHeaderEvents (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "0ff259f9769b01884990",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.headersAndMarkingsAreKept": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.3"
+   ],
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesPrefixLength (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.storesExtensionHeaders (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.addsStoredExtensionHeaders (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.storesIncomingMarking (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "a8d3a1597c2b14fc7154",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.inactivityStopsTimeMeasurement": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.stopsTimeMeasurement (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "588f2693e2ab0500181d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.intermediateUpfMayChange": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.10"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.releasesTheN3Upf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.keepsTheIntermediateUpf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.removesInterUpfTunnel (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reallocatesInterUpfTunnel (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "fca49f1da9aca953f137",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ipIndexMayBeGiven": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UDM",
+   "PCF",
+   "H-PCF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesTheIpIndex (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "d4f02b1f0e74210e14ec",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ipupsForwardsOnlyValidPackets": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.14"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.forwardsN9Packet (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "d1e7d607a3ea03a9ca02",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.localPfdsAreNotRetrieved": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.8.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.retrievesPfds (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "ad207f8227d002bfa495",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.loopingFrameIsDropped": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.dropsTheFrame (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.followsTheResolutionRequest (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "1802c2f7e10f2292ec65",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.marContentIsBounded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesTransportMode (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesThresholds (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesRttAndLoss (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesIndicatorAndThresholds (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.pairsLowLayerWithRedundant (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "aaa8181f0f18d4d27c12",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.marThresholdsMayBeGiven": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.8"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesThresholds (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "057b7b6ca67ebb5a46f9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.marWeightsAddUp": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.8"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.weightsSumToHundred (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "f36a7bce902da6b53405",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.matchedPacketIsTreated": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.4.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF",
+   "UP function"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.treatsByThePdr (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "e55dd721b53155f3d898",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.networkMayGiveNullIpv4": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "network",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesTheNullIpv4 (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "1079e1381f88cc645289",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.noIdentifierForNewAnchor": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesAnInterfaceIdentifier (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "606568543a5f06c3f768",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pauseOptions": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "H-SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.limitsDownlinkRate (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.enablesPauseForVsmf (List.nil.{0} FiveG.UserPlane.N4Deed)))",
+  "digest": "c127d2b26e5d6dd8088d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pccRulesReachTheUpf": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.8.1"
+   ],
+   [
+    "23.501",
+    "5.8.2.8.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.decidesWhatToGive (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesApplicationId (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesSteeringPolicyIds (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesSdfFilters (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.activatesHandlingPolicies (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesFilterAndParameters (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesAppIdAndParameters (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.keepsPccToPdrMapping (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))))))",
+  "digest": "628027cd6d4cc6c49848",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pcfIndexOnlyWithoutAddress": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "PCF",
+   "H-PCF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesTheIpIndex (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "e6343e73b0edde6f273b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pcfIndexWins": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "H-SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.appliesThePcfIndex (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "b0b63d4d3e5110e9b30b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pdrContentIsBounded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesFarAndMar (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesExpeditedIndication (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.matchesByProtocolDescription (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.matchesFqdnOnCiphered (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "c5575c15beb7a0552e1c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pdrOptions": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksUpfForAddress (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesProtocolDescription (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "b92932e0acbca27682f2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pfdAnalyticsMayBeUsed": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.8.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "NEF",
+   "PFDF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.usesPfdAnalytics (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.changesPfdsByAnalytics (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "348adf9feaa6469139b0",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pfdsAreDistributed": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.8.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NEF",
+   "PFDF",
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesPfdsToSmf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesPfdsToUpf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesUpdatedPfds (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesNefOrPreconfiguredPfds (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.overwritesStoredPfds (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "3b2cc8cff50b1de132fd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pfdsFollowNewPccRules": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.givesPfdsForNewRule (List.nil.{0} FiveG.UserPlane.N4Deed))",
+  "digest": "5f29bbc0b9ef5537401b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.policingOptions": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.7"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "I-SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.weighsPduSetImportance (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksToCopyMarking (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesAveragingWindow (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.activatesL4sMarking (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "2c968664dbf1093e15d1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.policingOptionsAreBounded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.7"
+   ],
+   [
+    "23.501",
+    "5.8.5.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "I-SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.weighsPduSetImportance (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksToCopyMarking (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesAveragingWindow (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.activatesL4sMarking (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsL4sIndicator (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "edf38b7c9ccfd50cbe47",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.qerFieldsAreBounded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesEpcOnlyQerFields (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.insertsPpiUplink (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "a3fa7649d2859d554909",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.qosIsReportedAsSet": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsMeasurementFailure (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsEachPeriod (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsReachedThreshold (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsSubsequentReport (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsToTarget (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsToSmf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.forwardsDefaultFlowIndication (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.usesQosMonitoringReports (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.usesExposureNotify (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))))))",
+  "digest": "8b41b84da5fc7c71da87",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.qosReportsShouldWait": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.18"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsSubsequentReport (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "49c009246b5658b19689",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.qosReportsStayWithinBounds": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.18"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsMeasurementFailure (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsToSmf (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "bbce89b5bebc7d2af3c1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.redirectionIsArranged": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.8.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.decidesWhatToGive (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesRedirectDestination (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.forwardsTrafficToSmf (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "add3b8f09c2006ccdb6f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.redirectionMayBeAnywhere": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.8.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.enforcesRedirection (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "575a37d13337160ba4ff",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.remainingDataMayBeSent": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.17"
+   ],
+   [
+    "23.501",
+    "5.8.2.18"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsRemainingData (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "cc95234045c42ac30616",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.sessionEventsAreReported": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.11"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsSessionEvent (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "5bbfac8d2743ea5400f1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.sessionEventsAreReportedWhenAsked": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsTrafficStart (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsTrafficStop (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsFirstDownlinkOfFlow (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsTheDscp (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsInactivity (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.givesTscInformation (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsDiscardedDownlink (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsBufferedDownlink (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsN6Parameters (List.nil.{0} FiveG.UserPlane.N4Deed))))))))))",
+  "digest": "aa3c5e754b3adae385c7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.sessionEventsNeedARequest": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsTrafficStart (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsTrafficStop (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsDiscardedDownlink (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsBufferedDownlink (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsN6Parameters (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.reportsInactivity (List.nil.{0} FiveG.UserPlane.N4Deed)))))))",
+  "digest": "7690c76312cd0a5ca6fc",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.sessionsAreTunnelled": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.10"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "5GC",
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.tunnelsPerSession (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "cd9f8fd55e6624983a0c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.shorterPrefixMayBeDelegated": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.4"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.assignsAShorterPrefix (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.takesDelegationSpace (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksRapidCommit (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "a0b3e313f9ac75fb723a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfAdvertisesThePrefix": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.putsThePrefixInAdvertisements (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesAnInterfaceIdentifier (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.recordsSupiAndPrefix (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.answersNeighborSolicitation (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "99e7713a61567b175150",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfAllocatesOnlyIfConfigured": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesItselfInstead (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "1aebfa226e8041166c57",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfAsksForTunnelInfo": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.3.1"
+   ],
+   [
+    "23.501",
+    "5.8.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksTunnelAllocation (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksTunnelRelease (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "f631b22aa14d0b26a398",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfAsksOnlyUsage": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.6.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksUpfBeyondUsage (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "a736dbc5911444036f01",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfBuffersItself": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.19.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksDownlinkToSmf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsBufferedToUpf (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "c0cf6d447c1b39666420",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfBuildsEndMarkersAfterSwitch": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.9.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF",
+   "PSA UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.switchesN3Path (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.switchesN9Path (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.replacesTunnelAfterLastPdu (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "b12c458655568f1c1a6b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfFollowsTheAllocator": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksTheUpfOverN4 (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsAddressRequestsToDn (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "e81a4258c0933c5dd1f8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfGivesFlowPolicing": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesTransportMarking (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesSessionAmbr (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesGfbrAndMfbr (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsL4sIndicator (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.marksByImportanceList (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "4049e6449b52ef158fcf",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfHandlesUsageReporting": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.6.1"
+   ],
+   [
+    "23.501",
+    "5.8.2.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsChfAndPcf (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesUrrs (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksMonitoringReports (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.makesUrrPerMonitoringKey (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksChargingReports (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.makesUrrPerChargingKey (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesReportingTriggers (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.basesThresholds (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksReportWithDefaultThreshold (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))))))",
+  "digest": "24dcd81fd40b3379ccd9",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfMayAskMacForwarding": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.5.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksMacForwarding (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksMacReports (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.setsEthernetSessionInformation (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesMacForwardingRules (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "ff18024f2dcd44e740c7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfMayListRefusedTypes": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.listsRefusedTypes (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "69b7f5d68fdd401b7ff5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfMayMonitorQos": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.18"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.configuresQosMonitoring (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "59c6d0a542e67de32d1b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfMayPickUpfByAllocation": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.selectsUpfByAllocation (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesItselfInstead (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "cc3e4df8acdcbf9e5f0d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfMaySteerByDetection": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.steersByDetection (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "0c4a6e2e3b72ff7d42e1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfMayTuneBuffering": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.19.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksDataSize (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.stopsBuffering (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.controlsUplinkBuffering (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "5dca5deb9190d954b5ab",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfServesDhcpAndInformsPcf": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.tellsThePcfTheIpv4 (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.tellsThePcfTheIpv4Release (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.servesDhcpToTheUe (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.actsAsDhcpClient (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "5b6f94b35fa2a12ce480",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfShapesHeaderHandling": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.22"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.fillsHeaderValue (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.addsItselfAsEndpoint (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "6666c0950df317d84d0b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.smfStartsBuffering": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.19.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksToBuffer (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksArrivalReport (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.checksFirstForTheFlow (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.appliesDownlinkNotification (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "2209f713fb2647127263",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.srrOptions": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.11"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesTargetInSrr (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesDlPeriodicity (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "4723cbf3266ce4c9c621",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.staticAddressesMayBeUsed": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "5GC",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesStaticAddress (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.provisionsStaticThroughNef (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.releasesForReestablishment (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "abd269389d0d81b0add7",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.traceAndAccessOptions": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.activatesTrace (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.deactivatesTrace (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.addsAccessTunnel (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksAccessAvailability (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.exchangesContainers (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "b1949e340c1577aa142b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.traceIsBounded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.activatesTrace (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.startsSecondTrace (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "d0d0e0333b04e08d7c9a",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.triggersAreSupported": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsBothTriggerLevels (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "bd3519950a7c0b8e1c6d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueAvoidsItsIdentities": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.baseIdentifierOnUeIds (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "09c17dca5ca91f8aa583",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueAvoidsRefusedTypes": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsARefusedType (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "e5bf946c8778e87a6788",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueMayAskTheOtherVersion": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsTheOtherVersion (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "68ed469225eaa5ebff10",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueMayChooseIpv4Way": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksIpv4InEstablishment (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.asksIpv4ByDhcpv4 (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "a7d57baa02e6b6402834",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueMaySolicitAndProbe": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.3"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.solicitsAdvertisement (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.changesTheIdentifier (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.checksReachability (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "7bdd3eae59a67e1b937f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueRequestsTheType": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsTheRuleType (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsTheMatchAllType (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsIpv4v6 (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsIpv4 (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.requestsIpv6 (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))",
+  "digest": "0e08f4e6035cdd0635bd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueShouldTakeGivenIpv4": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.acceptsTheGivenIpv4 (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "8156e1466687aafc6216",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ueUsesTheGivenIdentifier": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UE"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.usesTheGivenIdentifier (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "908621a0f8a3d50854c5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.ulClKeepsOneAddress": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesAnotherAddress (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "c8cdb6192299ef54b5a5",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.unicastRulesAreGiven": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesMemberUplinkRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesMemberDownlinkRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN19IngressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN19EgressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN6IngressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesN6EgressRules (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.updatesGroupRulesForMovedUe (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsUnknownToN6 (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.dropsUnknown (List.nil.{0} FiveG.UserPlane.PlaneDeed))))))))))",
+  "digest": "ace3c5a19127aba52702",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.unknownDestinationsMayBeCaught": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.13.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesUnknownDestinationRules (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "2bebbc18aa11ecc2e15b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfBuildsEndMarkersOnRequest": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.9.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.switchesN3WithMarkers (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.switchesN9WithMarkers (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.sendsEndMarkersAfterLastPdu (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.relaysEndMarkers (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "2331820d019022f11056",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfEndsSubscriptionsAtRelease": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.17"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.notifiesTermination (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsBeforeWindowEnds (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "ec7ba03870ea1053e614",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfForwardingFunctions": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.5.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsTunnelHandling (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsSmfForwarding (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsDnRequestContainer (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsLocalSteering (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsVnGroupForwarding (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsEasdfForwarding (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))))",
+  "digest": "f92fb45da1deacce6c4d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfManagesTunnelSpace": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.3.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.managesTunnelSpace (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "99763b669ee02f7cdf1f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfMayGiveDnsAndNat": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesDnsServerInformation (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.translatesAddresses (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "a82311f452f0f57a27ed",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfMayNotifyHeaderEvents": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.22"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.notifiesHeaderEvents (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "3a3d6da0c67fe481fe7c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfReportsBufferingEvents": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.19.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsFirstArrival (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsFirstDiscard (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.flushesUplinkFirst (List.nil.{0} FiveG.UserPlane.PlaneDeed))))",
+  "digest": "4ce8c0407676bbfeb2a8",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfReportsOnlyWhenAsked": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.19.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsFirstArrival (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.reportsFirstDiscard (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "cb7e318cca80e5dda25c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.upfShouldAnswerResolution": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.1"
+   ]
+  ],
+  "strength": "should",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.answersResolutionItself (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "414284f54051c7167f7f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.urrsMayBeShared": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.6.2"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.linksSeveralUrrs (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesVolumeTimeOrEvent (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "ec3e9d567028ba90c00e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.usageIsCollectedAndReported": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.6.3"
+   ],
+   [
+    "23.502",
+    "4.4.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.collectsAndReportsUsage (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
+  "digest": "f52fa041c8711c22e31b",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.usageIsReportedAndCombined": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.6.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF",
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.supportsTrigger (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.keepsAggregationLevels (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.combinesForMonitoring (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.combinesForCharging (List.nil.{0} FiveG.UserPlane.PlaneDeed)))))",
+  "digest": "b75e50dcb1176b19740e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.usageReportFieldsExcluded": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.namesPdrInUsageReport (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.givesStartEndTimes (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "d3d29a32111fdc15d04f",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.usageReportNamesTheRightRule": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.7"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.namesPdrInUsageReport (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.namesUrrInUsageReport (List.nil.{0} FiveG.UserPlane.PlaneDeed)))",
+  "digest": "d2daa4c830d630a6339f",
   "proved": true,
   "unobservable": "",
   "watched": true,

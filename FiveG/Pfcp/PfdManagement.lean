@@ -221,9 +221,9 @@ def detectionsLost (s : PfcpStep) : List DetectionLost := match s.happens with
 
 /-- The UP function reports the stop of the application, or of its instance, to the CP function if it had reported the start. -/
 abbrev lostApplicationIsReported : Rule DetectionLost where
-  sources := [⟨"29.244", "6.2.5.3"⟩]
+  sources := [⟨"29.244", "6.2.5.3"⟩, ⟨"23.501", "5.8.2.8.4"⟩]
   strength := .must
-  actors := ["UP function"]
+  actors := ["UP function", "UPF"]
   applies x := x.startReported = true ∧ x.stops = true
   demands x := x.stopReported = true
   respected := ⟨true, true, true⟩

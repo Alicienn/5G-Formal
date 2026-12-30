@@ -1510,6 +1510,97 @@
   "why": "Step 4 b) of C.7 says 'in automatic network, then', while the parallel step b) of C.4.3 and the rest of 23.122 say 'automatic network selection mode'."
  },
  {
+  "id": "23.501/1",
+  "kind": "gap",
+  "clauses": [
+   "23.501 5.8.2.2.1"
+  ],
+  "problem": "When a specific URSP rule or UE local configuration matches but its IP type is not supported by the IP stack of the UE, the text does not say whether the UE falls through to the match all rule and then to the stack based choice: each 'Otherwise' may refer to the existence of a match or to the whole condition.",
+  "quotes": [
+   [
+    "23.501 5.8.2.2.1",
+    "Otherwise, if a URSP Rule with the \"match all\" Traffic descriptor exists"
+   ]
+  ],
+  "reading": "The rule asks for the match all type or the stack based type only when no specific rule or configuration matches; for a match whose type the stack does not support, it asks nothing.",
+  "rules": [
+   "FiveG.UserPlane.ueRequestsTheType"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.501/2",
+  "kind": "contradiction",
+  "clauses": [
+   "23.501 5.8.1",
+   "23.501 5.8.5.6"
+  ],
+  "problem": "5.8.1 says that the UPF should answer ARP or Neighbour Solicitation requests itself when the SMF asked it to proxy them, while the FAR attribute in 5.8.5.6 says that the UPF must then proxy them: a recommendation in one place, a duty in the other.",
+  "quotes": [
+   [
+    "23.501 5.8.1",
+    "the UPF should respond to the ARP or IPv6 Neighbour Solicitation Request, itself."
+   ],
+   [
+    "23.501 5.8.5.6",
+    "Indicates that the UPF shall perform ARP proxying"
+   ]
+  ],
+  "reading": "Both are kept: a should rule from 5.8.1 and a must rule from the FAR attribute of 5.8.5.6.",
+  "rules": [
+   "FiveG.UserPlane.upfShouldAnswerResolution",
+   "FiveG.UserPlane.farIsApplied"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.501/3",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.501 5.8.2.18"
+  ],
+  "problem": "For event triggered QoS monitoring the UPF must report when a result reaches the threshold, yet should not send subsequent reports during the Minimum waiting time; the text does not say whether a crossing inside the waiting time must be reported or may be held back.",
+  "quotes": [
+   [
+    "23.501 5.8.2.18",
+    "Subsequent reports should not be sent by the UPF during the Minimum waiting time."
+   ]
+  ],
+  "reading": "The duty covers the first crossing and the reports after the waiting time; inside the waiting time only the should not applies.",
+  "rules": [
+   "FiveG.UserPlane.qosIsReportedAsSet",
+   "FiveG.UserPlane.qosReportsShouldWait"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.501/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.501 5.8.5.6"
+  ],
+  "problem": "NOTE 2 and NOTE 3 of the FAR table say that some attributes are required for a FAR that forwards, or forwards or duplicates; this may mean that they must be present in such a FAR, or that they are used only with such an action.",
+  "quotes": [
+   [
+    "23.501 5.8.5.6",
+    "These attributes are required for FAR action set to forwarding."
+   ]
+  ],
+  "reading": "Read as: these attributes are given only with that action.",
+  "rules": [
+   "FiveG.UserPlane.farContentIsBounded"
+  ],
+  "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.501/1",
   "kind": "gap",
   "clauses": [

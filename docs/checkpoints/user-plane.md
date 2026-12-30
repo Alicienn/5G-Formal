@@ -190,3 +190,11 @@ Done on 2026-12-30 for **$8.84** against $12 to $20 expected: 113 calls, 50 minu
 **Check of the reported problems**, 2026-12-30: a new agent of Opus 5.5 took 29.244/117 to 152 for **$1.99**. 29 confirmed, 7 rejected (one of them a repeat), 8 more found and not checked by anyone else.
 
 **Repair of RLC, PDCP, SDAP and GTP-U**, 2026-12-30: one agent of Opus 5.5 took the 9 refusals and the 61 demands that the readings had left, for **$17.53**. 7 new rules, about 25 made wider or stricter, 4 removed because they came from notes that ask for nothing; for the others the text has only a plain condition, or the rule had been written since.
+
+# The stage 2 clauses: 23.501 5.8 and 23.502 4.4
+
+2026-12-30, one author for what is left of the package: 23.501 5.8 and 23.502 4.4 first, 23.527 after them. The first two are done for **$9.03**, 25,000 words: 112 new rules in `FiveG/UserPlane/`, 4 remarks on the text, 23.501/1 to 4, not checked yet. Launched on Opus 5.6, it ran on Opus 5.5 from its first answer.
+
+- 23 clauses only describe and get no rule; the author names them. They are not marked as such yet: this takes a reader each.
+- The rules come from duty words, "only" and explicit exclusions. A sentence in the present tense got a rule in two clauses only, where it lists what applies (5.8.2.13.1 and 5.8.2.13.3.2).
+- 5.8.1 says that the UPF should answer ARP itself, 5.8.5.6 that it shall: see 23.501/2. Both are kept.
