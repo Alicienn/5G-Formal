@@ -12902,6 +12902,207 @@
   "why": ""
  },
  {
+  "id": "29.510/23",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 6.3.4.1",
+   "29.510 6.3.7"
+  ],
+  "problem": "The overview of the AccessToken API makes the key retrieval operation mandatory for every NRF, while the feature table lists the same operation as an optional feature.",
+  "quotes": [
+   [
+    "29.510 6.3.4.1",
+    "custom operation shall be supported"
+   ],
+   [
+    "29.510 6.3.7",
+    "Support of the Retrieve Key service operation"
+   ]
+  ],
+  "reading": "tokenEndpointsAreSupported asks the NRF to support both endpoints, as 6.3.4.1 says; keyRetrievalMayBeOffered keeps the option of clause 5 and 6.3.7.",
+  "rules": [
+   "FiveG.Nrf.tokenEndpointsAreSupported",
+   "FiveG.Nrf.keyRetrievalMayBeOffered"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/24",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 6.1.3.7.3.1",
+   "29.510 6.1.7.3"
+  ],
+  "problem": "The table of application errors gives SHARED_DATA_NOT_CONFIGURED the status 400 and describes it for a profile registration only, while the GET of a set of shared data uses it with 404.",
+  "quotes": [
+   [
+    "29.510 6.1.7.3",
+    "SHARED_DATA_NOT_CONFIGURED"
+   ]
+  ],
+  "reading": "applicationErrorsHaveTheirStatus accepts the cause with the status of the table of the method where it is used, and with 400 elsewhere.",
+  "rules": [
+   "FiveG.Nrf.applicationErrorsHaveTheirStatus"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/25",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.510 6.3.4.2.2"
+  ],
+  "problem": "A requester that is not allowed to get a token is always answered 403 with the cause MISSING_PARAMETER and a missing parameter named, even when nothing is missing and the refusal comes from the policy; the case also overlaps the error unauthorized_client of a 400.",
+  "quotes": [
+   [
+    "29.510 6.3.4.2.2",
+    "to indicate the missing requester's information"
+   ]
+  ],
+  "reading": "unallowedRequesterGets403 asks 403 for a requester that the profile does not allow, and refusedTokenNamesWhatIsMissing asks the cause and at least one invalid parameter in every 403 of the NRF.",
+  "rules": [
+   "FiveG.Nrf.unallowedRequesterGets403",
+   "FiveG.Nrf.refusedTokenNamesWhatIsMissing"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/26",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.510 6.3.5.2.2"
+  ],
+  "problem": "requesterPlmnList stays optional with two elements or more and a meaning, yet it is deprecated and requesterPlmn must be used instead; whether a consumer may still send it is not clear.",
+  "quotes": [
+   [
+    "29.510 6.3.5.2.2",
+    "This attribute is deprecated"
+   ]
+  ],
+  "reading": "tokenParametersStayInTheirCase reads the sentence as a duty to send requesterPlmn and not the deprecated list; tokenParametersHaveTheirCardinality keeps the cardinality for a list that is received.",
+  "rules": [
+   "FiveG.Nrf.tokenParametersStayInTheirCase",
+   "FiveG.Nrf.tokenParametersHaveTheirCardinality"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/27",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.510 6.1.2.2.4",
+   "29.510 5.2.2.3.2"
+  ],
+  "problem": "Clause 6 forbids an ETag in any answer to a heart-beat, while clause 5 speaks of the entity tag of the profile that stays the same after a heart-beat that changes nothing, which suggests that it may be sent back; clause 6 also forbids If-Match on every heart-beat, clause 5 only on one that changes no attribute.",
+  "quotes": [
+   [
+    "29.510 6.1.2.2.4",
+    "shall not be included in HTTP responses for Heart-Beat operation"
+   ]
+  ],
+  "reading": "heartBeatAnswerHasNoEntityTag forbids the header; entityTagStaysTheSame only constrains a header that is there; heartBeatHasNoPrecondition follows the wider clause 6.",
+  "rules": [
+   "FiveG.Nrf.heartBeatAnswerHasNoEntityTag",
+   "FiveG.Nrf.entityTagStaysTheSame",
+   "FiveG.Nrf.heartBeatHasNoPrecondition"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/28",
+  "kind": "gap",
+  "clauses": [
+   "29.510 6.1.2.2.4",
+   "29.510 6.1.3.5.3.1"
+  ],
+  "problem": "An ETag is advised in every answer to a creation or update, subscriptions included, but the header tables of the subscription methods list no ETag, and the PATCH of a subscription lists no If-Match although 6.1.2.2.5 advises it for every PATCH.",
+  "quotes": [
+   [
+    "29.510 6.1.2.2.4",
+    "for resource creation and resource update"
+   ]
+  ],
+  "reading": "entityTagShouldBeGiven and entityTagIsSentBack follow 6.1.2.2.4 and 6.1.2.2.5 for subscriptions too.",
+  "rules": [
+   "FiveG.Nrf.entityTagShouldBeGiven",
+   "FiveG.Nrf.entityTagIsSentBack"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/29",
+  "kind": "reference",
+  "clauses": [
+   "29.510 6.1.5.2.2"
+  ],
+  "problem": "The notification clause refers to table 6.1.5.2-3 for the answers, a number that does not exist; the table is 6.1.5.2.2-3.",
+  "quotes": [
+   [
+    "29.510 6.1.5.2.2",
+    "response codes is specified in table 6.1.5.2-3"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/30",
+  "kind": "reference",
+  "clauses": [
+   "29.510 6.3.3.4"
+  ],
+  "problem": "The multipart clause places the binary key in the key retrieval request, though the certificate or chain is carried by its answer (6.3.5.2.8).",
+  "quotes": [
+   [
+    "29.510 6.3.3.4",
+    "Retrieve Key Request (POST)"
+   ]
+  ],
+  "reading": "multipartKeyIsWellFormed applies to the answer 200 to a key request.",
+  "rules": [
+   "FiveG.Nrf.multipartKeyIsWellFormed"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/31",
+  "kind": "wording",
+  "clauses": [
+   "29.510 6.1.2.2.5"
+  ],
+  "problem": "The clause asks for If-Match with 'an entity tags', singular and plural at once.",
+  "quotes": [
+   [
+    "29.510 6.1.2.2.5",
+    "containing an entity tags received in latest response"
+   ]
+  ],
+  "reading": "entityTagIsSentBack asks for the latest tag.",
+  "rules": [
+   "FiveG.Nrf.entityTagIsSentBack"
+  ],
+  "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.536/1",
   "kind": "gap",
   "clauses": [

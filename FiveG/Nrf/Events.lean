@@ -6,7 +6,8 @@ A course of events about the NRF is one of the service based interfaces: nodes a
 
 What is said between nodes in the facts `known thing value` has these things, beside those of `FiveG/Sbi/Events.lean`:
 * for requests: `"latest entity tag"`, given by the NRF for the resource; `"callback URI of another subscription"`; `"nrfDiscApiUri"`, received with the NF instance; `"NRF Set ID"`; `"target network"`, the network of the NF instances, as in `SbiNode`; `"authority of the next hop NRF"`; `"identity given by the holding NRF"`, of a subscription; `"greatest limit"`, `"greatest max-payload-size"` and `"greatest max-payload-size-ext"`, what the NRF can handle; `"number of an unsupported format feature"`, of the discovery service; `"service instance that becomes a canary"`;
-* for responses: `"attribute added or changed by the NRF"`; `"new heart-beat interval"`, in seconds, not yet told to the NF; `"entity tag of the profile"`, before the request; `"validity time assigned"`; `"URI of a matching instance"`; `"available shared data ID"`, `"unknown shared data ID"`; `"custom or vendor-specific attribute stored"`, of the instances found; `"ignored query parameter"`; `"scope granted"`, when it is known. -/
+* for responses: `"attribute added or changed by the NRF"`; `"new heart-beat interval"`, in seconds, not yet told to the NF; `"entity tag of the profile"`, before the request; `"validity time assigned"`; `"URI of a matching instance"`; `"available shared data ID"`, `"unknown shared data ID"`; `"custom or vendor-specific attribute stored"`, of the instances found; `"ignored query parameter"`; `"scope granted"`, when it is known; `"earlier entity tag of the list"`, given before for the list of NF instances; `"URI given before for the same page"`; `"URI of the producer endpoint"`, each URI to which an SCP that redirects to another SCP may send the client: the target URI of the request, or another one of the endpoint of the producer; `"missing parameter"`, that the NRF needs to authorize a token request; `"claim that the NRF provides"`, the name of each claim that the NRF supports giving in tokens; `"network of the consumer"`, `"network of the producer"`, written as in `SbiNode`, for a token;
+* for token requests: `"access token URI of the home NRF"`, received from the NSSF of the home PLMN; `"source NF instance"`, of the source NF or of the ML model consumer on whose behalf the token is asked; `"S-NSSAI of the target PLMN"`, each S-NSSAI of the target PLMN that corresponds to one of the requester, written as in the request; `"vendor of the ML model consumer"`, its vendor ID, when the MTLF knows it. Answers to bootstrapping: `"service of the NRF"`, each service that the NRF supports. -/
 namespace FiveG.Nrf
 open FiveG.NrRlc (Octets placeIn)
 open FiveG.Gtpu (Packs pack unpack packsIn join partsOf part Said)
@@ -70,7 +71,7 @@ deriving DecidableEq
 /-! ## Circumstances -/
 
 /-- A circumstance that a node knows when it sends a message or takes a decision. It is given with whether it holds; what is not given is not known.
-From: 29.510 5, 29.510 D -/
+From: 29.510 5, 29.510 6.1, 29.510 6.3, 29.510 6.4, 29.510 D -/
 inductive NrfCondition where
   /-- The NF instances concerned are, or are looked for, in another PLMN or SNPN than the one of the consumer. -/
   | targetInOtherNetwork
@@ -316,12 +317,58 @@ inductive NrfCondition where
   | scpSelects
   /-- The selection conditions concern the UE, whose identities the SCP does not have. -/
   | ueNeededForConditions
+  /-- The access to the API is authorized statically, by configuration, without tokens. -/
+  | staticAuthorization
+  /-- OAuth 2.0 authorization is used on the API that the node is about to use. -/
+  | oauthUsed
+  /-- The NRF supports registering itself into another NRF. -/
+  | registersInOtherNrf
+  /-- The NRF to which the service instance belongs supports the feature concerned. -/
+  | ownNrfSupportsFeature
+  /-- The access token is asked for producers of an NF type (true), or for one given NF instance or NF service instance (false). -/
+  | tokenForNfType
+  /-- The token is asked for an hSMF in home routed roaming, and the NSSF of the home PLMN gave the URI of the token service of the home NRF. -/
+  | homeRoutedHsmf
+  /-- The token is asked by a DCCF that collects data from producers on behalf of a source NF. -/
+  | dccfForSource
+  /-- The token is asked by an NWDAF with MTLF that requests ML models on behalf of another ML model consumer. -/
+  | mtlfForMlConsumer
+  /-- The token is asked by an NWDAF with MTLF or AnLF, or both, for services of MTLF or AnLF; at the producer, the producer is such an NWDAF. -/
+  | forMlServices
+  /-- The consumer is an NWDAF with MTLF that asks for a token for MTLF services and supports interoperability. -/
+  | mtlfInteroperable
+  /-- The token is asked by an NWDAF, an internal AF or a NEF on behalf of an external AF, acting as VFL server, for VFL services towards VFL clients. -/
+  | vflServer
+  /-- The token is asked by an NWDAF acting as VFL server for access to an external AF as VFL client, or by a NEF for an external AF that performs VFL services. -/
+  | vflTowardsExternalAf
+  /-- The request goes to a target core network by subscription-based routing. -/
+  | subscriptionBasedRouting
+  /-- The authorization parameters in the profile of the target NF, such as allowedNfTypes, allow the requester to have access to it. -/
+  | requesterAllowedByProfile
+  /-- The producer does not understand the claim of the token that the decision is about. -/
+  | claimNotUnderstood
+  /-- The NRF supports roaming and interconnection, where consumer and producer belong to different PLMNs or SNPNs. -/
+  | supportsRoaming
+  /-- The NRF supports pagination, it answered before the same query parameters, and the ETag of the collection of NF instances has not changed since. -/
+  | samePageAsked
+  /-- NF instances were added to the NRF, or removed from it, since the entity tag given before for the list. -/
+  | listChanged
+  /-- During successive requests for pages of the list of NF instances, the consumer receives an entity tag that differs from the one before. -/
+  | otherListTagReceived
+  /-- The consumer asks for the URIs of the NF instances page by page, a subset at a time. -/
+  | pagedRetrieval
+  /-- The redirection is permanent (true) or temporary (false). -/
+  | permanentRedirection
+  /-- The bootstrapping information received has no status of the NRF. -/
+  | bootstrapStatusAbsent
+  /-- The bootstrapping information received has no `nrfFeatures`. -/
+  | nrfFeaturesAbsent
 deriving DecidableEq
 
 /-! ## Decisions -/
 
 /-- What a node does, or does not. `about` stands for the text that comes with the choice, as each says.
-From: 29.510 5, 29.510 D -/
+From: 29.510 5, 29.510 6.1, 29.510 6.3, 29.510 6.4, 29.510 D -/
 inductive NrfChoice where
   /-- An intermediate NRF gives a request on to the next NRF, by forwarding it or by redirecting the NRF that sent it. `about`: the kind of request, "subscription", "discovery" or "token". -/
   | handsOver
@@ -487,6 +534,34 @@ inductive NrfChoice where
   | givesUeInformation
   /-- A consumer looks at `canaryRelease` in the profile of a producer. -/
   | looksAtCanaryFlag
+  /-- A node follows the clause, of 29.500, of IETF RFC 6749 or of 29.510 annex A, to which the API refers for this matter. `about`: the clause, as `commonClauses` writes it. -/
+  | appliesClause
+  /-- A node supports gzip coding. `about`: "requests", "responses", "notifications received", or "indication in Accept-Encoding" for an NRF that says it supports it. -/
+  | supportsGzip
+  /-- A node supports a content type of an NRF API. `about`: the name of the API, a space and the media type, such as "nnrf-nfm application/json". -/
+  | supportsContentType
+  /-- The NRF authorizes the access to its NFManagement API by OAuth 2.0 with the Client Credentials grant, as authorization server. -/
+  | authorizesWithOAuth
+  /-- A consumer obtains a token with the Access Token Request service of the authorization server before it uses the API. -/
+  | obtainsTokenFirst
+  /-- A node supports a feature of an NRF API. `about`: the name of the API, a space and the name of the feature, such as "nnrf-nfm Service-Map". -/
+  | supportsFeature
+  /-- A consumer concludes that the list of NF instances in the NRF has changed. -/
+  | concludesListChanged
+  /-- A consumer starts the paged retrieval of the list of NF instances again. -/
+  | restartsPaging
+  /-- A consumer sends the token request directly to the target PLMN, without passing through another PLMN such as the HPLMN. -/
+  | routesTokenRequestDirectly
+  /-- A producer ignores a claim of an access token that it received. `about`: the name of the claim. -/
+  | ignoresClaim
+  /-- An NRF supports giving a claim in the access tokens that it issues. `about`: the name of the claim. -/
+  | providesClaim
+  /-- The NRF supports an endpoint of its AccessToken service. `about`: "token" or "retrieve-key". -/
+  | supportsEndpoint
+  /-- A consumer considers that the NRF that answered a bootstrapping request is operative. -/
+  | considersOperative
+  /-- A consumer concludes that the NRF supports no feature. -/
+  | concludesNoFeature
 deriving DecidableEq
 
 /-! ## Acts -/
@@ -523,7 +598,8 @@ def NrfCondition.all : List NrfCondition := [
   .forASet, .someAuthorized, .noneAuthorized, .completeProfileAsked, .completeProfileAuthorized, .wantsToGoOn, .aboutToExpire, .sameQuery, .extendsQuery, .resultValid, .policyAllows, .extraCriteria, .completeProfilesCached,
   .requesterAuthorized, .sameRequestPending, .parameterSupported, .canaryPrecedence, .otherScenario, .rangeOfPartner, .oftenNotNeeded, .telescopicFqdnUsed, .targetApiRootUsed, .scpBeforeSepp, .infoForAllTypes, .scpsInSeveralNrfs,
   .forTheWholeNetwork, .routingInfoChanged, .transportProtection, .certificateMatches, .certificateChecked, .servicesOfOtherPlmnNeeded, .versionConfigured, .notKeptOperative, .sessionsRemain, .madeUndiscoverable, .matchesQuery,
-  .conditionsMatch, .canaryFlag, .canaryStatus, .consumerSupportsCanary, .exclusiveCanary, .matchingCanaryAvailable, .attributesDisagree, .scpSelects, .ueNeededForConditions]
+  .conditionsMatch, .canaryFlag, .canaryStatus, .consumerSupportsCanary, .exclusiveCanary, .matchingCanaryAvailable, .attributesDisagree, .scpSelects, .ueNeededForConditions,
+  .staticAuthorization, .oauthUsed, .registersInOtherNrf, .ownNrfSupportsFeature, .tokenForNfType, .homeRoutedHsmf, .dccfForSource, .mtlfForMlConsumer, .forMlServices, .mtlfInteroperable, .vflServer, .vflTowardsExternalAf, .subscriptionBasedRouting, .requesterAllowedByProfile, .claimNotUnderstood, .supportsRoaming, .samePageAsked, .listChanged, .otherListTagReceived, .pagedRetrieval, .permanentRedirection, .bootstrapStatusAbsent, .nrfFeaturesAbsent]
 instance : Packs NrfCondition := packsIn NrfCondition.all .succeeded
 def NrfChoice.all : List NrfChoice := [
   .handsOver, .asksAnotherNrf, .learnsNextHop, .keepsState, .putsRoutingInTheIdentity, .notifies, .forwardsToTheHolder, .appliesChange, .readsSharedData, .offersService, .usesProcedures, .servesPlmnId, .sharesContext,
@@ -532,7 +608,8 @@ def NrfChoice.all : List NrfChoice := [
   .withholdsLoad, .checksAuthorization, .acceptsSubscription, .verifiesCompleteProfile, .givesCompleteProfile, .isReadyAtCallback, .subscribesAgain, .prolongs, .considersReuse, .reusesResult, .filtersItself,
   .servesOtherRequesters, .checksCachedAuthorization, .sendsDiscovery, .usesParameter, .processesTheRest, .judgesTheResult, .givesBsfEntry, .supportsPartnerRouting, .hasPartnerConfiguration, .asksPartnerNrf, .simplifiesResult,
   .isConfiguredWith, .resolvesTarget, .appliesSelectionInfo, .joinsLocalRouting, .notifiesRouting, .authenticatesBy, .comparesCertificate, .makesOtherChecks, .offersKeyRetrieval, .bootstraps, .changesStatus, .prefersCanaries,
-  .ordersRest, .addsLastChoices, .deploysServices, .setsPrecedence, .evaluatesConditions, .selectsCanary, .selectsOther, .followsConditions, .weighsProfile, .selectsForConsumer, .givesUeInformation, .looksAtCanaryFlag]
+  .ordersRest, .addsLastChoices, .deploysServices, .setsPrecedence, .evaluatesConditions, .selectsCanary, .selectsOther, .followsConditions, .weighsProfile, .selectsForConsumer, .givesUeInformation, .looksAtCanaryFlag,
+  .appliesClause, .supportsGzip, .supportsContentType, .authorizesWithOAuth, .obtainsTokenFirst, .supportsFeature, .concludesListChanged, .restartsPaging, .routesTokenRequestDirectly, .ignoresClaim, .providesClaim, .supportsEndpoint, .considersOperative, .concludesNoFeature]
 instance : Packs NrfChoice := packsIn NrfChoice.all .notifies
 
 def NrfAct.words : NrfAct → String

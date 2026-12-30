@@ -22,9 +22,9 @@ abbrev tokenIsABearerToken : Rule (About "authorization") where
   broken_ok := by decide +kernel
 def tokenIsABearerToken.watch : Watch tokenIsABearerToken where read := about "authorization"
 
-/-- The request for an access token has no Authorization header. -/
+/-- The request for an access token has no Authorization header; 29.510 says it again of the token request to the NRF. -/
 abbrev tokenRequestHasNoAuthorization : Rule (About "authorization") where
-  sources := [⟨"29.500", "6.7.3"⟩]
+  sources := [⟨"29.500", "6.7.3"⟩, ⟨"29.510", "6.3.3.2.1"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.sent.isRequest = true ∧ x.is .accessTokenRequest = true

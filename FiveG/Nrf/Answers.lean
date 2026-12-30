@@ -4,6 +4,53 @@ import FiveG.Nrf.Requests
 namespace FiveG.Nrf
 open FiveG.Sbi
 
+/-! ## Multipart messages -/
+
+/-- The bytes of a body, one character for each. -/
+def bodyChars (b : List UInt8) : List Char := b.map fun u => Char.ofNat u.toNat
+/-- The first list starts with the second. -/
+def startsWithChars : List Char → List Char → Bool
+  | _, [] => true
+  | [], _ :: _ => false
+  | c :: cs, d :: ds => c == d && startsWithChars cs ds
+/-- The pieces of a text between the occurrences of a delimiter. `fuel`: the length of the text. -/
+def cutAt (d : List Char) : (fuel : Nat) → List Char → List Char → List (List Char)
+  | 0, _, piece => [piece.reverse]
+  | _ + 1, [], piece => [piece.reverse]
+  | fuel + 1, c :: cs, piece => if !d.isEmpty && startsWithChars (c :: cs) d then piece.reverse :: cutAt d fuel ((c :: cs).drop d.length) [] else cutAt d fuel cs (c :: piece)
+/-- What stands before the first occurrence of a delimiter, and what comes after it. -/
+def splitFirst (d : List Char) : (fuel : Nat) → List Char → List Char → Option (List Char × List Char)
+  | 0, _, _ => none
+  | _ + 1, [], _ => none
+  | fuel + 1, c :: cs, before => if startsWithChars (c :: cs) d then some (before.reverse, (c :: cs).drop d.length) else splitFirst d fuel cs (c :: before)
+def crlf : List Char := ['\r', '\n']
+/-- A value without the quotes around it. -/
+def unquoted (cs : List Char) : List Char := if cs.head? == some '\x22' then ((cs.drop 1).reverse.dropWhile (· == '\x22')).reverse else cs
+/-- The parameters of a media type, such as `boundary`, with their names in lower case and their values without quotes. -/
+def mediaParameters (v : String) : List (String × String) := ((Http.pieces ';' v.toList []).drop 1).map fun p =>
+  let t := Http.trim p.toList
+  (String.ofList (Http.lower (t.takeWhile (· != '='))), String.ofList (unquoted ((t.dropWhile (· != '=')).drop 1)))
+/-- A body part: its headers, names in lower case, and its content. -/
+def bodyPart (p : List Char) : List (String × String) × List Char :=
+  let p := if startsWithChars p crlf then p.drop 2 else p
+  match splitFirst (crlf ++ crlf) p.length p [] with
+  | some (h, c) => (((cutAt crlf h.length h []).filter (· != [])).map (fun l => (String.ofList (Http.lower (l.takeWhile (· != ':'))), String.ofList (Http.trim ((l.dropWhile (· != ':')).drop 1)))),
+      if startsWithChars c.reverse ['\n', '\r'] then (c.reverse.drop 2).reverse else c)
+  | none => ([], p)
+/-- The body parts of a multipart message whose headers have these values; none if it is not multipart. -/
+def multipartParts (headers : List (String × String)) (body : List UInt8) : List (List (String × String) × List Char) :=
+  match (Http.header headers "content-type"), (Http.mediaType headers) with
+  | some v, some "multipart/related" => match ((mediaParameters v).find? (·.1 == "boundary")).map (·.2) with
+    | some b => let cs := bodyChars body; (((cutAt ('-' :: '-' :: b.toList) cs.length cs []).drop 1).filter fun q => !startsWithChars q ['-', '-']).map bodyPart
+    | none => []
+  | _, _ => []
+/-- The JSON value of a message: its body, or the first body part of a multipart message. -/
+def rootJson (headers : List (String × String)) (body : List UInt8) : Json := match multipartParts headers body with
+  | (_, c) :: _ => (Json.read (c.map fun ch => ch.toNat.toUInt8)).getD .null
+  | [] => (Json.read body).getD .null
+example : (multipartParts [("content-type", "multipart/related; boundary=b; type=\"application/json\"")] (ascii "--b\r\nContent-Type: application/json\r\n\r\n{\"x509Cert\":{\"contentId\":\"c1\"}}\r\n--b\r\nContent-Type: application/pkix-cert\r\nContent-ID: <c1>\r\n\r\n0\r\n--b--")).map (·.1) =
+  [[("content-type", "application/json")], [("content-type", "application/pkix-cert"), ("content-id", "<c1>")]] := by decide +kernel
+
 /-! ## Success -/
 
 /-- The status codes with which the success of an operation is told; `known`: whether the resource existed before. -/
@@ -14,11 +61,11 @@ def successCodes (o : NrfOp) (known : Option Bool) : List Nat := match o with
   | .deregister | .deregisterSharedData | .unsubscribe | .unsubscribeRoutingInfo | .notifyStatus | .notifyRoutingInfo => [204]
   | .subscribe | .subscribeRoutingInfo => [201]
   | .listInstances | .retrieveProfile | .retrieveSharedData | .retrieveSharedDataList | .discover | .getRoutingInfo | .getToken | .retrieveKey | .bootstrap => [200]
-  | .checkCapabilities => List.range 600
+  | .checkCapabilities => [200, 204]
 
-/-- A success is told with the status code of its operation. 201: a profile, shared data or a subscription is created. 200: a profile is replaced; a list, a profile, shared data, a discovery result, routing information, a token, a key or bootstrapping information is given. 200 or 204: shared data are replaced, a profile, shared data or a subscription is updated, a heart-beat is accepted. 204: a profile, shared data or a subscription is removed, a notification is received. -/
+/-- A success is told with the status code of its operation. 201: a profile, shared data or a subscription is created. 200: a profile is replaced; a list, a profile, shared data, a discovery result, routing information, a token, a key or bootstrapping information is given. 200 or 204: shared data are replaced, a profile, shared data or a subscription is updated, a heart-beat is accepted. 204: a profile, shared data or a subscription is removed, a notification is received. To OPTIONS: 200 with the options, or 204. -/
 abbrev successHasItsStatus : Rule (NrfSent "status of a success") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.5"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.3"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "5.5.2.2.1"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.5"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.3"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "5.5.2.2.1"⟩, ⟨"29.510", "6.1.3.2.3.1"⟩, ⟨"29.510", "6.1.3.2.3.2"⟩, ⟨"29.510", "6.1.3.3.3.1"⟩, ⟨"29.510", "6.1.3.3.3.2"⟩, ⟨"29.510", "6.1.3.3.3.3"⟩, ⟨"29.510", "6.1.3.3.3.4"⟩, ⟨"29.510", "6.1.3.4.3.1"⟩, ⟨"29.510", "6.1.3.5.3.1"⟩, ⟨"29.510", "6.1.3.5.3.2"⟩, ⟨"29.510", "6.1.3.6.3.1"⟩, ⟨"29.510", "6.1.3.6.3.2"⟩, ⟨"29.510", "6.1.3.6.3.3"⟩, ⟨"29.510", "6.1.3.6.3.4"⟩, ⟨"29.510", "6.1.3.7.3.1"⟩, ⟨"29.510", "6.1.5.2.2"⟩, ⟨"29.510", "6.3.4.2.2"⟩, ⟨"29.510", "6.3.4.3.2"⟩, ⟨"29.510", "6.4.3.2.3.1"⟩]
   strength := .must
   actors := ["NRF", "NF service consumer"]
   applies x := x.isRequest = false ∧ x.op ≠ none ∧ (x.succeeds = true ∨ x.is .succeeded = true)
@@ -50,13 +97,14 @@ def successContent {a : String} (x : NrfSent a) (o : NrfOp) : Bool :=
   | .discover => x.json.one "validityPeriod" Json.isInteger && (x.json.has "nfInstances" || x.json.has "nfInstanceList" || isTrue x.json "indComWithDelDiscReq")
   | .getRoutingInfo => x.json.one "scpDomainList" Json.isObject
   | .getToken => x.json.one "access_token" Json.isString && textAt x.json "token_type" == some "Bearer"
-  | .retrieveKey => ["rawPubKey", "x509Cert", "certChain"].any x.json.has
+  | .retrieveKey => ["rawPubKey", "x509Cert", "certChain"].any (rootJson x.sent.headers x.sent.body).has
+  | .checkCapabilities => x.json.isObject
   | .bootstrap => x.json.one "_links" Json.isObject
   | _ => true
 
-/-- What the answer to a request that succeeds contains. What is created, a profile, shared data or a subscription, is given with its URI in the Location header. A profile created, replaced or given back after an update or a heart-beat has its mandatory attributes. A subscription created or changed has its validity time. The profile that is read is that of the instance in the URI; shared data are an object, or a list of them. A discovery result has its validity period and NF instances, in an array or in a map, unless the producer is to be selected in the target domain with delegated discovery. Routing information has the map of SCP domains. A token has the type "Bearer". A key is a raw public key, a certificate or a chain of them. Bootstrapping information has its links. A response 204, as to every removal, has an empty body. -/
+/-- What the answer to a request that succeeds contains. What is created, a profile, shared data or a subscription, is given with its URI in the Location header. A profile created, replaced or given back after an update or a heart-beat has its mandatory attributes. A subscription created or changed has its validity time. The profile that is read is that of the instance in the URI; shared data are an object, or a list of them. A discovery result has its validity period and NF instances, in an array or in a map, unless the producer is to be selected in the target domain with delegated discovery. Routing information has the map of SCP domains. A token has the type "Bearer". A key is a raw public key, a certificate or a chain of them. Bootstrapping information has its links. A response 204, as to every removal, has an empty body. The answer 200 to OPTIONS has an object. A key may also come as the first body part of a multipart message. -/
 abbrev successHasItsContent : Rule (NrfSent "content of a success") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.5"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.3"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "5.5.2.2.1"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.5"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.3"⟩, ⟨"29.510", "5.3.2.4"⟩, ⟨"29.510", "5.3.2.5"⟩, ⟨"29.510", "5.3.2.6"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.4.2.3.1"⟩, ⟨"29.510", "5.5.2.2.1"⟩, ⟨"29.510", "6.1.3.2.3.1"⟩, ⟨"29.510", "6.1.3.2.3.2"⟩, ⟨"29.510", "6.1.3.3.3.1"⟩, ⟨"29.510", "6.1.3.3.3.2"⟩, ⟨"29.510", "6.1.3.3.3.3"⟩, ⟨"29.510", "6.1.3.3.3.4"⟩, ⟨"29.510", "6.1.3.4.3.1"⟩, ⟨"29.510", "6.1.3.5.3.1"⟩, ⟨"29.510", "6.1.3.5.3.2"⟩, ⟨"29.510", "6.1.3.6.3.1"⟩, ⟨"29.510", "6.1.3.6.3.2"⟩, ⟨"29.510", "6.1.3.6.3.3"⟩, ⟨"29.510", "6.1.3.6.3.4"⟩, ⟨"29.510", "6.1.3.7.3.1"⟩, ⟨"29.510", "6.1.5.2.2"⟩, ⟨"29.510", "6.3.4.2.2"⟩, ⟨"29.510", "6.3.4.3.2"⟩, ⟨"29.510", "6.3.5.2.3"⟩, ⟨"29.510", "6.3.5.2.8"⟩, ⟨"29.510", "6.4.3.2.3.1"⟩]
   strength := .must
   actors := ["NRF", "NF service consumer"]
   applies x := x.isRequest = false ∧ x.op ≠ none ∧ x.succeeds = true
@@ -539,7 +587,7 @@ def causeToTell {a : String} (x : NrfSent a) : Option String :=
 
 /-- A refusal for one of these reasons names it in the attribute `cause`. INVALID_CLIENT: a subscription or a discovery request does not match the certificate of the consumer. For identities of shared data that are not known at a registration, SHARED_DATA_ID_UNKNOWN from an NRF where the shared data are not configured, and SHARED_DATA_NOT_CONFIGURED from one where operation and maintenance configures them. -/
 abbrev causeNamesTheFailure : Rule (NrfSent "cause of a failure") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.3.2.2.2"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "6.1.3.4.3.1"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.isError = true ∧ (causeToTell x).isSome = true
@@ -552,7 +600,7 @@ def causeNamesTheFailure.watch : Watch causeNamesTheFailure where read := nrfMes
 
 /-- An NRF where the shared data are not configured gives, with the refusal of a registration for unknown shared data, the identities that it does not know. -/
 abbrev unknownIdentitiesAreNamed : Rule (NrfSent "unknown shared data") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "6.1.3.3.3.2"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.answersTo [.putProfile] = true ∧ x.isError = true ∧ x.is .unknownSharedDataIds = true ∧ x.isNot .sharedDataConfiguredLocally = true ∧ x.known "unknown shared data ID" ≠ []
@@ -593,10 +641,10 @@ def homeTokenMayBeRequired.watch : Watch homeTokenMayBeRequired where read := nr
 
 /-- To send its client to another instance, an NRF answers with a code 3xx and a Location header with the URI of an endpoint of another NRF service instance; the consumer that is notified does so with the URI of another endpoint of a consumer. -/
 abbrev redirectionNamesAnotherInstance : Rule (NrfSent "redirection") where
-  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.2.4"⟩, ⟨"29.510", "5.3.2.2.5"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.5.2.2.1"⟩]
+  sources := [⟨"29.510", "5.2.2.2.2"⟩, ⟨"29.510", "5.2.2.2.4"⟩, ⟨"29.510", "5.2.2.3.1A"⟩, ⟨"29.510", "5.2.2.3.1B"⟩, ⟨"29.510", "5.2.2.3.1C"⟩, ⟨"29.510", "5.2.2.3.1D"⟩, ⟨"29.510", "5.2.2.3.2"⟩, ⟨"29.510", "5.2.2.4.2"⟩, ⟨"29.510", "5.2.2.4.3"⟩, ⟨"29.510", "5.2.2.5.2"⟩, ⟨"29.510", "5.2.2.5.3"⟩, ⟨"29.510", "5.2.2.5.4"⟩, ⟨"29.510", "5.2.2.5.6"⟩, ⟨"29.510", "5.2.2.5.7"⟩, ⟨"29.510", "5.2.2.6.2"⟩, ⟨"29.510", "5.2.2.7.2"⟩, ⟨"29.510", "5.2.2.7.3"⟩, ⟨"29.510", "5.2.2.8.1"⟩, ⟨"29.510", "5.2.2.9.1"⟩, ⟨"29.510", "5.2.2.10"⟩, ⟨"29.510", "5.2.2.11"⟩, ⟨"29.510", "5.3.2.2.2"⟩, ⟨"29.510", "5.3.2.2.4"⟩, ⟨"29.510", "5.3.2.2.5"⟩, ⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.5.2.2.1"⟩, ⟨"29.510", "6.1.3.2.3.1"⟩, ⟨"29.510", "6.1.3.2.3.2"⟩, ⟨"29.510", "6.1.3.3.3.1"⟩, ⟨"29.510", "6.1.3.3.3.2"⟩, ⟨"29.510", "6.1.3.3.3.3"⟩, ⟨"29.510", "6.1.3.3.3.4"⟩, ⟨"29.510", "6.1.3.4.3.1"⟩, ⟨"29.510", "6.1.3.5.3.1"⟩, ⟨"29.510", "6.1.3.5.3.2"⟩, ⟨"29.510", "6.1.3.6.3.1"⟩, ⟨"29.510", "6.1.3.6.3.2"⟩, ⟨"29.510", "6.1.3.6.3.3"⟩, ⟨"29.510", "6.1.3.6.3.4"⟩, ⟨"29.510", "6.1.5.2.2"⟩, ⟨"29.510", "6.3.4.2.2"⟩, ⟨"29.510", "6.3.4.3.2"⟩, ⟨"29.510", "6.4.3.2.3.1"⟩]
   strength := .must
   actors := ["NRF", "NF service consumer"]
-  applies x := x.isRequest = false ∧ x.op ≠ none ∧ x.opIn [.checkCapabilities, .getRoutingInfo, .subscribeRoutingInfo, .notifyRoutingInfo, .unsubscribeRoutingInfo, .retrieveKey] = false ∧ (x.is .redirects = true ∨ 300 ≤ x.status ∧ x.status < 400)
+  applies x := x.isRequest = false ∧ x.op ≠ none ∧ x.opIn [.getRoutingInfo, .subscribeRoutingInfo, .notifyRoutingInfo, .unsubscribeRoutingInfo] = false ∧ (x.is .redirects = true ∨ 300 ≤ x.status ∧ x.status < 400)
   demands x := 300 ≤ x.status ∧ x.status < 400 ∧ (x.header "location").isSome = true ∧ ∀ l ∈ x.header "location", l ≠ "" ∧ (∀ u ∈ x.known "URI of the new target", l = u)
   respected := { sent := nrfReply .deregister 307 "" [("location", "https://nrf2.example.com/nnrf-nfm/v1/nf-instances/4947a69a-f61b-4bc1-b9da-47c9c5d14b64")], told := [(.redirects, true)] }
   broken := { sent := nrfReply .deregister 307, told := [(.redirects, true)] }
@@ -606,13 +654,16 @@ def redirectionNamesAnotherInstance.watch : Watch redirectionNamesAnotherInstanc
 
 /-! ## Tokens and keys -/
 
-/-- The answer 400 or 401 to a token request that failed has a JSON object that says what the error is, in its attribute `error`; so has, as a JSON object, the answer 400 to a bootstrapping request. -/
+/-- The errors of a token request that the attribute `error` may name. -/
+def tokenErrors : List String := ["invalid_request", "invalid_client", "invalid_grant", "unauthorized_client", "unsupported_grant_type", "invalid_scope"]
+
+/-- The answer 400 or 401 of the NRF to a token request that failed has a JSON object that says what the error is, in its attribute `error`, one of `tokenErrors`; so has, as a JSON object, the answer 400 to a bootstrapping request. An SCP or a SEPP answers its own errors otherwise (`relaysGiveProblemDetailsForTheirErrors`). -/
 abbrev failedRequestExplainsTheError : Rule (NrfSent "error of a token or bootstrapping request") where
-  sources := [⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.5.2.2.1"⟩]
+  sources := [⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "5.4.2.2.2"⟩, ⟨"29.510", "5.4.2.2.3"⟩, ⟨"29.510", "5.5.2.2.1"⟩, ⟨"29.510", "6.3.4.2.2"⟩, ⟨"29.510", "6.3.5.2.5"⟩]
   strength := .must
   actors := ["NRF"]
-  applies x := x.answersTo [.getToken, .bootstrap] = true ∧ (x.status = 400 ∨ x.status = 401)
-  demands x := x.json.isObject = true ∧ (x.opIn [.getToken] = true → x.json.one "error" Json.isString = true)
+  applies x := x.answersTo [.getToken, .bootstrap] = true ∧ (x.status = 400 ∨ x.status = 401) ∧ x.sent.sender.kind = .nf
+  demands x := x.json.isObject = true ∧ (x.opIn [.getToken] = true → x.json.one "error" Json.isString = true ∧ ∀ e ∈ textAt x.json "error", e ∈ tokenErrors)
   respected := { sent := nrfReply .getToken 400 "{\"error\":\"invalid_scope\"}" }
   broken := { sent := nrfReply .getToken 400 "{}" }
   respected_ok := by decide +kernel
@@ -634,7 +685,7 @@ def mismatchIsAnInvalidClient.watch : Watch mismatchIsAnInvalidClient where read
 
 /-- When the policy of the operator needs information that the token request does not have, the NRF may answer 403 with ProblemDetails that ask for it. -/
 abbrev missingInformationMayBeRefused : Rule (NrfSent "information missing in a token request") where
-  sources := [⟨"29.510", "5.4.2.2.1"⟩]
+  sources := [⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "6.3.5.2.2"⟩]
   strength := .may
   actors := ["NRF"]
   applies x := x.answersTo [.getToken] = true ∧ x.is .informationMissing = true
@@ -647,7 +698,7 @@ def missingInformationMayBeRefused.watch : Watch missingInformationMayBeRefused 
 
 /-- The answer with a token says when it expires, unless the consumer learns this by other means. -/
 abbrev tokenHasItsExpiration : Rule (NrfSent "expiration of a token") where
-  sources := [⟨"29.510", "5.4.2.2.1"⟩]
+  sources := [⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "6.3.5.2.3"⟩]
   strength := .should
   actors := ["NRF"]
   applies x := x.answersTo [.getToken] = true ∧ x.status = 200 ∧ x.is .expiryKnownOtherwise = false
@@ -663,7 +714,7 @@ def scopeAsked {a : String} (x : NrfSent a) : Option String := ((formOf x.reques
 
 /-- When the services for which the token is given are not those that the request asked for, the answer names them. -/
 abbrev otherScopeIsTold : Rule (NrfSent "scope of a token") where
-  sources := [⟨"29.510", "5.4.2.2.1"⟩]
+  sources := [⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "6.3.5.2.3"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.answersTo [.getToken] = true ∧ x.status = 200 ∧ x.known "scope granted" ≠ [] ∧ (scopeAsked x).all (fun s => !(x.known "scope granted").contains s) = true
@@ -682,7 +733,7 @@ def isSignedToken (token : String) : Bool :=
 
 /-- An access token is a JSON Web Token: its claims are a JSON object, protected by JWS with a digital signature or an authentication code, and written in the compact serialization. -/
 abbrev tokenIsASignedJwt : Rule (NrfSent "form of a token") where
-  sources := [⟨"29.510", "5.4.2.2.1"⟩]
+  sources := [⟨"29.510", "5.4.2.2.1"⟩, ⟨"29.510", "6.3.5.2.3"⟩, ⟨"29.510", "6.3.5.2.4"⟩]
   strength := .must
   actors := ["NRF"]
   applies x := x.answersTo [.getToken] = true ∧ x.status = 200 ∧ x.json.has "access_token" = true

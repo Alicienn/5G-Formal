@@ -14081,6 +14081,61 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nrf.apiCommonsSubject": {
+   "title": "5G NRF APIs: version, common clauses, media types and entity tags",
+   "rules": [
+    "FiveG.Nrf.nfmUriHasVersionOne",
+    "FiveG.Nrf.commonClausesAreApplied",
+    "FiveG.Nrf.gzipShouldBeSupported",
+    "FiveG.Nrf.contentTypesAreSupported",
+    "FiveG.Nrf.bodyHasItsMediaType",
+    "FiveG.Nrf.entityTagIsStrong",
+    "FiveG.Nrf.entityTagShouldBeGiven",
+    "FiveG.Nrf.readingMayHaveAnEntityTag",
+    "FiveG.Nrf.heartBeatAnswerHasNoEntityTag"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.apiHeadersSubject": {
+   "title": "5G NRF APIs: headers, redirections and application errors",
+   "rules": [
+    "FiveG.Nrf.requesterFeaturesAreTold",
+    "FiveG.Nrf.encodingHeadersMayBeGiven",
+    "FiveG.Nrf.createdResourceIsAtItsUri",
+    "FiveG.Nrf.scpRedirectionKeepsTheProducer",
+    "FiveG.Nrf.applicationErrorsHaveTheirStatus",
+    "FiveG.Nrf.causeMayNameTheRefusal"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.apiSecuritySubject": {
+   "title": "5G NRF APIs: authorization and features of NFManagement",
+   "rules": [
+    "FiveG.Nrf.oauthMayAuthorizeTheApi",
+    "FiveG.Nrf.staticAuthorizationNeedsNoOAuth",
+    "FiveG.Nrf.tokenIsObtainedFirst",
+    "FiveG.Nrf.nfmScopesAreTheDefinedOnes",
+    "FiveG.Nrf.requiredNfmFeaturesAreSupported",
+    "FiveG.Nrf.optionalNfmFeaturesMayBeSupported",
+    "FiveG.Nrf.interPlmnFqdnNeedsTheFeature",
+    "FiveG.Nrf.dnnListIdsNeedTheFeature",
+    "FiveG.Nrf.sentProfilesMayReferToSharedData",
+    "FiveG.Nrf.sentProfilesNeedSharedDataRetrieval"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nrf.authorizationAndLifeOfSubscriptionsSubject": {
    "title": "5G NRF: authorization and life of subscriptions",
    "rules": [
@@ -14096,6 +14151,26 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.bootstrappingSubject": {
+   "title": "5G NRF bootstrapping",
+   "rules": [
+    "FiveG.Nrf.bootstrapAnswerShouldBeCacheable",
+    "FiveG.Nrf.bootstrapCacheHasAnAge",
+    "FiveG.Nrf.bootstrapGetShouldBeConditional",
+    "FiveG.Nrf.bootstrapRedirectionTellsItsKind",
+    "FiveG.Nrf.bootstrapLinksNameTheResources",
+    "FiveG.Nrf.bootstrapAttributesHaveTheirType",
+    "FiveG.Nrf.bootstrapMayTellStatusAndFeatures",
+    "FiveG.Nrf.bootstrapFeaturesCoverEveryService",
+    "FiveG.Nrf.absentStatusMeansOperative",
+    "FiveG.Nrf.absentFeaturesAreNotNone"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -14155,6 +14230,25 @@
     "FiveG.Nrf.monitoredAttributesMayBeListed",
     "FiveG.Nrf.subscriptionMayNameItsNfs",
     "FiveG.Nrf.subscriptionUriIsTheOneReceived"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.instanceListSubject": {
+   "title": "5G NRF APIs: the list of NF instances and its pages",
+   "rules": [
+    "FiveG.Nrf.limitGoesWithType",
+    "FiveG.Nrf.pagesExcludeLimit",
+    "FiveG.Nrf.pageParametersComeTogether",
+    "FiveG.Nrf.nfmQueryParametersHaveTheirForm",
+    "FiveG.Nrf.samePageGivesTheSameItems",
+    "FiveG.Nrf.listEntityTagFollowsTheList",
+    "FiveG.Nrf.emptyListHasOnlySelf",
+    "FiveG.Nrf.otherTagMeansAnotherList",
+    "FiveG.Nrf.pagingMayRestart"
    ],
    "level": "no conflict",
    "captures": [],
@@ -14382,6 +14476,75 @@
     "FiveG.Nrf.homeNrfForwardsToTheHolder",
     "FiveG.Nrf.limitsFitTheCachingNrf",
     "FiveG.Nrf.featuresFitTheCachingNrf"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.tokenAnswerSubject": {
+   "title": "5G NRF access tokens: answers and refusals",
+   "rules": [
+    "FiveG.Nrf.tokenAnswersAreNotCached",
+    "FiveG.Nrf.tokenErrorMayBeExplained",
+    "FiveG.Nrf.relaysGiveProblemDetailsForTheirErrors",
+    "FiveG.Nrf.refusedTokenNamesWhatIsMissing",
+    "FiveG.Nrf.unallowedRequesterGets403",
+    "FiveG.Nrf.unallowedRequesterShouldBeRefused"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.tokenClaimsSubject": {
+   "title": "5G NRF access tokens: claims",
+   "rules": [
+    "FiveG.Nrf.claimsAreTrue",
+    "FiveG.Nrf.conditionalClaimsAreGiven",
+    "FiveG.Nrf.optionalClaimsMayBeGiven",
+    "FiveG.Nrf.optionalClaimsStayInTheirCase",
+    "FiveG.Nrf.claimsHaveTheirCardinality",
+    "FiveG.Nrf.unknownClaimsAreIgnored",
+    "FiveG.Nrf.roamingNrfProvidesNetworkClaims"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.tokenKeysSubject": {
+   "title": "5G NRF access tokens: endpoints, keys and identities",
+   "rules": [
+    "FiveG.Nrf.tokenEndpointsAreSupported",
+    "FiveG.Nrf.keyRequestNamesItsIssuer",
+    "FiveG.Nrf.multipartKeyIsWellFormed",
+    "FiveG.Nrf.keysHaveTheirEncoding",
+    "FiveG.Nrf.keyErrorsNameTheirCause",
+    "FiveG.Nrf.instanceIdsAreInLowerCase",
+    "FiveG.Nrf.instanceIdsAreReadWithoutCase"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.tokenRequestSubject": {
+   "title": "5G NRF access tokens: the request",
+   "rules": [
+    "FiveG.Nrf.conditionalTokenParametersAreGiven",
+    "FiveG.Nrf.tokenParametersAreTrue",
+    "FiveG.Nrf.optionalTokenParametersMayBeGiven",
+    "FiveG.Nrf.tokenParametersStayInTheirCase",
+    "FiveG.Nrf.tokenParametersHaveTheirCardinality",
+    "FiveG.Nrf.routedRequestNamesTheProducerPlmn",
+    "FiveG.Nrf.routedTokenRequestGoesStraight",
+    "FiveG.Nrf.scopesHaveTheirForm",
+    "FiveG.Nrf.sameScopeMayBeLeftOut"
    ],
    "level": "no conflict",
    "captures": [],
@@ -17291,7 +17454,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 29570,
+ "pairs": 29572,
  "skipped": [
   [
    "5G-RG",
@@ -17593,6 +17756,13 @@
    1,
    "FiveG.Sbi.sourceScpAddsTheToken",
    "FiveG.Sbi.tokenIsForTheWholeSet"
+  ],
+  [
+   "NF service consumer, NF service producer",
+   "NRF",
+   1,
+   "FiveG.Nrf.instanceIdsAreReadWithoutCase",
+   "FiveG.Nrf.upperCaseIsAccepted"
   ],
   [
    "NF service consumer, NF service producer",

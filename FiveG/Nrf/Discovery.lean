@@ -393,7 +393,7 @@ def mismatchEndsTheChecks.watch : Watch mismatchEndsTheChecks where read := nrfD
 
 /-- Beside the token endpoint, an NRF may offer the endpoint to retrieve the key that validates the signature of a token. -/
 abbrev keyRetrievalMayBeOffered : Rule (NrfDecided .offersKeyRetrieval) where
-  sources := [⟨"29.510", "5.4.1"⟩]
+  sources := [⟨"29.510", "5.4.1"⟩, ⟨"29.510", "6.3.7"⟩]
   strength := .may
   actors := ["NRF"]
   applies x := x.byNrf = true
