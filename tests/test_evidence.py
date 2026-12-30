@@ -184,6 +184,7 @@ class Reading(unittest.TestCase):
     def test_accepted_once(self):
         pid = self.answer(); self.assertIn("1 of 1", review.submit(pid, "x")); self.assertTrue(self.saved()["rules"]["T.r"]["match"])
         with self.assertRaisesRegex(verify.Fail, "already"): review.submit(pid, "x")
+        self.assertEqual(list(review.DIR.glob("*.answers.json")), [])      # out of reach of the next reader
     def test_careless_reader(self):
         with self.assertRaisesRegex(verify.Fail, "planted error"): review.submit(self.answer(accept_trap=True), "x")
         self.assertEqual((self.saved()["rules"], self.saved()["failed"], status.clause(self.saved(), self.saved()["text"], self.ev)[0]), ({}, 1, 1))

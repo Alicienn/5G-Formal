@@ -111,3 +111,13 @@ Done on 2026-12-30 by a session of Opus 5.5, because the safeguards of Opus 5.6 
 2026-12-30, three new readers of Opus 5.5, clauses 4, 6, 8 and 10, 235 clauses: **$12.35** ($3.19, $4.11 and $5.05). Every rule is accepted and the 235 planted errors were found. 17 demands are said to be missing, most of them of one kind: nothing objects to an element sent without its condition. They go to one author. Clause 9, the messages and their elements, is still to be read.
 
 The author who took the 17 demands, an agent of Opus 5.5: **$7.69**, 106 calls. Six change the rules: NG SETUP REQUEST is answered, an element on ranging is used, a node goes on without a function that it lacks, a report is due when Dual Connectivity becomes active, and one new rule keeps an element out of a response. The other eleven change nothing: a rule objected already, or the text states a condition without excluding the rest.
+
+# Reading of the messages and their elements
+
+2026-12-30, seven new readers of Opus 5.5, every clause of 38.413 that was written and not read, 653 clauses: **$26.31**, $0.04 a clause. All 653 planted errors were found. 614 clauses are accepted whole; in the 39 others 6 rules are refused and 43 demands are said to be missing. One agent takes them, and the rules that it changes are to be read again.
+
+Three things to know about these readings:
+
+- **One was thrown away** ($2.40, in addition): the reader had opened the answers of earlier readers on the same rules. A new reader did the work again and found five remarks more. Of the 202 readers so far no other had looked at verdicts on its rules, and none at the keys. The tool now puts taken answers out of reach.
+- **Under clause 9 the planted error is easy to find.** A general rule stands under each of the clauses that it cites, so its copies can be compared, and the one that differs is the planted one. Most readers did this by script. What the reading is worth there rests on the comparison of each distinct rule, and of the tables, with the text, which they also did.
+- Several readers first looked for the form of the answers in other files, because the example showed letters where the items have numbers. The example is corrected.
