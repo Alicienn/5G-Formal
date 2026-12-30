@@ -176,7 +176,7 @@ def deleted (seid cause : UInt8) : Message := compose 0x21 55 (some [0, 0, 0, 0,
 /-- No session for the request: the response says "Session context not found" (65), with SEID 0. A node that uses the option of the next point,
 not to look up after a protocol error, does not find that out: that point forbids it this cause. -/
 abbrev unknownSessionAnswer : Rule Answering where
-  sources := [⟨"29.244", "7.2.2.4.2"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩]
+  sources := [⟨"29.244", "7.2.2.4.2"⟩, ⟨"29.244", "6.3.3.3"⟩, ⟨"29.244", "6.3.4.3"⟩, ⟨"29.244", "6.3.5.3"⟩, ⟨"29.244", "8.2.1"⟩]
   strength := .must
   actors := ["node"]
   applies a := a.sessionUnknown = true ∧ (a.error ≠ none → a.optionNoLookUp = false)

@@ -318,7 +318,7 @@ def pdrsLookedUp (s : PfcpStep) : List PacketLookup := match s.happens with
 
 /-- The UP function identifies first the PFCP session to which the packet corresponds, and then takes one PDR of this session: of those that match the packet, the one with the highest precedence, that is the lowest value. -/
 abbrev highestPrecedenceIsTaken : Rule PacketLookup where
-  sources := [⟨"29.244", "5.2.1"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "8.2.11"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

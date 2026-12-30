@@ -591,6 +591,8 @@ def facts : List (String × String × String) := [
   ("NG-RAN node", "it is not able to start or stop the trace session due to an ongoing handover", ""), ("NG-RAN node", "a trace procedure or an ongoing trace has failed due to a handover or to multiple trace activations", ""),
   ("NG-RAN node", "a location reporting request or an ongoing aerial UE flight information reporting has failed", ""), ("NG-RAN node", "an ongoing aerial UE flight information reporting has failed", ""),
   ("NG-RAN node", "the location of the UE has changed", ""), ("NG-RAN node", "the PSCell of the UE has changed", ""), ("NG-RAN node", "Dual Connectivity is activated", ""), ("NG-RAN node", "UE Radio Capability information is available in the node", ""),
+  -- said at the moment when Dual Connectivity, which was not active, becomes active for the UE: an event, where the one before is a state
+  ("NG-RAN node", "Dual Connectivity has just been activated", ""),
   -- MBS sessions (8.17, 8.18)
   ("NG-RAN node", "it operates an NTN", ""), ("NG-RAN node", "it lacks MBS session resources for the established broadcast session", ""), ("NG-RAN node", "the MBS session resources are active", ""),
   ("any node", "the multicast session is location dependent", ""), ("NG-RAN node", "unicast shared NG-U transport is used", ""), ("AMF", "the NG-U resource of the MBS session is removed", ""),

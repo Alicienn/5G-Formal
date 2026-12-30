@@ -204,7 +204,7 @@ def activationMaySetTheTimer.watch : Watch activationMaySetTheTimer where read :
 def mbUpfKeepsOrDropsTheTunnels.table : List (RuleDeed × List Circumstance) := [(.dropsTheMbsTunnels, [.tunnelsToDelete]), (.keepsTheMbsTunnels, [.tunnelsToKeep])]
 /-- At the deactivation, the MB-UPF deletes all the unicast tunnels if DETEID is set, and keeps them otherwise. -/
 abbrev mbUpfKeepsOrDropsTheTunnels : Rule (Handling [.dropsTheMbsTunnels, .keepsTheMbsTunnels]) where
-  sources := [⟨"29.244", "5.34.2.4"⟩]
+  sources := [⟨"29.244", "5.34.2.4"⟩, ⟨"29.244", "8.2.31"⟩]
   strength := .must
   actors := ["MB-UPF", "UP function"]
   applies x := x.due mbUpfKeepsOrDropsTheTunnels.table = true

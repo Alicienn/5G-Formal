@@ -8316,6 +8316,307 @@
   "why": ""
  },
  {
+  "id": "29.244/118",
+  "kind": "reference",
+  "clauses": [
+   "29.244 8.1.2"
+  ],
+  "problem": "Table 8.1.2-1 cites several clauses or tables wrongly: Timer, PDR ID and F-SEID point to \"Clause 8.2 35/36/37\" without the dot; type 188 to a clause numbered as a table (7.5.2.2-4); RAT Type to \"Table 8.2.186\"; Predefined Rules Name to \"Clause 8.205\"; MoQ Information to a table of clause 7.3.5.1.",
+  "quotes": [
+   [
+    "29.244 8.1.2",
+    "Extendable / Clause 8.2 35"
+   ],
+   [
+    "29.244 8.1.2",
+    "Variable Length / Clause 8.205"
+   ]
+  ],
+  "reading": "The rules take the figure of the element of that name; the citations are not used.",
+  "rules": [
+   "FiveG.Pfcp.lengthFollowsTheTypeTable"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/119",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 8.1.2",
+   "29.244 8.2.25"
+  ],
+  "problem": "Table 8.1.2-1 gives the UP Function Features 1 fixed octet, but its figure starts with a Supported-Features field of two octets; Header Enrichment also has 1 fixed octet while its figure has a type octet, two lengths and two values; type 183 is a grouped element yet has a number of fixed octets.",
+  "quotes": [
+   [
+    "29.244 8.1.2",
+    "UP Function Features"
+   ]
+  ],
+  "reading": "The length rule takes the number of fixed octets of the table as a minimum for extendable elements, so 1 is always met; the figure rule asks the octets of the figure.",
+  "rules": [
+   "FiveG.Pfcp.lengthFollowsTheTypeTable",
+   "FiveG.Pfcp.elementsFollowTheirFigure"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/120",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.1.2"
+  ],
+  "problem": "Type 381 is listed with the name \"Can be used\" and no format: it is unclear whether it is free for allocation or reserved.",
+  "quotes": [
+   [
+    "29.244 8.1.2",
+    "Can be used"
+   ]
+  ],
+  "reading": "The rules treat 381 as a type without a figure.",
+  "rules": [],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/121",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 8.2.1",
+   "29.244 7.4.2.2",
+   "29.244 7.4.4.7"
+  ],
+  "problem": "8.2.1 asks a Cause in every response message, but the Heartbeat Response and the Version Not Supported Response carry no Cause.",
+  "quotes": [
+   [
+    "29.244 8.2.1",
+    "The Cause value shall be included in a response message."
+   ]
+  ],
+  "reading": "The rules ask the Cause only in the responses whose tables list it.",
+  "rules": [
+   "FiveG.Pfcp.mandatoryElementsPresent",
+   "FiveG.Pfcp.causeTellsTheOutcome"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/122",
+  "kind": "gap",
+  "clauses": [
+   "29.244 8.2.20"
+  ],
+  "problem": "The figure of the Redirect Information has no condition for its Other Redirect Server Address fields and its Redirect Port, which the text then asks only for some address types; with the type Port, the address is to be absent while its length field is shown as always there.",
+  "quotes": [
+   [
+    "29.244 8.2.20",
+    "the Redirect Address Server Address shall not be present"
+   ]
+  ],
+  "reading": "The figure rule reads the length of the address as always present (0 for Port), the other address only for the types with both families, the port only for the types with a port.",
+  "rules": [
+   "FiveG.Pfcp.elementsFollowTheirFigure",
+   "FiveG.Pfcp.valuesAreAsTheTextWants"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/123",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.20"
+  ],
+  "problem": "The text names a \"Redirect Address Server Address\" and a \"Redirection Address Type\", which are the Redirect Server Address and the Redirect Address Type of the figure.",
+  "quotes": [
+   [
+    "29.244 8.2.20",
+    "the Redirect Address Server Address and Redirect Port shall be included"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/124",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.62"
+  ],
+  "problem": "S/D is said to apply to the UE IP Address in the PDI and in the Create and Update Traffic Endpoint, then to be 0 and ignored in any element other than the PDI; and the IPv6 Prefix Delegation Bits have no octet number in the figure.",
+  "quotes": [
+   [
+    "29.244 8.2.62",
+    "ignored by the receiver in IEs other than PDI IE"
+   ]
+  ],
+  "reading": "Receivers ignore S/D outside a PDI; senders are not checked on it in Traffic Endpoints.",
+  "rules": [
+   "FiveG.Pfcp.receiversReadElementsAsTold",
+   "FiveG.Pfcp.elementsFollowTheirFigure"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/125",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.70"
+  ],
+  "problem": "In the Remote GTP-U Peer, either V4 or V6 is to be set: this can mean exactly one, or at least one, as the IPv4 and IPv6 fields are each shown on their own flag.",
+  "quotes": [
+   [
+    "29.244 8.2.70",
+    "Either the V4 or the V6 bit shall be set to \"1\"."
+   ]
+  ],
+  "reading": "The value rule asks at least one of the two.",
+  "rules": [
+   "FiveG.Pfcp.valuesAreAsTheTextWants"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/126",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.22"
+  ],
+  "problem": "The Offending IE is to \"contain a mandatory IE type\" when the faulty element may be conditional: it means the type of the element that is faulty or missing.",
+  "quotes": [
+   [
+    "29.244 8.2.22",
+    "The offending IE shall contain a mandatory IE type"
+   ]
+  ],
+  "reading": "The rule asks the type of the missing or faulty element.",
+  "rules": [
+   "FiveG.Pfcp.missingElementIsNamed"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/127",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.43"
+  ],
+  "problem": "The uniqueness of the Node-ID and of the CSID of an FQ-CSID is stated with \"needs to ensure\", which is not a word of 3GPP requirements.",
+  "quotes": [
+   [
+    "29.244 8.2.43",
+    "needs to ensure that the Node-ID is globally unique"
+   ]
+  ],
+  "reading": "No rule takes it as an obligation.",
+  "rules": [],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/128",
+  "kind": "wording",
+  "clauses": [
+   "29.244 8.2.68"
+  ],
+  "problem": "The definition of CIAM names an \"APSOC\" flag, which is the ASPOC flag of the same octet; the definition of ASPOC has a doubled article.",
+  "quotes": [
+   [
+    "29.244 8.2.68",
+    "for the given URR with the \"APSOC\" flag set to \"1\""
+   ]
+  ],
+  "reading": "The rules read APSOC as ASPOC.",
+  "rules": [
+   "FiveG.Pfcp.receiversReadElementsAsTold",
+   "FiveG.Pfcp.inactiveFlagIsIgnoredWithoutCiam"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/129",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.26"
+  ],
+  "problem": "NOCP, BDPN and DFRT may only be set with another flag, but EDRT is only said to be allowed with FORW: it is unclear whether EDRT without FORW is forbidden.",
+  "quotes": [
+   [
+    "29.244 8.2.26",
+    "The EDRT flag may be set if the FORW flag is set."
+   ]
+  ],
+  "reading": "EDRT with FORW is taken as allowed; EDRT without FORW is not checked.",
+  "rules": [
+   "FiveG.Pfcp.valuesMayBeSo"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/130",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.56",
+   "29.244 8.2.64"
+  ],
+  "problem": "Notes under the tables of the Outer Header Creation and Removal say that some values may apply to non-IP SGi tunnelling, Ethernet over N6 or N6 routing: as notes under a table they are rules, but they allow without saying what else is excluded.",
+  "quotes": [
+   [
+    "29.244 8.2.56",
+    "This value may apply to UL packets sent by a PGW-U"
+   ]
+  ],
+  "reading": "They are rows of the may table of the treatments.",
+  "rules": [
+   "FiveG.Pfcp.elementsMayBeHandledSo"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/131",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.62"
+  ],
+  "problem": "IPv6D and IP6PL are said to be \"only applicable\" in some elements and with some flags: this can forbid setting them elsewhere, or only say that they mean nothing there.",
+  "quotes": [
+   [
+    "29.244 8.2.62",
+    "This bit is only applicable to the UE IP address IE in the PDI IE"
+   ]
+  ],
+  "reading": "The value rule asks that they are set only where they apply.",
+  "rules": [
+   "FiveG.Pfcp.valuesAreAsTheTextWants"
+  ],
+  "found_by": "author, 29.244 clause 8",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.281/1",
   "kind": "contradiction",
   "clauses": [
@@ -12758,8 +13059,10 @@
     "Positioning Service Information IE is contained in the HANDOVER REQUEST message"
    ]
   ],
-  "reading": "No rule about it in this clause: it is left to the handover resource allocation.",
-  "rules": [],
+  "reading": "The rule takes the sentence as it is written: an NG-RAN node that supports it takes the IE of a HANDOVER REQUEST into account for the service, when the UE is not known to lack the authorization.",
+  "rules": [
+   "FiveG.Ngap.usesUeIes"
+  ],
   "found_by": "author, 38.413",
   "check": "confirmed",
   "why": "8.3.6.2 names the HANDOVER REQUEST message in a list where every other sentence names the CONNECTION ESTABLISHMENT INDICATION message, and the table of 9.2.2.11 has no Ranging and Sidelink Positioning Service Information IE."
@@ -13409,8 +13712,10 @@
     "Ranging and Sidelink Positioning Service Information"
    ]
   ],
-  "reading": "",
-  "rules": [],
+  "reading": "For the Ranging and Sidelink Positioning Service Information IE, the sentence of 8.3.6.2 that names the HANDOVER REQUEST is applied (38.413/16); nothing is asked for the Allowed NSSAI and GUAMI IEs.",
+  "rules": [
+   "FiveG.Ngap.usesUeIes"
+  ],
   "found_by": "author of FiveG/Ngap (UE mobility)",
   "check": "confirmed",
   "why": "9.2.3.4 carries the Ranging and Sidelink Positioning Service Information IE, and the mandatory Allowed NSSAI and GUAMI IEs, while 8.4.2.2 gives the target NG-RAN node no behaviour for any of them."
@@ -14912,9 +15217,10 @@
     "none of the functional requests of the message shall be executed"
    ]
   ],
-  "reading": "The rule follows 10.3.4.2: a Reject IE that is not comprehended in an initiating message makes the receiver reject the procedure.",
+  "reading": "The rule follows 10.3.4.2: a Reject IE that is not comprehended in an initiating message makes the receiver reject the procedure. With the other criticalities the receiver goes on, as both clauses say.",
   "rules": [
-   "FiveG.Ngap.rejectsOrTerminates"
+   "FiveG.Ngap.rejectsOrTerminates",
+   "FiveG.Ngap.ignoresAndContinues"
   ],
   "found_by": "author, 38.413",
   "check": "confirmed",

@@ -77,7 +77,7 @@ def farOptions : PfcpStep → List (OptionTaken FarOption) := optionsTaken 3 Far
 
 /-- With the flags of the Apply Action, the CP function may ask the UP function to drop, forward or buffer packets, to forward MBS session data by multicast or unicast transport, to notify it about the first downlink packet buffered, or, if DDDS is supported, about the first one discarded or buffered for each service data flow, to duplicate packets, to accept or deny requests to join an IP multicast group, to duplicate packets for redundant transmission and to eliminate such duplicates. The FAR may name a BAR; it may have header enrichment information if the UP function supports HEEU, Header Handling Control Rules if it supports USHPH, and a Linked Traffic Endpoint ID if it supports the PDI Optimization. -/
 abbrev farMayAsk : Rule (OptionTaken FarOption) where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "5.41.1"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.2"⟩, ⟨"29.244", "5.41.1"⟩, ⟨"29.244", "8.2.26"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := x.option.isOpen x.given = true
@@ -171,7 +171,7 @@ def PacketTreated.follows (x : PacketTreated) : Bool :=
 
 /-- The UP function treats a packet as the Apply Action of the FAR says: forward, duplicate, drop, buffer, accept or deny a request to join an IP multicast group, forward or replicate MBS session data, duplicate for redundant transmission or eliminate such duplicates. It uses the forwarding, buffering or duplicating parameters when the Apply Action asks to forward, buffer or duplicate, whatever parameters the FAR still has. -/
 abbrev packetsAreTreatedAsTheFarSays : Rule PacketTreated where
-  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.13.1"⟩, ⟨"29.244", "5.24.2.3"⟩, ⟨"29.244", "5.24.2.4"⟩]
+  sources := [⟨"29.244", "5.2.1"⟩, ⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.13.1"⟩, ⟨"29.244", "5.24.2.3"⟩, ⟨"29.244", "5.24.2.4"⟩, ⟨"29.244", "8.2.26"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True
@@ -191,7 +191,7 @@ def DownlinkArrival.calls (x : DownlinkArrival) : Bool :=
 
 /-- With NOCP, the UP function notifies the CP function about the first downlink packet for a FAR in EPC, and about the first one for each QoS flow of a FAR in 5GC; with DDPN and BDPN, about the first one discarded or buffered for each service data flow. While a DL Buffering Duration runs, it sends no further notification for NOCP, unless the BAR has EDBN set to 1: then it notifies the first packet buffered for each QoS flow of the FAR. -/
 abbrev firstPacketIsNotified : Rule DownlinkArrival where
-  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.9.2"⟩]
+  sources := [⟨"29.244", "5.2.3.1"⟩, ⟨"29.244", "5.2.4.1"⟩, ⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "5.28.1"⟩, ⟨"29.244", "5.34.2.3"⟩, ⟨"29.244", "7.5.4.11"⟩, ⟨"29.244", "7.5.9.2"⟩, ⟨"29.244", "8.2.26"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := x.flag = .nocp ∨ x.durationRuns = false
@@ -329,7 +329,7 @@ def notificationsDelayed (s : PfcpStep) : List NotificationDelayed := match s.ha
 
 /-- With a Downlink Data Notification Delay, the UP function sends the PFCP Session Report Request only after this delay from the downlink data packet. -/
 abbrev notificationWaitsForTheDelay : Rule NotificationDelayed where
-  sources := [⟨"29.244", "5.2.4.2"⟩]
+  sources := [⟨"29.244", "5.2.4.2"⟩, ⟨"29.244", "8.2.28"⟩]
   strength := .must
   actors := ["UP function"]
   applies _ := True

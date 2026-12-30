@@ -109,3 +109,5 @@ Done on 2026-12-30 by a session of Opus 5.5, because the safeguards of Opus 5.6 
 # First reading of the procedures
 
 2026-12-30, three new readers of Opus 5.5, clauses 4, 6, 8 and 10, 235 clauses: **$12.35** ($3.19, $4.11 and $5.05). Every rule is accepted and the 235 planted errors were found. 17 demands are said to be missing, most of them of one kind: nothing objects to an element sent without its condition. They go to one author. Clause 9, the messages and their elements, is still to be read.
+
+The author who took the 17 demands, an agent of Opus 5.5: **$7.69**, 106 calls. Six change the rules: NG SETUP REQUEST is answered, an element on ranging is used, a node goes on without a function that it lacks, a report is due when Dual Connectivity becomes active, and one new rule keeps an element out of a response. The other eleven change nothing: a rule objected already, or the text states a condition without excluding the rest.

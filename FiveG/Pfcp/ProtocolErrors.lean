@@ -45,7 +45,7 @@ def faultyRequests (s : PfcpStep) : List FaultyRequest :=
 
 /-- A request whose length does not fit the UDP packet is answered with the cause "Invalid length", 68. So is one with an element whose length is wrong, with the type of this element; and one without a mandatory element is answered with "Mandatory IE missing", 66, and the type of the missing one. Heartbeat Requests are left aside, because the text sets them apart for the elements and their response has no Cause. -/
 abbrev faultyRequestsAreRefused : Rule FaultyRequest where
-  sources := [⟨"29.244", "7.6.3"⟩, ⟨"29.244", "7.6.6"⟩, ⟨"29.244", "7.6.7"⟩]
+  sources := [⟨"29.244", "7.6.3"⟩, ⟨"29.244", "7.6.6"⟩, ⟨"29.244", "7.6.7"⟩, ⟨"29.244", "8.2.1"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.request ≠ .heartbeatRequest

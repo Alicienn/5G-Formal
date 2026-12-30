@@ -140,9 +140,10 @@ abbrev handlesLocally : Rule ErrorsHandled where
 /-! ## Errors after which the procedure goes on -/
 
 /-- When all the errors of a message are IEs not comprehended or missing with the criticality "ignore" or "ignore and notify", the node does not use the content of these IEs and continues with the procedure with the IEs that it understands. It reports those with "ignore and notify": in the response message, if the message initiates a procedure that has one; otherwise, and for a response message, with an ERROR INDICATION.
-For "ignore" alone it starts no Error Indication procedure. -/
+For "ignore" alone it starts no Error Indication procedure.
+An IE for a functionality that the receiver does not support is such an error (10.3.2): so a node that supports the procedure but not a function asked of it "if supported" goes on with the procedure, and may tell the sender, as 4.1 says. When that IE has the criticality "reject", 10.3.4.2 has the procedure rejected instead (38.413/108). -/
 abbrev ignoresAndContinues : Rule ErrorsHandled where
-  sources := [⟨"38.413", "10.3.1"⟩, ⟨"38.413", "10.3.2"⟩, ⟨"38.413", "10.3.4.2"⟩, ⟨"38.413", "10.3.5"⟩]
+  sources := [⟨"38.413", "10.3.1"⟩, ⟨"38.413", "10.3.2"⟩, ⟨"38.413", "10.3.4.2"⟩, ⟨"38.413", "10.3.5"⟩, ⟨"38.413", "4.1"⟩]
   strength := .must
   actors := ["AMF", "AIOTF", "NG-RAN node"]
   applies x := x.readable = true ∧ x.name ≠ errorIndication ∧ x.canReturn = true ∧ x.ends = false ∧ (x.has .ignore = true ∨ x.has .notify = true)
