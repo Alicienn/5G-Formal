@@ -131,3 +131,5 @@ Done on 2026-12-30 for **$20.94** against $22 to $32 expected: 416 rules in 14 s
 # General clauses: 4.6 to 4.30
 
 Protocol, written on 2026-12-30 before any rule: 24.501 4.6 to 4.30, about 37,000 words in 73 clauses with text: network slicing, NAS over non-3GPP access, interworking with EPC, non-public networks and the rest, with the 9 demands that the readers of 4.4 and 4.5 found missing. One agent of Opus 5.5, under the same conditions as the slices of 6.4 ([nas-session.md](nas-session.md)). Expected: $18 to $30.
+
+**First reading of a part of 5.3**, 2026-12-30: 5.3.5, 5.3.19 and 5.3.20, 8 clauses, one new agent of Opus 5.5, **$2.08**: every planted error found, 69 of 83 rules accepted, 25 demands named as missing, many of them what a condition excludes ("only if the timer is not running"). The six rules turned the right way in 5.3.5.2 are accepted. One more was still inverted, `transportWhenRestricted`, which `tools/opposites.py` had not listed, and `storesStatusForCause31Or62` looks at the wrong status.

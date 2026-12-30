@@ -4,7 +4,7 @@
   "proved": 5832,
   "seen": 193,
   "contradicted": 9,
-  "reader": 1052,
+  "reader": 1177,
   "confirmed": 61
  },
  "later": {
@@ -6188,8 +6188,8 @@
    "status": "in progress",
    "clauses": 864,
    "todo": 428,
-   "written": 416,
-   "checked": 20,
+   "written": 411,
+   "checked": 25,
    "confirmed": 0,
    "out": 0,
    "words": 744757,
@@ -7951,7 +7951,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The HPASE policy is conveyed only if the UE supports HPAEP; no item objects to the network setting the HPASE bit for a UE that does not support it."
+     ]
     ],
     [
      "5.3.5.2",
@@ -8026,11 +8028,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "In 5GMM-CONNECTED mode (or with RRC inactive indication) while restricted, the UE shall not perform the NAS transport procedure except to send the listed contents (item 76 is rejected).",
+      "When a TA is added to a list of 5GS forbidden tracking areas as 5.5.1.2.5 or 5.5.1.3.5 say, it shall be removed from the list of allowed or non-allowed tracking areas (item 80 is rejected)."
+     ]
     ],
     [
      "5.3.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.enforcesAfterCause28",
@@ -8822,7 +8827,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE starts T3448 with the value given in the message (item 8 is rejected; a zero or deactivated value is ignored per 5.5.1.3.4 and 5.6.1.4).",
+      "Based on local policy, the network shall not reject transfer of user data via the control plane from a UE configured for high priority access on the basis of the stored back-off time (item 9 is rejected).",
+      "The network includes T3448 only when it has activated control plane congestion control for a UE that indicated support for control plane CIoT 5GS optimizations; no item objects to T3448 in other cases."
+     ]
     ],
     [
      "5.3.19A.1",
@@ -8841,7 +8850,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "T3245 is started only if it is not running; no item objects to restarting a running T3245 when a PLMN is forbidden or the USIM is invalidated.",
+      "At T3245 expiry the lists are erased only if the UE is not registered for disaster roaming (the NOTE lets it erase them later); no item objects to erasing them while it is."
+     ]
     ],
     [
      "5.3.19A.2",
@@ -8864,7 +8876,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "T3245 is started only if it is not running; no item objects to restarting a running T3245 when an SNPN, a localized-services SNPN or the selected entry is forbidden or invalidated."
+     ]
     ],
     [
      "5.3.20.2",
@@ -8967,7 +8981,18 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A UE not configured to use T3245 shall maintain the attempt and event counters a) to g) and the non-GPRS counter, store them in non-volatile memory, and keep each maximum at 10 or less (item 23 is rejected).",
+      "For #3, #6 or #7, the UE may register over the other access: in 1a ii if non-3GPP access is available and the USIM is valid there; in 1b ii through another non-3GPP access point, or over 3GPP access if it is available and the USIM is valid there (item 28 is rejected).",
+      "For #3, #6 or #7 over non-3GPP access when registered over the other access, the UE may register through another non-3GPP access point (item 39 is rejected).",
+      "For #12, #13 or #15, the UE may register over non-3GPP access (from 3GPP) or over 3GPP access (from non-3GPP) under the stated conditions (item 32 is rejected).",
+      "For #11, #36 or #73 in the HPLMN, the UE may register over non-3GPP access (from 3GPP), or from non-3GPP access through another access point or over 3GPP access under the stated conditions (item 33 is rejected).",
+      "For #31 or #62, when the UE sets 5U3 ROAMING NOT ALLOWED instead of discarding, it shall store the status per 5.1.3.2.2 (item 46 is rejected).",
+      "When T3247 expires, the UE shall take every listed action, including removing each qualifying PLMN from the extension of the forbidden PLMNs list unless it is registered on that PLMN for disaster roaming (item 25 is rejected).",
+      "T3247 is started only if it is not running; no item objects to restarting a running T3247.",
+      "A counter is incremented only while below its maximum; no item objects to incrementing a counter that has reached it.",
+      "At T3247 expiry and at switch off, only PLMNs whose counter is above zero and below the maximum leave the forbidden lists; no item objects to removing a PLMN whose counter is zero or at the maximum."
+     ]
     ],
     [
      "5.3.20.3",
@@ -9038,7 +9063,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "An SNPN UE not configured to use T3245 shall maintain, per entry of the list of subscriber data, the SNPN-specific attempt counters and entry invalid counters for 3GPP access (and non-3GPP access if supported), store them in non-volatile memory, and keep each maximum at 10 or less (item 61 is rejected).",
+      "For #3, #6 or #7 without onboarding, the UE may register over non-3GPP access in a) 1) ii E, or over 3GPP access in a) 2) ii C, under the stated conditions (item 63 is rejected).",
+      "For #12, #13 or #15, the UE may register over non-3GPP access (from 3GPP) or over 3GPP access (from non-3GPP) under the stated conditions (item 58 is rejected).",
+      "T3247 is started only if it is not running; no item objects to restarting a running T3247.",
+      "A counter is incremented only while below its maximum; no item objects to incrementing a counter that has reached it.",
+      "At T3247 expiry, switch off, UICC removal or entry update, only SNPNs whose counter is above zero and below the maximum leave the forbidden lists; no item objects to removing others."
+     ]
     ],
     [
      "5.3.21",
@@ -17967,11 +17999,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE shall consider itself outside the LADN service area when it has no LADN service area information for the LADN DNN, when its TAI is not in that information, and when the TAI is neither of the registered PLMN or SNPN nor, outside SNPN access operation mode, of an equivalent PLMN listed in it.",
+      "The UE must not initiate the LADN procedures of the permission (establishment, modification, service request, CIoT transport) inside the LADN service area when it is not in 5GMM-REGISTERED.NORMAL-SERVICE, and no item objects to this."
+     ]
     ],
     [
      "6.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.blockedByT3396",
@@ -18034,7 +18069,7 @@
     ],
     [
      "6.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.blockedByT3584",
@@ -18133,7 +18168,7 @@
     ],
     [
      "6.2.9.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.givesNewSessionAttributes",
@@ -18152,7 +18187,7 @@
     ],
     [
      "6.2.9.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.givesNewSessionAttributes",
@@ -18206,7 +18241,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When data off is activated and no exempt list applies to the UE (none configured, or none configured for its case), the UE must still not send uplink IP packets via 3GPP access except those of the USIM file, of 24.229 and of 24.623; item 8 only covers a UE that uses one of the five lists."
+     ]
     ],
     [
      "6.2.11",
@@ -18284,7 +18321,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "In a PLMN or an SNPN, the network may also indicate in the re-attempt indicator that the back-off applies to each PLMN of the equivalent PLMN list, or each SNPN of the equivalent SNPN list, but only where it may give the re-attempt indicator."
+     ]
     ],
     [
      "6.2.13",
@@ -18347,7 +18386,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The rates indicated in a NAS procedure apply to the PDU session of that procedure and stay valid until a new value is indicated or the PDU session is released."
+     ]
     ],
     [
      "6.2.14",

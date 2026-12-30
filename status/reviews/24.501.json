@@ -2978,5 +2978,1274 @@
   "missing": [],
   "out": null,
   "failed": 0
+ },
+ "5.3.19": {
+  "text": "6f003414d07174a4",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.mayActivateCpCongestion": {
+    "digest": "1692b281adf0a2abb035",
+    "match": true,
+    "observable": true,
+    "why": "The network may activate congestion control for transport of user data via the control plane."
+   },
+   "FiveG.Nas.mayAnswerDuringT3448": {
+    "digest": "40fbf71db364d91ed365",
+    "match": true,
+    "observable": true,
+    "why": "With T3448 running the UE may send CONTROL PLANE SERVICE REQUEST to answer paging without uplink data, or for emergency services or emergency services fallback."
+   },
+   "FiveG.Nas.mayGiveT3448InCongestion": {
+    "digest": "e16a823d0d66103d7a98",
+    "match": true,
+    "observable": true,
+    "why": "The network may include T3448 in REGISTRATION ACCEPT, SERVICE ACCEPT or SERVICE REJECT when it has activated control plane congestion control for a UE that indicated support for control plane CIoT."
+   },
+   "FiveG.Nas.mayRejectCpData": {
+    "digest": "6d82ba7424e6cf18ff76",
+    "match": true,
+    "observable": true,
+    "why": "Based on the stored back-off time the network may reject control plane user data; leaving high priority UEs out follows the next sentence."
+   },
+   "FiveG.Nas.noCpDataDuringT3448": {
+    "digest": "60c3ce35b58faece52bf",
+    "match": true,
+    "observable": true,
+    "why": "A UE in 5GMM-IDLE mode with T3448 running does not initiate transport of user data via the control plane, except exception data when allowed."
+   },
+   "FiveG.Nas.shouldDesynchroniseT3448": {
+    "digest": "daf9d324b4667917d5ea",
+    "match": true,
+    "observable": true,
+    "why": "The network should choose T3448 values so that timeouts are not synchronised; a capture of several UEs given T3448 can show it."
+   },
+   "FiveG.Nas.sparesHighPriorityCpData": {
+    "digest": "2627fb529d9d53dab816",
+    "match": false,
+    "observable": true,
+    "why": "The text forbids, based on local policy, rejections of control plane data based on the stored back-off time, but the item forbids every rejection of control plane data from a high priority UE for any reason and drops the local policy condition."
+   },
+   "FiveG.Nas.startsT3448FromMessage": {
+    "digest": "435c6e7f0520a4b54d3f",
+    "match": false,
+    "observable": true,
+    "why": "The item makes the UE start T3448 for any received value, but clauses 5.5.1.3.4 and 5.6.1.4 have the UE ignore a T3448 value that is zero or deactivated, so the rule is stronger than the procedure it summarises."
+   },
+   "FiveG.Nas.stopsT3448OnLeaving": {
+    "digest": "c980e4bd7f67c599a0e2",
+    "match": true,
+    "observable": true,
+    "why": "On entering 5GMM-DEREGISTERED, a new non-equivalent PLMN, or switch off with T3448 running, the UE stops T3448."
+   },
+   "FiveG.Nas.stopsT3448WithoutValue": {
+    "digest": "4e45d56332d7880bffb2",
+    "match": true,
+    "observable": true,
+    "why": "To stop T3448 in the UE, the network sends REGISTRATION ACCEPT or SERVICE ACCEPT without the T3448 value IE."
+   },
+   "FiveG.Nas.storesCpBackOffTime": {
+    "digest": "09748b7d2a4de5e6eec1",
+    "match": true,
+    "observable": true,
+    "why": "The network shall store a control plane data back-off time per UE when it activates control plane congestion control for a UE that indicated support; the stored time shows later in rejections that carry T3448."
+   }
+  },
+  "missing": [
+   "The UE starts T3448 with the value given in the message (item 8 is rejected; a zero or deactivated value is ignored per 5.5.1.3.4 and 5.6.1.4).",
+   "Based on local policy, the network shall not reject transfer of user data via the control plane from a UE configured for high priority access on the basis of the stored back-off time (item 9 is rejected).",
+   "The network includes T3448 only when it has activated control plane congestion control for a UE that indicated support for control plane CIoT 5GS optimizations; no item objects to T3448 in other cases."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.19A.1": {
+  "text": "48f65c5cfaf36296",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.startsT3245OnForbidding": {
+    "digest": "930450f55022c862ba95",
+    "match": true,
+    "observable": true,
+    "why": "A PLMN UE configured for T3245 that forbids a PLMN or invalidates the USIM, with T3245 not running, starts T3245 as 24.008 4.1.1.6 says."
+   },
+   "FiveG.Nas.t3245AfterSwitchOn": {
+    "digest": "cb5f695f45068702946a",
+    "match": true,
+    "observable": true,
+    "why": "At switch on, the three cases for T3245 (restart with t1 - t, act as expired, restart with t1) match the text."
+   },
+   "FiveG.Nas.t3245ExpiryErases": {
+    "digest": "9448d25c9172086d4264",
+    "match": true,
+    "observable": true,
+    "why": "When T3245 expires, a PLMN UE not registered for disaster roaming erases the forbidden lists, validates the USIM and reselects a cell, and an SNPN UE does the same with its SNPN lists and entry, as 5.3.19A.2 says."
+   }
+  },
+  "missing": [
+   "T3245 is started only if it is not running; no item objects to restarting a running T3245 when a PLMN is forbidden or the USIM is invalidated.",
+   "At T3245 expiry the lists are erased only if the UE is not registered for disaster roaming (the NOTE lets it erase them later); no item objects to erasing them while it is."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.19A.2": {
+  "text": "e41946d393dc16b8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.startsT3245ForLocalized": {
+    "digest": "f69bb6b785d9f6392597",
+    "match": true,
+    "observable": true,
+    "why": "When a localized-services SNPN is forbidden and T3245 is not running, the UE starts T3245 within the next valid time period if there is one, otherwise between 12 h and 24 h."
+   },
+   "FiveG.Nas.startsT3245ForSnpn": {
+    "digest": "a7a5fc756eaf2e94fb2a",
+    "match": true,
+    "observable": true,
+    "why": "An SNPN UE that forbids an SNPN or invalidates the selected entry, with T3245 not running, starts T3245 with a random value between 12 h and 24 h."
+   },
+   "FiveG.Nas.t3245AfterSwitchOn": {
+    "digest": "cb5f695f45068702946a",
+    "match": true,
+    "observable": true,
+    "why": "At switch on, the three cases for T3245 match the text for the same selected entry or PLMN subscription."
+   },
+   "FiveG.Nas.t3245ExpiryErases": {
+    "digest": "9448d25c9172086d4264",
+    "match": true,
+    "observable": true,
+    "why": "When T3245 expires, the UE erases all the forbidden SNPN lists, validates the selected entry and performs cell selection as 38.304 says."
+   }
+  },
+  "missing": [
+   "T3245 is started only if it is not running; no item objects to restarting a running T3245 when an SNPN, a localized-services SNPN or the selected entry is forbidden or invalidated."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.20.2": {
+  "text": "3b53a22f30182ac8",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.clearsForbiddenAtSwitchOff": {
+    "digest": "efacef58b74cc5b575a7",
+    "match": true,
+    "observable": true,
+    "why": "At switch off a PLMN UE clears qualifying PLMNs from both forbidden PLMN lists and makes disaster roaming available again; an SNPN UE clears qualifying SNPNs at switch off or UICC removal."
+   },
+   "FiveG.Nas.countersSurviveMico": {
+    "digest": "ccf77594ee3c8b4c8850",
+    "match": true,
+    "observable": true,
+    "why": "Activating or deactivating MICO mode or power saving mode does not change the counter values."
+   },
+   "FiveG.Nas.countsDisasterRejects": {
+    "digest": "b4854575427021d1dde6",
+    "match": true,
+    "observable": true,
+    "why": "For #80 the UE increments the counter of the rejecting PLMN for the PLMN with disaster condition when that counter is below its maximum."
+   },
+   "FiveG.Nas.countsN1Rejects": {
+    "digest": "e904ab4752d36aee4d48",
+    "match": true,
+    "observable": true,
+    "why": "For #27 and #72 the UE increments the PLMN-specific N1 mode counter, or in an SNPN the SNPN-specific counter, for the right access when it is below its maximum."
+   },
+   "FiveG.Nas.countsRejectsAway": {
+    "digest": "f35ab968d1dd96268892",
+    "match": true,
+    "observable": true,
+    "why": "When #11, #36 or #73 comes outside the HPLMN, or #36, #74 or #75 (or #3, #6 or #7 while onboarding) comes in an SNPN, the UE increments the attempt counter for that access if it is below its maximum."
+   },
+   "FiveG.Nas.erasesCountersWhenUiccRemoved": {
+    "digest": "79b8f2e086e2f49acd37",
+    "match": true,
+    "observable": true,
+    "why": "The UE erases the attempt counters and resets the event counters when the UICC is removed or, in an SNPN, when the selected entry is updated."
+   },
+   "FiveG.Nas.maintainsPlmnCounters": {
+    "digest": "bbba3d0f1d9df50ecda6",
+    "match": false,
+    "observable": true,
+    "why": "5.3.20.1 scopes this clause to UEs not configured to use T3245, but the item demands the counters from every UE, a T3245 UE included."
+   },
+   "FiveG.Nas.mayDiscardCause31Or62": {
+    "digest": "a024008f3d2d1d1ccfc3",
+    "match": true,
+    "observable": true,
+    "why": "For #31 after indicating CIoT support, or for #62, the UE may discard the message."
+   },
+   "FiveG.Nas.mayTryOtherAccessAfterInvalid": {
+    "digest": "6f59740be7df2c6bc941",
+    "match": false,
+    "observable": true,
+    "why": "In its second case (1b ii, received over non-3GPP access), the item lets the UE register over 3GPP access without the conditions that 3GPP access is available and that the USIM is not invalid there."
+   },
+   "FiveG.Nas.mayTryOtherAccessForArea": {
+    "digest": "ac436bf45c66329767c8",
+    "match": false,
+    "observable": true,
+    "why": "For #12, #13 or #15 received over non-3GPP access, the text allows only a registration over 3GPP access, but the item's deed also allows another non-3GPP access point."
+   },
+   "FiveG.Nas.mayTryOtherAccessInHome": {
+    "digest": "29743b8bbeec6e88f82e",
+    "match": false,
+    "observable": true,
+    "why": "For #11, #36 or #73 received over non-3GPP access in the HPLMN, the text allows another non-3GPP access point without conditions on 3GPP access, but the item requires 3GPP access to be usable even for that option."
+   },
+   "FiveG.Nas.mayTryOtherAccessPointNon3gpp": {
+    "digest": "f486379c8f9605a00d4b",
+    "match": false,
+    "observable": true,
+    "why": "For #3, #6 or #7 over non-3GPP access when registered over 3GPP, the text allows only a registration through another non-3GPP access point, but the deed also allows a registration attempt over the other access."
+   },
+   "FiveG.Nas.resetsCounterWhenPlmnAllowed": {
+    "digest": "d6ad3980963cb65870a8",
+    "match": true,
+    "observable": true,
+    "why": "When a PLMN leaves the forbidden PLMNs for the reasons of 23.122 4.4.6 or annex C, the UE resets its attempt counter."
+   },
+   "FiveG.Nas.shouldClearForbiddenOnUsimRemoval": {
+    "digest": "cac1d411720d2e45f606",
+    "match": true,
+    "observable": true,
+    "why": "On USIM removal the UE should clear the qualifying PLMNs from both forbidden PLMN lists and make disaster roaming available again."
+   },
+   "FiveG.Nas.shouldForbidForCause31Or62": {
+    "digest": "a88dcb938b9a23427281",
+    "match": true,
+    "observable": true,
+    "why": "For #31 (after indicating CIoT support) or #62, a UE that does not discard the message should set 5U3, store the TAI as forbidden for roaming and search another tracking area."
+   },
+   "FiveG.Nas.storesStatusForCause31Or62": {
+    "digest": "a6da3d69619005713f62",
+    "match": false,
+    "observable": true,
+    "why": "The text has the UE store the 5GS update status after setting it to 5U3 ROAMING NOT ALLOWED, but the item's condition is having set it to 5U2 NOT UPDATED."
+   },
+   "FiveG.Nas.t3247ExpiryPlmn": {
+    "digest": "c8cd0492228bd5e9444a",
+    "match": false,
+    "observable": true,
+    "why": "The text removes from the extension of the forbidden PLMNs list every qualifying PLMN except the one the UE is registered on for disaster roaming, but the item removes nothing at all from that list while the UE is registered for disaster roaming anywhere."
+   },
+   "FiveG.Nas.unprotectedAs551ForOthers": {
+    "digest": "b571816ca88e08f5ce35",
+    "match": true,
+    "observable": true,
+    "why": "The causes for which the UE proceeds as specified in 5.5.1 and 5.6.1 (only 5.5.1 for #80) match the text for both PLMN and SNPN."
+   },
+   "FiveG.Nas.unprotectedForbidsTaOtherAccess": {
+    "digest": "901e67b502f5ac16344b",
+    "match": true,
+    "observable": true,
+    "why": "For #3, #6 or #7 when already registered over the other access, the UE stores the TAI, enters LIMITED-SERVICE and searches (3GPP), or only enters LIMITED-SERVICE (non-3GPP)."
+   },
+   "FiveG.Nas.unprotectedInHome": {
+    "digest": "034127d26c8c59460c06",
+    "match": true,
+    "observable": true,
+    "why": "The demands for #11, #36 and #73 in the HPLMN or an EHPLMN over each access, including the single-registration handling for #11 and #73, match item 3."
+   },
+   "FiveG.Nas.unprotectedInvalidates3gpp": {
+    "digest": "1fe1a1c814fc471e1c3d",
+    "match": true,
+    "observable": true,
+    "why": "The demands of 1a ii and SNPN a) 1) ii (5U3, deletions, counters, resets, EMM handling, forbidden TAI, LIMITED-SERVICE, cell search) match the text."
+   },
+   "FiveG.Nas.unprotectedInvalidatesNon3gpp": {
+    "digest": "12e5d704308c92ee6aa1",
+    "match": true,
+    "observable": true,
+    "why": "For #3, #6 or #7 over non-3GPP access when not registered over 3GPP access and the counter is below its maximum, the actions match 1b ii and the SNPN a) 2) ii."
+   },
+   "FiveG.Nas.unprotectedOtherwiseAs551": {
+    "digest": "7c01cace844ee7698054",
+    "match": true,
+    "observable": true,
+    "why": "With the invalid counter at its maximum, the UE proceeds as specified in 5.5.1 and 5.6.1 for #3, #6 or #7 over either access."
+   },
+   "FiveG.Nas.unprotectedStopsTimersPlmn": {
+    "digest": "e154976bef87e1c5ffa2",
+    "match": true,
+    "observable": true,
+    "why": "For the listed causes the UE stops T3510 or T3517 if running, and starts T3247 between 30 and 60 minutes if it is not running."
+   }
+  },
+  "missing": [
+   "A UE not configured to use T3245 shall maintain the attempt and event counters a) to g) and the non-GPRS counter, store them in non-volatile memory, and keep each maximum at 10 or less (item 23 is rejected).",
+   "For #3, #6 or #7, the UE may register over the other access: in 1a ii if non-3GPP access is available and the USIM is valid there; in 1b ii through another non-3GPP access point, or over 3GPP access if it is available and the USIM is valid there (item 28 is rejected).",
+   "For #3, #6 or #7 over non-3GPP access when registered over the other access, the UE may register through another non-3GPP access point (item 39 is rejected).",
+   "For #12, #13 or #15, the UE may register over non-3GPP access (from 3GPP) or over 3GPP access (from non-3GPP) under the stated conditions (item 32 is rejected).",
+   "For #11, #36 or #73 in the HPLMN, the UE may register over non-3GPP access (from 3GPP), or from non-3GPP access through another access point or over 3GPP access under the stated conditions (item 33 is rejected).",
+   "For #31 or #62, when the UE sets 5U3 ROAMING NOT ALLOWED instead of discarding, it shall store the status per 5.1.3.2.2 (item 46 is rejected).",
+   "When T3247 expires, the UE shall take every listed action, including removing each qualifying PLMN from the extension of the forbidden PLMNs list unless it is registered on that PLMN for disaster roaming (item 25 is rejected).",
+   "T3247 is started only if it is not running; no item objects to restarting a running T3247.",
+   "A counter is incremented only while below its maximum; no item objects to incrementing a counter that has reached it.",
+   "At T3247 expiry and at switch off, only PLMNs whose counter is above zero and below the maximum leave the forbidden lists; no item objects to removing a PLMN whose counter is zero or at the maximum."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.20.3": {
+  "text": "23516328e0d87d20",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.clearsForbiddenAtSwitchOff": {
+    "digest": "efacef58b74cc5b575a7",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 26."
+   },
+   "FiveG.Nas.clearsSnpnsOnEntryUpdate": {
+    "digest": "a7f9d4bf5b33295616dd",
+    "match": true,
+    "observable": true,
+    "why": "When an entry of the list of subscriber data is updated, the UE removes the entry's qualifying SNPNs from the forbidden SNPN lists of each access and from the localized-services lists."
+   },
+   "FiveG.Nas.countersSurviveMico": {
+    "digest": "ccf77594ee3c8b4c8850",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 38."
+   },
+   "FiveG.Nas.countsN1Rejects": {
+    "digest": "e904ab4752d36aee4d48",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 31."
+   },
+   "FiveG.Nas.countsRejectsAway": {
+    "digest": "f35ab968d1dd96268892",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 22; its SNPN cases match d) of 5.3.20.3."
+   },
+   "FiveG.Nas.erasesCountersWhenUiccRemoved": {
+    "digest": "79b8f2e086e2f49acd37",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 24."
+   },
+   "FiveG.Nas.maintainsSnpnEntryCounters": {
+    "digest": "071d61d964eba55f268e",
+    "match": false,
+    "observable": true,
+    "why": "5.3.20.1 scopes this clause to UEs not configured to use T3245, but the item demands the SNPN counters from an SNPN UE that uses T3245 too."
+   },
+   "FiveG.Nas.mayTryOtherAccessAfterInvalid": {
+    "digest": "6f59740be7df2c6bc941",
+    "match": false,
+    "observable": true,
+    "why": "Same as item 28: its 1b ii case lets the UE register over 3GPP access without checking that 3GPP access is available and the USIM is not invalid there."
+   },
+   "FiveG.Nas.mayTryOtherAccessForArea": {
+    "digest": "ac436bf45c66329767c8",
+    "match": false,
+    "observable": true,
+    "why": "Same as item 32: for #12, #13 or #15 over non-3GPP access, the text allows only a registration over 3GPP access, but the deed also allows another non-3GPP access point."
+   },
+   "FiveG.Nas.t3247ExpirySnpn": {
+    "digest": "b96be1a296bb48179247",
+    "match": true,
+    "observable": true,
+    "why": "When T3247 expires, the SNPN UE removes the unprotected forbidden TAIs, validates entries, clears qualifying forbidden SNPNs, re-enables N1 mode and registers or selects."
+   },
+   "FiveG.Nas.unprotectedAs551ForOthers": {
+    "digest": "b571816ca88e08f5ce35",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 36."
+   },
+   "FiveG.Nas.unprotectedForbidsTaOtherAccess": {
+    "digest": "901e67b502f5ac16344b",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 43; its SNPN cases match a) 1) i and a) 2) i."
+   },
+   "FiveG.Nas.unprotectedInvalidates3gpp": {
+    "digest": "1fe1a1c814fc471e1c3d",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 40."
+   },
+   "FiveG.Nas.unprotectedInvalidatesNon3gpp": {
+    "digest": "12e5d704308c92ee6aa1",
+    "match": true,
+    "observable": true,
+    "why": "Same rule as item 35."
+   },
+   "FiveG.Nas.unprotectedOtherwiseAs551": {
+    "digest": "7c01cace844ee7698054",
+    "match": true,
+    "observable": true,
+    "why": "With the invalid counter at its maximum, the SNPN UE that is not onboarding proceeds as 5.5.1 and 5.6.1 say."
+   },
+   "FiveG.Nas.unprotectedStopsTimersSnpn": {
+    "digest": "c1b565d2653ff2e5d6fe",
+    "match": true,
+    "observable": true,
+    "why": "The SNPN UE stops T3510 or T3517 and, if T3247 is not running, starts it in the next valid period, or between 15 and 30 minutes for #36 and #74, or between 30 and 60 minutes otherwise."
+   }
+  },
+  "missing": [
+   "An SNPN UE not configured to use T3245 shall maintain, per entry of the list of subscriber data, the SNPN-specific attempt counters and entry invalid counters for 3GPP access (and non-3GPP access if supported), store them in non-volatile memory, and keep each maximum at 10 or less (item 61 is rejected).",
+   "For #3, #6 or #7 without onboarding, the UE may register over non-3GPP access in a) 1) ii E, or over 3GPP access in a) 2) ii C, under the stated conditions (item 63 is rejected).",
+   "For #12, #13 or #15, the UE may register over non-3GPP access (from 3GPP) or over 3GPP access (from non-3GPP) under the stated conditions (item 58 is rejected).",
+   "T3247 is started only if it is not running; no item objects to restarting a running T3247.",
+   "A counter is incremented only while below its maximum; no item objects to incrementing a counter that has reached it.",
+   "At T3247 expiry, switch off, UICC removal or entry update, only SNPNs whose counter is above zero and below the maximum leave the forbidden lists; no item objects to removing others."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.5.1": {
+  "text": "ed540f3003831f78",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.mayConveyHpase": {
+    "digest": "206562283847a56b41fd",
+    "match": true,
+    "observable": true,
+    "why": "The network may convey the HPASE policy in REGISTRATION ACCEPT or CONFIGURATION UPDATE COMMAND to a high priority access UE that supports HPAEP."
+   },
+   "FiveG.Nas.serviceAreaNotOverNon3gpp": {
+    "digest": "f1ca9e5fcfed53420650",
+    "match": true,
+    "observable": true,
+    "why": "Service area restrictions apply only to 3GPP and wireline access, so neither UE nor AMF applies them over other non-3GPP access."
+   }
+  },
+  "missing": [
+   "The HPASE policy is conveyed only if the UE supports HPAEP; no item objects to the network setting the HPASE bit for a UE that does not support it."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.5.2": {
+  "text": "53eca09d409aeace",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.allAllowedWithoutList": {
+    "digest": "36805b3a33ee936da3e7",
+    "match": true,
+    "observable": true,
+    "why": "When REGISTRATION ACCEPT has no Service area list IE, the UE treats all TAs as allowed and deletes the stored lists."
+   },
+   "FiveG.Nas.allowedStatusWhenRestricted": {
+    "digest": "62c9f87646dac8984baf",
+    "match": true,
+    "observable": true,
+    "why": "When it answers paging (idle) or a notification (connected) that indicates non-3GPP access, the UE includes Allowed PDU session status as the text says, with or without an emergency PDU session."
+   },
+   "FiveG.Nas.erasesAreaLists": {
+    "digest": "e9f720670ea3cc95a106",
+    "match": true,
+    "observable": true,
+    "why": "The UE erases both area lists at switch off, at UICC removal, or when the entry for the SNPN is updated."
+   },
+   "FiveG.Nas.forbiddenLeavesAreaLists": {
+    "digest": "ab449705d423caa9b4b6",
+    "match": false,
+    "observable": true,
+    "why": "The text removes a TA from the area lists when it becomes forbidden as 5.5.1.2.5 or 5.5.1.3.5 say, but the item does so for any addition to the forbidden lists, for example under 5.6.1 or 5.3.20."
+   },
+   "FiveG.Nas.noFollowOnInRestrictedUpdate": {
+    "digest": "9c331f6fb3a4cbf805ce",
+    "match": true,
+    "observable": true,
+    "why": "In 5GMM-IDLE mode while restricted, the UE does not set Follow-on request pending in a mobility or periodic registration, except in the five listed cases."
+   },
+   "FiveG.Nas.noServiceWhenConnectedRestricted": {
+    "digest": "dbd4b0e46484603d2b0c",
+    "match": true,
+    "observable": true,
+    "why": "In 5GMM-CONNECTED mode while restricted, the UE starts no service request except in the listed cases, and with a non-allowed list it also asks for no resume."
+   },
+   "FiveG.Nas.noServiceWhenIdleRestricted": {
+    "digest": "95cd9de7ecf41657d7a7",
+    "match": true,
+    "observable": true,
+    "why": "In 5GMM-IDLE mode while restricted, the UE starts no service request and asks for no resume, except in the eight listed cases."
+   },
+   "FiveG.Nas.noSmWhenRestricted": {
+    "digest": "f0058117aeea1ba8179f",
+    "match": true,
+    "observable": true,
+    "why": "In connected mode while restricted, the UE starts no 5GSM procedure except for emergency services or a PS data off status change."
+   },
+   "FiveG.Nas.noUplinkStatusInRestrictedService": {
+    "digest": "a40862abed320998040a",
+    "match": true,
+    "observable": true,
+    "why": "While restricted, the UE leaves the Uplink data status IE out of SERVICE REQUEST and CONTROL PLANE SERVICE REQUEST, except for emergency, or for high priority access in connected mode with a non-allowed list."
+   },
+   "FiveG.Nas.noUplinkStatusInRestrictedUpdate": {
+    "digest": "8855365649f06663e5c8",
+    "match": true,
+    "observable": true,
+    "why": "While restricted, the UE does not include the Uplink data status IE in a mobility or periodic registration, except for emergency services."
+   },
+   "FiveG.Nas.nonAllowedServiceOutsideArea": {
+    "digest": "f41a8f5aa854da0df349",
+    "match": true,
+    "observable": true,
+    "why": "Outside the allowed area in the RA, or in a non-allowed TA, the UE enters 5GMM-REGISTERED.NON-ALLOWED-SERVICE."
+   },
+   "FiveG.Nas.normalServiceInsideArea": {
+    "digest": "adeaaeb411f7e345d854",
+    "match": true,
+    "observable": true,
+    "why": "Inside the allowed area, or in the RA outside the non-allowed area, a UE that is not high priority (or is high priority but not exempt) stays in NORMAL-SERVICE and may start any procedure."
+   },
+   "FiveG.Nas.oneKindOfArea": {
+    "digest": "2d53cdb86c7c4b37d560",
+    "match": true,
+    "observable": true,
+    "why": "The network never sends both kinds of area, more than 16 TAs (except for an all-TAs allowed area), or TAs outside the registered PLMN, its equivalent PLMNs in the RA, or the registered SNPN."
+   },
+   "FiveG.Nas.storesAllowedArea": {
+    "digest": "25478d765805461bf102",
+    "match": true,
+    "observable": true,
+    "why": "The two cases for an allowed area indication (explicit list, or all TAIs allowed) match a) and b)."
+   },
+   "FiveG.Nas.storesNonAllowedArea": {
+    "digest": "e060f5401510f1752b00",
+    "match": true,
+    "observable": true,
+    "why": "On receiving a non-allowed area indication, the UE replaces its non-allowed list and deletes any allowed list."
+   },
+   "FiveG.Nas.transportWhenRestricted": {
+    "digest": "33e854b3258efc1bbbd7",
+    "match": false,
+    "observable": true,
+    "why": "The text forbids the NAS transport procedure in connected mode while restricted, except for the listed contents, but this item demands performing it."
+   },
+   "FiveG.Nas.uplinkOnlyForEmergencySession": {
+    "digest": "c544b05e889e4893f65e",
+    "match": true,
+    "observable": true,
+    "why": "For emergency services while restricted, the UE shows pending uplink data only for the emergency PDU session."
+   }
+  },
+  "missing": [
+   "In 5GMM-CONNECTED mode (or with RRC inactive indication) while restricted, the UE shall not perform the NAS transport procedure except to send the listed contents (item 76 is rejected).",
+   "When a TA is added to a list of 5GS forbidden tracking areas as 5.5.1.2.5 or 5.5.1.3.5 say, it shall be removed from the list of allowed or non-allowed tracking areas (item 80 is rejected)."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "5.3.5.3": {
+  "text": "740105b2850f3ecd",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.enforcesAfterCause28": {
+    "digest": "da43c27b2ba4e6e343ba",
+    "match": true,
+    "observable": true,
+    "why": "After #28 over wireline access, the 5G-RG or W-AGF starts enforcing the restrictions and enters 5GMM-REGISTERED.NON-ALLOWED-SERVICE."
+   },
+   "FiveG.Nas.rgStopsEnforcing": {
+    "digest": "e547d0c2e91ddacc7a3e",
+    "match": true,
+    "observable": true,
+    "why": "On switch off, UICC removal, or use of another wireline access network, the 5G-RG stops enforcing the restrictions."
+   },
+   "FiveG.Nas.wagfStopsEnforcing": {
+    "digest": "69cb4479474246138960",
+    "match": true,
+    "observable": true,
+    "why": "When the W-AGF determines that the FN-CRG is switched off, it stops enforcing the restrictions for the FN-CRG and for an N5GC device that FN-CRG serves."
+   },
+   "FiveG.Nas.wirelineNoService": {
+    "digest": "930040a7c6fdfbc3aa92",
+    "match": true,
+    "observable": true,
+    "why": "In wireline NON-ALLOWED-SERVICE, no service request except for emergency services, fallback (idle only) or high priority access."
+   },
+   "FiveG.Nas.wirelineNoSm": {
+    "digest": "d873efeeeb70ba23e0a4",
+    "match": true,
+    "observable": true,
+    "why": "In wireline NON-ALLOWED-SERVICE in connected mode, the 5G-RG or W-AGF starts no 5GSM procedure except for emergency services or high priority access."
+   },
+   "FiveG.Nas.wirelineNoUplinkStatus": {
+    "digest": "7a9cd292f80673d45a87",
+    "match": true,
+    "observable": true,
+    "why": "In wireline NON-ALLOWED-SERVICE, no Uplink data status IE in mobility or periodic registration, except for the idle and connected exceptions listed."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.10": {
+  "text": "83b57a292956c468",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.choosesExemptListWhereItIs": {
+    "digest": "5455954dba0df80eec4f",
+    "match": true,
+    "observable": true,
+    "why": "The seven cases pick the exempt list by HPLMN, VPLMN, subscribed SNPN, selected entry and PLMN subscription as the exceptions 1 to 7 and the fallback sentences say."
+   },
+   "FiveG.Nas.dataOffChangeByModification": {
+    "digest": "fbfdcceba7481912b3ad",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall indicate a change of the data off status for the PDU session with the UE-requested PDU session modification procedure."
+   },
+   "FiveG.Nas.dataOffHoldsUplink": {
+    "digest": "c9af38754f201282171f",
+    "match": true,
+    "observable": true,
+    "why": "With data off activated the UE must not send non-exempt IP packets nor Ethernet or Unstructured packets via 3GPP access."
+   },
+   "FiveG.Nas.dataOffLetsExemptGo": {
+    "digest": "1035f8e842273d9018e8",
+    "match": true,
+    "observable": true,
+    "why": "With data off activated, the UE may still send IP packets of the exempt services of the list in use, of the USIM file, of 24.229 and of 24.623."
+   },
+   "FiveG.Nas.givesDataOffStatusInRequests": {
+    "digest": "cb975b7e20b3ef09d545",
+    "match": true,
+    "observable": true,
+    "why": "The four cases give the status in establishment (except the transfer and MA cases unless the status changed) and in modification, as the clause obliges."
+   },
+   "FiveG.Nas.mayLeaveOutUnchangedStatus": {
+    "digest": "eafed50bf7b2347abbd8",
+    "match": true,
+    "observable": true,
+    "why": "For the transfer and MA cases with an unchanged status the UE need not provide the status, a permission."
+   },
+   "FiveG.Nas.networkHandlesDataOff": {
+    "digest": "a01c7a21d182eba9cd5c",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges the network to support 3GPP PS data off, which the SMF does when it learns the UE status."
+   },
+   "FiveG.Nas.noDataOffOtherwise": {
+    "digest": "1f72f9febe47f03b9a28",
+    "match": true,
+    "observable": true,
+    "why": "Outside an activated status, or via non-3GPP access, the UE may send uplink user data packets without restriction, as the clause says."
+   }
+  },
+  "missing": [
+   "When data off is activated and no exempt list applies to the UE (none configured, or none configured for its case), the UE must still not send uplink IP packets via 3GPP access except those of the USIM file, of 24.229 and of 24.623; item 8 only covers a UE that uses one of the five lists."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.12": {
+  "text": "577a35cabc849588",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.backOffAtEstablishment": {
+    "digest": "7331c16258cd686cbae5",
+    "match": true,
+    "observable": true,
+    "why": "In a PLMN, a back-off timer given at establishment is tied to the DNN and S-NSSAI provided, the mapped S-NSSAI in a VPLMN or EHPLMN with mapped S-NSSAIs, or the DNN alone for cause #27."
+   },
+   "FiveG.Nas.backOffAtModification": {
+    "digest": "e8ff1d473797c8e91bfb",
+    "match": true,
+    "observable": true,
+    "why": "A back-off timer given at modification is tied to the DNN of the establishment and to the S-NSSAI of the session, its mapped S-NSSAI in a VPLMN or EHPLMN with mapped S-NSSAIs, or to no S-NSSAI."
+   },
+   "FiveG.Nas.backOffReach": {
+    "digest": "a365b66806b9dbee8d1a",
+    "match": true,
+    "observable": true,
+    "why": "With re-attempt in S1 mode allowed the timer applies only to N1 mode for the procedure and its combination, otherwise to both N1 and S1 mode for the [PLMN, DNN] combination."
+   },
+   "FiveG.Nas.emergencyDespiteNoDnnTimer": {
+    "digest": "b94dc6258e88f0827d43",
+    "match": true,
+    "observable": true,
+    "why": "A running back-off timer for no DNN does not affect the ability of the UE to request an emergency PDU session."
+   },
+   "FiveG.Nas.highPriorityDespiteBackOff": {
+    "digest": "4786db897cc1136e4855",
+    "match": true,
+    "observable": true,
+    "why": "A UE configured for high priority access is allowed to initiate 5GSM procedures while the back-off timer runs or is deactivated."
+   },
+   "FiveG.Nas.mayBackOffForEquivalents": {
+    "digest": "c73c38e6d087d2399ece",
+    "match": false,
+    "observable": true,
+    "why": "The clause lets the network indicate back-off for the equivalent PLMNs or SNPNs only within the re-attempt indicator, so only for causes where that indicator may be given, while the item allows it for every 5GSM reject."
+   },
+   "FiveG.Nas.mayBackOffLocallyAfterFailure": {
+    "digest": "fa8dc211632bb13052c5",
+    "match": true,
+    "observable": true,
+    "why": "Without a back-off timer for #29, #31 or #38 the UE may use a local back-off timer for the rejected procedure and the DNN."
+   },
+   "FiveG.Nas.mayGiveReattempt": {
+    "digest": "b1c06b64e368e48ffaf6",
+    "match": true,
+    "observable": true,
+    "why": "The network may include the re-attempt indicator for causes other than the nine listed, which the case excludes exactly."
+   },
+   "FiveG.Nas.mayGiveSmBackOff": {
+    "digest": "0622bc7042856b521806",
+    "match": true,
+    "observable": true,
+    "why": "The network may include a back-off timer value for 5GSM causes other than the thirteen listed, which the case excludes exactly."
+   },
+   "FiveG.Nas.memorizesDnnAndSlice": {
+    "digest": "79f99cff46ee73d5250f",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall memorize the DNN and the S-NSSAI provided during the PDU session establishment."
+   },
+   "FiveG.Nas.noBackOffForEmergency": {
+    "digest": "5499b5f48795ddc044d0",
+    "match": true,
+    "observable": true,
+    "why": "The back-off timer for [no DNN, no S-NSSAI], or [no DNN] for cause #27, is never started by a 5GSM procedure of an emergency PDU session."
+   },
+   "FiveG.Nas.noBackOffForSomeCauses": {
+    "digest": "70009dfa742697fb65e4",
+    "match": true,
+    "observable": true,
+    "why": "The back-off timer value of this clause is allowed only for causes other than the listed ones, and the item forbids it for those not handled by T3396, T3584 or T3585."
+   },
+   "FiveG.Nas.noRatcInSnpn": {
+    "digest": "e24f2bc33c3d41fe18fb",
+    "match": true,
+    "observable": true,
+    "why": "The RATC bit and its derivation shall not be applicable in an SNPN."
+   },
+   "FiveG.Nas.noReattemptForSomeCauses": {
+    "digest": "e1fa4de3bcf16346526e",
+    "match": true,
+    "observable": true,
+    "why": "The re-attempt indicator is allowed only for causes other than #26, #28, #39, #46, #54, #67, #68, #69 and #86, so the network does not include it for those."
+   }
+  },
+  "missing": [
+   "In a PLMN or an SNPN, the network may also indicate in the re-attempt indicator that the back-off applies to each PLMN of the equivalent PLMN list, or each SNPN of the equivalent SNPN list, but only where it may give the re-attempt indicator."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.13": {
+  "text": "ef94e6aa236a7fcf",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.appliesInitialSmallDataRates": {
+    "digest": "72e7c29f6b7ae526043f",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall apply the initial small data rate control parameters received at establishment for the validity period."
+   },
+   "FiveG.Nas.appliesSmallDataRatesAfterValidity": {
+    "digest": "f43c8a234cf44c75e4cc",
+    "match": true,
+    "observable": true,
+    "why": "When the validity period expires the small data rate control parameters shall be applied."
+   },
+   "FiveG.Nas.givesSmallDataRatesUp": {
+    "digest": "bb3b4355f3a3d2849303",
+    "match": true,
+    "observable": false,
+    "why": "The NAS shall provide the indicated rates to upper layers for enforcement."
+   },
+   "FiveG.Nas.keepsRateStatusForS1": {
+    "digest": "7613548a7d77945e9e6a",
+    "match": true,
+    "observable": true,
+    "why": "Upon change from N1 to S1 mode the UE shall store the current small data rate control status for the PDU sessions transferred."
+   },
+   "FiveG.Nas.keepsSmallDataRate": {
+    "digest": "f45a4ad0c49748dd0c9d",
+    "match": true,
+    "observable": true,
+    "why": "In NB-N1 or WB-N1 mode the UE shall limit the rate of its uplink user data messages to the small data rate control."
+   },
+   "FiveG.Nas.mayGiveRemainingRates": {
+    "digest": "107b36c31e9070a119ca",
+    "match": true,
+    "observable": true,
+    "why": "If the UE indicated CIoT support and a stored status is still valid, the network may give the remaining status as initial parameters at a later establishment."
+   },
+   "FiveG.Nas.mayGiveSmallDataRate": {
+    "digest": "2941f16cbb61db4fa04c",
+    "match": true,
+    "observable": true,
+    "why": "If the UE indicates CIoT support the network may provide the small data rate control parameters, and those for exception data only along with them."
+   },
+   "FiveG.Nas.mayReportExceptionBeyondLimit": {
+    "digest": "523d1ab0b2ab0dcec2bc",
+    "match": true,
+    "observable": true,
+    "why": "With the allowed indication, and either no additional parameters or the additional limit not reached, the UE may send exception reports beyond the limit."
+   },
+   "FiveG.Nas.mayStoreRateStatus": {
+    "digest": "a6a1afe2ab43a896d41e",
+    "match": true,
+    "observable": true,
+    "why": "During PDU session release, if small data rate control was applied, the network may store the status."
+   },
+   "FiveG.Nas.noExceptionBeyondLimitOtherwise": {
+    "digest": "5d0f30281b90bcbd43ea",
+    "match": true,
+    "observable": true,
+    "why": "At the limit, exception reports count against the small data rate control unless the allowed indication is given and the additional limit, if any, is not reached."
+   },
+   "FiveG.Nas.noRateStatusWithoutControl": {
+    "digest": "51bdce22277e59a100d6",
+    "match": true,
+    "observable": true,
+    "why": "The network may store the status only if small data rate control was applied to the released PDU session, so not otherwise."
+   },
+   "FiveG.Nas.noRemainingRatesOtherwise": {
+    "digest": "59deb6c700624a2a17d3",
+    "match": true,
+    "observable": true,
+    "why": "The remaining status may be given as initial parameters only when the UE indicated CIoT support and a valid status is stored."
+   },
+   "FiveG.Nas.noSmallDataRateOtherwise": {
+    "digest": "93dba54411ddbfce83b3",
+    "match": true,
+    "observable": true,
+    "why": "Without CIoT support no small data rate control parameters, and no exception data parameters without the ordinary ones, since the latter come if and only if the former do."
+   },
+   "FiveG.Nas.usesStoredRateStatusInN1": {
+    "digest": "db3524c4f999eb999431",
+    "match": true,
+    "observable": true,
+    "why": "Upon change from S1 to N1 mode the UE shall use the stored status, if still valid, for the PDU sessions transferred."
+   }
+  },
+  "missing": [
+   "The rates indicated in a NAS procedure apply to the PDU session of that procedure and stay valid until a new value is indicated or the PDU session is released."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.6": {
+  "text": "e5a3fbd44f302cf9",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.asksReleaseOfRemovedArea": {
+    "digest": "669bfc160bac2a034e14",
+    "match": true,
+    "observable": true,
+    "why": "If the LADN service area of the DNN and S-NSSAI of an established PDU session for LADN is removed, the AMF requests the SMF to release it."
+   },
+   "FiveG.Nas.asksReleaseOutsideExtended": {
+    "digest": "dfbab17997241e2e6de2",
+    "match": true,
+    "observable": true,
+    "why": "With the four conditions met the AMF requests the SMF to release the PDU session whose DNN and S-NSSAI have an LADN service area that the UE is out of."
+   },
+   "FiveG.Nas.deletesLadnWhenDeregistered": {
+    "digest": "23a1bd0660c99730c33a",
+    "match": true,
+    "observable": true,
+    "why": "When the UE moves to 5GMM-DEREGISTERED it shall delete the stored LADN information and extended LADN information."
+   },
+   "FiveG.Nas.equivalentTaisInRegistrationArea": {
+    "digest": "da5fe4af3f1c529da1e1",
+    "match": true,
+    "observable": true,
+    "why": "When the AMF gives LADN service area information with TAIs of equivalent PLMNs it shall include them in the registration area."
+   },
+   "FiveG.Nas.findsUeOutOfLadn": {
+    "digest": "a72355aeac6aee877e13",
+    "match": true,
+    "observable": true,
+    "why": "The four cases are the four in which the AMF shall determine the UE presence as out of the LADN service area."
+   },
+   "FiveG.Nas.ladnDnnInEquivalentPlmns": {
+    "digest": "cbddfa41e3c4453240c3",
+    "match": true,
+    "observable": true,
+    "why": "The LADN DNNs received are also considered LADN DNNs in the equivalent PLMNs."
+   },
+   "FiveG.Nas.ladnHoldsInItsArea": {
+    "digest": "86bd76829ddbdc7835f5",
+    "match": true,
+    "observable": true,
+    "why": "The UE considers itself inside in the TAIs of the LADN service area of the registered PLMN or SNPN, and of equivalent PLMNs outside SNPN mode."
+   },
+   "FiveG.Nas.ladnHoldsNowhereElse": {
+    "digest": "5f9051b40ae357d7b8be",
+    "match": false,
+    "observable": true,
+    "why": "In the cases where the UE has no LADN service area information or is not in a valid TAI of it, the UE shall consider itself outside, but the item demands that it considers itself inside."
+   },
+   "FiveG.Nas.ladnPolicyWhenOut": {
+    "digest": "f66dc58d2ebc3b01e476",
+    "match": true,
+    "observable": true,
+    "why": "When the UE has moved out of the LADN service area the SMF shall release the PDU session or its user-plane resources according to operator's policy."
+   },
+   "FiveG.Nas.mayReleaseAfterPeriod": {
+    "digest": "04a940ae156c97b4e01a",
+    "match": true,
+    "observable": true,
+    "why": "If the UE has not returned after the period of the operator's policy, the SMF may release the PDU session for LADN kept in case a2."
+   },
+   "FiveG.Nas.mayReleaseOutside": {
+    "digest": "feb7f12baf783c86b72d",
+    "match": true,
+    "observable": true,
+    "why": "Outside the LADN service area the UE is allowed to release the PDU session for LADN or modify it to indicate a change of the data off status."
+   },
+   "FiveG.Nas.mayUseLadnInside": {
+    "digest": "24332e628e94d8aa4cdd",
+    "match": true,
+    "observable": true,
+    "why": "Inside the LADN service area and in 5GMM-REGISTERED.NORMAL-SERVICE the UE may initiate the listed procedures, the S-NSSAI variant only with extended LADN information."
+   },
+   "FiveG.Nas.noCiotToUeOutOfLadn": {
+    "digest": "4b699a344cb348d4fba0",
+    "match": true,
+    "observable": true,
+    "why": "Once the UE has moved out of the LADN service area the SMF shall not initiate the transfer of CIoT user data via the control plane for the PDU session for LADN."
+   },
+   "FiveG.Nas.noLadnSessionToEpsInIdle": {
+    "digest": "beca9e65b5a6d4c09dc5",
+    "match": true,
+    "observable": true,
+    "why": "Upon inter-system change from N1 to S1 mode in EMM-IDLE mode the UE shall not transfer a PDU session for LADN to EPS."
+   },
+   "FiveG.Nas.nothingElseOutside": {
+    "digest": "0450ce21e84b177c600a",
+    "match": true,
+    "observable": true,
+    "why": "Outside the area the UE is allowed only release and data off modification, so the other LADN procedures are excluded there."
+   },
+   "FiveG.Nas.resumesWhenBack": {
+    "digest": "20da6e5ed348717343b5",
+    "match": true,
+    "observable": true,
+    "why": "In case a2 and b, back within the period, the network re-establishes the user-plane resources for pending downlink data and the SMF shall transfer pending CIoT data."
+   }
+  },
+  "missing": [
+   "The UE shall consider itself outside the LADN service area when it has no LADN service area information for the LADN DNN, when its TAI is not in that information, and when the TAI is neither of the registered PLMN or SNPN nor, outside SNPN access operation mode, of an equivalent PLMN listed in it.",
+   "The UE must not initiate the LADN procedures of the permission (establishment, modification, service request, CIoT transport) inside the LADN service area when it is not in 5GMM-REGISTERED.NORMAL-SERVICE, and no item objects to this."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.7": {
+  "text": "20ed29e1b9e9bc60",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.blockedByT3396": {
+    "digest": "0f1192e8e3f52733bf35",
+    "match": true,
+    "observable": true,
+    "why": "With T3396 running or deactivated the UE must not initiate establishment, modification or, in a PLMN, CIoT transport for the DNN, unless high priority or a data off change."
+   },
+   "FiveG.Nas.emergencyDespiteNoDnnTimer": {
+    "digest": "b94dc6258e88f0827d43",
+    "match": true,
+    "observable": true,
+    "why": "A running T3396 for no DNN, or the timers for no DNN of 6.2.8 and 6.2.12, does not affect the ability of the UE to request an emergency PDU session."
+   },
+   "FiveG.Nas.keepsOtherLadnT3396": {
+    "digest": "185e7d82943cebe0f4df",
+    "match": true,
+    "observable": true,
+    "why": "Only the T3396 of the LADN DNN started in this PLMN or an equivalent PLMN is stopped, so the others keep running."
+   },
+   "FiveG.Nas.mayBackOffLocallyFor26": {
+    "digest": "bad5a174db67fc100334",
+    "match": true,
+    "observable": true,
+    "why": "Without T3396 for #26 the UE may use a local back-off timer that holds back any 5GSM procedure for the respective DNN."
+   },
+   "FiveG.Nas.mayStartDnnCongestion": {
+    "digest": "e1eac077ee173da51f75",
+    "match": true,
+    "observable": true,
+    "why": "The network may start DNN based congestion control when DNN congestion criteria are met."
+   },
+   "FiveG.Nas.memorizesDnnAndSlice": {
+    "digest": "79f99cff46ee73d5250f",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall memorize the DNN provided at the establishment, and 6.2.8 and 6.2.12 add the S-NSSAI."
+   },
+   "FiveG.Nas.noDnnCongestionWithoutCriteria": {
+    "digest": "3a8c8b587dddaf1be10c",
+    "match": true,
+    "observable": true,
+    "why": "The network may start DNN based congestion control when the criteria are met, which excludes starting it otherwise."
+   },
+   "FiveG.Nas.noT3396ForEmergency": {
+    "digest": "334267f6edb9ba69e59c",
+    "match": true,
+    "observable": true,
+    "why": "T3396 associated with no DNN is never started by a 5GSM procedure of an emergency PDU session."
+   },
+   "FiveG.Nas.stopsLadnT3396Started": {
+    "digest": "b4533c07e75681923e0f",
+    "match": true,
+    "observable": true,
+    "why": "The running T3396 of the LADN DNN associated with the PLMN and equivalent PLMNs where it was started is stopped."
+   },
+   "FiveG.Nas.t3396Association": {
+    "digest": "369a661a8a6e0b006b10",
+    "match": true,
+    "observable": true,
+    "why": "T3396 is associated with the DNN provided at the establishment, or with no DNN when none was provided."
+   },
+   "FiveG.Nas.t3396Basis": {
+    "digest": "5a0df18804db58740d62",
+    "match": true,
+    "observable": true,
+    "why": "The five cases give the per DNN, LADN, per DNN and SNPN, and per DNN, SNPN and selected entry or PLMN subscription bases of the clause."
+   },
+   "FiveG.Nas.t3396InSnpn": {
+    "digest": "c178aafff4c026dd0ace",
+    "match": true,
+    "observable": true,
+    "why": "In an SNPN the UE applies T3396 for all the equivalent SNPNs if it supports them, otherwise for the registered SNPN."
+   },
+   "FiveG.Nas.ueDnnCongestionAs627": {
+    "digest": "de614dcb8555c95a838b",
+    "match": true,
+    "observable": true,
+    "why": "By 5.3.10, when DNN based congestion control is activated at the AMF, the UE performs the congestion control of 5.4.5 and 6.2.7."
+   },
+   "FiveG.Nas.usesSelectedDnnAndSlice": {
+    "digest": "1f0109c9147d84734f27",
+    "match": true,
+    "observable": true,
+    "why": "For a non-emergency PDU session without a DNN, or without an S-NSSAI, the network uses the selected DNN or S-NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.8": {
+  "text": "aac06366ea3f0908",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.blockedByT3584": {
+    "digest": "4cbb92bb8bdabff52c46",
+    "match": true,
+    "observable": true,
+    "why": "With T3584 running or deactivated the UE must not initiate the three procedures for the combination unless high priority or a data off change."
+   },
+   "FiveG.Nas.blockedByT3584Everywhere": {
+    "digest": "4ab16c105afa53a47b17",
+    "match": true,
+    "observable": true,
+    "why": "With T3584 for all PLMNs the UE must not initiate the three procedures in the HPLMN, VPLMN and EHPLMN cases and for no S-NSSAI in any PLMN."
+   },
+   "FiveG.Nas.blockedByT3584InEquivalentSnpns": {
+    "digest": "486c0e3f926ab799af2f",
+    "match": true,
+    "observable": true,
+    "why": "With T3584 for all equivalent SNPNs, the UE must not initiate establishment or modification when the provided, or mapped, combination matches, or for no S-NSSAI."
+   },
+   "FiveG.Nas.blockedByT3585": {
+    "digest": "f574a85b1b9dd9b54972",
+    "match": true,
+    "observable": true,
+    "why": "With T3585 running or deactivated the UE must not initiate establishment or modification for the S-NSSAI unless high priority or a data off change."
+   },
+   "FiveG.Nas.blockedByT3585Everywhere": {
+    "digest": "ea561ff6f7b34d99192c",
+    "match": true,
+    "observable": true,
+    "why": "With T3585 for all PLMNs the UE must not initiate the three procedures in the HPLMN, VPLMN and EHPLMN cases and for no S-NSSAI in any PLMN."
+   },
+   "FiveG.Nas.blockedByT3585InEquivalentSnpns": {
+    "digest": "d4223771a0baf4ae9c23",
+    "match": true,
+    "observable": true,
+    "why": "With T3585 for all equivalent SNPNs, the UE must not initiate establishment or modification when the provided, or mapped, S-NSSAI matches, or for no S-NSSAI."
+   },
+   "FiveG.Nas.emergencyDespiteNoDnnTimer": {
+    "digest": "b94dc6258e88f0827d43",
+    "match": true,
+    "observable": true,
+    "why": "A running T3584 for no DNN and an S-NSSAI does not affect the ability of the UE to request an emergency PDU session."
+   },
+   "FiveG.Nas.mayBackOffLocallyFor67": {
+    "digest": "306f6fe83205f5560afb",
+    "match": true,
+    "observable": true,
+    "why": "Without T3584 for #67 the UE may use a local back-off timer for the respective DNN and S-NSSAI."
+   },
+   "FiveG.Nas.mayBackOffLocallyFor69": {
+    "digest": "5ac3e00bf87eed6a1f07",
+    "match": true,
+    "observable": true,
+    "why": "Without T3585 for #69 the UE may use a local back-off timer for the respective S-NSSAI."
+   },
+   "FiveG.Nas.mayStartSliceCongestion": {
+    "digest": "5065691ccbf23c61191e",
+    "match": true,
+    "observable": true,
+    "why": "The network may start S-NSSAI based congestion control when S-NSSAI congestion criteria are met."
+   },
+   "FiveG.Nas.memorizesDnnAndSlice": {
+    "digest": "79f99cff46ee73d5250f",
+    "match": true,
+    "observable": true,
+    "why": "The UE shall memorize the DNN and the S-NSSAI provided during the PDU session establishment."
+   },
+   "FiveG.Nas.noSliceCongestionWithoutCriteria": {
+    "digest": "4683aef05b1e77f06368",
+    "match": true,
+    "observable": true,
+    "why": "The network may start S-NSSAI based congestion control when the criteria are met, which excludes starting it otherwise."
+   },
+   "FiveG.Nas.noT3584ForEmergency": {
+    "digest": "b785050e1c60ad348b7c",
+    "match": true,
+    "observable": true,
+    "why": "T3584 associated with no DNN and an S-NSSAI is never started by a 5GSM procedure of an emergency PDU session."
+   },
+   "FiveG.Nas.sliceTimerAtEstablishment": {
+    "digest": "59f98ccde8c17508588c",
+    "match": true,
+    "observable": true,
+    "why": "T3584 or T3585 given at establishment is associated with the S-NSSAI provided, including no S-NSSAI."
+   },
+   "FiveG.Nas.t3584AtModification": {
+    "digest": "c09c7e71631f40231cb4",
+    "match": true,
+    "observable": true,
+    "why": "T3584 given at modification or release is tied to the DNN of the establishment and to its S-NSSAI, or to no S-NSSAI when none was given or the connection came from S1 mode."
+   },
+   "FiveG.Nas.t3584Basis": {
+    "digest": "0cfbc0fe6239f3a00cf5",
+    "match": true,
+    "observable": true,
+    "why": "The four cases give the per S-NSSAI, DNN and PLMN, per S-NSSAI, DNN and SNPN, and per S-NSSAI, DNN, SNPN and selected entry or PLMN subscription bases of T3584."
+   },
+   "FiveG.Nas.t3584Reach": {
+    "digest": "c4f9f1b6327f8e3f714f",
+    "match": true,
+    "observable": true,
+    "why": "With the ABO bit and #67 T3584 applies to all PLMNs or equivalent SNPNs, and then in a VPLMN or unsubscribed SNPN to the mapped S-NSSAI and DNN, otherwise to the registered one."
+   },
+   "FiveG.Nas.t3585Access": {
+    "digest": "ddfb4f73ffc5832412cf",
+    "match": true,
+    "observable": true,
+    "why": "With the CATBO bit and #69 T3585 applies to the current access, otherwise to both accesses while the T3585 of the other access is stopped."
+   },
+   "FiveG.Nas.t3585AtModification": {
+    "digest": "45d2453910712104667e",
+    "match": true,
+    "observable": true,
+    "why": "T3585 given at modification or release is tied to the S-NSSAI of the session, or to no S-NSSAI when none was given or the connection came from S1 mode."
+   },
+   "FiveG.Nas.t3585Basis": {
+    "digest": "41e9f9af6ca5837ce6b6",
+    "match": true,
+    "observable": true,
+    "why": "The four cases give the per S-NSSAI and PLMN, per S-NSSAI and SNPN, and per S-NSSAI, SNPN and selected entry or PLMN subscription bases of T3585."
+   },
+   "FiveG.Nas.t3585Reach": {
+    "digest": "c91fefb415c3f5143599",
+    "match": true,
+    "observable": true,
+    "why": "With the ABO bit and #69 T3585 applies to all PLMNs or equivalent SNPNs, and then in a VPLMN or unsubscribed SNPN to the mapped S-NSSAI, otherwise to the registered one."
+   },
+   "FiveG.Nas.ueSliceCongestionAs628": {
+    "digest": "15c38328b30f0db8db56",
+    "match": true,
+    "observable": true,
+    "why": "By 5.3.11, when S-NSSAI based congestion control is activated at the AMF, the UE performs the congestion control of 5.4.5 and 6.2.8."
+   },
+   "FiveG.Nas.usesSelectedDnnAndSlice": {
+    "digest": "1f0109c9147d84734f27",
+    "match": true,
+    "observable": true,
+    "why": "For a non-emergency PDU session without a DNN, or without an S-NSSAI, the network uses the selected DNN or S-NSSAI."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.9.2": {
+  "text": "591c6244843b3716",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.givesNewSessionAttributes": {
+    "digest": "2ea51ca023ad753f7c6b",
+    "match": true,
+    "observable": false,
+    "why": "Each 5GSM entity shall indicate the attributes of a newly established PDU session to the upper layers."
+   },
+   "FiveG.Nas.givesReleasedSessionId": {
+    "digest": "11b9c463d7f361a02ae1",
+    "match": true,
+    "observable": false,
+    "why": "The 5GSM entity handling a released PDU session shall give its PDU session identity to the upper layers."
+   },
+   "FiveG.Nas.urspMayAskSessions": {
+    "digest": "035426d028edfe1ab9df",
+    "match": true,
+    "observable": false,
+    "why": "The upper layers may ask a 5GSM entity to establish a PDU session, release one, or both."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.2.9.3": {
+  "text": "ae3ea56de29d08b6",
+  "reader": "Opus 5.5",
+  "date": "2026-12-30",
+  "rules": {
+   "FiveG.Nas.givesNewSessionAttributes": {
+    "digest": "2ea51ca023ad753f7c6b",
+    "match": true,
+    "observable": false,
+    "why": "Each 5GSM entity of the relay UE, as of any UE by 6.2.9.2, shall indicate the attributes of the newly established PDU session to the upper layers."
+   },
+   "FiveG.Nas.givesReleasedSessionId": {
+    "digest": "11b9c463d7f361a02ae1",
+    "match": true,
+    "observable": false,
+    "why": "The 5GSM entity handling a released PDU session shall give its PDU session identity to the upper layers."
+   },
+   "FiveG.Nas.prosepMayAskSessions": {
+    "digest": "f2302cb9fe29f282b64e",
+    "match": true,
+    "observable": false,
+    "why": "In a 5G ProSe layer-3 UE-to-network relay UE the upper layers may ask the 5GSM entity to establish a PDU session, release one, or both."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
  }
 }

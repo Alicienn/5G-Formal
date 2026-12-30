@@ -146,3 +146,5 @@ The 15 missing demands of the second readings, and a doubt of the author on the 
 The two refusals were right and are corrected. One fact stood for a phone that started SNPN access operation mode for an emergency call and for one that stopped it; the text tells the first to go back to a PLMN, and allows the second to go back to an SNPN. Two earlier readers had accepted it.
 
 The demands that were missing are now stated, by the agent that also repaired the core services ([service-base.md](service-base.md)).
+
+2026-12-30, by mistake: a packet of 38.304 clause 7 made on 2026-12-29, before the repairs, was given to one more reader ($1.37). Its answers are not recorded. It found the 11 planted errors, accepted the 87 other items, and named demands that it saw nowhere: in 7.2.1, that the reference frame of the PEI occasion is the one of the UE's own paging frame, and which symbol offset i_s selects; in 7.5.0, not to stop LP-WUS monitoring without the exit condition, and the reference frame of the LP-WUS occasion. To look at in the next repair of this package.
