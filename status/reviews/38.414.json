@@ -48,18 +48,22 @@
     "digest": "3e1128f227cb03b4e7ce",
     "match": true,
     "observable": true,
-    "why": "Using GTP-U per TS 29.281 means a G-PDU carries the T-PDU it was given unchanged after the GTP header, and the item requires the sent body to equal the given or relayed T-PDU, with no extra condition and no stronger demand."
+    "why": "A G-PDU under TS 29.281, which this clause makes mandatory on NG-U, is a GTP-U header followed by the unchanged T-PDU, so whenever the given T-PDU is known the body has to equal it."
+   },
+   "FiveG.Gtpu.ngUserPlaneIsGtpU": {
+    "digest": "5c42d59f41dd5cccf35d",
+    "match": true,
+    "observable": true,
+    "why": "The clause obliges GTP-U on NG-U, and every user-data payload carried there is required to start with a GTP version 1, PT=1 header whose length field matches the payload length, which is what using GTP-U as defined in TS 29.281 means for the bytes on the wire."
    },
    "FiveG.Gtpu.udpIsThePath": {
     "digest": "c50eb41f8ff6bb722b5b",
     "match": true,
     "observable": true,
-    "why": "Clause 5.2 requires GTP-U as defined in TS 29.281, which runs over UDP, so requiring the outer packets of a GTP-U entity to carry protocol 17 is part of that demand (it is also stated outright in clause 5.3), and it is neither stronger nor weaker."
+    "why": "Using GTP-U as TS 29.281 defines it, which this clause requires and the item's other sources also state, means carrying it over UDP, so outer packets with protocol 17 are what the clause asks for."
    }
   },
-  "missing": [
-   "No accepted item requires the user plane over NG-U toward the 5GC to be carried in GTP-U messages at all (GTP version 1, protocol type 1, the header of TS 29.281): items 4 and 6 only check the UDP protocol number and the G-PDU body, so carrying the data streams in some other protocol over UDP, or in a malformed GTP header, draws no objection."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

@@ -300,59 +300,83 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.arrivalIsNotifiedWhenAsked": {
+    "digest": "8230c529280a497ac5e3",
+    "match": false,
+    "observable": true,
+    "why": "The clause ties notification to NOCP; the item narrows the condition to packets that are first both for the FAR and for the flow, which matches neither the EPC (first per FAR) nor the 5GC (first per QoS flow) rule."
+   },
    "FiveG.Pfcp.bufferingParametersAreInABar": {
     "digest": "31e621c39e94a8db18c2",
     "match": true,
     "observable": true,
-    "why": "Buffering parameters shall sit in a BAR at session level referenced by the FAR, not in the FAR itself."
+    "why": "Buffering parameters go in a session-level BAR referenced by the FAR, not in the FAR itself."
    },
    "FiveG.Pfcp.correlatedQersAreTheSame": {
     "digest": "9dd366fd81613a84ceab",
     "match": true,
     "observable": true,
-    "why": "QERs with the same correlation ID in several sessions shall have the same contents."
+    "why": "QERs sharing a correlation ID are provisioned with the same contents in each session."
    },
    "FiveG.Pfcp.correlationCoversAllPdrs": {
     "digest": "0005c47c8aa9c7fb6116",
     "match": true,
     "observable": true,
-    "why": "The same correlation ID shall be set on the QERs of all PDRs of the non-GBR bearers to the same APN."
+    "why": "For APN-AMBR the same correlation ID is set on the QERs of all the concerned PDRs."
    },
    "FiveG.Pfcp.correlationIsForAnApn": {
     "digest": "3934ede24160a2c0433b",
     "match": true,
     "observable": true,
-    "why": "The correlation ID shall only be used to enforce the APN-AMBR (and the rate of the other source) for a UE in EPC or that may move there."
+    "why": "The correlation ID is used for APN-AMBR in EPC, or provided for a 5GC session that may move to EPC."
    },
    "FiveG.Pfcp.correlationMayComeBeforeAMove": {
     "digest": "94cf63fada2386103815",
     "match": true,
     "observable": true,
-    "why": "The correlation ID may be given over N4 for a PDU session that may move later to EPC."
+    "why": "For a 5GC session that may move to EPC, the CP function may provide the correlated QERs."
    },
    "FiveG.Pfcp.deletionLeavesNothing": {
     "digest": "67956366def577ea93b5",
     "match": true,
     "observable": true,
-    "why": "At session deletion the UP function shall delete the session context and its non-preconfigured rules."
+    "why": "At session deletion the UP function deletes the context and all non-preconfigured rules."
    },
    "FiveG.Pfcp.highestPrecedenceIsTaken": {
     "digest": "143d0501401eecb81a9c",
     "match": true,
     "observable": true,
-    "why": "The UP function looks only in the packet's session and selects the matching PDR of highest precedence."
+    "why": "The session is identified first, then only the highest precedence (lowest value) matching PDR is selected."
+   },
+   "FiveG.Pfcp.joinsAreTreatedAsAsked": {
+    "digest": "9490e6e82b0c51a9eb0b",
+    "match": true,
+    "observable": true,
+    "why": "IPMA and IPMD ask the UP function to accept or deny joins to an IP multicast group."
    },
    "FiveG.Pfcp.lookupGoesOnOnlyForReplication": {
     "digest": "51d0c00180447b1d0d91",
     "match": true,
     "observable": true,
-    "why": "The lookup stops at the first match, except with carry-on, IP multicast or the same MBS session where it shall go on."
+    "why": "Lookup continues in other sessions only for carry-on, IP multicast and same MBS session cases; otherwise it stops."
+   },
+   "FiveG.Pfcp.matchFieldsStandForHeaders": {
+    "digest": "635d98be1107dd8e99ea",
+    "match": true,
+    "observable": true,
+    "why": "Match fields correspond to outer and/or inner header fields (F-TEID outer, SDF filter inner)."
+   },
+   "FiveG.Pfcp.mbsDataGoesAsAsked": {
+    "digest": "5a41c14b32da10c5857b",
+    "match": true,
+    "observable": true,
+    "why": "FSSM and MBSU ask for multicast forwarding and unicast replication of MBS data."
    },
    "FiveG.Pfcp.noTwoPdrsWithTheSameMatch": {
     "digest": "bde63918fe8e5f26b116",
     "match": true,
     "observable": true,
-    "why": "The CP function shall not provision more than one PDR with the same match fields."
+    "why": "The CP function must not provision two PDRs with the same match fields and values."
    },
    "FiveG.Pfcp.packetMatchesAPredefinedPdr": {
     "digest": "4f1454b1551d1f525529",
@@ -364,129 +388,124 @@
     "digest": "9423d72d2432a05d590d",
     "match": true,
     "observable": true,
-    "why": "A packet matches a PDR when every match field matches, with any instance matching and masks honoured."
+    "why": "A packet matches when every present field has an instance matching, with masks applied."
    },
    "FiveG.Pfcp.packetRateHasItsQer": {
     "digest": "0b85943754031e58f383",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The APN-AMBR and the other rates named in the further sources are enforced through QERs set by the CP function."
+    "why": "Clause 5.2.1 says nothing about controlling packet rates with a QER; the item states a rule from other clauses only."
    },
    "FiveG.Pfcp.packetsAreTreatedAsTheFarSays": {
     "digest": "86bd09e550c7706e2ec0",
     "match": true,
     "observable": true,
-    "why": "The UP function shall forward, buffer or duplicate packets as the Apply Action asks."
+    "why": "The UP function applies the Apply Action and uses forwarding/buffering/duplicating parameters only when the matching flag asks for it."
    },
    "FiveG.Pfcp.parametersMayStay": {
     "digest": "43ec6be252922d4ce265",
     "match": true,
     "observable": true,
-    "why": "Forwarding, buffering or duplicating parameters may stay in the FAR when the Apply Action does not ask for that treatment."
+    "why": "Forwarding, buffering or duplicating parameters may stay configured when the matching flag is not set."
    },
    "FiveG.Pfcp.pdrHasItsPdi": {
     "digest": "6b239ce888aace4f5a47",
     "match": true,
     "observable": true,
-    "why": "Each PDR shall contain a PDI."
+    "why": "Each PDR contains a PDI (with its mandatory Source Interface)."
    },
    "FiveG.Pfcp.pdrHasOneFar": {
     "digest": "76e7e733bca4a528e331",
     "match": true,
     "observable": true,
-    "why": "A PDR carries its FAR (or a MAR or activated predefined rules) with at most one FAR ID and one MAR ID, per the PDR provisioning rules."
+    "why": "A PDR has a FAR (or MAR or activated predefined rules), at most one FAR ID and at most one MAR."
    },
    "FiveG.Pfcp.pdrIdentifiesItsSession": {
     "digest": "3c314012df908e7c5587",
     "match": true,
     "observable": true,
-    "why": "Every PDR shall contain an element identifying its PFCP session (F-TEID, UE IP address, Traffic Endpoint ID and so on)."
+    "why": "Every PDR carries an IE identifying its session (F-TEID, UE IP address, Traffic Endpoint ID, Framed-Route...)."
    },
    "FiveG.Pfcp.pdrMayHave": {
     "digest": "53cba6c4440b7524ee59",
     "match": true,
     "observable": true,
-    "why": "A PDR may be associated to QERs, URRs, a MAR and the optional match fields."
+    "why": "A PDR may carry the optional associations and match fields when their condition holds."
    },
    "FiveG.Pfcp.pdrOptionsNeedTheirCondition": {
     "digest": "a64915bef0db78366118",
     "match": true,
     "observable": true,
-    "why": "The rules and match fields associated to a PDR are those the PDR may have, used only where open."
+    "why": "PDI options such as the Traffic Endpoint ID are used only when their condition (e.g. PDI optimization) holds."
    },
    "FiveG.Pfcp.pdrsMayShareMatchFields": {
     "digest": "088b6dd1e44eea9263aa",
     "match": true,
     "observable": true,
-    "why": "The CP function may provision PDRs with the same value for a subset of the match fields."
+    "why": "PDRs may share the value of a subset of match fields."
    },
    "FiveG.Pfcp.ruleIdsAreKeptApart": {
     "digest": "38ae9e968341555cfe7a",
     "match": true,
     "observable": true,
-    "why": "A UP function controlled by several CP functions shall handle their Rule IDs independently."
+    "why": "Rule IDs from different CP functions are handled independently."
    },
    "FiveG.Pfcp.ruleIdsAreUnique": {
     "digest": "97e2551588d56aee9f03",
     "match": true,
     "observable": true,
-    "why": "A Rule ID uniquely identifies a rule of its type within a session."
+    "why": "Rule IDs of each rule type are unique within a session."
    },
    "FiveG.Pfcp.rulesStayInTheirSession": {
     "digest": "13746dd0cbd46980388c",
     "match": true,
     "observable": true,
-    "why": "FARs, QERs, URRs and MARs shall only be associated to PDRs of the same session."
+    "why": "FAR, QER, URR, MAR (and BAR) referenced by PDRs must be rules of the same session."
    },
    "FiveG.Pfcp.sessionMayCorrespondTo": {
     "digest": "1a74b11a885c294dd2db",
     "match": true,
     "observable": true,
-    "why": "A PFCP session may stand for a PDN connection, TDF session or standalone session in EPC, a PDU, MBS or standalone session in 5GC."
+    "why": "A session may stand for a PDN connection, TDF or standalone session in EPC, or a PDU, MBS or standalone session in 5GC."
    },
    "FiveG.Pfcp.sessionsDoNotOverlap": {
     "digest": "31b8386e67e0b70b6994",
     "match": true,
     "observable": true,
-    "why": "PDRs of different sessions without carry-on, multicast, MBS or wildcard exception shall not overlap."
+    "why": "PDRs of different sessions without the listed exceptions must not overlap."
    },
    "FiveG.Pfcp.theseSessionsMayOverlap": {
     "digest": "356cb2a38194501e82af",
     "match": true,
     "observable": true,
-    "why": "PDRs of different sessions may overlap with carry-on, IP multicast, MBS Session Identifier or the all-wildcard exception."
+    "why": "PDRs of different sessions may overlap for carry-on, IP multicast, MBS or the wildcard exception."
    },
    "FiveG.Pfcp.translationComesBeforeTheFar": {
     "digest": "cf30ad5d09af1c741a92",
     "match": true,
     "observable": true,
-    "why": "MPTCP address translation shall be performed before applying the FAR."
+    "why": "MPTCP address translation is done before the FAR is applied."
    },
    "FiveG.Pfcp.unmatchedPacketsShouldBeDropped": {
     "digest": "1649de10301a2e7b15f1",
     "match": true,
     "observable": true,
-    "why": "The UP function should drop packets unmatched by any PDR."
+    "why": "The UP function should drop packets matching no PDR."
    },
    "FiveG.Pfcp.wildcardPdrComesLast": {
     "digest": "e35293000a7a5ddeda74",
     "match": true,
     "observable": true,
-    "why": "The UP function shall grant the lowest precedence to the all-wildcard PDR."
+    "why": "The UP function grants the lowest precedence to the all-wildcard PDR."
    },
    "FiveG.Pfcp.wildcardPdrMayCatchTheRest": {
     "digest": "008c8537d41a3ff26ad8",
     "match": true,
     "observable": true,
-    "why": "The CP function may provision an all-wildcard PDR in a separate session to drop unmatched packets or send them to the CP function."
+    "why": "The CP function may provision an all-wildcard PDR in a separate session that drops or sends unmatched packets to the CP function."
    }
   },
-  "missing": [
-   "The UP function shall accept or deny UE requests to join an IP multicast group as the Apply Action indicates, and no item states it.",
-   "The UP function shall notify the CP function of the arrival of a DL packet when the Apply Action asks for it, and no item states it.",
-   "The UP function shall forward MBS session data to an LL SSM address and/or replicate it to GTP-U peers as the Apply Action indicates, and no item states it.",
-   "The match fields of the PDI shall correspond to outer and/or inner packet header fields, and no item states it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1421,13 +1440,13 @@
  "5.2.4.3": {
   "text": "19d98e7dc1d9d1e9",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "rules": {
    "FiveG.Pfcp.cpMayKeepTheBufferingTime": {
-    "digest": "3be4ce35746d02bd11ed",
+    "digest": "4aafc77b09884287a029",
     "match": true,
     "observable": true,
-    "why": "The CP function may keep the Extended Buffering time with NOCP set and, if the user plane is still not connected at its expiry, set DROBU."
+    "why": "The CP function may keep the buffering time and, at its expiry without user plane connection, ask the UP function to drop the buffer."
    }
   },
   "missing": [],
@@ -3091,125 +3110,131 @@
     "digest": "44fd1787e6ab18dbd957",
     "match": true,
     "observable": true,
-    "why": "CHV4/CHV6 are set only if the UP function supports allocation, and Network Instance shall be present when allocation is asked."
+    "why": "CHV4/CHV6 only when the UP function supports allocation, with the Network Instance present."
    },
    "FiveG.Pfcp.conditionalElementsPresent": {
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.cpFollowsTheTableAdvice": {
     "digest": "633a087d566d8c177140",
     "match": true,
     "observable": true,
-    "why": "NOTE 4 says the RTP header extension for PDU Set identification should be signalled first."
+    "why": "The RTP header extension for PDU Set identification should come first (NOTE 4)."
    },
    "FiveG.Pfcp.cpFollowsTheTableNotes": {
     "digest": "9d325390d6bfe9a8e2bc",
     "match": true,
     "observable": true,
-    "why": "The notes say what the CP function shall do (relate Network Instance, give the matching payload types, etc.)."
+    "why": "CP side notes of the tables (Network Instance relation, payload types matching the format...) are followed."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
    },
    "FiveG.Pfcp.flagsSetWhenDue": {
     "digest": "e152fd256f95143c0a79",
     "match": true,
     "observable": true,
-    "why": "The flags shall be set when their condition holds."
+    "why": "Flags are set when their condition holds."
    },
    "FiveG.Pfcp.fteidIsAskedOfTheUpFunction": {
     "digest": "5902c2498a5ed413b3f5",
     "match": true,
     "observable": true,
-    "why": "The CP function sets CH to have the UP function allocate the F-TEID, which 5.5.1 makes the only option outside restoration."
+    "why": "New local F-TEIDs are requested of the UP function with the CH bit."
+   },
+   "FiveG.Pfcp.ipv4PoolComesFirst": {
+    "digest": "6c749a64665d53933266",
+    "match": true,
+    "observable": true,
+    "why": "The UE IPv4 pool identity is encoded before the IPv6 one."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "The table lists mandatory elements that the sender shall include."
+    "why": "Mandatory IEs of the table are present."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noFlagOutsideItsCondition": {
     "digest": "17a148da5f5e91f41a20",
     "match": true,
     "observable": true,
-    "why": "The flags are tied to conditions, which excludes setting them otherwise."
+    "why": "Flags are set only when their condition holds."
    },
    "FiveG.Pfcp.noFlagWhereNotApplicable": {
     "digest": "9ebc923906f31883a213",
     "match": true,
     "observable": true,
-    "why": "The flag columns limit each flag to the interfaces marked X."
+    "why": "Flags are set only over interfaces where they apply."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.packetMatchesEveryField": {
     "digest": "9423d72d2432a05d590d",
     "match": true,
     "observable": true,
-    "why": "NOTE 4 and NOTE 5 say how a packet matches several filters, UE address and framed routes."
+    "why": "A packet matches when every field has a matching instance (any of several SDF filters, QFIs...)."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    },
    "FiveG.Pfcp.tableAdviceIsFollowed": {
     "digest": "979c62508cc524395e0c",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 says the UPF should parse all RTP packets when no payload type is given."
+    "why": "Without payload types the UPF should parse all RTP packets (NOTE 1)."
    },
    "FiveG.Pfcp.tableNotesAreFollowed": {
     "digest": "c071ea8223210a952cab",
     "match": true,
     "observable": true,
-    "why": "The table notes and rows say what the UP function shall do in these cases."
+    "why": "UP side notes of the tables (immediate activation, address-or-route matching, route announcement...) are followed."
    },
    "FiveG.Pfcp.tableOptionsMayBeTaken": {
     "digest": "94897c6fe9a492a1e554",
     "match": true,
     "observable": true,
-    "why": "NOTE 1 allows the UPF to parse only RTP packets with the given payload types."
+    "why": "With payload types given the UPF may parse only those RTP packets (NOTE 1)."
    },
    "FiveG.Pfcp.twoActivationsAreMergedOrRefused": {
     "digest": "8d0111d27c4fa3647031",
     "match": true,
     "observable": true,
-    "why": "NOTE 2: overwriting a predefined FAR is implementation specific; if not supported the UP function shall reject the request."
+    "why": "Activating predefined rules twice is either accepted or refused as a rule creation failure with the failed rule."
    }
   },
   "missing": [
-   "When two UE IP address Pool Identity IEs are sent for IPv4 and IPv6, the IPv4 one shall be encoded before the IPv6 one; no item checks the order."
+   "NOTE 2: if the UP function does not support overwriting an activated predefined FAR with a FAR ID pointing to another predefined FAR, it shall reject such a request."
   ],
   "out": null,
   "failed": 0
@@ -3587,90 +3612,94 @@
     "digest": "44fd1787e6ab18dbd957",
     "match": true,
     "observable": true,
-    "why": "CHV4/CHV6 are set only if the UP function supports allocation, and Network Instance shall be present when allocation is asked."
+    "why": "CHV4/CHV6 only when the UP function supports allocation, with the Network Instance present."
    },
    "FiveG.Pfcp.conditionalElementsPresent": {
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.cpFollowsTheTableNotes": {
     "digest": "9d325390d6bfe9a8e2bc",
     "match": true,
     "observable": true,
-    "why": "The notes say what the CP function shall do (relate Network Instance, give the matching payload types, etc.)."
+    "why": "CP side table notes with shall are followed."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
    },
    "FiveG.Pfcp.flagsSetWhenDue": {
     "digest": "e152fd256f95143c0a79",
     "match": true,
     "observable": true,
-    "why": "The flags shall be set when their condition holds."
+    "why": "Flags are set when their condition holds."
    },
    "FiveG.Pfcp.fteidIsAskedOfTheUpFunction": {
     "digest": "5902c2498a5ed413b3f5",
     "match": true,
     "observable": true,
-    "why": "The CP function sets CH to have the UP function allocate the F-TEID, which 5.5.1 makes the only option outside restoration."
+    "why": "New local F-TEIDs are requested of the UP function with the CH bit."
+   },
+   "FiveG.Pfcp.interfaceTypeIsGivenOnce": {
+    "digest": "92f50f3b44b443c182fa",
+    "match": true,
+    "observable": true,
+    "why": "If the Source Interface Type is at the traffic endpoint it is not repeated in the PDRs (NOTE 4)."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "The table lists mandatory elements that the sender shall include."
+    "why": "Mandatory IEs of the table are present."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noFlagOutsideItsCondition": {
     "digest": "17a148da5f5e91f41a20",
     "match": true,
     "observable": true,
-    "why": "The flags are tied to conditions, which excludes setting them otherwise."
+    "why": "Flags are set only when their condition holds."
    },
    "FiveG.Pfcp.noFlagWhereNotApplicable": {
     "digest": "9ebc923906f31883a213",
     "match": true,
     "observable": true,
-    "why": "The flag columns limit each flag to the interfaces marked X."
+    "why": "Flags are set only over interfaces where they apply."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    }
   },
-  "missing": [
-   "NOTE 4: if the Source Interface Type is provisioned at the traffic endpoint, it shall not be provisioned in the PDRs that use that traffic endpoint."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -3777,90 +3806,94 @@
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.cpRecommendedElementsPresent": {
     "digest": "4e25fb058a8206440769",
     "match": true,
     "observable": true,
-    "why": "Rows that say the element should be sent are recommendations to the CP function."
+    "why": "Recommended (should) IEs are present when their condition holds."
    },
    "FiveG.Pfcp.directReportsNameTheirConsumer": {
     "digest": "4ed2d74008d9012d2bda",
     "match": true,
     "observable": true,
-    "why": "Direct Reporting Information shall carry the notification URI, correlation ID and DUPL as wanted."
+    "why": "Direct reporting carries the notification URI, correlation ID and DUPL flag as asked."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
    },
    "FiveG.Pfcp.flagsSetWhenDue": {
     "digest": "e152fd256f95143c0a79",
     "match": true,
     "observable": true,
-    "why": "The flags shall be set when their condition holds."
+    "why": "Flags are set when their condition holds."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "The table lists mandatory elements that the sender shall include."
+    "why": "Mandatory IEs of the table are present."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noFlagOutsideItsCondition": {
     "digest": "17a148da5f5e91f41a20",
     "match": true,
     "observable": true,
-    "why": "The flags are tied to conditions, which excludes setting them otherwise."
+    "why": "Flags are set only when their condition holds."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    },
    "FiveG.Pfcp.tableNotesAreFollowed": {
     "digest": "c071ea8223210a952cab",
     "match": true,
     "observable": true,
-    "why": "The table notes and rows say what the UP function shall do in these cases."
+    "why": "UP side table notes with shall are followed."
+   },
+   "FiveG.Pfcp.trafficMeasurementHasAPeriodOrAThreshold": {
+    "digest": "90aecf3da78cac2a02df",
+    "match": true,
+    "observable": true,
+    "why": "Either a Measurement Period or a Traffic Parameter Threshold is present (NOTE)."
    },
    "FiveG.Pfcp.upFunctionActsOnElements": {
     "digest": "3fcfab0caebdaeef18e8",
     "match": true,
     "observable": true,
-    "why": "The rows say what the UP function shall do with these elements and flags."
+    "why": "The UP function acts on the IEs as the tables say."
    }
   },
-  "missing": [
-   "NOTE of Table 7.5.2.9-5: either a Measurement Period or a Traffic Parameter Threshold shall be present in the Traffic Parameter Measurement Control Information."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -5115,96 +5148,100 @@
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.cpMayTakeTheTableOptions": {
     "digest": "b96a2f49b67553a8043a",
     "match": true,
     "observable": true,
-    "why": "The notes allow these choices to the CP function."
+    "why": "The CP function may take the table options, e.g. DROBU when the DDN is throttled (NOTE 1)."
    },
    "FiveG.Pfcp.cpRecommendedElementsPresent": {
     "digest": "4e25fb058a8206440769",
     "match": true,
     "observable": true,
-    "why": "Rows that say the element should be sent are recommendations to the CP function."
+    "why": "Recommended IEs should be present when their condition holds."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
    },
    "FiveG.Pfcp.flagsSetWhenDue": {
     "digest": "e152fd256f95143c0a79",
     "match": true,
     "observable": true,
-    "why": "The flags shall be set when their condition holds."
+    "why": "Flags are set when their condition holds."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "The table lists mandatory elements that the sender shall include."
+    "why": "Mandatory IEs of the table are present."
    },
    "FiveG.Pfcp.messagesGoTheirWay": {
     "digest": "6188e1e6a61eeefe5c39",
     "match": true,
     "observable": true,
-    "why": "The clause names the sender and the interfaces of the message."
+    "why": "Session Report Response goes from the CP function over the listed interfaces."
+   },
+   "FiveG.Pfcp.newCpFseidIsUsed": {
+    "digest": "b2abe44fc04fef1c91e5",
+    "match": true,
+    "observable": true,
+    "why": "The UPF uses the new CP F-SEID for subsequent session messages."
    },
    "FiveG.Pfcp.newTunnelIsUsed": {
     "digest": "52ced3fcf1050f1b6523",
     "match": true,
     "observable": true,
-    "why": "The UPF shall use the new N4-u F-TEID for data forwarding towards the SMF."
+    "why": "The UPF uses the new N4-u F-TEID for data forwarding towards the SMF."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noFlagOutsideItsCondition": {
     "digest": "17a148da5f5e91f41a20",
     "match": true,
     "observable": true,
-    "why": "The flags are tied to conditions, which excludes setting them otherwise."
+    "why": "Flags are set only when their condition holds."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    },
    "FiveG.Pfcp.tableNotesAreFollowed": {
     "digest": "c071ea8223210a952cab",
     "match": true,
     "observable": true,
-    "why": "The table notes and rows say what the UP function shall do in these cases."
+    "why": "UP side table notes with shall are followed."
    }
   },
-  "missing": [
-   "When the Session Report Response carries a CP F-SEID, the UPF shall use that new F-SEID for later session related messages."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -9737,40 +9774,44 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.deepInspectionNeedsTheCapability": {
+    "digest": "d072303b66b370ff5d45",
+    "match": true,
+    "observable": true,
+    "why": "The SMF provisions deep packet inspection only if the UPF set DPID (bit 3)."
+   },
    "FiveG.Pfcp.elementsFollowTheirFigure": {
     "digest": "aee3ab66b8bf63882657",
     "match": true,
     "observable": true,
-    "why": "The clause asks for the encoding of its figure, and the item checks that the element reads by that layout."
+    "why": "The IE follows its figure."
    },
    "FiveG.Pfcp.elementsMayBeHandledSo": {
     "digest": "25132e6e8c722c6db949",
     "match": true,
     "observable": true,
-    "why": "The permission rows for this clause are the may of the text for the CP function."
+    "why": "The SMF may provision deep inspection rules when the UPF supports them."
    },
    "FiveG.Pfcp.elementsMeanWhatTheTextSays": {
     "digest": "ac474824766b5934690f",
     "match": true,
     "observable": true,
-    "why": "The clause gives the meaning of its flags and fields, and the item checks that what is sent means what the text says."
+    "why": "Each bit means what the text says."
    },
    "FiveG.Pfcp.spareBitsOfElementsAreZero": {
     "digest": "adef203d8e0a12ff54cc",
     "match": true,
     "observable": true,
-    "why": "The figure marks spare bits, set to 0 by the sender, and the item demands all of them be zero."
+    "why": "Spare bits are set to 0."
    },
    "FiveG.Pfcp.valuesMayBeSo": {
     "digest": "955c92c19f23bd580b6d",
     "match": true,
     "observable": true,
-    "why": "The may rows of this clause record what the text allows (several flags, the listed values)."
+    "why": "Values the text allows may be used."
    }
   },
-  "missing": [
-   "The SMF may provision a PDR needing deep packet inspection if the UPF has set DPID; no accepted item objects when the SMF provisions one although the UPF did not announce DPID."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -11723,53 +11764,59 @@
     "digest": "aee3ab66b8bf63882657",
     "match": true,
     "observable": true,
-    "why": "The clause asks for the encoding of its figure, and the item checks that the element reads by that layout."
+    "why": "The IE follows its figure."
    },
    "FiveG.Pfcp.elementsMeanWhatTheTextSays": {
     "digest": "ac474824766b5934690f",
     "match": true,
     "observable": true,
-    "why": "The clause gives the meaning of its flags and fields, and the item checks that what is sent means what the text says."
+    "why": "Each flag means what the text says."
    },
    "FiveG.Pfcp.farMayAsk": {
     "digest": "388082f4f4d9d0d05221",
     "match": true,
     "observable": true,
-    "why": "The options of the Apply Action are allowed under the conditions the text gives (NOCP and BDPN with BUFF, DUPL with the other actions, EDRT and DFRT with FORW, DDPN with DROP or BUFF)."
+    "why": "The FAR may ask the actions and options the text allows."
    },
    "FiveG.Pfcp.firstPacketIsNotified": {
     "digest": "9e4f9cd753eca2b345c9",
     "match": true,
     "observable": true,
-    "why": "NOCP asks the UP function to notify the CP function of the first buffered downlink packet."
+    "why": "The UP function notifies the first DL packet per FAR (EPC) or per QoS flow (5GC) when NOCP asks for it."
    },
    "FiveG.Pfcp.packetsAreTreatedAsTheFarSays": {
     "digest": "86bd09e550c7706e2ec0",
     "match": true,
     "observable": true,
-    "why": "The UP function shall drop, forward, buffer or duplicate the packets as the flags request."
+    "why": "The UP function applies the Apply Action and uses parameters only for the flags set."
+   },
+   "FiveG.Pfcp.redundancyAndDiscardFlagsHaveTheirAction": {
+    "digest": "2e0d8aae5a7f590bf5ca",
+    "match": true,
+    "observable": true,
+    "why": "EDRT may be set only with FORW and DDPN only with DROP or BUFF."
    },
    "FiveG.Pfcp.spareBitsOfElementsAreZero": {
     "digest": "adef203d8e0a12ff54cc",
     "match": true,
     "observable": true,
-    "why": "The figure marks spare bits, set to 0 by the sender, and the item demands all of them be zero."
+    "why": "Spare bits are set to 0."
    },
    "FiveG.Pfcp.valuesAreAsTheTextWants": {
     "digest": "816f32049b14ecbaf063",
     "match": true,
     "observable": true,
-    "why": "The rows of this clause state its shall constraints on values (at least one flag, flags tied to other flags), as the text does."
+    "why": "Apply Action values follow the shall rules (one action flag, NOCP/BDPN with BUFF, DFRT with FORW)."
    },
    "FiveG.Pfcp.valuesMayBeSo": {
     "digest": "955c92c19f23bd580b6d",
     "match": true,
     "observable": true,
-    "why": "The may rows of this clause record what the text allows (several flags, the listed values)."
+    "why": "Flag combinations the text allows may be used (DUPL with DROP/FORW/BUFF, FSSM with MBSU...)."
    }
   },
   "missing": [
-   "The EDRT flag may be set if the FORW flag is set, and the DDPN flag with the DROP or BUFF flags; no accepted item objects to EDRT without FORW or to DDPN without DROP or BUFF (only the may rule reads these conditions)."
+   "DUPL may be set only with DROP, FORW, BUFF or NOCP; no item objects to DUPL set together with IPMA, IPMD, FSSM or MBSU."
   ],
   "out": null,
   "failed": 0
@@ -21153,132 +21200,152 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.allUrrsOrSomeAreQueried": {
+    "digest": "1fda2a0d6f5c71a6e496",
+    "match": true,
+    "observable": true,
+    "why": "QAURR and Query URR are exclusive (NOTE 3)."
+   },
+   "FiveG.Pfcp.bothTracesStopWithOneElement": {
+    "digest": "81959bd5735af6400988",
+    "match": true,
+    "observable": true,
+    "why": "To stop both trace and UE level measurement, Trace Information has null length and UE Level Measurements Configuration is absent (NOTE 7)."
+   },
    "FiveG.Pfcp.chargingMayBePaused": {
     "digest": "3db596b6b3138b1885fe",
     "match": true,
     "observable": true,
-    "why": "SUMPC and RUMUC may be set by the CP function to stop or resume charging measurement."
+    "why": "SUMPC/RUMUC may be used to pause and resume charging when the UP function supports it."
    },
    "FiveG.Pfcp.conditionalElementsPresent": {
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.cpFollowsTheTableNotes": {
     "digest": "9d325390d6bfe9a8e2bc",
     "match": true,
     "observable": true,
-    "why": "The notes say what the CP function shall do (relate Network Instance, give the matching payload types, etc.)."
-   },
-   "FiveG.Pfcp.cpMayKeepTheBufferingTime": {
-    "digest": "3be4ce35746d02bd11ed",
-    "match": false,
-    "observable": true,
-    "why": "NOTE 1 makes it a shall: once the CP function handles the DL Data Buffer Expiration Time, at expiry it shall send a modification with DROBU; this version only allows it."
+    "why": "CP side table notes with shall are followed."
    },
    "FiveG.Pfcp.cpRecommendedElementsPresent": {
     "digest": "4e25fb058a8206440769",
     "match": true,
     "observable": true,
-    "why": "Rows that say the element should be sent are recommendations to the CP function."
+    "why": "Recommended IEs should be present when their condition holds."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
+   },
+   "FiveG.Pfcp.expiredBufferIsDropped": {
+    "digest": "7592289fa7b4e6b3a29f",
+    "match": true,
+    "observable": true,
+    "why": "At expiry handled by the CP function, it sends DROBU and sets BUFF with NOCP (NOTE 1)."
    },
    "FiveG.Pfcp.flagsSetWhenDue": {
     "digest": "e152fd256f95143c0a79",
     "match": true,
     "observable": true,
-    "why": "The flags shall be set when their condition holds."
+    "why": "Flags are set when their condition holds."
+   },
+   "FiveG.Pfcp.longBufferingMayBeDropped": {
+    "digest": "c8419d4e3726f4707a33",
+    "match": false,
+    "observable": true,
+    "why": "NOTE 1 allows DROBU only when extended buffering is done in the UP function with the expiry handled by the CP function; the item allows it in every long-buffering case."
    },
    "FiveG.Pfcp.mbsTunnelsMayBeDeleted": {
     "digest": "c6330fe161d0db9eda35",
     "match": true,
     "observable": true,
-    "why": "Setting DETEID to delete all DL F-TEIDs is optional for the MB-SMF (5.34.2.4)."
+    "why": "The MB-SMF may set DETEID to delete all DL N3mb/N19mb F-TEIDs."
    },
    "FiveG.Pfcp.messagesGoTheirWay": {
     "digest": "6188e1e6a61eeefe5c39",
     "match": true,
     "observable": true,
-    "why": "The clause names the sender and the interfaces of the message."
+    "why": "Messages go from the right side over interfaces where they are defined."
    },
    "FiveG.Pfcp.modificationBringsWhatIsWanted": {
     "digest": "c35fbe3bcd21325c2f0c",
     "match": true,
     "observable": true,
-    "why": "The CP function includes the Create, Update and Remove elements needed to reach the rules it wants."
+    "why": "The modification request brings the rules the CP function wants."
+   },
+   "FiveG.Pfcp.newCpFseidIsUsed": {
+    "digest": "b2abe44fc04fef1c91e5",
+    "match": true,
+    "observable": true,
+    "why": "The UP function uses the new CP F-SEID for subsequent session messages."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noFlagOutsideItsCondition": {
     "digest": "17a148da5f5e91f41a20",
     "match": true,
     "observable": true,
-    "why": "The flags are tied to conditions, which excludes setting them otherwise."
+    "why": "Flags are set only when their condition holds."
    },
    "FiveG.Pfcp.noFlagWhereNotApplicable": {
     "digest": "9ebc923906f31883a213",
     "match": true,
     "observable": true,
-    "why": "The flag columns limit each flag to the interfaces marked X."
+    "why": "Flags are set only over interfaces where they apply."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.requestedRulesAreStored": {
     "digest": "e11fa1da284c30d66c75",
     "match": true,
     "observable": true,
-    "why": "The UP function keeps the rules as created, updated or removed and keeps previous values for elements not present."
+    "why": "The UP function stores the rules resulting from an accepted establishment or modification."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    },
    "FiveG.Pfcp.tableNotesAreFollowed": {
     "digest": "c071ea8223210a952cab",
     "match": true,
     "observable": true,
-    "why": "The table notes and rows say what the UP function shall do in these cases."
+    "why": "UP side table notes with shall are followed."
    },
    "FiveG.Pfcp.updatesHaveOnlyChanges": {
     "digest": "479b9e04e9fdb9dcd1d7",
     "match": true,
     "observable": true,
-    "why": "Elements that do not need to be modified shall not be included in the update."
+    "why": "Previously created rules or IEs that are not modified are not included in updates."
    }
   },
-  "missing": [
-   "The UP function shall use the new CP F-SEID for later session related messages once the CP function changed it.",
-   "NOTE 7: if both Trace and UE level measurement are deactivated, the Trace Information IE with a null length shall be present and the UE Level Measurements Configuration shall be absent.",
-   "NOTE 3: the QAURR flag and the Query URR IE shall not be sent together in one PFCP Session Modification Request."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -21923,84 +21990,88 @@
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
+   },
+   "FiveG.Pfcp.endpointFteidNeedsTheIndication": {
+    "digest": "fa8c55eca68d8e4f3afe",
+    "match": true,
+    "observable": true,
+    "why": "The endpoint F-TEID may be changed only if the SGW-C received the Change F-TEID support Indication."
    },
    "FiveG.Pfcp.fteidIsAskedOfTheUpFunction": {
     "digest": "5902c2498a5ed413b3f5",
     "match": true,
     "observable": true,
-    "why": "The CP function sets CH to have the UP function allocate the F-TEID, which 5.5.1 makes the only option outside restoration."
+    "why": "New local F-TEIDs are requested of the UP function with the CH bit."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "The table lists mandatory elements that the sender shall include."
+    "why": "Mandatory IEs of the table are present."
    },
    "FiveG.Pfcp.modificationBringsWhatIsWanted": {
     "digest": "c35fbe3bcd21325c2f0c",
     "match": true,
     "observable": true,
-    "why": "The CP function includes the Create, Update and Remove elements needed to reach the rules it wants."
+    "why": "The modification request brings the rules the CP function wants."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.requestedRulesAreStored": {
     "digest": "e11fa1da284c30d66c75",
     "match": true,
     "observable": true,
-    "why": "The UP function keeps the rules as created, updated or removed and keeps previous values for elements not present."
+    "why": "The UP function keeps previous values for IEs not in the update and stores the result."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    },
    "FiveG.Pfcp.tableNotesAreFollowed": {
     "digest": "c071ea8223210a952cab",
     "match": true,
     "observable": true,
-    "why": "The table notes and rows say what the UP function shall do in these cases."
+    "why": "UP side table notes with shall are followed."
    },
    "FiveG.Pfcp.updatesHaveOnlyChanges": {
     "digest": "479b9e04e9fdb9dcd1d7",
     "match": true,
     "observable": true,
-    "why": "Elements that do not need to be modified shall not be included in the update."
+    "why": "IEs that do not need to be modified are not included in the update."
    }
   },
-  "missing": [
-   "NOTE 1: the F-TEID may be changed only if the SGW-C received the Change F-TEID support Indication; no item objects to a change without it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -22077,82 +22148,86 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.accessForwardingIsTakenAway": {
+    "digest": "63998ee26eb08c77b24b",
+    "match": true,
+    "observable": true,
+    "why": "When the UE deregisters from an access, the update IE for that access is sent with null length."
+   },
    "FiveG.Pfcp.conditionalElementsPresent": {
     "digest": "1ed501c2edcf5e1f6ec4",
     "match": true,
     "observable": true,
-    "why": "Conditional rows say the element shall be present when the condition holds."
+    "why": "Conditional IEs are present when their condition holds."
    },
    "FiveG.Pfcp.elementsSayWhatTheTableWants": {
     "digest": "b1c945741f50ff2b7db2",
     "match": true,
     "observable": true,
-    "why": "Each row says what the element shall contain."
+    "why": "Present IEs carry the content the table asks for."
    },
    "FiveG.Pfcp.flagsSetWhenDue": {
     "digest": "e152fd256f95143c0a79",
     "match": true,
     "observable": true,
-    "why": "The flags shall be set when their condition holds."
+    "why": "Flags are set when their condition holds."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "The table lists mandatory elements that the sender shall include."
+    "why": "Mandatory IEs of the table are present."
    },
    "FiveG.Pfcp.modificationBringsWhatIsWanted": {
     "digest": "c35fbe3bcd21325c2f0c",
     "match": true,
     "observable": true,
-    "why": "The CP function includes the Create, Update and Remove elements needed to reach the rules it wants."
+    "why": "The modification request brings the rules the CP function wants."
    },
    "FiveG.Pfcp.noElementOutsideItsCondition": {
     "digest": "5f22e03fb1b0ecdde1e3",
     "match": true,
     "observable": true,
-    "why": "Rows that tie an element to a condition exclude sending it otherwise."
+    "why": "IEs limited by a condition are present only when it holds."
    },
    "FiveG.Pfcp.noElementWhereNotApplicable": {
     "digest": "0da68be77295da2a7db3",
     "match": true,
     "observable": true,
-    "why": "The Appl. columns limit each element to the interfaces marked X."
+    "why": "IEs are sent only over interfaces where they apply."
    },
    "FiveG.Pfcp.noFlagOutsideItsCondition": {
     "digest": "17a148da5f5e91f41a20",
     "match": true,
     "observable": true,
-    "why": "The flags are tied to conditions, which excludes setting them otherwise."
+    "why": "Flags are set only when their condition holds."
    },
    "FiveG.Pfcp.noMoreElementsThanAllowed": {
     "digest": "71e7e51910d01b4db8ca",
     "match": true,
     "observable": true,
-    "why": "The table limits how many elements of a type may be present."
+    "why": "IEs do not exceed their allowed number of instances."
    },
    "FiveG.Pfcp.optionalElementsPresent": {
     "digest": "55f415e580bd89a71c80",
     "match": true,
     "observable": true,
-    "why": "Optional rows (and C rows with no condition) allow the element."
+    "why": "Optional IEs may be present when their condition holds."
    },
    "FiveG.Pfcp.severalElementsAllowed": {
     "digest": "775e4b9ef8e37707bcf8",
     "match": true,
     "observable": true,
-    "why": "Rows say several IEs with the same type may be present."
+    "why": "Several instances may be present where the table allows it."
    },
    "FiveG.Pfcp.updatesHaveOnlyChanges": {
     "digest": "479b9e04e9fdb9dcd1d7",
     "match": true,
     "observable": true,
-    "why": "Elements that do not need to be modified shall not be included in the update."
+    "why": "IEs that do not change are not included in the Update MAR."
    }
   },
-  "missing": [
-   "To remove (Non-)3GPP Access Forwarding Action Information when the UE deregisters from that access, the Update IE shall be sent with a null length."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -22552,20 +22627,20 @@
    "FiveG.Pfcp.errorsMayBeCounted": {
     "digest": "6e57d94ab9d588520852",
     "match": true,
-    "observable": false,
-    "why": "The receiver may count protocol errors and may log unexpected responses. No traffic shows counting, which stays inside the node."
+    "observable": true,
+    "why": "The entity may log (and count) the error for an unexpected response."
    },
    "FiveG.Pfcp.messagesAreDiscarded": {
     "digest": "ef2720acb33a4005054b",
     "match": true,
     "observable": true,
-    "why": "Messages that are too short, of unknown type, unsupported version or unexpected shall be silently discarded."
+    "why": "Unexpected requests are silently discarded and an error logged."
    },
-   "FiveG.Pfcp.requestsAreHeldAndRepeated": {
-    "digest": "685b1754c55f9fa16808",
+   "FiveG.Pfcp.unexpectedResponseIsDiscarded": {
+    "digest": "fff73b9578130c3998d7",
     "match": true,
     "observable": true,
-    "why": "Responses without an outstanding request are discarded, as the request handling says."
+    "why": "Unexpected responses are discarded."
    }
   },
   "missing": [],
@@ -22827,34 +22902,38 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.addressChangesInAModification": {
+    "digest": "ac54ec8169ddcce648bc",
+    "match": true,
+    "observable": true,
+    "why": "The address may be changed during a PFCP Session Modification, so a change outside it (except takeover) is excluded."
+   },
    "FiveG.Pfcp.requestGoesBetweenTheTwoEntities": {
     "digest": "ee353df0e4df00b667ee",
     "match": true,
     "observable": true,
-    "why": "The source address shall be one of the sender and the destination one of the peer."
+    "why": "Source must be an address of the sender and destination an address of the peer, as both shall sentences say."
    },
    "FiveG.Pfcp.requestGoesWhereItIsExpected": {
     "digest": "0add375ce009b306ad0b",
     "match": true,
     "observable": true,
-    "why": "Requests related to the session go to the address that the peer said it expects them at."
+    "why": "Session related requests go to the address the peer communicated for receiving them."
    },
    "FiveG.Pfcp.sessionAddressIsTold": {
     "digest": "b0decf4d4861cebf939d",
     "match": true,
     "observable": true,
-    "why": "During establishment each side communicates in the F-SEID the address where it expects later requests."
+    "why": "During establishment each side selects and communicates the address where it expects requests (F-SEID)."
    },
    "FiveG.Pfcp.sessionAddressMayChange": {
     "digest": "690256929660e18b6513",
     "match": true,
     "observable": true,
-    "why": "The address may be changed later, and the new address is then the one communicated."
+    "why": "Changing the address is allowed and the new address is communicated, as in the modification sentence."
    }
   },
-  "missing": [
-   "The session address may be changed only through a PFCP Session Modification procedure, and no item objects when it changes at another time."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -23001,64 +23080,68 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.controlInformationIsWhole": {
+    "digest": "cb4ecfe2e101ab9119ef",
+    "match": true,
+    "observable": true,
+    "why": "The UP function always includes the full set of the information."
+   },
    "FiveG.Pfcp.criticalParameterNeedsSupport": {
     "digest": "5738a2b866660c85d369",
     "match": true,
     "observable": true,
-    "why": "A critical optional parameter is included only towards a receiver known to support it."
+    "why": "Critical optional parameters are only sent to a receiver known to support them."
    },
    "FiveG.Pfcp.informationHasItsScope": {
     "digest": "75de48632ff6387cd3b6",
     "match": true,
     "observable": true,
-    "why": "Load control information is linked to the Node ID of the UP function providing it."
+    "why": "LCI is linked to the Node ID; OCI to the session peer address unless flagged for the Node ID."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "Mandatory elements shall be present."
+    "why": "Mandatory IEs of the tables are present."
    },
    "FiveG.Pfcp.mayTellItsLoad": {
     "digest": "369e8a179f37014ceec6",
     "match": true,
     "observable": true,
-    "why": "The UP function may include its load control information in a message, in one instance."
+    "why": "The UP function may include one instance of the information in a message."
    },
    "FiveG.Pfcp.newestInformationIsKept": {
     "digest": "4a29e40e19aa56fe623b",
     "match": true,
     "observable": true,
-    "why": "The receiver overwrites the stored information only with newer information, as the sequence number tells."
+    "why": "The receiver overwrites stored information only with more recent information."
    },
    "FiveG.Pfcp.numberFollowsTheContent": {
     "digest": "0040afed1a656cd11ba3",
     "match": true,
     "observable": true,
-    "why": "The sequence number is incremented whenever the information changes and is kept otherwise."
+    "why": "The sequence number is incremented when the information changes and not otherwise."
    },
    "FiveG.Pfcp.oneInstanceOfEach": {
     "digest": "b9ed868a5ba2f8726825",
     "match": true,
     "observable": true,
-    "why": "A PFCP message may contain one instance of the LCI IE."
+    "why": "A PFCP message carries at most one LCI (and one OCI) instance."
    },
    "FiveG.Pfcp.parametersAreUsedTogether": {
     "digest": "d712ce79e90947596585",
     "match": true,
     "observable": true,
-    "why": "The receiver considers all parameters of the same LCI instance together."
+    "why": "The receiver considers all parameters of one instance together."
    },
    "FiveG.Pfcp.uncriticalParameterMayBeSent": {
     "digest": "00ae20a4bb0bbb4a20ea",
     "match": true,
     "observable": true,
-    "why": "The sender may include non-critical optional parameters without knowing the receiver's capability."
+    "why": "Non-critical optional parameters may be included without knowing the receiver's support."
    }
   },
-  "missing": [
-   "When providing load control information, the UP function shall always include the full set of node level load control information even if only part of it changed, and no item states it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -23267,47 +23350,53 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.Pfcp.controlInformationIsWhole": {
+    "digest": "cb4ecfe2e101ab9119ef",
+    "match": true,
+    "observable": true,
+    "why": "The UP function always includes the full set of overload information."
+   },
    "FiveG.Pfcp.criticalParameterNeedsSupport": {
     "digest": "5738a2b866660c85d369",
     "match": true,
     "observable": true,
-    "why": "Critical optional parameters are sent only to receivers known to support them."
+    "why": "Critical optional parameters are only sent to a receiver known to support them."
    },
    "FiveG.Pfcp.informationHasItsScope": {
     "digest": "75de48632ff6387cd3b6",
     "match": true,
     "observable": true,
-    "why": "OCI is associated with the Node ID when flagged, otherwise with the address in the UP F-SEID; LCI is linked to the Node ID."
+    "why": "OCI is associated with the UP F-SEID address by default, or with the Node ID when indicated."
    },
    "FiveG.Pfcp.mandatoryElementsPresent": {
     "digest": "4754c093520c34a5f25d",
     "match": true,
     "observable": true,
-    "why": "Mandatory elements shall be present."
+    "why": "Mandatory IEs of the tables are present."
    },
    "FiveG.Pfcp.mayTellItsLoad": {
     "digest": "369e8a179f37014ceec6",
     "match": true,
     "observable": true,
-    "why": "The UP function may include OCI when overloaded or approaching overload."
+    "why": "The UP function may include one instance of the information in a message."
    },
    "FiveG.Pfcp.newestInformationIsKept": {
     "digest": "4a29e40e19aa56fe623b",
     "match": true,
     "observable": true,
-    "why": "The receiver overwrites stored information only with more recent information as the sequence number tells."
+    "why": "The receiver overwrites stored information only with more recent information."
    },
    "FiveG.Pfcp.numberFollowsTheContent": {
     "digest": "0040afed1a656cd11ba3",
     "match": true,
     "observable": true,
-    "why": "The sequence number is incremented whenever the information changes and not otherwise."
+    "why": "The sequence number is incremented when the information changes and not otherwise."
    },
    "FiveG.Pfcp.oneInstanceOfEach": {
     "digest": "b9ed868a5ba2f8726825",
     "match": true,
     "observable": true,
-    "why": "A PFCP message may contain one instance of the OCI IE."
+    "why": "A PFCP message carries at most one OCI (and LCI) instance."
    },
    "FiveG.Pfcp.overloadMayBeOfTheNode": {
     "digest": "3900e1836f0ccbcc7cc0",
@@ -23319,24 +23408,22 @@
     "digest": "d712ce79e90947596585",
     "match": true,
     "observable": true,
-    "why": "The receiver considers all parameters of the same OCI instance together."
+    "why": "The receiver considers all parameters of one OCI instance together."
    },
    "FiveG.Pfcp.scopeIsIndicated": {
     "digest": "61247dac14da0c60a2f5",
     "match": true,
     "observable": true,
-    "why": "OCI associated with the Node ID shall carry an explicit indication, and only then."
+    "why": "The UP function explicitly indicates when the OCI belongs to the Node ID, and only then."
    },
    "FiveG.Pfcp.uncriticalParameterMayBeSent": {
     "digest": "00ae20a4bb0bbb4a20ea",
     "match": true,
     "observable": true,
-    "why": "Non-critical optional parameters may be sent without knowledge of the receiver."
+    "why": "Non-critical optional parameters may be included without knowing the receiver's support."
    }
   },
-  "missing": [
-   "When providing overload control information, the UP function shall always include the full set of node level overload control information even if only part of it changed, and no item states it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -25011,54 +25098,65 @@
     "digest": "39d98bd0d62b3f1cfa8a",
     "match": true,
     "observable": true,
-    "why": "The PFCP entity should inform the application layer of an unsuccessful transfer."
+    "why": "The entity should inform the application layer of an unsuccessful transfer."
    },
    "FiveG.Pfcp.numbersAreUnique": {
     "digest": "57943d3a0cf60b586ba6",
     "match": true,
     "observable": true,
-    "why": "The Sequence Number is unique among the outstanding requests from the same endpoint."
+    "why": "The sequence number is unique among outstanding requests from the same endpoint."
    },
    "FiveG.Pfcp.requestHasOneResponse": {
     "digest": "0f87c05ba0c1882ff8f2",
     "match": true,
     "observable": true,
-    "why": "Not counting retransmissions, a request is answered with a single response."
+    "why": "A request is answered with a single response, not counting retransmissions."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
     "digest": "0c667f2518f0c0d3a1c5",
     "match": true,
     "observable": true,
-    "why": "A request is answered with its response."
+    "why": "A request is answered with its response message."
    },
    "FiveG.Pfcp.requestsAreHeldAndRepeated": {
-    "digest": "685b1754c55f9fa16808",
-    "match": false,
+    "digest": "7edb062387977e5ef687",
+    "match": true,
     "observable": true,
-    "why": "It makes the discarding of a response matching no outstanding request a must, whereas the text only says should."
+    "why": "Queue per peer, holding, T1, loss, retransmission, matching and discarding of duplicated responses as the clause says."
    },
    "FiveG.Pfcp.requestsAreNotRepeatedForEver": {
     "digest": "7b468f1ac11a55f3d696",
     "match": true,
     "observable": true,
-    "why": "The request is not retransmitted once T1 expired with no tries left."
+    "why": "No retransmission once N1 attempts are used up."
+   },
+   "FiveG.Pfcp.responseHasTheNumberOfItsRequest": {
+    "digest": "163be148af2c7b450ffd",
+    "match": true,
+    "observable": true,
+    "why": "The response copies the sequence number of its request."
    },
    "FiveG.Pfcp.retransmissionIsTheSame": {
     "digest": "d33c0cda337097ecd0e1",
     "match": true,
     "observable": true,
-    "why": "A retransmitted message has the same content as the original."
+    "why": "A retransmitted request has the same content as the original."
    },
    "FiveG.Pfcp.severalRequestsMayWait": {
     "digest": "1d91e4031c9c8dbfcba5",
     "match": true,
     "observable": true,
-    "why": "A PFCP entity may have several outstanding requests, and T1 and N1 are left to the implementation."
+    "why": "Several outstanding requests may wait; T1 and N1 are implementation specific."
+   },
+   "FiveG.Pfcp.strayResponseShouldBeDiscarded": {
+    "digest": "046267ad5052d98f7f0f",
+    "match": true,
+    "observable": true,
+    "why": "A response matching no outstanding request should be discarded."
    }
   },
   "missing": [
-   "The Sequence Number of a Response shall be copied from its Request, and no item states it.",
-   "A received Response not matching an outstanding Request should be discarded, and no item with that strength states it."
+   "A retransmitted request must keep the same UDP ports and source and destination IP addresses as the original; no item checks the transport addresses and ports, only the PFCP message."
   ],
   "out": null,
   "failed": 0
@@ -25266,11 +25364,23 @@
     "digest": "2dbef42557ba7ab19733",
     "match": true,
     "observable": true,
-    "why": "Each IE, embedded ones included, has a 4 octet header and a length that fits in its enclosing element."
+    "why": "Lengths of grouped IEs include the embedded IEs, each with a 4-octet header."
+   },
+   "FiveG.Pfcp.groupTypesFollowTheirPurpose": {
+    "digest": "f9ea224c174885658b3d",
+    "match": true,
+    "observable": true,
+    "why": "Same purpose uses the same IE type, different purpose uses different IE types."
+   },
+   "FiveG.Pfcp.otherContentShouldHaveItsType": {
+    "digest": "dd7fde667b7a30c6c856",
+    "match": true,
+    "observable": true,
+    "why": "Same IE type for grouped IEs with different content is not recommended."
    }
   },
   "missing": [
-   "Grouped IEs of the same type sent at the same message level shall have different IE types when their purposes differ and the same IE type when they form a list for the same purpose, and no item states it."
+   "The clause describing an IE shall explicitly state whether it is a Grouped IE (a demand on the specification text itself)."
   ],
   "out": null,
   "failed": 0
