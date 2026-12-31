@@ -119,3 +119,18 @@ Package 1: $34.58, $0.54 a clause. The time of the coordinator is in neither. Wr
 - One repair, after both the reading and the tests, instead of two: cheaper, and it answered both lists.
 - Stating what a condition excludes, asked of the author from the start: 111 of 113 forbidden courses caught before any repair, against 84 of 91. The tests and the protocol differ, so this is a sign, not a measure.
 - **The independent reading no longer works with Opus 5.6.** Over the two packages 21 Opus readers of 32 were stopped: 8 of 13 for RLC, 13 of 19 here. With Opus 5.5 none of the five sessions was stopped, on the same clauses.
+
+## Reading of 2026-12-31
+
+One new reader on Opus 5.5 read 44 clauses of 38.323 that had no valid reading, for **$4.16**: 38 without remark. **114 of the package's 129 clauses are accepted**, up from 76. Not read here: 37.324 (seven clauses), and two clauses of 38.323 with older remarks.
+
+For the next repair:
+
+- 4.4: the receiving side decompresses UDC.
+- 5.1.5: `reconfigurationKeepsTimers` and `reconfigurationKeepsVariables` rest only on a note of the running text, which asks for nothing.
+- 5.14.1: the UDC block should end on a byte boundary, by the flush that the text names.
+- 5.14.6: what the standard dictionary contains, and not only its length.
+- 5.17: no second indication while the remaining time is already under the threshold.
+- B.1: `mayNotCompress` rests only on a note; and no use of the checksum when the flag says that it is absent.
+
+**Repair**, by a new author on Opus 5.6, for **$4.62**, with one demand of 29.531 (6.1.6.2.2): eight new rules; three rules removed, which rested only on notes. The remarks on 37.324 were already answered by newer rules. Turned down: 38.323 5.15, since a DAPS bearer has no primary RLC entity (38.323/16), and the PLMN ID of 29.531 5.2.2.2.3 and 5.2.2.2.4, where the table is the more exact (29.531/3 and 29.531/4). No accepted reading lapses, but the clauses whose rules changed wait for a reading.

@@ -1,10 +1,10 @@
 {
  "rules": {
-  "written": 8648,
-  "proved": 8648,
+  "written": 8661,
+  "proved": 8661,
   "seen": 237,
   "contradicted": 11,
-  "reader": 3585,
+  "reader": 3647,
   "confirmed": 160
  },
  "later": {
@@ -73077,6 +73077,10 @@
        "checked"
       ],
       [
+       "FiveG.Nssf.nsagOnlyForUesThatSupportIt",
+       "checked"
+      ],
+      [
        "FiveG.Nssf.nssfFeaturesAreTold",
        "checked"
       ],
@@ -85052,6 +85056,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.segmentsOnlyIfNeeded",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.submitsOnlyWhenNotified",
        "checked"
       ]
@@ -85122,6 +85130,10 @@
      [
       [
        "FiveG.NrRlc.keepsSdusToSend",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.segmentsOnlyIfNeeded",
        "checked"
       ],
       [
@@ -85218,6 +85230,14 @@
       [
        "FiveG.NrRlc.resegmentationUnlimited",
        "checked"
+      ],
+      [
+       "FiveG.NrRlc.segmentsAgainOnlyIfNeeded",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.segmentsOnlyIfNeeded",
+       "checked"
       ]
      ],
      [
@@ -85288,6 +85308,10 @@
       ],
       [
        "FiveG.NrRlc.functionsOnlyInAm",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.reassemblyNotInTm",
        "checked"
       ]
      ],
@@ -85919,7 +85943,19 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.nackOutsideIgnored",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.pollFieldRequests",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.segmentsAgainOnlyIfNeeded",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.timeMetElseIgnored",
        "checked"
       ]
      ],
@@ -86041,6 +86077,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.pollExpiryElseConsidersNone",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.pollExpiryLeavesStopped",
        "checked"
       ],
@@ -86126,6 +86166,10 @@
        "checked"
       ],
       [
+       "FiveG.NrRlc.statusOnlyIfTriggered",
+       "checked"
+      ],
+      [
        "FiveG.NrRlc.timersStartOnOccasion",
        "checked"
       ],
@@ -86152,6 +86196,10 @@
       ],
       [
        "FiveG.NrRlc.noSnGap",
+       "checked"
+      ],
+      [
+       "FiveG.NrRlc.submittedNotDiscarded",
        "checked"
       ]
      ],
@@ -86753,8 +86801,8 @@
    "status": "in progress",
    "clauses": 96,
    "todo": 0,
-   "written": 46,
-   "checked": 50,
+   "written": 8,
+   "checked": 88,
    "confirmed": 0,
    "out": 0,
    "words": 18842,
@@ -86763,7 +86811,7 @@
    "work": [
     [
      "4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.amMrbLinks",
@@ -86814,10 +86862,7 @@
        "checked"
       ]
      ],
-     [
-      "No item covers the 'otherwise' RLC associations for sidelink RBs without duplication (one UM, two UM or one AM entity), since item 6 leaves sidelink out.",
-      "Items 1 and 3 cover only the UE side; the associations of UM and AM MRBs at the network side are not stated."
-     ]
+     []
     ],
     [
      "4.2.2",
@@ -86992,16 +87037,19 @@
       [
        "FiveG.NrPdcp.udcCompresses",
        "checked"
+      ],
+      [
+       "FiveG.NrPdcp.udcDecompresses",
+       "checked"
       ]
      ],
      [
-      "UDC decompression at the receiving side has no item.",
-      "Maintenance of the receive state variables (RX_NEXT, RX_DELIV, RX_REORD) has no item; only TX_NEXT does."
+      "No item demands UDC decompression of uplink data at the receiving PDCP entity."
      ]
     ],
     [
      "5.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.establishes",
@@ -87036,13 +87084,11 @@
        "checked"
       ]
      ],
-     [
-      "Setting the initial values for SL broadcast/groupcast/SRB4 and MRBs, which depend on the SN of the first received PDU or on initialRX-DELIV, is not stated by any item."
-     ]
+     []
     ],
     [
      "5.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.associatesTxNext",
@@ -87241,11 +87287,7 @@
        "checked"
       ]
      ],
-     [
-      "No item checks that the key provided by upper layers is applied; items 7, 10 and 36 compare only the algorithm.",
-      "Decompression of stored SDUs is tied to the absence of drb-ContinueROHC or drb-ContinueEHC-DL, and no item objects when it is done while continuation is configured.",
-      "No item checks the prefill of the standard SIP/SDP dictionary when the UDC buffer is reset."
-     ]
+     []
     ],
     [
      "5.1.3",
@@ -87330,22 +87372,11 @@
        "checked"
       ],
       [
-       "FiveG.NrPdcp.reconfigurationKeepsTimers",
-       "checked"
-      ],
-      [
-       "FiveG.NrPdcp.reconfigurationKeepsVariables",
-       "checked"
-      ],
-      [
        "FiveG.NrPdcp.usesConfiguredAlgorithm",
        "checked"
       ]
      ],
-     [
-      "No item checks that the key provided by upper layers is applied when DAPS is configured; item 78 compares only the algorithm.",
-      "No item checks that the header compression configuration provided for the new DAPS protocol is the one applied."
-     ]
+     []
     ],
     [
      "5.2.1",
@@ -87468,7 +87499,7 @@
     ],
     [
      "5.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.cipheringApplied",
@@ -87579,10 +87610,7 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item demands that deciphering and integrity verification are actually performed on the received Data PDU when they are active; the items only check their order and the COUNT used.",
-      "No accepted item demands header decompression of SDUs that were stored and are delivered later in the in-order delivery triggered by RCVD_COUNT = RX_DELIV (the decompression items only look at the PDU being received)."
-     ]
+     []
     ],
     [
      "5.2.2.2",
@@ -87590,6 +87618,10 @@
      [
       [
        "FiveG.NrPdcp.deliversOnlyWithReason",
+       "checked"
+      ],
+      [
+       "FiveG.NrPdcp.expiryDecompresses",
        "checked"
       ],
       [
@@ -87852,7 +87884,7 @@
     ],
     [
      "5.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.feedbackVolumeToSource",
@@ -87942,7 +87974,7 @@
     ],
     [
      "5.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressesForCell",
@@ -87977,9 +88009,7 @@
        "checked"
       ]
      ],
-     [
-      "For a DAPS bearer, the compressor used is that of the source cell before uplink data switching and that of the target cell after it (the items only tie the compressor to the cell the PDU goes to, never to the switching)."
-     ]
+     []
     ],
     [
      "5.7.3",
@@ -88030,7 +88060,7 @@
     ],
     [
      "5.7.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressesForCell",
@@ -88073,7 +88103,7 @@
     ],
     [
      "5.7.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.decompressesForCell",
@@ -88146,7 +88176,7 @@
     ],
     [
      "5.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.cipheringApplied",
@@ -88221,7 +88251,7 @@
     ],
     [
      "5.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlNotProtected",
@@ -88319,7 +88349,7 @@
     ],
     [
      "5.11.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.allLinksDeactivated",
@@ -88354,9 +88384,7 @@
        "checked"
       ]
      ],
-     [
-      "When deactivation is indicated for RLC entities of a DRB whose duplication is already deactivated, no item objects to the DRB's duplication being activated, although the text activates the DRB only on an activation indication."
-     ]
+     []
     ],
     [
      "5.11.2",
@@ -88410,7 +88438,7 @@
     ],
     [
      "5.12.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.ehcCidWithinMax",
@@ -88429,7 +88457,7 @@
     ],
     [
      "5.12.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedHeaderPacket",
@@ -88480,7 +88508,7 @@
     ],
     [
      "5.12.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.ehcDecompresses",
@@ -88565,7 +88593,7 @@
     ],
     [
      "5.12.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedHeaderPacket",
@@ -88638,6 +88666,10 @@
      "written",
      [
       [
+       "FiveG.NrPdcp.udcBlockIsAligned",
+       "checked"
+      ],
+      [
        "FiveG.NrPdcp.udcBlockIsCompressedSdu",
        "checked"
       ],
@@ -88650,11 +88682,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UDC Data Block should be byte-aligned using Z_SYNC_FLUSH; no item states this recommendation."
+     ]
     ],
     [
      "5.14.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferFilledWithZeros",
@@ -88685,7 +88719,7 @@
     ],
     [
      "5.14.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferIsFifo",
@@ -88716,7 +88750,7 @@
     ],
     [
      "5.14.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.newPduHasNextSn",
@@ -88785,6 +88819,10 @@
        "checked"
       ],
       [
+       "FiveG.NrPdcp.sipDictionaryContent",
+       "checked"
+      ],
+      [
        "FiveG.NrPdcp.sipDictionaryLength",
        "checked"
       ],
@@ -88793,11 +88831,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The standard SIP/SDP dictionary must be the first 3468 bytes of the RFC 3485 SigComp dictionary; the items check only its length, not its content."
+     ]
     ],
     [
      "5.14.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferResetToZeros",
@@ -88812,7 +88852,7 @@
     ],
     [
      "5.14.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferResetToZeros",
@@ -89021,6 +89061,10 @@
        "checked"
       ],
       [
+       "FiveG.NrPdcp.pollingTimeNotAgain",
+       "checked"
+      ],
+      [
        "FiveG.NrPdcp.pollingTimeOnlyThen",
        "checked"
       ],
@@ -89029,11 +89073,17 @@
        "checked"
       ],
       [
+       "FiveG.NrPdcp.retransmissionTimeNotAgain",
+       "checked"
+      ],
+      [
        "FiveG.NrPdcp.retransmissionTimeOnlyThen",
        "checked"
       ]
      ],
-     []
+     [
+      "The indication is tied to the remaining time becoming less than the threshold; no item objects when it is indicated again while the remaining time was already below the threshold."
+     ]
     ],
     [
      "6.1.1",
@@ -89223,7 +89273,7 @@
     ],
     [
      "6.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlReservedBitsZero",
@@ -89242,13 +89292,11 @@
        "checked"
       ]
      ],
-     [
-      "The R bits of the status report Control PDU must be set to 0 (6.3.6), and no item checks the reserved field of a written Control PDU."
-     ]
+     []
     ],
     [
      "6.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlReservedBitsZero",
@@ -89271,13 +89319,11 @@
        "checked"
       ]
      ],
-     [
-      "The R bits of the interspersed ROHC feedback Control PDU must be set to 0 (6.3.6), and no item checks the reserved field of a written Control PDU."
-     ]
+     []
     ],
     [
      "6.2.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlReservedBitsZero",
@@ -89300,13 +89346,11 @@
        "checked"
       ]
      ],
-     [
-      "The R bits of the EHC feedback Control PDU must be set to 0 (6.3.6), and no item checks the reserved field of a written Control PDU."
-     ]
+     []
     ],
     [
      "6.2.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlReservedBitsZero",
@@ -89321,13 +89365,11 @@
        "checked"
       ]
      ],
-     [
-      "The R bits of the UDC feedback Control PDU must be set to 0 (6.3.6), and no item checks the reserved field of a written Control PDU."
-     ]
+     []
     ],
     [
      "6.2.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.considersDiscarded",
@@ -89346,9 +89388,7 @@
        "checked"
       ]
      ],
-     [
-      "The R bits of the PDCP SN gap report Control PDU must be set to 0 (6.3.6), and no item checks the reserved field of a written Control PDU."
-     ]
+     []
     ],
     [
      "6.3.1",
@@ -89418,7 +89458,7 @@
     ],
     [
      "6.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.carriesGivenSdu",
@@ -89465,9 +89505,7 @@
        "checked"
       ]
      ],
-     [
-      "No item checks that an uncompressed SDU is carried unchanged in the Data field: the format items compare only lengths."
-     ]
+     []
     ],
     [
      "6.3.4",
@@ -89537,7 +89575,7 @@
     ],
     [
      "6.3.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.controlReservedBitsZero",
@@ -89745,7 +89783,7 @@
     ],
     [
      "6.3.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferResetToZeros",
@@ -89814,7 +89852,7 @@
     ],
     [
      "7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.associatesTxNext",
@@ -89956,7 +89994,7 @@
     ],
     [
      "7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.discardTimersOnlyForDrbs",
@@ -89995,13 +90033,11 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item objects when a discardTimer or discardTimerForLowImportance is started at another time than the reception of the SDU from upper layers."
-     ]
+     []
     ],
     [
      "A.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedAfterFeedback",
@@ -90044,7 +90080,7 @@
     ],
     [
      "A.2.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedHeaderPacket",
@@ -90078,7 +90114,7 @@
     ],
     [
      "A.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.compressedHeaderPacket",
@@ -90093,7 +90129,7 @@
     ],
     [
      "A.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.contextForEachFullHeader",
@@ -90123,11 +90159,11 @@
      "written",
      [
       [
-       "FiveG.NrPdcp.frOnlyWhenCompressed",
+       "FiveG.NrPdcp.checksumOnlyWhenCompressed",
        "checked"
       ],
       [
-       "FiveG.NrPdcp.mayNotCompress",
+       "FiveG.NrPdcp.frOnlyWhenCompressed",
        "checked"
       ],
       [
@@ -90151,11 +90187,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The Checksum field is used only when FU is 1; no item objects when the receiver acts on the checksum of a packet with FU set to 0."
+     ]
     ],
     [
      "B.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.udcReservedBitsZero",
@@ -90170,7 +90208,7 @@
     ],
     [
      "B.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.udcBlockIsCompressedSdu",
@@ -90185,7 +90223,7 @@
     ],
     [
      "B.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.frOnlyWhenCompressed",
@@ -90204,7 +90242,7 @@
     ],
     [
      "B.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.udcChecksumIsRight",

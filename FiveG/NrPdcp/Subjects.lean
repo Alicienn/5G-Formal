@@ -214,7 +214,7 @@ def dapsSubject : Subject where
     ⟨rohcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨cipheringApplied.watch⟩, ⟨usesConfiguredAlgorithm.watch⟩, ⟨usesCount.watch⟩,
     ⟨uuBearerInput.watch⟩, ⟨uuDirection.watch⟩, ⟨uuCipheringKeys.watch⟩, ⟨ciphersData.watch⟩, ⟨pdcpChannels.watch⟩, ⟨dapsLinks.watch⟩,
     ⟨otherLinks.watch⟩, ⟨mayUseRohc.watch⟩, ⟨snLengths.watch⟩, ⟨dapsHasTwoSets.watch⟩, ⟨dapsConfigurationAdds.watch⟩, ⟨dapsReleaseRemoves.watch⟩,
-    ⟨oneRohcCompressor.watch⟩, ⟨twoRohcDecompressors.watch⟩, ⟨variableIn32Bits.watch⟩, ⟨reconfigurationKeepsVariables.watch⟩, ⟨reconfigurationKeepsTimers.watch⟩, ⟨sduSize.watch⟩,
+    ⟨oneRohcCompressor.watch⟩, ⟨twoRohcDecompressors.watch⟩, ⟨variableIn32Bits.watch⟩, ⟨sduSize.watch⟩,
     ⟨controlPduSize.watch⟩, ⟨hfnSame.watch⟩, ⟨storesTheOthers.watch⟩, ⟨deliversInOrder.watch⟩, ⟨deliversNothingEarly.watch⟩, ⟨updatesRxDeliv.watch⟩,
     ⟨deliversOnlyWithReason.watch⟩, ⟨stopsReordering.watch⟩, ⟨startsReordering.watch⟩, ⟨startsReorderingOnlyThen.watch⟩, ⟨setsRxReord.watch⟩, ⟨receiveVariablesKept.watch⟩,
     ⟨amDrbTriggersStatus.watch⟩, ⟨umDrbTriggersStatus.watch⟩, ⟨statusComesFirst.watch⟩, ⟨statusIsSubmitted.watch⟩, ⟨fmcIsRxDeliv.watch⟩, ⟨bitmapOnlyWhenMissing.watch⟩,
@@ -387,11 +387,12 @@ def ehcSubject : Subject where
   scenario := ehcScenario
   together := Or.inr (by decide +kernel)
 
-/-- The ROHC protocol generates a feedback; another comes. ROHC is configured for the uplink only on a second bearer. -/
+/-- The ROHC protocol generates a feedback; another comes. ROHC is configured for the uplink only on a second bearer. On a third one, t-Reordering expires while an SDU waits. -/
 def rohcScenario : List Event :=
   let c : PdcpConfig := { aDrb with rohcSend := some {}, rohcReceive := some {} }
   story 1 "UE DRB1" [.configured c, .feedbackMade .rohcFeedback false [3, 4], .submits 0 (feedbackPdu .rohcFeedback [3, 4]), .feedbackGenerated true, .feedbackFor .rohcReceive, .protects .ciphering none, .protects .integrity none, .settled, .receives 0 (feedbackPdu .rohcFeedback [5]), .feedbackFor .rohcSend, .protects .ciphering none, .givesFeedback .rohcFeedback [5] true, .hasInstances .rohcReceive 1]
   ++ story 101 "UE DRB2" [.configured { aDrb with rohcSend := some {}, uplinkOnlyRohc := true }, .largeCids false]
+  ++ story 201 "UE DRB3" [.configured c, .receives 0 (drbPdu 1 [41]), .decompressesTo [6], .starts, .reorderingExpires, .delivers [6]]
 
 def rohcSubject : Subject where
   title := "NR PDCP: ROHC feedback"
@@ -399,32 +400,32 @@ def rohcSubject : Subject where
     ⟨rohcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨controlNotCiphered.watch⟩, ⟨controlNotProtected.watch⟩, ⟨notAppliedWhenInactive.watch⟩,
     ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩, ⟨mayUseRohc.watch⟩, ⟨snLengths.watch⟩, ⟨oneRohcDecompressor.watch⟩, ⟨controlPduSize.watch⟩,
     ⟨deliversOnlyWithReason.watch⟩, ⟨toTheOnlyOne.watch⟩,
-    ⟨feedbackOnlyIfGenerated.watch⟩, ⟨feedbackHasItsType.watch⟩, ⟨feedbackForOppositeChannel.watch⟩]
+    ⟨feedbackOnlyIfGenerated.watch⟩, ⟨feedbackHasItsType.watch⟩, ⟨feedbackForOppositeChannel.watch⟩, ⟨expiryDecompresses.watch⟩]
   scenario := rohcScenario
   together := Or.inr (by decide +kernel)
 
 /-- UDC with a dictionary: a compressed SDU, one that is not, a checksum error and the reset that it asks for; then a re-establishment. -/
 def udcScenario : List Event :=
-  let c : PdcpConfig := { aDrb with udc := some { bufferSize := 8, dictionary := some [1, 2, 3] } }; let k : Octets := [3, 5]
-  story 1 "UE DRB1" [.configured c, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 1 [6, 7] {}, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .processes [.udc, .ciphering], .blockGives [6, 7], .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 2 [8] {}, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .rateTooHigh true,
+  let c : PdcpConfig := { aDrb with udc := some { bufferSize := 8, dictionary := some [1, 2, 3] } }; let k : Octets := [0x62, 0x63, 0x07, 0x00]; let k9 : Octets := [0xe2, 0x04, 0x00]
+  story 1 "UE DRB1" [.configured c, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 1 [6, 7] {}, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .processes [.udc, .ciphering], .blockGives [6, 7], .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .sduFromAbove 2 [8] {}, .submits 0 (drbPdu 1 [0, 8]), .carries 2,
     .receives 0 (udcFeedbackPdu false), .givesFeedback .udcFeedback (udcFeedbackPdu false) true, .resets .udcBuffer false, .receives 0 (udcFeedbackPdu true), .resets .udcBuffer true, .bufferIs [0, 0, 0, 0, 0, 0, 0, 0],
-    .sduFromAbove 3 [9] {}, .submits 0 (drbPdu 2 (0xcf :: k)), .carries 3, .settled, .reestablishmentAsked { c with continueUdc := true }, .resets .udcBuffer false, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .submits 0 (drbPdu 2 (0xcf :: k)), .carries 3, .settled,
-    .reestablishmentAsked c, .resets .udcBuffer true, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .submits 0 (drbPdu 0 (0xc9 :: k)), .carries 1, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .submits 0 (drbPdu 2 (0x8c :: k)), .carries 3, .settled]
+    .sduFromAbove 3 [9] {}, .submits 0 (drbPdu 2 (0xcf :: k9)), .carries 3, .settled, .reestablishmentAsked { c with continueUdc := true }, .resets .udcBuffer false, .submits 0 (drbPdu 0 (0x89 :: k)), .carries 1, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .submits 0 (drbPdu 2 (0xcf :: k9)), .carries 3, .settled,
+    .reestablishmentAsked c, .resets .udcBuffer true, .bufferIs [0, 0, 0, 0, 0, 1, 2, 3], .submits 0 (drbPdu 0 (0xc9 :: k)), .carries 1, .submits 0 (drbPdu 1 [0, 8]), .carries 2, .submits 0 (drbPdu 2 (0x8c :: k9)), .carries 3, .settled]
   ++ story 101 "UE DRB2" [.configured { aDrb with udc := some { bufferSize := 4 } }, .bufferIs [0, 0, 0, 0]]
-  ++ story 201 "UE DRB3" [.configured { aDrb with udc := some { bufferSize := 2, sipSdp := true, dictionary := some (List.replicate 3468 1) } }, .bufferIs [1, 1]]
-  ++ story 301 "gNB DRB1" [.configured { c with atUe := false }, .receives 0 (drbPdu 0 [0x40, 8]), .resets .udcBuffer false, .submits 0 (udcFeedbackPdu true)]
+  ++ story 201 "UE DRB3" [.configured { aDrb with udc := some { bufferSize := 2, sipSdp := true, dictionary := some sipDictionary } }, .bufferIs [0x67, 0x3d]]
+  ++ story 301 "gNB DRB1" [.configured { c with atUe := false }, .receives 0 (drbPdu 0 [0x40, 8]), .resets .udcBuffer false, .receives 0 (drbPdu 1 (0x89 :: k)), .processes [.ciphering, .udc], .decompressesTo [6, 7], .receives 0 (drbPdu 2 (0x82 :: k9)), .decompressionFails, .submits 0 (udcFeedbackPdu true)]
 
 def udcSubject : Subject where
   title := "NR PDCP: uplink data compression"
   members := [⟨sendingOrder.watch⟩, ⟨rohcOnlyWhereItIs.watch⟩, ⟨ehcOnlyWhereItIs.watch⟩, ⟨udcCompresses.watch⟩, ⟨udcFeedbackDelivered.watch⟩, ⟨udcUncompressedPacket.watch⟩,
     ⟨udcReservedBitsZero.watch⟩, ⟨udcSaysReset.watch⟩, ⟨udcSaysNoReset.watch⟩, ⟨udcChecksumIsRight.watch⟩, ⟨udcRemovesFlushBytes.watch⟩, ⟨udcStaticHuffman.watch⟩,
-    ⟨mayNotCompress.watch⟩, ⟨udcNotCompressedTwice.watch⟩, ⟨bufferFilledWithZeros.watch⟩, ⟨bufferPrefilled.watch⟩, ⟨bufferResetToZeros.watch⟩, ⟨bufferIsFifo.watch⟩,
+    ⟨udcNotCompressedTwice.watch⟩, ⟨bufferFilledWithZeros.watch⟩, ⟨bufferPrefilled.watch⟩, ⟨bufferResetToZeros.watch⟩, ⟨bufferIsFifo.watch⟩,
     ⟨errorResetsBuffer.watch⟩, ⟨noErrorNoReset.watch⟩, ⟨sipDictionaryLength.watch⟩, ⟨shortDrbFormat.watch⟩, ⟨dataReservedBitsZero.watch⟩, ⟨noMacOtherwise.watch⟩,
     ⟨dcSaysData.watch⟩, ⟨udcFeedbackFormat.watch⟩, ⟨controlTypeNotReserved.watch⟩, ⟨controlReservedBitsZero.watch⟩, ⟨pdcpChannels.watch⟩, ⟨otherLinks.watch⟩,
     ⟨mayUseUdc.watch⟩, ⟨snLengths.watch⟩, ⟨otherwiseKeepsStored.watch⟩, ⟨reestablishResetsUdc.watch⟩, ⟨reestablishContinuesUdc.watch⟩, ⟨sduSize.watch⟩,
     ⟨controlPduSize.watch⟩, ⟨deliversOnlyWithReason.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩, ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsInOrder.watch⟩,
     ⟨resubmitsBeforeNew.watch⟩, ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨waitingGoInOrder.watch⟩, ⟨sendsEverySdu.watch⟩, ⟨reestablishmentSendsAgain.watch⟩, ⟨toTheOnlyOne.watch⟩,
-    ⟨udcBlockIsCompressedSdu.watch⟩, ⟨frOnlyWhenCompressed.watch⟩]
+    ⟨udcBlockIsCompressedSdu.watch⟩, ⟨frOnlyWhenCompressed.watch⟩, ⟨udcDecompresses.watch⟩, ⟨checksumOnlyWhenCompressed.watch⟩, ⟨udcBlockIsAligned.watch⟩, ⟨sipDictionaryContent.watch⟩]
   scenario := udcScenario
   together := Or.inr (by decide +kernel)
 
@@ -432,7 +433,7 @@ def udcSubject : Subject where
 def volumeScenario : List Event :=
   story 1 "UE DRB1" [.configured { aDrb with statusReport := true, discardTimer := true, criticalBelow := some 5, reportingThresholds := [5, 9], reportsNonCritical := true, retransmitBelow := some 5, pollBelow := some 7 },
     .sduFromAbove 1 [1] {}, .submits 0 (drbPdu 0 [1]), .remaining 1 9, .tells 0 (.retransmissionTime 1) false, .tells 0 (.pollingTime 1) false, .tells 0 (.delayCritical 1) false, .tells 0 (.delayReporting 1 2) false, .remaining 1 6, .tells 0 (.pollingTime 1) true, .tells 0 (.delayReporting 1 2) true,
-    .remaining 1 4, .tells 0 (.retransmissionTime 1) true, .tells 0 (.delayCritical 1) true, .tells 0 (.delayReporting 1 1) true,
+    .remaining 1 4, .tells 0 (.retransmissionTime 1) true, .tells 0 (.delayCritical 1) true, .tells 0 (.delayReporting 1 1) true, .remaining 1 3, .tells 0 (.retransmissionTime 1) false, .tells 0 (.pollingTime 1) false,
     .sduFromAbove 2 [2] {}, .associates 2 1, .sduFromAbove 3 [3] {}, .associates 3 2, .sduFromAbove 4 [4] {}, .associates 4 3, .remaining 2 20, .remaining 3 8, .remaining 4 3, .counts .bufferStatus [2, 3, 4] [] 0, .counts .delayStatus [4] [] 0, .counts (.delayStatusThreshold 1) [2, 3, 4] [] 0, .counts (.delayStatusThreshold 2) [] [] 0,
     .recoveryAsked [0], .counts .bufferStatus [2, 3, 4] [1] 1, .counts .delayStatus [4] [1] 1, .counts (.delayStatusThreshold 1) [2, 3, 4] [1] 1, .submits 0 (statusReport 0 []), .submits 0 (drbPdu 0 [1]), .submits 0 (drbPdu 1 [2]), .submits 0 (drbPdu 2 [3]), .submits 0 (drbPdu 3 [4]), .tells 0 (.delayCritical 4) true, .settled]
 
@@ -446,7 +447,7 @@ def volumeSubject : Subject where
     ⟨indicatesCritical.watch⟩, ⟨indicatesCriticalOnlyThen.watch⟩, ⟨indicatesReporting.watch⟩, ⟨indicatesReportingOnlyThen.watch⟩, ⟨carriesGivenSdu.watch⟩, ⟨newPduHasNextSn.watch⟩,
     ⟨resubmittedKeepsCount.watch⟩, ⟨resubmitsInOrder.watch⟩, ⟨resubmitsBeforeNew.watch⟩, ⟨resubmitsOnlyWhatIsDue.watch⟩, ⟨recoverySendsSamePdu.watch⟩, ⟨waitingGoInOrder.watch⟩,
     ⟨sendsEverySdu.watch⟩, ⟨recoverySendsAgain.watch⟩, ⟨associatesTxNext.watch⟩, ⟨toTheOnlyOne.watch⟩, ⟨retransmissionTimeIndicated.watch⟩, ⟨retransmissionTimeOnlyThen.watch⟩,
-    ⟨pollingTimeIndicated.watch⟩, ⟨pollingTimeOnlyThen.watch⟩]
+    ⟨pollingTimeIndicated.watch⟩, ⟨pollingTimeOnlyThen.watch⟩, ⟨retransmissionTimeNotAgain.watch⟩, ⟨pollingTimeNotAgain.watch⟩]
   scenario := volumeScenario
   together := Or.inr (by decide +kernel)
 

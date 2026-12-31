@@ -121,5 +121,9 @@ def umPullsNextReassembly_with_umSetsTrigger : Agree umPullsNextReassembly umSet
 def umPullsNextReassembly_with_umStartsReassembly : Agree umPullsNextReassembly umStartsReassembly := ⟨jumpWhileStopped, by decide, by decide⟩
 def umSetsTrigger_with_umUpdatesNextHighest : Agree umSetsTrigger umUpdatesNextHighest := ⟨jumpWhileStopped, by decide, by decide⟩
 def umStartsReassembly_with_umUpdatesNextHighest : Agree umStartsReassembly umUpdatesNextHighest := ⟨jumpWhileStopped, by decide, by decide⟩
+theorem segmentsAgainOnlyIfNeeded_or_segmentsOnlyIfNeeded : Apart segmentsAgainOnlyIfNeeded segmentsOnlyIfNeeded := ⟨fun x h k => by simp_all⟩
+theorem considersNacked_or_nackOutsideIgnored : Apart considersNacked nackOutsideIgnored := ⟨fun _ ⟨⟨h, hh, a⟩, _⟩ k => absurd (k h hh) (Nat.not_lt.mpr a)⟩
+theorem considersWhenTimeMet_or_timeMetElseIgnored : Apart considersWhenTimeMet timeMetElseIgnored := ⟨fun x h k => by rcases k with k | k <;> simp_all⟩
+theorem pollExpiryConsiders_or_pollExpiryElseConsidersNone : Apart pollExpiryConsiders pollExpiryElseConsidersNone := ⟨fun x h k => by rcases h.1 with a | a <;> simp_all⟩
 
 end FiveG.NrRlc

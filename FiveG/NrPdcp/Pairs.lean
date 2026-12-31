@@ -741,7 +741,6 @@ theorem protectsHeaderAndData_or_sidelinkSrb0NotProtected : Apart protectsHeader
 theorem protectsHeaderAndData_or_someBearersNotCiphered : Apart protectsHeaderAndData someBearersNotCiphered := ⟨fun x h k => by simp_all⟩
 theorem protectsHeaderAndData_or_someBearersNotProtected : Apart protectsHeaderAndData someBearersNotProtected := ⟨fun x h k => by simp_all [SecurityApplied.never, SecurityApplied.applied, BearerKind.isSidelink]⟩
 theorem protectsHeaderAndData_or_uuCipheringKeys : Apart protectsHeaderAndData uuCipheringKeys := ⟨fun x h k => by simp_all⟩
-def reconfigurationKeepsTimers_with_reconfigurationKeepsVariables : Agree reconfigurationKeepsTimers reconfigurationKeepsVariables := ⟨{ value := some (3, 3), timer := some { was := true, stopped := false, started := false } }, by decide +kernel⟩
 theorem reconfiguredIdle_or_reconfiguredRestarts : Apart reconfiguredIdle reconfiguredRestarts := ⟨fun x h k => by simp_all⟩
 theorem reconfiguredIdle_or_reconfiguredSetsRxReord : Apart reconfiguredIdle reconfiguredSetsRxReord := ⟨fun x h k => by simp_all⟩
 theorem recoverySendsAgain_or_reestablishmentSendsAgain : Apart recoverySendsAgain reestablishmentSendsAgain := ⟨fun x h k => by simp_all⟩
@@ -1035,5 +1034,14 @@ theorem drbDeactivated_or_linksOffKeepsDrbOff : Apart drbDeactivated linksOffKee
 theorem duplicationUnchanged_or_linksOffKeepsDrbOff : Apart duplicationUnchanged linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
 theorem linksActivated_or_linksOffKeepsDrbOff : Apart linksActivated linksOffKeepsDrbOff := ⟨fun x h k => by simp_all⟩
 theorem linksOffKeepsDrbOff_or_srbDuplicates : Apart linksOffKeepsDrbOff srbDuplicates := ⟨fun x h k => by simp_all⟩
+theorem pollingTimeIndicated_or_pollingTimeNotAgain : Apart pollingTimeIndicated pollingTimeNotAgain := ⟨fun x h k => by simp_all [RemainingTimeTold.met]⟩
+theorem pollingTimeIndicated_or_retransmissionTimeNotAgain : Apart pollingTimeIndicated retransmissionTimeNotAgain := ⟨fun x h k => by simp_all⟩
+theorem pollingTimeNotAgain_or_retransmissionTimeIndicated : Apart pollingTimeNotAgain retransmissionTimeIndicated := ⟨fun x h k => by simp_all⟩
+theorem pollingTimeNotAgain_or_retransmissionTimeNotAgain : Apart pollingTimeNotAgain retransmissionTimeNotAgain := ⟨fun x h k => by simp_all⟩
+theorem pollingTimeNotAgain_or_retransmissionTimeOnlyThen : Apart pollingTimeNotAgain retransmissionTimeOnlyThen := ⟨fun x h k => by simp_all⟩
+theorem pollingTimeOnlyThen_or_retransmissionTimeNotAgain : Apart pollingTimeOnlyThen retransmissionTimeNotAgain := ⟨fun x h k => by simp_all⟩
+theorem retransmissionTimeIndicated_or_retransmissionTimeNotAgain : Apart retransmissionTimeIndicated retransmissionTimeNotAgain := ⟨fun x h k => by simp_all [RemainingTimeTold.met]⟩
+def pollingTimeNotAgain_with_pollingTimeOnlyThen : Agree pollingTimeNotAgain pollingTimeOnlyThen := ⟨{ polling := true, threshold := some 5, before := some 4, now := some 3, confirmed := true, told := false }, by decide +kernel⟩
+def retransmissionTimeNotAgain_with_retransmissionTimeOnlyThen : Agree retransmissionTimeNotAgain retransmissionTimeOnlyThen := ⟨{ polling := false, threshold := some 5, before := some 4, now := some 3, confirmed := true, told := false }, by decide +kernel⟩
 
 end FiveG.NrPdcp

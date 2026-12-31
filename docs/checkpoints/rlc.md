@@ -167,3 +167,5 @@ Demands missing, for the next repair:
 - 5.4: do not discard an SDU already submitted, even in part.
 
 Those of 4.2.1.3.2, 5.3.3.4 and 5.4 were already in the reading before.
+
+**Repair**, by a new author on Opus 5.6, for **$2.72**: eight new rules in `FiveG/NrRlc/Exclusions.lean`, `resegmentationUnlimited` corrected, one remark turned down (5.3.3.2: the text says when a poll must be there, not that it may be there only then; 38.322/23). No accepted reading lapses. The frozen tests give the same result as before: 90 of 91 forbidden courses caught, and no new rule breaks an expected course. The nine clauses wait for a reading.

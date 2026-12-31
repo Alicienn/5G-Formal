@@ -1256,43 +1256,6 @@ abbrev decompressesStoredEhc : Rule StoredDecompression where
   broken_ok := by decide +kernel
 def decompressesStoredEhc.watch : Watch decompressesStoredEhc where read := observe (atOnce Moment.storedDecompression)
 
-/-- What a reconfiguration for DAPS does to a state variable, or to t-Reordering. `value`: before, and after. `runs`: whether t-Reordering ran before, and what is said of it.
-From: 38.323 5.1.5 -/
-structure ReconfigurationEffect where
-  value : Option (Nat × Nat) := none
-  timer : Option TimerStory := none
-deriving DecidableEq
-def Moment.reconfigurationEffects (b : Moment) : List ReconfigurationEffect := match b.act with
-  | .reconfigured d => if d.daps = b.before.config.daps then [] else
-    (b.notes.filterMap fun | .has v n | .initially v n => some { value := some (if v = .txNext then b.before.tx.next else b.before.rx.value v, n) } | _ => none) ++ ((b.timer b.before.rx.running).map fun t => { timer := some t }).toList
-  | _ => []
-
-/-- A reconfiguration to configure or release DAPS does not reset the state variables. -/
-abbrev reconfigurationKeepsVariables : Rule ReconfigurationEffect where
-  sources := [⟨"38.323", "5.1.5"⟩]
-  strength := .should
-  actors := ["UE", "PDCP entity"]
-  applies x := x.value ≠ none
-  demands x := ∀ v ∈ x.value, v.1 ≤ v.2
-  respected := { value := some (5, 5) }
-  broken := { value := some (5, 0) }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def reconfigurationKeepsVariables.watch : Watch reconfigurationKeepsVariables where read := observe (atOnce Moment.reconfigurationEffects)
-
-/-- During such a reconfiguration, t-Reordering keeps running. -/
-abbrev reconfigurationKeepsTimers : Rule ReconfigurationEffect where
-  sources := [⟨"38.323", "5.1.5"⟩]
-  strength := .should
-  actors := ["UE", "PDCP entity"]
-  applies x := x.timer.any (·.was) = true
-  demands x := ∀ t ∈ x.timer, t.stopped = false ∧ t.started = false
-  respected := { timer := some ⟨true, false, false⟩ }
-  broken := { timer := some ⟨true, true, false⟩ }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def reconfigurationKeepsTimers.watch : Watch reconfigurationKeepsTimers where read := observe (atOnce Moment.reconfigurationEffects)
-
 /-! ## Sizes -/
 
 /-- The size of a PDCP SDU that goes through an entity, or of a PDCP Control PDU that it submits.

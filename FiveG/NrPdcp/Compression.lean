@@ -1,4 +1,5 @@
 import FiveG.NrPdcp.Formats
+import FiveG.NrPdcp.SipDictionary
 
 /-! Header compression with ROHC and EHC, uplink data compression, and the feedback of these protocols (38.323 5.7, 5.12, 5.14, annexes A and B). -/
 namespace FiveG.NrPdcp
@@ -932,27 +933,6 @@ abbrev udcStaticHuffman : Rule UdcSent where
   broken_ok := by decide +kernel
 def udcStaticHuffman.watch : Watch udcStaticHuffman where read := observe (atOnce Moment.udcPackets)
 
-/-- Whether a PDCP SDU of a DRB with UDC is compressed. `tooFast`: the UL data rate before compression is higher than what the UE is capable of, as the course says.
-From: 38.323 B.1 -/
-structure SduCompressed where
-  compressed : Bool
-  tooFast : Bool
-deriving DecidableEq
-def Moment.sduCompressed (b : Moment) : List SduCompressed := b.udcPackets.map fun x => ⟨x.packet.fu == 1, b.notes.contains (.rateTooHigh true)⟩
-
-/-- The UE is allowed not to compress PDCP SDUs, if the uplink data rate is higher than what it is capable of. -/
-abbrev mayNotCompress : Rule SduCompressed where
-  sources := [⟨"38.323", "B.1"⟩]
-  strength := .may
-  actors := ["UE"]
-  applies x := x.tooFast = true
-  demands x := x.compressed = false
-  respected := ⟨false, true⟩
-  broken := ⟨true, true⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def mayNotCompress.watch : Watch mayNotCompress where read := observe (atOnce Moment.sduCompressed)
-
 /-- The UDC data block of a packet sent, once decompressed, as the course gives it, and the SDU without its SDAP header.
 From: 38.323 B.1, 38.323 B.2.2.1 -/
 structure BlockContent where
@@ -1168,5 +1148,132 @@ abbrev sipDictionaryLength : Rule SipDictionary where
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def sipDictionaryLength.watch : Watch sipDictionaryLength where read := observe (atOnce Moment.sipDictionaries)
+
+/-! ## UDC in the network, the end of a UDC data block, and the content of the SIP and SDP dictionary -/
+
+/-- The UDC packet in a Data PDU that the network receives. -/
+def Moment.udcReceived (b : Moment) : Option UdcPacket := match b.act with
+  | .receives l p =>
+    let c := b.before.config; if c.atUe || c.udc.isNone || !b.before.canReceive || invalidPdu c l p || isControl c p then none else
+    let data := dataField (readHeader c c.receiveBits p) (c.macLength (c.securityOf l)) p
+    if isSdapControl c false data then none else readUdc (data.drop (sdapLength c false data))
+  | _ => none
+
+/-- What the network does to a Data PDU of a DRB with UDC that it receives. `fu`: the FU field. `waits`, `steps`: as in `ProcessedPdu`.
+From: 38.323 4.4, 38.323 B.2.2.1 -/
+structure UdcProcessed where
+  fu : Nat
+  waits : Bool := false
+  steps : List PdcpStep
+deriving DecidableEq
+def Moment.udcProcessed (b : Moment) : List UdcProcessed := b.udcReceived.toList.flatMap fun u => b.notes.filterMap fun
+  | .processes s => some ⟨u.fu, b.reception.all fun d => d.dropped b.notes || (!b.before.config.outOfOrder && d.count != d.before.deliv), s⟩
+  | _ => none
+
+/-- The receiving PDCP entity of a DRB with UDC, in the network, decompresses with UDC each packet that is compressed (FU 1). Not when the PDU is discarded; nor, yet, when its SDU has to wait in the reception buffer. -/
+abbrev udcDecompresses : Rule UdcProcessed where
+  sources := [⟨"38.323", "4.4"⟩]
+  strength := .must
+  actors := ["receiving PDCP entity"]
+  applies x := x.fu = 1 ∧ x.waits = false
+  demands x := .udc ∈ x.steps
+  respected := { fu := 1, steps := [.ciphering, .udc] }
+  broken := { fu := 1, steps := [.ciphering] }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udcDecompresses.watch : Watch udcDecompresses where read := observe (atOnce Moment.udcProcessed)
+
+/-- Whether the network answers a UDC packet with a checksum error notification: a UDC feedback with FE 1, before anything else happens to the entity.
+From: 38.323 B.1, 38.323 5.14.8 -/
+structure UdcPacketAnswered where
+  fu : Nat
+  checksumError : Bool
+deriving DecidableEq
+def Moment.udcPacketAnswered (b : Moment) (later : List Moment) : List UdcPacketAnswered := b.udcReceived.toList.map fun u =>
+  ⟨u.fu, (sameCause later).any fun m => m.pdu?.any fun (_, p) => isControl b.before.config p && controlKind p == some .udcFeedback && bitsAt p 4 1 = 1⟩
+
+/-- The Checksum field is used only if the FU field is 1: the network finds no checksum error in an uncompressed packet, whatever its Checksum field says. -/
+abbrev checksumOnlyWhenCompressed : Rule UdcPacketAnswered where
+  sources := [⟨"38.323", "B.1"⟩]
+  strength := .must
+  actors := ["receiving PDCP entity"]
+  applies x := x.fu = 0
+  demands x := x.checksumError = false
+  respected := ⟨0, false⟩
+  broken := ⟨0, true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def checksumOnlyWhenCompressed.watch : Watch checksumOnlyWhenCompressed where read := observe Moment.udcPacketAnswered
+
+/-- The number that these bits write, the first one the most significant, as in a Huffman code. -/
+def codeValue (bits : List Bool) : Nat := bits.foldl (fun n b => 2 * n + b.toNat) 0
+
+/-- The first symbol of these bits in the static Huffman code of RFC 1951 3.2.6 for literals and lengths, and the bits after it. -/
+def staticSymbol (bits : List Bool) : Option (Nat × List Bool) :=
+  let v (n : Nat) : Nat := codeValue (bits.take n)
+  if (bits.take 7).length < 7 then none else if v 7 < 24 then some (v 7 + 256, bits.drop 7) else
+  if (bits.take 8).length < 8 then none else if v 8 < 192 then some (v 8 - 48, bits.drop 8) else if v 8 < 200 then some (v 8 + 88, bits.drop 8) else
+  if (bits.take 9).length < 9 then none else some (v 9 - 256, bits.drop 9)
+
+/-- How the DEFLATE blocks with static Huffman codes at the start of a UDC data block end. `final`: the last of them is said to be the final one (BFINAL 1). `rest`: the bits after it, the least significant bit of each octet first.
+From: 38.323 5.14.1 -/
+structure StaticBlocksEnd where
+  final : Bool
+  rest : List Bool
+deriving DecidableEq
+
+/-- Goes over the blocks with static Huffman codes; at most `fuel` symbols and block headers. `inside`: the bits start inside a block, and `final` is its BFINAL. `none`: these bits are no such blocks. -/
+def staticBlocksEnd (fuel : Nat) (inside final : Bool) (bits : List Bool) : Option StaticBlocksEnd := match fuel with
+  | 0 => none
+  | n + 1 =>
+    if !inside then if bits[1]? == some true && bits[2]? == some false then staticBlocksEnd n true (bits[0]? == some true) (bits.drop 3) else some ⟨false, bits⟩ else
+    match staticSymbol bits with
+    | none => none
+    | some (s, r) =>
+      if s < 256 then staticBlocksEnd n true final r else if s = 256 then if final then some ⟨true, r⟩ else staticBlocksEnd n false false r else
+      -- a length and a distance, each with its extra bits
+      let r := r.drop (if s < 265 || s = 285 then 0 else (s - 261) / 4); let d := codeValue (r.take 5)
+      if 285 < s || (r.take 5).length < 5 || 29 < d then none else staticBlocksEnd n true final (r.drop (5 + if d < 4 then 0 else d / 2 - 1))
+
+def endOfStaticBlocks (block : Octets) : Option StaticBlocksEnd :=
+  let bits := block.flatMap fun o => (List.range 8).map fun i => o.toNat / 2 ^ i % 2 == 1; staticBlocksEnd (bits.length + 1) false false bits
+
+/-- What zlib gives with Z_SYNC_FLUSH and static codes for the octets 6, 7, and with Z_FINISH for 5, 6, each without its four last octets if they are those of the flush. -/
+example : endOfStaticBlocks [0x62, 0x63, 0x07, 0x00] = some ⟨false, List.replicate 6 false⟩ ∧ (endOfStaticBlocks [0x63, 0x65, 0x03, 0x00]).map (·.final) = some true := by decide +kernel
+
+def Moment.udcBlockEnds (b : Moment) : List StaticBlocksEnd := b.udcPackets.filterMap fun x => if x.packet.fu = 1 then endOfStaticBlocks x.packet.block else none
+
+/-- The UDC data block is byte-aligned with Z_SYNC_FLUSH. After the last compressed block, which is not the final one, comes the header of an empty stored block, three bits 0, and bits 0 up to the end of the octet; the four octets that follow in this block have been removed. Not judged when more than that comes after the blocks with static codes, that is another block. -/
+abbrev udcBlockIsAligned : Rule StaticBlocksEnd where
+  sources := [⟨"38.323", "5.14.1"⟩]
+  strength := .should
+  actors := ["transmitting PDCP entity", "UE"]
+  applies x := x.rest.length ≤ 10
+  demands x := x.final = false ∧ 3 ≤ x.rest.length ∧ ∀ bit ∈ x.rest, bit = false
+  respected := ⟨false, [false, false, false, false]⟩
+  broken := ⟨true, [false, false, false, false]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udcBlockIsAligned.watch : Watch udcBlockIsAligned where read := observe (atOnce Moment.udcBlockEnds)
+
+/-- The octets of the standard dictionary for SIP and SDP that is configured.
+From: 38.323 5.14.6 -/
+structure SipDictionaryGiven where
+  octets : Octets
+deriving DecidableEq
+def Moment.sipDictionariesGiven (b : Moment) : List SipDictionaryGiven := b.configGiven.filterMap fun c => c.udc.bind fun u => if u.sipSdp then u.dictionary.map (⟨·⟩) else none
+
+/-- The standard dictionary for SIP and SDP has the octets of the start of the one of RFC 3485 (`sipDictionary`). -/
+abbrev sipDictionaryContent : Rule SipDictionaryGiven where
+  sources := [⟨"38.323", "5.14.6"⟩]
+  strength := .must
+  actors := ["UE"]
+  applies _ := True
+  demands x := x.octets = sipDictionary
+  respected := ⟨sipDictionary⟩
+  broken := ⟨List.replicate 3468 1⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sipDictionaryContent.watch : Watch sipDictionaryContent where read := observe (atOnce Moment.sipDictionariesGiven)
 
 end FiveG.NrPdcp
