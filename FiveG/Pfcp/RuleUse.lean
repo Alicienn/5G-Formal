@@ -514,7 +514,7 @@ def GoalSeen.rateIsControlled {goals : List RuleGoal} (x : GoalSeen goals) : Boo
 
 /-- The CP function controls packet rate enforcement, which supports APN rate control, Small Data Rate Control and Serving PLMN rate control, with a QER that has a Packet Rate and is associated to the PDRs of the traffic. For Serving PLMN rate control, the maximum downlink rate is the one that its parameters permit, and the status of the usage is not to be reported. For Small Data Rate Control, one QER is associated to all the uplink and downlink PDRs of the PDU session, and the status is to be reported. For APN rate control, the QER is associated to all the PDRs of the PDN connection, has a QER Correlation ID, and the status is to be reported. -/
 abbrev packetRateHasItsQer : Rule (GoalSeen [.packetRate, .servingPlmnRate, .smallDataRate, .apnRate]) where
-  sources := [⟨"29.244", "5.4.15.1"⟩, ⟨"29.244", "5.4.15.2"⟩, ⟨"29.244", "5.4.15.3"⟩, ⟨"29.244", "5.2.1"⟩]
+  sources := [⟨"29.244", "5.4.15.1"⟩, ⟨"29.244", "5.4.15.2"⟩, ⟨"29.244", "5.4.15.3"⟩]
   strength := .must
   actors := ["CP function", "SMF"]
   applies _ := True

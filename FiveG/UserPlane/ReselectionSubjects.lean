@@ -46,13 +46,16 @@ def reselectionCourse2 : List Event := [
   restoringWrites 12 "nf-service-consumer" .movedRequest [.noBindingAvailable, .anotherInstanceTaken] [(.newInstanceAddress, [11])] [(.recipient, [11])] true,
   restoringWrites 13 "nf-service-producer" .notificationUri [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix] [(.newPrefix, [125])] [(.uriPrefix, [125])] true,
   restoringWrites 14 "nf-service-producer" .notificationUri [.noBindingAvailable, .sendingToNewConsumer, .newInstanceLacksPrefix] [] [] true,
-  restoringWrites 15 "scp" .betweenScps [.indirectBetweenPlmns, .reselectionDelegated, .targetScpKnown] [(.knownTargetScp, [129])] [(.targetScp, [129])] true
+  restoringWrites 15 "scp" .betweenScps [.indirectBetweenPlmns, .reselectionDelegated, .targetScpKnown] [(.knownTargetScp, [129])] [(.targetScp, [129])] true,
+  restoringWrites 16 "nf-service-producer" .movedRequest [.noBindingAvailable, .sendingToNewConsumer] [(.newInstanceAddress, [11])] [(.recipient, [11])] true
 ]
 
 def reselectionSubject2 : Subject where
   title := "23.527: reselection of instances (2)"
-  members := [⟨anyInstanceMayBeTaken.watch⟩, ⟨itsResourcesMayBeGone.watch⟩, ⟨producerMayTakeAnotherConsumer.watch⟩, ⟨scpCanTakeAnotherConsumer.watch⟩, ⟨callbackPrefixFollowsTheConsumer.watch⟩, ⟨scpShouldKnowTheConsumer.watch⟩, ⟨scpMayKnowMoreOfTheConsumer.watch⟩, ⟨requestsReachTheNewInstance.watch⟩, ⟨notificationUriHasTheNewPrefix.watch⟩, ⟨knownScpIsNamed.watch⟩]
+  members := [⟨anyInstanceMayBeTaken.watch⟩, ⟨itsResourcesMayBeGone.watch⟩, ⟨producerMayTakeAnotherConsumer.watch⟩, ⟨scpCanTakeAnotherConsumer.watch⟩, ⟨callbackPrefixFollowsTheConsumer.watch⟩, ⟨scpShouldKnowTheConsumer.watch⟩, ⟨scpMayKnowMoreOfTheConsumer.watch⟩, ⟨requestsReachTheNewInstance.watch⟩, ⟨callbacksReachTheNewConsumer.watch⟩, ⟨notificationUriHasTheNewPrefix.watch⟩, ⟨knownScpIsNamed.watch⟩]
   scenario := reselectionCourse2
   together := Or.inr (by decide +kernel)
+
+theorem requestsReachTheNewInstance_callbacksReachTheNewConsumer : Apart requestsReachTheNewInstance callbacksReachTheNewConsumer := ⟨fun x ha hb => Writing.apart (a := requestsReachTheNewInstance.table) (b := callbacksReachTheNewConsumer.table) (by decide +kernel) x ha.1 hb.1⟩
 
 end FiveG.UserPlane

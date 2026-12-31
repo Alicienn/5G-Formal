@@ -596,7 +596,8 @@
     "FiveG.Gtpu.ngUserPlaneIsGtpU",
     "FiveG.Gtpu.downlinkTransferMayBeInvoked",
     "FiveG.Gtpu.uplinkTransferMayBeInvoked",
-    "FiveG.Gtpu.paddingShouldComeLast"
+    "FiveG.Gtpu.paddingShouldComeLast",
+    "FiveG.Gtpu.sessionHasOneCteid"
    ],
    "level": "no conflict",
    "captures": [],
@@ -16880,11 +16881,14 @@
     "FiveG.Pfcp.endpointFteidNeedsTheIndication",
     "FiveG.Pfcp.accessForwardingIsTakenAway",
     "FiveG.Pfcp.redundancyAndDiscardFlagsHaveTheirAction",
-    "FiveG.Pfcp.deepInspectionNeedsTheCapability"
+    "FiveG.Pfcp.deepInspectionNeedsTheCapability",
+    "FiveG.Pfcp.duplicationHasItsAction",
+    "FiveG.Pfcp.retransmissionKeepsItsAddresses",
+    "FiveG.Pfcp.replacementUnsupportedIsRejected"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -18806,7 +18810,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -19283,12 +19287,13 @@
     "FiveG.UserPlane.scpShouldKnowTheConsumer",
     "FiveG.UserPlane.scpMayKnowMoreOfTheConsumer",
     "FiveG.UserPlane.requestsReachTheNewInstance",
+    "FiveG.UserPlane.callbacksReachTheNewConsumer",
     "FiveG.UserPlane.notificationUriHasTheNewPrefix",
     "FiveG.UserPlane.knownScpIsNamed"
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -19371,7 +19376,28 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 2,
+   "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.UserPlane.stageTwoSubject3": {
+   "title": "23.501, 23.502 and 23.527: what single clauses on the user plane ask besides (3)",
+   "rules": [
+    "FiveG.UserPlane.poolIsThatOfTheAnchor",
+    "FiveG.UserPlane.actionMayAskForANotice",
+    "FiveG.UserPlane.markingListIsForDownlink",
+    "FiveG.UserPlane.headerReportsMayBeLimited",
+    "FiveG.UserPlane.pfdsStayUntilTheirTimerExpires",
+    "FiveG.UserPlane.pfdUpdateNeedsAnActiveRule",
+    "FiveG.UserPlane.pauseNeedsItsTrigger",
+    "FiveG.UserPlane.sessionMovesOnlyWithAReason",
+    "FiveG.UserPlane.sessionStaysInTheSet",
+    "FiveG.UserPlane.udmNotifiesConsumersOfItsPlmn",
+    "FiveG.UserPlane.udmMayUseOwnCallbacksAndSteps"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -19610,7 +19636,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 30979,
+ "pairs": 30984,
  "skipped": [
   [
    "5G-RG",

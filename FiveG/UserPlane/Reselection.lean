@@ -289,12 +289,12 @@ abbrev scpMayKnowMoreOfTheConsumer : Rule (Conduct RestoringDeed RestoringCase [
 def scpMayKnowMoreOfTheConsumer.watch : Watch scpMayKnowMoreOfTheConsumer where read := restoringConducts [.givesMoreConsumerFactors]
 
 /-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
-def requestsReachTheNewInstance.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.movedRequest, [.noBindingAvailable, .anotherInstanceTaken], [], [.copies .recipient .newInstanceAddress])]
-/-- After the selection of another instance, the request, notification or callback has the address of this one. -/
+def requestsReachTheNewInstance.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.movedRequest, [.noBindingAvailable, .anotherInstanceTaken], [.sendingToNewConsumer], [.copies .recipient .newInstanceAddress])]
+/-- After the selection of another instance of the service, the consumer or the SCP sends the service request to this one: its address replaces that of the former one. Notifications and callbacks are in `callbacksReachTheNewConsumer`. -/
 abbrev requestsReachTheNewInstance : Rule (Writing RestoringMessage RestoringItem RestoringCase [.movedRequest]) where
-  sources := [⟨"23.527", "6.5.3"⟩, ⟨"23.527", "6.6.3"⟩]
+  sources := [⟨"23.527", "6.5.3"⟩]
   strength := .must
-  actors := ["NF service consumer", "NF service producer", "SCP"]
+  actors := ["NF service consumer", "SCP"]
   applies x := x.called requestsReachTheNewInstance.table = true ∧ x.sent = true
   demands x := x.fits requestsReachTheNewInstance.table = true
   respected := ⟨.movedRequest, [.noBindingAvailable, .anotherInstanceTaken], [(.newInstanceAddress, [11])], [(.recipient, [11])], true⟩
@@ -302,6 +302,21 @@ abbrev requestsReachTheNewInstance : Rule (Writing RestoringMessage RestoringIte
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def requestsReachTheNewInstance.watch : Watch requestsReachTheNewInstance where read := restoringWritings [.movedRequest]
+
+/-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
+def callbacksReachTheNewConsumer.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.movedRequest, [.noBindingAvailable, .sendingToNewConsumer], [], [.copies .recipient .newInstanceAddress])]
+/-- After the selection of another consumer instance, the producer or the SCP sends the notification or callback to this one: its address replaces that of the former one. -/
+abbrev callbacksReachTheNewConsumer : Rule (Writing RestoringMessage RestoringItem RestoringCase [.movedRequest]) where
+  sources := [⟨"23.527", "6.6.3"⟩]
+  strength := .must
+  actors := ["NF service producer", "SCP"]
+  applies x := x.called callbacksReachTheNewConsumer.table = true ∧ x.sent = true
+  demands x := x.fits callbacksReachTheNewConsumer.table = true
+  respected := ⟨.movedRequest, [.noBindingAvailable, .sendingToNewConsumer], [(.newInstanceAddress, [11])], [(.recipient, [11])], true⟩
+  broken := ⟨.movedRequest, [.noBindingAvailable, .sendingToNewConsumer], [(.newInstanceAddress, [11])], [(.recipient, [12])], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def callbacksReachTheNewConsumer.watch : Watch callbacksReachTheNewConsumer where read := restoringWritings [.movedRequest]
 
 /-- What the rule below wants of the values: the writing, the circumstances that must hold, those that must be missing, and the wants. -/
 def notificationUriHasTheNewPrefix.table : List (Entry RestoringMessage RestoringItem RestoringCase) := [(.notificationUri, [.noBindingAvailable, .sendingToNewConsumer, .newInstanceHasPrefix], [.newInstanceLacksPrefix], [.copies .uriPrefix .newPrefix]), (.notificationUri, [.noBindingAvailable, .sendingToNewConsumer, .newInstanceLacksPrefix], [.newInstanceHasPrefix], [.lacks .uriPrefix])]

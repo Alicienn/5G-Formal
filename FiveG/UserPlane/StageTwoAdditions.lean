@@ -439,8 +439,8 @@ def callbackContextMayBeOfTheSet.watch : Watch callbackContextMayBeOfTheSet wher
   | _ => []
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def resynchronizationIsSpread.table : List (Line RestoringDeed RestoringCase) := [(.spreadsTheRestoration, [.resynchronizing], [])]
-/-- The UDR consumers and the UDM consumers choose the moments of their resynchronization procedures so that they do not congest the system, with a time-based indication or without. -/
+def resynchronizationIsSpread.table : List (Line RestoringDeed RestoringCase) := [(.spreadsTheRestoration, [.resynchronizing], [.restorationForOneUe])]
+/-- The UDR consumers and the UDM consumers choose the moments of their resynchronization procedures so that they do not congest the system, with a time-based indication or without. A restoration asked for an individual UE is left aside: it should be done at once, see `oneUeShouldBeRestoredAtOnce`. -/
 abbrev resynchronizationIsSpread : Rule (Conduct RestoringDeed RestoringCase [.spreadsTheRestoration]) where
   sources := [⟨"23.527", "6.7.2"⟩]
   strength := .must
@@ -472,6 +472,252 @@ abbrev tssStopGoesWhereReportsComeFrom : Rule TssReportsStopped where
 def tssStopGoesWhereReportsComeFrom.watch : Watch tssStopGoesWhereReportsComeFrom where read := observeStageTwo fun
   | .hasTssReportsStopped r => [(⟨r⟩ : TssReportsStopped)]
   | _ => []
+
+/-! ## What a node says besides -/
+
+/-- What a node says that it did, for the rules below. A vocabulary apart from `StageTwoNote`, so that the rules on that one keep their meaning.
+Differs: FiveG.UserPlane.StageTwoNote, which has other acts
+From: 23.501 5.8.2.2.1, 23.501 5.8.5.6, 23.527 4.4.3.2 -/
+inductive StageTwoDetail where
+  /-- The SMF itself allocates the UE IP address of a PDU session from a pool. `anchor`: the UPF selected as PDU Session Anchor; `poolOf`: the UPFs to which this pool corresponds. -/
+  | takesFromAPool (anchor : Nat) (poolOf : List Nat)
+  /-- The SMF gives a FAR whose action is to buffer or to drop packets. `drops`: the action is to drop, otherwise it is to buffer; `discarded`: this act is about the notification of a discarded packet, otherwise about that of the first one buffered; `asked`: the FAR asks for this notification. -/
+  | givesAnAction (drops : Bool) (discarded : Bool) (asked : Bool)
+  /-- The SMF puts in a FAR a list of transport level marking values by PDU Set Importance. `downlink`: the FAR is for the downlink direction. -/
+  | listsMarkings (downlink : Bool)
+  /-- The SMF asks in a FAR for reports of a header handling action, and can put there what makes the signalling less. `once`: this act is about the One time Report indication, otherwise about the Reporting suggestion information; `included`: it is there. -/
+  | limitsHeaderReports (once : Bool) (included : Bool)
+  /-- The UPF moves a PFCP session from the PFCP entity of the SMF that serves it to another entity, in a network that uses the MPAS or SSET procedure for a set of SMFs. `silent`: the serving entity has not responded for the time configured; `errorIndication`: the SMF answered data on the N4-u tunnel of the session with a GTP-U Error Indication; `told`: an SMF of the set told the UPF to move it; `redirected`: the SMF rejected a request about it with "Redirection Requested"; `inSet`: the new entity is one of the same SMF or of another SMF of the set. -/
+  | movesASession (silent : Bool) (errorIndication : Bool) (told : Bool) (redirected : Bool) (inSet : Bool)
+deriving DecidableEq
+instance : Said StageTwoDetail where
+  words
+    | .takesFromAPool .. => "Stage two detail: takes an address from a pool"
+    | .givesAnAction .. => "Stage two detail: gives an action with a notification"
+    | .listsMarkings .. => "Stage two detail: lists marking values by importance"
+    | .limitsHeaderReports .. => "Stage two detail: limits the reports of header handling"
+    | .movesASession .. => "Stage two detail: moves a session to another entity"
+  data
+    | .takesFromAPool a0 a1 => join [pack a0, pack a1]
+    | .givesAnAction a0 a1 a2 => join [pack a0, pack a1, pack a2]
+    | .listsMarkings a0 => join [pack a0]
+    | .limitsHeaderReports a0 a1 => join [pack a0, pack a1]
+    | .movesASession a0 a1 a2 a3 a4 => join [pack a0, pack a1, pack a2, pack a3, pack a4]
+  ofWords w o := let l := partsOf o; match w with
+    | "Stage two detail: takes an address from a pool" => some (.takesFromAPool (part l 0) (part l 1))
+    | "Stage two detail: gives an action with a notification" => some (.givesAnAction (part l 0) (part l 1) (part l 2))
+    | "Stage two detail: lists marking values by importance" => some (.listsMarkings (part l 0))
+    | "Stage two detail: limits the reports of header handling" => some (.limitsHeaderReports (part l 0) (part l 1))
+    | "Stage two detail: moves a session to another entity" => some (.movesASession (part l 0) (part l 1) (part l 2) (part l 3) (part l 4))
+    | _ => none
+/-- The event in which `node` says this. The time is the number. -/
+def stageTwoDetails (node : String) (a : StageTwoDetail) (n : Nat) : Event := FiveG.Gtpu.say n n node a
+/-- What `f` finds in each of these acts, with the number of the event. -/
+def observeStageTwoDetails {α : Type} (f : StageTwoDetail → List α) (es : List Event) : List (Nat × α) := es.flatMap fun
+  | .inside n _ _ what data => match (Said.ofWords what data : Option StageTwoDetail) with
+    | some a => (f a).map (n, ·)
+    | none => []
+  | .packet _ => []
+
+/-! ## Addresses, FARs, PFDs and moves again -/
+
+/-- A pool from which the SMF allocates a UE IP address. The fields are those of `StageTwoDetail.takesFromAPool`.
+From: 23.501 5.8.2.2.1 -/
+structure PoolUsed where
+  anchor : Nat
+  poolOf : List Nat
+deriving DecidableEq
+/-- When the SMF allocates the UE IP address itself, it takes it from a pool that corresponds to the UPF selected as PDU Session Anchor. -/
+abbrev poolIsThatOfTheAnchor : Rule PoolUsed where
+  sources := [⟨"23.501", "5.8.2.2.1"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies _ := True
+  demands x := x.anchor ∈ x.poolOf
+  respected := ⟨1, [1]⟩
+  broken := ⟨1, [2]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def poolIsThatOfTheAnchor.watch : Watch poolIsThatOfTheAnchor where read := observeStageTwoDetails fun
+  | .takesFromAPool a p => [(⟨a, p⟩ : PoolUsed)]
+  | _ => []
+
+/-- A notification that a FAR to buffer or to drop packets can ask for. The fields are those of `StageTwoDetail.givesAnAction`.
+From: 23.501 5.8.5.6 -/
+structure ActionNotice where
+  drops : Bool
+  discarded : Bool
+  asked : Bool
+deriving DecidableEq
+/-- With an action to buffer, the FAR may also ask for a notification of the first packet buffered, of the first one discarded, or of both; with an action to drop, for one of the packet discarded. -/
+abbrev actionMayAskForANotice : Rule ActionNotice where
+  sources := [⟨"23.501", "5.8.5.6"⟩]
+  strength := .may
+  actors := ["SMF"]
+  applies x := x.drops = false ∨ x.discarded = true
+  demands x := x.asked = true
+  respected := ⟨false, false, true⟩
+  broken := ⟨false, false, false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def actionMayAskForANotice.watch : Watch actionMayAskForANotice where read := observeStageTwoDetails fun
+  | .givesAnAction d c a => [(⟨d, c, a⟩ : ActionNotice)]
+  | _ => []
+
+/-- A list of transport level marking values by PDU Set Importance in a FAR. `downlink`: the FAR is for the downlink direction.
+From: 23.501 5.8.5.6 -/
+structure MarkingList where
+  downlink : Bool
+deriving DecidableEq
+/-- A FAR has a list of transport level marking values by PDU Set Importance only for the downlink direction. For the uplink the attribute has its two other forms: a value, or the indication to derive it from the incoming packet. -/
+abbrev markingListIsForDownlink : Rule MarkingList where
+  sources := [⟨"23.501", "5.8.5.6"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies _ := True
+  demands x := x.downlink = true
+  respected := ⟨true⟩
+  broken := ⟨false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def markingListIsForDownlink.watch : Watch markingListIsForDownlink where read := observeStageTwoDetails fun
+  | .listsMarkings d => [(⟨d⟩ : MarkingList)]
+  | _ => []
+
+/-- What a Header Handling Reporting can include to make the signalling less. The fields are those of `StageTwoDetail.limitsHeaderReports`.
+From: 23.501 5.8.5.6 -/
+structure HeaderReportLimit where
+  once : Bool
+  included : Bool
+deriving DecidableEq
+/-- To make the signalling less, a Header Handling Reporting may include Reporting suggestion information, and it may include the One time Report indication. -/
+abbrev headerReportsMayBeLimited : Rule HeaderReportLimit where
+  sources := [⟨"23.501", "5.8.5.6"⟩]
+  strength := .may
+  actors := ["SMF"]
+  applies _ := True
+  demands x := x.included = true
+  respected := ⟨true, true⟩
+  broken := ⟨true, false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def headerReportsMayBeLimited.watch : Watch headerReportsMayBeLimited where read := observeStageTwoDetails fun
+  | .limitsHeaderReports c i => [(⟨c, i⟩ : HeaderReportLimit)]
+  | _ => []
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def pfdsStayUntilTheirTimerExpires.table : List (Line N4Deed N4Case) := [(.removesPfds, [.noActiveRule], [.cachingTimerExpired, .pfdUpdateReceived])]
+/-- Also when no active PCC rule refers to the Application Identifier any more, the SMF does not have its PFDs removed as long as their caching timer runs: the clause counts the cases that lead to a removal, and the end of this timer is the one for PFDs without a rule. An update from the NEF (PFDF), another of these cases, is left aside. -/
+abbrev pfdsStayUntilTheirTimerExpires : Rule (Conduct N4Deed N4Case [.removesPfds]) where
+  sources := [⟨"23.502", "4.4.3.5"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called pfdsStayUntilTheirTimerExpires.table = true
+  demands x := x.done = false
+  respected := ⟨.removesPfds, [.noActiveRule], false⟩
+  broken := ⟨.removesPfds, [.noActiveRule], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pfdsStayUntilTheirTimerExpires.watch : Watch pfdsStayUntilTheirTimerExpires where read := n4Conducts [.removesPfds]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def pfdUpdateNeedsAnActiveRule.table : List (Line N4Deed N4Case) := [(.passesPfdUpdate, [.pfdUpdateReceived], [.activeRuleInUpf])]
+/-- The SMF does not pass an update of the PFDs of an Application Identifier on to a UPF that has no active PCC rule for it any more. -/
+abbrev pfdUpdateNeedsAnActiveRule : Rule (Conduct N4Deed N4Case [.passesPfdUpdate]) where
+  sources := [⟨"23.502", "4.4.3.5"⟩]
+  strength := .must
+  actors := ["SMF"]
+  applies x := x.called pfdUpdateNeedsAnActiveRule.table = true
+  demands x := x.done = false
+  respected := ⟨.passesPfdUpdate, [.pfdUpdateReceived], false⟩
+  broken := ⟨.passesPfdUpdate, [.pfdUpdateReceived], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pfdUpdateNeedsAnActiveRule.watch : Watch pfdUpdateNeedsAnActiveRule where read := n4Conducts [.passesPfdUpdate]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def pauseNeedsItsTrigger.table : List (Line N4Deed N4Case) := [(.pausesCharging, [], [.pauseTriggerMet])]
+/-- The SMF does not pause the charging of a PDU session when the trigger that the operator policies set for it is not met. What the H-SMF does on a Start Pause of Charging indication is another deed. -/
+abbrev pauseNeedsItsTrigger : Rule (Conduct N4Deed N4Case [.pausesCharging]) where
+  sources := [⟨"23.502", "4.4.4"⟩]
+  strength := .must
+  actors := ["SMF", "V-SMF"]
+  applies x := x.called pauseNeedsItsTrigger.table = true
+  demands x := x.done = false
+  respected := ⟨.pausesCharging, [], false⟩
+  broken := ⟨.pausesCharging, [], true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pauseNeedsItsTrigger.watch : Watch pauseNeedsItsTrigger where read := n4Conducts [.pausesCharging]
+
+/-- A PFCP session that the UPF moves to another PFCP entity. The fields are those of `StageTwoDetail.movesASession`.
+From: 23.527 4.4.3.2 -/
+structure SessionMoved where
+  silent : Bool := false
+  errorIndication : Bool := false
+  told : Bool := false
+  redirected : Bool := false
+  inSet : Bool := true
+deriving DecidableEq
+/-- The UPF moves a PFCP session away from the PFCP entity that serves it only when this one has not responded for the time configured or when an SMF of the set tells it to move the session. 29.244 5.22, to which the clause refers for the procedure, adds two occasions, which are left open here: a GTP-U Error Indication of the SMF on the N4-u tunnel of the session, and a redirection. -/
+abbrev sessionMovesOnlyWithAReason : Rule SessionMoved where
+  sources := [⟨"23.527", "4.4.3.2"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies x := x.errorIndication = false ∧ x.redirected = false
+  demands x := x.silent = true ∨ x.told = true
+  respected := { silent := true }
+  broken := { }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sessionMovesOnlyWithAReason.watch : Watch sessionMovesOnlyWithAReason where read := observeStageTwoDetails fun
+  | .movesASession s e t r i => [(⟨s, e, t, r, i⟩ : SessionMoved)]
+  | _ => []
+
+/-- The entity to which the UPF moves a PFCP session is another one of the same SMF or one of another SMF of the same set. -/
+abbrev sessionStaysInTheSet : Rule SessionMoved where
+  sources := [⟨"23.527", "4.4.3.2"⟩]
+  strength := .must
+  actors := ["UPF"]
+  applies _ := True
+  demands x := x.inSet = true
+  respected := { silent := true }
+  broken := { silent := true, inSet := false }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sessionStaysInTheSet.watch : Watch sessionStaysInTheSet where read := observeStageTwoDetails fun
+  | .movesASession s e t r i => [(⟨s, e, t, r, i⟩ : SessionMoved)]
+  | _ => []
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def udmNotifiesConsumersOfItsPlmn.table : List (Line RestoringDeed RestoringCase) := [(.notifiesConsumersOfPlmn, [.restorationNotified], [])]
+/-- A UDM that the UDR notified forwards the notification to the UDM consumers of its PLMN, at the callback URI that it finds with the NRF in their NF profiles. The general clause, 6.7.1, has this as an option: the difference is in the list of problems. -/
+abbrev udmNotifiesConsumersOfItsPlmn : Rule (Conduct RestoringDeed RestoringCase [.notifiesConsumersOfPlmn]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .must
+  actors := ["UDM"]
+  applies x := x.called udmNotifiesConsumersOfItsPlmn.table = true
+  demands x := x.done = true
+  respected := ⟨.notifiesConsumersOfPlmn, [.restorationNotified], true⟩
+  broken := ⟨.notifiesConsumersOfPlmn, [.restorationNotified], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udmNotifiesConsumersOfItsPlmn.watch : Watch udmNotifiesConsumersOfItsPlmn where read := restoringConducts [.notifiesConsumersOfPlmn]
+
+/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
+def udmMayUseOwnCallbacksAndSteps.table : List (Line RestoringDeed RestoringCase) := [(.notifiesRegisteredCallbacks, [.restorationNotified, .callbackRegistered], []), (.restoresInSteps, [.restorationNotified, .amfAndExposureDataAffected], [])]
+/-- In the procedure, the UDM may also notify consumers, those of other PLMNs above all, at the callback URI that they gave when they registered and that it stored. It may restore the AMF data of a UE before its Event Exposure data. -/
+abbrev udmMayUseOwnCallbacksAndSteps : Rule (Conduct RestoringDeed RestoringCase [.notifiesRegisteredCallbacks, .restoresInSteps]) where
+  sources := [⟨"23.527", "6.7.2"⟩]
+  strength := .may
+  actors := ["UDM"]
+  applies x := x.called udmMayUseOwnCallbacksAndSteps.table = true
+  demands x := x.done = true
+  respected := ⟨.notifiesRegisteredCallbacks, [.restorationNotified, .callbackRegistered], true⟩
+  broken := ⟨.notifiesRegisteredCallbacks, [.restorationNotified, .callbackRegistered], false⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def udmMayUseOwnCallbacksAndSteps.watch : Watch udmMayUseOwnCallbacksAndSteps where read := restoringConducts [.notifiesRegisteredCallbacks, .restoresInSteps]
 
 /-! ## The subjects -/
 
@@ -518,7 +764,32 @@ def stageTwoSubject2 : Subject where
   scenario := stageTwoCourse2
   together := Or.inr (by decide +kernel)
 
+/-- Each rule of the second part meets each of its cases once, and is followed. -/
+def stageTwoCourse3 : List Event := [
+  stageTwoDetails "smf" (.takesFromAPool 1 [1, 2]) 1,
+  stageTwoDetails "smf" (.givesAnAction false false true) 2, stageTwoDetails "smf" (.givesAnAction false true true) 3, stageTwoDetails "smf" (.givesAnAction true true true) 4,
+  stageTwoDetails "smf" (.listsMarkings true) 5,
+  stageTwoDetails "smf" (.limitsHeaderReports false true) 6, stageTwoDetails "smf" (.limitsHeaderReports true true) 7,
+  n4Says 8 "smf" .removesPfds [.noActiveRule] false,
+  n4Says 9 "smf" .passesPfdUpdate [.pfdUpdateReceived] false,
+  n4Says 10 "smf" .pausesCharging [] false,
+  stageTwoDetails "upf" (.movesASession true false false false true) 11, stageTwoDetails "upf" (.movesASession false false true false true) 12,
+  stageTwoDetails "upf" (.movesASession false true false false true) 13, stageTwoDetails "upf" (.movesASession false false false true true) 14,
+  restoringSays 15 "udm" .notifiesConsumersOfPlmn [.restorationNotified] true,
+  restoringSays 16 "udm" .notifiesRegisteredCallbacks [.restorationNotified, .callbackRegistered] true,
+  restoringSays 17 "udm" .restoresInSteps [.restorationNotified, .amfAndExposureDataAffected] true]
+
+def stageTwoSubject3 : Subject where
+  title := "23.501, 23.502 and 23.527: what single clauses on the user plane ask besides (3)"
+  members := [⟨poolIsThatOfTheAnchor.watch⟩, ⟨actionMayAskForANotice.watch⟩, ⟨markingListIsForDownlink.watch⟩, ⟨headerReportsMayBeLimited.watch⟩, ⟨pfdsStayUntilTheirTimerExpires.watch⟩, ⟨pfdUpdateNeedsAnActiveRule.watch⟩,
+    ⟨pauseNeedsItsTrigger.watch⟩, ⟨sessionMovesOnlyWithAReason.watch⟩, ⟨sessionStaysInTheSet.watch⟩, ⟨udmNotifiesConsumersOfItsPlmn.watch⟩, ⟨udmMayUseOwnCallbacksAndSteps.watch⟩]
+  scenario := stageTwoCourse3
+  together := Or.inr (by decide +kernel)
+
 /-! ## Pairs -/
+
+theorem neededPfdsStay_pfdsStayUntilTheirTimerExpires : Apart neededPfdsStay pfdsStayUntilTheirTimerExpires := ⟨fun x ha hb => Conduct.apart (a := neededPfdsStay.table) (b := pfdsStayUntilTheirTimerExpires.table) (by decide +kernel) x ha hb⟩
+theorem expiredPfdsAreRemoved_pfdsStayUntilTheirTimerExpires : Apart expiredPfdsAreRemoved pfdsStayUntilTheirTimerExpires := ⟨fun x ha hb => Conduct.apart (a := expiredPfdsAreRemoved.table) (b := pfdsStayUntilTheirTimerExpires.table) (by decide +kernel) x ha hb⟩
 
 theorem expiredPfdsAreRemoved_neededPfdsStay : Apart expiredPfdsAreRemoved neededPfdsStay := ⟨fun x ha hb => Conduct.apart (a := expiredPfdsAreRemoved.table) (b := neededPfdsStay.table) (by decide +kernel) x ha hb⟩
 theorem macReportsAreForEthernet_macReportsMayBeAsked : Apart macReportsAreForEthernet macReportsMayBeAsked := ⟨fun x h k => by simp_all⟩
