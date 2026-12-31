@@ -609,7 +609,7 @@ def endOfASessionIsReported.watch : Watch endOfASessionIsReported where read := 
 
 /-- The usage reports in these requests have the Usage Report Trigger TEBUR. -/
 abbrev lastUsageIsTerminatedByUp : Rule SessionEndedByUp where
-  sources := [⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.18.2"⟩]
+  sources := [⟨"29.244", "5.18.1"⟩, ⟨"29.244", "5.18.2"⟩, ⟨"29.244", "8.2.41"⟩]
   strength := .must
   actors := ["UP function"]
   applies x := ∃ r ∈ x.reports, r.usage = true

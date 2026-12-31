@@ -1596,7 +1596,7 @@
     "Only relevant for the uplink direction."
    ]
   ],
-  "reading": "At the letter: a FAR with that action has these attributes. Nothing is said of a FAR with another action.",
+  "reading": "The Destination interface is always there with such an action. The others are there when the treatment of the packets calls for them: end markers at a switch of the path, header enrichment in the uplink. Nothing is refused in a FAR with another action, which 29.244 7.5.2.3 allows to keep its forwarding parameters.",
   "rules": [
    "FiveG.UserPlane.farHasItsAttributes"
   ],
@@ -1624,6 +1624,32 @@
    "FiveG.Pfcp.usageIsReportedWhenThereIsACause"
   ],
   "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "23.501/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "23.501 5.8.2.13.1",
+   "29.244 8.2.11"
+  ],
+  "problem": "The PDR that catches the traffic to unknown destinations in a 5G VN is given the lowest precedence value. On N4 the lowest value is the highest precedence, so at the letter this PDR, which matches everything, would be matched before all the others and take their traffic. The words may instead mean the lowest precedence, which is the highest value.",
+  "quotes": [
+   [
+    "23.501 5.8.2.13.1",
+    "a match-all Packet Filter and a Precedence set to the lowest precedence value"
+   ],
+   [
+    "29.244 8.2.11",
+    "The lower precedence values indicate higher precedence of the PDR"
+   ]
+  ],
+  "reading": "The lowest precedence: a Precedence value greater than that of any other PDR.",
+  "rules": [
+   "FiveG.UserPlane.unknownDestinationsComeLast"
+  ],
+  "found_by": "readers, user-plane",
   "check": "reported",
   "why": ""
  },
@@ -11874,6 +11900,27 @@
    "FiveG.Pfcp.measurementRunsWithoutInam"
   ],
   "found_by": "author, repair of PFCP",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/169",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.244 8.2.3"
+  ],
+  "problem": "When the CP function sets CH with both V4 and V6, the words 'an IP4 or an IPv6 address if the V4 or V6 bit is set respectively' may mean that the F-TEID assigned has an address of each family, or that one of them is enough. A UP function without IPv6 in the user plane that gets such a request can only do the second.",
+  "quotes": [
+   [
+    "29.244 8.2.3",
+    "an IP4 or an IPv6 address if the V4 or V6 bit is set respectively"
+   ]
+  ],
+  "reading": "At the letter, bit by bit: an IPv4 address if V4 is set and an IPv6 address if V6 is set. A UPF seen in two captures gives the IPv4 address only.",
+  "rules": [
+   "FiveG.Pfcp.assignedFteidHasTheAddressesAsked"
+  ],
+  "found_by": "author, user-plane",
   "check": "reported",
   "why": ""
  },

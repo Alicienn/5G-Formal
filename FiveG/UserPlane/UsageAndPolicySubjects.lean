@@ -105,7 +105,7 @@ def usageAndPolicyCourse3 : List Event := [
   planeWrites 14 "smf" .headerRule [.headerValueRefersToSmf] [(.sessionInformation, [169])] [(.headerValue, [169])] true,
   planeWrites 15 "smf" .headerRule [.wantsHeaderNotifications] [(.smfAddress, [173, 1173])] [(.endpoints, [173, 1173]), (.endpointCorrelation, [177])] true,
   planeSays 16 "smf" .turnsReportingOn [.wantsHeaderNotifications] true,
-  planeSays 17 "upf" .reportsExecutedActions [.actionExecuted] true,
+  planeSays 17 "upf" .reportsExecutedActions [.headerReportingGiven, .actionExecuted] true,
   planeSays 18 "upf" .followsTheSuggestion [.suggestionReceived] true,
   planeSays 19 "upf" .reportsRepeatedAction [.oneTimeReport, .occurrenceReported] false
 ]

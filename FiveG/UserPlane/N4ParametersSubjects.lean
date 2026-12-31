@@ -72,8 +72,8 @@ def n4ParametersCourse2 : List Event := [
   planeSays 15 "upf" .enforcesBitrates [.qerHasBitrates] true,
   planeSays 16 "upf" .sharesQosResources [.severalPdrsOneQer] true,
   planeSays 17 "upf" .restartsInactivityTimer [.inactivityTimeGiven, .packetSent] true,
-  planeWrites 18 "smf" .forwardingAttributes [.farForwards] [] [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])] true,
-  planeWrites 19 "smf" .forwardingAttributes [.farDuplicates] [] [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305])] true,
+  planeWrites 18 "smf" .forwardingAttributes [.farForwards] [(.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])] [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305]), (.instanceOfFar, [293]), (.endMarkerAttribute, [295]), (.enrichmentContainer, [297])] true,
+  planeWrites 19 "smf" .forwardingAttributes [.farDuplicates] [(.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305])] [(.interfaceOfFar, [299]), (.headerCreationOfFar, [301]), (.markingOfFar, [303]), (.policyOfFar, [305])] true,
   planeWrites 20 "smf" .headerActionParameters [.actionWithoutReference] [] [(.handlingAction, [307]), (.headerInformation, [309]), (.handlingCondition, [311]), (.handlingReporting, [313])] true
 ]
 

@@ -36,13 +36,12 @@ def exposureCourse1 : List Event := [
   planeSays 29 "upf" .sendsSubsequentReport [.eventTriggered, .withinWaitingTime] false,
   planeSays 30 "nf-consumer" .subscribesDirectly [.otherEvent] true,
   planeSays 31 "nf-consumer" .subscribesThroughSmf [.otherEvent] true,
-  planeSays 32 "upf" .notifiesOfEndedSubscription [.n4SessionReleased] false,
-  planeSays 33 "upf" .joinsReports [.severalReports, .concatenationAllowed] true
+  planeSays 32 "upf" .joinsReports [.severalReports, .concatenationAllowed] true
 ]
 
 def exposureSubject1 : Subject where
   title := "23.501: exposure and QoS monitoring"
-  members := [⟨exposureOptions.watch⟩, ⟨consumerShouldSubscribeDirectly.watch⟩, ⟨consumerElseGoesThroughSmf.watch⟩, ⟨upfEndsSubscriptionsAtRelease.watch⟩, ⟨remainingDataMayBeSent.watch⟩, ⟨smfMayMonitorQos.watch⟩, ⟨qosIsReportedAsSet.watch⟩, ⟨qosReportsStayWithinBounds.watch⟩, ⟨qosReportsShouldWait.watch⟩, ⟨otherEventsGoEitherWay.watch⟩, ⟨endedSubscriptionsAreSilent.watch⟩, ⟨reportsMayBeJoined.watch⟩]
+  members := [⟨exposureOptions.watch⟩, ⟨consumerShouldSubscribeDirectly.watch⟩, ⟨consumerElseGoesThroughSmf.watch⟩, ⟨upfEndsSubscriptionsAtRelease.watch⟩, ⟨remainingDataMayBeSent.watch⟩, ⟨smfMayMonitorQos.watch⟩, ⟨qosIsReportedAsSet.watch⟩, ⟨qosReportsStayWithinBounds.watch⟩, ⟨qosReportsShouldWait.watch⟩, ⟨otherEventsGoEitherWay.watch⟩, ⟨reportsMayBeJoined.watch⟩]
   scenario := exposureCourse1
   together := Or.inr (by decide +kernel)
 

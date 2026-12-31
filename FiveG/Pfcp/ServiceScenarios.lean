@@ -149,7 +149,7 @@ def groupsCourse : List Event := course (pair "smf" "upf" .n4 1 ++ [
   does "smf" (.pursues .multicastDelivery [1] []), does "smf" (.pursues .multicastDelivery [1] []), established 8 108 508 [], does "upf" (.serves .addsTheSessionToTheTree [.joinAccepted] true),
   does "upf" (.serves .removesTheSessionFromTheTree [.leaveRequested] true),
   establish 9 109 [group 1 [ie 56 [0, 1], group 2 [ie 20 [0], ie 21 [5], ie 23 [1, 0, 0, 34, 112, 101, 114, 109, 105, 116, 32, 111, 117, 116, 32, 50, 32, 102, 114, 111, 109, 32, 97, 110, 121, 32, 116, 111, 32, 97, 115, 115, 105, 103, 110, 101, 100, 32]], ie 95 [0], group 188 [ie 191 [2, 239, 0, 0, 1]], ie 108 [0, 0, 0, 1], ie 81 [0, 0, 0, 1]], group 3 [ie 108 [0, 0, 0, 1], ie 44 [32, 0]], group 6 [ie 81 [0, 0, 0, 1], ie 62 [4], ie 37 [0, 64, 0]]],
-  established 9 109 509, report 10 109 [ie 39 [2], group 80 [ie 81 [0, 0, 0, 1], ie 104 [0, 0, 0, 0], ie 63 [0, 64, 0], group 189 [ie 191 [2, 239, 0, 0, 1], ie 192 [2, 10, 0, 0, 7]]]],
+  established 9 109 509, report 10 109 [ie 39 [2], group 80 [ie 81 [0, 0, 0, 1], ie 104 [0, 0, 0, 0], ie 63 [0, 0, 4], group 189 [ie 191 [2, 239, 0, 0, 1], ie 192 [2, 10, 0, 0, 7]]]],
   does "upf" (.pursues .joinReport [1] [239, 0, 0, 1, 10, 0, 0, 7]), reported 10 509])
 
 /-- Redundant transmission: every occasion of these rules. -/
