@@ -14550,6 +14550,455 @@
   "why": ""
  },
  {
+  "id": "29.531/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.4",
+   "29.531 6.1.6.2.2"
+  ],
+  "problem": "During a UE configuration update the answer has at least the Allowed NSSAI, but the note of the same clause says that the NSSF does not give it again when the AMF only wants a Target NSSAI, and the table asks for it when no Requested NSSAI was received and a default slice is available.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.4",
+    "the NSSF will not provide Allowed NSSAI again to the AMF in the response"
+   ]
+  ],
+  "reading": "The Allowed NSSAI is not judged when the request has rejected S-NSSAIs of the registration area and no Requested NSSAI.",
+  "rules": [
+   "FiveG.Nssf.conditionalAttributesOfTheAnswerAreGiven"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/2",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.2",
+   "29.531 6.1.6.2.2"
+  ],
+  "problem": "A successful answer has at least the target AMF set or the candidate AMFs, while the table makes both optional and NOTE 2 advises to leave both out when a Target NSSAI is given.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.2",
+    "target AMF Set or the list of candidate AMF(s)."
+   ],
+   [
+    "29.531 6.1.6.2.2",
+    "These attributes should be absent if the NSSF provides a Target NSSAI"
+   ]
+  ],
+  "reading": "One of the two is demanded for a registration with Requested NSSAI and subscribed S-NSSAIs, unless there is a Target NSSAI.",
+  "rules": [
+   "FiveG.Nssf.selectionAnswerNamesTheAmfs",
+   "FiveG.Nssf.attributesDoNotCrowdEachOther"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/3",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.3",
+   "29.531 6.1.3.2.3.1",
+   "29.531 6.1.6.2.11"
+  ],
+  "problem": "The request for a PDU session is said to contain at least the S-NSSAI of the HPLMN, and towards the serving PLMN the PLMN ID of the SUPI, in every case; the tables make the first conditional on home routed roaming and the second on roaming.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.3",
+    "S-NSSAI from the HPLMN that maps to the S-NSSAI from the Allowed NSSAI"
+   ]
+  ],
+  "reading": "Both are demanded only under the condition of the tables.",
+  "rules": [
+   "FiveG.Nssf.procedureDecidesTheParameters",
+   "FiveG.Nssf.conditionalSliceAttributesAreGiven"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/4",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.2.2.2.4",
+   "29.531 6.1.3.2.3.1",
+   "29.531 6.1.6.2.13"
+  ],
+  "problem": "For a UE configuration update the PLMN ID of the SUPI, the indication of the UDM, the rejected S-NSSAIs and the support of NSAG are listed as if always sent, while the tables make them conditional or optional.",
+  "quotes": [
+   [
+    "29.531 5.2.2.2.4",
+    "Rejected S-NSSAI(s) for the Registration Area"
+   ]
+  ],
+  "reading": "They are demanded where the condition of the tables, or the case that they describe, holds.",
+  "rules": [
+   "FiveG.Nssf.conditionalSliceAttributesAreGiven"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/5",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.531 6.1.3.2.3.1",
+   "29.531 5.2.2.2.6"
+  ],
+  "problem": "The parameter for other purposes is to be present whenever network slice information is requested, which is every use of the GET; clause 5.2.2.2.6 shows that only purposes without a parameter of their own are meant.",
+  "quotes": [
+   [
+    "29.531 6.1.3.2.3.1",
+    "This IE shall be present when the network slice information is requested."
+   ]
+  ],
+  "reading": "It is demanded for purposes that have no parameter of their own.",
+  "rules": [
+   "FiveG.Nssf.procedureDecidesTheParameters"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.531 6.1.6.2.2"
+  ],
+  "problem": "The Configured NSSAI is to be included whenever no Requested NSSAI was received; read literally this holds also for PDU sessions, PDN connections, mappings and other purposes, where it has no use.",
+  "quotes": [
+   [
+    "29.531 6.1.6.2.2",
+    "the NSSF did not receive any Requested NSSAI; or"
+   ]
+  ],
+  "reading": "It is demanded for registrations and UE configuration updates that ask for a selection of slices.",
+  "rules": [
+   "FiveG.Nssf.conditionalAttributesOfTheAnswerAreGiven"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/7",
+  "kind": "wording",
+  "clauses": [
+   "29.531 6.1.8",
+   "29.531 6.1.3.2.3.1"
+  ],
+  "problem": "The consumer is to tell its features by an attribute supportedFeatures in the GET request, which has no body; the table defines a query parameter supported-features.",
+  "quotes": [
+   [
+    "29.531 6.1.8",
+    "by including the supportedFeatures attribute in the HTTP GET request"
+   ]
+  ],
+  "reading": "The query parameter is demanded.",
+  "rules": [
+   "FiveG.Nssf.nssfFeaturesAreTold"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/8",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 6.1.3.2.3.1",
+   "29.531 5.2.2.2.2",
+   "29.531 6.1.7.3"
+  ],
+  "problem": "SNSSAI_NOT_SUPPORTED is for S-NSSAIs that are not allowed without a default value in one place, for requests for which no slice instance is found in another, and for S-NSSAIs that are not supported in a third.",
+  "quotes": [
+   [
+    "29.531 6.1.3.2.3.1",
+    "not allowed and there is no default NSSAI value provided in the request"
+   ],
+   [
+    "29.531 6.1.7.3",
+    "when the requested slice selection information is for SNSSAI(s) not supported"
+   ]
+  ],
+  "reading": "The cause is accepted for each of these reasons, and demanded when no slice is found.",
+  "rules": [
+   "FiveG.Nssf.reasonHasItsCode",
+   "FiveG.Nssf.causeOfARefusalIsGiven",
+   "FiveG.Nssf.applicationErrorMeansWhatItSays"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/9",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 6.2.3.2.3.2",
+   "29.531 5.3.2.2.1"
+  ],
+  "problem": "After a PATCH the authorized availability is returned if it changed, says the table; clause 5 demands 200 with the complete data unless they are empty, changed or not. The table gives no code for data that did not change.",
+  "quotes": [
+   [
+    "29.531 5.3.2.2.1",
+    "\"204 No content\" shall be returned if Authorized NSSAI Availability is empty after the update"
+   ]
+  ],
+  "reading": "200 with the complete data is demanded unless they are empty.",
+  "rules": [
+   "FiveG.Nssf.successHasTheCodeOfItsOperation"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/10",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 5.3.2.7.1",
+   "29.531 6.2.3.5.3.1"
+  ],
+  "problem": "The answer to OPTIONS shall include Accept-Encoding, while the table of headers makes it optional.",
+  "quotes": [
+   [
+    "29.531 5.3.2.7.1",
+    "include an Accept-Encoding header"
+   ]
+  ],
+  "reading": "The header is demanded.",
+  "rules": [
+   "FiveG.Nssf.optionsTellTheEncodings"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/11",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 6.2.3.5.3.1"
+  ],
+  "problem": "The answer 200 to OPTIONS has no body in the table, while 29.500 5.2.7.1 demands a body in every answer 200.",
+  "quotes": [
+   [
+    "29.531 6.2.3.5.3.1",
+    "Data structures supported by the OPTIONS Response Body on this resource"
+   ]
+  ],
+  "reading": "No rule of the NSSF judges the body of this answer.",
+  "rules": [
+   "FiveG.Nssf.someMessagesHaveNoBody"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/12",
+  "kind": "reference",
+  "clauses": [
+   "29.531 6.2.3.5.3.1"
+  ],
+  "problem": "The OPTIONS method refers to tables 6.1.3.5.3.1-1 and 6.2.3.5.3.2-3, which do not exist; tables 6.2.3.5.3.1-1 and 6.2.3.5.3.1-3 are meant.",
+  "quotes": [
+   [
+    "29.531 6.2.3.5.3.1",
+    "the URI query parameters specified in table 6.1.3.5.3.1-1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/13",
+  "kind": "reference",
+  "clauses": [
+   "29.531 6.2.7.3"
+  ],
+  "problem": "The errors specific to Nnssf_NSSAIAvailability are said to be in Table 6.1.7.3-1, that of the other service; Table 6.2.7.3-1 is meant.",
+  "quotes": [
+   [
+    "29.531 6.2.7.3",
+    "application errors listed in Table 6.1.7.3-1 are specific for the Nnssf_NSSAIAvailability service"
+   ]
+  ],
+  "reading": "The table of the clause itself is used.",
+  "rules": [
+   "FiveG.Nssf.applicationErrorMeansWhatItSays"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/14",
+  "kind": "wording",
+  "clauses": [
+   "29.531 6.2.5.2.3.1"
+  ],
+  "problem": "The rows for redirections speak of \"the former case\", but the two cases that this refers to are not in the row.",
+  "quotes": [
+   [
+    "29.531 6.2.5.2.3.1",
+    "In the former case, the URI shall be an URI pointing to the endpoint"
+   ]
+  ],
+  "reading": "The case is a redirection to another consumer, not to another SCP.",
+  "rules": [
+   "FiveG.Nssf.redirectionGivesAnotherUri"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/15",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 6.2.6.2.10",
+   "29.531 5.3.2.5.1"
+  ],
+  "problem": "Clause 5 demands an alternative S-NSSAI in every notification of a slice replacement, while the table only allows it.",
+  "quotes": [
+   [
+    "29.531 5.3.2.5.1",
+    "The notification shall include an alternative S-NSSAI"
+   ],
+   [
+    "29.531 6.2.6.2.10",
+    "This IE may contain the alternative S-NSSAI per impacted S-NSSAI"
+   ]
+  ],
+  "reading": "It is demanded for each S-NSSAI reported as unavailable.",
+  "rules": [
+   "FiveG.Nssf.replacementGivesTheAlternative"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/16",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 6.2.6.2.10"
+  ],
+  "problem": "nssaiValidityTimeInfo is to be present in a notification of validity times, but a note deprecates it and demands the list in its place.",
+  "quotes": [
+   [
+    "29.531 6.2.6.2.10",
+    "This IE is deprecated."
+   ]
+  ],
+  "reading": "The list is demanded; the deprecated map is neither demanded nor forbidden.",
+  "rules": [
+   "FiveG.Nssf.noticeHasThePartOfItsEvent"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/17",
+  "kind": "gap",
+  "clauses": [
+   "29.531 5.3.2.5.1",
+   "29.531 6.2.6.2.10"
+  ],
+  "problem": "The notification of a slice instance replacement shall contain the S-NSSAIs with their NSI IDs, and may contain congestion mitigation information, but the data type has only a list of NSI IDs for this event.",
+  "quotes": [
+   [
+    "29.531 5.3.2.5.1",
+    "the list of S-NSSAIs and the associated NSI IDs"
+   ]
+  ],
+  "reading": "Only the list of slice instances is demanded.",
+  "rules": [
+   "FiveG.Nssf.noticeHasThePartOfItsEvent",
+   "FiveG.Nssf.noticeIsTrue"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/18",
+  "kind": "contradiction",
+  "clauses": [
+   "29.531 6.2.6.2.5"
+  ],
+  "problem": "homePlmnId is mandatory, although it is to be ignored when roamingRestriction is true.",
+  "quotes": [
+   [
+    "29.531 6.2.6.2.5",
+    "This IE shall be ignored if the roamingRestriction is set to \"true\"."
+   ]
+  ],
+  "reading": "It is demanded in every case, and ignored in that one.",
+  "rules": [
+   "FiveG.Nssf.availabilityInformationHasItsTypes",
+   "FiveG.Nssf.homePlmnCountsUnlessAllAreRestricted"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/19",
+  "kind": "wording",
+  "clauses": [
+   "29.531 6.2.6.3.2"
+  ],
+  "problem": "The table of simple data types still has the placeholder of the template as its only row, so the sentence that demands support of these types asks for nothing.",
+  "quotes": [
+   [
+    "29.531 6.2.6.3.2",
+    "The simple data types defined in table 6.2.6.3.2-1 shall be supported."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.531/20",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.531 5.3.2.3.1",
+   "29.531 6.2.6.2.11"
+  ],
+  "problem": "For a replacement of slices, the list of the subscription is of S-NSSAIs that may be \"replaced with\", which reads as the alternatives; the table shows that the S-NSSAIs to be watched are meant.",
+  "quotes": [
+   [
+    "29.531 5.3.2.3.1",
+    "the list of S-NSSAIs in the HPLMN that the S-NSSAI may be replaced with"
+   ]
+  ],
+  "reading": "The list has the S-NSSAIs whose replacement is to be notified.",
+  "rules": [
+   "FiveG.Nssf.availabilityRequestIsTrue"
+  ],
+  "found_by": "author, 29.531",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.536/1",
   "kind": "gap",
   "clauses": [

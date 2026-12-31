@@ -86,7 +86,7 @@ def hopsLeft (headers : List (String × String)) : Option Nat := let ps := param
 
 /-- An SCP that selected or reselected the producer includes 3gpp-Sbi-Producer-Id with its NF Instance ID in the 2xx response that it forwards to the consumer, and in a 4xx or 5xx response that has context-transferred set to true, unless the header is already there. Without delegated discovery the header has the NF Service Instance ID too. -/
 abbrev producerIsNamed : Rule (About "producer named by an SCP") where
-  sources := [⟨"29.500", "6.10.3.4"⟩, ⟨"29.500", "6.10.5.1"⟩]
+  sources := [⟨"29.500", "6.10.3.4"⟩, ⟨"29.500", "6.10.5.1"⟩, ⟨"29.531", "6.1.10"⟩, ⟨"29.531", "6.2.10"⟩]
   strength := .must
   actors := ["SCP"]
   applies x := x.sent.afterSelection = true ∧ x.sent.isServiceResponse = true ∧ x.sent.servedByTarget = true ∧ x.sent.receivedHeader "3gpp-sbi-producer-id" = none ∧ isIndirect x.sent.asked = true
