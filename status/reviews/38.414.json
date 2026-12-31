@@ -42,23 +42,23 @@
  "5.2": {
   "text": "e77f1072f6c31c30",
   "reader": "Opus 5.5",
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "rules": {
    "FiveG.Gtpu.gpduIsHeaderAndTpdu": {
     "digest": "3e1128f227cb03b4e7ce",
     "match": true,
     "observable": true,
-    "why": "GTP-U is used over NG-U, so a G-PDU is the GTP-U header followed by the T-PDU."
+    "why": "Using GTP-U per TS 29.281 means a G-PDU carries the T-PDU it was given unchanged after the GTP header, and the item requires the sent body to equal the given or relayed T-PDU, with no extra condition and no stronger demand."
    },
    "FiveG.Gtpu.udpIsThePath": {
     "digest": "c50eb41f8ff6bb722b5b",
     "match": true,
     "observable": true,
-    "why": "Same as item 2."
+    "why": "Clause 5.2 requires GTP-U as defined in TS 29.281, which runs over UDP, so requiring the outer packets of a GTP-U entity to carry protocol 17 is part of that demand (it is also stated outright in clause 5.3), and it is neither stronger nor weaker."
    }
   },
   "missing": [
-   "GTP-U shall be used over NG-U toward the 5GC: item 1 asks only for support, and no item objects when user data on NG-U goes without GTP-U."
+   "No accepted item requires the user plane over NG-U toward the 5GC to be carried in GTP-U messages at all (GTP version 1, protocol type 1, the header of TS 29.281): items 4 and 6 only check the UDP protocol number and the G-PDU body, so carrying the data streams in some other protocol over UDP, or in a malformed GTP header, draws no objection."
   ],
   "out": null,
   "failed": 0
@@ -131,6 +131,28 @@
     "match": true,
     "observable": true,
     "why": "Diffserv code point marking shall be supported."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "4": {
+  "text": "22227b6f97a95eca",
+  "reader": "Opus 5.5",
+  "date": "2026-12-31",
+  "rules": {
+   "FiveG.UserPlane.anyDataLinkMayBeUsed": {
+    "digest": "ef2c575838858c54d329",
+    "match": true,
+    "observable": true,
+    "why": "Same strength (may), same actors at the two ends of NG-U, same condition (the protocol meets the upper-layer requirements) and the demand is that it is used, which is what clause 4 allows."
+   },
+   "FiveG.UserPlane.dataLinkFitsTheUpperLayer": {
+    "digest": "1e2297dd51d5063183cd",
+    "match": true,
+    "observable": true,
+    "why": "Clause 4 allows only a data link protocol that fulfills the upper-layer requirements, so it excludes one that fails them; this item objects when such a protocol is used, which is the exclusion the text makes."
    }
   },
   "missing": [],

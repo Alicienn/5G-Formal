@@ -276,3 +276,18 @@ No rule was refused; three demands are missing (5.2.1, 5.28.1, 5.42). Two clause
 **Repair of the 43 clauses with remarks**, by one author on Opus 5.6, for **$9.00**: 40 clauses of 29.244 clause 8 and 23.501 5.8, and three of 29.244 clause 5. One new rule, `fieldsNeedTheirFlag`, answers the demand that came back under 18 clauses: no octets after the last field that a flag announces, unless the sender follows a later release. The general definitions stayed as they were, so 57 readings of a rule lapsed out of 2,889, each for a correction. One refusal was turned down (`dhcpv4TakesTheAddressOut`), and another reader must decide.
 
 Two captures contradict a new rule, `assignedFteidHasTheAddressesAsked` (8.2.3): the SMF asks for an IPv4 and an IPv6 address and the UPF gives IPv4 alone. The rule stays at the letter of the text, and problem 29.244/169 says why the text may mean something else.
+
+**All that was left of the package**, the same night: 321 clauses in eleven packets, one reader each, on Opus 5.5.
+
+| Part | Clauses | Without remark | Cost |
+|---|---|---|---|
+| 29.244, three packets | 246 | 231 | $13.19 |
+| 23.527 | 36 | 30 | $3.21 |
+| 23.501 5.8, repaired clauses | 10 | 6 | $2.69 |
+| 23.502 4.4 | 11 | 8 | $1.07 |
+| 29.281 | 10 | 8 | $1.19 |
+| 38.415 | 4 | 1 | $0.80 |
+| 38.414 | 2 | 1 | $0.51 |
+| 29.244 5.3.4.1 and C.2.1.1, nothing to state | 2 | 2 | $0.51 |
+
+34 clauses have remarks: 6 rules refused and 44 demands missing.
