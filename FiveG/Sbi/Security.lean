@@ -162,7 +162,7 @@ def existingSubscriptionIsUpdated.watch : Watch existingSubscriptionIsUpdated wh
 
 /-- Based on its local configuration, a consumer may use OAuth 2.0 for service operations with request and response semantics, and to subscribe and unsubscribe. -/
 abbrev oauthMayBeUsed : Rule (Decided .usesOAuth) where
-  sources := [⟨"29.500", "6.7.3"⟩]
+  sources := [⟨"29.500", "6.7.3"⟩, ⟨"29.531", "6.1.9"⟩, ⟨"29.531", "6.2.9"⟩]
   strength := .may
   actors := ["NF service consumer"]
   applies x := (x.is .requestResponseOperation = true ∨ x.is .subscribeOrUnsubscribe = true) ∧ x.is .localConfigurationAllows = true
@@ -188,7 +188,7 @@ def notificationsHaveNoToken.watch : Watch notificationsHaveNoToken where read :
 
 /-- The NRF is the authorization server that gives Bearer access tokens to the NF service consumers. -/
 abbrev nrfIssuesTokens : Rule (Decided .issuesBearerTokens) where
-  sources := [⟨"29.500", "6.7.3"⟩]
+  sources := [⟨"29.500", "6.7.3"⟩, ⟨"29.531", "6.1.9"⟩, ⟨"29.531", "6.2.9"⟩]
   strength := .must
   actors := ["NF service producer"]
   applies x := x.nfType = "NRF" ∧ x.is .tokenRequested = true

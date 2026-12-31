@@ -34,7 +34,7 @@ def negotiated (method query body : String) (status : Nat) (answer : String) (fa
 
 /-- The body of a PUT or POST request that creates a resource associated to the consumer or representing it, and that of a request that invokes the custom operation or notification by which an API without resources negotiates features, has the attribute of the type SupportedFeatures with the features that the client supports. -/
 abbrev clientTellsItsFeatures : Rule (About "supported features") where
-  sources := [⟨"29.500", "6.6.2"⟩]
+  sources := [⟨"29.500", "6.6.2"⟩, ⟨"29.531", "6.2.8"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.sent.isRequest = true ∧ negotiates x = true
@@ -60,7 +60,7 @@ def clientMayTellThemInAQuery.watch : Watch clientMayTellThemInAQuery where read
 
 /-- The successful response to a request in which the client told its features has the attribute of the type SupportedFeatures with those that both the client and the server support: when the request creates the resource, when it invokes the operation by which features are negotiated, and, if the API definition supports it, when it is a GET with the query parameter. -/
 abbrev serverTellsTheCommonFeatures : Rule (About "supported features") where
-  sources := [⟨"29.500", "6.6.2"⟩, ⟨"29.500", "6.6.4"⟩]
+  sources := [⟨"29.500", "6.6.2"⟩, ⟨"29.500", "6.6.4"⟩, ⟨"29.531", "6.1.8"⟩, ⟨"29.531", "6.2.8"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := 200 ≤ x.sent.status ∧ x.sent.status < 300 ∧ (toldByTheClient x.sent.request).isSome = true ∧ (negotiates x = true ∨ x.sent.request.method = "GET" ∧ x.is .apiReturnsFeatures = true)
@@ -107,7 +107,7 @@ def versionsChangeForAReason.watch : Watch versionsChangeForAReason where read :
 
 /-- The supported feature mechanism is used to negotiate the applicable features, separately for each API. -/
 abbrev eachApiNegotiatesAlone : Rule (Decided .negotiatesPerApi) where
-  sources := [⟨"29.500", "6.6.2"⟩]
+  sources := [⟨"29.500", "6.6.2"⟩, ⟨"29.531", "6.1.8"⟩, ⟨"29.531", "6.2.8"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer", "3GPP specification"]
   applies x := x.is .negotiationDesired = true
