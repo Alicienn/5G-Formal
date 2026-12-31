@@ -6,6 +6,7 @@ import FiveG.NrRlc.AcknowledgedReceiving
 import FiveG.NrRlc.Reporting
 import FiveG.NrRlc.Establishment
 import FiveG.NrRlc.Limits
+import FiveG.NrRlc.Exclusions
 
 /-! The subjects of NR RLC (38.322), each with a course of events where all its rules are at work. -/
 namespace FiveG.NrRlc
@@ -34,7 +35,7 @@ def umSending : Subject where
   title := "NR RLC: sending in unacknowledged mode"
   members := [⟨umdCompleteHeader.watch⟩, ⟨umdFirstSegmentHeader.watch⟩, ⟨umdLaterSegmentHeader.watch⟩, ⟨siTellsSegment.watch⟩, ⟨soTellsPosition.watch⟩,
     ⟨dataReservedZero.watch⟩, ⟨dataIsOneSduOrSegment.watch⟩, ⟨dataFieldSize.watch⟩, ⟨dataInArrivalOrder.watch⟩, ⟨umdSnIsNext.watch⟩, ⟨umIncrementsNext.watch⟩,
-    ⟨umFitsOpportunity.watch⟩, ⟨maySegment.watch⟩, ⟨discardsUnsubmitted.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩, ⟨umVariableRange.watch⟩,
+    ⟨umFitsOpportunity.watch⟩, ⟨maySegment.watch⟩, ⟨segmentsOnlyIfNeeded.watch⟩, ⟨discardsUnsubmitted.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩, ⟨umVariableRange.watch⟩,
     ⟨maintainsVariables.watch⟩, ⟨functionsNotInTm.watch⟩, ⟨submitsOnlyWhenNotified.watch⟩, ⟨constructsWithoutWaiting.watch⟩, ⟨oneRlcChannel.watch⟩,
     ⟨oneLogicalChannel.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsSdusToSend.watch⟩]
   scenario := umSendingScenario
@@ -62,7 +63,7 @@ def umReceivingSide : Subject where
     ⟨umSetsTrigger.watch⟩, ⟨umExpiryUpdates.watch⟩, ⟨umExpiryDiscards.watch⟩, ⟨umExpiryStarts.watch⟩, ⟨umExpirySetsTrigger.watch⟩, ⟨umDetectsLoss.watch⟩,
     ⟨umDiscardsUnassemblable.watch⟩, ⟨rxNextReassemblyEarliest.watch⟩, ⟨umNextHighestFollowsHighest.watch⟩, ⟨reassemblyWindow.watch⟩, ⟨umWindow.watch⟩,
     ⟨reassemblyNotStartedTwice.watch⟩, ⟨timersOfEntities.watch⟩, ⟨umSnLength.watch⟩, ⟨umChannels.watch⟩, ⟨umVariableRange.watch⟩, ⟨maintainsVariables.watch⟩,
-    ⟨deliversOnlyWhole.watch⟩, ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsPartlyReceived.watch⟩]
+    ⟨deliversOnlyWhole.watch⟩, ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsPartlyReceived.watch⟩, ⟨reassemblyNotInTm.watch⟩]
   scenario := umReceivingSideScenario
   together := Or.inr (by decide +kernel)
 
@@ -88,7 +89,7 @@ def amSending : Subject where
   members := [⟨amdHeaderWithoutSo.watch⟩, ⟨amdHeaderWithSo.watch⟩, ⟨siTellsSegment.watch⟩, ⟨soTellsPosition.watch⟩, ⟨amdSnIsSduSn.watch⟩, ⟨amdIsData.watch⟩,
     ⟨dataReservedZero.watch⟩, ⟨dataIsOneSduOrSegment.watch⟩, ⟨dataFieldSize.watch⟩, ⟨dataInArrivalOrder.watch⟩, ⟨amConstructsWithNext.watch⟩,
     ⟨amIncrementsNext.watch⟩, ⟨amInsideWindow.watch⟩, ⟨amFitsOpportunity.watch⟩, ⟨controlBeforeData.watch⟩, ⟨repeatedBeforeNew.watch⟩, ⟨maySegment.watch⟩,
-    ⟨maySegmentAgain.watch⟩, ⟨resegmentationUnlimited.watch⟩, ⟨indicatesDelivered.watch⟩, ⟨indicatesOnlyDelivered.watch⟩, ⟨movesNextAck.watch⟩,
+    ⟨maySegmentAgain.watch⟩, ⟨resegmentationUnlimited.watch⟩, ⟨segmentsOnlyIfNeeded.watch⟩, ⟨segmentsAgainOnlyIfNeeded.watch⟩, ⟨indicatesDelivered.watch⟩, ⟨indicatesOnlyDelivered.watch⟩, ⟨movesNextAck.watch⟩,
     ⟨considersNacked.watch⟩, ⟨considersWhenTimeMet.watch⟩, ⟨countStartsAtZero.watch⟩, ⟨countIncrements.watch⟩, ⟨indicatesMaxRetx.watch⟩, ⟨resetsCount.watch⟩,
     ⟨discardsUnsubmitted.watch⟩, ⟨stopsRetransmission.watch⟩, ⟨noSnGap.watch⟩, ⟨transmittingWindow.watch⟩, ⟨amWindow.watch⟩, ⟨amVariableRange.watch⟩,
     ⟨arqOnlyInAm.watch⟩, ⟨functionsNotInTm.watch⟩, ⟨functionsOnlyInAm.watch⟩, ⟨submitsOnlyWhenNotified.watch⟩, ⟨constructsWithoutWaiting.watch⟩,
@@ -121,6 +122,18 @@ def amPolling : Subject where
   scenario := amPollingScenario
   together := Or.inr (by decide +kernel)
 
+/-- A negative acknowledgement for an RLC SDU not submitted yet, a short remaining time for another, an expiry of t-PollRetransmit while new data can go: nothing is considered for retransmission. Then an indication to discard an RLC SDU already submitted. -/
+def leftAloneScenario : List Event :=
+  course 1 "UE DRB1" [.configured { kind := .am, channel := .dtch }, .sduFromAbove 1 [1, 2, 3], .sduFromAbove 2 [4, 5], .sduFromAbove 3 [6], .opportunity 5, .submits (amdPdu 12 true .whole 0 0 [1, 2, 3]), .starts .pollRetransmit,
+    .receives (statusPdu 12 0 [{ sn := 1 }]), .considersNot 2, .retransmissionTimeMet 3, .considersNot 3, .expires .pollRetransmit, .considersNot 1,
+    .opportunity 4, .submits (amdPdu 12 true .whole 1 0 [4, 5]), .starts .pollRetransmit, .discardAsked 2, .keepsSdu 2 true]
+
+def leftAlone : Subject where
+  title := "NR RLC: what is neither sent again nor discarded in acknowledged mode"
+  members := [⟨nackOutsideIgnored.watch⟩, ⟨timeMetElseIgnored.watch⟩, ⟨pollExpiryElseConsidersNone.watch⟩, ⟨pollExpiryPolls.watch⟩, ⟨pollExpiryLeavesStopped.watch⟩, ⟨submittedNotDiscarded.watch⟩, ⟨segmentsOnlyIfNeeded.watch⟩]
+  scenario := leftAloneScenario
+  together := Or.inr (by decide +kernel)
+
 /-- With t-RxDiscard: bytes received twice, SDUs out of order, an SDU outside of the receiving window, a duplicate, and an expiry of each timer. -/
 def amReceivingSideScenario : List Event :=
   course 1 "gNB DRB1" [.configured { kind := .am, channel := .dtch, tRxDiscard := true }, .usesWindowSize .receiving 2048,
@@ -146,7 +159,7 @@ def amReceivingSide : Subject where
     ⟨rxDiscardUpdatesHighestStatus.watch⟩, ⟨rxDiscardStartsAgain.watch⟩, ⟨rxDiscardSetsTrigger.watch⟩, ⟨rxNextNotReceived.watch⟩, ⟨rxNextHighestFollowsHighest.watch⟩,
     ⟨receivingWindow.watch⟩, ⟨amWindow.watch⟩, ⟨reassemblyNotStartedTwice.watch⟩, ⟨rxDiscardNotStartedTwice.watch⟩, ⟨timersOfEntities.watch⟩,
     ⟨functionsOnlyInAm.watch⟩, ⟨amVariableRange.watch⟩, ⟨maintainsVariables.watch⟩,
-    ⟨deliversOnlyWhole.watch⟩, ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsPartlyReceived.watch⟩]
+    ⟨deliversOnlyWhole.watch⟩, ⟨timersStartOnOccasion.watch⟩, ⟨timersStopOnOccasion.watch⟩, ⟨variablesKept.watch⟩, ⟨keepsPartlyReceived.watch⟩, ⟨reassemblyNotInTm.watch⟩]
   scenario := amReceivingSideScenario
   together := Or.inr (by decide +kernel)
 
@@ -170,7 +183,7 @@ def amReporting : Subject where
     ⟨reportsPartlyReceived.watch⟩, ⟨reportsRunsByRange.watch⟩, ⟨reportsInOrder.watch⟩, ⟨reportsFromNext.watch⟩, ⟨reportsAllThatFits.watch⟩,
     ⟨ackIsNextNotReceived.watch⟩, ⟨ackAtMostHighestStatus.watch⟩, ⟨nackIsLost.watch⟩, ⟨soStartIsFirstLost.watch⟩, ⟨soEndIsLastLost.watch⟩, ⟨rangeCountsLost.watch⟩,
     ⟨acknowledgedIsReceived.watch⟩, ⟨requestsRetransmission.watch⟩, ⟨startsStatusProhibit.watch⟩, ⟨statusIsControl.watch⟩, ⟨statusType.watch⟩,
-    ⟨statusFieldsAnnounced.watch⟩, ⟨statusReservedZero.watch⟩, ⟨arqOnlyInAm.watch⟩, ⟨timersOfEntities.watch⟩]
+    ⟨statusFieldsAnnounced.watch⟩, ⟨statusReservedZero.watch⟩, ⟨arqOnlyInAm.watch⟩, ⟨timersOfEntities.watch⟩, ⟨statusOnlyIfTriggered.watch⟩]
   scenario := amReportingScenario
   together := Or.inr (by decide +kernel)
 

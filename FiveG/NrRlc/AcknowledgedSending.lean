@@ -132,15 +132,15 @@ abbrev maySegmentAgain : Rule MadePdu where
 def maySegmentAgain.watch : Watch maySegmentAgain where read := look (one Beat.madePdu)
 
 
-/-- The number of re-segmentations is not limited: a segment that comes from one or more earlier cuts can be cut again. -/
+/-- The number of re-segmentations is not limited: a segment that comes from one or more earlier cuts, and that does not fit either, can be cut again. -/
 abbrev resegmentationUnlimited : Rule MadePdu where
   sources := [⟨"38.322", "4.2.1.3.2"⟩]
   strength := .may
   actors := ["AM RLC entity"]
-  applies x := x.kind = .am ∧ x.isRepeat = true ∧ 0 < x.cuts
+  applies x := x.kind = .am ∧ x.isRepeat = true ∧ 0 < x.cuts ∧ x.room < x.header + x.unit
   demands x := x.taken < x.unit
   respected := ⟨.am, true, 10, 20, 2, 8, 1⟩
-  broken := ⟨.am, true, 40, 20, 2, 20, 1⟩
+  broken := ⟨.am, true, 10, 20, 2, 20, 1⟩
   respected_ok := by decide
   broken_ok := by decide
 def resegmentationUnlimited.watch : Watch resegmentationUnlimited where read := look (one Beat.madePdu)

@@ -14036,7 +14036,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 114,
+   "pairs": 117,
    "open": [],
    "conflicts": []
   },
@@ -14080,7 +14080,8 @@
     "FiveG.NrRlc.timersStartOnOccasion",
     "FiveG.NrRlc.timersStopOnOccasion",
     "FiveG.NrRlc.variablesKept",
-    "FiveG.NrRlc.keepsPartlyReceived"
+    "FiveG.NrRlc.keepsPartlyReceived",
+    "FiveG.NrRlc.reassemblyNotInTm"
    ],
    "level": "no conflict",
    "captures": [],
@@ -14120,7 +14121,8 @@
     "FiveG.NrRlc.statusFieldsAnnounced",
     "FiveG.NrRlc.statusReservedZero",
     "FiveG.NrRlc.arqOnlyInAm",
-    "FiveG.NrRlc.timersOfEntities"
+    "FiveG.NrRlc.timersOfEntities",
+    "FiveG.NrRlc.statusOnlyIfTriggered"
    ],
    "level": "no conflict",
    "captures": [],
@@ -14150,6 +14152,8 @@
     "FiveG.NrRlc.maySegment",
     "FiveG.NrRlc.maySegmentAgain",
     "FiveG.NrRlc.resegmentationUnlimited",
+    "FiveG.NrRlc.segmentsOnlyIfNeeded",
+    "FiveG.NrRlc.segmentsAgainOnlyIfNeeded",
     "FiveG.NrRlc.indicatesDelivered",
     "FiveG.NrRlc.indicatesOnlyDelivered",
     "FiveG.NrRlc.movesNextAck",
@@ -14182,7 +14186,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 99,
+   "pairs": 102,
    "open": [],
    "conflicts": []
   },
@@ -14238,6 +14242,23 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 5,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRlc.leftAlone": {
+   "title": "NR RLC: what is neither sent again nor discarded in acknowledged mode",
+   "rules": [
+    "FiveG.NrRlc.nackOutsideIgnored",
+    "FiveG.NrRlc.timeMetElseIgnored",
+    "FiveG.NrRlc.pollExpiryElseConsidersNone",
+    "FiveG.NrRlc.pollExpiryPolls",
+    "FiveG.NrRlc.pollExpiryLeavesStopped",
+    "FiveG.NrRlc.submittedNotDiscarded",
+    "FiveG.NrRlc.segmentsOnlyIfNeeded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -14315,7 +14336,8 @@
     "FiveG.NrRlc.timersStartOnOccasion",
     "FiveG.NrRlc.timersStopOnOccasion",
     "FiveG.NrRlc.variablesKept",
-    "FiveG.NrRlc.keepsPartlyReceived"
+    "FiveG.NrRlc.keepsPartlyReceived",
+    "FiveG.NrRlc.reassemblyNotInTm"
    ],
    "level": "no conflict",
    "captures": [],
@@ -14339,6 +14361,7 @@
     "FiveG.NrRlc.umIncrementsNext",
     "FiveG.NrRlc.umFitsOpportunity",
     "FiveG.NrRlc.maySegment",
+    "FiveG.NrRlc.segmentsOnlyIfNeeded",
     "FiveG.NrRlc.discardsUnsubmitted",
     "FiveG.NrRlc.umSnLength",
     "FiveG.NrRlc.umChannels",
@@ -14354,7 +14377,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 72,
+   "pairs": 73,
    "open": [],
    "conflicts": []
   },
@@ -19870,7 +19893,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 30993,
+ "pairs": 30999,
  "skipped": [
   [
    "5G-RG",
