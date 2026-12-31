@@ -446,7 +446,7 @@ def bufferingEnds.watch : Watch bufferingEnds where read := observe (handlings [
 
 /-- When the UP function can be configured with extended buffering, the AMF, MME or SGSN asks for it, and the CP function wishes further reports for data of other QoS flows or bearers, it may keep the extended buffering time for itself, without provisioning it, and go on setting NOCP to 1. If it did, and the user plane connection is still not established when this time expires, it may ask with DROBU to drop the buffered data. -/
 abbrev cpMayKeepTheBufferingTime : Rule (Handling [.keepsTheBufferingTime, .asksToDropTheBuffer]) where
-  sources := [⟨"29.244", "5.2.4.3"⟩, ⟨"29.244", "7.5.4.1"⟩]
+  sources := [⟨"29.244", "5.2.4.3"⟩]
   strength := .may
   actors := ["CP function", "SMF"]
   applies x := if x.deed = .keepsTheBufferingTime then .upBuffersForLong ∈ x.known ∧ .longBufferingAsked ∈ x.known ∧ .wantsFurtherReports ∈ x.known else .keptTheTime ∈ x.known ∧ .stillNoConnection ∈ x.known

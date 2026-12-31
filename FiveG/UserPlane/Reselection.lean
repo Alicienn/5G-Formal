@@ -109,19 +109,19 @@ abbrev scpCanTakeAnotherInstance : Rule (Conduct RestoringDeed RestoringCase [.s
 def scpCanTakeAnotherInstance.watch : Watch scpCanTakeAnotherInstance where read := restoringConducts [.scpTakesAnother]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def sameNfNeedsStorageAndVersion.table : List (Line RestoringDeed RestoringCase) := [(.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .noSharedStorage, .notInASet], [.storageSharedInNf, .inASet]), (.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .otherMajorVersion, .notInASet], [.sameMajorVersion, .inASet])]
-/-- Another instance in the same NF instance does not replace the former one if the storage is not shared or the major version is another. -/
-abbrev sameNfNeedsStorageAndVersion : Rule (Conduct RestoringDeed RestoringCase [.takesAnotherInTheNf]) where
+def sameNfNeedsTheSameVersion.table : List (Line RestoringDeed RestoringCase) := [(.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .otherMajorVersion, .notInASet], [.sameMajorVersion, .inASet])]
+/-- When the NF instance shares the storage of its resources and is in no set, another service instance in it does not replace the former one if it offers another major version of the service. Without shared storage and without a set, any exposed instance may be taken: `anyInstanceMayBeTaken`. -/
+abbrev sameNfNeedsTheSameVersion : Rule (Conduct RestoringDeed RestoringCase [.takesAnotherInTheNf]) where
   sources := [⟨"23.527", "6.5.3"⟩]
   strength := .must
   actors := ["NF service consumer", "SCP"]
-  applies x := x.called sameNfNeedsStorageAndVersion.table = true
+  applies x := x.called sameNfNeedsTheSameVersion.table = true
   demands x := x.done = false
-  respected := ⟨.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .noSharedStorage, .notInASet], false⟩
-  broken := ⟨.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .noSharedStorage, .notInASet], true⟩
+  respected := ⟨.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .otherMajorVersion, .notInASet], false⟩
+  broken := ⟨.takesAnotherInTheNf, [.noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .otherMajorVersion, .notInASet], true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def sameNfNeedsStorageAndVersion.watch : Watch sameNfNeedsStorageAndVersion where read := restoringConducts [.takesAnotherInTheNf]
+def sameNfNeedsTheSameVersion.watch : Watch sameNfNeedsTheSameVersion where read := restoringConducts [.takesAnotherInTheNf]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def newInstanceAnswersAlike.table : List (Line RestoringDeed RestoringCase) := [(.givesTheSameResult, [.tookOverTheRequest], [])]

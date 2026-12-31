@@ -17,8 +17,7 @@ def reselectionCourse1 : List Event := [
   restoringSays 10 "nf-service-consumer" .consumerTakesAnother [.noBindingAvailable, .instanceUnavailable, .inASet] true,
   restoringSays 11 "scp" .scpTakesAnother [.noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .sameMajorVersion] true,
   restoringSays 12 "scp" .scpTakesAnother [.noBindingAvailable, .instanceUnavailable, .inASet] true,
-  restoringSays 13 "nf-service-consumer" .takesAnotherInTheNf [.noBindingAvailable, .instanceUnavailable, .noSharedStorage, .notInASet] false,
-  restoringSays 14 "nf-service-consumer" .takesAnotherInTheNf [.noBindingAvailable, .instanceUnavailable, .otherMajorVersion, .notInASet] false,
+  restoringSays 14 "nf-service-consumer" .takesAnotherInTheNf [.noBindingAvailable, .instanceUnavailable, .storageSharedInNf, .otherMajorVersion, .notInASet] false,
   restoringSays 15 "nf-service-producer" .givesTheSameResult [.tookOverTheRequest] true,
   restoringSays 16 "nf-service-consumer" .namesTheTarget [.noBindingAvailable, .indirectCommunication, .reselectionDelegated] true,
   restoringSays 17 "nf-service-consumer" .describesTheTarget [.noBindingAvailable, .indirectCommunication, .reselectionDelegated] true,
@@ -27,7 +26,7 @@ def reselectionCourse1 : List Event := [
 
 def reselectionSubject1 : Subject where
   title := "23.527: reselection of instances"
-  members := [⟨instancesMayBeSelected.watch⟩, ⟨scpCanSelectInstances.watch⟩, ⟨targetPlmnShouldReselect.watch⟩, ⟨targetScpIsNamed.watch⟩, ⟨bindingSelectionIsSupported.watch⟩, ⟨consumerMayTakeAnotherInstance.watch⟩, ⟨scpCanTakeAnotherInstance.watch⟩, ⟨sameNfNeedsStorageAndVersion.watch⟩, ⟨newInstanceAnswersAlike.watch⟩, ⟨scpReceivesTheTarget.watch⟩, ⟨scpShouldReceiveTheService.watch⟩, ⟨scpReselectsAUnreachableProducer.watch⟩]
+  members := [⟨instancesMayBeSelected.watch⟩, ⟨scpCanSelectInstances.watch⟩, ⟨targetPlmnShouldReselect.watch⟩, ⟨targetScpIsNamed.watch⟩, ⟨bindingSelectionIsSupported.watch⟩, ⟨consumerMayTakeAnotherInstance.watch⟩, ⟨scpCanTakeAnotherInstance.watch⟩, ⟨sameNfNeedsTheSameVersion.watch⟩, ⟨newInstanceAnswersAlike.watch⟩, ⟨scpReceivesTheTarget.watch⟩, ⟨scpShouldReceiveTheService.watch⟩, ⟨scpReselectsAUnreachableProducer.watch⟩]
   scenario := reselectionCourse1
   together := Or.inr (by decide +kernel)
 

@@ -601,19 +601,6 @@ abbrev securityIsElsewhere : Rule FollowedDocument where
   broken_ok := by decide +kernel
 def securityIsElsewhere.watch : Watch securityIsElsewhere where read := observe documentsFollowed
 
-/-- A RNC, an eNodeB or a gNB joins an IP multicast group as RFC 4604 and RFC 4607 say. -/
-abbrev joinsAsTheRfcs : Rule FollowedDocument where
-  sources := [⟨"29.281", "4.2.6.2"⟩]
-  strength := .must
-  actors := ["GTP-U entity", "RAN node"]
-  applies x := x.topic = .groupMembership ∧ x.kind ∈ [.rnc, .enb, .gnb]
-  demands x := x.document = 4604 ∨ x.document = 4607
-  respected := ⟨.gnb, .groupMembership, .n3mb, 4604⟩
-  broken := ⟨.gnb, .groupMembership, .n3mb, 1112⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def joinsAsTheRfcs.watch : Watch joinsAsTheRfcs where read := observe documentsFollowed
-
 /-- What a RAN node says it follows to join IP multicast groups, gathered at the cause after which it says so. `documents`: the RFCs, by their numbers.
 From: 29.281 4.2.6.2 -/
 structure RfcsForGroups where

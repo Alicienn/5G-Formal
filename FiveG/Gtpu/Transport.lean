@@ -67,15 +67,15 @@ abbrev fragmentsForFirstLink : Rule OuterPacket where
   broken_ok := by decide +kernel
 def fragmentsForFirstLink.watch : Watch fragmentsForFirstLink where read := observe outerPackets
 
-/-- When it fragments, the sender should preferably do it to the smallest MTU of any link up to the receiver. -/
+/-- When the outer IP packet of a core network endpoint is larger than the smallest MTU of any link up to the receiver, the sender should preferably fragment it to that size. It is also asked of a packet that fits the first link and would otherwise be sent whole. -/
 abbrev fragmentsForSmallestLink : Rule OuterPacket where
   sources := [⟨"29.281", "4.2.4"⟩, ⟨"29.281", "4.2.3"⟩]
   strength := .should
   actors := ["GTP-U entity"]
-  applies x := x.core = true ∧ x.fragments ≠ [] ∧ ∃ m ∈ x.pathMtu, m < x.size
-  demands x := ∀ m ∈ x.pathMtu, ∀ n ∈ x.fragments, n ≤ m
+  applies x := x.core = true ∧ ∃ m ∈ x.pathMtu, m < x.size
+  demands x := 2 ≤ x.fragments.length ∧ ∀ m ∈ x.pathMtu, ∀ n ∈ x.fragments, n ≤ m
   respected := ⟨true, 17, true, 2000, [1400, 640], some 1500, some 1400, false, false, 46, some 46⟩
-  broken := ⟨true, 17, true, 2000, [1500, 540], some 1500, some 1400, false, false, 46, some 46⟩
+  broken := ⟨true, 17, true, 1450, [], some 1500, some 1400, false, false, 46, some 46⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def fragmentsForSmallestLink.watch : Watch fragmentsForSmallestLink where read := observe outerPackets

@@ -9937,9 +9937,10 @@
     "it shall discard the message and may log an error"
    ]
   ],
-  "reading": "Obligation, as 7.6.5 says.",
+  "reading": "Each clause is stated with its own strength: a recommendation from 6.4, an obligation from 7.6.5; who meets the obligation meets both.",
   "rules": [
-   "FiveG.Pfcp.requestsAreHeldAndRepeated"
+   "FiveG.Pfcp.strayResponseShouldBeDiscarded",
+   "FiveG.Pfcp.unexpectedResponseIsDiscarded"
   ],
   "found_by": "writer of rules, 29.244 5.32 to 5.43, 6.4, 7.2 and 7.6",
   "check": "confirmed",
@@ -11072,9 +11073,10 @@
     "The EDRT flag may be set if the FORW flag is set."
    ]
   ],
-  "reading": "EDRT with FORW is taken as allowed; EDRT without FORW is not checked.",
+  "reading": "EDRT is allowed with FORW and objected to without it: 5.24.2.4 has the elimination asked with both flags, and no clause knows another combination.",
   "rules": [
-   "FiveG.Pfcp.valuesMayBeSo"
+   "FiveG.Pfcp.valuesMayBeSo",
+   "FiveG.Pfcp.redundancyAndDiscardFlagsHaveTheirAction"
   ],
   "found_by": "author, 29.244",
   "check": "confirmed",
@@ -11921,6 +11923,33 @@
    "FiveG.Pfcp.assignedFteidHasTheAddressesAsked"
   ],
   "found_by": "author, user-plane",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.244/170",
+  "kind": "contradiction",
+  "clauses": [
+   "29.244 7.5.4.1",
+   "29.244 5.2.4.3"
+  ],
+  "problem": "When the CP function itself keeps the time for extended buffering and this time expires, NOTE 1 of the PFCP Session Modification Request obliges it to have the buffered packets dropped, while 5.2.4.3 only allows it, and only if the user plane connection is still not established.",
+  "quotes": [
+   [
+    "29.244 7.5.4.1",
+    "the CP function shall send a PFCP Session Modification Request including the DROBU flag"
+   ],
+   [
+    "29.244 5.2.4.3",
+    "the CP function may request the UP function to drop the buffered data packets"
+   ]
+  ],
+  "reading": "Each clause is stated with its own strength; who meets the obligation of 7.5.4.1 also uses the permission of 5.2.4.3.",
+  "rules": [
+   "FiveG.Pfcp.expiredBufferIsDropped",
+   "FiveG.Pfcp.cpMayKeepTheBufferingTime"
+  ],
+  "found_by": "author, second repair of the user plane",
   "check": "reported",
   "why": ""
  },
