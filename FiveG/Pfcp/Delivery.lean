@@ -1,6 +1,6 @@
 import FiveG.Pfcp.FeatureReading
 
-/-! How PFCP messages are delivered, bundled and written: 29.244 6.4, 6.5, 7.1, 7.2.1 and 7.2.1A. That a response has the number of its request is in `NodeExchanges.lean`, the flag FO in `Header.lean`. -/
+/-! How PFCP messages are delivered, bundled and written: 29.244 6.4, 6.5, 7.1, 7.2.1 and 7.2.1A. That a response has the number of its request, and what is done with a response for which no request waits, is in `ClauseAdditions.lean`, the flag FO in `Header.lean`. -/
 namespace FiveG.Pfcp
 open FiveG.NrRlc (Octets octets)
 
@@ -46,16 +46,16 @@ abbrev numbersAreUnique : Rule RequestNumbered where
 def numbersAreUnique.watch : Watch numbersAreUnique where read := observe requestsNumbered
 
 /-- What the rule below is about, and when. -/
-def requestsAreHeldAndRepeated.table : List (RuleDeed × List Circumstance) := [(.queuesForEachPeer, [.requestToSend]), (.holdsTheRequest, [.requestWaits]), (.startsT1, [.requestJustSent]), (.takesTheRequestAsLost, [.t1Expired]), (.sendsItAgain, [.t1Expired, .triesLeft]), (.matchesTheResponse, [.responseComes]), (.discardsTheResponse, [.responseTwice]), (.discardsTheResponse, [.noSuchRequest])]
-/-- A PFCP entity queues its requests for each peer, holds each until a response comes or it gives up, and starts T1 when it sends one. When T1 expires without response, it considers the request lost, and retransmits it as long as the retries are fewer than N1. It matches a response by its number, IP address and port, and discards one that comes twice or matches no request. -/
+def requestsAreHeldAndRepeated.table : List (RuleDeed × List Circumstance) := [(.queuesForEachPeer, [.requestToSend]), (.holdsTheRequest, [.requestWaits]), (.startsT1, [.requestJustSent]), (.takesTheRequestAsLost, [.t1Expired]), (.sendsItAgain, [.t1Expired, .triesLeft]), (.matchesTheResponse, [.responseComes]), (.discardsTheResponse, [.responseTwice])]
+/-- A PFCP entity queues its requests for each peer, holds each until a response comes or it gives up, and starts T1 when it sends one. When T1 expires without response, it considers the request lost, and retransmits it as long as the retries are fewer than N1. It matches a response by its number, IP address and port, and discards one that comes twice. -/
 abbrev requestsAreHeldAndRepeated : Rule (Handling [.queuesForEachPeer, .holdsTheRequest, .startsT1, .takesTheRequestAsLost, .sendsItAgain, .matchesTheResponse, .discardsTheResponse]) where
-  sources := [⟨"29.244", "6.4"⟩, ⟨"29.244", "7.6.5"⟩]
+  sources := [⟨"29.244", "6.4"⟩]
   strength := .must
   actors := ["CP function", "UP function"]
   applies x := x.due requestsAreHeldAndRepeated.table = true
   demands x := x.done = true
   respected := ⟨.queuesForEachPeer, [.requestToSend], true⟩
-  broken := ⟨.discardsTheResponse, [.noSuchRequest], false⟩
+  broken := ⟨.discardsTheResponse, [.responseTwice], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def requestsAreHeldAndRepeated.watch : Watch requestsAreHeldAndRepeated where read := observe (handlings [.queuesForEachPeer, .holdsTheRequest, .startsT1, .takesTheRequestAsLost, .sendsItAgain, .matchesTheResponse, .discardsTheResponse])

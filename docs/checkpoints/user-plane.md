@@ -291,3 +291,7 @@ Two captures contradict a new rule, `assignedFteidHasTheAddressesAsked` (8.2.3):
 | 29.244 5.3.4.1 and C.2.1.1, nothing to state | 2 | 2 | $0.51 |
 
 34 clauses have remarks: 6 rules refused and 44 demands missing.
+
+**Second repair**, by one author on Opus 5.6, for **$8.84**: the 34 clauses above. 46 new rules, five corrected, one taken away, no point turned down. Only the six refused rules lapse; two clauses outside the remarks are to be read again because of them (29.244 5.2.4.3 and 29.281 4.2.4).
+
+**Final reading** of the clauses of the second repair, by seven new readers on Opus 5.5, for **$9.62**: 37 clauses, 19 without remark. The package stands at 911 clauses accepted of 931, and two more that ask for nothing. The other 18 have 7 rules refused and 23 demands missing. Most of these demands are new: the reader before did not list them. On clauses of prose, two readers do not see the same gaps.

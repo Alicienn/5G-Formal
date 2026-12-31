@@ -22,7 +22,6 @@ def addressesCourse1 : List Event := [
   planeSays 15 "smf" .handlesAddressMessages [.addressMessageFromUe] true,
   planeSays 16 "smf" .allocatesAnIpv6Prefix [.ipv4Selected] false,
   planeSays 17 "smf" .allocatesAnIpv4Address [.ipv6Selected] false,
-  planeSays 18 "5gc" .allocatesPrefixByAutoconfiguration [.ipv6Supported] true,
   planeSays 19 "5gc" .configuresByStatelessDhcpv6 [.ipv6Supported] true,
   planeSays 20 "5gc" .delegatesByDhcpv6 [.ipv6Supported] true,
   planeSays 21 "ue" .asksIpv4InEstablishment [.sessionEstablishing] true,
@@ -32,7 +31,7 @@ def addressesCourse1 : List Event := [
 
 def addressesSubject1 : Subject where
   title := "23.501: UE IP addresses"
-  members := [⟨upfShouldAnswerResolution.watch⟩, ⟨smfMaySteerByDetection.watch⟩, ⟨ulClKeepsOneAddress.watch⟩, ⟨smfMayListRefusedTypes.watch⟩, ⟨ueAvoidsRefusedTypes.watch⟩, ⟨ueMayAskTheOtherVersion.watch⟩, ⟨addressesFollowTheType.watch⟩, ⟨addressesStayInTheType.watch⟩, ⟨autoconfigurationIsSupported.watch⟩, ⟨dhcpv6MayBeSupported.watch⟩, ⟨ueMayChooseIpv4Way.watch⟩, ⟨networkMayGiveNullIpv4.watch⟩]
+  members := [⟨upfShouldAnswerResolution.watch⟩, ⟨smfMaySteerByDetection.watch⟩, ⟨ulClKeepsOneAddress.watch⟩, ⟨smfMayListRefusedTypes.watch⟩, ⟨ueAvoidsRefusedTypes.watch⟩, ⟨ueMayAskTheOtherVersion.watch⟩, ⟨addressesFollowTheType.watch⟩, ⟨addressesStayInTheType.watch⟩, ⟨dhcpv6MayBeSupported.watch⟩, ⟨ueMayChooseIpv4Way.watch⟩, ⟨networkMayGiveNullIpv4.watch⟩]
   scenario := addressesCourse1
   together := Or.inr (by decide +kernel)
 

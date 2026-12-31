@@ -124,21 +124,6 @@ abbrev addressesStayInTheType : Rule (Conduct PlaneDeed PlaneCase [.allocatesAnI
 def addressesStayInTheType.watch : Watch addressesStayInTheType where read := planeConducts [.allocatesAnIpv6Prefix, .allocatesAnIpv4Address]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def autoconfigurationIsSupported.table : List (Line PlaneDeed PlaneCase) := [(.allocatesPrefixByAutoconfiguration, [.ipv6Supported], [])]
-/-- Where IPv6 is supported, the allocation of a /64 IPv6 prefix through stateless address autoconfiguration is supported. -/
-abbrev autoconfigurationIsSupported : Rule (Conduct PlaneDeed PlaneCase [.allocatesPrefixByAutoconfiguration]) where
-  sources := [⟨"23.501", "5.8.2.2.1"⟩]
-  strength := .must
-  actors := ["5GC", "UE", "SMF"]
-  applies x := x.called autoconfigurationIsSupported.table = true
-  demands x := x.done = true
-  respected := ⟨.allocatesPrefixByAutoconfiguration, [.ipv6Supported], true⟩
-  broken := ⟨.allocatesPrefixByAutoconfiguration, [.ipv6Supported], false⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def autoconfigurationIsSupported.watch : Watch autoconfigurationIsSupported where read := planeConducts [.allocatesPrefixByAutoconfiguration]
-
-/-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def dhcpv6MayBeSupported.table : List (Line PlaneDeed PlaneCase) := [(.configuresByStatelessDhcpv6, [.ipv6Supported], []), (.delegatesByDhcpv6, [.ipv6Supported], [])]
 /-- IPv6 parameters may be configured through stateless DHCPv6, and further prefixes of the PDU session may be delegated through DHCPv6. -/
 abbrev dhcpv6MayBeSupported : Rule (Conduct PlaneDeed PlaneCase [.configuresByStatelessDhcpv6, .delegatesByDhcpv6]) where

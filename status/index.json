@@ -1,11 +1,11 @@
 {
  "rules": {
-  "written": 8463,
-  "proved": 8463,
-  "seen": 236,
+  "written": 8508,
+  "proved": 8508,
+  "seen": 237,
   "contradicted": 11,
-  "reader": 3258,
-  "confirmed": 159
+  "reader": 3302,
+  "confirmed": 160
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -5410,8 +5410,8 @@
    "status": "in progress",
    "clauses": 445,
    "todo": 393,
-   "written": 4,
-   "checked": 48,
+   "written": 2,
+   "checked": 50,
    "confirmed": 0,
    "out": 0,
    "words": 463433,
@@ -5470,6 +5470,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.applicationIsPlacedInOrder",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.autoconfigurationIsSupported",
        "checked"
       ],
@@ -5487,6 +5491,10 @@
       ],
       [
        "FiveG.UserPlane.dnsServersAreOfTheTargetInstance",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.externalAddressHasItsState",
        "checked"
       ],
       [
@@ -5599,9 +5607,7 @@
       ]
      ],
      [
-      "The UE shall associate the application with a new PDU Session as clause 6.1.2.2.1 of TS 23.503 describes; no item asks for this beyond the choice of the requested PDU Session Type.",
-      "/64 IPv6 prefix allocation by IPv6 Stateless Address Autoconfiguration shall be supported if IPv6 is supported; the only item on it (28) drops the /64 length.",
-      "When the address comes from the external data network, the SMF shall also keep the state information for it; item 26 only makes it send the requests."
+      "When the SMF allocates the address from its own pool, the pool must be the one that corresponds to the selected PDU Session Anchor UPF; no item checks the pool against the anchor."
      ]
     ],
     [
@@ -5676,7 +5682,7 @@
     ],
     [
      "5.8.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nas.delegatesByDhcpv6",
@@ -5699,6 +5705,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.exclusionNeedsTheUe",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.prefixDelegationRunsSo",
        "checked"
       ],
@@ -5715,9 +5725,7 @@
        "checked"
       ]
      ],
-     [
-      "The SMF uses prefix exclusion (OPTION_PD_EXCLUDE) only when the UE has indicated support for it; no item objects when the SMF uses it without that indication."
-     ]
+     []
     ],
     [
      "5.8.2.3.1",
@@ -6139,7 +6147,7 @@
     ],
     [
      "5.8.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.absentAddressesMayBeReported",
@@ -6152,12 +6160,17 @@
       [
        "FiveG.UserPlane.macIsGoneAfterTheInactivityTime",
        "checked"
+      ],
+      [
+       "FiveG.UserPlane.macReportsAreForEthernet",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.macReportsMayBeAsked",
+       "checked"
       ]
      ],
-     [
-      "For Ethernet PDU Sessions the SMF may ask the UPF over N4 to report the UE MAC addresses; no item states this permission (item 58 only covers the inactivity timer once reporting is armed).",
-      "MAC address reporting is tied to the Ethernet PDU Session type; no item objects when the SMF asks for it in a session of another type."
-     ]
+     []
     ],
     [
      "5.8.2.13.0",
@@ -6788,18 +6801,34 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.headerReportsHaveTheirEndpoints",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.headersAndMarkingsAreKept",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.insidePacketsGoRoundAgain",
        "checked"
       ],
       [
        "FiveG.UserPlane.metadataIsAdded",
        "checked"
+      ],
+      [
+       "FiveG.UserPlane.onPathConnectionIsMade",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.onPathInformationIsForConnectUdp",
+       "checked"
       ]
      ],
      [
-      "NOTE 7: a FAR with Destination Interface \"5G VN internal\" makes the UPF send the packet back for another round of ingress processing with the PDRs of another N4 session of the same 5G VN group; no item states this.",
-      "On-path N6 connection information tells the UPF to establish the connection it describes, and it applies only when connect-UDP is used; no item asks for the connection or objects to the information otherwise.",
-      "Header Handling Reporting set to yes comes with one or more notification endpoints; no item requires the endpoints whenever reporting is yes."
+      "For a buffering action the FAR may also ask for a notification of the first buffered and/or first discarded packet, and for a drop action a notification of the discarded packet may be requested; no item allows this.",
+      "A list of transport level marking values per PDU Set Importance is given only in the downlink direction; no item objects to such a list in an uplink FAR.",
+      "Header Handling Reporting may include Reporting suggestion information and a One time Report indication; no item allows this."
      ]
     ],
     [
@@ -7082,6 +7111,14 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.everyReportNamesItsSession",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.firstDownlinkNeedsItsConditions",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.qosReportGoesToItsTarget",
        "checked"
       ],
@@ -7111,8 +7148,7 @@
       ]
      ],
      [
-      "The N4 session report carries the N4 Session ID for every kind of report, including usage, inactivity and TSC management information reports, but no accepted item requires the ID in those reports.",
-      "The first-downlink-packet Downlink Data Report is tied to the absence of a downlink N3/N9 tunnel and to buffering at the UPF; no item objects when the UPF sends it while a tunnel exists or while it does not buffer."
+      "No item states that, when QoS Monitoring is enabled for the QoS Flow, the UPF performs the monitoring and sends the QoS monitoring reports to the SMF (item (6), by reference to TS 23.501 clauses 5.8.2.18 and 5.45)."
      ]
     ],
     [
@@ -7224,6 +7260,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.neededPfdsStay",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.pfdRequestNamesTheApplication",
        "checked"
       ],
@@ -7237,7 +7277,9 @@
       ]
      ],
      [
-      "PFD removal is tied to the caching timer expiring with no active PCC rule referring to the Application Identifier; no item objects when the SMF removes PFDs while such a rule is still active."
+      "No item states that the SMF retrieves the PFDs from the NEF (PFDF) when none are cached before providing them for a new PCC rule.",
+      "No item objects to the SMF removing PFDs before the caching timer has expired, although the text ties removal to the timer's expiry with no active PCC rule.",
+      "No item objects to the SMF pushing a PFD update from the NEF (PFDF) to the UPF when no active PCC rule for the Application Identifier remains in the UPF."
      ]
     ],
     [
@@ -7246,6 +7288,10 @@
      [
       [
        "FiveG.UserPlane.chargingIsPausedAndResumed",
+       "checked"
+      ],
+      [
+       "FiveG.UserPlane.homePauseNeedsToBeEnabled",
        "checked"
       ],
       [
@@ -7258,7 +7304,7 @@
       ]
      ],
      [
-      "In home routed roaming, pause of charging at the H-SMF depends on the 'PDU Session Charging Pause Enabled' indication; no item objects when the V-SMF sends a Start Pause of Charging indication for a PDU Session without it."
+      "No item objects to the SMF pausing charging when the operator-policy trigger for pause of charging is not met."
      ]
     ]
    ]
@@ -7287,8 +7333,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 6,
-   "checked": 58,
+   "written": 5,
+   "checked": 59,
    "confirmed": 0,
    "out": 0,
    "words": 26127,
@@ -7564,6 +7610,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.redirectedReportIsSentAgain",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.sessionsMoveWithinTheSet",
        "checked"
       ],
@@ -7581,7 +7631,8 @@
       ]
      ],
      [
-      "After a redirection with cause Redirection Requested, the UPF resends the PFCP Session Report Request to the new PFCP entity named in the response."
+      "No item objects when the UPF moves a PFCP session to another SMF while the serving SMF entity is still responsive and no SMF of the set told it to move the sessions.",
+      "No item objects when the UPF moves a session to a PFCP entity outside the SMF set (the clause allows only another entity in the same SMF or another SMF of the set)."
      ]
     ],
     [
@@ -7718,7 +7769,7 @@
     ],
     [
      "5.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.UserPlane.amfActsOnTheTransfer",
@@ -7749,6 +7800,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.releaseIsAcknowledgedToTheSmf",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.smfHandlesErrorOfAn",
        "checked"
       ],
@@ -7765,9 +7820,7 @@
        "checked"
       ]
      ],
-     [
-      "Step 7: when the AMF sent a PDU Session Resource Release Command, the release is acknowledged to the SMF."
-     ]
+     []
     ],
     [
      "5.3.3.1",
@@ -8132,7 +8185,7 @@
        "checked"
       ],
       [
-       "FiveG.UserPlane.sameNfNeedsStorageAndVersion",
+       "FiveG.UserPlane.sameNfNeedsTheSameVersion",
        "checked"
       ],
       [
@@ -8152,12 +8205,19 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Once another instance is chosen, the consumer or SCP sends the service request to the new instance by replacing the addressing parameters with those of the new instance (accepted by no item, since item 32 has a wrong actor).",
+      "No item objects when the SCP reselects another producer instance while the target instance named in 3gpp-Sbi-Target-apiRoot or the target URI is reachable."
+     ]
     ],
     [
      "6.6.1",
      "written",
      [
+      [
+       "FiveG.UserPlane.callbackContextMayBeOfTheSet",
+       "checked"
+      ],
       [
        "FiveG.UserPlane.instancesMayBeSelected",
        "checked"
@@ -8180,7 +8240,7 @@
       ]
      ],
      [
-      "A consumer in an NF (Service) Set may create a session context for callback that is bound to the set and shared by its instances."
+      "No item objects when an SCP of the source PLMN, rather than one of the target PLMN, performs the reselection of the consumer in the delegated inter-PLMN case."
      ]
     ],
     [
@@ -8381,6 +8441,10 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.resynchronizationIsSpread",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.synchronizationIsRecorded",
        "checked"
       ],
@@ -8406,7 +8470,8 @@
       ]
      ],
      [
-      "Step 6: UDR and UDM consumers adjust the timing of their resynchronization procedures to avoid congestion, also when no time-based indication is given."
+      "The UDM forwards the notification to the UDM consumers of its PLMN, finding their data restoration callbackUri in their NF profiles through the NRF (only item 52 states it, as may).",
+      "UDR and UDM consumers adjust the timing of their re-synchronization procedures locally so as not to cause congestion, except for a restoration requested for an individual UE (no accepted item states this in general)."
      ]
     ],
     [
@@ -9165,12 +9230,16 @@
        "checked"
       ],
       [
+       "FiveG.UserPlane.tssStopGoesWhereReportsComeFrom",
+       "checked"
+      ],
+      [
        "FiveG.UserPlane.tssStopNamesTheTsctsf",
        "checked"
       ]
      ],
      [
-      "The Timing Synchronization Status Request to stop reporting goes only towards NG-RANs from which the AMF receives a TSS Report intended for the failed TSCTSF."
+      "The AMF may also delete the subscription and stop TSS reporting when the TSCTSF answers the NonUeN2Info Notify with RESOURCE_CONTEXT_NOT_FOUND or SUBSCRIPTION_NOT_FOUND; no item allows this trigger."
      ]
     ]
    ]
@@ -41071,8 +41140,8 @@
    "status": "in progress",
    "clauses": 662,
    "todo": 0,
-   "written": 15,
-   "checked": 640,
+   "written": 6,
+   "checked": 649,
    "confirmed": 7,
    "out": 2,
    "words": 278645,
@@ -41148,8 +41217,12 @@
     ],
     [
      "4.3.2",
-     "written",
+     "checked",
      [
+      [
+       "FiveG.Pfcp.addressChangesInAModification",
+       "checked"
+      ],
       [
        "FiveG.Pfcp.requestGoesBetweenTheTwoEntities",
        "checked"
@@ -41167,9 +41240,7 @@
        "checked"
       ]
      ],
-     [
-      "The session address may be changed only through a PFCP Session Modification procedure, and no item objects when it changes at another time."
-     ]
+     []
     ],
     [
      "4.3.3",
@@ -41202,6 +41273,10 @@
      "written",
      [
       [
+       "FiveG.Pfcp.arrivalIsNotifiedWhenAsked",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.bufferingParametersAreInABar",
        "confirmed"
       ],
@@ -41230,7 +41305,19 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.joinsAreTreatedAsAsked",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.lookupGoesOnOnlyForReplication",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.matchFieldsStandForHeaders",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.mbsDataGoesAsAsked",
        "checked"
       ],
       [
@@ -41322,12 +41409,7 @@
        "checked"
       ]
      ],
-     [
-      "The UP function shall accept or deny UE requests to join an IP multicast group as the Apply Action indicates, and no item states it.",
-      "The UP function shall notify the CP function of the arrival of a DL packet when the Apply Action asks for it, and no item states it.",
-      "The UP function shall forward MBS session data to an LL SSM address and/or replicate it to GTP-U peers as the Apply Action indicates, and no item states it.",
-      "The match fields of the PDI shall correspond to outer and/or inner packet header fields, and no item states it."
-     ]
+     []
     ],
     [
      "5.2.1A.1",
@@ -47158,8 +47240,12 @@
     ],
     [
      "6.2.3.3.1",
-     "written",
+     "checked",
      [
+      [
+       "FiveG.Pfcp.controlInformationIsWhole",
+       "checked"
+      ],
       [
        "FiveG.Pfcp.criticalParameterNeedsSupport",
        "checked"
@@ -47197,9 +47283,7 @@
        "checked"
       ]
      ],
-     [
-      "When providing load control information, the UP function shall always include the full set of node level load control information even if only part of it changed, and no item states it."
-     ]
+     []
     ],
     [
      "6.2.3.3.2.1",
@@ -47338,8 +47422,12 @@
     ],
     [
      "6.2.4.3.1",
-     "written",
+     "checked",
      [
+      [
+       "FiveG.Pfcp.controlInformationIsWhole",
+       "checked"
+      ],
       [
        "FiveG.Pfcp.criticalParameterNeedsSupport",
        "checked"
@@ -47385,9 +47473,7 @@
        "checked"
       ]
      ],
-     [
-      "When providing overload control information, the UP function shall always include the full set of node level overload control information even if only part of it changed, and no item states it."
-     ]
+     []
     ],
     [
      "6.2.4.3.2.1",
@@ -48539,17 +48625,24 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.responseHasTheNumberOfItsRequest",
+       "confirmed"
+      ],
+      [
        "FiveG.Pfcp.retransmissionIsTheSame",
        "checked"
       ],
       [
        "FiveG.Pfcp.severalRequestsMayWait",
        "checked"
+      ],
+      [
+       "FiveG.Pfcp.strayResponseShouldBeDiscarded",
+       "checked"
       ]
      ],
      [
-      "The Sequence Number of a Response shall be copied from its Request, and no item states it.",
-      "A received Response not matching an outstanding Request should be discarded, and no item with that strength states it."
+      "A retransmitted request must keep the same UDP ports and source and destination IP addresses as the original; no item checks the transport addresses and ports, only the PFCP message."
      ]
     ],
     [
@@ -48889,10 +48982,18 @@
       [
        "FiveG.Pfcp.elementsHaveTheirLength",
        "confirmed"
+      ],
+      [
+       "FiveG.Pfcp.groupTypesFollowTheirPurpose",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.otherContentShouldHaveItsType",
+       "checked"
       ]
      ],
      [
-      "Grouped IEs of the same type sent at the same message level shall have different IE types when their purposes differ and the same IE type when they form a list for the same purpose, and no item states it."
+      "The clause describing an IE shall explicitly state whether it is a Grouped IE (a demand on the specification text itself)."
      ]
     ],
     [
@@ -50055,6 +50156,10 @@
        "confirmed"
       ],
       [
+       "FiveG.Pfcp.ipv4PoolComesFirst",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.mandatoryElementsPresent",
        "checked"
       ],
@@ -50108,7 +50213,7 @@
       ]
      ],
      [
-      "When two UE IP address Pool Identity IEs are sent for IPv4 and IPv6, the IPv4 one shall be encoded before the IPv6 one; no item checks the order."
+      "NOTE 2: if the UP function does not support overwriting an activated predefined FAR with a FAR ID pointing to another predefined FAR, it shall reject such a request."
      ]
     ],
     [
@@ -50357,7 +50462,7 @@
     ],
     [
      "7.5.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.allocationByUpIsAskedWithItsPool",
@@ -50382,6 +50487,10 @@
       [
        "FiveG.Pfcp.fteidIsAskedOfTheUpFunction",
        "confirmed"
+      ],
+      [
+       "FiveG.Pfcp.interfaceTypeIsGivenOnce",
+       "checked"
       ],
       [
        "FiveG.Pfcp.mandatoryElementsPresent",
@@ -50416,9 +50525,7 @@
        "confirmed"
       ]
      ],
-     [
-      "NOTE 4: if the Source Interface Type is provisioned at the traffic endpoint, it shall not be provisioned in the PDRs that use that traffic endpoint."
-     ]
+     []
     ],
     [
      "7.5.2.8",
@@ -50485,7 +50592,7 @@
     ],
     [
      "7.5.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.conditionalElementsPresent",
@@ -50540,13 +50647,15 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.trafficMeasurementHasAPeriodOrAThreshold",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.upFunctionActsOnElements",
        "checked"
       ]
      ],
-     [
-      "NOTE of Table 7.5.2.9-5: either a Measurement Period or a Traffic Parameter Threshold shall be present in the Traffic Parameter Measurement Control Information."
-     ]
+     []
     ],
     [
      "7.5.2.10",
@@ -50816,6 +50925,14 @@
      "written",
      [
       [
+       "FiveG.Pfcp.allUrrsOrSomeAreQueried",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.bothTracesStopWithOneElement",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.chargingMayBePaused",
        "checked"
       ],
@@ -50828,10 +50945,6 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.cpMayKeepTheBufferingTime",
-       "checked"
-      ],
-      [
        "FiveG.Pfcp.cpRecommendedElementsPresent",
        "checked"
       ],
@@ -50840,7 +50953,15 @@
        "confirmed"
       ],
       [
+       "FiveG.Pfcp.expiredBufferIsDropped",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.flagsSetWhenDue",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.longBufferingMayBeDropped",
        "checked"
       ],
       [
@@ -50853,6 +50974,10 @@
       ],
       [
        "FiveG.Pfcp.modificationBringsWhatIsWanted",
+       "checked"
+      ],
+      [
+       "FiveG.Pfcp.newCpFseidIsUsed",
        "checked"
       ],
       [
@@ -50896,11 +51021,7 @@
        "checked"
       ]
      ],
-     [
-      "The UP function shall use the new CP F-SEID for later session related messages once the CP function changed it.",
-      "NOTE 7: if both Trace and UE level measurement are deactivated, the Trace Information IE with a null length shall be present and the UE Level Measurements Configuration shall be absent.",
-      "NOTE 3: the QAURR flag and the Query URR IE shall not be sent together in one PFCP Session Modification Request."
-     ]
+     []
     ],
     [
      "7.5.4.2",
@@ -51329,7 +51450,7 @@
     ],
     [
      "7.5.4.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.conditionalElementsPresent",
@@ -51338,6 +51459,10 @@
       [
        "FiveG.Pfcp.elementsSayWhatTheTableWants",
        "confirmed"
+      ],
+      [
+       "FiveG.Pfcp.endpointFteidNeedsTheIndication",
+       "checked"
       ],
       [
        "FiveG.Pfcp.fteidIsAskedOfTheUpFunction",
@@ -51384,9 +51509,7 @@
        "checked"
       ]
      ],
-     [
-      "NOTE 1: the F-TEID may be changed only if the SGW-C received the Change F-TEID support Indication; no item objects to a change without it."
-     ]
+     []
     ],
     [
      "7.5.4.14",
@@ -51436,8 +51559,12 @@
     ],
     [
      "7.5.4.16",
-     "written",
+     "checked",
      [
+      [
+       "FiveG.Pfcp.accessForwardingIsTakenAway",
+       "checked"
+      ],
       [
        "FiveG.Pfcp.conditionalElementsPresent",
        "checked"
@@ -51487,9 +51614,7 @@
        "checked"
       ]
      ],
-     [
-      "To remove (Non-)3GPP Access Forwarding Action Information when the UE deregisters from that access, the Update IE shall be sent with a null length."
-     ]
+     []
     ],
     [
      "7.5.4.17",
@@ -52256,7 +52381,7 @@
     ],
     [
      "7.5.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.conditionalElementsPresent",
@@ -52285,6 +52410,10 @@
       [
        "FiveG.Pfcp.messagesGoTheirWay",
        "confirmed"
+      ],
+      [
+       "FiveG.Pfcp.newCpFseidIsUsed",
+       "checked"
       ],
       [
        "FiveG.Pfcp.newTunnelIsUsed",
@@ -52319,9 +52448,7 @@
        "checked"
       ]
      ],
-     [
-      "When the Session Report Response carries a CP F-SEID, the UPF shall use that new F-SEID for later session related messages."
-     ]
+     []
     ],
     [
      "7.5.9.2",
@@ -52455,7 +52582,7 @@
        "checked"
       ],
       [
-       "FiveG.Pfcp.requestsAreHeldAndRepeated",
+       "FiveG.Pfcp.unexpectedResponseIsDiscarded",
        "checked"
       ]
      ],
@@ -53286,6 +53413,10 @@
        "checked"
       ],
       [
+       "FiveG.Pfcp.redundancyAndDiscardFlagsHaveTheirAction",
+       "checked"
+      ],
+      [
        "FiveG.Pfcp.spareBitsOfElementsAreZero",
        "confirmed"
       ],
@@ -53299,7 +53430,7 @@
       ]
      ],
      [
-      "The EDRT flag may be set if the FORW flag is set, and the DDPN flag with the DROP or BUFF flags; no accepted item objects to EDRT without FORW or to DDPN without DROP or BUFF (only the may rule reads these conditions)."
+      "DUPL may be set only with DROP, FORW, BUFF or NOCP; no item objects to DUPL set together with IPMA, IPMD, FSSM or MBSU."
      ]
     ],
     [
@@ -57967,8 +58098,12 @@
     ],
     [
      "8.2.250",
-     "written",
+     "checked",
      [
+      [
+       "FiveG.Pfcp.deepInspectionNeedsTheCapability",
+       "checked"
+      ],
       [
        "FiveG.Pfcp.elementsFollowTheirFigure",
        "confirmed"
@@ -57990,9 +58125,7 @@
        "confirmed"
       ]
      ],
-     [
-      "The SMF may provision a PDR needing deep packet inspection if the UPF has set DPID; no accepted item objects when the SMF provisions one although the UPF did not announce DPID."
-     ]
+     []
     ],
     [
      "8.2.251",
@@ -59272,6 +59405,10 @@
        "checked"
       ],
       [
+       "FiveG.Gtpu.mayLeaveOutRouting",
+       "checked"
+      ],
+      [
        "FiveG.Gtpu.mayLeaveTtl",
        "checked"
       ],
@@ -59293,7 +59430,7 @@
       ]
      ],
      [
-      "No accepted item states that core GTP-U tunnel endpoints need not perform IP routing functions on the inner packet beyond those stated (only the TTL part is formalized)."
+      "Core network GTPv1-U endpoints need not perform IP routing functions on the inner IP packet beyond those stated (a permission); no accepted item gives it, since item 6 lacks the core-only scope."
      ]
     ],
     [
@@ -59370,10 +59507,6 @@
        "checked"
       ],
       [
-       "FiveG.Gtpu.joinsAsTheRfcs",
-       "checked"
-      ],
-      [
        "FiveG.Gtpu.joinsGroup",
        "checked"
       ],
@@ -59406,7 +59539,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Only one C-TEID shall be allocated per MBMS bearer service or MBS session, so a session must not have several C-TEIDs; item 23 only checks the converse, one session per C-TEID."
+     ]
     ],
     [
      "4.3.0",
@@ -109576,11 +109711,11 @@
    "title": "NG-RAN; NG data transport",
    "version": "19.0.0",
    "area": "RAN interfaces",
-   "status": "in progress",
+   "status": "checked",
    "clauses": 5,
    "todo": 0,
-   "written": 1,
-   "checked": 4,
+   "written": 0,
+   "checked": 5,
    "confirmed": 0,
    "out": 0,
    "words": 1500,
@@ -109631,10 +109766,14 @@
     ],
     [
      "5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Gtpu.gpduIsHeaderAndTpdu",
+       "checked"
+      ],
+      [
+       "FiveG.Gtpu.ngUserPlaneIsGtpU",
        "checked"
       ],
       [
@@ -109642,9 +109781,7 @@
        "confirmed"
       ]
      ],
-     [
-      "No accepted item requires the user plane over NG-U toward the 5GC to be carried in GTP-U messages at all (GTP version 1, protocol type 1, the header of TS 29.281): items 4 and 6 only check the UDP protocol number and the G-PDU body, so carrying the data streams in some other protocol over UDP, or in a malformed GTP header, draws no objection."
-     ]
+     []
     ],
     [
      "5.3",
@@ -109703,11 +109840,11 @@
    "title": "NG-RAN; PDU Session User Plane Protocol",
    "version": "19.1.0",
    "area": "RAN interfaces",
-   "status": "in progress",
+   "status": "checked",
    "clauses": 53,
    "todo": 0,
-   "written": 3,
-   "checked": 40,
+   "written": 0,
+   "checked": 43,
    "confirmed": 10,
    "out": 0,
    "words": 6271,
@@ -109727,8 +109864,12 @@
     ],
     [
      "5.4.1.1",
-     "written",
+     "checked",
      [
+      [
+       "FiveG.Gtpu.downlinkTransferMayBeInvoked",
+       "checked"
+      ],
       [
        "FiveG.Gtpu.duplicatesEliminated",
        "checked"
@@ -109790,13 +109931,11 @@
        "checked"
       ]
      ],
-     [
-      "No item states the permission to invoke the Transfer of DL PDU Session Information procedure whenever packets of that PDU Session need to be transferred across the interface instance."
-     ]
+     []
     ],
     [
      "5.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Gtpu.delaysComeFromTheRan",
@@ -109857,11 +109996,13 @@
       [
        "FiveG.Gtpu.upfUsesReports",
        "checked"
+      ],
+      [
+       "FiveG.Gtpu.uplinkTransferMayBeInvoked",
+       "checked"
       ]
      ],
-     [
-      "No item states the permission to invoke the Transfer of UL PDU Session Information procedure whenever packets of that PDU Session need to be transferred across the interface instance."
-     ]
+     []
     ],
     [
      "5.5.1",
@@ -109990,7 +110131,7 @@
     ],
     [
      "5.5.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Gtpu.frameLengthWithPadding",
@@ -109999,11 +110140,13 @@
       [
        "FiveG.Gtpu.framePadding",
        "confirmed"
+      ],
+      [
+       "FiveG.Gtpu.paddingShouldComeLast",
+       "checked"
       ]
      ],
-     [
-      "No item states that, if there is any future extension, the padding should be added after the future extensions."
-     ]
+     []
     ],
     [
      "5.5.3.6",

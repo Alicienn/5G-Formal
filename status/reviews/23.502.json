@@ -162,60 +162,71 @@
     "digest": "d70665fe1715b16b7d97",
     "match": true,
     "observable": true,
-    "why": "Reporting session events is done by the N4 session report message."
+    "why": "For this clause, reporting session events is done with the N4 session report request (step 2), which is what the purpose mapping asks."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
     "digest": "0c667f2518f0c0d3a1c5",
     "match": true,
     "observable": true,
-    "why": "The SMF responds to the N4 session report with an N4 session report ACK."
+    "why": "For this clause the rule asks the SMF to answer the N4 session report with its ACK (step 3); the other requests come from its other sources."
+   },
+   "FiveG.UserPlane.everyReportNamesItsSession": {
+    "digest": "6be2b28f04035945c1d3",
+    "match": true,
+    "observable": true,
+    "why": "Step 2 has the UPF's N4 session report carry the N4 Session ID, the one assigned to the session."
+   },
+   "FiveG.UserPlane.firstDownlinkNeedsItsConditions": {
+    "digest": "20796bb80415a1fd2dd8",
+    "match": true,
+    "observable": true,
+    "why": "The first-downlink report is tied to no N3/N9 tunnel and buffering in the UPF, so the UPF must not send it when a tunnel exists or it does not buffer."
    },
    "FiveG.UserPlane.qosReportGoesToItsTarget": {
     "digest": "fba961ec8cb9cce6102c",
     "match": true,
     "observable": true,
-    "why": "The SMF sends received QoS monitoring reports to the target NF given in the PCC rules."
+    "why": "Item (6) has the SMF send received QoS monitoring reports to the target NF given by the QoS Monitoring information of the PCC rules, which is what the copied target states."
    },
    "FiveG.UserPlane.sessionEventsAreReportedWhenAsked": {
     "digest": "c0a7c5f9ffdf5bb7bbb9",
     "match": true,
     "observable": true,
-    "why": "The UPF shall report traffic start and stop, the first downlink packet and its DSCP for IP, inactivity, TSC information, discarded and buffered downlink detection and N6 parameters under the stated conditions."
+    "why": "Each table line is one shall-trigger of step 1 (traffic start/stop, first downlink with no N3/N9 tunnel and UPF buffering, DSCP for IP sessions, inactivity timer, TSC information, discarded and buffered downlink, N6 parameters) with the UPF obliged to report."
    },
    "FiveG.UserPlane.sessionEventsNeedARequest": {
     "digest": "2a15fc78e941d57267ba",
     "match": true,
     "observable": true,
-    "why": "Triggers for event reporting are configured by the SMF and each report is tied to the SMF request or the Inactivity Timer, so reporting these events unrequested is excluded."
+    "why": "The triggers are those configured by the SMF and each report is tied to its request (detection requested, Inactivity Timer provided), so reporting these events without the request is excluded."
    },
    "FiveG.UserPlane.sessionIsFoundByItsId": {
     "digest": "50aaf8a973907a775b65",
     "match": true,
     "observable": true,
-    "why": "The SMF identifies the N4 session context from the N4 Session ID received in the report."
+    "why": "Step 3 has the SMF identify the N4 session context from the received N4 Session ID; the other lines come from the other sources."
    },
    "FiveG.UserPlane.sessionReportSaysWhatWasSeen": {
     "digest": "315f73cfd578528ebc63",
     "match": true,
     "observable": true,
-    "why": "The session report carries the N4 Session ID with the PDR ID for traffic start, stop, discarded and buffered detection, the QoS Flow and DSCP for the first downlink packet, and the QoS Flow, jitter range and periodicity for N6 measurements."
+    "why": "The contents follow the text: PDR ID for traffic start/stop and discarded/buffered detection, QoS Flow (and DSCP for IP) for the first downlink packet, and the QoS Flow, jitter range and conditional periodicity for the N6 report."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
     "digest": "ec1e7be8614035936cc2",
     "match": true,
     "observable": true,
-    "why": "The SMF applies the reported information to the PDU Session and sends QoS monitoring reports on to the target NF."
+    "why": "Step 3 has the SMF apply the reported information and item (6) has it pass QoS monitoring reports on; the other deeds come from the other sources, including the PFD update trigger of 4.4.3.5."
    },
    "FiveG.UserPlane.usageIsCollectedAndReported": {
     "digest": "f52fa041c8711c22e31b",
     "match": true,
     "observable": true,
-    "why": "Measurement information shall be collected in the UPF and reported to the SMF when usage reporting is configured."
+    "why": "Measurement information shall be collected in the UPF and reported to the SMF, for the usage reporting configured by the SMF."
    }
   },
   "missing": [
-   "The N4 session report carries the N4 Session ID for every kind of report, including usage, inactivity and TSC management information reports, but no accepted item requires the ID in those reports.",
-   "The first-downlink-packet Downlink Data Report is tied to the absence of a downlink N3/N9 tunnel and to buffering at the UPF; no item objects when the UPF sends it while a tunnel exists or while it does not buffer."
+   "No item states that, when QoS Monitoring is enabled for the QoS Flow, the UPF performs the monitoring and sends the QoS monitoring reports to the SMF (item (6), by reference to TS 23.501 clauses 5.8.2.18 and 5.45)."
   ],
   "out": null,
   "failed": 0
@@ -353,25 +364,25 @@
     "digest": "d70665fe1715b16b7d97",
     "match": true,
     "observable": true,
-    "why": "Provisioning or removing PFDs is done by the PFD management request."
+    "why": "Step 2 has the SMF provision or remove PFDs with a PFD management request, the request the purpose mapping names."
    },
    "FiveG.Pfcp.pfdsAreReplaced": {
     "digest": "50bd2bb35c1fe1228e5c",
     "match": true,
     "observable": true,
-    "why": "The UPF updates its PFDs according to the request, replacing or removing all PFDs of each named Application Identifier."
+    "why": "Step 3 has the UPF update its PFDs according to the request; the replacement detail per Application Identifier comes from the other sources."
    },
    "FiveG.Pfcp.requestsAreAnswered": {
     "digest": "0c667f2518f0c0d3a1c5",
     "match": true,
     "observable": true,
-    "why": "The UPF acknowledges with a PFD management response."
+    "why": "Step 3 has the UPF acknowledge with a PFD management response; the other requests come from the other sources."
    },
    "FiveG.UserPlane.associationOptions": {
     "digest": "0f52eb364b09c35a261c",
     "match": true,
     "observable": true,
-    "why": "PFD sets of different Application Identifiers can be managed in the same PFD management request."
+    "why": "For this clause the rule allows managing PFD sets of several Application Identifiers in one PFD management request ('can be managed'); the other options come from the other sources."
    },
    "FiveG.UserPlane.expiredPfdsAreRemoved": {
     "digest": "3e72cadf4a795e0c7b30",
@@ -379,27 +390,35 @@
     "observable": true,
     "why": "When the caching timer expires and no active PCC rule refers to the Application Identifier, the SMF informs the UPF to remove its PFDs."
    },
+   "FiveG.UserPlane.neededPfdsStay": {
+    "digest": "f3f7a7dd560ec6dc5b98",
+    "match": true,
+    "observable": true,
+    "why": "Removal is tied to there being no active PCC rule (or to an update from the NEF), so removing PFDs still needed by an active rule is excluded."
+   },
    "FiveG.UserPlane.pfdRequestNamesTheApplication": {
     "digest": "ac13f92fb92953ebb7ec",
     "match": true,
     "observable": true,
-    "why": "In each of the three trigger cases the SMF sends a PFD management request naming the Application Identifier, and with the PFDs when provisioning."
+    "why": "In each trigger the SMF sends a PFD management request naming the Application Identifier and, when provisioning, the PFDs it has."
    },
    "FiveG.UserPlane.pfdsFollowNewPccRules": {
     "digest": "97179d8b69e65dd6e890",
     "match": true,
     "observable": true,
-    "why": "When a PCC rule is provided for an Application Identifier whose PFDs the UPF lacks, the SMF shall provide the PFDs."
+    "why": "When a PCC rule is provided for an Application Identifier whose PFDs are not already provided to the UPF, the SMF shall provide them."
    },
    "FiveG.UserPlane.smfActsOnTheN4Session": {
     "digest": "ec1e7be8614035936cc2",
     "match": true,
     "observable": true,
-    "why": "A PFD update from the NEF while active PCC rules remain in the UPF triggers the SMF to provision the update to the UPF."
+    "why": "The third trigger has the SMF pass on a PFD update from the NEF (PFDF) while active PCC rules remain in the UPF for the Application Identifier."
    }
   },
   "missing": [
-   "PFD removal is tied to the caching timer expiring with no active PCC rule referring to the Application Identifier; no item objects when the SMF removes PFDs while such a rule is still active."
+   "No item states that the SMF retrieves the PFDs from the NEF (PFDF) when none are cached before providing them for a new PCC rule.",
+   "No item objects to the SMF removing PFDs before the caching timer has expired, although the text ties removal to the timer's expiry with no active PCC rule.",
+   "No item objects to the SMF pushing a PFD update from the NEF (PFDF) to the UPF when no active PCC rule for the Application Identifier remains in the UPF."
   ],
   "out": null,
   "failed": 0
@@ -413,23 +432,29 @@
     "digest": "d421422a4cd7454becfb",
     "match": true,
     "observable": true,
-    "why": "The clause makes each shall: pause on the trigger, stop usage collection where it is configured, stop and resume at the H-SMF on Start and Stop Pause, Data Notifications on downlink packets, and unpausing on UpdateSMContext or reachability."
+    "why": "Each line is one obligation of the clause: pause when the trigger is met, stop usage collection in the UPF with usage reporting, H-SMF stop and resume on Start and Stop Pause, data notifications for downlink packets, and unpausing on UpdateSMContext or reachability."
+   },
+   "FiveG.UserPlane.homePauseNeedsToBeEnabled": {
+    "digest": "8a8ac8470b584cdf097d",
+    "match": true,
+    "observable": true,
+    "why": "The PDU Session Charging Pause Enabled indication is what tells the V-SMF that charging at the H-SMF can be paused, so asking the H-SMF to pause without it is excluded."
    },
    "FiveG.UserPlane.homeSmfLearnsOfThePause": {
     "digest": "e6775ccc6807fa746403",
     "match": true,
     "observable": true,
-    "why": "In home routed roaming the pausing V-SMF sends Nsmf_PDUSession_Update to the H-SMF with the Start Pause of Charging indication."
+    "why": "Step 3 has the V-SMF send a Nsmf_PDUSession_Update request with the Start Pause of Charging indication to the H-SMF in home routed roaming."
    },
    "FiveG.UserPlane.pauseOptions": {
     "digest": "12613d544ce9697227dc",
     "match": true,
     "observable": true,
-    "why": "The SMF may request the UPF to limit downlink rate while pausing, and the H-SMF may enable the feature for the V-SMF in home routed roaming."
+    "why": "The SMF may ask the UPF to limit downlink rate while pausing, and in home routed roaming the H-SMF may indicate to the V-SMF that the feature is enabled."
    }
   },
   "missing": [
-   "In home routed roaming, pause of charging at the H-SMF depends on the 'PDU Session Charging Pause Enabled' indication; no item objects when the V-SMF sends a Start Pause of Charging indication for a PDU Session without it."
+   "No item objects to the SMF pausing charging when the operator-policy trigger for pause of charging is not met."
   ],
   "out": null,
   "failed": 0

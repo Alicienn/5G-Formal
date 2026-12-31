@@ -113,7 +113,6 @@ def tunnelStatusIgnored_with_unknownHeaderIsLogged : Agree tunnelStatusIgnored u
 def unknownHeaderIsDiscarded_with_unknownHeaderIsLogged : Agree unknownHeaderIsDiscarded unknownHeaderIsLogged := ⟨⟨.upf, 255, 7, some .n3, false, true, true, true, some true, some true⟩, by decide +kernel⟩
 def unnumberedMessages_with_unusedFieldsAreZero : Agree unnumberedMessages unusedFieldsAreZero := ⟨sentAs (endMarkerMessage 7 [downlinkContainer 5]), by decide +kernel⟩
 theorem asIn29060_or_innerFragmentationInterworks : Apart asIn29060 innerFragmentationInterworks := ⟨fun x h k => by simp at h k; grind⟩
-theorem asIn29060_or_joinsAsTheRfcs : Apart asIn29060 joinsAsTheRfcs := ⟨fun x h k => by simp_all⟩
 theorem asIn29060_or_ranTransportIsElsewhere : Apart asIn29060 ranTransportIsElsewhere := ⟨fun x h k => by simp_all⟩
 theorem asIn29060_or_restorationIsElsewhere : Apart asIn29060 restorationIsElsewhere := ⟨fun x h k => by simp at h k; grind⟩
 theorem asIn29060_or_securityIsElsewhere : Apart asIn29060 securityIsElsewhere := ⟨fun x h k => by simp_all⟩
@@ -240,13 +239,9 @@ theorem gpduWithoutContextDiscarded_or_mmeDiscardsMarkers : Apart gpduWithoutCon
 theorem gpduWithoutContextDiscarded_or_tunnelStatusIgnored : Apart gpduWithoutContextDiscarded tunnelStatusIgnored := ⟨fun x h k => by simp_all⟩
 theorem indirectForwardingKeepsFlag_or_mayLeaveOutTheNumber : Apart indirectForwardingKeepsFlag mayLeaveOutTheNumber := ⟨fun x h k => by have h1 := h.1; have k1 := k.1; simp [GpduNumbering.withPdcpToTarget, h1] at k1⟩
 theorem indirectForwardingKeepsFlag_or_shouldNotNumber : Apart indirectForwardingKeepsFlag shouldNotNumber := ⟨fun x h k => by simp_all⟩
-theorem innerFragmentationInterworks_or_joinsAsTheRfcs : Apart innerFragmentationInterworks joinsAsTheRfcs := ⟨fun x h k => by simp_all⟩
 theorem innerFragmentationInterworks_or_ranTransportIsElsewhere : Apart innerFragmentationInterworks ranTransportIsElsewhere := ⟨fun x h k => by simp_all⟩
 theorem innerFragmentationInterworks_or_restorationIsElsewhere : Apart innerFragmentationInterworks restorationIsElsewhere := ⟨fun x h k => by simp at h k; grind⟩
 theorem innerFragmentationInterworks_or_securityIsElsewhere : Apart innerFragmentationInterworks securityIsElsewhere := ⟨fun x h k => by simp_all⟩
-theorem joinsAsTheRfcs_or_ranTransportIsElsewhere : Apart joinsAsTheRfcs ranTransportIsElsewhere := ⟨fun x h k => by simp_all⟩
-theorem joinsAsTheRfcs_or_restorationIsElsewhere : Apart joinsAsTheRfcs restorationIsElsewhere := ⟨fun x h k => by simp_all⟩
-theorem joinsAsTheRfcs_or_securityIsElsewhere : Apart joinsAsTheRfcs securityIsElsewhere := ⟨fun x h k => by simp_all⟩
 theorem markerWithoutContextIgnored_or_tunnelStatusIgnored : Apart markerWithoutContextIgnored tunnelStatusIgnored := ⟨fun x h k => by simp_all⟩
 theorem markingCanBeConfigured_or_timersCanBeConfigured : Apart markingCanBeConfigured timersCanBeConfigured := ⟨fun x h k => by simp_all⟩
 theorem mayForwardBetween_or_noTunnelBetweenGateways : Apart mayForwardBetween noTunnelBetweenGateways := ⟨fun x h k => by have : ∀ d p, forwardingProcedures .pgw p d = [] ∧ forwardingProcedures .ggsn p d = [] := by { intro d p; cases d <;> cases p <;> decide }; simp at k; rcases k with k | k <;> simp_all⟩

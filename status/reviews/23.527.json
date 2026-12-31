@@ -334,95 +334,102 @@
     "digest": "43fe12ce37fdd99ce319",
     "match": true,
     "observable": true,
-    "why": "UISR is tied to the proactive and payload cases with PPPCP for pending payload; a reactive report carries its report bit."
+    "why": "UISR is set exactly when there is no other report or when payload is pending, pending payload also sets the PFCPSRReq-Flags bit, and otherwise the report type follows the included report, as 29.244 5.22.3 step 7 says."
    },
    "FiveG.Pfcp.newEntityGivesItsFseid": {
     "digest": "e58ae6f841ea9df65d08",
     "match": true,
     "observable": true,
-    "why": "The new entity's CP F-SEID carries its own IPv4 or IPv6 address."
+    "why": "When the request was forwarded, the new entity answers with a CP F-SEID that carries its own IPv4 or IPv6 address."
    },
    "FiveG.Pfcp.newEntityMayGiveItsTunnel": {
     "digest": "995c4862dac4e653bd60",
     "match": true,
     "observable": true,
-    "why": "The new entity may include the N4-u F-TEID in the Session Report Response."
+    "why": "The new entity that answers may include the N4-u F-TEID that the UPF is to use towards it."
    },
    "FiveG.Pfcp.oldFseidComesAlong": {
     "digest": "837e8d48903313e85848",
     "match": true,
     "observable": true,
-    "why": "The UPF sets SEID zero and includes the old CP F-SEID in the report request to the alternative SMF."
+    "why": "When the UPF sends a request towards another entity it sets the SEID to zero and includes the old CP F-SEID assigned by the previous SMF."
    },
    "FiveG.Pfcp.reasonOfTheMoveMayBeGiven": {
     "digest": "67106f25b6f50b3e5823",
     "match": true,
     "observable": true,
-    "why": "The UPF may indicate the reason for the move (SMF Change Reason)."
+    "why": "The UPF may indicate the reason for the move (SMF Change Reason IE) in the request that moves the session."
    },
    "FiveG.Pfcp.redirectionNamesTheNewEntity": {
     "digest": "82fdb02468ea93dfce4c",
     "match": true,
     "observable": true,
-    "why": "A redirection with cause Redirection Requested carries the address of the new entity."
+    "why": "A rejection with Redirection Requested must carry at least one non-empty IP address of the new entity to contact."
    },
    "FiveG.Pfcp.seidZeroTowardsAnotherSmf": {
     "digest": "c8839af282115f348bd3",
     "match": true,
     "observable": true,
-    "why": "Report requests to an alternative SMF carry SEID zero in the header."
+    "why": "A PFCP Session Report Request on N4 carrying the old CP F-SEID is one sent to another entity, and the UPF must then set the SEID field to zero, as the clause and 29.244 5.22.3 say."
    },
    "FiveG.Pfcp.smfTakesTheSessionOver": {
     "digest": "7f661139869b16e1f86a",
     "match": true,
     "observable": true,
-    "why": "On a report request with the old F-SEID the SMF takes over the session unless it redirects to another SMF."
+    "why": "An SMF receiving a request with the old CP F-SEID takes over control of the PFCP session unless it needs another SMF to handle it."
    },
    "FiveG.UserPlane.excludedSessionsDoNotMove": {
     "digest": "feddc844523b35f89126",
     "match": true,
     "observable": true,
-    "why": "Sessions excluded from restoration are deleted, not moved."
+    "why": "Sessions excluded from restoration are not moved but deleted locally."
    },
    "FiveG.UserPlane.moveRequestSaysWhatItIs": {
     "digest": "810b7081f3043741a86e",
     "match": true,
     "observable": true,
-    "why": "UISR for proactive and payload-triggered moves, pending payload indicated, and the UPF shall use the new N4-u F-TEID."
+    "why": "The UPF must set UISR for a proactive move or a move for pending payload, must say that payload is pending, and must use the N4-u F-TEID it receives."
    },
    "FiveG.UserPlane.newSmfGivesItsAddress": {
     "digest": "540b7619b3fca607f47c",
     "match": true,
     "observable": true,
-    "why": "The new SMF answers with the CP F-SEID carrying its own address."
+    "why": "The SMF that takes the session over answers with a CP F-SEID that carries the address of the new PFCP entity."
+   },
+   "FiveG.UserPlane.redirectedReportIsSentAgain": {
+    "digest": "da07a6964219fbae668e",
+    "match": true,
+    "observable": true,
+    "why": "After a rejection with Redirection Requested naming a new entity, the UPF resends the PFCP Session Report Request to that new entity."
    },
    "FiveG.UserPlane.sessionsMoveWithinTheSet": {
     "digest": "be3037e3ff85dc0a949e",
     "match": true,
     "observable": true,
-    "why": "Under MPAS or SSET the UPF shall move sessions of a silent or instructing SMF, other than excluded ones."
+    "why": "With MPAS or SSET used, the UPF must move non-excluded sessions when the SMF entity is silent for the preconfigured time or when told to move them, unless no SMF of the set responds."
    },
    "FiveG.UserPlane.sessionsOfALostSmfAreDeleted": {
     "digest": "928edd24b2e01b3a0720",
     "match": true,
     "observable": true,
-    "why": "The UPF shall delete sessions of a restarted SMF, of a set none of whose SMFs responds, and excluded sessions."
+    "why": "Deleting the sessions when no SMF of the set is responsive, and deleting excluded sessions locally, match the clause; the other lines come from the cited clauses."
    },
    "FiveG.UserPlane.smfSetMayPrepareAndSteer": {
     "digest": "a1d1ea0e1090f3323e4d",
     "match": true,
     "observable": true,
-    "why": "The SMFs of the set may give alternative addresses, group sessions, exclude sessions, ask to move groups, and redirect."
+    "why": "The optional SMF-side steps (alternative SMF addresses, FQ-CSID or Group ID, exclusion from restoration, asking to move groups, redirecting the report) are all given as may, under the right conditions."
    },
    "FiveG.UserPlane.upfMayChooseWhenToMove": {
     "digest": "6b8402753073c9519d3f",
     "match": true,
     "observable": true,
-    "why": "The UPF may send the report proactively, reactively when it has a report, or for pending payload, and may give the reason."
+    "why": "The UPF may report proactively when there is nothing to report, reactively when it has a report or pending payload, and may give the reason in the UISR cases."
    }
   },
   "missing": [
-   "After a redirection with cause Redirection Requested, the UPF resends the PFCP Session Report Request to the new PFCP entity named in the response."
+   "No item objects when the UPF moves a PFCP session to another SMF while the serving SMF entity is still responsive and no SMF of the set told it to move the sessions.",
+   "No item objects when the UPF moves a session to a PFCP entity outside the SMF set (the clause allows only another entity in the same SMF or another SMF of the set)."
   ],
   "out": null,
   "failed": 0
@@ -630,72 +637,76 @@
     "digest": "b92e9005da70671ac05f",
     "match": true,
     "observable": true,
-    "why": "The AMF proceeds for a connected UE, rejects for an idle UE, and sends Modify Request when it gets the transfer IE."
+    "why": "The AMF proceeds for a connected UE, rejects for an idle UE, and sends the modify request when it receives the modify transfer IE."
    },
    "FiveG.UserPlane.amfAnswerFitsTheUeState": {
     "digest": "9e70352dcd5031aaf1c8",
     "match": true,
     "observable": true,
-    "why": "Proceeding is tied to CM-CONNECTED and rejection to CM-IDLE; swapped answers are excluded."
+    "why": "The AMF must not proceed with the release for an idle UE, nor reject it for a connected UE."
    },
    "FiveG.UserPlane.anChoosesTheRepair": {
     "digest": "72e7f8505edf2d1bdc81",
     "match": true,
     "observable": true,
-    "why": "The 5G-AN may allocate a new F-TEID, move the flows, or release the tunnel."
+    "why": "On a modify request carrying the failure indication, the 5G-AN may allocate a new tunnel, move the flows or release the tunnel and flows."
    },
    "FiveG.UserPlane.anLearnsWhichTunnelFailed": {
     "digest": "3ab004fc8f6acc952b37",
     "match": true,
     "observable": true,
-    "why": "The Modify Request Transfer names the failed N3 DL F-TEID with the matching cause (Error Indication or path failure)."
+    "why": "When the SMF sends the modify request for the failed tunnel, it must carry the User Plane Failure Indication with that N3 DL F-TEID and the GTP-U error indication."
    },
    "FiveG.UserPlane.anReportsItsChoice": {
     "digest": "372f91153185ce575d6d",
     "match": true,
     "observable": true,
-    "why": "The 5G-AN indicates its choice in the User Plane Failure Indication Report."
+    "why": "The 5G-AN indicates its choice (new F-TEID, flows moved or tunnel released) in the User Plane Failure Indication Report of its response."
    },
    "FiveG.UserPlane.choiceIsForSplitSessions": {
     "digest": "248c79ef5114e0a20ae6",
     "match": true,
     "observable": true,
-    "why": "The modify alternative is for split sessions and release for an activated connection; other uses are excluded."
+    "why": "The modify alternative is only for split sessions and the release only when the user plane is seen as activated, so each is excluded otherwise."
    },
    "FiveG.UserPlane.errorIndicationsAreReported": {
     "digest": "ceab0a2a494e59199147",
     "match": true,
     "observable": true,
-    "why": "The UPF shall identify the PFCP session and send an Error Indication Report."
+    "why": "On a GTP-U Error Indication, the UPF must identify the PFCP session and send an Error Indication Report to the SMF."
+   },
+   "FiveG.UserPlane.releaseIsAcknowledgedToTheSmf": {
+    "digest": "444a9792cd33cbb6a6f8",
+    "match": true,
+    "observable": true,
+    "why": "If the AMF sent a release command to the 5G-AN, the release is acknowledged to the SMF."
    },
    "FiveG.UserPlane.smfHandlesErrorOfAn": {
     "digest": "b1ed1d501a279c3a0584",
     "match": true,
     "observable": true,
-    "why": "Buffering, release (or modify for split sessions), the failed F-TEID indication and release of flows match steps 4, 5 and 9."
+    "why": "The SMF must ask for buffering, ask the 5G-AN to release (or, for a split session, release or modify) when the user plane is seen active, say which tunnel failed, and release the QoS flows when the 5G-AN released the tunnel."
    },
    "FiveG.UserPlane.splitSessionLeavesAChoice": {
     "digest": "898495b18e48f1ba7816",
     "match": true,
     "observable": true,
-    "why": "For a split session the SMF may buffer only the failed leg and may ask the 5G-AN to modify instead of release."
+    "why": "For a split session, the SMF may buffer only the failed leg and may ask for a modification instead of a release."
    },
    "FiveG.UserPlane.tunnelRepairIsCompleted": {
     "digest": "0952370a88ae6b6f93c7",
     "match": true,
     "observable": true,
-    "why": "Service Request, Modify Indication or Notify, forwarding by the AMF and Modify Confirm follow steps 8 to 10."
+    "why": "Steps 8 to 10: service request after a release, modify indication or notify from the 5G-AN, the AMF forwarding it, and the SMF confirming the modification."
    },
    "FiveG.UserPlane.upfFollowsTheRepair": {
     "digest": "fb87f156f10a6d83efc1",
     "match": true,
     "observable": true,
-    "why": "After the 5G-AN's choice the SMF provides the new DL F-TEID with FORW, or moves the flows to the other FAR."
+    "why": "The SMF gives the UPF the new N3 DL F-TEID with Apply Action FORW, or ties the moved flows to the FAR of the other tunnel."
    }
   },
-  "missing": [
-   "Step 7: when the AMF sent a PDU Session Resource Release Command, the release is acknowledged to the SMF."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1208,64 +1219,67 @@
     "digest": "7a4cfb5945479d6401cf",
     "match": true,
     "observable": true,
-    "why": "Without shared storage or a set, the consumer or SCP may still reselect any exposed instance."
+    "why": "Without shared storage and without a set, the consumer or SCP may still reselect any exposed instance."
    },
    "FiveG.UserPlane.consumerMayTakeAnotherInstance": {
     "digest": "b51cea84b90cc05ee1bc",
     "match": true,
     "observable": true,
-    "why": "The consumer may select another instance under the same conditions."
+    "why": "The consumer may select another instance in the same NF or the same set under the stated conditions."
    },
    "FiveG.UserPlane.itsResourcesMayBeGone": {
     "digest": "493242d5a14c737bf5d6",
     "match": true,
     "observable": true,
-    "why": "Without shared storage or a set, resources of the former instance shall not be assumed valid."
+    "why": "Without shared storage and without a set, the consumer or SCP must not assume that resources of the former instance are still valid."
    },
    "FiveG.UserPlane.newInstanceAnswersAlike": {
     "digest": "d1b87bffb24b4129a85a",
     "match": true,
     "observable": true,
-    "why": "The new service instance shall produce the same result as the former one."
+    "why": "The new service instance must produce the same result as the former one would have."
    },
    "FiveG.UserPlane.requestsReachTheNewInstance": {
     "digest": "2248aaf389b19edb0de1",
-    "match": true,
-    "observable": true,
-    "why": "Requests go to the newly selected instance by replacing the addressing parameters."
-   },
-   "FiveG.UserPlane.sameNfNeedsStorageAndVersion": {
-    "digest": "f7136822bf0f3f56f5c0",
     "match": false,
     "observable": true,
-    "why": "Too strong: without shared storage or a set, the consumer or SCP may still reselect any exposed instance, including one in the same NF."
+    "why": "The demand is on how the consumer or SCP addresses the moved request, but the actors also include the NF service producer, which writes nothing here."
+   },
+   "FiveG.UserPlane.sameNfNeedsTheSameVersion": {
+    "digest": "0cc01b1bfaf268f0ea26",
+    "match": true,
+    "observable": true,
+    "why": "Reselection inside the same NF instance needs the same major service version when no set applies, so it is excluded otherwise."
    },
    "FiveG.UserPlane.scpCanTakeAnotherInstance": {
     "digest": "c67e4088574de38044a7",
     "match": true,
     "observable": true,
-    "why": "The SCP shall be able to select another instance in the same NF with shared storage and same major version, or in the same set."
+    "why": "The SCP shall be able to select another instance in the same NF (shared storage, same major version) or in the same set."
    },
    "FiveG.UserPlane.scpReceivesTheTarget": {
     "digest": "60e2dab0bb3a4082f8f0",
     "match": true,
     "observable": true,
-    "why": "When delegating reselection the consumer shall include at least one target discovery header."
+    "why": "When reselection is delegated to the SCP, the consumer must include at least one of the listed target discovery headers."
    },
    "FiveG.UserPlane.scpReselectsAUnreachableProducer": {
     "digest": "49c74dec34f1e4fda964",
     "match": true,
     "observable": true,
-    "why": "The SCP shall discover and reselect a producer when the target is unreachable, if possible."
+    "why": "The SCP must use the information to discover and reselect a producer when the target is not reachable and reselection is possible."
    },
    "FiveG.UserPlane.scpShouldReceiveTheService": {
     "digest": "569bfd7a1db574256e92",
     "match": true,
     "observable": true,
-    "why": "The consumer should include target NF type, service name and S-NSSAI."
+    "why": "When reselection is delegated to the SCP, the consumer should give the target NF type, service name and S-NSSAI in discovery headers."
    }
   },
-  "missing": [],
+  "missing": [
+   "Once another instance is chosen, the consumer or SCP sends the service request to the new instance by replacing the addressing parameters with those of the new instance (accepted by no item, since item 32 has a wrong actor).",
+   "No item objects when the SCP reselects another producer instance while the target instance named in 3gpp-Sbi-Target-apiRoot or the target URI is reachable."
+  ],
   "out": null,
   "failed": 0
  },
@@ -1274,39 +1288,45 @@
   "reader": "Opus 5.5",
   "date": "2026-12-31",
   "rules": {
+   "FiveG.UserPlane.callbackContextMayBeOfTheSet": {
+    "digest": "acd1924a31e0e575ca43",
+    "match": true,
+    "observable": true,
+    "why": "A consumer in a set may create a callback session context bound to and shared by the set."
+   },
    "FiveG.UserPlane.instancesMayBeSelected": {
     "digest": "86b1d901604721a860f0",
     "match": true,
     "observable": true,
-    "why": "A producer may discover the consumer instances of the set, and instances may be exposed and discovered."
+    "why": "The producer may discover the instances of the consumer's set able to receive notifications and select one; the other lines come from the cited clause."
    },
    "FiveG.UserPlane.knownScpIsNamed": {
     "digest": "4fc11588a7127961b042",
     "match": true,
     "observable": true,
-    "why": "The forwarded request carries the known target SCP address."
+    "why": "The source SCP puts the known target PLMN SCP address in the notification request it forwards."
    },
    "FiveG.UserPlane.scpCanSelectInstances": {
     "digest": "b1844b7c3767a3546ccc",
     "match": true,
     "observable": true,
-    "why": "The SCP shall be able to discover the consumer instances of the set."
+    "why": "The SCP shall be able to discover the instances of the set able to receive notifications and select one."
    },
    "FiveG.UserPlane.targetPlmnShouldReselect": {
     "digest": "00d2f49d6d04818c6a66",
     "match": true,
     "observable": true,
-    "why": "Reselection of a consumer should be done by an SCP of the target PLMN."
+    "why": "In the delegated, inter-PLMN case, reselection of the consumer, when needed, should be done by an SCP of the target PLMN."
    },
    "FiveG.UserPlane.targetScpIsNamed": {
     "digest": "9767f8208e338c076eaa",
     "match": true,
     "observable": true,
-    "why": "The source SCP shall provide a known target-PLMN SCP address in the notification it forwards."
+    "why": "If the target PLMN SCP address is available, the source SCP shall provide it in the forwarded notification request."
    }
   },
   "missing": [
-   "A consumer in an NF (Service) Set may create a session context for callback that is bound to the set and shared by its instances."
+   "No item objects when an SCP of the source PLMN, rather than one of the target PLMN, performs the reselection of the consumer in the delegated inter-PLMN case."
   ],
   "out": null,
   "failed": 0
@@ -1512,137 +1532,144 @@
     "digest": "b269144fa91e07fbe1f6",
     "match": true,
     "observable": true,
-    "why": "The AUSF's ResultConfirmation carries its stored last synchronization timestamp."
+    "why": "The AUSF sends ResultConfirmation with its stored last synchronization timestamp."
    },
    "FiveG.UserPlane.consumersAreRemembered": {
     "digest": "9da2bd17b31945de6744",
     "match": true,
-    "observable": false,
-    "why": "The UDR stores the received identity and the UDM the received callback URI."
+    "observable": true,
+    "why": "The UDR stores the received identity and the UDM stores the dataRestorationCallbackUri locally."
    },
    "FiveG.UserPlane.consumersMayAnnounceThemselves": {
     "digest": "99667c6182679b399b92",
     "match": true,
     "observable": true,
-    "why": "UDR consumers may give their identity, UDM consumers their callback, and the UDR may provide a Reset-ID."
+    "why": "Consumers may give their identity to the UDR or a callback to the UDM, and the UDR may give a Reset-ID."
    },
    "FiveG.UserPlane.consumersRegisterTheirCallback": {
     "digest": "ec1ac941072f5cdd0738",
     "match": true,
     "observable": true,
-    "why": "Consumers define the dataRestorationCallbackUri in their NF profile."
+    "why": "UDR and UDM consumers put the data restoration callbackUri in their NF profile in the NRF."
    },
    "FiveG.UserPlane.consumersResynchronize": {
     "digest": "87930d1b82564d1703ed",
     "match": true,
     "observable": true,
-    "why": "Affected consumers resynchronize with the operation matching their type, as in step 5."
+    "why": "Each kind of consumer re-synchronizes the affected profiles by its own service operation."
    },
    "FiveG.UserPlane.inconsistencyIsNotified": {
     "digest": "8189c5c75c9875e5bc30",
     "match": true,
     "observable": true,
-    "why": "The UDR notifies its consumers, the UDM forwards, and subscriptions are created from the identity or callback given."
+    "why": "The UDR notifies (discovering a suitable consumer if none gave its identity), the UDM forwards, and subscriptions are created for consumers that gave identity or callback."
    },
    "FiveG.UserPlane.nefKeepsTheNewSubscription": {
     "digest": "71743bd6805fe32f8e16",
     "match": true,
-    "observable": false,
-    "why": "The NEF overwrites its stored subscription id with the new one."
+    "observable": true,
+    "why": "The NEF overwrites its stored EE Subscription Id with the new one received in the response."
    },
    "FiveG.UserPlane.newestDataHaveNoTime": {
     "digest": "610eb00ecc2376f7e347",
     "match": true,
     "observable": true,
-    "why": "A consumer sure its data are the newest shall not include lastSynchronizationTime."
+    "why": "A consumer sure that its data are the newest shall not include lastSynchronizationTime."
    },
    "FiveG.UserPlane.noticeGoesToTheCallback": {
     "digest": "2fc70caafd51cc057144",
     "match": true,
     "observable": true,
-    "why": "Notifications go to the consumer's dataRestorationCallbackUri."
+    "why": "The notification is sent to the data restoration callbackUri of the consumer."
    },
    "FiveG.UserPlane.notificationMayDescribeTheLoss": {
     "digest": "20621bafb59482d3057a",
     "match": true,
     "observable": true,
-    "why": "The notification may carry identifiers, times and the time-based indication."
+    "why": "The notification may carry Reset-IDs, the impacted period and, from the cited clauses, a time limit and migration indications."
    },
    "FiveG.UserPlane.olderRegistrationDoesNotWin": {
     "digest": "9e1895537ca2a7b1a9ce",
     "match": true,
     "observable": true,
-    "why": "The profile is overwritten only if the received time is not older than the stored registration time."
+    "why": "The UDM overwrites the profile only if the received lastSynchronizationTime is not older than the stored registration time."
    },
    "FiveG.UserPlane.oneUeShouldBeRestoredAtOnce": {
     "digest": "efb1ecb29c149fc4dc07",
     "match": true,
     "observable": true,
-    "why": "For an individual UE the consumers should invoke the procedure immediately."
+    "why": "For an individual UE, consumers should invoke the procedure immediately."
    },
    "FiveG.UserPlane.otherDataAreNotRestored": {
     "digest": "73a8b670612dfbb88e94",
     "match": true,
     "observable": true,
-    "why": "Restoration is tied to a last synchronization time inside the impacted period."
+    "why": "Only profiles whose last synchronization time falls in the impacted period require re-synchronization, so the others are excluded."
    },
    "FiveG.UserPlane.resetIdIsPassedOn": {
     "digest": "15a697710fc87fee63fc",
     "match": true,
     "observable": true,
-    "why": "The UDM passes the Reset-ID received from the UDR to its consumers."
+    "why": "If received from the UDR, the UDM provides the Reset-ID to its consumers."
    },
    "FiveG.UserPlane.restoredRegistrationIsDatedNow": {
     "digest": "6b2cf1643e51a51205df",
     "match": true,
     "observable": true,
-    "why": "When the request carried a lastSynchronizationTime and the UDM writes the profile, it sets the registration time to now."
+    "why": "When the UDM replaces or creates the profile after a received lastSynchronizationTime, it sets the registration time to the current time."
    },
    "FiveG.UserPlane.resynchronizationIsFlagged": {
     "digest": "e7cae50400be11a5136b",
     "match": true,
     "observable": true,
-    "why": "UDM consumers shall include udrRestartInd in resynchronization requests."
+    "why": "UDM consumers shall include the udrRestartInd flag in re-synchronization requests."
+   },
+   "FiveG.UserPlane.resynchronizationIsSpread": {
+    "digest": "95bd868b1fe3e38f194f",
+    "match": false,
+    "observable": true,
+    "why": "It demands spreading for every re-synchronization, including a restoration requested for an individual UE, which the clause says should be invoked immediately."
    },
    "FiveG.UserPlane.synchronizationIsRecorded": {
     "digest": "4288b7a015f0e21998db",
     "match": true,
-    "observable": false,
-    "why": "The NF records lastSynchronizationTime when it writes and stores a received Reset-ID."
+    "observable": true,
+    "why": "An NF other than UDM sets lastSynchronizationTime when it writes in the UDR and stores a received Reset-ID."
    },
    "FiveG.UserPlane.synchronizationTimeMayBeGiven": {
     "digest": "304f0db75edf1c584413",
     "match": true,
     "observable": true,
-    "why": "Consumers may give the last synchronization time, the NEF the old subscription id, and may use another UDM."
+    "why": "Giving lastSynchronizationTime, comparing it, the NEF giving the old subscription id and using another UDM instance are all optional."
    },
    "FiveG.UserPlane.timeLimitIsKept": {
     "digest": "4bdb0a4640bbd77548c5",
     "match": true,
     "observable": true,
-    "why": "With a time-based indication restoration finishes before that time and avoids high load."
+    "why": "With a time-based indication, restoration is to be done before the indicated time while timing is spread."
    },
    "FiveG.UserPlane.udmMayPassTheNotificationOn": {
     "digest": "eaf16f8981a784878b51",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The UDM may notify consumers via NRF or registered callbacks and may restore in steps per UE."
+    "why": "Forwarding the notification to UDM consumers of its PLMN, found through the NRF, is stated as what the UDM does, not as an option; only the locally stored callbacks and step-by-step restoration are may."
    },
    "FiveG.UserPlane.udmSubscribesAgainAtAmfOrSmf": {
     "digest": "34cf36f4647523ccbb5a",
     "match": true,
     "observable": true,
-    "why": "The UDM's Event Exposure request to the AMF/SMF carries udrRestartInd in both cases."
+    "why": "The UDM sends the EE subscription request to the AMF or SMF with the udrRestartInd flag in both cases the clause gives."
    },
    "FiveG.UserPlane.udmWritesWhatIsRestored": {
     "digest": "1d8cd91ba75926e63fa5",
     "match": true,
     "observable": true,
-    "why": "The UDM writes flagged registrations under the time rule, passes other flagged requests on, and restores AMF/SMF EE data."
+    "why": "Step 7 and step 5: the UDM writes, passes or restores the profiles, and the UDR overwrites or creates them."
    }
   },
   "missing": [
-   "Step 6: UDR and UDM consumers adjust the timing of their resynchronization procedures to avoid congestion, also when no time-based indication is given."
+   "The UDM forwards the notification to the UDM consumers of its PLMN, finding their data restoration callbackUri in their NF profiles through the NRF (only item 52 states it, as may).",
+   "UDR and UDM consumers adjust the timing of their re-synchronization procedures locally so as not to cause congestion, except for a restoration requested for an individual UE (no accepted item states this in general)."
   ],
   "out": null,
   "failed": 0
@@ -2752,29 +2779,35 @@
     "digest": "29b78cb7a7abbad0edc6",
     "match": true,
     "observable": true,
-    "why": "The AMF may drop the subscription and stop TSS reporting when the TSCTSF failed with no alternative, or stops answering."
+    "why": "The AMF may delete the subscription and stop TSS reporting when the TSCTSF failed with no alternative, or when it gives no responses."
    },
    "FiveG.UserPlane.otherTsctsfKeepsTheReporting": {
     "digest": "3acc5e3f3349fa605026",
     "match": true,
     "observable": true,
-    "why": "Dropping the subscription is tied to no alternative TSCTSF being available."
+    "why": "Deleting and stopping are tied to no alternative TSCTSF being reselectable, so they are excluded when one is available."
    },
    "FiveG.UserPlane.timingPartnersMayBeWatched": {
     "digest": "393ad77c01e4b0ed0968",
     "match": true,
     "observable": true,
-    "why": "The procedure is optional; the AMF may detect the TSCTSF failure."
+    "why": "The AMF may detect the failure by clauses 6.2 and 6.3 and the procedure is optional to support."
+   },
+   "FiveG.UserPlane.tssStopGoesWhereReportsComeFrom": {
+    "digest": "c8f27ab78d7f8afd99b4",
+    "match": true,
+    "observable": true,
+    "why": "The stop request goes only to NG-RANs from which the AMF receives a TSS report meant for the failed TSCTSF."
    },
    "FiveG.UserPlane.tssStopNamesTheTsctsf": {
     "digest": "fa2bafef5f510bd0508d",
     "match": true,
     "observable": true,
-    "why": "The stop request carries the Routing Id of the failed TSCTSF."
+    "why": "The TSS stop request has the Routing ID set to the failed TSCTSF NF ID."
    }
   },
   "missing": [
-   "The Timing Synchronization Status Request to stop reporting goes only towards NG-RANs from which the AMF receives a TSS Report intended for the failed TSCTSF."
+   "The AMF may also delete the subscription and stop TSS reporting when the TSCTSF answers the NonUeN2Info Notify with RESOURCE_CONTEXT_NOT_FOUND or SUBSCRIPTION_NOT_FOUND; no item allows this trigger."
   ],
   "out": null,
   "failed": 0
