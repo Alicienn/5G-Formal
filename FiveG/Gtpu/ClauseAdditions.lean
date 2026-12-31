@@ -52,25 +52,26 @@ def observeTunnelNotes {α : Type} (f : TunnelNote → List α) (es : List Event
 
 /-! ## The rules -/
 
-/-- An IP routing function that a core network tunnel endpoint could perform on an inner IP packet. The fields are those of `TunnelNote.meetsAnInnerPacket`.
+/-- An IP routing function that a tunnel endpoint could perform on an inner IP packet. `core`: the endpoint is one of the core network; the act `TunnelNote.meetsAnInnerPacket`, which has the two other fields, is said by such endpoints only.
 From: 29.281 4.2.3 -/
 structure InnerRouting where
+  core : Bool
   stated : Bool
   performed : Bool
 deriving DecidableEq
-/-- A core network tunnel endpoint does not need to perform any IP routing function on the inner IP packet, other than those that the text itself states. -/
+/-- A core network tunnel endpoint does not need to perform any IP routing function on the inner IP packet, other than those that the text itself states. The endpoints of a RAN do not have this permission from here: this part of the clause is for the core network only. -/
 abbrev mayLeaveOutRouting : Rule InnerRouting where
   sources := [⟨"29.281", "4.2.3"⟩]
   strength := .may
   actors := ["GTP-U entity"]
-  applies x := x.stated = false
+  applies x := x.core = true ∧ x.stated = false
   demands x := x.performed = false
-  respected := ⟨false, false⟩
-  broken := ⟨false, true⟩
+  respected := ⟨true, false, false⟩
+  broken := ⟨true, false, true⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def mayLeaveOutRouting.watch : Watch mayLeaveOutRouting where read := observeTunnelNotes fun
-  | .meetsAnInnerPacket s p => [(⟨s, p⟩ : InnerRouting)]
+  | .meetsAnInnerPacket s p => [(⟨true, s, p⟩ : InnerRouting)]
   | _ => []
 
 /-- What a node sends in a UDP datagram to carry user plane data over NG-U towards the 5GC.
@@ -149,6 +150,44 @@ def paddingShouldComeLast.watch : Watch paddingShouldComeLast where read := obse
   | .endsItsFrame l => [(⟨l⟩ : FrameTail)]
   | _ => []
 
+/-! ## C-TEIDs of a session -/
+
+/-- What a node says that it did, for the rule below. A vocabulary apart from `TunnelNote`, so that the rules on that one keep their meaning.
+From: 29.281 4.2.6.2 -/
+inductive TunnelDetail where
+  /-- The source tunnel endpoint has allocated what one MBMS bearer service or one MBS session needs for its IP multicast transport. `cteids`: the C-TEIDs that it allocated for it. -/
+  | hasCteidsForASession (cteids : List Nat)
+deriving DecidableEq
+instance : Said TunnelDetail where
+  words
+    | .hasCteidsForASession .. => "User plane protocol detail: has the C-TEIDs of a session"
+  data
+    | .hasCteidsForASession a0 => join [pack a0]
+  ofWords w o := let l := partsOf o; match w with
+    | "User plane protocol detail: has the C-TEIDs of a session" => some (.hasCteidsForASession (part l 0))
+    | _ => none
+/-- The C-TEIDs that the source tunnel endpoint allocated for one MBMS bearer service or one MBS session.
+From: 29.281 4.2.6.2 -/
+structure CteidsOfASession where
+  cteids : List Nat
+deriving DecidableEq
+/-- An MBMS bearer service or MBS session has one C-TEID, neither none nor several. That this C-TEID is not for another session too is in `oneCteidPerSession`. -/
+abbrev sessionHasOneCteid : Rule CteidsOfASession where
+  sources := [⟨"29.281", "4.2.6.2"⟩]
+  strength := .must
+  actors := ["GTP-U entity"]
+  applies _ := True
+  demands x := x.cteids.length = 1
+  respected := ⟨[7]⟩
+  broken := ⟨[7, 8]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def sessionHasOneCteid.watch : Watch sessionHasOneCteid where read := fun es => es.flatMap fun
+  | .inside n _ _ what data => match (Said.ofWords what data : Option TunnelDetail) with
+    | some (.hasCteidsForASession l) => [(n, (⟨l⟩ : CteidsOfASession))]
+    | none => []
+  | .packet _ => []
+
 /-! ## The subject -/
 
 def tunnelNote (node : String) (a : TunnelNote) (n : Nat) : Event := say n n node a
@@ -157,11 +196,11 @@ def tunnelNote (node : String) (a : TunnelNote) (n : Nat) : Event := say n n nod
 def tunnelAdditionCourse : List Event := [
   tunnelNote "upf" (.meetsAnInnerPacket false false) 1, tunnelNote "gnb" (.carriesOverNgU [0x30, 255, 0, 2, 0, 0, 0, 5, 69, 0]) 2,
   tunnelNote "upf" (.hasPacketsOfASession false true) 3, tunnelNote "gnb" (.hasPacketsOfASession true true) 4,
-  tunnelNote "upf" (.endsItsFrame [.futureExtension, .futureExtension, .padding]) 5]
+  tunnelNote "upf" (.endsItsFrame [.futureExtension, .futureExtension, .padding]) 5, say 6 6 "mb-upf" (TunnelDetail.hasCteidsForASession [7])]
 
 def tunnelAdditionSubject : Subject where
   title := "GTP-U and the PDU Session user plane protocol: what single clauses ask besides"
-  members := [⟨mayLeaveOutRouting.watch⟩, ⟨ngUserPlaneIsGtpU.watch⟩, ⟨downlinkTransferMayBeInvoked.watch⟩, ⟨uplinkTransferMayBeInvoked.watch⟩, ⟨paddingShouldComeLast.watch⟩]
+  members := [⟨mayLeaveOutRouting.watch⟩, ⟨ngUserPlaneIsGtpU.watch⟩, ⟨downlinkTransferMayBeInvoked.watch⟩, ⟨uplinkTransferMayBeInvoked.watch⟩, ⟨paddingShouldComeLast.watch⟩, ⟨sessionHasOneCteid.watch⟩]
   scenario := tunnelAdditionCourse
   together := Or.inr (by decide +kernel)
 

@@ -1,4 +1,5 @@
 import FiveG.Pfcp.Delivery
+import FiveG.Pfcp.Transport
 import FiveG.Pfcp.ForwardingRules
 import FiveG.Pfcp.ElementLayouts
 import FiveG.Pfcp.SessionScenarios
@@ -151,15 +152,15 @@ abbrev mbsDataGoesAsAsked : Rule PacketTreated where
   broken_ok := by decide +kernel
 def mbsDataGoesAsAsked.watch : Watch mbsDataGoesAsAsked where read := observe packetsTreated
 
-/-- When the Apply Action asks to notify the CP function (NOCP), the UP function tells it of the arrival of a downlink packet: here, of the first one of all for the FAR, while no DL Buffering Duration runs. Which later packets are told too is in `firstPacketIsNotified`. -/
+/-- When the Apply Action asks to notify the CP function (NOCP), the UP function tells it of the arrival of a downlink packet: in EPC the first one for the FAR, in 5GC the first one for each QoS flow of the FAR. The time while a DL Buffering Duration runs is left to `firstPacketIsNotified`, and so are the packets of which nothing is told. -/
 abbrev arrivalIsNotifiedWhenAsked : Rule DownlinkArrival where
   sources := [⟨"29.244", "5.2.1"⟩]
   strength := .must
   actors := ["UP function"]
-  applies x := x.flag = .nocp ∧ x.durationRuns = false ∧ x.firstOfFar = true ∧ x.firstOfFlow = true
+  applies x := x.flag = .nocp ∧ x.durationRuns = false ∧ (if x.epc then x.firstOfFar else x.firstOfFlow) = true
   demands x := x.notified = true
-  respected := { flag := .nocp, firstOfFar := true, firstOfFlow := true, firstOfService := true, notified := true }
-  broken := { flag := .nocp, firstOfFar := true, firstOfFlow := true, firstOfService := true, notified := false }
+  respected := { flag := .nocp, firstOfFar := false, firstOfFlow := true, firstOfService := true, notified := true }
+  broken := { flag := .nocp, firstOfFar := false, firstOfFlow := true, firstOfService := true, notified := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def arrivalIsNotifiedWhenAsked.watch : Watch arrivalIsNotifiedWhenAsked where read := observe downlinkArrivals
@@ -367,15 +368,15 @@ structure LongBuffering where
   dropAsked : Bool
   applied : Octets := []
 deriving DecidableEq
-/-- While the UP function buffers downlink packets for an extended time, the CP function may ask it to drop them. -/
+/-- While the UP function buffers downlink packets for an extended time and the CP function itself handles their expiration time, the CP function may ask for these packets to be dropped, with DROBU. When this time expires it has to: see `expiredBufferIsDropped`. -/
 abbrev longBufferingMayBeDropped : Rule LongBuffering where
   sources := [⟨"29.244", "7.5.4.1"⟩]
   strength := .may
   actors := ["CP function"]
-  applies _ := True
+  applies x := x.byCp = true
   demands x := x.dropAsked = true
-  respected := ⟨false, false, true, [12, 0]⟩
-  broken := ⟨false, false, false, [12, 0]⟩
+  respected := ⟨true, false, true, [12, 0]⟩
+  broken := ⟨true, false, false, [12, 0]⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def longBufferingMayBeDropped.watch : Watch longBufferingMayBeDropped where read := observeClause fun
@@ -573,9 +574,96 @@ def deepInspectionNeedsTheCapability.watch : Watch deepInspectionNeedsTheCapabil
   | .needsDeepInspection a => [(⟨a⟩ : InspectionNeeded)]
   | _ => []
 
+/-- In an Apply Action, DUPL is set together with DROP, FORW, BUFF or NOCP, and not with IPMA, IPMD, FSSM or MBSU. The clause only says with which flags it may be set; but as it allows only one of the actions at a time, no combination with these four others is left. -/
+abbrev duplicationHasItsAction : Rule ActionFlags where
+  sources := [⟨"29.244", "8.2.26"⟩]
+  strength := .must
+  actors := ["CP function", "sender"]
+  applies x := bitOf x.content 1 5 = true
+  demands x := (bitOf x.content 1 1 = true ∨ bitOf x.content 1 2 = true ∨ bitOf x.content 1 3 = true ∨ bitOf x.content 1 4 = true) ∧ bitOf x.content 1 6 = false ∧ bitOf x.content 1 7 = false ∧ bitOf x.content 2 4 = false ∧ bitOf x.content 2 5 = false
+  respected := ⟨[18, 0]⟩
+  broken := ⟨[48, 0]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def duplicationHasItsAction.watch : Watch duplicationHasItsAction where read := observe actionFlags
+
+/-! ## What a node says besides -/
+
+/-- What a node says that it did, for the rules below. A vocabulary apart from `ClauseNote`, so that the rules on that one keep their meaning.
+Differs: FiveG.Pfcp.ClauseNote, which has other acts
+From: 29.244 6.4, 29.244 7.5.2.2 -/
+inductive ClauseDetail where
+  /-- The node retransmits a PFCP message. `source`, `target`: the IP address and UDP port from which and to which it sent the message first; `sourceAgain`, `targetAgain`: those of the retransmission. -/
+  | sendsARequestAgain (source : Endpoint) (target : Endpoint) (sourceAgain : Endpoint) (targetAgain : Endpoint)
+  /-- The UP function receives a request that replaces a predefined FAR, activated by the name of a predefined rule, with another predefined FAR, by the FAR ID of this one. `supported`: the UP function can overwrite the first in this way; `accepted`: it accepts the request. -/
+  | isToldToReplaceAFar (supported : Bool) (accepted : Bool)
+deriving DecidableEq
+instance : Said ClauseDetail where
+  words
+    | .sendsARequestAgain .. => "PFCP single clause detail: sends a message again"
+    | .isToldToReplaceAFar .. => "PFCP single clause detail: is told to replace a predefined FAR"
+  data
+    | .sendsARequestAgain a0 a1 a2 a3 => join [pack a0, pack a1, pack a2, pack a3]
+    | .isToldToReplaceAFar a0 a1 => join [pack a0, pack a1]
+  ofWords w o := let l := partsOf o; match w with
+    | "PFCP single clause detail: sends a message again" => some (.sendsARequestAgain (part l 0) (part l 1) (part l 2) (part l 3))
+    | "PFCP single clause detail: is told to replace a predefined FAR" => some (.isToldToReplaceAFar (part l 0) (part l 1))
+    | _ => none
+/-- What `f` finds in each of these acts, with the number of the event. -/
+def observeClauseDetails {α : Type} (f : ClauseDetail → List α) (es : List Event) : List (Nat × α) := es.flatMap fun
+  | .inside n _ _ what data => match (_root_.FiveG.Gtpu.Said.ofWords what data : Option ClauseDetail) with
+    | some a => (f a).map (n, ·)
+    | none => []
+  | .packet _ => []
+
+/-- The addresses and ports of a PFCP message and of its retransmission. The fields are those of `ClauseDetail.sendsARequestAgain`.
+From: 29.244 6.4 -/
+structure MessageRepeated where
+  source : Endpoint
+  target : Endpoint
+  sourceAgain : Endpoint
+  targetAgain : Endpoint
+deriving DecidableEq
+/-- A retransmitted PFCP message has the source and destination IP addresses and UDP ports of the one sent first. That its content is the same is in `retransmissionIsTheSame`. -/
+abbrev retransmissionKeepsItsAddresses : Rule MessageRepeated where
+  sources := [⟨"29.244", "6.4"⟩]
+  strength := .must
+  actors := ["CP function", "UP function"]
+  applies _ := True
+  demands x := x.sourceAgain = x.source ∧ x.targetAgain = x.target
+  respected := ⟨⟨[10, 0, 0, 1], 8805⟩, ⟨[10, 0, 0, 2], 8805⟩, ⟨[10, 0, 0, 1], 8805⟩, ⟨[10, 0, 0, 2], 8805⟩⟩
+  broken := ⟨⟨[10, 0, 0, 1], 8805⟩, ⟨[10, 0, 0, 2], 8805⟩, ⟨[10, 0, 0, 1], 8806⟩, ⟨[10, 0, 0, 2], 8805⟩⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def retransmissionKeepsItsAddresses.watch : Watch retransmissionKeepsItsAddresses where read := observeClauseDetails fun
+  | .sendsARequestAgain a b c d => [(⟨a, b, c, d⟩ : MessageRepeated)]
+  | _ => []
+
+/-- A request to replace an activated predefined FAR with another predefined one. The fields are those of `ClauseDetail.isToldToReplaceAFar`.
+From: 29.244 7.5.2.2 -/
+structure FarReplaced where
+  supported : Bool
+  accepted : Bool
+deriving DecidableEq
+/-- A UP function that cannot overwrite a predefined FAR, activated by the name of a predefined rule, with another predefined FAR rejects a request that asks for it. -/
+abbrev replacementUnsupportedIsRejected : Rule FarReplaced where
+  sources := [⟨"29.244", "7.5.2.2"⟩]
+  strength := .must
+  actors := ["UP function"]
+  applies x := x.supported = false
+  demands x := x.accepted = false
+  respected := ⟨false, false⟩
+  broken := ⟨false, true⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def replacementUnsupportedIsRejected.watch : Watch replacementUnsupportedIsRejected where read := observeClauseDetails fun
+  | .isToldToReplaceAFar s a => [(⟨s, a⟩ : FarReplaced)]
+  | _ => []
+
 /-! ## The subjects -/
 
 def clauseSays (node : String) (a : ClauseNote) (n : Nat) : Event := FiveG.Gtpu.say n (n * 1000) node a
+def clauseDetails (node : String) (a : ClauseDetail) (n : Nat) : Event := FiveG.Gtpu.say n (n * 1000) node a
 
 /-- Each rule of the general description and the procedures meets each of its cases once. -/
 def singleClauseCourse1 : List Event := course (pair "smf" "upf" .n4 1 ++ [
@@ -598,23 +686,27 @@ def singleClauseSubject1 : Subject where
 
 /-- A session whose PDR uses a Traffic Endpoint, with an SRR that measures a traffic parameter; two queries of usage; a modification that gives a new CP F-SEID, and a report to it; then a report to which another SMF answers, and the next one, which goes to that SMF. -/
 def singleClauseCourse2 : List Event := course (pair "smf" "upf" .n4 1 ++ [
-  establish 1 7 [group 127 [ie 131 [1], fromAddress 1, ie 160 [11]], group 1 [pdrId 1, ie 29 [0, 0, 0, 9], group 2 [fromSide 1, ie 131 [1]], farId 1], far 1 4, group 3 [farId 2, ie 44 [4, 4]], group 3 [farId 3, ie 44 [2, 1]],
+  establish 1 7 [group 127 [ie 131 [1], fromAddress 1, ie 160 [11]], group 1 [pdrId 1, ie 29 [0, 0, 0, 9], group 2 [fromSide 1, ie 131 [1]], farId 1], far 1 4, group 3 [farId 2, ie 44 [4, 4]], group 3 [farId 3, ie 44 [2, 1]], group 3 [farId 4, ie 44 [18, 0]],
     group 212 [ie 215 [1], group 323 [ie 124 [5], ie 328 [4], ie 64 (octets 4 9)]]], established 1 7 9,
   modify 2 9 [ie 49 [4]], modified 2 7, modify 3 9 [group 77 [urrId 1]], modified 3 7,
   modify 4 9 [seidIs 17 1], modified 4 17, report 1 17 [ie 39 [1], group 83 [pdrId 1]], reported 1 9,
   report 2 17 [ie 39 [1], group 83 [pdrId 1]], goes "smf-2" "upf" (sessionMessage .sessionReportResponse 9 2 [causeIs 1, seidIs 27 3]), reported 2 9,
   clauseSays "smf" (.namesItsPools [4, 6]), clauseSays "sgw-c" (.changesAnEndpointFteid true), clauseSays "smf" (.leavesAnAccess true (some [])), clauseSays "smf" (.needsDeepInspection [4]),
-  clauseSays "smf" (.buffersForLong false false true [12, 0]), clauseSays "smf" (.buffersForLong true true true [12, 0]), clauseSays "smf" (.stopsBothTraces (ie 152 []))])
+  clauseSays "smf" (.buffersForLong true false true [12, 0]), clauseSays "smf" (.buffersForLong true true true [12, 0]), clauseSays "smf" (.stopsBothTraces (ie 152 [])),
+  clauseDetails "smf" (.sendsARequestAgain ⟨[10, 0, 0, 1], 8805⟩ ⟨[10, 0, 0, 2], 8805⟩ ⟨[10, 0, 0, 1], 8805⟩ ⟨[10, 0, 0, 2], 8805⟩), clauseDetails "upf" (.isToldToReplaceAFar false false)])
 
 def singleClauseSubject2 : Subject where
   title := "PFCP: what notes and single clauses on the elements ask besides"
   members := [⟨ipv4PoolComesFirst.watch⟩, ⟨interfaceTypeIsGivenOnce.watch⟩, ⟨trafficMeasurementHasAPeriodOrAThreshold.watch⟩, ⟨longBufferingMayBeDropped.watch⟩, ⟨expiredBufferIsDropped.watch⟩, ⟨allUrrsOrSomeAreQueried.watch⟩,
-    ⟨bothTracesStopWithOneElement.watch⟩, ⟨newCpFseidIsUsed.watch⟩, ⟨endpointFteidNeedsTheIndication.watch⟩, ⟨accessForwardingIsTakenAway.watch⟩, ⟨redundancyAndDiscardFlagsHaveTheirAction.watch⟩, ⟨deepInspectionNeedsTheCapability.watch⟩]
+    ⟨bothTracesStopWithOneElement.watch⟩, ⟨newCpFseidIsUsed.watch⟩, ⟨endpointFteidNeedsTheIndication.watch⟩, ⟨accessForwardingIsTakenAway.watch⟩, ⟨redundancyAndDiscardFlagsHaveTheirAction.watch⟩, ⟨deepInspectionNeedsTheCapability.watch⟩,
+    ⟨duplicationHasItsAction.watch⟩, ⟨retransmissionKeepsItsAddresses.watch⟩, ⟨replacementUnsupportedIsRejected.watch⟩]
   scenario := singleClauseCourse2
   together := Or.inr (by decide +kernel)
 
 /-! ## Pairs -/
 
+/-- Packets to be forwarded and duplicated, of which the redundant copies are to be eliminated. -/
+def duplication_redundancy : Agree duplicationHasItsAction redundancyAndDiscardFlagsHaveTheirAction := ⟨⟨[18, 1]⟩, by decide +kernel⟩
 /-- No Apply Action that 8.2.26 allows asks for joins and for MBS data at once; if one did, the UP function could still do both. -/
 def joins_mbs : Agree joinsAreTreatedAsAsked mbsDataGoesAsAsked := ⟨{ asked := [32, 24], treatments := [.acceptsJoin, .multicasts, .replicates] }, by decide +kernel⟩
 

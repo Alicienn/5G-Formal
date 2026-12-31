@@ -26,8 +26,7 @@ def profileRestorationCourse1 : List Event := [
   restoringSays 19 "amf" .givesProfileCallbackUri [.registeringInUdm, .callbackGiven] true,
   restoringSays 20 "amf" .givesCallbackPerUe [.registeringInUdm, .callbackGiven] false,
   restoringSays 21 "udm" .notifiesConsumersOfPlmn [.restorationNotified] true,
-  restoringSays 22 "udm" .notifiesRegisteredCallbacks [.restorationNotified, .callbackRegistered] true,
-  restoringSays 23 "udm" .restoresInSteps [.restorationNotified, .amfAndExposureDataAffected] true
+  restoringSays 22 "udm" .notifiesRegisteredCallbacks [.restorationNotified, .callbackRegistered] true
 ]
 
 def profileRestorationSubject1 : Subject where

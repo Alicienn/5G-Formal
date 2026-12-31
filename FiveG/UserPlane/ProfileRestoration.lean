@@ -169,10 +169,10 @@ abbrev oneCallbackForTheInstance : Rule (Conduct RestoringDeed RestoringCase [.g
 def oneCallbackForTheInstance.watch : Watch oneCallbackForTheInstance where read := restoringConducts [.givesCallbackPerUe]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
-def udmMayPassTheNotificationOn.table : List (Line RestoringDeed RestoringCase) := [(.notifiesConsumersOfPlmn, [.restorationNotified], []), (.notifiesRegisteredCallbacks, [.restorationNotified, .callbackRegistered], []), (.restoresInSteps, [.restorationNotified, .amfAndExposureDataAffected], [])]
-/-- The UDM may notify the UDM consumers of its PLMN at the callback URI of their NF profile, and others at the one that they gave when they registered. It may restore the AMF data of a UE before its Event Exposure data. -/
-abbrev udmMayPassTheNotificationOn : Rule (Conduct RestoringDeed RestoringCase [.notifiesConsumersOfPlmn, .notifiesRegisteredCallbacks, .restoresInSteps]) where
-  sources := [⟨"23.527", "6.7.1"⟩, ⟨"23.527", "6.7.2"⟩]
+def udmMayPassTheNotificationOn.table : List (Line RestoringDeed RestoringCase) := [(.notifiesConsumersOfPlmn, [.restorationNotified], []), (.notifiesRegisteredCallbacks, [.restorationNotified, .callbackRegistered], [])]
+/-- The UDM may notify the UDM consumers of its PLMN at the callback URI of their NF profile, and others at the one that they gave when they registered. What the procedure of 6.7.2 says of this is in `udmNotifiesConsumersOfItsPlmn` and `udmMayUseOwnCallbacksAndSteps`. -/
+abbrev udmMayPassTheNotificationOn : Rule (Conduct RestoringDeed RestoringCase [.notifiesConsumersOfPlmn, .notifiesRegisteredCallbacks]) where
+  sources := [⟨"23.527", "6.7.1"⟩]
   strength := .may
   actors := ["UDM"]
   applies x := x.called udmMayPassTheNotificationOn.table = true
@@ -181,7 +181,7 @@ abbrev udmMayPassTheNotificationOn : Rule (Conduct RestoringDeed RestoringCase [
   broken := ⟨.notifiesConsumersOfPlmn, [.restorationNotified], false⟩
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def udmMayPassTheNotificationOn.watch : Watch udmMayPassTheNotificationOn where read := restoringConducts [.notifiesConsumersOfPlmn, .notifiesRegisteredCallbacks, .restoresInSteps]
+def udmMayPassTheNotificationOn.watch : Watch udmMayPassTheNotificationOn where read := restoringConducts [.notifiesConsumersOfPlmn, .notifiesRegisteredCallbacks]
 
 /-- The deeds of the rule below, each with the circumstances that must hold and those that must be missing. -/
 def consumersMayRestore.table : List (Line RestoringDeed RestoringCase) := [(.restoresTemporaryData, [.restorationNotified, .synchronizedInTheWindow], [])]

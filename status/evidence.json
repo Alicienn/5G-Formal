@@ -3513,7 +3513,7 @@
    "GTP-U entity"
   ],
   "on": "FiveG.Gtpu.InnerRouting",
-  "digest": "f0c4b9b63bf8ddef74a5",
+  "digest": "9c76c2b3c82d70374b20",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -5245,6 +5245,24 @@
   ],
   "on": "FiveG.Gtpu.HeadersSent",
   "digest": "f7d744903d0b91bd3122",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Gtpu.sessionHasOneCteid": {
+  "sources": [
+   [
+    "29.281",
+    "4.2.6.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "GTP-U entity"
+  ],
+  "on": "FiveG.Gtpu.CteidsOfASession",
+  "digest": "e23eeb45eb0e5fc32b0a",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -146394,7 +146412,7 @@
    "UP function"
   ],
   "on": "FiveG.Pfcp.DownlinkArrival",
-  "digest": "8230c529280a497ac5e3",
+  "digest": "ee6afcd6302f67b409ec",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -149403,6 +149421,25 @@
   ],
   "on": "FiveG.Pfcp.Answered (OfNat.ofNat.{0} Nat 220 (instOfNatNat 220))",
   "digest": "83d01499b8f2e1b567be",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Pfcp.duplicationHasItsAction": {
+  "sources": [
+   [
+    "29.244",
+    "8.2.26"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "CP function",
+   "sender"
+  ],
+  "on": "FiveG.Pfcp.ActionFlags",
+  "digest": "3e5b56c1cb0d72bdde51",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -156842,7 +156879,7 @@
    "CP function"
   ],
   "on": "FiveG.Pfcp.LongBuffering",
-  "digest": "c8419d4e3726f4707a33",
+  "digest": "2c8c676ff1d649ec79a0",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -162926,10 +162963,6 @@
    [
     "29.244",
     "5.4.15.3"
-   ],
-   [
-    "29.244",
-    "5.2.1"
    ]
   ],
   "strength": "must",
@@ -162938,7 +162971,7 @@
    "SMF"
   ],
   "on": "FiveG.Pfcp.GoalSeen (List.cons.{0} FiveG.Pfcp.RuleGoal FiveG.Pfcp.RuleGoal.packetRate (List.cons.{0} FiveG.Pfcp.RuleGoal FiveG.Pfcp.RuleGoal.servingPlmnRate (List.cons.{0} FiveG.Pfcp.RuleGoal FiveG.Pfcp.RuleGoal.smallDataRate (List.cons.{0} FiveG.Pfcp.RuleGoal FiveG.Pfcp.RuleGoal.apnRate (List.nil.{0} FiveG.Pfcp.RuleGoal)))))",
-  "digest": "0b85943754031e58f383",
+  "digest": "d4b8b27cd94e46237f06",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -166265,6 +166298,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.Pfcp.replacementUnsupportedIsRejected": {
+  "sources": [
+   [
+    "29.244",
+    "7.5.2.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UP function"
+  ],
+  "on": "FiveG.Pfcp.FarReplaced",
+  "digest": "8deb131383d4b6c9d390",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.Pfcp.replicationTreeFollowsTheUe": {
   "sources": [
    [
@@ -167335,6 +167386,25 @@
   ],
   "on": "FiveG.Pfcp.RequestNumbered",
   "digest": "d33c0cda337097ecd0e1",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.Pfcp.retransmissionKeepsItsAddresses": {
+  "sources": [
+   [
+    "29.244",
+    "6.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "CP function",
+   "UP function"
+  ],
+  "on": "FiveG.Pfcp.MessageRepeated",
+  "digest": "193d84a3026c23d93811",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -195616,6 +195686,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.UserPlane.actionMayAskForANotice": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.ActionNotice",
+  "digest": "ee79a968d7b639ef77e2",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.UserPlane.addressIsReleasedWithTheSession": {
   "sources": [
    [
@@ -196697,6 +196785,25 @@
   ],
   "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.putsStampInCallbackBinding (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.updatesConsumerOfResource (List.nil.{0} FiveG.UserPlane.RestoringDeed)))",
   "digest": "97f8713a602f48836c83",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.callbacksReachTheNewConsumer": {
+  "sources": [
+   [
+    "23.527",
+    "6.6.3"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "NF service producer",
+   "SCP"
+  ],
+  "on": "FiveG.UserPlane.Writing FiveG.UserPlane.RestoringMessage FiveG.UserPlane.RestoringItem FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringMessage FiveG.UserPlane.RestoringMessage.movedRequest (List.nil.{0} FiveG.UserPlane.RestoringMessage))",
+  "digest": "288eb313284dd7f2eeff",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -198601,6 +198708,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.UserPlane.headerReportsMayBeLimited": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.HeaderReportLimit",
+  "digest": "e24ed595cba8a317242e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.UserPlane.headersAndMarkingsAreKept": {
   "sources": [
    [
@@ -199705,6 +199830,24 @@
   ],
   "on": "FiveG.UserPlane.Writing FiveG.UserPlane.PlaneMessage FiveG.UserPlane.PlaneItem FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneMessage FiveG.UserPlane.PlaneMessage.markingBasis (List.nil.{0} FiveG.UserPlane.PlaneMessage))",
   "digest": "19dfd8bb17ccca1ea4bb",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.markingListIsForDownlink": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.5.6"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.MarkingList",
+  "digest": "382b757423b824b633d2",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -201492,6 +201635,25 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.UserPlane.pauseNeedsItsTrigger": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.4"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF",
+   "V-SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.pausesCharging (List.nil.{0} FiveG.UserPlane.N4Deed))",
+  "digest": "27f4612d9c0f3343c371",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.UserPlane.pauseOptions": {
   "sources": [
    [
@@ -201693,6 +201855,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.UserPlane.pfdUpdateNeedsAnActiveRule": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.passesPfdUpdate (List.nil.{0} FiveG.UserPlane.N4Deed))",
+  "digest": "9cf54380aac29c480cbd",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.UserPlane.pfdsAreCachedAndRetrieved": {
   "sources": [
    [
@@ -201745,6 +201925,24 @@
   ],
   "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.givesPfdsForNewRule (List.nil.{0} FiveG.UserPlane.N4Deed))",
   "digest": "97179d8b69e65dd6e890",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.pfdsStayUntilTheirTimerExpires": {
+  "sources": [
+   [
+    "23.502",
+    "4.4.3.5"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Case (List.cons.{0} FiveG.UserPlane.N4Deed FiveG.UserPlane.N4Deed.removesPfds (List.nil.{0} FiveG.UserPlane.N4Deed))",
+  "digest": "3050c67b69da60902437",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -201824,6 +202022,24 @@
   ],
   "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneCase (List.cons.{0} FiveG.UserPlane.PlaneDeed FiveG.UserPlane.PlaneDeed.allocatesFromForeignPool (List.nil.{0} FiveG.UserPlane.PlaneDeed))",
   "digest": "44f7d417cb4ba9ea8f5c",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.poolIsThatOfTheAnchor": {
+  "sources": [
+   [
+    "23.501",
+    "5.8.2.2.1"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "SMF"
+  ],
+  "on": "FiveG.UserPlane.PoolUsed",
+  "digest": "8c10fe959fc481658781",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -202714,20 +202930,15 @@
    [
     "23.527",
     "6.5.3"
-   ],
-   [
-    "23.527",
-    "6.6.3"
    ]
   ],
   "strength": "must",
   "actors": [
    "NF service consumer",
-   "NF service producer",
    "SCP"
   ],
   "on": "FiveG.UserPlane.Writing FiveG.UserPlane.RestoringMessage FiveG.UserPlane.RestoringItem FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringMessage FiveG.UserPlane.RestoringMessage.movedRequest (List.nil.{0} FiveG.UserPlane.RestoringMessage))",
-  "digest": "2248aaf389b19edb0de1",
+  "digest": "61cf6d170b1a9cb7dd27",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -203153,7 +203364,7 @@
    "AUSF"
   ],
   "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.spreadsTheRestoration (List.nil.{0} FiveG.UserPlane.RestoringDeed))",
-  "digest": "95bd868b1fe3e38f194f",
+  "digest": "6649d14d04cea35f69ed",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -203543,6 +203754,24 @@
   "watched": true,
   "captures": {}
  },
+ "FiveG.UserPlane.sessionMovesOnlyWithAReason": {
+  "sources": [
+   [
+    "23.527",
+    "4.4.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.SessionMoved",
+  "digest": "689853fe09ed3015497d",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
  "FiveG.UserPlane.sessionRelationIsKept": {
   "sources": [
    [
@@ -203618,6 +203847,24 @@
   ],
   "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.startsRestoringSessions (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.restoresProactively (List.nil.{0} FiveG.UserPlane.RestoringDeed)))",
   "digest": "3b720e05e680e3b59a94",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.sessionStaysInTheSet": {
+  "sources": [
+   [
+    "23.527",
+    "4.4.3.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UPF"
+  ],
+  "on": "FiveG.UserPlane.SessionMoved",
+  "digest": "ea08f14c519ba73fa2aa",
   "proved": true,
   "unobservable": "",
   "watched": true,
@@ -205530,7 +205777,21 @@
    [
     "23.527",
     "6.7.1"
-   ],
+   ]
+  ],
+  "strength": "may",
+  "actors": [
+   "UDM"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.notifiesConsumersOfPlmn (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.notifiesRegisteredCallbacks (List.nil.{0} FiveG.UserPlane.RestoringDeed)))",
+  "digest": "515fc1a6cf721df87079",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.udmMayUseOwnCallbacksAndSteps": {
+  "sources": [
    [
     "23.527",
     "6.7.2"
@@ -205540,8 +205801,26 @@
   "actors": [
    "UDM"
   ],
-  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.notifiesConsumersOfPlmn (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.notifiesRegisteredCallbacks (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.restoresInSteps (List.nil.{0} FiveG.UserPlane.RestoringDeed))))",
-  "digest": "eaf16f8981a784878b51",
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.notifiesRegisteredCallbacks (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.restoresInSteps (List.nil.{0} FiveG.UserPlane.RestoringDeed)))",
+  "digest": "a808646d8b4e31696b0e",
+  "proved": true,
+  "unobservable": "",
+  "watched": true,
+  "captures": {}
+ },
+ "FiveG.UserPlane.udmNotifiesConsumersOfItsPlmn": {
+  "sources": [
+   [
+    "23.527",
+    "6.7.2"
+   ]
+  ],
+  "strength": "must",
+  "actors": [
+   "UDM"
+  ],
+  "on": "FiveG.UserPlane.Conduct FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringCase (List.cons.{0} FiveG.UserPlane.RestoringDeed FiveG.UserPlane.RestoringDeed.notifiesConsumersOfPlmn (List.nil.{0} FiveG.UserPlane.RestoringDeed))",
+  "digest": "c328a66978653bcf4c0b",
   "proved": true,
   "unobservable": "",
   "watched": true,
