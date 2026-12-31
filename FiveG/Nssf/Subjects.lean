@@ -28,13 +28,13 @@ def selectionAnswersSubject : Subject where
   title := "5G NSSF: slice information"
   members := [⟨conditionalAttributesOfTheAnswerAreGiven.watch⟩, ⟨selectionAnswerNamesTheAmfs.watch⟩, ⟨reallocationNeedsTheAmfSet.watch⟩, ⟨mappingAnswerHasNoAmf.watch⟩, ⟨optionalAttributesOfTheAnswerMayBeGiven.watch⟩,
     ⟨optionalAttributesOfTheAnswerStayInTheirCase.watch⟩, ⟨attributesDoNotCrowdEachOther.watch⟩, ⟨managementUriGoesWithTheDiscoveryUri.watch⟩, ⟨nrfUrisAreOfTheirService.watch⟩, ⟨mappingAnswersEachSlice.watch⟩,
-    ⟨nwdafGetsTheInstances.watch⟩, ⟨allowedSlicesShareAGroup.watch⟩, ⟨allowedNssaiMayHaveOtherSlices.watch⟩, ⟨sliceInformationIsTrue.watch⟩, ⟨mappingsAreTrue.watch⟩, ⟨homeInstanceIsPassedOn.watch⟩]
+    ⟨nwdafGetsTheInstances.watch⟩, ⟨allowedSlicesShareAGroup.watch⟩, ⟨allowedNssaiMayHaveOtherSlices.watch⟩, ⟨sliceInformationIsTrue.watch⟩, ⟨mappingsAreTrue.watch⟩, ⟨homeInstanceIsPassedOn.watch⟩, ⟨nsagOnlyForUesThatSupportIt.watch⟩]
   scenario := nssfCourseOfMessage 1 conditionalAttributesOfTheAnswerAreGiven.respected ++ nssfCourseOfMessage 2 selectionAnswerNamesTheAmfs.respected ++ nssfCourseOfMessage 3 reallocationNeedsTheAmfSet.respected ++
     nssfCourseOfMessage 4 mappingAnswerHasNoAmf.respected ++ nssfCourseOfMessage 5 optionalAttributesOfTheAnswerMayBeGiven.respected ++ nssfCourseOfMessage 6 optionalAttributesOfTheAnswerStayInTheirCase.respected ++
     nssfCourseOfMessage 7 attributesDoNotCrowdEachOther.respected ++ nssfCourseOfMessage 8 managementUriGoesWithTheDiscoveryUri.respected ++ nssfCourseOfMessage 9 nrfUrisAreOfTheirService.respected ++
     nssfCourseOfMessage 10 mappingAnswersEachSlice.respected ++ nssfCourseOfMessage 11 nwdafGetsTheInstances.respected ++ nssfCourseOfMessage 12 allowedSlicesShareAGroup.respected ++
     nssfCourseOfMessage 13 allowedNssaiMayHaveOtherSlices.respected ++ nssfCourseOfMessage 14 sliceInformationIsTrue.respected ++ nssfCourseOfMessage 15 mappingsAreTrue.respected ++
-    nssfCourseOfMessage 16 homeInstanceIsPassedOn.respected
+    nssfCourseOfMessage 16 homeInstanceIsPassedOn.respected ++ nssfCourseOfMessage 17 nsagOnlyForUesThatSupportIt.respected
   together := Or.inr (by decide +kernel)
 
 def availabilityRequestsSubject : Subject where

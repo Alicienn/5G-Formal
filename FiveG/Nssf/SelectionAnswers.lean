@@ -319,4 +319,17 @@ abbrev homeInstanceIsPassedOn : Rule (NssfSent "slice instance of the home PLMN"
   broken_ok := by decide +kernel
 def homeInstanceIsPassedOn.watch : Watch homeInstanceIsPassedOn where read := nssfMessages "slice instance of the home PLMN"
 
+/-- The answer 200 to a request for slice information has NSAG information only if the request said that the UE supports NSAG. -/
+abbrev nsagOnlyForUesThatSupportIt : Rule (NssfSent "NSAG information without support of the UE") where
+  sources := [⟨"29.531", "6.1.6.2.2"⟩]
+  strength := .must
+  actors := ["NSSF"]
+  applies x := givesSlices x = true ∧ isTrue (selectionInfo x) "nsagSupported" = false
+  demands x := x.json.has "nsagInfos" = false
+  respected := { sent := nssfAnswer (sliceAsk [("slice-info-request-for-registration", "{\"requestedNssai\":[{\"sst\":1}],\"subscribedNssai\":[{\"subscribedSnssai\":{\"sst\":1}}]}")]) 200 "{\"allowedNssaiList\":[{\"allowedSnssaiList\":[{\"allowedSnssai\":{\"sst\":1}}],\"accessType\":\"3GPP_ACCESS\"}],\"targetAmfSet\":\"123-45-0a-001\"}" }
+  broken := { sent := nssfAnswer (sliceAsk [("slice-info-request-for-registration", "{\"requestedNssai\":[{\"sst\":1}],\"subscribedNssai\":[{\"subscribedSnssai\":{\"sst\":1}}],\"nsagSupported\":false}")]) 200 "{\"allowedNssaiList\":[{\"allowedSnssaiList\":[{\"allowedSnssai\":{\"sst\":1}}],\"accessType\":\"3GPP_ACCESS\"}],\"targetAmfSet\":\"123-45-0a-001\",\"nsagInfos\":[{\"nsagIds\":[1],\"snssaiList\":[{\"sst\":1}]}]}" }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def nsagOnlyForUesThatSupportIt.watch : Watch nsagOnlyForUesThatSupportIt where read := nssfMessages "NSAG information without support of the UE"
+
 end FiveG.Nssf

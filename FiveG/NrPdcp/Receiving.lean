@@ -717,4 +717,32 @@ abbrev mayTellMessageType : Rule MessageTypeTold where
   broken_ok := by decide +kernel
 def mayTellMessageType.watch : Watch mayTellMessageType where read := observe (atOnce Moment.messageTypeTold)
 
+/-! ## Header decompression when t-Reordering expires -/
+
+/-- An SDU delivered because t-Reordering expires. `headerCompression`: ROHC or EHC is configured for what the entity receives. `decompressed`: what header decompression, done once, gives for this SDU. `delivered`: what upper layers get in its place.
+From: 38.323 5.2.2.2 -/
+structure ExpiryDecompression where
+  headerCompression : Bool
+  decompressed : Octets
+  delivered : Octets
+deriving DecidableEq
+
+/-- Only when as many SDUs are delivered as are due, so that each one is known. -/
+def Moment.expiryDecompression (b : Moment) : List ExpiryDecompression := let c := b.before.config; b.expiryDelivery.flatMap fun x =>
+  let due := ((x.known.takeWhile (·.1 < x.reord)).filterMap (·.2) ++ (consecutive x.reord x.known).1).filter fun s => !s.handed && !s.failed
+  if due.length ≠ x.delivered.length then [] else (due.zip x.delivered).filterMap fun (s, o) => s.sdu.map fun d => ⟨c.rohcReceive.isSome || c.targetRohcReceive.isSome || c.ehcReceive, d, o⟩
+
+/-- What the entity delivers when t-Reordering expires has gone through header decompression, once: before, or at the latest now. -/
+abbrev expiryDecompresses : Rule ExpiryDecompression where
+  sources := [⟨"38.323", "5.2.2.2"⟩]
+  strength := .must
+  actors := ["receiving PDCP entity"]
+  applies x := x.headerCompression = true
+  demands x := x.delivered = x.decompressed
+  respected := ⟨true, [1, 2, 7], [1, 2, 7]⟩
+  broken := ⟨true, [1, 2, 7], [3, 7]⟩
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def expiryDecompresses.watch : Watch expiryDecompresses where read := observe (atOnce Moment.expiryDecompression)
+
 end FiveG.NrPdcp

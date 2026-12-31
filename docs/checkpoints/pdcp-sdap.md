@@ -132,3 +132,5 @@ For the next repair:
 - 5.14.6: what the standard dictionary contains, and not only its length.
 - 5.17: no second indication while the remaining time is already under the threshold.
 - B.1: `mayNotCompress` rests only on a note; and no use of the checksum when the flag says that it is absent.
+
+**Repair**, by a new author on Opus 5.6, for **$4.62**, with one demand of 29.531 (6.1.6.2.2): eight new rules; three rules removed, which rested only on notes. The remarks on 37.324 were already answered by newer rules. Turned down: 38.323 5.15, since a DAPS bearer has no primary RLC entity (38.323/16), and the PLMN ID of 29.531 5.2.2.2.3 and 5.2.2.2.4, where the table is the more exact (29.531/3 and 29.531/4). No accepted reading lapses, but the clauses whose rules changed wait for a reading.

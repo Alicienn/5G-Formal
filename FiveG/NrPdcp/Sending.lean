@@ -1131,4 +1131,30 @@ abbrev pollingTimeOnlyThen : Rule RemainingTimeTold where
   broken_ok := by decide +kernel
 def pollingTimeOnlyThen.watch : Watch pollingTimeOnlyThen where read := observe (atOnce Moment.remainingTimeTold)
 
+/-- It indicates it when the remaining time becomes less than the threshold for RLC retransmission, not again while it was less already. -/
+abbrev retransmissionTimeNotAgain : Rule RemainingTimeTold where
+  sources := [⟨"38.323", "5.17"⟩]
+  strength := .must
+  actors := ["transmitting PDCP entity"]
+  applies x := x.polling = false ∧ x.below x.before = true
+  demands x := x.told = false
+  respected := { polling := false, threshold := some 5, before := some 4, now := some 3, told := false }
+  broken := { polling := false, threshold := some 5, before := some 4, now := some 3, told := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def retransmissionTimeNotAgain.watch : Watch retransmissionTimeNotAgain where read := observe (atOnce Moment.remainingTimeTold)
+
+/-- It indicates it when the remaining time becomes less than the threshold for RLC polling, not again while it was less already. -/
+abbrev pollingTimeNotAgain : Rule RemainingTimeTold where
+  sources := [⟨"38.323", "5.17"⟩]
+  strength := .must
+  actors := ["transmitting PDCP entity"]
+  applies x := x.polling = true ∧ x.below x.before = true
+  demands x := x.told = false
+  respected := { polling := true, threshold := some 5, before := some 4, now := some 3, told := false }
+  broken := { polling := true, threshold := some 5, before := some 4, now := some 3, told := true }
+  respected_ok := by decide +kernel
+  broken_ok := by decide +kernel
+def pollingTimeNotAgain.watch : Watch pollingTimeNotAgain where read := observe (atOnce Moment.remainingTimeTold)
+
 end FiveG.NrPdcp
