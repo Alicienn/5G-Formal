@@ -152,3 +152,18 @@ $0.54 for each of the 64 clauses, against $1.20 in trial 1 and $0.25 to $0.50 wa
 3. The author answers each demand reported missing: a new rule, a clause added to an existing rule, or the reason why the text does not ask it.
 4. Rules must read long courses in about linear time from the start.
 5. The repairs go to a new author with the list of defects, not to the one who carries the transcript, and the price is compared.
+
+## Reading of 2026-12-31
+
+One new reader on Opus 5.5 read the 60 clauses that were not accepted, for **$3.00**: 51 without remark. With the four accepted before, **55 of 64 clauses are accepted**. One rule is refused, `resegmentationUnlimited` (4.2.1.3.2): it allows cutting a retransmission that fits.
+
+Demands missing, for the next repair:
+
+- 4.2.1, 4.2.1.2.2, 4.2.1.3.2, 5.3.2: do not segment what fits the opportunity.
+- 4.4: no reassembly in TM.
+- 5.3.2: no retransmission for a negative acknowledgement outside the window; none on the remaining time for an SDU never submitted or already acknowledged.
+- 5.3.3.2: no poll without one of its conditions. 5.3.4: no STATUS PDU without a trigger. The reader finds both arguable.
+- 5.3.3.4: no retransmission on the expiry while new data can be sent.
+- 5.4: do not discard an SDU already submitted, even in part.
+
+Those of 4.2.1.3.2, 5.3.3.4 and 5.4 were already in the reading before.
