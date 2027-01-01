@@ -1,0 +1,659 @@
+import FiveG.F1ap.Elements
+
+/-! F1AP, RRC information and the radio configuration of a UE: the tables of these information elements of 38.473 clause 9.3, where the messages have them, and what their semantics columns, their conditions and their sentences say. Written by a program from the tables; the statements under each table are by hand. How to read a row: `Tables.lean`; a statement: `Statements.lean`; a place: `Elements.lean`. -/
+namespace FiveG.F1ap
+
+open FiveG.Ngap (num word raw below group list)
+
+/-! ## 9.3.1.6 RRC-Container -/
+
+/-- The table of 9.3.1.6. The element is this row: the message writes it once, under its own name for it. -/
+def rrcContainerIeTable : List Row := [
+  must_ "RRC-Container" (.octets none)]
+
+/-- The IEs of the messages that are this element. -/
+def rrcContainerIePlaces : ElementPlaces := { ends := [["RRC-Container"], ["RRC-Container-RRCSetupComplete"], ["Redirected RRC message"]], shape := .single "RRC-Container" }
+
+/-- What the sender says by the element of 9.3.1.6. -/
+def rrcContainerIeMeanings : List MessageMeaning := [
+    { ie := ["RRC-Container"], written := .any, fact := "it holds a message between the gNB-CU and the UE" }]
+
+/-- What the receiver does with the element of 9.3.1.6, or with these IEs of it. -/
+def rrcContainerIeDuties : List ReceiverDuty := [
+    { ie := ["RRC-Container"], deed := "interprets what the container holds while it transfers it, as a gNB-DU", yes := false }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rrcContainerIeExample : ElementSent "RRC-Container" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [raw "RRC-Container" [1]]
+  facts := [
+    { what := "it holds a message between the gNB-CU and the UE", ie := ["RRC-Container"] }]
+
+/-! ## 9.3.1.11 Transmission Action Indicator -/
+
+/-- The table of 9.3.1.11. The element is this row: the message writes it once, under its own name for it. -/
+def transmissionActionIndicatorIeTable : List Row := [
+  must_ "Transmission Action Indicator" (.words ["stop", "restart"])]
+
+/-- The IEs of the messages that are this element. -/
+def transmissionActionIndicatorIePlaces : ElementPlaces := { ends := [["Transmission Action Indicator"]], shape := .single "Transmission Action Indicator" }
+
+/-- What the sender says by the element of 9.3.1.11. -/
+def transmissionActionIndicatorIeMeanings : List MessageMeaning := [
+    { ie := ["Transmission Action Indicator"], written := .any, fact := "the gNB-DU is to do this with the sending of data to the UE" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def transmissionActionIndicatorIeExample : ElementSent "Transmission Action Indicator" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "Transmission Action Indicator" "stop"]
+  facts := [
+    { what := "the gNB-DU is to do this with the sending of data to the UE", ie := ["Transmission Action Indicator"] }]
+
+/-! ## 9.3.1.18 gNB-DU System Information -/
+
+/-- The table of 9.3.1.18. -/
+def gnbDuSystemInformationIeTable : List Row := [
+  must_ "MIB message" (.octets none),
+  must_ "SIB1 message" (.octets none),
+  may_ "SIB12 message" (.octets none) (some .ignore),
+  may_ "SIB13 message" (.octets none) (some .ignore),
+  may_ "SIB14 message" (.octets none) (some .ignore),
+  may_ "SIB10 message" (.octets none) (some .ignore),
+  may_ "SIB17 message" (.octets none) (some .ignore),
+  may_ "SIB20 message" (.octets none) (some .ignore),
+  may_ "SIB15 message" (.octets none) (some .ignore),
+  may_ "SIB24 message" (.octets none) (some .ignore),
+  may_ "SIB22 message" (.octets none) (some .ignore),
+  may_ "SIB23 message" (.octets none) (some .ignore),
+  may_ "SIB17bis message" (.octets none) (some .ignore)]
+
+/-- The IEs of the messages that are this element. -/
+def gnbDuSystemInformationIePlaces : ElementPlaces := { ends := [["gNB-DU System Information"]] }
+
+/-- What these IEs of 9.3.1.18 have in them. -/
+def gnbDuSystemInformationIeContents : List Content := [
+    { ie := ["MIB message"], held := (.holds ["MIB"]) },
+    { ie := ["SIB1 message"], held := (.holds ["SIB1"]) },
+    { ie := ["SIB12 message"], held := (.holds ["SIB12"]) },
+    { ie := ["SIB13 message"], held := (.holds ["SIB13"]) },
+    { ie := ["SIB14 message"], held := (.holds ["SIB14"]) },
+    { ie := ["SIB10 message"], held := (.holds ["SIB10"]) },
+    { ie := ["SIB17 message"], held := (.holds ["SIB17"]) },
+    { ie := ["SIB20 message"], held := (.holds ["SIB20"]) },
+    { ie := ["SIB15 message"], held := (.holds ["SIB15"]) },
+    { ie := ["SIB24 message"], held := (.holds ["SIB24"]) },
+    { ie := ["SIB22 message"], held := (.holds ["SIB22"]) },
+    { ie := ["SIB23 message"], held := (.holds ["SIB23"]) },
+    { ie := ["SIB17bis message"], held := (.holds ["SIB17bis"]) }]
+
+/-- What the sender says by the element of 9.3.1.18. -/
+def gnbDuSystemInformationIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "this system information was generated by the gNB-DU" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def gnbDuSystemInformationIeExample : ElementSent "gNB-DU System Information" where
+  source := "gNB-DU"
+  target := "gNB-CU"
+  ies := [group "MIB message" [group "MIB" []], group "SIB1 message" [group "SIB1" []], group "SIB12 message" [group "SIB12" []]]
+  criticality := [("SIB12 message", .ignore), ("SIB13 message", .ignore)]
+  facts := [
+    { what := "this system information was generated by the gNB-DU" }]
+
+/-! ## 9.3.1.24 DRX Cycle -/
+
+/-- The table of 9.3.1.24. -/
+def drxCycleIeTable : List Row := [
+  must_ "Long DRX Cycle Length" (.words ["ms10", "ms20", "ms32", "ms40", "ms60", "ms64", "ms70", "ms80", "ms128", "ms160", "ms256", "ms320", "ms512", "ms640", "ms1024", "ms1280", "ms2048", "ms2560", "ms5120", "ms10240"]),
+  may_ "Short DRX Cycle Length" (.words ["ms2", "ms3", "ms4", "ms5", "ms6", "ms7", "ms8", "ms10", "ms14", "ms16", "ms20", "ms30", "ms32", "ms35", "ms40", "ms64", "ms80", "ms128", "ms160", "ms256", "ms320", "ms512", "ms640"]),
+  may_ "Short DRX Cycle Timer" (.integer [(1, 16)])]
+
+/-- The IEs of the messages that are this element. -/
+def drxCycleIePlaces : ElementPlaces := { ends := [["DRX Cycle"]] }
+
+/-- What the sender says by the element of 9.3.1.24. -/
+def drxCycleIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "this is the DRX cycle that is wished for" },
+    { ie := ["Long DRX Cycle Length"], written := .any, fact := "it is the drx-LongCycle, the length in the drx-LongCycleStartOffset of the DRX-Config of TS 38.331" },
+    { ie := ["Short DRX Cycle Length"], written := .any, fact := "it has the value of drx-ShortCycle in DRX-Config of TS 38.331" },
+    { ie := ["Short DRX Cycle Timer"], written := .any, fact := "it has the value of drx-ShortCycleTimer in DRX-Config of TS 38.331" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def drxCycleIeExample : ElementSent "DRX Cycle" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "Long DRX Cycle Length" "ms10", word "Short DRX Cycle Length" "ms2"]
+  facts := [
+    { what := "this is the DRX cycle that is wished for" },
+    { what := "it is the drx-LongCycle, the length in the drx-LongCycleStartOffset of the DRX-Config of TS 38.331", ie := ["Long DRX Cycle Length"] },
+    { what := "it has the value of drx-ShortCycle in DRX-Config of TS 38.331", ie := ["Short DRX Cycle Length"] }]
+
+/-! ## 9.3.1.25 CU to DU RRC Information -/
+
+/-- The table of 9.3.1.25. -/
+def cuToDuRrcInformationIeTable : List Row := [
+  may_ "CG-ConfigInfo" (.octets none),
+  may_ "UE-CapabilityRAT-ContainerList" (.octets none),
+  may_ "MeasConfig" (.octets none),
+  may_ "Handover Preparation Information" (.octets none) (some .ignore),
+  may_ "CellGroupConfig" (.octets none) (some .ignore),
+  may_ "Measurement Timing Configuration" (.octets none) (some .ignore),
+  may_ "UEAssistanceInformation" (.octets none) (some .ignore),
+  may_ "CG-Config" (.octets none) (some .ignore),
+  may_ "UEAssistanceInformationEUTRA" (.octets none) (some .ignore),
+  may_ "Location Measurement Information" (.octets none) (some .ignore),
+  may_ "MUSIM-GapConfig" (.octets none) (some .reject),
+  may_ "SDT-MAC-PHY-CG-Config" (.octets none) (some .ignore),
+  may_ "MBSInterestIndication" (.octets none) (some .ignore),
+  may_ "NeedForGapsInfoNR" (.octets none) (some .ignore),
+  may_ "NeedForGapNCSG-InfoNR" (.octets none) (some .ignore),
+  may_ "NeedForGapNCSG-InfoEUTRA" (.octets none) (some .ignore),
+  may_ "ConfigRestrictInfoDAPS" (.octets none) (some .ignore),
+  may_ "Preconfigured measurement GAP Request" (.words ["true"]) (some .ignore),
+  may_ "NeedForInterruptionInfoNR" (.octets none) (some .ignore),
+  may_ "musim-CapabilityRestrictionIndication" (.words ["true"]) (some .ignore),
+  may_ "musim-CandidateBandList" (.octets none) (some .ignore)]
+
+/-- The IEs of the messages that are this element. -/
+def cuToDuRrcInformationIePlaces : ElementPlaces := { ends := [["CU to DU RRC Information"]] }
+
+/-- When these IEs of 9.3.1.25 are there. -/
+def cuToDuRrcInformationIeConditions : List PresenceCondition := [
+    { ie := ["UE-CapabilityRAT-ContainerList"], when := (.fact "this is in the NG-RAN"), whenever := false },
+    { ie := ["Measurement Timing Configuration"], when := (.either (.fact "this is EN-DC or NGEN-DC, and the MeNB asks to configure the gaps for FR2") (.fact "this is for the MN of NR-NR DC, and the SgNB asks for the gaps for FR2, for FR1 or for both")) },
+    { ie := ["ConfigRestrictInfoDAPS"], when := (.fact "DAPS handover is configured, and this is at the source node"), whenever := false }]
+
+/-- What these IEs of 9.3.1.25 have in them. -/
+def cuToDuRrcInformationIeContents : List Content := [
+    { ie := ["UE-CapabilityRAT-ContainerList"], held := (.holds ["UE-CapabilityRAT-ContainerList"]) },
+    { ie := ["MeasConfig"], held := (.holds ["MeasConfig"]) },
+    { ie := ["Measurement Timing Configuration"], held := (.holds ["MeasurementTimingConfiguration"]) },
+    { ie := ["ConfigRestrictInfoDAPS"], held := (.holds ["ConfigRestrictInfoDAPS-r16"]) },
+    { ie := ["CG-ConfigInfo"], held := (.holds ["CG-ConfigInfo"]) },
+    { ie := ["Handover Preparation Information"], held := (.holds ["HandoverPreparationInformation"]) },
+    { ie := ["CellGroupConfig"], held := (.holds ["CellGroupConfig"]) },
+    { ie := ["UEAssistanceInformation"], held := (.holds ["UEAssistanceInformation"]) },
+    { ie := ["CG-Config"], held := (.holds ["CG-Config"]) },
+    { ie := ["UEAssistanceInformationEUTRA"], held := (.holds ["UEAssistanceInformation"]) },
+    { ie := ["Location Measurement Information"], held := (.holds ["LocationMeasurementInfo"]) },
+    { ie := ["MUSIM-GapConfig"], held := (.holds ["MUSIM-GapConfig"]) },
+    { ie := ["SDT-MAC-PHY-CG-Config"], held := (.holds ["SDT-MAC-PHY-CG-Config"]) },
+    { ie := ["MBSInterestIndication"], held := (.holds ["MBSInterestIndication"]) },
+    { ie := ["NeedForGapsInfoNR"], held := (.holds ["NeedForGapsInfoNR"]) },
+    { ie := ["NeedForGapNCSG-InfoNR"], held := (.holds ["NeedForGapNCSG-InfoNR"]) },
+    { ie := ["NeedForGapNCSG-InfoEUTRA"], held := (.holds ["NeedForGapNCSG-InfoEUTRA"]) },
+    { ie := ["NeedForInterruptionInfoNR"], held := (.holds ["NeedForInterruptionInfoNR"]) },
+    { ie := ["musim-CandidateBandList"], held := (.holds ["musim-CandidateBandList"]) }]
+
+/-- What the sender says by the element of 9.3.1.25. -/
+def cuToDuRrcInformationIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "this is RRC information that the gNB-CU sends to the gNB-DU" },
+    { ie := ["MeasConfig"], written := .any, fact := "the MeasConfig in it has no MeasGapConfig" },
+    { ie := ["MeasConfig"], written := .any, fact := "it lists the frequencies for which the gNB-CU asks the gNB-DU for gaps: those of FR2 in EN-DC and NGEN-DC; those of FR1, of FR2 or of both, with the gap type, per UE or per FR, in the NG-RAN, in NE-DC and for the MN of NR-NR DC" },
+    { ie := ["musim-CapabilityRestrictionIndication"], written := .any, fact := "it has the value of musim-CapRestrictionInd in the RRCSetupComplete or the RRCResumeComplete of TS 38.331" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def cuToDuRrcInformationIeExample : ElementSent "CU to DU RRC Information" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [group "UE-CapabilityRAT-ContainerList" [group "UE-CapabilityRAT-ContainerList" []], group "MeasConfig" [group "MeasConfig" []], group "Measurement Timing Configuration" [group "MeasurementTimingConfiguration" []], raw "ConfigRestrictInfoDAPS" [1]]
+  criticality := [("Handover Preparation Information", .ignore), ("CellGroupConfig", .ignore)]
+  facts := [
+    { what := "this is in the NG-RAN" },
+    { what := "this is EN-DC or NGEN-DC, and the MeNB asks to configure the gaps for FR2" },
+    { what := "DAPS handover is configured, and this is at the source node" },
+    { what := "this is RRC information that the gNB-CU sends to the gNB-DU" },
+    { what := "the MeasConfig in it has no MeasGapConfig", ie := ["MeasConfig"] },
+    { what := "it lists the frequencies for which the gNB-CU asks the gNB-DU for gaps: those of FR2 in EN-DC and NGEN-DC; those of FR1, of FR2 or of both, with the gap type, per UE or per FR, in the NG-RAN, in NE-DC and for the MN of NR-NR DC", ie := ["MeasConfig"] }]
+
+/-! ## 9.3.1.26 DU to CU RRC Information -/
+
+/-- The table of 9.3.1.26. -/
+def duToCuRrcInformationIeTable : List Row := [
+  must_ "CellGroupConfig" (.octets none),
+  may_ "MeasGapConfig" (.octets none),
+  may_ "Requested P-MaxFR1" (.octets none),
+  may_ "DRX Long Cycle Start Offset" (.integer [(0, 10239)]) (some .ignore),
+  may_ "Selected BandCombinationIndex" (.octets none) (some .ignore),
+  may_ "Selected FeatureSetEntryIndex" (.octets none) (some .ignore),
+  may_ "Ph-InfoSCG" (.octets none) (some .ignore),
+  may_ "Requested BandCombinationIndex" (.octets none) (some .ignore),
+  may_ "Requested FeatureSetEntryIndex" (.octets none) (some .ignore),
+  may_ "DRX Config" (.octets none) (some .ignore),
+  may_ "PDCCH BlindDetectionSCG" (.octets none) (some .ignore),
+  may_ "Requested PDCCH BlindDetectionSCG" (.octets none) (some .ignore),
+  may_ "Ph-InfoMCG" (.octets none) (some .ignore),
+  may_ "MeasGapSharingConfig" (.octets none) (some .ignore),
+  may_ "SL-PHY-MAC-RLC-Config" (.octets none) (some .ignore),
+  may_ "SL-ConfigDedicatedEUTRA-Info" (.octets none) (some .ignore),
+  may_ "Requested P-MaxFR2" (.octets none) (some .ignore),
+  may_ "SDT-MAC-PHY-CG-Config" (.octets none) (some .ignore),
+  may_ "MUSIM-GapConfig" (.octets none) (some .ignore),
+  may_ "SL-RLC-ChannelToAddModList" (.octets none) (some .ignore),
+  may_ "InterFrequencyConfig-NoGap" (.words ["true"]) (some .ignore),
+  may_ "ul-GapFR2-Config" (.octets none) (some .ignore),
+  may_ "TwoPHRModeMCG" (.words ["enabled"]) (some .ignore),
+  may_ "TwoPHRModeSCG" (.words ["enabled"]) (some .ignore),
+  may_ "ncd-SSB-RedCapInitialBWP-SDT" (.octets none) (some .ignore),
+  may_ "ServCellInfoList" (.octets none) (some .ignore),
+  may_ "Extended SL-PHY-MAC-RLC-Config" (.octets none) (some .ignore)]
+
+/-- The IEs of the messages that are this element. -/
+def duToCuRrcInformationIePlaces : ElementPlaces := { ends := [["DU To CU RRC Information"]] }
+
+/-- When these IEs of 9.3.1.26 are there. -/
+def duToCuRrcInformationIeConditions : List PresenceCondition := [
+    { ie := ["DRX Long Cycle Start Offset"], when := (.not (.fact "this is NR-DC")), whenever := false },
+    { ie := ["DRX Config"], when := (.fact "this is NR-DC"), whenever := false }]
+
+/-- IEs of 9.3.1.26 that should be there when something is so. -/
+def duToCuRrcInformationIeRecommended : List PresenceCondition := [
+    { ie := ["Requested P-MaxFR1"], when := (.fact "this is EN-DC, NGEN-DC or NR-DC") },
+    { ie := ["Selected BandCombinationIndex"], when := (.fact "this is EN-DC, NGEN-DC or NR-DC") },
+    { ie := ["Selected FeatureSetEntryIndex"], when := (.fact "this is EN-DC, NGEN-DC or NR-DC") },
+    { ie := ["Ph-InfoSCG"], when := (.fact "this is MR-DC") },
+    { ie := ["Ph-InfoMCG"], when := (.fact "this is MR-DC") },
+    { ie := ["Requested P-MaxFR2"], when := (.fact "this is NR-DC") },
+    { ie := ["TwoPHRModeMCG"], when := (.fact "this is NR-DC") },
+    { ie := ["TwoPHRModeSCG"], when := (.fact "this is NR-DC") }]
+
+/-- What these IEs of 9.3.1.26 have in them. -/
+def duToCuRrcInformationIeContents : List Content := [
+    { ie := ["MeasGapConfig"], held := (.holds ["MeasGapConfig"]) },
+    { ie := ["Requested P-MaxFR1"], held := (.holds ["requestedP-MaxFR1"]) },
+    { ie := ["Selected BandCombinationIndex"], held := (.holds ["BandCombinationIndex"]) },
+    { ie := ["Selected FeatureSetEntryIndex"], held := (.holds ["FeatureSetEntryIndex"]) },
+    { ie := ["Ph-InfoSCG"], held := (.holds ["PH-TypeListSCG"]) },
+    { ie := ["Requested BandCombinationIndex"], held := (.holds ["BandCombinationIndex"]) },
+    { ie := ["Requested FeatureSetEntryIndex"], held := (.holds ["FeatureSetEntryIndex"]) },
+    { ie := ["DRX Config"], held := (.holds ["DRX-Config"]) },
+    { ie := ["PDCCH BlindDetectionSCG"], held := (.holds ["pdcch-BlindDetectionSCG"]) },
+    { ie := ["Requested PDCCH BlindDetectionSCG"], held := (.holds ["requestedPDCCH-BlindDetectionSCG"]) },
+    { ie := ["Ph-InfoMCG"], held := (.holds ["PH-TypeListMCG"]) },
+    { ie := ["Requested P-MaxFR2"], held := (.holds ["requestedP-MaxFR2"]) },
+    { ie := ["ul-GapFR2-Config"], held := (.holds ["ul-GapFR2-Config"]) },
+    { ie := ["ServCellInfoList"], held := (.holds ["ServCellInfoListSCG-NR", "ServCellInfoListMCG-NR"]) },
+    { ie := ["Extended SL-PHY-MAC-RLC-Config"], held := (.holds ["SL-PHY-MAC-RLC-Config-v1700"]) },
+    { ie := ["ncd-SSB-RedCapInitialBWP-SDT"], held := (.holds ["NonCellDefiningSSB"]) },
+    { ie := ["CellGroupConfig"], held := (.holds ["CellGroupConfig"]) },
+    { ie := ["MeasGapSharingConfig"], held := (.holds ["MeasGapSharingConfig"]) },
+    { ie := ["SL-PHY-MAC-RLC-Config"], held := (.holds ["SL-PHY-MAC-RLC-Config-r16"]) },
+    { ie := ["SL-ConfigDedicatedEUTRA-Info"], held := (.holds ["SL-ConfigDedicatedEUTRA-Info"]) },
+    { ie := ["SDT-MAC-PHY-CG-Config"], held := (.holds ["SDT-MAC-PHY-CG-Config"]) },
+    { ie := ["MUSIM-GapConfig"], held := (.holds ["MUSIM-GapConfig"]) },
+    { ie := ["SL-RLC-ChannelToAddModList"], held := (.holds ["sl-RLC-ChannelToAddModList-r17"]) }]
+
+/-- What the sender says by the element of 9.3.1.26. -/
+def duToCuRrcInformationIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "this is RRC information that the gNB-DU sends to the gNB-CU" },
+    { ie := ["MeasGapConfig"], written := .any, fact := "it has the gaps that the gNB-CU asked for with MeasConfig: that for FR2 in EN-DC and NGEN-DC; those for FR1, for FR2 or for both in the NG-RAN, in NE-DC and for the MN of NR-NR DC; with pre-configured measurement gaps, the gapToAddModList, the gapToReleaseList or both" },
+    { ie := ["DRX Long Cycle Start Offset"], written := .any, fact := "it has the value of drx-LongCycleStartOffset in DRX-Config of TS 38.331" },
+    { ie := ["Selected BandCombinationIndex"], written := .any, fact := "this is the band combination that was selected" },
+    { ie := ["Selected FeatureSetEntryIndex"], written := .any, fact := "this is the feature set that was selected" },
+    { ie := ["Ph-InfoSCG"], written := .any, fact := "it has the power headroom type of each serving cell in the SN" },
+    { ie := ["Requested BandCombinationIndex"], written := .any, fact := "the gNB-DU asks for a new band combination" },
+    { ie := ["Requested FeatureSetEntryIndex"], written := .any, fact := "the gNB-DU asks for a new feature set" },
+    { ie := ["PDCCH BlindDetectionSCG"], written := .any, fact := "it goes between the MgNB-DU and the MgNB-CU" },
+    { ie := ["Requested PDCCH BlindDetectionSCG"], written := .any, fact := "it goes between the SgNB-DU and the SgNB-CU" },
+    { ie := ["Ph-InfoMCG"], written := .any, fact := "it has the power headroom type of each serving cell in the MCG" },
+    { ie := ["TwoPHRModeMCG"], written := .any, fact := "it has the value of twoPHRModeMCG in CG-ConfigInfo of TS 38.331" },
+    { ie := ["TwoPHRModeMCG"], written := .any, fact := "this is the two-PHR mode in the MN" },
+    { ie := ["TwoPHRModeSCG"], written := .any, fact := "it has the value of twoPHRModeSCG in CG-Config of TS 38.331" },
+    { ie := ["TwoPHRModeSCG"], written := .any, fact := "this is the two-PHR mode in the SN" },
+    { ie := ["ServCellInfoList"], written := .any, fact := "it is for an inter-node message of the MN and the SN, with a split gNB" },
+    { ie := ["InterFrequencyConfig-NoGap"], written := .any, fact := "it has the value of interFrequencyConfig-NoGap-r16 in MeasConfig of TS 38.331" }]
+
+/-- What the receiver does with the element of 9.3.1.26, or with these IEs of it. -/
+def duToCuRrcInformationIeDuties : List ReceiverDuty := [
+    { ie := ["DRX Long Cycle Start Offset"], deed := "uses the IE though this is NR-DC", yes := false },
+    { ie := ["Selected BandCombinationIndex"], deed := "works out the selected band from the IE, as the gNB-CU" },
+    { ie := ["DRX Config"], deed := "uses the IE though this is not NR-DC", yes := false },
+    { ie := ["SL-RLC-ChannelToAddModList"], deed := "uses the IE", when := (.has "Extended SL-PHY-MAC-RLC-Config"), yes := false }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def duToCuRrcInformationIeExample : ElementSent "DU to CU RRC Information" where
+  source := "gNB-DU"
+  target := "gNB-CU"
+  ies := [raw "CellGroupConfig" [1], group "MeasGapConfig" [group "MeasGapConfig" []], group "Requested P-MaxFR1" [group "requestedP-MaxFR1" []], num "DRX Long Cycle Start Offset" 1, group "Selected BandCombinationIndex" [group "BandCombinationIndex" []], raw "Selected FeatureSetEntryIndex" [1], raw "Requested P-MaxFR2" [1], raw "SL-RLC-ChannelToAddModList" [1], word "TwoPHRModeMCG" "enabled", word "TwoPHRModeSCG" "enabled", raw "Extended SL-PHY-MAC-RLC-Config" [1]]
+  criticality := [("DRX Long Cycle Start Offset", .ignore), ("Selected BandCombinationIndex", .ignore)]
+  facts := [
+    { what := "this is EN-DC, NGEN-DC or NR-DC" },
+    { what := "this is NR-DC", yes := false },
+    { what := "this is RRC information that the gNB-DU sends to the gNB-CU" },
+    { what := "it has the gaps that the gNB-CU asked for with MeasConfig: that for FR2 in EN-DC and NGEN-DC; those for FR1, for FR2 or for both in the NG-RAN, in NE-DC and for the MN of NR-NR DC; with pre-configured measurement gaps, the gapToAddModList, the gapToReleaseList or both", ie := ["MeasGapConfig"] },
+    { what := "it has the value of drx-LongCycleStartOffset in DRX-Config of TS 38.331", ie := ["DRX Long Cycle Start Offset"] }]
+
+/-! ## 9.3.1.27 RLC Mode -/
+
+/-- The table of 9.3.1.27. The element is this row: the message writes it once, under its own name for it. -/
+def rlcModeIeTable : List Row := [
+  must_ "RLC Mode" (.words ["RLC-AM", "RLC-UM-Bidirectional", "RLC-UM-Unidirectional-UL", "RLC-UM-Unidirectional-DL"])]
+
+/-- The IEs of the messages that are this element. -/
+def rlcModeIePlaces : ElementPlaces := { ends := [["RLC Mode"], ["RLC mode"]], shape := .single "RLC Mode" }
+
+/-- What the sender says by the element of 9.3.1.27. -/
+def rlcModeIeMeanings : List MessageMeaning := [
+    { ie := ["RLC Mode"], written := .any, fact := "this is the RLC mode of a DRB, of a BH RLC channel, of a Uu Relay RLC channel or of a PC5 Relay RLC channel" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rlcModeIeExample : ElementSent "RLC Mode" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "RLC Mode" "RLC-AM"]
+  facts := [
+    { what := "this is the RLC mode of a DRB, of a BH RLC channel, of a Uu Relay RLC channel or of a PC5 Relay RLC channel", ie := ["RLC Mode"] }]
+
+/-! ## 9.3.1.30 RRC Reconfiguration Complete Indicator -/
+
+/-- The table of 9.3.1.30. The element is this row: the message writes it once, under its own name for it. -/
+def rrcReconfigurationCompleteIndicatorIeTable : List Row := [
+  must_ "RRC Reconfiguration Complete Indicator" (.words ["true", "failure"])]
+
+/-- The IEs of the messages that are this element. -/
+def rrcReconfigurationCompleteIndicatorIePlaces : ElementPlaces := { ends := [["RRC Reconfiguration Complete Indicator"]], shape := .single "RRC Reconfiguration Complete Indicator" }
+
+/-- What the sender says by the element of 9.3.1.30. -/
+def rrcReconfigurationCompleteIndicatorIeMeanings : List MessageMeaning := [
+    { ie := ["RRC Reconfiguration Complete Indicator"], written := .any, fact := "this is how the reconfiguration of the UE ended" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rrcReconfigurationCompleteIndicatorIeExample : ElementSent "RRC Reconfiguration Complete Indicator" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "RRC Reconfiguration Complete Indicator" "true"]
+  facts := [
+    { what := "this is how the reconfiguration of the UE ended", ie := ["RRC Reconfiguration Complete Indicator"] }]
+
+/-! ## 9.3.1.31 UL Configuration -/
+
+/-- The table of 9.3.1.31. The element is this row: the message writes it once, under its own name for it. -/
+def ulConfigurationIeTable : List Row := [
+  must_ "UL UE Configuration" (.words ["no-data", "shared", "only"])]
+
+/-- The IEs of the messages that are this element. -/
+def ulConfigurationIePlaces : ElementPlaces := { ends := [["UL Configuration"]], shape := .single "UL UE Configuration" }
+
+/-- What the sender says by the element of 9.3.1.31. -/
+def ulConfigurationIeMeanings : List MessageMeaning := [
+    { ie := ["UL UE Configuration"], written := .any, fact := "this is how the UL scheduling is configured at the gNB-DU" },
+    { ie := ["UL UE Configuration"], written := (.word "no-data"), fact := "the gNB-DU does no UL scheduling" },
+    { ie := ["UL UE Configuration"], written := (.word "shared"), fact := "the gNB-DU and another node both do UL scheduling" },
+    { ie := ["UL UE Configuration"], written := (.word "only"), fact := "only the gNB-DU does UL scheduling" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def ulConfigurationIeExample : ElementSent "UL Configuration" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "UL UE Configuration" "no-data"]
+  facts := [
+    { what := "this is how the UL scheduling is configured at the gNB-DU", ie := ["UL UE Configuration"] },
+    { what := "the gNB-DU does no UL scheduling", ie := ["UL UE Configuration"] }]
+
+/-! ## 9.3.1.36 Duplication Activation -/
+
+/-- The table of 9.3.1.36. The element is this row: the message writes it once, under its own name for it. -/
+def duplicationActivationIeTable : List Row := [
+  must_ "Duplication Activation" (.words ["Active", "Inactive"])]
+
+/-- The IEs of the messages that are this element. -/
+def duplicationActivationIePlaces : ElementPlaces := { ends := [["Duplication Activation"], ["DC Based Duplication Activation"]], shape := .single "Duplication Activation" }
+
+/-- What the sender says by the element of 9.3.1.36. -/
+def duplicationActivationIeMeanings : List MessageMeaning := [
+    { ie := ["Duplication Activation"], written := (.word "Active"), fact := "UL PDCP duplication is activated" },
+    { ie := ["Duplication Activation"], written := (.word "Inactive"), fact := "UL PDCP duplication is not activated" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def duplicationActivationIeExample : ElementSent "Duplication Activation" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "Duplication Activation" "Active"]
+  facts := [
+    { what := "UL PDCP duplication is activated", ie := ["Duplication Activation"] }]
+
+/-! ## 9.3.1.42 gNB-CU System Information -/
+
+/-- The table of 9.3.1.42. -/
+def gnbCuSystemInformationIeTable : List Row := [
+  .list "SIB type to Be Updated List" .mandatory none "SIB type to Be Updated Item IEs" none 1 32 [
+    must_ "SIB type" (.integer [(2, 32)]),
+    must_ "SIB message" (.octets none),
+    must_ "Value Tag" (.integer [(0, 31)]),
+    may_ "areaScope" (.words ["true"]) (some .ignore)],
+  may_ "SystemInformationAreaID" (.bits 24 24) (some .ignore)]
+
+/-- The IEs of the messages that are this element. -/
+def gnbCuSystemInformationIePlaces : ElementPlaces := { ends := [["gNB-CU System Information"]] }
+
+/-- What these IEs of 9.3.1.42 have in them. -/
+def gnbCuSystemInformationIeContents : List Content := [
+    { ie := ["SIB type to Be Updated List", "SIB type"], held := (.noneOf [.number 6, .number 7, .number 8]) }]
+
+/-- What the sender says by the element of 9.3.1.42. -/
+def gnbCuSystemInformationIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "the gNB-CU encoded this system information" },
+    { ie := ["SIB type to Be Updated List", "SIB type"], written := .any, fact := "it is the number of the SIB: 2 for sibType2, 3 for sibType3, and so on" },
+    { ie := ["SIB type to Be Updated List", "SIB type"], written := .any, fact := "it is a SIB that TS 38.331 defines, and that the gNB-DU does not generate as clause 5.2.2 of TS 38.470 has it" },
+    { ie := ["SIB type to Be Updated List", "SIB message"], written := .any, fact := "it is this SIB, as clause 6.3.1 of TS 38.331 defines it" },
+    { ie := ["SIB type to Be Updated List", "areaScope"], written := .any, fact := "the SIB is for an area" },
+    { ie := ["SIB type to Be Updated List", "areaScope"], written := .nothing, fact := "the SIB is for the cell only" },
+    { ie := ["SystemInformationAreaID"], written := .any, fact := "this is the system information area that the cell belongs to" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def gnbCuSystemInformationIeExample : ElementSent "gNB-CU System Information" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [list "SIB type to Be Updated List" [[num "SIB type" 2, raw "SIB message" [1], num "Value Tag" 1]]]
+  criticality := [("SIB type to Be Updated List > areaScope", .ignore), ("SystemInformationAreaID", .ignore)]
+  facts := [
+    { what := "the gNB-CU encoded this system information" },
+    { what := "it is the number of the SIB: 2 for sibType2, 3 for sibType3, and so on", ie := ["SIB type to Be Updated List", "SIB type"], place := [1] },
+    { what := "it is a SIB that TS 38.331 defines, and that the gNB-DU does not generate as clause 5.2.2 of TS 38.470 has it", ie := ["SIB type to Be Updated List", "SIB type"], place := [1] }]
+
+/-! ## 9.3.1.66 RLC Failure Indication -/
+
+/-- The table of 9.3.1.66. The element is this row: the message writes it once, under its own name for it. -/
+def rlcFailureIndicationIeTable : List Row := [
+  must_ "Associated LCID" (.elsewhere "38.473 9.3.1.35")]
+
+/-- The IEs of the messages that are this element. -/
+def rlcFailureIndicationIePlaces : ElementPlaces := { ends := [["RLC Failure Indication"]], shape := .single "Associated LCID" }
+
+/-- What the sender says by the element of 9.3.1.66. -/
+def rlcFailureIndicationIeMeanings : List MessageMeaning := [
+    { ie := ["Associated LCID"], written := .any, fact := "this is the LCID of the RLC entity that needs to be re-established" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rlcFailureIndicationIeExample : ElementSent "RLC Failure Indication" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [num "Associated LCID" 1]
+  facts := [
+    { what := "this is the LCID of the RLC entity that needs to be re-established", ie := ["Associated LCID"] }]
+
+/-! ## 9.3.1.67 Uplink TxDirectCurrentList Information -/
+
+/-- The table of 9.3.1.67. The element is this row: the message writes it once, under its own name for it. -/
+def uplinkTxdirectcurrentlistInformationIeTable : List Row := [
+  must_ "Uplink TxDirectCurrentList Information" (.octets none)]
+
+/-- The IEs of the messages that are this element. -/
+def uplinkTxdirectcurrentlistInformationIePlaces : ElementPlaces := { ends := [["Uplink TxDirectCurrentList Information"]], shape := .single "Uplink TxDirectCurrentList Information" }
+
+/-- What these IEs of 9.3.1.67 have in them. -/
+def uplinkTxdirectcurrentlistInformationIeContents : List Content := [
+    { ie := ["Uplink TxDirectCurrentList Information"], held := (.holds ["UplinkTxDirectCurrentList"]) }]
+
+/-- What the sender says by the element of 9.3.1.67. -/
+def uplinkTxdirectcurrentlistInformationIeMeanings : List MessageMeaning := [
+    { ie := ["Uplink TxDirectCurrentList Information"], written := .any, fact := "the UE configured this Uplink TxDirectCurrentList information" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def uplinkTxdirectcurrentlistInformationIeExample : ElementSent "Uplink TxDirectCurrentList Information" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [group "Uplink TxDirectCurrentList Information" [group "UplinkTxDirectCurrentList" []]]
+  facts := [
+    { what := "the UE configured this Uplink TxDirectCurrentList information", ie := ["Uplink TxDirectCurrentList Information"] }]
+
+/-! ## 9.3.1.69 RLC Status -/
+
+/-- The table of 9.3.1.69. The element is this row: the message writes it once, under its own name for it. -/
+def rlcStatusIeTable : List Row := [
+  must_ "Reestablishment Indication" (.words ["reestablished"])]
+
+/-- The IEs of the messages that are this element. -/
+def rlcStatusIePlaces : ElementPlaces := { ends := [["RLC Status"]], shape := .single "Reestablishment Indication" }
+
+/-- What the sender says by the element of 9.3.1.69. -/
+def rlcStatusIeMeanings : List MessageMeaning := [
+    { ie := ["Reestablishment Indication"], written := .any, fact := "it is about a change of the RLC configuration in the container to the UE" },
+    { ie := ["Reestablishment Indication"], written := (.word "reestablished"), fact := "the RLC has been re-established after a change in the radio status" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rlcStatusIeExample : ElementSent "RLC Status" where
+  source := "gNB-DU"
+  target := "gNB-CU"
+  ies := [word "Reestablishment Indication" "reestablished"]
+  facts := [
+    { what := "it is about a change of the RLC configuration in the container to the UE", ie := ["Reestablishment Indication"] },
+    { what := "the RLC has been re-established after a change in the radio status", ie := ["Reestablishment Indication"] }]
+
+/-! ## 9.3.1.70 RRC Version -/
+
+/-- The table of 9.3.1.70. -/
+def rrcVersionIeTable : List Row := [
+  must_ "Latest RRC Version" (.bits 3 3),
+  may_ "Latest RRC Version Enhanced" (.octets (some (3, 3))) (some .ignore)]
+
+/-- The IEs of the messages that are this element. -/
+def rrcVersionIePlaces : ElementPlaces := { ends := [["gNB-DU RRC version"], ["gNB-CU RRC version"]] }
+
+/-- What these IEs of 9.3.1.70 have in them. -/
+def rrcVersionIeContents : List Content := [
+    { ie := ["Latest RRC Version Enhanced"], held := (.oneOf [.octets [0, 0, 0]]), when := (.fact "the gNB-DU does not support the RRC protocol") }]
+
+/-- What the sender says by the element of 9.3.1.70. -/
+def rrcVersionIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "it is about the version of RRC, as TS 38.331 has it" },
+    { ie := ["Latest RRC Version Enhanced"], written := .any, fact := "it is the last version of RRC supported in the release of TS 38.331: for version x.y.z, x is the leftmost byte, y the middle one and z the rightmost" }]
+
+/-- What the receiver does with the element of 9.3.1.70, or with these IEs of it. -/
+def rrcVersionIeDuties : List ReceiverDuty := [
+    { ie := ["Latest RRC Version"], deed := "uses the IE", yes := false }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rrcVersionIeExample : ElementSent "RRC Version" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "Latest RRC Version" "000", raw "Latest RRC Version Enhanced" [0, 0, 0]]
+  criticality := [("Latest RRC Version Enhanced", .ignore)]
+  facts := [
+    { what := "the gNB-DU does not support the RRC protocol" },
+    { what := "it is about the version of RRC, as TS 38.331 has it" },
+    { what := "it is the last version of RRC supported in the release of TS 38.331: for version x.y.z, x is the leftmost byte, y the middle one and z the rightmost", ie := ["Latest RRC Version Enhanced"] }]
+
+/-! ## 9.3.1.71 RRC Delivery Status -/
+
+/-- The table of 9.3.1.71. -/
+def rrcDeliveryStatusIeTable : List Row := [
+  must_ "Delivery Status" (.integer [(0, 4095)]),
+  must_ "Triggering Message" (.integer [(0, 4095)])]
+
+/-- The IEs of the messages that are this element. -/
+def rrcDeliveryStatusIePlaces : ElementPlaces := { ends := [["RRC Delivery Status"]] }
+
+/-- What the sender says by the element of 9.3.1.71. -/
+def rrcDeliveryStatusIeMeanings : List MessageMeaning := [
+    { ie := [], written := .whole, fact := "it is about the delivery of RRC messages to the UE" },
+    { ie := ["Delivery Status"], written := .any, fact := "this is the highest NR PDCP SN delivered to the UE in sequence" },
+    { ie := ["Triggering Message"], written := .any, fact := "this is the NR PDCP SN of the RRC message that set off the report" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def rrcDeliveryStatusIeExample : ElementSent "RRC Delivery Status" where
+  source := "gNB-DU"
+  target := "gNB-CU"
+  ies := [num "Delivery Status" 1, num "Triggering Message" 1]
+  facts := [
+    { what := "it is about the delivery of RRC messages to the UE" },
+    { what := "this is the highest NR PDCP SN delivered to the UE in sequence", ie := ["Delivery Status"] },
+    { what := "this is the NR PDCP SN of the RRC message that set off the report", ie := ["Triggering Message"] }]
+
+/-! ## 9.3.1.77 Associated SCell List -/
+
+/-- The table of 9.3.1.77. The element is this row: the message writes it once, under its own name for it. Where the table and the ASN.1 differ, 9.4 decides, as 9.1 says: see 38.473/28 in problems.json. -/
+def associatedScellListIeTable : List Row := [
+  .list "Associated SCell Item IEs" .mandatory none "" (some .ignore) 1 32 [
+    must_ "SCell ID" (.elsewhere "38.473 9.3.1.12")]]
+
+/-- The IEs of the messages that are this element. -/
+def associatedScellListIePlaces : ElementPlaces := { ends := [["Associated SCell List"]], shape := .listed "Associated SCell Item IEs" }
+
+/-- What the sender says by the element of 9.3.1.77. -/
+def associatedScellListIeMeanings : List MessageMeaning := [
+    { ie := ["Associated SCell Item IEs"], written := .any, fact := "these SCells go with the RLC entity that the RLC Failure Indication names" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def associatedScellListIeExample : ElementSent "Associated SCell List" where
+  source := "gNB-DU"
+  target := "gNB-CU"
+  ies := [list "Associated SCell Item IEs" [[num "SCell ID" 7]]]
+  facts := [
+    { what := "these SCells go with the RLC entity that the RLC Failure Indication names", ie := ["Associated SCell Item IEs"] }]
+
+/-! ## 9.3.1.94 Lower Layer Presence Status Change -/
+
+/-- The table of 9.3.1.94. The element is this row: the message writes it once, under its own name for it. -/
+def lowerLayerPresenceStatusChangeIeTable : List Row := [
+  must_ "Lower Layer Presence Status Change" (.words ["suspend lower layers", "resume lower layers"])]
+
+/-- The IEs of the messages that are this element. -/
+def lowerLayerPresenceStatusChangeIePlaces : ElementPlaces := { ends := [["Lower Layer Presence Status Change"]], shape := .single "Lower Layer Presence Status Change" }
+
+/-- What these IEs of 9.3.1.94 have in them. -/
+def lowerLayerPresenceStatusChangeIeContents : List Content := [
+    { ie := ["Lower Layer Presence Status Change"], held := (.noneOf [.word "resume lower layers"]), when := (.not (.fact "suspend lower layers has been indicated before")) }]
+
+/-- What the sender says by the element of 9.3.1.94. -/
+def lowerLayerPresenceStatusChangeIeMeanings : List MessageMeaning := [
+    { ie := ["Lower Layer Presence Status Change"], written := .any, fact := "the presence of the resources of the lower layers is to change" }]
+
+/-- What the receiver does with the element of 9.3.1.94, or with these IEs of it. -/
+def lowerLayerPresenceStatusChangeIeDuties : List ReceiverDuty := [
+    { ie := ["Lower Layer Presence Status Change"], deed := "stores the CellGroupConfig", when := (.is "Lower Layer Presence Status Change" ["suspend lower layers"]) },
+    { ie := ["Lower Layer Presence Status Change"], deed := "stores another parameter of the ReconfigurationWithSync than the sPCellConfigCommon", when := (.is "Lower Layer Presence Status Change" ["suspend lower layers"]), yes := false },
+    { ie := ["Lower Layer Presence Status Change"], deed := "restores the SCG", when := (.is "Lower Layer Presence Status Change" ["resume lower layers"]) }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def lowerLayerPresenceStatusChangeIeExample : ElementSent "Lower Layer Presence Status Change" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "Lower Layer Presence Status Change" "suspend lower layers"]
+  facts := [
+    { what := "suspend lower layers has been indicated before", yes := false },
+    { what := "the presence of the resources of the lower layers is to change", ie := ["Lower Layer Presence Status Change"] }]
+
+/-! ## 9.3.1.209 Transmission Stop Indicator -/
+
+/-- The table of 9.3.1.209. The element is this row: the message writes it once, under its own name for it. -/
+def transmissionStopIndicatorIeTable : List Row := [
+  must_ "Transmission Stop Indicator" (.words ["true"])]
+
+/-- The IEs of the messages that are this element. -/
+def transmissionStopIndicatorIePlaces : ElementPlaces := { ends := [["Transmission Stop Indicator"]], shape := .single "Transmission Stop Indicator" }
+
+/-- What the sender says by the element of 9.3.1.209. -/
+def transmissionStopIndicatorIeMeanings : List MessageMeaning := [
+    { ie := ["Transmission Stop Indicator"], written := .any, fact := "the gNB-DU is to stop sending data for this DRB, which is under no DAPS handover" }]
+
+/-- An example of this element, with what the sender of the message knows. -/
+def transmissionStopIndicatorIeExample : ElementSent "Transmission Stop Indicator" where
+  source := "gNB-CU"
+  target := "gNB-DU"
+  ies := [word "Transmission Stop Indicator" "true"]
+  facts := [
+    { what := "the gNB-DU is to stop sending data for this DRB, which is under no DAPS handover", ie := ["Transmission Stop Indicator"] }]
+
+end FiveG.F1ap

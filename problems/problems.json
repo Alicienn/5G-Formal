@@ -24146,6 +24146,724 @@
   "why": ""
  },
  {
+  "id": "38.473/27",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.369",
+   "38.473 9.3.1.322",
+   "38.473 9.3.1.312",
+   "38.473 9.4.5"
+  ],
+  "problem": "The presence of these rows is not the same in the table and in the ASN.1: the cause of 9.3.1.369 is mandatory in the table and optional in the ASN.1, and the only row of the two other clauses is optional in the table, while the ASN.1 has it as the element itself, which cannot be there without it. The rows: 9.3.1.369: Future Coverage Modification Cause; 9.3.1.322: ECN Marking or Congestion Information Reporting Status; 9.3.1.312: MBS Multicast Configuration Response Information.",
+  "quotes": [
+   [
+    "38.473 9.3.1.369",
+    "Future Coverage Modification Cause"
+   ],
+   [
+    "38.473 9.3.1.312",
+    "CHOICE MBS Multicast Configuration Response Information"
+   ]
+  ],
+  "reading": "The one of the ASN.1. By 9.1 the ASN.1 takes precedence.",
+  "rules": [
+   "FiveG.F1ap.neighbourFutureCoverageModificationNotificationIeComposition",
+   "FiveG.F1ap.ecnMarkingOrCongestionInformationReportingStatusIeComposition",
+   "FiveG.F1ap.mbsMulticastConfigurationResponseInformationIeComposition",
+   "FiveG.F1ap.followsAsn1ButForConditions"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/28",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.369",
+   "38.473 9.3.1.291",
+   "38.473 9.3.1.77",
+   "38.473 9.3.1.107",
+   "38.473 9.4.4",
+   "38.473 9.4.5"
+  ],
+  "problem": "These rows have a criticality in one of the two and none in the other: the table gives ignore to the list of 9.3.1.369 and reject to the lists and items of 9.3.1.291 and 9.3.1.107, where the ASN.1 has plain fields; the items of 9.3.1.77 have ignore in the ASN.1 and nothing in the table. The rows: 9.3.1.369: Neighbour Future Coverage Modification Notification List; 9.3.1.291: LTM Cells To Be Released Item IEs; 9.3.1.77: Associated SCell Item IEs; 9.3.1.107: Frequency-Domain HSNA Configuration List, Child IAB-Nodes NA Resource List, Parent IAB Nodes NA Resource Configuration List.",
+  "quotes": [
+   [
+    "38.473 9.3.1.77",
+    "Associated SCell Item IEs"
+   ],
+   [
+    "38.473 9.3.1.291",
+    "LTM Cells To Be Released Item IEs"
+   ]
+  ],
+  "reading": "The one of the ASN.1, or none where it has none. By 9.1 the ASN.1 takes precedence.",
+  "rules": [
+   "FiveG.F1ap.neighbourFutureCoverageModificationNotificationIeComposition",
+   "FiveG.F1ap.ltmCellsToBeReleasedListIeComposition",
+   "FiveG.F1ap.associatedScellListIeComposition",
+   "FiveG.F1ap.gnbDuCellResourceConfigurationIeComposition",
+   "FiveG.F1ap.followsAsn1ButForConditions"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/29",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.109",
+   "38.473 9.4.7"
+  ],
+  "problem": "The bound maxnoofIABSTCInfo is 5 in the clause and 45 in the ASN.1. The rows: 9.3.1.109: IAB STC-Info List.",
+  "quotes": [
+   [
+    "38.473 9.3.1.109",
+    "maxnoofIABSTCInfo"
+   ],
+   [
+    "38.473 9.4.7",
+    "maxnoofIABSTCInfo"
+   ]
+  ],
+  "reading": "45. By 9.1 the ASN.1 takes precedence.",
+  "rules": [
+   "FiveG.F1ap.iabStcInfoIeComposition",
+   "FiveG.F1ap.followsAsn1ButForConditions"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/30",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.137",
+   "38.473 9.3.1.197",
+   "38.473 9.4.5"
+  ],
+  "problem": "The values of these numbers begin with 1 in the table and with 0 in the ASN.1. The rows: 9.3.1.137: Carrier Bandwidth; 9.3.1.197: TRP Identifier.",
+  "quotes": [
+   [
+    "38.473 9.3.1.137",
+    "Carrier Bandwidth"
+   ],
+   [
+    "38.473 9.3.1.197",
+    "TRP Identifier"
+   ]
+  ],
+  "reading": "From 0. By 9.1 the ASN.1 takes precedence.",
+  "rules": [
+   "FiveG.F1ap.nrCarrierListIeComposition",
+   "FiveG.F1ap.trpIdIeComposition",
+   "FiveG.F1ap.followsAsn1ButForConditions"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/31",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.257",
+   "38.473 9.4.5"
+  ],
+  "problem": "The angles of a beam are in tenths of a degree in the table, up to 3599 and 1800, and in degrees in the ASN.1, up to 359 and 180, each with a fine part that the table has as well. The rows: 9.3.1.257: TRP Azimuth Angle, TRP Elevation Angle.",
+  "quotes": [
+   [
+    "38.473 9.3.1.257",
+    "TRP Azimuth Angle"
+   ],
+   [
+    "38.473 9.3.1.257",
+    "TRP Elevation Angle"
+   ]
+  ],
+  "reading": "Up to 359 and 180. By 9.1 the ASN.1 takes precedence.",
+  "rules": [
+   "FiveG.F1ap.trpBeamAntennaAnglesIeComposition",
+   "FiveG.F1ap.followsAsn1ButForConditions"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/32",
+  "kind": "gap",
+  "clauses": [
+   "38.473 9.3.1.1",
+   "38.473 9.3.1.10",
+   "38.473 9.3.1.134",
+   "38.473 9.3.1.176",
+   "38.473 9.3.1.182",
+   "38.473 9.3.1.213",
+   "38.473 9.3.1.338",
+   "38.473 9.3.2.4"
+  ],
+  "problem": "These rows have neither a presence nor a range: the Message Type itself, the item of the NR-U channels, the S-NSSAI, the NR CGI of a TRP, the Aperiodic SRS Resource Trigger, the Cell Coverage State, the DL-PRS Resource Set Index and the CHOICE of 9.3.2.4.",
+  "quotes": [
+   [
+    "38.473 9.3.1.134",
+    "S-NSSAI"
+   ],
+   [
+    "38.473 9.3.1.213",
+    "Cell Coverage State"
+   ]
+  ],
+  "reading": "Mandatory, as in the ASN.1.",
+  "rules": [
+   "FiveG.F1ap.messageTypeIeInEveryMessage",
+   "FiveG.F1ap.sliceAvailableCapacityIeComposition",
+   "FiveG.F1ap.trpInformationIeComposition",
+   "FiveG.F1ap.srsResourceTriggerIeComposition",
+   "FiveG.F1ap.coverageModificationNotificationIeComposition",
+   "FiveG.F1ap.aggregatedPrsResourceSetListIeComposition",
+   "FiveG.F1ap.cpTransportLayerInformationIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/33",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.2"
+  ],
+  "problem": "Several causes do not have the same name in the enumeration and in the table of the meanings, such as the ones on user plane resources, on a message that the receiver state does not allow and on an unspecified miscellaneous failure.",
+  "quotes": [
+   [
+    "38.473 9.3.1.2",
+    "Not Enough User Plane Processing Resources Available"
+   ],
+   [
+    "38.473 9.3.1.2",
+    "Unspecified Failure"
+   ]
+  ],
+  "reading": "The names of the enumeration count, and the meaning is that of the nearest name.",
+  "rules": [
+   "FiveG.F1ap.causeIeSaysWhatIsSo"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/34",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.2"
+  ],
+  "problem": "An MBS F1AP ID that is already allocated is a mistake of the first message at the node that owns the other ID: for the UE the gNB-CU ID is checked at the gNB-DU, and the gNB-DU ID at the gNB-CU. For the MBS IDs the two nodes changed places, so that a node would find its own ID allocated in a first message, where it has given none.",
+  "quotes": [
+   [
+    "38.473 9.3.1.2",
+    "The action failed because the gNB-CU MBS F1AP ID is either unknown"
+   ],
+   [
+    "38.473 9.3.1.2",
+    "The action failed because the gNB-CU UE F1AP ID is either unknown"
+   ]
+  ],
+  "reading": "As it is written.",
+  "rules": [
+   "FiveG.F1ap.causeIeSaysWhatIsSo"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/35",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.80"
+  ],
+  "problem": "The sentence lists seven values for six numbers of resource blocks. The first, bw1, is not in the table.",
+  "quotes": [
+   [
+    "38.473 9.3.1.80",
+    "The values bw1, bw6, bw15, bw25, bw50, bw75, bw100 correspond to"
+   ]
+  ],
+  "reading": "The six values of the table stand for the six numbers.",
+  "rules": [
+   "FiveG.F1ap.eUtraTransmissionBandwidthIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/36",
+  "kind": "gap",
+  "clauses": [
+   "38.473 9.3.1.85"
+  ],
+  "problem": "The reduction goes up to 100, but 99 is the highest one that can be wanted in this version; nothing is said of 100.",
+  "quotes": [
+   [
+    "38.473 9.3.1.85",
+    "value 99 indicates the highest desired rate reduction"
+   ]
+  ],
+  "reading": "99 means the highest reduction; 100 is not forbidden and has no meaning.",
+  "rules": [
+   "FiveG.F1ap.uacReductionIndicationIeSaysWhatIsSo"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/37",
+  "kind": "gap",
+  "clauses": [
+   "38.473 9.3.1.53"
+  ],
+  "problem": "A default of 2000 ms is given for an IE whose only row is mandatory, and which the clauses that use it have as optional or conditional: it is not said that this default counts when the whole IE is absent.",
+  "quotes": [
+   [
+    "38.473 9.3.1.53",
+    "The default value is 2000ms."
+   ]
+  ],
+  "reading": "No rule: the element itself cannot be absent and present.",
+  "rules": [],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/38",
+  "kind": "reference",
+  "clauses": [
+   "38.473 9.3.1.125",
+   "38.473 9.3.1.127"
+  ],
+  "problem": "Both clauses make the Maximum Data Burst Volume depend on a Delay Critical IE that their tables do not have. The first is used beside the 5QI descriptor that has one; the second has a Resource Type with the value delay critical GBR instead.",
+  "quotes": [
+   [
+    "38.473 9.3.1.125",
+    "may be included if the Delay Critical IE is set to"
+   ],
+   [
+    "38.473 9.3.1.127",
+    "shall be included if the Delay Critical IE is set to"
+   ]
+  ],
+  "reading": "The Delay Critical IE of the Dynamic 5QI Descriptor beside the list, and the Resource Type of the descriptor.",
+  "rules": [
+   "FiveG.F1ap.alternativeQosParametersSetListIeUse",
+   "FiveG.F1ap.dynamicPqiDescriptorIeUse",
+   "FiveG.F1ap.dynamicPqiDescriptorIeIesWhenCalled"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/39",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.126"
+  ],
+  "problem": "The row of the PQI has the name 5QI, in a clause that is only about the PQI.",
+  "quotes": [
+   [
+    "38.473 9.3.1.126",
+    "This IE contains the standardized or pre-configured PQI"
+   ]
+  ],
+  "reading": "The row keeps its name, and its value is a PQI.",
+  "rules": [
+   "FiveG.F1ap.nonDynamicPqiDescriptorIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/40",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.140"
+  ],
+  "problem": "The bound of the frequency start has another name in the table than in its explanation, a value is called oneEight and oneEighth, and a symbol is missing in a reference to TS 38.214.",
+  "quotes": [
+   [
+    "38.473 9.3.1.140",
+    "Identical to in Clause 5.1.2.2.2 in TS 38.214"
+   ],
+   [
+    "38.473 9.3.1.140",
+    "Value oneEight corresponds to one SSB"
+   ]
+  ],
+  "reading": "The bound is 274, and the value is oneEighth.",
+  "rules": [
+   "FiveG.F1ap.nrPrachConfigurationListIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/41",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.122",
+   "38.473 9.3.1.377"
+  ],
+  "problem": "The bound maxnoofPC5QoSFlows is explained and no row uses it; and the bound of 9.3.1.377 is explained in a table with the heading of the conditions.",
+  "quotes": [
+   [
+    "38.473 9.3.1.122",
+    "maxnoofPC5QoSFlows"
+   ],
+   [
+    "38.473 9.3.1.377",
+    "maxnoofCandidategNBDUs"
+   ]
+  ],
+  "reading": "The first bounds nothing; the second is a bound.",
+  "rules": [
+   "FiveG.F1ap.earlySyncInformationReleaseIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/42",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.134",
+   "38.473 9.3.1.185"
+  ],
+  "problem": "A row has both a presence and a range, where the other tables have one of the two.",
+  "quotes": [
+   [
+    "38.473 9.3.1.134",
+    "S-NSSAI Available Capacity Item"
+   ],
+   [
+    "38.473 9.3.1.185",
+    "DL-PRS Resource Set ARP List"
+   ]
+  ],
+  "reading": "The list is there, with the number of items of the range.",
+  "rules": [
+   "FiveG.F1ap.sliceAvailableCapacityIeComposition",
+   "FiveG.F1ap.dlPrsResourceCoordinatesIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/43",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.176"
+  ],
+  "problem": "The condition writes the name of the TRP Type with another capital.",
+  "quotes": [
+   [
+    "38.473 9.3.1.176",
+    "if the TRP type IE is set to the value"
+   ]
+  ],
+  "reading": "The TRP Type of one of the items is meant.",
+  "rules": [
+   "FiveG.F1ap.trpInformationIeIesInTheirCase"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/44",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.185"
+  ],
+  "problem": "The two choices of an ARP location are mandatory, and their semantics say what their absence means.",
+  "quotes": [
+   [
+    "38.473 9.3.1.185",
+    "If this IE is absent, the Relative Location is zero"
+   ]
+  ],
+  "reading": "They are mandatory, in the table and in the ASN.1, so that the absence cannot be seen.",
+  "rules": [
+   "FiveG.F1ap.dlPrsResourceCoordinatesIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/45",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.193"
+  ],
+  "problem": "An alternative of a CHOICE, Comb Eight, has the presence M, while the other alternatives have none.",
+  "quotes": [
+   [
+    "38.473 9.3.1.193",
+    "Comb Eight"
+   ]
+  ],
+  "reading": "It is an alternative like the others.",
+  "rules": [
+   "FiveG.F1ap.srsResourceIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/46",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.191",
+   "38.473 9.3.1.222",
+   "38.473 9.3.1.328"
+  ],
+  "problem": "A bound has one name in the table and another one in its explanation, by a letter, a space or a hyphen.",
+  "quotes": [
+   [
+    "38.473 9.3.1.191",
+    "maxnoBcastCells"
+   ],
+   [
+    "38.473 9.3.1.222",
+    "maxnoofMBSServiceAreaInformation"
+   ],
+   [
+    "38.473 9.3.1.328",
+    "maxnoofLTMgNB-DUs"
+   ]
+  ],
+  "reading": "The explanation of the name that is nearly the same counts.",
+  "rules": [
+   "FiveG.F1ap.positioningBroadcastCellsIeComposition",
+   "FiveG.F1ap.mbsServiceAreaIeComposition",
+   "FiveG.F1ap.earlyUlSyncConfigurationIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/47",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.473 9.3.1.198",
+   "38.473 9.3.1.232"
+  ],
+  "problem": "A bound is given, 3 or 16, with the remark that this version supports 1 only. It is not said whether a sender may send more.",
+  "quotes": [
+   [
+    "38.473 9.3.1.198",
+    "The current version of the specification supports 1."
+   ],
+   [
+    "38.473 9.3.1.232",
+    "Maximum is 1 in this release."
+   ]
+  ],
+  "reading": "The composition accepts the number of the bound, as the ASN.1 does.",
+  "rules": [
+   "FiveG.F1ap.nrPrsBeamInformationIeComposition",
+   "FiveG.F1ap.pdcMeasurementResultIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/48",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.203"
+  ],
+  "problem": "The value that is not supported is called 60kHz, and kHz60 in the enumeration.",
+  "quotes": [
+   [
+    "38.473 9.3.1.203",
+    "The value 60kHz is not supported in this version"
+   ]
+  ],
+  "reading": "The sender does not send kHz60.",
+  "rules": [
+   "FiveG.F1ap.ssbTimeFrequencyConfigurationIeContentAsSaid"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/49",
+  "kind": "reference",
+  "clauses": [
+   "38.473 9.3.1.240"
+  ],
+  "problem": "The Resource Set Periodicity is looked for in a clause 9.2.235, which does not exist; the other rows refer to 9.3.1.235, which has it.",
+  "quotes": [
+   [
+    "38.473 9.3.1.240",
+    "defined in clause 9.2.235"
+   ]
+  ],
+  "reading": "9.3.1.235 is meant.",
+  "rules": [
+   "FiveG.F1ap.onDemandPrsTrpInformationIeSaysWhatIsSo"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/50",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.300"
+  ],
+  "problem": "The Earliest Burst Arrival Time is a number from 0 on, and its values are said to be negative.",
+  "quotes": [
+   [
+    "38.473 9.3.1.300",
+    "Integer values are negative."
+   ]
+  ],
+  "reading": "The number from 0 to 640000 is taken as the time before the burst arrival time.",
+  "rules": [
+   "FiveG.F1ap.burstArrivalTimeWindowIeSaysWhatIsSo",
+   "FiveG.F1ap.burstArrivalTimeWindowIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/51",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.315"
+  ],
+  "problem": "The alternative for a neighbour cell information that is not provided has the explanation of the alternative of 9.3.1.316: it names the thresholdIndex.",
+  "quotes": [
+   [
+    "38.473 9.3.1.315",
+    "Indicates that the the thresholdIndex as defined in TS 38.331"
+   ]
+  ],
+  "reading": "As it is written.",
+  "rules": [
+   "FiveG.F1ap.updateMbsMulticastNeighbourCellListInformationIeSaysWhatIsSo"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/52",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.70"
+  ],
+  "problem": "The Latest RRC Version is mandatory and not used in this release, and nothing says which bits a sender puts there.",
+  "quotes": [
+   [
+    "38.473 9.3.1.70",
+    "This IE is not used in this release."
+   ]
+  ],
+  "reading": "The sender sends it; the receiver does not use it.",
+  "rules": [
+   "FiveG.F1ap.rrcVersionIeComposition",
+   "FiveG.F1ap.rrcVersionIeUse"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/53",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.255"
+  ],
+  "problem": "The IE for an interval in milliseconds is named Reporting IntervalIMs in its row and ReportingIntervalIMs in the semantics of another one.",
+  "quotes": [
+   [
+    "38.473 9.3.1.255",
+    "ReportingIntervalIMs IE is present"
+   ]
+  ],
+  "reading": "The name of the row counts.",
+  "rules": [
+   "FiveG.F1ap.ueReportingInformationIeUse"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/54",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.372"
+  ],
+  "problem": "The types stand in the column of the ranges, and the column of the types is empty.",
+  "quotes": [
+   [
+    "38.473 9.3.1.372",
+    "SRS Transmission Type"
+   ]
+  ],
+  "reading": "They are types.",
+  "rules": [
+   "FiveG.F1ap.areaSpecificSemiPersistentSrsPositioningInformationIeComposition"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/55",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.368"
+  ],
+  "problem": "The Time for Future Coverage Modification is mandatory even for a cancellation, where it is ignored, and the cause that says so is optional.",
+  "quotes": [
+   [
+    "38.473 9.3.1.368",
+    "The IE is ignored if the Future Coverage Modification Cause is set to"
+   ]
+  ],
+  "reading": "The time is always sent, and not used with the cause cancel.",
+  "rules": [
+   "FiveG.F1ap.futureCoverageModificationNotificationIeComposition",
+   "FiveG.F1ap.futureCoverageModificationNotificationIeUse"
+  ],
+  "found_by": "author, 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.523-1/1",
   "kind": "test",
   "clauses": [
@@ -24701,5 +25419,45 @@
   "found_by": "translator of tests, 37.324",
   "check": "confirmed",
   "why": "The specific message contents give the default DRB sdap-HeaderUL present, as 38.331 requires, so 'without header' holds only for the other DRB and for the downlink."
+ },
+ {
+  "id": "38.473/56",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.4.4",
+   "38.473 9.2.2.1"
+  ],
+  "problem": "In one of the two messages that carry the New gNB-CU UE F1AP ID, the ASN.1 gives it the type of a gNB-DU UE F1AP ID; the name and the table make it an identity of the gNB-CU.",
+  "quotes": [
+   [
+    "38.473 9.4.4",
+    "id-new-gNB-CU-UE-F1AP-ID CRITICALITY reject TYPE GNB-DU-UE-F1AP-ID"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 38.473 9.3",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/57",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.4.4",
+   "38.473 9.2.13.3"
+  ],
+  "problem": "In one message, the ASN.1 gives the two MBS F1AP IDs the types of the UE F1AP IDs; everywhere else they have the types of the MBS F1AP IDs, as the table says.",
+  "quotes": [
+   [
+    "38.473 9.4.4",
+    "id-gNB-CU-MBS-F1AP-ID CRITICALITY reject TYPE GNB-CU-UE-F1AP-ID"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author of 38.473 9.3",
+  "check": "reported",
+  "why": ""
  }
 ]

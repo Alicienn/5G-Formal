@@ -18,9 +18,16 @@ A course is a list of events, in the order of time. Its nodes are `"gNB-CU"` and
 * A list is `list name items`; the row "... Item" is not written, its IEs are those of an item. A row that repeats without a row of a list around it, such as `"SSBs activated List"` or `"Flows Mapped to DRB Item"`, is written in the same way, as a list with the name of the row.
 * A row with rows in it that does not repeat is `group name ies`.
 * A CHOICE is written by the alternative that is chosen, without the CHOICE: `group "Joint" [...]`. An alternative with one IE of its own name in it is written once: `num "gNB-CU Name" 3`, not a group in a group. An alternative with nothing in it (NULL) is `group name []`.
-* An IE defined in 9.3 has the content that its clause gives: a number, a word, octets or a `group`. The rules on 9.2 do not look into it, but where the message itself says something of its content. Leave its parts out where they do not matter: `num "NR CGI" 7` is as good as the two parts of an NR CGI.
+* An IE defined in 9.3 has the content that its clause gives: a number, a word, octets or a `group`. The rules on 9.2 do not look into it, but where the message itself says something of its content; those on 9.3 do, in every message: see below. Leave its parts out where they do not matter: `num "NR CGI" 7` is as good as the two parts of an NR CGI.
 * A container (an OCTET STRING, or an RRC-Container) is a `group` with what it contains, by its name: `group "RRC-Container" [group "DL-DCCH-Message" []]`. Written as octets, nobody has opened it, and no rule judges what is in it.
 * A BIT STRING is a word of 0 and 1, the first bit first.
+
+**The elements of 9.3** (`Elements.lean`) need no event of their own: each rule on an element looks at every place of every message that has it, under the names that the messages give it.
+* An element whose table has several rows, or a row with rows in it, is a `group` or a `list` with them. A number in its place is a stand-in: no rule of 9.3 judges it.
+* An element whose table has one row without rows in it is written once, by the name that the message gives it and with the value of this row: `num "NR PCI" 1`, `raw "PLMN Identity" [0x62, 0xF2, 0x10]`, `word "SFN Offset" "1001..."`. It is the value that is judged, so that no stand-in is possible here.
+* An element that the text writes within its own row of the same name is written once as well, as the alternatives of a CHOICE are.
+* Facts, deeds and criticalities have the full path from the top of the message, as for the message itself, with `place` for the lists on the way: `ie := ["Served Cells To Add List", "Served Cell Information", "SFN Offset"], place := [1]`. The rules count the path from the element, and say so in their definitions: `ie := ["SFN Time Offset"]`. A fact without `ie` is about the whole message, and holds for each element in it.
+* Some clauses ask for something that is beside the element, such as another IE of the same item. In their definitions, `"the message"` is the name of the message, and `"around it"` has the IEs beside the element and beside each row that leads to it. A course does not write these two.
 
 **Criticality**: `criticality` has the Criticality Information that the message gives, for as many IEs as you want to look at. The key is the place of the IE in the table, with " > " between the rows, without the CHOICEs and without the row of the item: `("DRB to Be Setup List > DRB ID", .reject)`. The Message Type is `"Message Type"`; a CHOICE, as an IE of its own, is `"CHOICE "` and its name; for the repetitions of an item, all alike, the key ends with the name of the row of the item: `"Cause List > Cause Item"`.
 
@@ -28,6 +35,7 @@ A course is a list of events, in the order of time. Its nodes are `"gNB-CU"` and
 * `sends` uses up what the sender was said to know about this message name and this `about`: a `knows` counts for the next such message only. At the receiver, the message takes the place of the earlier one with the same name and the same `about`, for the `does` that follow. It also opens a request, if it is one, and ends the request that it answers.
 * `knows` adds to what is known. Saying the same fact again with another `yes` does not take the first one back: say each fact once for a message.
 * `does` changes nothing: it is judged at once, against the last message with this name that the node received about the same thing. Before such a message, it says nothing.
+* None of the three changes an element that an earlier message had: a message is judged by what is in it and by what its own sender knew, and a deed by the message that it is done with. An element that is absent from a later message is not taken back by it in the eyes of these rules; what a node keeps is the matter of the procedures of clause 8.
 
 **Silence**: a rule judges only what the course says. A condition that rests on a fact is not judged while the fact is not given: not true, and not false.
 
