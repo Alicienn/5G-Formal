@@ -7816,6 +7816,26 @@
   "why": ""
  },
  {
+  "id": "24.501/269",
+  "kind": "ambiguity",
+  "clauses": [
+   "24.501 6.2.8",
+   "24.501 6.4.1.4.2"
+  ],
+  "problem": "The general clause on S-NSSAI based congestion bars new session requests while T3585 runs, except for high priority access and a change of the data off status; the clauses on the rejects also let the UE ask for emergency services meanwhile.",
+  "quotes": [
+   [
+    "24.501 6.2.8",
+    "unless the UE is a UE configured for high priority access in selected PLMN"
+   ]
+  ],
+  "reading": "Emergency requests are allowed while T3585 runs.",
+  "rules": [],
+  "found_by": "reader of 24.501, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "24.560/1",
   "kind": "ambiguity",
   "clauses": [
@@ -16052,6 +16072,552 @@
   "why": ""
  },
  {
+  "id": "29.571/23",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.8.2"
+  ],
+  "problem": "The base number of the charging identifier of an SMF is said to be at most 4294967295, but the pattern takes any number of ten digits.",
+  "quotes": [
+   [
+    "29.571 5.8.2",
+    "0 to 4294967295 included"
+   ]
+  ],
+  "reading": "Both count: a number above 4294967295 is refused.",
+  "rules": [
+   "FiveG.CommonData.chargingAndAreaCodesHaveTheirForm"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/24",
+  "kind": "reference",
+  "clauses": [
+   "29.571 5.6.4.2",
+   "29.571 5.6.3.6"
+  ],
+  "problem": "The conditions of MdtConfiguration speak of an attribute measurementList, which its table does not have (measurementLteList and measurementNrList), and those of collectionPeriodRmmNr of the values M4 and M5, which the enumeration only has with a direction.",
+  "quotes": [
+   [
+    "29.571 5.6.4.2",
+    "any of the \"M4\" or \"M5\" is contained in measurementList attribute in NR"
+   ]
+  ],
+  "reading": "The list for the radio technology named, and M4_DL, M4_UL, M5_DL or M5_UL.",
+  "rules": [
+   "FiveG.CommonData.mdtAttributesFollowTheJob",
+   "FiveG.CommonData.gnssInLteNeedsM1"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/25",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.6.4.2"
+  ],
+  "problem": "loggingDuration and loggingDurationNr have the presence O, while their text says that they shall be there for logged MDT and logged MBSFN MDT.",
+  "quotes": [
+   [
+    "29.571 5.6.4.2",
+    "if the job type parameter is configured for Logged MDT or Logged MBSFN MDT"
+   ]
+  ],
+  "reading": "The sentence counts, and both are asked for.",
+  "rules": [
+   "FiveG.CommonData.mdtAttributesFollowTheJob"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/26",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.6.4.2"
+  ],
+  "problem": "For immediate MDT the list of measurements for LTE and the one for NR shall both be there, and for logged MDT both durations, whatever the radio technology; other attributes of the table have a condition on it. A job for NR alone would have to list measurements for LTE.",
+  "quotes": [
+   [
+    "29.571 5.6.4.2",
+    "contain a list of the measurements that shall be collected for LTE"
+   ]
+  ],
+  "reading": "As written: both are asked for.",
+  "rules": [
+   "FiveG.CommonData.mdtAttributesFollowTheJob"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/27",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.11.4.7"
+  ],
+  "problem": "fingerprint shall be there for a DTLS connection, and the same row says that it is deprecated and replaced by fingerprints, which shall be there too.",
+  "quotes": [
+   [
+    "29.571 5.11.4.7",
+    "This attribute is deprecated and replaced by the \"fingerprints\" attribute."
+   ]
+  ],
+  "reading": "As written: both are asked for.",
+  "rules": [
+   "FiveG.CommonData.secureChannelAttributesAreGiven"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/28",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.11.4.2"
+  ],
+  "problem": "The subprotocol of a data channel stream is http by default for a bootstrap data channel, but the OpenAPI file gives it a pattern of 20 hexadecimal digits, which http does not fit.",
+  "quotes": [
+   [
+    "29.571 5.11.4.2",
+    "It defaults to \"http\" if the mediaId represents bootstrap data channel"
+   ]
+  ],
+  "reading": "The table counts: any string.",
+  "rules": [
+   "FiveG.CommonData.bootstrapChannelSpeaksHttp",
+   "FiveG.CommonData.channelObjectsHaveTheirAttributes"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/29",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.11.4.2"
+  ],
+  "problem": "At most one of maxRetry and maxTime may be there, and each has the default 0: a stream with one of them has the other at 0 by default, which would forbid any retransmission.",
+  "quotes": [
+   [
+    "29.571 5.11.4.2",
+    "At most one of the two attributes shall be present."
+   ]
+  ],
+  "reading": "The absence of each means 0, as written.",
+  "rules": [
+   "FiveG.CommonData.oneLimitOfTransmissionAtMost",
+   "FiveG.CommonData.channelAndReportSettingsAreUnderstood"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/30",
+  "kind": "reference",
+  "clauses": [
+   "29.571 5.9.4.13"
+  ],
+  "problem": "The table names the identities of the keys mskID and mtkID, the OpenAPI file mskId and mtkId.",
+  "quotes": [
+   [
+    "29.571 5.9.4.13",
+    "MSK ID as defined in TS 33.246"
+   ]
+  ],
+  "reading": "Either name is taken, one of them alone.",
+  "rules": [
+   "FiveG.CommonData.mbsObjectsHaveTheirAttributes",
+   "FiveG.CommonData.availableMtkIsIdentified"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/31",
+  "kind": "reference",
+  "clauses": [
+   "29.571 5.6.4.2"
+  ],
+  "problem": "The table has reportAmountPerMeasurementNR, the OpenAPI file reportAmountPerMeasurementNr.",
+  "quotes": [
+   [
+    "29.571 5.6.4.2",
+    "A map (list of key-value pairs where MeasurementNrForMdt serves as key"
+   ]
+  ],
+  "reading": "Either name is taken.",
+  "rules": [
+   "FiveG.CommonData.traceObjectsHaveTheirAttributes"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/32",
+  "kind": "reference",
+  "clauses": [
+   "29.571 5.11.4.12"
+  ],
+  "problem": "The table names the event of a report imsevent, the OpenAPI file imsEvent.",
+  "quotes": [
+   [
+    "29.571 5.11.4.12",
+    "Event that is reported."
+   ]
+  ],
+  "reading": "Either name is taken, one of them alone.",
+  "rules": [
+   "FiveG.CommonData.imsEventObjectsHaveTheirAttributes",
+   "FiveG.CommonData.imsEventAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/33",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.5.2",
+   "29.571 5.6.2",
+   "29.571 5.6.4.2",
+   "29.571 5.6.4.6",
+   "29.571 5.8.4.2",
+   "29.571 5.11.4.14"
+  ],
+  "problem": "Names with a wrong letter: SamplingRatioRM for SamplingRatioRm, ArfcnValueNr for ArfcnValueNR, ReportIntervaLNrMdt for ReportIntervalNrMdt, QoSFlowUsageReport for QosFlowUsageReport, adsStatus for adcStatus.",
+  "quotes": [
+   [
+    "29.571 5.11.4.14",
+    "It shall be contained when adsStatus is"
+   ]
+  ],
+  "reading": "The name of the OpenAPI file.",
+  "rules": [
+   "FiveG.CommonData.traceObjectsHaveTheirAttributes",
+   "FiveG.CommonData.imsEventAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/34",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.5.4.13A",
+   "29.571 5.5.4.14A"
+  ],
+  "problem": "The text lists the attributes that may be null in the types that modify a protocol description and an RTP header extension, without addRtpHeaderExtInfo and pduSetPduCountActive; the OpenAPI file lets both be null.",
+  "quotes": [
+   [
+    "29.571 5.5.4.14A",
+    "attributes \"rtpHeaderExtId\", \"longFormat\" and \"pduSetSizeActive\" with the OpenAPI"
+   ]
+  ],
+  "reading": "The text counts: these two are not null.",
+  "rules": [
+   "FiveG.CommonData.qosObjectsHaveTheirAttributes",
+   "FiveG.CommonData.removableAttributesMayBeNull"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/35",
+  "kind": "gap",
+  "clauses": [
+   "29.571 5.5.4.14A"
+  ],
+  "problem": "In a modification, pduSetSizeActive and the like may be there if the type of the extension has some value; nothing is said of a modification without the type, which may stay as it was.",
+  "quotes": [
+   [
+    "29.571 5.5.4.14A",
+    "This IE may be present if the rtpHeaderExtType is set to \"PDU_SET_MARKING\""
+   ]
+  ],
+  "reading": "Only another type given in the same value shuts these attributes out.",
+  "rules": [
+   "FiveG.CommonData.qosAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/36",
+  "kind": "gap",
+  "clauses": [
+   "29.571 5.6.4.5"
+  ],
+  "problem": "The note says what an MBSFN area means with both attributes, with the carrier frequency alone and with none, and not with the identity alone.",
+  "quotes": [
+   [
+    "29.571 5.6.4.5",
+    "If both mbsfnAreaId and carrierFrequency are absent, any MBSFN area is indicated."
+   ]
+  ],
+  "reading": "No rule judges this case.",
+  "rules": [
+   "FiveG.CommonData.mbsfnAreasAreReadTogether"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/37",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.11.2"
+  ],
+  "problem": "The maximum message size is in bytes in the table, without a bound, and at most 64 in the OpenAPI file, where kilobytes may be meant.",
+  "quotes": [
+   [
+    "29.571 5.11.2",
+    "the maximum SCTP user message size (indicated in bytes)"
+   ]
+  ],
+  "reading": "The table counts: no upper bound.",
+  "rules": [
+   "FiveG.CommonData.imsSimpleValuesHaveTheirForm"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/38",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.5.4.16",
+   "29.571 5.6.3.20"
+  ],
+  "problem": "The introduction of RtpPayloadInfoRm says that it modifies ProtocolDescription, and that of LoggingDurationNrMdt names LoggingDurationMdt.",
+  "quotes": [
+   [
+    "29.571 5.6.3.20",
+    "The enumeration LoggingDurationMdt defines Logging Duration in NR"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/39",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.5.4.13"
+  ],
+  "problem": "rtpPayloadInfoList has the cardinality 1..N, and a note says that it has one element in this release. The nullable type of 5.5.4.13A has no such note.",
+  "quotes": [
+   [
+    "29.571 5.5.4.13",
+    "the rtpPayloadInfoList contains only one RtpPayloadInfo element"
+   ]
+  ],
+  "reading": "One element in ProtocolDescription; no limit in the nullable type.",
+  "rules": [
+   "FiveG.CommonData.oneDescriptionOfPayloads"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/40",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.9.4.6"
+  ],
+  "problem": "Note 2 asks that the area served by an MB-UPF be larger than the one served by an AMF or its set, and explains it as an AMF receiving one information transfer only; an area that is the same, or that cuts across the one of the AMF, is not settled.",
+  "quotes": [
+   [
+    "29.571 5.9.4.6",
+    "shall be larger than the MBS service area served by an AMF"
+   ]
+  ],
+  "reading": "Both are asked for as written.",
+  "rules": [
+   "FiveG.CommonData.mbsNodesPassOnAndDivideAreas",
+   "FiveG.CommonData.mbsNodesRefrain"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/41",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.9.4.6"
+  ],
+  "problem": "redMbsServArea and extRedMbsServArea shall both be there when the area is reduced, and a note says that they exclude each other because they go on different interfaces.",
+  "quotes": [
+   [
+    "29.571 5.9.4.6",
+    "Accordingly, they are mutually exclusive"
+   ]
+  ],
+  "reading": "The second over N33, the first over the others.",
+  "rules": [
+   "FiveG.CommonData.neededMbsAttributesAreGiven",
+   "FiveG.CommonData.mbsAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/42",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.9.4.6",
+   "29.571 5.9.4.7"
+  ],
+  "problem": "serviceType of MbsSession and notifyUri of MbsSessionSubscription have the presence M and are write-only: a response cannot respect both.",
+  "quotes": [
+   [
+    "29.571 5.9.4.6",
+    "MBS Service Type (either multicast or broadcast service)"
+   ]
+  ],
+  "reading": "They are asked for in a request only.",
+  "rules": [
+   "FiveG.CommonData.neededMbsAttributesAreGiven",
+   "FiveG.CommonData.mbsAttributesShouldGoInTheirDirection"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/43",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.5.4.3",
+   "29.571 5.9.4.19"
+  ],
+  "problem": "The averaging window shall be present only for a GBR flow: it may mean that it is always there for such a flow, or only that it is not there for another.",
+  "quotes": [
+   [
+    "29.571 5.5.4.3",
+    "shall be present only for a GBR QoS flow or a Delay Critical GBR"
+   ]
+  ],
+  "reading": "It is not there for another flow; nothing is asked for a GBR flow.",
+  "rules": [
+   "FiveG.CommonData.qosAttributesAgree",
+   "FiveG.CommonData.mbsAttributesStayInTheirCase"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/44",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.5.2",
+   "29.571 5.5.4.4"
+  ],
+  "problem": "The averaging window has the default 2000, but when it is absent beside a standardized or preconfigured 5QI, the value of this 5QI counts, which may be another.",
+  "quotes": [
+   [
+    "29.571 5.5.2",
+    "Maximum = 4095. Default = 2000"
+   ]
+  ],
+  "reading": "The default is for the description of a dynamic 5QI of a GBR flow.",
+  "rules": [
+   "FiveG.CommonData.averagingWindowIsTwoSecondsByDefault"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/45",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.11.4.23"
+  ],
+  "problem": "uid has the type Uri, and its text lets it be a free text, which this type refuses.",
+  "quotes": [
+   [
+    "29.571 5.11.4.23",
+    "It MAY also be reset to free-form text."
+   ]
+  ],
+  "reading": "Any text is taken.",
+  "rules": [
+   "FiveG.CommonData.uidMayBeAFreeText",
+   "FiveG.CommonData.callerObjectsHaveTheirAttributes"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/46",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.11.3.6"
+  ],
+  "problem": "The values of ImsEvent shall comply with the table, and a note under it says that event types that are not standardized can be accepted.",
+  "quotes": [
+   [
+    "29.571 5.11.3.6",
+    "non-standardized event types can be accepted even if the semantics are unknown"
+   ]
+  ],
+  "reading": "The values of the table, as the note of the body asks for nothing.",
+  "rules": [
+   "FiveG.CommonData.imsEnumerationsHaveOneOfTheirValues"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/47",
+  "kind": "reference",
+  "clauses": [
+   "29.571 5.12.2"
+  ],
+  "problem": "The octets of an ambient IoT area code are said to be coded as in 32.422, which is about trace and does not define such a code.",
+  "quotes": [
+   [
+    "29.571 5.12.2",
+    "Octets shall be coded according to TS 32.422"
+   ]
+  ],
+  "reading": "Only the digits and their order are judged.",
+  "rules": [
+   "FiveG.CommonData.serviceHexadecimalsWriteTheirNumber"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "33.501/1",
   "kind": "contradiction",
   "clauses": [
@@ -19764,6 +20330,247 @@
    "FiveG.NrRrc.generalProtectedOnceActive"
   ],
   "found_by": "reader of 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/15",
+  "kind": "contradiction",
+  "clauses": [
+   "38.331 5.2.2.4.2",
+   "38.331 5.3.13.1d"
+  ],
+  "problem": "For the PTM configuration missing in a new cell, 5.2.2.4.2 resumes for a joined multicast session whose G-RNTI the UE was told to stop monitoring, while 5.3.13.1d resumes for one whose G-RNTI it was not told to stop monitoring. The second makes sense; the first looks like a lost negation.",
+  "quotes": [
+   [
+    "38.331 5.2.2.4.2",
+    "for which the UE was indicated to stop monitoring G-RNTI"
+   ],
+   [
+    "38.331 5.3.13.1d",
+    "for which the UE is not indicated to stop monitoring the G-RNTI"
+   ]
+  ],
+  "reading": "Each rule follows the letter of its own clause.",
+  "rules": [
+   "FiveG.NrRrc.siResumesFromSib1",
+   "FiveG.NrRrc.resumeForMulticast"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/16",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.2.2.4.5"
+  ],
+  "problem": "For a non-serving frequency in SIB4 with a supported emission, the last step applies p-Max in the branch where frequencyBandListSUL is absent or has no supported emission, without saying for which uplink. When there is no supplementary uplink, this p-Max would come on top of the additionalPmax that an earlier step applied.",
+  "quotes": [
+   [
+    "38.331 5.2.2.4.5",
+    "if frequencyBandListSUL is present in SIB4 and, for the frequency band selected"
+   ]
+  ],
+  "reading": "The rule reads this p-Max as that of the supplementary uplink, and asks for it only when a band was selected for it.",
+  "rules": [
+   "FiveG.NrRrc.siPowerFromSib4"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/17",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.2.2.2.1"
+  ],
+  "problem": "Validity compares the systemInformationAreaID and the valueTag received with those stored, without saying what holds when one of them is absent on both sides: identical, or not comparable.",
+  "quotes": [
+   [
+    "38.331 5.2.2.2.1",
+    "are identical to the PLMN-Identity, the systemInformationAreaID and the valueTag associated"
+   ]
+  ],
+  "reading": "The rule takes values absent on both sides as the same.",
+  "rules": [
+   "FiveG.NrRrc.siSibValidity",
+   "FiveG.NrRrc.siPosSibValidity"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/18",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.2.2.3.3b"
+  ],
+  "problem": "When the UE does not support the bands of od-SIB1-Config, the cell is barred and the procedure ends, yet the two steps that start Random Access stand at the same level after it. They are two separate conditions, one for each uplink, without an else, although the criteria of 38.321 choose one uplink. The field is also spelt in two ways, od-SIB1-Config and od-sib1-Config.",
+  "quotes": [
+   [
+    "38.331 5.2.2.3.3b",
+    "acquire the requested SIB1 message as defined in as specified in TS 38.213"
+   ]
+  ],
+  "reading": "The rule starts no Random Access after the procedure has ended.",
+  "rules": [
+   "FiveG.NrRrc.siRequestsSib1"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/19",
+  "kind": "gap",
+  "clauses": [
+   "38.331 5.3.13.2",
+   "38.331 5.3.14.1"
+  ],
+  "problem": "When a cell re-selection with a validity area of the positioning SRS triggers the resumption, the UE selects Access Category 2 or 8, but no step performs the unified access control with it. In the same way, Access Category 2 is selected for the positioning SRS triggered by upper layers after the access control of that branch has been done.",
+  "quotes": [
+   [
+    "38.331 5.3.13.2",
+    "the resumption of the RRC connection is triggered due to cell reselection as specified in"
+   ]
+  ],
+  "reading": "The rule asks for the selection of the category and says nothing of the access control in this branch.",
+  "rules": [
+   "FiveG.NrRrc.resumeChecksAccess"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/20",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.3.13.2",
+   "38.331 5.3.13.8"
+  ],
+  "problem": "For an RNA update without an emergency service, 5.3.13.2 selects Access Category 8 and sets no resumeCause, although it sets one in each sister branch. The cause rna-Update is only in 5.3.13.8.",
+  "quotes": [
+   [
+    "38.331 5.3.13.8",
+    "with resumeCause set to rna-Update"
+   ]
+  ],
+  "reading": "The rule takes rna-Update from 5.3.13.8, and emergency from 5.3.13.2 during an emergency service.",
+  "rules": [
+   "FiveG.NrRrc.resumeCauseSet"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/21",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.13.2"
+  ],
+  "problem": "An L2 Intermediate U2N Relay UE applies the SRAP, SL-RLC1 and PDCP defaults with the L2 U2N Remote UE, but the later step that applies SL-RLC0 for SRB0 names only the Remote UE. By the else, the intermediate relay then applies the CCCH configuration and timeAlignmentTimerCommon of Uu.",
+  "quotes": [
+   [
+    "38.331 5.3.13.2",
+    "apply the timeAlignmentTimerCommon included in SIB1"
+   ]
+  ],
+  "reading": "The rule follows the letter: only an L2 U2N Remote UE applies SL-RLC0.",
+  "rules": [
+   "FiveG.NrRrc.resumeSetsUp"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/22",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.3.13.1a"
+  ],
+  "problem": "The sentence on the L2 U2N Relay UE says that a connection establishment is resumed; it is the connection that is.",
+  "quotes": [
+   [
+    "38.331 5.3.13.1a",
+    "an RRC connection establishment is resumed in the following cases"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/23",
+  "kind": "wording",
+  "clauses": [
+   "38.331 5.3.13.4"
+  ],
+  "problem": "Slips in the content of RRCResumeComplete: the third condition for rlf-InfoAvailable ends with an or that nothing follows, the variable VarMeasReselectionConfig is misspelt, and two words are doubled.",
+  "quotes": [
+   [
+    "38.331 5.3.13.4",
+    "set the content of the of RRCResumeComplete message"
+   ],
+   [
+    "38.331 5.3.13.4",
+    "listed in measReselectionCarrierListNR in VarMeasRelectionConfig"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/24",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.331 5.3.13.5",
+   "38.331 5.3.3.7"
+  ],
+  "problem": "VarConnEstFailReportList is cleared when the registered network differs from the one stored in any entry: this can mean in all entries or in some. The two conditions for it, by PLMN and by SNPN, follow each other without an or, and the reset of numberOfConnFail compares the current cell with measResultFailedCell without requiring that a report is stored.",
+  "quotes": [
+   [
+    "38.331 5.3.13.5",
+    "is not equal to plmn-identity in networkIdentity stored in any entry of VarConnEstFailReportList"
+   ]
+  ],
+  "reading": "The rules read the two conditions as alternatives, and leave the meaning of any entry to the fact that they use.",
+  "rules": [
+   "FiveG.NrRrc.resumeExpires"
+  ],
+  "found_by": "author, 38.331",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.331/25",
+  "kind": "contradiction",
+  "clauses": [
+   "38.331 5.3.13.11"
+  ],
+  "problem": "The clause sends the UE to RRC_IDLE when it cannot comply with a part of RRCResume, without an exception, and NOTE 2 says that it does not go there when the reason is its temporary capability restriction for MUSIM: behaviour that a note cannot set.",
+  "quotes": [
+   [
+    "38.331 5.3.13.11",
+    "does not apply above failure handling in case the UE is unable to apply"
+   ]
+  ],
+  "reading": "The rule leaves that case open.",
+  "rules": [
+   "FiveG.NrRrc.resumeCannotComply"
+  ],
+  "found_by": "author, 38.331",
   "check": "reported",
   "why": ""
  },

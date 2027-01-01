@@ -17,4 +17,4 @@ Read `README.md`. Then:
 - Work follows `plan/packages.json`, in order (`python tools/plan.py show`); `docs/plan.md` says how a package ends. A clause of a later package may be written early when a rule needs it.
 - Never open a conformance test or a specification `reserved` in the plan while writing or reviewing rules: they check the rules afterwards. Only the agent who translates tests at a checkpoint reads them.
 - Everything in the repository is in English.
-- Before a commit: `python tools/check.py` runs every check. Commit only if it exits with 0.
+- Before a commit: `python tools/check.py` runs every check, except the slow test of the tools when no tool has changed since `origin/main`; GitHub runs that one for each pull request. Commit only if it exits with 0.

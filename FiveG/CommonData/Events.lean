@@ -4,7 +4,7 @@ import FiveG.Sbi.Events
 
 These types have no message of their own: any request or response of a service may carry their values. Before a node sends a message, it says with `carriesValue` where a value of a common data type stands in it, and what it knows of this value. The rules then look at this value and at all those inside it. A node that received a value says with `concludes` what it takes from it, and with `performs` what it does because of it.
 
-The circumstances are written in the words of the tables: those of `needed`, `wanted`, `offered` and `barred` in `GenericTypes.lean` and `NetworkTypes.lean`, those of the cases and duties beside the rules. What is not said is not judged. What a sender knows is given as pairs: the name that the table gives in `says` to what an attribute holds, with the JSON value, written as a text; the other names are given beside the rules that read them. -/
+The circumstances are written in the words of the tables: those of `needed`, `wanted`, `offered` and `barred` in the files of types, those of the cases and duties beside the rules. What is not said is not judged. What a sender knows is given as pairs: the name that the table gives in `says` to what an attribute holds, with the JSON value, written as a text; the other names are given beside the rules that read them. -/
 namespace FiveG.CommonData
 open FiveG.NrRlc (Octets)
 open FiveG.Gtpu (Packs pack unpack join partsOf part Said)
