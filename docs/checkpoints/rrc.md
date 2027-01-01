@@ -22,3 +22,5 @@ Why so much: the author wrote the vocabulary, then launched five copies of itsel
 # System information and resume: 5.2.2 and 5.3.13
 
 2027-01-01, by an author on Opus 5.6, for **$16.10**: 122 rules in 19 subjects, no existing rule changed, 11 problems of the text (38.331/15 to 38.331/25), not checked yet. Not expressed: the access control that the text leaves out after a cell re-selection for positioning, the p-Max of an uplink that it does not name, and the exception for MUSIM, which stands in a note only.
+
+The first part of the reconfiguration (5.3.5.1 to 5.3.5.8), on 1 January 2027, by an author on Opus 5.6, for **$11.81**: 73 rules over 29 clauses, 10 problems of the text. Left open on purpose where two readings of the text differ. What a full configuration releases by itself waits for 5.3.5.11.

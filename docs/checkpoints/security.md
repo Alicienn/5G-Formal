@@ -9,3 +9,5 @@ First reading of 5.9.3.2a to 6.1.3.2.0, the same day, by a new reader of Opus 5.
 # Second part: 6.4 to 6.9
 
 2027-01-01, by another author on Opus 5.6, for **$7.40**: 323 rules in 26 subjects, 10 more problems of the text (33.501/14 to 33.501/23). The author had put the reading of security headers and of four NGAP messages into the shared `Events.lean`, which would have made the readings of the whole first part lapse; these definitions now stand in `Packets.lean`, which only the new rules use.
+
+First readings of the second part, and the repair of what readers left open in six specifications (1 January 2027): 91 clauses read, 77 accepted at once. The repair, by an author on Opus 5.6, settled 128 remarks over 69 clauses for **$15.61**, with 87 new rules; no remark was turned down, and two rules went because the text does not ask for them.

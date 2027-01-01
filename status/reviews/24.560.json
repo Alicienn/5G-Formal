@@ -1,74 +1,74 @@
 {
  "5.12.2.3.2": {
   "text": "07a4f6a0085fa860",
-  "reader": "opus-5-6-r-64bad04f",
-  "date": "2026-12-29",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Aiml.answersError": {
-    "digest": "31562dacefca8a7b42e0",
+    "digest": "8e704222f393460fdd66",
     "match": true,
     "observable": true,
-    "why": "If the source is refused or processing fails, the AIMLE client shall answer with an error status code, save where the clause's redirection permission applies."
+    "why": "An unauthorized source or a processing failure gets an error status code, with ProblemDetails per clause 6.11.7 and TS 29.122 clause 5.2.6, or the permitted redirect."
    },
    "FiveG.Aiml.answersNoContent": {
-    "digest": "8d8d175a2775539228cd",
+    "digest": "c6b79c8dcc7fd57edfc7",
     "match": true,
     "observable": true,
-    "why": "If the source is authorized and nothing failed, the AIMLE client shall answer 204, save where the clause's redirection permission applies."
+    "why": "An authorized source with no failure gets 204, and the only exception allowed is the redirection that the text permits when one is needed."
    },
    "FiveG.Aiml.checksSource": {
-    "digest": "4e4a2d9c23f9e6d4b5e3",
+    "digest": "7c0a399215e8af11af70",
     "match": true,
     "observable": true,
-    "why": "On every received request the AIMLE client shall perform the authorization check, which its own trace notes can show."
+    "why": "On receipt the AIMLE client shall perform an authentication and authorization check, and the watch reads it from the server's own notes."
    },
    "FiveG.Aiml.followsRedirect": {
-    "digest": "492e48760e2b888bfc36",
+    "digest": "50a88217af83e720a6d9",
     "match": true,
     "observable": true,
-    "why": "After a redirection the POST request should be sent to the alternative URI given in Location, with the same method and body."
+    "why": "After a redirect, the POST request should be sent to the alternative URI given in Location (TS 29.122 clause 5.2.10), a should on the source AIMLE client."
    },
    "FiveG.Aiml.givesInfoType": {
-    "digest": "98a2a88c337affbdfa2b",
+    "digest": "1ab93fd7e33c87cd7d11",
     "match": true,
     "observable": true,
-    "why": "The request body shall carry exactly one aimlInfoType, a value of AimlInfoType that agrees with the type to be transferred when it is known."
+    "why": "aimlInfoType shall carry the AimlInfoType of the information being transferred."
    },
    "FiveG.Aiml.givesTaskType": {
-    "digest": "fee9cf722896c67f4fce",
+    "digest": "4f178a88a1a1e6949434",
     "match": true,
     "observable": true,
-    "why": "The request body shall carry exactly one aimlTaskType, a value of AimlOperation that agrees with the operation to be transferred when it is known."
+    "why": "aimlTaskType shall carry the AimlOperation of the operation being transferred."
    },
    "FiveG.Aiml.mayGiveTransferTime": {
-    "digest": "2a912d2cc6fe4dda84f4",
+    "digest": "569bcb3408a425dd78d5",
     "match": true,
     "observable": true,
-    "why": "The request may contain the requested time in aimlTaskTransferTime, typed TimeWindow."
+    "why": "The source AIMLE client may include aimlTaskTransferTime, a TimeWindow of 0..1, exactly as list entry 3 allows."
    },
    "FiveG.Aiml.mayRedirect": {
-    "digest": "252497f84ba7b9c1f705",
+    "digest": "5f571d9c08d39ae71515",
     "match": true,
     "observable": true,
-    "why": "When it determined that the request needs redirection, the AIMLE client may answer 307 or 308 with a Location giving an alternative URI."
+    "why": "When the request needs redirection, the AIMLE client may answer 307 or 308 with a Location that gives an alternative URI."
    },
    "FiveG.Aiml.redirectGivesLocation": {
-    "digest": "3fce5fb134ee16df42a8",
+    "digest": "5175818fb784fa3007f0",
     "match": true,
     "observable": true,
-    "why": "A 307 or 308 answer includes a Location header with an alternative URI, which clause 6.11.4.3.2 states with shall."
+    "why": "A 307 or 308 must include a Location header with an alternative URI (clause 5.12.2.3.2 and tables 6.11.4.3.2-2 to 4)."
    },
    "FiveG.Aiml.transferRequestBody": {
-    "digest": "462705562cdb24bafc9a",
+    "digest": "a6caa5fe4bb7bc5e5cdb",
     "match": true,
     "observable": true,
-    "why": "The body shall be an AimleClientDirectTransferReq, with the mandatory and optional attributes of table 6.11.6.2.4-1."
+    "why": "The body must be an AimleClientDirectTransferReq: requestorId (ValTargetUe with either valUserId or valUeId), aimlTaskType and aimlInfoType mandatory, and two optional TimeWindows."
    },
    "FiveG.Aiml.transferRequestLine": {
-    "digest": "780c3fdaa6115e4090c3",
+    "digest": "4ee3ba8b3a75d6632507",
     "match": true,
     "observable": true,
-    "why": "The request shall be a POST to {apiRoot}/aimlec-task-transfer/v1/request-direct, with v1 fixed by clause 6.11.1 and no query in the URI."
+    "why": "The request must be a POST to {apiRoot}/aimlec-task-transfer/v1/request-direct (v1 from clause 6.11.1), and that URI carries no query."
    }
   },
   "missing": [],
@@ -112,6 +112,74 @@
    }
   },
   "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.3.6.3.4": {
+  "text": "23887e494f6ed271",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Aiml.modelTypeValue": {
+    "digest": "6e22c1d5fa57332dd3a8",
+    "match": true,
+    "observable": true,
+    "why": "Any aimlModelType present must be one of the four values in table 6.3.6.3.4-1."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.11.1": {
+  "text": "fce3a321d33dcc2b",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Aiml.transferRequestLine": {
+    "digest": "4ee3ba8b3a75d6632507",
+    "match": true,
+    "observable": true,
+    "why": "The request must be a POST to .../aimlec-task-transfer/v1/request-direct, as apiName and apiVersion require."
+   }
+  },
+  "missing": [
+   "Requests of the other operation of this API, AI/ML task transfer (.../request, sent by the AIMLE server), must also use {apiRoot}/aimlec-task-transfer/v1/..., and no accepted item checks their request line."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "6.11.6.2.4": {
+  "text": "bc192cf1d9e73f19",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Aiml.transferRequestBody": {
+    "digest": "a6caa5fe4bb7bc5e5cdb",
+    "match": true,
+    "observable": true,
+    "why": "The body must conform to table 6.11.6.2.4-1 with its mandatory attributes, cardinalities and types."
+   }
+  },
+  "missing": [],
+  "out": null,
+  "failed": 0
+ },
+ "6.11.7.1": {
+  "text": "3e3eaef2b55ebde6",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Aiml.answersError": {
+    "digest": "8e704222f393460fdd66",
+    "match": true,
+    "observable": true,
+    "why": "Errors must be answered as TS 29.122 clause 5.2.6 says (error status, ProblemDetails for the table codes), with redirection as the only permitted alternative."
+   }
+  },
+  "missing": [
+   "The HTTP client side (the source AIMLE client) must support error responses of TS 29.122 clause 5.2.6, including handling of ProblemDetails with application/problem+json, and no item covers the client side."
+  ],
   "out": null,
   "failed": 0
  }
