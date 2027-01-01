@@ -18997,7 +18997,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 5,
+   "pairs": 6,
    "open": [],
    "conflicts": []
   },
@@ -19140,7 +19140,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 6,
+   "pairs": 20,
    "open": [],
    "conflicts": []
   },
@@ -19205,6 +19205,242 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfAgainSubject": {
+   "title": "What the UE cleans and sends again after a reconfiguration with sync",
+   "rules": [
+    "FiveG.NrRrc.reconfCleansConditions",
+    "FiveG.NrRrc.reconfSendsAgain"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfAroundSubject": {
+   "title": "What the UE does around its answer",
+   "rules": [
+    "FiveG.NrRrc.reconfStepsAround",
+    "FiveG.NrRrc.reconfReportsHandover",
+    "FiveG.NrRrc.reconfStopsT421"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfBearersSubject": {
+   "title": "Radio bearers of a reconfiguration",
+   "rules": [
+    "FiveG.NrRrc.reconfAppliesBearers",
+    "FiveG.NrRrc.reconfReleasesBearers",
+    "FiveG.NrRrc.reconfSetsPdcp",
+    "FiveG.NrRrc.reconfMrbsInOrder",
+    "FiveG.NrRrc.reconfSetsKeys",
+    "FiveG.NrRrc.reconfKeysBeforeAnswer",
+    "FiveG.NrRrc.reconfSetsSessions"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfCellGroupSubject": {
+   "title": "Cell groups: release, parts, autonomous denial",
+   "rules": [
+    "FiveG.NrRrc.reconfFreesScg",
+    "FiveG.NrRrc.reconfAppliesParts",
+    "FiveG.NrRrc.reconfMayDenySlot",
+    "FiveG.NrRrc.reconfDeniesNoMore",
+    "FiveG.NrRrc.reconfNoSyncWithoutSecurity"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfChannelsSubject": {
+   "title": "Channels and MAC entity of a cell group",
+   "rules": [
+    "FiveG.NrRrc.reconfReleasesChannels",
+    "FiveG.NrRrc.reconfAddsChannels",
+    "FiveG.NrRrc.reconfSetsMac"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfCompleteSubject": {
+   "title": "What RRCReconfigurationComplete says",
+   "rules": [
+    "FiveG.NrRrc.reconfCompleteTxDc",
+    "FiveG.NrRrc.reconfCompleteScg",
+    "FiveG.NrRrc.reconfCompleteExecution",
+    "FiveG.NrRrc.reconfCompleteLogs",
+    "FiveG.NrRrc.reconfCompleteReports",
+    "FiveG.NrRrc.reconfCompleteLogsOnlyOnSync",
+    "FiveG.NrRrc.reconfDropsCsiLogs",
+    "FiveG.NrRrc.reconfCompleteAppLayer",
+    "FiveG.NrRrc.reconfCompleteGaps",
+    "FiveG.NrRrc.reconfCompleteInterruption",
+    "FiveG.NrRrc.reconfCompleteFlightPath",
+    "FiveG.NrRrc.reconfCompleteLocations",
+    "FiveG.NrRrc.reconfCompleteApplicability"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 102,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfDapsSubject": {
+   "title": "Radio bearers of a DAPS handover",
+   "rules": [
+    "FiveG.NrRrc.reconfSetsPdcp",
+    "FiveG.NrRrc.reconfSetsKeys",
+    "FiveG.NrRrc.reconfSetsSessions",
+    "FiveG.NrRrc.reconfDapsSdapLater"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfExecutionSubject": {
+   "title": "Execution of a reconfiguration with sync",
+   "rules": [
+    "FiveG.NrRrc.reconfExecutesSync",
+    "FiveG.NrRrc.reconfRelayTells"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfExpirySubject": {
+   "title": "Expiry of T304 or T420",
+   "rules": [
+    "FiveG.NrRrc.reconfLosesSync",
+    "FiveG.NrRrc.reconfFailsFromOtherRat"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfFailureSubject": {
+   "title": "Key update, and a configuration that the UE cannot comply with",
+   "rules": [
+    "FiveG.NrRrc.reconfUpdatesKeys",
+    "FiveG.NrRrc.reconfEndsInFailure",
+    "FiveG.NrRrc.reconfFailureUnanswered"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfFieldsSubject": {
+   "title": "The other fields of a reconfiguration",
+   "rules": [
+    "FiveG.NrRrc.reconfAppliesFields",
+    "FiveG.NrRrc.reconfForwardsNasInOrder",
+    "FiveG.NrRrc.reconfEndsAppLayer",
+    "FiveG.NrRrc.reconfKeepsAppLayer",
+    "FiveG.NrRrc.reconfReportsAppLayer"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 2,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfFirstSubject": {
+   "title": "First steps of a reconfiguration, cell groups, keys and bearers",
+   "rules": [
+    "FiveG.NrRrc.reconfFirstSteps",
+    "FiveG.NrRrc.reconfFullConfiguration",
+    "FiveG.NrRrc.reconfAppliesGroups"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfNetworkSubject": {
+   "title": "What the network puts in a reconfiguration, and when",
+   "rules": [
+    "FiveG.NrRrc.reconfMayInitiate",
+    "FiveG.NrRrc.reconfOnlyConnected",
+    "FiveG.NrRrc.reconfWaitsForSecurity",
+    "FiveG.NrRrc.reconfWaitsForBearers",
+    "FiveG.NrRrc.reconfSrb3Fields",
+    "FiveG.NrRrc.reconfSrb3WithoutMn",
+    "FiveG.NrRrc.reconfCellGroups",
+    "FiveG.NrRrc.reconfMayUseSrb3",
+    "FiveG.NrRrc.reconfRecoveryOnSrb3",
+    "FiveG.NrRrc.reconfReportsOnSrb3"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 28,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfServingSubject": {
+   "title": "SpCell, SCells and NCR-Fwd",
+   "rules": [
+    "FiveG.NrRrc.reconfSetsSpCell",
+    "FiveG.NrRrc.reconfStopsT310OnlyThen",
+    "FiveG.NrRrc.reconfMayRelaxMonitoring",
+    "FiveG.NrRrc.reconfRelaxesNoOther",
+    "FiveG.NrRrc.reconfSetsSCells",
+    "FiveG.NrRrc.reconfLogsCsi",
+    "FiveG.NrRrc.reconfSetsForwarding"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfSubmissionSubject": {
+   "title": "How the answer to a reconfiguration leaves, and the SCG",
+   "rules": [
+    "FiveG.NrRrc.reconfSubmitsComplete",
+    "FiveG.NrRrc.reconfSubmitsByWay",
+    "FiveG.NrRrc.reconfActivatesScg",
+    "FiveG.NrRrc.reconfReportsPsCellChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.reconfSyncSubject": {
+   "title": "Completion of a reconfiguration with sync",
+   "rules": [
+    "FiveG.NrRrc.reconfCompletesSync",
+    "FiveG.NrRrc.reconfWaitsForSfn",
+    "FiveG.NrRrc.reconfUsesSib1"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -19338,7 +19574,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -19534,7 +19770,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 7,
+   "pairs": 8,
    "open": [],
    "conflicts": []
   },
@@ -19579,7 +19815,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -26297,7 +26533,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 33245,
+ "pairs": 33384,
  "skipped": [
   [
    "5G-RG",
