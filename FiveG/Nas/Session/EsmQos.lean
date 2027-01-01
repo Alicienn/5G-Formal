@@ -99,15 +99,15 @@ def oneCauseParameterCases : List StepCase :=
    ([esmIs activateDefaultRequest, severalErrors], [], [severalCauses]),
    ([esmIs activateDedicatedRequest, severalErrors], [], [severalCauses])]
 
-/-- Finding several errors that ask for a 5GSM cause, the UE puts a single 5GSM cause parameter in the accept. -/
+/-- Finding several errors that ask for a 5GSM cause, the UE puts a single 5GSM cause parameter in the accept: it does not put several. -/
 abbrev oneCauseParameter : Rule (Step getsQosInEsm) where
   sources := [⟨"24.501", "6.1.4.1"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase oneCauseParameterCases
-  demands x := x.done = true
-  respected := { facts := [(esmIs modifyBearerRequest, true), (severalErrors, true)], deed := severalCauses, done := true }
-  broken := { facts := [(esmIs modifyBearerRequest, true), (severalErrors, true)], deed := severalCauses, done := false }
+  demands x := x.done = false
+  respected := { facts := [(esmIs modifyBearerRequest, true), (severalErrors, true)], deed := severalCauses, done := false }
+  broken := { facts := [(esmIs modifyBearerRequest, true), (severalErrors, true)], deed := severalCauses, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def oneCauseParameter.watch : Watch oneCauseParameter where read := fun es => onlyAbout (oneCauseParameterCases.flatMap (·.2.2)) (ueSteps getsQosInEsm .whole es)

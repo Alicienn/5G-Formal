@@ -269,14 +269,17 @@ abbrev siLosesUplink : Rule (RrcDeed (siT430Cases.map (·.1))) where
   broken_ok := by decide +kernel
 def siLosesUplink.watch : Watch siLosesUplink where read := rrcDeeds (siT430Cases.map (·.1))
 
-/-- After that, once it has acquired SIB19, and not before, the UE tells lower layers that UL synchronisation is obtained. -/
+/-- Cause: UL synchronisation is obtained again. The UE chooses the moment, at the subframe of epochTime or before it, once it has SIB19. -/
+def siUplinkObtained := meetsInRrc "UL synchronisation obtained"
+def siSib19Since := fact "having acquired SIB19 since the expiry of T430"
+/-- After that, the UE tells lower layers that UL synchronisation is obtained at the moment when it obtains it, which comes after the acquisition of SIB19; it does not say so before. -/
 abbrev siRegainsUplink : Rule (RrcDeed [siUplinkBack]) where
   sources := [⟨"38.331", "5.2.2.6"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inState connectedState ∧ x.is siUplinkWasLost ∧ x.deed = siUplinkBack
-  demands x := x.done = x.got "SIB19"
-  respected := siOn (siAcquired "SIB19") siUplinkBack [inConnected, siUplinkWasLost]
+  demands x := x.done = (x.after siUplinkObtained && x.is siSib19Since)
+  respected := siOn siUplinkObtained siUplinkBack [inConnected, siUplinkWasLost, siSib19Since]
   broken := siOn (siAcquired "SIB2") siUplinkBack [inConnected, siUplinkWasLost]
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel

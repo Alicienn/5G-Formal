@@ -15614,7 +15614,7 @@
     "the string shall only contain characters allowed according to the \"lower-with-hyphen\" naming convention"
    ]
   ],
-  "reading": "The aim given is the use in a URI: the characters are those that stand in a path segment without encoding.",
+  "reading": "The sentence is followed as it stands: lower-case letters, digits and hyphens only. A SUPI that holds a network specific identifier then breaks the rule.",
   "rules": [
    "FiveG.CommonData.supiFitsInAUri"
   ],
@@ -17020,6 +17020,27 @@
   "why": ""
  },
  {
+  "id": "29.571/69",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.2.4.20"
+  ],
+  "problem": "The value of a property, an attribute of type string, has to be a valid JSON string. Every string in a JSON body is one, so the words either ask for nothing or mean that the content of the string is itself JSON.",
+  "quotes": [
+   [
+    "29.571 5.2.4.20",
+    "it shall be a valid JSON string"
+   ]
+  ],
+  "reading": "The content of the string has to be a text that can be read as JSON.",
+  "rules": [
+   "FiveG.CommonData.propertyValueIsJson"
+  ],
+  "found_by": "author, open remarks",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "33.501/1",
   "kind": "contradiction",
   "clauses": [
@@ -17199,9 +17220,8 @@
     "if there is no ongoing primary authentication for the UE"
    ]
   ],
-  "reading": "Taken as part of the procedure.",
+  "reading": "That the UDM notifies the serving AMF is taken as part of the procedure. That it triggers none while one is under way is not: no rule forbids it.",
   "rules": [
-   "FiveG.Security.udmDoesNotTriggerTwice",
    "FiveG.Security.udmNotifiesTheAmf"
   ],
   "found_by": "author, 33.501 first part",
@@ -26034,6 +26054,331 @@
    [
     "38.473 9.2.6.1",
     "Recommended SSBs List Item"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/62",
+  "kind": "reference",
+  "clauses": [
+   "38.473 9.3.1.2"
+  ],
+  "problem": "For the gNB-CU MBS F1AP ID the first message is said to be received at the gNB-CU, and for the gNB-DU MBS F1AP ID at the gNB-DU. This is the reverse of the UE F1AP ID values, where a node's own ID is checked in a first message received by its peer.",
+  "quotes": [
+   [
+    "38.473 9.3.1.2",
+    "or (for a first message received at the gNB-CU) is known and already allocated"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/63",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.17"
+  ],
+  "problem": "The table number given for the SUL duplex mode bands in TS 38.101-1 is written 5.2.-1, a malformed number for Table 5.2-1.",
+  "quotes": [
+   [
+    "38.473 9.3.1.17",
+    "as per TS 38.101-1 [26] table 5.2.-1"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/64",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.191"
+  ],
+  "problem": "The range uses maxnoBcastCell (as the ASN.1 does) but the range bound table names maxnoBcastCells, and it says NB-DU for gNB-DU.",
+  "quotes": [
+   [
+    "38.473 9.3.1.191",
+    "Maximum no. of cells broadcasting a posSIB in a NB-DU."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/65",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.181"
+  ],
+  "problem": "The semantics repeat the word 'and'.",
+  "quotes": [
+   [
+    "38.473 9.3.1.181",
+    "According to TS 38.321 [16] and and TS 38.331 [8]"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/66",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.210"
+  ],
+  "problem": "'recommened' is misspelt.",
+  "quotes": [
+   [
+    "38.473 9.3.1.210",
+    "recommened by LMF"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/67",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.89"
+  ],
+  "problem": "The type column writes the value 'scs 480' while the semantics column and the ASN.1 write scs480.",
+  "quotes": [
+   [
+    "38.473 9.3.1.89",
+    "ENUMERATED (scs15, scs30, scs60, scs120, ..., scs 480, scs960)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/68",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.109",
+   "38.473 9.4.7"
+  ],
+  "problem": "The range bound table gives maxnoofIABSTCInfo the value 5, while the ASN.1 constant is 45.",
+  "quotes": [
+   [
+    "38.473 9.3.1.109",
+    "Maximum no. of STC configurations. Value is 5."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/69",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.473 9.3.1.107"
+  ],
+  "problem": "In the Child IAB-Nodes NA Resource List the NA Downlink, NA Uplink and NA Flexible IEs are said to tell whether symbols are available, in a list of not-available resources, while the same IEs of the parent list tell whether symbols are unavailable; the value true can be read either way.",
+  "quotes": [
+   [
+    "38.473 9.3.1.107",
+    "Indicates whether downlink symbols, in a slot, are available to serve the child IAB-node."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/70",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.124"
+  ],
+  "problem": "The article is doubled in the semantics description.",
+  "quotes": [
+   [
+    "38.473 9.3.1.124",
+    "within the the Alternative QoS Parameters Set List IE"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/71",
+  "kind": "contradiction",
+  "clauses": [
+   "38.473 9.3.1.137",
+   "38.473 9.4.5"
+  ],
+  "problem": "The table lets Carrier Bandwidth start at 1, while the ASN.1 of NRCarrierItem lets it start at 0.",
+  "quotes": [
+   [
+    "38.473 9.3.1.137",
+    "INTEGER (1.. maxnoofPhysicalResourceBlocks, ...)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/72",
+  "kind": "reference",
+  "clauses": [
+   "38.473 9.3.1.140"
+  ],
+  "problem": "The range of PRACH Frequency Start from Carrier uses maxNrofPhysicalResourceBlocks-1, while the range bound table and the ASN.1 define maxnoofPhysicalResourceBlocks-1.",
+  "quotes": [
+   [
+    "38.473 9.3.1.140",
+    "INTEGER (0.. maxNrofPhysicalResourceBlocks-1, ...)"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/73",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.473 9.3.1.232"
+  ],
+  "problem": "The unit of NR PDC Timing Advance is written with a bracketed, incomplete factor, so it can be read as 64 ns or as 64 Tc, which give different values.",
+  "quotes": [
+   [
+    "38.473 9.3.1.232",
+    "Value is expressed in unit of [64*] ns"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/74",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.235"
+  ],
+  "problem": "The PRS configuration is requested by the gNB-CU and transmitted by the TRP of the gNB-DU; the sentence says transmission by the gNB-CU.",
+  "quotes": [
+   [
+    "38.473 9.3.1.235",
+    "This IE contains the requested PRS configuration for transmission by the gNB-CU."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/75",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.274"
+  ],
+  "problem": "The IE is named MDT PLMN List Modification in the text but MDT PLMN Modification List in its title and table.",
+  "quotes": [
+   [
+    "38.473 9.3.1.274",
+    "The purpose of the MDT PLMN List Modification IE is to provide"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/76",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.275"
+  ],
+  "problem": "The first sentence calls the IE an ID.",
+  "quotes": [
+   [
+    "38.473 9.3.1.275",
+    "This ID provides MRB RLC Configuration Information"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/77",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.371"
+  ],
+  "problem": "The title says 'cNB-DU' and the IE is named 'gNB-CU of gNB-DU UE F1AP ID' where 'gNB-CU or gNB-DU' is meant; the range '232 -1' stands for 2^32-1.",
+  "quotes": [
+   [
+    "38.473 9.3.1.371",
+    "gNB-CU of gNB-DU UE F1AP ID"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "reader of 38.473, Opus 5.5",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "38.473/78",
+  "kind": "wording",
+  "clauses": [
+   "38.473 9.3.1.372"
+  ],
+  "problem": "The IE types are written in the Range column and the type column is empty for every row.",
+  "quotes": [
+   [
+    "38.473 9.3.1.372",
+    "ENUMERATED (activate, deactivate, …)"
    ]
   ],
   "reading": "",

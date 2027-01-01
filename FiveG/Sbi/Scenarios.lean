@@ -75,7 +75,7 @@ def bindingScenario : List Event :=
 def loadScenario : List Event :=
   let smf : SbiNode := { nfType := "SMF", instanceId := instanceB, fqdn := "smf1.example.com", network := "123-45" }
   let nrf : SbiNode := { nfType := "NRF", instanceId := instanceB, fqdn := "nrf1.example.com", network := "123-45" }
-  let sepp2 : SbiNode := { kind := .sepp, fqdn := "sepp2.example.org", network := "999-01", represents := ["123-45"] }
+  let sepp2 : SbiNode := { kind := .sepp, fqdn := "sepp2.example.org", network := "999-01", represents := ["999-01"] }
   let slice := "%7B%22sst%22%3A%201%2C%20%22sd%22%3A%20%22A08923%22%7D"
   let oci := "Timestamp: \"Tue, 04 Feb 2020 08:49:37 GMT\"; Period-of-Validity: 75s; Overload-Reduction-Metric: 50%; NF-Service-Instance: xyz; NF-Inst: " ++ instanceB ++ "; S-NSSAI: " ++ slice ++ "; DNN: internet; Extend-Registration-Timer: true"
   let lci := "Timestamp: \"Tue, 04 Feb 2020 08:49:37 GMT\"; Load-Metric: 25%; NF-Instance: " ++ instanceB ++ "; S-NSSAI: " ++ slice ++ "; DNN: internet; Relative-Capacity: 50%"
@@ -95,7 +95,7 @@ def loadScenario : List Event :=
    asks 43 80000023 "SEPP" "SEPP 2" 7 (aGet (("via", "2.0 SCP-scp1.example.com, 2.0 SEPP-sepp1.example.com") :: ("3gpp-sbi-originating-network-id", "888-01; src: SEPP-sepp1.example.com") :: usual anAmf "; srcsepp=SEPP-sepp1.example.com; dstsepp=SEPP-sepp2.example.org"))
      [.known "source network" "888-01", .networkFromConfiguration] (some 6),
    say 44 80000024 "SEPP 2" (SbiAct.does 7 .verifiesNetwork true),
-   answers 45 80000025 "SEPP 2" "SEPP" 7 (aResponse 403 [("server", "SEPP-sepp2.example.org"), ("3gpp-sbi-nf-peer-info", "srcsepp=SEPP-sepp2.example.org; dstsepp=SEPP-sepp1.example.com")] "{\"cause\":\"ORIGINATING_NETWORK_ID_MISMATCH\"}")]
+   answers 45 80000025 "SEPP 2" "SEPP" 7 (aResponse 403 [("server", "SEPP-sepp2.example.org"), ("3gpp-sbi-nf-peer-info", "srcsepp=SEPP-sepp2.example.org; dstsepp=SEPP-sepp1.example.com")] "{\"cause\":\"ORIGINATING_NETWORK_ID_MISMATCH\"}") [.known "network of the sending SEPP" "123-45"]]
 
 /-! ## Information for the SCP and the server -/
 

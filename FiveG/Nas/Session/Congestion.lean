@@ -472,54 +472,54 @@ abbrev blockedByT3584InEquivalentSnpns : Rule (Step wantsSm) where
 def blockedByT3584InEquivalentSnpns.watch : Watch blockedByT3584InEquivalentSnpns where read := fun es => onlyAbout (blockedByT3584InEquivalentSnpnsCases.flatMap (·.2.2)) (ueSteps wantsSm .whole es)
 
 def blockedByT3585Cases : List StepCase :=
-  [([blockedBy t3585], [highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc])]
+  [([blockedBy t3585], [highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc])]
 
-/-- While T3585 runs or is deactivated for the S-NSSAI of the procedure, the UE starts neither a PDU session establishment nor a modification; except a UE of high priority access, or to report a change of its 3GPP PS data off UE status. -/
+/-- While T3585 runs or is deactivated for the S-NSSAI of the procedure, or for no S-NSSAI when the procedure has none, the UE starts neither a PDU session establishment nor a modification; except for emergency services, for a UE of high priority access, or to report a change of its 3GPP PS data off UE status. -/
 abbrev blockedByT3585 : Rule (Step wantsSm) where
   sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩, ⟨"24.501", "6.4.1.4.2"⟩, ⟨"24.501", "6.4.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase blockedByT3585Cases
   demands x := x.done = false
-  respected := { facts := [(blockedBy t3585, true), (highPriority, false), (dataOffChange, false)], deed := initiates establishmentProc, done := false }
-  broken := { facts := [(blockedBy t3585, true), (highPriority, false), (dataOffChange, false)], deed := initiates establishmentProc, done := true }
+  respected := { facts := [(blockedBy t3585, true), (highPriority, false), (dataOffChange, false), (emergencyRequest, false)], deed := initiates establishmentProc, done := false }
+  broken := { facts := [(blockedBy t3585, true), (highPriority, false), (dataOffChange, false), (emergencyRequest, false)], deed := initiates establishmentProc, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def blockedByT3585.watch : Watch blockedByT3585 where read := fun es => onlyAbout (blockedByT3585Cases.flatMap (·.2.2)) (ueSteps wantsSm .whole es)
 
 def blockedByT3585EverywhereCases : List StepCase :=
-  [([allPlmnsTimer t3585, inHomePlmn, timerMatchesProvided], [snpnMode, mappedProvided, highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc]),
-   ([allPlmnsTimer t3585, timerMatchesMapped], [snpnMode, inHomePlmn, highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc]),
-   ([allPlmnsTimer t3585, inHomePlmn, mappedProvided, timerMatchesMapped], [snpnMode, highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc]),
-   ([allPlmnsTimerNoSlice t3585, timerMatchesProvided], [snpnMode, highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc])]
+  [([allPlmnsTimer t3585, inHomePlmn, timerMatchesProvided], [snpnMode, mappedProvided, highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc]),
+   ([allPlmnsTimer t3585, timerMatchesMapped], [snpnMode, inHomePlmn, highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc]),
+   ([allPlmnsTimer t3585, inHomePlmn, mappedProvided, timerMatchesMapped], [snpnMode, highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc]),
+   ([allPlmnsTimerNoSlice t3585, timerMatchesProvided], [snpnMode, highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc, initiates ciotTransportProc])]
 
-/-- In a PLMN, a T3585 for all PLMNs holds back the establishment, the modification and the NAS transport of CIoT user data in the cases where T3584 does, with the S-NSSAI instead of the combination. -/
+/-- In a PLMN, a T3585 for all PLMNs holds back the establishment, the modification and the NAS transport of CIoT user data in the cases where T3584 does, with the S-NSSAI instead of the combination, and with the same exceptions, the one for emergency services among them. -/
 abbrev blockedByT3585Everywhere : Rule (Step wantsSm) where
   sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase blockedByT3585EverywhereCases
   demands x := x.done = false
-  respected := { facts := [(allPlmnsTimer t3585, true), (inHomePlmn, true), (timerMatchesProvided, true), (snpnMode, false), (mappedProvided, false), (highPriority, false), (dataOffChange, false)], deed := initiates establishmentProc, done := false }
-  broken := { facts := [(allPlmnsTimer t3585, true), (inHomePlmn, true), (timerMatchesProvided, true), (snpnMode, false), (mappedProvided, false), (highPriority, false), (dataOffChange, false)], deed := initiates establishmentProc, done := true }
+  respected := { facts := [(allPlmnsTimer t3585, true), (inHomePlmn, true), (timerMatchesProvided, true), (snpnMode, false), (mappedProvided, false), (highPriority, false), (dataOffChange, false), (emergencyRequest, false)], deed := initiates establishmentProc, done := false }
+  broken := { facts := [(allPlmnsTimer t3585, true), (inHomePlmn, true), (timerMatchesProvided, true), (snpnMode, false), (mappedProvided, false), (highPriority, false), (dataOffChange, false), (emergencyRequest, false)], deed := initiates establishmentProc, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def blockedByT3585Everywhere.watch : Watch blockedByT3585Everywhere where read := fun es => onlyAbout (blockedByT3585EverywhereCases.flatMap (·.2.2)) (ueSteps wantsSm .whole es)
 
 def blockedByT3585InEquivalentSnpnsCases : List StepCase :=
-  [([snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, inSubscribedSnpn, timerMatchesProvided], [highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc]),
-   ([snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, timerMatchesMapped], [inSubscribedSnpn, highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc]),
-   ([snpnMode, supportsEquivalentSnpns, allPlmnsTimerNoSlice t3585, timerMatchesProvided], [highPriority, dataOffChange], [initiates establishmentProc, initiates ueModificationProc])]
+  [([snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, inSubscribedSnpn, timerMatchesProvided], [highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc]),
+   ([snpnMode, supportsEquivalentSnpns, allPlmnsTimer t3585, timerMatchesMapped], [inSubscribedSnpn, highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc]),
+   ([snpnMode, supportsEquivalentSnpns, allPlmnsTimerNoSlice t3585, timerMatchesProvided], [highPriority, dataOffChange, emergencyRequest], [initiates establishmentProc, initiates ueModificationProc])]
 
-/-- In an SNPN, a T3585 for all equivalent SNPNs holds back the establishment and the modification in the cases where T3584 does. -/
+/-- In an SNPN, a T3585 for all equivalent SNPNs holds back the establishment and the modification in the cases where T3584 does, but not a request for emergency services. -/
 abbrev blockedByT3585InEquivalentSnpns : Rule (Step wantsSm) where
   sources := [⟨"24.501", "6.2.8"⟩, ⟨"24.501", "6.3.3.3"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase blockedByT3585InEquivalentSnpnsCases
   demands x := x.done = false
-  respected := { facts := [(snpnMode, true), (supportsEquivalentSnpns, true), (allPlmnsTimer t3585, true), (inSubscribedSnpn, true), (timerMatchesProvided, true), (highPriority, false), (dataOffChange, false)], deed := initiates establishmentProc, done := false }
-  broken := { facts := [(snpnMode, true), (supportsEquivalentSnpns, true), (allPlmnsTimer t3585, true), (inSubscribedSnpn, true), (timerMatchesProvided, true), (highPriority, false), (dataOffChange, false)], deed := initiates establishmentProc, done := true }
+  respected := { facts := [(snpnMode, true), (supportsEquivalentSnpns, true), (allPlmnsTimer t3585, true), (inSubscribedSnpn, true), (timerMatchesProvided, true), (highPriority, false), (dataOffChange, false), (emergencyRequest, false)], deed := initiates establishmentProc, done := false }
+  broken := { facts := [(snpnMode, true), (supportsEquivalentSnpns, true), (allPlmnsTimer t3585, true), (inSubscribedSnpn, true), (timerMatchesProvided, true), (highPriority, false), (dataOffChange, false), (emergencyRequest, false)], deed := initiates establishmentProc, done := true }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def blockedByT3585InEquivalentSnpns.watch : Watch blockedByT3585InEquivalentSnpns where read := fun es => onlyAbout (blockedByT3585InEquivalentSnpnsCases.flatMap (·.2.2)) (ueSteps wantsSm .whole es)

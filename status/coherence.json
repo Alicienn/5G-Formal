@@ -233,6 +233,18 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.CommonData.clauseValuesSubject": {
+   "title": "Common data: value of a property and priority level (29.571 5.2.4.20, 5.4.4.1)",
+   "rules": [
+    "FiveG.CommonData.propertyValueIsJson",
+    "FiveG.CommonData.givenPriorityLevelOverrides"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.CommonData.genericRules1Subject": {
    "title": "5G common data: types for generic usage, 1",
    "rules": [
@@ -5939,7 +5951,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 27,
+   "pairs": 29,
    "open": [],
    "conflicts": []
   },
@@ -5950,7 +5962,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 14,
+   "pairs": 15,
    "open": [],
    "conflicts": []
   },
@@ -5964,7 +5976,7 @@
     "ueransim_session.tsv",
     "ueransim_wrong_dnn.tsv"
    ],
-   "pairs": 14,
+   "pairs": 15,
    "open": [],
    "conflicts": [
     [
@@ -5996,7 +6008,7 @@
    ],
    "level": "conflict",
    "captures": [],
-   "pairs": 39,
+   "pairs": 42,
    "open": [],
    "conflicts": [
     [
@@ -6253,6 +6265,43 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 69,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.clauseSessionSubject1": {
+   "title": "5GSM: what single sentences of clause 6 add on QoS, rates and modifications",
+   "rules": [
+    "FiveG.Nas.maChangeOverEitherAccess",
+    "FiveG.Nas.mayGiveDescriptionsInEsm",
+    "FiveG.Nas.servingRateLastsForItsSession",
+    "FiveG.Nas.servingRateEndsWithItsSession",
+    "FiveG.Nas.noRqosWithoutTimer",
+    "FiveG.Nas.supportsSsc1",
+    "FiveG.Nas.oneCauseInDeletion",
+    "FiveG.Nas.noCapabilitiesWhileNotAllowed",
+    "FiveG.Nas.oneNewFlowPerModification",
+    "FiveG.Nas.newRulesShareTheirQfi"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nas.clauseSessionSubject2": {
+   "title": "5GSM: what is not sent again, and the causes without back-off timer",
+   "rules": [
+    "FiveG.Nas.noFifthEstablishmentRequest",
+    "FiveG.Nas.noEstablishmentResendOtherwise",
+    "FiveG.Nas.noFifthModificationRequest",
+    "FiveG.Nas.noFifthReleaseRequest",
+    "FiveG.Nas.noThirdRemoteReport",
+    "FiveG.Nas.noReportResendOtherwise",
+    "FiveG.Nas.noBackOffWithTheseCauses"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 24,
    "open": [],
    "conflicts": []
   },
@@ -6792,7 +6841,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 198,
+   "pairs": 202,
    "open": [],
    "conflicts": []
   },
@@ -6804,7 +6853,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -11338,7 +11387,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 39,
+   "pairs": 42,
    "open": [],
    "conflicts": []
   },
@@ -12494,7 +12543,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 39,
+   "pairs": 42,
    "open": [],
    "conflicts": []
   },
@@ -12506,7 +12555,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 27,
+   "pairs": 29,
    "open": [],
    "conflicts": []
   },
@@ -12826,7 +12875,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 34,
+   "pairs": 36,
    "open": [],
    "conflicts": []
   },
@@ -13074,7 +13123,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 20,
+   "pairs": 23,
    "open": [],
    "conflicts": []
   },
@@ -13239,7 +13288,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 29,
+   "pairs": 31,
    "open": [],
    "conflicts": []
   },
@@ -13391,7 +13440,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 189,
+   "pairs": 191,
    "open": [],
    "conflicts": []
   },
@@ -13863,7 +13912,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 92,
+   "pairs": 93,
    "open": [],
    "conflicts": []
   },
@@ -14735,7 +14784,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 148,
+   "pairs": 149,
    "open": [],
    "conflicts": []
   },
@@ -18950,6 +18999,86 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrRrc.clauseCellSubject": {
+   "title": "SIB1: the fields that depend on a condition",
+   "rules": [
+    "FiveG.NrRrc.sib1ConditionalPresence",
+    "FiveG.NrRrc.sib1TwoRxOnlyOnFourRxBand",
+    "FiveG.NrRrc.sib1HyperSfnNotIndicated"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.clauseNetworkSubject": {
+   "title": "Priorities of the SRBs, and SDAP-Config",
+   "rules": [
+    "FiveG.NrRrc.generalSrbPriorities",
+    "FiveG.NrRrc.sdapOneDefaultDrb",
+    "FiveG.NrRrc.sdapFlowAddedOnce",
+    "FiveG.NrRrc.sdapRemapsByAddition",
+    "FiveG.NrRrc.sdapHeadersStay"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.clauseSib1Subject": {
+   "title": "SIB1: stored, checked after an evaluation, and what absent fields mean",
+   "rules": [
+    "FiveG.NrRrc.siKeepsSib1",
+    "FiveG.NrRrc.siLaterChecksStillBar",
+    "FiveG.NrRrc.sib1IgnoresFieldsOfOthers",
+    "FiveG.NrRrc.sib1AbsenceCloses",
+    "FiveG.NrRrc.sib1AsksForMeasurements",
+    "FiveG.NrRrc.sib1DefaultValues"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.clauseStatesSubject": {
+   "title": "What a UE does in each RRC state, on which bearers, and what a clause under execution brings",
+   "rules": [
+    "FiveG.NrRrc.generalDoesInState",
+    "FiveG.NrRrc.generalLeavesPagingInSdt",
+    "FiveG.NrRrc.generalContentsOfSrbs",
+    "FiveG.NrRrc.generalSrbsThroughRelay",
+    "FiveG.NrRrc.generalTreatsListAlike",
+    "FiveG.NrRrc.generalFollowsApplicable",
+    "FiveG.NrRrc.generalResumeRestores",
+    "FiveG.NrRrc.generalOtherKeysChange"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.clauseTurnsSubject": {
+   "title": "What 5.2.2.3, 5.3.7, 5.3.8, 5.3.11 and 5.3.13.8 leave undone or ask precisely",
+   "rules": [
+    "FiveG.NrRrc.reestNoUndueRecovery",
+    "FiveG.NrRrc.reestCellIdOnlyAfterFailure",
+    "FiveG.NrRrc.releaseNoSuspension",
+    "FiveG.NrRrc.releaseLeavesT331",
+    "FiveG.NrRrc.idleNoBarringWithoutWaitTime",
+    "FiveG.NrRrc.resumeRnaOnlyOnTrigger",
+    "FiveG.NrRrc.siPreambleOfRequired",
+    "FiveG.NrRrc.siDedicatedRequestNames"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 6,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrRrc.establishmentDetailsSubject": {
    "title": "RRC connection establishment: NSAG, TA report, waiting for the answer, relays, reject and fallback by the network",
    "rules": [
@@ -19497,7 +19626,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -19632,7 +19761,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 8,
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -19683,7 +19812,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 11,
+   "pairs": 12,
    "open": [],
    "conflicts": []
   },
@@ -19701,7 +19830,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 15,
+   "pairs": 16,
    "open": [],
    "conflicts": []
   },
@@ -19801,7 +19930,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 1,
+   "pairs": 2,
    "open": [],
    "conflicts": []
   },
@@ -19962,7 +20091,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -19977,7 +20106,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 0,
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -20064,7 +20193,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 3,
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -20302,6 +20431,26 @@
     "FiveG.Nrf.bootstrapFeaturesCoverEveryService",
     "FiveG.Nrf.absentStatusMeansOperative",
     "FiveG.Nrf.absentFeaturesAreNotNone"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.clauseNrfSubject": {
+   "title": "NRF: what single sentences of 29.510 add on notifications, discovery and bootstrapping",
+   "rules": [
+    "FiveG.Nrf.statusStaysFromForeignScps",
+    "FiveG.Nrf.onlySubscribersGetStatus",
+    "FiveG.Nrf.onlySubscribersGetRoutingInfo",
+    "FiveG.Nrf.trackingAreasSuitTheTarget",
+    "FiveG.Nrf.oneTargetPlmnBetweenNrfs",
+    "FiveG.Nrf.holderOfTheSubscriptionIsNamed",
+    "FiveG.Nrf.discoveryRedirectionTellsItsKind",
+    "FiveG.Nrf.returnedProfilesSuitTheUser",
+    "FiveG.Nrf.bootstrapMapsNameNrfServices",
+    "FiveG.Nrf.absentOauth2TellsNothing"
    ],
    "level": "no conflict",
    "captures": [],
@@ -22993,6 +23142,26 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Sbi.clauseServiceSubject": {
+   "title": "5G services: what single sentences of 29.500 add on headers, tokens and responses",
+   "rules": [
+    "FiveG.Sbi.viaNeedsARelay",
+    "FiveG.Sbi.charactersOutsideTokensAreEncoded",
+    "FiveG.Sbi.apiRootIsForScpsAndSepps",
+    "FiveG.Sbi.callbackHeaderIsForCallbacks",
+    "FiveG.Sbi.consumerSendsNoLoad",
+    "FiveG.Sbi.restrictionIsForSubscriptions",
+    "FiveG.Sbi.alternateChfComesFromAChf",
+    "FiveG.Sbi.selectedServiceInstanceIsNamed",
+    "FiveG.Sbi.returnedTokenIsUsed",
+    "FiveG.Sbi.responseNamesNoOtherUe"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Sbi.confinedSubject": {
    "title": "5G services: headers confined to some messages, the alternate CHF and the server that fails",
    "rules": [
@@ -24139,6 +24308,44 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Security.clauseSecuritySubject1": {
+   "title": "5G security: what single sentences add on requirements and authentication (33.501)",
+   "rules": [
+    "FiveG.Security.usimTellsWhyItRefused",
+    "FiveG.Security.meHandlesTheRefusedChallenge",
+    "FiveG.Security.ueWaitsForTheSecurityMode",
+    "FiveG.Security.failedAuthenticationActivatesNothing",
+    "FiveG.Security.tamperResistanceCanBeAssessed",
+    "FiveG.Security.interconnectionStaysLight",
+    "FiveG.Security.gutiIsNotRejectedAtOnce",
+    "FiveG.Security.udmMayHaveAnAuthenticationPolicy",
+    "FiveG.Security.nhIsDerivedByTheFunctionOfA10"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Security.clauseSecuritySubject2": {
+   "title": "5G security: what single sentences add on contexts and keys (33.501)",
+   "rules": [
+    "FiveG.Security.keysUnderKamfUseTheFunctionsOfAnnexA",
+    "FiveG.Security.contextsStayOutOfTheMe",
+    "FiveG.Security.currentContextIsKept",
+    "FiveG.Security.bearersNeedAReason",
+    "FiveG.Security.contextsComeFromTheHomeNetwork",
+    "FiveG.Security.pathSwitchWaitsForTheUe",
+    "FiveG.Security.authenticatedRefreshIsCarriedThrough",
+    "FiveG.Security.kamfDependsOnTheAbba",
+    "FiveG.Security.lengthOnlyCutsTheKeystream"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 14,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Security.coreSubject": {
    "title": "5G security: AMF, SEAF, UDM, AUSF and UDR (33.501 5.5 to 5.8b)",
    "rules": [
@@ -24205,7 +24412,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 14,
+   "pairs": 18,
    "open": [],
    "conflicts": []
   },
@@ -24332,7 +24539,6 @@
     "FiveG.Security.homeTriggerIsOptional",
     "FiveG.Security.amfGivesACallback",
     "FiveG.Security.udmMayTrigger",
-    "FiveG.Security.udmDoesNotTriggerTwice",
     "FiveG.Security.udmNotifiesTheAmf",
     "FiveG.Security.udmSelectsOneAmf",
     "FiveG.Security.udmDoesNotNotifyTwo",
@@ -24352,7 +24558,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 36,
+   "pairs": 32,
    "open": [],
    "conflicts": []
   },
@@ -24407,7 +24613,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 12,
+   "pairs": 16,
    "open": [],
    "conflicts": []
   },
@@ -24513,7 +24719,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 6,
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -24543,7 +24749,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 6,
+   "pairs": 7,
    "open": [],
    "conflicts": []
   },
@@ -24626,7 +24832,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 2,
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -25027,7 +25233,6 @@
     "FiveG.Security.nfValidatesMessages",
     "FiveG.Security.invalidMessageIsRefused",
     "FiveG.Security.nrfIsTheAuthorisationServer",
-    "FiveG.Security.nrfAnswersDiscovery",
     "FiveG.Security.nrfAndNfAuthenticateEachOther",
     "FiveG.Security.nrfMayHelpNfs",
     "FiveG.Security.nefProtectsItsInterface",
@@ -25140,7 +25345,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 25,
+   "pairs": 37,
    "open": [],
    "conflicts": []
   },
@@ -25226,7 +25431,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 25,
+   "pairs": 27,
    "open": [],
    "conflicts": []
   },
@@ -26533,7 +26738,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 33384,
+ "pairs": 33461,
  "skipped": [
   [
    "5G-RG",
@@ -26727,7 +26932,7 @@
   [
    "5G-RG, W-AGF",
    "SMF, network",
-   5,
+   6,
    "FiveG.Nas.establishmentAcceptIes",
    "FiveG.Nas.requestOnBehalfIes"
   ],
@@ -28603,14 +28808,14 @@
   [
    "SMF, network",
    "UE",
-   75,
+   90,
    "FiveG.Nas.completeMaySor",
    "FiveG.Nas.establishmentAcceptIes"
   ],
   [
    "SMF, network",
    "W-AGF",
-   5,
+   6,
    "FiveG.Nas.establishmentAcceptIes",
    "FiveG.Nas.interfaceIdentifierMay"
   ],

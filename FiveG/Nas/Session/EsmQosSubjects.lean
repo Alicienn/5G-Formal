@@ -21,9 +21,9 @@ def smEsmQos1aScenario : List Event :=
   ++   story 5000 "E0ar4x0" (know [isUe, esmIs modifyBearerRequest] ++ on getsQosInEsm [processesInOrder] ++ ends)
   ++   story 5100 "E0ar4x1" (know [isUe, esmIs activateDefaultRequest] ++ on getsQosInEsm [processesInOrder] ++ ends)
   ++   story 5200 "E0ar4x2" (know [isUe, esmIs activateDedicatedRequest] ++ on getsQosInEsm [processesInOrder] ++ ends)
-  ++   story 6000 "E0ar5x0" (know [isUe, esmIs modifyBearerRequest, severalErrors] ++ on getsQosInEsm [severalCauses] ++ ends)
-  ++   story 6100 "E0ar5x1" (know [isUe, esmIs activateDefaultRequest, severalErrors] ++ on getsQosInEsm [severalCauses] ++ ends)
-  ++   story 6200 "E0ar5x2" (know [isUe, esmIs activateDedicatedRequest, severalErrors] ++ on getsQosInEsm [severalCauses] ++ ends)
+  ++   story 6000 "E0ar5x0" (know [isUe, esmIs modifyBearerRequest, severalErrors] ++ on getsQosInEsm [] [severalCauses] ++ ends)
+  ++   story 6100 "E0ar5x1" (know [isUe, esmIs activateDefaultRequest, severalErrors] ++ on getsQosInEsm [] [severalCauses] ++ ends)
+  ++   story 6200 "E0ar5x2" (know [isUe, esmIs activateDedicatedRequest, severalErrors] ++ on getsQosInEsm [] [severalCauses] ++ ends)
 
 def smEsmQos1aSubject : Subject where
   title := "5GSM and ESM with N26: QoS in ESM messages"

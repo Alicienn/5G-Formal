@@ -62,11 +62,11 @@ def siAcquisitionSubject : Subject where
   scenario := siAcquisitionScenario
   together := Or.inr (by decide +kernel)
 
-/-- A connected UE asks for a SIB with DedicatedSIBRequest; another loses the MIB, which bars nothing for it, one in RRC_IDLE does too, which bars the cell; T430 expires, then SIB19 comes. -/
+/-- A connected UE asks for a SIB with DedicatedSIBRequest; another loses the MIB, which bars nothing for it, one in RRC_IDLE does too, which bars the cell; T430 expires, then SIB19 has come and the UE is synchronised again. -/
 def siOnDemandScenario : List Event := siCourse
   [siPlay siLacksSome [inConnected, siNeedsSibOffAir, siOtherSearch, siOnDemand] siConnectedCases [] [] [{ name := dedicatedSibRequest, fields := [("requestedSIB-List", "SIB12")] }],
    siPlain siMibFails [inConnected] [] [siCellBarred, siReselectsSameFrequency], siPlain siMibFails [inRrc idleState] [siCellBarred, siReselectsSameFrequency],
-   siPlain (expires t430) [inConnected, timerRuns t430] [siUplinkLost, siAcquires "SIB19"] ++ siPlain (siAcquired "SIB19") [siUplinkWasLost] [siUplinkBack]]
+   siPlain (expires t430) [inConnected, timerRuns t430] [siUplinkLost, siAcquires "SIB19"] ++ siPlain siUplinkObtained [siUplinkWasLost, siSib19Since] [siUplinkBack]]
 def siOnDemandSubject : Subject where
   title := "System information on demand in RRC_CONNECTED, and what is missing"
   members := [⟨siOnDemandInConnected.watch⟩, ⟨siDedicatedRequestContent.watch⟩, ⟨siBarsWithoutEssential.watch⟩, ⟨siLosesUplink.watch⟩, ⟨siRegainsUplink.watch⟩]
@@ -101,7 +101,7 @@ def siBarringSubject : Subject where
 def siServingScenario : List Event := siCourse
   [siPlay (siAcquired inSib1 [("trackingAreaCode", "1"), ("ims-EmergencySupport", "true")]) (siFitting.tail ++ [inRrc inactiveState, siOutsideRna, siNeedsSibOffAir, siPlmnSelected, siUnsupportedFeature])
      (siRadioCases ++ siCampForwardCases ++ siCampUpdateCases ++ siFetchCases ++ siIdentityCases ++ [(siUsesUnsupported, fun _ => false)]),
-   siPlay (siAcquired inSib1 [("frequencyBandList", "n78")]) [inConnected, siRequiredHeld, siPlmnSelected] (siConnectedSib1Cases ++ siIdentityCases)]
+   siPlay (siAcquired inSib1 [("frequencyBandList", "n78")]) [inConnected, siSibStored, siNeedsPosOffAir, siPlmnSelected] (siConnectedSib1Cases ++ siIdentityCases)]
 def siServingSubject : Subject where
   title := "SIB1 of a cell that is not barred"
   members := [⟨siAppliesRadio.watch⟩, ⟨siForwardsFromSib1.watch⟩, ⟨siResumesFromSib1.watch⟩, ⟨siFetchesAfterSib1.watch⟩, ⟨siIdentitiesOfCell.watch⟩, ⟨siNotUsingUnsupported.watch⟩, ⟨siSib1InConnected.watch⟩]

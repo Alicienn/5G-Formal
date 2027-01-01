@@ -245,16 +245,16 @@ abbrev scpMayRedirectTheCheck : Rule (EirSent "redirection by an SCP") where
   broken_ok := by decide +kernel
 def scpMayRedirectTheCheck.watch : Watch scpMayRedirectTheCheck where read := eirMessages "redirection by an SCP"
 
-/-- An SCP that selected or reselected the 5G-EIR for a check names the new 5G-EIR in 3gpp-Sbi-Producer-Id of the response that it forwards, as 29.500 6.10.3.4 says: with its NF Instance ID, and without delegated discovery with its NF Service Instance ID too; the response is a success or an error with the context transferred, and does not have the header yet. -/
+/-- An SCP that selected or reselected the 5G-EIR for a check names the new 5G-EIR in 3gpp-Sbi-Producer-Id of the response that it forwards, as 29.500 6.10.3.4 says: with its NF Instance ID; the response is a success or an error with the context transferred, and does not have the header yet. -/
 abbrev scpNamesTheNewEir : Rule (About "5G-EIR named by an SCP") where
   sources := [⟨"29.511", "6.1.8"⟩]
   strength := .must
   actors := ["SCP"]
   applies x := isCheck x.sent.request = true ∧ x.sent.afterSelection = true ∧ x.sent.isServiceResponse = true ∧ x.sent.servedByTarget = true ∧ x.sent.receivedHeader "3gpp-sbi-producer-id" = none ∧
     isIndirect x.sent.asked = true
-  demands x := producerIds x.sent "nfinst" ≠ [] ∧ (routeOf x.sent.asked = some .indirect → producerIds x.sent "nfservinst" ≠ [])
-  respected := { sent := { reply anScp 200 (named "; nfservinst=xyz") [.selected] (some []) .indirect with request := eirRequest } }
-  broken := { sent := { reply anScp 200 (named) [.selected] (some []) .indirect with request := eirRequest } }
+  demands x := producerIds x.sent "nfinst" ≠ []
+  respected := { sent := { reply anScp 200 (named) [.selected] (some []) .indirect with request := eirRequest } }
+  broken := { sent := { reply anScp 200 [] [.selected] (some []) .indirect with request := eirRequest } }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def scpNamesTheNewEir.watch : Watch scpNamesTheNewEir where read := about "5G-EIR named by an SCP"
