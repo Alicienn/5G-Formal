@@ -4,7 +4,7 @@
   "proved": 8661,
   "seen": 237,
   "contradicted": 11,
-  "reader": 3647,
+  "reader": 3675,
   "confirmed": 160
  },
  "later": {
@@ -7361,8 +7361,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 7,
-   "checked": 57,
+   "written": 6,
+   "checked": 58,
    "confirmed": 0,
    "out": 0,
    "words": 26127,
@@ -7591,7 +7591,7 @@
     ],
     [
      "4.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.moveHasItsReportType",
@@ -7666,10 +7666,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when the UPF moves a PFCP session to another SMF while the serving SMF entity is still responsive and no SMF of the set told it to move the sessions.",
-      "No item objects when the UPF moves a session to a PFCP entity outside the SMF set (the clause allows only another entity in the same SMF or another SMF of the set)."
-     ]
+     []
     ],
     [
      "4.5",
@@ -8242,8 +8239,7 @@
       ]
      ],
      [
-      "Once another instance is chosen, the consumer or SCP sends the service request to the new instance by replacing the addressing parameters with those of the new instance (accepted by no item, since item 32 has a wrong actor).",
-      "No item objects when the SCP reselects another producer instance while the target instance named in 3gpp-Sbi-Target-apiRoot or the target URI is reachable."
+      "The SCP reselects a producer instance only if the target in 3gpp-Sbi-Target-apiRoot or the target URI is not reachable; no item objects when the SCP reselects while the target is reachable."
      ]
     ],
     [
@@ -8323,7 +8319,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The alternative consumer instance must be capable of receiving the notifications or callbacks for the session context, and an alternate endpoint at NF service instance level is used only when the service name is known and the consumer registered the shared-storage capability; no item states these limits on the selection."
+     ]
     ],
     [
      "6.7.1",
@@ -8406,7 +8404,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "lastSynchronizationTime shall be identified in UTC (not only the times in the notification)."
+     ]
     ],
     [
      "6.7.2",
@@ -8510,8 +8510,7 @@
       ]
      ],
      [
-      "The UDM forwards the notification to the UDM consumers of its PLMN, finding their data restoration callbackUri in their NF profiles through the NRF (only item 52 states it, as may).",
-      "UDR and UDM consumers adjust the timing of their re-synchronization procedures locally so as not to cause congestion, except for a restoration requested for an individual UE (no accepted item states this in general)."
+      "When restoration was requested for an individual UE, UDM consumers and UDR consumers, the UDM included, should invoke the procedure immediately."
      ]
     ],
     [
@@ -41180,8 +41179,8 @@
    "status": "in progress",
    "clauses": 662,
    "todo": 0,
-   "written": 9,
-   "checked": 646,
+   "written": 2,
+   "checked": 653,
    "confirmed": 7,
    "out": 2,
    "words": 278645,
@@ -41310,7 +41309,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.arrivalIsNotifiedWhenAsked",
@@ -42926,7 +42925,7 @@
     ],
     [
      "5.4.15.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.packetRateHasItsQer",
@@ -42937,7 +42936,7 @@
     ],
     [
      "5.4.15.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.packetRateHasItsQer",
@@ -42972,7 +42971,7 @@
     ],
     [
      "5.4.15.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.bothRatesMayBeControlled",
@@ -48682,7 +48681,7 @@
       ]
      ],
      [
-      "A retransmitted request must keep the same UDP ports and source and destination IP addresses as the original; no item checks the transport addresses and ports, only the PFCP message."
+      "The sender retransmits a Request only after T1 has expired without a Response; no accepted item objects to a retransmission sent before T1 expires."
      ]
     ],
     [
@@ -50165,7 +50164,7 @@
     ],
     [
      "7.5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.allocationByUpIsAskedWithItsPool",
@@ -50256,9 +50255,7 @@
        "checked"
       ]
      ],
-     [
-      "NOTE 2: if the UP function does not support overwriting an activated predefined FAR with a FAR ID pointing to another predefined FAR, it shall reject such a request."
-     ]
+     []
     ],
     [
      "7.5.2.3",
@@ -50966,7 +50963,7 @@
     ],
     [
      "7.5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.allUrrsOrSomeAreQueried",
@@ -53434,7 +53431,7 @@
     ],
     [
      "8.2.26",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.duplicationHasItsAction",
@@ -53477,9 +53474,7 @@
        "confirmed"
       ]
      ],
-     [
-      "DUPL may be set only with DROP, FORW, BUFF or NOCP; no item objects to DUPL set together with IPMA, IPMD, FSSM or MBSU."
-     ]
+     []
     ],
     [
      "8.2.27",
@@ -85023,8 +85018,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 9,
-   "checked": 55,
+   "written": 7,
+   "checked": 57,
    "confirmed": 0,
    "out": 0,
    "words": 11346,
@@ -85065,7 +85060,7 @@
       ]
      ],
      [
-      "No item objects to segmenting an SDU that already fits the notified opportunity; segmentation is allowed only when needed."
+      "RLC SDUs of any byte-aligned size must be accepted by TM, UM and AM entities; no item states this support."
      ]
     ],
     [
@@ -85154,7 +85149,7 @@
       ]
      ],
      [
-      "No item objects to segmenting an RLC SDU when the UMD PDU would fit without segmentation (segment only if needed)."
+      "Relevant headers with updated values: only header lengths are checked, not that SI matches the segment kind, that the SN is the same for all segments of one SDU, or that SO equals the offset of the segment."
      ]
     ],
     [
@@ -85241,7 +85236,7 @@
       ]
      ],
      [
-      "No item objects to segmenting a new RLC SDU, or (re-)segmenting a retransmission, when the AMD PDU would fit without it (segment only if needed or when it does not fit)."
+      "Relevant headers with updated values: only AMD header lengths are checked, not that SI, the SN of the SDU and SO match the carried SDU or segment."
      ]
     ],
     [
@@ -85296,7 +85291,7 @@
     ],
     [
      "4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRlc.arqOnlyInAm",
@@ -85315,9 +85310,7 @@
        "checked"
       ]
      ],
-     [
-      "Reassembly of RLC SDUs is only for UM and AM data transfer; no item objects to a TM entity reassembling."
-     ]
+     []
     ],
     [
      "5.1.1",
@@ -85960,9 +85953,9 @@
       ]
      ],
      [
-      "No item objects to considering an SDU for retransmission on a NACK whose SN is outside TX_Next_Ack <= SN <= the highest SN submitted.",
-      "No item objects to considering an SDU for retransmission on the remaining-time indication when it was never submitted or is already positively acknowledged.",
-      "No item objects to segmenting a retransmitted SDU or segment when it fits without segmentation (segment only if needed)."
+      "A NACKed SDU must not be considered for retransmission when stopReTxDiscardedSDU is configured and a discard indication was received for it; no item objects (item 47 covers only the SN range).",
+      "Max retransmission must be indicated only when the considered SDU's RETX_COUNT equals maxRetxThreshold; no accepted item objects to an indication at another time.",
+      "The header of the new AMD PDU must be modified per 6.2.2.4 in its values (SN of the original SDU, SI, SO of the segment), not just in its length."
      ]
     ],
     [
@@ -86090,7 +86083,7 @@
       ]
      ],
      [
-      "No item objects to considering SDUs for retransmission on t-PollRetransmit expiry when the buffers are not empty and new data can still be sent."
+      "When the transmission buffer is empty but the retransmission buffer is not, and nothing is stalled, the expiry condition does not hold, but no item objects to considering an SDU for retransmission then (item 51 needs waiting data)."
      ]
     ],
     [
@@ -86179,12 +86172,13 @@
       ]
      ],
      [
-      "No item objects to submitting a STATUS PDU when no STATUS report has been triggered."
+      "The constructed STATUS PDU must fit in the total size indicated by lower layer; no item checks that its length does not exceed the room.",
+      "NACKs may cover only SNs in RX_Next <= SN < RX_Highest_Status that are not completely received, and only their missing byte segments; no item objects to a NACK naming a received SN or byte range, or one outside that range."
      ]
     ],
     [
      "5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRlc.discardsUnsubmitted",
@@ -86203,9 +86197,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects to discarding, on the upper layer indication, an SDU of which the SDU or a segment has already been submitted to lower layers."
-     ]
+     []
     ],
     [
      "5.5",
@@ -86801,8 +86793,8 @@
    "status": "in progress",
    "clauses": 96,
    "todo": 0,
-   "written": 8,
-   "checked": 88,
+   "written": 5,
+   "checked": 91,
    "confirmed": 0,
    "out": 0,
    "words": 18842,
@@ -87044,7 +87036,9 @@
       ]
      ],
      [
-      "No item demands UDC decompression of uplink data at the receiving PDCP entity."
+      "Routing of a split bearer below ul-DataSplitThreshold (or with no split secondary RLC entity) to the primary RLC entity, or to the SRAP entity/N3C when the MP primary path is indirect, is stated by no item outside DAPS.",
+      "Routing for a DAPS bearer after uplink data switching (Data PDUs to the target-cell RLC entity, Control PDUs to the cell they belong to) is stated by no item.",
+      "While duplication is active, a PDCP Control PDU goes only to the primary RLC entity (or the SRAP entity/N3C); no item states this."
      ]
     ],
     [
@@ -87376,7 +87370,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "On DAPS release, the functions released must be the ones associated to the released RLC entity (the remaining cell's functions are kept); the items only count functions.",
+      "The header compression configuration provided by upper layers (e.g. profiles, MAX_CID) must be applied to the newly established protocol; no item checks it."
+     ]
     ],
     [
      "5.2.1",
@@ -87614,7 +87611,7 @@
     ],
     [
      "5.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.deliversOnlyWithReason",
@@ -87649,9 +87646,7 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item demands header decompression, if not done before, of the SDUs delivered when t-Reordering expires."
-     ]
+     []
     ],
     [
      "5.2.2.3",
@@ -88683,7 +88678,7 @@
       ]
      ],
      [
-      "The UDC Data Block should be byte-aligned using Z_SYNC_FLUSH; no item states this recommendation."
+      "Every DEFLATE block in a UDC data block must use static Huffman coding, not only the first; no item objects to a later dynamic-Huffman block."
      ]
     ],
     [
@@ -88808,7 +88803,7 @@
     ],
     [
      "5.14.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferIsFifo",
@@ -88831,9 +88826,7 @@
        "checked"
       ]
      ],
-     [
-      "The standard SIP/SDP dictionary must be the first 3468 bytes of the RFC 3485 SigComp dictionary; the items check only its length, not its content."
-     ]
+     []
     ],
     [
      "5.14.7",
@@ -89054,7 +89047,7 @@
     ],
     [
      "5.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.pollingTimeIndicated",
@@ -89081,9 +89074,7 @@
        "checked"
       ]
      ],
-     [
-      "The indication is tied to the remaining time becoming less than the threshold; no item objects when it is indicated again while the remaining time was already below the threshold."
-     ]
+     []
     ],
     [
      "6.1.1",
@@ -90188,7 +90179,7 @@
       ]
      ],
      [
-      "The Checksum field is used only when FU is 1; no item objects when the receiver acts on the checksum of a packet with FU set to 0."
+      "FR = 1 is tied to the first compressed PDU after a reset, so a compressed PDU with no reset before it must have FR = 0; no item objects to FR = 1 without a reset."
      ]
     ],
     [

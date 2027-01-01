@@ -348,47 +348,59 @@
  "4.2.1.3.2": {
   "text": "87ce03dcc887aaa4",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.amFitsOpportunity": {
     "digest": "8d2f2f853fd0b9a5c161",
     "match": true,
     "observable": true,
-    "why": "AMD PDUs fit within the notified size."
+    "why": "AMD PDUs with new or retransmitted data must fit in the total size indicated for the opportunity."
    },
    "FiveG.NrRlc.amdHeaderWithSo": {
     "digest": "55f2d11731666968d245",
     "match": true,
     "observable": true,
-    "why": "AMD PDU with SO has 2 more header bytes."
+    "why": "An AMD PDU with a middle or last segment has a 2- or 3-byte header plus a 2-byte SO, per 6.2.2.4."
    },
    "FiveG.NrRlc.amdHeaderWithoutSo": {
     "digest": "1b50fb04cb31db649d9f",
     "match": true,
     "observable": true,
-    "why": "AMD PDU without SO has a 2 or 3 byte header for 12 or 18 bit SN."
+    "why": "An AMD PDU with a whole SDU or first segment has a 2- or 3-byte header without SO, per 6.2.2.4."
    },
    "FiveG.NrRlc.keepsSdusToSend": {
     "digest": "6499fb6502c9dd9106e9",
     "match": true,
     "observable": true,
-    "why": "SDUs not yet acknowledged nor discarded are kept for transmission."
+    "why": "ARQ support means an unacknowledged SDU not asked to be discarded must be kept for retransmission."
    },
    "FiveG.NrRlc.maySegmentAgain": {
     "digest": "47b2b7b2f9d64c1bf7fd",
     "match": true,
     "observable": true,
-    "why": "May segment or re-segment a retransmission that does not fit the opportunity."
+    "why": "When a retransmission does not fit with its header, the AM entity can segment or re-segment it, as the clause allows."
    },
    "FiveG.NrRlc.resegmentationUnlimited": {
-    "digest": "b8aaadd72063dabe5e91",
-    "match": false,
+    "digest": "5e1b366d0f8b6e739f5b",
+    "match": true,
     "observable": true,
-    "why": "Allows re-segmenting a retransmission even when it fits the opportunity; the permission holds only when it does not fit."
+    "why": "Already re-segmented data may be re-segmented again when it does not fit, since the number of re-segmentations is not limited."
+   },
+   "FiveG.NrRlc.segmentsAgainOnlyIfNeeded": {
+    "digest": "4b7da31279188a843a9f",
+    "match": true,
+    "observable": true,
+    "why": "Re-segmentation is allowed only when the retransmission does not fit, so one that fits must not be cut."
+   },
+   "FiveG.NrRlc.segmentsOnlyIfNeeded": {
+    "digest": "2b508af0d619a24586c2",
+    "match": true,
+    "observable": true,
+    "why": "The transmitting AM side segments a new SDU only if needed so that the PDUs fit."
    }
   },
   "missing": [
-   "No item objects to segmenting a new RLC SDU, or (re-)segmenting a retransmission, when the AMD PDU would fit without it (segment only if needed or when it does not fit)."
+   "Relevant headers with updated values: only AMD header lengths are checked, not that SI, the SN of the SDU and SO match the carried SDU or segment."
   ],
   "out": null,
   "failed": 0
@@ -590,30 +602,34 @@
  "5.4": {
   "text": "1d57fc75b1d1a621",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.discardsUnsubmitted": {
     "digest": "9a1c56160d9663c7bff8",
     "match": true,
     "observable": true,
-    "why": "An SDU not yet submitted is discarded on the upper layer's indication."
+    "why": "An SDU not yet submitted is discarded when upper layers ask for it."
    },
    "FiveG.NrRlc.keepsSdusToSend": {
     "digest": "6499fb6502c9dd9106e9",
     "match": true,
     "observable": true,
-    "why": "SDUs not asked to be discarded stay for transmission."
+    "why": "SDUs with no discard indication that still need sending are kept, since discard happens only when indicated."
    },
    "FiveG.NrRlc.noSnGap": {
     "digest": "a2a60906d3531b787633",
     "match": true,
     "observable": true,
-    "why": "Discarding an SDU leaves no SN gap."
+    "why": "After discarding an unsubmitted SDU, the AM side leaves no SN gap: the next new SDU's SN follows the last one."
+   },
+   "FiveG.NrRlc.submittedNotDiscarded": {
+    "digest": "2d37bfaf3d4eec23792e",
+    "match": true,
+    "observable": true,
+    "why": "An SDU that was already (partly) submitted is not discarded on the upper-layer indication."
    }
   },
-  "missing": [
-   "No item objects to discarding, on the upper layer indication, an SDU of which the SDU or a segment has already been submitted to lower layers."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -862,29 +878,35 @@
  "5.3.3.4": {
   "text": "52fb46555eeadec1",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.pollExpiryConsiders": {
     "digest": "f2846dce3ab0e5cbe98c",
     "match": true,
     "observable": true,
-    "why": "On expiry with empty buffers or stalling, the highest submitted SDU or an unacknowledged SDU is considered for retransmission."
+    "why": "When both buffers are empty or transmission is stalled, the highest submitted SDU or some unacknowledged SDU must be considered for retransmission."
+   },
+   "FiveG.NrRlc.pollExpiryElseConsidersNone": {
+    "digest": "81b0e6875c215b619843",
+    "match": true,
+    "observable": true,
+    "why": "When new data waits and can be sent (no stalling), the expiry condition does not hold and nothing is considered for retransmission."
    },
    "FiveG.NrRlc.pollExpiryLeavesStopped": {
     "digest": "ef32c1d87eec1ddd7acf",
     "match": true,
     "observable": true,
-    "why": "On expiry no SDU stopped by stopReTxDiscardedSDU is considered."
+    "why": "SDUs whose retransmissions are stopped are excluded from consideration at t-PollRetransmit expiry."
    },
    "FiveG.NrRlc.pollExpiryPolls": {
     "digest": "0cd8494448595519ad68",
     "match": true,
     "observable": true,
-    "why": "After expiry the next AMD PDU includes a poll."
+    "why": "After t-PollRetransmit expires, the next AMD PDU must carry a poll."
    }
   },
   "missing": [
-   "No item objects to considering SDUs for retransmission on t-PollRetransmit expiry when the buffers are not empty and new data can still be sent."
+   "When the transmission buffer is empty but the retransmission buffer is not, and nothing is stalled, the expiry condition does not hold, but no item objects to considering an SDU for retransmission then (item 51 needs waiting data)."
   ],
   "out": null,
   "failed": 0
@@ -938,47 +960,53 @@
  "4.2.1": {
   "text": "f82dfaa49507562c",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.constructsWithoutWaiting": {
     "digest": "67dc54735be15d6fce3f",
     "match": true,
     "observable": true,
-    "why": "States that the PDU is constructed before any later transmission opportunity, as the text says."
+    "why": "The PDU of an SDU must be constructed without waiting for a transmission opportunity, as the clause says."
    },
    "FiveG.NrRlc.controlWithData": {
     "digest": "2c08126482af620e0e10",
     "match": true,
     "observable": true,
-    "why": "Control PDUs go through the same logical channel as the data PDUs."
+    "why": "Control PDUs go through the same logical channel as data PDUs in the same direction, as the clause says."
    },
    "FiveG.NrRlc.maySegment": {
     "digest": "f9f1b996d2b526216c67",
     "match": true,
     "observable": true,
-    "why": "Permits segmenting a new SDU when it does not fit the notified opportunity."
+    "why": "UM and AM entities may segment a new SDU into a shorter piece when the notified size cannot hold it, as the clause allows."
    },
    "FiveG.NrRlc.oneLogicalChannel": {
     "digest": "ea1a79191820c2b04aca",
     "match": true,
     "observable": true,
-    "why": "Data PDUs of one entity in the same direction go through a single logical channel."
+    "why": "Data PDUs in one direction go through a single logical channel, as the clause says."
    },
    "FiveG.NrRlc.oneRlcChannel": {
     "digest": "82516af125701571708a",
     "match": true,
     "observable": true,
-    "why": "SDUs go through a single RLC channel."
+    "why": "SDUs in one direction go through a single RLC channel, as the clause says."
+   },
+   "FiveG.NrRlc.segmentsOnlyIfNeeded": {
+    "digest": "2b508af0d619a24586c2",
+    "match": true,
+    "observable": true,
+    "why": "With its other sources (shall segment, if needed), a new SDU remainder that fits must not be cut, which is the segment-only-if-needed rule."
    },
    "FiveG.NrRlc.submitsOnlyWhenNotified": {
     "digest": "5ea7f76bbb7db5bb6759",
     "match": true,
     "observable": true,
-    "why": "PDUs are submitted only after a transmission opportunity was notified."
+    "why": "Every submitted PDU must follow a notified transmission opportunity, as the clause says."
    }
   },
   "missing": [
-   "No item objects to segmenting an SDU that already fits the notified opportunity; segmentation is allowed only when needed."
+   "RLC SDUs of any byte-aligned size must be accepted by TM, UM and AM entities; no item states this support."
   ],
   "out": null,
   "failed": 0
@@ -1068,41 +1096,47 @@
  "4.2.1.2.2": {
   "text": "912626beea02cbdc",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.keepsSdusToSend": {
     "digest": "6499fb6502c9dd9106e9",
     "match": true,
     "observable": true,
-    "why": "SDUs not yet fully sent, not discarded and not acknowledged are kept for transmission."
+    "why": "An SDU not asked to be discarded and still to be sent (UM) or not yet acknowledged (AM) must be kept, because a PDU is generated for each SDU."
+   },
+   "FiveG.NrRlc.segmentsOnlyIfNeeded": {
+    "digest": "2b508af0d619a24586c2",
+    "match": true,
+    "observable": true,
+    "why": "The transmitting UM entity segments only if needed: a remainder that fits with its header is sent whole."
    },
    "FiveG.NrRlc.umFitsOpportunity": {
     "digest": "9f3098a84380fb205b6b",
     "match": true,
     "observable": true,
-    "why": "UMD PDUs fit within the notified size."
+    "why": "UMD PDUs made for an opportunity must fit in the total size it indicates."
    },
    "FiveG.NrRlc.umdCompleteHeader": {
     "digest": "8d801bc036a4be278d43",
     "match": true,
     "observable": true,
-    "why": "A UMD PDU with a complete SDU has a one-byte header."
+    "why": "A UMD PDU with a complete SDU has a one-byte header (SI and R only), per 6.2.2.3."
    },
    "FiveG.NrRlc.umdFirstSegmentHeader": {
     "digest": "2f60a46db175d9727145",
     "match": true,
     "observable": true,
-    "why": "First segment header is 1 byte for 6-bit SN and 2 bytes for 12-bit SN."
+    "why": "A UMD PDU with a first segment has the SN header without SO (1 or 2 bytes), per 6.2.2.3."
    },
    "FiveG.NrRlc.umdLaterSegmentHeader": {
     "digest": "8d682cb1eae930c92283",
     "match": true,
     "observable": true,
-    "why": "Middle and last segments carry SN and a 2-byte SO."
+    "why": "A UMD PDU with a middle or last segment has the SN header (1 or 2 bytes) plus a 16-bit SO, per 6.2.2.3."
    }
   },
   "missing": [
-   "No item objects to segmenting an RLC SDU when the UMD PDU would fit without segmentation (segment only if needed)."
+   "Relevant headers with updated values: only header lengths are checked, not that SI matches the segment kind, that the SN is the same for all segments of one SDU, or that SO equals the offset of the segment."
   ],
   "out": null,
   "failed": 0
@@ -1172,30 +1206,34 @@
  "4.4": {
   "text": "cce44598167ba767",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.arqOnlyInAm": {
     "digest": "817136df8ae71b76a007",
     "match": true,
     "observable": true,
-    "why": "ARQ only in AM."
+    "why": "Error correction through ARQ is only for AM data transfer."
    },
    "FiveG.NrRlc.functionsNotInTm": {
     "digest": "9390990ab7092c5d6b21",
     "match": true,
     "observable": true,
-    "why": "Segmentation and SDU discard only in UM and AM."
+    "why": "Segmentation and SDU discard are only for UM and AM data transfer, not TM."
    },
    "FiveG.NrRlc.functionsOnlyInAm": {
     "digest": "3d212aade05e86e04eb9",
     "match": true,
     "observable": true,
-    "why": "Re-segmentation, duplicate detection and protocol error detection only in AM."
+    "why": "Re-segmentation, duplicate detection and protocol error detection are only for AM data transfer."
+   },
+   "FiveG.NrRlc.reassemblyNotInTm": {
+    "digest": "3e70663a77a20303a797",
+    "match": true,
+    "observable": true,
+    "why": "Reassembly of an SDU from smaller parts is only for UM and AM receiving."
    }
   },
-  "missing": [
-   "Reassembly of RLC SDUs is only for UM and AM data transfer; no item objects to a TM entity reassembling."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1642,97 +1680,115 @@
  "5.3.2": {
   "text": "e0515c29d674d1ee",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.amFitsOpportunity": {
     "digest": "8d2f2f853fd0b9a5c161",
     "match": true,
     "observable": true,
-    "why": "Retransmitted AMD PDUs fit within the notified size."
+    "why": "The new AMD PDU must fit in the total size indicated at the opportunity."
    },
    "FiveG.NrRlc.amdHeaderWithSo": {
     "digest": "55f2d11731666968d245",
     "match": true,
     "observable": true,
-    "why": "A retransmitted middle or last segment carries SO in its header."
+    "why": "The new AMD PDU header follows 6.2.2.4: a 2-byte SO for middle or last segments."
    },
    "FiveG.NrRlc.amdHeaderWithoutSo": {
     "digest": "1b50fb04cb31db649d9f",
     "match": true,
     "observable": true,
-    "why": "A retransmitted whole SDU or first segment has no SO."
+    "why": "The new AMD PDU header follows 6.2.2.4: no SO for a whole SDU or first segment."
    },
    "FiveG.NrRlc.considersNacked": {
     "digest": "c969c7838036c681e01d",
     "match": true,
     "observable": true,
-    "why": "A NACKed SDU with SN in [TX_Next_Ack, highest submitted SN] and not stopped is considered for retransmission."
+    "why": "A NACKed SDU with TX_Next_Ack <= SN <= highest submitted SN, and not stopped after a discard indication, must be considered for retransmission."
    },
    "FiveG.NrRlc.considersWhenTimeMet": {
     "digest": "2dde1e275cb1418d245d",
     "match": true,
     "observable": true,
-    "why": "When remaining-time retransmission is met, a submitted unacknowledged SDU is considered for retransmission."
+    "why": "When remaining-time retransmission is met for an SDU that was submitted and not acknowledged, it is considered for retransmission; excluding stopped SDUs follows 5.2.3.1.1."
    },
    "FiveG.NrRlc.countIncrements": {
     "digest": "3333ff6d6b4d2c7de836",
     "match": true,
     "observable": true,
-    "why": "RETX_COUNT is incremented when the SDU or segment is considered again and was not pending already."
+    "why": "For an SDU considered again and not already pending, RETX_COUNT goes up by one, once for each STATUS PDU."
    },
    "FiveG.NrRlc.countKept": {
     "digest": "d4ea7d77bc200d8e7716",
     "match": true,
     "observable": true,
-    "why": "RETX_COUNT changes only as the procedure prescribes."
+    "why": "RETX_COUNT changes only as the clause prescribes (reset to zero or one increment), so otherwise it keeps its value."
    },
    "FiveG.NrRlc.countStartsAtZero": {
     "digest": "e14f53fc1ba338072cbc",
     "match": true,
     "observable": true,
-    "why": "RETX_COUNT is set to zero on the first consideration for retransmission."
+    "why": "The first time an SDU is considered for retransmission, its RETX_COUNT is set to zero."
    },
    "FiveG.NrRlc.dataIsOneSduOrSegment": {
     "digest": "5cbe548a4618d20ed2bc",
     "match": true,
     "observable": true,
-    "why": "Only the original SDU or segment is mapped to the data field."
+    "why": "The Data field holds only the original SDU or SDU segment."
    },
    "FiveG.NrRlc.indicatesMaxRetx": {
     "digest": "cb1bb780e762147cdc37",
     "match": true,
     "observable": true,
-    "why": "Max retransmission is indicated when RETX_COUNT reaches maxRetxThreshold."
+    "why": "When RETX_COUNT reaches maxRetxThreshold on a consideration, the entity must indicate max retransmission to upper layers."
    },
    "FiveG.NrRlc.indicatesMaxRetxOnlyThen": {
     "digest": "6c7ed2126c92a641a4bc",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "Max retransmission is indicated only when a RETX_COUNT has reached the threshold."
+    "why": "It accepts an indication whenever any SDU's count is at or above the threshold, so it also allows one when the count is above it or belongs to another SDU; the clause ties the indication to the considered SDU's RETX_COUNT being equal to maxRetxThreshold."
    },
    "FiveG.NrRlc.keepsSdusToSend": {
     "digest": "6499fb6502c9dd9106e9",
     "match": true,
     "observable": true,
-    "why": "SDUs not acknowledged nor discarded are kept for (re)transmission."
+    "why": "An unacknowledged SDU not asked to be discarded must be kept for retransmission."
    },
    "FiveG.NrRlc.maySegmentAgain": {
     "digest": "47b2b7b2f9d64c1bf7fd",
     "match": true,
     "observable": true,
-    "why": "May segment or re-segment a retransmission that does not fit."
+    "why": "If needed, a retransmitted SDU or segment may be segmented again when it does not fit."
+   },
+   "FiveG.NrRlc.nackOutsideIgnored": {
+    "digest": "6162a8929c46af2edaef",
+    "match": true,
+    "observable": true,
+    "why": "A NACK for an SN outside TX_Next_Ack..highest submitted SN does not lead to retransmission."
    },
    "FiveG.NrRlc.pollFieldRequests": {
     "digest": "327ea1071690276e4002",
     "match": true,
     "observable": true,
-    "why": "The P field matches whether a status report is requested."
+    "why": "The P field is set according to 5.3.3: 1 when a poll is included, otherwise 0."
+   },
+   "FiveG.NrRlc.segmentsAgainOnlyIfNeeded": {
+    "digest": "4b7da31279188a843a9f",
+    "match": true,
+    "observable": true,
+    "why": "A retransmission is segmented only if needed, so one that fits is sent whole."
+   },
+   "FiveG.NrRlc.timeMetElseIgnored": {
+    "digest": "29ae82a79b81fc83f86e",
+    "match": true,
+    "observable": true,
+    "why": "The remaining-time indication leads to retransmission only for an SDU that was submitted and not acknowledged, so otherwise it is not considered."
    }
   },
   "missing": [
-   "No item objects to considering an SDU for retransmission on a NACK whose SN is outside TX_Next_Ack <= SN <= the highest SN submitted.",
-   "No item objects to considering an SDU for retransmission on the remaining-time indication when it was never submitted or is already positively acknowledged.",
-   "No item objects to segmenting a retransmitted SDU or segment when it fits without segmentation (segment only if needed)."
+   "A NACKed SDU must not be considered for retransmission when stopReTxDiscardedSDU is configured and a discard indication was received for it; no item objects (item 47 covers only the SN range).",
+   "Max retransmission must be indicated only when the considered SDU's RETX_COUNT equals maxRetxThreshold; no accepted item objects to an indication at another time.",
+   "The header of the new AMD PDU must be modified per 6.2.2.4 in its values (SN of the original SDU, SI, SO of the segment), not just in its length."
   ],
   "out": null,
   "failed": 0
@@ -1740,125 +1796,132 @@
  "5.3.4": {
   "text": "d224ef208abfd5ec",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRlc.ackIsNextNotReceived": {
     "digest": "e94a8594709962c63fda",
     "match": true,
     "observable": true,
-    "why": "ACK_SN is the first SN from RX_Next neither received nor NACKed."
+    "why": "ACK_SN is the SN of the next SDU that is not received and not indicated as missing."
    },
    "FiveG.NrRlc.delayedReportTriggered": {
     "digest": "658ae01a2accbee809d2",
     "match": true,
     "observable": true,
-    "why": "A delayed report is triggered once its poll SN becomes due."
+    "why": "A delayed poll triggers a report once x < RX_Highest_Status or x >= RX_Next + AM_Window_Size."
    },
    "FiveG.NrRlc.pollOfDiscardedReports": {
     "digest": "1432acb9e0b3e8110f63",
     "match": true,
     "observable": true,
-    "why": "A poll in a PDU to be discarded triggers a STATUS report."
+    "why": "A polled AMD PDU that is to be discarded triggers a STATUS report."
    },
    "FiveG.NrRlc.pollReportDelayed": {
     "digest": "80ee4992b71f64785966",
     "match": true,
     "observable": true,
-    "why": "A poll not yet due delays the STATUS report."
+    "why": "A poll inside the window and not below RX_Highest_Status (not discarded) delays triggering."
    },
    "FiveG.NrRlc.pollReportsAtOnce": {
     "digest": "641d447a66161e29a7ef",
     "match": true,
     "observable": true,
-    "why": "A poll with x < RX_Highest_Status or x >= RX_Next + AM_Window_Size triggers a STATUS report."
+    "why": "A poll with x < RX_Highest_Status or outside the window triggers a report at once."
    },
    "FiveG.NrRlc.reassemblyExpiryReports": {
     "digest": "c94f221727b29e9ab6b4",
     "match": true,
     "observable": true,
-    "why": "t-Reassembly expiry triggers a STATUS report."
+    "why": "Expiry of t-Reassembly triggers a STATUS report."
    },
    "FiveG.NrRlc.reportsAllThatFits": {
     "digest": "cb2b678482d5db449006",
     "match": true,
     "observable": true,
-    "why": "Reporting stops only where the next missing portion does not fit."
+    "why": "Reports continue until the STATUS PDU would no longer fit."
    },
    "FiveG.NrRlc.reportsAtFirstOpportunity": {
     "digest": "9bb0f0eb3e9847f2bc00",
     "match": true,
     "observable": true,
-    "why": "A triggered STATUS report is sent at the first opportunity when t-StatusProhibit is not running."
+    "why": "Once triggered, with t-StatusProhibit not running, a STATUS PDU is sent at the first opportunity."
    },
    "FiveG.NrRlc.reportsFromNext": {
     "digest": "e0566a96130e6d407f7d",
     "match": true,
     "observable": true,
-    "why": "Missing portions are reported from RX_Next onwards without gaps."
+    "why": "Reporting starts at RX_Next and goes on in order, with no gaps."
    },
    "FiveG.NrRlc.reportsInOrder": {
     "digest": "708a6cda864af6c6cb4c",
     "match": true,
     "observable": true,
-    "why": "NACKs are in increasing SN and byte order."
+    "why": "NACKs are in increasing SN order and byte segment order."
    },
    "FiveG.NrRlc.reportsOnceAfterProhibit": {
     "digest": "adbe8efec62c9af3058d",
     "match": true,
     "observable": true,
-    "why": "After t-StatusProhibit, a single STATUS PDU is sent at the first opportunity."
+    "why": "After t-StatusProhibit expires, a single STATUS PDU is sent at the first opportunity, even if several triggers happened."
    },
    "FiveG.NrRlc.reportsPartlyReceived": {
     "digest": "26e4040fffd3070969bc",
     "match": true,
     "observable": true,
-    "why": "Missing byte ranges of partly received SDUs below ACK_SN are reported with SOstart/SOend."
+    "why": "Each missing byte range of a partly received SDU below ACK_SN is reported with SOstart/SOend unless it no longer fits."
    },
    "FiveG.NrRlc.reportsRunsByRange": {
     "digest": "c7a6baff7b1c095d2ad8",
     "match": true,
     "observable": true,
-    "why": "A run of unreceived SDUs is reported with NACK_SN and NACK range."
+    "why": "A run of consecutive unreceived SDUs is reported with NACK_SN and NACK range."
    },
    "FiveG.NrRlc.reportsUnreceived": {
     "digest": "d333c7d905eb6ec84745",
     "match": true,
     "observable": true,
-    "why": "Each unreceived SDU below ACK_SN is NACKed."
+    "why": "Every SDU with no byte received that lies below ACK_SN is NACKed."
    },
    "FiveG.NrRlc.reportsWaitForProhibit": {
     "digest": "00543152e9765795ac9b",
     "match": true,
     "observable": true,
-    "why": "No STATUS PDU is sent while t-StatusProhibit runs."
+    "why": "While t-StatusProhibit runs, no STATUS PDU is sent."
    },
    "FiveG.NrRlc.rxDiscardExpiryReports": {
     "digest": "93bca0ef6a34b3d3ac70",
     "match": true,
     "observable": true,
-    "why": "t-RxDiscard expiry triggers a STATUS report."
+    "why": "Expiry of t-RxDiscard triggers a STATUS report."
    },
    "FiveG.NrRlc.startsStatusProhibit": {
     "digest": "bc9c0b0cdf7f8ca52682",
     "match": true,
     "observable": true,
-    "why": "t-StatusProhibit is started when a STATUS PDU is submitted."
+    "why": "t-StatusProhibit starts when a STATUS PDU is submitted."
+   },
+   "FiveG.NrRlc.statusOnlyIfTriggered": {
+    "digest": "426dc43ba3fa3bf8c18d",
+    "match": true,
+    "observable": true,
+    "why": "A STATUS PDU is sent only once STATUS reporting has been triggered."
    },
    "FiveG.NrRlc.timersStartOnOccasion": {
     "digest": "46e4889ee02357dfee72",
     "match": true,
     "observable": true,
-    "why": "Timers start only on the occasions the procedures name."
+    "why": "Timers start only on their occasions: t-StatusProhibit when a STATUS PDU is submitted, and so on for its other sources."
    },
    "FiveG.NrRlc.timersStopOnOccasion": {
     "digest": "82585ce4552033a89be1",
     "match": true,
     "observable": true,
-    "why": "Timers are stopped only on the occasions the procedures name."
+    "why": "Timers stop only on their occasions, and t-StatusProhibit is never stopped early."
    }
   },
   "missing": [
-   "No item objects to submitting a STATUS PDU when no STATUS report has been triggered."
+   "The constructed STATUS PDU must fit in the total size indicated by lower layer; no item checks that its length does not exceed the room.",
+   "NACKs may cover only SNs in RX_Next <= SN < RX_Highest_Status that are not completely received, and only their missing byte segments; no item objects to a NACK naming a received SN or byte range, or one outside that range."
   ],
   "out": null,
   "failed": 0
