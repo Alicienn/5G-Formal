@@ -148,3 +148,7 @@ The two refusals were right and are corrected. One fact stood for a phone that s
 The demands that were missing are now stated, by the agent that also repaired the core services ([service-base.md](service-base.md)).
 
 2026-12-30, by mistake: a packet of 38.304 clause 7 made on 2026-12-29, before the repairs, was given to one more reader ($1.37). Its answers are not recorded. It found the 11 planted errors, accepted the 87 other items, and named demands that it saw nowhere: in 7.2.1, that the reference frame of the PEI occasion is the one of the UE's own paging frame, and which symbol offset i_s selects; in 7.5.0, not to stop LP-WUS monitoring without the exit condition, and the reference frame of the LP-WUS occasion. To look at in the next repair of this package.
+
+# The rest of 38.304 and 23.122
+
+2027-01-01, two new readers of Opus 5.5. 38.304: 62 of 64 clauses without remark, **$4.62**. 23.122: 78 of 85, **$10.12**; four rules refused, each because it forbids or demands more than the text. The reading of 4.6 was thrown away, since the reader accepted its planted error.

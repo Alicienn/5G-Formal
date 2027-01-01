@@ -179,3 +179,7 @@ Nothing is repaired yet. The author of 5.5.1.3, at work when the reading ended, 
 - Turned down, to look at in the next reading: the mapped S-NSSAIs, the container of the initial message, 4.6.2.2, 4.6.2.7 and 4.6.2.8, and the result value of 5.5.1.2.4.
 - `withIntegrity` and `integrityProtected` are two names of the same fact in different courses.
 - The changed rules are to be read again; neither 5.5.1.2 nor 5.5.1.3 has been read since.
+
+# Second reading, clauses 4.4 to 5.5.1.3.5
+
+2027-01-01, four new readers of Opus 5.5, **$42.99**: 156 of 209 clauses without remark. 5.5.1.2.5, the largest, has its 205 rules accepted and one demand missing; its reader gave one reason for all of them, not one each. The mobility and periodic registration (5.5.1.3.4 and 5.5.1.3.5) had never been read: 13 rules refused, 29 demands missing. An author on Opus 5.6 repairs all of it.

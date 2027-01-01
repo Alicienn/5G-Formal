@@ -13849,6 +13849,294 @@
   "why": "5.2.3.2.6 excludes only notification requests from the scope rule, while 6.12.1 lists a Binding Indication in a notification request (item 4) and in a callback request (item 6) as the same kind of binding for the producer's resource; neither clause says whether a callback request counts as a service request."
  },
  {
+  "id": "29.509/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.509 5.2.1",
+   "29.509 5.2.2.1",
+   "29.509 5.2.2.2.3.1"
+  ],
+  "problem": "5.2.1 names the AMF as the only consumer and Authenticate as the only operation, while 5.2.2.1 lists Deregister, used by the UDM, and ProseAuthenticate, and 5.2.2.2.3 lets an NSWOF authenticate too.",
+  "quotes": [
+   [
+    "29.509 5.2.1",
+    "The NF Service Consumer is the AMF."
+   ]
+  ],
+  "reading": "The rules follow the list of 5.2.2.1 and the NSWOF of 5.2.2.2.3: each operation is used by the consumer that its clause names.",
+  "rules": [
+   "FiveG.Ausf.ausfOperationsServeTheirPurpose"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/2",
+  "kind": "reference",
+  "clauses": [
+   "29.509 5.2.2.2.4",
+   "29.509 5.2.2.4.1",
+   "29.509 5.2.2.4.2"
+  ],
+  "problem": "The procedures of the FN-RG and of ProSe send to the tables of status codes of other resources: 6.1.3.4.3.1-3 of eap-session for the FN-RG and for the ProSe EAP session, 6.1.3.2.3.1-3 of ue-authentications for the start of ProSe, 6.1.3.4.3.2-3 for the removal of a ProSe result, instead of the tables of rg-authentications and prose-auth.",
+  "quotes": [
+   [
+    "29.509 5.2.2.2.4",
+    "one of the HTTP status code listed in table 6.1.3.4.3.1-3 shall be returned"
+   ]
+  ],
+  "reading": "The rules take the codes of the table of the resource that the request addresses.",
+  "rules": [
+   "FiveG.Ausf.ausfFailureHasAListedCode"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/3",
+  "kind": "reference",
+  "clauses": [
+   "29.509 5.3.2.2.1",
+   "29.509 5.4.2.2.1",
+   "29.509 6.2.7.3",
+   "29.509 6.3.7.3"
+  ],
+  "problem": "The procedures name the cause COUNTER-WRAP, with a dash, where the tables of application errors define COUNTER_WRAP; 5.3.2.2.1 also cites a table 6.2.3.2.4.2.2-21 that does not exist.",
+  "quotes": [
+   [
+    "29.509 5.3.2.2.1",
+    "the AUSF shall use the \"COUNTER-WRAP\" cause"
+   ]
+  ],
+  "reading": "The rules demand COUNTER_WRAP, the value of the tables.",
+  "rules": [
+   "FiveG.Ausf.ausfCauseIsGiven"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/4",
+  "kind": "reference",
+  "clauses": [
+   "29.509 6.1.10",
+   "29.509 6.1.9"
+  ],
+  "problem": "6.1.10 sends to itself for the ES3XX feature, which 6.1.9 defines.",
+  "quotes": [
+   [
+    "29.509 6.1.10",
+    "See also the ES3XX feature in clause 6.1.10."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/5",
+  "kind": "contradiction",
+  "clauses": [
+   "29.509 6.1.6.2.3",
+   "29.509 6.1.6.2.13",
+   "29.509 6.1.6.3.3",
+   "29.509 5.2.2.4.1"
+  ],
+  "problem": "The descriptions of authType give values that AuthType does not have, \"5G-AKA-Confirmation\" and \"EAP-AKA'\", and for ProSe \"EAP-AKA\"; 5.2.2.4.1 also calls the ProSe method EAP-AKA while its steps exchange EAP-AKA' packets.",
+  "quotes": [
+   [
+    "29.509 6.1.6.2.13",
+    "Indicates the authentication method used for this UE i.e. \"EAP-AKA\"."
+   ]
+  ],
+  "reading": "The rules accept the values of the enumeration, demand the method that the UDM gave, and for ProSe the EAP-Request/AKA'-Challenge of the steps.",
+  "rules": [
+   "FiveG.Ausf.authenticationAnswerHasItsTypes",
+   "FiveG.Ausf.methodIsTheOneOfTheUdm",
+   "FiveG.Ausf.firstPacketIsTheChallenge"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/6",
+  "kind": "contradiction",
+  "clauses": [
+   "29.509 6.1.6.2.14",
+   "29.509 5.2.2.4.1"
+  ],
+  "problem": "ProSeEapSession asks for the result, KNR_ProSe, Nonce_2 and the CP-PRUK ID when the UE gave no EAP packet, while step 6a of 5.2.2.4.1 asks for them in the answer that ends a successful exchange, which follows the EAP Response of the UE.",
+  "quotes": [
+   [
+    "29.509 6.1.6.2.14",
+    "If the authentication is successful and no EAP packet has been provided"
+   ]
+  ],
+  "reading": "The rules ask for them in both cases.",
+  "rules": [
+   "FiveG.Ausf.successGivesTheKeys",
+   "FiveG.Ausf.sessionEndsWithAResult"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/7",
+  "kind": "contradiction",
+  "clauses": [
+   "29.509 5.3.1",
+   "29.509 6.2.6.2.2",
+   "29.509 6.2.6.2.5"
+  ],
+  "problem": "A note of 5.3.1 says that the consumer sends an empty list when there is no steering information, but steeringContainer is to be absent when the list in the USIM does not change, and its array has at least one element.",
+  "quotes": [
+   [
+    "29.509 5.3.1",
+    "the NF Service Consumer shall send an empty list to the AUSF"
+   ]
+  ],
+  "reading": "A note of the body asks for nothing: the rules demand the absence of the container, and at least one element in the array.",
+  "rules": [
+   "FiveG.Ausf.noContainerWithoutChange",
+   "FiveG.Ausf.protectionRequestHasItsTypes"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/8",
+  "kind": "gap",
+  "clauses": [
+   "29.509 6.3.6.2.4"
+  ],
+  "problem": "UpuData, a type of the AUSF API, has attributes that are only said to be present when sent from the UDR to the UDM, routingId, drei, dreiEps, aol and disasterCondPlmnIds; nothing says whether the UDM may pass them to the AUSF. The description of defaultConfNssai also says resent for sent.",
+  "quotes": [
+   [
+    "29.509 6.3.6.2.4",
+    "May be present when sent from UDR to UDM."
+   ]
+  ],
+  "reading": "No rule limits these attributes in a request to the AUSF beyond their data types; the UDM puts a routing ID in a secured packet through the Nspaf.",
+  "rules": [
+   "FiveG.Ausf.routingIdGoesThroughNspaf"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/9",
+  "kind": "reference",
+  "clauses": [
+   "29.509 6.1.6.3.5.1",
+   "29.509 6.1.6.2.13"
+  ],
+  "problem": "The table of relation types of the API lists 5g-aka and eap-session, but not prose-auth, which ProSeAuthenticationCtx and 5.2.2.4.1 use.",
+  "quotes": [
+   [
+    "29.509 6.1.6.2.13",
+    "This IE shall contain a member whose name is set to \"prose-auth\""
+   ]
+  ],
+  "reading": "The rules treat prose-auth as a relation of the same kind as eap-session.",
+  "rules": [
+   "FiveG.Ausf.contextLinksItsSubresource",
+   "FiveG.Ausf.consumerFollowsTheLink"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/10",
+  "kind": "wording",
+  "clauses": [
+   "29.509 6.1.3.2.4.2.2"
+  ],
+  "problem": "The answer 204 to Deregister is described as a handover cancelled, and the tables of its headers are numbered 6.1.3.2.4.4.2-3 and -4.",
+  "quotes": [
+   [
+    "29.509 6.1.3.2.4.2.2",
+    "This case represents the handover is cancelled successfully."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/11",
+  "kind": "reference",
+  "clauses": [
+   "29.509 6.1.3.2.2",
+   "29.509 6.1.3.6.2"
+  ],
+  "problem": "The resource definitions cite tables of other resources or tables that do not exist: 6.1.3.2.2 cites table 6.1.3.3.2-1, and 6.1.3.6.2 a table 6.1.3.6x.2-1.",
+  "quotes": [
+   [
+    "29.509 6.1.3.2.2",
+    "This resource shall support the resource URI variables defined in table 6.1.3.3.2-1."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/12",
+  "kind": "reference",
+  "clauses": [
+   "29.509 6.2.2.2.2"
+  ],
+  "problem": "The Problem Details object is said to be defined in RFC 9475, where the other APIs cite RFC 9457.",
+  "quotes": [
+   [
+    "29.509 6.2.2.2.2",
+    "The Problem Details JSON Object (IETF RFC 9475 [11]."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.509/13",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.509 5.2.2.2.3.3",
+   "29.509 5.2.2.2.3.4"
+  ],
+  "problem": "EAP-TLS is said to be usable in private networks and EAP-TTLS with a Credentials Holder that has an AAA server; it is not said whether they are excluded in other cases.",
+  "quotes": [
+   [
+    "29.509 5.2.2.2.3.3",
+    "The EAP-TLS method can be used in private networks as an EAP method"
+   ]
+  ],
+  "reading": "The rules allow both methods in these cases only as options, and forbid them only where AuthType says so, when the annex of the method is not supported.",
+  "rules": [
+   "FiveG.Ausf.otherEapMethodsMayBeUsed",
+   "FiveG.Ausf.eapMethodsNeedTheirAnnex"
+  ],
+  "found_by": "author, 29.509",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "29.510/1",
   "kind": "contradiction",
   "clauses": [
@@ -14546,6 +14834,66 @@
    "FiveG.Nrf.entityTagIsSentBack"
   ],
   "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.511/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.511 5.2.2.2.2",
+   "29.511 6.1.3.2.3.1"
+  ],
+  "problem": "The procedure sets the attribute details of ProblemDetails to ERROR_EQUIPMENT_UNKNOWN, while the table of the GET says that the attribute cause may carry this application error.",
+  "quotes": [
+   [
+    "29.511 5.2.2.2.2",
+    "with the \"details\" attribute set to \"ERROR_EQUIPMENT_UNKNOWN\""
+   ]
+  ],
+  "reading": "The rules allow ERROR_EQUIPMENT_UNKNOWN in cause, as an option.",
+  "rules": [
+   "FiveG.Eir.unknownEquipmentMayBeSaid"
+  ],
+  "found_by": "author, 29.511",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.511/2",
+  "kind": "reference",
+  "clauses": [
+   "29.511 6.1.4.1"
+  ],
+  "problem": "The text before the table of reused data types names a table 6.1.6.1-2 and a placeholder N<NF> service, for table 6.1.4.1-2 of N5g-eir.",
+  "quotes": [
+   [
+    "29.511 6.1.4.1",
+    "Table 6.1.6.1-2 specifies data types re-used by the N<NF> service based interface protocol"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.511",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.511/3",
+  "kind": "wording",
+  "clauses": [
+   "29.511 6.1.4.3.2"
+  ],
+  "problem": "The table of simple data types that are to be supported is left as the empty template.",
+  "quotes": [
+   [
+    "29.511 6.1.4.3.2",
+    "The simple data types defined in table 6.1.4.3.2-1 shall be supported."
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 29.511",
   "check": "reported",
   "why": ""
  },

@@ -797,6 +797,1338 @@
   "line": 96,
   "rules": 45
  },
+ "FiveG.Ausf.AusfAct": {
+  "doc": "What a node does or knows, beside what `SbiAct` says. * `chooses exchange choice about circumstances b`: it does this, or it does not, in these circumstances. `exchange` is the message that gives the occasion, `0` if there is none: what the node knows of it counts too. It changes nothing in what is remembered. * `knows exchange circumstances`: what it knows of the exchange, told before the message that it sends in it. What is said of a circumstance replaces what was said before of the same one; the others stay. * `intends exchange op`: the client means this operation by the request with this number, whatever its form is. It is told before the request, and stays for the response. * `goesOnFrom exchange before`: the request with this number goes on from the answer of this earlier exchange, which created the resource or gave the link. It is told before the request, by the node that sends it.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 244,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfAct.data": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 282,
+  "rules": 0
+ },
+ "FiveG.Ausf.AusfAct.of": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 68,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfAct.ofWords": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 287,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfAct.words": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 277,
+  "rules": 0
+ },
+ "FiveG.Ausf.AusfAttribute": {
+  "doc": "An attribute of a data type: `mandatory` if it is always there; it is never there twice.",
+  "from": [
+   "29.509 6.1.6.2",
+   "29.509 6.2.6.2",
+   "29.509 6.3.6.2"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 38,
+  "rules": 4
+ },
+ "FiveG.Ausf.AusfChoice": {
+  "doc": "What a node does, or does not, beside sending messages.",
+  "from": [
+   "29.509 5",
+   "29.509 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 191,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfChoice.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 272,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfCondition": {
+  "doc": "A circumstance that a node knows when it sends a message or takes a decision. It is given with whether it holds; what is not given is not known.",
+  "from": [
+   "29.509 5",
+   "29.509 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 54,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfCondition.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 263,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfDecided": {
+  "doc": "A node does something, or does not (`done`). `about`: the thing concerned, as the choice says.",
+  "from": [
+   "29.509 5",
+   "29.509 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 92,
+  "rules": 29
+ },
+ "FiveG.Ausf.AusfDecided.byAusf": {
+  "doc": "The node is an AUSF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 104,
+  "rules": 17
+ },
+ "FiveG.Ausf.AusfDecided.is": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 102,
+  "rules": 18
+ },
+ "FiveG.Ausf.AusfDecided.isNot": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 103,
+  "rules": 5
+ },
+ "FiveG.Ausf.AusfFailure": {
+  "doc": "A reason for which a request fails, with the operations concerned, the status code, the application error, and whether the text demands to give this error as `cause` or only allows it.",
+  "from": [
+   "29.509 6.1.3",
+   "29.509 6.1.7.3",
+   "29.509 6.2.3.2.4.2.2",
+   "29.509 6.2.7.3",
+   "29.509 6.3.3.2.4.2.2",
+   "29.509 6.3.7.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 102,
+  "rules": 4
+ },
+ "FiveG.Ausf.AusfForm": {
+  "doc": "What the value of an attribute has to be.",
+  "from": [
+   "29.509 6.1.6",
+   "29.509 6.2.6",
+   "29.509 6.3.6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 10,
+  "rules": 4
+ },
+ "FiveG.Ausf.AusfMemory": {
+  "doc": "What the nodes know of the AUSF procedures beside the messages. `told`: for a node and an exchange, the circumstances; `intents`: for an exchange, the operation that its client means; `sequels`: for an exchange, the earlier one from which it goes on.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 43,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfMemory.acted": {
+  "doc": "What is said later of a circumstance replaces what was said before.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 51,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfMemory.toldTo": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 50,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfOp": {
+  "doc": "The operations of the services of the AUSF, one for each kind of request.",
+  "from": [
+   "29.509 5.2.2.1",
+   "29.509 5.3.2.1",
+   "29.509 5.4.2.1",
+   "29.509 6.1.3.1",
+   "29.509 6.2.3.1",
+   "29.509 6.3.3.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 23,
+  "rules": 83
+ },
+ "FiveG.Ausf.AusfOp.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Events.lean",
+  "line": 260,
+  "rules": 82
+ },
+ "FiveG.Ausf.AusfOp.row": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 31,
+  "rules": 54
+ },
+ "FiveG.Ausf.AusfPurpose": {
+  "doc": "What the operations of the AUSF services are for, as `usesOperation` names them, and which NF does it; `nfType` is empty for any consumer. The operation is the word before the colon.",
+  "from": [
+   "29.509 5.2.2.1",
+   "29.509 5.2.2.2.1",
+   "29.509 5.3.2.2.1",
+   "29.509 5.4.2.2.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 39,
+  "rules": 1
+ },
+ "FiveG.Ausf.AusfRow": {
+  "doc": "How an operation is asked for: its method, the name and the version of its API in the URI, and the path after them; `\"*\"` is a segment that the client fills in.",
+  "from": [
+   "29.509 6.1.3.1",
+   "29.509 6.2.3.1",
+   "29.509 6.3.3.1"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 14,
+  "rules": 54
+ },
+ "FiveG.Ausf.AusfRow.hasPath": {
+  "doc": "The path of a request is the one of this row, behind the API name and any version.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 34,
+  "rules": 52
+ },
+ "FiveG.Ausf.AusfSent": {
+  "doc": "A message of the AUSF services, looked at in one aspect. `sent`: the message, as for all services. `intent`: the operation that the client means, when it is said. `told`: what the sender knows of the circumstances. `follows`: the earlier exchange from which the request goes on.",
+  "from": [
+   "29.509 5",
+   "29.509 6.1.3",
+   "29.509 6.2.3",
+   "29.509 6.3.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 114,
+  "rules": 53
+ },
+ "FiveG.Ausf.AusfSent.answersTo": {
+  "doc": "It answers one of these operations.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 153,
+  "rules": 17
+ },
+ "FiveG.Ausf.AusfSent.askedJson": {
+  "doc": "The JSON value in the body of the request, also of the request that is answered.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 144,
+  "rules": 6
+ },
+ "FiveG.Ausf.AusfSent.asksFor": {
+  "doc": "It asks for one of these operations.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 151,
+  "rules": 20
+ },
+ "FiveG.Ausf.AusfSent.byAusf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 137,
+  "rules": 28
+ },
+ "FiveG.Ausf.AusfSent.byNf": {
+  "doc": "The sender is a network function, neither an SCP nor a SEPP.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 138,
+  "rules": 5
+ },
+ "FiveG.Ausf.AusfSent.givesStatus": {
+  "doc": "It is an answer of the AUSF with this status code to one of these operations.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 156,
+  "rules": 14
+ },
+ "FiveG.Ausf.AusfSent.header": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 147,
+  "rules": 5
+ },
+ "FiveG.Ausf.AusfSent.is": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 134,
+  "rules": 24
+ },
+ "FiveG.Ausf.AusfSent.isNot": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 135,
+  "rules": 4
+ },
+ "FiveG.Ausf.AusfSent.isRequest": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 136,
+  "rules": 53
+ },
+ "FiveG.Ausf.AusfSent.json": {
+  "doc": "The JSON value in the body of the message.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 142,
+  "rules": 38
+ },
+ "FiveG.Ausf.AusfSent.known": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 146,
+  "rules": 10
+ },
+ "FiveG.Ausf.AusfSent.op": {
+  "doc": "The operation of the request, or of the request that is answered: what its client means, otherwise what the request itself shows.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 148,
+  "rules": 49
+ },
+ "FiveG.Ausf.AusfSent.opIn": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 150,
+  "rules": 40
+ },
+ "FiveG.Ausf.AusfSent.request": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 140,
+  "rules": 53
+ },
+ "FiveG.Ausf.AusfSent.status": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 141,
+  "rules": 31
+ },
+ "FiveG.Ausf.AusfSent.succeeds": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 155,
+  "rules": 2
+ },
+ "FiveG.Ausf.AusfStep": {
+  "doc": "One thing that one node does: a step of `FiveG/Sbi/Node.lean`, or an act of the vocabulary of the AUSF, with what is remembered before it.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 58,
+  "rules": 82
+ },
+ "FiveG.Ausf.accessTechs": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 48,
+  "rules": 4
+ },
+ "FiveG.Ausf.ackAsked": {
+  "doc": "The request asked for the acknowledgement of the UE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Protection.lean",
+  "line": 115,
+  "rules": 1
+ },
+ "FiveG.Ausf.akaContext": {
+  "doc": "The answer 201 that starts 5G AKA.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 14,
+  "rules": 4
+ },
+ "FiveG.Ausf.akaFailedAtAmf": {
+  "doc": "The AMF is in one of the cases where the confirmation carries null: the UE was not reached, HRES* differs from HXRES*, or the UE told of a failure.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 199,
+  "rules": 1
+ },
+ "FiveG.Ausf.akaVector": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 13,
+  "rules": 4
+ },
+ "FiveG.Ausf.anAusf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 190,
+  "rules": 54
+ },
+ "FiveG.Ausf.anNswof": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 193,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfAnswer": {
+  "doc": "The message with which `sender` answers the client of this request.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 211,
+  "rules": 30
+ },
+ "FiveG.Ausf.ausfApis": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 15,
+  "rules": 3
+ },
+ "FiveG.Ausf.ausfAsk": {
+  "doc": "The message with which the consumer asks `to` for this operation.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 203,
+  "rules": 53
+ },
+ "FiveG.Ausf.ausfCausesFor": {
+  "doc": "The causes of the rows of the failure whose status code is the one of this answer, and whose cause has to be given, or may be.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 143,
+  "rules": 2
+ },
+ "FiveG.Ausf.ausfCodesListed": {
+  "doc": "The codes beside those of success that the table of an operation lists.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 203,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfCodesOfSuccess": {
+  "doc": "The status codes of a success. For a 5G ProSe UE, 201 when the request gave the SUCI and 200 when it gave the CP-PRUK ID.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 78,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfCommonClauses": {
+  "doc": "The clauses to which the three APIs send, as `followsClause` names them: structure of the URIs (29.501 4.4.1), HTTP/2 (29.500 5), standard headers (29.500 5.2.2), custom headers (29.500 5.2.3), JSON (29.500 5.4), error handling (29.500 5.2.4), protocol errors (29.500 5.2.7 and 5.2.7.2), negotiation of features (29.500 6.6), and, for the AMF, the mapping of the answers of the AUSF to 5GMM causes (29.524 4.2.2).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 319,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfContentFits": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 120,
+  "rules": 4
+ },
+ "FiveG.Ausf.ausfContentTypes": {
+  "doc": "The content types of each API, as `supportsContentType` names them: JSON and Problem Details for the three, and the 3GPP hypermedia format for UEAuthentication.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 337,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfCourseOf": {
+  "doc": "The course in which a node, the `i`th, takes this decision.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 220,
+  "rules": 0
+ },
+ "FiveG.Ausf.ausfCourseOfMessage": {
+  "doc": "The course in which a node, the `i`th, sends this message. The nodes around it are not judged.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 224,
+  "rules": 0
+ },
+ "FiveG.Ausf.ausfDecided": {
+  "doc": "The decisions on this choice. What the node knows of the exchange that gives the occasion counts with what the decision itself says.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 107,
+  "rules": 29
+ },
+ "FiveG.Ausf.ausfFailures": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 115,
+  "rules": 4
+ },
+ "FiveG.Ausf.ausfFailuresOf": {
+  "doc": "The rows of the reasons that the answering node knows to hold.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 123,
+  "rules": 3
+ },
+ "FiveG.Ausf.ausfFeatureConcerns": {
+  "doc": "What a feature consists of is for this node: for ES3XX, the consumer; for sorTransparentSupport and upuTransparentSupport, the AUSF, which registers the feature in the NRF when it supports receiving the transparent containers.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 411,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfFeaturesDue": {
+  "doc": "The messages whose body has `supportedFeatures`: the requests of all operations but the removals, and the answers of the AUSF in an EAP session and to a 5G ProSe UE.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 339,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfGivesAnotherUri": {
+  "doc": "The Location header gives another URI than the one of the request, of the same resource.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 233,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfIdOf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 199,
+  "rules": 54
+ },
+ "FiveG.Ausf.ausfMediaTypeDue": {
+  "doc": "The media type of the body of a message: Problem Details for an error, the 3GPP hypermedia format for an answer with links, JSON otherwise.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 321,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfMessages": {
+  "doc": "The messages sent, looked at in this aspect.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 124,
+  "rules": 53
+ },
+ "FiveG.Ausf.ausfOpOf": {
+  "doc": "The operation that a request shows by its method and its path.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 38,
+  "rules": 50
+ },
+ "FiveG.Ausf.ausfPath": {
+  "doc": "The path of a request for this operation, with this text for the segment that the client fills in.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 197,
+  "rules": 54
+ },
+ "FiveG.Ausf.ausfPurposes": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 47,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfRedirectionFeatures": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 382,
+  "rules": 3
+ },
+ "FiveG.Ausf.ausfRequest": {
+  "doc": "A request for this operation.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 200,
+  "rules": 54
+ },
+ "FiveG.Ausf.ausfResponse": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 209,
+  "rules": 31
+ },
+ "FiveG.Ausf.ausfRows": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 24,
+  "rules": 54
+ },
+ "FiveG.Ausf.ausfSays": {
+  "doc": "Whether these circumstances say that this one holds: `none` if they do not speak of it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 89,
+  "rules": 48
+ },
+ "FiveG.Ausf.ausfScopes": {
+  "doc": "The scopes of the APIs of the AUSF: the whole UEAuthentication API, or its UE, FN-RG and ProSe authentications; SoRProtection and UPUProtection, each with the name of its service only.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 360,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfSendsElsewhere": {
+  "doc": "The answer of the AUSF that sends its client elsewhere.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 231,
+  "rules": 3
+ },
+ "FiveG.Ausf.ausfServesHere": {
+  "doc": "The row is for this node.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 51,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfSteps": {
+  "doc": "The steps of the nodes that are judged, in order.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 72,
+  "rules": 82
+ },
+ "FiveG.Ausf.ausfSubresources": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 100,
+  "rules": 3
+ },
+ "FiveG.Ausf.ausfTransparentFeatures": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 383,
+  "rules": 2
+ },
+ "FiveG.Ausf.ausfTurn": {
+  "doc": "An earlier exchange: this request, and this answer of the AUSF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 214,
+  "rules": 1
+ },
+ "FiveG.Ausf.ausfTypeOf": {
+  "doc": "The type that the body of a message has, from the tables of its method and of its status code. A response without entry in the tables, such as 204, has none.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 107,
+  "rules": 4
+ },
+ "FiveG.Ausf.ausfTypes": {
+  "doc": "The data types of the three services, and, for the types that they take from 29.571 and 29.503, what is needed to recognize them. A link of `_links` is one object with `href`, or an array of them.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 50,
+  "rules": 4
+ },
+ "FiveG.Ausf.ausfUdm": {
+  "doc": "A UDM as consumer of the AUSF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 191,
+  "rules": 53
+ },
+ "FiveG.Ausf.authResults": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 47,
+  "rules": 4
+ },
+ "FiveG.Ausf.authTypes": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 46,
+  "rules": 4
+ },
+ "FiveG.Ausf.authenticationBody": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 11,
+  "rules": 11
+ },
+ "FiveG.Ausf.authenticationOps": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 114,
+  "rules": 4
+ },
+ "FiveG.Ausf.base64Value": {
+  "doc": "The value of a character in the base64 alphabet of RFC 4648, with `+` and `/`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 162,
+  "rules": 5
+ },
+ "FiveG.Ausf.challengeAnswer": {
+  "doc": "EAP packets in base64: the response of the UE to the challenge, a request with a notification, a Success.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 18,
+  "rules": 4
+ },
+ "FiveG.Ausf.collectionOf": {
+  "doc": "The collection in which an operation creates a resource.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 96,
+  "rules": 1
+ },
+ "FiveG.Ausf.consumerOf": {
+  "doc": "The consumer of an operation in the examples: the UDM for Deregister and the protections, the AMF otherwise.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 194,
+  "rules": 53
+ },
+ "FiveG.Ausf.contextUri": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 12,
+  "rules": 9
+ },
+ "FiveG.Ausf.defaultSlices": {
+  "doc": "The S-NSSAIs of the Default Configured NSSAI in the request.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Protection.lean",
+  "line": 150,
+  "rules": 2
+ },
+ "FiveG.Ausf.directTarget": {
+  "doc": "The NF to which the request goes, when the consumer sends it directly to a network function.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Protection.lean",
+  "line": 11,
+  "rules": 1
+ },
+ "FiveG.Ausf.eapContext": {
+  "doc": "The answer 201 that starts EAP-AKA', with the EAP-Request/AKA'-Challenge.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 16,
+  "rules": 4
+ },
+ "FiveG.Ausf.eapHead": {
+  "doc": "The head of the EAP packet in the attribute `eapPayload`, or in the value itself: code, identifier, two octets of length, type and subtype.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 171,
+  "rules": 5
+ },
+ "FiveG.Ausf.eapSuccess": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 21,
+  "rules": 5
+ },
+ "FiveG.Ausf.endsEap": {
+  "doc": "The EAP packet is a Success, code 3, or a Failure, code 4.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 177,
+  "rules": 3
+ },
+ "FiveG.Ausf.failsForItsReason": {
+  "doc": "It answers a request that fails for a reason of the table, and does not send its client elsewhere.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 125,
+  "rules": 1
+ },
+ "FiveG.Ausf.firstPacket": {
+  "doc": "The EAP packet of an answer 201.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 159,
+  "rules": 1
+ },
+ "FiveG.Ausf.fitsAusfForm": {
+  "doc": "A value has this form. `fuel` bounds the depth.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 86,
+  "rules": 4
+ },
+ "FiveG.Ausf.fitsAusfOperation": {
+  "doc": "The request has the method and the URI of this operation.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 18,
+  "rules": 1
+ },
+ "FiveG.Ausf.flagIs": {
+  "doc": "The value is the boolean `b`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 183,
+  "rules": 2
+ },
+ "FiveG.Ausf.followsLinkOf": {
+  "doc": "The request follows this link of an earlier answer: a PUT for \"5g-aka\" and a POST for the others, to the URI of `href` or to the one of the Location header followed by the subresource.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 179,
+  "rules": 1
+ },
+ "FiveG.Ausf.hasAusfType": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Types.lean",
+  "line": 119,
+  "rules": 2
+ },
+ "FiveG.Ausf.headOctets": {
+  "doc": "The first six octets that a text in base64 writes: enough for the head of an EAP packet.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 165,
+  "rules": 5
+ },
+ "FiveG.Ausf.hrefOf": {
+  "doc": "The value of `href` of the link with this name in `_links`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 179,
+  "rules": 3
+ },
+ "FiveG.Ausf.inSession": {
+  "doc": "An answer 200 of the AUSF in an EAP session.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 232,
+  "rules": 6
+ },
+ "FiveG.Ausf.indicatorIsTrue": {
+  "doc": "The indicator, when it is there, has the value of its circumstance, where the sender knows it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 63,
+  "rules": 1
+ },
+ "FiveG.Ausf.isAkaPrime": {
+  "doc": "The EAP packet is one of EAP-AKA' with this code, 1 for a request and 2 for a response, and this subtype, 1 for the challenge and 12 for a notification.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 175,
+  "rules": 3
+ },
+ "FiveG.Ausf.isNull": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 185,
+  "rules": 4
+ },
+ "FiveG.Ausf.keysDue": {
+  "doc": "The attributes that a successful answer has to have. Confirmation of 5G AKA: `kseaf`, and `supi` if a SUCI was given. End of an EAP session of a UE: `kSeaf` for an AMF when the device is not an N5GC device, `msk` for an NSWOF or when the UDM asked for it, and `supi` if a SUCI was given. FN-RG: `supi`. Answer 200 to a 5G ProSe UE with a CP-PRUK ID: `knrProSe` and `nonce2`; end of the EAP session of a 5G ProSe UE, or the answer to a POST of it without EAP packet: these and `5gPrukId`.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 295,
+  "rules": 1
+ },
+ "FiveG.Ausf.linkOfMethod": {
+  "doc": "The link that an answer 201 gives: \"5g-aka\" for 5G AKA, \"prose-auth\" for a 5G ProSe UE, \"eap-session\" for the other methods.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 115,
+  "rules": 1
+ },
+ "FiveG.Ausf.linksBefore": {
+  "doc": "The names of the links of the answer of the earlier exchange.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 183,
+  "rules": 1
+ },
+ "FiveG.Ausf.locatesTheResource": {
+  "doc": "The URI of the Location header is the one of a resource of the collection of the operation.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 98,
+  "rules": 1
+ },
+ "FiveG.Ausf.notificationRequest": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 20,
+  "rules": 3
+ },
+ "FiveG.Ausf.pathOf": {
+  "doc": "The path of a URI.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 186,
+  "rules": 2
+ },
+ "FiveG.Ausf.plmnInName": {
+  "doc": "The MCC and MNC of a PLMN written \"999-01\" as they stand in a serving network name: \"mnc001.mcc999\".",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 41,
+  "rules": 1
+ },
+ "FiveG.Ausf.removalDue": {
+  "doc": "The subresources whose removal each case asks for: after the purge of the data of the subscriber or a failed NAS security mode control, the one of the UE; after a failed authentication of a 5G ProSe UE, \"prose-auth\".",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 141,
+  "rules": 1
+ },
+ "FiveG.Ausf.requestIndicators": {
+  "doc": "The indicators of a request, and the circumstance that each tells when it is there: for the start of an authentication, N5GC device, NSWO, Disaster Roaming, onboarding and AUN3 device; for an FN-RG, the authentication by the W-AGF.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 59,
+  "rules": 1
+ },
+ "FiveG.Ausf.resultOf": {
+  "doc": "The result of the authentication that an answer of the AUSF gives.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 276,
+  "rules": 3
+ },
+ "FiveG.Ausf.retrievals": {
+  "doc": "What the AUSF retrieves, from where, and the request that gives the occasion: for a UE, or a 5G ProSe UE with its SUCI, the authentication data and method from the UDM; for a 5G ProSe UE with a CP-PRUK ID, the CP-PRUK from the PAnF; for an FN-RG, its SUPI and the indication that it needs no authentication, from the UDM.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 70,
+  "rules": 1
+ },
+ "FiveG.Ausf.rowsOfItsCause": {
+  "doc": "The rows of the application error that an answer gives, for its operation.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 173,
+  "rules": 1
+ },
+ "FiveG.Ausf.sampleKey": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 22,
+  "rules": 6
+ },
+ "FiveG.Ausf.sampleSuci": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 10,
+  "rules": 11
+ },
+ "FiveG.Ausf.segmentOfLink": {
+  "doc": "The last segment of the path of the subresource that a link names.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 177,
+  "rules": 1
+ },
+ "FiveG.Ausf.sessionLink": {
+  "doc": "The link of the EAP session of the operation.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 230,
+  "rules": 1
+ },
+ "FiveG.Ausf.snpnScenarios": {
+  "doc": "The scenarios of SNPN in which the AUSF gives its services, as 23.501 5.30.2 describes them.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Decisions.lean",
+  "line": 22,
+  "rules": 1
+ },
+ "FiveG.Ausf.startedWith": {
+  "doc": "The exchange that started an authentication, with this answer 201.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 23,
+  "rules": 1
+ },
+ "FiveG.Ausf.startsAndSteps": {
+  "doc": "The operations of the UEAuthentication API that may fail for an error of their input or of the server.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 112,
+  "rules": 4
+ },
+ "FiveG.Ausf.steeringPlmns": {
+  "doc": "The preferred PLMNs of a steering container given as a list, in their order.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Protection.lean",
+  "line": 97,
+  "rules": 1
+ },
+ "FiveG.Ausf.tellsSuccess": {
+  "doc": "The answer tells that the authentication succeeded, or the AUSF knows it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Authentication.lean",
+  "line": 293,
+  "rules": 2
+ },
+ "FiveG.Ausf.transparentOf": {
+  "doc": "The transparent container of the request: `sorTransparentInfo` for SoR, `upuTransparentInfo` for UPU.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Protection.lean",
+  "line": 68,
+  "rules": 2
+ },
+ "FiveG.Ausf.typeOfAnswer": {
+  "doc": "The media type of an answer with this body: Problem Details for an error, the hypermedia format for a body with links, JSON otherwise.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 206,
+  "rules": 31
+ },
+ "FiveG.Ausf.upuItems": {
+  "doc": "The data of the update in the request.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Protection.lean",
+  "line": 134,
+  "rules": 3
+ },
+ "FiveG.Ausf.versionsAfterApis": {
+  "doc": "The versions that come after the name of an API of the AUSF in a path.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Api.lean",
+  "line": 16,
+  "rules": 2
+ },
+ "FiveG.Ausf.withoutEndSlash": {
+  "doc": "A path without the empty segment that a final slash leaves.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Ausf/Node.lean",
+  "line": 32,
+  "rules": 51
+ },
  "FiveG.Diameter.Avp": {
   "doc": "An attribute-value pair. `vendor` is there when the V bit is set; `data` is what the length covers, without the padding.",
   "from": [],
@@ -1325,6 +2657,522 @@
   "file": "FiveG/E1ap/Reporting.lean",
   "line": 125,
   "rules": 17
+ },
+ "FiveG.Eir.EirAct": {
+  "doc": "What a node does or knows, beside what `SbiAct` says. * `chooses exchange choice about circumstances b`: it does this, or it does not, in these circumstances. `exchange` is the message that gives the occasion, `0` if there is none: what the node knows of it counts too. It changes nothing in what is remembered. * `knows exchange circumstances`: what it knows of the exchange, told before the message that it sends in it. What is said of a circumstance replaces what was said before of the same one; the others stay.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 82,
+  "rules": 31
+ },
+ "FiveG.Eir.EirAct.data": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 103,
+  "rules": 0
+ },
+ "FiveG.Eir.EirAct.of": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 44,
+  "rules": 31
+ },
+ "FiveG.Eir.EirAct.ofWords": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 106,
+  "rules": 31
+ },
+ "FiveG.Eir.EirAct.words": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 100,
+  "rules": 0
+ },
+ "FiveG.Eir.EirChoice": {
+  "doc": "What a node decides to do, or not, beside sending messages. What the decision is about is told in `about`, as each choice says.",
+  "from": [
+   "29.511 5",
+   "29.511 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 51,
+  "rules": 31
+ },
+ "FiveG.Eir.EirChoice.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 96,
+  "rules": 31
+ },
+ "FiveG.Eir.EirCondition": {
+  "doc": "A circumstance that a node knows when it sends a message or takes a decision. It is given with whether it holds; what is not given is not known.",
+  "from": [
+   "29.511 5",
+   "29.511 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 16,
+  "rules": 31
+ },
+ "FiveG.Eir.EirCondition.all": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Events.lean",
+  "line": 93,
+  "rules": 31
+ },
+ "FiveG.Eir.EirDecided": {
+  "doc": "A node does something, or does not (`done`). `about`: the thing concerned, as the choice says.",
+  "from": [
+   "29.511 5",
+   "29.511 6"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 67,
+  "rules": 13
+ },
+ "FiveG.Eir.EirDecided.byEir": {
+  "doc": "The node is a 5G-EIR.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 79,
+  "rules": 7
+ },
+ "FiveG.Eir.EirDecided.is": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 77,
+  "rules": 8
+ },
+ "FiveG.Eir.EirDecided.isNot": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 78,
+  "rules": 2
+ },
+ "FiveG.Eir.EirMemory": {
+  "doc": "What the nodes know of the checks of a PEI beside the messages: for a node and an exchange, the circumstances.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 23,
+  "rules": 31
+ },
+ "FiveG.Eir.EirMemory.acted": {
+  "doc": "What is said later of a circumstance replaces what was said before.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 29,
+  "rules": 31
+ },
+ "FiveG.Eir.EirMemory.toldTo": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 28,
+  "rules": 31
+ },
+ "FiveG.Eir.EirSent": {
+  "doc": "A message of the service of the 5G-EIR, looked at in one aspect. `sent`: the message, as for all services. `told`: what the sender knows of the circumstances.",
+  "from": [
+   "29.511 5.2.2.2",
+   "29.511 6.1.3"
+  ],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 89,
+  "rules": 18
+ },
+ "FiveG.Eir.EirSent.answersCheck": {
+  "doc": "It is an answer of the 5G-EIR to the check of a PEI.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 124,
+  "rules": 11
+ },
+ "FiveG.Eir.EirSent.asksCheck": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 123,
+  "rules": 4
+ },
+ "FiveG.Eir.EirSent.byEir": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 108,
+  "rules": 11
+ },
+ "FiveG.Eir.EirSent.byNf": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 109,
+  "rules": 1
+ },
+ "FiveG.Eir.EirSent.header": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 114,
+  "rules": 4
+ },
+ "FiveG.Eir.EirSent.is": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 105,
+  "rules": 7
+ },
+ "FiveG.Eir.EirSent.isNot": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 106,
+  "rules": 1
+ },
+ "FiveG.Eir.EirSent.isOfCheck": {
+  "doc": "It is the check of a PEI, or an answer to it.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 121,
+  "rules": 17
+ },
+ "FiveG.Eir.EirSent.isRequest": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 107,
+  "rules": 18
+ },
+ "FiveG.Eir.EirSent.json": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 112,
+  "rules": 6
+ },
+ "FiveG.Eir.EirSent.known": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 113,
+  "rules": 2
+ },
+ "FiveG.Eir.EirSent.ofApi": {
+  "doc": "The message is of the API of the 5G-EIR: its request has the name of the API in its path.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 119,
+  "rules": 2
+ },
+ "FiveG.Eir.EirSent.parameter": {
+  "doc": "The values of a parameter of the query.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 117,
+  "rules": 3
+ },
+ "FiveG.Eir.EirSent.query": {
+  "doc": "The parameters of the query of the request, also of the request that is answered.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 115,
+  "rules": 3
+ },
+ "FiveG.Eir.EirSent.request": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 110,
+  "rules": 18
+ },
+ "FiveG.Eir.EirSent.status": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 111,
+  "rules": 11
+ },
+ "FiveG.Eir.EirStep": {
+  "doc": "One thing that one node does: a step of `FiveG/Sbi/Node.lean`, or an act of the vocabulary of the 5G-EIR, with what is remembered before it.",
+  "from": [],
+  "also": [],
+  "type": true,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 34,
+  "rules": 31
+ },
+ "FiveG.Eir.anEir": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 130,
+  "rules": 19
+ },
+ "FiveG.Eir.attributesOf": {
+  "doc": "The names of the attributes of an object.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Check.lean",
+  "line": 82,
+  "rules": 2
+ },
+ "FiveG.Eir.eirAnswer": {
+  "doc": "The message with which `sender` answers the client of this request.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 139,
+  "rules": 12
+ },
+ "FiveG.Eir.eirApi": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 13,
+  "rules": 19
+ },
+ "FiveG.Eir.eirAsk": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 135,
+  "rules": 18
+ },
+ "FiveG.Eir.eirCommonClauses": {
+  "doc": "The clauses to which the API sends, as `followsClause` names them: structure of the URIs (29.501 4.4.1), HTTP/2 (29.500 5) and its transport (29.500 5.3), standard headers (29.500 5.2.2), custom headers (29.500 5.2.3), JSON (29.500 5.4), error handling (29.500 5.2.4), protocol errors (29.500 5.2.7), negotiation of features (29.500 6.6), the OpenAPI file of annex A (29.511 A), the security of service based interfaces (33.501 13, 29.500 6.7.3), and, for the AMF, the mapping of the answers to 5GMM causes (29.524 4.5.2).",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Decisions.lean",
+  "line": 62,
+  "rules": 1
+ },
+ "FiveG.Eir.eirCourseOf": {
+  "doc": "The course in which a node, the `i`th, takes this decision.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 145,
+  "rules": 0
+ },
+ "FiveG.Eir.eirCourseOfMessage": {
+  "doc": "The course in which a node, the `i`th, sends this message. The nodes around it are not judged.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 149,
+  "rules": 0
+ },
+ "FiveG.Eir.eirDecided": {
+  "doc": "The decisions on this choice. What the node knows of the exchange that gives the occasion counts with what the decision itself says.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 82,
+  "rules": 13
+ },
+ "FiveG.Eir.eirMessages": {
+  "doc": "The messages sent, looked at in this aspect.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 97,
+  "rules": 18
+ },
+ "FiveG.Eir.eirPathAfterApi": {
+  "doc": "The path of a request, behind the name of the API and its version, when it has the name of the API.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 14,
+  "rules": 19
+ },
+ "FiveG.Eir.eirProcedures": {
+  "doc": "The procedures in which a consumer checks a PEI with the operation CheckEquipmentIdentity, as `usesOperation` names them: the ME identity check of 23.502 4.7.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Decisions.lean",
+  "line": 20,
+  "rules": 1
+ },
+ "FiveG.Eir.eirRequest": {
+  "doc": "The check of a PEI with these parameters of the query, as they are written.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 132,
+  "rules": 19
+ },
+ "FiveG.Eir.eirResponse": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 137,
+  "rules": 12
+ },
+ "FiveG.Eir.eirSays": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 65,
+  "rules": 17
+ },
+ "FiveG.Eir.eirSendsElsewhere": {
+  "doc": "The answer of the 5G-EIR that sends its client elsewhere.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Check.lean",
+  "line": 180,
+  "rules": 3
+ },
+ "FiveG.Eir.eirSteps": {
+  "doc": "The steps of the nodes that are judged, in order.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 48,
+  "rules": 31
+ },
+ "FiveG.Eir.eirSupportDue": {
+  "doc": "What a node supports, by the text: every node of the API, the feature ES3XX; the 5G-EIR, TLS; the 5G-EIR and the NRF, OAuth 2.0 with the grant of client credentials.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Decisions.lean",
+  "line": 94,
+  "rules": 1
+ },
+ "FiveG.Eir.equipmentStatuses": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Check.lean",
+  "line": 84,
+  "rules": 2
+ },
+ "FiveG.Eir.isCheck": {
+  "doc": "The request is the check of a PEI: a GET on `equipment-status` behind the name of the API and a version.",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 16,
+  "rules": 18
+ },
+ "FiveG.Eir.otherEir": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Check.lean",
+  "line": 182,
+  "rules": 4
+ },
+ "FiveG.Eir.samplePei": {
+  "doc": "",
+  "from": [],
+  "also": [],
+  "type": false,
+  "file": "FiveG/Eir/Node.lean",
+  "line": 131,
+  "rules": 19
  },
  "FiveG.Flus.Finding": {
   "doc": "What the sink found out about the session that a request wants to modify. `canUpdate`: it exists and can be updated, and `done` tells whether it was, from the values of the request.",
@@ -2975,7 +4823,7 @@
   "type": true,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 67,
-  "rules": 3822
+  "rules": 3939
  },
  "FiveG.Gtpu.ParameterSetting": {
   "doc": "Whether an operator can set a parameter of a node.",
@@ -4440,7 +6288,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 75,
-  "rules": 3822
+  "rules": 3939
  },
  "FiveG.Gtpu.keyOf": {
   "doc": "",
@@ -4719,7 +6567,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 91,
-  "rules": 2992
+  "rules": 3109
  },
  "FiveG.Gtpu.padded": {
   "doc": "A frame with the padding that makes it fit in an extension header.",
@@ -4746,7 +6594,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 82,
-  "rules": 3822
+  "rules": 3939
  },
  "FiveG.Gtpu.partsOf": {
   "doc": "",
@@ -4755,7 +6603,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 81,
-  "rules": 3822
+  "rules": 3939
  },
  "FiveG.Gtpu.passes": {
   "doc": "A datagram on its way: `sender` sends it and `receiver` receives it. The time is in microseconds.",
@@ -5160,7 +7008,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 76,
-  "rules": 3822
+  "rules": 3939
  },
  "FiveG.Gtpu.startElement": {
   "doc": "",
@@ -5457,7 +7305,7 @@
   "type": false,
   "file": "FiveG/Gtpu/Events.lean",
   "line": 74,
-  "rules": 3822
+  "rules": 3939
  },
  "FiveG.Gtpu.withId": {
   "doc": "",
@@ -5513,7 +7361,7 @@
   "type": true,
   "file": "FiveG/Http.lean",
   "line": 82,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.Message.read": {
   "doc": "",
@@ -5522,7 +7370,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 99,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.Note": {
   "doc": "Something that happened inside a node, told by the capture.",
@@ -5542,7 +7390,7 @@
   "type": true,
   "file": "FiveG/Http.lean",
   "line": 17,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.Request.json": {
   "doc": "The JSON value in the body, `null` when the body is not JSON.",
@@ -5551,7 +7399,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 78,
-  "rules": 182
+  "rules": 190
  },
  "FiveG.Http.Request.uri": {
   "doc": "Where a request was sent.",
@@ -5560,7 +7408,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 75,
-  "rules": 1110
+  "rules": 1227
  },
  "FiveG.Http.Response": {
   "doc": "A response. The names of the headers are in lower case.",
@@ -5571,7 +7419,7 @@
   "type": true,
   "file": "FiveG/Http.lean",
   "line": 27,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.Response.json": {
   "doc": "",
@@ -5580,7 +7428,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 80,
-  "rules": 1105
+  "rules": 1222
  },
  "FiveG.Http.Sent": {
   "doc": "A message in a capture: its number, who sent it, to whom.",
@@ -5600,7 +7448,7 @@
   "type": true,
   "file": "FiveG/Http.lean",
   "line": 8,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.Uri.read": {
   "doc": "An absolute `http` or `https` URI, `none` for anything else.",
@@ -5609,7 +7457,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 64,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.answerTo": {
   "doc": "The final response to a request: the next message between the two nodes that is not an interim response (1xx), if it is a response of the server.",
@@ -5636,7 +7484,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 89,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.exchanges": {
   "doc": "",
@@ -5663,7 +7511,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 35,
-  "rules": 1113
+  "rules": 1230
  },
  "FiveG.Http.headerLine": {
   "doc": "",
@@ -5672,7 +7520,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 95,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.hostName": {
   "doc": "The name of the server in the Host header, in lower case, without the port that may follow.",
@@ -5699,7 +7547,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 38,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.mediaType": {
   "doc": "The media type of a message, without its parameters: `application/json` for `application/json; charset=utf-8`.",
@@ -5753,7 +7601,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 41,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.target": {
   "doc": "Path and query of a target such as `/x/y?z`.",
@@ -5762,7 +7610,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 58,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.tells": {
   "doc": "The capture tells what happens inside this node. If it does not, that nothing is told proves nothing.",
@@ -5780,7 +7628,7 @@
   "type": false,
   "file": "FiveG/Http.lean",
   "line": 39,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.Http.write": {
   "doc": "A packet with an HTTP message that holds only ASCII characters, for a scenario written by hand.",
@@ -5800,7 +7648,7 @@
   "type": true,
   "file": "FiveG/Json.lean",
   "line": 38,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.atMostOne": {
   "doc": "Cardinality 0..1: the attribute is absent, or there once with a value of this type.",
@@ -5809,7 +7657,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 147,
-  "rules": 8
+  "rules": 12
  },
  "FiveG.Json.has": {
   "doc": "The attribute is there, whatever its value.",
@@ -5818,7 +7666,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 140,
-  "rules": 105
+  "rules": 145
  },
  "FiveG.Json.integer?": {
   "doc": "",
@@ -5872,7 +7720,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 156,
-  "rules": 168
+  "rules": 174
  },
  "FiveG.Json.isString": {
   "doc": "",
@@ -5881,7 +7729,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 134,
-  "rules": 228
+  "rules": 262
  },
  "FiveG.Json.items": {
   "doc": "",
@@ -5890,7 +7738,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 138,
-  "rules": 199
+  "rules": 201
  },
  "FiveG.Json.one": {
   "doc": "Cardinality 1: the attribute is there once, with a value of this type.",
@@ -5899,7 +7747,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 143,
-  "rules": 30
+  "rules": 34
  },
  "FiveG.Json.read": {
   "doc": "The JSON value that these bytes write, `none` when they do not write exactly one.",
@@ -5908,7 +7756,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 121,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.readItems": {
   "doc": "",
@@ -5917,7 +7765,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 93,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.readMembers": {
   "doc": "",
@@ -5926,7 +7774,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 102,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.readNumber": {
   "doc": "",
@@ -5935,7 +7783,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 65,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.readString": {
   "doc": "What follows the opening quote of a string: the string, and what comes after its closing quote.",
@@ -5944,7 +7792,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 53,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.readValue": {
   "doc": "One value at the start of a text, and what follows it. `fuel` bounds the work.",
@@ -5953,7 +7801,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 77,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.same": {
   "doc": "",
@@ -5980,7 +7828,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 63,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.Json.string?": {
   "doc": "",
@@ -5989,7 +7837,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 137,
-  "rules": 104
+  "rules": 132
  },
  "FiveG.Json.values": {
   "doc": "The values that an object gives to a name: none if the attribute is absent, several if it is repeated.",
@@ -5998,7 +7846,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 127,
-  "rules": 1118
+  "rules": 1235
  },
  "FiveG.Mac.Act": {
   "doc": "One thing that can be said of a MAC entity: a cause, a deed or a fact. `verb`: what it is; `name`: of what, in the words of the text; `value`: which one of several, such as `2-stepRA`; `about`: the cell, TAG, carrier, set of resources or configuration concerned; `numbers`: values, such as a counter or a threshold.",
@@ -171035,7 +172883,7 @@
   "type": true,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 44,
-  "rules": 8202
+  "rules": 8319
  },
  "FiveG.NrRlc.Outgoing": {
   "doc": "The SDUs of an entity, each at a place, in the order in which it got them. `end_`: the next place. `ids`: the place of each SDU by its number in the course. `sns`: the places by SN, for the SNs that are fixed. `unsent`, `again`, `awaiting`: the places of the SDUs of which something was never submitted, of those with something to submit again, of those not positively acknowledged. `sentEnd`: after the last place of which something was submitted. `turned`: TX_Next or TX_Next_Ack was said to have a value that does not follow from the SDUs, so that their SNs may not be in order: then nothing may be left out because of its place. `fixedEnd`: after the last place of which the SN is fixed.",
@@ -173078,7 +174926,7 @@
   "type": false,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 470,
-  "rules": 6780
+  "rules": 6897
  },
  "FiveG.NrRlc.octetsOf": {
   "doc": "",
@@ -173114,7 +174962,7 @@
   "type": false,
   "file": "FiveG/NrRlc/Events.lean",
   "line": 296,
-  "rules": 3528
+  "rules": 3645
  },
  "FiveG.NrRlc.pollDue": {
   "doc": "`x < RX_Highest_Status or x >= RX_Next + AM_Window_Size`: a poll received with SN = x is answered without delay (38.322 5.3.4).",
@@ -181868,7 +183716,7 @@
   "type": true,
   "file": "FiveG/Nrf/Events.lean",
   "line": 569,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfAct.data": {
   "doc": "",
@@ -181886,7 +183734,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 117,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfAct.ofWords": {
   "doc": "",
@@ -181895,7 +183743,7 @@
   "type": false,
   "file": "FiveG/Nrf/Events.lean",
   "line": 627,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfAct.words": {
   "doc": "",
@@ -181919,7 +183767,7 @@
   "type": true,
   "file": "FiveG/Nrf/Events.lean",
   "line": 370,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfChoice.all": {
   "doc": "",
@@ -181928,7 +183776,7 @@
   "type": false,
   "file": "FiveG/Nrf/Events.lean",
   "line": 604,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfCondition": {
   "doc": "A circumstance that a node knows when it sends a message or takes a decision. It is given with whether it holds; what is not given is not known.",
@@ -181943,7 +183791,7 @@
   "type": true,
   "file": "FiveG/Nrf/Events.lean",
   "line": 73,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfCondition.all": {
   "doc": "",
@@ -181952,7 +183800,7 @@
   "type": false,
   "file": "FiveG/Nrf/Events.lean",
   "line": 590,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfDecided": {
   "doc": "A node does something, or does not (`done`). `about`: the thing concerned, as the choice says.",
@@ -182046,7 +183894,7 @@
   "type": true,
   "file": "FiveG/Nrf/Node.lean",
   "line": 93,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfMemory.acted": {
   "doc": "What is said later of a circumstance replaces what was said before.",
@@ -182055,7 +183903,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 101,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfMemory.toldTo": {
   "doc": "",
@@ -182064,7 +183912,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 100,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfOp": {
   "doc": "The operations of the services of the NRF, one for each kind of request that the text tells apart. The registration of a resource and its replacement are one, because their requests are the same.",
@@ -182078,7 +183926,7 @@
   "type": true,
   "file": "FiveG/Nrf/Events.lean",
   "line": 18,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfOp.all": {
   "doc": "",
@@ -182087,7 +183935,7 @@
   "type": false,
   "file": "FiveG/Nrf/Events.lean",
   "line": 586,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfOp.row": {
   "doc": "",
@@ -182096,7 +183944,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 46,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.NrfRow": {
   "doc": "How an operation is asked for: its method, the name of its API in the URI (empty for the endpoints that stand right after scheme and authority), and the path after the version; `\"*\"` is a segment that the client fills in. A notification has no path of its own: it goes to a callback URI.",
@@ -182109,7 +183957,7 @@
   "type": true,
   "file": "FiveG/Nrf/Node.lean",
   "line": 13,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.NrfRow.hasPath": {
   "doc": "The path of a request is the one of this row: behind the API name and a version, or right after the authority.",
@@ -182118,7 +183966,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 41,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.NrfSent": {
   "doc": "A message of the NRF services, looked at in one aspect. `sent`: the message, as for all services. `intent`: the operation that the client means, when it is said. `told`: what the sender knows of the circumstances. `relays`: the exchange with the message that the sender carries on, when it does. `follows`: the earlier exchange that this one goes on from: the one that created the subscription, or the one that was redirected.",
@@ -182132,7 +183980,7 @@
   "type": true,
   "file": "FiveG/Nrf/Node.lean",
   "line": 186,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.NrfSent.answersTo": {
   "doc": "It answers one of these operations.",
@@ -182159,7 +184007,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 221,
-  "rules": 73
+  "rules": 75
  },
  "FiveG.Nrf.NrfSent.byNrf": {
   "doc": "",
@@ -182222,7 +184070,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 210,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.NrfSent.json": {
   "doc": "The JSON value in the body of the message.",
@@ -182249,7 +184097,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 218,
-  "rules": 159
+  "rules": 161
  },
  "FiveG.Nrf.NrfSent.opIn": {
   "doc": "",
@@ -182258,7 +184106,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 220,
-  "rules": 156
+  "rules": 158
  },
  "FiveG.Nrf.NrfSent.query": {
   "doc": "The parameters of the query, percent-decoded.",
@@ -182276,7 +184124,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 212,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.NrfSent.resource": {
   "doc": "The resource that the last segment of the request URI names.",
@@ -182312,7 +184160,7 @@
   "type": true,
   "file": "FiveG/Nrf/Node.lean",
   "line": 108,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.NrfTurn": {
   "doc": "Another exchange that a message has to do with: its request, and its response once it came.",
@@ -182324,7 +184172,7 @@
   "type": true,
   "file": "FiveG/Nrf/Node.lean",
   "line": 179,
-  "rules": 250
+  "rules": 305
  },
  "FiveG.Nrf.aConsumer": {
   "doc": "",
@@ -182333,7 +184181,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 261,
-  "rules": 250
+  "rules": 323
  },
  "FiveG.Nrf.additions": {
   "doc": "What the result says beside the wish: that it is for all NF types, or the SCP to which the requests go.",
@@ -182360,7 +184208,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 31,
-  "rules": 250
+  "rules": 323
  },
  "FiveG.Nrf.allowedCauses": {
   "doc": "The causes that the tables let the NRF give in a refusal with this status code, for each operation.",
@@ -182378,7 +184226,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 257,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.apiContentTypes": {
   "doc": "The content types of each API, as `supportsContentType` names them, in lower case.",
@@ -182648,7 +184496,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 80,
-  "rules": 57
+  "rules": 61
  },
  "FiveG.Nrf.encodingHeadersFor": {
   "doc": "The headers about encodings that the tables allow for a message: both in the PUT and PATCH requests of profiles and shared data, in their responses 200 and 201, and in the request and the response 201 of a subscription; only Accept-Encoding in a response 204 to a PATCH and in the responses 200 and 204 to OPTIONS; only Content-Encoding in the PATCH of a subscription.",
@@ -182756,7 +184604,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 35,
-  "rules": 249
+  "rules": 320
  },
  "FiveG.Nrf.followsCommonClause": {
   "doc": "The clause applies to this node.",
@@ -182792,7 +184640,7 @@
   "type": false,
   "file": "FiveG/Nrf/Requests.lean",
   "line": 22,
-  "rules": 15
+  "rules": 17
  },
  "FiveG.Nrf.formValues": {
   "doc": "The values of a parameter of the form of the token request, percent-decoded; for an answer, those of the request that it answers.",
@@ -182936,7 +184784,7 @@
   "type": false,
   "file": "FiveG/Nrf/TokenApi.lean",
   "line": 498,
-  "rules": 1
+  "rules": 5
  },
  "FiveG.Nrf.isBoolean": {
   "doc": "A JSON boolean.",
@@ -182963,7 +184811,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 59,
-  "rules": 159
+  "rules": 161
  },
  "FiveG.Nrf.isInterInd": {
   "doc": "An interoperability indicator has its Analytics ID and a list of one vendor or more.",
@@ -183008,7 +184856,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 54,
-  "rules": 159
+  "rules": 161
  },
  "FiveG.Nrf.isPlmn": {
   "doc": "The network of a consumer or a producer is a PLMN, without NID; `false` when it is not known.",
@@ -183071,7 +184919,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 78,
-  "rules": 31
+  "rules": 33
  },
  "FiveG.Nrf.isUuid4": {
   "doc": "A UUID of version 4: the version digit is 4, and the variant digit 8, 9, a or b.",
@@ -183089,7 +184937,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 40,
-  "rules": 249
+  "rules": 320
  },
  "FiveG.Nrf.keyCause": {
   "doc": "The cause that the NRF gives when it answers a key request with this code.",
@@ -183125,7 +184973,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 57,
-  "rules": 159
+  "rules": 161
  },
  "FiveG.Nrf.leavesSomethingOut": {
   "doc": "An attribute of the profile that was sent is not in the profile given back.",
@@ -183368,7 +185216,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 273,
-  "rules": 75
+  "rules": 77
  },
  "FiveG.Nrf.nrfCourseOf": {
   "doc": "The course in which a node, the `i`th, takes this decision.",
@@ -183435,7 +185283,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 256,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.nrfInvoked": {
   "doc": "The uses of operations that nodes make or renounce, looked at in one aspect.",
@@ -183453,7 +185301,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 198,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.nrfOpOf": {
   "doc": "The operation of a request on the NRF. A PATCH of a profile is a heart-beat when it has the form of one.",
@@ -183462,7 +185310,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 83,
-  "rules": 159
+  "rules": 161
  },
  "FiveG.Nrf.nrfPath": {
   "doc": "The path of a request for this operation, with this text for the segment that the client fills in.",
@@ -183471,7 +185319,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 266,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.nrfReply": {
   "doc": "The message with which `sender` answers `to`, which asked for this operation.",
@@ -183489,7 +185337,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 269,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.nrfResponse": {
   "doc": "",
@@ -183507,7 +185355,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 21,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.nrfSays": {
   "doc": "Whether these circumstances say that this one holds: `none` if they do not speak of it.",
@@ -183525,7 +185373,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 262,
-  "rules": 9
+  "rules": 11
  },
  "FiveG.Nrf.nrfSteps": {
   "doc": "The steps of the nodes that are judged, in order.",
@@ -183534,7 +185382,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 121,
-  "rules": 288
+  "rules": 290
  },
  "FiveG.Nrf.nrfTurn": {
   "doc": "",
@@ -183543,7 +185391,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 197,
-  "rules": 250
+  "rules": 305
  },
  "FiveG.Nrf.nrfTwo": {
   "doc": "",
@@ -183642,7 +185490,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 50,
-  "rules": 159
+  "rules": 161
  },
  "FiveG.Nrf.pathsRemoved": {
   "doc": "The last segments of the paths that a notification says to be removed.",
@@ -183786,7 +185634,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 264,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.sampleIdOf": {
   "doc": "",
@@ -183795,7 +185643,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 268,
-  "rules": 160
+  "rules": 162
  },
  "FiveG.Nrf.saysLocal": {
   "doc": "The message says that it is about local routing information: in the query when this is asked for, otherwise in the body.",
@@ -183840,7 +185688,7 @@
   "type": false,
   "file": "FiveG/Nrf/NfmApi.lean",
   "line": 477,
-  "rules": 1
+  "rules": 3
  },
  "FiveG.Nrf.scopesIn": {
   "doc": "The scopes of a scope parameter: the pieces between spaces, or between plus signs where the form was not decoded.",
@@ -183849,7 +185697,7 @@
   "type": false,
   "file": "FiveG/Nrf/NfmApi.lean",
   "line": 475,
-  "rules": 1
+  "rules": 3
  },
  "FiveG.Nrf.scpDomains": {
   "doc": "The map of SCP domains in the routing information of a message: the body itself, or the part of a notification.",
@@ -183948,7 +185796,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 56,
-  "rules": 8
+  "rules": 10
  },
  "FiveG.Nrf.statusOps": {
   "doc": "The operations by which the status of NF instances is followed.",
@@ -184013,7 +185861,7 @@
   "type": false,
   "file": "FiveG/Nrf/Node.lean",
   "line": 79,
-  "rules": 82
+  "rules": 110
  },
  "FiveG.Nrf.textNamesNetwork": {
   "doc": "The value is a JSON text that names this network: MCC and MNC, and NID for an SNPN.",
@@ -184508,7 +186356,7 @@
   "type": false,
   "file": "FiveG/Nssf/Node.lean",
   "line": 29,
-  "rules": 89
+  "rules": 91
  },
  "FiveG.Nssf.NssfSent": {
   "doc": "A message of the NSSF services, looked at in one aspect. `sent`: the message, as for all services. `intent`: the operation that the client means, when it is said. `told`: what the sender knows of the circumstances. `relays`: the exchange with the message that the sender carries on, when it does. `follows`: the exchange that created the subscription concerned.",
@@ -185216,7 +187064,7 @@
   "type": false,
   "file": "FiveG/Nssf/Node.lean",
   "line": 173,
-  "rules": 1
+  "rules": 8
  },
  "FiveG.Nssf.mappedHere": {
   "doc": "What the request asked to map, with the S-NSSAIs of the HPLMN for which the answer gives a mapping, or which it rejects.",
@@ -185261,7 +187109,7 @@
   "type": false,
   "file": "FiveG/Nssf/Api.lean",
   "line": 339,
-  "rules": 1
+  "rules": 3
  },
  "FiveG.Nssf.networkOf": {
   "doc": "",
@@ -185270,7 +187118,7 @@
   "type": false,
   "file": "FiveG/Nssf/SelectionRequests.lean",
   "line": 20,
-  "rules": 6
+  "rules": 7
  },
  "FiveG.Nssf.noticeExcluded": {
   "doc": "A reason for which no notification of this event goes to this consumer.",
@@ -185648,7 +187496,7 @@
   "type": false,
   "file": "FiveG/Nssf/Node.lean",
   "line": 127,
-  "rules": 35
+  "rules": 40
  },
  "FiveG.Nssf.rangeHas": {
   "doc": "The range of tracking areas has this one: the PLMN is the same, and the TAC is between the first and the last of a range.",
@@ -185900,7 +187748,7 @@
   "type": false,
   "file": "FiveG/Nssf/Node.lean",
   "line": 165,
-  "rules": 18
+  "rules": 20
  },
  "FiveG.Nssf.snssaisAt": {
   "doc": "The S-NSSAIs in the array under this name.",
@@ -202023,7 +203871,7 @@
   "type": true,
   "file": "FiveG/Sbi/Decisions.lean",
   "line": 45,
-  "rules": 173
+  "rules": 175
  },
  "FiveG.Sbi.About.asked": {
   "doc": "",
@@ -202352,7 +204200,7 @@
   "type": true,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 191,
-  "rules": 13
+  "rules": 15
  },
  "FiveG.Sbi.CodeTreated": {
   "doc": "As which code a client treats a response. `recognized`: the client says that it recognizes the code; whether the code is recommended is whether Table 5.2.7.1-1 lists it (`isListed`).",
@@ -202630,7 +204478,7 @@
   "type": true,
   "file": "FiveG/Sbi/Decisions.lean",
   "line": 37,
-  "rules": 173
+  "rules": 175
  },
  "FiveG.Sbi.ElementsTreated": {
   "doc": "What an NF does with a message that has unknown information elements, or that breaks the schema. `isResponse`: a response. `deed`, `done`: it does this, or it does not.",
@@ -202929,7 +204777,7 @@
   "type": true,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 127,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.PathRefused": {
   "doc": "The rejection with 404 of a request whose URI has an error before its first variable part.",
@@ -203230,7 +205078,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1781,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiAct.data": {
   "doc": "",
@@ -203248,7 +205096,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 2200,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiAct.words": {
   "doc": "",
@@ -203272,7 +205120,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1668,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiCapability.detailed?": {
   "doc": "",
@@ -203359,7 +205207,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1000,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiChoice.all": {
   "doc": "",
@@ -203368,7 +205216,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1908,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiCondition": {
   "doc": "A circumstance that a node knows when it takes a decision or sends a message.",
@@ -203391,7 +205239,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 91,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiCondition.all": {
   "doc": "",
@@ -203400,7 +205248,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1868,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiContext": {
   "doc": "A resource or session context that a client keeps with its Binding Indication. `uri`: the resource or callback URI. `servedBy`: what the Binding Indication kept so far names. `guami`: of the AMF that serves it, as JSON. `group`: its group identifier.",
@@ -203411,7 +205259,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1627,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiDeed": {
   "doc": "What a node does with a message that it received, or because of it. * With its elements: `discardsUnknown`, the unknown information elements; `processesRest`; `stopsWithError`: it stops processing the response and goes to its error handling. * With a PATCH: `modifiesKnown`, `modifiesUnknown`: it implements the modifications for the known, the unknown attributes; `skipsUnknown`: it discards those for the unknown ones; `ignoresPatch`: it ignores the patch document that it does not support. * With a response, when the API does not define its code: `waitsForFinal`: it discards it and waits for the final one. `takesAsSuccess`, `parsesContent`, `takesAsFailure`. `retriesAtLocation`: it sends the request to the URI of the Location header with the same method. `correctsAndResends`. `goesToErrorHandling`: it stops and handles the error. * `enforcesOverload`: it applies the overload control information of the message. `ignoresTimerExtension`: it ignores the Extend-Registration-Timer parameter. * `evaluatesPurpose`: a SEPP evaluates the 3gpp-Sbi-Interplmn-Purpose header against its policy. `verifiesNetwork`: it verifies the 3gpp-Sbi-Originating-Network-Id header. * `recognizesDuplicate`: it uses the idempotency key to determine that the request is duplicated. `answersFromState`: it answers a duplicate from the current state of the resource, as the original has been processed. `forgetsKey`: it considers the idempotency key as expired; its timer has run out. * `selectsAlternative`: after a failover, it reselects an alternative NF. `usesRequestInfo`: it uses the 3gpp-Sbi-Request-Info header, for example to determine whether it accepts the request. `reconcilesState`: it uses a mechanism of the API to bring the state of the resource in agreement, after a retry of this request through a new TCP connection.",
@@ -203425,7 +205273,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 964,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiDeed.all": {
   "doc": "",
@@ -203434,7 +205282,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1864,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiDue": {
   "doc": "Something that a node still has to do: open another connection to this peer, acknowledge a PING of this connection, send the request of this exchange again.",
@@ -203446,7 +205294,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 38,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiEvent": {
   "doc": "What an event says: an act of a node, or a message that it sends to `peer`. `plain`: a message of a real capture, without exchange number.",
@@ -203455,7 +205303,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 125,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiEvent.of": {
   "doc": "",
@@ -203464,7 +205312,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 132,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiExchange": {
   "doc": "A request between two nodes and its final response. `facts`: what its sender knew, with what the relayed request says of the same request. `first`: the exchange of the first request of the row that this one repeats, itself if it repeats none. `findings`: what a node found in it.",
@@ -203476,7 +205324,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 11,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiFact": {
   "doc": "What the sender of a message knows about it when it sends it. * `communication route`: how this request is sent. `selectionAtScp`: the SCP has to select or reselect the target NF. * `callback operation version`: the request is a notification or callback request; the name of the service operation as Annex B of 29.500 builds it, and the major version of the API. `eventNotification`: it is an event notification request. * `createsSubscription`: the request creates a subscription. `givesCallback uri`: it gives this callback URI. `forSubscription exchange`: the notification is for the subscription created in this exchange. * `factor parameter value`: an NF service discovery factor that the SCP needs to know, with the name and the value of the discovery parameter as 29.510 6.2.3.2.3.1 defines them. * `known thing value`: the truth about something. Several facts with the same thing give several values. Beside the things of the tables of `FiveG/Sbi/Values.lean`: `\"content needed\"`, `\"true\"` or `\"false\"`: the procedure of the client needs mandatory information from the content of the response. `\"message priority\"`: the priority that has to be conveyed. `\"access token\"`: the OAuth 2.0 access token, obtained with the Client Credentials grant type, that authorizes this request. `\"target network\"`, `\"source network\"`: the networks of the target and of the source of the request, as in `SbiNode`. `\"target instance\"`, `\"target service instance\"`: the NF to which a request is meant to go. `\"correlation ID\"`: the correlationID of the notification endpoint. `\"supported features\"`: those of the producer. `\"time of generation\"`: the best approximation of it that the sender has, written as in 3gpp-Sbi-Sender-Timestamp. `\"purpose between PLMNs\"`: a value of N32Purpose. `\"service of the request\"`: the NF service name of the producer; `\"scope of the resource\"`: the scope that the API defines for this resource and operation. `\"issue of the assertion\"`, `\"expiration of the assertion\"`, `\"audience of the assertion\"`: those of the client credentials assertion, the times in seconds as in a JWT. The same with `\"source assertion\"` for the assertion of the source NF, and `\"represented NF instance\"` for its NF instance ID. `\"retransmission\"`, `\"redirected to an alternative NF\"`: `\"true\"` or `\"false\"`, for the request. `\"path and query of the target URI\"`; `\"host of the target\"`: the FQDN or the IP address of the target NF service, or the host in the callback URI or link relation URI that is the target. `\"apiRoot of the next hop\"`: of the SCP or SEPP to which the request goes. `\"callback URI\"`: that to which a notification is to be sent. `\"API version of the consumer\"`, `\"API version of the intermediate NF\"`: a major version that it supports of the API of the target NF, such as `\"2\"`. `\"received Consumer-Info\"`: an element of the 3gpp-Sbi-Consumer-Info headers that the intermediate NF received. `\"supported features of the consumer\"`, `\"supported features of the producer\"`: a value of the type SupportedFeatures, for the API. `\"private enterprise code\"`: that of the vendor whose data the body has. `\"API URI of the service\"`: the URI of the service to which the access failed. `\"required scope\"`: the scopes necessary to access the resource, as the scope attribute has them. `\"content encoding supported in requests\"`: one for each encoding. `\"SUPI\"`, `\"UE identifier\"`: those of the UE to which the message is related, as 3gpp-Sbi-Correlation-Info writes them; the second one is one that the sender knows. `\"stored UE identifier\"`: that stored with the subscription. `\"own service instance\"`: the NF service instance ID of the sender; `\"FQDN of the destination\"`: that of the destination NF. `\"status of the upstream response\"`: the status code that the producer received from another producer, such as `\"503\"`. `\"milliseconds of the original request\"`: the value of 3gpp-Sbi-Max-Rsp-Time in the request because of which this one is sent to an upstream service. `\"\"path and query after the apiRoot\"`: those of the target URI without its deployment-specific string; for a callback URI of which it is not known whether it has one, the whole path. `\"cache key of this apiRoot\"`: the value of `ck` that the client gave before for the same apiRoot. `\"authority by local configuration\"`: what the client is configured to put in :authority when the target is not selected. `\"\"callback URI prefix\"`: the deployment-specific string of the callback URI. `\"NF type of the consumer\"`, `\"NF type of the producer\"`. `\"major version of the request URI\"`, such as `\"2\"`. `\"network on whose behalf\"`: the PLMN ID or SNPN ID on whose behalf the request is sent, written as a value of the header. `\"allowed purpose between PLMNs\"`: at a SEPP, a value of N32Purpose that it allows between the source and the target network of the request: one that it is configured with, for a request from its own network, one negotiated with its peer, for a request from the peer SEPP. `\"between visited networks\"`, `\"true\"`: the request goes between AMFs, or between SMFs, of two different visited PLMNs. `\"\"absolute URI of the created resource\"`: the Location received, resolved with the target URI of the request sent to the producer. `\"URI of the new target\"`: to which the request is redirected. `\"access token obtained from the NRF\"`: by the SCP, for this request. `\"\"stored Binding Indication\"`: the one that the sender keeps for the resource, subscription, callback or service of the request, as 3gpp-Sbi-Binding has it. `\"Binding Indication of the source NF\"`: the one that an intermediate NF received for the event notifications. `\"\"clause of the callback\"`: the specification and the clause that define the callback procedure, such as `\"29.502 5.2.2.10\"`. `\"name built for the callback\"`: the API name of the heading of the annex A.x of that specification, an underscore, and the name of the callback service operation in the OpenAPI file. `\"methods of the target resource\"`: one for each HTTP method that the resource of the request supports, as the sender of the response knows them. `\"service names of the producer\"`: one for each NF service name that the NF type of the producer of the request offers. * `networkFromConfiguration`: the sender could not determine the source network uniquely, and took a configured value. * `retryOf exchange`: this request repeats that one. `toAlternative`: it goes to another server than that one did. `firstServerOverloaded other`: the server of that one is overloaded; `other`: there is an alternative server. * `updatesSeveral`: the Binding Indication replaces one that was given for several contexts. `exclusive`: the target resource was given with a Binding Indication that has `no-redundancy`. `receiverKnowsNoRedundancy b`: the receiver is known to support this parameter, or not. `updatedBinding`: the message is the occasion to tell a changed Binding Indication. * `excludes level id`: the sender knows an NF, or a part of it, that the SCP shall not select: `\"nfservinst\"`, `\"nfserviceset\"`, `\"nfinst\"` or `\"nfset\"`, and its identifier. * `tlsWithTargetHeader`: between SEPPs, TLS is used with the 3gpp-Sbi-Target-apiRoot header. * `fromCache`: a proxy returns this response from its cache. `createdElsewhere`: the resource is created in another NF service producer than the one addressed. `redirectsTo kind`: the response sends the client to another SCP or SEPP. `selected`: the SCP selected or reselected the server for this request. `selectionInTargetNetwork`: NF selection at the target PLMN is possible. * `holds condition b`: this circumstance holds, or it does not. What is not written is not known. `pseudoHeaders fields`: the pseudo-header fields of the HEADERS frame of the request, with their names such as `\":path\"`, and the field `\"host\"` if the request has a Host header beside them. `advertises uri`: the request gives this NF Service Advertisement URI. * `overloaded`: the sender is overloaded. `intermediate`: the sender subscribes on behalf of another NF. `sameContextAs exchange`: the request is for the same resource or context as that one.",
@@ -203490,7 +205338,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 853,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiFact.staysWhenRelayed": {
   "doc": "What a request is about does not change when it is relayed.",
@@ -203499,7 +205347,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 71,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiFallback": {
   "doc": "Where an NF finds another NF service instance when it cannot take the binding entity of the binding level.",
@@ -203510,7 +205358,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1636,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiFeature": {
   "doc": "Something that a node, or an API, can support.",
@@ -203528,7 +205376,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1692,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiFeature.all": {
   "doc": "",
@@ -203537,7 +205385,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1943,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiFinding": {
   "doc": "What the receiver of a message finds in it, or finds out when it tries to fulfil it. * `methodUnknownToApi`: no resource of the API supports the method. `noSuchResource`. `methodNotForResource supported`: others of the API support it, this one does not; `supported`: the methods that this one supports. * `notCompliant`: information elements or query parameters break the OpenAPI schema. `unknownElements`: the body has unknown information elements, and is compliant with the schema. `unsupportedFormat`: the content format is not supported. * `unsupportedPatch supported`: neither are the patch documents of a PATCH request; the media types of those that are, for this resource. `bothPatchDocuments supported`: it has a JSON Merge Patch and a JSON Patch, and only this one is supported. `patchHasUnknown specified`: it modifies unknown attributes beside known ones; `specified`: the API says explicitly that both are implemented. * `tooLarge`: more content than the node can process. `alreadyExists uri`: a POST that creates a resource would give one equivalent to this one. `loop`: the request goes round in a loop. `excessiveTraffic`: this client sends so much that it may lead to an overload. * `unsupportedQuery names ruled`: these query parameters are not supported; `ruled`: the API says otherwise what to do with them. * `failure cause invalid`: the request cannot be served because of this error, by its name in the tables of 29.500 5.2.7.2 or 5.2.7.4. `invalid`: the elements, query parameters or headers that are unsupported, missing or incorrect, as 29.571 5.2.4.6 writes them. * `noCodeApplies client`: it fails, and no status code of the tables is similar to the reason; `client`: the error is on the client side. * `duplicate`: it repeats a request that has been processed. `wrongFixedPath`: its URI has an error before the first variable part of the `apiSpecificResourceUriPart`.",
@@ -203551,7 +205399,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 931,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiLink": {
   "doc": "An HTTP/2 connection, as one node sees it.",
@@ -203562,7 +205410,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 29,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiMessage": {
   "doc": "A message between two nodes next to each other. `exchange`, `relays`, `facts`: see \"Writing a course of events\".",
@@ -203573,7 +205421,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 920,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiMessageClass": {
   "doc": "A sort of messages, when priorities are given to messages.",
@@ -203584,7 +205432,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1582,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiMessageClass.all": {
   "doc": "",
@@ -203593,7 +205441,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1948,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiNode": {
   "doc": "An HTTP endpoint of the service based architecture. An empty text means not known, or none. * `nfType`: a value of the enumeration NFType, such as `\"AMF\"`. `instanceId`: its NF instance ID. `fqdn`: its name in the network. `network`: its PLMN as `\"123-45\"`, or its SNPN as `\"123-45-000007ed9d5\"`. * `represents`: for a SEPP, the networks for which the sending SEPP stands: its own for a sending SEPP, those of its peer for a receiving one. * `detectsDuplicates`: it supports the detection of duplicated request messages. * `judged`: the rules look at what it does.",
@@ -203605,7 +205453,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 72,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiNodeKind": {
   "doc": "What stands at an HTTP endpoint. `nf`: a network function, the NRF included. `httpProxy`: an HTTP proxy that is neither an SCP nor a SEPP.",
@@ -203617,7 +205465,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 63,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiRoute": {
   "doc": "How a request goes to its target: directly, through an SCP while the sender discovers the target itself, or through an SCP that discovers it.",
@@ -203630,7 +205478,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 844,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiSelection": {
   "doc": "How an SCP chooses the target of a request. `reselected`: it does not take the target that the request designates. `used`: the headers, by their names in lower case, that it takes into account. `readsSelectionInfo`: it supports the 3gpp-Sbi-Selection-Info header.",
@@ -203642,7 +205490,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1618,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiSent": {
   "doc": "A message that a node sends. `sender`; `next`: the node that it goes to, when it is described. `request`, `asked`: the request, and what its sender knew. `response`: the response that is sent; `none` when it is the request that is sent. `facts`: what the sender of the message knew. `carried`: the headers of the message that it carries on, when the node relays it. `found`: what the node found in the request that it answers or carries on.",
@@ -203651,7 +205499,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 84,
-  "rules": 561
+  "rules": 636
  },
  "FiveG.Sbi.SbiSent.afterSelection": {
   "doc": "A response that an SCP forwards after it selected or reselected the server of the request.",
@@ -203660,7 +205508,7 @@
   "type": false,
   "file": "FiveG/Sbi/IndirectAnswers.lean",
   "line": 12,
-  "rules": 4
+  "rules": 6
  },
  "FiveG.Sbi.SbiSent.body": {
   "doc": "",
@@ -203669,7 +205517,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 101,
-  "rules": 176
+  "rules": 224
  },
  "FiveG.Sbi.SbiSent.factorOf": {
   "doc": "The value of the discovery header for this parameter.",
@@ -203696,7 +205544,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 12,
-  "rules": 52
+  "rules": 54
  },
  "FiveG.Sbi.SbiSent.hasHeader": {
   "doc": "",
@@ -203732,7 +205580,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 114,
-  "rules": 113
+  "rules": 122
  },
  "FiveG.Sbi.SbiSent.headers": {
   "doc": "",
@@ -203741,7 +205589,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 100,
-  "rules": 463
+  "rules": 526
  },
  "FiveG.Sbi.SbiSent.holds": {
   "doc": "Its sender knows that this circumstance holds; that it does not hold.",
@@ -203777,7 +205625,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 105,
-  "rules": 23
+  "rules": 27
  },
  "FiveG.Sbi.SbiSent.isRequest": {
   "doc": "",
@@ -203786,7 +205634,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 99,
-  "rules": 519
+  "rules": 594
  },
  "FiveG.Sbi.SbiSent.isServiceRequest": {
   "doc": "A request that is not for a notification or a callback.",
@@ -203804,7 +205652,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 10,
-  "rules": 42
+  "rules": 44
  },
  "FiveG.Sbi.SbiSent.knows": {
   "doc": "",
@@ -203813,7 +205661,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 106,
-  "rules": 188
+  "rules": 201
  },
  "FiveG.Sbi.SbiSent.nextIs": {
   "doc": "",
@@ -203822,7 +205670,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 107,
-  "rules": 51
+  "rules": 52
  },
  "FiveG.Sbi.SbiSent.originates": {
   "doc": "The node does not carry on the message of another one.",
@@ -203831,7 +205679,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 103,
-  "rules": 88
+  "rules": 90
  },
  "FiveG.Sbi.SbiSent.parameters": {
   "doc": "",
@@ -203840,7 +205688,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 118,
-  "rules": 41
+  "rules": 43
  },
  "FiveG.Sbi.SbiSent.receivedHeader": {
   "doc": "",
@@ -203849,7 +205697,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 17,
-  "rules": 36
+  "rules": 38
  },
  "FiveG.Sbi.SbiSent.relayed": {
   "doc": "",
@@ -203858,7 +205706,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 14,
-  "rules": 28
+  "rules": 30
  },
  "FiveG.Sbi.SbiSent.scpToServer": {
   "doc": "A request that an SCP forwards to the HTTP server.",
@@ -203876,7 +205724,7 @@
   "type": false,
   "file": "FiveG/Sbi/IndirectAnswers.lean",
   "line": 10,
-  "rules": 4
+  "rules": 6
  },
  "FiveG.Sbi.SbiSent.status": {
   "doc": "",
@@ -203885,7 +205733,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 102,
-  "rules": 173
+  "rules": 219
  },
  "FiveG.Sbi.SbiSent.throughScp": {
   "doc": "A request sent with indirect communication.",
@@ -203930,7 +205778,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 15,
-  "rules": 16
+  "rules": 17
  },
  "FiveG.Sbi.SbiSent.truth": {
   "doc": "What the sender knew about a thing that is `\"true\"` or `\"false\"`.",
@@ -203948,7 +205796,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 46,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.acted": {
   "doc": "",
@@ -203957,7 +205805,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 189,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.addFailure": {
   "doc": "",
@@ -203966,7 +205814,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 168,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.countUsable": {
   "doc": "",
@@ -203975,7 +205823,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 147,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.dropLink": {
   "doc": "",
@@ -203984,7 +205832,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 149,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.dueAt": {
   "doc": "",
@@ -203993,7 +205841,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 141,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.failuresFor": {
   "doc": "",
@@ -204002,7 +205850,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 167,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.hasFailed": {
   "doc": "The target failed for this client, or its service did, and is not available again.",
@@ -204020,7 +205868,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 160,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.link?": {
   "doc": "",
@@ -204029,7 +205877,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 144,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.node?": {
   "doc": "",
@@ -204038,7 +205886,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 140,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.number": {
   "doc": "The number that a message of a real capture receives, and the state after that.",
@@ -204047,7 +205895,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 153,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.owes": {
   "doc": "",
@@ -204056,7 +205904,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 142,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.paid": {
   "doc": "",
@@ -204065,7 +205913,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 143,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.sent": {
   "doc": "",
@@ -204074,7 +205922,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 172,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.serviceTargetOf": {
   "doc": "The service instance that a request is meant for, or the service if the client does not know its instance.",
@@ -204083,7 +205931,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 165,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.targetOf": {
   "doc": "Who a request is meant for: the NF instance if the client knows it, otherwise the authority of the URI.",
@@ -204092,7 +205940,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 162,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.usableTo": {
   "doc": "",
@@ -204101,7 +205949,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 146,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiState.withLink": {
   "doc": "",
@@ -204110,7 +205958,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 145,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiStep": {
   "doc": "One thing that one node does. `config`: what the node is. `before`: what is remembered before it.",
@@ -204119,7 +205967,7 @@
   "type": true,
   "file": "FiveG/Sbi/Node.lean",
   "line": 211,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiStep.act?": {
   "doc": "",
@@ -204137,7 +205985,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 240,
-  "rules": 889
+  "rules": 964
  },
  "FiveG.Sbi.SbiStep.found": {
   "doc": "What this node found in an exchange.",
@@ -204146,7 +205994,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 241,
-  "rules": 567
+  "rules": 642
  },
  "FiveG.Sbi.SbiStep.message?": {
   "doc": "The message that the node sends in this step. An interim response is not one.",
@@ -204155,7 +206003,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 244,
-  "rules": 561
+  "rules": 636
  },
  "FiveG.Sbi.SbiStep.received": {
   "doc": "The message of an exchange that a node received: the request if it is the server, otherwise the response, with what its sender knew.",
@@ -204184,7 +206032,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1609,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.SbiTraffic": {
   "doc": "A request, or an NF to select, to which a node may apply load or overload control information. Empty texts and lists: not known, or none. * `notification`: it is a notification or callback request; then `uri` is its URI, and `boundTo` all that the Binding Indication of the subscription binds it to, `boundService` the service. Otherwise `boundTo` is all that the target belongs to: its NF instance, NF set, service instance and NF service set. Each is an identifier. * `boundInstance`: the NF instance of the target. * `relay`: the FQDN of the SCP or SEPP to which it is sent, or that is a candidate for it. * `slice`, `dnn`: the S-NSSAI, as JSON, and the DNN that it is for.",
@@ -204196,7 +206044,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1565,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.ScopesSent": {
   "doc": "The scopes that a request indicates. `service`: the name of the service of the producer to which the request belongs. `resource`: the scope that the API defines for this resource and operation, if it does.",
@@ -204232,7 +206080,7 @@
   "type": true,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 8,
-  "rules": 10
+  "rules": 12
  },
  "FiveG.Sbi.StatusUse": {
   "doc": "A status code for a method, and what the API says of it. `needed`: the API definition requires it to be processed. `query`: the method has query parameters. `otherBody`: the API specifies another response body than ProblemDetails for it. `indirect`: the node supports indirect communication.",
@@ -204243,7 +206091,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1657,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.TargetChosen": {
   "doc": "An SCP chooses the target of a request that it received with these headers.",
@@ -204343,7 +206191,7 @@
   "type": true,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1769,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.ValueSent": {
   "doc": "A header whose value its sender chose knowing the best value that it could have.",
@@ -204364,7 +206212,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 135,
-  "rules": 115
+  "rules": 117
  },
  "FiveG.Sbi.aPatch": {
   "doc": "",
@@ -204409,7 +206257,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 137,
-  "rules": 82
+  "rules": 84
  },
  "FiveG.Sbi.aSelection": {
   "doc": "",
@@ -204427,7 +206275,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 133,
-  "rules": 24
+  "rules": 25
  },
  "FiveG.Sbi.aUdm": {
   "doc": "",
@@ -204445,7 +206293,7 @@
   "type": false,
   "file": "FiveG/Sbi/Decisions.lean",
   "line": 57,
-  "rules": 173
+  "rules": 175
  },
  "FiveG.Sbi.aboutUe": {
   "doc": "",
@@ -204526,7 +206374,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 25,
-  "rules": 72
+  "rules": 73
  },
  "FiveG.Sbi.allNeeds": {
   "doc": "",
@@ -204598,7 +206446,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 130,
-  "rules": 161
+  "rules": 163
  },
  "FiveG.Sbi.anAssertion": {
   "doc": "A token whose header names a certificate and whose claims are those of an AMF.",
@@ -204625,7 +206473,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 132,
-  "rules": 94
+  "rules": 96
  },
  "FiveG.Sbi.andMaybe": {
   "doc": "",
@@ -204796,7 +206644,7 @@
   "type": false,
   "file": "FiveG/Sbi/Notifications.lean",
   "line": 9,
-  "rules": 3
+  "rules": 5
  },
  "FiveG.Sbi.authorityOf": {
   "doc": "",
@@ -205030,7 +206878,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 81,
-  "rules": 359
+  "rules": 363
  },
  "FiveG.Sbi.callbackPrefixes": {
   "doc": "",
@@ -205111,7 +206959,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 120,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.causeRow": {
   "doc": "",
@@ -205120,7 +206968,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 214,
-  "rules": 11
+  "rules": 13
  },
  "FiveG.Sbi.causesOf": {
   "doc": "",
@@ -205129,7 +206977,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 213,
-  "rules": 11
+  "rules": 13
  },
  "FiveG.Sbi.challenge": {
   "doc": "",
@@ -205192,7 +207040,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 197,
-  "rules": 13
+  "rules": 15
  },
  "FiveG.Sbi.commonVersions": {
   "doc": "The versions that the consumer and the intermediate NF both support.",
@@ -205273,7 +207121,7 @@
   "type": false,
   "file": "FiveG/Sbi/IndirectAnswers.lean",
   "line": 8,
-  "rules": 4
+  "rules": 6
  },
  "FiveG.Sbi.contextsFollowed": {
   "doc": "",
@@ -205462,7 +207310,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 115,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.date1": {
   "doc": "",
@@ -205507,7 +207355,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 100,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.defaultNotificationNeeds": {
   "doc": "* Both: 3gpp-Sbi-Callback and the notification type; with the type N1_MESSAGE the N1 message class, with N2_INFORMATION the N2 information class. * A default notification sent without delegated discovery has 3gpp-Sbi-Callback also when the producer reselects itself. * The first one: the NF type of the consumer. * The second one: the Routing Binding Indication, if there is a Binding Indication in the NF profile of the consumer; without it, the discovery factors, and the callback URI prefix, if there is one, in 3gpp-Sbi-Request-Info.",
@@ -205597,7 +207445,7 @@
   "type": false,
   "file": "FiveG/Sbi/Decisions.lean",
   "line": 54,
-  "rules": 173
+  "rules": 175
  },
  "FiveG.Sbi.elementsOf": {
   "doc": "The elements of a header that is a list, each with its parameters in order.",
@@ -205606,7 +207454,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 135,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.encodedInForms": {
   "doc": "The characters that 5.2.10.3 lists: the reserved ones of RFC 1738, then seven others.",
@@ -205849,7 +207697,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1970,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.formOf": {
   "doc": "The number of the form of a packed value.",
@@ -205858,7 +207706,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1973,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.fqdn": {
   "doc": "A fully qualified domain name: labels of letters, digits and hyphens, separated by dots.",
@@ -206137,7 +207985,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 110,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.headerScenario": {
   "doc": "An AMF subscribes at a UDM through an SCP that selects it, and is notified; it is refused once; it reads through a proxy that has the answer in its cache; an SCP asks an NRF; a SEPP sends a request on.",
@@ -206326,7 +208174,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 128,
-  "rules": 183
+  "rules": 185
  },
  "FiveG.Sbi.instanceB": {
   "doc": "",
@@ -206335,7 +208183,7 @@
   "type": false,
   "file": "FiveG/Sbi/Presence.lean",
   "line": 129,
-  "rules": 151
+  "rules": 153
  },
  "FiveG.Sbi.instanceParameters": {
   "doc": "The parameters whose value is an NF Instance ID, in each header.",
@@ -206407,7 +208255,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 82,
-  "rules": 109
+  "rules": 111
  },
  "FiveG.Sbi.isCustom": {
   "doc": "",
@@ -206452,7 +208300,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 59,
-  "rules": 19
+  "rules": 23
  },
  "FiveG.Sbi.isHostAndPort": {
   "doc": "The authority is this host, alone or followed by a colon and a port, without userinfo.",
@@ -206488,7 +208336,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 79,
-  "rules": 56
+  "rules": 59
  },
  "FiveG.Sbi.isIpAddress": {
   "doc": "The host is an IP address and not an FQDN.",
@@ -206848,7 +208696,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 150,
-  "rules": 10
+  "rules": 11
  },
  "FiveG.Sbi.mentions.go": {
   "doc": "",
@@ -206857,7 +208705,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 152,
-  "rules": 10
+  "rules": 11
  },
  "FiveG.Sbi.methodsOfTarget": {
   "doc": "The methods that the resource of the request supports, as far as the sender of the response knows them: from what it found in the request, or as a fact.",
@@ -206911,7 +208759,7 @@
   "type": false,
   "file": "FiveG/Sbi/IndirectAnswers.lean",
   "line": 23,
-  "rules": 5
+  "rules": 7
  },
  "FiveG.Sbi.namesInvalid": {
   "doc": "The ProblemDetails names at least one parameter in `invalidParams`.",
@@ -207163,7 +209011,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 234,
-  "rules": 686
+  "rules": 688
  },
  "FiveG.Sbi.ofService": {
   "doc": "",
@@ -207190,7 +209038,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1855,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.oneFactor": {
   "doc": "One of these discovery headers is there.",
@@ -207316,7 +209164,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 131,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.parametersIn": {
   "doc": "The parameters of all the elements of a header.",
@@ -207325,7 +209173,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 116,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.parametersNamed": {
   "doc": "`; name=token` for one of these names.",
@@ -207469,7 +209317,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 108,
-  "rules": 90
+  "rules": 95
  },
  "FiveG.Sbi.placeOfMethod": {
   "doc": "",
@@ -207478,7 +209326,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 50,
-  "rules": 5
+  "rules": 7
  },
  "FiveG.Sbi.plmnFactors": {
   "doc": "",
@@ -207550,7 +209398,7 @@
   "type": false,
   "file": "FiveG/Sbi/IndirectAnswers.lean",
   "line": 14,
-  "rules": 2
+  "rules": 4
  },
  "FiveG.Sbi.producerServices": {
   "doc": "The NF service names of the producer of the request, as its sender knows them.",
@@ -207739,7 +209587,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 208,
-  "rules": 13
+  "rules": 15
  },
  "FiveG.Sbi.relayCodes": {
   "doc": "The codes of tables 5.2.7.4-1 and 5.2.7.4-2.",
@@ -207820,7 +209668,7 @@
   "type": false,
   "file": "FiveG/Sbi/IndirectAnswers.lean",
   "line": 20,
-  "rules": 23
+  "rules": 25
  },
  "FiveG.Sbi.replying": {
   "doc": "",
@@ -207937,7 +209785,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 78,
-  "rules": 62
+  "rules": 65
  },
  "FiveG.Sbi.routed": {
   "doc": "A request on this path, by indirect communication without delegated discovery unless the facts say otherwise.",
@@ -208018,7 +209866,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 146,
-  "rules": 61
+  "rules": 64
  },
  "FiveG.Sbi.saysOf": {
   "doc": "Whether these circumstances say that this one holds: `none` if they do not speak of it.",
@@ -208036,7 +209884,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 221,
-  "rules": 686
+  "rules": 688
  },
  "FiveG.Sbi.scopeList": {
   "doc": "",
@@ -208234,7 +210082,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 203,
-  "rules": 11
+  "rules": 13
  },
  "FiveG.Sbi.serverTypePart": {
   "doc": "The NF type that a Server value names when it follows the advised form of an NF: some text, a hyphen, then the NF instance ID of the sender. `none` when the value has another form, or the sender has no instance ID.",
@@ -208378,7 +210226,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 31,
-  "rules": 112
+  "rules": 117
  },
  "FiveG.Sbi.standardRequestHeaders": {
   "doc": "Table 5.2.2.2-1.",
@@ -208432,7 +210280,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 17,
-  "rules": 10
+  "rules": 12
  },
  "FiveG.Sbi.staysInPlace": {
   "doc": "Each of these headers that the message has is in one of the places given for it.",
@@ -208486,7 +210334,7 @@
   "type": false,
   "file": "FiveG/Sbi/Statuses.lean",
   "line": 58,
-  "rules": 5
+  "rules": 7
  },
  "FiveG.Sbi.targeted": {
   "doc": "A request with 3gpp-Sbi-Target-apiRoot, or without it if the text is empty, sent to this authority.",
@@ -208513,7 +210361,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 66,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.throttlingWindows": {
   "doc": "",
@@ -208639,7 +210487,7 @@
   "type": false,
   "file": "FiveG/Sbi/Node.lean",
   "line": 76,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.udmFactors": {
   "doc": "",
@@ -208684,7 +210532,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 122,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.unsignedAssertion": {
   "doc": "The same claims as `anAssertion`, with a JOSE header that names no signature algorithm.",
@@ -208756,7 +210604,7 @@
   "type": false,
   "file": "FiveG/Sbi/Events.lean",
   "line": 1848,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.uuid": {
   "doc": "",
@@ -208783,7 +210631,7 @@
   "type": false,
   "file": "FiveG/Sbi/Abnf.lean",
   "line": 139,
-  "rules": 1099
+  "rules": 1216
  },
  "FiveG.Sbi.vendorMembers": {
   "doc": "",
@@ -216931,7 +218779,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 20,
-  "rules": 415
+  "rules": 484
  },
  "FiveG.decimalNumber": {
   "doc": "The number written by these decimal digits, `none` if there is none or if one of them is not a digit.",
@@ -216940,7 +218788,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 34,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.hexDigit": {
   "doc": "The value of a hexadecimal digit, in either case.",
@@ -216949,7 +218797,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 23,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.hexNumber": {
   "doc": "The number written by these hexadecimal digits, `none` if one of them is not a digit.",
@@ -216958,7 +218806,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 30,
-  "rules": 1133
+  "rules": 1250
  },
  "FiveG.textOf": {
   "doc": "The text written by these bytes.",
@@ -216967,7 +218815,7 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 17,
-  "rules": 1139
+  "rules": 1256
  },
  "FiveG.utf8": {
   "doc": "The characters written by these bytes in UTF-8. Called with `0 0`; `left` is how many bytes the current character still needs, `value` what was read of it.",
@@ -216976,6 +218824,6 @@
   "type": false,
   "file": "FiveG/Json.lean",
   "line": 5,
-  "rules": 1139
+  "rules": 1256
  }
 }
