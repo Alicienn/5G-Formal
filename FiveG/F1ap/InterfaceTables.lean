@@ -73,7 +73,7 @@ def errorIndicationDuties : List ReceiverDuty := [
 def errorIndicationExample : MessageSent "ERROR INDICATION" where
   source := "gNB-CU"
   target := "gNB-DU"
-  ies := [num "Transaction ID" 7]
+  ies := [num "Transaction ID" 7, num "Cause" 7]
   criticality := [("Message Type", .ignore), ("Transaction ID", .reject), ("gNB-CU UE F1AP ID", .ignore)]
   facts := [
     { what := "the sender has detected an error" }]

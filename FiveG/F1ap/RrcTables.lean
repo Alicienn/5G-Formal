@@ -89,7 +89,7 @@ def dlRrcMessageTransferDuties : List ReceiverDuty := [
 def dlRrcMessageTransferExample : MessageSent "DL RRC MESSAGE TRANSFER" where
   source := "gNB-CU"
   target := "gNB-DU"
-  ies := [num "gNB-CU UE F1AP ID" 7, num "gNB-DU UE F1AP ID" 7, num "SRB ID" 7, group "RRC-Container" [group "DL-DCCH-Message" []], word "RRC Delivery Status Request" "true", group "Redirected RRC message" [group "UL-CCCH-Message" []], num "PLMN Assistance Info for Network Sharing" 7, num "SRB Mapping Info" 7, num "PLMN Index NR Assistance Info for Network Sharing" 1]
+  ies := [num "gNB-CU UE F1AP ID" 7, num "gNB-DU UE F1AP ID" 7, num "SRB ID" 7, group "RRC-Container" [group "DL-DCCH-Message" []], word "RRC Delivery Status Request" "true", group "Redirected RRC message" [group "UL-CCCH-Message" []], num "SRB Mapping Info" 7, num "PLMN Index NR Assistance Info for Network Sharing" 1]
   criticality := [("Message Type", .ignore), ("gNB-CU UE F1AP ID", .reject), ("gNB-DU UE F1AP ID", .reject)]
   facts := [
     { what := "what it has of a DL-DCCH-Message is encapsulated in a PDCP PDU", ie := ["RRC-Container"] },

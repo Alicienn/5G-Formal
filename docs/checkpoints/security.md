@@ -13,3 +13,5 @@ First reading of 5.9.3.2a to 6.1.3.2.0, the same day, by a new reader of Opus 5.
 First readings of the second part, and the repair of what readers left open in six specifications (1 January 2027): 91 clauses read, 77 accepted at once. The repair, by an author on Opus 5.6, settled 128 remarks over 69 clauses for **$15.61**, with 87 new rules; no remark was turned down, and two rules went because the text does not ask for them.
 
 The third part (6.10 to 6.17, 8, 9 and annex A), the same day, by another author on Opus 5.6, for **$7.13**: 409 rules, the derivation of each key compared octet by octet, 15 problems of the text. No capture shows these rules: they rest on their examples and on events that the nodes declare.
+
+The fourth part (7, 7A, 7B, 10 to 12, 14 to 18, annexes B, C and D), the night after, by another author on Opus 5.6, for **$10.17**: 556 rules, 29 problems of the text. The schemes that conceal the identity are computed, curves included, and proved against the test data of annex C.4.
