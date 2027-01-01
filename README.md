@@ -131,7 +131,7 @@ What this does not guarantee:
 
 ## Problems in the text
 
-`problems/problems.json` lists the places where a specification, or a conformance test, contradicts itself, can be read in two ways, says nothing or cites wrongly. The page shows it with filters.
+`problems/problems.json` lists the places where a specification, or a conformance test, contradicts itself, can be read in two ways, says nothing or cites wrongly. The page shows it with filters. Authors add to it, and so do the readers: what a reader says of the text goes in as `reported` when its answers are taken, whatever they say of the rules. Someone else then confirms or rejects each entry.
 
 ```
 python tools/problems.py list 38.322     a short list to read
