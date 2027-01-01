@@ -15382,6 +15382,28 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nrf.answersToADiscoverySubject": {
+   "title": "5G NRF: answers to a discovery",
+   "rules": [
+    "FiveG.Nrf.discoveryResultIsASearchResult",
+    "FiveG.Nrf.missingParameterIsNamed",
+    "FiveG.Nrf.silentRequesterMayBeRejected",
+    "FiveG.Nrf.falseRequesterIsAnInvalidClient",
+    "FiveG.Nrf.forbiddenDiscoveryGets403",
+    "FiveG.Nrf.unknownSearchGets404",
+    "FiveG.Nrf.unroutableDiscoveryMayGet404",
+    "FiveG.Nrf.discoveryErrorsGiveTheReason",
+    "FiveG.Nrf.redirectionNamesTheResource",
+    "FiveG.Nrf.discoveryResultMayBeRedirected",
+    "FiveG.Nrf.discoveryHeadersAreUsable",
+    "FiveG.Nrf.discoveryResultMayBeEncoded"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nrf.answersToRequestsThatSucceedSubject": {
    "title": "5G NRF: answers to requests that succeed",
    "rules": [
@@ -15494,6 +15516,70 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nrf.conditionsOfAQuerySubject": {
+   "title": "5G NRF: conditions of the query parameters",
+   "rules": [
+    "FiveG.Nrf.ausfAndUdmAreFoundByUser",
+    "FiveG.Nrf.discoveryFeaturesAreTold",
+    "FiveG.Nrf.otherFeaturesMayBeTold",
+    "FiveG.Nrf.holderOfTheProfileIsNamed",
+    "FiveG.Nrf.pfcpFeatureHasItsParameter",
+    "FiveG.Nrf.visitedSmfNeedsOtherCriteria",
+    "FiveG.Nrf.targetPlmnIsInTheDnn",
+    "FiveG.Nrf.requesterSlicesAreThoseOfTheTarget",
+    "FiveG.Nrf.requesterDomainStaysInThePlmn",
+    "FiveG.Nrf.homeKeyIsForTheOwnPlmn",
+    "FiveG.Nrf.centralNsacfIsForTheWholePlmn",
+    "FiveG.Nrf.pcscfByUserNeedsTheFeature"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.contentOfAQuerySubject": {
+   "title": "5G NRF: parameters of a query that depend on each other or on the networks",
+   "rules": [
+    "FiveG.Nrf.precedenceOrdersThePreferences",
+    "FiveG.Nrf.someParametersExcludeEachOther",
+    "FiveG.Nrf.featureIsRequiredOrPreferred",
+    "FiveG.Nrf.someParametersAreForIntermediaries",
+    "FiveG.Nrf.intermediaryMayAskForMore",
+    "FiveG.Nrf.otherPlmnIsNamed",
+    "FiveG.Nrf.ownNetworkMayBeNamed",
+    "FiveG.Nrf.targetPlmnMayBeLeftOutBetweenNrfs",
+    "FiveG.Nrf.wantedPlmnIsNamed",
+    "FiveG.Nrf.snpnRequesterIsNamed",
+    "FiveG.Nrf.snpnTargetIsNamed",
+    "FiveG.Nrf.homeNrfUriIsPassedOn"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.contentOfFoundProfilesSubject": {
+   "title": "5G NRF: content of the profiles found",
+   "rules": [
+    "FiveG.Nrf.returnedPlmnSlicesAreThoseAskedFor",
+    "FiveG.Nrf.typeInformationKeepsAllSlices",
+    "FiveG.Nrf.allDefaultSubscriptionsAreReturned",
+    "FiveG.Nrf.allVendorFeaturesAreReturned",
+    "FiveG.Nrf.backupAmfsReplaceAnAmf",
+    "FiveG.Nrf.mbSmfOfTheSessionIsReturned",
+    "FiveG.Nrf.vflClientsTogetherHaveTheFeatures",
+    "FiveG.Nrf.roamingProducersAreInOrder",
+    "FiveG.Nrf.ownSnpnServesAnExternalHolder",
+    "FiveG.Nrf.excludedInstancesAreLeftOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nrf.discoveryResultsAcrossNetworksSubject": {
    "title": "5G NRF: discovery results across networks",
    "rules": [
@@ -15504,6 +15590,25 @@
     "FiveG.Nrf.delegatedSelectionHasNoInstances",
     "FiveG.Nrf.selectionMayHaveMoreInformation",
     "FiveG.Nrf.moreInformationNeedsTheWish"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.extentOfAResultSubject": {
+   "title": "5G NRF: complex queries and size of a discovery result",
+   "rules": [
+    "FiveG.Nrf.complexQueryRelatesTheParameters",
+    "FiveG.Nrf.complexQueryMayBeSupported",
+    "FiveG.Nrf.unsupportedComplexQueryIsRejected",
+    "FiveG.Nrf.limitIsKept",
+    "FiveG.Nrf.payloadStaysWithinTheLimit",
+    "FiveG.Nrf.completeResultIsReturned",
+    "FiveG.Nrf.completeResultMayBeStoredOrShortened",
+    "FiveG.Nrf.partnerNrfMayGetTheDiscovery",
+    "FiveG.Nrf.targetPlmnIsResolved"
    ],
    "level": "no conflict",
    "captures": [],
@@ -15614,6 +15719,68 @@
     "FiveG.Nrf.canaryServiceIsRemoved",
     "FiveG.Nrf.authorizationAttributesAreNotShown",
     "FiveG.Nrf.notificationIsDirect"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.preferencesOfADiscoverySubject": {
+   "title": "5G NRF: preferences of a discovery",
+   "rules": [
+    "FiveG.Nrf.firstChoicesComeFirst",
+    "FiveG.Nrf.preferredProfilesAreReturned",
+    "FiveG.Nrf.vendorFeaturesArePreferred",
+    "FiveG.Nrf.bestLocalityIsPreferred",
+    "FiveG.Nrf.otherLocalitiesHaveLowerPriority",
+    "FiveG.Nrf.prioritiesMayFollowTheLocality",
+    "FiveG.Nrf.precedenceOfPreferencesIsUsed",
+    "FiveG.Nrf.precedenceGivesThePriority",
+    "FiveG.Nrf.otherProfilesMayBeReturned",
+    "FiveG.Nrf.otherClientTypesMayBeServed"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.profilesFoundSubject": {
+   "title": "5G NRF: profiles that a discovery finds",
+   "rules": [
+    "FiveG.Nrf.returnedProfilesMatchTheQuery",
+    "FiveG.Nrf.matchingProfilesAreFound",
+    "FiveG.Nrf.ignoredParametersExcludeNothing",
+    "FiveG.Nrf.unsupportedParameterIsNoError",
+    "FiveG.Nrf.onlyTheFirstPlmnCounts",
+    "FiveG.Nrf.everyListedInstanceIsReturned",
+    "FiveG.Nrf.onlyAdmittedRequestersFindAnNf",
+    "FiveG.Nrf.silentRequesterFindsOpenNfs",
+    "FiveG.Nrf.onlyNamedServicesAreReturned",
+    "FiveG.Nrf.everyNamedServiceIsReturned",
+    "FiveG.Nrf.returnedSlicesAreThoseAskedFor"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.queryOfADiscoverySubject": {
+   "title": "5G NRF: query of a discovery",
+   "rules": [
+    "FiveG.Nrf.discoveryNamesBothTypes",
+    "FiveG.Nrf.requesterTellsWhoItIs",
+    "FiveG.Nrf.discoveryParametersHaveTheirForm",
+    "FiveG.Nrf.namedServicesAreDistinct",
+    "FiveG.Nrf.localityRanksAreCounted",
+    "FiveG.Nrf.discoveryParametersAreTrue",
+    "FiveG.Nrf.discoveryParametersSuitTheTarget",
+    "FiveG.Nrf.discoveryParametersHaveTheirCompanions",
+    "FiveG.Nrf.targetParametersMayBeGiven",
+    "FiveG.Nrf.companionsHaveTheRightContent",
+    "FiveG.Nrf.unneededFeaturesAreZero"
    ],
    "level": "no conflict",
    "captures": [],
@@ -15763,6 +15930,22 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Nrf.setsAndAreasFoundSubject": {
+   "title": "5G NRF: service sets and areas in a discovery",
+   "rules": [
+    "FiveG.Nrf.serviceSetIsReturned",
+    "FiveG.Nrf.equivalentServiceSetsAreAdded",
+    "FiveG.Nrf.partOfTheTaisMayBeServed",
+    "FiveG.Nrf.asManyTaisAsPossibleAreServed",
+    "FiveG.Nrf.unservedTaisAreListed",
+    "FiveG.Nrf.silentUpfsMayBeReturned"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Nrf.sharedDataHeartBeatsSubject": {
    "title": "5G NRF: shared data, heart-beats",
    "rules": [
@@ -15865,6 +16048,26 @@
     "FiveG.Nrf.routedTokenRequestGoesStraight",
     "FiveG.Nrf.scopesHaveTheirForm",
     "FiveG.Nrf.sameScopeMayBeLeftOut"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Nrf.usesOfAQuerySubject": {
+   "title": "5G NRF: uses of the query parameters",
+   "rules": [
+    "FiveG.Nrf.sharingValuesAreConfigured",
+    "FiveG.Nrf.notesLetParametersBeUsed",
+    "FiveG.Nrf.localityMayComeFromTheUpf",
+    "FiveG.Nrf.sharedSmfMayBeFoundByPlace",
+    "FiveG.Nrf.packetInspectionShouldBePreferred",
+    "FiveG.Nrf.intermediateSmfIsInserted",
+    "FiveG.Nrf.discoveryRequestHasNoBody",
+    "FiveG.Nrf.discoveryRequestMayHaveHeaders",
+    "FiveG.Nrf.seppHasNoOtherServices",
+    "FiveG.Nrf.oauth2RequirementIsTrue"
    ],
    "level": "no conflict",
    "captures": [],
@@ -17981,6 +18184,23 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 62,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Sbi.confinedSubject": {
+   "title": "5G services: headers confined to some messages, the alternate CHF and the server that fails",
+   "rules": [
+    "FiveG.Sbi.conditionalHeadersFitTheMethod",
+    "FiveG.Sbi.hexadecimalLettersHaveNoCase",
+    "FiveG.Sbi.confinedHeadersStayInPlace",
+    "FiveG.Sbi.newApiRootComesFromTheSelectingScp",
+    "FiveG.Sbi.consumerHeadersStayInPlace",
+    "FiveG.Sbi.alternateChfIsTheOtherOne",
+    "FiveG.Sbi.failingServerNamesItself"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },

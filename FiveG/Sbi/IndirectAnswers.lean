@@ -227,13 +227,13 @@ abbrev responseInfoIsForwarded : Rule (About "response information that is forwa
   broken_ok := by decide +kernel
 def responseInfoIsForwarded.watch : Watch responseInfoIsForwarded where read := about "response information that is forwarded"
 
-/-- An SCP, or a SEPP for "encBlockIndex", that cannot serve a request for one of these reasons rejects it with the status code and the cause of the reason, and with invalidParams where the text asks for it (`relayFailures`). If there are several reasons, the response is that for one of them. -/
+/-- An SCP, or a SEPP for "encBlockIndex", that cannot serve a request for one of these reasons rejects it with the status code and the cause of the reason, and with invalidParams where the text asks for it (`relayFailures`). Its own name in Via is a reason only if loop detection through the Via header is enabled. If there are several reasons, the response is that for one of them. -/
 abbrev failureGetsItsRejection : Rule (About "rejection by an SCP or a SEPP") where
   sources := [⟨"29.500", "6.10.3.2"⟩, ⟨"29.500", "6.10.6"⟩, ⟨"29.500", "6.10.8.2"⟩, ⟨"29.500", "6.10.10.2"⟩, ⟨"29.500", "6.10.10.3"⟩, ⟨"29.500", "6.10.11.2.2"⟩, ⟨"29.500", "6.10.11.2.2A"⟩]
   strength := .must
   actors := ["SCP", "SEPP"]
-  applies x := failuresIn x.sent ≠ []
-  demands x := ∃ f ∈ failuresIn x.sent, rejectsFor x.sent f = true
+  applies x := ∃ f ∈ failuresIn x.sent, f.reason = .ownNameInVia → x.is .loopDetectionEnabled = true
+  demands x := ∃ f ∈ failuresIn x.sent, (f.reason = .ownNameInVia → x.is .loopDetectionEnabled = true) ∧ rejectsFor x.sent f = true
   respected := { sent := ownError 504 "TARGET_NF_NOT_REACHABLE" .noTargetReachable }
   broken := { sent := ownError 400 "MISSING_ACCESS_TOKEN_INFO" .tokenInfoMissing }
   respected_ok := by decide +kernel

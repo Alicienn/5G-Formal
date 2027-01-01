@@ -29,3 +29,5 @@ The repair of 5.1 and 5.2, and 5.7 to 5.19, done on 2026-12-30 for **$36.05**: 1
 The check of 38.321/12 to 16 (with those of 29.510, $2.60 in all, see `service-base.md`) rejected 38.321/13: table 6.1.3.1-3 does say which sizes it covers, so `regularBsrFormat` and `paddingBsrFormat`, which leave this to the course, can be made tighter in a later repair.
 
 **First reading of 5.3 to 5.19**, 2026-12-30: 73 clauses in one packet, one new agent of Opus 5.5, **$6.17**: the 73 planted errors found, **all 350 pairs of a rule and a clause accepted**, 68 clauses accepted whole. 7 demands are said to be missing in the 5 others: that a transport block is allocated at all (5.3.2.1); that an NDI received for the Temporary C-RNTI does not count (5.3.2.2, 5.4.2.1); and the sidelink part of the reset and of the unknown data (5.12, 5.13), which comes with the sidelink slice. The reader is of the same model as the author of these rules, so the two may share a misreading. The repaired rules of 5.1 and 5.2 are not read again yet.
+
+2027-01-01, a new reader of Opus 5.5 took the 12 clauses repaired last, **$2.11**: 5 without remark, one rule refused, 14 demands missing.

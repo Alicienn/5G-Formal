@@ -14156,9 +14156,10 @@
     "a SEPP Network Entity may set the NFServiceStatus of a \"nsepp-telescopic\" service instance"
    ]
   ],
-  "reading": "Only the profile of an SCP is held to have no services.",
+  "reading": "The profile of an SCP is held to have no services, and that of a SEPP no other service than nsepp-telescopic.",
   "rules": [
-   "FiveG.Nrf.scpHasNoServices"
+   "FiveG.Nrf.scpHasNoServices",
+   "FiveG.Nrf.seppHasNoOtherServices"
   ],
   "found_by": "author, 29.510 5 and D",
   "check": "confirmed",
@@ -14834,6 +14835,124 @@
    "FiveG.Nrf.entityTagIsSentBack"
   ],
   "found_by": "author, 29.510",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/32",
+  "kind": "wording",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The row of msisdn says when the IMS Public Identity may be included, where it means the MSISDN. The sentence was copied from the row above.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "this IE shall contain the MSISDN of the requester UE"
+   ]
+  ],
+  "reading": "msisdn may be included for an HSS or a DCSF.",
+  "rules": [
+   "FiveG.Nrf.discoveryParametersSuitTheTarget"
+  ],
+  "found_by": "author, 29.510 6.2.3.2.3.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/33",
+  "kind": "reference",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The text after the table sends the reader to tables 6.1.3.2.3.1-2 and 6.1.3.2.3.1-3, which belong to the management service. The request body and the responses of this method are in tables 6.2.3.2.3.1-2 and 6.2.3.2.3.1-3.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "request data structures specified in table 6.1.3.2.3.1-2"
+   ]
+  ],
+  "reading": "The tables of this clause are meant.",
+  "rules": [
+   "FiveG.Nrf.discoveryRequestHasNoBody",
+   "FiveG.Nrf.discoveryResultIsASearchResult"
+  ],
+  "found_by": "author, 29.510 6.2.3.2.3.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/34",
+  "kind": "wording",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "Three query parameters have a second name in the same clause: preferred-nf-instances is called preferred-nf-instance-ids in note 8, mbs-session-id-list is called mbs-session-id in the list of exceptions, and complex-query is called complexQuery in the text on complex queries. An NRF that names the parameter in invalidParams cannot know which spelling to use.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "may include a list of preferred-nf-instance-ids in the query"
+   ],
+   [
+    "29.510 6.2.3.2.3.1",
+    "invalidParams attribute indicating the complexQuery parameter"
+   ]
+  ],
+  "reading": "The name in the table is used in the query; in invalidParams both spellings of complex-query are accepted.",
+  "rules": [
+   "FiveG.Nrf.unsupportedComplexQueryIsRejected",
+   "FiveG.Nrf.firstChoicesComeFirst",
+   "FiveG.Nrf.mbSmfOfTheSessionIsReturned"
+  ],
+  "found_by": "author, 29.510 6.2.3.2.3.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/35",
+  "kind": "wording",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The parameter ims-domain-name has the type string but the cardinality 1..N, which is that of an array.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "IMS domain name may be included if the target NF type is \"DCSF\""
+   ]
+  ],
+  "reading": "One name, or none.",
+  "rules": [
+   "FiveG.Nrf.discoveryParametersHaveTheirForm"
+  ],
+  "found_by": "author, 29.510 6.2.3.2.3.1",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.510/36",
+  "kind": "contradiction",
+  "clauses": [
+   "29.510 6.2.3.2.3.1"
+  ],
+  "problem": "The list of the parameters that are not related by AND leaves out parameters whose own rows say that profiles that do not match may be returned: preferred-serving-scope, preferred-vendor-specific-features and preferred-vendor-specific-nf-features. By the list a profile would have to match them.",
+  "quotes": [
+   [
+    "29.510 6.2.3.2.3.1",
+    "with the exception of the"
+   ],
+   [
+    "29.510 6.2.3.2.3.1",
+    "NF profiles in the response may not support the preferred features"
+   ]
+  ],
+  "reading": "The row of each parameter prevails: they are preferences.",
+  "rules": [
+   "FiveG.Nrf.returnedProfilesMatchTheQuery",
+   "FiveG.Nrf.firstChoicesComeFirst",
+   "FiveG.Nrf.vendorFeaturesArePreferred"
+  ],
+  "found_by": "author, 29.510 6.2.3.2.3.1",
   "check": "reported",
   "why": ""
  },

@@ -224,41 +224,48 @@
  "5.1.2": {
   "text": "9422ac6bb87c7fd0",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.beamSelection": {
     "digest": "34190db4b93cce5f7cf7",
     "match": true,
     "observable": true,
-    "why": "The SSB or CSI-RS chosen must be among those the applicable branch allows (above threshold, signalled, associated)."
+    "why": "The beam allowed on each branch (candidate beams above threshold for BFR, PDCCH or LTM signalled SSB, dedicated beams above threshold, any SSB when none is above threshold) matches the clause."
    },
    "FiveG.Mac.groupSelection": {
     "digest": "0936b4baeeb439a3e109",
     "match": true,
     "observable": true,
-    "why": "The group follows the switch, Msg3-buffer, size/pathloss and CCCH rules of 5.1.2 and the 2-step rules of 5.1.2a."
+    "why": "Group choice follows the 2-step to 4-step switch rule, the Msg3-size and pathloss rule with the RO-type dependent target power or the CCCH rule when Msg3 buffer is empty, and the first Msg3 group otherwise."
+   },
+   "FiveG.Mac.occasionInPeriod": {
+    "digest": "516d6ca2940b462a8f52",
+    "match": true,
+    "observable": true,
+    "why": "For SI and SIB1 requests with an association period index and request period configured, the occasion must lie in the indicated association period and be the next available one."
    },
    "FiveG.Mac.occasionSelection": {
     "digest": "69b63aa072405b83d9d2",
     "match": true,
     "observable": true,
-    "why": "The PRACH occasion is taken for the selected SSB (or the QCL SSB of a CSI-RS without CFRA), RO type and Msg1 repetition number."
+    "why": "The expected occasion follows the selected SSB, the QCL SSB for a CSI-RS without contention-free resource, or the CSI-RS occasion list, with the RO type and Msg1 repetition number, as the text says."
    },
    "FiveG.Mac.preambleSelection": {
     "digest": "8ed8056929069136c131",
     "match": true,
     "observable": true,
-    "why": "The preamble is the dedicated one for CFRA branches, from the SI/SIB1 preambles of the SSB, or a contention-based one from the selected group and SSB."
+    "why": "The preamble must be the signalled or dedicated index on contention-free branches (QCL SSB fallback for BFR CSI-RS), from the SI/SIB1 pool, or a contention-based one from the pool of the selected SSB and group."
    },
    "FiveG.Mac.transmissionFollows": {
     "digest": "fac84dde777d7686ebdc",
     "match": true,
     "observable": true,
-    "why": "5.1.2 is followed by 5.1.3 and 5.1.2a by 5.1.3a, never the other."
+    "why": "After 4-step resource selection the text demands the 5.1.3 preamble transmission procedure, and the item objects to omitting 5.1.3 or performing 5.1.3a."
    }
   },
   "missing": [
-   "For SI or SIB1 request with ra-AssociationPeriodIndex and si-RequestPeriod (or the SIB1 equivalents) configured, the PRACH occasion must be the next available one in that association period of the request period; the occasion rule only compares beam, RO type and repetition number."
+   "The PRACH occasion must be the next available one allowed by ra-ssb-OccasionMaskIndex, ssb-SharedRO-MaskIndex, or the mask from the PDCCH or the LTM Cell Switch Command; item 3 checks only the beam, RO type and repetition number.",
+   "With RO_TYPE 2nd-RO, no sbfd-RACH-SingleConfig or sbfd-RACH-DualConfig, and the CCCH condition false, group A must be selected; item 7 leaves the group unchecked in that case."
   ],
   "out": null,
   "failed": 0
@@ -266,47 +273,55 @@
  "5.1.2a": {
   "text": "0a9705de8eb1893e",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.beamSelection": {
     "digest": "34190db4b93cce5f7cf7",
     "match": true,
     "observable": true,
-    "why": "Same beam rule as item 38, including the msgA-RSRP-ThresholdSSB and CFRA 2-step branches."
+    "why": "The SSB must be above msgA-RSRP-ThresholdSSB among the dedicated SSBs for contention-free, or above the threshold among all SSBs when one is available for contention-based."
+   },
+   "FiveG.Mac.cfraPuschOccasion": {
+    "digest": "a8ed7be1361bba272bf7",
+    "match": true,
+    "observable": true,
+    "why": "For a contention-free preamble the PUSCH occasion must be in the PRACH slot of the selected occasion and at the msgA-PUSCH-Resource-Index of the selected SSB."
    },
    "FiveG.Mac.groupSelection": {
     "digest": "0936b4baeeb439a3e109",
     "match": true,
     "observable": true,
-    "why": "Same group rule as item 37, including the 2-step rules of 5.1.2a."
+    "why": "The 2-step group is the earlier group if one was selected, else the size/pathloss or CCCH rule without contention-free 2-step resources, else the rach-ConfigDedicated MSGA size rule, as in the text."
    },
    "FiveG.Mac.msgAGrant": {
     "digest": "9214fa1b9de8c4f30645",
     "match": true,
     "observable": true,
-    "why": "For CFRA 2-step the grant is delivered, for contention-based only when the preamble and occasion map to a valid PUSCH occasion."
+    "why": "The grant is delivered for a contention-free preamble and, for a contention-based one, exactly when the preamble and occasion map to a valid PUSCH occasion."
    },
    "FiveG.Mac.occasionSelection": {
     "digest": "69b63aa072405b83d9d2",
     "match": true,
     "observable": true,
-    "why": "Same occasion rule as item 34, for 2-step with the first RO type."
+    "why": "The 2-step occasion must correspond to the selected SSB, which is what the expected occasion encodes."
    },
    "FiveG.Mac.preambleSelection": {
     "digest": "8ed8056929069136c131",
     "match": true,
     "observable": true,
-    "why": "Same preamble rule as item 36, including CFRA 2-step and contention-based 2-step preambles."
+    "why": "Contention-free 2-step selection uses the ra-PreambleIndex of the selected SSB, contention-based uses a preamble from the 2-step pool of the selected SSB and group."
    },
    "FiveG.Mac.transmissionFollows": {
     "digest": "fac84dde777d7686ebdc",
     "match": true,
     "observable": true,
-    "why": "Same as item 39: 5.1.2a must be followed by the MSGA transmission of 5.1.3a."
+    "why": "After 2-step resource selection the text demands the 5.1.3a MSGA transmission procedure and not 5.1.3."
    }
   },
   "missing": [
-   "For contention-free 2-step RA the PUSCH occasion must be the one in msgA-CFRA-PUSCH given by msgA-PUSCH-Resource-Index for the selected SSB; no item checks which PUSCH occasion is chosen."
+   "The PRACH occasion must be the next available one allowed by msgA-SSB-SharedRO-MaskIndex, ra-ssb-OccasionMaskIndex or ssb-SharedRO-MaskIndex.",
+   "For a contention-based preamble the PUSCH occasion must correspond to the selected preamble and PRACH occasion per TS 38.213 clause 8.1A; only its validity is checked.",
+   "For a contention-based preamble the MSGA UL grant must follow the PUSCH configuration of the selected preamble group."
   ],
   "out": null,
   "failed": 0
@@ -460,125 +475,133 @@
  "5.1.4": {
   "text": "cd00c9ce324b063a",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.backoffBeforeRetry": {
     "digest": "9643e31b0eb05bed3c0f",
     "match": true,
     "observable": true,
-    "why": "The backoff is drawn between 0 and PREAMBLE_BACKOFF, and selection waits for it unless the CFRA criteria are met."
+    "why": "The backoff time lies between 0 and PREAMBLE_BACKOFF and the next resource selection is not earlier than the backoff unless the contention-free criteria are met."
    },
    "FiveG.Mac.backoffFromResponse": {
     "digest": "e35a057a9bc79c6c6930",
     "match": true,
     "observable": true,
-    "why": "PREAMBLE_BACKOFF is 0 for no BI or for a RAR in a SIB1 request, else the BI value times SCALING_FACTOR_BI."
+    "why": "PREAMBLE_BACKOFF is 0 for SIB1 requests or without a BI subPDU, and otherwise the Table 7.2-1 value times SCALING_FACTOR_BI."
    },
    "FiveG.Mac.failureCounts": {
     "digest": "d0c969557af382c1f4fc",
     "match": true,
     "observable": true,
-    "why": "Same counter rule as item 47."
+    "why": "On window expiry without a matching RAR (and the other failure cases) PREAMBLE_TRANSMISSION_COUNTER is incremented by 1."
    },
    "FiveG.Mac.failureMarks": {
     "digest": "4166d6f7a1d3401a46b8",
     "match": true,
     "observable": true,
-    "why": "On window expiry the RAR reception is considered not successful, and on contention failure the Msg3 HARQ buffer is flushed."
+    "why": "On window expiry the RAR reception is considered not successful, and on failed contention resolution the Msg3 HARQ buffer is flushed."
    },
    "FiveG.Mac.firstRarContent": {
     "digest": "26c2c22c9719f671f4e1",
     "match": true,
     "observable": true,
-    "why": "On the first successful contention-based RAR the MAC requests a C-RNTI MAC CE unless for CCCH and any required BFR MAC CE, and stores the Msg3 PDU."
+    "why": "On the first contention-based RAR the C-RNTI MAC CE is indicated unless for CCCH, the BFR or Enhanced BFR MAC CE per spCell-BFR-CBRA and BFD-RS sets, and the MAC PDU is stored in the Msg3 buffer."
    },
    "FiveG.Mac.mayStopWindow": {
     "digest": "46fef219faf59c2073b9",
     "match": true,
     "observable": true,
-    "why": "The MAC may stop the window after a matching RAR or a successful fallbackRAR."
+    "why": "The text allows (may) stopping the response window after a RAR matching PREAMBLE_INDEX is received."
    },
    "FiveG.Mac.msg1StepUp": {
     "digest": "52f0568d78511348bf51",
     "match": true,
     "observable": true,
-    "why": "At preambleTransMax-Msg1-Repetition + 1 or twice that + 1, the set with the next higher repetition, same features and PRACH index is selected."
+    "why": "At preambleTransMax-Msg1-Repetition + 1 or twice that + 1, without contention-free or SI resources and with a higher repetition set available, the set with the next higher repetition number must be selected."
    },
    "FiveG.Mac.nextAttempt": {
     "digest": "706ff462ca9b23d8ab3a",
     "match": true,
     "observable": true,
-    "why": "Same next-step rule as item 55."
+    "why": "After a failure, no new attempt if the procedure ends, delay for an SCell without pusch-Config unless contention-free criteria are met, and otherwise 5.1.2 (or 5.1.2a for 2-step without switch)."
    },
    "FiveG.Mac.noHarqForRar": {
     "digest": "626efbdd60fca52d5954",
     "match": true,
     "observable": true,
-    "why": "HARQ operation is not applicable to RAR reception, so no HARQ feedback is sent for it."
+    "why": "HARQ operation does not apply to RAR reception, so no HARQ feedback may be sent for it."
    },
    "FiveG.Mac.parametersOfSelectedSet": {
     "digest": "f764d10aa91ea8a3cbe9",
     "match": true,
     "observable": true,
-    "why": "Same set-parameter rule as item 3; 5.1.4 re-initialises the parameters for the newly selected set."
+    "why": "Parameters applied after selecting a set of Random Access resources must take the values RRC configured for that set."
    },
    "FiveG.Mac.problemAtMaximum": {
     "digest": "edafe2afdce54fe8c822",
     "match": true,
     "observable": true,
-    "why": "Same problem rule as item 53."
+    "why": "At preambleTransMax + 1 a Random Access problem is indicated for SpCell transmissions and not for SCell window expiries."
    },
    "FiveG.Mac.rapidOnlyResponse": {
     "digest": "df5c965481d1a762ffed",
     "match": true,
     "observable": true,
-    "why": "A RAPID-only RAR completes the procedure, with an acknowledgement for SIB1 or SI request."
+    "why": "A RAPID-only matching subPDU completes the procedure and gives the SIB1 or SI acknowledgement to upper layers, or no acknowledgement otherwise."
    },
    "FiveG.Mac.rarActions": {
     "digest": "00081390da2f2c79b433",
     "match": true,
     "observable": true,
-    "why": "A RAR with UL grant leads to TAC processing, the target power and ramping indication, and the UL grant being ignored for an SCell without pusch-Config or indicated otherwise."
+    "why": "For a matching MAC RAR the TA is processed, the target power and ramping are indicated with the SBFD-dependent target, and the grant is ignored on an SCell carrier without pusch-Config or indicated to lower layers otherwise."
    },
    "FiveG.Mac.rarMatches": {
     "digest": "793fb48ad8176f763fb6",
     "match": true,
     "observable": true,
-    "why": "RAR reception is successful exactly when a subPDU carries the RAPID of the transmitted PREAMBLE_INDEX."
+    "why": "The RAR reception is successful exactly when a subPDU carries the RAPID of the transmitted PREAMBLE_INDEX."
    },
    "FiveG.Mac.rarOutcome": {
     "digest": "192225e7e9b9265d5351",
     "match": true,
     "observable": true,
-    "why": "A RAR with UL grant completes a contention-free procedure, and for a contention-based one sets TEMPORARY_C-RNTI without completing."
+    "why": "A matching MAC RAR completes a contention-free procedure, and for a contention-based one sets TEMPORARY_C-RNTI to the received value without completing."
    },
    "FiveG.Mac.recoveryResponse": {
     "digest": "a5760321395974fefa8a",
     "match": true,
     "observable": true,
-    "why": "A PDCCH to the C-RNTI on recoverySearchSpaceId after a CF BFR preamble completes the procedure."
+    "why": "A PDCCH to the C-RNTI on recoverySearchSpaceId of the cell of the contention-free BFR preamble completes the procedure."
    },
    "FiveG.Mac.responseWindow": {
     "digest": "428e3e4e42850c78a1fd",
     "match": true,
     "observable": true,
-    "why": "The response window is started with the configuration and start point of each case and the matching PDCCH is monitored."
+    "why": "The window configuration and start point per BFR, NTN, repetition and SIB1 case match the text, and the required PDCCH monitoring is checked when monitoring is reported on."
    },
    "FiveG.Mac.roTypeChange": {
     "digest": "7503b28da40a86826ef6",
     "match": true,
     "observable": true,
-    "why": "At preambleTransMaxRO-Type + 1 the RO type and set switch, with the PREVIOUS step and POWER_OFFSET_RO_TYPE for dual config, and RO_TYPE is not changed otherwise."
+    "why": "At preambleTransMaxRO-Type + 1 without contention-free or SI resources and with a matching set for the other RO type, RO_TYPE flips, the matching set is chosen, and with dual config the previous step and POWER_OFFSET_RO_TYPE are set; otherwise RO_TYPE is unchanged."
+   },
+   "FiveG.Mac.roTypeReinit": {
+    "digest": "d9a8e4561caa6f686442",
+    "match": true,
+    "observable": true,
+    "why": "When the RO type switches with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI are re-initialized as clause 5.1.1a specifies."
    },
    "FiveG.Mac.unsuccessfulAtMaximum": {
     "digest": "e7782fd1aa8c0893b34c",
     "match": true,
     "observable": true,
-    "why": "Same unsuccessful-completion rule as item 48."
+    "why": "At preambleTransMax + 1 the procedure is unsuccessfully completed for SI or SIB1 requests on the SpCell and for an SCell after window expiry, and for SI requests after contention failure."
    }
   },
   "missing": [
-   "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values, and the RO type rule takes whatever step is set."
+   "Item 20 leaves out RA initiated by a PDCCH order for an LTM candidate cell, for which the text still sets the response window start.",
+   "PDCCH monitoring for the RA-RNTI or on recoverySearchSpaceId while the window runs is checked only when an omission of monitoring is reported.",
+   "No item objects to processing the TA command, the UL grant or TEMPORARY_C-RNTI of a RAR whose subPDUs do not match the transmitted PREAMBLE_INDEX."
   ],
   "out": null,
   "failed": 0
@@ -668,102 +691,107 @@
  "5.1.5": {
   "text": "cd13ced8ae2fcea6",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.backoffBeforeRetry": {
     "digest": "9643e31b0eb05bed3c0f",
     "match": true,
     "observable": true,
-    "why": "Same backoff rule as item 86."
+    "why": "The random backoff lies between 0 and PREAMBLE_BACKOFF and selection waits for it unless contention-free criteria are met."
    },
    "FiveG.Mac.contentionTimerExpiry": {
-    "digest": "4c452409306c1d7b5004",
+    "digest": "4f4cb845691eb066f49e",
     "match": true,
     "observable": true,
-    "why": "On expiry (on NTN only without a Msg3 retransmission grant) TEMPORARY_C-RNTI is discarded and Contention Resolution is not successful."
+    "why": "On timer expiry the TEMPORARY_C-RNTI is discarded and contention resolution not successful, except on NTN when a TC-RNTI retransmission grant arrived after the timer start."
    },
    "FiveG.Mac.contentionTimerStart": {
     "digest": "2b35228b83bcc8882291",
     "match": true,
     "observable": true,
-    "why": "ra-ContentionResolutionTimer starts at the first symbol after Msg3 or all its repetitions (plus RTT on NTN), and the PDCCH is monitored."
+    "why": "The timer starts at the symbol given by repetition Type A and NTN, and the PDCCH is monitored."
    },
    "FiveG.Mac.failureCounts": {
     "digest": "d0c969557af382c1f4fc",
     "match": true,
     "observable": true,
-    "why": "Same counter rule as item 47."
+    "why": "Contention failure increments PREAMBLE_TRANSMISSION_COUNTER by 1."
    },
    "FiveG.Mac.failureMarks": {
     "digest": "4166d6f7a1d3401a46b8",
     "match": true,
     "observable": true,
-    "why": "Same failure marks as item 84."
+    "why": "Contention failure flushes the HARQ buffer of the Msg3 buffer PDU."
    },
    "FiveG.Mac.msg1StepUp": {
     "digest": "52f0568d78511348bf51",
     "match": true,
     "observable": true,
-    "why": "Same step-up rule as item 85."
+    "why": "The Msg1 repetition step-up after contention failure selects the set with the next higher repetition number."
    },
    "FiveG.Mac.nextAttempt": {
     "digest": "706ff462ca9b23d8ab3a",
     "match": true,
     "observable": true,
-    "why": "Same next-step rule as item 55."
+    "why": "After contention failure the next step is 5.1.2 for 4-step, 5.1.2a for 2-step without switch, and nothing if the procedure ended."
    },
    "FiveG.Mac.parametersOfSelectedSet": {
     "digest": "f764d10aa91ea8a3cbe9",
     "match": true,
     "observable": true,
-    "why": "Same set-parameter rule as item 3; 5.1.5 re-initialises the parameters for the newly selected set."
+    "why": "Parameters re-initialized for a newly selected set of resources must take that set's RRC values."
    },
    "FiveG.Mac.problemAtMaximum": {
     "digest": "edafe2afdce54fe8c822",
     "match": true,
     "observable": true,
-    "why": "Same problem rule as item 53."
+    "why": "After contention failure at preambleTransMax + 1 a Random Access problem is indicated."
    },
    "FiveG.Mac.resolvedByCRnti": {
     "digest": "a3285b7b3f5386b2ff9f",
     "match": true,
     "observable": true,
-    "why": "With a C-RNTI MAC CE in Msg3, a PDCCH to the C-RNTI resolves contention in the listed cases and does not otherwise."
+    "why": "With C-RNTI MAC CE in Msg3, a C-RNTI PDCCH resolves contention for BFR, PDCCH order, SDT BFR, or MAC/RRC-initiated with a new UL grant, and otherwise does not."
    },
    "FiveG.Mac.resolvedByIdentity": {
     "digest": "bba0f29d2ebd102e81c0",
     "match": true,
     "observable": true,
-    "why": "A MAC PDU for the TEMPORARY_C-RNTI stops the timer, and a matching identity succeeds (SI ack or C-RNTI set) while a mismatch fails and discards the PDU."
+    "why": "For a TC-RNTI MAC PDU the timer stops and TEMPORARY_C-RNTI is discarded; a matching identity gives success, demultiplexing, completion, SI acknowledgement or C-RNTI set, otherwise failure and the PDU is discarded."
    },
    "FiveG.Mac.roTypeChange": {
     "digest": "7503b28da40a86826ef6",
     "match": true,
     "observable": true,
-    "why": "Same RO type rule as item 88, for 4-step contention failure."
+    "why": "The RO type switch after contention failure follows the same conditions and actions as the text."
+   },
+   "FiveG.Mac.roTypeReinit": {
+    "digest": "d9a8e4561caa6f686442",
+    "match": true,
+    "observable": true,
+    "why": "Re-initialization of PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI on an RO type switch with dual config follows clause 5.1.1a."
    },
    "FiveG.Mac.switchToFourStep": {
     "digest": "ad06c95789dc655295fb",
     "match": true,
     "observable": true,
-    "why": "Same switch rule as item 69; after contention failure the PDU is not moved from the MSGA buffer."
+    "why": "At msgA-TransMax + 1 RA_TYPE becomes 4-stepRA with 5.1.1a initialization, MSGA HARQ flush, discarding contention-free 2-step resources and 5.1.2; otherwise RA_TYPE is not changed."
    },
    "FiveG.Mac.tooWidePdsch": {
     "digest": "cd613044fed98035f9f1",
     "match": true,
     "observable": true,
-    "why": "For an eRedCap UE whose PDSCH is too wide, the timer is stopped, TEMPORARY_C-RNTI discarded and Contention Resolution not successful."
+    "why": "For an eRedCap UE whose TC-RNTI PDSCH is too wide, the timer stops, TEMPORARY_C-RNTI is discarded and contention resolution is not successful."
    },
    "FiveG.Mac.unsuccessfulAtMaximum": {
     "digest": "e7782fd1aa8c0893b34c",
     "match": true,
     "observable": true,
-    "why": "Same unsuccessful-completion rule as item 48; after contention failure only for SI request."
+    "why": "After contention failure at preambleTransMax + 1 the procedure is unsuccessfully completed only for SI requests."
    }
   },
   "missing": [
-   "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values.",
-   "On ra-ContentionResolutionTimer expiry on a non-terrestrial network, the TEMPORARY_C-RNTI is discarded and Contention Resolution is not successful only if no PDCCH to the TC-RNTI granting a Msg3 retransmission came after the timer started; no item objects when this is done although such a PDCCH came."
+   "No item objects to stopping ra-ContentionResolutionTimer or discarding TEMPORARY_C-RNTI upon a C-RNTI PDCCH that does not resolve the contention (e.g. without a new UL grant for a MAC- or RRC-initiated procedure)."
   ],
   "out": null,
   "failed": 0
@@ -793,110 +821,120 @@
  "5.2": {
   "text": "b3df79914b681905",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.absoluteTaCommand": {
-    "digest": "d5b2e324a865a4562964",
+    "digest": "756acd977a45387dd206",
     "match": true,
     "observable": true,
-    "why": "An Absolute TAC is applied for the indicated PTAG with timer start, or for the PTAG with positioning SRS, CG-SDT or TAT timer as the case requires."
+    "why": "The Absolute TA Command in response to MSGA with C-RNTI MAC CE applies to the indicated PTAG with two TAGs, or to the PTAG with the PosSRS, cg-SDT or TAT timers otherwise."
    },
    "FiveG.Mac.cgSdtTimerExpiry": {
-    "digest": "5f361505248fa7b60838",
+    "digest": "356c8e8f1973fa05c0ac",
     "match": true,
     "observable": true,
-    "why": "On cg-SDT-TimeAlignmentTimer expiry grants are cleared, HARQ flushed and NTA kept, and without a C-RNTI PDCCH the procedure ends with an indication."
+    "why": "On cg-SDT TAT expiry the grants are cleared, HARQ buffers flushed and NTA maintained, and without a C-RNTI PDCCH since the initial CG-SDT transmission the procedure terminates and upper layers are told."
    },
    "FiveG.Mac.cltmSwitchTa": {
-    "digest": "6c2689d0045da55c42ca",
+    "digest": "16e09235698078d0880b",
     "match": true,
     "observable": true,
-    "why": "A conditional LTM switch applies the stored TA with the remaining timer time when the ltm timer runs, or the measured TA for a two-TAG cell."
+    "why": "The CLTM switch applies the stored TA and starts the PTAG TAT with the remaining ltm timer time when the relevant ltm timer runs, or the measured TA under the literal else-branch of the text."
    },
    "FiveG.Mac.ltmSwitchTa": {
-    "digest": "51586bd7ee2af851e167",
+    "digest": "56330d3ae8da5a221542",
     "match": true,
     "observable": true,
-    "why": "An LTM Cell Switch Command applies the signalled TA, or the measured TA when FFF, for the PTAG with timer start, and nothing when FFF without measurement."
+    "why": "An LTM Cell Switch Command with TA not FFF applies it and starts the PTAG TAT, with FFF it applies a measured TA if one exists, and otherwise applies nothing."
    },
    "FiveG.Mac.posSrsTimerExpiry": {
-    "digest": "0977dd69ba7b50a9e713",
+    "digest": "4cfdabea17da5d1ff021",
     "match": true,
     "observable": true,
-    "why": "On inactivePosSRS-TimeAlignmentTimer expiry RRC is notified to release the positioning SRS configuration."
+    "why": "Expiry of inactivePosSRS-TimeAlignmentTimer notifies RRC to release the Positioning SRS configurations."
    },
    "FiveG.Mac.ptagTimerExpiry": {
-    "digest": "a31528d1fb392f0fc1a4",
+    "digest": "fe674342edf2007c9f1a",
     "match": true,
     "observable": true,
-    "why": "On PTAG timer expiry the RACH-less CLTM case starts RA on the SpCell, and otherwise HARQ is flushed, PUCCH/SRS released, grants and SP-CSI cleared and timers expired."
+    "why": "On PTAG TAT expiry (no other PTAG running) either RA on the SpCell for RACH-based CLTM, or flush HARQ, release PUCCH/SRS, clear grants and SP-CSI, expire all TATs and maintain all NTAs."
    },
    "FiveG.Mac.rachLessHandover": {
-    "digest": "7a95adb730313da835a4",
+    "digest": "3cdbeaec8e8e0d5ac2a8",
     "match": true,
     "observable": true,
-    "why": "With rach-LessHO the NTA of the PTAG is set to targetNTA and its timeAlignmentTimer started."
+    "why": "With rach-LessHO the PTAG NTA is set to targetNTA and the PTAG TAT is started."
    },
    "FiveG.Mac.sCellTimerExpiry": {
-    "digest": "e771cbc8c062383689ac",
+    "digest": "7011ae3b3044b5db0743",
     "match": true,
     "observable": true,
-    "why": "An SCell TAG timer expiry flushes HARQ, releases PUCCH/SRS, clears grants, SP-CSI and the lone mode-B configured grant Type 1 for such SCells, and keeps NTA."
+    "why": "On expiry of the TAT of a TAG for SCells with only that TAG or whose other TAG timer stopped, HARQ is flushed, PUCCH and SRS released, grants and SP-CSI PUSCH cleared, mode-B Type 1 grant cleared, NTA maintained."
+   },
+   "FiveG.Mac.sdmNeedsAlignment": {
+    "digest": "642c40dd56cc3ee30bd0",
+    "match": true,
+    "observable": true,
+    "why": "A multi-panel SDM PUSCH needs every TCI state TAG to have a running TAT."
    },
    "FiveG.Mac.taAfterContention": {
-    "digest": "1ef7d8389b81b0e2fd4f",
+    "digest": "f151277c171fa58faa1b",
     "match": true,
     "observable": true,
-    "why": "After contention resolution the timer started for a contention-based TAC is stopped or replaced as the outcome and the CG-SDT/positioning SRS state require."
+    "why": "After a contention-based RAR started the TAT: failure stops it and restores NTA in CG-SDT or PosSRS, SI success stops it, CG-SDT success swaps to the cg-SDT timer, PosSRS success starts the PosSRS timer."
    },
    "FiveG.Mac.taCommandCe": {
-    "digest": "136c06f95e1d7a47389d",
+    "digest": "9959540280c08faf72e7",
     "match": true,
     "observable": true,
-    "why": "A TAC MAC CE with NTA maintained is applied with the positioning SRS timer and the CG-SDT or TAT timer started, and is not applied otherwise."
+    "why": "A TA Command MAC CE with maintained NTA is applied and starts the PosSRS timer if ongoing and the cg-SDT timer or the TAT; without maintained NTA it is not applied."
    },
    "FiveG.Mac.taInResponseOneTag": {
-    "digest": "ead9f029c48da286fddb",
+    "digest": "807b4185cbb270c9d57a",
     "match": true,
     "observable": true,
-    "why": "A TAC in a RAR or MSGB for a cell without two TAGs is applied with timer start for CFRA or a stopped timer, and ignored otherwise."
+    "why": "For one TAG the RAR TA is applied with the TAT started when contention-free or when the TAT is not running, and ignored when the TAT runs for a contention-based preamble."
    },
    "FiveG.Mac.taInResponseTwoTags": {
-    "digest": "2addae855c32dedb9fe8",
+    "digest": "351225b2702132381173",
     "match": true,
     "observable": true,
-    "why": "A TAC in a RAR or MSGB for a cell with two TAGs is applied for the indicated TAG with timer start for CFRA or a stopped timer, and ignored otherwise."
+    "why": "For two TAGs: contention-free applies TA and starts the TAT of the indicated TAG, contention-based with the TAT not running applies and starts, and with the TAT running ignores the command."
+   },
+   "FiveG.Mac.tatStopAfterFeedback": {
+    "digest": "5318be707883c50c7bb5",
+    "match": true,
+    "observable": true,
+    "why": "For SI requests the TAT stops only after the HARQ feedback for the PDU with the Contention Resolution Identity."
    },
    "FiveG.Mac.timingDifferenceStop": {
-    "digest": "f3f08000aecf4d08e2d5",
+    "digest": "c829ad0b8c76fa614f2f",
     "match": true,
     "observable": true,
-    "why": "Stopping uplink for the timing difference makes the TAT of the SCell (or of the STAG) be considered expired."
+    "why": "Stopping uplink for the maximum timing difference makes the TAT of the SCell, or of the STAG for a two-TAG SCell, count as expired."
    },
    "FiveG.Mac.twoTagTimerExpiry": {
-    "digest": "9ac0c1df8a7e225fa6b5",
+    "digest": "e87827a9fe4dc4b701da",
     "match": true,
     "observable": true,
-    "why": "When one TAG timer of a two-TAG cell expires while the other runs, grants and SP-CSI resources of that TAG are cleared and its NTA kept."
+    "why": "For a two-TAG cell whose other TAG timer still runs, the assignments, grants and SP-CSI resources whose TCI states belong to the expired TAG are cleared and NTA is maintained."
    },
    "FiveG.Mac.uplinkNeedsAlignment": {
-    "digest": "de82ade6f38708a59126",
+    "digest": "975d7c08d811e20a9ee8",
     "match": true,
     "observable": true,
-    "why": "Uplink other than preamble/MSGA needs a running TAT (cell, PTAG, TCI TAG) or ongoing CG-SDT/positioning SRS, preambles off the SpCell need PTAG alignment, and mode-B reports need cell alignment."
+    "why": "Uplink needs a running TAT for the cell and a PTAG (or CG-SDT or PosSRS ongoing), a running cg-SDT or PosSRS timer during CG-SDT, a running TAT for the TCI TAG, RACH on SCells only with a PTAG running, and a running TAT for the mode-B report indication."
    },
    "FiveG.Mac.upperLayerTimers": {
-    "digest": "9360d904b79529a7a2ed",
+    "digest": "ad361f22e8ead77d6c42",
     "match": true,
     "observable": true,
-    "why": "Upper layer indications start, stop or expire the positioning SRS, CG-SDT and PTAG timers as the clause lists."
+    "why": "Each upper-layer instruction starts, stops or expires the PosSRS, validity-area, cg-SDT or PTAG timer as the text lists."
    }
   },
   "missing": [
-   "On expiry of the PTAG timeAlignmentTimer the NTA of all TAGs must be maintained; the case checks only the NTA of the expired TAG.",
-   "When a conditional LTM cell switch is triggered for a CLTM candidate cell without two TAGs whose ltm-TimeAlignmentTimer is not running, and the TA has been measured, the measured TA must be applied for the PTAG and its timer started; the case reader produces no case for this.",
-   "For a contention-based TAC with SI request, the timeAlignmentTimer is stopped only after HARQ feedback is sent for the MAC PDU with the UE Contention Resolution Identity MAC CE; no item checks this ordering.",
-   "For the multi-panel SDM scheme, no PUSCH may be sent on a Serving Cell if any TCI state used is associated with a TAG whose timeAlignmentTimer is not running; no item checks it."
+   "For a Serving Cell with two TAGs, the UE Initiated Report Indication on PUCCH is forbidden when the cell belongs to a TAG whose timer is not running even if the other TAG's timer runs; item 59 requires only one running TAG.",
+   "The TA actions for a conditional LTM cell switch indicated by upper layers (clause 5.36.3) are not watched, only a triggered switch."
   ],
   "out": null,
   "failed": 0
@@ -904,25 +942,25 @@
  "5.2a": {
   "text": "ae48db7869a6e4df",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.noUplinkWithoutSync": {
-    "digest": "eb6668f9704b855a199b",
+    "digest": "27de451e474a6f9f23ff",
     "match": true,
     "observable": true,
-    "why": "After an indication of uplink synchronization loss no uplink transmission is performed on the Serving Cell."
+    "why": "After an uplink synchronization loss indication no uplink transmission is performed on the Serving Cell until synchronization is indicated."
    },
    "FiveG.Mac.uplinkSyncLost": {
-    "digest": "6fa0b1795e7d749b08e2",
+    "digest": "01e6186ea7791cc51773",
     "match": true,
     "observable": true,
-    "why": "On uplink synchronization loss not due to satellite switch all HARQ buffers are flushed."
+    "why": "A loss not caused by satellite switch with re-synchronization flushes all HARQ buffers."
    },
    "FiveG.Mac.uplinkSyncRegained": {
-    "digest": "fd294e484f4ee2957ce9",
+    "digest": "141dafe03bb1e5e2dbf6",
     "match": true,
     "observable": true,
-    "why": "On uplink synchronization, after a satellite-switch loss NTA of the PTAG is set to 0 and Differential Koffset 0 indicated, and uplink is allowed."
+    "why": "On synchronization after a satellite-switch loss the PTAG NTA is set to zero and a zero Differential Koffset is indicated, and uplink is allowed."
    }
   },
   "missing": [],
@@ -932,22 +970,24 @@
  "5.2b": {
   "text": "673421d218bd8acd",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.candidateTaCommand": {
-    "digest": "694cc80a997ce827531e",
+    "digest": "51dc37da89df16d15fd5",
     "match": true,
     "observable": true,
-    "why": "An LTM Candidate TA Command stores the TA for the cell (and TAG) and starts the ltm-TimeAlignmentTimer or Tag2 timer."
+    "why": "An LTM Candidate TA Command stores the TA (per TAG with two TAGs) and starts the matching ltm-TimeAlignmentTimer or Tag2 timer."
    },
    "FiveG.Mac.cltmRelease": {
-    "digest": "1c7a0610c3a1d208c66b",
+    "digest": "fc66e71fde5dffdf4dd8",
     "match": true,
     "observable": true,
-    "why": "On release of a CLTM candidate configuration its ltm timers are stopped and its stored TA released."
+    "why": "On CLTM release the running ltm timers of the cell are stopped and its stored TA released."
    }
   },
-  "missing": [],
+  "missing": [
+   "The stop of the ltm timers and release of the stored TA when all execution conditions of a CLTM candidate configuration are released are not covered; only release of the configuration is."
+  ],
   "out": null,
   "failed": 0
  },
@@ -1030,60 +1070,68 @@
  "5.3.2.1": {
   "text": "8210485ceb7873c9",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.tbAllocation": {
     "digest": "337471eb5aa9fa88141c",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "Each TB must go to the HARQ process in its HARQ information, or to the process of the bundle under way."
+   },
+   "FiveG.Mac.tbIsAllocated": {
+    "digest": "703feca62f875b56d934",
+    "match": true,
+    "observable": true,
+    "why": "A TB from a downlink assignment must be allocated to a HARQ process, except the MCCH and broadcast MTCH cases the note leaves to the UE."
    }
   },
-  "missing": [
-   "No item requires the TB to be allocated at all when a downlink assignment has been indicated; both versions only check where an allocation goes."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.3.2.2": {
   "text": "f05e188189a88be3",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.dlNdiComparison": {
     "digest": "cc3048781f8255814119",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "For C-RNTI and multicast G-RNTI assignments outside the forced-toggle cases, NDI is toggled exactly when it differs from the previous one."
    },
    "FiveG.Mac.tbAcknowledgement": {
     "digest": "36c6bd9771f4bed65d97",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "Acknowledgement is generated exactly when none of the no-feedback conditions holds, with the SPS activation exception for disabled feedback."
    },
    "FiveG.Mac.tbDecoding": {
     "digest": "a0576c6b369c5c5dbe04",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "A new transmission is decoded, and a retransmission of not yet decoded data is combined with the soft buffer exactly then."
    },
    "FiveG.Mac.tbDelivery": {
     "digest": "af0082a76b870629a7e0",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "Decoded data goes to upper layers for the broadcast process or to demultiplexing on first successful decoding, and the soft buffer is replaced when decoding failed."
    },
    "FiveG.Mac.tbNewOrRetx": {
     "digest": "971c16f9e6fffa3b0aa1",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "A transmission is new exactly on NDI toggle, first scheduled transmission for broadcast, MCCH, multicast MCCH in RRC_INACTIVE or broadcast G-RNTI, or very first transmission, and a retransmission otherwise."
+   },
+   "FiveG.Mac.temporaryNdiIgnored": {
+    "digest": "7d6b491304eec5432135",
+    "match": true,
+    "observable": true,
+    "why": "NDIs of TC-RNTI assignments are ignored when deciding whether a later C-RNTI NDI is toggled."
    }
   },
-  "missing": [
-   "No item states that NDIs received for the Temporary C-RNTI are ignored when judging whether the NDI for the C-RNTI has been toggled."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -1194,53 +1242,60 @@
  "5.4.2.1": {
   "text": "dea658e9e15222b7",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.bundleLimits": {
     "digest": "c8a94cfa4eec255c4cd5",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "REPETITION_NUMBER takes the lower-layer value, bundle transmissions use the bundle's process, and no more than REPETITION_NUMBER transmissions happen in a bundle."
    },
    "FiveG.Mac.harqNewTransmission": {
     "digest": "dfa673e5f0704f3551d8",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "A new transmission takes its MAC PDU from the MSGA, Msg3 or multiplexing source the text gives, delivers it and triggers a new transmission unless autonomousTx and not prioritized, and flushes the HARQ buffer if nothing was obtained."
    },
    "FiveG.Mac.harqRetransmission": {
     "digest": "e02733bcd868907cd310",
-    "match": true,
+    "match": false,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "It demands ignoring any bundle configured grant that overlaps a PDCCH grant without lch-basedPrioritization, whereas with sTx-2Panel the text ignores it only for an overlap with the same coresetPoolIndex."
    },
    "FiveG.Mac.pendingByTransmission": {
     "digest": "116c84177375a772dc7f",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "With cg-RetransmissionTimer a new transmission with LBT failure makes the process pending, and a transmission without LBT failure makes a pending process not pending (5.4.2.2)."
    },
    "FiveG.Mac.raGrantProcess": {
     "digest": "a75e0b6dfd684317bd90",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "Grants from a RAR or for the MSGA payload must use HARQ process identifier 0."
+   },
+   "FiveG.Mac.temporaryNdiIgnored": {
+    "digest": "7d6b491304eec5432135",
+    "match": true,
+    "observable": true,
+    "why": "NDIs of TC-RNTI uplink grants are ignored when deciding whether the C-RNTI NDI is toggled."
    },
    "FiveG.Mac.transmissionTimers": {
     "digest": "de5daf6290340004d8d5",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "configuredGrantTimer and cg-RetransmissionTimer start on the listed new and retransmission cases without LBT failure, and the cg-SDT and cg-RRC retransmission timers as the text lists."
    },
    "FiveG.Mac.ulNdiComparison": {
     "digest": "844027969fc049d5b899",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "For C-RNTI grants not following a CS-RNTI or configured grant, NDI is toggled exactly when it differs from the previous one."
    }
   },
   "missing": [
-   "No item states that NDIs received in uplink grants for the Temporary C-RNTI are ignored when judging whether the NDI has been toggled."
+   "For a retransmission, ignoring the grant in the listed cases (CS-RNTI with empty buffer, bundle without MAC PDU, overlap with a RAR or MSGA grant, overlap with a PDCCH grant with the sTx-2Panel coresetPoolIndex rule, non-prioritized grant with lch-basedPrioritization), and otherwise delivering the grant and redundancy version and instructing a retransmission.",
+   "The configured-grant timers must start at the beginning of the first symbol of the PUSCH transmission."
   ],
   "out": null,
   "failed": 0
@@ -2374,68 +2429,92 @@
  "5.12": {
   "text": "852ec99ac032b8b5",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.resetBfi": {
     "digest": "ced9493295fba0ea48e0",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "BFI_COUNTERs are reset except on SCG deactivation with bfd-and-RLM true."
    },
    "FiveG.Mac.resetBj": {
     "digest": "be960d866d9c5e846ede",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "Bj is set to zero on a general reset, and not on a reset due to SCG deactivation."
    },
    "FiveG.Mac.resetCommon": {
     "digest": "49be55720efcea769531",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "The general reset performs the NDI, RA, resource, buffer, cancellation, soft buffer, TC-RNTI, Koffset, counter, TTT and list actions, keeping the LTM Cell Switch contention-free resources."
+   },
+   "FiveG.Mac.resetSidelinkModeOne": {
+    "digest": "c244941dc941b3c0ca50",
+    "match": true,
+    "observable": true,
+    "why": "With sidelink mode 1, the reset sets the mode 1 NDIs to 0 and SBj to zero."
+   },
+   "FiveG.Mac.resetSidelinkTriggers": {
+    "digest": "b5ee7d6a312870a60c80",
+    "match": true,
+    "observable": true,
+    "why": "The general reset cancels sidelink consistent LBT failure, SL BSR, SL grant confirmation and SL-PRS request and clears configured sidelink grants."
    },
    "FiveG.Mac.resetTimers": {
     "digest": "935f32fcc39e54f92f52",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "Timers are stopped except the ones each branch keeps, and the TATs (and PosSRS and cg-SDT timers in the last branch) are expired with 5.2 actions, but not for SCG deactivation with bfd-and-RLM."
    },
    "FiveG.Mac.resetUponResumeOnly": {
     "digest": "209258b7298cbbfbda8c",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "A reset on RRCResume or RRCSetup stops only multicast DRX timers, flushes multicast soft buffers and treats the next transmission as very first, without the general flush."
+   },
+   "FiveG.Mac.sidelinkSpecificReset": {
+    "digest": "02ebc9f2a0422cd4a55e",
+    "match": true,
+    "observable": true,
+    "why": "The PC5 reset flushes and frees the sidelink processes, cancels the listed procedures (SR, SL BSR, SL-PRS only if tied to this connection alone), stops its timers and resets numConsecutiveDTX and SBj."
    }
   },
-  "missing": [
-   "No item requires SBj of each logical channel to be initialised to zero when Sidelink resource allocation mode 1 is configured, nor the NDIs of all HARQ process IDs for Sidelink mode 1 PDCCH monitoring to be set to 0.",
-   "No item requires the reset to cancel triggered Sidelink consistent LBT failure, Sidelink BSR, configured sidelink grant confirmation and SL-PRS resource request, nor to clear configured sidelink grants.",
-   "No item covers the Sidelink specific reset for a PC5-RRC connection (flush and free its Sidelink processes, cancel its SR, SL-BSR, SL-PRS request, SL-CSI, SL DRX command and IUC procedures, stop its timers, reset numConsecutiveDTX, initialise its SBj)."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.13": {
   "text": "3cc8c351a63e8355",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
+   "FiveG.Mac.sidelinkRestDiscard": {
+    "digest": "98f9cc7d7d2f68dcdc7d",
+    "match": true,
+    "observable": true,
+    "why": "For unicast on the SL-SCH a reserved LCID discards that subPDU and all remaining ones."
+   },
+   "FiveG.Mac.sidelinkSubPduDiscard": {
+    "digest": "41a3117a5c6e2acc4743",
+    "match": true,
+    "observable": true,
+    "why": "On the SL-SCH an unconfigured LCID, or a reserved LCID for broadcast or groupcast, discards that subPDU."
+   },
    "FiveG.Mac.unconfiguredLcidDiscard": {
     "digest": "01b044e53f4470164004",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "For C-RNTI, CS-RNTI, G-RNTI in RRC_INACTIVE or configured assignments, a subPDU with an unconfigured or suspended LCID is discarded."
    },
    "FiveG.Mac.unknownLcidDiscard": {
     "digest": "0ae99909acdcbf3eaf46",
     "match": true,
     "observable": true,
-    "why": "The item states the clause's demand with the same strength, actors, condition and values."
+    "why": "For the listed RNTIs a reserved or unsupported LCID discards that subPDU and all remaining ones."
    }
   },
-  "missing": [
-   "No item covers MAC PDUs received on SL-SCH: discarding the subPDU with a reserved LCID for broadcast or groupcast or an unconfigured LCID, and discarding it and all remaining subPDUs for a reserved LCID for unicast."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

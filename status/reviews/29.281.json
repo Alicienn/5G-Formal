@@ -108,77 +108,77 @@
  "4.2.3": {
   "text": "cd89b06d546a1ba3",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Gtpu.bufferIsLargeEnough": {
     "digest": "433ed58992eea287c3dd",
     "match": true,
     "observable": true,
-    "why": "Clause 4.2.5, limited to core endpoints by 4.2.3, requires the reassembly buffer to hold at least the inner MTU plus all tunnel headers, as the item demands."
+    "why": "Clause 4.2.5 (core only) says the reassembly buffer shall be at least the inner MTU plus the tunnel headers."
    },
    "FiveG.Gtpu.coLocatedMayActOnInner": {
     "digest": "d84a7803aa5216afbe4c",
     "match": true,
     "observable": true,
-    "why": "Co-located functions at core endpoints may change the hop count or TTL, and may discard packets under local policy or QoS."
+    "why": "Co-located functions may change the hopcount/TTL or discard inner packets, which is a may whose demand is ttlChanged or dropped."
    },
    "FiveG.Gtpu.fragmentsForFirstLink": {
     "digest": "00c05cd4a2ca1d8fd667",
     "match": true,
     "observable": true,
-    "why": "A core sender must fragment an outer packet larger than the first-link MTU, so there are at least two fragments and none is larger than that MTU."
+    "why": "Clause 4.2.4, scoped to core endpoints by 4.2.3, says a sender shall fragment an outer packet larger than the first-link MTU, with every fragment within that MTU."
    },
    "FiveG.Gtpu.fragmentsForSmallestLink": {
     "digest": "1cb2c54d695529c7465e",
     "match": true,
     "observable": true,
-    "why": "A core sender should fragment to the smallest MTU of any link on the path."
+    "why": "Clause 4.2.4 says the sender should preferably fragment to the smallest MTU of any link on the path."
    },
    "FiveG.Gtpu.innerFragmentationInterworks": {
     "digest": "6b9932ca18655df68e6c",
     "match": true,
     "observable": true,
-    "why": "Clause 4.2.4 (core only) requires inner fragmentation to interwork with RFC 791 for IPv4 and RFC 8200 for IPv6."
+    "why": "Clause 4.2.4 (core only) says inner fragmentation shall interwork with RFC 791 for IPv4 and RFC 8200 for IPv6."
    },
    "FiveG.Gtpu.mayLeaveOutRouting": {
-    "digest": "f0c4b9b63bf8ddef74a5",
+    "digest": "9c76c2b3c82d70374b20",
     "match": false,
     "observable": true,
-    "why": "The permission to skip inner routing functions covers only core network endpoints, but this item has no core condition and so also gives the permission to RAN nodes."
+    "why": "The permission to skip unstated routing functions covers core endpoints only, but the watch sets core = true for every 'could route an inner packet' note from any node, RAN nodes included."
    },
    "FiveG.Gtpu.mayLeaveTtl": {
     "digest": "f34a12173759f5c584dc",
     "match": true,
     "observable": true,
-    "why": "Core endpoints do not need to change the hop count or TTL, which is a permission to leave it unchanged when no co-located function acts."
+    "why": "Core tunnel endpoints 'do not need to change the hopcount/TTL', so they are allowed to leave it unchanged when no co-located function is involved."
    },
    "FiveG.Gtpu.ranTransportIsElsewhere": {
     "digest": "25488844b24458bf5592",
     "match": true,
     "observable": true,
-    "why": "The clause sends IP transport of the RNC on Iu/S12, the eNodeB on S1-U/X2, NG-RAN on N3/Xn and the ng-eNB on W1-U to TS 25.414, 36.300, 38.300 and 37.470, which is exactly what ranTransport maps."
+    "why": "The four references send RAN IP transport and fragmentation to 25.414 (Iu/S12), 36.300 (eNB S1-U/X2), 38.300 (NG-RAN N3/Xn) and 37.470 (ng-eNB W1-U), and ranTransport maps exactly these."
    },
    "FiveG.Gtpu.reassemblesFragments": {
     "digest": "dcf04850a3ee200dbf33",
     "match": true,
     "observable": true,
-    "why": "A core receiving endpoint shall reassemble fragments and pass on only the completely reassembled packet."
+    "why": "Clause 4.2.5, which 4.2.3 limits to core endpoints, makes the receiver reassemble fragments and pass on only the complete packet, and passed = complete says exactly that."
    },
    "FiveG.Gtpu.shouldSupportIpv6": {
     "digest": "c7b4132ad986f4ec4723",
     "match": true,
     "observable": true,
-    "why": "The outer layer should support IPv6 as in RFC 8200."
+    "why": "The outer GTPv1-U layer should support IPv6; this comes before the core-only sentence, so no node kind or interface restriction is right."
    },
    "FiveG.Gtpu.supportsIpv4AndUdp": {
     "digest": "e35d81c3ae073a924379",
     "match": true,
     "observable": true,
-    "why": "The outer layer shall support IPv4, and that sentence comes before the core-only restriction; UDP support comes from the other source."
+    "why": "The outer layer shall support IPv4; the UDP part comes from the second source, where UDP/IP is the path protocol."
    }
   },
   "missing": [
-   "Core network GTPv1-U endpoints need not perform IP routing functions on the inner IP packet beyond those stated (a permission); no accepted item gives it, since item 6 lacks the core-only scope."
+   "No accepted item states the permission that core GTPv1-U tunnel endpoints need not perform IP routing functions on the inner IP packet beyond those stated in the text (item 10 would, but its watch treats every node as core)."
   ],
   "out": null,
   "failed": 0
@@ -276,72 +276,76 @@
  "4.2.6.2": {
   "text": "fa696498aa79ea44",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Gtpu.groupInRange": {
     "digest": "d5ec01c4e817b2a45383",
     "match": true,
     "observable": true,
-    "why": "The outer destination address shall be in the RFC 4607 source-specific multicast range (232/8, FF3x::/32), which is what sourceSpecific checks."
+    "why": "The outer destination address shall be in the RFC 4607 source-specific multicast range (232/8, FF3x::/32), which sourceSpecific checks."
    },
    "FiveG.Gtpu.joinsAsBothRfcs": {
     "digest": "ba186f2f88c7eeb2c293",
     "match": true,
     "observable": true,
-    "why": "The RNC, eNodeB and gNB shall join the multicast group as RFC 4604 and RFC 4607 both specify."
+    "why": "An RNC, eNodeB or gNB that joins the multicast group shall do so as specified in both RFC 4604 and RFC 4607."
    },
    "FiveG.Gtpu.joinsGroup": {
     "digest": "6f3a1ab7d71e49c3bf0d",
     "match": true,
     "observable": true,
-    "why": "An RNC that decides to receive, an eNodeB with MBMS or a gNB with MBS shall join the multicast group."
+    "why": "An RNC that decides to receive, an MBMS-capable eNodeB or an MBS-capable gNB shall join the IP multicast group; wanted captures the multicast listener tunnel being set up."
    },
    "FiveG.Gtpu.multicastIsOneWay": {
     "digest": "3a785cb38c719fb268c6",
     "match": true,
     "observable": true,
-    "why": "With IP multicast transport, T-PDUs go one way, over multicast tunnels, from the source to the listeners."
+    "why": "With multicast transport, G-PDUs shall go over a GTP-U Multicast Tunnel, one way, from the endpoint acting as the multicast source."
    },
    "FiveG.Gtpu.noSignallingOnMulticast": {
     "digest": "8fe4ca9ebb8eafccfa68",
     "match": true,
     "observable": true,
-    "why": "Clause 7.1, reached through clause 4.2.6, forbids Echo Request, Echo Response, Error Indication, Supported Extension Headers Notification and End Marker for IP multicast distribution."
+    "why": "Clause 7.1, which 4.2.6.2 points to, forbids Echo Request/Response, Error Indication, Supported Extension Headers Notification and End Marker with IP multicast distribution."
    },
    "FiveG.Gtpu.oneCteidPerSession": {
     "digest": "d823b8f67551f155d966",
+    "match": false,
+    "observable": true,
+    "why": "The text bounds how many C-TEIDs each MBMS bearer service or MBS session gets (one); this item states the converse, that each C-TEID serves exactly one session, which is stronger than the text."
+   },
+   "FiveG.Gtpu.sessionHasOneCteid": {
+    "digest": "e23eeb45eb0e5fc32b0a",
     "match": true,
     "observable": true,
-    "why": "Allocating a C-TEID per MBMS bearer service or MBS session means that a C-TEID serves a single session."
+    "why": "'One C-TEID shall be allocated per MBMS bearer service or per MBS session' means each session has exactly one C-TEID."
    },
    "FiveG.Gtpu.teidChosenByTheRightEnd": {
     "digest": "10506d9e6f6382626b60",
     "match": true,
     "observable": true,
-    "why": "The C-TEID is allocated at the multicast source, while a unicast TEID is chosen by the receiving end (other sources)."
+    "why": "The C-TEID is allocated at the multicast source, not at the listeners; the unicast case, where the receiving end allocates its own TEID, comes from the other sources."
    },
    "FiveG.Gtpu.teidFindsTheContext": {
     "digest": "ef332e46efe40e819380",
     "match": true,
     "observable": true,
-    "why": "The C-TEID (and the TEID, in the other sources) in the header shall show which tunnel a T-PDU belongs to, so it is delivered to the tunnel it arrived on."
+    "why": "Because the C-TEID indicates the tunnel, a received T-PDU must be delivered on the tunnel its TEID identifies."
    },
    "FiveG.Gtpu.teidIsSignalled": {
     "digest": "30a2554336545c685fd2",
     "match": true,
     "observable": true,
-    "why": "The C-TEID shall be signalled to the destination over a control plane protocol, and the other sources say the same for unicast TEIDs."
+    "why": "The C-TEID shall be signalled by the source to the destination over a control plane protocol, and the unicast receiver's TEID is signalled likewise."
    },
    "FiveG.Gtpu.teidTellsTheTunnel": {
     "digest": "7e8f3b8c4bbe83a3d3bf",
     "match": true,
     "observable": true,
-    "why": "The TEID in the header shall identify the tunnel, so it equals the TEID of the tunnel's remote end."
+    "why": "The (C-)TEID in the GTP header shall indicate which tunnel the T-PDU belongs to, so the header TEID must be the tunnel's remote TEID."
    }
   },
-  "missing": [
-   "Only one C-TEID shall be allocated per MBMS bearer service or MBS session, so a session must not have several C-TEIDs; item 23 only checks the converse, one session per C-TEID."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },

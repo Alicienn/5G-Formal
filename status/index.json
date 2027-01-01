@@ -1,11 +1,11 @@
 {
  "rules": {
-  "written": 8823,
-  "proved": 8823,
-  "seen": 275,
+  "written": 8933,
+  "proved": 8933,
+  "seen": 278,
   "contradicted": 11,
-  "reader": 6746,
-  "confirmed": 221
+  "reader": 6992,
+  "confirmed": 239
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -5608,7 +5608,7 @@
       ]
      ],
      [
-      "When the SMF allocates the address from its own pool, the pool must be the one that corresponds to the selected PDU Session Anchor UPF; no item checks the pool against the anchor."
+      "No item objects when the UPF gives DNS server information outside the allocation of a UE IP address, which is the only time the text allows it."
      ]
     ],
     [
@@ -6839,9 +6839,9 @@
       ]
      ],
      [
-      "For a buffering action the FAR may also ask for a notification of the first buffered and/or first discarded packet, and for a drop action a notification of the discarded packet may be requested; no item allows this.",
-      "A list of transport level marking values per PDU Set Importance is given only in the downlink direction; no item objects to such a list in an uplink FAR.",
-      "Header Handling Reporting may include Reporting suggestion information and a One time Report indication; no item allows this."
+      "No item requires the UPF to construct and send end marker packets as in clause 5.8.1 when the FAR instructs it to.",
+      "No item requires the UPF to mark outgoing packets with the transport level marking as the FAR provides it: an explicit value, a value derived from the incoming packet, or a value by PDU Set Importance.",
+      "No item restricts the destination interface to access side, core side, SMF, N6-LAN or 5G VN internal, the Header Handling Action to Detect, Remove, Replace or Insert, or the Header Handling Condition to first match or every match."
      ]
     ],
     [
@@ -7298,9 +7298,10 @@
       ]
      ],
      [
-      "No item states that the SMF retrieves the PFDs from the NEF (PFDF) when none are cached before providing them for a new PCC rule.",
-      "No item objects to the SMF removing PFDs before the caching timer has expired, although the text ties removal to the timer's expiry with no active PCC rule.",
-      "No item objects to the SMF pushing a PFD update from the NEF (PFDF) to the UPF when no active PCC rule for the Application Identifier remains in the UPF."
+      "No item objects to the SMF removing the PFDs of an Application Identifier with no active PCC rule before the caching timer expires when an NEF update has been received (item 1 excludes that case, and the update case only applies while active PCC rules remain).",
+      "When a PCC rule is provided and no PFDs are cached for the Application Identifier, the SMF retrieves them from the NEF (PFDF) before providing them to the UPF.",
+      "The PFD management procedure is node level, independent of any PDU Session: the request is not bound to an N4 session.",
+      "The SMF provides PFDs to the UPF for a new PCC rule only when they are not already provided, so it does not provision them again when the UPF already holds them."
      ]
     ],
     [
@@ -7329,7 +7330,16 @@
       ]
      ],
      [
-      "No item objects to the SMF pausing charging when the operator-policy trigger for pause of charging is not met."
+      "When the SMF pauses charging, towards the UPFs where Usage Reporting is configured it shall modify the Usage Reporting Rules of the PDU Session so that usage collection for charging stops (item 17 rejected).",
+      "The SMF shall pause the charging when the trigger set by operator policy is met (item 17 rejected).",
+      "The H-SMF shall stop any charging and usage monitoring for the PDU Session when it receives 'Start Pause of Charging' in an Nsmf_PDUSession_Update request, and have the H-UPF stop usage collection (item 17 rejected).",
+      "The H-SMF shall resume charging for the PDU Session when it receives 'Stop Pause of Charging' in an Nsmf_PDUSession_Update request (item 17 rejected).",
+      "Whatever the operator policy, downlink packets received at the (V-)UPF shall trigger Data Notifications as described in clause 4.2.3.3, i.e. with its conditions (item 17 rejected).",
+      "The (V-)SMF shall consider a paused PDU Session charging as unpaused when it receives an Nsmf_PDUSession_UpdateSMContext request or a Namf_EventExposure_Notify about UE reachability (item 17 rejected).",
+      "In home routed roaming, when it pauses charging for a PDU Session that the H-SMF enabled, the V-SMF sends an Nsmf_PDUSession_Update request with 'Start Pause of Charging' to the H-SMF (item 15 rejected).",
+      "The H-SMF indicates that the feature is enabled with the 'PDU Session Charging Pause Enabled' indication in the Nsmf_PDUSession_Create Response during PDU Session Establishment.",
+      "No item objects to the H-SMF stopping charging and usage monitoring for a PDU Session without having received 'Start Pause of Charging'.",
+      "No item objects to the H-SMF resuming charging for a paused PDU Session without having received 'Stop Pause of Charging'."
      ]
     ]
    ]
@@ -59513,7 +59523,7 @@
       ]
      ],
      [
-      "Core network GTPv1-U endpoints need not perform IP routing functions on the inner IP packet beyond those stated (a permission); no accepted item gives it, since item 6 lacks the core-only scope."
+      "No accepted item states the permission that core GTPv1-U tunnel endpoints need not perform IP routing functions on the inner IP packet beyond those stated in the text (item 10 would, but its watch treats every node as core)."
      ]
     ],
     [
@@ -59626,9 +59636,7 @@
        "checked"
       ]
      ],
-     [
-      "Only one C-TEID shall be allocated per MBMS bearer service or MBS session, so a session must not have several C-TEIDs; item 23 only checks the converse, one session per C-TEID."
-     ]
+     []
     ],
     [
      "4.3.0",
@@ -61618,8 +61626,8 @@
    "status": "in progress",
    "clauses": 196,
    "todo": 2,
-   "written": 9,
-   "checked": 183,
+   "written": 14,
+   "checked": 178,
    "confirmed": 2,
    "out": 0,
    "words": 80321,
@@ -61757,6 +61765,10 @@
        "checked"
       ],
       [
+       "FiveG.Sbi.conditionalHeadersFitTheMethod",
+       "checked"
+      ],
+      [
        "FiveG.Sbi.mandatoryHeadersAreProcessed",
        "checked"
       ],
@@ -61818,6 +61830,10 @@
        "checked"
       ],
       [
+       "FiveG.Sbi.hexadecimalLettersHaveNoCase",
+       "checked"
+      ],
+      [
        "FiveG.Sbi.percentEncodingIsForOthers",
        "checked"
       ],
@@ -61836,6 +61852,10 @@
      [
       [
        "FiveG.Sbi.configuredNetworkIsSaid",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.confinedHeadersStayInPlace",
        "checked"
       ],
       [
@@ -61943,6 +61963,10 @@
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
+       "checked"
+      ],
+      [
+       "FiveG.Sbi.newApiRootComesFromTheSelectingScp",
        "checked"
       ]
      ],
@@ -62503,6 +62527,10 @@
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
        "confirmed"
+      ],
+      [
+       "FiveG.Sbi.consumerHeadersStayInPlace",
+       "checked"
       ],
       [
        "FiveG.Sbi.idempotencyKeyIsForNonIdempotent",
@@ -65673,7 +65701,7 @@
     ],
     [
      "6.10.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.consumerGivesTheFactors",
@@ -65812,6 +65840,10 @@
      "6.10.3.5",
      "written",
      [
+      [
+       "FiveG.Sbi.alternateChfIsTheOtherOne",
+       "checked"
+      ],
       [
        "FiveG.Sbi.alternateChfMayBeNamed",
        "checked"
@@ -65960,7 +65992,7 @@
     ],
     [
      "6.10.6",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.consumerGivesTheFactors",
@@ -66059,6 +66091,10 @@
      "6.10.8.2",
      "written",
      [
+      [
+       "FiveG.Sbi.failingServerNamesItself",
+       "checked"
+      ],
       [
        "FiveG.Sbi.failureGetsItsRejection",
        "checked"
@@ -66179,7 +66215,7 @@
     ],
     [
      "6.10.10.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.failureGetsItsRejection",
@@ -66333,7 +66369,7 @@
     ],
     [
      "6.10.11.2.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.failureGetsItsRejection",
@@ -66356,7 +66392,7 @@
     ],
     [
      "6.10.11.2.2A",
-     "checked",
+     "written",
      [
       [
        "FiveG.Sbi.failureGetsItsRejection",
@@ -67396,9 +67432,9 @@
    "status": "in progress",
    "clauses": 124,
    "todo": 5,
-   "written": 119,
-   "checked": 0,
-   "confirmed": 0,
+   "written": 8,
+   "checked": 102,
+   "confirmed": 9,
    "out": 0,
    "words": 29270,
    "tables": 120,
@@ -67406,7 +67442,7 @@
    "work": [
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOffersItsServices",
@@ -67421,7 +67457,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67432,7 +67468,7 @@
     ],
     [
      "5.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67443,7 +67479,7 @@
     ],
     [
      "5.2.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.amfRemovesTheResult",
@@ -67459,7 +67495,7 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.fnRgIsNotAuthenticated",
@@ -67482,7 +67518,7 @@
     ],
     [
      "5.2.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseIsGiven",
@@ -67494,7 +67530,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -67506,15 +67542,15 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.confirmationCarriesTheResponse",
@@ -67526,11 +67562,11 @@
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.methodIsTheOneOfTheUdm",
@@ -67550,7 +67586,7 @@
       ],
       [
        "FiveG.Ausf.resultMeansWhatItSays",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.subresourceIsCreated",
@@ -67561,7 +67597,7 @@
     ],
     [
      "5.2.2.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67572,7 +67608,7 @@
     ],
     [
      "5.2.2.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseIsGiven",
@@ -67584,7 +67620,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -67592,15 +67628,15 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.consumerFollowsTheLink",
@@ -67608,11 +67644,11 @@
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapPacketIsTheOneOfTheUe",
@@ -67644,7 +67680,7 @@
       ],
       [
        "FiveG.Ausf.resultMeansWhatItSays",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.sessionEndsWithAResult",
@@ -67660,14 +67696,14 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.2.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.otherEapMethodsMayBeUsed",
@@ -67678,7 +67714,7 @@
     ],
     [
      "5.2.2.2.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.otherEapMethodsMayBeUsed",
@@ -67689,7 +67725,7 @@
     ],
     [
      "5.2.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseMayBeGiven",
@@ -67697,23 +67733,23 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -67732,7 +67768,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfRemovesTheResultAtTheUdm",
@@ -67740,18 +67776,21 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
+      "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+     ]
     ],
     [
      "5.2.2.2.6",
@@ -67763,7 +67802,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfRemovesTheResultAtTheUdm",
@@ -67771,22 +67810,25 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
+      "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+     ]
     ],
     [
      "5.2.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseMayBeGiven",
@@ -67794,7 +67836,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67802,11 +67844,11 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.contextMayBeClearedAfterDeregistration",
@@ -67833,7 +67875,7 @@
     ],
     [
      "5.2.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseMayBeGiven",
@@ -67841,7 +67883,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67853,15 +67895,15 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.consumerFollowsTheLink",
@@ -67869,11 +67911,11 @@
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapPacketIsTheOneOfTheUe",
@@ -67905,7 +67947,7 @@
       ],
       [
        "FiveG.Ausf.resultMeansWhatItSays",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.sessionEndsWithAResult",
@@ -67921,7 +67963,7 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -67936,7 +67978,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfRemovesTheResultAtTheUdm",
@@ -67944,22 +67986,25 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item objects to the AMF requesting the removal of the authentication result outside the cases the clause lists.",
+      "No accepted item objects to the AUSF deleting the authentication result at the UDM without having received the DELETE request."
+     ]
     ],
     [
      "5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67974,7 +68019,7 @@
     ],
     [
      "5.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -67985,7 +68030,7 @@
     ],
     [
      "5.3.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseIsGiven",
@@ -67993,7 +68038,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -68005,7 +68050,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -68036,7 +68081,7 @@
     ],
     [
      "5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -68051,7 +68096,7 @@
     ],
     [
      "5.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -68062,7 +68107,7 @@
     ],
     [
      "5.4.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseIsGiven",
@@ -68070,7 +68115,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -68082,7 +68127,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -68109,11 +68154,11 @@
     ],
     [
      "6.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfApiVersionIsV1",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -68128,7 +68173,7 @@
     ],
     [
      "6.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -68139,7 +68184,7 @@
     ],
     [
      "6.1.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -68150,11 +68195,11 @@
     ],
     [
      "6.1.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfBodiesHaveTheirMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -68169,7 +68214,7 @@
     ],
     [
      "6.1.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -68180,15 +68225,15 @@
     ],
     [
      "6.1.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.onlyTheDefinedOperations",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -68199,7 +68244,7 @@
     ],
     [
      "6.1.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -68210,7 +68255,7 @@
     ],
     [
      "6.1.3.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseIsGiven",
@@ -68226,7 +68271,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68238,7 +68283,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68246,23 +68291,23 @@
       ],
       [
        "FiveG.Ausf.authDataFitsTheMethod",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.scpMayRedirectAusfRequests",
@@ -68277,7 +68322,7 @@
     ],
     [
      "6.1.3.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -68288,7 +68333,7 @@
     ],
     [
      "6.1.3.2.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -68303,7 +68348,7 @@
     ],
     [
      "6.1.3.2.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseMayBeGiven",
@@ -68315,7 +68360,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68327,7 +68372,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68335,11 +68380,11 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.scpMayRedirectAusfRequests",
@@ -68350,7 +68395,7 @@
     ],
     [
      "6.1.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.subresourceIsCreated",
@@ -68365,7 +68410,7 @@
     ],
     [
      "6.1.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.oneSubresourcePerUe",
@@ -68380,11 +68425,11 @@
     ],
     [
      "6.1.3.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68396,7 +68441,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68404,11 +68449,11 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.confirmationCarriesTheResponse",
@@ -68420,14 +68465,14 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.amfRemovesTheResult",
@@ -68435,7 +68480,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfRedirectionGivesAnotherUri",
@@ -68443,7 +68488,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68451,7 +68496,7 @@
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.scpMayRedirectAusfRequests",
@@ -68462,7 +68507,7 @@
     ],
     [
      "6.1.3.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.subresourceIsCreated",
@@ -68477,7 +68522,7 @@
     ],
     [
      "6.1.3.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.oneSubresourcePerUe",
@@ -68492,11 +68537,11 @@
     ],
     [
      "6.1.3.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68508,7 +68553,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68516,11 +68561,11 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapPacketIsTheOneOfTheUe",
@@ -68540,14 +68585,14 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.amfRemovesTheResult",
@@ -68555,7 +68600,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfRedirectionGivesAnotherUri",
@@ -68563,7 +68608,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68571,7 +68616,7 @@
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.scpMayRedirectAusfRequests",
@@ -68582,7 +68627,7 @@
     ],
     [
      "6.1.3.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -68593,7 +68638,7 @@
     ],
     [
      "6.1.3.5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseMayBeGiven",
@@ -68605,7 +68650,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68617,7 +68662,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68625,15 +68670,15 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.rgIndicationIsTrue",
@@ -68648,7 +68693,7 @@
     ],
     [
      "6.1.3.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -68659,7 +68704,7 @@
     ],
     [
      "6.1.3.6.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseIsGiven",
@@ -68675,7 +68720,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68687,7 +68732,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68695,15 +68740,15 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.createdContextIsLocated",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.scpMayRedirectAusfRequests",
@@ -68711,14 +68756,14 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.subresourceIsCreated",
@@ -68733,7 +68778,7 @@
     ],
     [
      "6.1.3.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.oneSubresourcePerUe",
@@ -68748,11 +68793,11 @@
     ],
     [
      "6.1.3.7.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -68764,7 +68809,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68772,11 +68817,11 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapPacketIsTheOneOfTheUe",
@@ -68796,14 +68841,14 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.7.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.amfRemovesTheResult",
@@ -68811,7 +68856,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfRedirectionGivesAnotherUri",
@@ -68819,7 +68864,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -68827,7 +68872,7 @@
       ],
       [
        "FiveG.Ausf.removalsHaveNoBody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.scpMayRedirectAusfRequests",
@@ -68838,7 +68883,7 @@
     ],
     [
      "6.1.6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -68846,63 +68891,63 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestIndicatorsAreTrue",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.3",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.authDataFitsTheMethod",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.authDataFitsTheMethod",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.5",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -68910,7 +68955,7 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.confirmationCarriesTheResponse",
@@ -68929,11 +68974,11 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapPacketIsTheOneOfTheUe",
@@ -68953,10 +68998,12 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No accepted item objects to the key or SUPI being given when the authentication failed, though the clause ties them to a successful authentication."
+     ]
     ],
     [
      "6.1.6.2.8",
@@ -68964,7 +69011,7 @@
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.provisioningServersMayBeGiven",
@@ -68972,14 +69019,16 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No accepted item objects to the key or SUPI being given when the authentication failed, though the clause ties them to a successful authentication."
+     ]
     ],
     [
      "6.1.6.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -68987,22 +69036,22 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestIndicatorsAreTrue",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.rgIndicationIsTrue",
@@ -69010,14 +69059,14 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69025,14 +69074,14 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69040,7 +69089,7 @@
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.proseRequestNamesTheUe",
@@ -69051,7 +69100,7 @@
     ],
     [
      "6.1.6.2.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69059,18 +69108,18 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69078,11 +69127,11 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapPacketIsTheOneOfTheUe",
@@ -69098,25 +69147,25 @@
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.15",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.2.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69124,37 +69173,37 @@
       ],
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.successGivesTheKeys",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.3.2",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.authenticationRequestHasItsTypes",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.eapMethodsNeedTheirAnnex",
@@ -69169,33 +69218,33 @@
     ],
     [
      "6.1.6.3.4",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.authenticationAnswerHasItsTypes",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.resultMeansWhatItSays",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.3.5.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.3.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.consumerFollowsTheLink",
@@ -69203,14 +69252,14 @@
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.6.3.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.consumerFollowsTheLink",
@@ -69218,14 +69267,14 @@
       ],
       [
        "FiveG.Ausf.contextLinksItsSubresource",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69236,7 +69285,7 @@
     ],
     [
      "6.1.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69247,7 +69296,7 @@
     ],
     [
      "6.1.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCauseMayBeGiven",
@@ -69270,7 +69319,7 @@
     ],
     [
      "6.1.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfAccessMayUseOauth",
@@ -69289,7 +69338,7 @@
     ],
     [
      "6.1.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69327,15 +69376,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
+     ]
     ],
     [
      "6.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfApiVersionIsV1",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69350,7 +69401,7 @@
     ],
     [
      "6.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69361,7 +69412,7 @@
     ],
     [
      "6.2.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69372,11 +69423,11 @@
     ],
     [
      "6.2.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfBodiesHaveTheirMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69391,7 +69442,7 @@
     ],
     [
      "6.2.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69402,11 +69453,11 @@
     ],
     [
      "6.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.onlyTheDefinedOperations",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -69417,7 +69468,7 @@
     ],
     [
      "6.2.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -69428,18 +69479,18 @@
     ],
     [
      "6.2.3.2.3",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.onlyTheDefinedOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.2.3.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -69454,7 +69505,7 @@
     ],
     [
      "6.2.3.2.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -69465,7 +69516,7 @@
     ],
     [
      "6.2.3.2.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfErrorMeansWhatItSays",
@@ -69473,7 +69524,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -69485,7 +69536,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -69508,7 +69559,7 @@
     ],
     [
      "6.2.6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69547,7 +69598,7 @@
     ],
     [
      "6.2.6.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -69562,7 +69613,7 @@
     ],
     [
      "6.2.6.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.absentTechnologiesAreAllPreferred",
@@ -69577,7 +69628,7 @@
     ],
     [
      "6.2.6.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.protectionRequestHasItsTypes",
@@ -69588,7 +69639,7 @@
     ],
     [
      "6.2.6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -69607,7 +69658,7 @@
     ],
     [
      "6.2.6.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.protectionRequestHasItsTypes",
@@ -69618,7 +69669,7 @@
     ],
     [
      "6.2.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69629,7 +69680,7 @@
     ],
     [
      "6.2.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69640,7 +69691,7 @@
     ],
     [
      "6.2.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonErrorsMayBeUsed",
@@ -69663,7 +69714,7 @@
     ],
     [
      "6.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfAccessMayUseOauth",
@@ -69682,7 +69733,7 @@
     ],
     [
      "6.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69728,15 +69779,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
+     ]
     ],
     [
      "6.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfApiVersionIsV1",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69751,7 +69804,7 @@
     ],
     [
      "6.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69762,7 +69815,7 @@
     ],
     [
      "6.3.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69773,11 +69826,11 @@
     ],
     [
      "6.3.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfBodiesHaveTheirMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69792,7 +69845,7 @@
     ],
     [
      "6.3.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -69803,11 +69856,11 @@
     ],
     [
      "6.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.onlyTheDefinedOperations",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -69818,7 +69871,7 @@
     ],
     [
      "6.3.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.requestsHaveTheirMethodAndUri",
@@ -69829,18 +69882,18 @@
     ],
     [
      "6.3.3.2.3",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Ausf.onlyTheDefinedOperations",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.3.3.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -69855,7 +69908,7 @@
     ],
     [
      "6.3.3.2.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfOperationsServeTheirPurpose",
@@ -69866,7 +69919,7 @@
     ],
     [
      "6.3.3.2.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfErrorMeansWhatItSays",
@@ -69874,7 +69927,7 @@
       ],
       [
        "FiveG.Ausf.ausfFailureHasAListedCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfReasonHasItsCode",
@@ -69886,7 +69939,7 @@
       ],
       [
        "FiveG.Ausf.ausfSuccessHasItsCode",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ausf.ausfTargetMayBeNamed",
@@ -69909,7 +69962,7 @@
     ],
     [
      "6.3.6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfFeaturesAreTold",
@@ -69936,7 +69989,7 @@
     ],
     [
      "6.3.6.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -69951,7 +70004,7 @@
     ],
     [
      "6.3.6.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.defaultNssaiIsOfTheDefaults",
@@ -69978,7 +70031,7 @@
     ],
     [
      "6.3.6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.expectedMacWhenAckAsked",
@@ -69997,7 +70050,7 @@
     ],
     [
      "6.3.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -70008,7 +70061,7 @@
     ],
     [
      "6.3.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -70019,7 +70072,7 @@
     ],
     [
      "6.3.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonErrorsMayBeUsed",
@@ -70042,7 +70095,7 @@
     ],
     [
      "6.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfAccessMayUseOauth",
@@ -70061,7 +70114,7 @@
     ],
     [
      "6.3.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ausf.ausfCommonClausesAreFollowed",
@@ -70107,7 +70160,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item requires an SCP that reselects a different AUSF producer instance to return the NF Instance ID of the new AUSF in the 3gpp-Sbi-Producer-Id header."
+     ]
     ]
    ]
   },
@@ -70247,6 +70302,10 @@
       ],
       [
        "FiveG.Nrf.scpStatusStaysInThePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.seppHasNoOtherServices",
        "checked"
       ],
       [
@@ -71776,6 +71835,10 @@
       ],
       [
        "FiveG.Nrf.scpStatusStaysInThePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.seppHasNoOtherServices",
        "checked"
       ],
       [
@@ -73669,6 +73732,410 @@
      "written",
      [
       [
+       "FiveG.Nrf.allDefaultSubscriptionsAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.allVendorFeaturesAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.asManyTaisAsPossibleAreServed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ausfAndUdmAreFoundByUser",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.backupAmfsReplaceAnAmf",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.bestLocalityIsPreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.centralNsacfIsForTheWholePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.companionsHaveTheRightContent",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.completeResultIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.completeResultMayBeStoredOrShortened",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.complexQueryMayBeSupported",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.complexQueryRelatesTheParameters",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryErrorsGiveTheReason",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryFeaturesAreTold",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryHeadersAreUsable",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryNamesBothTypes",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersAreTrue",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersHaveTheirCompanions",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersHaveTheirForm",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryParametersSuitTheTarget",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryRequestHasNoBody",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryRequestMayHaveHeaders",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryResultIsASearchResult",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryResultMayBeEncoded",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.discoveryResultMayBeRedirected",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.equivalentServiceSetsAreAdded",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.everyListedInstanceIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.everyNamedServiceIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.excludedInstancesAreLeftOut",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.falseRequesterIsAnInvalidClient",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.featureIsRequiredOrPreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.firstChoicesComeFirst",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.forbiddenDiscoveryGets403",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.holderOfTheProfileIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.homeKeyIsForTheOwnPlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.homeNrfUriIsPassedOn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ignoredParametersExcludeNothing",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.intermediaryMayAskForMore",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.intermediateSmfIsInserted",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.limitIsKept",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.localityMayComeFromTheUpf",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.localityRanksAreCounted",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.matchingProfilesAreFound",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.mbSmfOfTheSessionIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.missingParameterIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.namedServicesAreDistinct",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.notesLetParametersBeUsed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.onlyAdmittedRequestersFindAnNf",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.onlyNamedServicesAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.onlyTheFirstPlmnCounts",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherClientTypesMayBeServed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherFeaturesMayBeTold",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherLocalitiesHaveLowerPriority",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherPlmnIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.otherProfilesMayBeReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ownNetworkMayBeNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.ownSnpnServesAnExternalHolder",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.packetInspectionShouldBePreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.partOfTheTaisMayBeServed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.partnerNrfMayGetTheDiscovery",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.payloadStaysWithinTheLimit",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.pcscfByUserNeedsTheFeature",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.pfcpFeatureHasItsParameter",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.precedenceGivesThePriority",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.precedenceOfPreferencesIsUsed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.precedenceOrdersThePreferences",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.preferredProfilesAreReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.prioritiesMayFollowTheLocality",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.redirectionNamesTheResource",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.requesterDomainStaysInThePlmn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.requesterSlicesAreThoseOfTheTarget",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.requesterTellsWhoItIs",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.returnedPlmnSlicesAreThoseAskedFor",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.returnedProfilesMatchTheQuery",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.returnedSlicesAreThoseAskedFor",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.roamingProducersAreInOrder",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.serviceSetIsReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.sharedSmfMayBeFoundByPlace",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.sharingValuesAreConfigured",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentRequesterFindsOpenNfs",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentRequesterMayBeRejected",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.silentUpfsMayBeReturned",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.snpnRequesterIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.snpnTargetIsNamed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.someParametersAreForIntermediaries",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.someParametersExcludeEachOther",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetParametersMayBeGiven",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetPlmnIsInTheDnn",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetPlmnIsResolved",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.targetPlmnMayBeLeftOutBetweenNrfs",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.typeInformationKeepsAllSlices",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unknownSearchGets404",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unneededFeaturesAreZero",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unroutableDiscoveryMayGet404",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unservedTaisAreListed",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unsupportedComplexQueryIsRejected",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.unsupportedParameterIsNoError",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.vendorFeaturesArePreferred",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.vflClientsTogetherHaveTheFeatures",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.visitedSmfNeedsOtherCriteria",
+       "checked"
+      ],
+      [
+       "FiveG.Nrf.wantedPlmnIsNamed",
+       "checked"
+      ],
+      [
        "FiveG.Sbi.crossPlmnFactorsAreThere",
        "checked"
       ],
@@ -74404,6 +74871,10 @@
       [
        "FiveG.Nrf.bootstrapMayTellStatusAndFeatures",
        "checked"
+      ],
+      [
+       "FiveG.Nrf.oauth2RequirementIsTrue",
+       "checked"
       ]
      ],
      [
@@ -74557,8 +75028,8 @@
    "status": "in progress",
    "clauses": 24,
    "todo": 2,
-   "written": 22,
-   "checked": 0,
+   "written": 5,
+   "checked": 17,
    "confirmed": 0,
    "out": 0,
    "words": 5594,
@@ -74567,7 +75038,7 @@
    "work": [
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirOffersItsService",
@@ -74578,7 +75049,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.amfMayCheckAtRegistration",
@@ -74597,7 +75068,7 @@
     ],
     [
      "5.2.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.identityCheckUsesTheOperation",
@@ -74647,11 +75118,14 @@
        "checked"
       ]
      ],
-     []
+     [
+      "With the accepted items, no rule demands that a 200 body gives the equipment status of the PEI (status attribute with an EquipmentStatus value).",
+      "No item demands that the 404 ProblemDetails for an unknown PEI carries ERROR_EQUIPMENT_UNKNOWN in its details attribute, as step 2b states."
+     ]
     ],
     [
      "6.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirApiVersionIsV1",
@@ -74666,7 +75140,7 @@
     ],
     [
      "6.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonClausesAreFollowed",
@@ -74677,7 +75151,7 @@
     ],
     [
      "6.1.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonClausesAreFollowed",
@@ -74688,7 +75162,7 @@
     ],
     [
      "6.1.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirBodiesHaveTheirMediaType",
@@ -74707,7 +75181,7 @@
     ],
     [
      "6.1.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonClausesAreFollowed",
@@ -74718,7 +75192,7 @@
     ],
     [
      "6.1.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.checkIsAGetOfTheStatus",
@@ -74729,7 +75203,7 @@
     ],
     [
      "6.1.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.checkIsAGetOfTheStatus",
@@ -74787,7 +75261,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item demands that the 200 response carries an EirResponseData body with the status attribute.",
+      "No item objects to a supported-features query parameter sent by a consumer that supports no feature of clause 6.1.6, though the parameter is conditional on that support.",
+      "No item demands the mandatory Location header in a 307/308 inserted by an SCP (same URI when redirecting via another SCP).",
+      "No item checks that the Location URI of a 5G-EIR redirection points to an alternative service instance within the same 5G-EIR or 5G-EIR (service) set."
+     ]
     ],
     [
      "6.1.4.2.2",
@@ -74798,7 +75277,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item demands the mandatory status attribute (cardinality 1) of EirResponseData."
+     ]
     ],
     [
      "6.1.4.3.3",
@@ -74809,11 +75290,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No accepted item demands that the status value is one of WHITELISTED, BLACKLISTED or GREYLISTED."
+     ]
     ],
     [
      "6.1.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonClausesAreFollowed",
@@ -74824,7 +75307,7 @@
     ],
     [
      "6.1.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonClausesAreFollowed",
@@ -74835,7 +75318,7 @@
     ],
     [
      "6.1.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonErrorsMayBeUsed",
@@ -74854,7 +75337,7 @@
     ],
     [
      "6.1.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirCommonClausesAreFollowed",
@@ -74877,7 +75360,7 @@
     ],
     [
      "6.1.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirAccessMayUseOauth",
@@ -74904,7 +75387,7 @@
     ],
     [
      "6.1.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirRequiredSupport",
@@ -74938,11 +75421,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects when the 5G-EIR allows access to the resource (e.g. answers 200) although the received token is invalid, expired or lacks the n5g-eir-eic scope: validation must come before access."
+     ]
     ],
     [
      "6.1.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Eir.eirRedirectionMayBeUsed",
@@ -80141,7 +80626,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Signalling messages that need to be sent before security is established for a connection may be sent with no protection; no item states this permission.",
+      "Once security is established, all signalling messages for that connection are sent integrity protected; no item objects to a signalling message sent without integrity protection after that point.",
+      "Once security is established, all signalling messages other than the Direct Security Mode Command are sent confidentiality protected; no item objects to one sent unciphered after that point.",
+      "The Direct Security Mode Command is sent integrity protected; no item demands integrity protection for it (item 1 only forbids ciphering)."
+     ]
     ],
     [
      "5.3.3.1.5.2",
@@ -80160,7 +80650,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "UEs shall implement NIA0, 128-NIA1 and 128-NIA2 and may implement 128-NIA3 for integrity protection of the unicast link.",
+      "The algorithm identifiers of TS 33.501 clause 5.11.1.2 are reused for PC5-S, PC5-RRC and PC5-U, so the configured algorithm number must name the algorithm actually used.",
+      "COUNT[0] to COUNT[31] of the integrity input are filled with the counter value of the PDU; no item checks the COUNT input.",
+      "The receiving UE ensures that received integrity protected signalling and user plane data are not replayed; no item objects to accepting a replayed protected PDU."
+     ]
     ],
     [
      "5.3.3.1.5.3",
@@ -80179,7 +80674,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "UEs shall implement NEA0, 128-NEA1 and 128-NEA2 and may implement 128-NEA3 for ciphering of the unicast link.",
+      "The algorithm identifiers of TS 33.501 clause 5.11.1.1 are reused for PC5-S, PC5-RRC and PC5-U, so the configured algorithm number must name the algorithm actually used.",
+      "COUNT[0] to COUNT[31] of the ciphering input are filled with the counter value of the PDU; no item checks the COUNT input."
+     ]
     ],
     [
      "5.3.3.1.5.4",
@@ -80190,7 +80689,11 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The PDCP header carries the least significant bits of the counter as the SN; no item checks that the SN matches the COUNT used.",
+      "A MAC is carried when integrity protection is activated, and none when it is not; no item checks its presence or absence.",
+      "The payload and the MAC are ciphered when confidentiality protection is activated; no item checks that the ciphering covers these fields and not the header."
+     ]
     ]
    ]
   },
@@ -81575,8 +82078,8 @@
    "status": "in progress",
    "clauses": 33,
    "todo": 0,
-   "written": 7,
-   "checked": 26,
+   "written": 2,
+   "checked": 31,
    "confirmed": 0,
    "out": 0,
    "words": 3978,
@@ -81731,9 +82234,7 @@
       ]
      ],
      [
-      "Several SDAP entities may be defined for a UE.",
-      "Reflective QoS flow to DRB mapping is performed only if the DL SDAP header is configured: no item objects when a PDU from a DRB without DL header changes a stored rule.",
-      "The transmitting side constructs the data PDU that corresponds to the SDU: no item says this for a DL PDU with SDAP header (one header octet, then the SDU)."
+      "No accepted item enforces 'there is no SDAP header for MRB' for an MRB outside an MBS-session entity (for example a multicast MRB of a PDU-session entity): RRC may configure it with an SDAP header unchallenged."
      ]
     ],
     [
@@ -81917,8 +82418,7 @@
       ]
      ],
      [
-      "Reflective mapping is performed only for a PDU from a DRB configured with the SDAP header: no item objects when a PDU from a DRB without it changes a stored rule or triggers an end marker.",
-      "RQI handling is performed only for a PDU from a DRB configured with the SDAP header: no item objects when NAS is informed without such a PDU with RQI set to 1."
+      "No accepted item catches a receiving entity that gets a DL PDU with RQI set to 1 on a DRB with header and never informs NAS of the RQI and QFI (RQI handling per clause 5.4)."
      ]
     ],
     [
@@ -81965,7 +82465,7 @@
     ],
     [
      "5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.markerOnlyThen",
@@ -81992,13 +82492,11 @@
        "checked"
       ]
      ],
-     [
-      "The end-marker on the default DRB is due only if the SDAP entity was already established; no item objects to one sent when the rule comes with the entity's first configuration, since the marker items read nothing before the entity exists."
-     ]
+     []
     ],
     [
      "5.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.markerOnlyThen",
@@ -82063,7 +82561,7 @@
     ],
     [
      "5.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.markerOnlyThen",
@@ -82090,9 +82588,7 @@
        "checked"
       ]
      ],
-     [
-      "The same holds for sidelink unicast: no item objects to an end-marker on the default SL-DRB sent when the rule comes with the entity's first configuration."
-     ]
+     []
     ],
     [
      "5.5.2",
@@ -82126,7 +82622,7 @@
     ],
     [
      "6.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.deliversOnlyData",
@@ -82196,7 +82692,7 @@
     ],
     [
      "6.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sdap.deliversFromMrb",
@@ -82664,8 +83160,8 @@
    "status": "in progress",
    "clauses": 349,
    "todo": 344,
-   "written": 4,
-   "checked": 1,
+   "written": 2,
+   "checked": 3,
    "confirmed": 0,
    "out": 0,
    "words": 93983,
@@ -82678,14 +83174,27 @@
      [
       [
        "FiveG.E1ap.collectionStartsReporting",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "No item requires the gNB-CU-CP to send a request with registration stop in order to stop reporting, nor objects to sending it for any purpose other than starting or stopping reporting.",
+      "On registration start the gNB-CU-UP shall initiate the requested information reporting according to the parameters given in the request.",
+      "On registration stop the gNB-CU-UP shall stop all measurements and terminate the reporting (no further DATA COLLECTION UPDATE for that measurement).",
+      "If the gNB-CU-UP can provide all of the requested information it shall initiate the reporting as requested and respond with DATA COLLECTION RESPONSE.",
+      "If it can provide some but not all of the requested information it shall initiate reporting for the admitted information and include the Node Measurement Initiation Result List IE in DATA COLLECTION RESPONSE.",
+      "The gNB-CU-UP shall report only once unless a periodicity is requested in the Reporting Periodicity for Data Collection IE; no item objects to repeated reports without it.",
+      "When registration is start and one or more UE performance metrics are requested, the UE Performance Collection Configuration IE shall be included.",
+      "The gNB-CU-UP shall take the UE Performance Collection Configuration IE into account when configuring UE performance collection and reporting.",
+      "The gNB-CU-UP shall terminate UE performance collection when the time since successful bearer context establishment equals the Collection Time Duration for UE Performance, or when all established bearers are suspended or released.",
+      "The UE performance result may be reported periodically during the Collection Time Duration via DATA COLLECTION UPDATE messages.",
+      "After UE performance collection is terminated, its result shall be reported in the next available DATA COLLECTION UPDATE message.",
+      "DATA COLLECTION UPDATE shall include Average Packet Delay, Average Packet Drop DL and Average Packet Loss UL when the first, second or third bit of Report Characteristics is set and the object is admitted; no item objects to including them when the bit was not set or the object not admitted."
+     ]
     ],
     [
      "9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.E1ap.collectionCharacteristicsOnlyToStart",
@@ -82747,7 +83256,7 @@
     ],
     [
      "9.2.1.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.E1ap.collectionAveragingWindow",
@@ -82830,14 +83339,17 @@
      [
       [
        "FiveG.E1ap.collectionType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.E1ap.updateType",
-       "checked"
+       "confirmed"
       ]
      ],
-     []
+     [
+      "The Message Type must uniquely identify every other E1AP message too (for example DATA COLLECTION RESPONSE, DATA COLLECTION FAILURE and DATA COLLECTION UPDATE), but only two messages are covered.",
+      "The Message Type, with its Procedure Code (0..255) and Type of Message, is mandatory in every E1AP message; no item states this for messages in general."
+     ]
     ]
    ]
   },
@@ -85583,8 +86095,8 @@
    "status": "in progress",
    "clauses": 191,
    "todo": 101,
-   "written": 12,
-   "checked": 78,
+   "written": 7,
+   "checked": 83,
    "confirmed": 0,
    "out": 0,
    "words": 179373,
@@ -85771,7 +86283,8 @@
       ]
      ],
      [
-      "For SI or SIB1 request with ra-AssociationPeriodIndex and si-RequestPeriod (or the SIB1 equivalents) configured, the PRACH occasion must be the next available one in that association period of the request period; the occasion rule only compares beam, RO type and repetition number."
+      "The PRACH occasion must be the next available one allowed by ra-ssb-OccasionMaskIndex, ssb-SharedRO-MaskIndex, or the mask from the PDCCH or the LTM Cell Switch Command; item 3 checks only the beam, RO type and repetition number.",
+      "With RO_TYPE 2nd-RO, no sbfd-RACH-SingleConfig or sbfd-RACH-DualConfig, and the CCCH condition false, group A must be selected; item 7 leaves the group unchecked in that case."
      ]
     ],
     [
@@ -85808,7 +86321,9 @@
       ]
      ],
      [
-      "For contention-free 2-step RA the PUSCH occasion must be the one in msgA-CFRA-PUSCH given by msgA-PUSCH-Resource-Index for the selected SSB; no item checks which PUSCH occasion is chosen."
+      "The PRACH occasion must be the next available one allowed by msgA-SSB-SharedRO-MaskIndex, ra-ssb-OccasionMaskIndex or ssb-SharedRO-MaskIndex.",
+      "For a contention-based preamble the PUSCH occasion must correspond to the selected preamble and PRACH occasion per TS 38.213 clause 8.1A; only its validity is checked.",
+      "For a contention-based preamble the MSGA UL grant must follow the PUSCH configuration of the selected preamble group."
      ]
     ],
     [
@@ -85995,7 +86510,9 @@
       ]
      ],
      [
-      "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values, and the RO type rule takes whatever step is set."
+      "Item 20 leaves out RA initiated by a PDCCH order for an LTM candidate cell, for which the text still sets the response window start.",
+      "PDCCH monitoring for the RA-RNTI or on recoverySearchSpaceId while the window runs is checked only when an omission of monitoring is reported.",
+      "No item objects to processing the TA command, the UL grant or TEMPORARY_C-RNTI of a RAR whose subPDUs do not match the transmitted PREAMBLE_INDEX."
      ]
     ],
     [
@@ -86123,8 +86640,7 @@
       ]
      ],
      [
-      "After an RO type switch with sbfd-RACH-DualConfig, PREAMBLE_POWER_RAMPING_STEP and SCALING_FACTOR_BI must be re-initialized as in 5.1.1a for the new set; no item checks the new values.",
-      "On ra-ContentionResolutionTimer expiry on a non-terrestrial network, the TEMPORARY_C-RNTI is discarded and Contention Resolution is not successful only if no PDCCH to the TC-RNTI granting a Msg3 retransmission came after the timer started; no item objects when this is done although such a PDCCH came."
+      "No item objects to stopping ra-ContentionResolutionTimer or discarding TEMPORARY_C-RNTI upon a C-RNTI PDCCH that does not resolve the contention (e.g. without a new UL grant for a MAC- or RRC-initiated procedure)."
      ]
     ],
     [
@@ -86220,15 +86736,13 @@
       ]
      ],
      [
-      "On expiry of the PTAG timeAlignmentTimer the NTA of all TAGs must be maintained; the case checks only the NTA of the expired TAG.",
-      "When a conditional LTM cell switch is triggered for a CLTM candidate cell without two TAGs whose ltm-TimeAlignmentTimer is not running, and the TA has been measured, the measured TA must be applied for the PTAG and its timer started; the case reader produces no case for this.",
-      "For a contention-based TAC with SI request, the timeAlignmentTimer is stopped only after HARQ feedback is sent for the MAC PDU with the UE Contention Resolution Identity MAC CE; no item checks this ordering.",
-      "For the multi-panel SDM scheme, no PUSCH may be sent on a Serving Cell if any TCI state used is associated with a TAG whose timeAlignmentTimer is not running; no item checks it."
+      "For a Serving Cell with two TAGs, the UE Initiated Report Indication on PUCCH is forbidden when the cell belongs to a TAG whose timer is not running even if the other TAG's timer runs; item 59 requires only one running TAG.",
+      "The TA actions for a conditional LTM cell switch indicated by upper layers (clause 5.36.3) are not watched, only a triggered switch."
      ]
     ],
     [
      "5.2a",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.noUplinkWithoutSync",
@@ -86258,7 +86772,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The stop of the ltm timers and release of the stored TA when all execution conditions of a CLTM candidate configuration are released are not covered; only release of the configuration is."
+     ]
     ],
     [
      "5.3.1",
@@ -86313,7 +86829,7 @@
     ],
     [
      "5.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.tbAllocation",
@@ -86324,13 +86840,11 @@
        "checked"
       ]
      ],
-     [
-      "No item requires the TB to be allocated at all when a downlink assignment has been indicated; both versions only check where an allocation goes."
-     ]
+     []
     ],
     [
      "5.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.dlNdiComparison",
@@ -86357,9 +86871,7 @@
        "checked"
       ]
      ],
-     [
-      "No item states that NDIs received for the Temporary C-RNTI are ignored when judging whether the NDI for the C-RNTI has been toggled."
-     ]
+     []
     ],
     [
      "5.3.3",
@@ -86469,7 +86981,8 @@
       ]
      ],
      [
-      "No item states that NDIs received in uplink grants for the Temporary C-RNTI are ignored when judging whether the NDI has been toggled."
+      "For a retransmission, ignoring the grant in the listed cases (CS-RNTI with empty buffer, bundle without MAC PDU, overlap with a RAR or MSGA grant, overlap with a PDCCH grant with the sTx-2Panel coresetPoolIndex rule, non-prioritized grant with lch-basedPrioritization), and otherwise delivering the grant and redundancy version and instructing a retransmission.",
+      "The configured-grant timers must start at the beginning of the first symbol of the PUSCH transmission."
      ]
     ],
     [
@@ -87232,7 +87745,7 @@
     ],
     [
      "5.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.resetBfi",
@@ -87267,15 +87780,11 @@
        "checked"
       ]
      ],
-     [
-      "No item requires SBj of each logical channel to be initialised to zero when Sidelink resource allocation mode 1 is configured, nor the NDIs of all HARQ process IDs for Sidelink mode 1 PDCCH monitoring to be set to 0.",
-      "No item requires the reset to cancel triggered Sidelink consistent LBT failure, Sidelink BSR, configured sidelink grant confirmation and SL-PRS resource request, nor to clear configured sidelink grants.",
-      "No item covers the Sidelink specific reset for a PC5-RRC connection (flush and free its Sidelink processes, cancel its SR, SL-BSR, SL-PRS request, SL-CSI, SL DRX command and IUC procedures, stop its timers, reset numConsecutiveDTX, initialise its SBj)."
-     ]
+     []
     ],
     [
      "5.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Mac.sidelinkRestDiscard",
@@ -87294,9 +87803,7 @@
        "checked"
       ]
      ],
-     [
-      "No item covers MAC PDUs received on SL-SCH: discarding the subPDU with a reserved LCID for broadcast or groupcast or an unconfigured LCID, and discarding it and all remaining subPDUs for a reserved LCID for unicast."
-     ]
+     []
     ],
     [
      "5.14",
@@ -93539,8 +94046,8 @@
    "status": "in progress",
    "clauses": 1184,
    "todo": 1138,
-   "written": 15,
-   "checked": 31,
+   "written": 12,
+   "checked": 34,
    "confirmed": 0,
    "out": 0,
    "words": 635244,
@@ -93593,10 +94100,15 @@
       ]
      ],
      [
-      "Monitoring of the shared data channel control channels in RRC_INACTIVE is tied to T319a running, and no item objects to it outside that time.",
-      "A UE acting as L2 U2N Remote UE does not monitor the Paging channel for CN (and RAN) paging, and no item objects to such monitoring.",
-      "In RRC_INACTIVE the UE performs RNA updates periodically and when leaving the configured area, which no item states.",
-      "A UE has only one RRC state at a time, which no item states."
+      "The UE stores the UE Inactive AS context in RRC_INACTIVE and the AS context in RRC_CONNECTED.",
+      "In RRC_IDLE and RRC_INACTIVE the UE performs neighbouring cell measurements, cell (re)selection, measurements on L2 U2N Relay UEs and relay (re)selection.",
+      "The UE acquires system information in every state.",
+      "If configured for MBS broadcast reception the UE acquires MCCH change notification and broadcast control information and data; if configured for multicast in RRC_INACTIVE it acquires multicast MCCH change notification and multicast control information and data.",
+      "In RRC_INACTIVE the UE transmits SRS for positioning.",
+      "In RRC_CONNECTED the UE provides channel quality and feedback information, performs measurements and measurement reporting, immediate MDT with location reporting, and logging for network-side data collection if configured.",
+      "A UE acting as L2 U2N Remote UE does not monitor the paging channel for CN paging with 5G-S-TMSI (nor RAN paging with fullI-RNTI in RRC_INACTIVE).",
+      "In RRC_INACTIVE the UE monitors the control channels of the shared data channel only while T319a is running.",
+      "In RRC_INACTIVE while SDT is ongoing the UE does not monitor TMGI paging, nor CN/RAN paging unless T319a is not running with CG-SDT and cg-SDT-PeriodicityExt."
      ]
     ],
     [
@@ -93649,8 +94161,10 @@
       ]
      ],
      [
-      "Once AS security is activated, RRC messages on SRB1 to SRB6 are integrity protected and ciphered, which no accepted item states correctly.",
-      "SRB2 may be configured only after AS security activation, and no item objects to configuring SRB2 before it."
+      "SRB1 carries NAS messages only before SRB2 is established; afterwards NAS messages use SRB2.",
+      "SRB2, SRB4 and SRB6 have a lower priority than SRB1, and SRB5 a lower priority than SRB1 and SRB3.",
+      "SRB4 and SRB5 carry only RRC messages with application layer measurement report information, and SRB6 only those with logged measurement information for network-side data collection.",
+      "For L2 U2N relay operation not involved in MP, and for multi hop, SRB0, SRB1 and SRB2 of a Remote UE or Intermediate Relay UE use PC5 and Uu Relay RLC channels, not Uu CCCH/DCCH."
      ]
     ],
     [
@@ -93683,8 +94197,7 @@
       ]
      ],
      [
-      "The UE processes received messages in order of reception, completing one before starting the next.",
-      "Within a clause the UE executes the steps in the specified order."
+      "For the combined list the UE applies the same behaviour as defined for the original field."
      ]
     ],
     [
@@ -93701,7 +94214,7 @@
       ]
      ],
      [
-      "A UE in (NG)EN-DC executes a subclause of clause 5 only when it is referred to, applies to a message on SRB3, or applies to configured fields, IEs, variables or timers."
+      "When executing a subclause of clause 5, the UE follows 5.1.2 and all subclauses applicable to the messages (including processing times), fields, IEs, timers and variables of that subclause."
      ]
     ],
     [
@@ -93754,8 +94267,7 @@
       ]
      ],
      [
-      "Messages after the initial AS security activation (e.g. establishing SRB2, DRBs and multicast MRBs) are both integrity protected and ciphered, which no accepted item states.",
-      "Upon initiating resume for SDT, AS security is re-activated for SRB1, SRB2 (if configured for SDT) and SDT DRBs, and their PDCP entities re-established and resumed."
+      "The RRC connection resume procedure re-activates AS security and re-establishes the SRBs and the DRBs and/or multicast MRBs, if configured."
      ]
     ],
     [
@@ -93812,10 +94324,7 @@
       ]
      ],
      [
-      "The integrity and ciphering algorithms are changed only with reconfiguration with sync (no accepted item states this).",
-      "The AS keys change upon connection resume.",
-      "The network must not use the same COUNT value more than once with a given security key.",
-      "The algorithms are common to SRB1-SRB6 and DRBs with the same keyToUse."
+      "KRRCint, KRRCenc, KUPint and KUPenc, not only KgNB, change upon connection re-establishment and upon reconfiguration with sync with masterKeyUpdate."
      ]
     ],
     [
@@ -93839,7 +94348,7 @@
     ],
     [
      "5.3.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.pagingCauseOnlyIfSupported",
@@ -93874,9 +94383,7 @@
        "checked"
       ]
      ],
-     [
-      "The same processing applies to a PagingRecord received from the parent L2 U2N Relay UE in UuMessageTransferSidelink, which no item covers."
-     ]
+     []
     ],
     [
      "5.3.3.1",
@@ -94177,7 +94684,7 @@
     ],
     [
      "5.3.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.answersCounterCheck",
@@ -94188,9 +94695,7 @@
        "checked"
       ]
      ],
-     [
-      "An established DRB whose COUNT MSBs match drb-CountMSB-InfoList in both directions is not included, and no item objects to including it."
-     ]
+     []
     ],
     [
      "5.3.7.1",
@@ -94300,7 +94805,7 @@
       ]
      ],
      [
-      "When CHO or LTM recovery is performed, the else-branch actions (T301 start, default configuration, RRCReestablishmentRequest) are excluded, and no item objects to them."
+      "No item objects when the UE applies a stored condRRCReconfig or performs the LTM cell switch while the CHO or LTM recovery conditions do not hold."
      ]
     ],
     [
@@ -94348,7 +94853,7 @@
       ]
      ],
      [
-      "c-RNTI, physCellId and shortMAC-I are set from the source PCell or the PCell of the trigger, with the shortMAC-I computed as stated; no item checks these values."
+      "No item objects when reestablishmentCellId is set in VarRLF-Report for a re-establishment triggered otherwise than by radio link failure, reconfiguration with sync failure, or mobility from NR failure with voiceFallbackIndication."
      ]
     ],
     [
@@ -94452,7 +94957,7 @@
     ],
     [
      "5.3.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.releaseInactiveOnlyWhenResuming",
@@ -94467,9 +94972,7 @@
        "checked"
       ]
      ],
-     [
-      "RRCRelease to a UE in RRC_INACTIVE is sent only when the UE tries to resume, and no item objects to it otherwise."
-     ]
+     []
     ],
     [
      "5.3.8.3",
@@ -94657,7 +95160,8 @@
       ]
      ],
      [
-      "A UE capable of L2 U2N Remote UE entering RRC_INACTIVE must perform at least one of cell selection and relay selection, which the 'may' items do not oblige."
+      "With AS security but without suspendConfig, no item objects to the suspend-branch actions such as applying suspendConfig, suspending the bearers or entering RRC_INACTIVE.",
+      "No item objects to stopping T331 and performing 5.7.8.3 when RRCRelease has no measIdleConfig or T331 is not running."
      ]
     ],
     [
@@ -94826,7 +95330,7 @@
       ]
      ],
      [
-      "A UE capable of L2 U2N Remote UE entering RRC_IDLE must perform at least one of cell selection and relay selection, which the 'may' items do not oblige."
+      "When going to RRC_IDLE was not triggered by an RRCRelease with waitTime, no item objects to starting T302 or informing upper layers of access barring."
      ]
     ],
     [
@@ -95032,13 +95536,14 @@
       ]
      ],
      [
-      "The UE stops using extended DRX for CN paging when eDRX-AllowedIdle is absent, and the eDRX for RAN paging when eDRX-AllowedInactive (r17/r18) is absent.",
-      "The network does not signal the same feature priority for more than one feature, and signals a priority for every feature mapping to a FeatureCombinationPreambles.",
-      "The PCell always provides ue-TimersAndConstants.",
-      "In an NTN cell the network includes cellBarredNTN and sets cellBarred in MIB to barred.",
-      "The UE uses fullI-RNTI and RRCResumeRequest1 when useFullResumeID is present, otherwise shortI-RNTI and RRCResumeRequest.",
-      "The UE ignores uac-AccessCategory1-SelectionAssistanceInfo when uac-AC1-SelectAssistInfo-r16 is present.",
-      "A 2Rx XR UE treats the cell as not barred when cellBarred2RxXR is absent on a band with mandated 4Rx."
+      "cellBarred2RxXR and intraFreqReselection2RxXR may be configured only in a band where 4Rx antenna ports are mandated, and UEs not indicating supportOf2RxXR ignore cellBarred2RxXR.",
+      "A RedCap (eRedCap) UE ignores the cellBarred 1Rx or 2Rx field for the other Rx capability when its own field is notBarred, and non-(e)RedCap UEs ignore these fields.",
+      "If cellBarredNTN, cellBarredATG or the VSAT barring fields are absent, the UE considers the cell not allowed for NTN, ATG or VSAT connectivity.",
+      "If intraFreqReselectionRedCap or intraFreqReselection-eRedCap is absent, the (e)RedCap UE treats the cell as barred.",
+      "A UE configured for NR or EUTRA idle/inactive measurements performs them while camping in a cell with idleModeMeasurementsNR/EUTRA and reports their availability when establishing or resuming there; reselectionMeasurementsNR similarly requires reporting availability.",
+      "Changes of hyperSFN should not result in system information change notifications.",
+      "The conditional presence rules hold, e.g. intraFreqReselection2RxXR present iff cellBarred2RxXR is present, and t319a-r18 mandatory in a cell supporting MT-SDT without sdt-ConfigCommon-r17.",
+      "Default values apply when fields are absent, e.g. Qqualmin negative infinity, Qqualminoffset and Qrxlevminoffset 0 dB, t319a-r17 when t319a-r18 is absent, sdt-RSRP-Threshold when mt-SDT-RSRP-Threshold is absent."
      ]
     ],
     [
@@ -95050,7 +95555,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Among the SDAP-Config instances of one PDU session, defaultDRB is true in at most one.",
+      "A QFI is included at most once in mappedQoS-FlowsToAdd across all SDAP-Config instances of one PDU session.",
+      "On QoS flow remapping the QFI is included only in mappedQoS-FlowsToAdd of the new DRB and not in mappedQoS-FlowsToRelease of the old DRB.",
+      "sdap-HeaderUL and sdap-HeaderDL cannot be changed after the DRB is established."
+     ]
     ]
    ]
   },
@@ -95370,8 +95880,8 @@
    "status": "in progress",
    "clauses": 817,
    "todo": 0,
-   "written": 48,
-   "checked": 632,
+   "written": 4,
+   "checked": 676,
    "confirmed": 137,
    "out": 0,
    "words": 199815,
@@ -95404,7 +95914,7 @@
       ],
       [
        "FiveG.Ngap.omitsDelayBudgetWithoutBurst",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ngap.omitsWhatIsNotIndicated",
@@ -95412,8 +95922,7 @@
       ]
      ],
      [
-      "A node that supports the procedure but not a functionality marked 'shall, if supported' must still proceed with the execution of the elementary procedure; no item states this.",
-      "Optional IEs that the procedure text never asks for must be left out of every response message; the accepted items cover only the Shared NG-U Multicast TNL Information case."
+      "When the receiving node does not support a functionality that the text says it shall perform 'if supported', it must still proceed with the execution of the elementary procedure instead of failing it; no item states this."
      ]
     ],
     [
@@ -95579,7 +96088,7 @@
       ],
       [
        "FiveG.Ngap.omitsDelayBudgetWithoutBurst",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ngap.omitsUnneededProtection",
@@ -95687,7 +96196,7 @@
       ]
      ],
      [
-      "The AN Packet Delay Budget Uplink may be included only for a QoS flow whose TSC Assistance Information Uplink carries a Burst Arrival Time; no item objects when it is included otherwise."
+      "The node may interrupt the setup procedure for a handover only when the handover has become necessary; no item objects to an interruption without that condition."
      ]
     ],
     [
@@ -95915,7 +96424,7 @@
       ],
       [
        "FiveG.Ngap.omitsDelayBudgetWithoutBurst",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Ngap.overwritesFlowItem",
@@ -96015,7 +96524,7 @@
       ]
      ],
      [
-      "The AN Packet Delay Budget Uplink may be included only for a QoS flow with a Burst Arrival Time in the TSC Assistance Information Uplink; no item objects when it is included otherwise."
+      "The node may interrupt the modify procedure for a handover only when the handover has become necessary; no item objects to an interruption without that condition."
      ]
     ],
     [
@@ -96226,7 +96735,7 @@
     ],
     [
      "8.3.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -96376,7 +96885,7 @@
     ],
     [
      "8.3.1.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.contradictoryNssaiFails",
@@ -96521,7 +97030,7 @@
     ],
     [
      "8.3.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -96683,7 +97192,7 @@
     ],
     [
      "8.3.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -96854,7 +97363,7 @@
     ],
     [
      "8.3.10.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.sentInItsDirection",
@@ -96984,7 +97493,7 @@
     ],
     [
      "8.3.12.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -97134,7 +97643,7 @@
     ],
     [
      "8.3.14.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnReleaseSuspendOrPaging",
@@ -97168,7 +97677,7 @@
     ],
     [
      "8.4.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97251,7 +97760,7 @@
     ],
     [
      "8.4.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97298,13 +97807,11 @@
        "checked"
       ]
      ],
-     [
-      "The source NG-RAN node must ignore any HANDOVER COMMAND or HANDOVER PREPARATION FAILURE received after it initiated the Handover Cancel procedure; no item objects to acting on them."
-     ]
+     []
     ],
     [
      "8.4.1.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97326,7 +97833,7 @@
     ],
     [
      "8.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.acknowledgesAfterAllocation",
@@ -97516,7 +98023,7 @@
     ],
     [
      "8.4.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -97600,7 +98107,7 @@
     ],
     [
      "8.4.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -97743,7 +98250,7 @@
     ],
     [
      "8.4.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97815,7 +98322,7 @@
     ],
     [
      "8.4.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97871,7 +98378,7 @@
     ],
     [
      "8.4.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97898,7 +98405,7 @@
     ],
     [
      "8.4.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97939,7 +98446,7 @@
     ],
     [
      "8.4.8.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -97995,7 +98502,7 @@
     ],
     [
      "8.4.10.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.dropsPacketsBelowTheCount",
@@ -98014,7 +98521,7 @@
     ],
     [
      "8.4.10.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnMobility",
@@ -98170,7 +98677,7 @@
     ],
     [
      "8.6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.allocatesUniqueIdentifier",
@@ -98221,10 +98728,7 @@
        "checked"
       ]
      ],
-     [
-      "With End Indication 'no further data' the NG-RAN node must consider that no further NAS PDUs are to be transmitted for the UE; no item of this clause states it.",
-      "With Mobile IAB Authorized set to 'not authorized' the NG-RAN node must, if supported, ensure the mobile IAB node serves no UE; no item of this clause states it."
-     ]
+     []
     ],
     [
      "8.6.2.3",
@@ -99177,7 +99681,7 @@
     ],
     [
      "8.9.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnInterfaceMessage",
@@ -99216,10 +99720,7 @@
        "checked"
       ]
      ],
-     [
-      "The Broadcast Completed Area List IE must be filled according to the ongoing broadcast of the warning message, and no item checks its content, only its inclusion.",
-      "The NG-RAN node must schedule the broadcast according to the Repetition Period IE and the Number of Broadcasts Requested IE, and no item checks the period or the count of broadcasts."
-     ]
+     []
     ],
     [
      "8.9.1.4",
@@ -99433,7 +99934,7 @@
     ],
     [
      "8.11.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.actsOnContextRequest",
@@ -99476,7 +99977,7 @@
     ],
     [
      "8.11.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.ignoresContextIes",
@@ -103587,7 +104088,7 @@
     ],
     [
      "9.2.10.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.criticalityAsAssigned",
@@ -103618,9 +104119,7 @@
        "checked"
       ]
      ],
-     [
-      "The message is sent only to report that a Trace Start or a Deactivate Trace procedure has failed for the UE; no item objects to sending it otherwise."
-     ]
+     []
     ],
     [
      "9.2.10.3",
@@ -103655,7 +104154,7 @@
     ],
     [
      "9.2.10.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.amfIgnoresInterfaceIes",
@@ -103698,9 +104197,7 @@
        "checked"
       ]
      ],
-     [
-      "In NG-RAN Trace ID, the PLMN information of the Trace Reference must be encoded as in 9.3.3.5; no item states this for CELL TRAFFIC TRACE."
-     ]
+     []
     ],
     [
      "9.2.11.1",
@@ -104113,7 +104610,7 @@
     ],
     [
      "9.2.16.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.asksOfAnEstablishedBroadcast",
@@ -104140,9 +104637,7 @@
        "confirmed"
       ]
      ],
-     [
-      "The request concerns only a previously established broadcast MBS session; no item objects to sending it for a session not set up."
-     ]
+     []
     ],
     [
      "9.2.16.5",
@@ -104208,7 +104703,7 @@
     ],
     [
      "9.2.16.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.asksOfAnEstablishedBroadcast",
@@ -104231,9 +104726,7 @@
        "confirmed"
       ]
      ],
-     [
-      "The request concerns only a previously established broadcast MBS session; no item objects to sending it for a session not set up."
-     ]
+     []
     ],
     [
      "9.2.16.8",
@@ -104832,7 +105325,7 @@
     ],
     [
      "9.2.18.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.criticalityAsAssigned",
@@ -104859,9 +105352,7 @@
        "confirmed"
       ]
      ],
-     [
-      "The report carries only timing synchronisation status information that was previously requested; no item objects to an unrequested report."
-     ]
+     []
     ],
     [
      "9.2.19.1",
@@ -111981,7 +112472,7 @@
     ],
     [
      "9.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.hasMandatoryParts",
@@ -112000,9 +112491,7 @@
        "checked"
       ]
      ],
-     [
-      "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-     ]
+     []
     ],
     [
      "9.3.2.2",
@@ -112209,7 +112698,7 @@
     ],
     [
      "9.3.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.hasMandatoryParts",
@@ -112228,13 +112717,11 @@
        "checked"
       ]
      ],
-     [
-      "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-     ]
+     []
     ],
     [
      "9.3.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.elementCriticalityAsAssigned",
@@ -112257,9 +112744,7 @@
        "checked"
       ]
      ],
-     [
-      "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-     ]
+     []
     ],
     [
      "9.3.2.13",
@@ -114296,7 +114781,7 @@
     ],
     [
      "9.3.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.commonNetworkInstancePrevails",
@@ -114335,9 +114820,7 @@
        "checked"
       ]
      ],
-     [
-      "The current version supports up to 2 connectivity, so the UL NG-U UP TNL Modify List must not carry more than two items; the items allow four."
-     ]
+     []
     ],
     [
      "9.3.4.4",
@@ -114550,7 +115033,7 @@
     ],
     [
      "9.3.4.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.elementCriticalityAsAssigned",
@@ -114581,9 +115064,7 @@
        "checked"
       ]
      ],
-     [
-      "The current version supports one item only (maxnoofMultiConnectivityMinusOne), so the list must not carry more than one; the items allow up to three."
-     ]
+     []
     ],
     [
      "9.3.4.12",
@@ -115416,7 +115897,7 @@
     ],
     [
      "9.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.encodesInAlignedPer",
@@ -115455,7 +115936,7 @@
     ],
     [
      "9.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.basicFunctionsAreNotPrivate",
@@ -115470,7 +115951,7 @@
     ],
     [
      "9.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.encodesInAlignedPer",
@@ -115489,7 +115970,7 @@
     ],
     [
      "9.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.givesIesByTheirPresence",
@@ -115520,7 +116001,7 @@
     ],
     [
      "9.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.givesIesByTheirPresence",
@@ -115547,7 +116028,7 @@
     ],
     [
      "9.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.encodesInAlignedPer",
@@ -115566,7 +116047,7 @@
     ],
     [
      "9.4.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.givesTheCodeOfTheMessage",
@@ -115593,7 +116074,7 @@
     ],
     [
      "9.4.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.encodesInAlignedPer",
@@ -115612,7 +116093,7 @@
     ],
     [
      "9.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.encodesInAlignedPer",
@@ -115718,7 +116199,7 @@
     ],
     [
      "10.3.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Ngap.handlesUnknownProcedures",

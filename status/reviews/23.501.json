@@ -30,257 +30,263 @@
  "5.8.2.2.1": {
   "text": "c54fecd6b6c21147",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Pfcp.allocationByUpIsAskedWithItsPool": {
     "digest": "44fd1787e6ab18dbd957",
     "match": true,
     "observable": true,
-    "why": "Together with 29.244 5.21.1 and 5.21.3.1, asking the UP function to choose an address requires its UEIP support and a Network Instance naming the pool, matching the SMF providing the UPF with the information to derive the address."
+    "why": "When the UPF is to choose the address the SMF asks it over N4 and gives what it needs to derive it, such as the network instance, which the other sources make precise."
    },
    "FiveG.Pfcp.removalFreesTheAllocation": {
     "digest": "8ed424c43a8b7815a460",
     "match": true,
     "observable": true,
-    "why": "With 29.244 5.21.3.1, an allocation is released with its N4 session, its Traffic Endpoint or its last PDR, and kept while other PDRs still use it."
+    "why": "The UPF considers the addresses it allocated within an N4 session released when the session is released, and the PDR part, which comes from the other sources, frees an allocation only when no longer used."
    },
    "FiveG.UserPlane.addressIsReleasedWithTheSession": {
     "digest": "b1205e9fe6130a9f27b2",
     "match": true,
     "observable": true,
-    "why": "The SMF releases the IP address/prefix upon release of the PDU Session."
+    "why": "The SMF releases the address/prefix, for example upon release of the PDU Session."
    },
    "FiveG.UserPlane.addressMayComeFromSeveralPlaces": {
     "digest": "1770927d1086d7f4f896",
     "match": true,
     "observable": true,
-    "why": "Without static addresses the SMF may allocate from the anchor's pool, from the UPF or from the external DN, may use the IP index to choose, and may include a pool ID in the request to the DN server."
+    "why": "The SMF may use the IP Index to choose among several allocation ways, may use the anchor pool, the UPF or the DN when no static address is used, and may put a pool ID in the request to the DN server."
    },
    "FiveG.UserPlane.addressesFollowTheType": {
     "digest": "403f6041e6080370cfeb",
     "match": true,
     "observable": true,
-    "why": "The SMF shall base address management on the selected type, allocating IPv4 for IPv4 or IPv4v6, an IPv6 prefix for IPv6 or IPv4v6, and process the UE's address messages."
+    "why": "The SMF shall base address management on the selected type, allocating an IPv4 address and/or IPv6 prefix accordingly, and shall process the UE's address messages."
    },
    "FiveG.UserPlane.addressesStayInTheType": {
     "digest": "fbe035da8da1011d3910",
     "match": true,
     "observable": true,
-    "why": "Basing address management on the selected type excludes allocating an IPv6 prefix to an IPv4 session or an IPv4 address to an IPv6 session."
+    "why": "Address management shall follow the selected type, so no IPv6 prefix for an IPv4 session and no IPv4 address for an IPv6 session."
    },
    "FiveG.UserPlane.allocationFromElsewhereNeedsNoStatic": {
     "digest": "4d8274dad5e782bbc0b5",
     "match": true,
     "observable": true,
-    "why": "The pool and UPF allocation mechanisms are listed for when static addresses are not used, which excludes them when a static address applies."
+    "why": "The anchor pool and the UPF are mechanisms for when static addresses are not used, so they are excluded when a static address is."
    },
    "FiveG.UserPlane.applicationIsPlacedInOrder": {
     "digest": "a200d94d887d92e1eda6",
     "match": true,
     "observable": true,
-    "why": "The clause requires the association of 23.503 6.1.2.2.1, whose order is offload by local configuration, non match-all URSP rule, UE Local Configuration unless rejected, then the match-all rule, as the item computes."
+    "why": "Follows the order of TS 23.503 clause 6.1.2.2.1 that the clause imposes: offload by local configuration, then a specific URSP rule, then local configuration unless rejected, then the match-all rule."
    },
    "FiveG.UserPlane.autoconfigurationIsSupported": {
     "digest": "bb85781c2b62d05e1b18",
     "match": true,
     "observable": true,
-    "why": "Where IPv6 is supported, /64 prefix allocation via stateless autoconfiguration shall be supported, so the offered lengths must include 64."
+    "why": "If IPv6 is supported, /64 prefix allocation via stateless autoconfiguration shall be supported."
    },
    "FiveG.UserPlane.dhcpv4TakesTheAddressOut": {
     "digest": "d3959390d821f1b0063f",
     "match": true,
     "observable": true,
-    "why": "When the network supports and allows DHCPv4 requested by the UE, it does not provide the IPv4 address in the establishment."
+    "why": "When the UE asked for DHCPv4 and the 5GC supports and allows it, the network does not provide the IPv4 address in establishment."
    },
    "FiveG.UserPlane.dhcpv6MayBeSupported": {
     "digest": "84cd6b14a2da28696853",
     "match": true,
     "observable": true,
-    "why": "Stateless DHCPv6 parameter configuration and DHCPv6 prefix delegation may be supported where IPv6 is supported."
+    "why": "With IPv6, stateless DHCPv6 configuration and DHCPv6 prefix delegation may be supported."
    },
    "FiveG.UserPlane.dnsInformationOnlyIfConfigured": {
     "digest": "ebf87101a214e73b649b",
     "match": true,
     "observable": true,
-    "why": "The UPF provides DNS server information only if locally configured with it, so giving it without configuration is excluded."
+    "why": "The UPF may give DNS server information only if locally configured with it, which excludes it otherwise."
    },
    "FiveG.UserPlane.dnsServersAreOfTheTargetInstance": {
     "digest": "0c7de4b9cee2bce2e650",
     "match": true,
     "observable": true,
-    "why": "DNS server information the UPF provides on allocation corresponds to the target network instance."
+    "why": "The DNS server information the UPF gives corresponds to the target network instance."
    },
    "FiveG.UserPlane.externalAddressHasItsState": {
     "digest": "71836aa8b3de0b86e70a",
     "match": true,
     "observable": true,
-    "why": "When the address comes from the external DN the SMF shall maintain the corresponding state information."
+    "why": "For an address from the external data network the SMF shall maintain the corresponding state information."
    },
    "FiveG.UserPlane.ipIndexMayBeGiven": {
     "digest": "d4f02b1f0e74210e14ec",
     "match": true,
     "observable": true,
-    "why": "For an IP session the SMF may receive the IP index from the UDM, and from the PCF if the address was not yet allocated and provided to it."
+    "why": "The SMF may receive the IP Index from the UDM during establishment of an IP session, and from the PCF or H-PCF when the address was not yet given to the PCF."
    },
    "FiveG.UserPlane.ipv4GoesInTheAcceptance": {
     "digest": "8a834b6b039ee4a2d445",
     "match": true,
     "observable": true,
-    "why": "When the network allocates the IPv4 address in the establishment, the SMF sends it to the UE via SM NAS signalling in the accept."
+    "why": "During establishment the SMF sends the allocated IPv4 address to the UE in SM NAS signalling when the UE did not ask for DHCPv4."
    },
    "FiveG.UserPlane.networkMayGiveNullIpv4": {
     "digest": "1079e1381f88cc645289",
     "match": true,
     "observable": true,
-    "why": "When the UE asked for DHCPv4 and the network supports and allows it, the network may answer with 0.0.0.0."
+    "why": "When the UE asked for DHCPv4 and the network allows it, the network may answer with IPv4 address 0.0.0.0."
    },
    "FiveG.UserPlane.pcfIndexOnlyWithoutAddress": {
     "digest": "e6343e73b0edde6f273b",
     "match": true,
     "observable": true,
-    "why": "The PCF provides the IP index only if the address was not already allocated and provided to it, so giving it when the address is known is excluded."
+    "why": "The SMF may receive the IP Index from the PCF only if the address was not already allocated and given to the PCF, which excludes it otherwise."
    },
    "FiveG.UserPlane.pcfIndexWins": {
     "digest": "b17df7dc07abb3b4bcb8",
     "match": true,
     "observable": true,
-    "why": "If the SMF receives a Subscriber's IP Index from both UDM and PCF it shall apply the one from the PCF."
+    "why": "With an IP Index from both UDM and PCF, the SMF shall apply the one from the PCF."
    },
    "FiveG.UserPlane.poolHasOneOwner": {
     "digest": "44f7d417cb4ba9ea8f5c",
     "match": true,
     "observable": true,
-    "why": "A given IP address pool is controlled by a unique entity, so no other entity allocates from it."
+    "why": "A pool is controlled by a unique entity, so no entity allocates from a pool that another controls."
+   },
+   "FiveG.UserPlane.poolIsThatOfTheAnchor": {
+    "digest": "8c10fe959fc481658781",
+    "match": true,
+    "observable": true,
+    "why": "When the SMF allocates from a pool, the pool is the one that corresponds to the selected PDU Session Anchor."
    },
    "FiveG.UserPlane.releaseForStaticAddressSaysWhy": {
     "digest": "ee8f9b2987df37a31193",
     "match": true,
     "observable": true,
-    "why": "A release triggered by a change of the static address in the subscription includes a cause asking for re-establishment; the may covers triggering the release, and the cause comes with it."
+    "why": "A release triggered by a changed static address includes a cause asking for re-establishment."
    },
    "FiveG.UserPlane.smfAllocatesOnlyIfConfigured": {
     "digest": "1aebfa226e8041166c57",
     "match": true,
     "observable": true,
-    "why": "The SMF may allocate itself when no appropriate UPF supports the feature only if configured to do so, so doing it unconfigured is excluded."
+    "why": "When no fitting UPF allocates, the text lets the SMF allocate only if configured to, which excludes it otherwise."
    },
    "FiveG.UserPlane.smfArrangesDhcp": {
     "digest": "442949b49353833bc13e",
     "match": true,
     "observable": true,
-    "why": "Without an allocation request the SMF decides DHCPv4 from DNN configuration, and it instructs the PSA UPF, or the N6 UPF for an external server, to forward DHCP packets."
+    "why": "Without an allocation request the SMF chooses DHCPv4 by DNN configuration, and it instructs the anchor UPF or the N6 UPF to forward DHCP packets."
    },
    "FiveG.UserPlane.smfFollowsTheAllocator": {
     "digest": "e81a4258c0933c5dd1f8",
     "match": true,
     "observable": true,
-    "why": "When the address comes from the UPF the SMF shall interact with it over N4, and when it comes from the external DN the SMF shall send the allocation related requests there."
+    "why": "The SMF shall interact with the UPF over N4 when the address comes from the UPF, and send the allocation, renewal and release requests to the DN server when it comes from there."
    },
    "FiveG.UserPlane.smfLearnsWhatTheUpfSupports": {
     "digest": "c7620a26a90944f2d695",
     "match": true,
     "observable": true,
-    "why": "When configured to take addresses from the UPF the SMF determines UPF support via NRF or N4 capability negotiation; the L2TP case comes from the other source."
+    "why": "An SMF configured to take UE addresses from the UPF determines whether the UPF supports this, via NRF or N4 capability negotiation."
    },
    "FiveG.UserPlane.smfMayListRefusedTypes": {
     "digest": "69b7f5d68fdd401b7ff5",
     "match": true,
     "observable": true,
-    "why": "In its answer to the UE the SMF may indicate the session types not allowed for the (DNN, S-NSSAI)."
+    "why": "In its answer to the UE the SMF may indicate the PDU Session Types not allowed."
    },
    "FiveG.UserPlane.smfMayPickUpfByAllocation": {
     "digest": "cc3e4df8acdcbf9e5f0d",
     "match": true,
     "observable": true,
-    "why": "When configured to take addresses from the UPF the SMF may select a UPF by that support, and may allocate itself if no fitting UPF supports it and it is configured to do so."
+    "why": "An SMF configured to take addresses from the UPF may select a UPF by this support, and may allocate itself when no fitting UPF supports it and it is configured to."
    },
    "FiveG.UserPlane.smfSelectsTheType": {
     "digest": "d818840c35895b587e12",
     "match": true,
     "observable": true,
-    "why": "For a single version supported by the DNN the SMF selects the requested type, and for IPv4v6 it selects one of IPv4, IPv6 or IPv4v6."
+    "why": "For IPv4 or IPv6 supported by the DNN the SMF selects the requested type, and for IPv4v6 it selects one of IPv4, IPv6 or IPv4v6."
    },
    "FiveG.UserPlane.smfServesDhcpAndInformsPcf": {
     "digest": "5b6f94b35fa2a12ce480",
     "match": true,
     "observable": true,
-    "why": "The SMF informs the PCF of an allocated IPv4 address (dynamic policy, PCF not told at establishment) and of its release, acts as DHCP server towards the UE and as DHCP client towards an external server, all shall."
+    "why": "Under dynamic policy the SMF shall inform the PCF of an IPv4 address allocated later and of its release, shall act as DHCP server towards the UE and as DHCP client towards an external server."
    },
    "FiveG.UserPlane.staticAddressIsRetrieved": {
     "digest": "fe7b0ae41e5f602ebe84",
     "match": true,
     "observable": true,
-    "why": "The SMF retrieves the static address from the UDM when stored there, and otherwise from the DHCP/DN-AAA server where it is configured."
+    "why": "During establishment the SMF retrieves the static address from the UDM, or from the DHCP/DN-AAA server when it is not in the subscription."
    },
    "FiveG.UserPlane.staticAddressIsTheOneStored": {
     "digest": "4954be370892e433304c",
     "match": true,
     "observable": true,
-    "why": "During establishment the address delivered is the static one stored in the UDM, or failing that the one configured in the DHCP/DN-AAA server."
+    "why": "The static address retrieved from the UDM, or else from the DHCP/DN-AAA server, is the one delivered like a dynamic address."
    },
    "FiveG.UserPlane.staticAddressesMayBeUsed": {
     "digest": "abd269389d0d81b0add7",
     "match": true,
     "observable": true,
-    "why": "The 5GC may allocate static addresses from subscription or per-subscriber configuration, provision them via NEF, and may release the session for re-establishment when the static address changes."
+    "why": "The 5GC may allocate static addresses from subscription or configuration, may provision them through NEF, and the SMF may release the session when the static address in the subscription changes."
    },
    "FiveG.UserPlane.ueAvoidsRefusedTypes": {
     "digest": "e5bf946c8778e87a6788",
     "match": true,
     "observable": true,
-    "why": "The UE shall not request another session to the same (DNN, S-NSSAI) for types the network indicated as not allowed."
+    "why": "The UE shall not request another session to the same (DNN, S-NSSAI) for a type indicated as not allowed."
    },
    "FiveG.UserPlane.ueMayAskTheOtherVersion": {
     "digest": "68ed469225eaa5ebff10",
     "match": true,
     "observable": true,
-    "why": "The UE may establish another session for the other single IP version when it needs it, which the text allows, and the item keeps out types named as not allowed."
+    "why": "A UE that needs another single IP version type may establish a second session to the same (DNN, S-NSSAI), except for a type named not allowed."
    },
    "FiveG.UserPlane.ueMayChooseIpv4Way": {
     "digest": "a7d57baa02e6b6402834",
     "match": true,
     "observable": true,
-    "why": "During establishment the UE may indicate that it wants the IPv4 address in the procedure or later by DHCPv4."
+    "why": "The UE may indicate that it wants its IPv4 address during establishment or afterwards by DHCPv4."
    },
    "FiveG.UserPlane.ueRequestsTheType": {
     "digest": "4a4bcfa2134cf93a3929",
     "match": true,
     "observable": true,
-    "why": "The UE sets the requested type from a matching rule or local configuration, else from the match-all rule, else IPv4v6 for both or unknown stacks, IPv4 or IPv6 for single stacks."
+    "why": "The requested type is copied from the matching URSP rule or local configuration, then from the match-all rule, and otherwise is IPv4v6 (3), IPv4 (1) or IPv6 (2) by IP stack, IPv4v6 when unknown."
    },
    "FiveG.UserPlane.ueShouldTakeGivenIpv4": {
     "digest": "8156e1466687aafc6216",
     "match": true,
     "observable": true,
-    "why": "When the UE asked for DHCPv4 and the network still gives an IPv4 address in the establishment, the UE should accept it."
+    "why": "A UE that asked for DHCPv4 but got an IPv4 address in establishment should accept it."
    },
    "FiveG.UserPlane.ueStartsDhcpv4": {
     "digest": "00b11b04f61ae4cf206f",
     "match": true,
     "observable": true,
-    "why": "When the UE asked for DHCPv4 and got no usable IPv4 address, after establishment it initiates the IPv4 allocation using DHCPv4."
+    "why": "After establishment, a UE that asked for DHCPv4 and got no usable IPv4 address initiates DHCPv4 itself."
    },
    "FiveG.UserPlane.upfMayGiveDnsAndNat": {
     "digest": "a82311f452f0f57a27ed",
     "match": true,
     "observable": true,
-    "why": "Under operator policy the UPF may give DNS server information when it allocates an address and is configured with it, and it may use NAT."
+    "why": "The UPF may give DNS server information when allocating an address if locally configured with it, and may use NAT."
    },
    "FiveG.UserPlane.upfOnlyForwardsDhcp": {
     "digest": "25d52eadb5eb943ccb93",
     "match": true,
     "observable": true,
-    "why": "The PSA UPF, and the UPF towards an external DHCP server, have no DHCP functionality of their own, they only forward DHCP packets."
+    "why": "Neither the anchor UPF nor the N6 UPF has any DHCP functionality; they only forward DHCP packets."
    },
    "FiveG.UserPlane.visitedSmfPassesTheTypes": {
     "digest": "35e66be0a5cf3dcf45bd",
     "match": true,
     "observable": true,
-    "why": "In home routed roaming the V-SMF forwards the type requested by the UE to the H-SMF and sends back the type selected by the H-SMF."
+    "why": "In home routed roaming the V-SMF forwards the requested type to the H-SMF without interpreting it and sends back the type the H-SMF selected."
    }
   },
   "missing": [
-   "When the SMF allocates the address from its own pool, the pool must be the one that corresponds to the selected PDU Session Anchor UPF; no item checks the pool against the anchor."
+   "No item objects when the UPF gives DNS server information outside the allocation of a UE IP address, which is the only time the text allows it."
   ],
   "out": null,
   "failed": 0
@@ -1648,91 +1654,109 @@
  "5.8.5.6": {
   "text": "e4f5c4f066fafb53",
   "reader": "Opus 5.5",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Pfcp.ruleIdsAreUnique": {
     "digest": "97e2551588d56aee9f03",
     "match": true,
     "observable": true,
-    "why": "Rule ID is a unique identifier, so FAR IDs, like the other rule IDs of the session from the other sources, must not repeat."
+    "why": "The Rule ID uniquely identifies the rule."
+   },
+   "FiveG.UserPlane.actionMayAskForANotice": {
+    "digest": "ee79a968d7b639ef77e2",
+    "match": true,
+    "observable": true,
+    "why": "A buffering action may ask for a notice of the first buffered or first discarded packet, and a drop action for a notice of the discarded packet."
    },
    "FiveG.UserPlane.contextOptions": {
     "digest": "ba97d03e1295266293ac",
     "match": true,
     "observable": true,
-    "why": "The FAR sent over N16a may let the I-SMF determine the attribute value locally (NOTE 8); resource choice by context comes from the other sources."
+    "why": "A FAR sent over N16a may leave the attribute value to the I-SMF (NOTE 8), and the UPF may use session parameters to pick resources, from the other sources."
    },
    "FiveG.UserPlane.farAdviceIsFollowed": {
     "digest": "23df6a33f706e1228d99",
     "match": true,
     "observable": true,
-    "why": "Time stamps should be added in the GTP-U header when delay monitoring is enabled, and end markers should be asked together with the new outer header creation."
+    "why": "Time stamps should be added in GTP-U when delay monitoring is on, and end markers should be asked together with the new CN tunnel's outer header creation."
    },
    "FiveG.UserPlane.farContentIsBounded": {
     "digest": "c7f305f95866080afacf",
     "match": true,
     "observable": true,
-    "why": "Only one PDU Set Importance list per FAR, never forwarded to the I-SMF, header enrichment only for uplink, and proxying only for Ethernet sessions."
+    "why": "A FAR has at most one importance marking list and never sends it to the I-SMF over N16a, header enrichment is for uplink only, and proxying applies to Ethernet sessions."
    },
    "FiveG.UserPlane.farHasItsAttributes": {
     "digest": "7deb3d0da2a2b0645a04",
     "match": true,
     "observable": true,
-    "why": "Attributes required for forwarding (NOTE 2 and 3) and for duplicating (NOTE 3) are carried in the FAR, with the destination interface always present."
+    "why": "A forwarding FAR carries the NOTE 2 and NOTE 3 attributes and a duplicating FAR the NOTE 3 ones, with the destination interface always present."
    },
    "FiveG.UserPlane.farIsApplied": {
     "digest": "1f6aa0dcd2794c12e86b",
     "match": true,
     "observable": true,
-    "why": "The UPF shall proxy ARP/NS when requested, enforces the forwarding policy before outer header creation, a BAR is present for buffering, and Header Value is mandatory for Replace."
+    "why": "The UPF shall proxy when asked, applies the forwarding policy before outer header creation, a buffering FAR has its Buffering Action Rule, and Replace carries a Header Value."
    },
    "FiveG.UserPlane.headerActionIsWhole": {
     "digest": "6da2d10e295b8e029eaa",
     "match": true,
     "observable": true,
-    "why": "Without a Header Handling Control Reference, the action, header information, condition and reporting are provided together (NOTE 12); Header Value is needed only for Replace."
+    "why": "Without a Header Handling Control Reference, the NOTE 12 parameters are provided together to request an action."
    },
    "FiveG.UserPlane.headerReportsHaveTheirEndpoints": {
     "digest": "ad62bae0a31e1e26d4e9",
     "match": true,
     "observable": true,
-    "why": "When header handling reporting is yes, one or more notification endpoints are given."
+    "why": "If Header Handling Reporting is yes, one or more notification endpoints are given."
+   },
+   "FiveG.UserPlane.headerReportsMayBeLimited": {
+    "digest": "e24ed595cba8a317242e",
+    "match": true,
+    "observable": true,
+    "why": "Header Handling Reporting may include Reporting suggestion information and a One time Report indication."
    },
    "FiveG.UserPlane.headersAndMarkingsAreKept": {
     "digest": "a8d3a1597c2b14fc7154",
     "match": true,
     "observable": true,
-    "why": "Extension headers stored at outer header removal shall be added at outer header creation and the incoming marking is stored when deriving it is asked; the prefix length part comes from the other source."
+    "why": "Extension headers are stored at outer header removal and added at outer header creation, the incoming marking is stored when it is to be derived, and the prefix length comes with a prefix request."
    },
    "FiveG.UserPlane.insidePacketsGoRoundAgain": {
     "digest": "f9644c4bdd52c1c07d7a",
     "match": true,
     "observable": true,
-    "why": "A 5G VN internal destination sends the packet back for ingress processing with PDRs of another N4 session of the same 5G VN group (NOTE 7)."
+    "why": "A packet sent to 5G VN internal goes to another round of ingress processing with the PDRs of another N4 session of the same 5G VN group."
+   },
+   "FiveG.UserPlane.markingListIsForDownlink": {
+    "digest": "382b757423b824b633d2",
+    "match": true,
+    "observable": true,
+    "why": "The list of markings by PDU Set Importance is only for the downlink direction."
    },
    "FiveG.UserPlane.metadataIsAdded": {
     "digest": "997d1258ab4764f9c23c",
     "match": true,
     "observable": true,
-    "why": "The UPF adds the metadata given in the FAR to traffic sent over the SFC."
+    "why": "The UPF adds the FAR's metadata to traffic sent over the SFC."
    },
    "FiveG.UserPlane.onPathConnectionIsMade": {
     "digest": "cbbfca8f0996e3b75518",
     "match": true,
     "observable": true,
-    "why": "For connect-UDP the on-path information instructs the UPF to establish a connection to the AS proxy address it contains."
+    "why": "With connect-UDP the UPF establishes the connection to the AS proxy address given."
    },
    "FiveG.UserPlane.onPathInformationIsForConnectUdp": {
     "digest": "f1af4a4183ee9a72c6b4",
     "match": true,
     "observable": true,
-    "why": "The on-path N6 connection information applies when connect-UDP is used, so it is given only then."
+    "why": "The on-path N6 connection information applies when connect-UDP is used."
    }
   },
   "missing": [
-   "For a buffering action the FAR may also ask for a notification of the first buffered and/or first discarded packet, and for a drop action a notification of the discarded packet may be requested; no item allows this.",
-   "A list of transport level marking values per PDU Set Importance is given only in the downlink direction; no item objects to such a list in an uplink FAR.",
-   "Header Handling Reporting may include Reporting suggestion information and a One time Report indication; no item allows this."
+   "No item requires the UPF to construct and send end marker packets as in clause 5.8.1 when the FAR instructs it to.",
+   "No item requires the UPF to mark outgoing packets with the transport level marking as the FAR provides it: an explicit value, a value derived from the incoming packet, or a value by PDU Set Importance.",
+   "No item restricts the destination interface to access side, core side, SMF, N6-LAN or 5G VN internal, the Header Handling Action to Detect, Remove, Replace or Insert, or the Header Handling Condition to first match or every match."
   ],
   "out": null,
   "failed": 0

@@ -500,10 +500,10 @@ abbrev ueIdentifierIsStored : Rule (Decided .storesUeIdentifier) where
   sources := [⟨"29.500", "6.13.2.2"⟩]
   strength := .should
   actors := ["NF service consumer", "NF service producer"]
-  applies x := x.is .supportsCorrelation = true ∧ x.is .ueIdentifierReceived = true
+  applies x := x.is .supportsCorrelation = true ∧ x.is .receivesSubscription = true ∧ x.is .ueIdentifierReceived = true
   demands x := x.done = true
-  respected := { circumstances := [(.supportsCorrelation, true), (.ueIdentifierReceived, true)], done := true }
-  broken := { circumstances := [(.supportsCorrelation, true), (.ueIdentifierReceived, true)], done := false }
+  respected := { circumstances := [(.supportsCorrelation, true), (.receivesSubscription, true), (.ueIdentifierReceived, true)], done := true }
+  broken := { circumstances := [(.supportsCorrelation, true), (.receivesSubscription, true), (.ueIdentifierReceived, true)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def ueIdentifierIsStored.watch : Watch ueIdentifierIsStored where read := decided .storesUeIdentifier

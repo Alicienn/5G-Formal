@@ -144,3 +144,7 @@ Three things to know about these readings:
 Nine of the ten are demands that the repair had turned down: the notes "the current version supports 1", and the messages that follow something "previously" asked for or established. Two readers who did not know of each other name them, against one author: to be settled. The tenth is new: the PLMN in the Trace Reference is coded as 9.3.3.5 says (9.2.10.4).
 
 The packet of all 140 clauses was 3 MB, too much for one reader. The 28 clauses of 4, 8 and 10 and the 9 of the ASN.1 are not read again yet.
+
+# The last clauses
+
+2027-01-01, a new reader of Opus 5.5, **$5.33**: 44 of 47 clauses without remark, three demands missing (4.1: go on with the procedure when a "shall, if supported" function is not supported; 8.2.1.2 and 8.2.3.2: interrupt the procedure only when a handover has become necessary).
