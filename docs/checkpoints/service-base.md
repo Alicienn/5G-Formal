@@ -116,3 +116,5 @@ Protocol, written on 2026-12-30 before any rule: 6.1 without its data model, 6.3
 29.509 (AUSF) and 29.511 (5G-EIR), by an author on Opus 5.6, for **$19.66**: 117 rules in `FiveG/Ausf/` and `FiveG/Eir/`, no new conflict, 16 problems of the text, not checked yet. Since the readings of 29.500 end when a rule gets one more source, the author cites nothing of the new clauses in the shared rules and states what they repeat in short rules of its own.
 
 First reading of 29.509, the same day, by a new reader of Opus 5.5: 111 of 119 clauses without remark, **$4.94**. One rule is refused: `scpNamesTheNewAusf` also demands the instance of the service, which 29.500 only recommends. Missing: that the authentication result is removed in the named cases only, and that no key is given after a failed authentication.
+
+First reading of 29.511, the same day: 17 of 22 clauses without remark, **$1.30**. `answerGivesTheStatus` is refused: it lets the answer carry nothing but the status, where 29.500 allows attributes of a vendor.
