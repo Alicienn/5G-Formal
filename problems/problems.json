@@ -1654,6 +1654,28 @@
   "why": ""
  },
  {
+  "id": "23.501/7",
+  "kind": "reference",
+  "clauses": [
+   "23.501 5.8.5.6",
+   "23.501 5.8.1"
+  ],
+  "problem": "The FAR table says that the UPF constructs and sends end marker packets as described in 5.8.1, and 5.8.1 says nothing of end markers; they are described in 5.8.2.9.",
+  "quotes": [
+   [
+    "23.501 5.8.5.6",
+    "send them out as described in clause 5.8.1"
+   ]
+  ],
+  "reading": "5.8.2.9 is meant.",
+  "rules": [
+   "FiveG.UserPlane.endMarkersAreBuiltAndSent"
+  ],
+  "found_by": "author, last repair of the accepted subjects",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "23.527/1",
   "kind": "contradiction",
   "clauses": [
@@ -14996,9 +15018,10 @@
     "with the \"details\" attribute set to \"ERROR_EQUIPMENT_UNKNOWN\""
    ]
   ],
-  "reading": "The rules allow ERROR_EQUIPMENT_UNKNOWN in cause, as an option.",
+  "reading": "On 404 for an unknown PEI the error is in details, or in detail, which is the name of 29.571; it may be in cause as well.",
   "rules": [
-   "FiveG.Eir.unknownEquipmentMayBeSaid"
+   "FiveG.Eir.unknownEquipmentMayBeSaid",
+   "FiveG.Eir.unknownEquipmentIsDetailed"
   ],
   "found_by": "author, 29.511",
   "check": "reported",
@@ -15535,6 +15558,786 @@
   "found_by": "author, 29.536",
   "check": "confirmed",
   "why": "ACUpdateData in table 6.1.6.2.13-1 has snssai with cardinality 1, while both lists of 5.2.2.5.2 speak of several S-NSSAIs in one request."
+ },
+ {
+  "id": "29.571/1",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.3.2"
+  ],
+  "problem": "The patterns of Gpsi and Supi end with an alternative that accepts any text, while the description demands one of the kinds with its beginning.",
+  "quotes": [
+   [
+    "29.571 5.3.2",
+    "String representing a Gpsi shall contain either an External Id or an MSISDN."
+   ]
+  ],
+  "reading": "A GPSI and a SUPI have one of the kinds described; a PEI, a SUCI or SUPI, and a VarUeId are only not empty unless their kind is known.",
+  "rules": [
+   "FiveG.CommonData.identitySimpleValuesHaveTheirForm",
+   "FiveG.CommonData.identityIsWrittenWithItsKind"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/2",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.3.2"
+  ],
+  "problem": "A SUPI may hold a network specific identifier, which has an at sign and dots, yet only the characters of the lower-with-hyphen convention are allowed.",
+  "quotes": [
+   [
+    "29.571 5.3.2",
+    "the string shall only contain characters allowed according to the \"lower-with-hyphen\" naming convention"
+   ]
+  ],
+  "reading": "The aim given is the use in a URI: the characters are those that stand in a path segment without encoding.",
+  "rules": [
+   "FiveG.CommonData.supiFitsInAUri"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/3",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.3.2"
+  ],
+  "problem": "The pattern of Supi has a space before the beginning of a GCI, so a GCI written as described matches only the last alternative.",
+  "quotes": [
+   [
+    "29.571 5.3.2",
+    "| gci-.+|gli-.+|.+)$"
+   ]
+  ],
+  "reading": "The space is a slip: a GCI begins with gci- at once.",
+  "rules": [
+   "FiveG.CommonData.identitySimpleValuesHaveTheirForm"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/4",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.3.2"
+  ],
+  "problem": "The NF instance ID shall be a UUID of version 4, while every NF shall accept any UUID.",
+  "quotes": [
+   [
+    "29.571 5.3.2",
+    "NFs shall be able to receive a NF Instance Id in any UUID format."
+   ]
+  ],
+  "reading": "The sender writes version 4; the receiver accepts each version.",
+  "rules": [
+   "FiveG.CommonData.identitySimpleValuesHaveTheirForm",
+   "FiveG.CommonData.everyUuidIsAcceptedForAnInstance"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/5",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.4.2"
+  ],
+  "problem": "The patterns of NgeNbId and ENbId have a quote inside the group, and that of NgeNbId has spaces after its bars; read to the letter they refuse the examples.",
+  "quotes": [
+   [
+    "29.571 5.4.2",
+    "'^('MacroNGeNB-[A-Fa-f0-9]{5}|"
+   ]
+  ],
+  "reading": "The quotes and spaces are slips, as the annex shows.",
+  "rules": [
+   "FiveG.CommonData.networkSimpleValuesHaveTheirForm"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/6",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.2.2"
+  ],
+  "problem": "The note on the feature numbers has lost the letter i: n shall be something times 4 plus 1.",
+  "quotes": [
+   [
+    "29.571 5.2.2",
+    "\"n\" shall be * 4 + 1"
+   ]
+  ],
+  "reading": "n is i times 4 plus 1, as the values 1, 5 and 9 of the note show.",
+  "rules": [
+   "FiveG.CommonData.featuresAreMarkedInTheMask"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/7",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.2.4.22"
+  ],
+  "problem": "The table names the IPv6 attribute of TunnelAddress with a capital letter, the OpenAPI file with a small one.",
+  "quotes": [
+   [
+    "29.571 5.2.4.22",
+    "Ipv6Addr Ipv6Addr C 0..1 IPv6 address"
+   ]
+  ],
+  "reading": "Both names are accepted, and one of them counts as the IPv6 address.",
+  "rules": [
+   "FiveG.CommonData.genericObjectsHaveTheirAttributes",
+   "FiveG.CommonData.genericAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/8",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.2.3.3",
+   "29.571 5.2.4.8"
+  ],
+  "problem": "ChangeType says that the operation object shall have a value member, while ChangeItem has newValue and origValue and no value.",
+  "quotes": [
+   [
+    "29.571 5.2.3.3",
+    "The operation object shall contain a \"value\" member"
+   ]
+  ],
+  "reading": "The value of the operation is newValue.",
+  "rules": [
+   "FiveG.CommonData.genericAttributesAgree",
+   "FiveG.CommonData.changeDescribesWhatHappened"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/9",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.2.4.28",
+   "29.571 5.2.2"
+  ],
+  "problem": "The example of the note writes IPv6 prefixes with leading zeros and runs of zero groups that RFC 5952 clause 4 and the patterns of Ipv6Prefix refuse, and gives an end address with a prefix length of 32.",
+  "quotes": [
+   [
+    "29.571 5.2.4.28",
+    "\"240e:006a:0000:0000::/32\""
+   ]
+  ],
+  "reading": "The values keep the form of Ipv6Prefix; the range ends with the last address of its last prefix.",
+  "rules": [
+   "FiveG.CommonData.genericSimpleValuesHaveTheirForm",
+   "FiveG.CommonData.rangeGoesFromItsStartToItsEnd"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/10",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.2.4.25",
+   "29.571 5.2.3.6"
+  ],
+  "problem": "matchingString is said to be the string against which matching is performed, the words that the operators use for the other string, the one that is tested.",
+  "quotes": [
+   [
+    "29.571 5.2.4.25",
+    "to identify the string against which the matching is performed"
+   ]
+  ],
+  "reading": "matchingString is the model of the condition, as in the table of operators and in the examples.",
+  "rules": [
+   "FiveG.CommonData.textIsMatchedByEveryCondition"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/11",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.4.4.4",
+   "29.571 5.4.4.28",
+   "29.571 5.4.4.77"
+  ],
+  "problem": "Three attributes are marked optional and yet shall be present in a case: nid of Tai and of GlobalRanNodeId for an SNPN, and bindingInfo when available.",
+  "quotes": [
+   [
+    "29.571 5.4.4.4",
+    "nid Nid O 0..1 Network Identifier, shall be present in case of SNPN"
+   ]
+  ],
+  "reading": "They are conditional: mandatory in the case described.",
+  "rules": [
+   "FiveG.CommonData.neededLocationAttributesAreGiven",
+   "FiveG.CommonData.neededSessionAttributesAreGiven"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/12",
+  "kind": "gap",
+  "clauses": [
+   "29.571 5.4.4.5",
+   "29.571 5.4.4.6"
+  ],
+  "problem": "The nid of Ecgi has no condition, while the same attribute of Ncgi and Tai shall be there for an SNPN.",
+  "quotes": [
+   [
+    "29.571 5.4.4.5",
+    "nid Nid O 0..1 Network Identifier"
+   ]
+  ],
+  "reading": "The nid of Ecgi stays an option.",
+  "rules": [
+   "FiveG.CommonData.optionalLocationAttributesMayBeGiven"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/13",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.4.4.8"
+  ],
+  "problem": "Both RAN node attributes of EutraLocation are optional, but the note demands one of them; the OpenAPI file has no such constraint.",
+  "quotes": [
+   [
+    "29.571 5.4.4.8",
+    "Either the \"globalNgenbId\" attribute or the \"globalENbId\" attribute shall be included"
+   ]
+  ],
+  "reading": "One of the two is there, and not both.",
+  "rules": [
+   "FiveG.CommonData.locationAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/14",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.4.4.8",
+   "29.571 5.4.4.95",
+   "29.571 5.2.4.23",
+   "29.571 5.4.4.58"
+  ],
+  "problem": "Either ... or does not say whether both alternatives may be given; other notes write at least one or exactly one.",
+  "quotes": [
+   [
+    "29.571 5.2.4.23",
+    "Either the regex or the stringMatchingRule shall be present."
+   ]
+  ],
+  "reading": "Either ... or excludes both together.",
+  "rules": [
+   "FiveG.CommonData.locationAttributesAgree",
+   "FiveG.CommonData.sliceAttributesAgree",
+   "FiveG.CommonData.genericAttributesAgree",
+   "FiveG.CommonData.trafficAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/15",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.4.4.95"
+  ],
+  "problem": "Each attribute of MitigationInfo shall be present when available, yet only one of them may be.",
+  "quotes": [
+   [
+    "29.571 5.4.4.95",
+    "Either the percValueNumUes IE or the newUesInd IE shall be present."
+   ]
+  ],
+  "reading": "An attribute is demanded when it alone is available; with both available the sender gives one.",
+  "rules": [
+   "FiveG.CommonData.neededSliceAttributesAreGiven",
+   "FiveG.CommonData.sliceAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/16",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.4.4.8",
+   "29.571 5.4.4.9"
+  ],
+  "problem": "The cardinality of ageOfLocationInformation is written 0 1.",
+  "quotes": [
+   [
+    "29.571 5.4.4.8",
+    "ageOfLocationInformation integer O 0 1"
+   ]
+  ],
+  "reading": "It is 0..1, as in UtraLocation.",
+  "rules": [
+   "FiveG.CommonData.locationObjectsHaveTheirAttributes"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/17",
+  "kind": "gap",
+  "clauses": [
+   "29.571 5.4.3.2"
+  ],
+  "problem": "NB_IOT_OTHERSAT lacks the note that keeps the other NB-IoT satellite values out of the restrictions given by the UDM.",
+  "quotes": [
+   [
+    "29.571 5.4.3.2",
+    "\"NB_IOT_OTHERSAT\" NB-IoT (OTHERSAT) satellite access type"
+   ]
+  ],
+  "reading": "Nothing is forbidden for NB_IOT_OTHERSAT.",
+  "rules": [
+   "FiveG.CommonData.circumstancesShutValuesOut"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/18",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.4.4.33"
+  ],
+  "problem": "The text form of PlmnIdNid is said to have 11 digits of nid, while the pattern allows hexadecimal letters; and it always has a nid, which the object may lack.",
+  "quotes": [
+   [
+    "29.571 5.4.4.33",
+    "followed by \"-\" and 11 digits \"nid\""
+   ]
+  ],
+  "reading": "The digits are hexadecimal; the text form is for an object with a nid.",
+  "rules": [
+   "FiveG.CommonData.objectsInKeysHaveTheirForm"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/19",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.4.4.10"
+  ],
+  "problem": "n3gppTai and n3IwfId shall be present over the interfaces inside the PLMN but not over N7 in EPC interworking, and N7 is such an interface itself.",
+  "quotes": [
+   [
+    "29.571 5.4.4.10",
+    "This IE shall be present over the 3GPP PLMN internal interfaces"
+   ]
+  ],
+  "reading": "They are demanded on the other interfaces inside the PLMN.",
+  "rules": [
+   "FiveG.CommonData.neededLocationAttributesAreGiven",
+   "FiveG.CommonData.locationAttributesStayInTheirCase"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/20",
+  "kind": "wording",
+  "clauses": [
+   "29.571 5.4.4.28",
+   "29.571 5.4.4.38",
+   "29.571 5.4.4.76",
+   "29.571 5.4.4.87",
+   "29.571 5.4.4.93"
+  ],
+  "problem": "Notes name attributes that the tables do not have: gNbIdm, globLineIds, ipv4addresses, nfLoad, sNssaiList.",
+  "quotes": [
+   [
+    "29.571 5.4.4.28",
+    "One of the six attributes n3IwfId, gNbIdm, ngeNbId, wagfId, tngfId, eNbId shall be present."
+   ]
+  ],
+  "reading": "They are gNbId, globalLineIds, ipv4Addresses, percValueNfLoad and snssaiList.",
+  "rules": [
+   "FiveG.CommonData.locationAttributesAgree",
+   "FiveG.CommonData.areaAttributesAgree",
+   "FiveG.CommonData.trafficAttributesAgree",
+   "FiveG.CommonData.periodFollowsTheLoad",
+   "FiveG.CommonData.absenceIsUnderstood"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/21",
+  "kind": "ambiguity",
+  "clauses": [
+   "29.571 5.4.4.8",
+   "29.571 5.4.2"
+  ],
+  "problem": "A tracking area that is not available gets a reserved TAC, but 23.003 reserves values of two octets only, and nothing is said for a TAC of three.",
+  "quotes": [
+   [
+    "29.571 5.4.4.8",
+    "The TAC of the TAI shall be set to one reserved value"
+   ]
+  ],
+  "reading": "The TAC is 0000 or FFFE.",
+  "rules": [
+   "FiveG.CommonData.missingTrackingAreaHasAReservedCode"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "29.571/22",
+  "kind": "contradiction",
+  "clauses": [
+   "29.571 5.4.4.52"
+  ],
+  "problem": "The note of UtraLocation demands exactly one of cgi, sai and lai, while the OpenAPI file puts rai in the place of lai in the same choice; GeraLocation has lai in both.",
+  "quotes": [
+   [
+    "29.571 5.4.4.52",
+    "Exactly one of cgi, sai or lai shall be present."
+   ]
+  ],
+  "reading": "The note counts: rai is an option beside the choice.",
+  "rules": [
+   "FiveG.CommonData.locationAttributesAgree"
+  ],
+  "found_by": "author, 29.571",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/1",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 6.1.3.2.2",
+   "33.501 6.1.3.2.0",
+   "29.509 5.2.2.2.2"
+  ],
+  "problem": "When HRES* differs from HXRES* in the SEAF, 33.501 has the SEAF go on with step 10, which sends the AUSF the RES* of the UE as it came. 29.509 has the AMF send a null RES* in this very case. The AUSF can compare RES* in one case and not in the other.",
+  "quotes": [
+   [
+    "33.501 6.1.3.2.2",
+    "The SEAF shall proceed with step 10"
+   ],
+   [
+    "33.501 6.1.3.2.0",
+    "The SEAF shall send RES*, as received from the UE"
+   ]
+  ],
+  "reading": "The rule on 33.501 asks for RES* as received; the rule on 29.509 asks for null. They are about different types of situation.",
+  "rules": [
+   "FiveG.Security.seafForwardsTheResponse"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/2",
+  "kind": "contradiction",
+  "clauses": [
+   "33.501 5.2.3",
+   "33.501 5.5.2"
+  ],
+  "problem": "Which calls are exempt from an integrity algorithm other than NIA0: 5.2.3 allows NIA0 for emergency sessions without authentication only, 5.5.2 exempts all emergency calls, those of an authenticated UE included.",
+  "quotes": [
+   [
+    "33.501 5.2.3",
+    "NIA0 is only allowed for unauthenticated emergency session"
+   ],
+   [
+    "33.501 5.5.2",
+    "with an algorithm different to NIA-0 except for emergency calls"
+   ]
+  ],
+  "reading": "Each clause has its rule. Taken together they leave NIA0 to sessions without authentication.",
+  "rules": [
+   "FiveG.Security.amfSignallingHasRealIntegrity",
+   "FiveG.Security.nullIntegrityIsForEmergencyOnly"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/3",
+  "kind": "wording",
+  "clauses": [
+   "33.501 5.3.5",
+   "33.501 5.3.6",
+   "33.501 5.3.7"
+  ],
+  "problem": "The comma after \"If not\" turns the condition round: read as written, the gNB part that is not protected is put in a safe place and its keys are in a secure environment as well. The sentence must mean: if the whole entity is not in a physically secure place.",
+  "quotes": [
+   [
+    "33.501 5.3.5",
+    "If not, the whole entity is placed in a physically secure location"
+   ]
+  ],
+  "reading": "The rule asks for the secure environment unless the whole entity stands in a physically secure place.",
+  "rules": [
+   "FiveG.Security.gnbClearDataIsInTheSecureEnvironment"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/4",
+  "kind": "reference",
+  "clauses": [
+   "33.501 6.1.4.1"
+  ],
+  "problem": "The operation with which the UDM clears the old AUSF is said to be in 14.1.5, which is void.",
+  "quotes": [
+   [
+    "33.501 6.1.4.1",
+    "service operation (see clause 14.1.5)"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Security.clearingUsesDeregister"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/5",
+  "kind": "reference",
+  "clauses": [
+   "33.501 6.2.2.1"
+  ],
+  "problem": "The procedures for untrusted non-3GPP access are said to be in clause 11, which is about external data networks. They are in clause 7.",
+  "quotes": [
+   [
+    "33.501 6.2.2.1",
+    "in the procedures for untrusted non-3GPP access, cf. clause 11"
+   ]
+  ],
+  "reading": "",
+  "rules": [
+   "FiveG.Security.n3iwfUsesItsKey"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/6",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.1.4.1a",
+   "33.501 5.8a"
+  ],
+  "problem": "The AUSF shall tell the UDM of successes and failures; the note says that successes may be enough, as the operator wishes. A note cannot loosen a shall.",
+  "quotes": [
+   [
+    "33.501 6.1.4.1a",
+    "send only information about successful authentications, but this is up to operator policy"
+   ],
+   [
+    "33.501 5.8a",
+    "that a successful or unsuccessful authentication of a subscriber has occurred"
+   ]
+  ],
+  "reading": "The rules ask for both.",
+  "rules": [
+   "FiveG.Security.udmLearnsEachResult",
+   "FiveG.Security.resultIsConfirmedToTheUdm"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/7",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.2.3.3"
+  ],
+  "problem": "KN3IWF is said to stay valid while the UE is connected over non-3GPP access, or until it is authenticated again. With this \"or\", one cannot tell whether the key is still good for a UE that stays connected and was authenticated again, or for one that left and was not.",
+  "quotes": [
+   [
+    "33.501 6.2.3.3",
+    "or until the UE is reauthenticated"
+   ]
+  ],
+  "reading": "The key ends with whichever comes first.",
+  "rules": [
+   "FiveG.Security.n3iwfKeyExpires"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/8",
+  "kind": "ambiguity",
+  "clauses": [
+   "33.501 6.1.5.2"
+  ],
+  "problem": "That the UDM triggers no authentication while one is under way, and that it looks for the serving AMF, stands in the paragraph of NOTE A, which has run on into the next one. A note asks for nothing.",
+  "quotes": [
+   [
+    "33.501 6.1.5.2",
+    "if there is no ongoing primary authentication for the UE"
+   ]
+  ],
+  "reading": "Taken as part of the procedure.",
+  "rules": [
+   "FiveG.Security.udmDoesNotTriggerTwice",
+   "FiveG.Security.udmNotifiesTheAmf"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/9",
+  "kind": "gap",
+  "clauses": [
+   "33.501 5.11.2"
+  ],
+  "problem": "A UE in RRC_CONNECTED shall have agreed on algorithms with the network, yet it is in this state before any security mode command, and nothing is said of this time.",
+  "quotes": [
+   [
+    "33.501 5.11.2",
+    "UE in RRC_Connected and a serving network shall have agreed upon algorithms"
+   ]
+  ],
+  "reading": "Taken to the letter, for the occasion that the node declares.",
+  "rules": [
+   "FiveG.Security.connectedUeHasAgreedAlgorithms"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/10",
+  "kind": "gap",
+  "clauses": [
+   "33.501 6.1.3.2.2"
+  ],
+  "problem": "After a failure the text sorts the cases by the identity of the initial NAS message, SUCI or 5G-GUTI, and says nothing of an emergency registration that gave a PEI only.",
+  "quotes": [
+   [
+    "33.501 6.1.3.2.2",
+    "if the SUCI was used by the UE in the initial NAS message"
+   ]
+  ],
+  "reading": "No rule for this case.",
+  "rules": [
+   "FiveG.Security.failureIsAnswered"
+  ],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/11",
+  "kind": "wording",
+  "clauses": [
+   "33.501 6.1.3.1"
+  ],
+  "problem": "The procedure for a refused AUTN is referred to as \"6.1.3. 3\", with a space, and 6.1.3.3.1 then splits by method.",
+  "quotes": [
+   [
+    "33.501 6.1.3.1",
+    "shall proceed as described in sub-clause 6.1.3. 3"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/12",
+  "kind": "wording",
+  "clauses": [
+   "33.501 6.2.2.2"
+  ],
+  "problem": "The method is written EAP-AKA'' with two primes.",
+  "quotes": [
+   [
+    "33.501 6.2.2.2",
+    "(EAP-AKA'', EAP-TLS in Annex B"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
+ },
+ {
+  "id": "33.501/13",
+  "kind": "wording",
+  "clauses": [
+   "33.501 5.9.3.1"
+  ],
+  "problem": "The clause says that it has the requirements common to 5.9.2 and 5.9.3, yet stands within 5.9.3 and speaks of the security between networks only.",
+  "quotes": [
+   [
+    "33.501 5.9.3.1",
+    "contains requirements common to sub-clauses 5.9.2 and 5.9.3"
+   ]
+  ],
+  "reading": "",
+  "rules": [],
+  "found_by": "author, 33.501 first part",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "36.322/1",
@@ -17281,6 +18084,28 @@
   "why": ""
  },
  {
+  "id": "38.321/26",
+  "kind": "gap",
+  "clauses": [
+   "38.321 5.1.3",
+   "38.321 5.1.4"
+  ],
+  "problem": "5.1.4 starts ra-ResponseWindow after every preamble and has no exception for one that a PDCCH order for an LTM candidate cell triggered, while 5.1.3 computes no RA-RNTI for this preamble and ends the procedure with its transmission.",
+  "quotes": [
+   [
+    "38.321 5.1.3",
+    "except for contention-free Random Access Preamble for beam failure recovery request"
+   ]
+  ],
+  "reading": "No response is awaited after such a preamble: no window is asked for.",
+  "rules": [
+   "FiveG.Mac.monitorsInTheWindow"
+  ],
+  "found_by": "author, last repair of the accepted subjects",
+  "check": "reported",
+  "why": ""
+ },
+ {
   "id": "38.322/1",
   "kind": "contradiction",
   "clauses": [
@@ -18374,6 +19199,32 @@
   "found_by": "author, 38.323",
   "check": "confirmed",
   "why": "5.14.3 and B.1 let a UDC packet carry the original SDU with FU = 0 under no stated condition, while the NOTE of B.1 grants that freedom only at high data rates; the two readings differ on whether a UE may skip compression at will."
+ },
+ {
+  "id": "38.323/24",
+  "kind": "ambiguity",
+  "clauses": [
+   "38.323 B.1",
+   "38.323 B.2.2.2"
+  ],
+  "problem": "B.1 has FR set to 1 in the first compressed packet after the reset procedure, while B.2.2.2 gives the value 1 to the first compressed packet after any reset of the UDC buffer. A re-establishment resets the buffer without the reset procedure of B.1.",
+  "quotes": [
+   [
+    "38.323 B.1",
+    "If reset procedure is triggered"
+   ],
+   [
+    "38.323 B.2.2.2",
+    "this is the first compressed packet after UDC buffer reset"
+   ]
+  ],
+  "reading": "FR is 1 in the first compressed packet after every reset of the buffer, the one of a re-establishment included.",
+  "rules": [
+   "FiveG.NrPdcp.udcSaysResetOfReestablishment"
+  ],
+  "found_by": "author, last repair of the accepted subjects",
+  "check": "reported",
+  "why": ""
  },
  {
   "id": "38.331/1",

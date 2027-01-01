@@ -299,3 +299,5 @@ Two captures contradict a new rule, `assignedFteidHasTheAddressesAsked` (8.2.3):
 **Third repair**, by the same author, for **$4.75**: the seven refused rules corrected, 16 new rules, six remarks turned down with their reason. These clauses wait for a reading, with five others that a corrected rule touches (23.527 6.6.3 and 6.7.1, and 29.244 5.4.15.1 to 5.4.15.3).
 
 2027-01-01, three short readings of the clauses repaired last, **$3.61**: none of the 6 clauses is accepted whole. In 23.501 and 29.281 nearly every rule is accepted and one to three demands are missing; 23.502 4.4.4, the pause of charging, has two rules refused and ten demands missing. They go in one last repair with the leftovers of the other packages.
+
+**Common repair of the leftovers**, 2027-01-01, by an author on Opus 5.6, for **$9.60**: 82 remarks on 23.501, 23.502, 23.527, 29.244, 29.281, 38.323, 37.324, 38.321, 38.413, 29.509 and 29.511, all settled, one turned down (38.321 5.1.4, the window after the preamble of an LTM candidate cell, 38.321/26). 41 new rules, not read yet.

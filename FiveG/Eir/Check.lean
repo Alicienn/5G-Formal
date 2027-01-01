@@ -79,17 +79,15 @@ def eirFeaturesAreTold.watch : Watch eirFeaturesAreTold where read := eirMessage
 
 /-! ## The answers -/
 
-/-- The names of the attributes of an object. -/
-def attributesOf (j : Json) : List String := match j with | .object l => l.map (·.1) | _ => []
 def equipmentStatuses : List String := ["WHITELISTED", "BLACKLISTED", "GREYLISTED"]
 
-/-- When the 5G-EIR knows the PEI, the check succeeds: the answer is 200, whose body EirResponseData has `status`, one value of EquipmentStatus, with no other attribute, and this value is the list on which the 5G-EIR has the PEI. -/
+/-- When the 5G-EIR knows the PEI, the check succeeds: the answer is 200, whose body EirResponseData has the attribute `status` with one value of EquipmentStatus, and this value is the list on which the 5G-EIR has the PEI. The type is open: attributes that it does not define, such as those of a vendor, are no fault. -/
 abbrev answerGivesTheStatus : Rule (EirSent "status of the equipment") where
   sources := [⟨"29.511", "5.2.2.2.2"⟩, ⟨"29.511", "6.1.3.2.3.1"⟩, ⟨"29.511", "6.1.4.2.2"⟩, ⟨"29.511", "6.1.4.3.3"⟩]
   strength := .must
   actors := ["5G-EIR"]
   applies x := x.answersCheck = true ∧ (x.status = 200 ∨ x.known "status of the equipment" ≠ [])
-  demands x := x.status = 200 ∧ attributesOf x.json = ["status"] ∧ ((textAt x.json "status").any (· ∈ equipmentStatuses)) = true ∧
+  demands x := x.status = 200 ∧ ((textAt x.json "status").any (· ∈ equipmentStatuses)) = true ∧
     ∀ s ∈ x.known "status of the equipment", textAt x.json "status" = some s
   respected := { sent := eirAnswer eirAsk 200 "{\"status\":\"WHITELISTED\"}" [] [.known "status of the equipment" "WHITELISTED"] }
   broken := { sent := eirAnswer eirAsk 200 "{\"status\":\"WHITELISTED\"}" [] [.known "status of the equipment" "BLACKLISTED"] }

@@ -47,3 +47,4 @@ The reading of 9.11.4, the same day, by one agent on Opus 5.5: **$2.01** for 39 
 # First reading of the whole package
 
 2027-01-01, new readers of Opus 5.5. 6.1.1 to 6.3.2.3: 59 of 62 clauses without remark, **$6.82**. 6.4.1.4.3 to 8.3.20: 104 of 114, **$6.41**; most of the missing demands are a limit on retries or on a second sending.
+6.3.2.4 to 6.4.1.4.2, the clauses on congestion: 8 of 13, **$4.87**; four rules on T3585 barred emergency requests too. The package: 171 of its 189 read clauses without remark, for $18.10.

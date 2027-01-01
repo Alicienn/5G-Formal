@@ -215,27 +215,6 @@ abbrev groupInRange : Rule GroupAddress where
   broken_ok := by decide +kernel
 def groupInRange.watch : Watch groupInRange where read := observe groupAddresses
 
-/-- For how many MBMS bearer services or MBS sessions one C-TEID is.
-From: 29.281 4.2.6.2
-Differs: FiveG.Gtpu.InstanceScope, which counts the PDU sessions of a protocol instance -/
-structure SessionsPerCteid where
-  sessions : Nat
-deriving DecidableEq
-def sessionsPerCteid (s : GtpuStep) : List SessionsPerCteid := match s.act with | .cteidServes n => [⟨n⟩] | _ => []
-
-/-- One C-TEID is allocated per MBMS bearer service or per MBS session. -/
-abbrev oneCteidPerSession : Rule SessionsPerCteid where
-  sources := [⟨"29.281", "4.2.6.2"⟩]
-  strength := .must
-  actors := ["GTP-U entity"]
-  applies _ := True
-  demands x := x.sessions = 1
-  respected := ⟨1⟩
-  broken := ⟨2⟩
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def oneCteidPerSession.watch : Watch oneCteidPerSession where read := observe sessionsPerCteid
-
 /-- Whether a node joins an IP multicast group. `wanted`: it is set up to receive from this group. `mbms`, `mbs`: it supports MBMS, MBS.
 From: 29.281 4.2.6.2 -/
 structure GroupJoining where

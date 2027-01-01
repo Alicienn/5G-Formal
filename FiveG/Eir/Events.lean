@@ -5,7 +5,9 @@ import FiveG.Sbi.Events
 A course of events about the 5G-EIR is one of the service based interfaces: nodes are told with `SbiAct.configured`, a 5G-EIR with the NF type "5G_EIR"; requests and responses are messages of `FiveG/Sbi/Events.lean`, with their facts. The acts below are added to them, in lines `inside` whose words begin with `EIR`; the rules on HTTP do not see them.
 
 What is said between nodes in the facts `known thing value` has this thing, beside those of `FiveG/Sbi/Events.lean`. What is not said is not judged.
-* `"status of the equipment"`: the list on which the 5G-EIR has the PEI of the request, as a value of EquipmentStatus such as `"WHITELISTED"`. -/
+* `"status of the equipment"`: the list on which the 5G-EIR has the PEI of the request, as a value of EquipmentStatus such as `"WHITELISTED"`.
+* `"access token"`, told by the 5G-EIR of the token that came with the request: `"valid"`, or what is wrong with it, `"invalid"`, `"expired"` or `"without the scope"`, when it does not grant n5g-eir-eic.
+* `"place of the new instance"`, told by the 5G-EIR that redirects a check: where the instance of the Location header is, `"same 5G-EIR"`, `"same 5G-EIR set"`, `"same service set"` or `"elsewhere"`. -/
 namespace FiveG.Eir
 open FiveG.NrRlc (Octets)
 open FiveG.Gtpu (Packs pack unpack packsIn join partsOf part Said)

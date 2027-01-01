@@ -302,16 +302,16 @@ abbrev scpMayRedirectAusfRequests : Rule (AusfSent "redirection by an SCP") wher
   broken_ok := by decide +kernel
 def scpMayRedirectAusfRequests.watch : Watch scpMayRedirectAusfRequests where read := ausfMessages "redirection by an SCP"
 
-/-- An SCP that selected or reselected the AUSF for a request of the AUSF services names the new AUSF in 3gpp-Sbi-Producer-Id of the response that it forwards, as 29.500 6.10.3.4 says: with its NF Instance ID, and without delegated discovery with its NF Service Instance ID too; the response is a success or an error with the context transferred, and does not have the header yet. -/
+/-- An SCP that selected or reselected the AUSF for a request of the AUSF services names the new AUSF in 3gpp-Sbi-Producer-Id of the response that it forwards, as 29.500 6.10.3.4 says: with its NF Instance ID. An NF Service Instance ID beside it is not asked for here. The response is a success or an error with the context transferred, and does not have the header yet. -/
 abbrev scpNamesTheNewAusf : Rule (About "AUSF named by an SCP") where
   sources := [⟨"29.509", "6.1.10"⟩, ⟨"29.509", "6.2.10"⟩, ⟨"29.509", "6.3.10"⟩]
   strength := .must
   actors := ["SCP"]
   applies x := x.sent.request.path.head? ∈ ausfApis.map some ∧ x.sent.afterSelection = true ∧ x.sent.isServiceResponse = true ∧ x.sent.servedByTarget = true ∧ x.sent.receivedHeader "3gpp-sbi-producer-id" = none ∧
     isIndirect x.sent.asked = true
-  demands x := producerIds x.sent "nfinst" ≠ [] ∧ (routeOf x.sent.asked = some .indirect → producerIds x.sent "nfservinst" ≠ [])
-  respected := { sent := { reply anScp 200 (named "; nfservinst=xyz") [.selected] (some []) .indirect with request := ausfRequest .removeAkaResult } }
-  broken := { sent := { reply anScp 200 (named) [.selected] (some []) .indirect with request := ausfRequest .removeAkaResult } }
+  demands x := producerIds x.sent "nfinst" ≠ []
+  respected := { sent := { reply anScp 200 (named) [.selected] (some []) .indirect with request := ausfRequest .removeAkaResult } }
+  broken := { sent := { reply anScp 200 [] [.selected] (some []) .indirect with request := ausfRequest .removeAkaResult } }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def scpNamesTheNewAusf.watch : Watch scpNamesTheNewAusf where read := about "AUSF named by an SCP"
