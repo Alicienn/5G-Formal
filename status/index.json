@@ -4,7 +4,7 @@
   "proved": 8823,
   "seen": 275,
   "contradicted": 11,
-  "reader": 6746,
+  "reader": 6773,
   "confirmed": 221
  },
  "later": {
@@ -93539,8 +93539,8 @@
    "status": "in progress",
    "clauses": 1184,
    "todo": 1138,
-   "written": 15,
-   "checked": 31,
+   "written": 12,
+   "checked": 34,
    "confirmed": 0,
    "out": 0,
    "words": 635244,
@@ -93593,10 +93593,15 @@
       ]
      ],
      [
-      "Monitoring of the shared data channel control channels in RRC_INACTIVE is tied to T319a running, and no item objects to it outside that time.",
-      "A UE acting as L2 U2N Remote UE does not monitor the Paging channel for CN (and RAN) paging, and no item objects to such monitoring.",
-      "In RRC_INACTIVE the UE performs RNA updates periodically and when leaving the configured area, which no item states.",
-      "A UE has only one RRC state at a time, which no item states."
+      "The UE stores the UE Inactive AS context in RRC_INACTIVE and the AS context in RRC_CONNECTED.",
+      "In RRC_IDLE and RRC_INACTIVE the UE performs neighbouring cell measurements, cell (re)selection, measurements on L2 U2N Relay UEs and relay (re)selection.",
+      "The UE acquires system information in every state.",
+      "If configured for MBS broadcast reception the UE acquires MCCH change notification and broadcast control information and data; if configured for multicast in RRC_INACTIVE it acquires multicast MCCH change notification and multicast control information and data.",
+      "In RRC_INACTIVE the UE transmits SRS for positioning.",
+      "In RRC_CONNECTED the UE provides channel quality and feedback information, performs measurements and measurement reporting, immediate MDT with location reporting, and logging for network-side data collection if configured.",
+      "A UE acting as L2 U2N Remote UE does not monitor the paging channel for CN paging with 5G-S-TMSI (nor RAN paging with fullI-RNTI in RRC_INACTIVE).",
+      "In RRC_INACTIVE the UE monitors the control channels of the shared data channel only while T319a is running.",
+      "In RRC_INACTIVE while SDT is ongoing the UE does not monitor TMGI paging, nor CN/RAN paging unless T319a is not running with CG-SDT and cg-SDT-PeriodicityExt."
      ]
     ],
     [
@@ -93649,8 +93654,10 @@
       ]
      ],
      [
-      "Once AS security is activated, RRC messages on SRB1 to SRB6 are integrity protected and ciphered, which no accepted item states correctly.",
-      "SRB2 may be configured only after AS security activation, and no item objects to configuring SRB2 before it."
+      "SRB1 carries NAS messages only before SRB2 is established; afterwards NAS messages use SRB2.",
+      "SRB2, SRB4 and SRB6 have a lower priority than SRB1, and SRB5 a lower priority than SRB1 and SRB3.",
+      "SRB4 and SRB5 carry only RRC messages with application layer measurement report information, and SRB6 only those with logged measurement information for network-side data collection.",
+      "For L2 U2N relay operation not involved in MP, and for multi hop, SRB0, SRB1 and SRB2 of a Remote UE or Intermediate Relay UE use PC5 and Uu Relay RLC channels, not Uu CCCH/DCCH."
      ]
     ],
     [
@@ -93683,8 +93690,7 @@
       ]
      ],
      [
-      "The UE processes received messages in order of reception, completing one before starting the next.",
-      "Within a clause the UE executes the steps in the specified order."
+      "For the combined list the UE applies the same behaviour as defined for the original field."
      ]
     ],
     [
@@ -93701,7 +93707,7 @@
       ]
      ],
      [
-      "A UE in (NG)EN-DC executes a subclause of clause 5 only when it is referred to, applies to a message on SRB3, or applies to configured fields, IEs, variables or timers."
+      "When executing a subclause of clause 5, the UE follows 5.1.2 and all subclauses applicable to the messages (including processing times), fields, IEs, timers and variables of that subclause."
      ]
     ],
     [
@@ -93754,8 +93760,7 @@
       ]
      ],
      [
-      "Messages after the initial AS security activation (e.g. establishing SRB2, DRBs and multicast MRBs) are both integrity protected and ciphered, which no accepted item states.",
-      "Upon initiating resume for SDT, AS security is re-activated for SRB1, SRB2 (if configured for SDT) and SDT DRBs, and their PDCP entities re-established and resumed."
+      "The RRC connection resume procedure re-activates AS security and re-establishes the SRBs and the DRBs and/or multicast MRBs, if configured."
      ]
     ],
     [
@@ -93812,10 +93817,7 @@
       ]
      ],
      [
-      "The integrity and ciphering algorithms are changed only with reconfiguration with sync (no accepted item states this).",
-      "The AS keys change upon connection resume.",
-      "The network must not use the same COUNT value more than once with a given security key.",
-      "The algorithms are common to SRB1-SRB6 and DRBs with the same keyToUse."
+      "KRRCint, KRRCenc, KUPint and KUPenc, not only KgNB, change upon connection re-establishment and upon reconfiguration with sync with masterKeyUpdate."
      ]
     ],
     [
@@ -93839,7 +93841,7 @@
     ],
     [
      "5.3.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.pagingCauseOnlyIfSupported",
@@ -93874,9 +93876,7 @@
        "checked"
       ]
      ],
-     [
-      "The same processing applies to a PagingRecord received from the parent L2 U2N Relay UE in UuMessageTransferSidelink, which no item covers."
-     ]
+     []
     ],
     [
      "5.3.3.1",
@@ -94177,7 +94177,7 @@
     ],
     [
      "5.3.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.answersCounterCheck",
@@ -94188,9 +94188,7 @@
        "checked"
       ]
      ],
-     [
-      "An established DRB whose COUNT MSBs match drb-CountMSB-InfoList in both directions is not included, and no item objects to including it."
-     ]
+     []
     ],
     [
      "5.3.7.1",
@@ -94300,7 +94298,7 @@
       ]
      ],
      [
-      "When CHO or LTM recovery is performed, the else-branch actions (T301 start, default configuration, RRCReestablishmentRequest) are excluded, and no item objects to them."
+      "No item objects when the UE applies a stored condRRCReconfig or performs the LTM cell switch while the CHO or LTM recovery conditions do not hold."
      ]
     ],
     [
@@ -94348,7 +94346,7 @@
       ]
      ],
      [
-      "c-RNTI, physCellId and shortMAC-I are set from the source PCell or the PCell of the trigger, with the shortMAC-I computed as stated; no item checks these values."
+      "No item objects when reestablishmentCellId is set in VarRLF-Report for a re-establishment triggered otherwise than by radio link failure, reconfiguration with sync failure, or mobility from NR failure with voiceFallbackIndication."
      ]
     ],
     [
@@ -94452,7 +94450,7 @@
     ],
     [
      "5.3.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.releaseInactiveOnlyWhenResuming",
@@ -94467,9 +94465,7 @@
        "checked"
       ]
      ],
-     [
-      "RRCRelease to a UE in RRC_INACTIVE is sent only when the UE tries to resume, and no item objects to it otherwise."
-     ]
+     []
     ],
     [
      "5.3.8.3",
@@ -94657,7 +94653,8 @@
       ]
      ],
      [
-      "A UE capable of L2 U2N Remote UE entering RRC_INACTIVE must perform at least one of cell selection and relay selection, which the 'may' items do not oblige."
+      "With AS security but without suspendConfig, no item objects to the suspend-branch actions such as applying suspendConfig, suspending the bearers or entering RRC_INACTIVE.",
+      "No item objects to stopping T331 and performing 5.7.8.3 when RRCRelease has no measIdleConfig or T331 is not running."
      ]
     ],
     [
@@ -94826,7 +94823,7 @@
       ]
      ],
      [
-      "A UE capable of L2 U2N Remote UE entering RRC_IDLE must perform at least one of cell selection and relay selection, which the 'may' items do not oblige."
+      "When going to RRC_IDLE was not triggered by an RRCRelease with waitTime, no item objects to starting T302 or informing upper layers of access barring."
      ]
     ],
     [
@@ -95032,13 +95029,14 @@
       ]
      ],
      [
-      "The UE stops using extended DRX for CN paging when eDRX-AllowedIdle is absent, and the eDRX for RAN paging when eDRX-AllowedInactive (r17/r18) is absent.",
-      "The network does not signal the same feature priority for more than one feature, and signals a priority for every feature mapping to a FeatureCombinationPreambles.",
-      "The PCell always provides ue-TimersAndConstants.",
-      "In an NTN cell the network includes cellBarredNTN and sets cellBarred in MIB to barred.",
-      "The UE uses fullI-RNTI and RRCResumeRequest1 when useFullResumeID is present, otherwise shortI-RNTI and RRCResumeRequest.",
-      "The UE ignores uac-AccessCategory1-SelectionAssistanceInfo when uac-AC1-SelectAssistInfo-r16 is present.",
-      "A 2Rx XR UE treats the cell as not barred when cellBarred2RxXR is absent on a band with mandated 4Rx."
+      "cellBarred2RxXR and intraFreqReselection2RxXR may be configured only in a band where 4Rx antenna ports are mandated, and UEs not indicating supportOf2RxXR ignore cellBarred2RxXR.",
+      "A RedCap (eRedCap) UE ignores the cellBarred 1Rx or 2Rx field for the other Rx capability when its own field is notBarred, and non-(e)RedCap UEs ignore these fields.",
+      "If cellBarredNTN, cellBarredATG or the VSAT barring fields are absent, the UE considers the cell not allowed for NTN, ATG or VSAT connectivity.",
+      "If intraFreqReselectionRedCap or intraFreqReselection-eRedCap is absent, the (e)RedCap UE treats the cell as barred.",
+      "A UE configured for NR or EUTRA idle/inactive measurements performs them while camping in a cell with idleModeMeasurementsNR/EUTRA and reports their availability when establishing or resuming there; reselectionMeasurementsNR similarly requires reporting availability.",
+      "Changes of hyperSFN should not result in system information change notifications.",
+      "The conditional presence rules hold, e.g. intraFreqReselection2RxXR present iff cellBarred2RxXR is present, and t319a-r18 mandatory in a cell supporting MT-SDT without sdt-ConfigCommon-r17.",
+      "Default values apply when fields are absent, e.g. Qqualmin negative infinity, Qqualminoffset and Qrxlevminoffset 0 dB, t319a-r17 when t319a-r18 is absent, sdt-RSRP-Threshold when mt-SDT-RSRP-Threshold is absent."
      ]
     ],
     [
@@ -95050,7 +95048,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Among the SDAP-Config instances of one PDU session, defaultDRB is true in at most one.",
+      "A QFI is included at most once in mappedQoS-FlowsToAdd across all SDAP-Config instances of one PDU session.",
+      "On QoS flow remapping the QFI is included only in mappedQoS-FlowsToAdd of the new DRB and not in mappedQoS-FlowsToRelease of the old DRB.",
+      "sdap-HeaderUL and sdap-HeaderDL cannot be changed after the DRB is established."
+     ]
     ]
    ]
   },

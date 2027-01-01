@@ -2,13 +2,19 @@
  "4.2.1": {
   "text": "febd02d17904a62a",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
+   "FiveG.NrRrc.generalLeavesUnmonitored": {
+    "digest": "7b7be2eac5d199b65735",
+    "match": false,
+    "observable": true,
+    "why": "The remote-UE paging exclusion matches, but the data-monitoring part adds exemptions (T319 running, SDT ongoing) the text does not have and extends RAN paging to RRC_IDLE."
+   },
    "FiveG.NrRrc.generalLogsWhenConfigured": {
     "digest": "226d0b8711e5e3048c8a",
     "match": true,
     "observable": true,
-    "why": "Logging and idle/inactive measurements are done by UEs configured for them in RRC_IDLE and in RRC_INACTIVE outside SDT."
+    "why": "Matches: configured logging and idle/inactive measurements are performed in RRC_IDLE and in RRC_INACTIVE outside SDT."
    },
    "FiveG.NrRrc.generalMonitorsData": {
     "digest": "e7049c7fef283b59c3e2",
@@ -20,7 +26,7 @@
     "digest": "c4e374d21e11d06e1f83",
     "match": true,
     "observable": true,
-    "why": "4.2.1 has the UE monitor CN paging in RRC_IDLE and CN/RAN paging in RRC_INACTIVE when SDT is not ongoing, or during SDT without T319a and with extended CG-SDT periodicity, except as L2 U2N Remote UE."
+    "why": "Matches CN paging in RRC_IDLE and CN/RAN paging in RRC_INACTIVE outside SDT or in CG-SDT with extended periodicity without T319a, except for remote UEs."
    },
    "FiveG.NrRrc.generalMonitorsShortMessages": {
     "digest": "c8d4e9c02c9473ec42c2",
@@ -32,26 +38,43 @@
     "digest": "046c1aa3625fa4293bf1",
     "match": true,
     "observable": true,
-    "why": "TMGI paging is monitored in RRC_IDLE when upper layers configure multicast, and in RRC_INACTIVE only while SDT is not ongoing."
+    "why": "Matches the TMGI paging duty in RRC_IDLE and in RRC_INACTIVE outside SDT when upper layers configured multicast reception."
    },
    "FiveG.NrRrc.generalNoLoggingInSdt": {
     "digest": "8dc5b6e5367938beb82d",
     "match": true,
     "observable": true,
-    "why": "Logging and idle/inactive measurements are tied to 'while SDT procedure is not ongoing', so they are excluded during SDT in RRC_INACTIVE."
+    "why": "The clause limits logging and idle/inactive measurements in RRC_INACTIVE to when SDT is not ongoing, so doing them during SDT is excluded."
    },
    "FiveG.NrRrc.generalNoSiRequestInSdt": {
     "digest": "62789ef6e0cb2236db86",
     "match": true,
     "observable": true,
-    "why": "SI request in RRC_INACTIVE is allowed only while SDT is not ongoing, so sending RRCSystemInfoRequest during SDT is excluded."
+    "why": "SI request in RRC_INACTIVE is only allowed while SDT is not ongoing."
+   },
+   "FiveG.NrRrc.generalOneState": {
+    "digest": "0d959a10e907e89515d4",
+    "match": true,
+    "observable": true,
+    "why": "A UE has only one RRC state in NR at one time."
+   },
+   "FiveG.NrRrc.generalUpdatesRna": {
+    "digest": "811c05814f8072ae7ad6",
+    "match": true,
+    "observable": true,
+    "why": "RNA updates are performed periodically (T380 expiry) and on moving outside the configured RNA while in RRC_INACTIVE."
    }
   },
   "missing": [
-   "Monitoring of the shared data channel control channels in RRC_INACTIVE is tied to T319a running, and no item objects to it outside that time.",
-   "A UE acting as L2 U2N Remote UE does not monitor the Paging channel for CN (and RAN) paging, and no item objects to such monitoring.",
-   "In RRC_INACTIVE the UE performs RNA updates periodically and when leaving the configured area, which no item states.",
-   "A UE has only one RRC state at a time, which no item states."
+   "The UE stores the UE Inactive AS context in RRC_INACTIVE and the AS context in RRC_CONNECTED.",
+   "In RRC_IDLE and RRC_INACTIVE the UE performs neighbouring cell measurements, cell (re)selection, measurements on L2 U2N Relay UEs and relay (re)selection.",
+   "The UE acquires system information in every state.",
+   "If configured for MBS broadcast reception the UE acquires MCCH change notification and broadcast control information and data; if configured for multicast in RRC_INACTIVE it acquires multicast MCCH change notification and multicast control information and data.",
+   "In RRC_INACTIVE the UE transmits SRS for positioning.",
+   "In RRC_CONNECTED the UE provides channel quality and feedback information, performs measurements and measurement reporting, immediate MDT with location reporting, and logging for network-side data collection if configured.",
+   "A UE acting as L2 U2N Remote UE does not monitor the paging channel for CN paging with 5G-S-TMSI (nor RAN paging with fullI-RNTI in RRC_INACTIVE).",
+   "In RRC_INACTIVE the UE monitors the control channels of the shared data channel only while T319a is running.",
+   "In RRC_INACTIVE while SDT is ongoing the UE does not monitor TMGI paging, nor CN/RAN paging unless T319a is not running with CG-SDT and cg-SDT-PeriodicityExt."
   ],
   "out": null,
   "failed": 0
@@ -59,49 +82,55 @@
  "4.2.2": {
   "text": "3c0ce61ac179d4d3",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.generalCapcOne": {
     "digest": "dc837762e7f0660d2dc2",
     "match": true,
     "observable": true,
-    "why": "In shared spectrum in FR1, SRB0, SRB1 and SRB3 use CAPC 1."
+    "why": "SRB0, SRB1 and SRB3 use CAPC 1 with shared spectrum channel access in FR1."
    },
    "FiveG.NrRrc.generalDownlinkPiggyback": {
     "digest": "7a23a908e1fb4c43f424",
     "match": true,
     "observable": true,
-    "why": "Downlink NAS piggybacking is used only with bearer establishment/modification/release, so a dedicatedNAS-MessageList comes with radioBearerConfig."
+    "why": "Downlink NAS piggybacking is used only with bearer establishment, modification or release, i.e. together with radioBearerConfig."
    },
    "FiveG.NrRrc.generalNoSplitOfOthers": {
     "digest": "564ec7b4f67a9063f29b",
     "match": true,
     "observable": true,
-    "why": "Split SRB is not supported for SRB0, SRB3, SRB4, SRB5 and SRB6, so the network must not configure it for them."
+    "why": "Split SRB is not supported for SRB0, SRB3, SRB4, SRB5 and SRB6."
    },
    "FiveG.NrRrc.generalProtectedOnceActive": {
-    "digest": "63be4abdf6d0278e55e0",
-    "match": false,
+    "digest": "88f584fe8efb9979d9e8",
+    "match": true,
     "observable": true,
-    "why": "RRCReestablishment on SRB1 is not ciphered (note in 5.3.7.4) while AS security stays active, and Paging is not on an SRB, so demanding both protections is stronger than the text."
+    "why": "Once AS security is activated RRC messages on SRB1 to SRB6 are integrity protected and ciphered; the exceptions for RRCReestablishment and the security mode messages come from the other source."
    },
    "FiveG.NrRrc.generalSrb0Unprotected": {
     "digest": "90c4cc96a0a1f2733299",
     "match": true,
     "observable": true,
-    "why": "Neither integrity protection nor ciphering applies to SRB0, which carries the CCCH messages."
+    "why": "Messages on SRB0 (CCCH) are neither integrity protected nor ciphered."
    },
    "FiveG.NrRrc.generalSrb2AfterSecurity": {
     "digest": "9ee09889eb582635a58c",
     "match": true,
     "observable": true,
-    "why": "SRB2 may be configured by the network after AS security activation."
+    "why": "The network may configure SRB2 after AS security activation."
+   },
+   "FiveG.NrRrc.generalSrb2OnlyAfterSecurity": {
+    "digest": "1851b14770484140414a",
+    "match": true,
+    "observable": true,
+    "why": "SRB2 is configured only after AS security activation, which includes configuring it right after SecurityModeCommand before its completion."
    },
    "FiveG.NrRrc.generalSrb3InDc": {
     "digest": "f4f5c48e53fd17b0e646",
     "match": true,
     "observable": true,
-    "why": "SRB3 exists only when the UE is in (NG)EN-DC or NR-DC."
+    "why": "SRB3 is only for a UE in (NG)EN-DC or NR-DC."
    },
    "FiveG.NrRrc.generalSrb4And6AfterSecurity": {
     "digest": "8b0b8ae5ac66f63f6e62",
@@ -113,18 +142,20 @@
     "digest": "b34648ec3be571b37f30",
     "match": true,
     "observable": true,
-    "why": "SRB5 can only be configured by the SN serving the SCG in NR-DC and after AS security activation; both conditions are required."
+    "why": "SRB5 can only be configured by the SN serving the SCG in NR-DC after AS security activation."
    },
    "FiveG.NrRrc.generalUplinkPiggyback": {
     "digest": "07b17409f751edfbbb88",
     "match": true,
     "observable": true,
-    "why": "Uplink piggybacking of NAS is used only for the initial NAS message in connection setup and resume, so other UE messages must not carry dedicatedNAS-Message."
+    "why": "Uplink NAS piggybacking is used only for the initial NAS message in connection setup and resume (RRCSetupComplete, RRCResumeComplete); ULInformationTransfer is plain NAS transport."
    }
   },
   "missing": [
-   "Once AS security is activated, RRC messages on SRB1 to SRB6 are integrity protected and ciphered, which no accepted item states correctly.",
-   "SRB2 may be configured only after AS security activation, and no item objects to configuring SRB2 before it."
+   "SRB1 carries NAS messages only before SRB2 is established; afterwards NAS messages use SRB2.",
+   "SRB2, SRB4 and SRB6 have a lower priority than SRB1, and SRB5 a lower priority than SRB1 and SRB3.",
+   "SRB4 and SRB5 carry only RRC messages with application layer measurement report information, and SRB6 only those with logged measurement information for network-side data collection.",
+   "For L2 U2N relay operation not involved in MP, and for multi hop, SRB0, SRB1 and SRB2 of a Remote UE or Intermediate Relay UE use PC5 and Uu Relay RLC channels, not Uu CCCH/DCCH."
   ],
   "out": null,
   "failed": 0
@@ -132,13 +163,13 @@
  "5.1.2": {
   "text": "c3544168e94fb510",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.generalAppliesSetup": {
     "digest": "aac54dd2f8544e2227d1",
     "match": true,
     "observable": true,
-    "why": "Upon a choice value set to setup the UE applies the configuration."
+    "why": "Upon a choice value set to setup the UE applies the received configuration."
    },
    "FiveG.NrRrc.generalClearsRelease": {
     "digest": "9eff8ca54032bca05bed",
@@ -150,18 +181,29 @@
     "digest": "bb4af7f4738f22ca907c",
     "match": true,
     "observable": true,
-    "why": "An extension field is concatenated after the original field, keeping order, to form the combined list."
+    "why": "The combined list is the original entries followed by the extension entries, in order."
    },
    "FiveG.NrRrc.generalEchoesTransaction": {
     "digest": "7e16ab3baf914419e901",
     "match": true,
     "observable": true,
-    "why": "The rrc-TransactionIdentifier of a response is set to the value of the triggering message."
+    "why": "The response message carries the rrc-TransactionIdentifier of the message that triggered it."
+   },
+   "FiveG.NrRrc.generalMessagesInOrder": {
+    "digest": "711324355e04caf448cd",
+    "match": true,
+    "observable": true,
+    "why": "The processing of a message shall be completed before the processing of a subsequent one starts."
+   },
+   "FiveG.NrRrc.generalStepsInOrder": {
+    "digest": "77b41ed538fe645a69ec",
+    "match": true,
+    "observable": true,
+    "why": "Within a clause the steps are executed in the order of the procedural description."
    }
   },
   "missing": [
-   "The UE processes received messages in order of reception, completing one before starting the next.",
-   "Within a clause the UE executes the steps in the specified order."
+   "For the combined list the UE applies the same behaviour as defined for the original field."
   ],
   "out": null,
   "failed": 0
@@ -169,17 +211,23 @@
  "5.1.3": {
   "text": "8285c99002e9ed82",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.generalDcModes": {
     "digest": "e10abc608c2b0b8854ea",
     "match": true,
     "observable": true,
-    "why": "Each DC mode holds if and only if its condition holds, so the UE considers itself in a mode exactly when the condition holds."
+    "why": "The UE considers itself in EN-DC, NGEN-DC, NE-DC, NR-DC or MR-DC if and only if the listed configuration holds."
+   },
+   "FiveG.NrRrc.generalEnDcExecutesOnCall": {
+    "digest": "1f49bd93dd0fbd441a60",
+    "match": true,
+    "observable": true,
+    "why": "A UE in (NG)EN-DC executes a subclause only when it is referred to, applies to a message on SRB3, or applies to what the UE is configured with."
    }
   },
   "missing": [
-   "A UE in (NG)EN-DC executes a subclause of clause 5 only when it is referred to, applies to a message on SRB3, or applies to configured fields, IEs, variables or timers."
+   "When executing a subclause of clause 5, the UE follows 5.1.2 and all subclauses applicable to the messages (including processing times), fields, IEs, timers and variables of that subclause."
   ],
   "out": null,
   "failed": 0
@@ -187,61 +235,67 @@
  "5.3.1.1": {
   "text": "ae14bc909a4c59c2",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.generalActivationIntegrityOnly": {
     "digest": "8eb71ffc406701781e60",
     "match": true,
     "observable": true,
-    "why": "The command and the successful response that activate AS security are integrity protected but not ciphered."
+    "why": "SecurityModeCommand and SecurityModeComplete are integrity protected but not ciphered."
    },
    "FiveG.NrRrc.generalKeepsABearer": {
     "digest": "63dfbafcbe97083302aa",
     "match": true,
     "observable": true,
-    "why": "It is not allowed to release all DRBs and multicast MRBs without releasing the RRC connection, except for IAB-MT and NCR-MT."
+    "why": "It is not allowed to release all DRBs and multicast MRBs without releasing the RRC connection (IAB-MT and NCR-MT may have none)."
    },
    "FiveG.NrRrc.generalMaySetUpBeforeConfirmation": {
     "digest": "643baded5948e6dea1ed",
     "match": true,
     "observable": true,
-    "why": "After initiating initial AS security activation the network may set up SRB2 and DRBs/MRBs before receiving the confirmation."
+    "why": "After initiating the initial security activation the network may establish SRB2, DRBs or multicast MRBs before the confirmation."
    },
    "FiveG.NrRrc.generalNetworkProtectsSetup": {
     "digest": "5c7b922c157c069c857f",
     "match": true,
     "observable": true,
-    "why": "The network applies both ciphering and integrity protection to reconfigurations establishing SRB2/DRBs/MRBs and to the suspending RRCRelease."
+    "why": "Reconfigurations establishing SRB2, DRBs or MRBs and the suspending RRCRelease are integrity protected and ciphered."
    },
    "FiveG.NrRrc.generalProtectedOnceActive": {
-    "digest": "63be4abdf6d0278e55e0",
-    "match": false,
+    "digest": "88f584fe8efb9979d9e8",
+    "match": true,
     "observable": true,
-    "why": "RRCReestablishment on SRB1 is not ciphered (note in 5.3.7.4) while AS security stays active, and Paging is not on an SRB, so demanding both protections is stronger than the text."
+    "why": "Once AS security is activated, RRC messages on SRB1 to SRB6 are integrity protected and ciphered, except the messages of the activation procedure and RRCReestablishment."
    },
    "FiveG.NrRrc.generalReleaseOnFailure": {
     "digest": "afcc5cdb1df0dfd94a23",
     "match": true,
     "observable": true,
-    "why": "The network should release the RRC connection if the initial AS security activation or the radio bearer establishment fails."
+    "why": "The network should release the RRC connection if initial security activation or radio bearer establishment fails."
    },
    "FiveG.NrRrc.generalReportsAfterSecurity": {
     "digest": "c0fe390131af3dba3d05",
     "match": true,
     "observable": true,
-    "why": "Measurement reports are sent only after successful AS security activation."
+    "why": "The UE only sends measurement reports after successful AS security activation."
    },
    "FiveG.NrRrc.generalResumeAnswers": {
     "digest": "c4077a3a0761951eb8dc",
     "match": true,
     "observable": true,
-    "why": "In response to a resume request the network may resume, reject, re-suspend, release, or send RRCSetup."
+    "why": "In response to a resume request the network may resume, reject, re-suspend, release or send RRCSetup."
+   },
+   "FiveG.NrRrc.generalSdtReactivates": {
+    "digest": "bc2342564887e21ec79b",
+    "match": true,
+    "observable": true,
+    "why": "Upon initiating resume for SDT, security is re-activated for SRB1, SRB2 if configured for SDT and secured DRBs for SDT, and their PDCP entities are re-established and resumed."
    },
    "FiveG.NrRrc.generalSrb2WithBearer": {
     "digest": "0d935cf87e16dcd233db",
     "match": true,
     "observable": true,
-    "why": "SRB2 and at least one DRB/MRB must be configured together, and a DRB/MRB needs SRB2, with the IAB-MT/NCR-MT exception."
+    "why": "SRB2 and at least one DRB or multicast MRB are configured in the same message, except SRB2 alone for IAB-MT and NCR-MT."
    },
    "FiveG.NrRrc.generalSyncNeedsSecurity": {
     "digest": "26f28cdb786e8938f80a",
@@ -251,8 +305,7 @@
    }
   },
   "missing": [
-   "Messages after the initial AS security activation (e.g. establishing SRB2, DRBs and multicast MRBs) are both integrity protected and ciphered, which no accepted item states.",
-   "Upon initiating resume for SDT, AS security is re-activated for SRB1, SRB2 (if configured for SDT) and SDT DRBs, and their PDCP entities re-established and resumed."
+   "The RRC connection resume procedure re-activates AS security and re-establishes the SRBs and the DRBs and/or multicast MRBs, if configured."
   ],
   "out": null,
   "failed": 0
@@ -260,49 +313,67 @@
  "5.3.1.2": {
   "text": "837dd777254b4854",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.generalAlgorithmsWithSync": {
-    "digest": "19e18b295bd8524cbb51",
-    "match": false,
+    "digest": "2821e35cae13dcc7c83f",
+    "match": true,
     "observable": true,
-    "why": "Algorithms can only be changed with reconfiguration with sync, but securityAlgorithmConfig is also present, unchanged, in the first bearer setup after SecurityModeCommand, so demanding sync whenever the field appears is stronger."
+    "why": "The integrity protection and ciphering algorithms can only be changed with reconfiguration with sync."
    },
    "FiveG.NrRrc.generalBearerIsSrbIdentity": {
     "digest": "573a9d2cb5bb82cfd4be",
     "match": true,
     "observable": true,
-    "why": "The BEARER input for an SRB is its srb-Identity padded with zeroes, which fits in 5 bits."
+    "why": "The BEARER input for an SRB is its srb-Identity padded with zero MSBs, so a 5-bit value equal to the identity."
    },
    "FiveG.NrRrc.generalCipheringWithIntegrity": {
     "digest": "d66bea534aa79d2c75e5",
     "match": true,
     "observable": true,
-    "why": "Integrity protection and ciphering are always activated together in one procedure."
+    "why": "RRC integrity protection and ciphering are always activated together in one procedure."
+   },
+   "FiveG.NrRrc.generalCommonAlgorithms": {
+    "digest": "77bc1f7e28a5d53e0232",
+    "match": true,
+    "observable": true,
+    "why": "Integrity and ciphering algorithms are common to SRBs and DRBs with the same keyToUse."
+   },
+   "FiveG.NrRrc.generalCountUsedOnce": {
+    "digest": "d798135e9b9a07d857ff",
+    "match": true,
+    "observable": true,
+    "why": "The same COUNT is not used more than once with the same key, the network being responsible for avoiding reuse."
    },
    "FiveG.NrRrc.generalKeysChange": {
     "digest": "d8ec39b4ff0870ff465d",
     "match": true,
     "observable": true,
-    "why": "The KgNB changes upon connection re-establishment and upon reconfiguration with sync including masterKeyUpdate."
+    "why": "KgNB changes upon connection re-establishment and upon reconfiguration with sync with masterKeyUpdate."
+   },
+   "FiveG.NrRrc.generalKeysChangeOnResume": {
+    "digest": "77ec615b99f9fa7133e1",
+    "match": true,
+    "observable": true,
+    "why": "The AS keys change upon connection resume."
    },
    "FiveG.NrRrc.generalMayGiveSkCounter": {
     "digest": "aac23034c1e2d1551270",
     "match": true,
     "observable": true,
-    "why": "The network may provide sk-Counter to a UE in NR-DC with an SCG, or when SN terminated MCG bearers are used."
+    "why": "The network may provide sk-Counter to a UE in NR-DC with an SCG, or with SN terminated MCG bearers."
    },
    "FiveG.NrRrc.generalNeverDeactivated": {
     "digest": "305404ca1b69a5154004",
     "match": true,
     "observable": true,
-    "why": "Integrity protection and ciphering for SRBs are never de-activated."
+    "why": "RRC integrity protection and ciphering for SRBs are never de-activated."
    },
    "FiveG.NrRrc.generalNia0Limited": {
     "digest": "1fb465df348efbe7604c",
     "match": true,
     "observable": true,
-    "why": "nia0 is used only for the UE in limited service mode, and with nia0 the NULL ciphering algorithm nea0 is used."
+    "why": "nia0 is used only for a UE in limited service mode and then nea0 is used too."
    },
    "FiveG.NrRrc.generalNoDrbIntegrityWithNia0": {
     "digest": "dd477eb9d9ec2aebc349",
@@ -314,14 +385,11 @@
     "digest": "90c4cc96a0a1f2733299",
     "match": true,
     "observable": true,
-    "why": "Neither integrity protection nor ciphering applies for SRB0."
+    "why": "Neither integrity protection nor ciphering applies to SRB0."
    }
   },
   "missing": [
-   "The integrity and ciphering algorithms are changed only with reconfiguration with sync (no accepted item states this).",
-   "The AS keys change upon connection resume.",
-   "The network must not use the same COUNT value more than once with a given security key.",
-   "The algorithms are common to SRB1-SRB6 and DRBs with the same keyToUse."
+   "KRRCint, KRRCenc, KUPint and KUPenc, not only KgNB, change upon connection re-establishment and upon reconfiguration with sync with masterKeyUpdate."
   ],
   "out": null,
   "failed": 0
@@ -357,54 +425,58 @@
  "5.3.2.3": {
   "text": "eaf40f2ddbf09b7b",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.pagingCauseOnlyIfSupported": {
     "digest": "073e572ff60365af285b",
     "match": true,
     "observable": true,
-    "why": "The paging cause is forwarded only if upper layers indicate its support."
+    "why": "The paging cause is forwarded exactly when upper layers indicate support of paging cause and it is determined for the matching record."
    },
    "FiveG.NrRrc.pagingForwardsRecord": {
     "digest": "a0a6d5a2dc501be7db66",
     "match": true,
     "observable": true,
-    "why": "The ue-Identity and accessType are forwarded for a record matching the upper layer identity (in RRC_INACTIVE, not the fullI-RNTI)."
+    "why": "The ue-Identity, and accessType if present, are forwarded exactly when a record matches the upper-layer identity (in RRC_INACTIVE when it is not the fullI-RNTI match)."
    },
    "FiveG.NrRrc.pagingForwardsTmgis": {
     "digest": "0d7767a986fca3a722a2",
     "match": true,
     "observable": true,
-    "why": "TMGIs of joined sessions are forwarded in RRC_IDLE, and in RRC_INACTIVE when a record matches the upper layer identity; others are not."
+    "why": "Forwards the joined TMGIs of pagingGroupList in RRC_IDLE, and in RRC_INACTIVE when a PagingRecord matches the upper-layer identity, and no unjoined TMGI in RRC_IDLE."
+   },
+   "FiveG.NrRrc.pagingFromParentRelay": {
+    "digest": "5d1af439ae990132caed",
+    "match": true,
+    "observable": true,
+    "why": "A remote UE applies the same RRC_IDLE and RRC_INACTIVE PagingRecord handling to a PagingRecord received from its parent relay."
    },
    "FiveG.NrRrc.pagingIdleOnCorePaging": {
     "digest": "813235fc7f33a187db2b",
     "match": true,
     "observable": true,
-    "why": "In RRC_INACTIVE a record matching the upper layer identity (not the fullI-RNTI) sends the UE to RRC_IDLE with cause 'other'."
+    "why": "In RRC_INACTIVE a record matching the upper-layer identity leads to the actions upon going to RRC_IDLE with release cause other, and nothing else does."
    },
    "FiveG.NrRrc.pagingMulticastInactive": {
     "digest": "2194d153f34812b1d609",
     "match": true,
     "observable": true,
-    "why": "For group-only paging in RRC_INACTIVE the UE resumes, runs 5.3.13.1d, or monitors G-RNTI and applies PTM/MCCH steps as the text lists."
+    "why": "For group-only paging in RRC_INACTIVE the 5.3.13.1d resume, G-RNTI monitoring, PTM configuration, MCCH monitoring and MBSMulticastConfiguration acquisition follow the branches of the text."
    },
    "FiveG.NrRrc.pagingRelaysToRemote": {
     "digest": "595f3bc62a90fbb262c1",
     "match": true,
     "observable": true,
-    "why": "An L2 U2N Relay UE (single hop or last) initiates Uu message transfer for a PagingRecord matching a remote UE's paging identity."
+    "why": "A L2 U2N Relay UE initiates the Uu message transfer in sidelink exactly when a record matches a remote UE's sl-PagingIdentityRemoteUE."
    },
    "FiveG.NrRrc.pagingResumesWithCause": {
     "digest": "94ae65894c672b5a2151",
     "match": true,
     "observable": true,
-    "why": "The resumeCause follows the Access Identity, mt-SDT and multicast conditions of 5.3.2.3 for a full I-RNTI match or group-only paging."
+    "why": "The resume cause follows the Access Identity order, then mt-SDT under its conditions, else mt-Access, for the fullI-RNTI match and for group paging with sessions not received in RRC_INACTIVE."
    }
   },
-  "missing": [
-   "The same processing applies to a PagingRecord received from the parent L2 U2N Relay UE in UuMessageTransferSidelink, which no item covers."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -851,18 +923,22 @@
  "5.3.6.3": {
   "text": "b04684ef5294c89d",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.answersCounterCheck": {
     "digest": "cebfe5137ddf4a3128f3",
     "match": true,
     "observable": true,
-    "why": "The UE sends CounterCheckResponse including the DRBs and COUNT values that 5.3.6.3 requires."
+    "why": "CounterCheckResponse reports TX_NEXT-1 and RX_NEXT-1 (0 for an unused direction) for unlisted or mismatching DRBs, and MSBs with zero LSBs for listed DRBs not established."
+   },
+   "FiveG.NrRrc.leavesOutMatchingDrbs": {
+    "digest": "5547702da2db84442094",
+    "match": true,
+    "observable": true,
+    "why": "Only DRBs that are not listed, whose COUNT MSBs differ, or that are listed but not established go into drb-CountInfoList."
    }
   },
-  "missing": [
-   "An established DRB whose COUNT MSBs match drb-CountMSB-InfoList in both directions is not included, and no item objects to including it."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
@@ -973,53 +1049,59 @@
  "5.3.7.3": {
   "text": "2ff30d25f3b1e793",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.reestCellRequestSteps": {
     "digest": "07598f79d8b1d07a2fc9",
     "match": true,
     "observable": true,
-    "why": "In the else branch the UE suspends bearers if attempts are configured, clears CHO/LTM state, starts T301, applies defaults and sends the request."
+    "why": "In the else branch the UE suspends RBs if attempt* is configured, clears conditional and LTM configuration, condTrigger measurements and security cell set, releases SL-RLC0, starts T301, applies defaults and initiates 5.3.7.4."
    },
    "FiveG.NrRrc.reestChoRecovery": {
     "digest": "1c00a88680eb525b5ad2",
     "match": true,
     "observable": true,
-    "why": "In the CHO recovery case the UE sets choCellId if supported and applies the stored condRRCReconfig per 5.3.5.3."
+    "why": "In the CHO recovery case the UE applies the stored condRRCReconfig with 5.3.5.3 and sets choCellId if it supports RLF-Report for conditional handover."
    },
    "FiveG.NrRrc.reestEitherRecovery": {
     "digest": "b623f8a6acfdbbffec07",
     "match": true,
     "observable": true,
-    "why": "When both CHO and LTM recovery apply, the UE executes one of them, as left to implementation."
+    "why": "When both the CHO and the LTM recovery conditions hold the UE executes one of the two procedures, at its choice."
    },
    "FiveG.NrRrc.reestEndsInIdle": {
     "digest": "1b39de07a89a58b25514",
     "match": true,
     "observable": true,
-    "why": "Inter-RAT selection under T311, failed RRCReestablishment check, T311/T301 expiry and loss of suitability send the UE to RRC_IDLE with 'RRC connection failure'."
+    "why": "Selecting an inter-RAT cell while T311 runs (and the failures of the other sources) leads to the actions upon going to RRC_IDLE with release cause RRC connection failure."
    },
    "FiveG.NrRrc.reestLtmRecovery": {
     "digest": "7051efbb43b9bdae81de",
     "match": true,
     "observable": true,
-    "why": "In the LTM recovery case the UE sets ltm-RecoveryCellId if supported and performs the LTM cell switch."
+    "why": "In the LTM recovery case the UE performs the LTM cell switch of 5.3.5.18.6 and sets ltm-RecoveryCellId if it supports RLF-Report for MCG LTM cell switch."
+   },
+   "FiveG.NrRrc.reestRecoversWithoutRequest": {
+    "digest": "bc216d173f8226139328",
+    "match": true,
+    "observable": true,
+    "why": "In the CHO or LTM recovery case the else branch, with T301, CCCH configuration and the RRCReestablishmentRequest, is not executed."
    },
    "FiveG.NrRrc.reestReleasesConfigurations": {
     "digest": "c8e635c6522a1d152bd0",
     "match": true,
     "observable": true,
-    "why": "The MAC reset and listed releases happen at initiation without attempt configuration, and in the 5.3.7.3 else branch with it."
+    "why": "Without attemptCondReconfig or attemptLTM-Switch the releases happen at initiation, and with them in the else branch here: MAC reset, spCellConfig, SCells, MR-DC release, the listed configurations and running timers, VarCSI-LogMeasReport."
    },
    "FiveG.NrRrc.reestSelectionSteps": {
     "digest": "0c6db0da226d370dc6dd",
     "match": true,
     "observable": true,
-    "why": "After selecting a suitable cell or relay the UE ensures essential SI, stops T311, handles T390 and stops the other selection."
+    "why": "Upon selecting a suitable cell (or relay) the UE ensures essential SI, stops T311, stops T390 and performs 5.3.14.4 if T390 runs, and stops the relay (re)selection if ongoing."
    }
   },
   "missing": [
-   "When CHO or LTM recovery is performed, the else-branch actions (T301 start, default configuration, RRCReestablishmentRequest) are excluded, and no item objects to them."
+   "No item objects when the UE applies a stored condRRCReconfig or performs the LTM cell switch while the CHO or LTM recovery conditions do not hold."
   ],
   "out": null,
   "failed": 0
@@ -1049,13 +1131,25 @@
  "5.3.7.4": {
   "text": "b7fb4d39d8e7b284",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
+   "FiveG.NrRrc.reestIdentityValues": {
+    "digest": "7db39ca270ae0bdf1f9a",
+    "match": true,
+    "observable": true,
+    "why": "c-RNTI, physCellId and shortMAC-I are those of the source PCell after reconfiguration with sync or mobility from NR failure, otherwise of the PCell where the trigger occurred."
+   },
+   "FiveG.NrRrc.reestMacCalculation": {
+    "digest": "a99ed6c0baee9acb58f3",
+    "match": true,
+    "observable": true,
+    "why": "The MAC-I is computed over VarShortMAC-Input with the key of the right PCell and COUNT, BEARER and DIRECTION all ones."
+   },
    "FiveG.NrRrc.reestRequestCellId": {
     "digest": "5ff1d7a3e5114572c0a7",
     "match": true,
     "observable": true,
-    "why": "reestablishmentCellId is set after RLF, reconfiguration with sync failure, or mobility from NR failure with voiceFallbackIndication."
+    "why": "reestablishmentCellId is set after radio link failure, reconfiguration with sync failure, or mobility from NR failure with voiceFallbackIndication."
    },
    "FiveG.NrRrc.reestRequestContent": {
     "digest": "3625401cfeafc22782d4",
@@ -1067,17 +1161,17 @@
     "digest": "bde5e3f7cb01b1ab8888",
     "match": true,
     "observable": true,
-    "why": "The UE re-establishes PDCP of SRB1, applies the remote or direct SRB1 setup, suspends SRB1 security, resumes SRB1 and indicates TA report if enabled."
+    "why": "The UE re-establishes PDCP for SRB1, sets up SL RLC or RLC with the defaults, suspends SRB1 security, resumes SRB1 and indicates TA report initiation when enabled and supported."
    },
    "FiveG.NrRrc.reestSubmitsRequest": {
     "digest": "fe7ed019134e8d8ac2ec",
     "match": true,
     "observable": true,
-    "why": "The UE submits RRCReestablishmentRequest."
+    "why": "The UE submits RRCReestablishmentRequest to lower layers."
    }
   },
   "missing": [
-   "c-RNTI, physCellId and shortMAC-I are set from the source PCell or the PCell of the trigger, with the shortMAC-I computed as stated; no item checks these values."
+   "No item objects when reestablishmentCellId is set in VarRLF-Report for a re-establishment triggered otherwise than by radio link failure, reconfiguration with sync failure, or mobility from NR failure with voiceFallbackIndication."
   ],
   "out": null,
   "failed": 0
@@ -1231,55 +1325,59 @@
  "5.3.8.2": {
   "text": "4dfac906546988b2",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
+   "FiveG.NrRrc.releaseInactiveOnlyWhenResuming": {
+    "digest": "1f2fb7f4b539936461a2",
+    "match": true,
+    "observable": true,
+    "why": "A UE in RRC_INACTIVE is released (to RRC_INACTIVE or RRC_IDLE) only when it tries to resume, for resume, RNA update or SDT."
+   },
    "FiveG.NrRrc.releaseMayRedirect": {
     "digest": "bafa817d761348cfe1a2",
     "match": true,
     "observable": true,
-    "why": "The release procedure may redirect the UE to another frequency."
+    "why": "The release procedure can be used to release and redirect a UE to another frequency."
    },
    "FiveG.NrRrc.releaseSuspendNeedsBearers": {
     "digest": "ad5a47235df2d7f22d08",
     "match": true,
     "observable": true,
-    "why": "Suspension needs SRB2 and at least one DRB/MRB (or SRB2 for IAB/NCR)."
+    "why": "Suspension from RRC_CONNECTED needs SRB2 and at least one DRB or multicast MRB, or SRB2 alone for IAB and NCR."
    }
   },
-  "missing": [
-   "RRCRelease to a UE in RRC_INACTIVE is sent only when the UE tries to resume, and no item objects to it otherwise."
-  ],
+  "missing": [],
   "out": null,
   "failed": 0
  },
  "5.3.8.3": {
   "text": "23ae5a7816646a2e",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.releaseCommonSteps": {
     "digest": "8013633ac89e92fd38e5",
     "match": true,
     "observable": true,
-    "why": "LTM release, conditional reconfiguration and condTrigger removal, servingSecurityCellSetId removal and CSI log discard happen on suspension and in 5.3.11."
+    "why": "Both on suspension and on going to RRC_IDLE the UE releases LTM configuration, conditional reconfiguration, the security cell set, condTrigger measurements and VarCSI-LogMeasReport entries."
    },
    "FiveG.NrRrc.releaseContext": {
     "digest": "9b5a9c294c95c7e1dd41",
     "match": true,
     "observable": true,
-    "why": "The stored context updates of the applicable case are done on suspension."
+    "why": "After a resume request the UE stops T319/T319a, updates keys, NCC, cell identity and C-RNTI/PCI in the stored context and ends SDT; otherwise it releases the logging configurations and stores the full context and containers."
    },
    "FiveG.NrRrc.releaseContextNotOther": {
     "digest": "61bc8fc1e81734a57354",
     "match": true,
     "observable": true,
-    "why": "The stored context updates of the resume case and of the other case are each done only in their case."
+    "why": "The stored-context updates of the resume case and the full storage of the other case are each done only in their own case."
    },
    "FiveG.NrRrc.releaseDeprioritisation": {
     "digest": "819d24a7ca1736ff9a93",
     "match": true,
     "observable": true,
-    "why": "With deprioritisationReq and support, T325 is started and the request stored."
+    "why": "With deprioritisationReq and support of the feature, the UE starts T325 and stores the request."
    },
    "FiveG.NrRrc.releaseEntersInactive": {
     "digest": "37678f3da42619f8e730",
@@ -1291,181 +1389,187 @@
     "digest": "77e07ae34844c43f1ae3",
     "match": true,
     "observable": true,
-    "why": "NCR-MT forwarding indications are given on suspension and in 5.3.11."
+    "why": "An NCR-MT with ncr-FwdConfig continues forwarding on periodic resources if configured, else ceases forwarding (and ceases on going to RRC_IDLE)."
    },
    "FiveG.NrRrc.releaseForwardingNotOther": {
     "digest": "638fb9169b48a34c729f",
     "match": true,
     "observable": true,
-    "why": "Forwarding indications to NCR-Fwd follow the periodic resource case only."
+    "why": "The NCR forwarding indications are only those tied to the periodic resource configuration."
    },
    "FiveG.NrRrc.releaseGoesIdle": {
     "digest": "9c4dfe3b91d35213baf1",
     "match": true,
     "observable": true,
-    "why": "Without AS security or without suspendConfig the UE goes to RRC_IDLE with cause 'other'."
+    "why": "Without AS security, or without suspendConfig, the UE performs the actions upon going to RRC_IDLE with release cause other."
    },
    "FiveG.NrRrc.releaseIdleMeasurementNotOther": {
     "digest": "02baea6e04bbad337e84",
     "match": true,
     "observable": true,
-    "why": "The measIdleConfig storage and T331 start happen only when measIdleConfig is set to setup, field by field."
+    "why": "The measIdleConfig storage steps are only done when it is set to setup and the field is included."
    },
    "FiveG.NrRrc.releaseIdleMeasurementSetup": {
     "digest": "d737fee542591796e334",
     "match": true,
     "observable": true,
-    "why": "With measIdleConfig set to setup the UE stores the duration and fields and starts T331."
+    "why": "With measIdleConfig set to setup the UE stores measIdleDuration, starts T331 and stores each included list."
    },
    "FiveG.NrRrc.releaseIgnoresWithoutSecurity": {
     "digest": "5f8dac3729a55c19a033",
     "match": true,
     "observable": true,
-    "why": "Without AS security the UE ignores every field but waitTime."
+    "why": "Without AS security the UE ignores every field of RRCRelease except waitTime."
    },
    "FiveG.NrRrc.releaseInTime": {
     "digest": "42deaa20ccd3fd50e1dd",
     "match": true,
     "observable": true,
-    "why": "The actions happen 60 ms after reception, or earlier upon lower layer acknowledgement."
+    "why": "The delayed actions happen 60 ms after reception, or at the earlier acknowledgement."
    },
    "FiveG.NrRrc.releaseIndirectPaths": {
     "digest": "bf519fe1c84c04a4b270",
     "match": true,
     "observable": true,
-    "why": "SL indirect path, N3C indirect path and N3C relay configurations are released on suspension and in 5.3.11."
+    "why": "SL indirect path, N3C indirect path and N3C relay releases are done when configured, on suspension and on going to RRC_IDLE."
    },
    "FiveG.NrRrc.releaseMayActOnAck": {
     "digest": "cc2adcbb3079ccac2842",
     "match": true,
     "observable": true,
-    "why": "The UE may act when lower layers acknowledge the receipt of RRCRelease."
+    "why": "The UE may act when lower layers indicate the successful acknowledgement, if earlier than 60 ms."
    },
    "FiveG.NrRrc.releaseMaySelect": {
     "digest": "403ecb9f0570e860673a",
     "match": true,
     "observable": true,
-    "why": "A remote capable UE may choose cell selection, relay selection or both."
+    "why": "A UE capable of L2 U2N Remote UE may perform cell selection, relay selection or both."
    },
    "FiveG.NrRrc.releaseMayStopT430": {
     "digest": "2f6bce769b7883f97b12",
     "match": true,
     "observable": true,
-    "why": "Stopping T430 is left to UE implementation when going to RRC_INACTIVE or RRC_IDLE."
+    "why": "Notes of this clause and of 5.3.11 leave it to the UE whether to stop T430, which 5.3.11 otherwise exempts from stopping."
    },
    "FiveG.NrRrc.releaseNoDeprioritisation": {
     "digest": "c634a33da8ef3f20ac34",
     "match": true,
     "observable": true,
-    "why": "Deprioritisation is applied only when deprioritisationReq is included and supported."
+    "why": "T325 and the deprioritisation storage are only done with deprioritisationReq and support."
    },
    "FiveG.NrRrc.releaseNoRelaySelection": {
     "digest": "9811585b13948567ce5a",
     "match": true,
     "observable": true,
-    "why": "A UE not capable of L2 U2N Remote UE performs cell selection only, never relay selection."
+    "why": "A UE not capable of L2 U2N Remote UE performs cell selection only, not relay selection."
    },
    "FiveG.NrRrc.releaseNoWaitTime": {
     "digest": "0940f271b381cd4ef0a3",
     "match": true,
     "observable": true,
-    "why": "Without waitTime the UE does not start T302 on suspension."
+    "why": "Without waitTime in the suspending RRCRelease, T302 is not started and no access barring is indicated."
    },
    "FiveG.NrRrc.releaseNotIdleWhenSuspended": {
     "digest": "c8a49d929fae8b00bc2c",
     "match": true,
     "observable": true,
-    "why": "With AS security and suspendConfig the UE enters RRC_INACTIVE instead of performing 5.3.11."
+    "why": "With AS security and suspendConfig the UE does not go to RRC_IDLE."
    },
    "FiveG.NrRrc.releaseNothingElseWithoutSecurity": {
     "digest": "6cec78f0f45b6f931fc8",
     "match": true,
     "observable": true,
-    "why": "Without AS security the UE goes to RRC_IDLE, so the field-driven actions are not done."
+    "why": "Without AS security the UE ignores every field but waitTime and the procedure ends in RRC_IDLE, so none of the field-driven actions are done."
    },
    "FiveG.NrRrc.releasePriorities": {
     "digest": "981d681130036c57e15d",
     "match": true,
     "observable": true,
-    "why": "Priorities are stored (and T320 started) when cellReselectionPriorities is included, otherwise the broadcast ones apply."
+    "why": "The UE stores dedicated priorities and starts T320 if t320 is included, or else applies broadcast priorities."
    },
    "FiveG.NrRrc.releasePrioritiesNotOther": {
     "digest": "2912356998406dd2257f",
     "match": true,
     "observable": true,
-    "why": "Priority actions happen only in their branch."
+    "why": "Storing priorities, starting T320 and applying broadcast priorities are each tied to presence or absence of cellReselectionPriorities and t320."
    },
    "FiveG.NrRrc.releaseRanVisible": {
     "digest": "f3a30ffdb25aaa27ccb3",
     "match": true,
     "observable": true,
-    "why": "RAN visible application layer actions are done for configurations with appLayerIdleInactiveConfig on suspension and in 5.3.11."
+    "why": "For each application layer measurement configuration with appLayerIdleInactiveConfig the UE forwards the id, discards RAN visible reports and initiates 5.5b.1.2."
    },
    "FiveG.NrRrc.releaseRedirectNotOther": {
     "digest": "f4c59f96f6f570220b99",
     "match": true,
     "observable": true,
-    "why": "cnType and EPS fallback actions happen only with redirection to eutra and the relevant field."
+    "why": "The CN type indication and the EPS fallback consideration are only done under redirection to E-UTRA with the respective field."
    },
    "FiveG.NrRrc.releaseRedirectToEutra": {
     "digest": "6a58ce87f14cbfb8776b",
     "match": true,
     "observable": true,
-    "why": "With redirection to eutra, cnType is passed to upper layers and voiceFallbackIndication marks EPS fallback."
+    "why": "On redirection to E-UTRA the UE indicates the CN types if cnType is included and considers EPS fallback if voiceFallbackIndication is included."
    },
    "FiveG.NrRrc.releaseSdtConfig": {
     "digest": "e1aef382419f31a58c47",
     "match": true,
     "observable": true,
-    "why": "The SDT steps are done when sdt-Config and their fields are configured."
+    "why": "With sdt-Config the UE marks the SDT DRBs and SRB2, re-establishes RLC, triggers PDCP SDU discard and configures CG-SDT resources."
    },
    "FiveG.NrRrc.releaseSdtNotOther": {
     "digest": "6d4315885f0b569f7723",
     "match": true,
     "observable": true,
-    "why": "The SDT steps happen only when sdt-Config (and the relevant fields) are configured."
+    "why": "The SDT configuration steps are done only when sdt-Config (and the respective field) is configured."
    },
    "FiveG.NrRrc.releaseSelectsCell": {
     "digest": "49c2265c4be3f19ce2d2",
     "match": true,
     "observable": true,
-    "why": "A UE not capable of L2 U2N Remote UE performs cell selection when entering RRC_INACTIVE or RRC_IDLE."
+    "why": "A UE not capable of L2 U2N Remote UE performs cell selection."
+   },
+   "FiveG.NrRrc.releaseSelectsOneOrBoth": {
+    "digest": "ead4bb66eba06afd7eef",
+    "match": true,
+    "observable": true,
+    "why": "A UE capable of L2 U2N Remote UE performs cell selection, relay selection or both, at least one of them."
    },
    "FiveG.NrRrc.releaseSrb1": {
     "digest": "98bee7275a6bbb4562a8",
     "match": true,
     "observable": true,
-    "why": "The SRB1 action of the applicable case is done on suspension."
+    "why": "The SRB1 handling for a remote UE without MP or for other UEs is performed."
    },
    "FiveG.NrRrc.releaseSrb1NotOther": {
     "digest": "72f3cd3aa38e8ade5ffb",
     "match": true,
     "observable": true,
-    "why": "Each SRB1 action (PC5 release, SL RLC, RLC re-establishment) belongs only to its case."
+    "why": "The SRB1 handling is exclusive: PC5 release or SL RLC for a remote UE without MP, RLC re-establishment otherwise."
    },
    "FiveG.NrRrc.releaseSrsNotOther": {
     "digest": "de808e88b8617993e817",
     "match": true,
     "observable": true,
-    "why": "SRS for positioning actions happen only for the fields that ask for them."
+    "why": "The SRS for positioning steps are not done without their triggering fields."
    },
    "FiveG.NrRrc.releaseSrsPositioning": {
     "digest": "9a8e1e08f8a6504ded3f",
     "match": true,
     "observable": true,
-    "why": "SRS for positioning actions are done for the fields present."
+    "why": "The SRS for positioning steps follow srs-PosRRC-Inactive/srs-PosTx-Hopping and the setup or release of the two validity area fields."
    },
    "FiveG.NrRrc.releaseStopsT331": {
     "digest": "ff8aa03262a9d20dcb89",
     "match": true,
     "observable": true,
-    "why": "With measIdleConfig and T331 running the UE stops T331 and performs 5.7.8.3."
+    "why": "With measIdleConfig and T331 running, the UE stops T331 and performs 5.7.8.3."
    },
    "FiveG.NrRrc.releaseStopsT390": {
     "digest": "1e5e2e2ac9263daeaa87",
     "match": true,
     "observable": true,
-    "why": "T390 is stopped and 5.3.14.4 performed if T390 runs, both on suspension and in 5.3.11."
+    "why": "If T390 runs, the UE stops it and performs 5.3.14.4."
    },
    "FiveG.NrRrc.releaseStopsTimers": {
     "digest": "29b85e0e7fd5df3f96ea",
@@ -1477,53 +1581,54 @@
     "digest": "f8c76ecd09759dac1e50",
     "match": true,
     "observable": true,
-    "why": "On suspension the UE resets MAC and applies suspendConfig except the NCC."
+    "why": "On suspension the UE resets MAC and applies suspendConfig except nextHopChainingCount."
    },
    "FiveG.NrRrc.releaseSuspendLast": {
     "digest": "8d70e10b36791ad2a189",
     "match": true,
     "observable": true,
-    "why": "The final suspension steps happen in their conditions."
+    "why": "On suspension the UE starts T380 if t380 is included, indicates the suspension, acts as paged on resumeIndication and applies multicast PTM and MCCH monitoring under their conditions."
    },
    "FiveG.NrRrc.releaseSuspendLastNotOther": {
     "digest": "f750816711d78dd42063",
     "match": true,
     "observable": true,
-    "why": "The final suspension steps happen only in their conditions."
+    "why": "T380, the paging-like actions for resumeIndication and the multicast PTM steps are tied to their conditions and are not done otherwise."
    },
    "FiveG.NrRrc.releaseSuspendsBearers": {
     "digest": "9d4986664e5e0fa8b19c",
     "match": true,
     "observable": true,
-    "why": "On suspension the UE suspends the bearers and releases relay channels and SRAP when configured."
+    "why": "On suspension the UE suspends SRBs, DRBs and the multicast MRBs not received in RRC_INACTIVE, indicates PDCP suspend and releases relay RLC channels and SRAP if configured."
    },
    "FiveG.NrRrc.releaseT316NotOther": {
     "digest": "4d3655d6c39f054c0e98",
     "match": true,
     "observable": true,
-    "why": "With T316 running, the RLF report is updated if fast MCG recovery reporting is supported, otherwise cleared, not both."
+    "why": "The VarRLF-Report updates and the clearing are exclusive according to the fast MCG recovery support."
    },
    "FiveG.NrRrc.releaseT316Report": {
     "digest": "6a1b4cb3efbf03ca9d1d",
     "match": true,
     "observable": true,
-    "why": "With T316 running the RLF report is updated or cleared depending on support."
+    "why": "When T316 runs, the UE sets elapsedTimeT316 and pSCellId if it supports RLF-Report for fast MCG recovery, else clears VarRLF-Report."
    },
    "FiveG.NrRrc.releaseWaitTime": {
     "digest": "2a8f23f6ce3bc39f4e95",
     "match": true,
     "observable": true,
-    "why": "With waitTime the UE starts T302 and informs upper layers of barring, on suspension and in 5.3.11."
+    "why": "With waitTime the UE starts T302 and informs upper layers of the access barring, on suspension and on going to RRC_IDLE."
    },
    "FiveG.NrRrc.releaseWaits": {
     "digest": "3996ae9105a50b006426",
     "match": true,
     "observable": true,
-    "why": "The release actions are delayed from the reception of RRCRelease."
+    "why": "The actions are delayed from the reception of RRCRelease, so none is done upon the reception itself."
    }
   },
   "missing": [
-   "A UE capable of L2 U2N Remote UE entering RRC_INACTIVE must perform at least one of cell selection and relay selection, which the 'may' items do not oblige."
+   "With AS security but without suspendConfig, no item objects to the suspend-branch actions such as applying suspendConfig, suspending the bearers or entering RRC_INACTIVE.",
+   "No item objects to stopping T331 and performing 5.7.8.3 when RRCRelease has no measIdleConfig or T331 is not running."
   ],
   "out": null,
   "failed": 0
@@ -1625,91 +1730,91 @@
  "5.3.11": {
   "text": "1d8b3c811ede50e2",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.NrRrc.idleAlleviatesT302": {
     "digest": "8818564f33bc9dca0468",
     "match": true,
     "observable": true,
-    "why": "When not triggered by RRCRelease with waitTime, a running T302 is stopped and 5.3.14.4 performed."
+    "why": "Without a waitTime from RRCRelease, a running T302 is stopped and 5.3.14.4 is performed."
    },
    "FiveG.NrRrc.idleAppLayer": {
     "digest": "c1379a0bcbb89dbf82e9",
     "match": true,
     "observable": true,
-    "why": "Application layer configurations without appLayerIdleInactiveConfig are released with the listed steps."
+    "why": "For each application layer measurement configuration without appLayerIdleInactiveConfig the four listed actions are performed."
    },
    "FiveG.NrRrc.idleClears": {
     "digest": "c1cdf83f90342f87066b",
     "match": true,
     "observable": true,
-    "why": "The UE discards the Inactive AS context, suspendConfig, aerial-Config, keys, radio resources and stored segments."
+    "why": "The UE discards the UE Inactive AS context, releases suspendConfig and aerial-Config if configured, discards the keys, releases all radio resources and discards stored segments."
    },
    "FiveG.NrRrc.idleEntersIdle": {
     "digest": "1920d838735fdf4db3fd",
     "match": true,
     "observable": true,
-    "why": "Outside the exception the UE enters RRC_IDLE."
+    "why": "Outside the inter-RAT and EPS fallback exceptions the UE enters RRC_IDLE."
    },
    "FiveG.NrRrc.idleFirstSteps": {
     "digest": "a801510ce0f252b35c17",
     "match": true,
     "observable": true,
-    "why": "The UE resets MAC and sets pendingRNA-Update to false if true."
+    "why": "The UE resets MAC and sets pendingRNA-Update to false if it was true."
    },
    "FiveG.NrRrc.idleKeepsPriorities": {
     "digest": "b421b03dd7f2d319909a",
     "match": true,
     "observable": true,
-    "why": "Dedicated priorities are discarded only when leaving RRC_INACTIVE not by RRCRelease."
+    "why": "The dedicated priorities are discarded only when leaving RRC_INACTIVE not triggered by RRCRelease."
    },
    "FiveG.NrRrc.idleKeepsTimers": {
     "digest": "4ea1a77c07d8f133187a",
     "match": true,
     "observable": true,
-    "why": "T325, T330, T331, T400, and T320 unless leaving RRC_INACTIVE otherwise, keep running."
+    "why": "T325, T330, T331, T400, and T320 unless leaving RRC_INACTIVE otherwise than by RRCRelease, are exempt from stopping."
    },
    "FiveG.NrRrc.idleLeavesInactive": {
     "digest": "e55ef80cf5eef7e30723",
     "match": true,
     "observable": true,
-    "why": "Leaving RRC_INACTIVE the UE discards the dedicated priorities (not by RRCRelease) and ends an ongoing SDT."
+    "why": "When leaving RRC_INACTIVE otherwise than by RRCRelease stored priorities are discarded, and an ongoing SDT is considered not ongoing."
    },
    "FiveG.NrRrc.idleStaysWhenExcepted": {
     "digest": "96c83a9886cfd0592fdd",
     "match": true,
     "observable": true,
-    "why": "In the inter-RAT and EPS fallback cases the UE does not enter RRC_IDLE and select in NR."
+    "why": "After inter-RAT reselection, inter-RAT selection while T311 runs or E-UTRA selection for EPS fallback, the UE does not enter RRC_IDLE or select a cell or relay here."
    },
    "FiveG.NrRrc.idleStopsT302": {
     "digest": "c815ac11edb0dc1184de",
     "match": true,
     "observable": true,
-    "why": "A running T302 is stopped in both branches."
+    "why": "T302 is stopped if running, in both the waitTime and the other branch."
    },
    "FiveG.NrRrc.idleStopsT320": {
     "digest": "0157f05f530f5fbdaf06",
     "match": true,
     "observable": true,
-    "why": "Leaving RRC_INACTIVE not by RRCRelease, T320 is stopped if running."
+    "why": "When leaving RRC_INACTIVE not triggered by RRCRelease, T320 is stopped if running."
    },
    "FiveG.NrRrc.idleStopsTimers": {
     "digest": "f322abe8da849fb75275",
     "match": true,
     "observable": true,
-    "why": "All running timers but T302, T320, T325, T330, T331, T400 and T430 are stopped."
+    "why": "All running timers except T302, T320, T325, T330, T331, T400 and T430 are stopped."
    },
    "FiveG.NrRrc.idleTellsUpper": {
     "digest": "e4fc7aa791d7ed19f278",
     "match": true,
     "observable": true,
-    "why": "The release is indicated to upper layers with its release cause."
+    "why": "The UE indicates the release of the RRC connection to upper layers with the release cause of this call."
    },
    "FiveG.NrRrc.releaseCommonSteps": {
     "digest": "8013633ac89e92fd38e5",
     "match": true,
     "observable": true,
-    "why": "LTM release, conditional reconfiguration and condTrigger removal, servingSecurityCellSetId removal and CSI log discard are done."
+    "why": "The LTM release, conditional reconfiguration removal, security cell set removal, condTrigger measurement removal and VarCSI-LogMeasReport discard are performed."
    },
    "FiveG.NrRrc.releaseForwarding": {
     "digest": "77e07ae34844c43f1ae3",
@@ -1721,53 +1826,59 @@
     "digest": "bf519fe1c84c04a4b270",
     "match": true,
     "observable": true,
-    "why": "SL indirect path, N3C indirect path and N3C relay configurations are released."
+    "why": "SL indirect path, N3C indirect path and N3C relay releases are done when configured upon going to RRC_IDLE."
    },
    "FiveG.NrRrc.releaseMaySelect": {
     "digest": "403ecb9f0570e860673a",
     "match": true,
     "observable": true,
-    "why": "A remote capable UE may choose cell selection, relay selection or both."
+    "why": "A UE capable of L2 U2N Remote UE may perform cell selection, relay selection or both."
    },
    "FiveG.NrRrc.releaseMayStopT430": {
     "digest": "2f6bce769b7883f97b12",
     "match": true,
     "observable": true,
-    "why": "Stopping T430 is left to UE implementation when going to RRC_IDLE or RRC_INACTIVE."
+    "why": "NOTE 2 leaves it to the UE whether to stop T430, which the normative text exempts."
    },
    "FiveG.NrRrc.releaseNoRelaySelection": {
     "digest": "9811585b13948567ce5a",
     "match": true,
     "observable": true,
-    "why": "A UE not capable of L2 U2N Remote UE performs only cell selection."
+    "why": "A UE not capable of L2 U2N Remote UE does not perform relay selection."
    },
    "FiveG.NrRrc.releaseRanVisible": {
     "digest": "f3a30ffdb25aaa27ccb3",
     "match": true,
     "observable": true,
-    "why": "RAN visible application layer actions are done for configurations with appLayerIdleInactiveConfig."
+    "why": "For each configuration with appLayerIdleInactiveConfig the UE forwards the id, discards RAN visible reports and initiates 5.5b.1.2."
    },
    "FiveG.NrRrc.releaseSelectsCell": {
     "digest": "49c2265c4be3f19ce2d2",
     "match": true,
     "observable": true,
-    "why": "A UE not capable of L2 U2N Remote UE performs cell selection."
+    "why": "A UE not capable of L2 U2N Remote UE enters RRC_IDLE and performs cell selection, outside the listed exceptions."
+   },
+   "FiveG.NrRrc.releaseSelectsOneOrBoth": {
+    "digest": "ead4bb66eba06afd7eef",
+    "match": true,
+    "observable": true,
+    "why": "A UE capable of L2 U2N Remote UE performs cell selection, relay selection or both, at least one."
    },
    "FiveG.NrRrc.releaseStopsT390": {
     "digest": "1e5e2e2ac9263daeaa87",
     "match": true,
     "observable": true,
-    "why": "If T390 runs it is stopped and 5.3.14.4 performed."
+    "why": "If T390 runs it is stopped for all access categories and 5.3.14.4 is performed."
    },
    "FiveG.NrRrc.releaseWaitTime": {
     "digest": "2a8f23f6ce3bc39f4e95",
     "match": true,
     "observable": true,
-    "why": "With waitTime in RRCRelease the UE starts T302 and informs upper layers of barring."
+    "why": "With waitTime in RRCRelease the UE starts T302 and informs upper layers of access barring."
    }
   },
   "missing": [
-   "A UE capable of L2 U2N Remote UE entering RRC_IDLE must perform at least one of cell selection and relay selection, which the 'may' items do not oblige."
+   "When going to RRC_IDLE was not triggered by an RRCRelease with waitTime, no item objects to starting T302 or informing upper layers of access barring."
   ],
   "out": null,
   "failed": 0
@@ -2035,23 +2146,87 @@
  "SIB1": {
   "text": "7ed454e6393b9dbb",
   "reader": "Opus 5.5",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "rules": {
    "FiveG.Mac.featureSetSelection": {
     "digest": "38ad519699d37d5743f9",
     "match": true,
     "observable": true,
-    "why": "The MAC entity chooses resources of the feature combination that SIB1 priorities and 38.321 select."
+    "why": "The feature-based set selection of 38.321 5.1.1b/5.1.1d with featurePriorities, where a lower value means a higher priority, is followed."
+   },
+   "FiveG.NrRrc.sib1EdrxOnlyIfAllowed": {
+    "digest": "498676fa0e1cba60365b",
+    "match": true,
+    "observable": true,
+    "why": "The UE stops using each kind of extended DRX in RRC_IDLE/RRC_INACTIVE when the corresponding eDRX-Allowed field is absent."
+   },
+   "FiveG.NrRrc.sib1FeaturePriorities": {
+    "digest": "0d5da8bee50d7f2adc8d",
+    "match": true,
+    "observable": true,
+    "why": "The network signals a priority for every feature mapped to FeatureCombinationPreambles and never the same priority for two features."
+   },
+   "FiveG.NrRrc.sib1IgnoresOldAssistance": {
+    "digest": "46aef8405dbf9e23bad9",
+    "match": true,
+    "observable": true,
+    "why": "If uac-AC1-SelectAssistInfo-r16 is present the UE ignores uac-AccessCategory1-SelectionAssistanceInfo."
+   },
+   "FiveG.NrRrc.sib1NtnBarring": {
+    "digest": "c9660e821c6b9d9bab60",
+    "match": true,
+    "observable": true,
+    "why": "In an NTN cell the network always includes cellBarredNTN and sets cellBarred in the MIB to barred."
+   },
+   "FiveG.NrRrc.sib1ResumeMessage": {
+    "digest": "4582b64d9b1de9c7e859",
+    "match": true,
+    "observable": true,
+    "why": "The UE uses fullI-RNTI with RRCResumeRequest1 if useFullResumeID is present, otherwise shortI-RNTI with RRCResumeRequest."
+   },
+   "FiveG.NrRrc.sib1TimersInPCell": {
+    "digest": "65416b8812435c0a2b79",
+    "match": true,
+    "observable": true,
+    "why": "The cell operating as PCell always provides ue-TimersAndConstants."
+   },
+   "FiveG.NrRrc.sib1TwoRxNotBarred": {
+    "digest": "5a743581ef9c771b0830",
+    "match": true,
+    "observable": true,
+    "why": "If cellBarred2RxXR is absent in a 4Rx-mandated band, a 2Rx XR UE treats the cell as not barred."
    }
   },
   "missing": [
-   "The UE stops using extended DRX for CN paging when eDRX-AllowedIdle is absent, and the eDRX for RAN paging when eDRX-AllowedInactive (r17/r18) is absent.",
-   "The network does not signal the same feature priority for more than one feature, and signals a priority for every feature mapping to a FeatureCombinationPreambles.",
-   "The PCell always provides ue-TimersAndConstants.",
-   "In an NTN cell the network includes cellBarredNTN and sets cellBarred in MIB to barred.",
-   "The UE uses fullI-RNTI and RRCResumeRequest1 when useFullResumeID is present, otherwise shortI-RNTI and RRCResumeRequest.",
-   "The UE ignores uac-AccessCategory1-SelectionAssistanceInfo when uac-AC1-SelectAssistInfo-r16 is present.",
-   "A 2Rx XR UE treats the cell as not barred when cellBarred2RxXR is absent on a band with mandated 4Rx."
+   "cellBarred2RxXR and intraFreqReselection2RxXR may be configured only in a band where 4Rx antenna ports are mandated, and UEs not indicating supportOf2RxXR ignore cellBarred2RxXR.",
+   "A RedCap (eRedCap) UE ignores the cellBarred 1Rx or 2Rx field for the other Rx capability when its own field is notBarred, and non-(e)RedCap UEs ignore these fields.",
+   "If cellBarredNTN, cellBarredATG or the VSAT barring fields are absent, the UE considers the cell not allowed for NTN, ATG or VSAT connectivity.",
+   "If intraFreqReselectionRedCap or intraFreqReselection-eRedCap is absent, the (e)RedCap UE treats the cell as barred.",
+   "A UE configured for NR or EUTRA idle/inactive measurements performs them while camping in a cell with idleModeMeasurementsNR/EUTRA and reports their availability when establishing or resuming there; reselectionMeasurementsNR similarly requires reporting availability.",
+   "Changes of hyperSFN should not result in system information change notifications.",
+   "The conditional presence rules hold, e.g. intraFreqReselection2RxXR present iff cellBarred2RxXR is present, and t319a-r18 mandatory in a cell supporting MT-SDT without sdt-ConfigCommon-r17.",
+   "Default values apply when fields are absent, e.g. Qqualmin negative infinity, Qqualminoffset and Qrxlevminoffset 0 dB, t319a-r17 when t319a-r18 is absent, sdt-RSRP-Threshold when mt-SDT-RSRP-Threshold is absent."
+  ],
+  "out": null,
+  "failed": 0
+ },
+ "SDAP-Config": {
+  "text": "cba35b22512a108f",
+  "reader": "Opus 5.5",
+  "date": "2027-01-01",
+  "rules": {
+   "FiveG.Sdap.defaultHasUplinkHeader": {
+    "digest": "5add223dffebc9c24c68",
+    "match": true,
+    "observable": true,
+    "why": "The network sets sdap-HeaderUL to present when defaultDRB is true."
+   }
+  },
+  "missing": [
+   "Among the SDAP-Config instances of one PDU session, defaultDRB is true in at most one.",
+   "A QFI is included at most once in mappedQoS-FlowsToAdd across all SDAP-Config instances of one PDU session.",
+   "On QoS flow remapping the QFI is included only in mappedQoS-FlowsToAdd of the new DRB and not in mappedQoS-FlowsToRelease of the old DRB.",
+   "sdap-HeaderUL and sdap-HeaderDL cannot be changed after the DRB is established."
   ],
   "out": null,
   "failed": 0

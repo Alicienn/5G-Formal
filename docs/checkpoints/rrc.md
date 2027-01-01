@@ -14,3 +14,7 @@ Why so much: the author wrote the vocabulary, then launched five copies of itsel
 - `generalAlgorithmsWithSync` asks for a reconfiguration with sync whenever the algorithms are given; the reader says that they are also given, unchanged, with the first bearers, from memory and not from a clause: to be looked at.
 - The missing demands are mostly prohibitions that no rule states, and fields of SIB1.
 - `FiveG.Sdap.defaultHasUplinkHeader` cited 6.3.2, a heading without text, so its reading there is worth nothing. It now cites SDAP-Config, where the field is described.
+
+# Third reading of the repaired clauses
+
+2027-01-01, a new reader of Opus 5.5, **$2.80**: 3 of 15 clauses without remark, one rule refused, 34 demands missing. Most are in the general description of the states (4.2.1) and in the field descriptions of SIB1 and SDAP-Config; the next slice of this package takes them, rather than one more repair.
