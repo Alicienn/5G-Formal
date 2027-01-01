@@ -555,7 +555,7 @@ def identityEnded : List StepCase := [1, 2].flatMap fun n => Access.all.flatMap 
 
 /-- After "Access identity 1 valid" (MPS) or "Access identity 2 valid" (MCS), the UE acts as a UE with this access identity in all NG-RAN of the registered PLMN or SNPN and its equivalent ones if the message came via 3GPP access, in non-3GPP access of them if it came via non-3GPP access, and in both if the UE is registered to the same PLMN or SNPN over both accesses. This holds until a REGISTRATION ACCEPT or a CONFIGURATION UPDATE COMMAND received in one of these ways says that it is not valid, or the UE selects a non-equivalent PLMN or SNPN. The same after a REGISTRATION ACCEPT. -/
 abbrev actsWithIdentityGiven : Rule (Step standing) where
-  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase identityHeld
@@ -568,7 +568,7 @@ def actsWithIdentityGiven.watch : Watch actsWithIdentityGiven where read := fun 
 
 /-- Once this has ended, the UE does not act so any more, unless it is configured by itself for this access identity. In no case does it outside N1 mode, where the access identity is not applicable. The same after a REGISTRATION ACCEPT. -/
 abbrev actsWithIdentityNoLonger : Rule (Step standing) where
-  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.4"⟩]
+  sources := [⟨"24.501", "5.4.4.3"⟩, ⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase identityEnded

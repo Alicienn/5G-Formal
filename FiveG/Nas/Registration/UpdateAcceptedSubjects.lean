@@ -31,7 +31,7 @@ def updAccepted1Scenario : List Event :=
   story 1000 "updAc1r0c0" (know [isUe, forUpdate, onlyPeriodic, acceptHas "the NSSAA to be performed indicator not set"] ++ lack [acceptHas "an allowed NSSAI"] ++ on takesAcceptSlices [keepsAllowedValid] ++ ends)
   ++ story 1100 "updAc1r0c1" (know [isUe, forUpdate, nbN1, acceptHas "the NSSAA to be performed indicator not set"] ++ lack [acceptHas "an allowed NSSAI"] ++ on takesAcceptSlices [keepsAllowedValid] ++ ends)
   ++ story 1200 "updAc1r1c0" (know [isUe, forUpdate, allowedMatchesSession] ++ on takesAcceptSlices [updatesSessionSlice] ++ ends)
-  ++ story 1300 "updAc1r2c0" (know [isUe, forUpdate, allowedMissesSession] ++ lack [sessionIsEmergency, onboardingSessionUp] ++ on takesAcceptSlices [releasesSessionAlone] ++ ends)
+  ++ story 1300 "updAc1r2c0" (know [isUe, forUpdate, allowedMissesSession] ++ lack [sessionItselfEmergency, sessionOfOnboarding] ++ on takesAcceptSlices [releasesSessionAlone] ++ ends)
   ++ story 1400 "updAc1r2c1" (know [isUe, forUpdate, sessionSliceNotHere] ++ on takesAcceptSlices [startsSessionRelease, startsDataOffChange] ++ ends)
   ++ story 1500 "updAc1r3c0" (know [isNetwork, forUpdate, sessionSliceNotHere] ++ on takesAcceptSlices [startsSessionRelease] ++ ends)
   ++ story 1600 "updAc1r4c0" (know [isUe, forUpdate] ++ lack [updateForEmergency] ++ on waitsForAllowedNssai [] [updatesWithUplinkStatus] ++ ends)
@@ -65,8 +65,10 @@ def updAccepted2Scenario : List Event :=
   ++ story 1700 "updAc2r5c0" (know [isUe, forUpdate, disasterUpdate, acceptHas "the result without additional information on disaster roaming", plmnIsForbidden] ++ on takesAcceptDisaster [holdsDisasterRegistered] ++ ends)
   ++ story 1800 "updAc2r5c1" (know [isUe, forUpdate, disasterUpdate, acceptHas "the result without additional information on disaster roaming", rplmnAllowable, disasterCellOffers] ++ on takesAcceptDisaster [holdsDisasterRegistered] ++ ends)
   ++ story 1900 "updAc2r5c2" (know [isUe, forUpdate, disasterUpdate, acceptHas "the result without additional information on disaster roaming", rplmnAllowable] ++ lack [disasterCellOffers] ++ on takesAcceptDisaster [holdsNormalRegistered] ++ ends)
-  ++ story 2000 "updAc2r6c0" (know [isUe, forUpdate, acceptHas "forbidden TAIs"] ++ lack [taisAlreadyForbidden] ++ on takesAcceptFeatures [storesForbiddenTais] ++ ends)
-  ++ story 2100 "updAc2r7c0" (know [isUe, forUpdate, acceptWithNid] ++ on takesAcceptLists [derivesRsnpnUp] ++ ends)
+  ++ story 2000 "updAc2r6c0" (know [isUe, forUpdate, listedForRoaming, ofOwnPlmns] ++ lack [alreadyForRoaming] ++ on acceptForbidsTai [stores taiForRoaming, takesTaiOffAreaList] ++ ends)
+  ++ story 2100 "updAc2r6c1" (know [isUe, forUpdate, listedForRegional, ofOwnPlmns] ++ lack [alreadyForRegional] ++ on acceptForbidsTai [stores taiForRegional, takesTaiOffAreaList] ++ ends)
+  ++ story 2200 "updAc2r6c2" (know [isUe, forUpdate] ++ lack [ofOwnPlmns] ++ on acceptForbidsTai [ignores theTai] ++ ends)
+  ++ story 2300 "updAc2r7c0" (know [isUe, forUpdate, acceptWithNid] ++ on takesAcceptLists [derivesRsnpnUp] ++ ends)
 
 def updAccepted2Subject : Subject where
   title := "What the UE does with the REGISTRATION ACCEPT of a registration for mobility and periodic registration update (24.501 5.5.1.3.4), part 3"

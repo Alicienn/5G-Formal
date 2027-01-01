@@ -433,9 +433,9 @@ abbrev t3540StopsForDeregistration : Rule (Step getsNetworkDeregistration) where
 def t3540StopsForDeregistration.watch : Watch t3540StopsForDeregistration where read := fun es => onlyAbout (t3540StopsForDeregistrationCases.flatMap (·.2.2)) (ueSteps getsNetworkDeregistration .whole es)
 
 def t3540StopsForCommonCases : List StepCase :=
-  [([t3540Case "b"], [], [stops t3540, respondsCommon]),
-   ([t3540Case "f"], [], [stops t3540, respondsCommon]),
-   ([t3540Case "i"], [], [stops t3540, respondsCommon])]
+  [([t3540Case "b"], [commandWithoutAck, commonIsStatus], [stops t3540, respondsCommon]),
+   ([t3540Case "f"], [commandWithoutAck, commonIsStatus], [stops t3540, respondsCommon]),
+   ([t3540Case "i"], [commandWithoutAck, commonIsStatus], [stops t3540, respondsCommon])]
 
 /-- In cases b, f and i, on a message of a network-initiated 5GMM common procedure, other than a CONFIGURATION UPDATE COMMAND without request of acknowledgement and a 5GMM STATUS, the UE stops T3540 and answers via the existing connection as 5.4 says. -/
 abbrev t3540StopsForCommon : Rule (Step getsCommonMessage) where
@@ -444,8 +444,8 @@ abbrev t3540StopsForCommon : Rule (Step getsCommonMessage) where
   actors := ["UE"]
   applies x := x.inCase t3540StopsForCommonCases
   demands x := x.done = true
-  respected := { facts := [((t3540Case "b"), true)], deed := stops t3540, done := true }
-  broken := { facts := [((t3540Case "b"), true)], deed := stops t3540, done := false }
+  respected := { facts := [((t3540Case "b"), true), (commandWithoutAck, false), (commonIsStatus, false)], deed := stops t3540, done := true }
+  broken := { facts := [((t3540Case "b"), true), (commandWithoutAck, false), (commonIsStatus, false)], deed := stops t3540, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def t3540StopsForCommon.watch : Watch t3540StopsForCommon where read := fun es => onlyAbout (t3540StopsForCommonCases.flatMap (·.2.2)) (ueSteps getsCommonMessage .whole es)

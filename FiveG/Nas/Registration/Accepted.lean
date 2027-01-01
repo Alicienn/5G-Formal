@@ -51,12 +51,11 @@ def readsRegistrationResultCases : List StepCase :=
    ([acceptHas "the result 3GPP access", registeredOnOther, otherSameNetwork, over .gpp], [], [leavesNon3gpp]),
    ([acceptHas "the result non-3GPP access"], [], [holdsRegisteredNon3gpp]),
    ([acceptHas "the result non-3GPP access", registeredOnOther, otherSameNetwork, over .non], [], [leaves3gpp]),
-   ([acceptHas "the result both accesses", registeredOnOther], [], [holdsRegisteredBoth]),
-   ([acceptHas "the result both accesses"], [registeredOnOther], [holdsRegisteredHere])]
+   ([acceptHas "the result both accesses", registeredOnOther], [], [holdsRegisteredBoth])]
 
-/-- The UE considers itself registered to the access or accesses that the registration result says. If it names one access while the UE is registered over the other one in the same PLMN or SNPN, the UE enters 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION with 5U2 NOT UPDATED over that other one. If it names both while the UE is not registered over the other access, the UE considers itself registered only to the access of the message. -/
+/-- The UE considers itself registered to the access or accesses that the registration result says. If it names one access while the UE is registered over the other one in the same PLMN or SNPN, the UE enters 5GMM-DEREGISTERED.ATTEMPTING-REGISTRATION with 5U2 NOT UPDATED over that other one. That both are named while the UE is not registered over the other access is an abnormal case, of 5.5.1.2.7 and 5.5.1.3.7. -/
 abbrev readsRegistrationResult : Rule (Step takesAcceptResult) where
-  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.2.7"⟩]
+  sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase readsRegistrationResultCases
@@ -72,7 +71,7 @@ def notRegisteredToBothCases : List StepCase :=
 
 /-- If the result names both accesses while the UE is not registered over the other one, the UE does not consider itself registered to both. -/
 abbrev notRegisteredToBoth : Rule (Step takesAcceptResult) where
-  sources := [⟨"24.501", "5.5.1.2.7"⟩, ⟨"24.501", "5.5.1.3.4"⟩, ⟨"24.501", "5.5.1.3.7"⟩]
+  sources := [⟨"24.501", "5.5.1.2.7"⟩, ⟨"24.501", "5.5.1.3.7"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase notRegisteredToBothCases

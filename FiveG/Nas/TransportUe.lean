@@ -253,7 +253,7 @@ def acknowledgesSorCases : List StepCase :=
    ([payloadIs sorContainer, supportsLocalizedSnpn], [payloadIs n1SmInformation, payloadIs smsPayload, payloadIs lppContainer, payloadIs policyContainer, payloadIs upuContainer, payloadIs lcsContainer, payloadIs ciotContainer, payloadIs slaaContainer, payloadIs eventNotification, payloadIs uppCmiContainer, payloadIs slppContainer, payloadIs multiplePayloads], [ulHolds mssnpnsilsBit])]
 /-- A SOR transparent container that the UE sends is the acknowledgement of the steering of roaming information, with the ME support of SOR-CMCI indicator set; the ME support of SOR-SNPN-SI indicator set when the UE supports access to an SNPN with credentials from a credentials holder and operates in SNPN access operation mode; the ME support of SOR-SNPN-SI-LS indicator set when it supports access to an SNPN for localized services. -/
 abbrev acknowledgesSor : Rule (Step ulAtUe) where
-  sources := [⟨"24.501", "5.4.5.2.2"⟩, ⟨"24.501", "5.4.5.3.3"⟩]
+  sources := [⟨"24.501", "5.4.5.2.2"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase acknowledgesSorCases

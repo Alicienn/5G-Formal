@@ -1,4 +1,4 @@
-import FiveG.Nas.Registration.Vocabulary
+import FiveG.Nas.Registration.UpdateVocabulary
 
 /-! What the UE does with the slicing, steering of roaming, interworking and access information of the REGISTRATION ACCEPT of an initial registration (24.501 5.5.1.2.4) -/
 namespace FiveG.Nas
@@ -104,10 +104,11 @@ def settlesInclusionModeCases : List StepCase :=
   [([acceptHas "an NSSAI inclusion mode"], [], [usesModeGiven]),
    ([modeStored], [acceptHas "an NSSAI inclusion mode"], [usesModeStored]),
    ([over .gpp], [acceptHas "an NSSAI inclusion mode", modeStored], [usesModeD]),
-   ([overUntrusted], [acceptHas "an NSSAI inclusion mode", modeStored], [usesModeB]),
-   ([overTrusted], [acceptHas "an NSSAI inclusion mode", modeStored], [usesModeD])]
+   ([overUntrusted], [acceptHas "an NSSAI inclusion mode", modeStored, forUpdate], [usesModeB]),
+   ([overTrusted], [acceptHas "an NSSAI inclusion mode", modeStored], [usesModeD]),
+   ([forUpdate, overUntrusted], [acceptHas "an NSSAI inclusion mode", modeStored], [usesModeC])]
 
-/-- The UE operates in the NSSAI inclusion mode received; without one, in the mode stored for the network and access type; without either, in mode D over 3GPP access and trusted non-3GPP access, and in mode B over untrusted non-3GPP access. -/
+/-- The UE operates in the NSSAI inclusion mode received; without one, in the mode stored for the network and access type; without either, in mode D over 3GPP access and trusted non-3GPP access, and over untrusted non-3GPP access in mode B at an initial registration (5.5.1.2.4) and in mode C at a registration for mobility and periodic registration update (5.5.1.3.4). -/
 abbrev settlesInclusionMode : Rule (Step takesAcceptMode) where
   sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must

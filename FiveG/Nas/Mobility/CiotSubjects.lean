@@ -7,7 +7,6 @@ namespace FiveG.Nas
 def mmCiot0Scenario : List Event :=
   story 1000 "O0r0c0u" (know [isUe, supportsCiotOpts] ++ on fillsRegistrationRequest [indicatesCiotSupport] ++ ends)
   ++ story 1100 "O0r1c0u" (know [isUe, nbN1] ++ on fillsRegistrationRequest [indicatesControlPlaneSupport] ++ ends)
-  ++ story 1200 "O0r2c0u" (know [isUe] ++ lack [supportsUserPlaneCiot] ++ on fillsRegistrationRequest [] [prefersUserPlane] ++ ends)
   ++ story 1300 "O0r3c0u" (know [isUe, nbN1, askingCiot] ++ on fillsRegistrationRequest [] [asksEmergencyInNbN1] ++ ends)
   ++ story 1400 "O0r4c0u" (know [isUe, nbN1, askingCiot] ++ on smToAsk [] [asksEmergencySession] ++ ends)
   ++ story 1500 "O0r5c0n" (know [isNetwork, acceptsInNbN1] ++ on fillsMessage [] [indicatesEmergencySupport] ++ ends)
@@ -17,7 +16,7 @@ def mmCiot0Scenario : List Event :=
 
 def mmCiot0Subject : Subject where
   title := "5GMM: CIoT optimizations and wireline area, part 1"
-  members := [⟨mayIndicateCiot.watch⟩, ⟨nbN1IndicatesControlPlane.watch⟩, ⟨noUserPlanePreferenceWithoutSupport.watch⟩, ⟨noEmergencyInNbN1.watch⟩, ⟨noEmergencySessionInNbN1.watch⟩, ⟨noEmergencySupportInNbN1.watch⟩, ⟨networkSupportsControlPlane.watch⟩, ⟨userPlaneNeedsN3.watch⟩]
+  members := [⟨mayIndicateCiot.watch⟩, ⟨nbN1IndicatesControlPlane.watch⟩, ⟨noEmergencyInNbN1.watch⟩, ⟨noEmergencySessionInNbN1.watch⟩, ⟨noEmergencySupportInNbN1.watch⟩, ⟨networkSupportsControlPlane.watch⟩, ⟨userPlaneNeedsN3.watch⟩]
   scenario := mmCiot0Scenario
   together := Or.inr (by decide +kernel)
 

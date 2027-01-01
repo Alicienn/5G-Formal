@@ -648,7 +648,6 @@ theorem noMicoRequestWhenExcluded_or_indicatesSgcSupport : Apart noMicoRequestWh
 theorem noMicoRequestWhenExcluded_or_indicatesCeSupport : Apart noMicoRequestWhenExcluded indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoRequestWhenExcluded_or_mayIndicateCiot : Apart noMicoRequestWhenExcluded mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoRequestWhenExcluded_or_nbN1IndicatesControlPlane : Apart noMicoRequestWhenExcluded nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noMicoRequestWhenExcluded_or_noUserPlanePreferenceWithoutSupport : Apart noMicoRequestWhenExcluded noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoRequestWhenExcluded_or_noEmergencyInNbN1 : Apart noMicoRequestWhenExcluded noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoRequestWhenExcluded_or_indicatesWusSupport : Apart noMicoRequestWhenExcluded indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noMicoRequestWhenExcluded_or_mayGiveWusProbability : Apart noMicoRequestWhenExcluded mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -666,7 +665,6 @@ theorem mayAskActiveTime_or_indicatesSgcSupport : Apart mayAskActiveTime indicat
 theorem mayAskActiveTime_or_indicatesCeSupport : Apart mayAskActiveTime indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskActiveTime_or_mayIndicateCiot : Apart mayAskActiveTime mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskActiveTime_or_nbN1IndicatesControlPlane : Apart mayAskActiveTime nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayAskActiveTime_or_noUserPlanePreferenceWithoutSupport : Apart mayAskActiveTime noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskActiveTime_or_noEmergencyInNbN1 : Apart mayAskActiveTime noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskActiveTime_or_indicatesWusSupport : Apart mayAskActiveTime indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskActiveTime_or_mayGiveWusProbability : Apart mayAskActiveTime mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -683,7 +681,6 @@ theorem shouldWaitAfterEmergency_or_indicatesSgcSupport : Apart shouldWaitAfterE
 theorem shouldWaitAfterEmergency_or_indicatesCeSupport : Apart shouldWaitAfterEmergency indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldWaitAfterEmergency_or_mayIndicateCiot : Apart shouldWaitAfterEmergency mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldWaitAfterEmergency_or_nbN1IndicatesControlPlane : Apart shouldWaitAfterEmergency nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem shouldWaitAfterEmergency_or_noUserPlanePreferenceWithoutSupport : Apart shouldWaitAfterEmergency noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldWaitAfterEmergency_or_noEmergencyInNbN1 : Apart shouldWaitAfterEmergency noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldWaitAfterEmergency_or_indicatesWusSupport : Apart shouldWaitAfterEmergency indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem shouldWaitAfterEmergency_or_mayGiveWusProbability : Apart shouldWaitAfterEmergency mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -699,7 +696,6 @@ theorem mayRenegotiateMico_or_indicatesSgcSupport : Apart mayRenegotiateMico ind
 theorem mayRenegotiateMico_or_indicatesCeSupport : Apart mayRenegotiateMico indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayRenegotiateMico_or_mayIndicateCiot : Apart mayRenegotiateMico mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayRenegotiateMico_or_nbN1IndicatesControlPlane : Apart mayRenegotiateMico nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayRenegotiateMico_or_noUserPlanePreferenceWithoutSupport : Apart mayRenegotiateMico noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayRenegotiateMico_or_noEmergencyInNbN1 : Apart mayRenegotiateMico noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayRenegotiateMico_or_indicatesWusSupport : Apart mayRenegotiateMico indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayRenegotiateMico_or_mayGiveWusProbability : Apart mayRenegotiateMico mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -714,7 +710,6 @@ theorem mayAskEdrx_or_indicatesSgcSupport : Apart mayAskEdrx indicatesSgcSupport
 theorem mayAskEdrx_or_indicatesCeSupport : Apart mayAskEdrx indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskEdrx_or_mayIndicateCiot : Apart mayAskEdrx mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskEdrx_or_nbN1IndicatesControlPlane : Apart mayAskEdrx nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayAskEdrx_or_noUserPlanePreferenceWithoutSupport : Apart mayAskEdrx noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskEdrx_or_noEmergencyInNbN1 : Apart mayAskEdrx noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskEdrx_or_indicatesWusSupport : Apart mayAskEdrx indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayAskEdrx_or_mayGiveWusProbability : Apart mayAskEdrx mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -728,7 +723,6 @@ theorem noEdrxForEmergency_or_indicatesSgcSupport : Apart noEdrxForEmergency ind
 theorem noEdrxForEmergency_or_indicatesCeSupport : Apart noEdrxForEmergency indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEdrxForEmergency_or_mayIndicateCiot : Apart noEdrxForEmergency mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEdrxForEmergency_or_nbN1IndicatesControlPlane : Apart noEdrxForEmergency nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noEdrxForEmergency_or_noUserPlanePreferenceWithoutSupport : Apart noEdrxForEmergency noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEdrxForEmergency_or_noEmergencyInNbN1 : Apart noEdrxForEmergency noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEdrxForEmergency_or_indicatesWusSupport : Apart noEdrxForEmergency indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEdrxForEmergency_or_mayGiveWusProbability : Apart noEdrxForEmergency mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -741,7 +735,6 @@ theorem mayNegotiateWithEmergency_or_indicatesSgcSupport : Apart mayNegotiateWit
 theorem mayNegotiateWithEmergency_or_indicatesCeSupport : Apart mayNegotiateWithEmergency indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayNegotiateWithEmergency_or_mayIndicateCiot : Apart mayNegotiateWithEmergency mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayNegotiateWithEmergency_or_nbN1IndicatesControlPlane : Apart mayNegotiateWithEmergency nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayNegotiateWithEmergency_or_noUserPlanePreferenceWithoutSupport : Apart mayNegotiateWithEmergency noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayNegotiateWithEmergency_or_noEmergencyInNbN1 : Apart mayNegotiateWithEmergency noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayNegotiateWithEmergency_or_indicatesWusSupport : Apart mayNegotiateWithEmergency indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayNegotiateWithEmergency_or_mayGiveWusProbability : Apart mayNegotiateWithEmergency mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -753,7 +746,6 @@ theorem mayNegotiateWithEmergency_or_indicatesLpWuspsSupport : Apart mayNegotiat
 theorem indicatesSgcSupport_or_indicatesCeSupport : Apart indicatesSgcSupport indicatesCeSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesSgcSupport_or_mayIndicateCiot : Apart indicatesSgcSupport mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesSgcSupport_or_nbN1IndicatesControlPlane : Apart indicatesSgcSupport nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem indicatesSgcSupport_or_noUserPlanePreferenceWithoutSupport : Apart indicatesSgcSupport noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesSgcSupport_or_noEmergencyInNbN1 : Apart indicatesSgcSupport noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesSgcSupport_or_indicatesWusSupport : Apart indicatesSgcSupport indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesSgcSupport_or_mayGiveWusProbability : Apart indicatesSgcSupport mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -764,7 +756,6 @@ theorem indicatesSgcSupport_or_mayGivePeipsProbability : Apart indicatesSgcSuppo
 theorem indicatesSgcSupport_or_indicatesLpWuspsSupport : Apart indicatesSgcSupport indicatesLpWuspsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesCeSupport_or_mayIndicateCiot : Apart indicatesCeSupport mayIndicateCiot := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesCeSupport_or_nbN1IndicatesControlPlane : Apart indicatesCeSupport nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem indicatesCeSupport_or_noUserPlanePreferenceWithoutSupport : Apart indicatesCeSupport noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesCeSupport_or_noEmergencyInNbN1 : Apart indicatesCeSupport noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesCeSupport_or_indicatesWusSupport : Apart indicatesCeSupport indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesCeSupport_or_mayGiveWusProbability : Apart indicatesCeSupport mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -774,7 +765,6 @@ theorem indicatesCeSupport_or_indicatesPeipsSupport : Apart indicatesCeSupport i
 theorem indicatesCeSupport_or_mayGivePeipsProbability : Apart indicatesCeSupport mayGivePeipsProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem indicatesCeSupport_or_indicatesLpWuspsSupport : Apart indicatesCeSupport indicatesLpWuspsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayIndicateCiot_or_nbN1IndicatesControlPlane : Apart mayIndicateCiot nbN1IndicatesControlPlane := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayIndicateCiot_or_noUserPlanePreferenceWithoutSupport : Apart mayIndicateCiot noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayIndicateCiot_or_noEmergencyInNbN1 : Apart mayIndicateCiot noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayIndicateCiot_or_indicatesWusSupport : Apart mayIndicateCiot indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayIndicateCiot_or_mayGiveWusProbability : Apart mayIndicateCiot mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -783,7 +773,6 @@ theorem mayIndicateCiot_or_mayNegotiateWusProbability : Apart mayIndicateCiot ma
 theorem mayIndicateCiot_or_indicatesPeipsSupport : Apart mayIndicateCiot indicatesPeipsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayIndicateCiot_or_mayGivePeipsProbability : Apart mayIndicateCiot mayGivePeipsProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem mayIndicateCiot_or_indicatesLpWuspsSupport : Apart mayIndicateCiot indicatesLpWuspsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem nbN1IndicatesControlPlane_or_noUserPlanePreferenceWithoutSupport : Apart nbN1IndicatesControlPlane noUserPlanePreferenceWithoutSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem nbN1IndicatesControlPlane_or_noEmergencyInNbN1 : Apart nbN1IndicatesControlPlane noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem nbN1IndicatesControlPlane_or_indicatesWusSupport : Apart nbN1IndicatesControlPlane indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem nbN1IndicatesControlPlane_or_mayGiveWusProbability : Apart nbN1IndicatesControlPlane mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
@@ -792,14 +781,6 @@ theorem nbN1IndicatesControlPlane_or_mayNegotiateWusProbability : Apart nbN1Indi
 theorem nbN1IndicatesControlPlane_or_indicatesPeipsSupport : Apart nbN1IndicatesControlPlane indicatesPeipsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem nbN1IndicatesControlPlane_or_mayGivePeipsProbability : Apart nbN1IndicatesControlPlane mayGivePeipsProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem nbN1IndicatesControlPlane_or_indicatesLpWuspsSupport : Apart nbN1IndicatesControlPlane indicatesLpWuspsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_noEmergencyInNbN1 : Apart noUserPlanePreferenceWithoutSupport noEmergencyInNbN1 := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_indicatesWusSupport : Apart noUserPlanePreferenceWithoutSupport indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_mayGiveWusProbability : Apart noUserPlanePreferenceWithoutSupport mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_noWusProbabilityInEmergency : Apart noUserPlanePreferenceWithoutSupport noWusProbabilityInEmergency := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_mayNegotiateWusProbability : Apart noUserPlanePreferenceWithoutSupport mayNegotiateWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_indicatesPeipsSupport : Apart noUserPlanePreferenceWithoutSupport indicatesPeipsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_mayGivePeipsProbability : Apart noUserPlanePreferenceWithoutSupport mayGivePeipsProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem noUserPlanePreferenceWithoutSupport_or_indicatesLpWuspsSupport : Apart noUserPlanePreferenceWithoutSupport indicatesLpWuspsSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEmergencyInNbN1_or_indicatesWusSupport : Apart noEmergencyInNbN1 indicatesWusSupport := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEmergencyInNbN1_or_mayGiveWusProbability : Apart noEmergencyInNbN1 mayGiveWusProbability := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem noEmergencyInNbN1_or_noWusProbabilityInEmergency : Apart noEmergencyInNbN1 noWusProbabilityInEmergency := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

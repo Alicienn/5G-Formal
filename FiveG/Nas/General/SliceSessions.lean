@@ -413,7 +413,7 @@ def ueQuietOutsideAosCases : List StepCase :=
   [([], [], [establishesTimedSession]),
    ([hasSessionOfSlice], [], [asksSliceUserPlane]),
    ([hasSessionOfSlice], [], [sendsSliceCiotData]),
-   ([hasSessionOfSlice], [], [starts5gsmOther])]
+   ([hasSessionOfSlice], [], [starts5gsmOutsideAos])]
 
 /-- Outside the NS-AoS, the UE neither establishes a session for the S-NSSAI, nor asks for user plane or sends CIoT user data for its sessions, nor starts a 5GSM procedure for them but a release or a modification setting PS data off status to deactivated. -/
 abbrev ueQuietOutsideAos : Rule (Step ueOutsideAosSessions) where

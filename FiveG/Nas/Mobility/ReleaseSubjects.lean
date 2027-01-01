@@ -70,9 +70,9 @@ def mmRelease2Subject : Subject where
   together := Or.inr (by decide +kernel)
 
 def mmRelease3Scenario : List Event :=
-  story 1000 "L3r0c0u" (know [isUe, t3540Case "b"] ++ on getsCommonMessage [stops t3540, respondsCommon] ++ ends)
-  ++ story 1100 "L3r0c1u" (know [isUe, t3540Case "f"] ++ on getsCommonMessage [stops t3540, respondsCommon] ++ ends)
-  ++ story 1200 "L3r0c2u" (know [isUe, t3540Case "i"] ++ on getsCommonMessage [stops t3540, respondsCommon] ++ ends)
+  story 1000 "L3r0c0u" (know [isUe, t3540Case "b"] ++ lack [commandWithoutAck, commonIsStatus] ++ on getsCommonMessage [stops t3540, respondsCommon] ++ ends)
+  ++ story 1100 "L3r0c1u" (know [isUe, t3540Case "f"] ++ lack [commandWithoutAck, commonIsStatus] ++ on getsCommonMessage [stops t3540, respondsCommon] ++ ends)
+  ++ story 1200 "L3r0c2u" (know [isUe, t3540Case "i"] ++ lack [commandWithoutAck, commonIsStatus] ++ on getsCommonMessage [stops t3540, respondsCommon] ++ ends)
   ++ story 1300 "L3r1c0u" (know [isUe, t3540Case "b", noUserPlaneSetUp] ++ on otherServiceAsked [] [initiatesNasSignalling] ++ ends)
   ++ story 1400 "L3r1c1u" (know [isUe, t3540Case "f", noUserPlaneSetUp] ++ on otherServiceAsked [] [initiatesNasSignalling] ++ ends)
   ++ story 1500 "L3r1c2u" (know [isUe, t3540Case "i", noUserPlaneSetUp] ++ on otherServiceAsked [] [initiatesNasSignalling] ++ ends)

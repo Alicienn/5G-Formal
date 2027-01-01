@@ -1,3 +1,4 @@
+import FiveG.NrIdle.OnlyThen
 import FiveG.NrIdle.Overview
 import FiveG.NrIdle.Priorities
 import FiveG.NrIdle.MeasurementOptions
@@ -54,5 +55,9 @@ theorem considersOthersInSharedSpectrum_apart_excludesUnsuitableCells : Apart co
   dsimp only at hn hl hr hw
   subst hn hl hw
   exact Bool.noConfusion (k.symm.trans (sameFrequencyOnlyLicensed r hr s))⟩
+
+theorem mayBeHighest_apart_noOtherHighest : Apart mayBeHighest noOtherHighest := ⟨fun _ h k => k.1 h⟩
+theorem mustBeLowest_apart_noOtherLowest : Apart mustBeLowest noOtherLowest := ⟨fun _ h k => k.1 h⟩
+theorem mayBeLowest_apart_noOtherLowest : Apart mayBeLowest noOtherLowest := ⟨fun _ h k => k.2 h⟩
 
 end FiveG.NrIdle

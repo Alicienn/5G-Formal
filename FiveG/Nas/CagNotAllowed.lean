@@ -124,12 +124,12 @@ abbrev noCagOnlyReplaces : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagOnlyReplaces.watch : Watch noCagOnlyReplaces where read := fun es => onlyAbout [updatesCag cellIdsDeleted, updatesCag indicationStored] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, without a "CAG information list" received, if the updated entry for the current PLMN does not include the indication, or includes it and one or more CAG-IDs are authorized based on the updated "allowed CAG list", or if there is no such entry, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated "CAG information list". After a SERVICE REJECT, the search is the same, and the state another one. The same after a REGISTRATION REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, without a "CAG information list" received, if the updated entry for the current PLMN does not include the indication, or includes it and one or more CAG-IDs are authorized based on the updated "allowed CAG list", or if there is no such entry, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated "CAG information list". After a SERVICE REJECT, the search is the same, and the state another one. After a REGISTRATION REJECT, the same at an initial registration, and only the search at a registration for mobility and periodic registration update, where the state is another one. -/
 abbrev noCagCell : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ (x.isNot onlyViaCag ∨ x.is someCagAuthorized ∨ x.isNot hasUpdatedCagEntry) ∧ x.exceptService [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ (x.isNot onlyViaCag ∨ x.is someCagAuthorized ∨ x.isNot hasUpdatedCagEntry) ∧ x.exceptService [enters limitedService] ∧ x.exceptUpdate [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, false)], deed := enters limitedService, done := true }
   broken := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, false)], deed := enters limitedService, done := false }
@@ -137,12 +137,12 @@ abbrev noCagCell : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagCell.watch : Watch noCagCell where read := fun es => onlyAbout [enters limitedService, performs cellSearchCag] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, without a "CAG information list" received, if the updated entry for the current PLMN includes the indication and no CAG-ID is authorized based on the updated "allowed CAG list", the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. The same after a REGISTRATION REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a CAG cell, without a "CAG information list" received, if the updated entry for the current PLMN includes the indication and no CAG-ID is authorized based on the updated "allowed CAG list", the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. After a REGISTRATION REJECT, the same at an initial registration, and only the selection at a registration for mobility and periodic registration update, where the state is another one. -/
 abbrev noCagCellPlmn : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ x.is onlyViaCag ∧ x.isNot someCagAuthorized ∧ ¬ x.isNot hasUpdatedCagEntry ∧ x.exceptService [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot (carries 0x75) ∧ x.isNot (carries 0x71) ∧ x.is cagCell ∧ x.is onlyViaCag ∧ x.isNot someCagAuthorized ∧ ¬ x.isNot hasUpdatedCagEntry ∧ x.exceptService [enters plmnSearch] ∧ x.exceptUpdate [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, true), (someCagAuthorized, false)], deed := enters plmnSearch, done := true }
   broken := { facts := [(over .gpp, true), (carries 0x75, false), (carries 0x71, false), (cagCell, true), (onlyViaCag, true), (someCagAuthorized, false)], deed := enters plmnSearch, done := false }
@@ -150,12 +150,12 @@ abbrev noCagCellPlmn : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagCellPlmn.watch : Watch noCagCellPlmn where read := fun es => onlyAbout [enters plmnSearch, performs plmnSelectionCag] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if one or more CAG-IDs are authorized based on the "allowed CAG list" for the current PLMN, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated CAG information. After a SERVICE REJECT, the search is the same, and the state another one. The same after a REGISTRATION REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if one or more CAG-IDs are authorized based on the "allowed CAG list" for the current PLMN, the UE enters 5GMM-DEREGISTERED.LIMITED-SERVICE and searches for a suitable cell with the updated CAG information. After a SERVICE REJECT, the search is the same, and the state another one. After a REGISTRATION REJECT, the same at an initial registration, and only the search at a registration for mobility and periodic registration update, where the state is another one. -/
 abbrev noCagNonCag : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot cagCell ∧ x.is someCagAuthorized ∧ x.exceptService [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot cagCell ∧ x.is someCagAuthorized ∧ x.exceptService [enters limitedService] ∧ x.exceptUpdate [enters limitedService] ∧ x.concerns [enters limitedService, performs cellSearchCag]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (cagCell, false), (someCagAuthorized, true)], deed := enters limitedService, done := true }
   broken := { facts := [(over .gpp, true), (cagCell, false), (someCagAuthorized, true)], deed := enters limitedService, done := false }
@@ -163,12 +163,12 @@ abbrev noCagNonCag : Rule (Step (refused [76])) where
   broken_ok := by decide +kernel
 def noCagNonCag.watch : Watch noCagNonCag where read := fun es => onlyAbout [enters limitedService, performs cellSearchCag] (ueSteps (refused [76]) .whole es ++ rejectedAs (refused [76]) [76] es)
 
-/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if the "allowed CAG list" for the current PLMN authorizes no CAG-ID, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. The same after a REGISTRATION REJECT. -/
+/-- #76 (Not authorized for this CAG or authorized for CAG cells only): from a non-CAG cell, if the "allowed CAG list" for the current PLMN authorizes no CAG-ID, the UE enters 5GMM-DEREGISTERED.PLMN-SEARCH and applies the PLMN selection process with the updated "CAG information list". After a SERVICE REJECT, the selection is the same, and the state another one. After a REGISTRATION REJECT, the same at an initial registration, and only the selection at a registration for mobility and periodic registration update, where the state is another one. -/
 abbrev noCagNonCagPlmn : Rule (Step (refused [76])) where
   sources := [⟨"24.501", "5.5.2.3.2"⟩, ⟨"24.501", "5.6.1.5"⟩, ⟨"24.501", "5.5.1.2.5"⟩, ⟨"24.501", "5.5.1.3.5"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot cagCell ∧ x.isNot someCagAuthorized ∧ x.exceptService [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
+  applies x := x.is (over .gpp) ∧ ¬ (x.is snpnCell ∧ x.is snpnMode) ∧ x.isNot cagCell ∧ x.isNot someCagAuthorized ∧ x.exceptService [enters plmnSearch] ∧ x.exceptUpdate [enters plmnSearch] ∧ x.concerns [enters plmnSearch, performs plmnSelectionCag]
   demands x := x.done = true
   respected := { facts := [(over .gpp, true), (cagCell, false), (someCagAuthorized, false)], deed := enters plmnSearch, done := true }
   broken := { facts := [(over .gpp, true), (cagCell, false), (someCagAuthorized, false)], deed := enters plmnSearch, done := false }

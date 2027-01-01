@@ -87,12 +87,6 @@ theorem restartsT3512OnNewValue_or_stopsT3448Without : Apart restartsT3512OnNewV
 theorem mayStoreDisasterList_or_readsDisasterUpdate : Apart mayStoreDisasterList readsDisasterUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem readsDisasterResult_or_readsDisasterUpdate : Apart readsDisasterResult readsDisasterUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem takesDisasterInformation_or_readsDisasterUpdate : Apart takesDisasterInformation readsDisasterUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem mayChooseUnavailability_or_takesForbiddenTaisInUpdate : Apart mayChooseUnavailability takesForbiddenTaisInUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem readsUasAnswer_or_takesForbiddenTaisInUpdate : Apart readsUasAnswer takesForbiddenTaisInUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem takesCoverageInformation_or_takesForbiddenTaisInUpdate : Apart takesCoverageInformation takesForbiddenTaisInUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem takesIdentifiersAtAccept_or_takesForbiddenTaisInUpdate : Apart takesIdentifiersAtAccept takesForbiddenTaisInUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem takesTechnologyControl_or_takesForbiddenTaisInUpdate : Apart takesTechnologyControl takesForbiddenTaisInUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
-theorem tellsLowerLayersAtAccept_or_takesForbiddenTaisInUpdate : Apart tellsLowerLayersAtAccept takesForbiddenTaisInUpdate := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem sendsAcceptWhenAccepted_or_answersAllowedStatus : Apart sendsAcceptWhenAccepted answersAllowedStatus := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem sendsAcceptWhenAccepted_or_answersBearerStatus : Apart sendsAcceptWhenAccepted answersBearerStatus := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩
 theorem sendsAcceptWhenAccepted_or_answersEmmRegistered : Apart sendsAcceptWhenAccepted answersEmmRegistered := ⟨fun _ h k => Step.casesApart (by decide +kernel) h k⟩

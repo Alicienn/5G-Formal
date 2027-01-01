@@ -35,22 +35,6 @@ abbrev nbN1IndicatesControlPlane : Rule (Step fillsRegistrationRequest) where
   broken_ok := by decide +kernel
 def nbN1IndicatesControlPlane.watch : Watch nbN1IndicatesControlPlane where read := fun es => onlyAbout (nbN1IndicatesControlPlaneCases.flatMap (·.2.2)) (ueSteps fillsRegistrationRequest .whole es)
 
-def noUserPlanePreferenceWithoutSupportCases : List StepCase :=
-  [([], [supportsUserPlaneCiot], [prefersUserPlane])]
-
-/-- A UE that does not support user plane CIoT 5GS optimization does not indicate preference for it. -/
-abbrev noUserPlanePreferenceWithoutSupport : Rule (Step fillsRegistrationRequest) where
-  sources := [⟨"24.501", "5.3.21"⟩]
-  strength := .must
-  actors := ["UE"]
-  applies x := x.inCase noUserPlanePreferenceWithoutSupportCases
-  demands x := x.done = false
-  respected := { facts := [(supportsUserPlaneCiot, false)], deed := prefersUserPlane, done := false }
-  broken := { facts := [(supportsUserPlaneCiot, false)], deed := prefersUserPlane, done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def noUserPlanePreferenceWithoutSupport.watch : Watch noUserPlanePreferenceWithoutSupport where read := fun es => onlyAbout (noUserPlanePreferenceWithoutSupportCases.flatMap (·.2.2)) (ueSteps fillsRegistrationRequest .whole es)
-
 def noEmergencyInNbN1Cases : List StepCase :=
   [([nbN1, askingCiot], [], [asksEmergencyInNbN1])]
 

@@ -125,10 +125,10 @@ def sendsNullAlgorithmsCases : List StepCase :=
    ([authenticationFailed, hasEmergency], [contextUsable], [performs localKamf, commandGives nullProtection]),
    ([authenticationFailed, establishingEmergency], [contextUsable], [performs localKamf, commandGives nullProtection])]
 
-/-- The AMF creates a locally generated KAMF and sends the SECURITY MODE COMMAND with ngKSI "000", 5G-IA0 and 5G-EA0 when it initiates the procedure during an initial registration for emergency services, or during a registration update or a service request of a UE with an emergency PDU session, and no valid context is available; or after a failed primary authentication for a UE that has or establishes such a PDU session, if a valid context cannot be used any more. -/
+/-- The AMF may create a locally generated KAMF and send the SECURITY MODE COMMAND with ngKSI "000", 5G-IA0 and 5G-EA0 when it initiates the procedure during an initial registration for emergency services, or during a registration update or a service request of a UE with an emergency PDU session, and no valid context is available; or after a failed primary authentication for a UE that has or establishes such a PDU session, if a valid context cannot be used any more. -/
 abbrev sendsNullAlgorithms : Rule (Step (sendsKind securityCommandName)) where
   sources := [⟨"24.501", "5.4.2.2"⟩]
-  strength := .must
+  strength := .may
   actors := ["AMF", "network"]
   applies x := x.inCase sendsNullAlgorithmsCases
   demands x := x.done = true

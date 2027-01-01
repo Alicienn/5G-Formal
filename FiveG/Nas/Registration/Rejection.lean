@@ -16,6 +16,8 @@ abbrev Step.checkedIfReject {c : Act} {p : Part} (x : Step c p) : Prop := ¬ x.i
 
 /-- Known true in a course of a registration for mobility and periodic registration update (24.501 5.5.1.3), unknown or false otherwise. -/
 def forUpdate := fact "at a registration for mobility and periodic registration update, not at an initial registration"
+/-- A REGISTRATION REJECT of an update does not ask for these deeds, while the other messages of the rule do. -/
+abbrev Step.exceptUpdate {c : Act} {p : Part} (x : Step c p) (l : List Act) : Prop := ¬ x.is forUpdate ∨ { x.deed with access := none } ∉ l
 
 /-! ### Which REGISTRATION REJECTs are treated by their cause
 

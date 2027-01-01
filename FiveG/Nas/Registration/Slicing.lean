@@ -1,4 +1,4 @@
-import FiveG.Nas.Registration.Vocabulary
+import FiveG.Nas.Registration.UpdateVocabulary
 
 /-! The slicing information that the AMF gives when it accepts an initial registration (24.501 5.5.1.2.4) -/
 namespace FiveG.Nas
@@ -233,9 +233,9 @@ def answersWithDefaults.watch : Watch answersWithDefaults where read := fun es =
 def mayPartlyRejectWithPendingCases : List StepCase :=
   [([nssaaSaid, askedSubjectSlice], [], [putsPartlyRejected]),
    ([nssaaSaid, noneAskedAllowed, allDefaultsSubject], [onboardingAsked, forUpdate], [putsPartlyRejected]),
-   ([forUpdate, nssaaSaid, noneAskedAllowed, allDefaultsSubject], [registeredForOnboarding], [putsPartlyRejected])]
+   ([forUpdate, nssaaSaid, noneAskedAllowed, someDefaultFree], [registeredForOnboarding, onlyPeriodic, nbN1], [putsPartlyRejected])]
 
-/-- For a UE that requests S-NSSAIs subject to it, or whose default S-NSSAIs are all subject to it while nothing requested is allowed, the AMF may also include the partially rejected NSSAI. -/
+/-- The AMF may also include the partially rejected NSSAI for a UE that supports network slice-specific authentication and authorization and requests S-NSSAIs subject to it, or for which nothing requested is allowed, outside onboarding: at an initial registration, when all default S-NSSAIs are subject to it and it has succeeded for none (5.5.1.2.4); at a mobility registration updating out of NB-N1 mode, when some default S-NSSAIs are not subject to it or have passed it (5.5.1.3.4). -/
 abbrev mayPartlyRejectWithPending : Rule (Step givesSlicesInAccept) where
   sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .may
@@ -334,22 +334,22 @@ abbrev splitSubjectIsNotRejected : Rule (Step givesSlicesInAccept) where
 def splitSubjectIsNotRejected.watch : Watch splitSubjectIsNotRejected where read := fun es => onlyAbout (splitSubjectIsNotRejectedCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)
 
 def givesFreeDefaultsCases : List StepCase :=
-  [([askedOnlySubject, freeDefaultThere], [nssaaSaid], [allowsFreeDefaults]),
-   ([askedOnlySubject, freeDefaultThere, mappedNeeded], [nssaaSaid], [mapsFreeDefaults]),
+  [([askedOnlySubject, freeDefaultThere], [nssaaSaid], [allowsFreeDefaultsInEither]),
+   ([askedOnlySubject, freeDefaultThere, mappedNeeded], [nssaaSaid], [mapsFreeDefaultsInEither]),
    ([noneAskedAllowed, freeDefaultThere], [nssaaSaid, onboardingAsked, forUpdate], [allowsFreeDefaults, fitsAreaToSlices]),
-   ([forUpdate, noneAskedAllowed, freeDefaultThere], [nssaaSaid, registeredForOnboarding], [allowsFreeDefaults, fitsAreaToSlices]),
    ([noneAskedAllowed, freeDefaultThere, mappedNeeded], [nssaaSaid, onboardingAsked, forUpdate], [mapsFreeDefaults]),
-   ([forUpdate, noneAskedAllowed, freeDefaultThere, mappedNeeded], [nssaaSaid, registeredForOnboarding], [mapsFreeDefaults])]
+   ([forUpdate, noneAskedAllowed, freeDefaultThere], [nssaaSaid, registeredForOnboarding, onlyPeriodic, nbN1], [allowsFreeDefaults, fitsAreaToSlices]),
+   ([forUpdate, noneAskedAllowed, freeDefaultThere, mappedNeeded], [nssaaSaid, registeredForOnboarding, onlyPeriodic, nbN1], [mapsFreeDefaults])]
 
-/-- For a UE that does not support network slice-specific authentication and authorization, when only S-NSSAIs subject to it are requested, or outside onboarding when nothing requested is allowed or nothing was requested, and default S-NSSAIs not subject to it are available, the AMF gives these as allowed, also as mapped S-NSSAIs where these are required; in the second case, it chooses a registration area where all S-NSSAIs of the allowed NSSAI are available. -/
+/-- For a UE that does not support network slice-specific authentication and authorization, when default S-NSSAIs not subject to it are available: if only S-NSSAIs subject to it are requested, the AMF gives these default ones in the allowed or the partially allowed NSSAI, also as mapped S-NSSAIs where these are required. Outside onboarding, if nothing requested is allowed or nothing was requested, at an initial registration or at a mobility registration updating out of NB-N1 mode, it gives them in the allowed NSSAI, also as mapped S-NSSAIs, and chooses a registration area where all S-NSSAIs of the allowed NSSAI are available. -/
 abbrev givesFreeDefaults : Rule (Step givesSlicesInAccept) where
   sources := [⟨"24.501", "5.5.1.2.4"⟩, ⟨"24.501", "5.5.1.3.4"⟩]
   strength := .must
   actors := ["AMF"]
   applies x := x.inCase givesFreeDefaultsCases
   demands x := x.done = true
-  respected := { facts := [(askedOnlySubject, true), (freeDefaultThere, true), (nssaaSaid, false)], deed := allowsFreeDefaults, done := true }
-  broken := { facts := [(askedOnlySubject, true), (freeDefaultThere, true), (nssaaSaid, false)], deed := allowsFreeDefaults, done := false }
+  respected := { facts := [(askedOnlySubject, true), (freeDefaultThere, true), (nssaaSaid, false)], deed := allowsFreeDefaultsInEither, done := true }
+  broken := { facts := [(askedOnlySubject, true), (freeDefaultThere, true), (nssaaSaid, false)], deed := allowsFreeDefaultsInEither, done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def givesFreeDefaults.watch : Watch givesFreeDefaults where read := fun es => onlyAbout (givesFreeDefaultsCases.flatMap (·.2.2)) (networkSteps givesSlicesInAccept .whole es)

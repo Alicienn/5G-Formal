@@ -471,7 +471,7 @@ def defaultT3502OtherwiseCases : List StepCase :=
   [([noStoredT3502], [], [usesDefaultT3502]),
    ([newNetworkFiveFailures], [], [usesDefaultT3502])]
 
-/-- The same without stored value, and after failed registrations in a new network. -/
+/-- The UE uses the default value of T3502 when it has no stored value, and in a new PLMN that is not equivalent or a new SNPN when its registration attempt counter is at 5 after a failed initial registration without a REGISTRATION REJECT from there, or after a failed mobility and periodic registration update. -/
 abbrev defaultT3502Otherwise : Rule (Step t3502Moment) where
   sources := [⟨"24.501", "5.3.8"⟩]
   strength := .must

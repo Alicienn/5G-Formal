@@ -1,3 +1,4 @@
+import FiveG.NetworkSelection.OnlyThen
 import FiveG.NetworkSelection.Overview
 import FiveG.NetworkSelection.RegionalService
 import FiveG.NetworkSelection.LimitedService
@@ -237,5 +238,25 @@ theorem noWaitWithValidIdentity_never_waitTimerStarted : Apart noWaitWithValidId
   have ne : starts roamingWaitTimer ≠ starts returnWaitTimer := by decide +kernel
   rcases h with ⟨d, e, i⟩ | ⟨d, ⟨e, i⟩ | ⟨e, i⟩⟩ <;> rcases k with ⟨d', -, -, m | m⟩ | ⟨d', -, -, ⟨e', m⟩ | ⟨e', m⟩⟩
   all_goals first | exact ne (d.symm.trans d') | exact ne (d'.symm.trans d) | exact e m | exact m i | exact e e' | exact e' e⟩
+
+/-! ## Nothing enters or leaves a list otherwise -/
+
+theorem forbiddenPlmnListed_never_gprsForbiddenOnlyThen : Apart forbiddenPlmnListed gprsForbiddenOnlyThen := ⟨fun _ h k => absurd (h.1.symm.trans k.1) (by decide +kernel)⟩
+theorem gprsForbiddenListed_never_gprsForbiddenOnlyThen : Apart gprsForbiddenListed gprsForbiddenOnlyThen := ⟨fun _ h k => h.2.2.elim k.2.1 k.2.2⟩
+/-- The home network is in neither list, whatever it answered. -/
+def gprsForbiddenOnlyThen_with_homeIsNeverForbidden : Agree gprsForbiddenOnlyThen homeIsNeverForbidden := ⟨{ deed := addsTo forbiddenForGprs, done := false, known := [aboutHome] }, by decide +kernel⟩
+theorem forbiddenPlmnRemoved_never_forbiddenPlmnStays : Apart forbiddenPlmnRemoved forbiddenPlmnStays := ⟨fun _ h k => k.1 h⟩
+theorem gprsForbiddenRemoved_never_gprsForbiddenStays : Apart gprsForbiddenRemoved gprsForbiddenStays := ⟨fun _ h k => k.1 h⟩
+theorem areaIsListed_never_areaOnlyWhenForbidden : Apart areaIsListed areaOnlyWhenForbidden := ⟨fun _ h k => by
+  rcases h with ⟨a, d⟩ | ⟨a, d⟩ <;> rcases k.2 with ⟨e, b⟩ | ⟨e, b⟩
+  · exact b a
+  · exact e d
+  · exact absurd (d.symm.trans e) (by decide +kernel)
+  · exact b a⟩
+theorem areaAfterCause15_never_areaOnlyWhenForbidden : Apart areaAfterCause15 areaOnlyWhenForbidden := ⟨fun _ h k => k.1 h.1⟩
+theorem placeEntryEnds_never_placeEntryStays : Apart placeEntryEnds placeEntryStays := ⟨fun _ h k => k.1 h⟩
+theorem placeEntryMayEnd_never_placeEntryStays : Apart placeEntryMayEnd placeEntryStays := ⟨fun _ h k => k.2 h⟩
+theorem areaAfterCause12_never_regionalOnlyAfterCause12 : Apart areaAfterCause12 regionalOnlyAfterCause12 := ⟨fun _ h k => k.1 h.1⟩
+theorem sidelinkInLimitedService_never_noSidelinkOtherwise : Apart sidelinkInLimitedService noSidelinkOtherwise := ⟨fun _ h k => k.2 h.2.2⟩
 
 end FiveG.NetworkSelection
