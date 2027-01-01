@@ -3,7 +3,7 @@ import FiveG.Mac.DrxMbs
 import FiveG.Mac.CeHandlingIab
 import FiveG.Mac.Configured
 
-/-! The reconfiguration of a MAC entity (38.321 5.11) and its reset (5.12). The sidelink paragraphs of 5.12 come with the sidelink slice.
+/-! The reconfiguration of a MAC entity (38.321 5.11) and its reset (5.12). The sidelink paragraphs of 5.12 are in `Sidelink.lean`.
 
 ## How a course says it
 

@@ -153,12 +153,13 @@ def generalNoLoggingInSdt.watch : Watch generalNoLoggingInSdt where read := rrcD
 
 /-! ## Signalling radio bearers (4.2.2), and the protection of RRC messages (4.2.2, 5.3.1) -/
 
-/-- Once AS security is activated, every RRC message on SRB1 to SRB6 is integrity protected and ciphered by PDCP, those that carry NAS messages included; the activation command and its successful answer are left to the next rule. -/
+/-- Once AS security is activated, every RRC message on SRB1 to SRB6 is integrity protected and ciphered by PDCP, those that carry NAS messages included; the activation command and its successful answer are left to the next rule.
+Two messages are left out: Paging, which is on no signalling radio bearer, and RRCReestablishment, which comes on SRB1 while its ciphering is suspended (5.3.7.4). -/
 abbrev generalProtectedOnceActive : Rule (RrcDeed generalProtectionKinds) where
   sources := [⟨"38.331", "4.2.2"⟩, ⟨"38.331", "5.3.1.1"⟩]
   strength := .must
   actors := ["UE", "network"]
-  applies x := x.done = true ∧ x.is asSecurityOn ∧ generalClass x.deed.name = "other"
+  applies x := (x.done = true ∧ x.deed.name ∉ [paging, rrcReestablishment]) ∧ x.is asSecurityOn ∧ generalClass x.deed.name = "other"
   demands x := x.deed.value = generalBoth
   respected := upon (meetsInRrc "a report to send") (generalProtects { name := measurementReport } generalBoth) [asSecurityOn]
   broken := upon (meetsInRrc "a report to send") (generalProtects { name := measurementReport } generalIntegrityOnly) [asSecurityOn]
@@ -322,12 +323,15 @@ abbrev generalKeepsABearer : Rule (RrcDeed [submission rrcReconfiguration]) wher
   broken_ok := by decide +kernel
 def generalKeepsABearer.watch : Watch generalKeepsABearer where read := rrcDeeds [submission rrcReconfiguration]
 
-/-- The network changes the integrity protection and ciphering algorithms only with a reconfiguration with sync. -/
+/-- Fact of the network: the securityAlgorithmConfig that it sends repeats the algorithms that the UE uses already, as when it adds the first bearers after the SecurityModeCommand. -/
+def generalSameAlgorithms := networkSees "the algorithms of the securityAlgorithmConfig in use already"
+
+/-- The network changes the integrity protection and ciphering algorithms only with a reconfiguration with sync. A securityAlgorithmConfig that repeats the algorithms in use changes nothing, and needs none. -/
 abbrev generalAlgorithmsWithSync : Rule (RrcDeed [submission rrcReconfiguration]) where
   sources := [⟨"38.331", "5.3.1.2"⟩]
   strength := .must
   actors := ["network"]
-  applies x := x.done = true ∧ x.submits rrcReconfiguration ∧ x.sent.has generalAlgorithms
+  applies x := x.done = true ∧ x.submits rrcReconfiguration ∧ x.sent.has generalAlgorithms ∧ x.isNot generalSameAlgorithms
   demands x := x.sent.has generalWithSync = true
   respected := generalRichSituation
   broken := upon (meetsInRrc "need of other algorithms") (submitsRrc { name := rrcReconfiguration, fields := [(generalAlgorithms, present)] }) [asSecurityOn]

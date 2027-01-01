@@ -116,7 +116,7 @@ def amdHeaderWithSo.watch : Watch amdHeaderWithSo where read := look (one Beat.s
 
 /-- The SI field, on two bits: 00 for all the bytes of an SDU, 01 for its first segment, 10 for its last, 11 for one that is neither. -/
 abbrev siTellsSegment : Rule SubmittedData where
-  sources := [⟨"38.322", "6.2.3.4"⟩]
+  sources := [⟨"38.322", "6.2.3.4"⟩, ⟨"38.322", "4.2.1.2.2"⟩, ⟨"38.322", "4.2.1.3.2"⟩, ⟨"38.322", "5.3.2"⟩]
   strength := .must
   actors := ["transmitting UM RLC entity", "transmitting side of an AM RLC entity"]
   applies x := (x.isUmd = true ∨ x.isAmd = true) ∧ x.carried ≠ none
@@ -131,7 +131,7 @@ def siTellsSegment.watch : Watch siTellsSegment where read := look (one Beat.sub
 
 /-- The SO field is the position, in the SDU, of the first byte of the segment; the first byte of the SDU has number 0. -/
 abbrev soTellsPosition : Rule SubmittedData where
-  sources := [⟨"38.322", "6.2.3.5"⟩]
+  sources := [⟨"38.322", "6.2.3.5"⟩, ⟨"38.322", "4.2.1.2.2"⟩, ⟨"38.322", "4.2.1.3.2"⟩, ⟨"38.322", "5.3.2"⟩]
   strength := .must
   actors := ["transmitting UM RLC entity", "transmitting side of an AM RLC entity"]
   applies x := (x.isUmd = true ∨ x.isAmd = true) ∧ (x.holds = some .middleSegment ∨ x.holds = some .lastSegment)
@@ -144,7 +144,7 @@ def soTellsPosition.watch : Watch soTellsPosition where read := look (one Beat.s
 
 /-- The SN of an AMD PDU is the one of the RLC SDU of which it carries something, a segment or all. -/
 abbrev amdSnIsSduSn : Rule SubmittedData where
-  sources := [⟨"38.322", "5.2.3.1.1"⟩, ⟨"38.322", "6.2.3.3"⟩]
+  sources := [⟨"38.322", "5.2.3.1.1"⟩, ⟨"38.322", "6.2.3.3"⟩, ⟨"38.322", "4.2.1.3.2"⟩, ⟨"38.322", "5.3.2"⟩]
   strength := .must
   actors := ["transmitting side of an AM RLC entity"]
   applies x := x.isAmd = true ∧ x.carried ≠ none

@@ -650,7 +650,7 @@ def multiPathDuplicates.watch : Watch multiPathDuplicates where read := observe 
 
 /-- In multi-path, if PDCP duplication is activated, a PDCP Control PDU goes to the MP primary path only: the primary RLC entity if it is direct, else the SRAP entity or N3C. -/
 abbrev multiPathControlToPrimary : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .multiPath ∧ x.duplicating = true ∧ x.data = false
@@ -676,7 +676,7 @@ def multiPathSplits.watch : Watch multiPathSplits where read := observe Moment.r
 
 /-- Otherwise it goes to the MP primary path: the primary RLC entity if it is direct, else the SRAP entity or N3C. -/
 abbrev multiPathPrimary : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .multiPath ∧ x.duplicating = false ∧ x.over = some false
@@ -702,7 +702,7 @@ def duplicates.watch : Watch duplicates where read := observe Moment.routed
 
 /-- If PDCP duplication is activated, a PDCP Control PDU goes to the primary RLC entity, and is not duplicated. -/
 abbrev controlToPrimary : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .several ∧ x.duplicating = true ∧ x.data = false
@@ -741,7 +741,7 @@ def dapsSource.watch : Watch dapsSource where read := observe Moment.routed
 
 /-- Once it has been requested, a PDCP Data PDU goes to the RLC entity associated with the target cell. -/
 abbrev dapsTarget : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.13"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "5.13"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .several ∧ x.duplicating = false ∧ (x.other = none ∨ x.over = some false) ∧ x.daps = true ∧ x.switched = true ∧ x.data = true
@@ -754,7 +754,7 @@ def dapsTarget.watch : Watch dapsTarget where read := observe Moment.routed
 
 /-- Once it has been requested, a PDCP Control PDU associated with the source cell goes to the RLC entity associated with the source cell. -/
 abbrev dapsSourceControl : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .several ∧ x.duplicating = false ∧ (x.other = none ∨ x.over = some false) ∧ x.daps = true ∧ x.switched = true ∧ x.data = false ∧ x.ofSource = some true
@@ -767,7 +767,7 @@ def dapsSourceControl.watch : Watch dapsSourceControl where read := observe Mome
 
 /-- Once it has been requested, any other PDCP Control PDU goes to the RLC entity associated with the target cell. -/
 abbrev dapsTargetControl : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .several ∧ x.duplicating = false ∧ (x.other = none ∨ x.over = some false) ∧ x.daps = true ∧ x.switched = true ∧ x.data = false ∧ x.ofSource = some false
@@ -780,7 +780,7 @@ def dapsTargetControl.watch : Watch dapsTargetControl where read := observe Mome
 
 /-- Otherwise, for a bearer that is not a DAPS bearer, a PDCP PDU goes to the primary RLC entity. -/
 abbrev toPrimary : Rule RoutedPdu where
-  sources := [⟨"38.323", "5.2.1"⟩]
+  sources := [⟨"38.323", "5.2.1"⟩, ⟨"38.323", "4.4"⟩]
   strength := .must
   actors := ["transmitting PDCP entity"]
   applies x := x.shape = .several ∧ x.duplicating = false ∧ (x.other = none ∨ x.over = some false) ∧ x.daps = false

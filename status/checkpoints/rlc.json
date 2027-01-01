@@ -1,6 +1,6 @@
 {
  "translation": "10d04df27c30e4b9613307ec791b13ffdcc874ad6c7656d7e20170a4e28bbe46",
- "library": "1a48d8985e4aa69f",
+ "library": "f7af448380a34fbe",
  "cases": {
   "7.1.2.2.1": {
    "cites": [
@@ -504,6 +504,9 @@
      47,
      53
     ],
+    "FiveG.NrRlc.reportsOnlyMissing": [
+     47
+    ],
     "FiveG.NrRlc.reportsUnreceived": [
      47,
      53
@@ -588,6 +591,7 @@
     [
      "Step 11: SDU#2 is retransmitted though PDCP discarded it",
      [
+      "FiveG.NrRlc.nackOfDiscardedIgnored",
       "FiveG.NrRlc.stopsRetransmission"
      ]
     ]
@@ -787,9 +791,11 @@
     "FiveG.NrRlc.reportsFromNext",
     "FiveG.NrRlc.reportsInOrder",
     "FiveG.NrRlc.reportsOnceAfterProhibit",
+    "FiveG.NrRlc.reportsOnlyMissing",
     "FiveG.NrRlc.reportsRunsByRange",
     "FiveG.NrRlc.reportsUnreceived",
     "FiveG.NrRlc.reportsWaitForProhibit",
+    "FiveG.NrRlc.statusFitsRoom",
     "FiveG.NrRlc.statusOnlyIfTriggered"
    ],
    "forbidden": [
@@ -865,8 +871,10 @@
     "FiveG.NrRlc.reportsAtFirstOpportunity",
     "FiveG.NrRlc.reportsFromNext",
     "FiveG.NrRlc.reportsOnceAfterProhibit",
+    "FiveG.NrRlc.reportsOnlyMissing",
     "FiveG.NrRlc.reportsUnreceived",
     "FiveG.NrRlc.reportsWaitForProhibit",
+    "FiveG.NrRlc.statusFitsRoom",
     "FiveG.NrRlc.statusOnlyIfTriggered"
    ],
    "forbidden": [
@@ -938,10 +946,12 @@
     "FiveG.NrRlc.reportsAtFirstOpportunity",
     "FiveG.NrRlc.reportsFromNext",
     "FiveG.NrRlc.reportsOnceAfterProhibit",
+    "FiveG.NrRlc.reportsOnlyMissing",
     "FiveG.NrRlc.reportsPartlyReceived",
     "FiveG.NrRlc.reportsUnreceived",
     "FiveG.NrRlc.reportsWaitForProhibit",
     "FiveG.NrRlc.requestsRetransmission",
+    "FiveG.NrRlc.statusFitsRoom",
     "FiveG.NrRlc.statusOnlyIfTriggered"
    ],
    "forbidden": [
@@ -969,7 +979,8 @@
     [
      "Step 14: the STATUS PDU still has NACK_SN 2, though SDU#3 is complete",
      [
-      "FiveG.NrRlc.nackIsLost"
+      "FiveG.NrRlc.nackIsLost",
+      "FiveG.NrRlc.reportsOnlyMissing"
      ]
     ],
     [
@@ -989,6 +1000,7 @@
      "Step 18: the STATUS PDU has NACK_SN 4 without SOstart and SOend, though a part of it was received",
      [
       "FiveG.NrRlc.reportsAllThatFits",
+      "FiveG.NrRlc.reportsOnlyMissing",
       "FiveG.NrRlc.reportsPartlyReceived"
      ]
     ],
@@ -1011,6 +1023,7 @@
      "Step 24: SOend is 60 and not 59",
      [
       "FiveG.NrRlc.reportsAllThatFits",
+      "FiveG.NrRlc.reportsOnlyMissing",
       "FiveG.NrRlc.reportsPartlyReceived",
       "FiveG.NrRlc.soEndIsLastLost"
      ]
@@ -1019,6 +1032,7 @@
      "Step 26: SOend is still 59, though octets 40 to 59 were received",
      [
       "FiveG.NrRlc.reportsAllThatFits",
+      "FiveG.NrRlc.reportsOnlyMissing",
       "FiveG.NrRlc.reportsPartlyReceived",
       "FiveG.NrRlc.soEndIsLastLost"
      ]
@@ -1065,8 +1079,10 @@
     "FiveG.NrRlc.reassemblyExpiryReports",
     "FiveG.NrRlc.reportsAtFirstOpportunity",
     "FiveG.NrRlc.reportsFromNext",
+    "FiveG.NrRlc.reportsOnlyMissing",
     "FiveG.NrRlc.reportsPartlyReceived",
     "FiveG.NrRlc.requestsRetransmission",
+    "FiveG.NrRlc.statusFitsRoom",
     "FiveG.NrRlc.statusOnlyIfTriggered",
     "FiveG.NrRlc.timersStartOnOccasion"
    ],
@@ -1076,6 +1092,7 @@
      [
       "FiveG.NrRlc.ackAtMostHighestStatus",
       "FiveG.NrRlc.nackIsLost",
+      "FiveG.NrRlc.reportsOnlyMissing",
       "FiveG.NrRlc.soEndIsLastLost",
       "FiveG.NrRlc.soStartIsFirstLost"
      ]

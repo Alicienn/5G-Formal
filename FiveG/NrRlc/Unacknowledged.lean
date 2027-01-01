@@ -22,7 +22,7 @@ def Beat.submittedUmd (b : Beat) : Option SubmittedUmd := match b.before.config.
 
 /-- The SN of a UMD PDU that contains a segment of an RLC SDU is TX_Next. -/
 abbrev umdSnIsNext : Rule SubmittedUmd where
-  sources := [⟨"38.322", "5.2.2.1.1"⟩, ⟨"38.322", "6.2.3.3"⟩]
+  sources := [⟨"38.322", "5.2.2.1.1"⟩, ⟨"38.322", "6.2.3.3"⟩, ⟨"38.322", "4.2.1.2.2"⟩]
   strength := .must
   actors := ["transmitting UM RLC entity"]
   applies x := x.isSegment = true

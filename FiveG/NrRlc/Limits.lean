@@ -97,7 +97,7 @@ def Beat.maxRetxIndicated (b : Beat) : Option MaxRetxIndicated :=
 
 /-- It indicates it only if the RETX_COUNT of an RLC SDU has reached maxRetxThreshold. -/
 abbrev indicatesMaxRetxOnlyThen : Rule MaxRetxIndicated where
-  sources := [⟨"38.322", "5.3.2"⟩, ⟨"38.322", "7.4"⟩]
+  sources := [⟨"38.322", "7.4"⟩]
   strength := .must
   actors := ["transmitting side of an AM RLC entity"]
   applies _ := True
