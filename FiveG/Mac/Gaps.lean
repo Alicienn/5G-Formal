@@ -1,6 +1,6 @@
 import FiveG.Mac.Reset
 
-/-! Unknown, unforeseen and erroneous data (38.321 5.13), measurement gaps (5.14) and data inactivity (5.19). The SL-SCH paragraphs of 5.13 come with the sidelink slice.
+/-! Unknown, unforeseen and erroneous data (38.321 5.13), measurement gaps (5.14) and data inactivity (5.19). The SL-SCH paragraphs of 5.13 are in `Sidelink.lean`.
 
 ## How a course says it
 

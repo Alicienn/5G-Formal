@@ -1594,6 +1594,21 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Mac.sidelinkSubject": {
+   "title": "The sidelink in the reset of a MAC entity, and erroneous data on the SL-SCH",
+   "rules": [
+    "FiveG.Mac.resetSidelinkModeOne",
+    "FiveG.Mac.resetSidelinkTriggers",
+    "FiveG.Mac.sidelinkSpecificReset",
+    "FiveG.Mac.sidelinkSubPduDiscard",
+    "FiveG.Mac.sidelinkRestDiscard"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Mac.spsSubject": {
    "title": "Semi-persistent scheduling, for unicast and for multicast",
    "rules": [
@@ -1682,6 +1697,18 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 55,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.Mac.temporaryNdiSubject": {
+   "title": "TBs allocated to HARQ processes, and the NDIs for the TEMPORARY_C-RNTI",
+   "rules": [
+    "FiveG.Mac.tbIsAllocated",
+    "FiveG.Mac.temporaryNdiIgnored"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
    "open": [],
    "conflicts": []
   },
@@ -11753,6 +11780,21 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.Ngap.edgesSubject": {
+   "title": "NGAP: messages sent for what they are for, and split PDU sessions in this version",
+   "rules": [
+    "FiveG.Ngap.tellsOnlyARealTraceFailure",
+    "FiveG.Ngap.tracePlmnCoded",
+    "FiveG.Ngap.asksOfAnEstablishedBroadcast",
+    "FiveG.Ngap.reportsTimingOnRequest",
+    "FiveG.Ngap.twoConnectivitiesInThisVersion"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.Ngap.elementSubject": {
    "title": "NGAP: elements of the radio network layer",
    "rules": [
@@ -13019,6 +13061,21 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrPdcp.dapsPartsSubject": {
+   "title": "NR PDCP: the functions of each cell of a DAPS bearer, and the blocks of a UDC packet",
+   "rules": [
+    "FiveG.NrPdcp.targetRohcAsConfigured",
+    "FiveG.NrPdcp.dapsReleaseKeepsOtherCell",
+    "FiveG.NrPdcp.dapsReleaseRemoves",
+    "FiveG.NrPdcp.udcNoOtherHuffman",
+    "FiveG.NrPdcp.udcStaticHuffman"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 8,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrPdcp.dapsSubject": {
    "title": "NR PDCP: DAPS bearers",
    "rules": [
@@ -14130,7 +14187,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 131,
+   "pairs": 161,
    "open": [],
    "conflicts": []
   },
@@ -14190,7 +14247,23 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 102,
+   "pairs": 103,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRlc.edges": {
+   "title": "NR RLC: SDUs of any size, to discard or retransmitted too often, and the limits of a STATUS PDU",
+   "rules": [
+    "FiveG.NrRlc.takesAnySize",
+    "FiveG.NrRlc.nackOfDiscardedIgnored",
+    "FiveG.NrRlc.considersNacked",
+    "FiveG.NrRlc.indicatesMaxRetxOfConsidered",
+    "FiveG.NrRlc.statusFitsRoom",
+    "FiveG.NrRlc.reportsOnlyMissing"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 34,
    "open": [],
    "conflicts": []
   },
@@ -14262,7 +14335,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 9,
+   "pairs": 10,
    "open": [],
    "conflicts": []
   },
@@ -14513,6 +14586,37 @@
    "open": [],
    "conflicts": []
   },
+  "FiveG.NrRrc.generalCountSubject": {
+   "title": "SRB2 after the activation of AS security, and a COUNT for each PDU",
+   "rules": [
+    "FiveG.NrRrc.generalSrb2OnlyAfterSecurity",
+    "FiveG.NrRrc.generalCountUsedOnce"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.generalEdgesSubject": {
+   "title": "What a UE leaves undone in a state, the order of its work, and its security when it resumes",
+   "rules": [
+    "FiveG.NrRrc.generalLeavesUnmonitored",
+    "FiveG.NrRrc.generalUpdatesRna",
+    "FiveG.NrRrc.generalOneState",
+    "FiveG.NrRrc.generalMessagesInOrder",
+    "FiveG.NrRrc.generalStepsInOrder",
+    "FiveG.NrRrc.generalEnDcExecutesOnCall",
+    "FiveG.NrRrc.generalSdtReactivates",
+    "FiveG.NrRrc.generalKeysChangeOnResume",
+    "FiveG.NrRrc.generalCommonAlgorithms"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 0,
+   "open": [],
+   "conflicts": []
+  },
   "FiveG.NrRrc.generalNetworkSubject": {
    "title": "What the network does around AS security activation and resume",
    "rules": [
@@ -14524,7 +14628,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 13,
+   "pairs": 15,
    "open": [],
    "conflicts": []
   },
@@ -14762,7 +14866,7 @@
    ],
    "level": "no conflict",
    "captures": [],
-   "pairs": 7,
+   "pairs": 9,
    "open": [],
    "conflicts": []
   },
@@ -14821,6 +14925,17 @@
    "level": "no conflict",
    "captures": [],
    "pairs": 15,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.releaseInactiveSubject": {
+   "title": "The release of a UE in RRC_INACTIVE answers its request to resume",
+   "rules": [
+    "FiveG.NrRrc.releaseInactiveOnlyWhenResuming"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 3,
    "open": [],
    "conflicts": []
   },
@@ -14892,7 +15007,40 @@
    ],
    "level": "no conflict",
    "captures": [],
+   "pairs": 4,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.sib1Subject": {
+   "title": "SIB1: what the cell must broadcast, and what the UE takes from it",
+   "rules": [
+    "FiveG.NrRrc.sib1FeaturePriorities",
+    "FiveG.NrRrc.sib1TimersInPCell",
+    "FiveG.NrRrc.sib1NtnBarring",
+    "FiveG.NrRrc.sib1EdrxOnlyIfAllowed",
+    "FiveG.NrRrc.sib1ResumeMessage",
+    "FiveG.NrRrc.sib1IgnoresOldAssistance",
+    "FiveG.NrRrc.sib1TwoRxNotBarred"
+   ],
+   "level": "no conflict",
+   "captures": [],
    "pairs": 3,
+   "open": [],
+   "conflicts": []
+  },
+  "FiveG.NrRrc.turnEdgesSubject": {
+   "title": "A record from a relay, a recovery without request, the identity in a request, and a cell or a relay after the release",
+   "rules": [
+    "FiveG.NrRrc.pagingFromParentRelay",
+    "FiveG.NrRrc.leavesOutMatchingDrbs",
+    "FiveG.NrRrc.reestRecoversWithoutRequest",
+    "FiveG.NrRrc.reestIdentityValues",
+    "FiveG.NrRrc.reestMacCalculation",
+    "FiveG.NrRrc.releaseSelectsOneOrBoth"
+   ],
+   "level": "no conflict",
+   "captures": [],
+   "pairs": 1,
    "open": [],
    "conflicts": []
   },
@@ -19898,7 +20046,7 @@
  },
  "loose": [],
  "unwatched": [],
- "pairs": 31007,
+ "pairs": 31048,
  "skipped": [
   [
    "5G-RG",

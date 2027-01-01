@@ -883,7 +883,7 @@ def udcSaysReset.watch : Watch udcSaysReset where read := observe (atOnce Moment
 
 /-- The FR field of any other compressed PDU is 0. The first one after a re-establishment that reset the buffer is not judged. -/
 abbrev udcSaysNoReset : Rule UdcSent where
-  sources := [⟨"38.323", "B.2.2.2"⟩, ⟨"38.323", "5.14.3"⟩]
+  sources := [⟨"38.323", "B.2.2.2"⟩, ⟨"38.323", "5.14.3"⟩, ⟨"38.323", "B.1"⟩]
   strength := .must
   actors := ["transmitting PDCP entity", "UE"]
   applies x := x.packet.fu = 1 ∧ x.reset = some false
