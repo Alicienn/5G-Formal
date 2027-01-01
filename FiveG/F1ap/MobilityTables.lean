@@ -24,7 +24,7 @@ def ueInactivityNotificationMeanings : List MessageMeaning := [
 def ueInactivityNotificationExample : MessageSent "UE INACTIVITY NOTIFICATION" where
   source := "gNB-DU"
   target := "gNB-CU"
-  ies := [num "gNB-CU UE F1AP ID" 7, num "gNB-DU UE F1AP ID" 7, list "DRB Activity List" [[num "DRB ID" 7]], word "SDT Termination Request" "radio link problem"]
+  ies := [num "gNB-CU UE F1AP ID" 7, num "gNB-DU UE F1AP ID" 7, list "DRB Activity List" [[num "DRB ID" 7, word "DRB Activity" "Active"]], word "SDT Termination Request" "radio link problem"]
   criticality := [("Message Type", .ignore), ("gNB-CU UE F1AP ID", .reject), ("gNB-DU UE F1AP ID", .reject)]
   facts := [
     { what := "for this reason, the end of the SDT under way is asked for", ie := ["SDT Termination Request"] }]

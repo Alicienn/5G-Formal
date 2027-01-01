@@ -1,10 +1,10 @@
 {
  "rules": {
-  "written": 11819,
-  "proved": 11819,
+  "written": 12444,
+  "proved": 12444,
   "seen": 306,
   "contradicted": 11,
-  "reader": 10257,
+  "reader": 10313,
   "confirmed": 264
  },
  "later": {
@@ -107297,8 +107297,8 @@
    "status": "in progress",
    "clauses": 1189,
    "todo": 1067,
-   "written": 46,
-   "checked": 76,
+   "written": 24,
+   "checked": 98,
    "confirmed": 0,
    "out": 0,
    "words": 635244,
@@ -108642,7 +108642,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE may use SRB3 for measurement reporting, UE assistance reporting for power savings and IAB IP address reporting in (NG)EN-DC and NR-DC."
+     ]
     ],
     [
      "5.3.5.2",
@@ -108665,7 +108667,12 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The network must not establish RBs other than SRB1 (including multicast MRBs) before AS security is activated.",
+      "The network must not establish BH RLC channels, configure NCR-Fwd or NCR-RNTI, or add an SCG or SCells before AS security is activated.",
+      "The network must not establish Uu Relay RLC channels, PC5 Relay RLC channels other than SL-RLC0 and SL-RLC1 for U2N relay or remote UEs, or PC5 Relay RLC channels for U2U relay or remote UEs, before AS security is activated.",
+      "The network must not add an indirect path for MP before AS security is activated."
+     ]
     ],
     [
      "5.3.5.3",
@@ -108804,11 +108811,17 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The UE must include applicabilityReportList with an entry per serving cell for CSI-ReportConfigs with csi-InferencePrediction or, unless disableApplicabilityCSI-ReportConfig is configured, the BM prediction reportQuantity, and for ApplicabilitySetConfigCSI configurations, that are in the message or whose status changed, with applicabilityStatus and releaseConfigurationPreference when inapplicable and preferred.",
+      "Upon completing the Random Access for reconfigurationWithSync in the SCG, the UE must perform 5.7.10.7 when it was configured with successPSCell-Config by the source PSCell, or by the PCell for an nr-SCG received on SRB1 or within DLInformationTransferMRDC.",
+      "The UE must not include assisted-SSB-MTC-MG-Report when this message does not configure the closest reference location report or no location information is available.",
+      "The UE must include interruptionIndication in an interruption entry only when the corresponding needForGap entry is no-gap.",
+      "The UE must not release an application layer configuration with appLayerIdleInactiveConfig because of appLayerMeasConfig when the RPLMN is in plmn-IdentityList and idleInactiveReportAllowed is included."
+     ]
     ],
     [
      "5.3.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfFreesScg",
@@ -108819,7 +108832,7 @@
     ],
     [
      "5.3.5.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfAppliesParts",
@@ -108861,11 +108874,15 @@
        "checked"
       ]
      ],
-     []
+     [
+      "T304 is started only by a reconfiguration with sync; no accepted item objects when the UE starts T304 (or T420) upon an RRCReconfiguration without reconfigurationWithSync.",
+      "When AS security is not activated the procedure ends after going to RRC_IDLE; no accepted item objects when the UE still carries out the other reconfiguration with sync actions (MAC reset, new C-RNTI, DL synchronisation, MIB acquisition) in that case.",
+      "T312 is stopped only for the listed triggers; no accepted item objects when the UE stops T312 upon an RRCReconfiguration where none of them holds."
+     ]
     ],
     [
      "5.3.5.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfReleasesChannels",
@@ -108876,7 +108893,7 @@
     ],
     [
      "5.3.5.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfAddsChannels",
@@ -108887,7 +108904,7 @@
     ],
     [
      "5.3.5.5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfSetsMac",
@@ -108909,7 +108926,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "With a DAPS bearer configured, a received rlf-TimersAndConstants set to setup does not stop T310 or T312; no accepted item objects when the UE stops T310 or T312 in that case."
+     ]
     ],
     [
      "5.3.5.5.7",
@@ -108936,11 +108955,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "T312 is stopped only when the RLM reference signals are reconfigured by spCellConfigDedicated (or the RLF timers are set up without DAPS); no accepted item objects when the UE stops T312 otherwise."
+     ]
     ],
     [
      "5.3.5.5.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfSetsSCells",
@@ -108951,7 +108972,7 @@
     ],
     [
      "5.3.5.5.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfLogsCsi",
@@ -108974,7 +108995,7 @@
     ],
     [
      "5.3.5.5.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfReleasesChannels",
@@ -108985,7 +109006,7 @@
     ],
     [
      "5.3.5.5.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfAddsChannels",
@@ -108996,7 +109017,7 @@
     ],
     [
      "5.3.5.5.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfReleasesChannels",
@@ -109007,7 +109028,7 @@
     ],
     [
      "5.3.5.5.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfAddsChannels",
@@ -109018,7 +109039,7 @@
     ],
     [
      "5.3.5.5.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfSetsForwarding",
@@ -109029,7 +109050,7 @@
     ],
     [
      "5.3.5.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfAppliesBearers",
@@ -109040,7 +109061,7 @@
     ],
     [
      "5.3.5.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfReleasesBearers",
@@ -109051,7 +109072,7 @@
     ],
     [
      "5.3.5.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfKeysBeforeAnswer",
@@ -109070,7 +109091,7 @@
     ],
     [
      "5.3.5.6.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfReleasesBearers",
@@ -109081,7 +109102,7 @@
     ],
     [
      "5.3.5.6.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfDapsSdapLater",
@@ -109104,7 +109125,7 @@
     ],
     [
      "5.3.5.6.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfReleasesBearers",
@@ -109115,7 +109136,7 @@
     ],
     [
      "5.3.5.6.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfMrbsInOrder",
@@ -109134,7 +109155,7 @@
     ],
     [
      "5.3.5.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfUpdatesKeys",
@@ -109145,7 +109166,7 @@
     ],
     [
      "5.3.5.8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfEndsInFailure",
@@ -109160,7 +109181,7 @@
     ],
     [
      "5.3.5.8.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRrc.reconfFailsFromOtherRat",
@@ -132502,16 +132523,3840 @@
    "version": "19.4.0",
    "area": "RAN interfaces",
    "status": "in progress",
-   "clauses": 692,
-   "todo": 140,
-   "written": 106,
-   "checked": 446,
+   "clauses": 798,
+   "todo": 10,
+   "written": 366,
+   "checked": 422,
    "confirmed": 0,
    "out": 0,
    "words": 243163,
    "tables": 776,
    "figures": 130,
    "work": [
+    [
+     "8.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.answersTheInitiatingMessage",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resetHandlingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resetSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.1.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.acknowledgesEachConnection",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.omitsEmptyConnections",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resetHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resetHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resetOccasions",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.1.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.acknowledgesEachConnection",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.omitsEmptyConnections",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resetHandlingFromDu",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resetOccasionsFromDu",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.errorIndicationIncludesInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.errorIndicationOccasionsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.errorIndicationIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.errorIndicationOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.errorIndicationTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.f1SetupRequestHandlingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponseHandlingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.setupComesFirst",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.f1SetupRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponseHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponseMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.3.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.f1SetupFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestHandlingAdvisedUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateHandlingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateAcknowledgeTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdatePasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.4.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.4.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.5.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateHandlingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.5.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateAcknowledgeHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateAcknowledgeHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateAcknowledgeIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateAcknowledgeTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdatePasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.5.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.5.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbCuConfigurationUpdateHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.6.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestOccasionsInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.6.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestValues",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.7.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuStatusIndicationPassesInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuStatusIndicationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.7.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuStatusIndicationHandling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.8.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.f1RemovalRequestSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1RemovalResponseHandlingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.8.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.f1RemovalRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1RemovalRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1RemovalResponseHandlingAllowed",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.8.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.f1RemovalFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1RemovalRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.9.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.networkAccessRateReductionSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.networkAccessRateReductionTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.9.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.networkAccessRateReductionHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.networkAccessRateReductionPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resourceStatusRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resourceStatusRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusRequestIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resourceStatusFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.10.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resourceStatusRequestAllowedOccasionsAbnormally",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusRequestHandlingAbnormally",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusRequestOccasionsAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resourceStatusUpdateOccasionsInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdatePassesInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.11.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.resourceStatusUpdateHandlingAgain",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusUpdateTellsAgain",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.12.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuTaInformationTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.12.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuTaInformationTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuTaInformationTransferPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.13.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuTaInformationTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.13.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuTaInformationTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuTaInformationTransferPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.14.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.rachIndicationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.14.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.rachIndicationHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.rachIndicationPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.rachIndicationTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.15.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cliIndicationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.2.15.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cliIndicationTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cliIndicationTellsFromCu",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextSetupRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextSetupRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseAccounts",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseShouldTell",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseValues",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.1.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextSetupFailureHandlingAdvisedUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupFailureIncludesUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.1.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextSetupRequestHandlingAbnormally",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupResponseHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextReleaseRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextReleaseRequestAllowedOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseRequestTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.2.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextReleaseRequestHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextReleaseCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextReleaseCommandAllowedOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCommandOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCommandPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCommandValues",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCompleteHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCompleteHandlingAllowed",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.3.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextReleaseCommandHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseAccounts",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseShouldTell",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.4.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationFailureIncludesUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.4.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationRequestHandlingAbnormally",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationResponseHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.5.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationRequiredSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.5.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationConfirmHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationConfirmIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationConfirmTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequiredHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequiredHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequiredIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequiredPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.5.2A",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationRefuseTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequiredHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.5.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueContextModificationRequiredHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.6.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueInactivityNotificationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueInactivityNotificationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.6.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ueInactivityNotificationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueInactivityNotificationIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueInactivityNotificationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.7.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.notifySignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.7.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.notifyHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.notifyMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.notifyPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.notifyTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.8.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.accessSuccessSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.8.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.accessSuccessHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.accessSuccessHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.accessSuccessPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.8.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.accessSuccessHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.9.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuCellSwitchNotificationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.9.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuCellSwitchNotificationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuCellSwitchNotificationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.10.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuCellSwitchNotificationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.10.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuCellSwitchNotificationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuCellSwitchNotificationHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuCellSwitchNotificationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.11.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuMobilityInitiationRequestSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuMobilityInitiationRequestTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.11.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuMobilityInitiationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuMobilityInitiationRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.11.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuMobilityInitiationRequestHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.12.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuCsiRsCoordinationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.12.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuCsiRsCoordinationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuCsiRsCoordinationRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.13.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuCsiRsCoordinationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.3.13.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuCsiRsCoordinationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuCsiRsCoordinationRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.initialUlRrcMessageTransferTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.dlRrcMessageTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.dlRrcMessageTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.dlRrcMessageTransferHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.dlRrcMessageTransferHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.dlRrcMessageTransferIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.dlRrcMessageTransferMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.dlRrcMessageTransferPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ulRrcMessageTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.ulRrcMessageTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ulRrcMessageTransferHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ulRrcMessageTransferOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ulRrcMessageTransferPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ulRrcMessageTransferTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.rrcDeliveryReportSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.4.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.rrcDeliveryReportIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.rrcDeliveryReportOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.rrcDeliveryReportPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.writeReplaceWarningRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.writeReplaceWarningRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.writeReplaceWarningRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.writeReplaceWarningResponseHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.writeReplaceWarningResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.writeReplaceWarningResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.1.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.writeReplaceWarningRequestHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsCancelRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsCancelRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsCancelRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsCancelResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsCancelResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsCancelResponseValues",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.2.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsCancelRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsRestartIndicationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsRestartIndicationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsRestartIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsFailureIndicationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsFailureIndicationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.5.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pwsFailureIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.6.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.systemInformationDeliveryCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.6.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateInWarningIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.systemInformationDeliveryCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.systemInformationDeliveryCommandHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.systemInformationDeliveryCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.7.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pagingSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.7.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pagingHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pagingHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pagingMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pagingPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.8.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.traceStartSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.8.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.traceStartHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.traceStartPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.8.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.deactivateTraceSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.8.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.deactivateTraceHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.deactivateTracePasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.8.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cellTrafficTraceSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cellTrafficTraceTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.8.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cellTrafficTraceHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cellTrafficTracePasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.9.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuRadioInformationTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.9.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuRadioInformationTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuRadioInformationTransferPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.9.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuRadioInformationTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.9.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.cuDuRadioInformationTransferHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuRadioInformationTransferPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.bapMappingConfigurationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.bapMappingConfigurationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.bapMappingConfigurationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.1.A Unsuccessful Operation",
+     "written",
+     [
+      [
+       "FiveG.F1ap.bapMappingConfigurationFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.bapMappingConfigurationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.bapMappingConfigurationHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.2.B Unsuccessful Operation",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.iabTnlAddressRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.iabTnlAddressRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.3.C Unsuccessful Operation",
+     "written",
+     [
+      [
+       "FiveG.F1ap.iabTnlAddressFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateResponseHandling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.4.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateFailureHandlingUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.5.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.miabF1SetupTriggeringSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.5.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.miabF1SetupTriggeringHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.miabF1SetupTriggeringPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.6.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.miabF1SetupOutcomeNotificationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.10.6.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.miabF1SetupOutcomeNotificationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.miabF1SetupOutcomeNotificationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.11.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.accessAndMobilityIndicationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.11.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.accessAndMobilityIndicationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.accessAndMobilityIndicationHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.accessAndMobilityIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.11.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuAccessAndMobilityIndicationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.11.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.duCuAccessAndMobilityIndicationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuAccessAndMobilityIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.12.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.referenceTimeInformationReportingControlSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.12.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.referenceTimeInformationReportingControlHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.referenceTimeInformationReportingControlPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.12.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.referenceTimeInformationReportSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.12.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.referenceTimeInformationReportAllowedOccasions",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.referenceTimeInformationReportPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningAssistanceInformationControlSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningAssistanceInformationControlHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationControlHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationControlPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationFeedbackIncludes",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.1.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningAssistanceInformationControlHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningAssistanceInformationFeedbackSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningAssistanceInformationFeedbackHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationFeedbackHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationFeedbackPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementRequestTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementResponseHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementResponseIncludes",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.3.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.3.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementRequestHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementReportSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementReportPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementReportTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.5.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementAbortSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.5.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementAbortHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementAbortHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementAbortPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.5.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementAbortHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.6.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementFailureIndicationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementFailureIndicationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.6.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementFailureIndicationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementFailureIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.7.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementUpdateSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementUpdateTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.7.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementUpdateHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementUpdatePasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.7.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningMeasurementUpdateHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.8.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.trpInformationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.8.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.trpInformationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.trpInformationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.trpInformationResponseHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.trpInformationResponseShouldTell",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.trpInformationResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.8.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.trpInformationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.9.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningInformationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.9.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningInformationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationResponseIncludes",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.9.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningInformationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.10.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningActivationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.10.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningActivationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningActivationRequestMayInclude",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningActivationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningActivationRequestTells",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningActivationResponseHandling",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.10.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningActivationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningActivationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.11.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningDeactivationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningDeactivationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.11.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningDeactivationPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningDeactivationTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.12.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.12.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationResponseIncludes",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.12.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.13.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementFailureIndicationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementFailureIndicationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.13.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementFailureIndicationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementFailureIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.14.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementReportSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.14.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementReportIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementReportPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementReportTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.15.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementTerminationCommandSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementTerminationCommandTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.15.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.eCidMeasurementTerminationCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.16.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningInformationUpdateSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationUpdateTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.16.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningInformationUpdateHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationUpdatePasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.17.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.prsConfigurationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.17.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.prsConfigurationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.prsConfigurationRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.prsConfigurationRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.17.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.prsConfigurationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.prsConfigurationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.18.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.measurementPreconfigurationConfirmHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.measurementPreconfigurationRequiredHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.measurementPreconfigurationRequiredPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.18.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.measurementPreconfigurationRequiredHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.19.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.measurementActivationHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.measurementActivationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.20.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.positioningSystemInformationDeliveryCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.20.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdateInUePositioningIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningSystemInformationDeliveryCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningSystemInformationDeliveryCommandHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningSystemInformationDeliveryCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.13.21.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.srsInformationReservationNotificationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.srsInformationReservationNotificationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextSetupRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextSetupRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupRequestHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupResponseAccounts",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.1.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextSetupRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextReleaseCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextReleaseCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextReleaseCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextReleaseRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextReleaseRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextReleaseRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextModificationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextModificationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationResponseAccounts",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.4.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastContextModificationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.5.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastGroupPagingSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.5.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastGroupPagingHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastGroupPagingPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.6.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextSetupRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.6.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextSetupRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextSetupRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextSetupResponseAccounts",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextSetupResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextSetupResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextSetupResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.6.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextSetupRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.7.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextReleaseCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.7.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextReleaseCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextReleaseCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.8.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextReleaseRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.8.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextReleaseRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextReleaseRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.9.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextModificationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.9.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextModificationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationResponseAccounts",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationResponseIncludes",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationResponseTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.9.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextModificationFailureTellsUnsuccessfully",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.10.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastDistributionSetupRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.10.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastDistributionSetupRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastDistributionSetupRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastDistributionSetupRequestTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.10.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastDistributionSetupRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.11.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastDistributionReleaseCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.11.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastDistributionReleaseCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastDistributionReleaseCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.12.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextNotificationIndicationSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.12.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextNotificationIndicationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextNotificationIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.12.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastContextNotificationIndicationHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.13.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastCommonConfigurationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.13.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastCommonConfigurationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastCommonConfigurationRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.13.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.multicastCommonConfigurationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.14.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastTransportResourceRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.14.14.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.broadcastTransportResourceRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastTransportResourceRequestHandlingAdvised",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastTransportResourceRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationRequestPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationResponseHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationResponseIncludes",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.1.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementReportSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementReportPasses",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementReportTells",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.3.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementTerminationCommandSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.3.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementTerminationCommandHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementTerminationCommandHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementTerminationCommandPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.3.4",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementTerminationCommandHandlingAbnormally",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.4.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementFailureIndicationSignallingInGeneral",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementFailureIndicationTellsInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.15.4.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.pdcMeasurementFailureIndicationHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementFailureIndicationPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.16.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.qoeInformationTransferSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.16.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.qoeInformationTransferHandlingAllowed",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.qoeInformationTransferPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.16.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.qoeInformationTransferControlSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.16.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.qoeInformationTransferControlHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.qoeInformationTransferControlPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.17.1.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.timingSynchronisationStatusRequestSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.17.1.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.timingSynchronisationStatusRequestHandling",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.timingSynchronisationStatusRequestPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.17.1.3",
+     "written",
+     [
+      [
+       "FiveG.F1ap.timingSynchronisationStatusRequestHandlingUnsuccessfully",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.17.2.1",
+     "written",
+     [
+      [
+       "FiveG.F1ap.timingSynchronisationStatusReportSignallingInGeneral",
+       "checked"
+      ]
+     ],
+     []
+    ],
+    [
+     "8.17.2.2",
+     "written",
+     [
+      [
+       "FiveG.F1ap.timingSynchronisationStatusReportPasses",
+       "checked"
+      ]
+     ],
+     []
+    ],
     [
      "9.1",
      "checked",
@@ -132571,7 +136416,7 @@
     ],
     [
      "9.2.1.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.errorIndicationComposition",
@@ -132594,7 +136439,7 @@
     ],
     [
      "9.2.1.4",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.f1SetupRequestComposition",
@@ -132609,6 +136454,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.f1SetupRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.f1SetupRequestSaysWhatIsSo",
        "checked"
       ]
@@ -132617,7 +136466,7 @@
     ],
     [
      "9.2.1.5",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.f1SetupResponseComposition",
@@ -132629,6 +136478,10 @@
       ],
       [
        "FiveG.F1ap.f1SetupResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1SetupResponsePurpose",
        "checked"
       ],
       [
@@ -132667,7 +136520,7 @@
     ],
     [
      "9.2.1.7",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.gnbDuConfigurationUpdateComposition",
@@ -132675,6 +136528,10 @@
       ],
       [
        "FiveG.F1ap.gnbDuConfigurationUpdatePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuConfigurationUpdatePurpose",
        "checked"
       ],
       [
@@ -132759,6 +136616,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.gnbCuConfigurationUpdatePurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.gnbCuConfigurationUpdateSaysWhatIsSo",
        "checked"
       ],
@@ -132819,7 +136680,7 @@
     ],
     [
      "9.2.1.13",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.gnbDuResourceCoordinationRequestComposition",
@@ -132832,13 +136693,17 @@
       [
        "FiveG.F1ap.gnbDuResourceCoordinationRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationRequestPurpose",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.2.1.14",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.gnbDuResourceCoordinationResponseAnswers",
@@ -132854,6 +136719,10 @@
       ],
       [
        "FiveG.F1ap.gnbDuResourceCoordinationResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceCoordinationResponsePurpose",
        "checked"
       ]
      ],
@@ -132888,6 +136757,10 @@
       ],
       [
        "FiveG.F1ap.f1RemovalRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.f1RemovalRequestPurpose",
        "checked"
       ]
      ],
@@ -132974,6 +136847,10 @@
       ],
       [
        "FiveG.F1ap.resourceStatusRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.resourceStatusRequestPurpose",
        "checked"
       ],
       [
@@ -133071,6 +136948,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.duCuTaInformationTransferPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.duCuTaInformationTransferSaysWhatIsSo",
        "checked"
       ]
@@ -133093,6 +136974,10 @@
       ],
       [
        "FiveG.F1ap.cuDuTaInformationTransferPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuTaInformationTransferPurpose",
        "checked"
       ],
       [
@@ -133149,6 +137034,10 @@
       ],
       [
        "FiveG.F1ap.ueContextSetupRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextSetupRequestPurpose",
        "checked"
       ],
       [
@@ -133236,6 +137125,10 @@
       [
        "FiveG.F1ap.ueContextReleaseRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseRequestPurpose",
+       "checked"
       ]
      ],
      [
@@ -133260,6 +137153,10 @@
       ],
       [
        "FiveG.F1ap.ueContextReleaseCommandPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextReleaseCommandPurpose",
        "checked"
       ],
       [
@@ -133328,6 +137225,10 @@
       ],
       [
        "FiveG.F1ap.ueContextModificationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueContextModificationRequestPurpose",
        "checked"
       ],
       [
@@ -133425,6 +137326,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.ueContextModificationRequiredPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.ueContextModificationRequiredSaysWhatIsSo",
        "checked"
       ],
@@ -133500,7 +137405,7 @@
     ],
     [
      "9.2.2.12",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.ueInactivityNotificationComposition",
@@ -133508,6 +137413,10 @@
       ],
       [
        "FiveG.F1ap.ueInactivityNotificationPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ueInactivityNotificationPurpose",
        "checked"
       ],
       [
@@ -133622,6 +137531,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.cuDuMobilityInitiationRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.cuDuMobilityInitiationRequestSaysWhatIsSo",
        "checked"
       ]
@@ -133633,7 +137546,7 @@
     ],
     [
      "9.2.2.18",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.duCuCsiRsCoordinationRequestComposition",
@@ -133645,6 +137558,10 @@
       ],
       [
        "FiveG.F1ap.duCuCsiRsCoordinationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuCsiRsCoordinationRequestPurpose",
        "checked"
       ],
       [
@@ -133660,7 +137577,7 @@
     ],
     [
      "9.2.2.19",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.duCuCsiRsCoordinationResponseComposition",
@@ -133669,13 +137586,17 @@
       [
        "FiveG.F1ap.duCuCsiRsCoordinationResponsePassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuCsiRsCoordinationResponsePurpose",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.2.2.20",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.cuDuCsiRsCoordinationRequestComposition",
@@ -133687,6 +137608,10 @@
       ],
       [
        "FiveG.F1ap.cuDuCsiRsCoordinationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuCsiRsCoordinationRequestPurpose",
        "checked"
       ],
       [
@@ -133711,6 +137636,10 @@
       [
        "FiveG.F1ap.cuDuCsiRsCoordinationResponsePassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuCsiRsCoordinationResponsePurpose",
+       "checked"
       ]
      ],
      [
@@ -133719,7 +137648,7 @@
     ],
     [
      "9.2.3.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.initialUlRrcMessageTransferComposition",
@@ -133734,6 +137663,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.initialUlRrcMessageTransferPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.initialUlRrcMessageTransferSaysWhatIsSo",
        "checked"
       ]
@@ -133742,7 +137675,7 @@
     ],
     [
      "9.2.3.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.dlRrcMessageTransferComposition",
@@ -133754,6 +137687,10 @@
       ],
       [
        "FiveG.F1ap.dlRrcMessageTransferPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.dlRrcMessageTransferPurpose",
        "checked"
       ],
       [
@@ -133769,7 +137706,7 @@
     ],
     [
      "9.2.3.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.ulRrcMessageTransferComposition",
@@ -133781,6 +137718,10 @@
       ],
       [
        "FiveG.F1ap.ulRrcMessageTransferPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.ulRrcMessageTransferPurpose",
        "checked"
       ],
       [
@@ -133819,6 +137760,10 @@
       ],
       [
        "FiveG.F1ap.writeReplaceWarningRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.writeReplaceWarningRequestPurpose",
        "checked"
       ],
       [
@@ -133866,6 +137811,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.pwsCancelRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.pwsCancelRequestUse",
        "checked"
       ]
@@ -133892,6 +137841,10 @@
       ],
       [
        "FiveG.F1ap.pwsCancelResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pwsCancelResponsePurpose",
        "checked"
       ]
      ],
@@ -133954,6 +137907,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.systemInformationDeliveryCommandPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.systemInformationDeliveryCommandSaysWhatIsSo",
        "checked"
       ]
@@ -133976,6 +137933,10 @@
       ],
       [
        "FiveG.F1ap.pagingPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pagingPurpose",
        "checked"
       ],
       [
@@ -134003,6 +137964,10 @@
       [
        "FiveG.F1ap.traceStartPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.traceStartPurpose",
+       "checked"
       ]
      ],
      [
@@ -134022,6 +137987,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.deactivateTracePurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.deactivateTraceSaysWhatIsSo",
        "checked"
       ]
@@ -134032,7 +138001,7 @@
     ],
     [
      "9.2.7.3",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.cellTrafficTraceComposition",
@@ -134040,6 +138009,10 @@
       ],
       [
        "FiveG.F1ap.cellTrafficTracePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cellTrafficTracePurpose",
        "checked"
       ],
       [
@@ -134055,7 +138028,7 @@
     ],
     [
      "9.2.8.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.duCuRadioInformationTransferComposition",
@@ -134064,13 +138037,17 @@
       [
        "FiveG.F1ap.duCuRadioInformationTransferPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuRadioInformationTransferPurpose",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.2.8.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.cuDuRadioInformationTransferComposition",
@@ -134079,13 +138056,17 @@
       [
        "FiveG.F1ap.cuDuRadioInformationTransferPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.cuDuRadioInformationTransferPurpose",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.2.9.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.bapMappingConfigurationComposition",
@@ -134093,6 +138074,10 @@
       ],
       [
        "FiveG.F1ap.bapMappingConfigurationPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.bapMappingConfigurationPurpose",
        "checked"
       ],
       [
@@ -134158,6 +138143,10 @@
       ],
       [
        "FiveG.F1ap.gnbDuResourceConfigurationPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.gnbDuResourceConfigurationPurpose",
        "checked"
       ],
       [
@@ -134230,6 +138219,10 @@
       [
        "FiveG.F1ap.iabTnlAddressRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.iabTnlAddressRequestPurpose",
+       "checked"
       ]
      ],
      [
@@ -134291,6 +138284,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.iabUpConfigurationUpdateRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.iabUpConfigurationUpdateRequestSaysWhatIsSo",
        "checked"
       ]
@@ -134309,6 +138306,10 @@
       ],
       [
        "FiveG.F1ap.iabUpConfigurationUpdateResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.iabUpConfigurationUpdateResponsePurpose",
        "checked"
       ],
       [
@@ -134354,6 +138355,10 @@
       [
        "FiveG.F1ap.miabF1SetupTriggeringPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.miabF1SetupTriggeringPurpose",
+       "checked"
       ]
      ],
      [
@@ -134385,7 +138390,7 @@
     ],
     [
      "9.2.10.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.accessAndMobilityIndicationComposition",
@@ -134404,6 +138409,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.accessAndMobilityIndicationPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.accessAndMobilityIndicationSaysWhatIsSo",
        "checked"
       ]
@@ -134412,7 +138421,7 @@
     ],
     [
      "9.2.10.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.duCuAccessAndMobilityIndicationComposition",
@@ -134420,6 +138429,10 @@
       ],
       [
        "FiveG.F1ap.duCuAccessAndMobilityIndicationPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.duCuAccessAndMobilityIndicationPurpose",
        "checked"
       ],
       [
@@ -134440,6 +138453,10 @@
       [
        "FiveG.F1ap.referenceTimeInformationReportingControlPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.referenceTimeInformationReportingControlPurpose",
+       "checked"
       ]
      ],
      [
@@ -134448,7 +138465,7 @@
     ],
     [
      "9.2.11.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.referenceTimeInformationReportComposition",
@@ -134457,13 +138474,17 @@
       [
        "FiveG.F1ap.referenceTimeInformationReportPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.referenceTimeInformationReportPurpose",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.2.12.1",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.positioningAssistanceInformationControlComposition",
@@ -134476,13 +138497,17 @@
       [
        "FiveG.F1ap.positioningAssistanceInformationControlPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationControlPurpose",
+       "checked"
       ]
      ],
      []
     ],
     [
      "9.2.12.2",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.positioningAssistanceInformationFeedbackComposition",
@@ -134494,6 +138519,10 @@
       ],
       [
        "FiveG.F1ap.positioningAssistanceInformationFeedbackPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningAssistanceInformationFeedbackPurpose",
        "checked"
       ],
       [
@@ -134524,6 +138553,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.positioningMeasurementRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.positioningMeasurementRequestSaysWhatIsSo",
        "checked"
       ],
@@ -134550,6 +138583,10 @@
       ],
       [
        "FiveG.F1ap.positioningMeasurementResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementResponsePurpose",
        "checked"
       ],
       [
@@ -134597,6 +138634,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.positioningMeasurementReportPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.positioningMeasurementReportSaysWhatIsSo",
        "checked"
       ]
@@ -134615,6 +138656,10 @@
       ],
       [
        "FiveG.F1ap.positioningMeasurementAbortPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementAbortPurpose",
        "checked"
       ]
      ],
@@ -134652,6 +138697,10 @@
       [
        "FiveG.F1ap.positioningMeasurementUpdatePassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningMeasurementUpdatePurpose",
+       "checked"
       ]
      ],
      [
@@ -134669,6 +138718,10 @@
       [
        "FiveG.F1ap.trpInformationRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.trpInformationRequestPurpose",
+       "checked"
       ]
      ],
      [
@@ -134678,7 +138731,7 @@
     ],
     [
      "9.2.12.11",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.trpInformationResponseComposition",
@@ -134686,6 +138739,10 @@
       ],
       [
        "FiveG.F1ap.trpInformationResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.trpInformationResponsePurpose",
        "checked"
       ]
      ],
@@ -134729,6 +138786,10 @@
       [
        "FiveG.F1ap.positioningInformationRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationRequestPurpose",
+       "checked"
       ]
      ],
      [
@@ -134737,7 +138798,7 @@
     ],
     [
      "9.2.12.14",
-     "checked",
+     "written",
      [
       [
        "FiveG.F1ap.positioningInformationResponseComposition",
@@ -134749,6 +138810,10 @@
       ],
       [
        "FiveG.F1ap.positioningInformationResponsePassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningInformationResponsePurpose",
        "checked"
       ]
      ],
@@ -134787,6 +138852,10 @@
       ],
       [
        "FiveG.F1ap.positioningActivationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningActivationRequestPurpose",
        "checked"
       ],
       [
@@ -134859,6 +138928,10 @@
       [
        "FiveG.F1ap.positioningDeactivationPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.positioningDeactivationPurpose",
+       "checked"
       ]
      ],
      [
@@ -134883,6 +138956,10 @@
       ],
       [
        "FiveG.F1ap.eCidMeasurementInitiationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementInitiationRequestPurpose",
        "checked"
       ],
       [
@@ -134993,6 +139070,10 @@
       [
        "FiveG.F1ap.eCidMeasurementTerminationCommandPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.eCidMeasurementTerminationCommandPurpose",
+       "checked"
       ]
      ],
      [
@@ -135032,6 +139113,10 @@
       ],
       [
        "FiveG.F1ap.prsConfigurationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.prsConfigurationRequestPurpose",
        "checked"
       ]
      ],
@@ -135098,6 +139183,10 @@
       ],
       [
        "FiveG.F1ap.measurementPreconfigurationRequiredPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.measurementPreconfigurationRequiredPurpose",
        "checked"
       ]
      ],
@@ -135171,6 +139260,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.measurementActivationPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.measurementActivationSaysWhatIsSo",
        "checked"
       ]
@@ -135192,6 +139285,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.positioningSystemInformationDeliveryCommandPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.positioningSystemInformationDeliveryCommandSaysWhatIsSo",
        "checked"
       ]
@@ -135209,6 +139306,10 @@
       [
        "FiveG.F1ap.srsInformationReservationNotificationPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.srsInformationReservationNotificationPurpose",
+       "checked"
       ]
      ],
      []
@@ -135223,6 +139324,10 @@
       ],
       [
        "FiveG.F1ap.broadcastContextSetupRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextSetupRequestPurpose",
        "checked"
       ],
       [
@@ -135289,6 +139394,10 @@
       [
        "FiveG.F1ap.broadcastContextReleaseCommandPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextReleaseCommandPurpose",
+       "checked"
       ]
      ],
      []
@@ -135327,6 +139436,10 @@
       [
        "FiveG.F1ap.broadcastContextReleaseRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextReleaseRequestPurpose",
+       "checked"
       ]
      ],
      []
@@ -135341,6 +139454,10 @@
       ],
       [
        "FiveG.F1ap.broadcastContextModificationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.broadcastContextModificationRequestPurpose",
        "checked"
       ],
       [
@@ -135413,6 +139530,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.broadcastTransportResourceRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.broadcastTransportResourceRequestSaysWhatIsSo",
        "checked"
       ]
@@ -135432,6 +139553,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.multicastGroupPagingPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.multicastGroupPagingSaysWhatIsSo",
        "checked"
       ]
@@ -135448,6 +139573,10 @@
       ],
       [
        "FiveG.F1ap.multicastContextSetupRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextSetupRequestPurpose",
        "checked"
       ]
      ],
@@ -135510,6 +139639,10 @@
       [
        "FiveG.F1ap.multicastContextReleaseCommandPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextReleaseCommandPurpose",
+       "checked"
       ]
      ],
      []
@@ -135548,6 +139681,10 @@
       [
        "FiveG.F1ap.multicastContextReleaseRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextReleaseRequestPurpose",
+       "checked"
       ]
      ],
      []
@@ -135562,6 +139699,10 @@
       ],
       [
        "FiveG.F1ap.multicastContextModificationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastContextModificationRequestPurpose",
        "checked"
       ]
      ],
@@ -135630,6 +139771,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.multicastDistributionSetupRequestPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.multicastDistributionSetupRequestSaysWhatIsSo",
        "checked"
       ]
@@ -135692,6 +139837,10 @@
       ],
       [
        "FiveG.F1ap.multicastDistributionReleaseCommandPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastDistributionReleaseCommandPurpose",
        "checked"
       ]
      ],
@@ -135796,6 +139945,10 @@
       [
        "FiveG.F1ap.multicastCommonConfigurationRequestPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.multicastCommonConfigurationRequestPurpose",
+       "checked"
       ]
      ],
      []
@@ -135860,6 +140013,10 @@
       ],
       [
        "FiveG.F1ap.pdcMeasurementInitiationRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementInitiationRequestPurpose",
        "checked"
       ]
      ],
@@ -135941,6 +140098,10 @@
       [
        "FiveG.F1ap.pdcMeasurementTerminationCommandPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.pdcMeasurementTerminationCommandPurpose",
+       "checked"
       ]
      ],
      []
@@ -135977,6 +140138,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.qoeInformationTransferPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.qoeInformationTransferSaysWhatIsSo",
        "checked"
       ]
@@ -135996,6 +140161,10 @@
        "checked"
       ],
       [
+       "FiveG.F1ap.qoeInformationTransferControlPurpose",
+       "checked"
+      ],
+      [
        "FiveG.F1ap.qoeInformationTransferControlUseAdvised",
        "checked"
       ]
@@ -136012,6 +140181,10 @@
       ],
       [
        "FiveG.F1ap.timingSynchronisationStatusRequestPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.timingSynchronisationStatusRequestPurpose",
        "checked"
       ]
      ],
@@ -136074,6 +140247,10 @@
       [
        "FiveG.F1ap.timingSynchronisationStatusReportPassage",
        "checked"
+      ],
+      [
+       "FiveG.F1ap.timingSynchronisationStatusReportPurpose",
+       "checked"
       ]
      ],
      []
@@ -136088,6 +140265,10 @@
       ],
       [
        "FiveG.F1ap.cliIndicationPassage",
+       "checked"
+      ],
+      [
+       "FiveG.F1ap.cliIndicationPurpose",
        "checked"
       ],
       [
