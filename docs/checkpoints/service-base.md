@@ -132,3 +132,7 @@ Its reading, the same day, by a new reader of Opus 5.5, **$3.52**: all 138 rules
 # 29.500, the repaired clauses read again
 
 2027-01-01, a new reader of Opus 5.5, **$2.17**: 117 of 119 rules accepted, 5 of 14 clauses without remark. What is missing now is mostly the objection to a header used outside its occasions. These remarks wait for a common repair.
+
+# The shared data types, 29.571, second half
+
+2027-01-01, clauses 5.5 to 5.12 by another author on Opus 5.6, for **$10.59**: 136 rules, 25 more problems of the text (29.571/23 to 29.571/47), not checked yet. The specification is now written whole, for $22.32.

@@ -18,3 +18,7 @@ Why so much: the author wrote the vocabulary, then launched five copies of itsel
 # Third reading of the repaired clauses
 
 2027-01-01, a new reader of Opus 5.5, **$2.80**: 3 of 15 clauses without remark, one rule refused, 34 demands missing. Most are in the general description of the states (4.2.1) and in the field descriptions of SIB1 and SDAP-Config; the next slice of this package takes them, rather than one more repair.
+
+# System information and resume: 5.2.2 and 5.3.13
+
+2027-01-01, by an author on Opus 5.6, for **$16.10**: 122 rules in 19 subjects, no existing rule changed, 11 problems of the text (38.331/15 to 38.331/25), not checked yet. Not expressed: the access control that the text leaves out after a cell re-selection for positioning, the p-Max of an uplink that it does not name, and the exception for MUSIM, which stands in a note only.
