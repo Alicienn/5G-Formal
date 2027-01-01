@@ -4,8 +4,8 @@
   "proved": 8661,
   "seen": 237,
   "contradicted": 11,
-  "reader": 3647,
-  "confirmed": 160
+  "reader": 4479,
+  "confirmed": 188
  },
  "later": {
   "Conformance tests": "They test rules stated elsewhere. Kept to cross-check our rules.",
@@ -7361,8 +7361,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 7,
-   "checked": 57,
+   "written": 6,
+   "checked": 58,
    "confirmed": 0,
    "out": 0,
    "words": 26127,
@@ -7591,7 +7591,7 @@
     ],
     [
      "4.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.moveHasItsReportType",
@@ -7666,10 +7666,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when the UPF moves a PFCP session to another SMF while the serving SMF entity is still responsive and no SMF of the set told it to move the sessions.",
-      "No item objects when the UPF moves a session to a PFCP entity outside the SMF set (the clause allows only another entity in the same SMF or another SMF of the set)."
-     ]
+     []
     ],
     [
      "4.5",
@@ -8242,8 +8239,7 @@
       ]
      ],
      [
-      "Once another instance is chosen, the consumer or SCP sends the service request to the new instance by replacing the addressing parameters with those of the new instance (accepted by no item, since item 32 has a wrong actor).",
-      "No item objects when the SCP reselects another producer instance while the target instance named in 3gpp-Sbi-Target-apiRoot or the target URI is reachable."
+      "The SCP reselects a producer instance only if the target in 3gpp-Sbi-Target-apiRoot or the target URI is not reachable; no item objects when the SCP reselects while the target is reachable."
      ]
     ],
     [
@@ -8323,7 +8319,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "The alternative consumer instance must be capable of receiving the notifications or callbacks for the session context, and an alternate endpoint at NF service instance level is used only when the service name is known and the consumer registered the shared-storage capability; no item states these limits on the selection."
+     ]
     ],
     [
      "6.7.1",
@@ -8406,7 +8404,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "lastSynchronizationTime shall be identified in UTC (not only the times in the notification)."
+     ]
     ],
     [
      "6.7.2",
@@ -8510,8 +8510,7 @@
       ]
      ],
      [
-      "The UDM forwards the notification to the UDM consumers of its PLMN, finding their data restoration callbackUri in their NF profiles through the NRF (only item 52 states it, as may).",
-      "UDR and UDM consumers adjust the timing of their re-synchronization procedures locally so as not to cause congestion, except for a restoration requested for an individual UE (no accepted item states this in general)."
+      "When restoration was requested for an individual UE, UDM consumers and UDR consumers, the UDM included, should invoke the procedure immediately."
      ]
     ],
     [
@@ -41180,8 +41179,8 @@
    "status": "in progress",
    "clauses": 662,
    "todo": 0,
-   "written": 9,
-   "checked": 646,
+   "written": 2,
+   "checked": 653,
    "confirmed": 7,
    "out": 2,
    "words": 278645,
@@ -41310,7 +41309,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.arrivalIsNotifiedWhenAsked",
@@ -42926,7 +42925,7 @@
     ],
     [
      "5.4.15.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.packetRateHasItsQer",
@@ -42937,7 +42936,7 @@
     ],
     [
      "5.4.15.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.packetRateHasItsQer",
@@ -42972,7 +42971,7 @@
     ],
     [
      "5.4.15.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.bothRatesMayBeControlled",
@@ -48682,7 +48681,7 @@
       ]
      ],
      [
-      "A retransmitted request must keep the same UDP ports and source and destination IP addresses as the original; no item checks the transport addresses and ports, only the PFCP message."
+      "The sender retransmits a Request only after T1 has expired without a Response; no accepted item objects to a retransmission sent before T1 expires."
      ]
     ],
     [
@@ -50165,7 +50164,7 @@
     ],
     [
      "7.5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.allocationByUpIsAskedWithItsPool",
@@ -50256,9 +50255,7 @@
        "checked"
       ]
      ],
-     [
-      "NOTE 2: if the UP function does not support overwriting an activated predefined FAR with a FAR ID pointing to another predefined FAR, it shall reject such a request."
-     ]
+     []
     ],
     [
      "7.5.2.3",
@@ -50966,7 +50963,7 @@
     ],
     [
      "7.5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.allUrrsOrSomeAreQueried",
@@ -53434,7 +53431,7 @@
     ],
     [
      "8.2.26",
-     "written",
+     "checked",
      [
       [
        "FiveG.Pfcp.duplicationHasItsAction",
@@ -53477,9 +53474,7 @@
        "confirmed"
       ]
      ],
-     [
-      "DUPL may be set only with DROP, FORW, BUFF or NOCP; no item objects to DUPL set together with IPMA, IPMD, FSSM or MBSU."
-     ]
+     []
     ],
     [
      "8.2.27",
@@ -61583,8 +61578,8 @@
    "status": "in progress",
    "clauses": 196,
    "todo": 2,
-   "written": 194,
-   "checked": 0,
+   "written": 91,
+   "checked": 103,
    "confirmed": 0,
    "out": 0,
    "words": 80321,
@@ -61593,7 +61588,7 @@
    "work": [
     [
      "4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlPlaneIsServiceBased",
@@ -61616,7 +61611,7 @@
     ],
     [
      "4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.communicationMayGoThroughAnScp",
@@ -61635,7 +61630,7 @@
     ],
     [
      "4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.advertisedUriMayBeUsed",
@@ -61662,7 +61657,7 @@
     ],
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.http2IsUsed",
@@ -61681,7 +61676,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.http2IsUsed",
@@ -61692,7 +61687,7 @@
     ],
     [
      "5.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersAreProcessed",
@@ -61727,7 +61722,7 @@
       ],
       [
        "FiveG.Sbi.recommendedStandardHeadersAreThere",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.relaysInsertVia",
@@ -61751,22 +61746,24 @@
       ],
       [
        "FiveG.Sbi.standardHeadersMayBeUsed",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.userAgentStartsWithTheType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.userAgentTellsTheType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.viaNamesTheRelay",
        "checked"
       ]
      ],
-     []
+     [
+      "If-Modified-Since and If-None-Match shall be used only for conditional GET and If-Match only for conditional POST, PUT, DELETE or PATCH, and no item objects to their use with other methods."
+     ]
     ],
     [
      "5.2.3.1",
@@ -61774,7 +61771,7 @@
      [
       [
        "FiveG.Sbi.customValuesHaveNoOuterSpace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.definedNamesAreWellFormed",
@@ -61789,7 +61786,9 @@
        "checked"
       ]
      ],
-     []
+     [
+      "HEXDIG in the header grammar shall be read case-insensitively, and no item states this."
+     ]
     ],
     [
      "5.2.3.2.1",
@@ -61853,16 +61852,16 @@
       ]
      ],
      [
-      "No item objects when a mandatory custom header whose use the table ties to one kind of message (Producer-Id, Target-Nf-Id in 307 or 308, Access-Scope, Access-Token, Target-Nf-Group-Id, Lci from a producer, Oci from an overloaded NF) is sent in another kind of message or by another sender."
+      "No item objects when a mandatory custom header is sent without its condition, such as 3gpp-Sbi-Oci from an NF that is not overloaded, 3gpp-Sbi-Target-Nf-Id outside a 307 or 308 response, or 3gpp-Sbi-Producer-Id, 3gpp-Sbi-Access-Token and 3gpp-Sbi-Target-Nf-Group-Id outside the responses of an SCP."
      ]
     ],
     [
      "5.2.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -61877,7 +61876,7 @@
     ],
     [
      "5.2.3.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.callbackHasTheVersion",
@@ -61889,7 +61888,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
      []
@@ -61900,18 +61899,20 @@
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects to 3gpp-Sbi-Target-apiRoot in a response from an SCP that did not select or reselect the server, or sent together with a Location header."
+     ]
     ],
     [
      "5.2.3.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.backupAmfIsWithoutSet",
@@ -61931,7 +61932,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.instanceIdsAreUuids",
@@ -61954,7 +61955,7 @@
     ],
     [
      "5.2.3.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.absencesAreUnderstood",
@@ -61982,7 +61983,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.exclusiveBindingIsNoChoice",
@@ -62049,14 +62050,11 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item makes the receiver read an absent scope as callback in a service request other than a notification request or in a notification or callback response, nor an absent servname with scope other-service as all services.",
-      "No accepted item objects when no-redundancy is signalled to a receiver whose support of the parameter is not known."
-     ]
+     []
     ],
     [
      "5.2.3.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.crossPlmnFactorsAreThere",
@@ -62064,7 +62062,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.factorsAreConveyed",
@@ -62087,17 +62085,15 @@
        "checked"
       ]
      ],
-     [
-      "Apart from target-nf-type, requester-nf-type and the two PLMN lists between PLMNs, no item checks that discovery headers follow the other conditions of presence of TS 29.510 Table 6.2.3.2.3.1-1."
-     ]
+     []
     ],
     [
      "5.2.3.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.instanceIdsAreUuids",
@@ -62112,7 +62108,7 @@
     ],
     [
      "5.2.3.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlScopeFitsTheSender",
@@ -62120,7 +62116,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.extensionMayBeIgnored",
@@ -62163,7 +62159,7 @@
     ],
     [
      "5.2.3.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.capacityMayBeGiven",
@@ -62175,7 +62171,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.lastKnownInstanceIsAssumed",
@@ -62202,7 +62198,7 @@
     ],
     [
      "5.2.3.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.assertionHasItsClaims",
@@ -62218,14 +62214,14 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.3.2.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.absencesAreUnderstood",
@@ -62233,7 +62229,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62248,17 +62244,15 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item makes the receiver read an absent oauth2-requested-services parameter as no indication about the use of OAuth2 for the NRF services."
-     ]
+     []
     ],
     [
      "5.2.3.2.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62269,11 +62263,11 @@
     ],
     [
      "5.2.3.2.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62284,7 +62278,7 @@
     ],
     [
      "5.2.3.2.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.configuredNetworkIsSaid",
@@ -62292,7 +62286,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62307,11 +62301,11 @@
     ],
     [
      "5.2.3.2.16",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.scopeNamesTheService",
@@ -62322,11 +62316,11 @@
     ],
     [
      "5.2.3.2.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62337,11 +62331,11 @@
     ],
     [
      "5.2.3.2.19",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62352,7 +62346,7 @@
     ],
     [
      "5.2.3.2.20",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.consumerNrfHasDiscovery",
@@ -62364,7 +62358,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62375,11 +62369,11 @@
     ],
     [
      "5.2.3.2.21",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.destinationIsNamed",
@@ -62426,7 +62420,7 @@
     ],
     [
      "5.2.3.2.22",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.assertionHasItsClaims",
@@ -62442,18 +62436,18 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.3.2.23",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -62468,7 +62462,7 @@
      [
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.idempotencyKeyIsForNonIdempotent",
@@ -62484,7 +62478,7 @@
       ],
       [
        "FiveG.Sbi.optionalCustomHeadersMayBeUsed",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -62512,18 +62506,16 @@
       ]
      ],
      [
-      "No accepted item makes the SEPP evaluate a received 3gpp-Sbi-Interplmn-Purpose against its local policy and continue or reject the request.",
-      "No item objects when 3gpp-Sbi-Binding-Indication-Notify-Restricted is sent in a service request that does not create a subscription or by an NF that is not an intermediate NF.",
-      "No item objects when 3gpp-Sbi-Consumer-Info is sent outside a service request creating a subscription or providing a Callback URI, or 3gpp-Sbi-Notif-Accepted-Encoding outside an HTTP request."
+      "No item objects to 3gpp-Sbi-Consumer-Info in a request that neither creates a subscription nor gives a callback URI, or to 3gpp-Sbi-Notif-Accepted-Encoding in a message other than a request, since neither header is bounded to its messages."
      ]
     ],
     [
      "5.2.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.timestampIsTheBestKnown",
@@ -62534,11 +62526,11 @@
     ],
     [
      "5.2.3.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -62549,7 +62541,7 @@
     ],
     [
      "5.2.3.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.correlationNamesTheUe",
@@ -62561,18 +62553,18 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.3.3.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -62583,11 +62575,11 @@
     ],
     [
      "5.2.3.3.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -62598,7 +62590,7 @@
     ],
     [
      "5.2.3.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.consumerInfoMayHaveMore",
@@ -62606,7 +62598,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.optionalHeadersTellTheTruth",
@@ -62629,7 +62621,7 @@
     ],
     [
      "5.2.3.3.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.contextIsFollowed",
@@ -62637,7 +62629,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.instanceIdsAreUuids",
@@ -62668,7 +62660,7 @@
     ],
     [
      "5.2.3.3.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.absencesAreUnderstood",
@@ -62676,11 +62668,11 @@
       ],
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.excludedInstanceIsIdentified",
@@ -62715,17 +62707,15 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item makes the SCP read an absent reselection parameter as false."
-     ]
+     []
     ],
     [
      "5.2.3.3.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.purposeIsAnN32Purpose",
@@ -62740,11 +62730,11 @@
     ],
     [
      "5.2.3.3.12",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.causesFollowTheReason",
@@ -62752,7 +62742,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.idempotencyKeyIsForNonIdempotent",
@@ -62799,15 +62789,15 @@
     ],
     [
      "5.2.3.3.13",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.boundedHeadersStayInPlace",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.noRetriesMeansOnce",
@@ -62818,11 +62808,11 @@
     ],
     [
      "5.2.3.3.14",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.otherScopesAreOfTheProducer",
@@ -62837,7 +62827,7 @@
     ],
     [
      "5.2.3.3.15",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.absencesAreUnderstood",
@@ -62845,7 +62835,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.restrictedNotificationHasNoBinding",
@@ -62860,7 +62850,7 @@
     ],
     [
      "5.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.connectionsAreSupported",
@@ -62871,7 +62861,7 @@
     ],
     [
      "5.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.consumerMayDisablePush",
@@ -62890,7 +62880,7 @@
     ],
     [
      "5.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.connectionsAreSupported",
@@ -62937,15 +62927,15 @@
     ],
     [
      "5.2.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.notApplicableCodesAreNotUsed",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.okHasABody",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.problemDetailsAreProcessed",
@@ -62964,7 +62954,7 @@
     ],
     [
      "5.2.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.causeGoesWithItsCode",
@@ -63016,7 +63006,7 @@
       ],
       [
        "FiveG.Sbi.statusIsOfTheTables",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.unknownAttributesOfAPatch",
@@ -63039,7 +63029,7 @@
     ],
     [
      "5.2.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.clientMayFollowTheGuidelines",
@@ -63074,7 +63064,7 @@
     ],
     [
      "5.2.7.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.causeGoesWithItsCode",
@@ -63130,14 +63120,14 @@
       ],
       [
        "FiveG.Sbi.statusIsOfTheTables",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.alternativeServerIsPreferred",
@@ -63196,7 +63186,7 @@
     ],
     [
      "5.2.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.unsupportedQueryIsHandled",
@@ -63207,7 +63197,7 @@
     ],
     [
      "5.2.10.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.formBodiesAreEncoded",
@@ -63222,7 +63212,7 @@
     ],
     [
      "5.2.10.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.otherCharactersMayBeEncoded",
@@ -63241,7 +63231,7 @@
     ],
     [
      "5.2.10.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.formBodiesAreEncoded",
@@ -63256,7 +63246,7 @@
     ],
     [
      "5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.defaultPortsAreOpen",
@@ -63271,15 +63261,15 @@
     ],
     [
      "5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.contentIsJson",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.jsonStringsAreUtf8",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.requiredFeaturesAreSupported",
@@ -63290,7 +63280,7 @@
     ],
     [
      "5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.apisAreWrittenInOpenApi",
@@ -63301,7 +63291,7 @@
     ],
     [
      "6.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.applicableProxyIsTaken",
@@ -63320,7 +63310,7 @@
     ],
     [
      "6.1.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.connectHasOnlyTheAuthority",
@@ -63335,7 +63325,7 @@
     ],
     [
      "6.1.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.authorityInsideMayOmitThePlmn",
@@ -63350,7 +63340,7 @@
     ],
     [
      "6.1.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.authorityAcrossHasThePlmn",
@@ -63377,7 +63367,7 @@
     ],
     [
      "6.1.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.telescopicFqdnIsFormed",
@@ -63388,7 +63378,7 @@
     ],
     [
      "6.1.4.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.nextHopRootMayHaveAPrefix",
@@ -63411,7 +63401,7 @@
     ],
     [
      "6.1.4.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.httpsBetweenSepps",
@@ -63438,7 +63428,7 @@
     ],
     [
      "6.1.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.authorityReplacesTheHostHeader",
@@ -63449,7 +63439,7 @@
     ],
     [
      "6.1.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.proxyConnectsByAuthority",
@@ -63464,7 +63454,7 @@
     ],
     [
      "6.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.callbackNameIsResolved",
@@ -63499,7 +63489,7 @@
     ],
     [
      "6.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.callbackRootIsAdapted",
@@ -63554,7 +63544,7 @@
     ],
     [
      "6.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.lostSubscriptionIsTerminated",
@@ -63573,7 +63563,7 @@
     ],
     [
      "6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.loadMayGuideSelection",
@@ -63588,7 +63578,7 @@
     ],
     [
      "6.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsSent",
@@ -63627,7 +63617,7 @@
     ],
     [
      "6.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsPiggybacked",
@@ -63650,7 +63640,7 @@
     ],
     [
      "6.3.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.changesAreConveyedInTime",
@@ -63669,7 +63659,7 @@
     ],
     [
      "6.3.3.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsComplete",
@@ -63700,7 +63690,7 @@
     ],
     [
      "6.3.3.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -63723,11 +63713,11 @@
     ],
     [
      "6.3.3.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -63738,7 +63728,7 @@
     ],
     [
      "6.3.3.4.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -63761,7 +63751,7 @@
     ],
     [
      "6.3.3.4.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.atMostTenDnns",
@@ -63800,7 +63790,7 @@
     ],
     [
      "6.3.3.4.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -63815,7 +63805,7 @@
     ],
     [
      "6.3.3.4.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -63830,7 +63820,7 @@
     ],
     [
      "6.3.3.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -63845,7 +63835,7 @@
     ],
     [
      "6.3.3.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.nrfTellsTheSupport",
@@ -63860,7 +63850,7 @@
     ],
     [
      "6.3.3.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.noLoadSubscriptionAtTheNrf",
@@ -63871,7 +63861,7 @@
     ],
     [
      "6.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -63902,7 +63892,7 @@
     ],
     [
      "6.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.abatementFollowsPriority",
@@ -63941,7 +63931,7 @@
     ],
     [
      "6.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.acceptedRateImproves",
@@ -63972,7 +63962,7 @@
     ],
     [
      "6.4.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.excessiveTrafficMayBeA429",
@@ -63987,7 +63977,7 @@
     ],
     [
      "6.4.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.clientDetectsLoops",
@@ -64010,7 +64000,7 @@
     ],
     [
      "6.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsPiggybacked",
@@ -64053,7 +64043,7 @@
     ],
     [
      "6.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsPiggybacked",
@@ -64076,7 +64066,7 @@
     ],
     [
      "6.4.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.changesAreConveyedInTime",
@@ -64091,7 +64081,7 @@
     ],
     [
      "6.4.3.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsComplete",
@@ -64130,7 +64120,7 @@
     ],
     [
      "6.4.3.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -64157,7 +64147,7 @@
     ],
     [
      "6.4.3.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.absenceIsNotTheEnd",
@@ -64165,7 +64155,7 @@
       ],
       [
        "FiveG.Sbi.customHeadersFollowTheirGrammar",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.largerVariationsMayBeTold",
@@ -64192,7 +64182,7 @@
     ],
     [
      "6.4.3.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.mandatoryHeadersTellTheTruth",
@@ -64211,7 +64201,7 @@
     ],
     [
      "6.4.3.4.5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -64234,7 +64224,7 @@
     ],
     [
      "6.4.3.4.5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.atMostTenDnns",
@@ -64273,7 +64263,7 @@
     ],
     [
      "6.4.3.4.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -64296,7 +64286,7 @@
     ],
     [
      "6.4.3.4.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -64315,7 +64305,7 @@
     ],
     [
      "6.4.3.4.5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoStaysInItsScope",
@@ -64330,7 +64320,7 @@
     ],
     [
      "6.4.3.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.registrationTimersFollowTheValidity",
@@ -64345,7 +64335,7 @@
     ],
     [
      "6.4.3.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.lossAlgorithmIsUsed",
@@ -64384,7 +64374,7 @@
     ],
     [
      "6.4.3.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.controlInfoIsComplete",
@@ -64411,7 +64401,7 @@
     ],
     [
      "6.4.3.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.nrfTellsTheSupport",
@@ -64426,7 +64416,7 @@
     ],
     [
      "6.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.nfMayBecomeStateless",
@@ -64437,7 +64427,7 @@
     ],
     [
      "6.5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Sbi.nfMayBecomeStateless",
@@ -67376,9 +67366,9 @@
    "status": "in progress",
    "clauses": 332,
    "todo": 201,
-   "written": 131,
-   "checked": 0,
-   "confirmed": 0,
+   "written": 4,
+   "checked": 126,
+   "confirmed": 1,
    "out": 0,
    "words": 183499,
    "tables": 377,
@@ -67386,7 +67376,7 @@
    "work": [
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.nrfOffersItsServices",
@@ -67409,7 +67399,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.configuredSharedDataNeedNoOperation",
@@ -67523,11 +67513,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A SEPP does not support services either, so its profile must list no NF services; only the SCP case is stated."
+     ]
     ],
     [
      "5.2.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.operationsMayBeUsed",
@@ -67554,7 +67546,7 @@
     ],
     [
      "5.2.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.capabilitiesAreChecked",
@@ -67570,7 +67562,7 @@
       ],
       [
        "FiveG.Nrf.changedAttributesAreShown",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.customInfoMayBeGiven",
@@ -67586,15 +67578,15 @@
       ],
       [
        "FiveG.Nrf.heartBeatIntervalIsGiven",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.identifiersAreInLowerCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.identifiersAreUuids",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.identityIsUniqueInThePlmn",
@@ -67606,7 +67598,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -67618,15 +67610,15 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unchangedAttributesMayBeLeftOut",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unknownAttributesAreStored",
@@ -67649,7 +67641,7 @@
     ],
     [
      "5.2.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.nrfMayRegisterItsTokenService",
@@ -67672,7 +67664,7 @@
     ],
     [
      "5.2.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.configuredSharedDataNeedNoOperation",
@@ -67684,11 +67676,11 @@
       ],
       [
        "FiveG.Nrf.identifiersAreInLowerCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.identifiersAreUuids",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.identityIsUniqueInThePlmn",
@@ -67704,7 +67696,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -67716,11 +67708,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.upperCaseIsAccepted",
@@ -67731,7 +67723,7 @@
     ],
     [
      "5.2.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.operationsMayBeUsed",
@@ -67746,11 +67738,11 @@
     ],
     [
      "5.2.2.3.1A",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.changedAttributesAreShown",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -67762,7 +67754,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -67770,30 +67762,30 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unchangedAttributesMayBeLeftOut",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.3.1B",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.acceptedUpdateNeedsNoContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.changedAttributesAreShown",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.entityTagIsSentBack",
@@ -67813,7 +67805,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -67821,15 +67813,15 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unchangedAttributesMayBeLeftOut",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.updateMayBeAnsweredWithTheResult",
@@ -67844,7 +67836,7 @@
     ],
     [
      "5.2.2.3.1C",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.configuredSharedDataNeedNoOperation",
@@ -67864,7 +67856,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -67880,22 +67872,22 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.3.1D",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.acceptedUpdateNeedsNoContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.configuredSharedDataNeedNoOperation",
@@ -67923,7 +67915,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -67939,11 +67931,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.updateMayBeAnsweredWithTheResult",
@@ -67954,11 +67946,11 @@
     ],
     [
      "5.2.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.acceptedUpdateNeedsNoContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.changesAreNotified",
@@ -67974,15 +67966,15 @@
       ],
       [
        "FiveG.Nrf.heartBeatHasNoPrecondition",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.heartBeatIntervalIsGiven",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.heartBeatMayTellTheLoad",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.heartBeatsArePeriodic",
@@ -68018,7 +68010,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68030,11 +68022,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.suspendedNfIsNotDiscoverable",
@@ -68049,7 +68041,7 @@
     ],
     [
      "5.2.2.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.deregistrationRemoves",
@@ -68068,7 +68060,7 @@
     ],
     [
      "5.2.2.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.deregistrationRemoves",
@@ -68084,7 +68076,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68092,18 +68084,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.configuredSharedDataNeedNoOperation",
@@ -68123,7 +68115,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68135,18 +68127,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.operationsMayBeUsed",
@@ -68158,14 +68150,14 @@
       ],
       [
        "FiveG.Nrf.subscriptionMayNameItsNfs",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.acceptedEncodingsMayBeSaid",
@@ -68225,7 +68217,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68241,15 +68233,15 @@
       ],
       [
        "FiveG.Nrf.subscriptionMayNameItsNfs",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unauthorizedSubscriptionIsRejected",
@@ -68264,7 +68256,7 @@
     ],
     [
      "5.2.2.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.consumerIsReadyForNotifications",
@@ -68304,7 +68296,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68320,18 +68312,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentIsPassedOn",
@@ -68359,7 +68351,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.statusIsPassedOn",
@@ -68367,11 +68359,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unservedRequestsGoToAnotherNrf",
@@ -68382,7 +68374,7 @@
     ],
     [
      "5.2.2.5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentIsPassedOn",
@@ -68414,7 +68406,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.statusIsPassedOn",
@@ -68422,11 +68414,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unservedRequestsGoToAnotherNrf",
@@ -68437,7 +68429,7 @@
     ],
     [
      "5.2.2.5.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.expiredSubscriptionsAreNotServed",
@@ -68457,7 +68449,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68473,18 +68465,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.5.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -68524,7 +68516,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68536,18 +68528,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.changesAreNotified",
@@ -68574,7 +68566,7 @@
     ],
     [
      "5.2.2.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.authorizationAttributesAreNotShown",
@@ -68638,11 +68630,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.wholeProfileMayBeSent",
@@ -68657,7 +68649,7 @@
     ],
     [
      "5.2.2.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.changesAreNotified",
@@ -68684,7 +68676,7 @@
     ],
     [
      "5.2.2.6.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.changesAreNotified",
@@ -68707,7 +68699,7 @@
     ],
     [
      "5.2.2.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.operationsMayBeUsed",
@@ -68722,7 +68714,7 @@
     ],
     [
      "5.2.2.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -68734,7 +68726,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68746,18 +68738,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -68793,7 +68785,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68805,18 +68797,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -68848,18 +68840,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -68879,18 +68871,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -68918,18 +68910,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.2.2.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.availableSharedDataAreGiven",
@@ -68953,7 +68945,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -68965,18 +68957,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.nrfOffersItsServices",
@@ -69042,11 +69034,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "A SEPP does not support services, so a SEPP profile carries no NF services; only the SCP case is stated."
+     ]
     ],
     [
      "5.3.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.cachedAuthorizationIsChecked",
@@ -69089,7 +69083,7 @@
     ],
     [
      "5.3.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bsfEntriesAreOfTheScenario",
@@ -69189,7 +69183,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -69201,11 +69195,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.typeSpecificDataMayBeGiven",
@@ -69220,7 +69214,7 @@
     ],
     [
      "5.3.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.addressesStayInTheNetwork",
@@ -69347,7 +69341,7 @@
     ],
     [
      "5.3.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -69394,7 +69388,7 @@
     ],
     [
      "5.3.2.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentIsPassedOn",
@@ -69437,7 +69431,7 @@
     ],
     [
      "5.3.2.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.localNrfResolvesTheTarget",
@@ -69464,7 +69458,7 @@
     ],
     [
      "5.3.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.emptyMapMeansNoDomain",
@@ -69492,18 +69486,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.3.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.expiredSubscriptionIsReplaced",
@@ -69527,7 +69521,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -69539,18 +69533,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.3.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.emptyMapMeansNoDomain",
@@ -69586,11 +69580,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Sbi.notificationGoesToTheCallbackUri",
@@ -69601,7 +69595,7 @@
     ],
     [
      "5.3.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -69613,7 +69607,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -69625,18 +69619,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keyRetrievalMayBeOffered",
@@ -69655,7 +69649,7 @@
     ],
     [
      "5.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.operationsMayBeUsed",
@@ -69666,7 +69660,7 @@
     ],
     [
      "5.4.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.certificateMayBeCompared",
@@ -69714,7 +69708,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -69722,11 +69716,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.tlsAuthenticatesTheTokenRequest",
@@ -69749,7 +69743,7 @@
     ],
     [
      "5.4.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentIsPassedOn",
@@ -69781,7 +69775,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.statusIsPassedOn",
@@ -69789,11 +69783,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unknownNextHopEndsTheRequest",
@@ -69808,7 +69802,7 @@
     ],
     [
      "5.4.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentIsPassedOn",
@@ -69848,7 +69842,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.statusIsPassedOn",
@@ -69856,11 +69850,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unknownNextHopEndsTheRequest",
@@ -69875,7 +69869,7 @@
     ],
     [
      "5.4.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failureHasItsStatus",
@@ -69887,7 +69881,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -69895,18 +69889,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "5.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bootstrappingMayServeInThePlmn",
@@ -69933,7 +69927,7 @@
     ],
     [
      "5.5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.operationsMayBeUsed",
@@ -69944,7 +69938,7 @@
     ],
     [
      "5.5.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.failedRequestExplainsTheError",
@@ -69964,29 +69958,29 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.1",
-     "written",
+     "confirmed",
      [
       [
        "FiveG.Nrf.nfmUriHasVersionOne",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -69997,7 +69991,7 @@
     ],
     [
      "6.1.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -70008,11 +70002,11 @@
     ],
     [
      "6.1.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.contentTypesAreSupported",
@@ -70023,7 +70017,7 @@
     ],
     [
      "6.1.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.gzipShouldBeSupported",
@@ -70034,7 +70028,7 @@
     ],
     [
      "6.1.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.entityTagIsStrong",
@@ -70046,14 +70040,14 @@
       ],
       [
        "FiveG.Nrf.heartBeatAnswerHasNoEntityTag",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.2.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.entityTagIsSentBack",
@@ -70061,18 +70055,18 @@
       ],
       [
        "FiveG.Nrf.heartBeatHasNoPrecondition",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.nfmUriHasVersionOne",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70083,7 +70077,7 @@
     ],
     [
      "6.1.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70094,11 +70088,11 @@
     ],
     [
      "6.1.3.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.emptyListHasOnlySelf",
@@ -70118,7 +70112,7 @@
       ],
       [
        "FiveG.Nrf.nfmQueryParametersHaveTheirForm",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.otherTagMeansAnotherList",
@@ -70126,7 +70120,7 @@
       ],
       [
        "FiveG.Nrf.pageParametersComeTogether",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.pagesExcludeLimit",
@@ -70146,7 +70140,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70162,18 +70156,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.encodingHeadersMayBeGiven",
@@ -70185,7 +70179,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70197,18 +70191,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70219,7 +70213,7 @@
     ],
     [
      "6.1.3.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.entityTagIsStrong",
@@ -70227,7 +70221,7 @@
       ],
       [
        "FiveG.Nrf.nfmQueryParametersHaveTheirForm",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.readingMayHaveAnEntityTag",
@@ -70239,7 +70233,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70255,18 +70249,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.3.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.createdResourceIsAtItsUri",
@@ -70286,7 +70280,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70298,11 +70292,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.unknownIdentitiesAreNamed",
@@ -70313,7 +70307,7 @@
     ],
     [
      "6.1.3.3.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.encodingHeadersMayBeGiven",
@@ -70329,7 +70323,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70341,18 +70335,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.3.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.redirectionNamesAnotherInstance",
@@ -70360,7 +70354,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70372,18 +70366,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70394,7 +70388,7 @@
     ],
     [
      "6.1.3.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.causeMayNameTheRefusal",
@@ -70418,7 +70412,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70430,18 +70424,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70452,7 +70446,7 @@
     ],
     [
      "6.1.3.5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.redirectionNamesAnotherInstance",
@@ -70460,7 +70454,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70472,18 +70466,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.5.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.encodingHeadersMayBeGiven",
@@ -70495,7 +70489,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70507,26 +70501,26 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.identifiersAreInLowerCase",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.identifiersAreUuids",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70541,7 +70535,7 @@
     ],
     [
      "6.1.3.6.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.causeMayNameTheRefusal",
@@ -70553,7 +70547,7 @@
       ],
       [
        "FiveG.Nrf.nfmQueryParametersHaveTheirForm",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.readingMayHaveAnEntityTag",
@@ -70565,7 +70559,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70581,18 +70575,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.causeMayNameTheRefusal",
@@ -70616,7 +70610,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70628,18 +70622,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.6.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.causeMayNameTheRefusal",
@@ -70659,7 +70653,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70671,18 +70665,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.6.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.causeMayNameTheRefusal",
@@ -70694,7 +70688,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70706,18 +70700,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.3.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70728,7 +70722,7 @@
     ],
     [
      "6.1.3.7.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.applicationErrorsHaveTheirStatus",
@@ -70740,11 +70734,11 @@
       ],
       [
        "FiveG.Nrf.nfmQueryParametersHaveTheirForm",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70752,18 +70746,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -70774,7 +70768,7 @@
     ],
     [
      "6.1.5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.changesAreNotified",
@@ -70785,7 +70779,7 @@
     ],
     [
      "6.1.5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.notificationGoesToTheWholeUri",
@@ -70801,7 +70795,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70813,18 +70807,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.1.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -70835,7 +70829,7 @@
     ],
     [
      "6.1.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -70846,7 +70840,7 @@
     ],
     [
      "6.1.7.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.applicationErrorsHaveTheirStatus",
@@ -70857,7 +70851,7 @@
     ],
     [
      "6.1.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.nfmScopesAreTheDefinedOnes",
@@ -70880,7 +70874,7 @@
     ],
     [
      "6.1.9",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.dnnListIdsNeedTheFeature",
@@ -70930,11 +70924,40 @@
        "checked"
       ]
      ],
-     []
+     [
+      "Every discovery request must contain target-nf-type and requester-nf-type; no item checks these mandatory query parameters.",
+      "With service-names, the NRF must return only profiles having at least one matching service and, in each, only the matching services; the array must hold unique items.",
+      "With requester-nf-instance-fqdn, the NRF must return only profiles with a service whose allowedNfDomains matches the requester domain, and must ignore it from a requester of another PLMN.",
+      "A direct discovery request for services in a different PLMN must carry requester-plmn-list, and one from an SNPN must carry requester-snpn-list or target-snpn; only the indirect header case is stated.",
+      "For inter-PLMN discovery target-plmn-list must hold at most one PLMN ID, and an NRF receiving more must consider only the first; it must also be included in SNPN scenarios whose Credentials Holder is a PLMN.",
+      "With target-nf-instance-id-list, the NRF must return the profile of each listed instance it holds, and at most one of target-nf-instance-id and target-nf-instance-id-list may be present.",
+      "hnrf-uri must be included if the requester previously received the home NRF discovery API URI.",
+      "With snssais, the NRF must return only instances serving one of them, with returned S-NSSAIs being the intersection (full list kept in type-specific info), and S-NSSAIs match only when SST and SD are identical.",
+      "With requester-snssais, requester-plmn-specific-snssai-list or requester-snpn-list, the NRF must return only profiles whose allowedNssais, allowedPlmns or allowedSnpns allow the requester.",
+      "The dnn parameter must contain the Network Identifier and must be matched by the rules of NOTE 11; with S-NSSAIs the DNN must be served in those slices.",
+      "A discovery for AUSF or UDM in roaming, or with subscription-based routing in the HPLMN, must include supi and/or routing-indicator when available.",
+      "The default relationship of supported query parameters is AND: every provided non-preference parameter must be matched by each returned profile.",
+      "An NRF not supporting complex queries must reject a request with complexQuery using cause INVALID_QUERY_PARAM and invalidParams naming complexQuery.",
+      "When a query parameter needed to match authorization parameters is missing, the 400 response must use cause MANDATORY_QUERY_PARAM_MISSING and indicate the missing parameter.",
+      "With limit, max-payload-size or max-payload-size-ext, the NRF must limit the number or size of the returned profiles accordingly.",
+      "supported-features may be present only with a single service-name and must be ignored otherwise; required-features must have one entry per service-names entry, and a feature must not be in both required-features and preferred-features.",
+      "requester-features must be included if the requester supports any of Service-Map, Enh-NF-Discovery, Allowed-ruleset, RID-NfGroupId-Mapping, DNN-List-Optimization, Shared-Data, Canary-Release or Complete-Profile-Discovery.",
+      "Boolean parameters declared true-only (nf-tai-list-ind, complete-profile, complete-search-result, ind-com-with-del-disc, ind-com-wo-del-disc, high-latency-com and the like) must never be sent with the value false.",
+      "With target-nw-resolution set to false the parameter must be ignored.",
+      "Filters that require support of all listed items (event-id-list, nwdaf-event-list, upf-event-list, tai-list, serving-scope, media-capability-list, operator-config-capabilities, upf-packet-inspection-func, v2x/prose/a2x capabilities, vendor-ids, support-serving-plmn) must return only NFs satisfying them.",
+      "Preference parameters (preferred-locality, ext-preferred-locality, preferred-tai, preferred-features, preferred-full-plmn, preferred-serving-scope and others) must make the NRF prefer or prioritize matching profiles, with lower priority for non-matching ones where stated.",
+      "Table notes with shall must be applied: backup AMFs for an unavailable GUAMI, SMFs with pgwFqdn for a combined SMF/PGW-C, UPFs with iwkEpsInd, preferred instances first, NATed ranges for UE addresses, and P-CSCF discovery only with Enh-PCSCF-Disc.",
+      "With notification-type, n1-msg-class or n2-info-class, returned profiles must contain all registered default notification subscriptions.",
+      "With mbs-session-id-list or area-session-id, the NRF must return the MB-SMF serving them or an empty response when none does.",
+      "With preferred-vendor-specific-features, returned profiles must include the full list of vendor-specific features, and the inner map key must be a 6-digit SMI code.",
+      "With w-agf-info, tngf-info or twif-info, the NRF must return co-located UPFs if any, otherwise preferred UPFs when it supports Query-UPF-Selection-N3GPP.",
+      "With vfl-caps, the NRF must return the matching VFL servers or a set of VFL clients that together support all requested feature IDs, or no profile.",
+      "An NRF must return 404 when the resource is not found and when it receives 404 from the upstream NRF in a hierarchical deployment."
+     ]
     ],
     [
      "6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -70945,7 +70968,7 @@
     ],
     [
      "6.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -70956,7 +70979,7 @@
     ],
     [
      "6.3.3.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -70971,11 +70994,11 @@
     ],
     [
      "6.3.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.contentTypesAreSupported",
@@ -70990,7 +71013,7 @@
     ],
     [
      "6.3.3.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentTypesAreSupported",
@@ -71005,7 +71028,7 @@
     ],
     [
      "6.3.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71020,7 +71043,7 @@
     ],
     [
      "6.3.4.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.applicationErrorsHaveTheirStatus",
@@ -71028,7 +71051,7 @@
       ],
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.failedRequestExplainsTheError",
@@ -71048,7 +71071,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71060,11 +71083,11 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.tokenAnswersAreNotCached",
@@ -71079,7 +71102,7 @@
     ],
     [
      "6.3.4.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keyErrorsNameTheirCause",
@@ -71095,7 +71118,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71107,22 +71130,22 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.3.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.instanceIdsAreInLowerCase",
@@ -71141,7 +71164,7 @@
     ],
     [
      "6.3.5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.conditionalTokenParametersAreGiven",
@@ -71157,7 +71180,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.routedRequestNamesTheProducerPlmn",
@@ -71192,7 +71215,7 @@
     ],
     [
      "6.3.5.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.otherScopeIsTold",
@@ -71208,7 +71231,7 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.tokenHasItsExpiration",
@@ -71223,7 +71246,7 @@
     ],
     [
      "6.3.5.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.claimsAreTrue",
@@ -71266,7 +71289,7 @@
     ],
     [
      "6.3.5.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.applicationErrorsHaveTheirStatus",
@@ -71285,7 +71308,7 @@
     ],
     [
      "6.3.5.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.claimsHaveTheirCardinality",
@@ -71300,7 +71323,7 @@
     ],
     [
      "6.3.5.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keyRequestNamesItsIssuer",
@@ -71308,14 +71331,14 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.3.5.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keysHaveTheirEncoding",
@@ -71323,14 +71346,14 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.3.5.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.claimsAreTrue",
@@ -71341,7 +71364,7 @@
     ],
     [
      "6.3.5.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.contentTypesAreSupported",
@@ -71356,7 +71379,7 @@
     ],
     [
      "6.3.5.5.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keysHaveTheirEncoding",
@@ -71367,7 +71390,7 @@
     ],
     [
      "6.3.5.5.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keysHaveTheirEncoding",
@@ -71378,7 +71401,7 @@
     ],
     [
      "6.3.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -71389,7 +71412,7 @@
     ],
     [
      "6.3.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -71400,7 +71423,7 @@
     ],
     [
      "6.3.6.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.applicationErrorsHaveTheirStatus",
@@ -71411,7 +71434,7 @@
     ],
     [
      "6.3.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.keyRetrievalMayBeOffered",
@@ -71422,7 +71445,7 @@
     ],
     [
      "6.4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71433,7 +71456,7 @@
     ],
     [
      "6.4.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -71444,7 +71467,7 @@
     ],
     [
      "6.4.2.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.commonClausesAreApplied",
@@ -71455,11 +71478,11 @@
     ],
     [
      "6.4.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.contentTypesAreSupported",
@@ -71470,7 +71493,7 @@
     ],
     [
      "6.4.2.2.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bootstrapAnswerShouldBeCacheable",
@@ -71485,7 +71508,7 @@
     ],
     [
      "6.4.2.2.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.entityTagIsStrong",
@@ -71500,7 +71523,7 @@
     ],
     [
      "6.4.2.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bootstrapGetShouldBeConditional",
@@ -71511,7 +71534,7 @@
     ],
     [
      "6.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71522,7 +71545,7 @@
     ],
     [
      "6.4.3.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71533,11 +71556,11 @@
     ],
     [
      "6.4.3.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bodyHasItsMediaType",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.bootstrapCacheHasAnAge",
@@ -71565,7 +71588,7 @@
       ],
       [
        "FiveG.Nrf.requestHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.requestHasItsMethodAndPath",
@@ -71577,18 +71600,18 @@
       ],
       [
        "FiveG.Nrf.successHasItsContent",
-       "checked"
+       "confirmed"
       ],
       [
        "FiveG.Nrf.successHasItsStatus",
-       "checked"
+       "confirmed"
       ]
      ],
      []
     ],
     [
      "6.4.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.instanceIdsAreInLowerCase",
@@ -71630,11 +71653,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "When present, oauth2Required must truly indicate, per NRF service, whether the NRF requires OAuth2-based authorization; only its type is checked."
+     ]
     ],
     [
      "6.4.6.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bootstrapAttributesHaveTheirType",
@@ -71645,7 +71670,7 @@
     ],
     [
      "6.4.6.3.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.bootstrapLinksNameTheResources",
@@ -71656,7 +71681,7 @@
     ],
     [
      "D",
-     "written",
+     "checked",
      [
       [
        "FiveG.Nrf.canariesWithPrecedenceComeFirst",
@@ -80347,8 +80372,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 64,
-   "checked": 0,
+   "written": 2,
+   "checked": 62,
    "confirmed": 0,
    "out": 0,
    "words": 31293,
@@ -80357,7 +80382,7 @@
    "work": [
     [
      "4.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.afterLossOfCoverage",
@@ -80504,15 +80529,11 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when a UE that is not an L2 U2N Remote UE chooses not to perform cell selection and reselection (skipsCellSelection), which only that UE may choose.",
-      "No item objects when the UE skips idle mode tasks (skipsIdleTasks) while MICO mode is not activated.",
-      "No item objects when upper layers deactivate the AS layer (deactivatesAs) outside RRC_IDLE or without MICO mode activated."
-     ]
+     []
     ],
     [
      "4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cagSearchOutsideSnpnMode",
@@ -80579,13 +80600,11 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when a layer performs a task that Table 4.2-1 gives only for the other access mode (for example AS CAG tasks or PLMN reports in SNPN access mode), except the NAS CAG search request and the SNPN search on non-NR cells."
-     ]
+     []
     ],
     [
      "4.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.acceptableCells",
@@ -80604,7 +80623,7 @@
     ],
     [
      "4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.serviceFitsTheCell",
@@ -80619,7 +80638,7 @@
     ],
     [
      "4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.acceptableCells",
@@ -80650,7 +80669,7 @@
     ],
     [
      "5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.automaticOrManual",
@@ -80681,7 +80700,7 @@
     ],
     [
      "5.1.1.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.searchesOnRequest",
@@ -80692,7 +80711,7 @@
     ],
     [
      "5.1.1.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cagsAreReported",
@@ -80755,7 +80774,7 @@
     ],
     [
      "5.1.1.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.elsewhereSpecified",
@@ -80766,7 +80785,7 @@
     ],
     [
      "5.1.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.searchesOnRequest",
@@ -80781,7 +80800,7 @@
     ],
     [
      "5.1.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.foundNetworksReported",
@@ -80824,7 +80843,7 @@
     ],
     [
      "5.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cellQuantityFromBeams",
@@ -80879,7 +80898,7 @@
     ],
     [
      "5.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.statesFollowFigure",
@@ -80890,7 +80909,7 @@
     ],
     [
      "5.2.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.foundCellIsSelected",
@@ -80921,7 +80940,7 @@
     ],
     [
      "5.2.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.criterionS",
@@ -80936,7 +80955,7 @@
     ],
     [
      "5.2.3.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.elsewhereSpecified",
@@ -81038,11 +81057,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item objects to considering a frequency the highest or lowest priority outside the cases the clause allows (HSDN, UAV, sidelink, ranging, mobile IAB, MBS; dedicated priorities only for other frequencies, T325, MBS, shared spectrum)."
+     ]
     ],
     [
      "5.2.4.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.mayOmitMeasurements",
@@ -81073,7 +81094,7 @@
     ],
     [
      "5.2.4.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.countsReselectionsInPeriod",
@@ -81100,7 +81121,7 @@
     ],
     [
      "5.2.4.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.hysteresisIsScaled",
@@ -81115,7 +81136,7 @@
     ],
     [
      "5.2.4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.atMost300Seconds",
@@ -81166,13 +81187,11 @@
        "checked"
       ]
      ],
-     [
-      "No item objects when the UE considers as a candidate, or reselects to, a cell that it excluded for one of the 5.2.4.4 reasons while the exclusion runs: the reselection items drop excluded cells instead of judging them."
-     ]
+     []
     ],
     [
      "5.2.4.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.reselectsOnlyWhenMet",
@@ -81195,7 +81214,7 @@
     ],
     [
      "5.2.4.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.excludesUnsuitableCells",
@@ -81230,7 +81249,7 @@
     ],
     [
      "5.2.4.7.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.beamParametersOfTheFrequency",
@@ -81309,7 +81328,7 @@
     ],
     [
      "5.2.4.7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.countsReselectionsInPeriod",
@@ -81332,7 +81351,7 @@
     ],
     [
      "5.2.4.7.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.orderOfFrequencies",
@@ -81343,7 +81362,7 @@
     ],
     [
      "5.2.4.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.elsewhereSpecified",
@@ -81369,11 +81388,13 @@
        "checked"
       ]
      ],
-     []
+     [
+      "No item keeps a UE measuring the VarMeasIdleConfig frequencies it must measure (with DC or CA support with the serving frequency) when 5.2.4.2 would otherwise let it skip them."
+     ]
     ],
     [
      "5.2.4.9.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.referencesAreSet",
@@ -81388,7 +81409,7 @@
     ],
     [
      "5.2.4.9.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.relaxationCriteria",
@@ -81399,7 +81420,7 @@
     ],
     [
      "5.2.4.9.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.referencesAreSet",
@@ -81414,7 +81435,7 @@
     ],
     [
      "5.2.4.9.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.relaxationCriteria",
@@ -81425,7 +81446,7 @@
     ],
     [
      "5.2.4.10",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cagSearchWithinCriteria",
@@ -81440,7 +81461,7 @@
     ],
     [
      "5.2.4.11",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.atMost300Seconds",
@@ -81471,7 +81492,7 @@
     ],
     [
      "5.2.4.12.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lowPowerOnlyThen",
@@ -81486,7 +81507,7 @@
     ],
     [
      "5.2.4.12.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lowPowerOnlyThen",
@@ -81505,7 +81526,7 @@
     ],
     [
      "5.2.4.12.3",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lowPowerOnlyThen",
@@ -81524,7 +81545,7 @@
     ],
     [
      "5.2.4.12.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lowPowerOnlyThen",
@@ -81547,7 +81568,7 @@
     ],
     [
      "5.2.4.12.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.mayChooseMrOrLr",
@@ -81570,7 +81591,7 @@
     ],
     [
      "5.2.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.tasksWhenCamped",
@@ -81581,7 +81602,7 @@
     ],
     [
      "5.2.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cellAfterRelease",
@@ -81604,7 +81625,7 @@
     ],
     [
      "5.2.7",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.seeksInAnyCellSelection",
@@ -81619,7 +81640,7 @@
     ],
     [
      "5.2.8",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.anyCellOnlyWhenIdle",
@@ -81646,7 +81667,7 @@
     ],
     [
      "5.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.loadControlAllowed",
@@ -81661,7 +81682,7 @@
     ],
     [
      "5.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.anotherCellInstead",
@@ -81712,7 +81733,7 @@
     ],
     [
      "5.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.relayNeedNotControl",
@@ -81731,7 +81752,7 @@
     ],
     [
      "5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.areaReportNamesNetworks",
@@ -81754,7 +81775,7 @@
     ],
     [
      "5.5",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.rnaUpdateOnlyInactive",
@@ -81769,7 +81790,7 @@
     ],
     [
      "6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.acquiresWhatChanged",
@@ -81816,7 +81837,7 @@
     ],
     [
      "6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.broadcastMcchAcquired",
@@ -81851,7 +81872,7 @@
     ],
     [
      "7.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.atMostTwoOccasions",
@@ -81942,7 +81963,7 @@
     ],
     [
      "7.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.adaptedOccasions",
@@ -82025,7 +82046,7 @@
     ],
     [
      "7.3.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.parametersInTheirPlace",
@@ -82048,7 +82069,7 @@
     ],
     [
      "7.3.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.amfMayAssignSubgroup",
@@ -82067,7 +82088,7 @@
     ],
     [
      "7.3.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.parametersInTheirPlace",
@@ -82082,7 +82103,7 @@
     ],
     [
      "7.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.cycleOfPaging",
@@ -82121,7 +82142,7 @@
     ],
     [
      "7.5.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.adaptedOccasions",
@@ -82188,7 +82209,7 @@
     ],
     [
      "7.5.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.lrLevelsAreItsChoice",
@@ -82223,7 +82244,7 @@
     ],
     [
      "7.6.0",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.pagingAfterWakeUp",
@@ -82246,7 +82267,7 @@
     ],
     [
      "7.6.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.amfMayAssignSubgroup",
@@ -82265,7 +82286,7 @@
     ],
     [
      "7.6.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.subgroupInUse",
@@ -82276,7 +82297,7 @@
     ],
     [
      "8.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.configurationSources",
@@ -82303,7 +82324,7 @@
     ],
     [
      "8.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.coverageBySCriterion",
@@ -82326,7 +82347,7 @@
     ],
     [
      "8.2.1",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrIdle.coverageBySCriterion",
@@ -85023,8 +85044,8 @@
    "status": "in progress",
    "clauses": 64,
    "todo": 0,
-   "written": 9,
-   "checked": 55,
+   "written": 7,
+   "checked": 57,
    "confirmed": 0,
    "out": 0,
    "words": 11346,
@@ -85065,7 +85086,7 @@
       ]
      ],
      [
-      "No item objects to segmenting an SDU that already fits the notified opportunity; segmentation is allowed only when needed."
+      "RLC SDUs of any byte-aligned size must be accepted by TM, UM and AM entities; no item states this support."
      ]
     ],
     [
@@ -85154,7 +85175,7 @@
       ]
      ],
      [
-      "No item objects to segmenting an RLC SDU when the UMD PDU would fit without segmentation (segment only if needed)."
+      "Relevant headers with updated values: only header lengths are checked, not that SI matches the segment kind, that the SN is the same for all segments of one SDU, or that SO equals the offset of the segment."
      ]
     ],
     [
@@ -85241,7 +85262,7 @@
       ]
      ],
      [
-      "No item objects to segmenting a new RLC SDU, or (re-)segmenting a retransmission, when the AMD PDU would fit without it (segment only if needed or when it does not fit)."
+      "Relevant headers with updated values: only AMD header lengths are checked, not that SI, the SN of the SDU and SO match the carried SDU or segment."
      ]
     ],
     [
@@ -85296,7 +85317,7 @@
     ],
     [
      "4.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRlc.arqOnlyInAm",
@@ -85315,9 +85336,7 @@
        "checked"
       ]
      ],
-     [
-      "Reassembly of RLC SDUs is only for UM and AM data transfer; no item objects to a TM entity reassembling."
-     ]
+     []
     ],
     [
      "5.1.1",
@@ -85960,9 +85979,9 @@
       ]
      ],
      [
-      "No item objects to considering an SDU for retransmission on a NACK whose SN is outside TX_Next_Ack <= SN <= the highest SN submitted.",
-      "No item objects to considering an SDU for retransmission on the remaining-time indication when it was never submitted or is already positively acknowledged.",
-      "No item objects to segmenting a retransmitted SDU or segment when it fits without segmentation (segment only if needed)."
+      "A NACKed SDU must not be considered for retransmission when stopReTxDiscardedSDU is configured and a discard indication was received for it; no item objects (item 47 covers only the SN range).",
+      "Max retransmission must be indicated only when the considered SDU's RETX_COUNT equals maxRetxThreshold; no accepted item objects to an indication at another time.",
+      "The header of the new AMD PDU must be modified per 6.2.2.4 in its values (SN of the original SDU, SI, SO of the segment), not just in its length."
      ]
     ],
     [
@@ -86090,7 +86109,7 @@
       ]
      ],
      [
-      "No item objects to considering SDUs for retransmission on t-PollRetransmit expiry when the buffers are not empty and new data can still be sent."
+      "When the transmission buffer is empty but the retransmission buffer is not, and nothing is stalled, the expiry condition does not hold, but no item objects to considering an SDU for retransmission then (item 51 needs waiting data)."
      ]
     ],
     [
@@ -86179,12 +86198,13 @@
       ]
      ],
      [
-      "No item objects to submitting a STATUS PDU when no STATUS report has been triggered."
+      "The constructed STATUS PDU must fit in the total size indicated by lower layer; no item checks that its length does not exceed the room.",
+      "NACKs may cover only SNs in RX_Next <= SN < RX_Highest_Status that are not completely received, and only their missing byte segments; no item objects to a NACK naming a received SN or byte range, or one outside that range."
      ]
     ],
     [
      "5.4",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrRlc.discardsUnsubmitted",
@@ -86203,9 +86223,7 @@
        "checked"
       ]
      ],
-     [
-      "No item objects to discarding, on the upper layer indication, an SDU of which the SDU or a segment has already been submitted to lower layers."
-     ]
+     []
     ],
     [
      "5.5",
@@ -86801,8 +86819,8 @@
    "status": "in progress",
    "clauses": 96,
    "todo": 0,
-   "written": 8,
-   "checked": 88,
+   "written": 5,
+   "checked": 91,
    "confirmed": 0,
    "out": 0,
    "words": 18842,
@@ -87044,7 +87062,9 @@
       ]
      ],
      [
-      "No item demands UDC decompression of uplink data at the receiving PDCP entity."
+      "Routing of a split bearer below ul-DataSplitThreshold (or with no split secondary RLC entity) to the primary RLC entity, or to the SRAP entity/N3C when the MP primary path is indirect, is stated by no item outside DAPS.",
+      "Routing for a DAPS bearer after uplink data switching (Data PDUs to the target-cell RLC entity, Control PDUs to the cell they belong to) is stated by no item.",
+      "While duplication is active, a PDCP Control PDU goes only to the primary RLC entity (or the SRAP entity/N3C); no item states this."
      ]
     ],
     [
@@ -87376,7 +87396,10 @@
        "checked"
       ]
      ],
-     []
+     [
+      "On DAPS release, the functions released must be the ones associated to the released RLC entity (the remaining cell's functions are kept); the items only count functions.",
+      "The header compression configuration provided by upper layers (e.g. profiles, MAX_CID) must be applied to the newly established protocol; no item checks it."
+     ]
     ],
     [
      "5.2.1",
@@ -87614,7 +87637,7 @@
     ],
     [
      "5.2.2.2",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.deliversOnlyWithReason",
@@ -87649,9 +87672,7 @@
        "checked"
       ]
      ],
-     [
-      "No accepted item demands header decompression, if not done before, of the SDUs delivered when t-Reordering expires."
-     ]
+     []
     ],
     [
      "5.2.2.3",
@@ -88683,7 +88704,7 @@
       ]
      ],
      [
-      "The UDC Data Block should be byte-aligned using Z_SYNC_FLUSH; no item states this recommendation."
+      "Every DEFLATE block in a UDC data block must use static Huffman coding, not only the first; no item objects to a later dynamic-Huffman block."
      ]
     ],
     [
@@ -88808,7 +88829,7 @@
     ],
     [
      "5.14.6",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.bufferIsFifo",
@@ -88831,9 +88852,7 @@
        "checked"
       ]
      ],
-     [
-      "The standard SIP/SDP dictionary must be the first 3468 bytes of the RFC 3485 SigComp dictionary; the items check only its length, not its content."
-     ]
+     []
     ],
     [
      "5.14.7",
@@ -89054,7 +89073,7 @@
     ],
     [
      "5.17",
-     "written",
+     "checked",
      [
       [
        "FiveG.NrPdcp.pollingTimeIndicated",
@@ -89081,9 +89100,7 @@
        "checked"
       ]
      ],
-     [
-      "The indication is tied to the remaining time becoming less than the threshold; no item objects when it is indicated again while the remaining time was already below the threshold."
-     ]
+     []
     ],
     [
      "6.1.1",
@@ -90188,7 +90205,7 @@
       ]
      ],
      [
-      "The Checksum field is used only when FU is 1; no item objects when the receiver acts on the checksum of a packet with FU set to 0."
+      "FR = 1 is tied to the first compressed PDU after a reset, so a compressed PDU with no reset before it must have FR = 0; no item objects to FR = 1 without a reset."
      ]
     ],
     [
