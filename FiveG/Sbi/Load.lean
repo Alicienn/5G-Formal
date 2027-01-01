@@ -238,7 +238,14 @@ abbrev seppVerifiesTheNetwork : Rule NetworkIdChecked where
   broken_ok := by decide +kernel
 def seppVerifiesTheNetwork.watch : Watch seppVerifiesTheNetwork where read := observe networkIdsChecked
 
-/-- If the network in 3gpp-Sbi-Originating-Network-Id is none of those that the sending SEPP represents, the SEPP rejects the message with 403 and the cause ORIGINATING_NETWORK_ID_MISMATCH. -/
+/-- The requests with 3gpp-Sbi-Originating-Network-Id that a SEPP sends on or answers, with the networks that the SEPP of the sending side represents in place of its own. A SEPP that sends on to a SEPP, or answers a node that is none, is that SEPP. One that answers a SEPP, or sends on to another node, is the receiving SEPP: it tells the networks of the sending SEPP with facts "network of the sending SEPP". -/
+def networkIdsOfSendingSepp (x : SbiSent) : List NetworkIdChecked :=
+  let sends := x.nextIs .sepp == x.isRequest
+  let networks := if sends then x.sender.represents else x.knows "network of the sending SEPP"
+  if x.sender.kind != .sepp || x.next.isNone || networks.isEmpty || x.carried.isSome != x.isRequest then [] else
+    (networkIn ((x.carried).getD x.request.headers)).toList.map fun n => { network := n, represented := networks, answer := x.response.map fun r => (r.status, causeOf r) }
+
+/-- If the network in 3gpp-Sbi-Originating-Network-Id is none of those that the sending SEPP represents, the SEPP, be it the sending or the receiving one, rejects the message with 403 and the cause ORIGINATING_NETWORK_ID_MISMATCH. `represented`: the networks of the sending SEPP, whichever SEPP is judged. -/
 abbrev seppRejectsAnotherNetwork : Rule NetworkIdChecked where
   sources := [⟨"29.500", "5.2.3.2.1"⟩, ⟨"29.500", "5.2.7.4"⟩]
   strength := .must
@@ -249,7 +256,7 @@ abbrev seppRejectsAnotherNetwork : Rule NetworkIdChecked where
   broken := { network := "999-01", represented := ["123-45"] }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
-def seppRejectsAnotherNetwork.watch : Watch seppRejectsAnotherNetwork where read := observe networkIdsChecked
+def seppRejectsAnotherNetwork.watch : Watch seppRejectsAnotherNetwork where read := inMessages networkIdsOfSendingSepp
 
 /-! ## The peers of a message -/
 

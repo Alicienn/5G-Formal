@@ -71,7 +71,7 @@ def processesCommandInOrderCases : List StepCase :=
 
 /-- The UE takes the QoS rules, the QoS flow descriptions and the mapped EPS bearer contexts of the command one after the other, from the first. -/
 abbrev processesCommandInOrder : Rule (Step getsNetworkSm) where
-  sources := [⟨"24.501", "6.3.2.3"⟩]
+  sources := [⟨"24.501", "6.3.2.3"⟩, ⟨"24.501", "6.3.2.4"⟩]
   strength := .must
   actors := ["UE"]
   applies x := x.inCase processesCommandInOrderCases

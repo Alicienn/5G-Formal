@@ -403,13 +403,9 @@ theorem udmStoresTheAusf_or_udmMayClearTheOldAusf : Apart udmStoresTheAusf udmMa
 theorem udmStoresTheAusf_or_udmClearsNoOther : Apart udmStoresTheAusf udmClearsNoOther := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmMayClearTheOldAusf_or_udmClearsNoOther : Apart udmMayClearTheOldAusf udmClearsNoOther := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem laterProceduresAreLinked_or_udmMayActAgainstFraud : Apart laterProceduresAreLinked udmMayActAgainstFraud := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem udmMayTrigger_or_udmDoesNotTriggerTwice : Apart udmMayTrigger udmDoesNotTriggerTwice := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmMayTrigger_or_udmNotifiesTheAmf : Apart udmMayTrigger udmNotifiesTheAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmMayTrigger_or_udmSelectsOneAmf : Apart udmMayTrigger udmSelectsOneAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmMayTrigger_or_udmDoesNotNotifyTwo : Apart udmMayTrigger udmDoesNotNotifyTwo := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem udmDoesNotTriggerTwice_or_udmNotifiesTheAmf : Apart udmDoesNotTriggerTwice udmNotifiesTheAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem udmDoesNotTriggerTwice_or_udmSelectsOneAmf : Apart udmDoesNotTriggerTwice udmSelectsOneAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
-theorem udmDoesNotTriggerTwice_or_udmDoesNotNotifyTwo : Apart udmDoesNotTriggerTwice udmDoesNotNotifyTwo := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmNotifiesTheAmf_or_udmSelectsOneAmf : Apart udmNotifiesTheAmf udmSelectsOneAmf := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmNotifiesTheAmf_or_udmDoesNotNotifyTwo : Apart udmNotifiesTheAmf udmDoesNotNotifyTwo := ⟨fun _ => casesApart (by decide +kernel)⟩
 theorem udmSelectsOneAmf_or_udmDoesNotNotifyTwo : Apart udmSelectsOneAmf udmDoesNotNotifyTwo := ⟨fun _ => casesApart (by decide +kernel)⟩

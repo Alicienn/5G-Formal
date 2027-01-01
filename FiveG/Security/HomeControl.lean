@@ -185,22 +185,6 @@ abbrev udmMayTrigger : Rule (SecurityStep "has an event that can call for an aut
   broken_ok := by decide +kernel
 def udmMayTrigger.watch : Watch udmMayTrigger where read := onOccasion "has an event that can call for an authentication" udmMayTriggerCases
 
-def udmDoesNotTriggerTwiceCases : List SecurityCase :=
-  [{ who := ["UDM"], so := ["both networks support home network triggered authentication", "a primary authentication of the UE is ongoing"], deeds := ["triggers a primary authentication"] }]
-
-/-- The UDM triggers none while a primary authentication of the UE is under way. Only a sentence of NOTE A and of the paragraph that it runs into says so. -/
-abbrev udmDoesNotTriggerTwice : Rule (SecurityStep "has an event that can call for an authentication") where
-  sources := [⟨"33.501", "6.1.5.2"⟩]
-  strength := .must
-  actors := ["UDM"]
-  applies x := x.inCase udmDoesNotTriggerTwiceCases
-  demands x := x.done = false
-  respected := { roles := ["UDM"], facts := [("both networks support home network triggered authentication", true), ("a primary authentication of the UE is ongoing", true)], deed := "triggers a primary authentication", done := false }
-  broken := { roles := ["UDM"], facts := [("both networks support home network triggered authentication", true), ("a primary authentication of the UE is ongoing", true)], deed := "triggers a primary authentication", done := true }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def udmDoesNotTriggerTwice.watch : Watch udmDoesNotTriggerTwice where read := onOccasion "has an event that can call for an authentication" udmDoesNotTriggerTwiceCases
-
 def udmNotifiesTheAmfCases : List SecurityCase :=
   [{ who := ["UDM"], so := ["both networks support home network triggered authentication", "it decides to trigger the authentication"], no := ["a primary authentication of the UE is ongoing"], deeds := ["determines the serving AMF of the UE", "sends the AMF a Nudm_UECM_Re-AuthenticationNotification", "gives the SUPI"] }]
 

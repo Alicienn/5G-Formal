@@ -15,14 +15,14 @@ open FiveG.Gtpu (Packs pack unpack join partsOf part)
 
 /-! ## The RRC states (4.2.1) -/
 
-/-- What the UE does not monitor: outside RRC_CONNECTED, an L2 U2N Remote UE monitors no paging channel for CN paging with 5G-S-TMSI nor for RAN paging;
-in RRC_INACTIVE, a UE does not look on the control channels of the shared data channel for data scheduled for it while T319a does not run. Left out: while an SDT procedure is ongoing or T319 runs, the UE may have to wait for the answer to its request. Group scheduling of MBS is no data scheduled for this UE. -/
+/-- What the UE does not monitor: an L2 U2N Remote UE monitors no paging channel for CN paging with 5G-S-TMSI in RRC_IDLE and RRC_INACTIVE, nor for RAN paging with fullI-RNTI in RRC_INACTIVE;
+in RRC_INACTIVE, a UE looks on the control channels of the shared data channel for data scheduled for it only while T319a runs. The wait for the answers of a random access procedure is an act of MAC, and group scheduling of MBS is no data scheduled for this UE: neither is written as this deed. -/
 abbrev generalLeavesUnmonitored : Rule (RrcDeed [generalCnPaging, generalRanPaging, generalDataMonitoring]) where
   sources := [⟨"38.331", "4.2.1"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := (x.deed ∈ [generalCnPaging, generalRanPaging] ∧ x.is remoteUe ∧ (x.inState idleState ∨ x.inState inactiveState)) ∨
-    (x.deed = generalDataMonitoring ∧ x.inState inactiveState ∧ ¬ x.runs t319a ∧ ¬ x.runs t319 ∧ x.isNot sdtOngoing)
+  applies x := (x.deed = generalCnPaging ∧ x.is remoteUe ∧ (x.inState idleState ∨ x.inState inactiveState)) ∨ (x.deed = generalRanPaging ∧ x.is remoteUe ∧ x.inState inactiveState) ∨
+    (x.deed = generalDataMonitoring ∧ x.inState inactiveState ∧ ¬ x.runs t319a)
   demands x := x.done = false
   respected := upon (meetsInRrc "a paging occasion") generalCnPaging [FiveG.NrIdle.inRrc idleState, remoteUe] (done := false)
   broken := upon (meetsInRrc "a monitoring occasion") generalDataMonitoring [FiveG.NrIdle.inRrc inactiveState]

@@ -248,17 +248,17 @@ def siStopsWhenBarred.watch : Watch siStopsWhenBarred where read := rrcDeeds siS
 def siNpnSelected := fact "having selected an SNPN that cellAccessRelatedInfo lists, or a PLMN that it lists and that the UE is allowed or instructed to access via a cell broadcasting a CAG ID"
 def siPlmnSelected := fact "having selected a PLMN that cellAccessRelatedInfo lists with its PLMN-Identity"
 def siIdentityCases : List (Act × SiCase) :=
-  [(storing "the acquired SIB1", siAlways), (applying "npn-IdentityList, trackingAreaCode and cellIdentity of the entry of npn-IdentityInfoList with the selected network", siAll [siNpnSelected]),
+  [(applying "npn-IdentityList, trackingAreaCode and cellIdentity of the entry of npn-IdentityInfoList with the selected network", siAll [siNpnSelected]),
    (applying "plmn-IdentityList, trackingAreaCode, trackingAreaList and cellIdentity of the PLMN-IdentityInfo with the selected PLMN", fun x => x.isNot siNpnSelected && x.is siPlmnSelected)]
-/-- The UE stores SIB1. From then on it uses the identities of the cell in the entry of npn-IdentityInfoList of its selected network, when this is an SNPN listed, or a PLMN listed that it may or must access via a cell broadcasting a CAG ID; otherwise, those of the PLMN-IdentityInfo that has the selected PLMN. It never uses both. -/
+/-- After SIB1, the UE uses the identities of the cell in the entry of npn-IdentityInfoList of its selected network, when this is an SNPN listed, or a PLMN listed that it may or must access via a cell broadcasting a CAG ID; otherwise, those of the PLMN-IdentityInfo that has the selected PLMN. It never uses both. A cell that SIB1 bars, directly or by an evaluation of the barring criteria, is left out: the procedure ends there. -/
 abbrev siIdentitiesOfCell : Rule (RrcDeed (siIdentityCases.map (·.1))) where
   sources := [⟨"38.331", "5.2.2.4.2"⟩]
   strength := .must
   actors := ["UE"]
-  applies x := x.got inSib1 ∧ ¬ siSib1Bars (x.retag []) ∧ siInCases x siIdentityCases
+  applies x := x.got inSib1 ∧ ¬ siSib1Bars (x.retag []) ∧ ¬ (siEvaluationDue (x.retag []) ∧ x.didEarlier siCellBarred) ∧ siInCases x siIdentityCases
   demands x := x.done = siDue x siIdentityCases
-  respected := siOn (siAcquired inSib1) (storing "the acquired SIB1") [inConnected]
-  broken := siOn (siAcquired inSib1) (storing "the acquired SIB1") [inConnected] (done := false)
+  respected := siOn (siAcquired inSib1) (applying "npn-IdentityList, trackingAreaCode and cellIdentity of the entry of npn-IdentityInfoList with the selected network") [inConnected, siNpnSelected]
+  broken := siOn (siAcquired inSib1) (applying "npn-IdentityList, trackingAreaCode and cellIdentity of the entry of npn-IdentityInfoList with the selected network") [inConnected, siNpnSelected] (done := false)
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def siIdentitiesOfCell.watch : Watch siIdentitiesOfCell where read := rrcDeeds (siIdentityCases.map (·.1))
@@ -278,10 +278,10 @@ abbrev siNotUsingUnsupported : Rule (RrcDeed [siUsesUnsupported]) where
   broken_ok := by decide +kernel
 def siNotUsingUnsupported.watch : Watch siNotUsingUnsupported where read := rrcDeeds [siUsesUnsupported]
 
-def siRequiredHeld := fact "with a stored valid version of each SIB or posSIB required in the cell"
 def siConnectedSib1Cases : List (Act × SiCase) := siForwardCases ++
-  [(FiveG.Nas.ignores "frequencyBandList", siField "frequencyBandList"), (applying "configuration of servingCellConfigCommon", siAlways), (applying "stored version of the required SIB or posSIB", siAll [siRequiredHeld]), (actsAs "5.2.2.3.5", siNone [siRequiredHeld])]
-/-- In RRC_CONNECTED while T311 does not run, the UE disregards the frequencyBandList of SIB1; forwards cellIdentity and, where SIB1 has them, trackingAreaCode, trackingAreaList and posSIB-MappingInfo to upper layers; applies servingCellConfigCommon; and uses the stored valid versions of the SIBs and posSIBs that it needs, or else acquires them as 5.2.2.3.5 says. -/
+  [(FiveG.Nas.ignores "frequencyBandList", siField "frequencyBandList"), (applying "configuration of servingCellConfigCommon", siAlways), (siUsesRequiredSib, siAll [siSibStored]), (siUsesRequiredPos, siAll [siPosStored]),
+   (actsAs "5.2.2.3.5", siAny [siNeedsSibOnAir, siNeedsSibOffAir, siNeedsPosOnAir, siNeedsPosOffAir])]
+/-- In RRC_CONNECTED while T311 does not run, the UE disregards the frequencyBandList of SIB1; forwards cellIdentity and, where SIB1 has them, trackingAreaCode, trackingAreaList and posSIB-MappingInfo to upper layers; applies servingCellConfigCommon; uses each stored valid version of a SIB or posSIB that it needs; and acquires those that it lacks as 5.2.2.3.5 says. -/
 abbrev siSib1InConnected : Rule (RrcDeed (siConnectedSib1Cases.map (·.1))) where
   sources := [⟨"38.331", "5.2.2.4.2"⟩]
   strength := .must

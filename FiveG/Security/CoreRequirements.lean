@@ -361,9 +361,9 @@ abbrev invalidMessageIsRefused : Rule (SecurityStep "receives a message") where
 def invalidMessageIsRefused.watch : Watch invalidMessageIsRefused where read := onOccasion "receives a message" invalidMessageIsRefusedCases
 
 def nrfIsTheAuthorisationServerCases : List SecurityCase :=
-  [{ who := ["NRF"], deeds := ["acts as authorisation server", "provides access tokens", "maintains the NF profiles"] }]
+  [{ who := ["NRF"], deeds := ["acts as authorisation server"] }]
 
-/-- The NRF is the authorisation server of the core: it answers discovery, keeps the NF profiles and provides the access tokens. -/
+/-- The NRF is the authorisation server of the core. That it also answers discovery requests and keeps the NF profiles is described there, not required. -/
 abbrev nrfIsTheAuthorisationServer : Rule (SecurityStep "declares what it supports") where
   sources := [⟨"33.501", "5.9.2.2"⟩]
   strength := .must
@@ -375,22 +375,6 @@ abbrev nrfIsTheAuthorisationServer : Rule (SecurityStep "declares what it suppor
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def nrfIsTheAuthorisationServer.watch : Watch nrfIsTheAuthorisationServer where read := onOccasion "declares what it supports" nrfIsTheAuthorisationServerCases
-
-def nrfAnswersDiscoveryCases : List SecurityCase :=
-  [{ who := ["NRF"], deeds := ["gives the instances that it found to the one that asked"] }]
-
-/-- The NRF gives what it found, the NF instances or their service instances, to the NF instance or the SCP that asked. -/
-abbrev nrfAnswersDiscovery : Rule (SecurityStep "receives an authorised discovery request") where
-  sources := [⟨"33.501", "5.9.2.2"⟩]
-  strength := .must
-  actors := ["NRF"]
-  applies x := x.inCase nrfAnswersDiscoveryCases
-  demands x := x.done = true
-  respected := { roles := ["NRF"], deed := "gives the instances that it found to the one that asked", done := true }
-  broken := { roles := ["NRF"], deed := "gives the instances that it found to the one that asked", done := false }
-  respected_ok := by decide +kernel
-  broken_ok := by decide +kernel
-def nrfAnswersDiscovery.watch : Watch nrfAnswersDiscovery where read := onOccasion "receives an authorised discovery request" nrfAnswersDiscoveryCases
 
 def nrfAndNfAuthenticateEachOtherCases : List SecurityCase :=
   [{ who := ["NRF", "NF"], deeds := ["authenticates the other side"] }]

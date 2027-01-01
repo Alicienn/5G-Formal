@@ -390,15 +390,15 @@ abbrev unsupportedFactorMayBeRefused : Rule (Decided .rejectsUnsupportedFactor) 
   broken_ok := by decide +kernel
 def unsupportedFactorMayBeRefused.watch : Watch unsupportedFactorMayBeRefused where read := decided .rejectsUnsupportedFactor
 
-/-- If the request has no 3gpp-Sbi-Discovery-preferred-api-versions, the SCP selects an NF or service instance that supports the major version of the request URI. -/
+/-- If the request has no 3gpp-Sbi-Discovery-preferred-api-versions, an SCP that selects or reselects the target, with or without delegated discovery, takes an NF or service instance that supports the major version of the request URI. -/
 abbrev selectedInstanceHasTheVersion : Rule (Decided .selectsRequestedMajorVersion) where
   sources := [⟨"29.500", "6.10.3.2"⟩]
   strength := .must
   actors := ["SCP"]
-  applies x := x.kind = .scp ∧ x.is .selectionRequired = true ∧ x.is .delegatedDiscovery = true ∧ x.isNot .preferredVersionsReceived = true
+  applies x := x.kind = .scp ∧ x.is .selectionRequired = true ∧ x.isNot .preferredVersionsReceived = true
   demands x := x.done = true
-  respected := { kind := .scp, circumstances := [(.selectionRequired, true), (.delegatedDiscovery, true), (.preferredVersionsReceived, false)], done := true }
-  broken := { kind := .scp, circumstances := [(.selectionRequired, true), (.delegatedDiscovery, true), (.preferredVersionsReceived, false)], done := false }
+  respected := { kind := .scp, circumstances := [(.selectionRequired, true), (.preferredVersionsReceived, false)], done := true }
+  broken := { kind := .scp, circumstances := [(.selectionRequired, true), (.preferredVersionsReceived, false)], done := false }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def selectedInstanceHasTheVersion.watch : Watch selectedInstanceHasTheVersion where read := decided .selectsRequestedMajorVersion

@@ -60,15 +60,15 @@ abbrev identityIsWrittenWithItsKind : Rule (CommonValue "identity is written wit
   broken_ok := by decide +kernel
 def identityIsWrittenWithItsKind.watch : Watch identityIsWrittenWithItsKind where read := commonValues "identity is written with its kind"
 
-/-- A SUPI has only characters that can stand in a segment of a URI as they are. -/
+/-- A SUPI has only lower-case letters, digits and hyphens, the characters of the convention lower-with-hyphen of 29.501 5.1.1, so that it can be part of a URI. A network specific identifier, with its at sign and its dots, cannot be written so (problem 29.571/2); the rule keeps to the sentence. -/
 abbrev supiFitsInAUri : Rule (CommonValue "supi fits in a uri") where
   sources := [⟨"29.571", "5.3.2"⟩]
   strength := .must
   actors := ["NF service consumer", "NF service producer"]
   applies x := x.type = "Supi"
-  demands x := x.text.toList.all fun c => isPchar c && c != '%'
-  respected := { type := "Supi", value := readJson "\"nai-user1@a.org\"" }
-  broken := { type := "Supi", value := readJson "\"nai-user 1@a.org\"" }
+  demands x := x.text.toList.all fun c => c.isLower || c.isDigit || c == '-'
+  respected := { type := "Supi", value := readJson "\"imsi-262011234567890\"" }
+  broken := { type := "Supi", value := readJson "\"IMSI-262011234567890\"" }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def supiFitsInAUri.watch : Watch supiFitsInAUri where read := commonValues "supi fits in a uri"

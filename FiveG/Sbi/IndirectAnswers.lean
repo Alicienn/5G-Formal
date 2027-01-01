@@ -84,15 +84,15 @@ def hopsLeft (headers : List (String × String)) : Option Nat := let ps := param
 
 /-! ## Rules on messages -/
 
-/-- An SCP that selected or reselected the producer includes 3gpp-Sbi-Producer-Id with its NF Instance ID in the 2xx response that it forwards to the consumer, and in a 4xx or 5xx response that has context-transferred set to true, unless the header is already there. Without delegated discovery the header has the NF Service Instance ID too. -/
+/-- An SCP that selected or reselected the producer includes 3gpp-Sbi-Producer-Id with its NF Instance ID in the 2xx response that it forwards to the consumer, and in a 4xx or 5xx response that has context-transferred set to true, unless the header is already there. That it has the NF Service Instance ID too, without delegated discovery, is in `selectedServiceInstanceIsNamed`. -/
 abbrev producerIsNamed : Rule (About "producer named by an SCP") where
   sources := [⟨"29.500", "6.10.3.4"⟩, ⟨"29.500", "6.10.5.1"⟩, ⟨"29.531", "6.1.10"⟩, ⟨"29.531", "6.2.10"⟩]
   strength := .must
   actors := ["SCP"]
   applies x := x.sent.afterSelection = true ∧ x.sent.isServiceResponse = true ∧ x.sent.servedByTarget = true ∧ x.sent.receivedHeader "3gpp-sbi-producer-id" = none ∧ isIndirect x.sent.asked = true
-  demands x := producerIds x.sent "nfinst" ≠ [] ∧ (routeOf x.sent.asked = some .indirect → producerIds x.sent "nfservinst" ≠ [])
-  respected := { sent := reply anScp 200 (named "; nfservinst=xyz") [.selected] (some []) .indirect }
-  broken := { sent := reply anScp 200 (named) [.selected] (some []) .indirect }
+  demands x := producerIds x.sent "nfinst" ≠ []
+  respected := { sent := reply anScp 200 (named) [.selected] (some []) .indirect }
+  broken := { sent := reply anScp 200 [] [.selected] (some []) .indirect }
   respected_ok := by decide +kernel
   broken_ok := by decide +kernel
 def producerIsNamed.watch : Watch producerIsNamed where read := about "producer named by an SCP"

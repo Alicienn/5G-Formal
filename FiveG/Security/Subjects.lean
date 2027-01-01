@@ -140,7 +140,7 @@ def coreSubject : Subject where
 
 def sbaSubject : Subject where
   title := "5G security: the service-based architecture (33.501 5.9.1, 5.9.2, 5.13)"
-  members := [⟨trustBoundariesAreProtected.watch⟩, ⟨discoveryIsProtected.watch⟩, ⟨nrfControlsItsRequests.watch⟩, ⟨directCommunicationIsMutual.watch⟩, ⟨nfValidatesMessages.watch⟩, ⟨invalidMessageIsRefused.watch⟩, ⟨nrfIsTheAuthorisationServer.watch⟩, ⟨nrfAnswersDiscovery.watch⟩, ⟨nrfAndNfAuthenticateEachOther.watch⟩, ⟨nrfMayHelpNfs.watch⟩, ⟨nefProtectsItsInterface.watch⟩, ⟨nefKeepsInternalInformation.watch⟩, ⟨scpIsAuthenticated.watch⟩, ⟨scpTrafficIsProtected.watch⟩, ⟨colocationMaySuffice.watch⟩, ⟨colocationOnlyWhenItHolds.watch⟩, ⟨scpProtectsItsInside.watch⟩, ⟨scpAddsTheNetworkId.watch⟩, ⟨nssaafSupports.watch⟩, ⟨nssaafHandlesSliceAuthentication.watch⟩, ⟨nssaafTranslates.watch⟩]
+  members := [⟨trustBoundariesAreProtected.watch⟩, ⟨discoveryIsProtected.watch⟩, ⟨nrfControlsItsRequests.watch⟩, ⟨directCommunicationIsMutual.watch⟩, ⟨nfValidatesMessages.watch⟩, ⟨invalidMessageIsRefused.watch⟩, ⟨nrfIsTheAuthorisationServer.watch⟩, ⟨nrfAndNfAuthenticateEachOther.watch⟩, ⟨nrfMayHelpNfs.watch⟩, ⟨nefProtectsItsInterface.watch⟩, ⟨nefKeepsInternalInformation.watch⟩, ⟨scpIsAuthenticated.watch⟩, ⟨scpTrafficIsProtected.watch⟩, ⟨colocationMaySuffice.watch⟩, ⟨colocationOnlyWhenItHolds.watch⟩, ⟨scpProtectsItsInside.watch⟩, ⟨scpAddsTheNetworkId.watch⟩, ⟨nssaafSupports.watch⟩, ⟨nssaafHandlesSliceAuthentication.watch⟩, ⟨nssaafTranslates.watch⟩]
   scenario := securityCourse 1 trustBoundariesAreProtected.respected ++
     securityCourse 2 discoveryIsProtected.respected ++
     securityCourse 3 nrfControlsItsRequests.respected ++
@@ -148,7 +148,6 @@ def sbaSubject : Subject where
     securityCourse 5 nfValidatesMessages.respected ++
     securityCourse 6 invalidMessageIsRefused.respected ++
     securityCourse 7 nrfIsTheAuthorisationServer.respected ++
-    securityCourse 8 nrfAnswersDiscovery.respected ++
     securityCourse 9 nrfAndNfAuthenticateEachOther.respected ++
     securityCourse 10 nrfMayHelpNfs.respected ++
     securityCourse 11 nefProtectsItsInterface.respected ++
@@ -357,11 +356,10 @@ def homeControlSubject : Subject where
 
 def homeTriggerSubject : Subject where
   title := "5G security: authentication that the home network triggers (33.501 6.1.5)"
-  members := [⟨homeTriggerIsOptional.watch⟩, ⟨amfGivesACallback.watch⟩, ⟨udmMayTrigger.watch⟩, ⟨udmDoesNotTriggerTwice.watch⟩, ⟨udmNotifiesTheAmf.watch⟩, ⟨udmSelectsOneAmf.watch⟩, ⟨udmDoesNotNotifyTwo.watch⟩, ⟨nfMayAskForAuthentication.watch⟩, ⟨udmMayAcknowledge.watch⟩, ⟨amfDecides.watch⟩, ⟨amfAnswersTheNotification.watch⟩, ⟨amfAnswersTheTruth.watch⟩, ⟨amfStartsTheAuthentication.watch⟩, ⟨pendingFlagIsSet.watch⟩, ⟨pendingFlagIsNotSetOtherwise.watch⟩, ⟨udmMayTryTheOtherAmf.watch⟩, ⟨udmTriesNoAbsentAmf.watch⟩, ⟨pendingFlagIsChecked.watch⟩, ⟨pendingFlagIsReset.watch⟩, ⟨udmMayGoOn.watch⟩]
+  members := [⟨homeTriggerIsOptional.watch⟩, ⟨amfGivesACallback.watch⟩, ⟨udmMayTrigger.watch⟩, ⟨udmNotifiesTheAmf.watch⟩, ⟨udmSelectsOneAmf.watch⟩, ⟨udmDoesNotNotifyTwo.watch⟩, ⟨nfMayAskForAuthentication.watch⟩, ⟨udmMayAcknowledge.watch⟩, ⟨amfDecides.watch⟩, ⟨amfAnswersTheNotification.watch⟩, ⟨amfAnswersTheTruth.watch⟩, ⟨amfStartsTheAuthentication.watch⟩, ⟨pendingFlagIsSet.watch⟩, ⟨pendingFlagIsNotSetOtherwise.watch⟩, ⟨udmMayTryTheOtherAmf.watch⟩, ⟨udmTriesNoAbsentAmf.watch⟩, ⟨pendingFlagIsChecked.watch⟩, ⟨pendingFlagIsReset.watch⟩, ⟨udmMayGoOn.watch⟩]
   scenario := securityCourse 1 homeTriggerIsOptional.respected ++
     securityCourse 2 amfGivesACallback.respected ++
     securityCourse 3 udmMayTrigger.respected ++
-    securityCourse 4 udmDoesNotTriggerTwice.respected ++
     securityCourse 5 udmNotifiesTheAmf.respected ++
     securityCourse 6 udmSelectsOneAmf.respected ++
     securityCourse 7 udmDoesNotNotifyTwo.respected ++

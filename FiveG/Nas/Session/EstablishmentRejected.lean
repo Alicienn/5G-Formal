@@ -302,10 +302,10 @@ def mayAskAfterUrspFor33.watch : Watch mayAskAfterUrspFor33 where read := fun es
 
 def heldBackByEstablishmentBackOffCases : List StepCase :=
   [([blockedBy rejectionBackOff], [emergencyRequest, highPriority], [initiates establishmentProc]),
-   ([blockedBy dnnSliceBackOff], [], [initiates establishmentProc]),
-   ([s1BackOffN1Barred], [], [initiates establishmentProc])]
+   ([blockedBy dnnSliceBackOff], [emergencyRequest], [initiates establishmentProc]),
+   ([s1BackOffN1Barred], [emergencyRequest], [initiates establishmentProc])]
 
-/-- While the back-off timer of the PDU session establishment runs or is deactivated for the combination of the request, the UE does not request the establishment, except for emergency services or as a UE of high priority access; nor while the back-off timer of a DNN not supported or not subscribed in a slice holds the DNN and S-NSSAI or no S-NSSAI, until the DNN comes in LADN information; nor after an inter-system change to N1 mode, for the DNN or no DNN with any S-NSSAI or none, while a back-off timer started or deactivated in S1 mode with re-attempt in N1 mode not allowed runs. -/
+/-- While the back-off timer of the PDU session establishment runs or is deactivated for the combination of the request, the UE does not request the establishment, except for emergency services or as a UE of high priority access; nor while the back-off timer of a DNN not supported or not subscribed in a slice holds the DNN and S-NSSAI or no S-NSSAI, until the DNN comes in LADN information; nor after an inter-system change to N1 mode, for the DNN or no DNN with any S-NSSAI or none, while a back-off timer started or deactivated in S1 mode with re-attempt in N1 mode not allowed runs. None of these timers holds back a request for emergency services. -/
 abbrev heldBackByEstablishmentBackOff : Rule (Step wantsSm) where
   sources := [⟨"24.501", "6.4.1.4.3"⟩]
   strength := .must
